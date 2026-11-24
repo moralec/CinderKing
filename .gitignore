@@ -2,3 +2,10 @@ node_modules/
 __pycache__/
 *.log
 .DS_Store
+
+# private working files of the game agent (never in the public repo)
+.palace
+MEMORY.md
+INBOX.md
+HANDOVER.md
+logs/
