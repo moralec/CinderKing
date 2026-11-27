@@ -1,13 +1,39 @@
-{"places": 1,
- "note": "What the exporter adds to Brindlemere r04 that the map machine does not know: the door targets (only doors whose room exists in the game), the name of the gate's block, the zone name of the fields, and the story's spots. Spot cells are a first placement by Claude (27 Nov), on walkable cells near what the Prologue describes; move them here, never in the .tmj. magpie-nest moved west (27 Nov: the script and Mabel put the key on the west side, under the trees): 5,22, a grass cell between the west tree line and the round tree at 6..8, 20..23, reached from the road at row 21. reeds moved 29,29 -> 28,30 (27 Nov, the author could not find Orwyn's shield: at 29,29 it sat under the reed clump's tops in the over layer): the grass cell at the clump's south foot, water on its west, no over-layer pixel on it, walkable from 29,30.",
- "id": "brindlemere", "name": "Brindlemere",
- "to": {"rowan": "rowan-house#door", "kettle": "brass-kettle#door", "fenn": "fenn-store#door"},
+{
+ "places": 1,
+ "note": "The painted Brindlemere (whole-map painting w1, patched: art/machine/out/brindlemere/p01-painted; marked by art/machine/mark_area.py from art/machine/areas/brindlemere-painted.json, 27 Nov). NOT yet in the game: for the author's look (board/designs/painted-map-test/ready/). Same door targets, block, zone name and spots as brindlemere.json; no spot moved: every one is still on a walkable, reachable cell of the painting with no over-layer pixel on it (reeds 28,30 = the bank at the east reed clump's south foot; pond-bench 10,26 = beside the repainted bench at 8..9,26).",
+ "id": "brindlemere",
+ "name": "Brindlemere",
+ "to": {
+  "rowan": "rowan-house#door",
+  "kettle": "brass-kettle#door",
+  "fenn": "fenn-store#door"
+ },
  "block": "east-gate",
  "fields": "wheat",
  "spots": {
-  "maren-door": [7, 18],
-  "pond-bench": [10, 26],
-  "reeds": [28, 30],
-  "north-grass": [30, 15],
-  "magpie-nest": [5, 22],
-  "rowan-gate": [43, 35]}}
+  "maren-door": [
+   7,
+   18
+  ],
+  "pond-bench": [
+   10,
+   26
+  ],
+  "reeds": [
+   28,
+   30
+  ],
+  "north-grass": [
+   30,
+   15
+  ],
+  "magpie-nest": [
+   5,
+   22
+  ],
+  "rowan-gate": [
+   43,
+   35
+  ]
+ }
+}
