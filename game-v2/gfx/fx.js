@@ -2,8 +2,6 @@
 // Times fades with clock.after(0); draws only through draw's rect handle.
 import { FADE_MS } from '../config.js';
 
-let fadeId = 0;
-
 export function createFx(screen, draw, clock) {
   const fadeRect = draw.rect('fade', 0, 0, screen.w, screen.h, 0x000000);
   fadeRect.show(false);
@@ -16,8 +14,13 @@ export function createFx(screen, draw, clock) {
     if (dir !== 'out' && dir !== 'in') {
       throw new Error(`unknown fade: "${dir}"`);
     }
+    // A time that is not a number of 0 or more would never reach the end, and the promise would never resolve.
+    if (typeof ms !== 'number' || !(ms >= 0) || ms === Infinity) {
+      throw new Error(`unknown fade time: "${ms}"`);
+    }
 
     activeId++;
+    isBlack = false;   // "true after a fade out has ended, until the next fade starts" (step 488)
 
     const target = dir === 'out' ? 1 : 0;
     const startDarkness = darkness;
@@ -37,7 +40,7 @@ export function createFx(screen, draw, clock) {
           }
 
           const elapsed = clock.now() - start;
-          const progress = Math.min(elapsed / dur, 1);
+          const progress = dur === 0 ? 1 : Math.min(elapsed / dur, 1);   // 0 ms: done at once, not 0/0
           const alpha = startDarkness + (target - startDarkness) * progress;
           fadeRect.alpha(alpha);
           fadeRect.show(alpha > 0);

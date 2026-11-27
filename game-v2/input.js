@@ -15,8 +15,20 @@ export function createInput(config) {
   const stack = [];
 
   // Part 2: key event tracking for held-arrow repeat.
-  // Maps action (up/down/left/right) -> { downTime, held: bool }.
+  // Maps action (up/down/left/right) -> { downTime, active, src }: src 'key' or 'pad', so leaving the window lets go of the keys
+  // only (the pad is read fresh every frame), and a key's keyup does not end a direction the pad pressed last.
   const held = {};
+
+  // Make `action` the one held direction (the last pressed is the only one that repeats).
+  function hold(action, now, src) {
+    for (const k of Object.keys(held)) held[k].active = false;
+    held[action] = { downTime: now, active: true, src };
+  }
+
+  // Forget the directions held by one source.
+  function release(src, action) {
+    for (const k of Object.keys(held)) if (held[k].src === src && (action === undefined || k === action)) delete held[k];
+  }
 
   /** push(mode) — put a mode on top of the stack. */
   function push(mode) {
@@ -72,25 +84,29 @@ export function createInput(config) {
       if (event.repeat) return;
       press(action);
       // Track held direction for repeat.
-      if (!NO_REPEAT.has(action)) {
-        // When a second arrow goes down while the first is held, only the second repeats.
-        for (const k of Object.keys(held)) {
-          held[k].active = false;
-        }
-        held[action] = { downTime: performance.now(), active: true };
-      }
+      // When a second arrow goes down while the first is held, only the second repeats.
+      if (!NO_REPEAT.has(action)) hold(action, performance.now(), 'key');
     });
 
     window.addEventListener('keyup', (event) => {
       const action = KEYS[event.code];
       if (action === undefined) return;
       event.preventDefault();
-      delete held[action];
+      release('key', action);
     });
+
+    // A key let go while the window is not in front sends no keyup (alt-tab, a click elsewhere, a system dialog), and the held
+    // arrow would then repeat for ever; so leaving the window lets go of every key.
+    window.addEventListener('blur', () => release('key'));
+    if (typeof document !== 'undefined') {
+      document.addEventListener('visibilitychange', () => { if (document.hidden) release('key'); });
+    }
   }
 
   // Track which pad actions are currently down across polls.
   const padDown = new Set();
+  // Pads already told about, by id: one log line for a pad without the standard layout, whose buttons may not be where PAD says.
+  const padsSeen = new Set();
 
   /** poll() — called every frame; repeats held direction keys and reads game pads. */
   function poll() {
@@ -101,10 +117,14 @@ export function createInput(config) {
 
     // Read game pads: build a set of actions currently down.
     const newDown = new Set();
-    if (typeof navigator.getGamepads === 'function') {
-      const pads = navigator.getGamepads();
+    if (typeof navigator !== 'undefined' && typeof navigator.getGamepads === 'function') {
+      const pads = navigator.getGamepads() || [];
       for (const pad of pads) {
         if (!pad) continue;
+        if (!padsSeen.has(pad.id)) {
+          padsSeen.add(pad.id);
+          if (pad.mapping !== 'standard') console.warn(`game pad "${pad.id}" has no standard mapping ("${pad.mapping}"): its buttons may not match`);
+        }
         // Check each button mapped in config.PAD.buttons.
         for (const [idx, action] of Object.entries(buttonsMap)) {
           const n = Number(idx);
@@ -126,12 +146,7 @@ export function createInput(config) {
         press(action);
         padDown.add(action);
         // Track held direction for repeat (like arrow keys).
-        if (!NO_REPEAT.has(action)) {
-          for (const k of Object.keys(held)) {
-            held[k].active = false;
-          }
-          held[action] = { downTime: now, active: true };
-        }
+        if (!NO_REPEAT.has(action)) hold(action, now, 'pad');
       }
     }
 
@@ -148,7 +163,7 @@ export function createInput(config) {
     // Release actions that are no longer down.
     for (const action of padDown) {
       if (!newDown.has(action)) {
-        delete held[action];
+        release('pad', action);
         padDown.delete(action);
       }
     }

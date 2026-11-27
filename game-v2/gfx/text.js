@@ -17,6 +17,31 @@ function inkOf(ink) {
 
 export function createText(screen) {
   const items = [];   // every text written and not destroyed, in the order written
+  const scene = screen.scene;
+  // Phaser's Canvas renderer ignores the tint of bitmap text, so there an ink would come out white. DESIGN 7.1 keeps the Canvas
+  // renderer as the fall-back on the handheld, so under it each ink gets its own copy of the font picture, coloured once.
+  const canvasMode = scene.sys.game.config.renderType === Phaser.CANVAS;
+
+  // The font key to write with: the font itself, or (Canvas renderer, an ink given) a copy of it in that ink.
+  function fontFor(tint) {
+    if (tint === null || !canvasMode) return FONT.key;
+    const key = `${FONT.key}#${tint.toString(16).padStart(6, '0')}`;
+    if (!scene.textures.exists(key)) {
+      const src = scene.textures.get(FONT.key).getSourceImage();
+      const c = document.createElement('canvas');
+      c.width = src.width; c.height = src.height;
+      const g = c.getContext('2d');
+      g.drawImage(src, 0, 0);
+      g.globalCompositeOperation = 'multiply';   // what a tint does: each letter pixel times the ink
+      g.fillStyle = `#${tint.toString(16).padStart(6, '0')}`;
+      g.fillRect(0, 0, c.width, c.height);
+      g.globalCompositeOperation = 'destination-in';   // keep only where the letters are
+      g.drawImage(src, 0, 0);
+      scene.textures.addCanvas(key, c);
+      scene.cache.bitmapFont.add(key, {...scene.cache.bitmapFont.get(FONT.key), texture: key});
+    }
+    return key;
+  }
 
   // Throw before anything is drawn, so a bad string leaves no half-made text behind.
   function checkLetters(str) {
@@ -39,9 +64,9 @@ export function createText(screen) {
     const tint = opts.ink === undefined ? null : inkOf(opts.ink);
 
     // The font's own lineSpacing puts rows FONT.line apart, so no spacing is added here.
-    const obj = screen.scene.add.bitmapText(0, 0, FONT.key, str);
+    const obj = scene.add.bitmapText(0, 0, fontFor(tint), str);
     obj.setOrigin(0, 0);
-    if (tint !== null) obj.setTint(tint);
+    if (tint !== null && !canvasMode) obj.setTint(tint);
     lay.add(obj);
 
     const item = {obj, layer, x, y, text: str, right: !!opts.right, shown: true, dead: false};

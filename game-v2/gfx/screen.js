@@ -5,9 +5,11 @@
 // config.RENDERER names, mapped lazily so a bad name is reported before Phaser is touched.
 const RENDERERS = {auto: 'AUTO', canvas: 'CANVAS', webgl: 'WEBGL'};
 
-// The largest whole step (at least 1) at which the picture fits the window.
-function wholeStep(W, H) {
-  return Math.max(1, Math.min(Math.floor(window.innerWidth / W), Math.floor(window.innerHeight / H)));
+// The largest whole step (at least 1) at which the picture fits the window, counted in the display's own pixels: on a screen with
+// devicePixelRatio 1.25 (a laptop at 125 %) a whole step in CSS pixels would be 2.5 or 3.75 real pixels, and the game's pixels would
+// come out in two widths. With a ratio of 1 (the handheld, Powerboat, the tests) this is the same as counting CSS pixels.
+function wholeStep(W, H, dpr) {
+  return Math.max(1, Math.min(Math.floor(window.innerWidth * dpr / W), Math.floor(window.innerHeight * dpr / H)));
 }
 
 export function boot(config, onFrame) {
@@ -25,14 +27,16 @@ export function boot(config, onFrame) {
     // The canvas keeps its W x H pixels; only its shown size changes, so drawing code never sees the scale.
     function fit() {
       if (!game || !game.canvas) return;
-      scale = wholeStep(W, H);
+      const dpr = window.devicePixelRatio || 1;
+      scale = wholeStep(W, H, dpr);
       const style = game.canvas.style;
       style.position = 'absolute';
-      style.width = `${W * scale}px`;
-      style.height = `${H * scale}px`;
+      // Sizes and the corner are worked out in real pixels, then given in CSS pixels, so every game pixel is `scale` real pixels.
+      style.width = `${W * scale / dpr}px`;
+      style.height = `${H * scale / dpr}px`;
       style.imageRendering = 'pixelated';
-      style.left = `${Math.floor((window.innerWidth - W * scale) / 2)}px`;
-      style.top = `${Math.floor((window.innerHeight - H * scale) / 2)}px`;
+      style.left = `${Math.floor((window.innerWidth * dpr - W * scale) / 2) / dpr}px`;
+      style.top = `${Math.floor((window.innerHeight * dpr - H * scale) / 2) / dpr}px`;
     }
 
     const scene = {

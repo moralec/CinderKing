@@ -4,7 +4,8 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "bundle": "esbuild main.js --bundle --format=iife --global-name=CinderKing --outfile=dist/game.js"
+    "bundle": "esbuild main.js --bundle --format=iife --global-name=CinderKing --outfile=dist/game.js",
+    "ship": "npm run bundle && rm -rf ship && mkdir -p ship/dist && cp index-bundle.html ship/index.html && cp -r vendor assets data ship/ && cp dist/game.js ship/dist/"
   },
   "devDependencies": {
     "esbuild": "0.28.2"

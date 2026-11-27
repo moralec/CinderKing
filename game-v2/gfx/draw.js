@@ -1,167 +1,142 @@
-// gfx/draw.js: pictures, sprites, boxes, rectangles (part 1: rect + box; part 2 adds image + sprite).
-// Draws through the screen it is given; keeps the list of drawn parts so tests can read the screen.
+// gfx/draw.js: pictures, sprites, boxes, rectangles (page D33).
+// Draws through the screen it is given and keeps the list of drawn parts so tests can read the screen (drawn()).
 // No imports: every file is an ES module with named exports only.
 
-// All items drawn so far, in order.
-const items = [];
+// A colour is a whole number 0x000000..0xffffff; anything else would draw black with no word, so it throws.
+function colourOf(c, what) {
+  if (typeof c === 'number' && Number.isInteger(c) && c >= 0 && c <= 0xffffff) return c;
+  throw new Error(`unknown ${what}: "${c}"`);
+}
+
+// How see-through a part is: a number 0..1 (left out: 1).
+function alphaOf(a) {
+  if (a === undefined || a === null) return 1;
+  if (typeof a === 'number' && a >= 0 && a <= 1) return a;
+  throw new Error(`unknown alpha: "${a}"`);
+}
 
 export function createDraw(screen) {
-  // Draw a filled rectangle at top-left (x, y) with size (w, h).
-  function rect(layer, x, y, w, h, colour, alpha) {
-    const g = screen.scene.add.graphics();
-    g.fillStyle(colour, alpha ?? 1);
-    g.fillRect(x, y, w, h);
-    g.setAlpha(alpha ?? 1);
-    const lay = screen.layer(layer);
-    lay.add(g);
-    const item = {kind: 'rect', id: null, g, layer, x, y, w, h, colour, alpha: alpha ?? 1, shown: true, dead: false, depth: undefined};
-    items.push(item);
-    g._item = item;
-    return {
-      move(nx, ny) { if (!item.dead) { item.x = nx; item.y = ny; redraw(item); } },
-      frame(n) { },
-      depth(n) { if (!item.dead) { item.depth = n; sortLayer(lay); } },
-      show(on) { if (!item.dead) { item.shown = !!on; item.g.setVisible(item.shown); } },
-      crop(nx, ny, nw, nh) { },
-      alpha(a) { if (!item.dead) { item.alpha = a; item.g.setAlpha(a); } },
-      destroy() { if (!item.dead) { item.dead = true; item.g.destroy(); } },
-    };
-  }
+  // The parts of this drawer that are not destroyed, in draw order. One list per drawer (not one per module), and a destroyed
+  // part leaves it, so the list does not grow for the whole session (DESIGN 7.5).
+  const items = [];
 
-  // A panel: w x h with a 1 px edge inside that size and fill inside the edge.
-  function box(layer, x, y, w, h, style) {
-    const s = style || {};
-    const fill = s.fill ?? 0x101830;
-    const edge = s.edge ?? 0xffffff;
-    const alpha = s.alpha ?? 1;
-    const radius = s.radius ?? 0;
-    const g = screen.scene.add.graphics();
-    g.setAlpha(alpha);
-    if (radius > 0) {
-      g.fillStyle(fill, 1);
-      g.fillRoundedRect(x, y, w, h, radius);
-      g.lineStyle(1, edge, 1);
-      g.strokeRoundedRect(x, y, w, h, radius);
-    } else {
-      g.fillStyle(fill, 1);
-      g.fillRect(x, y, w, h);
-      g.lineStyle(1, edge, 1);
-      g.strokeRect(x, y, w, h);
-    }
-    const lay = screen.layer(layer);
-    lay.add(g);
-    const item = {kind: 'box', id: null, g, layer, x, y, w, h, alpha, fill, edge, radius, shown: true, dead: false, depth: undefined};
-    items.push(item);
-    g._item = item;
-    return {
-      move(nx, ny) { if (!item.dead) { item.x = nx; item.y = ny; redraw(item); } },
-      frame(n) { },
-      depth(n) { if (!item.dead) { item.depth = n; sortLayer(lay); } },
-      show(on) { if (!item.dead) { item.shown = !!on; item.g.setVisible(item.shown); } },
-      crop(nx, ny, nw, nh) { },
-      alpha(a) { if (!item.dead) { item.alpha = a; item.g.setAlpha(a); } },
-      destroy() { if (!item.dead) { item.dead = true; item.g.destroy(); } },
-    };
-  }
-
-  // Redraw an item at its current position.
-  function redraw(item) {
+  // Draw a rect or a box into its graphics object from the item's numbers.
+  function paint(item) {
     const g = item.g;
     g.clear();
-    g.setAlpha(item.alpha);
+    g.setAlpha(item.alpha);   // the alpha is applied once, here, never also in fillStyle (that would square it)
     if (item.kind === 'rect') {
       g.fillStyle(item.colour, 1);
       g.fillRect(item.x, item.y, item.w, item.h);
-    } else {
-      if (item.radius > 0) {
-        g.fillStyle(item.fill, 1);
-        g.fillRoundedRect(item.x, item.y, item.w, item.h, item.radius);
-        g.lineStyle(1, item.edge, 1);
-        g.strokeRoundedRect(item.x, item.y, item.w, item.h, item.radius);
-      } else {
-        g.fillStyle(item.fill, 1);
-        g.fillRect(item.x, item.y, item.w, item.h);
-        g.lineStyle(1, item.edge, 1);
-        g.strokeRect(item.x, item.y, item.w, item.h);
-      }
+      return;
     }
+    // A box: a 1 px line along the middle of the outer ring of pixels (the half-pixel inset), so the edge covers exactly that ring
+    // in both renderers; the fill starts inside it so the two never overlap (an overlap would show through a see-through panel).
+    const {x, y, w, h, radius} = item;
+    g.fillStyle(item.fill, 1);
+    if (radius > 0) g.fillRoundedRect(x + 1, y + 1, w - 2, h - 2, Math.max(0, radius - 1));
+    else g.fillRect(x + 1, y + 1, w - 2, h - 2);
+    g.lineStyle(1, item.edge, 1);
+    if (radius > 0) g.strokeRoundedRect(x + 0.5, y + 0.5, w - 1, h - 1, radius);
+    else g.strokeRect(x + 0.5, y + 0.5, w - 1, h - 1);
   }
 
-  // Draw a loaded picture at (x, y), its own size.
-  // opts: { alpha } (default 1). Throws if key is not loaded.
-  function image(layer, key, x, y, opts) {
-    if (!screen.has(key)) throw new Error(`unknown key: "${key}"`);
-    const g = screen.scene.add.image(x, y, key);
-    g.setOrigin(0, 0);
-    g.setAlpha(opts?.alpha ?? 1);
-    const lay = screen.layer(layer);
-    lay.add(g);
-    const crop = opts?.crop ?? null;
-    if (crop) {
-      g.setCrop(crop.x, crop.y, crop.w, crop.h);
-    }
-    const item = {kind: 'image', id: key, g, layer, x, y, w: g.displayWidth, h: g.displayHeight, alpha: opts?.alpha ?? 1, shown: true, dead: false, depth: undefined, crop: crop ? {...crop} : null};
+  // Put a new part on its layer, list it and give back its handle; `extra` holds the methods only pictures have.
+  function add(lay, item, extra = {}) {
+    lay.add(item.g);
+    item.g._item = item;
     items.push(item);
-    g._item = item;
-    return {
-      move(nx, ny) { if (!item.dead) { item.x = nx; item.y = ny; g.setPosition(nx, ny); } },
-      frame() { },
+    const handle = {
+      move(nx, ny) {
+        if (item.dead) return;
+        item.x = nx; item.y = ny;
+        if (item.kind === 'rect' || item.kind === 'box') paint(item); else item.g.setPosition(nx, ny);
+      },
+      frame() {},
       depth(n) { if (!item.dead) { item.depth = n; sortLayer(lay); } },
-      show(on) { if (!item.dead) { item.shown = !!on; g.setVisible(item.shown); } },
-      crop(nx, ny, nw, nh) { if (!item.dead) { item.crop = {x: nx, y: ny, w: nw, h: nh}; g.setCrop(nx, ny, nw, nh); } },
-      alpha(a) { if (!item.dead) { item.alpha = a; g.setAlpha(a); } },
-      destroy() { if (!item.dead) { item.dead = true; g.destroy(); } },
+      show(on) { if (!item.dead) { item.shown = !!on; item.g.setVisible(item.shown); } },
+      crop() {},
+      alpha(a) { if (!item.dead) { item.alpha = alphaOf(a); item.g.setAlpha(item.alpha); } },
+      destroy() {
+        if (item.dead) return;
+        item.dead = true;
+        item.g.destroy();
+        items.splice(items.indexOf(item), 1);
+      },
     };
+    for (const [name, f] of Object.entries(extra)) handle[name] = (...args) => { if (!item.dead) f(...args); };
+    return handle;
   }
 
-  // Draw frame number `frame` of a loaded spritesheet at (x, y).
-  // opts: { alpha } (default 1). Throws if key is not loaded.
-  function sprite(layer, key, frame, x, y, opts) {
-    if (!screen.has(key)) throw new Error(`unknown key: "${key}"`);
-    const g = screen.scene.add.sprite(x, y, key);
-    g.setFrame(frame);
-    g.setOrigin(0, 0);
-    g.setAlpha(opts?.alpha ?? 1);
+  // A filled rectangle, top-left at (x, y).
+  function rect(layer, x, y, w, h, colour, alpha) {
+    const lay = screen.layer(layer);   // first, so a bad name throws before anything is made
+    const item = {kind: 'rect', id: null, layer, x, y, w, h, colour: colourOf(colour, 'colour'), alpha: alphaOf(alpha),
+      shown: true, dead: false, depth: undefined};
+    item.g = screen.scene.add.graphics();
+    paint(item);
+    return add(lay, item);
+  }
+
+  // A panel: w x h with a 1 px edge inside that size and the fill inside the edge.
+  function box(layer, x, y, w, h, style) {
     const lay = screen.layer(layer);
-    lay.add(g);
-    const crop = opts?.crop ?? null;
-    if (crop) {
-      g.setCrop(crop.x, crop.y, crop.w, crop.h);
-    }
-    const item = {kind: 'sprite', id: key, g, layer, x, y, w: g.displayWidth, h: g.displayHeight, alpha: opts?.alpha ?? 1, shown: true, dead: false, depth: undefined, crop: crop ? {...crop} : null};
-    items.push(item);
-    g._item = item;
-    return {
-      move(nx, ny) { if (!item.dead) { item.x = nx; item.y = ny; g.setPosition(nx, ny); } },
-      frame(n) { if (!item.dead) { g.setFrame(n); } },
-      depth(n) { if (!item.dead) { item.depth = n; sortLayer(lay); } },
-      show(on) { if (!item.dead) { item.shown = !!on; g.setVisible(item.shown); } },
-      crop(nx, ny, nw, nh) { if (!item.dead) { item.crop = {x: nx, y: ny, w: nw, h: nh}; g.setCrop(nx, ny, nw, nh); } },
-      alpha(a) { if (!item.dead) { item.alpha = a; g.setAlpha(a); } },
-      destroy() { if (!item.dead) { item.dead = true; g.destroy(); } },
-    };
+    const s = style || {};
+    const item = {kind: 'box', id: null, layer, x, y, w, h, fill: colourOf(s.fill ?? 0x101830, 'fill'),
+      edge: colourOf(s.edge ?? 0xffffff, 'edge'), alpha: alphaOf(s.alpha), radius: s.radius ?? 0,
+      shown: true, dead: false, depth: undefined};
+    item.g = screen.scene.add.graphics();
+    paint(item);
+    return add(lay, item);
   }
 
-  // Every visible part not destroyed, in draw order.
-  // For cropped items, x/y/w/h describe the visible portion.
+  // A sheet's frames are numbered; a number it does not have would show the whole sheet with no word, so it throws.
+  function checkFrame(key, frame) {
+    if (!screen.scene.textures.get(key).has(frame)) throw new Error(`unknown frame: ${JSON.stringify(frame)} of "${key}"`);
+  }
+
+  // The methods only pictures have; a crop stays when the frame changes.
+  function pictureMethods(item, isSprite) {
+    const m = {
+      crop(nx, ny, nw, nh) { item.crop = {x: nx, y: ny, w: nw, h: nh}; item.g.setCrop(nx, ny, nw, nh); },
+    };
+    if (isSprite) m.frame = (n) => { checkFrame(item.id, n); item.g.setFrame(n); };
+    return m;
+  }
+
+  function picture(kind, layer, key, frame, x, y, opts) {
+    const lay = screen.layer(layer);
+    if (!screen.has(key)) throw new Error(`unknown key: "${key}"`);
+    if (kind === 'sprite') checkFrame(key, frame);
+    const alpha = alphaOf(opts?.alpha);
+    const g = kind === 'sprite' ? screen.scene.add.sprite(x, y, key, frame) : screen.scene.add.image(x, y, key);
+    g.setOrigin(0, 0);
+    g.setAlpha(alpha);
+    const item = {kind, id: key, g, layer, x, y, w: g.displayWidth, h: g.displayHeight, alpha, shown: true, dead: false,
+      depth: undefined, crop: null};
+    const methods = pictureMethods(item, kind === 'sprite');
+    if (opts?.crop) methods.crop(opts.crop.x, opts.crop.y, opts.crop.w, opts.crop.h);
+    return add(lay, item, methods);
+  }
+
+  // A loaded picture at (x, y), its own size. opts: {alpha}.
+  function image(layer, key, x, y, opts) { return picture('image', layer, key, undefined, x, y, opts); }
+
+  // Frame `frame` of a loaded sheet at (x, y), the frame's size. opts: {alpha}.
+  function sprite(layer, key, frame, x, y, opts) { return picture('sprite', layer, key, frame, x, y, opts); }
+
+  // Every visible part, in draw order; for a cropped picture x/y/w/h are the visible part. Fresh objects each call.
   function drawn() {
-    return items.filter(i => i.shown && !i.dead).map(i => {
+    return items.filter(i => i.shown).map(i => {
       const c = i.crop;
-      if (c) {
-        return {kind: i.kind, id: i.id, x: i.x + c.x, y: i.y + c.y, w: c.w, h: c.h, layer: i.layer};
-      }
+      if (c) return {kind: i.kind, id: i.id, x: i.x + c.x, y: i.y + c.y, w: c.w, h: c.h, layer: i.layer};
       return {kind: i.kind, id: i.id, x: i.x, y: i.y, w: i.w, h: i.h, layer: i.layer};
     });
   }
 
-  // Sort a layer's children by depth (higher depth in front).
+  // Sort a layer's children by depth (higher in front); Array.sort is stable, so equal depths keep their draw order.
   function sortLayer(lay) {
-    const children = lay.list;
-    children.sort((a, b) => {
-      const da = a._item ? a._item.depth : 0;
-      const db = b._item ? b._item.depth : 0;
-      return (da ?? 0) - (db ?? 0);
-    });
+    lay.list.sort((a, b) => ((a._item && a._item.depth) ?? 0) - ((b._item && b._item.depth) ?? 0));
   }
 
   return {rect, box, image, sprite, drawn};
