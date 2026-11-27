@@ -1,0 +1,142 @@
+/** systems/map.js – load and draw a map; what is solid. */
+
+import { loadMap } from '../core/content.js';
+import { kindAt } from '../core/tiled.js';
+
+/**
+ * Create a map controller.
+ * @param {{screen:{loadImage:function,loadSheet:function,free:function,getJson:function},draw:{image:function,sprite:function,box:function,rect:function},config:Object}} engine
+ * @returns {{load:function, current:function, setBlocks:function, solid:function}}
+ */
+export function createMap(engine) {
+  let current = null;
+  let handles = {}; // { ground, over } – current map's draw handles
+  let closed = new Set(); // names of closed blocks
+  let cameraX = 0;
+  let cameraY = 0;
+
+  return {
+    /**
+     * Load a map by id.
+     * @param {string} id
+     * @returns {Promise<void>}
+     */
+    async load(id) {
+      // Free the last map's pictures
+      if (handles.ground) {
+        handles.ground.destroy();
+        engine.screen.free('map:' + current.id);
+      }
+      if (handles.over) {
+        handles.over.destroy();
+        engine.screen.free('map:' + current.id + ':over');
+      }
+      handles = {};
+      closed = new Set();
+
+      // Load the map data through content.js
+      const map = await loadMap(engine.content, id, engine.screen.getJson);
+
+      // Load and draw the ground picture
+      await engine.screen.loadImage('map:' + id, map.ground);
+      handles.ground = engine.draw.image('ground', 'map:' + id, 0, 0);
+
+      // Load and draw the over picture if present
+      if (map.over !== null) {
+        await engine.screen.loadImage('map:' + id + ':over', map.over);
+        handles.over = engine.draw.image('over', 'map:' + id + ':over', 0, 0);
+      }
+
+      current = map;
+      cameraX = 0;
+      cameraY = 0;
+      if (handles.ground) handles.ground.move(0, 0);
+      if (handles.over) handles.over.move(0, 0);
+    },
+
+    /**
+     * Centre the camera on map pixel (px, py), clamped to map edges.
+     * @param {number} px
+     * @param {number} py
+     */
+    lookAt(px, py) {
+      if (!current) throw new Error('no map loaded');
+      const W = engine.config.SCREEN.W;
+      const H = engine.config.SCREEN.H;
+      const TILE = engine.config.TILE;
+      const mapWidth = current.w * TILE;
+      const mapHeight = current.h * TILE;
+
+      let cx, cy;
+      if (mapWidth <= W) {
+        cx = -Math.floor((W - mapWidth) / 2);
+      } else {
+        cx = Math.round(px - W / 2);
+        cx = Math.max(0, Math.min(cx, mapWidth - W));
+      }
+      if (mapHeight <= H) {
+        cy = -Math.floor((H - mapHeight) / 2);
+      } else {
+        cy = Math.round(py - H / 2);
+        cy = Math.max(0, Math.min(cy, mapHeight - H));
+      }
+
+      cameraX = cx;
+      cameraY = cy;
+      if (handles.ground) handles.ground.move(-cx, -cy);
+      if (handles.over) handles.over.move(-cx, -cy);
+    },
+
+    /**
+     * Convert a map pixel to screen coordinates.
+     * @param {number} px
+     * @param {number} py
+     * @returns {{x:number, y:number}}
+     */
+    toScreen(px, py) {
+      return { x: px - cameraX, y: py - cameraY };
+    },
+
+    /**
+     * The GameMap loaded last.
+     * @returns {Object|null}
+     */
+    current() {
+      return current;
+    },
+
+    /**
+     * Set which blocks are closed now.
+     * @param {string[]} names
+     */
+    setBlocks(names) {
+      if (!current) throw new Error('no map loaded');
+      for (const name of names) {
+        if (!current.blocks[name]) {
+          throw new Error('block "' + name + '" not found on map "' + current.id + '"');
+        }
+      }
+      closed = new Set(names);
+    },
+
+    /**
+     * Is the cell solid?
+     * @param {number} x
+     * @param {number} y
+     * @returns {boolean}
+     */
+    solid(x, y) {
+      if (!current) return true;
+      const k = kindAt(current, x, y);
+      if (k === 'solid' || k === 'water') return true;
+      // Check if cell is in a closed block
+      for (const name of closed) {
+        const block = current.blocks[name];
+        for (const cell of block.cells) {
+          if (cell.x === x && cell.y === y) return true;
+        }
+      }
+      return false;
+    },
+  };
+}
