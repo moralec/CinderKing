@@ -6,7 +6,8 @@
    "name": "Moonpetal Draught",
    "kind": "potion",
    "icon": "ui:bottle",
-   "desc": "A little bottle of Orwyn's moonpetal draught."
+   "desc": "A little bottle of Orwyn's moonpetal draught.",
+   "quest": true
   },
   {
    "id": "fathers-note",
@@ -14,14 +15,16 @@
    "kind": "note",
    "icon": "ui:note",
    "desc": "A folded note in my father's hand.",
-   "read": "For the road. Come home when you can. - D."
+   "read": "For the road. Come home when you can. - D.",
+   "quest": true
   },
   {
    "id": "brass-key",
    "name": "Brass Key",
    "kind": "key",
    "icon": "ui:key",
-   "desc": "A little brass key. It was my father's."
+   "desc": "A little brass key. It was my father's.",
+   "quest": true
   },
   {
    "id": "healing-draught",

@@ -112,8 +112,8 @@ STAGING = {"P": {
         {"map": "brindlemere", "when": ["storm-night", "not:morning"], "overlay": "storm"},
         {"map": "rowan-house", "when": ["storm-night", "not:morning"], "overlay": "storm-indoor"}],
     "doors": {"*": {"line": {"new": "Nobody home."}}},
-    "items": {"fathers-note": {"kind": "note", "icon": "ui:note"},
-              "moonpetal-draught": {"kind": "potion", "icon": "ui:bottle"}},
+    "items": {"fathers-note": {"kind": "note", "icon": "ui:note", "quest": True},
+              "moonpetal-draught": {"kind": "potion", "icon": "ui:bottle", "quest": True}},
     # what the pack cannot carry yet: listed in the report as gaps
     "known_gaps": [
         "the chest's give has no `line`, so the engine's standard received line (data/texts.json) follows the chest's "

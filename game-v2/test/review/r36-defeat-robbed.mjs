@@ -19,5 +19,9 @@ try {
   const d = Dft.createDefeat(e); d.force('robbed'); await d.fall();
   const said = e.talk.said.map((x) => x.pages.map((p) => p.text).join(' ')).join(' ');
   T.must(e.state.bag['brass-key'] === 1 && /: 0\./.test(said), `with only a quest thing nothing is taken, and the page says 0 (bag ${JSON.stringify(e.state.bag)}; "${said}")`);
+  // author, 27 Nov: story items are marked quest: true; an ordinary thing without a price (Maren's healing draught) can still be taken
+  { const e = await mkReal(); e.state.bag = { 'brass-key': 1, 'healing-draught': 1 }; e.state.gold = 3; e.state.hero.hp = 0;
+    const d = Dft.createDefeat(e); d.force('robbed'); await d.fall();
+    T.must(e.state.bag['brass-key'] === 1 && !e.state.bag['healing-draught'], `an unpriced thing that is not a story item can be taken, the key never (bag ${JSON.stringify(e.state.bag)})`); }
 } catch (x) { T.must(false, 'threw: ' + (x && x.stack || x)); }
 T.end();
