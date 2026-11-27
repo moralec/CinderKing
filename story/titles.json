@@ -1,0 +1,11 @@
+{
+ "note": "Design D2: italic text in the chapter scripts that is a title, not narration (book, tale and chapter titles). The coverage check skips these; every other italic span of a covered scene must be placed.",
+ "titles": [
+  {"title": "A Small Place", "what": "the Prologue's chapter title (the cover)", "script": "story/PROLOGUE-SCRIPT.md, Scene 0"},
+  {"title": "The Champion Under the Mountain", "what": "Old Hollis's tale (story/TALES.md piece 5)", "script": "story/PROLOGUE-SCRIPT.md, Scene 0"},
+  {"title": "A Child's History of Aldermoor", "what": "a book on Rowan's shelf (story/BOOKS.md)", "script": "story/PROLOGUE-SCRIPT.md, Scene 5"},
+  {"title": "The Warden's Book of the Greenway", "what": "a book on Rowan's shelf (story/BOOKS.md)", "script": "story/PROLOGUE-SCRIPT.md, Scene 5"},
+  {"title": "The Hearth Book", "what": "a book on Rowan's shelf (story/BOOKS.md)", "script": "story/PROLOGUE-SCRIPT.md, Scene 5"},
+  {"title": "The Restless Crypt", "what": "Chapter 1's title (the chapter flash)", "script": "story/PROLOGUE-SCRIPT.md, Scene 7"}
+ ]
+}

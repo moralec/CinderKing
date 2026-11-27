@@ -1,0 +1,226 @@
+# The Prologue, scene by scene (approved 26 Nov, scenes 0-7)
+
+The author, 26 Nov: "we need to be explicit about every conversation here ... You give me the step by step and I approve? and the areas
+that have animations or things the user does not control (like the waking up, a message, falling asleep)." The sequence is the author's
+("This is solid", story/CHAPTERS.md). Each scene is approved on its own; the game cards are written from the approved text, word for word.
+
+**How to read it.**
+- **[PLAY]** the player has control. **[SCENE]** the game takes over: the player cannot move; A only turns a page.
+- **Name:** a line someone says (one box = one page; A turns it). *Italic lines* are narration (a box with no name).
+- **Journal:** the text the Quest journal shows from that moment.
+- **Gates:** what is open or closed while the scene is on.
+- Lines marked *(kept)* are in the game today and stay.
+
+---
+
+## Scene 0. The opening (approved 26 Nov: "yes this is perfect")
+
+[SCENE] Title, New game. The cover: PROLOGUE, *A Small Place*, *Every road begins at home.* The chronicle, six lines, two pages
+(story/CHAPTERS.md; line 3: *Two winters ago the Wardens of the Greenway called your father to the Hollowhorn Hills.*, to match the lore).
+Fade in: Rowan outside his front door, morning, late summer.
+
+**Journal:** empty (author: "the journal should stay empty"). Its first entry comes with Orwyn's mission (Scene 1).
+
+**Gates:** the only mission is Orwyn's. No fights (Rowan has no weapon). The map cannot be left.
+
+[PLAY] **Who is where, and what they say** (before Orwyn's mission):
+
+- **Elder Maren** (outdoors, by her cottage, north): **Elder Maren:** Brindlemere has stood by its pond for three hundred years. (kept)
+  **Elder Maren:** Orwyn was looking for you, Rowan. Down by the water.
+- **Mabel Fenn** (in Fenn's Store): **Mabel Fenn:** Fenn's Store. Rope, rations, a blade if you must. Coin first, dear. (kept) The shop
+  opens as usual (Rowan has 15 gp).
+- **Pella** (behind the Brass Kettle's bar): **Pella:** Morning, Rowan. Up early, for once.
+  Choice: **[What's that noise downstairs?]** **[Anything to eat?]** **[See you, Pella]**
+  - noise: **Pella:** Rats. Big ones, by the sound of it. Don't you go down there; I'll deal with it.
+  - food: **Pella:** Bread and a heel of cheese. On the house... this once. *You eat at the bar. It's good.*
+  - leave: **Pella:** Orwyn was in early, grumbling about the wind. He'll want you.
+- **Old Hollis** (new: on the bench by his hut): **Old Hollis:** Sit, sit. You've the look of a boy who's been told this one wrong.
+  Everybody tells it wrong. I tell it right. *Sit and listen?* **[Sit down]** **[Another time]**
+  - Sit down: his tale, *The Champion Under the Mountain* (story/TALES.md piece 5, word for word, about 10 pages; B leaves at any
+    page), ending: **Old Hollis:** Is it true? Of course it's true. The dragon part, anyway. The rest I might have improved.
+    Then: **Old Hollis:** Orwyn's been hollering for you, lad. Go on.
+  - Another time: **Old Hollis:** Orwyn's been hollering for you, lad. Go on.
+- **Rowan's house:** the chest by his bed: *Your father's chest. Locked, as it has been for two winters.* (The second chest with
+  random loot is removed.)
+
+**The roads out** (Rowan's own thoughts, a box with no name; he stays):
+- East, Thornwood: *Hmm... the Thornwood road. Brother Tobin's graveyard is in there, and the old crypt. Not a place to wander on my own.*
+- North, Larkspur Fields: *The north road. Father took this way, two winters ago. Days of walking, and I've nothing packed.*
+- South, Willowfen: *Willowfen. Reeds, mud and midges... and worse, people say. No thank you.*
+- West, the coast: *The coast road. Wreckers out that way, Pella says. And I'd never be back before dark.*
+
+**Needs, new in the game:** a choice box (also for the bed in Scene 6); Old Hollis (a Retro Diffusion sprite, a bench and his hut on the
+map); Sergeant Brakenridge's title becomes "Warden of the Greenway".
+
+---
+
+## Scene 1. Orwyn by the pond: "My father's things" (approved 26 Nov: "that is awesome", "yes perfect")
+
+[PLAY] Rowan walks to Orwyn, A (the first time):
+
+**Orwyn:** Rowan, lad. Good, you're up.
+**Orwyn:** I had a bad night of it. The wind took my things clean across the village: my old oak shield, a moonpetal draught, and a
+little brass key.
+**Orwyn:** The key matters most. It was your father's. He left it with me, for the day you were ready.
+**Orwyn:** Fetch me all three, and we'll see if that day is today.
+
+**Journal:** *The wind scattered three of Orwyn's things across the village: his oak shield, a moonpetal draught and a little brass key.
+The key was my father's.*
+
+Orwyn again, before all three are found (he does not know where they are):
+**Orwyn:** How are you getting on, lad?
+Choice: **[Any idea where they went?]** **[Tell me about my father]** **[I'll keep looking]**, and, once Hollis's tale has been heard,
+**[Hollis told me about the dragon]**.
+- where: **Orwyn:** If I knew that, I'd have fetched them myself. The wind went every which way last night. Try the edges of the village,
+  where things fetch up.
+- father: **Orwyn:** He was the best tracker the Greenway had. Quiet man. Stubborn. Like you. **Orwyn:** He'll be back. You'll see.
+- keep looking: **Orwyn:** Good lad.
+- the dragon (after the tale): **Orwyn:** Hollis and his dragon. Every child in Brindlemere's had that one. **Orwyn:** I'll tell you a
+  thing he gets wrong, though. Sir Cador? My grandmother always said the champion was a woman. And that she came through here once, on
+  her way south. **Orwyn:** Don't tell Hollis I said so. He'd never forgive me.
+
+The others keep their Scene 0 lines and, once Orwyn's mission is on, add one hint each:
+- **Elder Maren:** Something big and round went rolling past my door in the night. Down towards the water, I think. (the shield)
+- **Pella**, a fourth choice **[Seen anything of Orwyn's?]**: **Pella:** A little bottle? There was something glinting in the grass across
+  the road this morning. North side. (the draught)
+- **Mabel Fenn:** A key, you say? Magpies love a key, dear. Try the trees on the west side. (the key)
+- **Old Hollis** (after his tale, or instead of it): **Old Hollis:** Orwyn's things? Wind like that, lad, everything ends up where it
+  shouldn't. Look where nobody looks.
+
+**Gates:** as Scene 0 (the map cannot be left; the roads in Rowan's voice; no other missions).
+
+---
+
+## Scene 2. Finding the three things (approved 26 Nov: "perfect")
+
+[PLAY] Each thing lies on the ground, visible; any order. A on it:
+- the shield (south-east, by the water): *Orwyn's oak shield, half in the reeds. Two more to find.*
+- the draught (north of the road, in the grass): *A little bottle of moonpetal draught, glinting in the grass. One more to find.*
+- the key (west, under the trees): *A little brass key, tangled in a magpie's nest. It is warm from the sun. That is all three.*
+(The counter follows the order. Before Scene 1 they answer: *Someone's things. Orwyn will know whose.*)
+
+**Journal:** each find adds a line (*I found the shield.* / *the draught.* / *the key.*); after all three: *I have all three of Orwyn's things.
+He is waiting by the pond.*
+
+Once all three are found the hints stop, e.g. **Pella:** Found them all? Go on then, he's waiting.
+
+---
+
+## Scene 3. The key (approved 26 Nov: "perfect sounds good")
+
+[PLAY] Back to Orwyn with all three, A.
+
+**Orwyn:** All three. You're quicker than your father was at your age.
+**Orwyn:** Keep the draught. You'll need it more than I will. The shield's mine; it's seen enough.
+**Orwyn:** And the key. Your father's chest, by your bed. He told me: "When Rowan can find his way round the village without falling
+in the pond, give it to him."
+**Orwyn:** Go on. Open it.
+
+*Rowan received the Brass Key and a Moonpetal Draught.* (25 XP as today; no "0 gp" line.)
+
+**Journal:** *The brass key opens my father's chest, the one by my bed. Orwyn says it is time.*
+
+Orwyn again: **Orwyn:** Go on, lad. The chest won't open itself. Choice: **[Tell me about my father]** **[I'm going]**
+- father: the Scene 1 lines, and: **Orwyn:** He packed that chest the night before he left. Wouldn't tell me what was in it.
+- going: (closes)
+
+The others: **Elder Maren:** Your father's key? Well. Well, well. **Pella:** A key? To what? ...Go on, then, don't keep a girl guessing.
+(Mabel Fenn and Old Hollis keep their Scene 0 lines.)
+
+---
+
+## Scene 4. The chest (approved 26 Nov)
+
+[PLAY] Rowan goes home, to the chest at the foot of his bed, A.
+
+*The key turns stiffly. Inside, wrapped in an old cloak: a rapier, a leather jerkin, a round wooden shield, and a healing draught.*
+*Under them, a note in your father's hand: "For the road. Come home when you can. - D."* (the father: Daveth, author 27 Nov; he signs with his initial)
+*Wear them: START, then Gear.*
+
+**Journal:** *My father's gear was in the chest, and a note: "For the road. Come home when you can." I should show Orwyn.*
+
+The first time Rowan wears the rapier, the jerkin or the shield (a short line over the map, no box): *It fits. Almost.*
+The chest afterwards: *Empty, but for the smell of cedar and old leather.*
+The note goes in the bag as a keepsake; read from Items: *For the road. Come home when you can. - D.*
+
+**Fights** (author, 26 Nov: "let him fight in the fields now. It's good for money and XP"): once he holds a weapon, the wheat fields give
+fights (rarer than today: about one in 8-10 steps, card P5); the village streets never do.
+
+---
+
+## Scene 5. The storm, and the night at home (approved 26 Nov: "yes this is awesome")
+
+[SCENE] The first time Rowan steps out of his house after opening the chest: the map darkens to storm light, rain sweeps across the screen,
+thunder (sound), a white flash every few seconds. Orwyn waits at the gate, two tiles below the door, facing him; Rowan steps out and stops.
+
+**Orwyn:** There you are. Look at you: your father to the life.
+**Orwyn:** Feel that wind? A big storm is coming, lad.
+**Orwyn:** I'd get some rest if I were you. We can go fishing in the morning.
+**Orwyn:** Go on. Inside with you.
+
+Rowan turns and walks back in by himself; the door shuts. Until the morning he stays in the house (author, 26 Nov: "an opportunity to
+make the game more than missions").
+
+[PLAY] Inside, the storm night: rain on the roof, a flash at the window now and then.
+- **The door** (Rowan's thought): *Listen to it out there. Orwyn's right: no one's going anywhere tonight.*
+- **The hearth, the pot:** *The stew from yesterday, still warm in the pot.* **[Eat]** **[Not now]** -> *You eat by the fire. You feel
+  better.* (HP to full)
+- **The bookshelf:** three books, each with three short chapters to choose from (text: story/BOOKS.md):
+  1. *A Child's History of Aldermoor* (worn; from his lessons with Orwyn)
+  2. *The Warden's Book of the Greenway* (his father's, with notes in the margins)
+  3. *The Hearth Book* (Mother Hesk's sayings; his mother's copy)
+- **The bed:** *Go to sleep?* **[Yes]** **[Not yet]** -> Scene 6.
+
+**Journal:** *A storm. Orwyn sent me home to get some rest. We are going fishing in the morning.*
+
+---
+
+## Scene 6. The night and the bell (approved 26 Nov: "this is perfect")
+
+[PLAY] At his bed: *Go to sleep?* **[Yes]** **[Not yet]**. Yes:
+
+[SCENE]
+- Fade to black. Rain on the roof (sound). *You fall asleep to the sound of the rain.*
+- Black, a moment. Then the bell: one toll, a pause, a second, a third (sound). The screen fades up on Rowan's room at night, dark blue,
+  Rowan sitting up in bed.
+- *A bell. Far off, towards Thornwood.*
+- *The rain has stopped. The bell has stopped.*
+- *You lie awake for a long time. Then you sleep.*
+- Fade to black, then up: Rowan's room in the morning light; birdsong (sound).
+
+---
+
+## Scene 7. The morning (approved 26 Nov: "this is pretty much ready")
+
+[SCENE] Rowan stands by his bed. *Morning. The storm has gone. The village smells of wet grass.*
+
+**Journal:** *I heard a bell in the night, from Thornwood. Orwyn said we would go fishing this morning.*
+
+[PLAY] The door opens again. Outside: morning light; puddles and a fallen branch by the road. Two missions open.
+- **Orwyn** (by the pond, two rods leaning on the bench): **Orwyn:** Morning, lad. You heard it too, then. **Orwyn:** The fish can wait.
+  Elder Maren's been asking for you.
+- **Elder Maren** (gives **The Restless Crypt**; the first night, so not "every night"):
+  **Elder Maren:** The Thornwood bell rang last night, Rowan. You heard it.
+  **Elder Maren:** Brother Tobin keeps the graveyard there. Go east through the gate and ask him what happened. Take this.
+  *Rowan received a healing draught.*
+  **Journal:** *The Thornwood bell rang last night. Elder Maren has sent me east, to ask Brother Tobin at the cemetery what happened.*
+  The road east to Thornwood opens.
+- **Pella** gives **Rats in the Kettle** (kept as today): the noise from the cellar is now her mission.
+- **Mabel Fenn:** the shop is open; **Mabel Fenn:** Did you hear it? The bell? Half the village was up.
+- **Old Hollis** (back on his bench): **Old Hollis:** Bells don't ring themselves, lad. Not that one.
+- The other roads (north, south, west) stay closed with Rowan's Scene 0 lines.
+
+[SCENE] When Rowan takes Maren's mission: the Chapter 1 flash (cover, CHAPTER 1, *The Restless Crypt*, its premise) and its chronicle,
+then back to play. **The Prologue ends.**
+
+---
+
+## Also from the author (26 Nov)
+
+The Brass Kettle's cellar stairs move to the back wall (entered pressing up; arriving back up puts Rowan below them), so pressing down
+to leave the pub never sends him back into the cellar.
+
+## Not in this script (later cards)
+
+Old Hollis on his bench (Tales piece 5); the fishing with Orwyn (a later side scene); Brindlemere redrawn (style guide, size rule v2);
+cottage interiors; ducks and hens; conversations with choices.
