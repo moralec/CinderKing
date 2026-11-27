@@ -163,9 +163,10 @@ ASSUMED = [
     "Maren's hand-over ends with the cover \"ch1\" (the sheet's cover event, when Rowan takes Maren's mission)",
     "the bookshelf's three books open the books of the sheet (data/books.json; ids book-aldermoor, "
     "book-wardens-greenway, book-hearth) by their titles: {\"open\": \"book\", \"with\": {\"text\": <id>}}",
-    "data/books.json is {\"books\": 1, \"ask\", \"back\", \"mark\", \"list\": [{id, title, note, chapters: [{title, "
-    "text}]}]}: A4 keeps book texts under the pack's `texts` with no shape and D30 reads them there; the books are "
-    "game-wide, so they get a file of their own (A1's manifest and D30 to name it)",
+    "the books are in the reader's shape (D30, pages/reader.js) in the pack's `texts` ({id: {title, blurb, chapters: "
+    "[{title, pages: [text]}]}}, the sheet's note as the blurb, each chapter one page) and in data/books.json ({\"books\": 1, "
+    "\"ask\", \"back\", \"mark\", \"list\": [{id, title, blurb, chapters}]}): the reader reads the pack's; the file "
+    "keeps them game-wide for later chapters",
     "items: fathers-note kind note, icon ui:note; moonpetal-draught kind potion, icon ui:bottle",
     "lost-things: 25 xp on Orwyn's last talk (the old build's reward; the script: \"25 XP as today\")",
     "a person's entries: quest-step talks first (later stage first), then talks with a condition (later scene first), "
@@ -524,7 +525,7 @@ class Emitter:
             "doors": json.loads(json.dumps(st["doors"])),
             "lights": [dict(x) for x in st["lights"]],
             "encounters": encounters,
-            "texts": {},
+            "texts": self.reader_books(),
         }
         self.became(0, "the pack's start script: " + json.dumps(st["start"]))
         for d in st["doors"].values():
@@ -751,13 +752,27 @@ class Emitter:
             out.append({k: v for k, v in it.items() if v is not None})
         return {"items": 1, "list": out}
 
+    def reader_books(self):
+        """The sheet's books in the reader's shape (D30, pages/reader.js): {id: {title, blurb, chapters: [{title, pages}]}}.
+        The sheet's `note` is the blurb; a chapter's `text` is one page (every chapter of the Prologue's books fits one page of
+        the book layout; test/data-check.mjs checks it)."""
+        out = {}
+        for b in (self.books or {}).get("list", []):
+            book = {"title": b["title"]}
+            if b.get("note"):
+                book["blurb"] = b["note"]
+            book["chapters"] = [{"title": ch["title"], "pages": [ch["text"]]} for ch in b["chapters"]]
+            out[b["id"]] = book
+        return out
+
     def books_file(self):
-        """data/books.json: the books the bookshelf opens, from the sheet's books (each string checked as a quote)."""
+        """data/books.json: the books the bookshelf opens, from the sheet's books (each string checked as a quote), in the
+        reader's shape (the same books as the pack's `texts`)."""
         if not self.books:
             return None
         out = {"books": 1}
         out.update({k: self.books[k] for k in ("ask", "back", "mark") if k in self.books})
-        out["list"] = [dict(b) for b in self.books["list"]]
+        out["list"] = [dict({"id": i}, **b) for i, b in self.reader_books().items()]
         return out
 
     def places_note(self, places):
@@ -874,13 +889,17 @@ def player_strings(pack, items=None, books=None):
     for k in ("ask", "back", "mark"):
         if (books or {}).get(k):
             out.append((f"books.{k}", books[k]))
-    for i, b in enumerate((books or {}).get("list") or []):
-        out.append((f"books.list[{i}].title", b["title"]))
-        if b.get("note"):
-            out.append((f"books.list[{i}].note", b["note"]))
+    def book(b, P):
+        out.append((f"{P}.title", b["title"]))
+        if b.get("blurb"):
+            out.append((f"{P}.blurb", b["blurb"]))
         for j, ch in enumerate(b["chapters"]):
-            out.append((f"books.list[{i}].chapters[{j}].title", ch["title"]))
-            out.append((f"books.list[{i}].chapters[{j}].text", ch["text"]))
+            out.append((f"{P}.chapters[{j}].title", ch["title"]))
+            for k, pg in enumerate(ch["pages"]):
+                out.append((f"{P}.chapters[{j}].pages[{k}]", pg))
+
+    for i, b in enumerate((books or {}).get("list") or []):
+        book(b, f"books.list[{i}]")
 
     def pages(v, path):
         for i, p in enumerate(v or []):
@@ -922,7 +941,10 @@ def player_strings(pack, items=None, books=None):
     for q, m in (pack.get("quests") or {}).items():
         out.append((f"quests.{q}.name", m.get("name")))
     for k, v in (pack.get("texts") or {}).items():
-        out.append((f"texts.{k}", v if isinstance(v, str) else json.dumps(v)))
+        if isinstance(v, dict) and "chapters" in v:
+            book(v, f"texts.{k}")
+        else:
+            out.append((f"texts.{k}", v if isinstance(v, str) else json.dumps(v)))
     for i, it in enumerate((items or {}).get("list") or []):
         for k in ("name", "desc", "read"):
             if it.get(k):

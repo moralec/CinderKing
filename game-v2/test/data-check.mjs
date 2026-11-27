@@ -71,6 +71,143 @@ for (const id of new Set([...s.matchAll(/"(?:give|take)":\[([^\]]*)\]/g)].flatMa
   check(!!content.items[id], `item "${id}" not in items`);
 for (const w of content.shops['fenn-store'].wares) check(!!content.items[w], `shop ware "${w}" not in items`);
 
+// --- what the pages and the battle read (pages/*.js, systems/battle.js, systems/defeat.js) ----------------------------
+// Every `layouts.<a>.<b>` / `texts.<a>.<b>` the code reads must exist, also through the code's own short names
+// (`const L = engine.content.layouts.sheet;` then `L.portrait`). A name bound twice in a file (reader.js's `L` is the book's,
+// then the cover's) takes the nearest binding above the read; a read above every binding (items.js's buildEntries gets `T`
+// as an argument) takes the first. A computed key (`T.stats[k]`) checks the object it indexes.
+const CODE = [...fs.readdirSync(path.join(ROOT, 'pages')).map((f) => 'pages/' + f), 'systems/battle.js', 'systems/defeat.js'];
+const data = { layouts: content.layouts, texts: content.texts };
+const at = (root, keys) => keys.reduce((o, k) => (o != null && typeof o === 'object' ? o[k] : undefined), data[root]);
+let reads = 0;
+for (const file of CODE) {
+  // comments and string literals blanked (`'./parts.js'` is not a read of `parts`), lengths kept
+  const src = fs.readFileSync(path.join(ROOT, file), 'utf8')
+    .replace(/\/\/[^\n]*|\/\*[\s\S]*?\*\/|'(?:[^'\\\n]|\\.)*'|"(?:[^"\\\n]|\\.)*"/g, (c) => c[0] === '/' ? c.replace(/[^\n]/g, ' ') : c[0] + ' '.repeat(c.length - 2) + c[0]);
+  // bindings: name -> [{pos, root, keys}]: rooted at layouts/texts, or at another bound name
+  const binds = {};
+  const bindOf = (name, pos) => {
+    const b = binds[name]; if (!b) return null;
+    const above = b.filter((x) => x.pos < pos);
+    return above.length ? above[above.length - 1] : b[0];
+  };
+  // `content.layouts` is the data itself; a bare `layouts` may be a short name (hud.js: `const layouts = ...layouts.hud`)
+  const resolveChain = (head, tail, pos, rooted) => {
+    // -> {root, keys, computed} or null
+    const parts = []; let computed = false;
+    for (const m of tail.matchAll(/\.(\w+)|\[([^\]]+)\]/g)) {
+      if (computed) break;
+      if (m[1] !== undefined) parts.push(m[1]);
+      else if (/^\d+$/.test(m[2])) break;               // an array index: the array is the thing read
+      else computed = true;
+    }
+    const b = rooted ? null : bindOf(head, pos);
+    if (!b && (head === 'layouts' || head === 'texts')) return { root: head, keys: parts, computed };
+    return b ? { root: b.root, keys: [...b.keys, ...parts], computed } : null;
+  };
+  for (const m of src.matchAll(/\b(?:const|let|var)\s+(\w+)\s*=\s*(?:engine\.)?(content\.)?(\w+)((?:\.\w+)*)\s*;/g)) {
+    const r = resolveChain(m[3], m[4], m.index, !!m[2]);
+    if (r && !r.computed) (binds[m[1]] = binds[m[1]] || []).push({ pos: m.index, root: r.root, keys: r.keys });
+  }
+  // reads: every chain whose head is layouts, texts or a bound name
+  const heads = ['layouts', 'texts', ...Object.keys(binds)];
+  const readRe = new RegExp('(?<![\\w.])(?:engine\\.)?(content\\.)?(' + heads.join('|') + ')((?:\\.\\w+|\\[[^\\]\\n]+\\])*)(\\s*\\()?', 'g');
+  for (const m of src.matchAll(readRe)) {
+    let tail = m[3];
+    if (m[4]) tail = tail.replace(/\.\w+$/, '');      // a method call: `x.map(`, `T.compare.replace(`
+    tail = tail.replace(/\.(length|slice|map|replace|forEach|includes|find|filter|join|padStart|padEnd|charAt|indexOf|some|every)$/, '');
+    const r = resolveChain(m[2], tail, m.index, !!m[1]);
+    if (!r || !r.keys.length) continue;
+    reads++;
+    const v = at(r.root, r.keys);
+    const line = src.slice(0, m.index).split('\n').length;
+    check(v !== undefined, `${file}:${line} reads ${r.root}.${r.keys.join('.')}: missing`);
+    if (r.computed) check(v && typeof v === 'object', `${file}:${line} indexes ${r.root}.${r.keys.join('.')}: not an object`);
+  }
+}
+console.log('page reads checked: ' + reads + ' (layouts.* and texts.* in ' + CODE.length + ' files)');
+
+// A section that meets a missing object fails with its name instead of stopping the check.
+const section = async (name, fn) => { try { await fn(); } catch (e) { fails.push(`${name}: ${e.message}`); } };
+const L = content.layouts, TX = content.texts;
+check(Number.isFinite(content.game.start.hero.speed), 'game.json start.hero.speed missing (the sheet writes "Speed  ft")');
+// the keys a page reads through a computed key, one by one
+await section('the computed keys', async () => {
+  for (const e of L.menu.entries) {
+    check(!!TX.menu[e], `menu entry "${e}": no texts.menu word`);
+    check(!!TX.menu_help[e], `menu entry "${e}": no texts.menu_help line`);
+    const fn = 'open' + e[0].toUpperCase() + e.slice(1);
+    check(CODE.some((f) => fs.readFileSync(path.join(ROOT, f), 'utf8').includes('export async function ' + fn + '(')),
+      `menu entry "${e}": no page exports ${fn}`);
+  }
+  for (const k of L.sheet.abilities.order) check(!!TX.sheet.stats[k], `sheet ability "${k}": no texts.sheet.stats word`);
+  for (const k of ['new', 'continue', 'credits']) check(!!TX.title[k], `texts.title.${k} missing`);
+  for (const k of ['potion', 'weapon', 'armor', 'shield', 'off', 'note', 'none']) check(!!TX.items.do[k], `texts.items.do.${k} missing`);
+  for (const k of Object.keys(content.battle.lines)) check(content.battle.lines[k].length > 0, `battle.lines.${k} is empty`);
+  for (const k of ['start', 'hero_hit', 'hero_crit', 'hero_miss', 'foe_hit', 'foe_crit', 'foe_miss', 'flee_fail', 'boss_flee', 'drink'])
+    check(Array.isArray(content.battle.lines[k]), `battle.lines.${k} missing`);
+  for (const k of ['fall', 'stranger', 'fee', 'outcomes']) check(content.defeat[k] !== undefined, `defeat.${k} missing`);
+  for (const o of content.defeat.outcomes || []) check(Array.isArray(content.defeat[o]), `defeat outcome "${o}" has no pages`);
+  for (const [i, r] of TX.credits.entries()) check(r.length <= L.credits.cols, `credits row ${i} is ${r.length} letters, the page holds ${L.credits.cols}`);
+});
+
+// every foe the pack can meet has its numbers and a portrait
+await section('the foes', async () => {
+  for (const enc of content.pack.encounters) for (const id of enc.foes) {
+    check(content.srd.monsters.monsters.some((m) => m.id === id), `encounter foe "${id}" not in srd/monsters.json`);
+    check(!!content.battle.portraits.monsters[id], `encounter foe "${id}" has no battle portrait`);
+  }
+  JSON.stringify(content.pack).replace(/"battle":"([a-z-]+)"/g, (_, id) => {
+    check(!!content.battle.portraits.monsters[id], `battle foe "${id}" has no portrait`); return _; });
+});
+
+// every shop opens (core/shop-rules.js wares), and no price it shows is under 1 gp or a fraction (the author, 27 Nov: a shop never
+// shows a price under 1 gp). Reported, not failed, until card V2SP (shop packs) prices them: it changes shop-rules, not this data.
+await section('the shop prices', async () => {
+  const { wares } = await import('../core/shop-rules.js');
+  for (const [id, shop] of Object.entries(content.shops)) if (shop && shop.wares)
+    for (const w of wares(shop, content.items)) if (!(Number.isInteger(w.price) && w.price >= 1))
+      notes.push(`shop ${id}: "${w.name}" is shown at ${w.price} gp, not a whole gp (card V2SP)`);
+});
+
+// the books: the reader's shape (pack.texts), every page and blurb fits the book's page, and the bookshelf opens each one
+await section('the books', async () => {
+  const { rows: fitRows } = await import('../core/textfit.js');
+  const B = L.book, pageRows = Math.floor((B.foot[1] - B.text[1]) / B.gap), blurbRows = Math.floor((B.list[1] - B.gap - B.text[1]) / B.gap);
+  for (const [id, bk] of Object.entries(content.pack.texts)) {
+    if (!bk || !bk.chapters) continue;
+    check(typeof bk.title === 'string' && typeof bk.blurb === 'string', `book ${id}: title and blurb must be strings`);
+    if (typeof bk.blurb === 'string') { const n = fitRows(bk.blurb, B.cols, B.cols, 0).length;
+      check(n <= blurbRows, `book ${id}: the blurb takes ${n} rows, the page has ${blurbRows}`); }
+    bk.chapters.forEach((ch, ci) => {
+      check(typeof ch.title === 'string' && Array.isArray(ch.pages) && ch.pages.length > 0, `book ${id} chapter ${ci}: needs a title and pages`);
+      (ch.pages || []).forEach((p, pi) => { const n = fitRows(p, B.cols, B.cols, 0).length;
+        check(n <= pageRows, `book ${id} "${ch.title}" page ${pi + 1}: ${n} rows, the page has ${pageRows}`); });
+    });
+  }
+  JSON.stringify(content.pack).replace(/"open":"book","with":\{"text":"([a-z0-9-]+)"\}/g, (_, id) => {
+    check(!!(content.pack.texts[id] && content.pack.texts[id].chapters), `the pack opens book "${id}": not in the pack's texts`); return _; });
+  const booksFile = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/books.json'), 'utf8'));
+  for (const b of booksFile.list) {
+    const { id, ...rest } = b;
+    check(JSON.stringify(content.pack.texts[id]) === JSON.stringify(rest), `data/books.json "${id}" differs from the pack's texts`);
+  }
+  const C = L.cover, chronRows = Math.floor((C.line.rect[1] - C.text[1]) / C.gap);
+  for (const c of content.covers.covers) (c.chronicle || []).forEach((p, i) => { const n = fitRows(p, C.cols, C.cols, 0).length;
+    check(n <= chronRows, `cover ${c.id} chronicle page ${i + 1}: ${n} rows, the page has ${chronRows}`); });
+});
+
+// every ui:* icon and every picture the data or the page code names exists
+await section('the pictures', async () => {
+  const pics = new Set();
+  const walkPics = (o) => { if (typeof o === 'string') { if (/^ui:[a-z0-9-]+$/.test(o)) pics.add('assets/ui/' + o.slice(3) + '.png');
+    else if (/^assets\/.+\.png$/.test(o)) pics.add(o); } else if (o && typeof o === 'object') Object.values(o).forEach(walkPics); };
+  walkPics([content.layouts, content.texts, content.items, content.battle, content.covers, content.cast, content.pack]);
+  for (const f of CODE) for (const m of fs.readFileSync(path.join(ROOT, f), 'utf8').matchAll(/'ui:([a-z0-9-]+)'/g)) pics.add('assets/ui/' + m[1] + '.png');
+  for (const p of [...pics].sort()) check(exists(p), `picture ${p} missing`);
+  console.log('pictures checked: ' + pics.size);
+});
+
 for (const n of notes) console.log('  gap: ' + n);
 if (fails.length) { for (const f of fails) console.log('FAIL ' + f); process.exit(1); }
 console.log('data-check: all good');

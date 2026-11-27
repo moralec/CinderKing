@@ -326,26 +326,37 @@ class Pack(unittest.TestCase):
         self.assertEqual([b["title"] for b in bk["list"]], ["A Child's History of Aldermoor",
                                                             "The Warden's Book of the Greenway", "The Hearth Book"])
         for b in bk["list"]:
-            self.assertEqual(set(b), {"id", "title", "note", "chapters"})
+            self.assertEqual(set(b), {"id", "title", "blurb", "chapters"})
             self.assertEqual(len(b["chapters"]), 3, b["id"])
             for ch in b["chapters"]:
-                self.assertEqual(set(ch), {"title", "text"})
+                self.assertEqual(set(ch), {"title", "pages"})
+                self.assertEqual(len(ch["pages"]), 1)
         self.assertEqual(bk["list"][2]["chapters"][2]["title"], "The Bell of Thornwood")
-        self.assertTrue(bk["list"][0]["chapters"][2]["text"].endswith("The last page has been torn out."))
+        self.assertTrue(bk["list"][0]["chapters"][2]["pages"][0].endswith("The last page has been torn out."))
+
+    def test_the_pack_holds_the_books_as_the_reader_reads_them(self):
+        # D30: pages/reader.js reads content.pack.texts[id] = {title, blurb, chapters: [{title, pages: [...]}]}
+        bk = self.res["books"]
+        self.assertEqual(list(self.pack["texts"]), [b["id"] for b in bk["list"]])
+        for b in bk["list"]:
+            self.assertEqual(self.pack["texts"][b["id"]], {k: v for k, v in b.items() if k != "id"})
+        self.assertEqual(self.pack["texts"]["book-aldermoor"]["blurb"], "A small schoolbook with a cracked spine.")
 
     def test_every_book_line_is_a_quote_of_books_md(self):
         with open(BOOKS_MD, encoding="utf-8") as f:
             books = quote.Script(f.read())
         strings = [s for p, s in EE.player_strings(self.pack, None, self.res["books"]) if p.startswith("books.")]
         self.assertEqual(len(strings), 3 + 3 * 2 + 9 * 2)
+        pstrings = [s for p, s in EE.player_strings(self.pack, None, None) if p.startswith("texts.")]
+        self.assertEqual(sorted(pstrings), sorted(strings[3:]))
         for s in strings:
             self.assertEqual(books.find(s)[0], "quote", s)
         bad = copy.deepcopy(self.res["books"])
-        bad["list"][1]["chapters"][2]["text"] = "A warden owes the road two things."
+        bad["list"][1]["chapters"][2]["pages"][0] = "A warden owes the road two things."
         errs = EE.quote_check(self.pack, self.items, self.script, [], [v for _, v in self.res["kept"]] +
                               [t for _, t in self.res["new"]], bad)
         self.assertEqual(len(errs), 1)
-        self.assertTrue(errs[0].startswith("books.list[1].chapters[2].text:"), errs)
+        self.assertTrue(errs[0].startswith("books.list[1].chapters[2].pages[0]:"), errs)
 
     def test_a_wrong_book_line_fails_the_compile(self):
         sh = copy.deepcopy(self.sheet)

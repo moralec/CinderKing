@@ -141,12 +141,467 @@
   }
  },
  "menu": {
+  "note": "read off board/designs/screen-320/ref-menu.png: the entries panel top right, rows 14 apart, cursor at x 245; the help line in a box along the bottom",
+  "panel": [
+   236,
+   3,
+   81,
+   84
+  ],
+  "list": [
+   245,
+   11,
+   64,
+   70
+  ],
+  "gap": 14,
   "entries": [
-   "items",
-   "gear",
    "sheet",
+   "gear",
+   "items",
    "journal",
    "save"
+  ],
+  "help": {
+   "panel": [
+    3,
+    193,
+    314,
+    44
+   ],
+   "at": [
+    12,
+    202
+   ]
+  }
+ },
+ "title": {
+  "note": "read off board/designs/screen-320/title.png (approved 320x240 title): the box art 160x240 at the left on #101018; the tagline centred on x 240, rows 12 apart from y 24; the entries at x 204 (cursor) from y 96, 12 apart",
+  "back": "#101018",
+  "art": {
+   "icon": "ui:title",
+   "at": [
+    0,
+    0
+   ]
+  },
+  "tagline": {
+   "x": 240,
+   "y": 24,
+   "row": 12,
+   "ink": "#c8c8b8"
+  },
+  "list": {
+   "x": 204,
+   "y": 96,
+   "row": 12,
+   "ink": "#a2a29b"
+  },
+  "sparks": {
+   "count": 12,
+   "area": [
+    8,
+    40,
+    144,
+    180
+   ],
+   "size": 2,
+   "ink": "#f8a040",
+   "speed": 12,
+   "every": 50
+  }
+ },
+ "credits": {
+  "back": "#101018",
+  "ink": "#c8c8b8",
+  "x": 8,
+  "y": 8,
+  "row": 10,
+  "cols": 38,
+  "visible": 22
+ },
+ "journal": {
+  "back": "#203020",
+  "panel": [
+   5,
+   5,
+   310,
+   230
+  ],
+  "x": 14,
+  "y": 14,
+  "row": 11,
+  "cols": 36,
+  "visible": 19,
+  "indent": 8
+ },
+ "sheet": {
+  "note": "read off board/designs/screen-320/ref-party.png (the sheet the author approved, card CK-161B) and b/screenB.py party_sheet",
+  "back": "#203020",
+  "panel": [
+   5,
+   5,
+   310,
+   230
+  ],
+  "portrait": [
+   14,
+   14
+  ],
+  "portrait_back": "#3a3430",
+  "frame": "#203020",
+  "name": [
+   92,
+   16
+  ],
+  "level": [
+   92,
+   30
+  ],
+  "gold": {
+   "right": 14,
+   "y": 30,
+   "coin_dx": 11,
+   "coin_y": 31
+  },
+  "bar_back": "#d0d4c4",
+  "bar_edge": "#203020",
+  "xp": {
+   "label": [
+    92,
+    48
+   ],
+   "bar": [
+    116,
+    49,
+    100,
+    6
+   ],
+   "value": [
+    224,
+    48
+   ],
+   "ink": "#58a0d8"
+  },
+  "hp": {
+   "label": [
+    92,
+    62
+   ],
+   "bar": [
+    116,
+    63,
+    100,
+    6
+   ],
+   "value": [
+    224,
+    62
+   ],
+   "ink": "#58a048",
+   "low_ink": "#c84830",
+   "low": 0.3
+  },
+  "rules": {
+   "x": 14,
+   "w": 292,
+   "ys": [
+    90,
+    192
+   ]
+  },
+  "heads": {
+   "abilities": [
+    14,
+    100
+   ],
+   "attack": [
+    172,
+    100
+   ],
+   "defense": [
+    172,
+    148
+   ]
+  },
+  "abilities": {
+   "x": 14,
+   "y": 116,
+   "gap": 12,
+   "order": [
+    "str",
+    "dex",
+    "con",
+    "int",
+    "wis",
+    "cha"
+   ]
+  },
+  "right": {
+   "x": 172,
+   "attack": 116,
+   "damage": 128,
+   "ac": 164,
+   "speed": 176
+  },
+  "foot": [
+   14,
+   201
   ]
+ },
+ "items": {
+  "panel": [
+   8,
+   8,
+   304,
+   176
+  ],
+  "title": [
+   20,
+   16
+  ],
+  "list": [
+   20,
+   32,
+   280,
+   144
+  ],
+  "box": [
+   4,
+   190,
+   312,
+   46
+  ],
+  "lines": [
+   [
+    14,
+    197
+   ],
+   [
+    14,
+    209
+   ],
+   [
+    14,
+    221
+   ]
+  ],
+  "cols": 37
+ },
+ "shop": {
+  "panel": [
+   8,
+   8,
+   304,
+   176
+  ],
+  "title": [
+   20,
+   16
+  ],
+  "gold": {
+   "right": 300,
+   "y": 16
+  },
+  "list": [
+   20,
+   32,
+   280,
+   144
+  ],
+  "cols": 34,
+  "box": [
+   4,
+   190,
+   312,
+   46
+  ],
+  "lines": [
+   [
+    14,
+    197
+   ],
+   [
+    14,
+    209
+   ],
+   [
+    14,
+    221
+   ]
+  ]
+ },
+ "book": {
+  "panel": [
+   8,
+   8,
+   304,
+   224
+  ],
+  "title": [
+   20,
+   18
+  ],
+  "text": [
+   20,
+   36
+  ],
+  "gap": 12,
+  "cols": 34,
+  "indent": 8,
+  "list": [
+   20,
+   132,
+   280,
+   60
+  ],
+  "foot": [
+   20,
+   214
+  ]
+ },
+ "cover": {
+  "back": "#000000",
+  "image": [
+   32,
+   24
+  ],
+  "band": {
+   "rect": [
+    36,
+    28,
+    248,
+    32
+   ],
+   "fill": "#1a2432",
+   "alpha": 0.75
+  },
+  "label": [
+   46,
+   32
+  ],
+  "label_ink": "#e0b060",
+  "title": [
+   46,
+   46
+  ],
+  "title_ink": "#f8f0e0",
+  "line": {
+   "rect": [
+    4,
+    218,
+    312,
+    20
+   ],
+   "fill": "#0a101a",
+   "at": [
+    14,
+    224
+   ],
+   "ink": "#d8d0c0"
+  },
+  "text": [
+   20,
+   40
+  ],
+  "gap": 12,
+  "cols": 35,
+  "indent": 8,
+  "ink": "#d8d0c0"
+ },
+ "battle": {
+  "note": "read off board/designs/screen-320/ref-battle.png (the approved battle screen, card CK-161B), in game pixels",
+  "bands": {
+   "sky": 32,
+   "near": 104
+  },
+  "foe": {
+   "panel": [
+    3,
+    3,
+    142,
+    30
+   ],
+   "name": [
+    10,
+    8
+   ],
+   "bar": [
+    10,
+    21,
+    84,
+    4
+   ],
+   "ac": [
+    135,
+    18
+   ],
+   "at": [
+    242,
+    28
+   ]
+  },
+  "hero": {
+   "panel": [
+    79,
+    143,
+    110,
+    30
+   ],
+   "name": [
+    86,
+    148
+   ],
+   "bar": [
+    86,
+    161,
+    36,
+    4
+   ],
+   "hp": [
+    181,
+    158
+   ],
+   "feet": [
+    36,
+    160
+   ]
+  },
+  "menu": {
+   "panel": [
+    239,
+    135,
+    78,
+    52
+   ],
+   "list": [
+    245,
+    141,
+    66,
+    42
+   ],
+   "gap": 14
+  },
+  "log": {
+   "panel": [
+    3,
+    189,
+    314,
+    50
+   ],
+   "at": [
+    12,
+    195
+   ],
+   "gap": 10,
+   "rows": 4,
+   "cols": 37
+  },
+  "inks": {
+   "hp": "#58a048",
+   "hp_low": "#c84830",
+   "low": 0.3,
+   "text": "#203020"
+  }
  }
 }

@@ -23,12 +23,118 @@
  },
  "credits": [
   "The Cinder King",
-  "Made with Phaser 3"
+  "",
+  "Game by Carlos Morales.",
+  "",
+  "This work includes material taken from",
+  "the System Reference Document 5.1",
+  "(\"SRD 5.1\") by Wizards of the Coast",
+  "LLC and available at",
+  "https://dnd.wizards.com/resources/",
+  "systems-reference-document.",
+  "The SRD 5.1 is licensed under the",
+  "Creative Commons Attribution 4.0",
+  "International License available at",
+  "https://creativecommons.org/licenses/",
+  "by/4.0/legalcode.",
+  "",
+  "The Cinder King is not affiliated",
+  "with Wizards of the Coast.",
+  "",
+  "Font: Press Start 2P by CodeMan38,",
+  "SIL Open Font License (OFL).",
+  "Drawing: Phaser 3, MIT licence.",
+  "Tiles: DawnLike by DragonDePlatino,",
+  "palette by DawnBringer, CC-BY 4.0.",
+  "Foe pictures: Dungeon Crawl Stone",
+  "Soup tiles, CC0."
  ],
  "shop": {
   "ask": "Buy {name} for {price} gp?",
   "poor": "Not enough gold.",
-  "bought": "Rowan bought {name}."
+  "bought": "Bought {name}.",
+  "buy": "Buy",
+  "sell": "Sell",
+  "gold": "{gold} gp",
+  "sold": "Sold {name} for {gold} gp.",
+  "cant_sell": "You cannot sell that.",
+  "keys": "Right: sell  Left: buy  B: leave"
  },
- "nobody_home": "Nobody home."
+ "nobody_home": "Nobody home.",
+ "save": {
+  "failed": "The game could not be saved."
+ },
+ "menu_help": {
+  "sheet": "Your character sheet.",
+  "gear": "What you wear.",
+  "items": "What you carry.",
+  "journal": "Where you are in your quests.",
+  "save": "Save the game."
+ },
+ "journal": {
+  "title": "Quest",
+  "none": "Nothing to note yet."
+ },
+ "sheet": {
+  "title": "{name}, {cls}",
+  "level": "Level {level}",
+  "xp": "XP",
+  "hp": "HP",
+  "abilities": "ABILITY SCORES",
+  "attack": "ATTACK",
+  "defense": "DEFENSE",
+  "stats": {
+   "str": "STR",
+   "dex": "DEX",
+   "con": "CON",
+   "int": "INT",
+   "wis": "WIS",
+   "cha": "CHA"
+  },
+  "attack_row": "Attack {attack}",
+  "damage_row": "Damage {damage}",
+  "ac_row": "Armor Class {ac}",
+  "speed_row": "Speed {speed} ft",
+  "foot": "B: back"
+ },
+ "items": {
+  "worn": "Worn",
+  "bag": "Bag",
+  "empty": "Nothing here.",
+  "do": {
+   "potion": "A: drink",
+   "weapon": "A: wield",
+   "armor": "A: wear",
+   "shield": "A: wear",
+   "off": "A: take off",
+   "note": "A: read",
+   "none": "Nothing to do with it."
+  },
+  "drank": "You drink it. HP {hp}/{max}.",
+  "compare": "{what} {now} -> {then}",
+  "ac": "AC",
+  "atk": "Attack",
+  "same": "No change."
+ },
+ "book": {
+  "which": "Which chapter?",
+  "back": "Put it back",
+  "turn": "A: turn the page  B: close"
+ },
+ "cover": {
+  "more": "A"
+ },
+ "battle": {
+  "attack": "Attack",
+  "item": "Item",
+  "run": "Run",
+  "roll": "d20: {roll} {sign} {bonus} = {total} vs AC {ac}",
+  "none": "Nothing to drink.",
+  "won": "{Foe} is beaten!",
+  "fled": "{hero} gets away.",
+  "spoils": "You gain {xp} XP and {gold} gp.",
+  "found": "You find {items}.",
+  "level": "Lv {level}",
+  "ac": "AC {ac}"
+ }
 }
