@@ -33,8 +33,9 @@ export function remove(state, id, n = 1) {
 
 /** Add n gold (may be negative). Returns false if gold would go below 0. */
 export function addGold(state, n) {
-  if (state.gold + n < 0) return false;
-  state.gold += n;
+  const newGold = Math.round((state.gold + n) * 100) / 100;
+  if (newGold < 0) return false;
+  state.gold = newGold;
   return true;
 }
 
