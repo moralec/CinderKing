@@ -14,6 +14,8 @@ export function newState(game, rules) {
       hp: null,
       stats: { ...game.start.hero.stats },
       worn: {},
+      ...(game.start.hero.name !== undefined && { name: game.start.hero.name }),
+      ...(game.start.hero.cls !== undefined && { cls: game.start.hero.cls }),
     },
     bag: {},
     gold: game.start.gold,
