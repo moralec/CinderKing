@@ -1,9 +1,9 @@
 /** systems/walk.js – the walking mode (step 540: enter, refresh, busy, mode). */
 
-import { placesOn, thingsOn, gateFor, lockFor, closedBlocks, lightFor } from '../core/story.js';
+import { placesOn, thingsOn, gateFor, lockFor, closedBlocks, lightFor, entryFor, talkFor, lineFor, repliesFor } from '../core/story.js';
 import { doorAt, exitAt } from '../core/tiled.js';
 import { resolve } from '../core/content.js';
-import { setAt } from '../core/state.js';
+import { setAt, markUsed, turn, setTurn } from '../core/state.js';
 
 /**
  * Create the walking mode object.
@@ -96,8 +96,20 @@ export function createWalk(engine) {
       // Update the game state.
       setAt(engine.state, mapName, p.x, p.y, p.facing);
 
-      // Fade in.
-      await engine.fx.fade('in');
+      // Fire the enter trigger.
+      if (engine.triggers) {
+        engine.triggers.fire('enter', { map: mapName, from });
+        // Only drain if nothing else is running (travel inside a script must not wait).
+        if (engine.triggers.waiting() > 0 && !engine.runner.running()) {
+          await engine.triggers.drain();
+          await refresh();
+        }
+      }
+
+      // Fade in only if still black and nothing is running (a trigger script may have faded in already).
+      if (engine.fx.isBlack() && !engine.runner.running()) {
+        await engine.fx.fade('in');
+      }
     } finally {
       _busy = false;
     }
@@ -109,6 +121,152 @@ export function createWalk(engine) {
    * @returns {Promise<void>}
    */
   const press = async (action) => {
+    // A press while triggers wait: drain them and do nothing else.
+    if (engine.triggers && engine.triggers.waiting() > 0 && !engine.runner.running()) {
+      await engine.triggers.drain();
+      await refresh();
+      return;
+    }
+
+    // A on a thing: run its first true entry (step 601).
+    if (action === 'a') {
+      if (_busy) return Promise.resolve();
+      _busy = true;
+      try {
+        const rowan = engine.actors.where('rowan');
+        if (!rowan) return;
+        const dx = { left: -1, right: 1, up: 0, down: 0 }[rowan.facing];
+        const dy = { up: -1, down: 1, left: 0, right: 0 }[rowan.facing];
+        const tx = rowan.x + dx;
+        const ty = rowan.y + dy;
+        const o = engine.actors.at(tx, ty);
+        if (!o) return;
+        if (o.kind === 'person') {
+          // A on a person: run their talk
+          const who = o.id;
+          const pack = engine.content.pack;
+          const state = engine.state;
+          // 1. Turn to face Rowan (opposite of Rowan's facing)
+          const rowan = engine.actors.where('rowan');
+          const opposite = { up: 'down', down: 'up', left: 'right', right: 'left' }[rowan.facing];
+          engine.actors.face(who, opposite);
+          // 2. Their first true talk
+          const t = talkFor(pack, who, state);
+          if (!t) return;
+          // 3. Plain lines (turn: true): one page per press
+          if (t.turn) {
+            const { page, mood, next } = lineFor(t, turn(state, who));
+            setTurn(state, who, next);
+            await engine.runner.run([{ say: [page], who, mood }]);
+            if (engine.triggers && !engine.runner.running() && engine.triggers.waiting() > 0) {
+              await engine.triggers.drain();
+            }
+            await refresh();
+            return;
+          }
+          // 4. No replies: greeting + do
+          if (!t.replies || t.replies.length === 0) {
+            const script = [{ say: t.greet, who, mood: t.mood ?? null }];
+            if (t.do) { script.push(...t.do); }
+            await engine.runner.run(script);
+            if (engine.triggers && !engine.runner.running() && engine.triggers.waiting() > 0) {
+              await engine.triggers.drain();
+            }
+            await refresh();
+            return;
+          }
+          // 5. Replies: loop until leave or no shown replies
+          let pages = t.greet;
+          let mood = t.mood ?? null;
+          while (true) {
+            const shown = repliesFor(t, state, pack.quests);
+            if (shown.length === 0) {
+              await engine.talk.say(pages, who, mood);
+              break;
+            }
+            if (pages.length > 1) {
+              await engine.talk.say(pages.slice(0, -1), who, mood);
+            }
+            const ask = pages.length > 0 ? pages[pages.length - 1] : null;
+            const i = await engine.talk.choose(ask, shown.map((r) => r.say), who, mood);
+            const r = shown[i];
+            if (r.leave || r.do) {
+              if (r.pages && r.pages.length > 0) {
+                await engine.talk.say(r.pages, who, r.mood ?? null);
+              }
+              if (r.do) {
+                await engine.runner.run(r.do);
+                if (engine.triggers && !engine.runner.running() && engine.triggers.waiting() > 0) {
+                  await engine.triggers.drain();
+                }
+                await refresh();
+              }
+              if (r.leave) break;
+              pages = [t.greet[t.greet.length - 1]];
+              mood = t.mood ?? null;
+            } else {
+              if (r.pages && r.pages.length > 0) {
+                pages = r.pages;
+                mood = r.mood ?? null;
+              } else {
+                pages = [t.greet[t.greet.length - 1]];
+                mood = t.mood ?? null;
+              }
+            }
+          }
+          if (engine.triggers && !engine.runner.running() && engine.triggers.waiting() > 0) {
+            await engine.triggers.drain();
+          }
+          await refresh();
+          return;
+        }
+        // o.kind === 'thing'
+        const thing = engine.content.pack.things?.find((t) => t.id === o.id);
+        if (!thing) return;
+        const e = entryFor(thing, engine.state, engine.content.pack.quests);
+        if (!e) return;
+        // Build one script from the entry.
+        const script = [];
+        if (e.choice) {
+          if (e.ask) {
+            // All pages, then choice under the ask.
+            if (e.pages && e.pages.length > 0) {
+              script.push({ say: e.pages });
+            }
+            script.push({ choice: e.choice, ask: e.ask });
+          } else {
+            // Pages but the last as say, last as ask.
+            if (e.pages && e.pages.length > 1) {
+              script.push({ say: e.pages.slice(0, -1) });
+            }
+            const lastPage = e.pages && e.pages.length > 0 ? e.pages[e.pages.length - 1] : null;
+            script.push({ choice: e.choice, ask: lastPage });
+          }
+        } else {
+          if (e.pages && e.pages.length > 0) {
+            script.push({ say: e.pages });
+          }
+          if (e.do) {
+            script.push(...e.do);
+          }
+        }
+        await engine.runner.run(script);
+        if (e.once) {
+          markUsed(engine.state, thing.id);
+        }
+        if (engine.triggers && !engine.runner.running() && engine.triggers.waiting() > 0) {
+          await engine.triggers.drain();
+        }
+        await refresh();
+        if (engine.hud) {
+          await engine.hud.refresh();
+        }
+      } finally {
+        _busy = false;
+      }
+      return;
+    }
+
     // a, b, start do nothing in this part.
     const dir = ['up', 'down', 'left', 'right'].includes(action) ? action : null;
     if (!dir) return;
@@ -212,7 +370,7 @@ export function createWalk(engine) {
 
   return {
     /** Input stack entry: arrow keys / actions. */
-    mode: { name: 'walk', press: press },
+    mode: { name: 'walk', press: press, busy: () => _busy },
 
     /** Re-evaluate what the story says for the current map. */
     refresh: refresh,

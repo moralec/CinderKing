@@ -59,5 +59,19 @@ export function createFx(screen, draw, clock) {
     });
   }
 
-  return { fade, isBlack: () => isBlack, fading: () => fading };
+  let overlayHandle = null;
+
+  function overlay(def) {
+    // Destroy the previous overlay (if any)
+    if (overlayHandle) {
+      overlayHandle.destroy();
+      overlayHandle = null;
+    }
+    if (!def) return;
+    if (def.tint) {
+      overlayHandle = draw.rect('light', 0, 0, screen.w, screen.h, parseInt(def.tint.slice(1), 16), def.alpha ?? 1);
+    }
+  }
+
+  return { fade, isBlack: () => isBlack, fading: () => fading, overlay };
 }
