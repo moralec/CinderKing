@@ -1,6 +1,8 @@
 // dev/book-mock.js: DEV MOCK-UP for card CK-164 (the open-book reader). Standalone: plain Canvas 2D on a 320 x 240 canvas shown in
 // whole steps (the rule of gfx/screen.js), the game's own bitmap font drawn glyph by glyph from its sheet (the layout gfx/text.js reads).
-// Imports nothing from the engine. The text is story/BOOKS.md (approved 26 Nov) word for word; nothing here is new story text.
+// Imports nothing from the engine. Books 2 and 3 are story/BOOKS.md (approved 26 Nov) word for word. Book 1 is the DRAFT of the full
+// schoolbook (story/drafts/BOOK-1-childs-history.md, for the author's approval; its three approved chapters unchanged), with a picture
+// page opening each chapter: dev/book-pics/star-that-fell.png for chapter 1, a framed placeholder for the rest.
 
 const W = 320, H = 240;
 const FONT_IMG = 'assets/fonts/press-start-8.png';
@@ -15,25 +17,116 @@ const C = {
   sheet: '#ece8d2', sheetLine: '#d4ceb4', shadow: 'rgba(0,0,0,0.28)',
 };
 
-// ---- the books: story/BOOKS.md, exactly (titles, chapters, paragraphs). `about` is the shelf's description of the object. ----
+// ---- the books: book 1 the DRAFT, books 2-3 story/BOOKS.md, exactly (titles, chapters, paragraphs). `about`: the shelf's line. ----
 const BOOKS = [
   {
-    title: "A Child's History of Aldermoor", cover: '#7a2e1e', coverDark: '#4e1a10',
+    // DRAFT for the author (CK-164, 27 Nov): story/drafts/BOOK-1-childs-history.md, word for word (approved: true marks the three
+    // chapters of BOOKS.md, unchanged). `pic`: the chapter's picture on the left page of its opening spread (null: a framed placeholder).
+    title: "A Child's History of Aldermoor", cover: '#7a2e1e', coverDark: '#4e1a10', draft: true, pictures: true,
     about: 'A small schoolbook with a cracked spine.',
     chapters: [
-      {title: 'The Star That Fell', paras: [
-        'Long ago, before anyone counted the years, a star fell in the south and burnt the sand into glass.',
-        'The desert clans say tall people walked out of the glass, with eyes like the inside of a flame. They called them the Star-Kings.',
-        'The scholars of Highmarrow say only that a star fell, and that its iron would melt in no forge. Whoever held it became a king.',
+      {title: "The Star That Fell", approved: true, pic: 'dev/book-pics/star-that-fell.png', paras: [
+        "Long ago, before anyone counted the years, a star fell in the south and burnt the sand into glass.",
+        "The desert clans say tall people walked out of the glass, with eyes like the inside of a flame. They called them the Star-Kings.",
+        "The scholars of Highmarrow say only that a star fell, and that its iron would melt in no forge. Whoever held it became a king.",
       ]},
-      {title: 'The Barrow Kings', paras: [
-        'After the Star-Kings came the barrow kings of the green north. They were buried in the hills with their gold and their horses.',
-        'The book says they sleep.',
+      {title: "The Spires in the Sand", approved: false, pic: null, paras: [
+        "The desert clans know more stories about the Star-Kings than anyone. They say the star fell for three nights, burning green, and that on the fourth morning the Star-Kings walked out of the glass.",
+        "For a long age the Star-Kings ruled the sand. They built tall spires of pale stone. They made their own tombs before they died, and they ruled from them, sitting in the cool dark while the sun burned outside.",
+        "One pale spire still stands, at Sunspire Oasis. The clans keep their market under it. Their blue tents stand in a ring round a spring, and at night they sit by their fires and tell tales. The clans have maps of the desert that no one else has.",
+        "The clans say the Star-Kings were gods, and that one day they will come back.",
+        "The scholars of Highmarrow shake their heads at that. They say the Star-Kings were only men who held the star's iron, and that a spire is only a spire.",
+        "Not far from the oasis, half buried in the dunes, lies a whole city of tombs from the Star-Kings' age. It is called the Sepulchre of Sand. When the wind blows hard, the top of a doorway comes up out of the sand, and then the sand covers it again.",
+        "In the end the Star-Kings went the way of all kings. Their spires cracked, and their tombs filled with sand.",
+        "Some say they are only waiting. Others say that is just a story for the end of a long night.",
       ]},
-      {title: 'Thornreach, the Kingdom of Roads', paras: [
-        'Then came Thornreach: a ford, a fortress, and then a kingdom of roads. It paved the way from the sea to the mountains, and on every hill along the roads it built a stone beacon, so that a fire lit at the edge of the world could reach the capital before morning.',
-        'For six hundred years, the book says, a traveller could walk from Saltmere to the ice and sleep safe every night.',
-        'The last page has been torn out.',
+      {title: "The Barrow Kings", approved: true, pic: null, paras: [
+        "After the Star-Kings came the barrow kings of the green north. They were buried in the hills with their gold and their horses.",
+        "The book says they sleep.",
+      ]},
+      {title: "The Dwarves of Karn Doruhl", approved: false, pic: null, paras: [
+        "Far in the north, inside the mountains, live the dwarves. Their home is called Karn Doruhl. It is older than any kingdom of men. Its halls are cut from the stone, and its gate is made of grey iron.",
+        "The dwarves are short and strong, and they are the best smiths in the world. They are exact in everything they do. They are proud, and their memories are very long.",
+        "Their god is Drevan Underhill, the Forge-Father. He keeps craft and stone. In the middle of Karn Doruhl is the Great Forge, which is a temple and a workshop at the same time. Every year the dwarves keep the day of the first spark.",
+        "The dwarves say the iron of the fallen star was Drevan's gift. They first dug it out of the mountains at a place they call the fallen star's scar, in Stonejaw Pass. Star-iron is worked only at the Great Forge, and only by their finest smiths.",
+        "Stonejaw Pass is the only road north through the mountains. The dwarves keep a fort on it, and every traveller pays a toll.",
+        "For hundreds of years the dwarves traded with the men of the south. Men brought grain. The dwarves gave iron, and good counsel.",
+        "The dwarves believe every debt is paid in the end. They write down every one, and they never cross one out until it is paid.",
+        "Ask a dwarf about the old kings of men, and you may hear a grumble about a sword that was never paid for. It is best, the book says, not to ask twice.",
+      ]},
+      {title: "Thornreach, the Kingdom of Roads", approved: true, pic: null, paras: [
+        "Then came Thornreach: a ford, a fortress, and then a kingdom of roads. It paved the way from the sea to the mountains, and on every hill along the roads it built a stone beacon, so that a fire lit at the edge of the world could reach the capital before morning.",
+        "For six hundred years, the book says, a traveller could walk from Saltmere to the ice and sleep safe every night.",
+        "The last page has been torn out.",
+      ]},
+      {title: "The Night of Ash", approved: false, pic: null, paras: [
+        "It was the last night of summer, and Thornreach was dancing.",
+        "The harvest was in. The king had opened his gardens to the people, and lanterns hung in the orchards all the way from the river to the palace steps. Some say the music could be heard at the beacon hill of Pinewatch, three days away. That cannot be true. But it is what people remembered.",
+        "A little after midnight, far in the north, a beacon was lit. Then the next one, and the next. The fires were not being lit by men. They were being passed. Something was flying down the line of beacons, faster than any rider.",
+        "It was a dragon, red as a coal, and bigger than the king's hall.",
+        "The dragon burned Thornreach in one night. The palace roof fell in before dawn. The king stood on the stair of his throne room with forty knights and a sword the dwarves had made him. The sword was called Winter's Tooth, and with it, the book says, the dragon was made to bleed for the first time.",
+        "The king did not live to see the morning. His champion carried the sword out of the burning city.",
+        "By sunrise Thornreach was ash. It fell softly on the orchards and on the dancers' ribbons.",
+        "Where the dragon flew that night, the ground never healed. That is the Emberscar. The rich farms of the north became Ashfall Reach, where only the burnt stumps of the orchards stand.",
+        "That is why we call it the Night of Ash.",
+      ]},
+      {title: "The Champion and the Mountain", approved: false, pic: null, paras: [
+        "The dragon did not stay in the ruins. It flew north, to the fire mountain at the end of the world. The mountain is called Cindermaw. It is a long way from here, and that is a good thing, the grown-ups say.",
+        "The champion followed it.",
+        "Every village tells this part its own way. Some say the hunt took seven years. Others say it took twelve. All of them agree that the champion went up through the smoking ground of the Emberscar, all the way to the mountain.",
+        "There, at the mouth of Cindermaw, the champion fought the dragon.",
+        "The book says the champion drove Winter's Tooth deep into the dragon. The dragon roared, and the great sword broke in three pieces. Then the dragon crawled down into the mountain, hurt, and it has not come out since.",
+        "The lords who were left after the Burning built a wall of stone across the road below the mountain, to keep the dragon in. They called it the Cindergate. Soldiers kept watch on it for a long time.",
+        "On some nights, people say, Cindermaw smokes. The grown-ups say that is only the dragon breathing in its sleep, far down in the dark.",
+        "No one knows what happened to the champion after that. Some say the champion died on the mountain. Others say the champion came home and lived quietly to a great age.",
+        "The book does not know. It says only that we should remember the champion, whoever it was, when we see the mountain smoke.",
+      ]},
+      {title: "The Years After the Burning", approved: false, pic: null, paras: [
+        "After the Night of Ash, the grown-ups began to count the years again, starting from that night. Each new year is one more year After the Burning.",
+        "The people who lived through the fire walked south along the old roads. The villages along the roads gave them bread and beds. Some of them died on the way, and the villages buried them.",
+        "The priests of Mother Hesk carried the dead of Thornreach to the old graveyard at Thornwood, because it was the oldest holy ground near the road. That is why the graveyard is so big for so small a place.",
+        "The capital was never built again. Its walls still stand, black and roofless. Once a year, on the Night of Ash, priests of Aurelan hold a service there at dawn, in the throne room that has no roof.",
+        "On the stones of the last fortress of Thornreach, the people built a new town on a high rock with only one road up. They called it Highmarrow. The people of Highmarrow say: \"Highmarrow forgets nothing, and forgives less.\"",
+        "About two hundred years after the Burning, three scholars of Highmarrow began to gather every book about the Burning they could find. They called themselves the Lantern Society. Their library is the biggest in the land.",
+        "Not so long ago, the merchants of Saltmere bought out the old harbour guilds and became the Saltmere Combine.",
+      ]},
+      {title: "The Gods and Their Days", approved: false, pic: null, paras: [
+        "The gods are far away. No one has ever seen one, and they do not answer when you call them. But the grown-ups say they listen, and so we keep their days.",
+        "Aurelan is the Dawn Warden. He keeps the sun, promises, and the road. Travellers pray to him before a journey, and an oath sworn at dawn is the strongest oath there is. His flower is the blue larkspur, which people wear at harvest. Every village chapel rings its dawn bell for him at harvest and at weddings. His great day is Midsummer, when everyone gets up early to see the sun rise.",
+        "Mother Hesk is the Hearth. She keeps the home, the harvest, and the dead laid to rest. Farmers love her, and so do mothers and gravekeepers. Her days are the Harvest Home, when the last cart comes in, and the Day of the Dead in autumn. When a baby is born, the grown-ups thank Mother Hesk. When someone sets out on a long road, they ask Aurelan to bring them home.",
+        "Drevan Underhill is the Forge-Father of the dwarves. He keeps craft and stone. Smiths of men pray to him too, quietly, when a hard job is on the anvil. His day is the first spark of the year.",
+        "Ysolde of the Tides is the Moon on the water. She keeps sailors, and secrets. The people of Saltmere and the fen-folk keep her day at every full moon.",
+        "A promise made to a god should be kept. A secret told to Ysolde should be kept too, the book says, even from your best friend.",
+      ]},
+      {title: "The Cold North", approved: false, pic: null, paras: [
+        "Aldermoor is a big land. Here is how it goes, from the top of the map to the bottom.",
+        "At the very top is Frostfang Shore. The seal-hunters camp there in summer. It is the last place on any map that has a name. After it, the maps only say: here be ice.",
+        "Below it is the Rimewater, a river of ice that never melts. Nobody lives there. In hard winters, pilgrims of Mother Hesk carry their dead up onto the ice and leave them to sleep. People say a great white wyrm lives in the ice and guards the sleepers.",
+        "East of the Rimewater rise the mountains, where the dwarves live, and the road through Stonejaw Pass. Further east still is Cindermaw, the fire mountain, with the Cindergate below it.",
+        "South of the ice and the mountains the land is green again. At Pinewatch they cut timber and trap furs. A broken stone tower stands on the hill there. It was once one of the old kingdom's beacons.",
+        "In the Hollowhorn Hills there are sheep, and more sheep, and the wind.",
+        "Greywether Moor is wide and brown. Men cut peat there to burn in winter. At night small lights dance over the moor. The priests of Mother Hesk say they are the souls of people who were never buried. Others say they are only marsh-lights. Nobody knows.",
+        "Children who live near the moor are told never to follow the lights, whatever they are.",
+      ]},
+      {title: "The Heartland and the Sea", approved: false, pic: null, paras: [
+        "In the middle of the map is the heartland, where most people live.",
+        "On the west coast is Saltmere, the harbour town. Its roofs are black with tar, and it smells of fish and nets. Everything that comes by sea passes through the Combine's counting-house. They pray to Ysolde of the Tides, and they like coin almost as much.",
+        "North of Saltmere, on the cliffs at Gullcry, stands a lighthouse. The merchants built it to keep their ships away from the Wrecker's Coast. That coast is a beach of broken ships. On dark nights a sea hag lights false lamps there, to bring ships onto the rocks. Never follow a light on the shore at night.",
+        "East of Saltmere are the Larkspur Fields. They grow so much wheat that they feed all of Highmarrow.",
+        "Highmarrow sits on its rock at the crossroads. It has slate roofs and a great market. It is proud and full of books, and it does not like strangers after dark.",
+        "East of Highmarrow is Gallows Heath, where the old kings hanged traitors. Redcaps live there now. They use the old gallows tree as their sign. Children should stay off the heath.",
+        "In the south-west, on the old road, are small villages with a pond and a chapel. One of them is Brindlemere, which is known for its honey.",
+        "Past the villages, the caravan road runs across the Mistral Downs toward the desert.",
+      ]},
+      {title: "The Fens and the Far South", approved: false, pic: null, paras: [
+        "South of the villages the ground turns soft and wet. Blackmire was once a road of Thornreach. Now it lies under the water and sinks a little more every year.",
+        "The fen-folk live at Willowfen in villages of reeds. They catch eels, and they keep the old festivals more faithfully than any town.",
+        "Near the fens is Autumn Hollow, a wood where it is always autumn. The priests say a goddess of the harvest once rested there.",
+        "Further south are the Oldking Barrows, the green hills where the barrow kings were buried. A lone priest keeps watch there. The fen-folk say that not all the kings sleep.",
+        "East, toward the desert, the sand of the Glasswind Dunes sings when the wind blows. Some say a city's glassworks were burned to dust there. The caravan clans tell it another way.",
+        "Then the south gets stranger. There are red canyons where kobolds dig, and only a rope bridge crosses them. There is a salt flat where the salt-cutters work at dawn and leave by noon. In a maze of green channels only the ferryman knows the way, and trolls ask for a toll.",
+        "There is a jungle no two maps agree on. There is an old temple of serpents, where some say the stone statues were once visitors. And far away, in the white wastes, a pyramid stands among the bones of something enormous.",
+        "Nobody knows how far the south goes. That is the end of this book, but not the end of the world.",
       ]},
     ],
   },
@@ -130,11 +223,20 @@ function wrap(words, cap) {
 const centred = (str, cols) => wrap(str.split(' '), () => cols).map(r => r.text);
 
 // ---- pagination: a book becomes pages of rows for one layout ----
-// A page: {kind: 'title'|'text'|'end', rows: [{text, col, ink, cap?}], pos (number of the first body word, for keeping the place)}.
+// A page: {kind: 'title'|'text'|'end'|'pic'|'blank'|'endpaper', rows: [{text, col, ink, cap?}], pos (number of the first body word,
+// for keeping the place), ch (the chapter's index)}.
+// A book with pictures (author, 27 Nov: "on the left page at the start of every chapter"): in two pages, the chapter's picture sits on
+// the LEFT page and its first text page on the right, so a blank page fills the right side when the last chapter ended on a left page;
+// the title page is a right page with a plain endpaper facing it. In one page, the picture is the page before the chapter.
 function paginate(book, L) {
-  const pages = [{kind: 'title', rows: [], pos: -1}];
+  const two = L.pages.length === 2, pics = !!book.pictures;
+  const pages = pics && two ? [{kind: 'endpaper', rows: [], pos: -1}, {kind: 'title', rows: [], pos: -1}] : [{kind: 'title', rows: [], pos: -1}];
   let wordNo = 0;
-  for (const ch of book.chapters) {
+  book.chapters.forEach((ch, ci) => {
+    if (pics) {
+      if (two && pages.length % 2 === 1) pages.push({kind: 'blank', rows: [], pos: wordNo, ch: ci});
+      pages.push({kind: 'pic', rows: [], pos: wordNo, ch: ci});
+    }
     const rows = [];
     for (const t of centred(ch.title, L.cols)) rows.push({text: t, col: 0, ink: C.brown, pos: wordNo});
     rows.push({text: '', col: 0, pos: wordNo});
@@ -156,9 +258,9 @@ function paginate(book, L) {
     // A chapter starts on a fresh page; its rows fill whole pages (no half rows).
     for (let i = 0; i < rows.length; i += ROWS) {
       const chunk = rows.slice(i, i + ROWS);
-      pages.push({kind: 'text', rows: chunk, pos: chunk.find(r => r.text)?.pos ?? chunk[0].pos});
+      pages.push({kind: 'text', rows: chunk, pos: chunk.find(r => r.text)?.pos ?? chunk[0].pos, ch: ci});
     }
-  }
+  });
   pages.push({kind: 'end', rows: [], pos: wordNo});
   return pages;
 }
@@ -275,10 +377,15 @@ function drawPage(pg, area, L, index, total) {
     rows.forEach((r, n) => text(r, area.x + Math.floor((area.w - r.length * G) / 2), top + n * LINE, C.brown));
     const oy = top + rows.length * LINE + 8, mid = area.x + Math.floor(area.w / 2);
     rect(mid - 24, oy, 48, 1, C.brown); rect(mid - 2, oy - 2, 4, 5, C.brown); rect(mid - 1, oy - 1, 2, 3, C.paper);
+    if (b.draft) text('DRAFT', mid - 20, oy + 24, C.grey);   // a draft for the author, not yet approved
     return;
   }
-  if (pg.kind === 'end') {
-    const rows = [...centred('(more chapters to come)', L.cols), '', ...centred('[placeholder of the mock-up: not book text]', L.cols)];
+  if (pg.kind === 'endpaper' || pg.kind === 'blank') return;   // plain paper, no number
+  if (pg.kind === 'pic') { drawPicture(BOOKS[S.book].chapters[pg.ch], area); }
+  else if (pg.kind === 'end') {
+    const rows = BOOKS[S.book].draft
+      ? [...centred('(end of the draft)', L.cols), '', ...centred('[mock-up note: not book text]', L.cols)]
+      : [...centred('(more chapters to come)', L.cols), '', ...centred('[placeholder of the mock-up: not book text]', L.cols)];
     rows.forEach((r, n) => text(r, area.x + Math.floor((area.w - r.length * G) / 2), 90 + n * LINE, C.grey));
   } else {
     pg.rows.forEach((r, n) => {
@@ -291,6 +398,28 @@ function drawPage(pg, area, L, index, total) {
   const foot = `${index + 1} / ${total}`;
   text(foot, area.x + Math.floor((area.w - foot.length * G) / 2), FOOT_Y, C.foot);
 }
+// A chapter's picture, centred on its page above the page count: the print itself (drawn in the reader's own inks), or until one is
+// made a plain framed box of the same size (140 x 180) holding the chapter's title and "(picture to come)" in grey.
+const PIC_W = 140, PIC_H = 180, PIC_Y = 17;
+const pics = new Map();   // src -> Image (loaded at boot)
+let drawnPics = [];       // the pictures drawn this frame (for the test)
+function drawPicture(ch, area) {
+  const img = ch.pic && pics.get(ch.pic);
+  if (img) {
+    const x = area.x + Math.floor((area.w - img.width) / 2), y = PIC_Y + Math.floor((PIC_H - img.height) / 2);
+    ctx.drawImage(img, x, y);
+    drawnPics.push({src: ch.pic, x, y, w: img.width, h: img.height});
+    return;
+  }
+  const x = area.x + Math.floor((area.w - PIC_W) / 2), y = PIC_Y;
+  rect(x, y, PIC_W, PIC_H, C.edgeDark); rect(x + 1, y + 1, PIC_W - 2, PIC_H - 2, C.paper);
+  rect(x + 3, y + 3, PIC_W - 6, PIC_H - 6, C.edge); rect(x + 4, y + 4, PIC_W - 8, PIC_H - 8, C.paperShade[0]);
+  const rows = [...centred(ch.title, 15), '', '(picture', 'to come)'];
+  const top = y + Math.floor((PIC_H - rows.length * LINE) / 2);
+  rows.forEach((r, n) => text(r, area.x + Math.floor((area.w - r.length * G) / 2), top + n * LINE, C.grey));
+  drawnPics.push({src: null, x, y, w: PIC_W, h: PIC_H});
+}
+
 // A turning sheet: blank paper squeezed toward the spine, its rows of text a faint blur, with a shadow on its free edge.
 function drawSheet(x, w, freeSide) {
   if (w <= 0) return;
@@ -366,13 +495,13 @@ addEventListener('resize', fit);
 window.__book = {ready: false, error: null};
 function frameLoop() {
   pollPad();
-  drawnNow = [];
+  drawnNow = []; drawnPics = [];
   let turnFrame = -1;
   if (S.screen === 'shelf') drawShelf(); else turnFrame = drawBook();
   Object.assign(window.__book, {
     screen: S.screen, pick: S.pick, book: S.book, layout: S.layout, page: S.page, total: S.pages.length,
-    turning: !!S.turn, turnFrame, drawn: drawnNow.slice(),
-    pageKinds: S.pages.map(p => p.kind),
+    turning: !!S.turn, turnFrame, drawn: drawnNow.slice(), pics: drawnPics.slice(),
+    pageKinds: S.pages.map(p => p.kind), pageChapters: S.pages.map(p => p.ch ?? null),
   });
   requestAnimationFrame(frameLoop);
 }
@@ -384,6 +513,11 @@ async function boot() {
       fetch(FONT_JSON).then(r => { if (!r.ok) throw new Error('font data did not load'); return r.json(); }),
     ]);
     sheet = img; perRow = data.charsPerRow;
+    // The chapters' pictures (a missing one stops the mock-up, like a missing letter).
+    const srcs = [...new Set(BOOKS.flatMap(b => b.chapters.map(c => c.pic).filter(Boolean)))];
+    await Promise.all(srcs.map(src => new Promise((res, rej) => {
+      const i = new Image(); i.onload = () => { pics.set(src, i); res(); }; i.onerror = () => rej(new Error('picture did not load: ' + src)); i.src = src;
+    })));
     [...data.chars].forEach((ch, i) => glyphIndex.set(ch, i));
     // Every letter of every book must be in the font (as gfx/text.js insists).
     const all = BOOKS.flatMap(b => [b.title, b.about, ...b.chapters.flatMap(c => [c.title, ...c.paras])]).join('');

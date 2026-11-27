@@ -1,0 +1,75 @@
+{
+ "places": 1,
+ "note": "The painted room (out/fenn-store/p01, art/machine/paint_room.py + mark_room.py, 27 Nov): a whole painted picture, marked afterwards. Marked from p01 (27 Nov): the back wall rows 0-2; the shelf of jars 1..3 x 3 (faced from 2,4), the shelf of cloth 13..14 x 3 (faced from 13,4); the counter top row 4 (5..11) with its ends 5,3 and 11,3: the counter cells; its front panel in row 5 stays floor, so Rowan stands at 8,5 and Mabel at 8,3 is one counter cell away. Sacks 1,5..6, apples 14,5, barrels 1,8 14,8 13..14,9, vegetables 1..2 x 9..10, crate 13..14,10. The doorway gap is two cells (7..8, 11). Lane 8,10 -> 8,5 clear. No over layer (nothing to walk behind). NOT exported yet: the author sees the rooms first (board/designs/painted-rooms/).",
+ "id": "fenn-store",
+ "name": "Fenn's Store",
+ "to": {
+  "door": "brindlemere#fenn",
+  "door-west": "brindlemere#fenn"
+ },
+ "doors": {
+  "door-west": {
+   "at": [
+    7,
+    11
+   ],
+   "out": [
+    7,
+    10
+   ]
+  }
+ },
+ "spots": {
+  "counter": [
+   8,
+   3
+  ],
+  "shelf-jars": [
+   2,
+   3
+  ],
+  "shelf-cloth": [
+   13,
+   3
+  ]
+ },
+ "counters": [
+  [
+   5,
+   3
+  ],
+  [
+   5,
+   4
+  ],
+  [
+   6,
+   4
+  ],
+  [
+   7,
+   4
+  ],
+  [
+   8,
+   4
+  ],
+  [
+   9,
+   4
+  ],
+  [
+   10,
+   4
+  ],
+  [
+   11,
+   4
+  ],
+  [
+   11,
+   3
+  ]
+ ],
+ "counters_note": "counter cells: a person behind the counter is talked to across one counter cell; the engine does not read this yet (talk reaches the next cell only)"
+}

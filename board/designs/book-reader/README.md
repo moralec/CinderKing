@@ -52,3 +52,19 @@ the book.
 - `hearth-book.png`: another book opened
 
 Re-run: `node game-v2/dev/book-mock-test.mjs` (headless Chromium; 28 checks, no page errors).
+
+## Draft of book 1, with chapter pictures (27 Nov, for the author's approval)
+
+The first book on the shelf is now the **DRAFT** of the full *A Child's History of Aldermoor* (story/drafts/BOOK-1-childs-history.md:
+12 chapters, the three approved ones unchanged; "DRAFT" in grey on its title page). The other two books are as before. Nothing is in
+game-v2/data.
+
+- **Pictures:** each chapter opens on a spread with its picture on the LEFT page and the chapter's first page on the right (a blank
+  right page fills in when the chapter before ended on a left page; the title page faces a plain endpaper). In one-page view the
+  picture is the page before the chapter. Chapter 1 has its picture (game-v2/dev/book-pics/star-that-fell.png, 129x180, a two-ink
+  woodcut look in the reader's own inks); the others show a framed placeholder with the chapter's title, "(picture to come)".
+- **Size:** 67 pages in two-page view (50 of text, 1-5 per chapter), 44 in one-page view.
+- **Shots:** draft-title.png, draft-picture-spread.png, draft-placeholder-spread.png, draft-text-spread-1.png (chapter 2),
+  draft-text-spread-2.png (The Night of Ash), draft-single-page.png, draft-end.png; the three picture variations side by side:
+  draft-picture-variations.png (v1 used). The earlier shots above are of the approved three-chapter mock-up and were left as they were.
+- **Test:** `node game-v2/dev/book-mock-test.mjs` (41 checks, including every chapter's picture page on a left page).
