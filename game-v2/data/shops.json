@@ -10,8 +10,8 @@
    "leather-armor",
    "shield",
    "rope-hempen-50-feet",
-   "torch",
-   "rations-1-day",
+   {"id": "torch", "pack": 10},
+   {"id": "rations-1-day", "pack": 2},
    "potion-of-healing"
   ]
  }

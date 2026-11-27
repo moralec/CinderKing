@@ -8,6 +8,11 @@ function tpl(s, v) {
   return s.replace(/\{(\w+)\}/g, (_, k) => v[k] !== undefined ? String(v[k]) : '');
 }
 
+/** Return the display name for a ware: "Name (xN)" when it's a pack. */
+function wareName(w) {
+  return w.pack > 1 ? w.name + ' (x' + w.pack + ')' : w.name;
+}
+
 /** Build one priced row: name padded to cols - price.length, then price. */
 function pricedRow(name, price, cols) {
   const priceStr = String(price);
@@ -56,7 +61,7 @@ export async function openShop(engine, { shop }) {
 
   // List of wares
   const theList = g.add(list(engine, L.list,
-    wareList.map((w) => pricedRow(w.name, w.price, L.cols))));
+    wareList.map((w) => pricedRow(wareName(w), w.price, L.cols))));
 
   // Info box
   g.add(panel(engine, L.box, { style: engine.content.layouts.parts.card }));
@@ -134,7 +139,7 @@ export async function openShop(engine, { shop }) {
     sellList = false;
     dropQuestion();
     titleLabel.set(T.buy);
-    const rows = wareList.map((w) => pricedRow(w.name, w.price, L.cols));
+    const rows = wareList.map((w) => pricedRow(wareName(w), w.price, L.cols));
     theList.setRows(rows);
     theList.move(-theList.index());
     lines[0].set('');
@@ -183,9 +188,9 @@ export async function openShop(engine, { shop }) {
         if (askedIndex === idx) {
           // Second A on same row: buy
           const w = wareList[idx];
-          const result = buy(engine.state, w.id, items);
+          const result = buy(engine.state, w.id, items, w.pack);
           if (result.ok) {
-            lines[0].set(tpl(T.bought, { name: w.name }));
+            lines[0].set(tpl(T.bought, { name: wareName(w) }));
           } else {
             lines[0].set(T.poor);
           }
@@ -196,7 +201,7 @@ export async function openShop(engine, { shop }) {
           dropQuestion();
           askedIndex = idx;
           const w = wareList[idx];
-          lines[0].set(tpl(T.ask, { name: w.name, price: w.price }));
+          lines[0].set(tpl(T.ask, { name: wareName(w), price: w.price }));
         }
       }
       return;

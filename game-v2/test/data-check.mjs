@@ -69,7 +69,7 @@ for (const id of new Set([...s.matchAll(/"cover":"([a-z0-9-]+)"/g)].map((x) => x
   check(content.covers.covers.some((c) => c.id === id), `cover "${id}" not in covers.json`);
 for (const id of new Set([...s.matchAll(/"(?:give|take)":\[([^\]]*)\]/g)].flatMap((x) => x[1].match(/[a-z-]+/g) || [])))
   check(!!content.items[id], `item "${id}" not in items`);
-for (const w of content.shops['fenn-store'].wares) check(!!content.items[w], `shop ware "${w}" not in items`);
+for (const w of content.shops['fenn-store'].wares) { const id = typeof w === 'string' ? w : w.id; check(!!content.items[id], `shop ware "${id}" not in items`); }
 
 // --- what the pages and the battle read (pages/*.js, systems/battle.js, systems/defeat.js) ----------------------------
 // Every `layouts.<a>.<b>` / `texts.<a>.<b>` the code reads must exist, also through the code's own short names
