@@ -1,6 +1,6 @@
 /** core/effects.js – the commands that change state (part 1 of 3) */
 
-import {setFlag, moveQuest, addNote, questStatus} from './state.js';
+import {setFlag, moveQuest, addNote} from './state.js';
 import {add, remove, addGold, count} from './bag.js';
 import {grantXp, healHero, derive} from './hero.js';
 
@@ -33,16 +33,20 @@ export function applyEffect(step, state, content) {
     if (!content.pack.quests[id]) {
       throw new Error(`unknown quest: "${id}"`);
     }
-    const before = questStatus(state, id);
-    moveQuest(state, id, to);
-    const after = questStatus(state, id);
-    if (before === 'off' && after === 'on') {
+    // DESIGN 5.2: "Quest added" shows on the first advance (stage 0 to 1), not when the quest is switched on
+    // (the Prologue switches its quest on at New game, under black).
+    const {first} = moveQuest(state, id, to);
+    if (first) {
       return {lines: [], questAdded: content.pack.quests[id].name, levels: 0};
     }
     return {lines: [], questAdded: null, levels: 0};
   }
 
   if (word === 'note') {
+    // A note on a quest the pack does not have would never show in the journal.
+    if (!content.pack.quests[step.quest]) {
+      throw new Error(`unknown quest: "${step.quest}"`);
+    }
     addNote(state, step.quest, step.note);
     return {lines: [], questAdded: null, levels: 0};
   }
@@ -66,11 +70,7 @@ export function applyEffect(step, state, content) {
     if (gold > 0) {
       addGold(state, gold);
     }
-    // Build lines
-    if (customLine !== undefined) {
-      return {lines: [customLine], questAdded: null, levels: 0};
-    }
-    // Build received line from parts
+    // Build lines: `line` replaces only the received line; xp below is still granted.
     const parts = [];
     for (const id of ids) {
       parts.push(content.items[id].name);
@@ -79,7 +79,9 @@ export function applyEffect(step, state, content) {
       parts.push(gold + ' gp');
     }
     let lines = [];
-    if (parts.length > 0) {
+    if (customLine !== undefined) {
+      lines.push(customLine);
+    } else if (parts.length > 0) {
       const itemsStr = joinList(parts);
       lines.push(content.texts.received.replace('{items}', itemsStr));
     }

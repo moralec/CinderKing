@@ -74,6 +74,9 @@ export function moveQuest(state, id, to) {
     } else {
       q.done = true;
     }
+  } else {
+    // A misspelt `to` (or a note step whose first key is "quest") must not pass silently.
+    throw new Error(`unknown quest move: "${to}"`);
   }
 
   const after = state.quests[id].stage;

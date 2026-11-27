@@ -37,14 +37,14 @@ export function lineFor(talk, n) {
  * A reply with no `when` is always true.
  * Returns the same reply objects (not copies).
  * A talk with no `replies` gives `[]`.
- * `quests` defaults to `{}` so a `chapter-N` condition can be answered.
+ * `quests` is the pack's quests; needed only when a reply uses `chapter-N`.
  */
 export function repliesFor(talk, state, quests) {
   if (!talk || !talk.replies) return [];
-  const q = quests || {};
+  // quests passes straight to cond: a chapter-N condition without it throws there rather than reading as false.
   const out = [];
   for (const r of talk.replies) {
-    if (cond(r.when, state, q)) out.push(r);
+    if (cond(r.when, state, quests)) out.push(r);
   }
   return out;
 }
@@ -124,14 +124,13 @@ export function placesOn(pack, mapId, state) {
  * Return the first entry of *thing.says* whose `when` is true
  * and that is not used up, or `null`.
  * An entry with `once: true` is used up when `isUsed(state, thing.id)`.
- * `quests` defaults to `{}`.
+ * `quests` is the pack's quests; needed only when an entry uses `chapter-N`.
  */
 export function entryFor(thing, state, quests) {
   const says = thing.says;
   if (!says) return null;
-  const q = quests || {};
   for (const e of says) {
-    if (!cond(e.when, state, q)) continue;
+    if (!cond(e.when, state, quests)) continue;
     if (e.once && isUsed(state, thing.id)) continue;
     return e;
   }

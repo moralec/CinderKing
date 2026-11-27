@@ -5,6 +5,7 @@
  * Throws Error('unknown condition: "<text>"') for anything unrecognized.
  */
 export function parse(text) {
+  if (typeof text !== 'string') throw new Error('unknown condition: ' + JSON.stringify(text));
   // ── armed (no arguments) ────────────────────────────────────
   if (text === 'armed') return { form: 'armed' };
 
@@ -97,6 +98,8 @@ function evaluate(p, state, quests) {
 
     // ── chapter-N ─────────────────────────────────────────────
     case 'chapter': {
+      // Without the pack's quests the answer would be a guess (always false), so say so.
+      if (!quests) throw new Error('condition "chapter-' + p.a + '" needs the pack\'s quests');
       for (const qid of Object.keys(quests)) {
         const qdef = quests[qid];
         if (qdef.kind === 'main' && qdef.chapter === p.a) {

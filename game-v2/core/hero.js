@@ -189,6 +189,7 @@ export function whatIf(hero, itemId, items, rules) {
 /** Compute max HP for a hero at a given level from class hit die + CON mod. */
 function _maxHp(hero, rules) {
   const die = rules.hit_die[hero.cls];
+  if (die === undefined) throw new Error(`unknown class: "${hero.cls}"`);
   const conMod = mod(hero.stats.con);
   const perLevel = Math.max(1, Math.floor(die / 2) + 1 + conMod);
   return die + conMod + (hero.level - 1) * perLevel;

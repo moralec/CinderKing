@@ -10,13 +10,20 @@ export function has(state, id) {
   return (state.bag[id] || 0) > 0 || Object.values(state.hero.worn).includes(id);
 }
 
+// Counts must never go negative or NaN, so n is checked before anything changes.
+function checkN(n) {
+  if (!Number.isInteger(n) || n < 1) throw new Error('bad count: ' + JSON.stringify(n));
+}
+
 /** Add n of id to the bag (default 1). */
 export function add(state, id, n = 1) {
+  checkN(n);
   state.bag[id] = (state.bag[id] || 0) + n;
 }
 
 /** Remove n of id from the bag (default 1). Returns false if fewer than n; deletes key at 0. */
 export function remove(state, id, n = 1) {
+  checkN(n);
   const cur = state.bag[id] || 0;
   if (cur < n) return false;
   state.bag[id] -= n;
@@ -34,8 +41,9 @@ export function addGold(state, n) {
 /** Wear item: moves one `id` from bag to state.hero.worn[item.slot].
   Returns {slot, was} where `was` is the id previously in that slot (or null). */
 export function wear(state, id, item) {
-  if (!item.slot) throw new Error('cannot wear: "' + id + '"');
-  const slot = item.slot;
+  // The SRD's plain weapons, armour and shields carry no `slot`, only `kind`; the same rule as hero.js whatIf.
+  const slot = item.slot || (['weapon', 'armor', 'shield'].includes(item.kind) ? item.kind : null);
+  if (!slot) throw new Error('cannot wear: "' + id + '"');
   const was = state.hero.worn[slot] || null;
   if (was) {
     state.bag[was] = (state.bag[was] || 0) + 1;
@@ -67,11 +75,13 @@ export function rows(state, items) {
   for (const slot of Object.keys(state.hero.worn)) {
     const id = state.hero.worn[slot];
     const data = items[id];
-    if (data) worn.push({id, name: data.name, count: 1, worn: true, kind: data.kind});
+    if (!data) throw new Error('unknown item: "' + id + '"');
+    worn.push({id, name: data.name, count: 1, worn: true, kind: data.kind});
   }
   for (const id of Object.keys(state.bag)) {
     const data = items[id];
-    if (data) bag.push({id, name: data.name, count: state.bag[id], worn: false, kind: data.kind});
+    if (!data) throw new Error('unknown item: "' + id + '"');
+    bag.push({id, name: data.name, count: state.bag[id], worn: false, kind: data.kind});
   }
   worn.sort((a, b) => a.name.localeCompare(b.name));
   bag.sort((a, b) => a.name.localeCompare(b.name));
