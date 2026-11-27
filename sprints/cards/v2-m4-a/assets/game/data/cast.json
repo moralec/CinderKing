@@ -1,0 +1,82 @@
+{
+ "cast": 1,
+ "frame": {
+  "w": 48,
+  "h": 48,
+  "count": 10,
+  "feet": 44,
+  "stand": {
+   "down": 0,
+   "left": 3,
+   "right": 5,
+   "up": 7
+  },
+  "walk": {
+   "down": [
+    1,
+    2
+   ],
+   "left": [
+    4
+   ],
+   "right": [
+    6
+   ],
+   "up": [
+    8,
+    9
+   ]
+  }
+ },
+ "hero": {
+  "id": "rowan",
+  "name": "Rowan",
+  "portrait": "assets/portraits/rowan",
+  "sheets": {
+   "rowan-0": "assets/people/rowan-0.png",
+   "rowan-4": "assets/people/rowan-4.png"
+  },
+  "outfits": {
+   "armor": {
+    "none": 0,
+    "light": 0,
+    "medium": 0,
+    "heavy": 0
+   },
+   "shield": 4
+  },
+  "battle": {
+   "sheet": "rowan",
+   "scale": 2
+  }
+ },
+ "people": {
+  "elder-maren": {
+   "name": "Elder Maren",
+   "sheet": "assets/people/elder-maren.png",
+   "portrait": "assets/portraits/elder-maren",
+   "moods": [
+    "calm"
+   ]
+  },
+  "pella-thrushcombe": {
+   "name": "Pella Thrushcombe",
+   "short": "Pella",
+   "sheet": "assets/people/pella-thrushcombe.png",
+   "portrait": "assets/portraits/pella-thrushcombe",
+   "moods": [
+    "calm"
+   ]
+  },
+  "orwyn": {
+   "name": "Orwyn",
+   "sheet": "assets/people/elder-maren.png",
+   "portrait": "assets/portraits/orwyn",
+   "moods": [
+    "calm",
+    "happy",
+    "worried"
+   ]
+  }
+ }
+}

@@ -1,0 +1,190 @@
+{
+ "layouts": 1,
+ "parts": {
+  "panel": {
+   "fill": "#203020",
+   "alpha": 0.85,
+   "edge": "#587058",
+   "radius": 3
+  },
+  "card": {
+   "fill": "#f8f8e8",
+   "edge": "#203020",
+   "alpha": 1,
+   "radius": 3
+  },
+  "back": "#101810",
+  "ink": "#203020",
+  "soft": "#587058",
+  "row": 12,
+  "cursor": ">",
+  "blank": " ",
+  "more_up": "^",
+  "more_down": "v"
+ },
+ "hud": {
+  "left": {
+   "panel": [
+    4,
+    4,
+    112,
+    34
+   ],
+   "heart": [
+    9,
+    9
+   ],
+   "hp": [
+    20,
+    10,
+    90,
+    6
+   ],
+   "star": [
+    9,
+    23
+   ],
+   "level": [
+    20,
+    22
+   ],
+   "xp": {
+    "y": 25,
+    "h": 4,
+    "gap": 5,
+    "right": 110
+   }
+  },
+  "right": {
+   "right": 4,
+   "y": 4,
+   "h": 34,
+   "pad": 22,
+   "pin": [
+    5,
+    9
+   ],
+   "coin": [
+    5,
+    23
+   ],
+   "name": [
+    16,
+    8
+   ],
+   "gold": [
+    16,
+    22
+   ]
+  },
+  "inks": {
+   "hp": "#58a048",
+   "hp_low": "#c84830",
+   "low": 0.3,
+   "xp": "#58a0d8",
+   "text": "#f8f8e8",
+   "gold": "#f8e070"
+  }
+ },
+ "talk": {
+  "note": "read off board/designs/screen-320/ref-talk.png (the approved box, card CK-161B): box 4..316 with a 2 px edge, bottom 236; face 64 x 64 at x 9, 6 below the box top, on a dark square with a 1 px edge; text 7 below the top, rows 11 apart, at x 80 beside the face and 12 under it or without it; a rule 3 px under the head; replies 14 apart at x 16, the cursor at x 7",
+  "box": {
+   "x": 4,
+   "w": 312,
+   "fill": "#f8f8e8",
+   "edge": "#203020",
+   "radius": 4
+  },
+  "ink": "#203020",
+  "face": {
+   "x": 9,
+   "y": 6,
+   "back": "#3a3430"
+  },
+  "text_x": 80,
+  "wide_x": 12,
+  "text_y": 7,
+  "indent": 8,
+  "rule": {
+   "x": 12,
+   "w": 296,
+   "gap": 3,
+   "ink": "#a8b0a0"
+  },
+  "reply_x": 16,
+  "cursor": {
+   "x": 7,
+   "text": "▶"
+  },
+  "hint": {
+   "y": 196,
+   "pad": 4,
+   "ink": "#f8f8e8",
+   "back": "#101810",
+   "alpha": 0.8
+  },
+  "measure": {
+   "cols_beside": 28,
+   "cols_wide": 37,
+   "rows_beside": 6,
+   "row": 11,
+   "reply": 14,
+   "replies_max": 4,
+   "reply_cols": 36,
+   "face": 64,
+   "pad_top": 6,
+   "pad_bottom": 8,
+   "pad_replies": 2,
+   "min_height": 44,
+   "bottom": 236,
+   "top_min": 4
+  }
+ },
+ "menu": {
+  "entries": [
+   "items",
+   "gear",
+   "sheet",
+   "journal",
+   "save"
+  ]
+ },
+ "battle": {
+  "bands": {
+   "sky": 32,
+   "near": 104
+  },
+  "foe": {
+   "panel": [3, 3, 142, 30],
+   "name": [10, 8],
+   "bar": [10, 21, 84, 4],
+   "ac": [135, 18],
+   "at": [242, 28]
+  },
+  "hero": {
+   "panel": [79, 143, 110, 30],
+   "name": [86, 148],
+   "bar": [86, 161, 36, 4],
+   "hp": [181, 158],
+   "feet": [36, 160]
+  },
+  "menu": {
+   "panel": [239, 135, 78, 52],
+   "list": [245, 141, 66, 42],
+   "gap": 14
+  },
+  "log": {
+   "panel": [3, 189, 314, 50],
+   "at": [12, 195],
+   "gap": 10,
+   "rows": 4,
+   "cols": 37
+  },
+  "inks": {
+   "hp": "#58a048",
+   "hp_low": "#c84830",
+   "low": 0.3,
+   "text": "#203020"
+  }
+ }
+}

@@ -1,0 +1,10 @@
+{
+ "shops": 1,
+ "fenn-store": {
+  "keeper": "mabel-fenn",
+  "wares": [
+   "dagger",
+   "potion-of-healing"
+  ]
+ }
+}

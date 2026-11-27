@@ -19,8 +19,15 @@ if (pkg.scripts && pkg.scripts.ship) {
   try {
     const p = await D.openPage(b, srv.url, {width: 640, height: 480});
     const ready = await D.waitFor(p, 'window.__game && window.__game.ready === true', 15000);
+    // since card v2-m4-a (D37) the game opens on the title; A (and A through the Prologue's cover) reaches the map
+    const t = ready && await D.waitFor(p, 'window.__game.mode === "title" && window.__game.idle', 15000);
+    T.must(t, `ship/ boots from a plain static server to the title (mode ${ready ? await D.evaluate(p, '__game.mode') : null}; errors ${p.errors.slice(0, 2).join(' | ')})`);
+    for (let i = 0; t && i < 30 && !(await D.tryEval(p, '__game.mode === "walk" && __game.idle', false)); i++) {
+      if (await D.tryEval(p, '__game.idle', false)) await D.press(p, 'Space');
+      await D.wait(300);
+    }
     const g = ready ? await D.evaluate(p, `({mode: __game.mode, scale: __game.screen.scale})`) : null;
-    T.must(g && g.mode === 'walk' && g.scale === 2, `ship/ boots from a plain static server to the walking mode at 2x (got ${JSON.stringify(g)}; errors ${p.errors.slice(0, 2).join(' | ')})`);
+    T.must(g && g.mode === 'walk' && g.scale === 2, `and New game reaches the walking mode at 2x (got ${JSON.stringify(g)}; errors ${p.errors.slice(0, 2).join(' | ')})`);
     T.must(p.errors.length === 0, `no page errors (${p.errors.slice(0, 2).join(' | ')})`);
   } finally { await D.close(b); await srv.close(); }
 }

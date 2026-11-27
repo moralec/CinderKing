@@ -1,10 +1,19 @@
 // hook.js part 1: window.__game — the test suite reads the game only through here.
-// part 2 (step 607): player, dialogueOpen, flags, quests, start, blocked, actions.
+// part 2 (step 702): player, party, inventory, gold, battle, menuOpen, menuOptions,
+//   dialogueOpen, quests, start, places, flags, credits, blocked, actions.
 
 /**
  * Install window.__game so the test suite can read engine state without
  * reaching inside the engine itself (engine rule A10).
  */
+import { derive, grantXp as grantXpHero, outfit } from './core/hero.js';
+import { add, addGold, count, wear, rows as bagRows } from './core/bag.js';
+import { setFlag, moveQuest } from './core/state.js';
+import { journal, placesOn } from './core/story.js';
+import { resolve } from './core/content.js';
+import { writeSave, readSave } from './core/store.js';
+import { makeRng } from './core/rng.js';
+
 export function installHook(engine) {
   window.__game = {};
 
@@ -20,7 +29,10 @@ export function installHook(engine) {
       if (!engine.ready) return false;
       if (engine.fx.fading()) return false;
       var top = engine.input.top();
-      if (top && typeof top.busy === 'function' && top.busy()) return false;
+      // No mode: nothing waits for a key (between the title and the walk, New game runs with no mode while the map loads and the
+      // HUD is drawn; the suite read that gap as idle and Rowan as still nowhere, at null,null).
+      if (!top) return false;
+      if (typeof top.busy === 'function' && top.busy()) return false;
       return true;
     },
     configurable: true,
@@ -54,6 +66,77 @@ export function installHook(engine) {
     return result;
   };
 
+  // `party` — a list of one: Rowan, with combat stats from hero.derive.
+  Object.defineProperty(window.__game, 'party', {
+    get: function () {
+      var hero = engine.state.hero;
+      var d = derive(hero, engine.content.items, engine.content.srd.rules);
+      return [{
+        name: hero.name || 'Rowan',
+        level: hero.level,
+        xp: hero.xp,
+        hp: hero.hp !== null ? hero.hp : d.maxHp,
+        maxHp: d.maxHp,
+        ac: d.ac,
+        attack: d.attack,
+        damage: d.damage,
+        xpNext: d.xpNext,
+      }];
+    },
+    configurable: true,
+  });
+
+  // `inventory` — rows(state, items) from bag.js.
+  Object.defineProperty(window.__game, 'inventory', {
+    get: function () {
+      return bagRows(engine.state, engine.content.items);
+    },
+    configurable: true,
+  });
+
+  // `gold` — engine.state.gold, exact.
+  Object.defineProperty(window.__game, 'gold', {
+    get: function () {
+      return engine.state.gold;
+    },
+    configurable: true,
+  });
+
+  // `battle` — a copy of engine.battle.view().
+  Object.defineProperty(window.__game, 'battle', {
+    get: function () {
+      if (!engine.battle) return { active: false, log: [], lastRoll: null, result: null };
+      var v = engine.battle.view();
+      return { active: v.active, log: v.log.slice(), lastRoll: v.lastRoll, result: v.result };
+    },
+    configurable: true,
+  });
+
+  // `menuOpen` — true when the top mode's name starts with 'page:'.
+  Object.defineProperty(window.__game, 'menuOpen', {
+    get: function () {
+      var top = engine.input.top();
+      if (!top) return false;
+      return typeof top.name === 'string' && top.name.startsWith('page:');
+    },
+    configurable: true,
+  });
+
+  // `menuOptions` — the words of layouts.menu.entries in texts.menu.
+  Object.defineProperty(window.__game, 'menuOptions', {
+    get: function () {
+      var entries = engine.content.layouts && engine.content.layouts.menu && engine.content.layouts.menu.entries;
+      var menuTexts = engine.content.texts && engine.content.texts.menu;
+      if (!entries || !menuTexts) return [];
+      var result = [];
+      for (var i = 0; i < entries.length; i++) {
+        result.push(menuTexts[entries[i]]);
+      }
+      return result;
+    },
+    configurable: true,
+  });
+
   // `player` — {x, y, map, facing} from engine.state.at (new copy each time).
   Object.defineProperty(window.__game, 'player', {
     get: function () {
@@ -80,25 +163,60 @@ export function installHook(engine) {
     configurable: true,
   });
 
-  // `quests` — a deep copy of engine.state.quests.
+  // `quests` — the state's quests by id.
   Object.defineProperty(window.__game, 'quests', {
     get: function () {
-      if (!engine.state.quests) return {};
+      // A copy of the state's quests, id -> {stage, done}: the suite reads quests[id].stage and .done to work out a talk's `when`
+      // (tests/play.mjs, v2.mjs storyState, lib/v2play.mjs; A10: kept because the suite uses them; D39: tested by the suite itself).
+      // Step 702's page asked for journal(pack, state).quests, a list without stages, which the suite cannot read (see the m4 merge).
+      var qs = engine.state.quests || {};
       var out = {};
-      for (var k in engine.state.quests) {
-        if (Object.prototype.hasOwnProperty.call(engine.state.quests, k)) {
-          out[k] = { stage: engine.state.quests[k].stage, done: engine.state.quests[k].done };
-        }
+      for (var id in qs) {
+        if (Object.prototype.hasOwnProperty.call(qs, id)) out[id] = { stage: qs[id].stage, done: qs[id].done };
       }
       return out;
     },
     configurable: true,
   });
 
-  // `start` — a deep copy of engine.content.game.start.
+  // `journal` — what the Journal page lists: story.journal(pack, state).quests (step 702's page asked for it under `quests`; the
+  // suite already reads `quests` as id -> {stage, done}, so the list has its own name).
+  Object.defineProperty(window.__game, 'journal', {
+    get: function () {
+      return JSON.parse(JSON.stringify(journal(engine.content.pack, engine.state).quests));
+    },
+    configurable: true,
+  });
+
+  // `start` — a copy of engine.content.game.start.
   Object.defineProperty(window.__game, 'start', {
     get: function () {
       return JSON.parse(JSON.stringify(engine.content.game.start));
+    },
+    configurable: true,
+  });
+
+  // `places` — who stands where now on the current map.
+  Object.defineProperty(window.__game, 'places', {
+    get: function () {
+      var map = engine.map && engine.map.current();
+      if (!map) return [];
+      var entries = placesOn(engine.content.pack, map.id, engine.state);
+      var result = [];
+      for (var i = 0; i < entries.length; i++) {
+        var e = entries[i];
+        var resolved = resolve(engine.content, map.id + '#' + e.spot);
+        result.push({ who: e.who, x: resolved.x, y: resolved.y, facing: e.facing });
+      }
+      return result;
+    },
+    configurable: true,
+  });
+
+  // `credits` — a copy of engine.content.texts.credits.
+  Object.defineProperty(window.__game, 'credits', {
+    get: function () {
+      return JSON.parse(JSON.stringify(engine.content.texts.credits));
     },
     configurable: true,
   });
@@ -113,29 +231,134 @@ export function installHook(engine) {
     return false;
   };
 
-  // `actions` — set-ups for tests.
+  // `actions` — set-ups for tests (A10).
   window.__game.actions = {
-    setFlag: function (flag) {
-      if (!engine.state.flags.includes(flag)) {
-        engine.state.flags.push(flag);
-      }
-      return engine.walk.refresh();
+    // Press a key through the top input mode.
+    move: function (dir) {
+      engine.input.press(dir);
+      return true;
     },
-    setQuest: function (id, stage) {
-      if (stage === 'done') {
-        if (!engine.state.quests[id]) {
-          engine.state.quests[id] = { stage: 0, done: true };
-        } else {
-          engine.state.quests[id].done = true;
-        }
-      } else if (stage === 'off') {
-        delete engine.state.quests[id];
-      } else if (typeof stage === 'number') {
-        engine.state.quests[id] = { stage: stage, done: false };
-      } else {
-        throw new Error('unknown quest stage: "' + stage + '"');
+    pressA: function () {
+      engine.input.press('a');
+      return true;
+    },
+    pressB: function () {
+      engine.input.press('b');
+      return true;
+    },
+    pressStart: function () {
+      engine.input.press('start');
+      return true;
+    },
+
+    // Add items to the bag.
+    addItem: function (id, n) {
+      if (!engine.content.items[id]) return false;
+      n = n || 1;
+      add(engine.state, id, n);
+      if (engine.hud) engine.hud.refresh();
+      return true;
+    },
+
+    // Add gold.
+    addGold: function (n) {
+      var ok = addGold(engine.state, n);
+      if (engine.hud) engine.hud.refresh();
+      return ok;
+    },
+
+    // Grant XP to the hero.
+    grantXp: function (n) {
+      var lv = grantXpHero(engine.state.hero, n, engine.content.srd.rules);
+      if (engine.hud) engine.hud.refresh();
+      return lv;
+    },
+
+    // Wear an item from the bag.
+    equip: function (id) {
+      var item = engine.content.items[id];
+      if (!item) return false;
+      if (count(engine.state, id) === 0) return false;
+      try {
+        wear(engine.state, id, item);
+      } catch (_) {
+        return false;
       }
-      return engine.walk.refresh();
+      engine.actors.setOutfit(outfit(engine.state.hero, engine.content.items, engine.content.cast));
+      engine.triggers.fire('wear', { item: id });
+      if (engine.hud) engine.hud.refresh();
+      return true;
+    },
+
+    // Set a flag.
+    setFlag: function (flag) {
+      setFlag(engine.state, flag);
+      engine.walk.refresh();
+      return true;
+    },
+
+    // Move a quest to a stage.
+    // `to` is a move of state.moveQuest ('on', 'advance', 'done'; step 703), or, as step 607 had it, a stage number (a test set-up
+    // straight to a stage, as DESIGN.md asks for per-state checks: "at stage:lost-things:2") or 'off' (taken off). Anything else throws (moveQuest).
+    setQuest: function (id, to) {
+      if (Number.isInteger(to) && to >= 0) engine.state.quests[id] = { stage: to, done: false };
+      else if (to === 'off') delete engine.state.quests[id];
+      else moveQuest(engine.state, id, to);
+      engine.walk.refresh();
+      return true;
+    },
+
+    // Travel to a place (map#spot).
+    travel: async function (ref) {
+      await engine.walk.enter(ref, engine.map.current().id);
+      return true;
+    },
+
+    // Start or force a battle.
+    startBattle: function (foe, opts) {
+      var monsters = engine.content.srd.monsters.monsters;
+      if (!monsters.find(function (m) { return m.id === foe; })) return false;
+      // not waited for: the fight goes on with keys; an error, now or later in the fight, is logged (a rejection was lost)
+      try {
+        Promise.resolve(engine.battle.fight(foe, opts || {})).catch(function (e) { console.error(e); });
+      } catch (e) {
+        console.error(e);
+      }
+      return true;
+    },
+    forceBattle: function (foe) {
+      return this.startBattle(foe, {});
+    },
+
+    // Toggle encounters.
+    setEncounters: function (on) {
+      engine.walk.encounters(on);
+      return true;
+    },
+
+    // Force a defeat outcome.
+    forceDefeat: function (outcome) {
+      engine.defeat.force(outcome);
+      return true;
+    },
+
+    // Save the game.
+    save: function () {
+      engine.state.rng = engine.rng.seed();
+      return writeSave(engine.state, engine.storage, new Date().toISOString());
+    },
+
+    // Load the game.
+    load: async function () {
+      var r = readSave(engine.storage, engine.content);
+      if (r === null) return false;
+      engine.state = r.state;
+      engine.rng = makeRng(r.state.rng);
+      // the saved gear's sheet (as continueGame does): the actors keep the outfit, the state does not
+      if (engine.actors.setOutfit) await engine.actors.setOutfit(outfit(engine.state.hero, engine.content.items, engine.content.cast));
+      await engine.walk.enter(engine.state.at, null);
+      if (engine.hud) await engine.hud.refresh();
+      return true;
     },
   };
 }

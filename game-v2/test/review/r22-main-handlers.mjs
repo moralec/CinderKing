@@ -35,7 +35,10 @@ try {
   const t = await g.texts();
   T.must(t.includes('Which book?'), `A on the bookshelf asks which book (texts ${JSON.stringify(t)})`);
   await g.press('Space'); await g.wait(500);
-  T.must(await g.ev(`return __game.mode;`) === 'walk' && !g.errors.some((x) => /unknown command/.test(x)), `picking a book does not throw "unknown command: open" (errors ${JSON.stringify(g.errors)})`);
+  // since card v2-m4-a (step 699) `open` is the real page: the book opens, and B closes it back to the map
+  T.must(await g.ev(`return __game.mode;`) === 'page:book' && !g.errors.some((x) => /unknown command/.test(x)), `picking a book opens it, no "unknown command: open" (mode ${await g.ev(`return __game.mode;`)}, errors ${JSON.stringify(g.errors)})`);
+  await g.press('Escape'); await g.wait(500);
+  T.must(await g.ev(`return __game.mode;`) === 'walk', `B closes the book, back on the map (mode ${await g.ev(`return __game.mode;`)})`);
   // the shield picked up: its cell is free
   await g.ev(`const e = __main.engine; await e.walk.enter('brindlemere#rowan', null); await __game.actions.setQuest('lost-things', 1);
     await e.actors.put('rowan', ${STX}, ${STY}, '${SDIR}'); e.state.at = {map: 'brindlemere', x: ${STX}, y: ${STY}, facing: '${SDIR}'}; return 1;`);

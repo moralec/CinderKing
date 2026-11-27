@@ -1,0 +1,16 @@
+v2-core-a
+v2-core-b
+v2-core-e
+v2-core-d
+v2-core-c
+v2-base-a
+v2-base-b
+v2-walk-a
+v2-walk-b
+v2-core-f
+v2-talk-a
+v2-talk-b
+v2-pages-a
+v2-pages-b
+v2-battle-a
+v2-m4-a

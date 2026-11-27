@@ -1,0 +1,73 @@
+{
+ "monsters": [
+  {
+   "id": "bat",
+   "name": "Bat",
+   "size": "Tiny",
+   "type": "beast",
+   "cr": 0,
+   "xp": 10,
+   "ac": 12,
+   "hp": 1,
+   "hit_dice": "1d4-1",
+   "speed": {
+    "walk": 5,
+    "fly": 30
+   },
+   "abilities": {
+    "str": 2,
+    "dex": 15,
+    "con": 8,
+    "int": 2,
+    "wis": 12,
+    "cha": 4
+   },
+   "attacks": [
+    {
+     "name": "Bite",
+     "bonus": 0,
+     "damage": "1",
+     "type": "piercing"
+    }
+   ],
+   "sprite": {
+    "sheet": "dungeon",
+    "frame": 120
+   }
+  },
+  {
+   "id": "rat",
+   "name": "Rat",
+   "size": "Tiny",
+   "type": "beast",
+   "cr": 0,
+   "xp": 10,
+   "ac": 10,
+   "hp": 1,
+   "hit_dice": "1d4-1",
+   "speed": {
+    "walk": 20
+   },
+   "abilities": {
+    "str": 2,
+    "dex": 11,
+    "con": 9,
+    "int": 2,
+    "wis": 10,
+    "cha": 4
+   },
+   "attacks": [
+    {
+     "name": "Bite",
+     "bonus": 0,
+     "damage": "1",
+     "type": "piercing"
+    }
+   ],
+   "sprite": {
+    "sheet": "dungeon",
+    "frame": 123
+   }
+  }
+ ]
+}

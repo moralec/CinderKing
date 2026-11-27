@@ -1,7 +1,7 @@
 /** systems/walk.js – the walking mode (step 540: enter, refresh, busy, mode). */
 
-import { placesOn, thingsOn, gateFor, lockFor, closedBlocks, lightFor, entryFor, talkFor, lineFor, repliesFor } from '../core/story.js';
-import { doorAt, exitAt } from '../core/tiled.js';
+import { placesOn, thingsOn, gateFor, lockFor, closedBlocks, lightFor, entryFor, talkFor, lineFor, repliesFor, encounterFor } from '../core/story.js';
+import { doorAt, exitAt, zonesAt } from '../core/tiled.js';
 import { resolve } from '../core/content.js';
 import { setAt, markUsed, turn, setTurn } from '../core/state.js';
 
@@ -12,6 +12,7 @@ import { setAt, markUsed, turn, setTurn } from '../core/state.js';
  */
 export function createWalk(engine) {
   let _busy = false;
+  let encountersOn = true;
   // A held arrow repeats every REPEAT_MS, which is shorter than a step (WALK_MS), so its repeats arrive while Rowan is still walking.
   // Dropping them made him stop on every tile until the next repeat; the last arrow pressed during a step is kept and taken as soon
   // as the step ends, so a held arrow walks without a stop. Only during a step: a press during a fade or a line is not kept, and an
@@ -78,8 +79,8 @@ export function createWalk(engine) {
   };
 
   /**
-   * Enter a map by reference 'map#name'.
-   * @param {string} ref – place reference like 'brindlemere#rowan'.
+   * Enter a map by reference 'map#name' or by a place object {map, x, y, facing}.
+   * @param {string|object} ref – place reference like 'brindlemere#rowan' or {map, x, y, facing}.
    * @param {string|null} from – the map Rowan came from (kept for later).
    * @returns {Promise<void>}
    */
@@ -87,21 +88,32 @@ export function createWalk(engine) {
     _busy = true;
     pending = null;
     try {
-      const mapName = ref.split('#')[0];
+      // Validate: must be a string or a place object {map, x, y, facing}.
+      let mapName, p;
+      if (typeof ref === 'string') {
+        mapName = ref.split('#')[0];
+      } else if (ref && typeof ref === 'object' && typeof ref.map === 'string' && Number.isInteger(ref.x) && Number.isInteger(ref.y)) {
+        mapName = ref.map;
+        p = { x: ref.x, y: ref.y, facing: ref.facing ?? 'down' };
+      } else {
+        throw new Error('not a place: ' + JSON.stringify(ref));
+      }
 
       // Fade out if the screen is not already black.
       if (!engine.fx.isBlack()) {
         await engine.fx.fade('out');
       }
 
-      // Load the target map.
+      // Load the target map (must be before resolve for string refs).
       await engine.map.load(mapName);
+
+      // Resolve the place: only needed for string refs (object refs have p already).
+      if (typeof ref === 'string' && !p) {
+        p = resolve(engine.content, ref);
+      }
 
       // Refresh: set blocks, places, things, light.
       await refresh();
-
-      // Resolve the place reference to {map, x, y, facing}.
-      const p = resolve(engine.content, ref);
 
       // Put Rowan on the map.
       await engine.actors.put('rowan', p.x, p.y, p.facing);
@@ -268,7 +280,20 @@ export function createWalk(engine) {
       return;
     }
 
-    // a, b, start do nothing in this part.
+    // START: open the Start menu.
+    if (action === 'start') {
+      _busy = true;
+      try {
+        await engine.pages.openMenu(engine);
+        // a wear trigger fired on the Gear page runs now, back on the map; then places, things and light, and the HUD (an item used
+        // in the menu changes HP; the review-5 rule: every way back to the map refreshes it)
+        await afterScript();
+      } finally {
+        _busy = false;
+      }
+      return;
+    }
+
     const dir = ['up', 'down', 'left', 'right'].includes(action) ? action : null;
     if (!dir) return;
 
@@ -353,6 +378,20 @@ export function createWalk(engine) {
       // 6. Free cell: step and update state.
       await stepRowan(dir);
       setAt(state, m.id, tx, ty, dir);
+
+      // 7. Encounter check (encounters after a step in a zone).
+      if (encountersOn && pack.encounters) {
+        const zones = zonesAt(m, tx, ty);
+        if (zones.length > 0) {
+          const enc = encounterFor(pack, m.id, zones, state);
+          if (enc !== null && engine.rng.chance(enc.rate)) {
+            const foe = enc.foes[engine.rng.int(enc.foes.length)];
+            await engine.battle.fight(foe, { backdrop: enc.backdrop ?? null });
+            // a lost fight may have moved him home: work the map out again, refresh the HUD (gold, XP), fade in if left black
+            await afterScript();
+          }
+        }
+      }
     } finally {
       _busy = false;
     }
@@ -362,6 +401,12 @@ export function createWalk(engine) {
       await press(next);
     }
   };
+
+  /**
+   * Enable or disable encounter checks after a step.
+   * @param {boolean} on – true to enable, false to disable.
+   */
+  const encounters = (on) => { encountersOn = !!on; };
 
   return {
     /** Input stack entry: arrow keys / actions. */
@@ -380,5 +425,8 @@ export function createWalk(engine) {
 
     /** Whether the walk mode is currently busy (entering or a step in progress). */
     busy: () => _busy,
+
+    /** Enable or disable encounter checks after a step. */
+    encounters: encounters,
   };
 }

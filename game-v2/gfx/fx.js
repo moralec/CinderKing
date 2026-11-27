@@ -2,7 +2,7 @@
 // Times fades with clock.after(0); draws only through draw's rect handle.
 import { FADE_MS } from '../config.js';
 
-export function createFx(screen, draw, clock) {
+export function createFx(screen, draw, clock, extras) {
   const fadeRect = draw.rect('fade', 0, 0, screen.w, screen.h, 0x000000);
   fadeRect.show(false);
   let darkness = 0;
@@ -60,18 +60,96 @@ export function createFx(screen, draw, clock) {
   }
 
   let overlayHandle = null;
+  let overlayId = -1;
+  let rainDrops = null;
+
+  function flash(ms = 90) {
+    const rect = draw.rect('light', 0, 0, screen.w, screen.h, 0xffffff, 1);
+    return new Promise((resolve) => {
+      (async () => {
+        await clock.after(ms);
+        rect.destroy();
+        resolve();
+      })();
+    });
+  }
+
+  function destroyRain() {
+    if (rainDrops) {
+      for (const d of rainDrops) d.handle.destroy();
+      rainDrops = null;
+    }
+  }
 
   function overlay(def) {
+    overlayId++;
+    const id = overlayId;
+
     // Destroy the previous overlay (if any)
     if (overlayHandle) {
       overlayHandle.destroy();
       overlayHandle = null;
     }
-    if (!def) return;
+    destroyRain();
+    // null: no light
+    if (def === null) return;
+    // not an object (string, number, undefined): throw
+    if (typeof def !== 'object') {
+      throw new Error(`bad overlay: ${JSON.stringify(def)}`);
+    }
     if (def.tint) {
       overlayHandle = draw.rect('light', 0, 0, screen.w, screen.h, parseInt(def.tint.slice(1), 16), def.alpha ?? 1);
     }
+
+    // Rain pool: fixed drops, drawn once
+    if (def.rain) {
+      const { drops, angle } = def.rain;
+      rainDrops = [];
+      for (let i = 0; i < drops; i++) {
+        const x = (i * 53) % screen.w;
+        const y = (i * 97) % screen.h;
+        const r = draw.rect('light', x, y, 1, 6, 0xc8d8f0, 0.7);
+        rainDrops.push({ handle: r, x, y });
+      }
+      // Move them every frame while this overlay is active
+      const startTime = clock.now();
+      let prevElapsed = 0;
+      (async () => {
+        while (id === overlayId) {
+          const elapsed = clock.now() - startTime;
+          const dt = elapsed - prevElapsed;
+          prevElapsed = elapsed;
+          for (const d of rainDrops) {
+            const f = 180 * dt / 1000;
+            d.x += f * Math.tan(angle * Math.PI / 180);
+            d.y += f;
+            if (d.y >= screen.h) d.y -= screen.h;
+            if (d.x >= screen.w) d.x -= screen.w;
+            if (d.x < 0) d.x += screen.w;
+            d.handle.move(Math.round(d.x), Math.round(d.y));
+          }
+          await clock.after(0);
+        }
+      })();
+    }
+
+    // Start the timed flash loop if the def has a flash section
+    if (def.flash) {
+      const { random = Math.random, sound } = extras || {};
+      (async () => {
+        while (id === overlayId) {
+          const [a, b] = def.flash.every;
+          const wait = a + random() * (b - a);
+          await clock.after(wait);
+          if (id !== overlayId) break;
+          if (def.flash.sound && sound) {
+            sound(def.flash.sound);
+          }
+          await flash(def.flash.ms);
+        }
+      })();
+    }
   }
 
-  return { fade, isBlack: () => isBlack, fading: () => fading, overlay };
+  return { fade, isBlack: () => isBlack, fading: () => fading, overlay, flash };
 }

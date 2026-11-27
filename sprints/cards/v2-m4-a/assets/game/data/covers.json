@@ -1,0 +1,14 @@
+{
+ "covers": [
+  {
+   "id": "prologue",
+   "label": "PROLOGUE",
+   "title": "A Small Place",
+   "line": "Every road begins at home.",
+   "image": "assets/covers/prologue.png",
+   "chronicle": [
+    "Every road begins at home."
+   ]
+  }
+ ]
+}

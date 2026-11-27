@@ -1,6 +1,2 @@
-{
- "audio": 1,
- "note": "No sound files yet (card CK-155): the pack's thunder, bell, door, rain and birdsong get their files here.",
- "sounds": {},
- "loops": {}
-}
+{"audio": 1, "sounds": {"thunder": "assets/sfx/thunder.ogg", "bell": "assets/sfx/bell.ogg", "door": "assets/sfx/door.ogg"},
+ "loops": {"rain": "assets/sfx/rain.ogg", "birdsong": "assets/sfx/birdsong.ogg"}}

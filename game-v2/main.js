@@ -7,19 +7,30 @@ import { createDraw } from './gfx/draw.js';
 import { createFx } from './gfx/fx.js';
 import { createInput } from './input.js';
 import { installHook } from './hook.js';
-import { loadContent } from './core/content.js';
+import { loadContent, resolve } from './core/content.js';
 import { newState, setAt } from './core/state.js';
 import { makeRng } from './core/rng.js';
+import { readSave } from './core/store.js';
 import { cond } from './core/cond.js';
+import { outfit } from './core/hero.js';
+import { createAudio } from './audio.js';
 import { createMap } from './systems/map.js';
 import { createActors } from './systems/actors.js';
 import { createTalk } from './systems/talk.js';
 import { createTriggers } from './systems/triggers.js';
 import { createWalk } from './systems/walk.js';
+import { createBattle } from './systems/battle.js';
+import { createDefeat } from './systems/defeat.js';
 import { createRunner } from './systems/runner.js';
 import { createHud } from './pages/hud.js';
+import * as parts from './pages/parts.js';
+import { openTitle, openCredits } from './pages/title.js';
+import { openMenu, openJournal, openSave } from './pages/menu.js';
+import { openItems, openGear } from './pages/items.js';
+import { openSheet } from './pages/sheet.js';
+import { openShop } from './pages/shop.js';
+import { openCover, openBook } from './pages/reader.js';
 import { applyEffect, EFFECTS } from './core/effects.js';
-import { resolve } from './core/content.js';
 
 // onFrame: called every frame by the screen; ticks the clock and polls input.
 function onFrame() {
@@ -28,13 +39,13 @@ function onFrame() {
 }
 
 // Module-scoped references so onFrame can see them.
-let clock, input, screen, text, draw, fx, engine, content, state, rng;
+let clock, input, screen, text, draw, fx, content, state;
 
 /**
  * Build the runner's table of handlers (D20). Each handler takes a step
  * and returns a promise that ends when the command has finished.
  */
-function handlersFor(engine) {
+export function buildHandlers(engine) {
   // The six state words (EFFECTS: set-flag, quest, note, give, take, heal) share one handler: the change through core/effects.js,
   // then each line it gives (a received line, "Quest added") as narration, one A each.
   const effect = async (step) => {
@@ -46,6 +57,7 @@ function handlersFor(engine) {
     for (const line of lines) {
       await engine.talk.say([{ text: line }], null, null);
     }
+    if (engine.hud) await engine.hud.refresh();
   };
   // Rowan placed, walked or turned by a script (the night scene's bed and bedside) is where the game is: the state (a save, the
   // hook's player) must say so too, not the cell he stood on before the script. Other people are not in the state.
@@ -54,6 +66,7 @@ function handlersFor(engine) {
     const w = engine.actors.where(who);
     if (w) setAt(engine.state, engine.map.current().id, w.x, w.y, w.facing);
   };
+  let inner = null;
   const handlers = {
     // say: show pages through the talk box.
     say: async (step) => {
@@ -61,11 +74,11 @@ function handlersFor(engine) {
     },
     // choice: show a question with replies; runner runs the picked one's do.
     choice: async (step, shown) => {
-      return engine.talk.choose(step.ask ?? null, shown.map((r) => r.say), null, null);
+      return engine.talk.choose(step.ask ?? null, shown.map((r) => r.say));
     },
     // hint: a short line over the map.
     hint: async (step) => {
-      await engine.talk.hint(step.hint, step.ms ?? null);
+      await engine.talk.hint(step.hint, step.ms ?? engine.config.HINT_MS);
     },
     // wait: pause by the clock.
     wait: async (step) => {
@@ -94,8 +107,9 @@ function handlersFor(engine) {
         if (p.map === engine.map.current().id) {
           await engine.actors.put(step.place, p.x, p.y, step.facing ?? p.facing, step.pose ?? null);
           heroMoved(step.place);
+        } else {
+          throw new Error('place on another map: "' + step.at + '"');
         }
-        // On another map: do nothing (the pack's places draw people when that map is entered).
       }
     },
     // move: walk along a path or to a place.
@@ -104,12 +118,14 @@ function handlersFor(engine) {
         for (const dir of step.path) {
           await engine.actors.step(step.move, dir);
         }
-      } else {
+      } else if (step.to) {
         const p = resolve(engine.content, step.to);
         if (p.map !== engine.map.current().id) {
           throw new Error('not on this map: "' + step.to + '"');
         }
         await engine.actors.walkTo(step.move, p.x, p.y);
+      } else {
+        throw new Error('move needs a path or to: "' + step.move + '"');
       }
       heroMoved(step.move);
     },
@@ -127,21 +143,49 @@ function handlersFor(engine) {
         heroMoved(engine.content.cast.hero.id);
       }
     },
-    // scene: not a command — the runner asks it for run.
-    scene: (id) => engine.content.pack.scenes[id],
-    // sound, loop, cover: placeholders until audio.js and cover page come (card V2MA).
-    sound: async () => {},  // replaced by audio.js (card V2MA)
-    loop: async () => {},   // replaced by audio.js (card V2MA)
-    cover: async () => {},  // replaced by cover page (card V2MA)
-    // open: a placeholder until the pages come (cards V2PA/V2PB); without it the bookshelf in Rowan's house threw "unknown command".
-    open: async () => {},
+    // scene: not a command — the runner asks it for run; throws for unknown id.
+    scene: (id) => {
+      const s = engine.content.pack.scenes[id];
+      if (!s) throw new Error('unknown scene: "' + id + '"');
+      return s;
+    },
+    // sound, loop: play audio from audio.js.
+    sound: async (step) => {
+      engine.audio.sound(step.sound);
+    },
+    loop: async (step) => {
+      engine.audio.loop(step.loop);
+    },
+    // cover, open: a page pushes its own mode and resolves when it is closed; the script waits for it (every command waits for the
+    // one before, D20), so the walk does not come back under a shop or a book, and New game enters the map only after the cover.
+    cover: async (step) => {
+      await engine.pages.openCover(engine, { id: step.cover });
+    },
+    open: async (step) => {
+      if (step.open === 'shop') {
+        await engine.pages.openShop(engine, step.with);
+      } else if (step.open === 'book') {
+        await engine.pages.openBook(engine, step.with);
+      } else {
+        throw new Error('unknown page: "' + step.open + '"');
+      }
+    },
+    // battle: the win/lose branch runs in place, before this handler resolves (waiting on engine.runner.run would queue it behind
+    // the script running this handler), through one inner runner of the same table, made the first time, with no input.
+    battle: async (step) => {
+      const r = await engine.battle.fight(step.battle, { boss: !!step.boss, as: step.as ?? null });
+      const branch = r === 'won' ? step.win : r === 'lost' ? step.lose : null;
+      if (!branch) return;
+      if (!inner) inner = createRunner(handlers, (when) => cond(when, engine.state, engine.content.pack.quests));
+      await inner.run(branch);
+    },
   };
   for (const word of EFFECTS) handlers[word] = effect;
   return handlers;
 }
 
 /**
- * Start the engine: boot the screen, create subsystems, push the walking mode,
+ * Start the engine: boot the screen, create subsystems, open the title,
  * and return a ready engine object. Nothing runs when the file is imported —
  * only `start()` starts the game.
  */
@@ -153,55 +197,114 @@ export async function start() {
   // 2. Boot the screen with onFrame as the frame callback.
   screen = await boot(config, onFrame);
 
-  // 3. Create text, drawing, and effects subsystems.
+  // 3. Create text and drawing subsystems.
   text = createText(screen);
   draw = createDraw(screen);
-  fx = createFx(screen, draw, clock);
 
-  // 4. Load content, create state, create RNG.
-  content = await loadContent(screen.getJson);
+  // 4. Declare engine before fx so extras can reference it.
+  let engine;
+
+  // 5. Create effects subsystem with extras that read engine at call time.
+  fx = createFx(screen, draw, clock, { random: () => engine.rng.next(), sound: (id) => engine.audio.sound(id) });
+
+  // 6. Load content, create state, create RNG.
+  content = await loadContent((p) => screen.getJson(p));
   state = newState(content.game, content.srd.rules);
-  rng = makeRng(state.rng);
 
-  // 5. Assemble the full engine (D0).
+  // 7. Assemble the full engine (D0).
   engine = {
-    config, content, state, clock, rng, screen, text, draw, fx, input,
-    audio: null, map: null, actors: null, talk: null, runner: null,
-    triggers: null, walk: null, battle: null, defeat: null, hud: null,
-    pages: {}, ready: false,
+    config, content, state, clock, rng: makeRng(state.rng), screen, text, draw, fx, input,
+    storage: globalThis.localStorage, ready: false,
+    pages: { parts, openTitle, openCredits, openMenu, openJournal, openSave, openItems, openGear,
+      openSheet, openShop, openCover, openBook },
   };
 
-  // 6. Create the systems in order: map, actors, talk, triggers, walk, hud.
+  // 8. Create the systems in order: audio, map, actors, talk, runner, triggers, walk, battle, defeat, hud.
+  engine.audio = createAudio(screen, content.audio);
   engine.map = createMap(engine);
   engine.actors = createActors(engine);
   engine.talk = createTalk(engine);
+  engine.runner = createRunner(buildHandlers(engine), (when) => cond(when, engine.state, engine.content.pack.quests), input);
   engine.triggers = createTriggers(engine);
   engine.walk = createWalk(engine);
+  engine.battle = createBattle(engine);
+  engine.defeat = createDefeat(engine);
   engine.hud = createHud(engine);
 
-  // 7. Create the runner with the real handler table (step 606).
-  engine.runner = createRunner(
-    handlersFor(engine),
-    (when) => cond(when, engine.state, engine.content.pack.quests),
-    input,
-  );
-
-  // 8. Push the walking mode (from systems/walk.js) and install the hook.
-  input.push(engine.walk.mode);
+  // 9. Install the hook and mark ready.
   installHook(engine);
-
-  // 9. New game: run the pack's start script under black, then enter the start place.
-  await fx.fade('out', 1);
-  await engine.runner.run(content.pack.start || []);
-
-  // 10. Enter the start place (fades in Rowan on the map).
-  await engine.walk.enter(content.game.start.at, null);
-
-  // 11. Draw the HUD (place name, gold, HP, XP).
-  await engine.hud.refresh();
-
-  // 12. Wait for the next frame, mark ready, return the engine.
   await clock.after(0);
   engine.ready = true;
+
+  // 10. The play starts without start() waiting for it: start() resolves with the engine while the title is up (D37; the page and
+  // the review harness read the engine then). The title resolves 'new' or 'continue'; an error is logged, not lost.
+  (async () => {
+    const pick = await engine.pages.openTitle(engine);
+    if (pick === 'continue') await continueGame(engine);
+    else await newGame(engine);
+  })().catch((e) => console.error(e));
+
   return engine;
+}
+
+/**
+ * New game: run the pack's start script, enter the start place,
+ * set Rowan's facing, show the HUD, then push the walking mode.
+ */
+export async function newGame(engine) {
+  // Run the pack's start script (cover is shown over the title's black).
+  await engine.runner.run(engine.content.pack.start || []);
+
+  // Enter the start place on the map.
+  await engine.walk.enter(engine.content.game.start.at, null);
+
+  // Set Rowan's facing if specified in game.start.
+  if (engine.content.game.start.facing) {
+    const heroId = engine.content.cast.hero.id;
+    engine.actors.face(heroId, engine.content.game.start.facing);
+    const pos = engine.actors.where(heroId);
+    if (pos) {
+      const [map] = engine.content.game.start.at.split('#');
+      setAt(engine.state, map, pos.x, pos.y, engine.content.game.start.facing);
+    } else {
+      setAt(engine.state, engine.state.at.map, engine.state.at.x, engine.state.at.y, engine.content.game.start.facing);
+    }
+  }
+
+  // Show the HUD (place name, gold, HP, XP).
+  await engine.hud.show(true);
+
+  // Push the walking mode last, so the game is idle only once the HUD is drawn.
+  engine.input.push(engine.walk.mode);
+}
+
+/**
+ * Continue from a save: read the save, restore state and RNG,
+ * enter the saved place, show the HUD, then push the walking mode.
+ * Does not run the start script.
+ */
+export async function continueGame(engine) {
+  const r = readSave(engine.storage, engine.content);
+  if (!r) throw new Error('no save to continue');
+
+  // Restore state and RNG from the save.
+  engine.state = r.state;
+  engine.rng = makeRng(r.state.rng);
+
+  // Log dropped items if any.
+  if (r.dropped && r.dropped.length > 0) {
+    console.log('dropped: ' + r.dropped.join(', '));
+  }
+
+  // Rowan wears what the save says he wears: the sheet is the actors' own, not in the state, so it would stay the last one drawn.
+  if (engine.actors.setOutfit) await engine.actors.setOutfit(outfit(engine.state.hero, engine.content.items, engine.content.cast));
+
+  // Enter the saved place.
+  await engine.walk.enter(engine.state.at, null);
+
+  // Show the HUD.
+  await engine.hud.show(true);
+
+  // Push the walking mode.
+  engine.input.push(engine.walk.mode);
 }

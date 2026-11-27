@@ -1,0 +1,134 @@
+{
+ "type": "map",
+ "version": "1.10",
+ "tiledversion": "1.10.2",
+ "orientation": "orthogonal",
+ "renderorder": "right-down",
+ "width": 8,
+ "height": 6,
+ "tilewidth": 16,
+ "tileheight": 16,
+ "infinite": false,
+ "properties": [
+  {
+   "name": "id",
+   "type": "string",
+   "value": "field"
+  },
+  {
+   "name": "name",
+   "type": "string",
+   "value": "The Field"
+  },
+  {
+   "name": "made",
+   "type": "string",
+   "value": "test"
+  }
+ ],
+ "tilesets": [
+  {
+   "firstgid": 1,
+   "name": "walk",
+   "image": "walk.png",
+   "imagewidth": 64,
+   "imageheight": 16,
+   "tilewidth": 16,
+   "tileheight": 16,
+   "tilecount": 4,
+   "columns": 4
+  }
+ ],
+ "layers": [
+  {
+   "type": "imagelayer",
+   "name": "ground",
+   "image": "../../assets/maps/rowan-house.png"
+  },
+  {
+   "type": "tilelayer",
+   "name": "walk",
+   "width": 8,
+   "height": 6,
+   "visible": false,
+   "data": [
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    2,
+    2,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    2,
+    2,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    2,
+    2,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2
+   ]
+  },
+  {
+   "type": "objectgroup",
+   "name": "places",
+   "objects": [
+    {
+     "name": "wheat",
+     "type": "zone",
+     "x": 48,
+     "y": 16,
+     "width": 48,
+     "height": 64
+    },
+    {
+     "name": "start",
+     "type": "spot",
+     "x": 32,
+     "y": 32,
+     "point": true
+    },
+    {
+     "name": "corner",
+     "type": "spot",
+     "x": 16,
+     "y": 64,
+     "point": true
+    }
+   ]
+  }
+ ]
+}
