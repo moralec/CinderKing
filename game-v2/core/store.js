@@ -14,14 +14,50 @@ const SAVE_KEYS = [
 
 /** Returns true when storage has a save this game can read. */
 export function hasSave(storage) {
-  const text = storage.getItem(SAVE_KEY);
-  if (typeof text !== 'string' || text.length === 0) return false;
+  return parse(storage.getItem(SAVE_KEY)) !== null;
+}
+
+// The save under the key as an object of SAVE_VERSION, or null when there is none this game can read: no text, broken JSON, not a
+// plain object, a version outside 1..SAVE_VERSION, or (after upgrading) a key of A7 missing or of the wrong kind. hasSave and readSave
+// share it, so the title offers Continue exactly when the load will work; a parseable but broken save (`"bag": "x"`) made readSave
+// throw on `delete` and `{"save": 2}` loaded a state with no hero.
+function parse(text) {
+  if (typeof text !== 'string' || text.length === 0) return null;
   let obj;
-  try { obj = JSON.parse(text); } catch { return false; }
-  if (typeof obj !== 'object' || obj === null || Array.isArray(obj)) return false;
+  try { obj = JSON.parse(text); } catch { return null; }
+  if (!isObj(obj)) return null;
   const v = obj.save;
-  if (typeof v !== 'number' || !Number.isInteger(v) || v < 1 || v > SAVE_VERSION) return false;
-  return true;
+  if (typeof v !== 'number' || !Number.isInteger(v) || v < 1 || v > SAVE_VERSION) return null;
+  while (obj.save < SAVE_VERSION) {
+    const n = obj.save;
+    if (!UPGRADES[n - 1]) throw new Error(`no upgrade for save version ${n}`);
+    obj = UPGRADES[n - 1](obj);
+    if (!isObj(obj) || obj.save !== n + 1) {
+      throw new Error(`upgrade of save version ${n} gave version ${isObj(obj) ? obj.save : obj}, expected ${n + 1}`);
+    }
+  }
+  return broken(obj) ? null : obj;
+}
+
+const isObj = (x) => typeof x === 'object' && x !== null && !Array.isArray(x);
+const isNum = (x) => typeof x === 'number' && Number.isFinite(x);
+const isPos = (x) => x === null || isNum(x);
+const isStrList = (x) => Array.isArray(x) && x.every((s) => typeof s === 'string');
+
+// What is wrong with a save of SAVE_VERSION (A7), or '' when nothing is. Only the kinds the game relies on are checked.
+function broken(s) {
+  const at = s.at, hero = s.hero;
+  if (!isObj(at) || typeof at.map !== 'string' || !isPos(at.x) || !isPos(at.y)) return 'at';
+  if (!isObj(hero) || !isObj(hero.stats) || !isObj(hero.worn) || !Number.isInteger(hero.level) || !isNum(hero.xp)) return 'hero';
+  if (!(hero.hp === null || isNum(hero.hp))) return 'hero.hp';
+  if (!isObj(s.bag) || !Object.values(s.bag).every((n) => Number.isInteger(n) && n > 0)) return 'bag';
+  if (!isNum(s.gold) || s.gold < 0) return 'gold';
+  if (!isStrList(s.flags) || !isStrList(s.used)) return 'flags';
+  if (!isObj(s.quests) || !Object.values(s.quests).every(isObj)) return 'quests';
+  if (!isObj(s.notes) || !Object.values(s.notes).every(isStrList)) return 'notes';
+  if (!isObj(s.seen) || !isStrList(s.seen.covers) || !isObj(s.seen.lines)) return 'seen';
+  if (!Number.isInteger(s.rng)) return 'rng';
+  return '';
 }
 
 /** Writes a save to storage. Returns true on success, false on failure. */
@@ -61,32 +97,9 @@ export function readSave(storage, content) {
     throw new Error(`game save version ${content.game.save} does not match store version ${SAVE_VERSION}`);
   }
 
-  // 2. Read the text; no save → null.
-  const text = storage.getItem(SAVE_KEY);
-  if (typeof text !== 'string' || text.length === 0) return null;
-  let state;
-  try {
-    state = JSON.parse(text);
-  } catch {
-    return null;
-  }
-  if (typeof state !== 'object' || state === null) return null;
-  // Version above SAVE_VERSION: no save this game can read.
-  const v = state.save;
-  if (typeof v !== 'number' || !Number.isInteger(v) || v < 1 || v > SAVE_VERSION) return null;
-
-  // 3. Upgrade step by step.
-  while (state.save < SAVE_VERSION) {
-    const idx = state.save - 1;
-    if (!UPGRADES[idx]) {
-      throw new Error(`no upgrade for version ${state.save}`);
-    }
-    const next = UPGRADES[idx](state);
-    if (next.save !== state.save + 1) {
-      throw new Error(`upgrade produced version ${next.save}, expected ${state.save + 1}`);
-    }
-    state = next;
-  }
+  // 2-3. Read the text, upgraded step by step and checked; no save this game can read -> null (exactly when hasSave is false).
+  const state = parse(storage.getItem(SAVE_KEY));
+  if (state === null) return null;
 
   const dropped = [];
 
@@ -119,9 +132,11 @@ export function readSave(storage, content) {
       dropped.push(`quest:${id}`);
     }
   }
+  // A quest that is only in notes is dropped and listed too (card 641: "listed once").
   for (const id of Object.keys(state.notes || {})) {
     if (!content.pack.quests[id]) {
       delete state.notes[id];
+      dropped.push(`quest:${id}`);
     }
   }
 

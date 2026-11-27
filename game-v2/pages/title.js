@@ -107,10 +107,15 @@ export async function openTitle(engine) {
   const sparksCfg = title.sparks;
   const t0 = engine.clock.now();
 
+  // Keys are taken only once the entries are drawn: a key while the art loaded reached `cursor` and `entries` before their `let` and
+  // `const` lines ran and threw a ReferenceError out of the input's press.
+  let ready = false;
+
   // 1. Push mode and hide HUD
   const mode = {
     name: 'title',
     press(action) {
+      if (!ready) return;
       if (action === 'up' || action === 'down') {
         cursor = cursor + (action === 'up' ? -1 : 1);
         if (cursor < 0) cursor = entries.length - 1;
@@ -134,7 +139,15 @@ export async function openTitle(engine) {
   g.add(back);
 
   // 4. Draw the art
-  const artHandle = await icon(engine, title.art.at, title.art.icon);
+  // A picture that fails must not leave the title's mode on the stack, taking every key for good: undo, then fail.
+  let artHandle;
+  try {
+    artHandle = await icon(engine, title.art.at, title.art.icon);
+  } catch (e) {
+    g.destroy();
+    engine.input.pop(mode);
+    throw e;
+  }
   g.add(artHandle);
 
   // 5. Draw the tagline (3 centred rows)
@@ -167,6 +180,7 @@ export async function openTitle(engine) {
     }
   }
   drawEntries();
+  ready = true;
 
   // 7. Draw sparks
   const sparkColor = parseInt(sparksCfg.ink.slice(1), 16);

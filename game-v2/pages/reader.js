@@ -111,8 +111,9 @@ export async function openBook(engine, { text }) {
         if (chapterView) {
           close();
         } else {
+          // B goes back to the chapters with the cursor on the chapter last read (card 659), not on the first.
           chapterView = true;
-          buildChapterView(false);
+          buildChapterView(true);
         }
       }
     }
@@ -153,6 +154,13 @@ export async function openCover(engine, { id }) {
   // Helper: hex string to number.
   const hex = (s) => parseInt(s.slice(1), 16);
 
+  // The page contract: push the mode and hide the HUD first. They came after the picture's load, so for that time the arrows still
+  // walked Rowan on the map under the cover and the HUD stayed up. Keys are ignored until the cover is drawn (card 660).
+  let coverDrawn = false;
+  const mode = { name: 'page:cover', press(action) { onPress(action); } };
+  engine.input.push(mode);
+  if (engine.hud) engine.hud.show(false);
+
   const pageGroup = group();
 
   // 1. Black background (stays through the whole page).
@@ -163,7 +171,15 @@ export async function openCover(engine, { id }) {
   pageGroup.add(coverGroup);
 
   // Load and draw the cover picture.
-  await engine.screen.loadImage('cover:' + id, cover.image);
+  // A picture that fails to load must not leave the mode on the stack (nothing would ever pop it): undo, then fail naming it.
+  try {
+    await engine.screen.loadImage('cover:' + id, cover.image);
+  } catch (e) {
+    pageGroup.destroy();
+    engine.input.pop(mode);
+    if (engine.input.top() && engine.input.top().name === 'walk' && engine.hud) engine.hud.show(true);
+    throw new Error(`cover "${id}": cannot load ${cover.image}: ${e && e.message}`);
+  }
   coverGroup.add(engine.draw.image('page', 'cover:' + id, L.image[0], L.image[1]));
 
   // Dark band over the picture top.
@@ -187,7 +203,7 @@ export async function openCover(engine, { id }) {
   // State for chronicle pages.
   let chronicleGroup = null;
   let pageIndex = 0;
-  let coverDrawn = true; // cover is drawn after the await above.
+  coverDrawn = true;
 
   function showChroniclePage() {
     if (chronicleGroup) chronicleGroup.destroy();
@@ -204,9 +220,7 @@ export async function openCover(engine, { id }) {
     }
   }
 
-  const mode = {
-    name: 'page:cover',
-    press(action) {
+  function onPress(action) {
       if (action !== 'a' || !coverDrawn) return;
 
       if (cover.chronicle && cover.chronicle.length > 0) {
@@ -226,11 +240,7 @@ export async function openCover(engine, { id }) {
         // No chronicle: close immediately.
         close();
       }
-    },
-  };
-
-  engine.input.push(mode);
-  if (engine.hud) engine.hud.show(false);
+  }
 
   let resolvePromise;
   const promise = new Promise((resolve) => {

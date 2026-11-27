@@ -10,6 +10,17 @@ function canWear(item) {
   return item.slot || ['weapon', 'armor', 'shield'].includes(item.kind);
 }
 
+// The slot a thing is worn in (the same rule as bag.wear and hero.whatIf), or null.
+function slotOf(item) {
+  return item.slot || (['weapon', 'armor', 'shield'].includes(item.kind) ? item.kind : null);
+}
+
+// A potion is drunk only when it heals by dice. The Moonpetal Draught is a quest thing of kind 'potion' with no effect: A on it threw
+// "Cannot read properties of undefined (reading 'heal')", and a potion that did something else would have been used up for nothing.
+function drinkable(item) {
+  return item.kind === 'potion' && !!item.effect && typeof item.effect.heal === 'string';
+}
+
 /**
  * Build entries for the list: headings + rows, worn first then bag.
  * If `onlyGear` is true, only include items that can be worn.
@@ -29,13 +40,13 @@ function buildEntries(state, items, T, onlyGear) {
     }
   }
 
-  const bag = bagRows.filter(r => !r.worn);
+  // On the Gear page only what can be worn; the heading only when a row follows it. A Bag heading with no rows under it left the
+  // cursor nothing to rest on, and the opening loop below went round for ever (Gear with only a potion in the bag froze the game).
+  const bag = bagRows.filter(r => !r.worn && !(onlyGear && !canWear(items[r.id])));
   if (bag.length > 0) {
     entries.push({ type: 'heading', text: T.bag });
     isHeading.push(true);
     for (const r of bag) {
-      const item = items[r.id];
-      if (onlyGear && !canWear(item)) continue;
       const text = r.count > 1 ? `${r.name} x${r.count}` : r.name;
       entries.push({ type: 'row', text, id: r.id, worn: false, kind: r.kind });
       isHeading.push(false);
@@ -86,17 +97,12 @@ function openPage(engine, modeName, title, onlyGear) {
   const lines = L.lines.map(at => g.add(label(engine, at, '')));
 
   // Empty bag: write "Nothing here." at list corner
-  if (entries.length === 0) {
-    g.add(label(engine, [L.list[0], L.list[1]], T.empty));
-  }
+  // (always there, '' while there are rows: drinking the last potion empties the page, card 653)
+  const emptyLabel = g.add(label(engine, [L.list[0], L.list[1]], entries.length === 0 ? T.empty : ''));
 
   // Move cursor to first row (skip any leading heading)
   if (entries.length > 0) {
-    let cursorIdx = 0;
-    while (cursorIdx < entries.length && isHeading[cursorIdx]) {
-      theList.move(1);
-      cursorIdx = theList.index();
-    }
+    skipHeadings(1);
     updateLine();
   }
 
@@ -111,37 +117,24 @@ function openPage(engine, modeName, title, onlyGear) {
     }
     const entry = entries[idx];
     // First line: what action A will take
+    const it = items[entry.id];
     if (entry.worn) {
       lines[0].set(T.do.off);
-    } else if (onlyGear) {
-      const item = items[entry.id];
-      const slot = item.slot || (['weapon', 'armor', 'shield'].includes(item.kind) ? item.kind : null);
-      if (slot) {
-        lines[0].set(T.do[slot]);
-      } else {
-        lines[0].set(T.do.none);
-      }
+    } else if (!onlyGear && drinkable(it)) {
+      lines[0].set(T.do.potion);
+    } else if (!onlyGear && it.read !== undefined) {
+      lines[0].set(T.do.note);
+    } else if (slotOf(it)) {
+      // A ring, cloak or other slot with no word of its own says the armour's word ("A: wear"), not "undefined".
+      lines[0].set(T.do[slotOf(it)] ?? T.do.armor);
     } else {
-      if (entry.kind === 'potion') {
-        lines[0].set(T.do.potion);
-      } else if (items[entry.id] && items[entry.id].read !== undefined) {
-        lines[0].set(T.do.note);
-      } else {
-        const item = items[entry.id];
-        const slot = item.slot || (['weapon', 'armor', 'shield'].includes(item.kind) ? item.kind : null);
-        if (slot) {
-          lines[0].set(T.do[slot]);
-        } else {
-          lines[0].set(T.do.none);
-        }
-      }
+      lines[0].set(T.do.none);
     }
     // Second line: what wearing gear would change
     if (entry.worn) {
       lines[1].set('');
     } else {
-      const item = items[entry.id];
-      const slot = item.slot || (['weapon', 'armor', 'shield'].includes(item.kind) ? item.kind : null);
+      const slot = slotOf(items[entry.id]);
       if (slot) {
         const d = derive(hero, items, rules);
         const w = whatIf(hero, entry.id, items, rules);
@@ -167,6 +160,9 @@ function openPage(engine, modeName, title, onlyGear) {
     entries.push(...newEntries);
     isHeading.push(...newIsHeading);
     theList.setRows(entries.map(e => e.text));
+    // The rows move (a worn thing goes to the top): the cursor never rests on a heading (card 654), going down, or up from the end.
+    skipHeadings(theList.index() === entries.length - 1 ? -1 : 1);
+    emptyLabel.set(entries.length === 0 ? T.empty : '');
   }
 
   // Helper: skip past headings in the given direction
@@ -193,7 +189,7 @@ function openPage(engine, modeName, title, onlyGear) {
       if (idx >= entries.length || isHeading[idx]) return;
       const entry = entries[idx];
 
-      if (!onlyGear && entry.kind === 'potion') {
+      if (!onlyGear && drinkable(items[entry.id])) {
         const item = items[entry.id];
         const d = derive(hero, items, rules);
         if (hero.hp === null) hero.hp = d.maxHp;
@@ -211,26 +207,22 @@ function openPage(engine, modeName, title, onlyGear) {
         lines[1].set(noteRows[1] ? noteRows[1].text : '');
         lines[2].set(noteRows[2] ? noteRows[2].text : '');
       } else if (entry.worn) {
-        // Take off worn gear
-        const item = items[entry.id];
-        const slot = item.slot || (['weapon', 'armor', 'shield'].includes(item.kind) ? item.kind : null);
+        // Take off worn gear, from the slot it is actually worn in.
+        const slot = Object.keys(hero.worn).find((k) => hero.worn[k] === entry.id);
         takeOff(state, slot);
         rebuild();
-        lines[0].set('');
-        lines[1].set('');
         lines[2].set('');
+        updateLine();                  // card 655: "the entries and lines again" (they were left empty)
         engine.actors.setOutfit(outfit(hero, items, engine.content.cast));
       } else {
         // Wear gear from the bag
         const item = items[entry.id];
-        const slot = item.slot || (['weapon', 'armor', 'shield'].includes(item.kind) ? item.kind : null);
-        if (slot) {
+        if (slotOf(item)) {
           wear(state, entry.id, item);
           engine.triggers.fire('wear', { item: entry.id });
           rebuild();
-          lines[0].set('');
-          lines[1].set('');
           lines[2].set('');
+          updateLine();
           engine.actors.setOutfit(outfit(hero, items, engine.content.cast));
         }
       }

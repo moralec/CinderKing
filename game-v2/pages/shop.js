@@ -98,6 +98,7 @@ export async function openShop(engine, { shop }) {
       return;
     }
     const w = wareList[idx];
+    if (!w) { lines[1].set(''); return; }
     const item = items[w.id];
     const slot = item.slot || (item.kind === 'weapon' || item.kind === 'armor' || item.kind === 'shield' ? item.kind : null);
     if (!slot) {
@@ -137,12 +138,13 @@ export async function openShop(engine, { shop }) {
     theList.setRows(rows);
     theList.move(-theList.index());
     lines[0].set('');
-    lines[1].set('');
+    writeComparison(0);            // card 658: the second line is written again on switching lists (it was left empty)
     emptyLabel.set('');
   }
 
-  // Third line always shows keys
+  // Third line always shows keys; the second, what the first ware changes, from the opening (card 658)
   lines[2].set(T.keys);
+  writeComparison(0);
 
   function press(action) {
     if (action === 'up' || action === 'down') {
@@ -177,6 +179,7 @@ export async function openShop(engine, { shop }) {
         }
       } else {
         const idx = theList.index();
+        if (!wareList[idx]) return;  // a shop with no wares: nothing to ask about
         if (askedIndex === idx) {
           // Second A on same row: buy
           const w = wareList[idx];

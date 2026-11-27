@@ -23,10 +23,13 @@ export async function openSheet(engine) {
   let _resolve;
   const closed = new Promise((r) => { _resolve = r; });
 
+  // Keys before the drawing has finished are ignored (card 650): a B while the portrait loaded closed the page, and the rest was then
+  // drawn into the freed group and stayed on the screen over the map for good.
+  let drawn = false;
   const mode = {
     name: 'page:sheet',
     press(action) {
-      if (action === 'b') {
+      if (action === 'b' && drawn) {
         g.destroy();
         engine.input.pop(mode);
         if (engine.input.top() && engine.input.top().name === 'walk' && engine.hud) {
@@ -57,7 +60,14 @@ export async function openSheet(engine) {
   }));
 
   // 4. Rowan's portrait (64x64, over the square).
-  g.add(await portrait(engine, L.portrait, engine.content.cast.hero.id, 'calm'));
+  // A picture that fails must not leave the sheet's mode on the stack (B is ignored until drawn, so nothing would pop it).
+  const undo = (e) => {
+    g.destroy();
+    engine.input.pop(mode);
+    if (engine.input.top() && engine.input.top().name === 'walk' && engine.hud) engine.hud.show(true);
+    throw e;
+  };
+  g.add(await portrait(engine, L.portrait, engine.content.cast.hero.id, 'calm').catch(undo));
 
   // 5. Name and level.
   g.add(label(engine, L.name, tpl(T.title, { name: hero.name, cls: hero.cls })));
@@ -68,7 +78,7 @@ export async function openSheet(engine) {
   const goldX = W - L.gold.right;
   g.add(label(engine, [goldX, L.gold.y], gold, { right: true }));
   const coinX = W - L.gold.right - engine.text.width(gold) - L.gold.coin_dx;
-  g.add(await icon(engine, [coinX, L.gold.coin_y], 'ui:coin'));
+  g.add(await icon(engine, [coinX, L.gold.coin_y], 'ui:coin').catch(undo));
 
   // 7. XP and HP bars, labels, values, and rule lines.
   const d = derive(hero, engine.content.items, engine.content.srd.rules);
@@ -128,14 +138,16 @@ export async function openSheet(engine) {
   });
 
   // 10. Right column: Attack, Damage, AC, Speed.
-  g.add(label(engine, [L.right.x, L.right.attack], `Attack +${d.attack}`));
-  g.add(label(engine, [L.right.x, L.right.damage], `Damage ${d.damage}`));
-  g.add(label(engine, [L.right.x, L.right.ac], `Armor Class ${d.ac}`));
-  g.add(label(engine, [L.right.x, L.right.speed],
-    `Speed ${engine.content.game.start.hero.speed} ft`));
+  // The words are texts.sheet's rows (card 652; D0: no words in code); the attack signed as the modifiers are ("+5", "-1", never "+-1").
+  const signed = (n) => (n >= 0 ? '+' : '') + n;
+  g.add(label(engine, [L.right.x, L.right.attack], tpl(T.attack_row, { attack: signed(d.attack) })));
+  g.add(label(engine, [L.right.x, L.right.damage], tpl(T.damage_row, { damage: d.damage })));
+  g.add(label(engine, [L.right.x, L.right.ac], tpl(T.ac_row, { ac: d.ac })));
+  g.add(label(engine, [L.right.x, L.right.speed], tpl(T.speed_row, { speed: engine.content.game.start.hero.speed })));
 
   // 11. Foot.
   g.add(label(engine, L.foot, T.foot, { ink: soft }));
 
+  drawn = true;
   return closed;
 }

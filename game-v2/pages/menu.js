@@ -26,8 +26,10 @@ export async function openMenu(engine) {
   }
 
   return new Promise((resolve) => {
-    // Mutable references for redraw.
+    // Mutable references for redraw. `busy` while a page the menu opened is open: keys that still reach the menu do nothing (card 644);
+    // without it a second A opened a second page and a B popped the menu from under the page ("not the top mode").
     let currentGroup, currentList, currentHelpLabel;
+    let busy = false;
 
     // Draw the menu into currentGroup.
     function drawMenu(restoreIdx) {
@@ -58,6 +60,7 @@ export async function openMenu(engine) {
     const mode = {
       name: 'page:menu',
       async press(action) {
+        if (busy) return;
         switch (action) {
           case 'up':
             currentList.move(-1);
@@ -73,9 +76,14 @@ export async function openMenu(engine) {
             // Await the page (its own mode is on top, so menu gets no keys).
             const entry = menu.entries[currentList.index()];
             const openName = 'open' + entry.charAt(0).toUpperCase() + entry.slice(1);
-            await engine.pages[openName](engine);
-            // Redraw the menu with the cursor on the same entry.
-            drawMenu(currentList.index());
+            busy = true;
+            try {
+              await engine.pages[openName](engine);
+            } finally {
+              // Redraw the menu with the cursor on the same entry, even when the page failed (else the menu was left blank).
+              busy = false;
+              drawMenu(currentList.index());
+            }
             break;
           }
           case 'b':
@@ -141,9 +149,11 @@ export async function openJournal(engine) {
           lines.push({ text: r.text, ink: layouts.parts.ink, indent: r.indent });
         }
       }
-      // Notes.
+      // Notes, cut into rows like the rest (card 645): a note longer than a row ran off the panel.
       for (const note of q.notes) {
-        lines.push({ text: note, ink: layouts.parts.ink, indent: false });
+        for (const r of rows(note, journalLayout.cols, journalLayout.cols, 0)) {
+          lines.push({ text: r.text, ink: layouts.parts.ink, indent: r.indent });
+        }
       }
     }
   }
