@@ -15,6 +15,13 @@ function alphaOf(a) {
   throw new Error(`unknown alpha: "${a}"`);
 }
 
+// How much bigger a picture is drawn: a number above 0 (left out: 1). The battle draws Rowan and the foe at 2x (ref-battle.png).
+function scaleOf(s) {
+  if (s === undefined || s === null) return 1;
+  if (typeof s === 'number' && Number.isFinite(s) && s > 0) return s;
+  throw new Error(`unknown scale: "${s}"`);
+}
+
 export function createDraw(screen) {
   // The parts of this drawer that are not destroyed, in draw order. One list per drawer (not one per module), and a destroyed
   // part leaves it, so the list does not grow for the whole session (DESIGN 7.5).
@@ -98,6 +105,7 @@ export function createDraw(screen) {
   // The methods only pictures have; a crop stays when the frame changes.
   function pictureMethods(item, isSprite) {
     const m = {
+      // The crop is in the picture's own pixels (Phaser's setCrop is), so a scaled picture lists its crop scaled in drawn().
       crop(nx, ny, nw, nh) { item.crop = {x: nx, y: ny, w: nw, h: nh}; item.g.setCrop(nx, ny, nw, nh); },
     };
     if (isSprite) m.frame = (n) => { checkFrame(item.id, n); item.g.setFrame(n); };
@@ -109,27 +117,31 @@ export function createDraw(screen) {
     if (!screen.has(key)) throw new Error(`unknown key: "${key}"`);
     if (kind === 'sprite') checkFrame(key, frame);
     const alpha = alphaOf(opts?.alpha);
+    const scale = scaleOf(opts?.scale);
     const g = kind === 'sprite' ? screen.scene.add.sprite(x, y, key, frame) : screen.scene.add.image(x, y, key);
     g.setOrigin(0, 0);
     g.setAlpha(alpha);
-    const item = {kind, id: key, g, layer, x, y, w: g.displayWidth, h: g.displayHeight, alpha, shown: true, dead: false,
+    // The scale was ignored before review 7: the battle's Rowan and foe came out half size, Rowan cut off at the screen's left.
+    g.setScale(scale);
+    const item = {kind, id: key, g, layer, x, y, w: g.displayWidth, h: g.displayHeight, alpha, scale, shown: true, dead: false,
       depth: undefined, crop: null};
     const methods = pictureMethods(item, kind === 'sprite');
     if (opts?.crop) methods.crop(opts.crop.x, opts.crop.y, opts.crop.w, opts.crop.h);
     return add(lay, item, methods);
   }
 
-  // A loaded picture at (x, y), its own size. opts: {alpha}.
+  // A loaded picture at (x, y), its own size times opts.scale. opts: {alpha, scale, crop}.
   function image(layer, key, x, y, opts) { return picture('image', layer, key, undefined, x, y, opts); }
 
-  // Frame `frame` of a loaded sheet at (x, y), the frame's size. opts: {alpha}.
+  // Frame `frame` of a loaded sheet at (x, y), the frame's size times opts.scale. opts: {alpha, scale, crop}.
   function sprite(layer, key, frame, x, y, opts) { return picture('sprite', layer, key, frame, x, y, opts); }
 
   // Every visible part, in draw order; for a cropped picture x/y/w/h are the visible part. Fresh objects each call.
   function drawn() {
     return items.filter(i => i.shown).map(i => {
       const c = i.crop;
-      if (c) return {kind: i.kind, id: i.id, x: i.x + c.x, y: i.y + c.y, w: c.w, h: c.h, layer: i.layer};
+      const k = i.scale ?? 1;
+      if (c) return {kind: i.kind, id: i.id, x: i.x + c.x * k, y: i.y + c.y * k, w: c.w * k, h: c.h * k, layer: i.layer};
       return {kind: i.kind, id: i.id, x: i.x, y: i.y, w: i.w, h: i.h, layer: i.layer};
     });
   }

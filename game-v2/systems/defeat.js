@@ -37,8 +37,11 @@ export function createDefeat(engine) {
     } else if (outcome === 'robbed') {
       goldTaken = Math.round(g * 50) / 100;
       addGold(engine.state, -goldTaken);
-      // Take one item from the bag (sorted, random pick)
-      const ids = Object.keys(engine.state.bag).filter((id) => engine.state.bag[id] > 0).sort();
+      // Take one thing from the bag (sorted, random pick): only a thing with a price (cost_gp), what a thief would sell. A quest
+      // thing has none (the Brass Key, the Moonpetal Draught, Father's Note): taking it would leave the story unable to go on.
+      const items = engine.content.items;
+      const ids = Object.keys(engine.state.bag)
+        .filter((id) => engine.state.bag[id] > 0 && items[id] && items[id].cost_gp != null).sort();
       if (ids.length > 0) {
         const idx = engine.rng.int(ids.length);
         remove(engine.state, ids[idx], 1);

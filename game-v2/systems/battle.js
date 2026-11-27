@@ -6,36 +6,27 @@ import { newFight, act, spoils } from '../core/battle-rules.js';
 import { derive, grantXp, outfit } from '../core/hero.js';
 import { add, remove, addGold } from '../core/bag.js';
 
-/** Resolve a wording from `battle.lines[kind]`, replacing placeholders. */
-function wording(lines, evt) {
-  const src = lines[Math.floor(Math.random() * lines.length)];
-  const heroName = evt.heroName || '{hero}';
-  const foeName = evt.foeName || '{foe}';
-  const FoeName = evt.FoeName || '{Foe}';
-  let s = src;
-  s = s.replace(/\{hero\}/g, heroName);
-  s = s.replace(/\{foe\}/g, foeName);
-  s = s.replace(/\{Foe\}/g, FoeName);
-  s = s.replace(/\{dmg\}/g, String(evt.dmg));
-  s = s.replace(/\{hp\}/g, String(evt.hp));
-  s = s.replace(/\{max\}/g, String(evt.max));
-  return s;
+/** Fill a wording's names and numbers. */
+function fill(src, evt) {
+  return src
+    .replace(/\{hero\}/g, evt.heroName)
+    .replace(/\{foe\}/g, evt.foeName)
+    .replace(/\{Foe\}/g, evt.FoeName)
+    .replace(/\{dmg\}/g, String(evt.dmg))
+    .replace(/\{hp\}/g, String(evt.hp))
+    .replace(/\{max\}/g, String(evt.max));
 }
 
-/** Pick a random wording from the list for `kind`, fill in names, and show it. */
-function tellStart(engine, f, heroName) {
-  const lines = engine.content.battle.lines.start;
-  if (!lines || lines.length === 0) {
-    throw new Error('no battle line: "start"');
-  }
-  const FoeName = f.as.charAt(0).toUpperCase() + f.as.slice(1);
-  const idx = engine.rng.int(lines.length);
-  const src = lines[idx];
-  let s = src;
-  s = s.replace(/\{hero\}/g, heroName);
-  s = s.replace(/\{foe\}/g, f.as);
-  s = s.replace(/\{Foe\}/g, FoeName);
-  return s;
+/** A wording of `lines` drawn with the game's dice (not Math.random: a seeded fight tells the same each time), filled in. */
+function wording(rng, lines, kind, evt) {
+  if (!lines || lines.length === 0) throw new Error('no battle line: "' + kind + '"');
+  return fill(lines[rng.int(lines.length)], evt);
+}
+
+// A potion is drunk only when it heals by dice: the same rule as pages/items.js (review 6). The Moonpetal Draught is a quest thing
+// of kind 'potion' with no effect; offered here, A on it threw "Cannot read properties of undefined (reading 'heal')".
+function drinkable(item) {
+  return !!item && item.kind === 'potion' && !!item.effect && typeof item.effect.heal === 'string';
 }
 
 /**
@@ -60,6 +51,7 @@ export function createBattle(engine) {
 
   let activeFlag = false;
   let toldLines = [];
+  let shownLines = [];   // the lines of the last turn: the log's rows show the last of them
   let lastRoll = null;
   let heroBar = null;
   let foeBar = null;
@@ -88,6 +80,16 @@ export function createBattle(engine) {
     if (!portraitEntry) {
       throw new Error('no portrait: "' + foeId + '"');
     }
+
+    // A fight starts clean. Before review 7 these lived on from the last fight: its result made the first A of the next fight close
+    // the screen at once, and its lines stayed in view().log.
+    toldLines = [];
+    shownLines = [];
+    lastRoll = null;
+    resultValue = null;
+    listOpen = false;
+    listHandle = null;
+    potions = [];
 
     // 2. Prepare fight data.
     const hero = engine.state.hero;
@@ -157,12 +159,13 @@ export function createBattle(engine) {
     groupHandle.add(engine.pages.parts.label(engine, foeLayout.name, f.as, { ink: inks.text }));
     foeBar = engine.pages.parts.bar(engine, foeLayout.bar, f.foeHp, foe.hp, inks.hp);
     groupHandle.add(foeBar);
-    groupHandle.add(engine.pages.parts.label(engine, foeLayout.ac, 'AC ' + foe.ac, { ink: inks.text, right: true }));
+    groupHandle.add(engine.pages.parts.label(engine, foeLayout.ac, content.texts.battle.ac.replace('{ac}', String(foe.ac)), { ink: inks.text, right: true }));
 
     // --- The hero panel ---
     groupHandle.add(engine.pages.parts.panel(engine, heroLayout.panel, { style: layouts.parts.card }));
     const heroLabel = hero.name || cast.hero.name;
-    const levelText = 'Lv ' + hero.level;
+    // The words come from texts.battle (D0: no word in code), as the card named them.
+    const levelText = content.texts.battle.level.replace('{level}', String(hero.level));
     groupHandle.add(engine.pages.parts.label(engine, heroLayout.name, heroLabel + ' ' + levelText, { ink: inks.text }));
     const hpInk = (hp / d.maxHp <= inks.low) ? inks.hp_low : inks.hp;
     heroBar = engine.pages.parts.bar(engine, heroLayout.bar, hp, d.maxHp, hpInk);
@@ -194,231 +197,132 @@ export function createBattle(engine) {
     }
 
     // 5. Tell the start.
-    const startLine = tellStart(engine, f, heroName);
-    logLabels[0].set(startLine);
+    const startLine = wording(engine.rng, battle.lines.start, 'start',
+      { heroName, foeName: f.as, FoeName: f.as.charAt(0).toUpperCase() + f.as.slice(1) });
     toldLines.push(startLine);
+    shownLines = [startLine];
+    logLabels[0].set(startLine);
 
     // 6. Push the battle mode.
+    const foeNames = { foeName: f.as, FoeName: f.as.charAt(0).toUpperCase() + f.as.slice(1), heroName };
+
+    // The lines of one event: its d20 line (when it rolled) and a wording of its kind. One telling for Attack, Item and Run, so a
+    // boss's answer to a Run is told too (before review 7 the boss branch told only "No running", the foe's blow hit silently).
+    function tellEvent(evt) {
+      const lines = [];
+      if (evt.roll != null) {
+        const isHero = evt.kind.startsWith('hero');
+        const bonus = isHero ? d.attack : foe.attacks[0].bonus;
+        lines.push(content.texts.battle.roll
+          .replace('{roll}', String(evt.roll))
+          .replace('{sign}', bonus >= 0 ? '+' : '-')
+          .replace('{bonus}', String(Math.abs(bonus)))
+          .replace('{total}', String(evt.roll + bonus))
+          .replace('{ac}', String(isHero ? foe.ac : d.ac)));
+        lastRoll = evt.roll;
+      }
+      lines.push(wording(engine.rng, battle.lines[evt.kind], evt.kind, Object.assign({ max: d.maxHp }, foeNames, evt)));
+      return lines;
+    }
+
+    // The log's rows show the last turn's lines (the last log.rows of them), from the first row down; rows left over are ''.
+    function showLast() {
+      const from = Math.max(0, shownLines.length - logLayout.rows);
+      for (let i = 0; i < logLayout.rows; i++) logLabels[i].set(shownLines[from + i] || '');
+    }
+
+    // After a turn of any kind: HP saved, bars and HP label, the telling, and the end of the fight when it is over.
+    function turn(events) {
+      engine.state.hero.hp = f.heroHp;
+      foeBar.set(f.foeHp, foe.hp);
+      const hpInk2 = (f.heroHp / d.maxHp <= inks.low) ? inks.hp_low : inks.hp;
+      heroBar.destroy();
+      heroBar = engine.pages.parts.bar(engine, heroLayout.bar, f.heroHp, d.maxHp, hpInk2);
+      groupHandle.add(heroBar);
+      heroHPLabel.set(f.heroHp + '/' + d.maxHp);
+      const lines = [];
+      for (const evt of events) lines.push(...tellEvent(evt));
+      if (f.over) {
+        resultValue = f.over;
+        lines.push(...resultLines());
+      }
+      // Every line goes to view().log; the rows show the last of this turn's.
+      toldLines.push(...lines);
+      shownLines = lines;
+      showLast();
+    }
+
+    function closeList() {
+      listHandle.destroy();
+      listOpen = false;
+      listHandle = null;
+    }
+
+    // Item: the potions that heal, sorted by name, in a list in the log panel; none: a line, not a turn.
+    function openPotions() {
+      potions = Object.keys(engine.state.bag)
+        .filter((id) => engine.state.bag[id] > 0 && drinkable(content.items[id]))
+        .sort((a, b) => content.items[a].name.localeCompare(content.items[b].name));
+      if (potions.length === 0) {
+        logLabels[0].set(content.texts.battle.none);
+        for (let i = 1; i < logLayout.rows; i++) logLabels[i].set('');
+        return;
+      }
+      for (let i = 0; i < logLayout.rows; i++) logLabels[i].set('');
+      const listW = logLayout.panel[2] - 2 * (logLayout.at[0] - logLayout.panel[0]);
+      const listH = logLayout.rows * logLayout.gap;
+      listHandle = engine.pages.parts.list(
+        engine,
+        [logLayout.at[0], logLayout.at[1], listW, listH],
+        potions.map((id) => content.items[id].name + ' x' + engine.state.bag[id]),
+        { gap: logLayout.gap }
+      );
+      groupHandle.add(listHandle);
+      listOpen = true;
+    }
+
     const mode = {
       name: 'battle',
       press(action) {
-        // Handle list keys while the item list is open.
-        if (action === 'b' && listOpen) {
-          listHandle.destroy();
-          listOpen = false;
-          listHandle = null;
-          // Restore the log labels with the last lines told.
-          const start = Math.max(0, toldLines.length - logLayout.rows);
-          for (let i = 0; i < logLayout.rows; i++) {
-            logLabels[i].set(toldLines[start + i] || '');
-          }
-          menuList.index(0);
-          return;
-        }
-        if (action === 'a' && listOpen) {
-          // Drink the potion under the cursor.
-          const id = potions[listHandle.index()];
-          const item = content.items[id];
-          const heal = engine.rng.roll(item.effect.heal);
-          remove(engine.state, id, 1);
-          const events = act(f, {type: 'item', heal});
-          engine.state.hero.hp = f.heroHp;
-          // Close the list and update the display.
-          listHandle.destroy();
-          listOpen = false;
-          listHandle = null;
-          const lines = [];
-          for (const evt of events) {
-            if (evt.roll != null) {
-              const bonus = foe.attacks[0].bonus;
-              const sign = bonus >= 0 ? '+' : '-';
-              const absBonus = Math.abs(bonus);
-              lines.push(
-                engine.content.texts.battle.roll
-                  .replace('{roll}', String(evt.roll))
-                  .replace('{sign}', sign)
-                  .replace('{bonus}', String(absBonus))
-                  .replace('{total}', String(evt.roll + bonus))
-                  .replace('{ac}', String(d.ac))
-              );
-              lastRoll = evt.roll;
-            }
-            const foeName = evt.foeName || f.as;
-            const FoeName = evt.FoeName || (f.as.charAt(0).toUpperCase() + f.as.slice(1));
-            const heroName = evt.heroName || (hero.name || cast.hero.name);
-            lines.push(
-              wording(engine.content.battle.lines[evt.kind], Object.assign({foeName, FoeName, heroName, max: d.maxHp}, evt))
-            );
-          }
-          foeBar.set(f.foeHp, foe.hp);
-          const hpInk2 = (f.heroHp / d.maxHp <= inks.low) ? inks.hp_low : inks.hp;
-          heroBar.destroy();
-          heroBar = engine.pages.parts.bar(engine, heroLayout.bar, f.heroHp, d.maxHp, hpInk2);
-          groupHandle.add(heroBar);
-          heroHPLabel.set(f.heroHp + '/' + d.maxHp);
-          for (let i = 0; i < logLayout.rows; i++) {
-            logLabels[i].set(lines[i] || '');
-          }
-          for (let i = lines.length - logLayout.rows; i < lines.length; i++) {
-            if (i >= 0) toldLines.push(lines[i]);
-          }
-          if (f.over) {
-            resultValue = f.over;
-            showResultLines();
-            return;
+        // While the potion list is open the keys are its own (before review 7 the arrows moved the hidden command menu, so the
+        // second potion could not be chosen and the next A did what the moved cursor said, a Run).
+        if (listOpen) {
+          if (action === 'up' || action === 'down') {
+            listHandle.move(action === 'up' ? -1 : 1);
+          } else if (action === 'b') {
+            closeList();
+            showLast();
+          } else if (action === 'a') {
+            const id = potions[listHandle.index()];
+            closeList();
+            const heal = engine.rng.roll(content.items[id].effect.heal);
+            remove(engine.state, id, 1);
+            turn(act(f, { type: 'item', heal }));
           }
           return;
         }
-        // Move the cursor.
+        // The fight is over: only A, which closes the screen.
+        if (resultValue) {
+          if (action === 'a') close();
+          return;
+        }
         if (action === 'up' || action === 'down') {
           menuList.move(action === 'up' ? -1 : 1);
           return;
         }
-        // Item: open potion list or display "nothing to drink".
-        if (action === 'a' && menuList.index() === 1 && !f.over) {
-          // Collect potions from the bag, sorted by name.
-          potions = Object.keys(engine.state.bag)
-            .filter((id) => engine.state.bag[id] > 0 && content.items[id] && content.items[id].kind === 'potion')
-            .sort((a, b) => content.items[a].name.localeCompare(content.items[b].name));
-          if (potions.length === 0) {
-            // Nothing to drink: show the message, not a turn.
-            logLabels[0].set(content.texts.battle.none);
-            for (let i = 1; i < logLayout.rows; i++) logLabels[i].set('');
-            return;
-          }
-          // Clear the log and open a list in the log panel.
-          for (let i = 0; i < logLayout.rows; i++) logLabels[i].set('');
-          const listW = logLayout.panel[2] - 2 * (logLayout.at[0] - logLayout.panel[0]);
-          const listH = logLayout.rows * logLayout.gap;
-          listHandle = engine.pages.parts.list(
-            engine,
-            [logLayout.at[0], logLayout.at[1], listW, listH],
-            potions.map((id) => content.items[id].name + ' x' + engine.state.bag[id]),
-            { gap: logLayout.gap }
-          );
-          groupHandle.add(listHandle);
-          listOpen = true;
-          return;
-        }
-        // Run: attempt to flee.
-        if (action === 'a' && menuList.index() === 2 && !f.over) {
-          const events = act(f, {type: 'run'});
-          engine.state.hero.hp = f.heroHp;
-          const lines = [];
-          if (f.boss) {
-            // Boss: running never works.
-            lines.push(
-              wording(engine.content.battle.lines.boss_flee, {
-                heroName: hero.name || cast.hero.name,
-                foeName: f.as,
-                FoeName: f.as.charAt(0).toUpperCase() + f.as.slice(1)
-              })
-            );
-          } else if (events.length > 0) {
-            // Run failed: the foe answers.
-            for (const evt of events) {
-              if (evt.roll != null) {
-                const bonus = foe.attacks[0].bonus;
-                const sign = bonus >= 0 ? '+' : '-';
-                const absBonus = Math.abs(bonus);
-                lines.push(
-                  engine.content.texts.battle.roll
-                    .replace('{roll}', String(evt.roll))
-                    .replace('{sign}', sign)
-                    .replace('{bonus}', String(absBonus))
-                    .replace('{total}', String(evt.roll + bonus))
-                    .replace('{ac}', String(d.ac))
-                );
-                lastRoll = evt.roll;
-              }
-              const foeName = evt.foeName || f.as;
-              const FoeName = evt.FoeName || (f.as.charAt(0).toUpperCase() + f.as.slice(1));
-              const heroName = evt.heroName || (hero.name || cast.hero.name);
-              lines.push(
-                wording(engine.content.battle.lines[evt.kind], Object.assign({foeName, FoeName, heroName}, evt))
-              );
-            }
-          }
-          // Update bars and HP label.
-          foeBar.set(f.foeHp, foe.hp);
-          const hpInk2 = (f.heroHp / d.maxHp <= inks.low) ? inks.hp_low : inks.hp;
-          heroBar.destroy();
-          heroBar = engine.pages.parts.bar(engine, heroLayout.bar, f.heroHp, d.maxHp, hpInk2);
-          groupHandle.add(heroBar);
-          heroHPLabel.set(f.heroHp + '/' + d.maxHp);
-          for (let i = 0; i < logLayout.rows; i++) {
-            logLabels[i].set(lines[i] || '');
-          }
-          for (let i = lines.length - logLayout.rows; i < lines.length; i++) {
-            if (i >= 0) toldLines.push(lines[i]);
-          }
-          if (f.over) {
-            resultValue = f.over;
-            showResultLines();
-            return;
-          }
-          return;
-        }
-        // Attack: one round, unless the fight is over.
-        if (action === 'a' && menuList.index() === 0 && !f.over) {
-          const events = act(f, {type: 'attack'});
-          engine.state.hero.hp = f.heroHp;
-          const lines = [];
-          for (const evt of events) {
-            if (evt.roll != null) {
-              const isHero = evt.kind.startsWith('hero');
-              const bonus = isHero ? d.attack : foe.attacks[0].bonus;
-              const sign = bonus >= 0 ? '+' : '-';
-              const absBonus = Math.abs(bonus);
-              const ac = isHero ? foe.ac : d.ac;
-              lines.push(
-                engine.content.texts.battle.roll
-                  .replace('{roll}', String(evt.roll))
-                  .replace('{sign}', sign)
-                  .replace('{bonus}', String(absBonus))
-                  .replace('{total}', String(evt.roll + bonus))
-                  .replace('{ac}', String(ac))
-              );
-              lastRoll = evt.roll;
-            }
-            const foeName = evt.foeName || f.as;
-            const FoeName = evt.FoeName || (f.as.charAt(0).toUpperCase() + f.as.slice(1));
-            const heroName = evt.heroName || (hero.name || cast.hero.name);
-            const w = wording(engine.content.battle.lines[evt.kind], Object.assign({foeName, FoeName, heroName}, evt));
-            lines.push(w);
-          }
-          for (let i = 0; i < logLayout.rows; i++) {
-            logLabels[i].set(lines[i] || '');
-          }
-          for (let i = lines.length - logLayout.rows; i < lines.length; i++) {
-            if (i >= 0) toldLines.push(lines[i]);
-          }
-          // Update bars and HP label.
-          foeBar.set(f.foeHp, foe.hp);
-          const hpInk2 = (f.heroHp / d.maxHp <= inks.low) ? inks.hp_low : inks.hp;
-          heroBar.destroy();
-          heroBar = engine.pages.parts.bar(engine, heroLayout.bar, f.heroHp, d.maxHp, hpInk2);
-          groupHandle.add(heroBar);
-          heroHPLabel.set(f.heroHp + '/' + d.maxHp);
-          if (f.over) {
-            resultValue = f.over;
-            showResultLines();
-            return;
-          }
-        }
-        // Closing: the fight is over, press A to close the screen.
-        if (action === 'a' && resultValue) {
-          close();
-          return;
-        }
+        if (action !== 'a') return;
+        const row = menuList.index();
+        if (row === 0) turn(act(f, { type: 'attack' }));
+        else if (row === 1) openPotions();
+        else turn(act(f, { type: 'run' }));
       }
     };
     engine.input.push(mode);
 
     activeFlag = true;
 
-    /** Add the ending lines for the fight result to the log. */
-    function showResultLines() {
+    /** The ending lines for the fight's result; on 'won' the spoils are given here, once. */
+    function resultLines() {
       const lines = [];
       if (resultValue === 'won') {
         const sp = spoils(foe, engine.rng);
@@ -427,39 +331,24 @@ export function createBattle(engine) {
         for (const id of sp.items) {
           add(engine.state, id, 1);
         }
+        lines.push(fill(content.texts.battle.won, foeNames));
         lines.push(
-          engine.content.texts.battle.won
-            .replace('{Foe}', f.as.charAt(0).toUpperCase() + f.as.slice(1))
-            .replace('{foe}', f.as)
-            .replace('{hero}', hero.name || cast.hero.name)
-        );
-        lines.push(
-          engine.content.texts.battle.spoils
+          content.texts.battle.spoils
             .replace('{xp}', String(sp.xp))
             .replace('{gold}', String(Math.floor(sp.gold)))
         );
         if (sp.items && sp.items.length > 0) {
           const names = sp.items.map((id) => content.items[id].name).join(', ');
-          lines.push(engine.content.texts.battle.found.replace('{items}', names));
+          lines.push(content.texts.battle.found.replace('{items}', names));
         }
         if (levels > 0) {
-          lines.push(
-            content.texts.level_up.replace('{level}', String(hero.level))
-          );
+          lines.push(content.texts.level_up.replace('{level}', String(hero.level)));
         }
       } else if (resultValue === 'fled') {
-        lines.push(
-          engine.content.texts.battle.fled
-            .replace('{hero}', hero.name || cast.hero.name)
-        );
+        lines.push(fill(content.texts.battle.fled, foeNames));
       }
       // 'lost': no line added (the defeat tells it).
-      for (const line of lines) {
-        toldLines.push(line);
-      }
-      for (let i = 0; i < logLayout.rows; i++) {
-        logLabels[i].set(toldLines[toldLines.length - logLayout.rows + i] || '');
-      }
+      return lines;
     }
 
     /** Close the battle: destroy group, pop mode, maybe call defeat.fall(), resolve. */
