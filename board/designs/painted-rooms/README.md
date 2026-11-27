@@ -2,8 +2,8 @@
 
 The author, 27 Nov, looking at the first room runs (`board/site/img/full/rooms-contact.png`): "Do you think it would be easier to
 paint the rooms? like this?", then "I would suggest yes. Why complicate". Here are the four rooms of the Prologue, each painted whole
-in ONE Gemini call and marked afterwards. **Not exported into the game yet** (nothing in `game-v2/data/maps` or `game-v2/assets/maps`
-changed): the author sees them first. Nothing committed.
+in ONE Gemini call and marked afterwards. **Exported into the game (27 Nov)** after the author's "images are super approved for the rooms"; A on the bar or
+counter talks to the person behind it (see "In the game" below). Nothing committed.
 
 ![contact](painted-rooms-contact.png)
 
@@ -77,3 +77,20 @@ cellar p01.
 - The Kettle's back wall is painted three rows deep (the plan said two), so the room has a row less floor than planned; fine for walking.
 - The other agent's cellar placeholder (`p00-placeholder`, `places/kettle-cellar.json`) is untouched; `kettle-cellar-painted.json`
   is the painted alternative.
+
+## In the game (27 Nov, after the author's approval)
+
+The author: "images are super approved for the rooms. However, we need to make sure that the bars themselves is something you can
+activate to talk to the characters".
+
+- `mark_room.py` now writes the room's own places file `tools/maps/places/<room>.json` (the `-painted.json` files are gone; same
+  content). Exported with `tools/maps/export_tmj.py` into `game-v2/data/maps` + `game-v2/assets/maps`; the old rooms' over pictures
+  were removed (no painted room has one); the placeholder cellar `art/machine/out/kettle-cellar/p00-placeholder` is deleted. Spot and
+  door names are unchanged (`brass-kettle#dresser` went: nothing used it), so the pack re-emitted with no change to `P.json`.
+- **Talking across a counter**: the exporter writes the `counters` as `counter` objects; `core/tiled.js` reads them (`map.counters`,
+  `counterAt`); in `systems/walk.js` A facing an empty counter cell talks to the person one or two cells beyond it; a thing on the
+  counter takes A first; the cells stay solid. APPENDIX-A A2 has the amendment note. Tests `game-v2/test/review/r41-counter-talk.mjs`
+  (Node) and `r42-counter-talk-real.mjs` (the real game, Pella and Mabel); both fail on the old walk.js. The suite's `faceTo` faces a
+  person across a counter when no cell beside them can be reached.
+- Pictures: `in-game-<room>.png` (each room with Rowan), `in-game-talk-brass-kettle.png` (Pella across the bar),
+  `in-game-talk-fenn-store.png` (Mabel). Seen: at the bar Rowan's head (2.3 cells tall) is drawn over the keeper's lower half.

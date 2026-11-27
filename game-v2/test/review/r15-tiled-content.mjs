@@ -36,7 +36,7 @@ T.must(/out/.test(badOut) && /door/.test(badOut), `a door whose out is "7" throw
 const expect = {
   brindlemere: {w: 64, h: 44, doors: 11, exits: 4, spots: 6, blocks: 1},
   'rowan-house': {w: 14, h: 11, doors: 1, exits: 0, spots: 5, blocks: 0},
-  'brass-kettle': {w: 18, h: 14, doors: 3, exits: 0, spots: 3, blocks: 0},
+  'brass-kettle': {w: 18, h: 14, doors: 4, exits: 0, spots: 2, blocks: 0},   // the painted room p04 (27 Nov): two doorway cells, two stairs
   'fenn-store': {w: 16, h: 12, doors: 2, exits: 0, spots: 3, blocks: 0},
 };
 const away = {'0,1': 'down', '0,-1': 'up', '1,0': 'right', '-1,0': 'left'};
@@ -75,6 +75,8 @@ const files = {
 const room = real('rowan-house');
 room.properties.find((p) => p.name === 'id').value = 'room';
 room.layers.find((l) => l.name === 'ground').image = 'room.png';
+// the painted room has no over layer (27 Nov): the test gives its copy one
+if (!room.layers.some((l) => l.name === 'over')) room.layers.push({id: 3, type: 'imagelayer', name: 'over', image: '', x: 0, y: 0, opacity: 1, visible: true});
 room.layers.find((l) => l.name === 'over').image = '../pics/room-over.png';
 files['data/maps/room.tmj'] = room;
 const fake = (over = {}) => (p) => { const all = {...files, ...over}; return p in all ? Promise.resolve(structuredClone(all[p])) : Promise.reject(new Error('no ' + p)); };

@@ -1,10 +1,31 @@
-{"places": 1,
- "note": "What the exporter adds to Rowan's house r03: the door's target and the story's spots: the furniture cells of plan.json/placed.json that Rowan faces from a floor cell next to them (checked against the walk grid and the room picture, 27 Nov). bed 2,3: the bed's middle (the piece covers 1..2, 2..4), faced from 3,3; Rowan sits up there in the night. bedside 3,4: the floor beside the bed, where he stands in the morning. chest 1,5: the father's chest at the foot of the bed, faced from 1,6. hearth 10,2: the fireplace's middle (9..11, 0..2), faced from 10,3. bookshelf 4,2: the room has no drawn bookshelf; the tall cupboard by the window (4..5, 0..2) stands for it, faced from 4,3.",
- "id": "rowan-house", "name": "Your house",
- "to": {"door": "brindlemere#rowan"},
+{
+ "places": 1,
+ "note": "The painted room (out/rowan-house/p03, art/machine/paint_room.py + mark_room.py, 27 Nov): a whole painted picture, marked afterwards. Marked from p03 (27 Nov): back wall rows 0-1; bed 1..2 x 2..4, the chest 1..2 x 5 at its foot (faced from 1,6/2,6); the bookshelf 4..5 x 2 (faced from 4,3); the hearth 9..11 x 2 (its stone reaches 0.2 into row 3, walkable: faced from 10,3); logs 12,2; table 9..10 x 6..7 with stools 8,7 and 10,8; barrel 12,7 and sack 12,8; the herb pot 1,9; the rug is floor. The lane 7,9 -> 7,3 is clear. No over layer: nothing stands where Rowan can walk behind it. Approved by the author 27 Nov and exported (board/designs/painted-rooms/).",
+ "id": "rowan-house",
+ "name": "Your house",
+ "to": {
+  "door": "brindlemere#rowan"
+ },
  "spots": {
-  "bed": [2, 3],
-  "bedside": [3, 4],
-  "chest": [1, 5],
-  "hearth": [10, 2],
-  "bookshelf": [4, 2]}}
+  "bed": [
+   2,
+   3
+  ],
+  "bedside": [
+   3,
+   4
+  ],
+  "chest": [
+   1,
+   5
+  ],
+  "hearth": [
+   10,
+   2
+  ],
+  "bookshelf": [
+   4,
+   2
+  ]
+ }
+}

@@ -1,7 +1,7 @@
 /** systems/walk.js – the walking mode (step 540: enter, refresh, busy, mode). */
 
 import { placesOn, thingsOn, gateFor, lockFor, closedBlocks, lightFor, entryFor, talkFor, lineFor, repliesFor, encounterFor } from '../core/story.js';
-import { doorAt, exitAt, zonesAt } from '../core/tiled.js';
+import { doorAt, exitAt, zonesAt, counterAt } from '../core/tiled.js';
 import { resolve } from '../core/content.js';
 import { setAt, markUsed, turn, setTurn } from '../core/state.js';
 
@@ -174,7 +174,14 @@ export function createWalk(engine) {
         const dy = { up: -1, down: 1, left: 0, right: 0 }[rowan.facing];
         const tx = rowan.x + dx;
         const ty = rowan.y + dy;
-        const o = engine.actors.at(tx, ty);
+        let o = engine.actors.at(tx, ty);
+        // Nothing on a counter cell: the person on its far side (across one or two counter cells) is talked to (A2, 27 Nov).
+        if (!o && counterAt(engine.map.current(), tx, ty)) {
+          let fx = tx + dx, fy = ty + dy;
+          if (counterAt(engine.map.current(), fx, fy)) { fx += dx; fy += dy; }
+          const p = engine.actors.at(fx, fy);
+          if (p && p.kind === 'person') o = p;
+        }
         if (!o) return;
         if (o.kind === 'person') {
           // A on a person: run their talk

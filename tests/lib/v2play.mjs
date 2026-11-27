@@ -5,7 +5,8 @@
 //   grid(t, D, map)              the cells Rowan may not step on: window.__game.blocked(x, y) when the hook has it, else the map
 //                                file's walk grid (solid, water) with doors, exits and gate blocks kept for when they are the goal
 //   walkTo(t, D, x, y, opts)     walk there with the arrow keys; re-plans around a cell that did not let him in (a person stands there)
-//   faceTo(t, D, x, y)           walk beside a cell and turn to it with the arrow key: { ok, dir, why }
+//   faceTo(t, D, x, y)           walk beside a cell and turn to it with the arrow key: { ok, dir, why }; a person behind a counter
+//                                is faced across it (one or two counter cells, A2 amendment of 27 Nov) when no cell beside them is reachable
 //   box(t) / boxRows(t)          the words on the conversation box (layer 'box'), as drawn
 //   readTalk(t, opts)            A through the box until it closes (or replies show): the pages read, as drawn
 //   cond(when, S)                a story condition (DESIGN 5.1), worked out by the suite itself against a state S
@@ -74,14 +75,25 @@ export async function walkTo(t, D, x, y, { avoid = [], bumps = 10 } = {}) {
 export async function faceTo(t, D, x, y) {
   const p = await pos(t); if (!p) return { ok: false, why: 'the hook has no player (hook.js part 2)' };
   const G = await grid(t, D, p.map); if (!G) return { ok: false, why: `no map file for ${p.map}` };
-  const near = Object.entries(DIRS).map(([d, [dx, dy]]) => ({ x: x - dx, y: y - dy, dir: d })).filter((c) => G.kind(c.x, c.y) === 'free' || (c.x === p.x && c.y === p.y));
+  const standable = (c) => G.kind(c.x, c.y) === 'free' || (c.x === p.x && c.y === p.y);
+  let near = Object.entries(DIRS).map(([d, [dx, dy]]) => ({ x: x - dx, y: y - dy, dir: d })).filter(standable);
   near.sort((a, b) => (Math.abs(a.x - p.x) + Math.abs(a.y - p.y)) - (Math.abs(b.x - p.x) + Math.abs(b.y - p.y)));
+  // across a counter: the cell in front of one or two counter cells, when none of the cells beside it can be reached
+  const ctr = (D.maps[p.map] && D.maps[p.map].counters) || [], isCtr = (cx, cy) => ctr.some(([a, b]) => a === cx && b === cy);
+  const reach = (c) => (c.x === p.x && c.y === p.y) || !!findPath(G, p, c, new Set([x + ',' + y]));
+  if (ctr.length && !near.some(reach)) {
+    const over = [];
+    for (const [d, [dx, dy]] of Object.entries(DIRS)) {
+      if (!isCtr(x - dx, y - dy)) continue;
+      const k = isCtr(x - 2 * dx, y - 2 * dy) ? 3 : 2, c = { x: x - k * dx, y: y - k * dy, dir: d, across: true };
+      if (standable(c) && reach(c)) over.push(c); }
+    if (over.length) near = over; }
   let last = 'no free cell beside it';
   for (const c of near) { const r = await walkTo(t, D, c.x, c.y, { avoid: [{ x, y }] }); if (!r.ok) { last = r.why; continue; }
     await t.arrow(c.dir, 60); await idle(t, 2000);
     const q = await pos(t); if (q.facing !== c.dir) return { ok: false, why: `beside ${x},${y} the arrow ${c.dir} did not turn Rowan (facing ${q.facing})` };
     if (q.x !== c.x || q.y !== c.y) return { ok: false, why: `the arrow ${c.dir} towards ${x},${y} moved Rowan to ${q.x},${q.y}: the cell is not solid (is anyone there?)` };
-    return { ok: true, dir: c.dir }; }
+    return { ok: true, dir: c.dir, across: !!c.across }; }
   return { ok: false, why: `cannot stand beside ${x},${y}: ${last}` };
 }
 

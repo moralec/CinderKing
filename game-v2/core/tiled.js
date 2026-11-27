@@ -3,7 +3,7 @@
 /**
  * Parse a Tiled JSON map into a GameMap.
  * @param {object} tmj – parsed .tmj JSON.
- * @returns {{id:string,name:string,w:number,h:number,tile:number,ground:string,over:string|null,walk:Uint8Array,doors:object,exits:object,blocks:object,zones:object,spots:object}}
+ * @returns {{id:string,name:string,w:number,h:number,tile:number,ground:string,over:string|null,walk:Uint8Array,doors:object,exits:object,blocks:object,zones:object,spots:object,counters:Array<{x:number,y:number}>}}
  */
 export function parseMap(tmj) {
   // Every error names the map (card 520), so a broken export is found without opening the file.
@@ -49,6 +49,7 @@ export function parseMap(tmj) {
   const blocks = {};
   const zones = {};
   const spots = {};
+  const counters = []; // solid cells a person is talked to across (A2 amendment, 27 Nov)
 
   for (const og of objectGroups) {
     for (const obj of og.objects) {
@@ -108,6 +109,11 @@ export function parseMap(tmj) {
           spots[name] = { x: cx, y: cy };
           break;
         }
+        case 'counter': {
+          // several objects may share a name, like zones; the walk layer keeps the cells solid
+          counters.push(...rectCells(cx, cy, obj.width, obj.height, tile));
+          break;
+        }
         default:
           fail(`object "${name}" has unknown type "${type}"`);
       }
@@ -128,6 +134,7 @@ export function parseMap(tmj) {
     blocks,
     zones,
     spots,
+    counters,
   };
 }
 
@@ -156,6 +163,11 @@ export function exitAt(map, x, y) {
     }
   }
   return null;
+}
+
+/** Whether that cell is a counter cell (A facing it talks to the person on its far side). */
+export function counterAt(map, x, y) {
+  return (map.counters || []).some((c) => c.x === x && c.y === y);
 }
 
 /** Zone names whose rectangles hold the cell, each once, in map.zones order. */

@@ -7,7 +7,7 @@ Writes, under the game root (the shape of game-v2/):
 
     data/maps/<id>.tmj         Tiled JSON 1.10: image layer "ground" (the run's result.png, whole), tile layer "walk"
                                (1 walk, 2 solid, 3 water, 4 door; never drawn), image layer "over" (the run's over.png),
-                               object group "places" (door, exit, block, zone, spot objects, in pixels as Tiled writes them)
+                               object group "places" (door, exit, block, zone, counter, spot objects, in pixels as Tiled writes them)
     data/maps/walk.png         the four-colour tileset so the Tiled editor can show the walk grid (the game never loads it)
     assets/maps/<id>.png       result.png, copied byte for byte
     assets/maps/<id>-over.png  over.png, copied byte for byte
@@ -25,7 +25,9 @@ What the places file adds (tools/maps/places/<id>.json): the map's id and name, 
 with no room gets no `to`), the block's name, the fields' zone name, and the story's spots {name: [x, y]}. A room may also name
 doors the run does not know: `doors` {name: {"at": [x, y], "out": [x, y], "dir": "up"}} (a second cell of a wide doorway, the
 cellar stairs; `dir` is the one arrow key that enters it, A2), and `solid` [[x, y], ...]: floor cells of the run made solid
-(the top row of the stairs, so Rowan never walks onto them from the side).
+(the top row of the stairs, so Rowan never walks onto them from the side). `counters` [[x, y], ...]: the solid cells of a bar or
+counter, written as `counter` objects (one per row run of cells, all named "counters"): A facing one talks to the person on its
+far side (A2, amendment of 27 Nov).
 
 A machine tool (Claude writes it, not a card). Nothing is guessed: a missing or contradictory input stops the export with a
 line naming it.
@@ -206,9 +208,23 @@ def main():
         for x0, y0, x1, y1 in fields:
             objects.append(rect(places['fields'], 'zone', x0, y0, x1, y1))
 
+    # ---- counters: solid cells a person is talked to across (A2 amendment, 27 Nov) -------------------------------------------
+    cset = sorted({(x, y) for x, y in places.get('counters', [])}, key=lambda c: (c[1], c[0]))
+    for x, y in cset:
+        if not (0 <= x < w and 0 <= y < h) or at(x, y) != 2:
+            die(f'{a.places}: counter {x},{y} is not a solid cell of the grid')
+    runs = []
+    for x, y in cset:
+        if runs and runs[-1][1] == y and runs[-1][2] == x - 1:
+            runs[-1][2] = x
+        else:
+            runs.append([x, y, x])
+    for x0, y, x1 in runs:
+        objects.append(rect('counters', 'counter', x0, y, x1, y))
+
     # ---- spots ---------------------------------------------------------------------------------------------------------
     for name, (x, y) in places.get('spots', {}).items():
-        if name in doors or any(o['name'] == name and o['type'] != 'zone' for o in objects):
+        if name in doors or any(o['name'] == name and o['type'] not in ('zone', 'counter') for o in objects):
             die(f'spot "{name}" has the name of a door, exit or block')
         if not (0 <= x < w and 0 <= y < h):
             die(f'spot "{name}" {x},{y} is outside the map')

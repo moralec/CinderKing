@@ -19,7 +19,7 @@ const prop = (o, name) => { const p = (o.properties || []).find((q) => q.name ==
 export function parseTmj(m, id) {
   const tw = m.tilewidth || TILE, th = m.tileheight || TILE;
   const out = { id: prop(m, 'id') || id, name: prop(m, 'name') || id, made: prop(m, 'made') || null, w: m.width, h: m.height,
-    walk: null, ground: null, over: null, doors: [], exits: [], blocks: [], zones: [], spots: {} };
+    walk: null, ground: null, over: null, doors: [], exits: [], blocks: [], zones: [], counters: [], spots: {} };
   const cells = (o) => { const x0 = Math.floor(o.x / tw), y0 = Math.floor(o.y / th), cw = Math.max(1, Math.round((o.width || tw) / tw)), ch = Math.max(1, Math.round((o.height || th) / th)), c = [];
     for (let y = y0; y < y0 + ch; y++) for (let x = x0; x < x0 + cw; x++) c.push([x, y]); return c; };
   for (const L of m.layers || []) {
@@ -34,6 +34,7 @@ export function parseTmj(m, id) {
       else if (o.type === 'block') out.blocks.push({ name: o.name, cells: cells(o) });
       else if (o.type === 'zone') out.zones.push({ name: o.name, cells: cells(o) });
       else if (o.type === 'spot') out.spots[o.name] = { x, y };
+      else if (o.type === 'counter') out.counters.push(...cells(o));   // A2 amendment, 27 Nov: talked across
     }
   }
   return out;

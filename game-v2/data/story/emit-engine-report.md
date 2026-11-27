@@ -59,13 +59,13 @@
 - the chest's give has no `line`, so the engine's standard received line (data/texts.json) follows the chest's pages; the script gives no received line here
 - after Maren's hand-over, Maren falls back to her Scene 3 line (done:lost-things): the script gives her no later words
 - Rats in the Kettle (Scene 7, "kept as today") is the old game's quest cellar-rats, its words quoted from the old build's data (CK148C data/world.json and journal.json, the sheet's quotable sources): on in the night with the crypt (since commit 6692705 the journal lists a quest only from its first advance, so its stage-0 page "Pella at the Brass Kettle looks worried about something." is never shown); Pella hands it over at stage 0; the Ham Thief (giant-rat) waits in the cellar; Pella pays the old reward (50 XP, 10 gp, a healing draught; potion-of-healing is the healing draught here). Her last page is cut to "Bless you.": "Supper is on the house" must go (author, 24 Nov)
-- the Kettle's cellar (kettle-cellar) is a PLACEHOLDER room cut from the Kettle's own picture (art/machine/out/kettle-cellar/p00-placeholder/make.py), not a map machine run; the Ham Thief's picture is the old build's giant-rat portrait shrunk to 16 px (assets/foes/giant-rat.png)
+- the four Prologue rooms are the painted rooms the author approved on 27 Nov (board/designs/painted-rooms/; the Kettle's cellar is art/machine/out/kettle-cellar/p01, no longer a placeholder); the Ham Thief's picture is the old build's giant-rat portrait shrunk to 16 px (assets/foes/giant-rat.png)
 - The Restless Crypt is on (stage 0) from the night, so the journal's quest list shows it before Maren hands it over, with no text (APPENDIX-C C2 turns it on in the night)
 - no morning light: the overlays of A8 have none (the script's "morning light" is an art question, like the set dressing)
 - the find spots are Claude's placement (tools/maps/places/brindlemere.json): magpie-nest moved west (5,22, by the trees, as the script and Mabel say); reeds (29,29, the pond's east bank) is still to check against "south-east, by the water"
 - the Brass Kettle's cellar stairs (brass-kettle#stairs and #stairs-east, entered only with up) lead to kettle-cellar#door, and its stairs back to brass-kettle#stairs (arriving below them)
-- Pella and Mabel stand behind the bar and the counter (brass-kettle#bar, fenn-store#counter): Rowan talks to them from beside it (the engine has no talking across a counter)
-- rowan-house#bookshelf is the tall cupboard by the window: the room's picture has no bookshelf drawn
+- Pella and Mabel stand behind the bar and the counter (brass-kettle#bar, fenn-store#counter): Rowan talks to them across it (A facing a counter cell, APPENDIX-A A2 amendment of 27 Nov)
+- rowan-house#bookshelf is the painted bookshelf (4..5, 2); its three books are not singled out among the spines
 - the books' chapters are whole texts (data/books.json): the reader splits each into boxes; the box measure is not run on them
 - the east gate's open and shut pictures, and the map thornwood, do not exist yet
 
