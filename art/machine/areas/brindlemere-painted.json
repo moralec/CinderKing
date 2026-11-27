@@ -585,9 +585,20 @@
   "rowan-gate": [
    43,
    35
+  ],
+  "crossroads-sign": [
+   36,
+   31
+  ],
+  "notice-sign": [
+   55,
+   19
   ]
  },
- "spots_on_solid": {},
+ "spots_on_solid": {
+  "crossroads-sign": "the signpost at the crossroads (CK-163, card V2SG): its post is solid; Rowan reads it with A from a cell beside it (36,30 / 35,31 / 37,31 side cells or 36,32)",
+  "notice-sign": "the notice board by Fenn's (CK-163, card V2SG): its post is solid; Rowan reads it with A from 55,20 below it"
+ },
  "paths": {
   "min": 0.5,
   "share": 0.5,

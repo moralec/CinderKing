@@ -1,0 +1,5 @@
+{
+ "note": "the approved brown (author, 27 Nov, on the talk box mock-ups board/designs/small-fixes-1/talk-name-mockups.png: \"brown is approved\", option B): the speaker's name in the talk box and the page titles of the menu pages",
+ "layouts.parts+": {"title_ink": "#8a4a1c"},
+ "layouts.talk+": {"name_ink": "#8a4a1c"}
+}

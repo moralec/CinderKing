@@ -1,0 +1,29 @@
+{
+ "note": "the two spots of the signs on the painted Brindlemere (cells read off the painting art/machine/out/brindlemere/p01-painted: the signpost at the crossroads south of the Kettle, the notice board on a post by Fenn's store); both cells are solid (the posts): Rowan reads them from the next cell. Also in art/machine/areas/brindlemere-painted.json spots / spots_on_solid, so a new export keeps them",
+ "spots": [
+  {
+   "name": "crossroads-sign",
+   "type": "spot",
+   "x": 576,
+   "y": 496,
+   "point": true
+  },
+  {
+   "name": "notice-sign",
+   "type": "spot",
+   "x": 880,
+   "y": 304,
+   "point": true
+  }
+ ],
+ "cells": {
+  "crossroads-sign": [
+   36,
+   31
+  ],
+  "notice-sign": [
+   55,
+   19
+  ]
+ }
+}

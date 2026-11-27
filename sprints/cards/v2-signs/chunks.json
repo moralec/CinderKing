@@ -1,0 +1,4 @@
+[
+ {"id": "chunk-810", "file": "chunk-810.md", "feature": "engine-v2", "integration": false, "title": "data: the two signs' spots on the Brindlemere map (crossroads-sign 36,31; notice-sign 55,19)", "touches": ["data/maps/brindlemere.tmj"], "test": "node plans/v2-signs/tests/step-810.mjs"},
+ {"id": "chunk-811", "file": "chunk-811.md", "feature": "engine-v2", "integration": false, "title": "data: the two signs in the story pack (A on a sign shows its words, no speaker)", "touches": ["data/story/P.json"], "test": "node plans/v2-signs/tests/step-811.mjs"}
+]

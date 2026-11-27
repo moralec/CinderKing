@@ -118,6 +118,10 @@ STAGING = {"P": {
         {"map": "brindlemere", "when": ["storm-night", "not:morning"], "overlay": "storm"},
         {"map": "rowan-house", "when": ["storm-night", "not:morning"], "overlay": "storm-indoor"}],
     "doors": {"*": {"line": {"new": "Nobody home."}}},
+    # the signs Rowan reads with A (CK-163, card V2SG): a thing per sign at its spot, its pages the words of the drafts file
+    # (new text, wired 27 Nov at the author's "wire everything now", to review there), narration with no speaker
+    "signs": {"file": "story/drafts/SIGNS.md",
+              "at": {"crossroads-sign": "brindlemere#crossroads-sign", "notice-sign": "brindlemere#notice-sign"}},
     "items": {"fathers-note": {"kind": "note", "icon": "ui:note", "quest": True},
               "moonpetal-draught": {"kind": "potion", "icon": "ui:bottle", "quest": True}},
     # what the pack cannot carry yet: listed in the report as gaps
@@ -182,6 +186,9 @@ ASSUMED = [
     "items: fathers-note kind note, icon ui:note; moonpetal-draught kind potion, icon ui:bottle",
     "cellar-rats (Rats in the Kettle): side, chapter P, turned on in p6-night after the crypt; its defeat step is the object "
     "ham-thief at kettle-cellar#rat (sprite foes:giant-rat, shown at stage 1); the last talk gives the old reward's gold too",
+    "the signs: crossroads-sign at brindlemere#crossroads-sign (the signpost by the road, directions) and notice-sign at "
+    "brindlemere#notice-sign (the board by Fenn's, village notices), their words from story/drafts/SIGNS.md (new text, wired "
+    "27 Nov, to review); no sprite (painted on the map), solid as the map cell already is",
     "lost-things: 25 xp on Orwyn's last talk (the old build's reward; the script: \"25 XP as today\")",
     "a person's entries: quest-step talks first (later stage first), then talks with a condition (later scene first), "
     "then lines with a condition, then a talk with no condition, then plain lines",
@@ -436,6 +443,8 @@ class Emitter:
         for sc in self.sh["scenes"]:
             for tid, th in (sc.get("things") or {}).items():
                 things.append(self.thing(sc["scene"], tid, th))
+        # the signs (STAGING "signs": their words from the drafts file)
+        things += self.signs()
 
         # events: triggers, scenes, journal lines, encounters
         triggers, scenes, encounters = [], {}, []
@@ -655,6 +664,46 @@ class Emitter:
             seen.add(w)
             if e.get("when") is None:
                 open_ = True
+
+    def signs(self):
+        """STAGING "signs": one thing per sign, {id, at, says: [{pages: [{text}]}]}, its pages the `> ` lines under `## <id>` of
+        the drafts file (new text: listed for the author)."""
+        sg = self.st.get("signs")
+        if not sg:
+            return []
+        path = os.path.join(self.root, sg["file"])
+        try:
+            with open(path, encoding="utf-8") as f:
+                lines = f.read().splitlines()
+        except FileNotFoundError:
+            self.errors.append(f"signs: {sg['file']} does not exist")
+            return []
+        words, cur = {}, None
+        for ln in lines:
+            m = re.match(r"^##\s+([a-z0-9-]+)\s*$", ln)
+            if m:
+                cur = m.group(1)
+                words.setdefault(cur, [])
+            elif cur and ln.startswith("> ") and ln[2:].strip():
+                words[cur].append(ln[2:].strip())
+        out = []
+        for tid, at in sg["at"].items():
+            pages = words.get(tid) or []
+            if not pages:
+                self.errors.append(f"signs.{tid}: {sg['file']} has no `## {tid}` with `> ` lines")
+                continue
+            mid, spot = at.split("#")
+            if spot not in self.maps.get(mid, {}).get("spots", set()):
+                # the spot comes with the map (card V2SG step 810 adds it to the installed .tmj): until then no sign, not an error
+                self.gaps.append(f"signs.{tid}: the map {mid} has no spot \"{spot}\" yet (card V2SG step 810): the sign is not written")
+                continue
+            for i, t in enumerate(pages):
+                self.new.append((f"things.{tid}.says[0].pages[{i}]", t))
+            out.append({"id": tid, "at": self.at(at, f"signs.{tid}.at"), "says": [{"pages": [{"text": t} for t in pages]}]})
+        for tid in words:
+            if tid not in sg["at"]:
+                self.warnings.append(f"signs: {sg['file']} has a sign `{tid}` the staging places nowhere: not written")
+        return out
 
     def thing(self, sn, tid, th):
         P = f"scenes[{sn}].things.{tid}"

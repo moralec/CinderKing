@@ -1,0 +1,9 @@
+[
+ {"id": "chunk-800", "file": "chunk-800.md", "feature": "engine-v2", "integration": false, "title": "data: the approved brown for the talk box's name and the page titles", "touches": ["data/layouts.json"], "test": "node plans/v2-small-fixes-a/tests/step-800.mjs"},
+ {"id": "chunk-801", "file": "chunk-801.md", "feature": "engine-v2", "integration": false, "title": "core/textfit.js: rows are flush unless asked to hang (pages); the talk box still hangs", "touches": ["core/textfit.js"], "test": "node plans/v2-small-fixes-a/tests/step-801.mjs"},
+ {"id": "chunk-802", "file": "chunk-802.md", "feature": "engine-v2", "integration": false, "title": "systems/talk.js: the speaker's name in layouts.talk.name_ink", "touches": ["systems/talk.js"], "test": "node plans/v2-small-fixes-a/tests/step-802.mjs"},
+ {"id": "chunk-803", "file": "chunk-803.md", "feature": "engine-v2", "integration": false, "title": "pages: the page titles (Party, Items, Gear, Buy/Sell) in layouts.parts.title_ink", "touches": ["pages/sheet.js", "pages/items.js", "pages/shop.js"], "test": "node plans/v2-small-fixes-a/tests/step-803.mjs"},
+ {"id": "chunk-804", "file": "chunk-804.md", "feature": "engine-v2", "integration": false, "title": "input.js part 3: down(action), whether an action is held now (keys and the pad)", "touches": ["input.js"], "test": "node plans/v2-small-fixes-a/tests/step-804.mjs"},
+ {"id": "chunk-805", "file": "chunk-805.md", "feature": "engine-v2", "integration": false, "title": "systems/actors.js: step(who, dir, ms), a step may take a given time", "touches": ["systems/actors.js"], "test": "node plans/v2-small-fixes-a/tests/step-805.mjs"},
+ {"id": "chunk-806", "file": "chunk-806.md", "feature": "engine-v2", "integration": false, "title": "systems/walk.js: hold B to run (half the step time, cell after cell while the arrow is held)", "touches": ["systems/walk.js"], "test": "node plans/v2-small-fixes-a/tests/step-806.mjs"}
+]
