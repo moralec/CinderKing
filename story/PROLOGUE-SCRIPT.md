@@ -134,14 +134,14 @@ The others: **Elder Maren:** Your father's key? Well. Well, well. **Pella:** A k
 [PLAY] Rowan goes home, to the chest at the foot of his bed, A.
 
 *The key turns stiffly. Inside, wrapped in an old cloak: a rapier, a leather jerkin, a round wooden shield, and a healing draught.*
-*Under them, a note in your father's hand: "For the road. Come home when you can. - D."* (the father: Daveth, author 27 Nov; he signs with his initial)
+*Under them, a note in your father's hand: "For the road, when it calls you. - D."* (the father: Daveth, author 27 Nov; he signs with his initial) [the note's words changed 27 Nov; author: "For the road, when it calls you." makes a lot of sense. Is his destiny as a ranger]
 *Wear them: START, then Gear.*
 
-**Journal:** *My father's gear was in the chest, and a note: "For the road. Come home when you can." I should show Orwyn.*
+**Journal:** *My father's gear was in the chest, and a note: "For the road, when it calls you." I should show Orwyn.*
 
 The first time Rowan wears the rapier, the jerkin or the shield (a short line over the map, no box): *It fits. Almost.*
 The chest afterwards: *Empty, but for the smell of cedar and old leather.*
-The note goes in the bag as a keepsake; read from Items: *For the road. Come home when you can. - D.*
+The note goes in the bag as a keepsake; read from Items: *For the road, when it calls you. - D.*
 
 **Fights** (author, 26 Nov: "let him fight in the fields now. It's good for money and XP"): once he holds a weapon, the wheat fields give
 fights (rarer than today: about one in 8-10 steps, card P5); the village streets never do.

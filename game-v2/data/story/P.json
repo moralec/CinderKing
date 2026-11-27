@@ -624,7 +624,7 @@
        "text": "The key turns stiffly. Inside, wrapped in an old cloak: a rapier, a leather jerkin, a round wooden shield, and a healing draught."
       },
       {
-       "text": "Under them, a note in your father's hand: \"For the road. Come home when you can. - D.\""
+       "text": "Under them, a note in your father's hand: \"For the road, when it calls you. - D.\""
       },
       {
        "text": "Wear them: START, then Gear."
@@ -998,7 +998,7 @@
   },
   {
    "when": "chest-opened",
-   "text": "My father's gear was in the chest, and a note: \"For the road. Come home when you can.\" I should show Orwyn."
+   "text": "My father's gear was in the chest, and a note: \"For the road, when it calls you.\" I should show Orwyn."
   },
   {
    "when": "done:lost-things",

@@ -449,7 +449,7 @@
        "when": "done:lost-things",
        "pages": [
         "The key turns stiffly. Inside, wrapped in an old cloak: a rapier, a leather jerkin, a round wooden shield, and a healing draught.",
-        "Under them, a note in your father's hand: \"For the road. Come home when you can. - D.\"",
+        "Under them, a note in your father's hand: \"For the road, when it calls you. - D.\"",
         "Wear them: START, then Gear."
        ],
        "effect": {
@@ -489,7 +489,7 @@
      "desc": {
       "new": "A folded note in my father's hand."
      },
-     "read": "For the road. Come home when you can. - D."
+     "read": "For the road, when it calls you. - D."
     }
    },
    "events": [
@@ -502,7 +502,7 @@
     {
      "event": "journal",
      "when": "chest-opened",
-     "text": "My father's gear was in the chest, and a note: \"For the road. Come home when you can.\" I should show Orwyn."
+     "text": "My father's gear was in the chest, and a note: \"For the road, when it calls you.\" I should show Orwyn."
     },
     {
      "event": "encounters",

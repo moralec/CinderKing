@@ -211,7 +211,7 @@ class Pack(unittest.TestCase):
         fits = next(t for t in self.pack["triggers"] if t["id"] == "p4-fits")
         self.assertEqual((fits["on"], fits["once"], fits["do"]), ("wear", True, [{"hint": "It fits. Almost."}]))
         note = next(i for i in self.items["list"] if i["id"] == "fathers-note")
-        self.assertEqual(note["read"], "For the road. Come home when you can. - D.")
+        self.assertEqual(note["read"], "For the road, when it calls you. - D.")
 
     def test_scene5_the_storm_and_the_night_at_home(self):
         tr = next(t for t in self.pack["triggers"] if t["id"] == "p5-storm")
