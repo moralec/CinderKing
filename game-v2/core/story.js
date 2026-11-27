@@ -262,6 +262,10 @@ export function journal(pack, state) {
     for (const id of Object.keys(questsDef)) {
       const status = questStatus(state, id);
       if (status === 'off') continue;
+      // A quest switched on but not yet given (stage 0, not done) is not in the journal: it appears with its first advance, when
+      // "Quest added" is said (DESIGN 5.1; author, 27 Nov: "Quest lost things is appearing before you get any quests").
+      const q = state.quests && state.quests[id];
+      if (q && !q.done && q.stage === 0) continue;
       let text = null;
       if (j) {
         for (const entry of j) {
