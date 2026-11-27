@@ -22,6 +22,9 @@ export function createMap(engine) {
      * @returns {Promise<void>}
      */
     async load(id) {
+      // Read the map first: a map that cannot be loaded (a bad id, a broken file) throws here and leaves the current one whole.
+      const map = await loadMap(engine.content, id, engine.screen.getJson);
+
       // Free the last map's pictures
       if (handles.ground) {
         handles.ground.destroy();
@@ -33,9 +36,6 @@ export function createMap(engine) {
       }
       handles = {};
       closed = new Set();
-
-      // Load the map data through content.js
-      const map = await loadMap(engine.content, id, engine.screen.getJson);
 
       // Load and draw the ground picture
       await engine.screen.loadImage('map:' + id, map.ground);

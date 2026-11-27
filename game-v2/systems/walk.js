@@ -12,6 +12,16 @@ import { setAt } from '../core/state.js';
  */
 export function createWalk(engine) {
   let _busy = false;
+  // A held arrow repeats every REPEAT_MS, which is shorter than a step (WALK_MS), so its repeats arrive while Rowan is still walking.
+  // Dropping them made him stop on every tile until the next repeat; the last arrow pressed during a step is kept and taken as soon
+  // as the step ends, so a held arrow walks without a stop. Only during a step: a press during a fade or a line is not kept, and an
+  // enter forgets it, so Rowan never walks straight back out of a door he has just come through.
+  let stepping = false;
+  let pending = null;
+  const stepRowan = async (dir) => {
+    stepping = true;
+    try { await engine.actors.step('rowan', dir); } finally { stepping = false; }
+  };
 
   // Refresh function defined outside the return object so `enter` can call it.
   const refresh = async () => {
@@ -62,6 +72,7 @@ export function createWalk(engine) {
    */
   const enter = async (ref, from) => {
     _busy = true;
+    pending = null;
     try {
       const mapName = ref.split('#')[0];
 
@@ -98,12 +109,15 @@ export function createWalk(engine) {
    * @returns {Promise<void>}
    */
   const press = async (action) => {
-    // While busy, ignore the press.
-    if (_busy) return;
-
     // a, b, start do nothing in this part.
     const dir = ['up', 'down', 'left', 'right'].includes(action) ? action : null;
     if (!dir) return;
+
+    // While busy, the press is kept only if Rowan is mid-step (see `pending`).
+    if (_busy) {
+      if (stepping) pending = dir;
+      return;
+    }
 
     _busy = true;
     try {
@@ -136,7 +150,7 @@ export function createWalk(engine) {
         }
         // Door has a to: step onto it, then travel.
         if (d.to) {
-          await engine.actors.step('rowan', dir);
+          await stepRowan(dir);
           await enter(d.to, m.id);
           return;
         }
@@ -156,7 +170,7 @@ export function createWalk(engine) {
         if (!gate || !gate.to) {
           throw new Error('exit leads nowhere: "' + m.id + '#' + exitName + '"');
         }
-        await engine.actors.step('rowan', dir);
+        await stepRowan(dir);
         await enter(gate.to, m.id);
         return;
       }
@@ -184,10 +198,15 @@ export function createWalk(engine) {
       }
 
       // 6. Free cell: step and update state.
-      await engine.actors.step('rowan', dir);
+      await stepRowan(dir);
       setAt(state, m.id, tx, ty, dir);
     } finally {
       _busy = false;
+    }
+    if (pending) {
+      const next = pending;
+      pending = null;
+      await press(next);
     }
   };
 

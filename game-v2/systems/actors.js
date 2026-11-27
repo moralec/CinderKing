@@ -38,10 +38,10 @@ export function createActors(engine) {
     return !!cast.people[who];
   }
 
-  // Sprite top-left for a person on cell x, y
-  function personSpritePos(x, y) {
-    const feetX = x * TILE + TILE / 2;
-    const feetY = y * TILE + TILE;
+  // Sprite top-left for a person on cell x, y, drawn ox, oy pixels away from it (part way through a step)
+  function personSpritePos(x, y, ox = 0, oy = 0) {
+    const feetX = x * TILE + TILE / 2 + ox;
+    const feetY = y * TILE + TILE + oy;
     const screen = engine.map.toScreen(feetX, feetY);
     return {
       x: screen.x - frame.w / 2,
@@ -63,7 +63,7 @@ export function createActors(engine) {
   // Reposition all sprites and things on screen
   function repositionAll() {
     for (const [id, p] of people) {
-      const pos = personSpritePos(p.x, p.y);
+      const pos = personSpritePos(p.x, p.y, p.ox, p.oy);
       p.sprite.move(pos.x, pos.y);
       p.sprite.depth(pos.depth);
     }
@@ -108,7 +108,7 @@ export function createActors(engine) {
       people.get(who).sprite.destroy();
     }
 
-    people.set(who, { x, y, facing, pose, sprite });
+    people.set(who, { x, y, facing, pose, sprite, ox: 0, oy: 0 });
 
     // When Rowan is put or moves, look at his tile centre then reposition all
     if (who === 'rowan') {
@@ -135,28 +135,32 @@ export function createActors(engine) {
     }
   }
 
-  // Replace all things; old handles destroyed
+  // Replace all things; old handles destroyed. The pictures are loaded first and the swap is done with no wait in between, so two
+  // calls close together (a refresh right after an enter) cannot both draw and leave a picture nobody can destroy.
   async function setThings(list) {
-    // Destroy old thing handles
+    for (const entry of list) {
+      if (entry.sprite) await engine.screen.loadImage(entry.sprite, thingPath(entry.sprite));
+    }
     for (const [id, t] of things) {
       if (t.handle) t.handle.destroy();
     }
     things.clear();
-
-    // Add new things
     for (const entry of list) {
+      let handle = null;
       if (entry.sprite) {
-        // "folder:name" -> assets/folder/name.png, key = "folder:name"
-        const parts = entry.sprite.split(':');
-        await engine.screen.loadImage(entry.sprite, 'assets/' + parts[0] + '/' + parts[1] + '.png');
         const pos = thingSpritePos(entry.x, entry.y);
-        const handle = engine.draw.image('actors', entry.sprite, pos.x, pos.y);
+        handle = engine.draw.image('actors', entry.sprite, pos.x, pos.y);
         handle.depth(pos.depth);
-        things.set(entry.id, { x: entry.x, y: entry.y, sprite: entry.sprite, solid: entry.solid, handle });
-      } else {
-        things.set(entry.id, { x: entry.x, y: entry.y, sprite: null, solid: entry.solid, handle: null });
       }
+      things.set(entry.id, { x: entry.x, y: entry.y, sprite: entry.sprite || null, solid: entry.solid, handle });
     }
+  }
+
+  // "folder:name" -> assets/folder/name.png
+  function thingPath(sprite) {
+    const colon = sprite.indexOf(':');
+    if (colon < 0) throw new Error('thing sprite must be "folder:name", got "' + sprite + '"');
+    return 'assets/' + sprite.slice(0, colon) + '/' + sprite.slice(colon + 1) + '.png';
   }
 
   // Turn who to face dir
@@ -171,54 +175,41 @@ export function createActors(engine) {
   const steps = new Map();
 
   // One step of one tile in dir, by the clock. Returns a promise.
+  // The sprite is always drawn from the map position (cell plus the part of the step still to go), never from where it was on the
+  // screen: when Rowan walks the camera moves, so every screen point changes each frame, his own and everyone else's.
   async function step(who, dir) {
     if (!people.has(who)) {
       throw new Error(who + ' is not on the map');
     }
     const walkFrames = cast.frame.walk[dir] ?? cast.frame.walk.down;
     const p = people.get(who);
-    const oldX = p.x, oldY = p.y;
-    const newX = oldX + (dir === 'left' ? -1 : dir === 'right' ? 1 : 0);
-    const newY = oldY + (dir === 'up' ? -1 : dir === 'down' ? 1 : 0);
-    p.x = newX; p.y = newY; p.facing = dir;
+    const ux = dir === 'left' ? -1 : dir === 'right' ? 1 : 0;
+    const uy = dir === 'up' ? -1 : dir === 'down' ? 1 : 0;
+    p.x += ux; p.y += uy; p.facing = dir;
     steps.set(who, (steps.get(who) || 0) + 1);
     const t0 = engine.clock.now();
     const WALK_MS = engine.config.WALK_MS;
-    // sprite's current position (start of animation)
-    const startX = p.sprite.x;
-    const startY = p.sprite.y;
+    // Draw at whole pixels so Rowan and the camera move together and he never shivers a pixel against the map.
+    const drawAt = (k) => {
+      const back = Math.round(k * TILE) - TILE;
+      p.ox = ux * back; p.oy = uy * back;
+      if (who === 'rowan') {
+        engine.map.lookAt(p.x * TILE + TILE / 2 + p.ox, p.y * TILE + TILE / 2 + p.oy);
+        repositionAll();
+      } else {
+        const pos = personSpritePos(p.x, p.y, p.ox, p.oy);
+        p.sprite.move(pos.x, pos.y);
+        p.sprite.depth(pos.depth);
+      }
+    };
     while (true) {
       await engine.clock.after(1);
-      const now = engine.clock.now();
-      const k = Math.min(1, (now - t0) / WALK_MS);
-      const feetX = (oldX + k * (newX - oldX)) * TILE + TILE / 2;
-      const feetY = (oldY + k * (newY - oldY)) * TILE + TILE;
-      const depth = feetY;
-      // move sprite from start to end by fraction k of one tile
-      const dx = dir === 'left' ? -k * TILE : dir === 'right' ? k * TILE : 0;
-      const dy = dir === 'up' ? -k * TILE : dir === 'down' ? k * TILE : 0;
-      p.sprite.move(startX + dx, startY + dy);
-      p.sprite.depth(depth);
+      const k = Math.min(1, (engine.clock.now() - t0) / WALK_MS);
+      drawAt(k);
       const n = steps.get(who);
-      if (k < 0.5) {
-        p.sprite.frame(walkFrames[n % walkFrames.length]);
-      } else {
-        p.sprite.frame(cast.frame.stand[dir]);
-      }
-      if (who === 'rowan') {
-        const cx = (oldX + k * (newX - oldX)) * TILE + TILE / 2;
-        const cy = (oldY + k * (newY - oldY)) * TILE + TILE / 2;
-        engine.map.lookAt(cx, cy);
-      }
+      p.sprite.frame(k < 0.5 ? walkFrames[n % walkFrames.length] : getStandingFrame(dir));
       if (k >= 1) break;
     }
-    // final position: one tile away from start
-    const fdx = dir === 'left' ? -TILE : dir === 'right' ? TILE : 0;
-    const fdy = dir === 'up' ? -TILE : dir === 'down' ? TILE : 0;
-    const finalFeetY = newY * TILE + TILE;
-    p.sprite.move(startX + fdx, startY + fdy);
-    p.sprite.depth(finalFeetY);
-    p.sprite.frame(cast.frame.stand[dir]);
   }
 
   // What is on cell x, y?
@@ -329,7 +320,7 @@ export function createActors(engine) {
       // Destroy old sprite
       p.sprite.destroy();
       // Create new sprite at same position and facing
-      const pos = personSpritePos(p.x, p.y);
+      const pos = personSpritePos(p.x, p.y, p.ox, p.oy);
       const standingFrame = getStandingFrame(p.facing);
       p.sprite = engine.draw.sprite('actors', getSheetKey('rowan'), standingFrame, pos.x, pos.y);
       p.sprite.depth(pos.depth);

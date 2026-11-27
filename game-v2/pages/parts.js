@@ -232,7 +232,7 @@ export function list(engine, rect, rows, opts) {
       if (rowIdx === cursor) {
         prefix = layouts.parts.cursor;
       }
-      const handle = engine.text.write(layer, x, ry, prefix + text, { right: false });
+      const handle = engine.text.write(layer, x, ry, prefix + text, { ink: layouts.parts.ink, right: false });
       handles.push(handle);
     }
 
@@ -280,12 +280,10 @@ export function list(engine, rect, rows, opts) {
   };
 }
 
-// Convert a hex colour string '#rrggbb' to a number 0xRRGGBB.
+// Convert a colour '#rrggbb' (as layouts.json writes them) to a number 0xRRGGBB. Anything else throws naming it (D0): 'red' was
+// read as 0xed and a missing colour as black, with no word.
 function hexToNum(s) {
-  if (s == null) return 0;
-  if (typeof s === 'number') return s;
-  if (typeof s !== 'string') throw new Error(`expected hex colour string, got ${typeof s}`);
-  const n = parseInt(s.slice(1), 16);
-  if (isNaN(n)) throw new Error(`invalid colour string: ${s}`);
-  return n;
+  if (typeof s === 'number' && Number.isInteger(s) && s >= 0 && s <= 0xffffff) return s;
+  if (typeof s === 'string' && /^#[0-9a-fA-F]{6}$/.test(s)) return parseInt(s.slice(1), 16);
+  throw new Error(`unknown colour: "${s}"`);
 }

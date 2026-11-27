@@ -16,6 +16,10 @@ export function createHud(engine) {
 
   let hidden = false;
   let g = group();
+  // refresh() waits for its icons. A show(false) or another refresh in that time makes it stale: it must stop and destroy what it
+  // drew, or the HUD shows twice, or shows while hidden (a page opened right after a map change).
+  let token = 0;
+  const STALE = {};
   let hpBar = null;
   let xpBar = null;
   let nameLabel = null;
@@ -29,11 +33,23 @@ export function createHud(engine) {
     xpBar = null;
   }
 
-  /** Draw the left panel from the hero's current numbers. */
+  /** Draw the HUD from the hero's numbers, the map's name and the gold now. */
   async function refresh() {
+    const my = ++token;
     if (hidden) return;
     clear();
+    const parts = g;
+    const fresh = () => { if (my !== token) { parts.destroy(); throw STALE; } };
+    const iconAt = async (at, id) => { const h = await icon(engine, at, id, {layer: 'hud'}); if (my !== token) h.destroy(); fresh(); return h; };
+    try {
+      await draw(parts, iconAt);
+    } catch (e) {
+      if (e !== STALE) throw e;
+    }
+  }
 
+  // Draw the HUD into the group g; iconAt loads and draws an icon, and stops a stale refresh.
+  async function draw(g, iconAt) {
     const hero = engine.state.hero;
     const d = derive(hero, engine.content.items, engine.content.srd.rules);
     const hp = hero.hp ?? d.maxHp;
@@ -49,22 +65,22 @@ export function createHud(engine) {
     const w = Math.max(nameW, goldW) + right.pad;
     const x = engine.config.SCREEN.W - right.right - w;
     g.add(panel(engine, [x, right.y, w, right.h], {layer: 'hud'}));
-    g.add(await icon(engine, [x + right.pin[0], right.pin[1]], 'ui:pin', {layer: 'hud'}));
-    g.add(await icon(engine, [x + right.coin[0], right.coin[1]], 'ui:coin', {layer: 'hud'}));
+    g.add(await iconAt([x + right.pin[0], right.pin[1]], 'ui:pin'));
+    g.add(await iconAt([x + right.coin[0], right.coin[1]], 'ui:coin'));
     nameLabel = label(engine, [x + right.name[0], right.name[1]], name, {ink: inks.text, layer: 'hud'});
     g.add(nameLabel);
     goldLabel = label(engine, [x + right.gold[0], right.gold[1]], gold, {ink: inks.gold, layer: 'hud'});
     g.add(goldLabel);
 
     // 3. Heart icon + HP bar
-    g.add(await icon(engine, left.heart, 'ui:heart', {layer: 'hud'}));
+    g.add(await iconAt(left.heart, 'ui:heart'));
     const hpRatio = hp / d.maxHp;
     const hpInk = hpRatio <= inks.low ? inks.hp_low : inks.hp;
     hpBar = bar(engine, left.hp, hp, d.maxHp, hpInk, {layer: 'hud'});
     g.add(hpBar);
 
     // 4. Star icon + level label
-    g.add(await icon(engine, left.star, 'ui:star', {layer: 'hud'}));
+    g.add(await iconAt(left.star, 'ui:star'));
     const levelText = String(hero.level);
     g.add(label(engine, left.level, levelText, {ink: inks.text, layer: 'hud'}));
 
@@ -84,6 +100,7 @@ export function createHud(engine) {
   function show(on) {
     if (on === false) {
       hidden = true;
+      token++;
       clear();
       return;
     }

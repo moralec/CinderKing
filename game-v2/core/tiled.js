@@ -6,14 +6,14 @@
  * @returns {{id:string,name:string,w:number,h:number,tile:number,ground:string,over:string|null,walk:Uint8Array,doors:object,exits:object,blocks:object,zones:object,spots:object}}
  */
 export function parseMap(tmj) {
-  if (tmj.type !== 'map') throw new Error(`not a map`);
-
-  // -- id / name from properties ------------------------------------------
+  // Every error names the map (card 520), so a broken export is found without opening the file.
   const props = Object.fromEntries(
-    (tmj.properties || []).map((p) => [p.name, p.value])
+    ((tmj && tmj.properties) || []).map((p) => [p.name, p.value])
   );
   const id = props.id;
-  if (id === undefined) throw new Error(`no id property`);
+  const fail = (what) => { throw new Error(`map "${id ?? '?'}": ${what}`); };
+  if (!tmj || tmj.type !== 'map') fail(`not a map (type "${tmj && tmj.type}")`);
+  if (id === undefined) fail('no id property');
   const name = props.name ?? id;
 
   const w = tmj.width;
@@ -24,7 +24,7 @@ export function parseMap(tmj) {
   const groundLayer = tmj.layers.find(
     (l) => l.type === 'imagelayer' && l.name === 'ground'
   );
-  if (!groundLayer) throw new Error(`no ground layer`);
+  if (!groundLayer) fail('no ground layer');
   const overLayer = tmj.layers.find(
     (l) => l.type === 'imagelayer' && l.name === 'over'
   );
@@ -33,13 +33,13 @@ export function parseMap(tmj) {
   const walkLayer = tmj.layers.find(
     (l) => l.type === 'tilelayer' && l.name === 'walk'
   );
-  if (!walkLayer) throw new Error(`map "${id}": no walk layer`);
+  if (!walkLayer) fail('no walk layer');
   const walkData = walkLayer.data;
-  if (walkData.length !== w * h)
-    throw new Error(`walk data length ${walkData.length} != ${w}*${h}`);
-  for (const v of walkData) {
-    if (v < 1 || v > 4) throw new Error(`walk value ${v} not in 1..4`);
-  }
+  if (!Array.isArray(walkData) || walkData.length !== w * h)
+    fail(`walk layer has ${walkData && walkData.length} cells, not ${w} x ${h}`);
+  walkData.forEach((v, i) => {
+    if (v !== 1 && v !== 2 && v !== 3 && v !== 4) fail(`walk layer holds ${JSON.stringify(v)} at cell ${i % w},${Math.floor(i / w)}, not 1 to 4`);
+  });
   const walk = new Uint8Array(walkData);
 
   // -- object groups ------------------------------------------------------
@@ -62,7 +62,7 @@ export function parseMap(tmj) {
         (type === 'block' && blocks[name]) ||
         (type === 'spot' && spots[name])
       ) {
-        throw new Error(`duplicate ${type} "${name}"`);
+        fail(`two ${type}s called "${name}"`);
       }
 
       // pixel -> cell
@@ -74,10 +74,13 @@ export function parseMap(tmj) {
           const p = Object.fromEntries(
             (obj.properties || []).map((p) => [p.name, p.value])
           );
-          if (p.out === undefined)
-            throw new Error(`door "${name}" has no out property`);
-          const [outX, outY] = p.out.split(',').map(Number);
+          if (p.out === undefined) fail(`door "${name}" has no out property`);
+          // "43,33": two whole numbers; anything else would give NaN cells and a door into nowhere
+          const m = /^\s*(\d+)\s*,\s*(\d+)\s*$/.exec(String(p.out));
+          if (!m) fail(`door "${name}" has out "${p.out}", not "x,y"`);
+          const outX = Number(m[1]), outY = Number(m[2]);
           const dir = p.dir !== undefined ? p.dir : null;
+          if (dir !== null && !DIRS.includes(dir)) fail(`door "${name}" has dir "${dir}", not up, down, left or right`);
           const to = p.to ?? null;
           doors[name] = { x: cx, y: cy, out: { x: outX, y: outY }, to, dir };
           break;
@@ -106,7 +109,7 @@ export function parseMap(tmj) {
           break;
         }
         default:
-          throw new Error(`unknown object "${name}"`);
+          fail(`object "${name}" has unknown type "${type}"`);
       }
     }
   }
@@ -129,6 +132,7 @@ export function parseMap(tmj) {
 }
 
 const KIND = { 1: 'walk', 2: 'solid', 3: 'water', 4: 'door' };
+const DIRS = ['up', 'down', 'left', 'right'];
 
 /** Cell kind from walk value; outside the map is 'solid'. */
 export function kindAt(map, x, y) {
