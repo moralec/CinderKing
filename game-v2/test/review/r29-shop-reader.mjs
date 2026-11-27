@@ -19,13 +19,13 @@ const I = e.content.texts.items;
 T.must(/->/.test(lineAt(e, 1)) || lineAt(e, 1) === I.same, `at opening the second line says what the first ware (Leather Armor) changes (got "${lineAt(e, 1)}")`);
 e.input.press('right'); await settle(); e.input.press('left'); await settle();
 T.must(/->/.test(lineAt(e, 1)) || lineAt(e, 1) === I.same, `back on Buy, the second line is written again (got "${lineAt(e, 1)}")`);
-// gold kept to the hundredth, shown rounded down; buy a club at 0.1 gp twice
-e.state.gold = 0.25;
+// gold kept to the hundredth, shown rounded down; a club costs 1 gp since 27 Nov (author: weapons never under 1 gp): buy it twice
+e.state.gold = 1.25;
 e.input.press('down'); await settle(); e.input.press('a'); await settle(); e.input.press('a'); await settle();
-T.must(e.state.gold === 0.15 && e.state.bag.club === 1, `a club at 0.1 gp is bought from 0.25 gp: 0.15 left (got ${e.state.gold})`);
+T.must(e.state.gold === 0.25 && e.state.bag.club === 1, `a club at 1 gp is bought from 1.25 gp: 0.25 left (got ${e.state.gold})`);
 T.must(goldShown(e) === '0 gp', `the gold is shown rounded down: "0 gp" (got "${goldShown(e)}")`);
 e.input.press('a'); await settle(); e.input.press('a'); await settle(); e.input.press('a'); await settle(); e.input.press('a'); await settle();
-T.must(e.state.gold === 0.05 && e.state.bag.club === 2 && lineAt(e, 0) === e.content.texts.shop.poor, `then 0.05 gp is not enough: "${e.content.texts.shop.poor}" and nothing changes (gold ${e.state.gold}, line "${lineAt(e, 0)}")`);
+T.must(e.state.gold === 0.25 && e.state.bag.club === 1 && lineAt(e, 0) === e.content.texts.shop.poor, `then 0.25 gp is not enough: "${e.content.texts.shop.poor}" and nothing changes (gold ${e.state.gold}, line "${lineAt(e, 0)}")`);
 e.input.press('b'); await p;
 T.must(e.text.live().length === 0 && e.draw.live().length === 0, 'closing the shop frees everything it drew');
 // a shop with no wares

@@ -42,7 +42,7 @@ const s = full(); const rng = makeRng(424242);
 St.setAt(s, 'rowan-house', 5, 2, 'left'); St.setFlag(s, 'chest-opened'); St.moveQuest(s, 'lost-things', 'on'); St.moveQuest(s, 'lost-things', 'advance');
 St.addNote(s, 'lost-things', 'I found the shield.'); St.markUsed(s, 'p4-fits'); s.seen.covers.push('prologue'); s.seen.lines['elder-maren'] = 2;
 Bg.add(s, 'potion-of-healing', 2); Bg.add(s, 'rapier'); Bg.wear(s, 'rapier', items.rapier);
-for (let i = 0; i < 3; i++) Sh.buy(s, 'club', items);              // 15 - 3 x 0.1
+Bg.addGold(s, -0.3);   // 15 - 0.3: hundredths kept (a club costs 1 gp since 27 Nov: weapons never under 1 gp)
 s.hero.xp = 25; s.hero.hp = 7; s.playtime = 1840;
 for (let i = 0; i < 7; i++) rng.roll('1d20');
 s.rng = rng.seed();
