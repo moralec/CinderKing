@@ -1,0 +1,10 @@
+<!-- vectors/east-gate.svg - the east gate to the Thornwood road (game scale): a wooden five-bar gate between two stone posts, low dry-stone
+     walls either side, a Wardens of the Greenway fingerpost at the right. 8 x 3 tiles: 128 x 48. -->
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="48" viewBox="0 0 128 48" shape-rendering="crispEdges">
+  <rect width="128" height="48" fill="#ff00ff"/>
+  <rect x="0" y="26" width="40" height="16" fill="#a8a090"/><rect x="88" y="26" width="40" height="16" fill="#a8a090"/>
+  <rect x="38" y="16" width="8" height="26" fill="#98907e"/><rect x="82" y="16" width="8" height="26" fill="#98907e"/>
+  <rect x="46" y="22" width="36" height="3" fill="#8a6a3a"/><rect x="46" y="28" width="36" height="3" fill="#8a6a3a"/><rect x="46" y="34" width="36" height="3" fill="#8a6a3a"/><rect x="46" y="40" width="36" height="2" fill="#8a6a3a"/>
+  <polygon points="46,40 49,40 82,22 79,22" fill="#7a5a32"/>
+  <rect x="110" y="6" width="3" height="36" fill="#6a4a22"/><rect x="102" y="8" width="22" height="6" fill="#b88838"/>
+</svg>

@@ -1,0 +1,39 @@
+{
+ "region": "highmarrow-carcassonne",
+ "extends": "highmarrow-rock",
+ "note": "Highmarrow at 64 x 48 (author, 25 Nov: the one exception to 48 x 32, so the Carcassonne town fits at walking scale): row houses 4 x 4 a unit, rough rock cliffs 4 tiles high. Extends highmarrow-rock.json. Written 25 Nov 2026 by a subagent (Claude) for run r05.",
+ "curves": {
+  "cliff": {
+   "kind": "cliff",
+   "rough": true,
+   "rows": 4,
+   "seed": 7
+  }
+ },
+ "rows": {
+  "rowhouse": {
+   "kind": "rowhouse-l",
+   "separate": true
+  }
+ },
+ "fill": {
+  "areas": {
+   "garden": [
+    "veg-rows",
+    "flowerbed",
+    "shrub"
+   ],
+   "forest": [
+    "tree",
+    "bush"
+   ],
+   "ledge": [
+    "shrub",
+    "bush"
+   ]
+  },
+  "areas_density": {
+   "ledge": 0.12
+  }
+ }
+}

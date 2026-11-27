@@ -1,0 +1,11 @@
+{
+ "what": "the east gate of the village, onto the forest road to Thornwood: a weathered wooden five-bar farm gate hung between two square stone gateposts, low dry-stone walls running away on both sides, and at the right a wooden fingerpost with a painted sign pointing east",
+ "ref": "refs/cover-cottage-right.png",
+ "ref_what": "a building in the painting that sets the style of Brindlemere",
+ "style": "the same honey Cotswold limestone and golden-brown straw thatch or grey stone slates, the same warm evening light, clean dark outlines",
+ "size": [
+  128,
+  48
+ ],
+ "door": null
+}

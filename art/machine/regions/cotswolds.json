@@ -1,0 +1,99 @@
+{
+ "region": "cotswolds",
+ "note": "Style file of the Cotswolds region (Brindlemere and the green country of the prologue). Read by art/machine/run.py: the look line for generated pieces, the ground tilesets and their layout contract, the colour shift per ground type, the filler kinds, and which kinds may stand on which cell classes. Change the look here, not in code (DESIGN.md stage 4).",
+ "style": "an English Cotswold village, warm honey-yellow limestone, dusky olive greens, like a 16-bit RPG town (Pokemon FireRed style) but European medieval",
+ "tiers": {
+  "prop": "plain, old and weathered, made by village hands in the 1300s",
+  "plant": "",
+  "home": "a humble medieval farming village of the 1300s: one storey, rough stone, old thatch, shuttered windows without glass; no dormers, no porch, no lawn, no flower borders",
+  "landmark": "the finest building in sight, tall and magnificent, rich carved honey stone, tracery windows, a proud tower; it towers over the humble one-storey thatched cottages around it"
+ },
+ "tiers_note": "author, 25 Nov round 2: the big manor looked very posh and modern, so homes and props are humble; landmark kinds (sizes.json tier: landmark; the chapel now, later castle, keep, temple, a lord's manor, statue) get the grand line instead: 'the contrast is what made it more impressive'. A piece's prompt is: <what it is>, <its tier line>, <style>, <suffix>. Tiers: home (buildings without a tier), landmark, prop (other objects), plant (trees, shrubs, reeds, fields: no village line; with it Retro Diffusion drew a shrub and a cart as cottages, 25 Nov round 2).",
+
+ "generator": {
+  "prompt_style": "rd_plus__topdown_asset",
+  "min_px": 64,
+  "cutbg": true,
+  "seed": 11,
+  "suffix": "seen from above in three-quarter top-down view, square to the grid with its front facing the viewer, never rotated or isometric, one single object centred and filling most of the frame",
+  "suffix_note": "not 'small in the centre of the frame' (the 25 Nov library props): the piece is shrunk by a whole factor to its footprint, so a 64 px frame should be filled (a 34 px bush in a 32 px footprint halves to 17 px)",
+  "small_suffix": "seen from above in three-quarter top-down view, square to the grid with its front facing the viewer, never rotated or isometric, large, filling the whole frame edge to edge",
+  "small_note": "small props (footprint up to 4 tiles) are asked large, filling the whole frame, at 64 px, then cut from the magenta corners, trimmed and shrunk by the whole factor to the footprint (64 -> 16 for a 1x1 barrel, -> 32 for a 2x2 well); each must fill at least 75% of its footprint on its longer side",
+  "building": "front door centred in the front wall, front wall facing the viewer, the whole front wall drawn down to the ground",
+  "kinds": {
+   "bush": "a single round leafy garden shrub, dark olive green leaves, about as wide as it is tall",
+   "shrub": "one small round leafy green shrub, a low hedge ball, as wide as it is tall",
+   "well": "a plain old round village well of rough stacked stones, a wooden crossbar and rope and a wooden bucket",
+   "barrel": "one wooden barrel with iron hoops, standing upright",
+   "signpost": "a wooden crossroads signpost on one post with two arrow boards",
+   "reeds": "a small clump of tall green reeds with two brown cattails, no pot, no basin, no water, no soil",
+   "cart": "a small plain wooden hand cart with two big spoked wheels and two handles, empty",
+   "bench": "a long low plain wooden bench seen from the front, wide and short",
+   "woodpile": "a stack of split firewood logs against a low post, wide and short",
+   "veg-rows": "a small vegetable patch, two rows of cabbages and leeks in brown earth, wide and short",
+   "hay-bale": "one round golden hay bale",
+   "hen-coop": "a small wooden hen coop on short legs with a thatched roof and a little ramp",
+   "wall-low": "one short straight section of low honey-yellow dry-stone wall, rough stacked stones, square to the grid",
+   "barrels": "two wooden barrels side by side"
+  }
+ },
+
+ "tile": 16,
+ "tilesets": {
+  "dirt":  {"file": "tiles/grass-dirt.png",      "measure": true},
+  "tall":  {"file": "tiles/grass-tallgrass.png", "measure": true},
+  "water": {"file": "tiles/grass-pond.png",      "measure": false, "why": "the round shore defeats the pixel measurement; the same layout holds (checked by eye for v16)"},
+  "wheat": {"file": "machine:regions/tiles/grass-wheat.png", "measure": true, "pattern": "rows",
+            "why": "generated 25 Nov round 2 (rd_tile__tileset_advanced, 'golden ripe wheat field...' / 'lush olive green grass', seed 11, $0.10; entry in regions/index-fragment.json); kept here, not in the library, until the author adopts it. pattern rows: crisp rows of stalks drawn over its full tiles (a dark line every 4 px, light ears)"}
+ },
+ "layout_note": "The layout contract of a Retro Diffusion grass-to-X tileset (rd_tile__tileset_advanced, 4 columns x 5 rows of 16 px): [column, row, corner bits], bits TL=1 TR=2 BL=4 BR=8 set where the tile shows X instead of grass. Measured on grass-dirt and grass-tallgrass for Brindlemere v16 (compose_v16.py LAYOUT). Every tileset is checked against it before use.",
+ "layout": [[0,0,0],[0,1,0],[0,2,0],[3,2,1],[1,2,2],[2,2,3],[3,0,4],[3,1,5],[3,3,6],[1,3,7],[1,0,8],
+            [3,4,9],[1,1,10],[2,3,11],[2,0,12],[1,4,13],[2,4,14],[2,1,15],[0,3,15],[0,4,15]],
+
+ "ground": {
+  "cells": {".": "grass", "D": "grass", "T": "grass", "G": "tall", "W": "water"},
+  "road": "dirt",
+  "order_note": "drawn bottom to top over the grass: where three types meet, the later one wins its corners (water over road over tall grass over grass)",
+  "order": ["dirt", "tall", "wheat", "water"],
+  "stream_fix": true,
+  "field": "wheat",
+  "field_note": "plan.json \"fields\": [[x0, y0, x1, y1], ...] (cells, inclusive): walkable or tall-grass cells there are drawn as wheat; tall grass stays tall grass on the walk grid (fights), only its picture changes",
+  "edges": {"dirt": "diagonal", "water": "diagonal", "tall": "tileset", "wheat": "diagonal"},
+  "edges_note": "diagonal = the diagonal corner contract (ground.py DIAG, written out in diagonal_contract below): roads and pond banks bend at 45 degrees instead of stepping in 16 px blocks; tileset = the tileset's own corner tiles (layout contract)"
+ },
+ "diagonal_contract": "A drawn tile spans from the centre of its top-left cell to the centre of its bottom-right cell (0..16 px); corner bits TL=1 TR=2 BL=4 BR=8 mark X cells. 0: none. 15: all. One corner: the pixels within L1 distance 8 of it (a right triangle, hypotenuse at 45 degrees). Two side by side (3, 12, 5, 10): that half of the tile. Two diagonal (6, 9): all but the two other corners' triangles (a band, so a stream or road stepping diagonally stays joined). Three: all but the missing corner's triangle. Pixels inside are the tileset's full X tiles (bits 15); X pixels touching non-X get the tileset's edge colour (its commonest X pixel next to grass), one pixel wide. No blending: every pixel is one source colour.",
+
+ "palette_note": "Colour shift per ground type, in HSV: h' = h_to + (h - h_from) * h_keep; s' = s * s; v' = v * v. Values from compose_v16.py (toward the prologue cover: dusky olive grass, honey-tan road, slate pond).",
+ "palette": {
+  "grass": {"h_to": 0.015, "h_from": 0.0,  "h_keep": 1.0, "s": 0.86, "v": 0.74},
+  "dirt":  {"h_to": 0.085, "h_from": 0.06, "h_keep": 0.5, "s": 0.82, "v": 0.86},
+  "water": {"h_to": 0.60,  "h_from": 0.0,  "h_keep": 0.0, "s": 0.42, "v": 0.66},
+  "tall":  {"h_to": 0.01,  "h_from": 0.0,  "h_keep": 1.0, "s": 0.90, "v": 0.80},
+  "wheat": {"h_to": 0.115, "h_from": 0.07, "h_keep": 0.5, "s": 0.85, "v": 0.97}
+ },
+
+ "fill_note": "Solid cells that no object covers get filler until under 5% of solid cells are bare (DESIGN.md stage 5). edge = within edge_band cells of the map's border (a forest ring); inner = elsewhere. Kinds are tried in order; the biggest that fits a legal anchor wins.",
+ "fill": {
+  "edge_band": 2,
+  "edge": ["tree-large", "tree", "bush", "shrub"],
+  "inner": ["tree", "bush", "shrub"],
+  "bare_below": 0.45,
+  "target": 0.05,
+  "passes": 6,
+  "open_grass": {"dist": 30, "sd": 28, "low": ["bush", "shrub"]},
+  "village": {"kinds": ["woodpile", "veg-rows", "hay-bale", "hen-coop", "shrub", "wall-low"], "edge_of_plot": ["wall-low"], "last": ["shrub", "bush"],
+              "weight": {"wall-low": 4, "shrub": 3, "woodpile": 1, "hay-bale": 1, "veg-rows": 1, "hen-coop": 1},
+              "max": {"hen-coop": 2, "woodpile": 4, "hay-bale": 3, "veg-rows": 3},
+              "trees": {"max_sum": 200, "share": 0.35, "grow": 1}},
+  "village_note": "author, 25 Nov round 3: the solid cells around the houses read as a forest. Inner solid cells (not in the edge band) that the painting does not show as trees get village filler: low dry-stone wall on a plot's edge (beside a walkable cell), woodpiles, vegetable rows, hay bales, a hen coop, small shrubs; kinds are drawn by weight, and the busy ones are capped per map (max) so the village stays calm; trees stay on the outer edge and where the painting has trees (cells with more than 'share' dark green pixels, grown by 'grow').",
+  "open_note": "a solid cell whose painting (read/painting.png) is plain grass (mean colour within dist of the painting's median walkable-cell colour, std under sd) gets only low fillers, never a tree: the forest stays light where the painting shows open grass. No filler may hang over a walkable cell by more than a quarter of it."
+ },
+
+ "stand_note": "Cell classes: floor '.', tall 'G', solid 'T', water 'W', door 'D', exit (a walkable border cell), road (the plan's roads), bank (a non-water cell next to water). A kind's base cells must all be in its classes; a kind with base_h 0 (decoration) checks the cells of its bottom row. Buildings (kinds with a door) may also stand on their own door cell. Nothing stands on a door or an exit except that.",
+ "stand_on": {
+  "default": ["solid"],
+  "reeds": ["bank"],
+  "field": ["tall", "floor"],
+  "bones": ["floor", "solid"]
+ }
+}

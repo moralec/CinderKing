@@ -1,0 +1,253 @@
+{
+ "id": "rowan-house",
+ "name": "Your house",
+ "size": [
+  14,
+  11
+ ],
+ "anchor": "machine:out/rowan-house/r01/result.png",
+ "anchor_what": "Rowan's house as the game drew it before (pieces on a shell)",
+ "room": "the inside of a poor medieval English cottage of the 1300s, where a boy lives alone: warm firelight, worn dark oak floor boards, thick honey-coloured stone walls",
+ "walls": {
+  "top": "#c89a50",
+  "face": "#a87a40",
+  "side": "#c89a50",
+  "floor": "#7a5432"
+ },
+ "door": {
+  "at": [
+   7,
+   10
+  ],
+  "out": [
+   7,
+   9
+  ]
+ },
+ "blocks": [
+  {
+   "id": "bed",
+   "cells": [
+    1,
+    2,
+    2,
+    4
+   ],
+   "col": "#e6e0c8",
+   "solid": true,
+   "what": "a narrow plain wooden bed, its head against the top wall, a pale wool blanket and a small pillow"
+  },
+  {
+   "id": "chest",
+   "cells": [
+    1,
+    5,
+    2,
+    5
+   ],
+   "col": "#3c64a0",
+   "solid": true,
+   "what": "his father's chest at the foot of the bed: a closed iron-banded oak travelling chest with a lock plate, seen from the front"
+  },
+  {
+   "id": "bookshelf",
+   "cells": [
+    4,
+    0,
+    5,
+    2
+   ],
+   "col": "#8c2830",
+   "solid": true,
+   "what": "a real wooden bookshelf standing against the top wall: three shelves packed with upright book spines in red, green, blue and brown, three bigger leather-bound books standing out on the middle shelf"
+  },
+  {
+   "id": "window",
+   "cells": [
+    7,
+    0,
+    7,
+    1
+   ],
+   "col": "#90c8e0",
+   "solid": true,
+   "wall": true,
+   "what": "a small window with wooden shutters open in the top wall"
+  },
+  {
+   "id": "hearth",
+   "cells": [
+    9,
+    0,
+    11,
+    2
+   ],
+   "col": "#808080",
+   "solid": true,
+   "what": "a stone hearth built into the top wall, a small fire burning, a black iron cooking pot hanging over the fire"
+  },
+  {
+   "id": "logs",
+   "cells": [
+    12,
+    2,
+    12,
+    2
+   ],
+   "col": "#c06020",
+   "solid": true,
+   "what": "a basket of firewood logs beside the hearth"
+  },
+  {
+   "id": "table",
+   "cells": [
+    9,
+    6,
+    10,
+    7
+   ],
+   "col": "#d8a040",
+   "solid": true,
+   "what": "a plain square wooden table with one candle on it"
+  },
+  {
+   "id": "stool-l",
+   "cells": [
+    8,
+    7,
+    8,
+    7
+   ],
+   "col": "#e0c070",
+   "solid": true,
+   "what": "a small round three-legged stool"
+  },
+  {
+   "id": "stool-r",
+   "cells": [
+    11,
+    7,
+    11,
+    7
+   ],
+   "col": "#e0c070",
+   "solid": true,
+   "what": "a small round three-legged stool"
+  },
+  {
+   "id": "barrel",
+   "cells": [
+    12,
+    8,
+    12,
+    9
+   ],
+   "col": "#5a8040",
+   "solid": true,
+   "what": "a water barrel and a sack of grain against the right wall"
+  },
+  {
+   "id": "pot",
+   "cells": [
+    1,
+    9,
+    1,
+    9
+   ],
+   "col": "#40a060",
+   "solid": true,
+   "what": "a clay pot with a green herb plant"
+  },
+  {
+   "id": "rug",
+   "cells": [
+    4,
+    7,
+    6,
+    8
+   ],
+   "col": "#b8a070",
+   "solid": false,
+   "what": "a worn woven rug lying flat on the floor"
+  }
+ ],
+ "spots": {
+  "bed": [
+   2,
+   3
+  ],
+  "bedside": [
+   3,
+   4
+  ],
+  "chest": [
+   1,
+   5
+  ],
+  "hearth": [
+   10,
+   2
+  ],
+  "bookshelf": [
+   4,
+   2
+  ]
+ },
+ "spot_notes": {
+  "bed": "the bed's middle, faced from 3,3",
+  "bedside": "floor beside the bed (morning)",
+  "chest": "faced from 1,6 or 2,6",
+  "hearth": "faced from 10,3",
+  "bookshelf": "faced from 4,3 (5,3 faces its other half)"
+ },
+ "marks": {
+  "run": "out/rowan-house/p03",
+  "rows": [
+   "TTTTTTTTTTTTTT",
+   "TTTTTTTTTTTTTT",
+   "TTT.TT...TTTTT",
+   "TTT..........T",
+   "TTT..........T",
+   "TTT..........T",
+   "T........TT..T",
+   "T.......TTT.TT",
+   "T.........T.TT",
+   "TT...........T",
+   "TTTTTTT.TTTTTT"
+  ],
+  "door": [
+   7,
+   10
+  ],
+  "arrival": [
+   7,
+   9
+  ],
+  "doors": {},
+  "counters": [],
+  "over": [],
+  "spots": {
+   "bed": [
+    2,
+    3
+   ],
+   "bedside": [
+    3,
+    4
+   ],
+   "chest": [
+    1,
+    5
+   ],
+   "hearth": [
+    10,
+    2
+   ],
+   "bookshelf": [
+    4,
+    2
+   ]
+  },
+  "note": "Marked from p03 (27 Nov): back wall rows 0-1; bed 1..2 x 2..4, the chest 1..2 x 5 at its foot (faced from 1,6/2,6); the bookshelf 4..5 x 2 (faced from 4,3); the hearth 9..11 x 2 (its stone reaches 0.2 into row 3, walkable: faced from 10,3); logs 12,2; table 9..10 x 6..7 with stools 8,7 and 10,8; barrel 12,7 and sack 12,8; the herb pot 1,9; the rug is floor. The lane 7,9 -> 7,3 is clear. No over layer: nothing stands where Rowan can walk behind it."
+ }
+}

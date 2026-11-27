@@ -1,0 +1,15 @@
+<!-- vectors/orwyn-cottage.svg - Orwyn's cottage by the pond (game scale). Long and low: one storey, 10 tiles, thatch, the door left of
+     centre (12 x 24), fishing nets drying on the wall, two rods leaning by a bench, a lobster-pot-like eel trap, a chimney. 160 x 80. -->
+<svg xmlns="http://www.w3.org/2000/svg" width="160" height="80" viewBox="0 0 160 80" shape-rendering="crispEdges">
+  <rect width="160" height="80" fill="#ff00ff"/>
+  <rect x="124" y="2" width="9" height="18" fill="#7a7068"/>
+  <polygon points="2,40 12,12 148,12 158,40" fill="#c89048"/>
+  <rect x="34" y="24" width="10" height="9" fill="#3a4a68"/><rect x="112" y="24" width="10" height="9" fill="#3a4a68"/>
+  <rect x="6" y="40" width="148" height="30" fill="#d8c8a0"/>
+  <rect x="14" y="46" width="14" height="12" fill="#3a4a68"/><rect x="98" y="46" width="14" height="12" fill="#3a4a68"/><rect x="132" y="46" width="14" height="12" fill="#3a4a68"/>
+  <rect x="56" y="46" width="12" height="24" fill="#5a3a22"/>
+  <rect x="72" y="44" width="22" height="16" fill="#8a8068" opacity="0.9"/>
+  <rect x="34" y="62" width="18" height="4" fill="#7a5a32"/><rect x="40" y="40" width="2" height="26" fill="#6a4a22"/><rect x="45" y="38" width="2" height="28" fill="#6a4a22"/>
+  <rect x="6" y="67" width="148" height="3" fill="#b8a880"/>
+  <rect x="52" y="70" width="20" height="8" fill="#c8b898"/>
+</svg>

@@ -1,0 +1,284 @@
+{
+ "region": "thornwood",
+ "note": "Style file of the Thornwood region (Chapter 1: the forest road, the deep wood, the woodcutter's cottage, the pond, the stone chapel, the walled cemetery and the crypt gate house). Modelled on cotswolds.json; read by art/machine/run.py. Real place: Wychwood, the old royal forest of the Cotswolds. Change the look here, not in code (DESIGN.md stage 4). Written 25 Nov 2026 by a subagent (Claude) for the first Thornwood run.",
+ "style": "Wychwood, the old royal forest of the Cotswolds, damp and dark green, deep shade, moss on grey stone, a thin cold mist, like a 16-bit RPG forest (Pokemon FireRed style) but European medieval",
+ "tiers": {
+  "home": "humble and poor, of the 1300s: one storey, rough timber and grey rubble stone, old mossy thatch, shuttered windows without glass; no dormers, no porch, no lawn, no flower borders",
+  "landmark": "the finest building in the wood, grand and solemn, richly carved grey limestone streaked with moss, pointed Gothic arches, heavy slate roof; it towers over the humble woodcutter's cottage",
+  "prop": "old and weathered, made by poor forest folk in the 1300s, grey stone and dark timber",
+  "plant": ""
+ },
+ "tiers_note": "Humble homes, grand landmarks (author, 25 Nov): the woodcutter's cottage gets the humble home line; the small chapel (chapel-small) and the crypts (crypt, tier landmark since 25 Nov) the grand line; props the prop line, plants none.",
+ "generator": {
+  "prompt_style": "rd_plus__topdown_asset",
+  "min_px": 64,
+  "cutbg": true,
+  "seed": 11,
+  "suffix": "seen from above in three-quarter top-down view, square to the grid with its front facing the viewer, never rotated or isometric, one single object centred and filling most of the frame",
+  "small_suffix": "seen from above in three-quarter top-down view, square to the grid with its front facing the viewer, never rotated or isometric, large, filling the whole frame edge to edge",
+  "building": "front door centred in the front wall, front wall facing the viewer, the whole front wall drawn down to the ground",
+  "kinds": {
+   "tree": "one dense dark green forest tree, a tall rounded canopy of deep green leaves, a short brown trunk",
+   "tree-large": "one huge ancient English oak, broad dark green canopy, thick gnarled trunk",
+   "bush": "a single round dark green woodland bush, about as wide as it is tall",
+   "shrub": "one small round dark green fern-and-bramble shrub, as wide as it is tall",
+   "gravestone": "one old grey stone headstone with a rounded top, weathered, green moss, standing upright",
+   "tomb": "one long low grey stone tomb chest, a mossy lid, seen from the front, wide and short",
+   "fence": "one square block of a grey mossy rubble-stone churchyard wall, flat coping stones on top, a straight run",
+   "reeds": "a clump of tall green reeds with two brown cattails, no pot, no basin, no water, no soil",
+   "signpost": "a weathered wooden signpost on one post with one arrow board",
+   "bench": "a long low rough wooden bench seen from the front, wide and short",
+   "crate": "one old cut tree stump with rings on top and short roots",
+   "field": "a square patch of tall wild meadow grass with ferns, dense and green, no fence",
+   "barrel": "one wooden water barrel with iron hoops, standing upright",
+   "bones": "a small pile of fallen grey stones and moss",
+   "woodpile": "a long low stack of split firewood logs, cut ends facing the viewer",
+   "sapling": "one young narrow dark green fir tree, tall and slim, a short brown trunk",
+   "log-barrier": "one felled tree trunk lying across, bark and cut ends, long and low"
+  }
+ },
+ "tile": 16,
+ "tilesets": {
+  "dirt": {
+   "file": "tiles/grass-dirt.png",
+   "measure": true,
+   "why": "library set, reused: the forest road"
+  },
+  "tall": {
+   "file": "tiles/grass-tallgrass.png",
+   "measure": true,
+   "why": "library set, reused: the tall-grass patches (fights)"
+  },
+  "water": {
+   "file": "tiles/grass-pond.png",
+   "measure": false,
+   "why": "library set, reused: the pond (round shore defeats the measurement; same layout)"
+  },
+  "forest": {
+   "file": "../machine/out/thornwood/r01/tiles/grass-forestfloor.png",
+   "measure": true,
+   "why": "new in run r01 ($0.10): leaf-litter forest floor under the wood's solid cells"
+  },
+  "moss": {
+   "file": "../machine/out/thornwood/r01/tiles/grass-mossflag.png",
+   "measure": true,
+   "why": "new in run r01 ($0.10): mossy grey churchyard flagstones (the plan's fields = the cemetery yard)"
+  }
+ },
+ "tilesets_note": "Paths are relative to art/library. dirt, tall, water: library sets reused. forest and moss: generated into run r01 (rd_tile__tileset_advanced, prompt = the inner ground, extra_prompt = dark mossy green grass); they join the library only through adopt after the author.",
+ "layout": [
+  [
+   0,
+   0,
+   0
+  ],
+  [
+   0,
+   1,
+   0
+  ],
+  [
+   0,
+   2,
+   0
+  ],
+  [
+   3,
+   2,
+   1
+  ],
+  [
+   1,
+   2,
+   2
+  ],
+  [
+   2,
+   2,
+   3
+  ],
+  [
+   3,
+   0,
+   4
+  ],
+  [
+   3,
+   1,
+   5
+  ],
+  [
+   3,
+   3,
+   6
+  ],
+  [
+   1,
+   3,
+   7
+  ],
+  [
+   1,
+   0,
+   8
+  ],
+  [
+   3,
+   4,
+   9
+  ],
+  [
+   1,
+   1,
+   10
+  ],
+  [
+   2,
+   3,
+   11
+  ],
+  [
+   2,
+   0,
+   12
+  ],
+  [
+   1,
+   4,
+   13
+  ],
+  [
+   2,
+   4,
+   14
+  ],
+  [
+   2,
+   1,
+   15
+  ],
+  [
+   0,
+   3,
+   15
+  ],
+  [
+   0,
+   4,
+   15
+  ]
+ ],
+ "ground": {
+  "cells": {
+   ".": "grass",
+   "D": "grass",
+   "T": "forest",
+   "G": "tall",
+   "W": "water"
+  },
+  "cells_note": "solid cells (the wood, walls, buildings) stand on dark leaf litter",
+  "road": "dirt",
+  "order": [
+   "forest",
+   "dirt",
+   "moss",
+   "tall",
+   "water"
+  ],
+  "stream_fix": false,
+  "field": "moss",
+  "field_note": "plan.json \"fields\" mark the churchyard: walkable cells there are mossy flagstones",
+  "edges": {
+   "dirt": "diagonal",
+   "water": "diagonal",
+   "tall": "tileset",
+   "forest": "tileset",
+   "moss": "tileset"
+  }
+ },
+ "palette_note": "Colour shift per ground type, HSV (h' = h_to + (h - h_from) * h_keep; s' = s * s; v' = v * v). Darker and damper than the Cotswolds: deep green grass, dark umber road, black-green pond, cold grey moss.",
+ "palette": {
+  "grass": {
+   "h_to": -0.01,
+   "h_from": 0.0,
+   "h_keep": 1.0,
+   "s": 0.85,
+   "v": 0.62
+  },
+  "dirt": {
+   "h_to": 0.075,
+   "h_from": 0.06,
+   "h_keep": 0.5,
+   "s": 0.72,
+   "v": 0.78
+  },
+  "water": {
+   "h_to": 0.57,
+   "h_from": 0.0,
+   "h_keep": 0.0,
+   "s": 0.55,
+   "v": 0.62
+  },
+  "tall": {
+   "h_to": -0.04,
+   "h_from": 0.0,
+   "h_keep": 1.0,
+   "s": 0.75,
+   "v": 0.95
+  },
+  "forest": {
+   "h_to": 0.07,
+   "h_from": 0.03,
+   "h_keep": 0.5,
+   "s": 0.6,
+   "v": 0.42
+  },
+  "moss": {
+   "h_to": 0.0,
+   "h_from": 0.0,
+   "h_keep": 1.0,
+   "s": 0.7,
+   "v": 0.78
+  }
+ },
+ "fill_note": "The wood is dense: big oaks near the edge, forest trees and one-tile saplings (the painting's tree rows) inside, then bushes and shrubs. Yews in the churchyard are placed by the plan.",
+ "fill": {
+  "edge_band": 2,
+  "edge": [
+   "tree-large",
+   "tree",
+   "sapling",
+   "bush",
+   "shrub"
+  ],
+  "inner": [
+   "tree",
+   "sapling",
+   "bush",
+   "shrub"
+  ],
+  "bare_below": 0.45,
+  "target": 0.05,
+  "passes": 6
+ },
+ "stand_note": "Cell classes as in cotswolds.json: floor '.', tall 'G', solid 'T', water 'W', door 'D', exit, road, bank. Gravestones, tombs and wall pieces are solid cells of the cemetery; reeds stand on the pond's banks; field patches on tall grass or floor; fallen stones (bones) walk-through.",
+ "stand_on": {
+  "default": [
+   "solid"
+  ],
+  "reeds": [
+   "bank"
+  ],
+  "field": [
+   "tall",
+   "floor"
+  ],
+  "bones": [
+   "floor",
+   "solid"
+  ],
+  "log-barrier": [
+   "solid"
+  ]
+ }
+}

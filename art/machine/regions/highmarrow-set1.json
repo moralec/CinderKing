@@ -1,0 +1,20 @@
+{
+ "region": "highmarrow-set1",
+ "extends": "highmarrow-set",
+ "note": "Highmarrow single wall (author, 25 Nov: 'I suggest single walls'): the set strip with redrawn merlons (wall-strip2), north-south runs from the same strip turned on its side (curves v_from_strip). r11.",
+ "curves": {
+  "wall": {
+   "strip": "../machine/out/highmarrow/set/pixel/wall-strip2.png",
+   "texture": "../machine/out/highmarrow/set/pixel/wall-strip2.png",
+   "v_from_strip": true
+  }
+ },
+ "stand_on": {
+  "well": [
+   "solid"
+  ],
+  "statue": [
+   "solid"
+  ]
+ }
+}

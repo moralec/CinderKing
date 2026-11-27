@@ -1,0 +1,16 @@
+{
+ "what": "the beekeeper's cottage (the village is known for its honey): a small one-storey cottage with golden straw thatch and one dormer, honey limestone walls, a stone chimney, an oak door at the left, a window sill lined with golden honey jars, a row of round woven straw bee skeps on a plank bench at the right, a strip of purple lavender along the wall, a stone step",
+ "ref": "refs/cover-cottage-right.png",
+ "ref_what": "a building in the painting that sets the style of Brindlemere",
+ "style": "the same honey Cotswold limestone and golden-brown straw thatch or grey stone slates, the same warm evening light, clean dark outlines",
+ "size": [
+  112,
+  88
+ ],
+ "door": [
+  14,
+  52,
+  12,
+  24
+ ]
+}

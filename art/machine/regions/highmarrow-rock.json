@@ -1,0 +1,169 @@
+{
+ "region": "highmarrow-rock",
+ "extends": "highmarrow-stone",
+ "note": "Style file of Highmarrow as a Carcassonne-like town on a sheer rock (author, 25 Nov, painting highmarrow-carcassonne-d.png): a double ring of walls with many small round towers, dense rows of stone houses with slate roofs (rowhouses.py), tall grey-brown cliffs to the map's edges (curves.py, 3 tiles high), a switchback road. Extends highmarrow-stone.json (limestone, slate, the wall kit, the pieces of r02). Written 25 Nov 2026 by a subagent (Claude) for run r04.",
+ "generator": {
+  "flat_shadow_cut": true,
+  "kinds": {
+   "tower-round-s": "a small round medieval wall tower of pale grey limestone with a tall pointed dark slate cone roof, narrow arrow slits, seen from the front",
+   "gatehouse": "a medieval gatehouse of pale grey limestone set in a short stretch of wall: two square crenellated towers with small blue banners either side of an arched gate passage with a raised portcullis"
+  }
+ },
+ "curves": {
+  "cliff": {
+   "kind": "cliff",
+   "rows": 3,
+   "texture": "../machine/out/highmarrow/r04/tiles/cliff-rock.png",
+   "ramp": [
+    [
+     86,
+     78,
+     70
+    ],
+    [
+     118,
+     108,
+     96
+    ],
+    [
+     146,
+     136,
+     120
+    ],
+    [
+     176,
+     166,
+     148
+    ]
+   ],
+   "light": [
+    206,
+    198,
+    178
+   ],
+   "dark": [
+    58,
+    52,
+    48
+   ],
+   "foot": [
+    70,
+    98,
+    40
+   ]
+  }
+ },
+ "rows": {
+  "rowhouse": {
+   "roof": "../machine/out/highmarrow/r04/tiles/slate-roof.png",
+   "wall": "../machine/out/highmarrow/r02/tiles/limestone-ashlar.png",
+   "roof_ramp": [
+    [
+     52,
+     60,
+     74
+    ],
+    [
+     70,
+     80,
+     96
+    ],
+    [
+     88,
+     100,
+     118
+    ],
+    [
+     112,
+     124,
+     142
+    ]
+   ],
+   "wall_ramp": [
+    [
+     150,
+     140,
+     122
+    ],
+    [
+     190,
+     180,
+     158
+    ],
+    [
+     212,
+     204,
+     182
+    ],
+    [
+     232,
+     226,
+     206
+    ]
+   ],
+   "outline": [
+    36,
+    38,
+    46
+   ],
+   "door": [
+    98,
+    66,
+    42
+   ],
+   "window": [
+    40,
+    48,
+    62
+   ],
+   "frame": [
+    222,
+    216,
+    196
+   ],
+   "shutter": [
+    72,
+    94,
+    112
+   ],
+   "awning": [
+    150,
+    58,
+    48
+   ]
+  }
+ },
+ "fill": {
+  "areas": {
+   "garden": [
+    "veg-rows",
+    "flowerbed",
+    "shrub"
+   ],
+   "forest": [
+    "tree",
+    "bush"
+   ]
+  }
+ },
+ "stand_on": {
+  "gatehouse": [
+   "solid",
+   "floor"
+  ],
+  "gatehouse-grand": [
+   "solid",
+   "floor"
+  ]
+ },
+ "palette": {
+  "cliff": {
+   "h_to": 0.075,
+   "h_from": 0.0,
+   "h_keep": 0.0,
+   "s": 0.32,
+   "v": 0.78
+  }
+ },
+ "palette_note": "the cliff tileset (r02's grass-cliff-2) as brown-grey rock ground between the cliff faces (plan grounds)"
+}

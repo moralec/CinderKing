@@ -1,0 +1,16 @@
+{
+ "what": "the old waystation on the Thornreach road, long abandoned and half ruined: roofless walls of old grey stone, one broken gable still standing with an empty window hole, an empty arched stone doorway, empty window openings, ivy climbing the stones, fallen blocks in the grass, a young tree growing inside the walls",
+ "ref": "refs/cover-chapel.png",
+ "ref_what": "a building in the painting that sets the style of Brindlemere",
+ "style": "the same honey Cotswold limestone and golden-brown straw thatch or grey stone slates, the same warm evening light, clean dark outlines",
+ "size": [
+  112,
+  96
+ ],
+ "door": [
+  48,
+  54,
+  16,
+  30
+ ]
+}

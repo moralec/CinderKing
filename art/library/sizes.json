@@ -1,0 +1,1597 @@
+{
+ "note": "Expected footprint of every kind of object, in 16 px tiles (author's rule, 25 Nov: objects have an expected grid size; map machine DESIGN.md D1). w x h: the box the picture must fit inside (three-quarter top-down). base_h: the bottom rows that are solid on the walk grid (0 = walk-through decoration, e.g. reeds). over_rows: the rows above the base that draw over Rowan (roofs, tree tops). door: 'front-centre' = the door is in the base's bottom row at column anchor_x + w // 2. check_base: the base rows must be at least 90% opaque (the lost-wall check). The anchor of an object is the bottom-left tile of its base. Rowan is 1 x 2 tiles. 'was' = the size before 25 Nov (changed so the existing library pieces and the CK89 plots fit at 1:1). tier: 'landmark' kinds get the region's grand style line in their prompts (the finest building in sight), buildings the humble 'home' line, other props the 'prop' line, tier 'plant' none (a village line turned a shrub and a cart into cottages, 25 Nov) (author, 25 Nov round 2: the contrast makes the church more impressive). Proposed sizes, for the author's OK.",
+ "tile": 16,
+ "kinds": {
+  "inn": {
+   "w": 8,
+   "h": 6,
+   "base_h": 3,
+   "over_rows": 3,
+   "door": "front-centre",
+   "check_base": true,
+   "examples": "the Brass Kettle",
+   "hero_h": [
+    3.04,
+    4.42
+   ],
+   "hero_h_v1": [
+    2.2,
+    3.2
+   ]
+  },
+  "chapel": {
+   "tier": "landmark",
+   "w": 7,
+   "h": 9,
+   "base_h": 4,
+   "over_rows": 5,
+   "door": "front-centre",
+   "check_base": true,
+   "examples": "the chapel with its bell tower",
+   "was": "7x8",
+   "hero_h": [
+    4.14,
+    8.28
+   ],
+   "hero_h_v1": [
+    3.0,
+    6.0
+   ]
+  },
+  "manor": {
+   "w": 12,
+   "h": 8,
+   "base_h": 4,
+   "over_rows": 4,
+   "door": "front-centre",
+   "check_base": true,
+   "examples": "Orwyn's long cottage, a lord's house",
+   "was": "9x7",
+   "hero_h": [
+    3.04,
+    4.69
+   ],
+   "hero_h_v1": [
+    2.2,
+    3.4
+   ]
+  },
+  "shop": {
+   "w": 6,
+   "h": 5,
+   "base_h": 3,
+   "over_rows": 2,
+   "door": "front-centre",
+   "check_base": true,
+   "examples": "Fenn's store, a smithy",
+   "hero_h": [
+    2.62,
+    3.86
+   ],
+   "hero_h_v1": [
+    1.9,
+    2.8
+   ]
+  },
+  "cottage": {
+   "w": 6,
+   "h": 5,
+   "base_h": 3,
+   "over_rows": 2,
+   "door": "front-centre",
+   "check_base": true,
+   "examples": "Rowan's house, Maren's, Hollis's",
+   "was": "5x5",
+   "hero_h": [
+    2.62,
+    3.59
+   ],
+   "hero_h_v1": [
+    1.9,
+    2.6
+   ]
+  },
+  "hut": {
+   "w": 4,
+   "h": 4,
+   "base_h": 2,
+   "over_rows": 2,
+   "door": "front-centre",
+   "check_base": true,
+   "examples": "a shed, a hermit's hut",
+   "hero_h": [
+    1.93,
+    3.04
+   ],
+   "hero_h_v1": [
+    1.4,
+    2.2
+   ]
+  },
+  "crypt": {
+   "tier": "landmark",
+   "w": 5,
+   "h": 5,
+   "base_h": 3,
+   "over_rows": 2,
+   "door": "front-centre",
+   "check_base": true,
+   "examples": "a mausoleum, the crypt gate house"
+  },
+  "tree-large": {
+   "tier": "plant",
+   "w": 4,
+   "h": 5,
+   "base_h": 1,
+   "over_rows": 4,
+   "examples": "an old oak"
+  },
+  "tree": {
+   "tier": "plant",
+   "w": 3,
+   "h": 4,
+   "base_h": 1,
+   "over_rows": 3,
+   "examples": "a forest tree",
+   "hero_h": [
+    2.0,
+    3.5
+   ]
+  },
+  "bush": {
+   "tier": "plant",
+   "w": 2,
+   "h": 2,
+   "base_h": 1,
+   "over_rows": 1,
+   "examples": "a shrub, a hedge piece"
+  },
+  "well": {
+   "w": 2,
+   "h": 2,
+   "base_h": 1,
+   "over_rows": 1,
+   "examples": "the village well",
+   "hero_h": [
+    0.6,
+    1.1
+   ]
+  },
+  "cart": {
+   "w": 2,
+   "h": 2,
+   "base_h": 1,
+   "over_rows": 1,
+   "examples": "a hand cart",
+   "hero_h": [
+    0.45,
+    0.8
+   ]
+  },
+  "wagon": {
+   "w": 3,
+   "h": 2,
+   "base_h": 1,
+   "over_rows": 1,
+   "examples": "a covered wagon"
+  },
+  "bench": {
+   "w": 2,
+   "h": 1,
+   "base_h": 1,
+   "over_rows": 0,
+   "examples": "a bench",
+   "hero_h": [
+    0.2,
+    0.45
+   ]
+  },
+  "signpost": {
+   "w": 1,
+   "h": 2,
+   "base_h": 1,
+   "over_rows": 1,
+   "examples": "a crossroads sign"
+  },
+  "lamp": {
+   "w": 1,
+   "h": 2,
+   "base_h": 1,
+   "over_rows": 1,
+   "examples": "a street lamp, a torch stand"
+  },
+  "barrel": {
+   "w": 1,
+   "h": 1,
+   "base_h": 1,
+   "over_rows": 0,
+   "examples": "one barrel",
+   "hero_h": [
+    0.45,
+    0.65
+   ]
+  },
+  "crate": {
+   "w": 1,
+   "h": 1,
+   "base_h": 1,
+   "over_rows": 0,
+   "examples": "one crate, a sack"
+  },
+  "pot": {
+   "w": 1,
+   "h": 1,
+   "base_h": 1,
+   "over_rows": 0,
+   "examples": "a flower pot, an urn"
+  },
+  "gravestone": {
+   "w": 1,
+   "h": 1,
+   "base_h": 1,
+   "over_rows": 0,
+   "examples": "a headstone"
+  },
+  "tomb": {
+   "w": 2,
+   "h": 1,
+   "base_h": 1,
+   "over_rows": 0,
+   "examples": "a stone coffin, a big grave"
+  },
+  "statue": {
+   "tier": "landmark",
+   "w": 2,
+   "h": 3,
+   "base_h": 1,
+   "over_rows": 2,
+   "examples": "a statue on a plinth",
+   "hero_h": [
+    1.66,
+    3.04
+   ],
+   "hero_h_v1": [
+    1.2,
+    2.2
+   ]
+  },
+  "pillar": {
+   "w": 1,
+   "h": 2,
+   "base_h": 1,
+   "over_rows": 1,
+   "examples": "a column, a broken pillar"
+  },
+  "fence": {
+   "w": 1,
+   "h": 1,
+   "base_h": 1,
+   "over_rows": 0,
+   "check_base": true,
+   "examples": "one fence or wall piece (tiles in a row)"
+  },
+  "reeds": {
+   "tier": "plant",
+   "w": 1,
+   "h": 1,
+   "base_h": 0,
+   "over_rows": 1,
+   "examples": "a clump of reeds at a bank"
+  },
+  "flowerbed": {
+   "w": 2,
+   "h": 1,
+   "base_h": 1,
+   "over_rows": 0,
+   "examples": "a strip of flowers"
+  },
+  "field": {
+   "tier": "plant",
+   "w": 4,
+   "h": 4,
+   "base_h": 0,
+   "over_rows": 0,
+   "examples": "a patch of wheat (tiles, repeatable)"
+  },
+  "washing-line": {
+   "w": 3,
+   "h": 2,
+   "base_h": 1,
+   "over_rows": 1,
+   "examples": "a line between two posts"
+  },
+  "stall": {
+   "w": 3,
+   "h": 2,
+   "base_h": 1,
+   "over_rows": 1,
+   "examples": "a market stall",
+   "hero_h": [
+    0.9,
+    1.3
+   ]
+  },
+  "chest": {
+   "w": 1,
+   "h": 1,
+   "base_h": 1,
+   "over_rows": 0,
+   "examples": "a treasure chest"
+  },
+  "door-dungeon": {
+   "w": 2,
+   "h": 2,
+   "base_h": 2,
+   "over_rows": 0,
+   "door": "front-centre",
+   "check_base": true,
+   "examples": "a gate or door in a dungeon wall"
+  },
+  "altar": {
+   "w": 2,
+   "h": 2,
+   "base_h": 1,
+   "over_rows": 1,
+   "examples": "an altar, a shrine stone"
+  },
+  "bones": {
+   "w": 1,
+   "h": 1,
+   "base_h": 0,
+   "over_rows": 0,
+   "examples": "a pile of bones, rubble"
+  },
+  "shrub": {
+   "tier": "plant",
+   "w": 1,
+   "h": 1,
+   "base_h": 1,
+   "over_rows": 0,
+   "examples": "a small round shrub filling one tile (filler for one-cell solid gaps)",
+   "added": "2026-11-25"
+  },
+  "walled-garden": {
+   "w": 8,
+   "h": 4,
+   "base_h": 4,
+   "over_rows": 0,
+   "check_base": true,
+   "examples": "a cottage garden inside a low dry-stone wall",
+   "added": "2026-11-25"
+  },
+  "person": {
+   "w": 1,
+   "h": 2,
+   "base_h": 1,
+   "over_rows": 1,
+   "examples": "Rowan or any townsperson (sheets are 20 x 28 frames; shown here for scale only)",
+   "added": "2026-11-25"
+  },
+  "sapling": {
+   "w": 1,
+   "h": 2,
+   "base_h": 1,
+   "over_rows": 1,
+   "examples": "a young or narrow one-tile tree (forest rows)"
+  },
+  "log-barrier": {
+   "w": 2,
+   "h": 1,
+   "base_h": 1,
+   "over_rows": 0,
+   "examples": "a felled log across a road (keeps an exit closed)"
+  },
+  "chapel-small": {
+   "tier": "landmark",
+   "w": 4,
+   "h": 5,
+   "base_h": 3,
+   "over_rows": 2,
+   "door": "front-centre",
+   "check_base": true,
+   "examples": "a small stone chapel in a wood (Thornwood, by the pond)",
+   "added": "2026-11-25"
+  },
+  "woodpile": {
+   "w": 2,
+   "h": 1,
+   "base_h": 1,
+   "over_rows": 0,
+   "examples": "a stack of firewood (village filler)",
+   "added": "2026-11-25"
+  },
+  "veg-rows": {
+   "tier": "plant",
+   "w": 2,
+   "h": 1,
+   "base_h": 1,
+   "over_rows": 0,
+   "examples": "a vegetable patch (village filler)",
+   "added": "2026-11-25"
+  },
+  "hay-bale": {
+   "w": 1,
+   "h": 1,
+   "base_h": 1,
+   "over_rows": 0,
+   "examples": "a hay bale (village filler)",
+   "added": "2026-11-25"
+  },
+  "hen-coop": {
+   "w": 2,
+   "h": 2,
+   "base_h": 1,
+   "over_rows": 1,
+   "examples": "a hen coop (village filler)",
+   "added": "2026-11-25"
+  },
+  "wall-low": {
+   "w": 1,
+   "h": 1,
+   "base_h": 1,
+   "over_rows": 0,
+   "examples": "one tile of low dry-stone wall (village filler, plot edges)",
+   "added": "2026-11-25"
+  },
+  "bed": {
+   "w": 2,
+   "h": 3,
+   "base_h": 3,
+   "over_rows": 0,
+   "examples": "a single wooden bed with a blanket"
+  },
+  "table": {
+   "w": 2,
+   "h": 2,
+   "base_h": 2,
+   "over_rows": 0,
+   "examples": "a plain wooden table"
+  },
+  "table-long": {
+   "w": 4,
+   "h": 2,
+   "base_h": 2,
+   "over_rows": 0,
+   "examples": "a long trestle table in an inn"
+  },
+  "chair": {
+   "w": 1,
+   "h": 1,
+   "base_h": 1,
+   "over_rows": 0,
+   "examples": "a stool or a chair"
+  },
+  "hearth": {
+   "w": 3,
+   "h": 3,
+   "base_h": 2,
+   "over_rows": 1,
+   "examples": "a stone fireplace against the back wall"
+  },
+  "counter": {
+   "w": 5,
+   "h": 2,
+   "base_h": 2,
+   "over_rows": 0,
+   "examples": "a bar or shop counter (people stand behind it)"
+  },
+  "shelf": {
+   "w": 2,
+   "h": 3,
+   "base_h": 1,
+   "over_rows": 2,
+   "examples": "shelves against the back wall"
+  },
+  "cupboard": {
+   "w": 2,
+   "h": 3,
+   "base_h": 1,
+   "over_rows": 2,
+   "examples": "a dresser or cupboard against a wall"
+  },
+  "rug": {
+   "w": 3,
+   "h": 2,
+   "base_h": 0,
+   "over_rows": 0,
+   "examples": "a rug on the floor (walkable)"
+  },
+  "stairs-down": {
+   "w": 2,
+   "h": 2,
+   "base_h": 0,
+   "over_rows": 0,
+   "examples": "stairs going down into a cellar (a door cell)"
+  },
+  "keg": {
+   "w": 1,
+   "h": 1,
+   "base_h": 1,
+   "over_rows": 0,
+   "examples": "a keg on a rack, a cask"
+  },
+  "sack": {
+   "w": 1,
+   "h": 1,
+   "base_h": 1,
+   "over_rows": 0,
+   "examples": "a grain sack, a basket of produce"
+  },
+  "window": {
+   "w": 2,
+   "h": 1,
+   "base_h": 0,
+   "over_rows": 0,
+   "examples": "a window in the back wall (drawn on the wall)"
+  },
+  "wall-face": {
+   "w": 2,
+   "h": 2,
+   "base_h": 0,
+   "over_rows": 0,
+   "examples": "one section of an interior's back wall face, seen from the front (a row of them makes the wall along the top of a room)",
+   "added": "2026-11-25"
+  },
+  "wall-hanging": {
+   "w": 2,
+   "h": 2,
+   "base_h": 0,
+   "over_rows": 0,
+   "examples": "something set in or hung on an interior's back wall: a window, a wall shelf, pegs with a cloak (drawn over the wall face)",
+   "added": "2026-11-25"
+  },
+  "wall-top": {
+   "w": 1,
+   "h": 1,
+   "base_h": 1,
+   "over_rows": 0,
+   "examples": "one block of the top of a thick side or front wall of a room, seen from above (interior filler)",
+   "added": "2026-11-25"
+  },
+  "chest-large": {
+   "w": 2,
+   "h": 2,
+   "base_h": 1,
+   "over_rows": 1,
+   "examples": "a big wooden chest or trunk, e.g. at the foot of a bed",
+   "added": "2026-11-25"
+  },
+  "counter-keeper": {
+   "w": 6,
+   "h": 2,
+   "base_h": 1,
+   "over_rows": 1,
+   "check_base": true,
+   "examples": "a shop counter with the keeper standing behind it (Fenn's store): the front row is solid, the row behind is walkable and the counter's top drawn there goes over the keeper's lower half",
+   "added": "2026-11-25"
+  },
+  "table-trestle": {
+   "w": 4,
+   "h": 2,
+   "base_h": 1,
+   "over_rows": 1,
+   "examples": "a long trestle table in an inn, in three-quarter view: its front row (legs and front edge) is solid, its top is drawn over the row behind it, where people sit or stand (the Brass Kettle)",
+   "added": "2026-11-25"
+  },
+  "throne": {
+   "tier": "landmark",
+   "w": 2,
+   "h": 3,
+   "base_h": 1,
+   "over_rows": 2,
+   "examples": "a stone throne or high seat against a back wall (the Gravecaller's seat in the Hollow Crypt)",
+   "added": "2026-11-25"
+  },
+  "stair-arch": {
+   "tier": "landmark",
+   "w": 4,
+   "h": 3,
+   "base_h": 0,
+   "over_rows": 0,
+   "examples": "an arched stone stair going up, cut into a dungeon's back wall: its 2-cell opening is walkable (the way out), the arch's jambs stand on the wall cells either side",
+   "added": "2026-11-25"
+  },
+  "stairs-dungeon": {
+   "tier": "landmark",
+   "w": 3,
+   "h": 3,
+   "base_h": 0,
+   "over_rows": 0,
+   "examples": "a stone stair going down to the floor below, in a stairwell with its own back wall (walkable; a warp cell on it)",
+   "added": "2026-11-25"
+  },
+  "torch": {
+   "w": 1,
+   "h": 2,
+   "base_h": 0,
+   "over_rows": 0,
+   "examples": "a burning torch in an iron wall sconce, drawn on a wall face or a side wall",
+   "added": "2026-11-25"
+  },
+  "town-wall": {
+   "tier": "landmark",
+   "w": 1,
+   "h": 2,
+   "base_h": 1,
+   "over_rows": 1,
+   "check_base": true,
+   "examples": "one block of a tall crenellated town curtain wall, front face (a row of them makes a wall running east-west)",
+   "added": "2026-11-25"
+  },
+  "town-wall-side": {
+   "tier": "landmark",
+   "w": 1,
+   "h": 1,
+   "base_h": 1,
+   "over_rows": 0,
+   "check_base": true,
+   "examples": "one block of a town wall seen from above, its wall-walk between two parapets (a column of them makes a wall running north-south)",
+   "added": "2026-11-25"
+  },
+  "wall-tower": {
+   "tier": "landmark",
+   "w": 3,
+   "h": 4,
+   "base_h": 2,
+   "over_rows": 2,
+   "check_base": true,
+   "examples": "a square crenellated tower in a town wall (corners, beside a gate)",
+   "added": "2026-11-25"
+  },
+  "gatehouse": {
+   "tier": "landmark",
+   "w": 6,
+   "h": 5,
+   "base_h": 0,
+   "over_rows": 5,
+   "examples": "a town's main gatehouse: two towers and an arched gate passage between; base 0: the grid makes the towers solid and the passage walkable, and the whole piece draws over Rowan as he walks through",
+   "added": "2026-11-25"
+  },
+  "gate-small": {
+   "tier": "landmark",
+   "w": 4,
+   "h": 4,
+   "base_h": 0,
+   "over_rows": 4,
+   "examples": "a smaller arched town gate in a wall (two narrow towers, a passage 2 tiles wide); base 0 as the gatehouse",
+   "added": "2026-11-25"
+  },
+  "keep": {
+   "tier": "landmark",
+   "w": 10,
+   "h": 8,
+   "base_h": 4,
+   "over_rows": 4,
+   "door": "front-centre",
+   "check_base": true,
+   "examples": "a massive square castle keep with corner turrets",
+   "added": "2026-11-25",
+   "hero_h": [
+    4.83,
+    11.04
+   ],
+   "hero_h_v1": [
+    3.5,
+    8.0
+   ]
+  },
+  "tower": {
+   "tier": "landmark",
+   "w": 4,
+   "h": 9,
+   "base_h": 3,
+   "over_rows": 6,
+   "check_base": true,
+   "examples": "a tall slender round stone tower (a library or wizard's tower)",
+   "added": "2026-11-25"
+  },
+  "hall": {
+   "tier": "landmark",
+   "w": 8,
+   "h": 6,
+   "base_h": 3,
+   "over_rows": 3,
+   "door": "front-centre",
+   "check_base": true,
+   "examples": "a grand stone hall: a guild hall, a library hall, a town hall",
+   "added": "2026-11-25",
+   "hero_h": [
+    3.86,
+    6.9
+   ],
+   "hero_h_v1": [
+    2.8,
+    5.0
+   ]
+  },
+  "wall-run": {
+   "tier": "landmark",
+   "w": 4,
+   "h": 2,
+   "base_h": 1,
+   "over_rows": 1,
+   "check_base": true,
+   "examples": "a 4-tile straight run of a tall crenellated town wall, front face (pieces side by side make a wall running east-west)",
+   "added": "2026-11-25"
+  },
+  "wall-run-side": {
+   "tier": "landmark",
+   "w": 1,
+   "h": 4,
+   "base_h": 4,
+   "over_rows": 0,
+   "check_base": true,
+   "examples": "a 4-tile straight run of a town wall seen from above, running north-south (pieces end to end make the east and west walls)",
+   "added": "2026-11-25"
+  },
+  "stonehouse": {
+   "w": 5,
+   "h": 4,
+   "base_h": 2,
+   "over_rows": 2,
+   "door": "front-centre",
+   "check_base": true,
+   "examples": "a humble one-storey house of pale limestone with a grey slate roof (a stone hill town's homes)",
+   "added": "2026-11-25",
+   "was": "4x4 (added and changed the same day by the Highmarrow run: RD draws the house 77 x 63 px)",
+   "hero_h": [
+    2.62,
+    3.59
+   ],
+   "hero_h_v1": [
+    1.9,
+    2.6
+   ]
+  },
+  "wall-front": {
+   "tier": "landmark",
+   "w": 1,
+   "h": 2,
+   "base_h": 1,
+   "over_rows": 1,
+   "check_base": true,
+   "examples": "one block of a town wall where its outer or inner face shows to the viewer: the wall's face in its cell, the wall-walk and parapet drawn on the cell above (a wall kit piece; pieces follow a curved wall cell by cell)",
+   "added": "2026-11-25"
+  },
+  "wall-walk": {
+   "tier": "landmark",
+   "w": 1,
+   "h": 1,
+   "base_h": 1,
+   "over_rows": 0,
+   "check_base": true,
+   "examples": "one block of a town wall seen from above where the wall runs north-south: the wall-walk between two parapets (wall kit)",
+   "added": "2026-11-25"
+  },
+  "wall-corner": {
+   "tier": "landmark",
+   "w": 1,
+   "h": 2,
+   "base_h": 1,
+   "over_rows": 1,
+   "check_base": true,
+   "examples": "one block where a wall running north-south turns to show its face (wall kit: the face below, the walk turning on top)",
+   "added": "2026-11-25"
+  },
+  "gatehouse-grand": {
+   "tier": "landmark",
+   "w": 8,
+   "h": 6,
+   "base_h": 0,
+   "over_rows": 6,
+   "examples": "a city's grand gatehouse: two big towers and a gate passage 2 tiles wide in the middle; base 0 as gatehouse (the grid makes the towers solid and the passage walkable)",
+   "added": "2026-11-25"
+  },
+  "library-tower": {
+   "tier": "landmark",
+   "w": 4,
+   "h": 9,
+   "base_h": 3,
+   "over_rows": 6,
+   "door": "front-centre",
+   "check_base": true,
+   "examples": "a tall round library tower with its door at the foot (the Loremistress's tower)",
+   "added": "2026-11-25",
+   "hero_h": [
+    5.52,
+    11.04
+   ],
+   "hero_h_v1": [
+    4.0,
+    8.0
+   ]
+  },
+  "wall-tower-l": {
+   "tier": "landmark",
+   "w": 4,
+   "h": 5,
+   "base_h": 2,
+   "over_rows": 3,
+   "check_base": true,
+   "examples": "a big square town wall tower with a pyramid roof (a stone town's wall)",
+   "added": "2026-11-25"
+  },
+  "curve-o0b1": {
+   "tier": "landmark",
+   "w": 1,
+   "h": 1,
+   "base_h": 1,
+   "over_rows": 0,
+   "examples": "one tile of a wall or cliff laid along a curved path by the machine (curves.py); 0 row(s) drawn over Rowan above, 1 solid row(s): the second solid row is the cell below a slope, which the slope's face covers in part",
+   "added": "2026-11-25"
+  },
+  "curve-o1b1": {
+   "tier": "landmark",
+   "w": 1,
+   "h": 2,
+   "base_h": 1,
+   "over_rows": 1,
+   "examples": "one tile of a wall or cliff laid along a curved path by the machine (curves.py); 1 row(s) drawn over Rowan above, 1 solid row(s): the second solid row is the cell below a slope, which the slope's face covers in part",
+   "added": "2026-11-25"
+  },
+  "curve-o1b2": {
+   "tier": "landmark",
+   "w": 1,
+   "h": 3,
+   "base_h": 2,
+   "over_rows": 1,
+   "examples": "one tile of a wall or cliff laid along a curved path by the machine (curves.py); 1 row(s) drawn over Rowan above, 2 solid row(s): the second solid row is the cell below a slope, which the slope's face covers in part",
+   "added": "2026-11-25"
+  },
+  "curve-o2b1": {
+   "tier": "landmark",
+   "w": 1,
+   "h": 3,
+   "base_h": 1,
+   "over_rows": 2,
+   "examples": "one tile of a wall or cliff laid along a curved path by the machine (curves.py); 2 row(s) drawn over Rowan above, 1 solid row(s): the second solid row is the cell below a slope, which the slope's face covers in part",
+   "added": "2026-11-25"
+  },
+  "curve-o2b2": {
+   "tier": "landmark",
+   "w": 1,
+   "h": 4,
+   "base_h": 2,
+   "over_rows": 2,
+   "examples": "one tile of a wall or cliff laid along a curved path by the machine (curves.py); 2 row(s) drawn over Rowan above, 2 solid row(s): the second solid row is the cell below a slope, which the slope's face covers in part",
+   "added": "2026-11-25"
+  },
+  "wall-tower-round": {
+   "tier": "landmark",
+   "w": 4,
+   "h": 5,
+   "base_h": 2,
+   "over_rows": 3,
+   "check_base": true,
+   "examples": "a big round town wall tower with a cone roof (at a joint of a curved wall)",
+   "added": "2026-11-25"
+  },
+  "curve-o0b2": {
+   "tier": "landmark",
+   "w": 1,
+   "h": 2,
+   "base_h": 2,
+   "over_rows": 0,
+   "examples": "one tile of a wall or cliff laid along a path by curves.py; 0 row(s) over Rowan, 2 solid row(s) (a tall cliff's face runs down several rows)",
+   "added": "2026-11-25"
+  },
+  "curve-o0b3": {
+   "tier": "landmark",
+   "w": 1,
+   "h": 3,
+   "base_h": 3,
+   "over_rows": 0,
+   "examples": "one tile of a wall or cliff laid along a path by curves.py; 0 row(s) over Rowan, 3 solid row(s) (a tall cliff's face runs down several rows)",
+   "added": "2026-11-25"
+  },
+  "curve-o0b4": {
+   "tier": "landmark",
+   "w": 1,
+   "h": 4,
+   "base_h": 4,
+   "over_rows": 0,
+   "examples": "one tile of a wall or cliff laid along a path by curves.py; 0 row(s) over Rowan, 4 solid row(s) (a tall cliff's face runs down several rows)",
+   "added": "2026-11-25"
+  },
+  "curve-o0b5": {
+   "tier": "landmark",
+   "w": 1,
+   "h": 5,
+   "base_h": 5,
+   "over_rows": 0,
+   "examples": "one tile of a wall or cliff laid along a path by curves.py; 0 row(s) over Rowan, 5 solid row(s) (a tall cliff's face runs down several rows)",
+   "added": "2026-11-25"
+  },
+  "curve-o1b3": {
+   "tier": "landmark",
+   "w": 1,
+   "h": 4,
+   "base_h": 3,
+   "over_rows": 1,
+   "examples": "one tile of a wall or cliff laid along a path by curves.py; 1 row(s) over Rowan, 3 solid row(s) (a tall cliff's face runs down several rows)",
+   "added": "2026-11-25"
+  },
+  "curve-o1b4": {
+   "tier": "landmark",
+   "w": 1,
+   "h": 5,
+   "base_h": 4,
+   "over_rows": 1,
+   "examples": "one tile of a wall or cliff laid along a path by curves.py; 1 row(s) over Rowan, 4 solid row(s) (a tall cliff's face runs down several rows)",
+   "added": "2026-11-25"
+  },
+  "curve-o1b5": {
+   "tier": "landmark",
+   "w": 1,
+   "h": 6,
+   "base_h": 5,
+   "over_rows": 1,
+   "examples": "one tile of a wall or cliff laid along a path by curves.py; 1 row(s) over Rowan, 5 solid row(s) (a tall cliff's face runs down several rows)",
+   "added": "2026-11-25"
+  },
+  "curve-o2b3": {
+   "tier": "landmark",
+   "w": 1,
+   "h": 5,
+   "base_h": 3,
+   "over_rows": 2,
+   "examples": "one tile of a wall or cliff laid along a path by curves.py; 2 row(s) over Rowan, 3 solid row(s) (a tall cliff's face runs down several rows)",
+   "added": "2026-11-25"
+  },
+  "curve-o2b4": {
+   "tier": "landmark",
+   "w": 1,
+   "h": 6,
+   "base_h": 4,
+   "over_rows": 2,
+   "examples": "one tile of a wall or cliff laid along a path by curves.py; 2 row(s) over Rowan, 4 solid row(s) (a tall cliff's face runs down several rows)",
+   "added": "2026-11-25"
+  },
+  "curve-o2b5": {
+   "tier": "landmark",
+   "w": 1,
+   "h": 7,
+   "base_h": 5,
+   "over_rows": 2,
+   "examples": "one tile of a wall or cliff laid along a path by curves.py; 2 row(s) over Rowan, 5 solid row(s) (a tall cliff's face runs down several rows)",
+   "added": "2026-11-25"
+  },
+  "rowhouse": {
+   "w": 2,
+   "h": 3,
+   "base_h": 2,
+   "over_rows": 1,
+   "examples": "one unit of a row of town houses composed to join side by side (rows.py: left end, middle, right end; facade variants; one continuous slate roof per block)",
+   "added": "2026-11-25"
+  },
+  "tower-round-s": {
+   "tier": "landmark",
+   "w": 2,
+   "h": 3,
+   "base_h": 1,
+   "over_rows": 2,
+   "check_base": true,
+   "examples": "a small round wall tower with a pointed slate cone roof (many along a curtain wall, Carcassonne)",
+   "added": "2026-11-25"
+  },
+  "rowhouse-l": {
+   "w": 4,
+   "h": 4,
+   "base_h": 2,
+   "over_rows": 2,
+   "examples": "one unit of a row of town houses at walking scale (rowhouses.py; 4 x 4 tiles)",
+   "added": "2026-11-25"
+  },
+  "curve-o0b6": {
+   "tier": "landmark",
+   "w": 1,
+   "h": 6,
+   "base_h": 6,
+   "over_rows": 0,
+   "examples": "a tall cliff tile laid by curves.py",
+   "added": "2026-11-25"
+  },
+  "curve-o1b6": {
+   "tier": "landmark",
+   "w": 1,
+   "h": 7,
+   "base_h": 6,
+   "over_rows": 1,
+   "examples": "a tall cliff tile laid by curves.py",
+   "added": "2026-11-25"
+  },
+  "curve-o2b6": {
+   "tier": "landmark",
+   "w": 1,
+   "h": 8,
+   "base_h": 6,
+   "over_rows": 2,
+   "examples": "a tall cliff tile laid by curves.py",
+   "added": "2026-11-25"
+  },
+  "boulder": {
+   "tier": "plant",
+   "w": 1,
+   "h": 1,
+   "base_h": 1,
+   "over_rows": 0,
+   "examples": "a grey boulder at the foot of a cliff",
+   "added": "2026-11-25"
+  },
+  "pine": {
+   "tier": "plant",
+   "w": 2,
+   "h": 3,
+   "base_h": 1,
+   "over_rows": 2,
+   "examples": "a dark green pine (mountain forests)",
+   "added": "2026-11-25"
+  },
+  "tower-joint": {
+   "tier": "landmark",
+   "w": 2,
+   "h": 3,
+   "base_h": 0,
+   "over_rows": 3,
+   "examples": "a small round tower set over a wall laid by curves.py (base 0: the wall runs on under it, the plan makes its foot solid; anchor one row below the wall's cell so it draws in front)",
+   "added": "2026-11-25"
+  },
+  "curve-o3b1": {
+   "tier": "landmark",
+   "w": 1,
+   "h": 4,
+   "base_h": 1,
+   "over_rows": 3,
+   "examples": "a tall wall tile laid by curves.py (deep wall-walk above, tall face below)",
+   "added": "2026-11-25"
+  },
+  "curve-o3b2": {
+   "tier": "landmark",
+   "w": 1,
+   "h": 5,
+   "base_h": 2,
+   "over_rows": 3,
+   "examples": "a tall wall tile laid by curves.py (deep wall-walk above, tall face below)",
+   "added": "2026-11-25"
+  },
+  "curve-o3b3": {
+   "tier": "landmark",
+   "w": 1,
+   "h": 6,
+   "base_h": 3,
+   "over_rows": 3,
+   "examples": "a tall wall tile laid by curves.py (deep wall-walk above, tall face below)",
+   "added": "2026-11-25"
+  },
+  "curve-o3b4": {
+   "tier": "landmark",
+   "w": 1,
+   "h": 7,
+   "base_h": 4,
+   "over_rows": 3,
+   "examples": "a tall wall tile laid by curves.py (deep wall-walk above, tall face below)",
+   "added": "2026-11-25"
+  },
+  "curve-o3b5": {
+   "tier": "landmark",
+   "w": 1,
+   "h": 8,
+   "base_h": 5,
+   "over_rows": 3,
+   "examples": "a tall wall tile laid by curves.py (deep wall-walk above, tall face below)",
+   "added": "2026-11-25"
+  },
+  "curve-o3b6": {
+   "tier": "landmark",
+   "w": 1,
+   "h": 9,
+   "base_h": 6,
+   "over_rows": 3,
+   "examples": "a tall wall tile laid by curves.py (deep wall-walk above, tall face below)",
+   "added": "2026-11-25"
+  },
+  "curve-o4b1": {
+   "tier": "landmark",
+   "w": 1,
+   "h": 5,
+   "base_h": 1,
+   "over_rows": 4,
+   "examples": "a tall wall tile laid by curves.py (deep wall-walk above, tall face below)",
+   "added": "2026-11-25"
+  },
+  "curve-o4b2": {
+   "tier": "landmark",
+   "w": 1,
+   "h": 6,
+   "base_h": 2,
+   "over_rows": 4,
+   "examples": "a tall wall tile laid by curves.py (deep wall-walk above, tall face below)",
+   "added": "2026-11-25"
+  },
+  "curve-o4b3": {
+   "tier": "landmark",
+   "w": 1,
+   "h": 7,
+   "base_h": 3,
+   "over_rows": 4,
+   "examples": "a tall wall tile laid by curves.py (deep wall-walk above, tall face below)",
+   "added": "2026-11-25"
+  },
+  "curve-o4b4": {
+   "tier": "landmark",
+   "w": 1,
+   "h": 8,
+   "base_h": 4,
+   "over_rows": 4,
+   "examples": "a tall wall tile laid by curves.py (deep wall-walk above, tall face below)",
+   "added": "2026-11-25"
+  },
+  "curve-o4b5": {
+   "tier": "landmark",
+   "w": 1,
+   "h": 9,
+   "base_h": 5,
+   "over_rows": 4,
+   "examples": "a tall wall tile laid by curves.py (deep wall-walk above, tall face below)",
+   "added": "2026-11-25"
+  },
+  "curve-o4b6": {
+   "tier": "landmark",
+   "w": 1,
+   "h": 10,
+   "base_h": 6,
+   "over_rows": 4,
+   "examples": "a tall wall tile laid by curves.py (deep wall-walk above, tall face below)",
+   "added": "2026-11-25"
+  },
+  "tower-big": {
+   "w": 3,
+   "h": 6,
+   "examples": "a very tall round wall tower with a tall pointed slate cone roof (Carcassonne)",
+   "tier": "landmark",
+   "base_h": 0,
+   "over_rows": 6,
+   "added": "2026-11-25",
+   "note": "base 0: the plan makes its foot solid; it draws over Rowan"
+  },
+  "tower-ward": {
+   "w": 3,
+   "h": 7,
+   "examples": "the tallest round tower, at the keep's ward",
+   "tier": "landmark",
+   "base_h": 0,
+   "over_rows": 7,
+   "added": "2026-11-25",
+   "note": "base 0: the plan makes its foot solid; it draws over Rowan"
+  },
+  "gatehouse-tall": {
+   "w": 6,
+   "h": 6,
+   "examples": "a twin-tower town gate as tall as the wall towers",
+   "tier": "landmark",
+   "base_h": 0,
+   "over_rows": 6,
+   "added": "2026-11-25",
+   "note": "base 0: the plan makes its foot solid; it draws over Rowan"
+  },
+  "gatehouse-xl": {
+   "tier": "landmark",
+   "w": 7,
+   "h": 8,
+   "base_h": 0,
+   "over_rows": 8,
+   "examples": "a town's main gate as tall as its tallest wall towers (twin towers, pointed roofs, the arch between)",
+   "added": "2026-11-25"
+  },
+  "set-gatehouse": {
+   "tier": "landmark",
+   "w": 7,
+   "h": 7,
+   "base_h": 0,
+   "over_rows": 7,
+   "examples": "a piece of the Highmarrow painted set (cut from the painting, repainted, pixelated to the set palette)",
+   "added": "2026-11-25"
+  },
+  "set-keep": {
+   "tier": "landmark",
+   "w": 10,
+   "h": 9,
+   "base_h": 4,
+   "over_rows": 5,
+   "check_base": true,
+   "examples": "a piece of the Highmarrow painted set (cut from the painting, repainted, pixelated to the set palette)",
+   "added": "2026-11-25"
+  },
+  "set-library": {
+   "tier": "landmark",
+   "w": 4,
+   "h": 9,
+   "base_h": 2,
+   "over_rows": 7,
+   "door": "front-centre",
+   "examples": "a piece of the Highmarrow painted set (cut from the painting, repainted, pixelated to the set palette)",
+   "added": "2026-11-25"
+  },
+  "set-basilica": {
+   "tier": "landmark",
+   "w": 7,
+   "h": 10,
+   "base_h": 4,
+   "over_rows": 6,
+   "examples": "a piece of the Highmarrow painted set (cut from the painting, repainted, pixelated to the set palette)",
+   "added": "2026-11-25"
+  },
+  "set-houses": {
+   "w": 8,
+   "h": 5,
+   "base_h": 2,
+   "over_rows": 3,
+   "examples": "a piece of the Highmarrow painted set (cut from the painting, repainted, pixelated to the set palette)",
+   "added": "2026-11-25"
+  },
+  "set-houses-s": {
+   "w": 5,
+   "h": 5,
+   "base_h": 2,
+   "over_rows": 3,
+   "examples": "a piece of the Highmarrow painted set (cut from the painting, repainted, pixelated to the set palette)",
+   "added": "2026-11-25"
+  },
+  "hm-row3": {
+   "w": 6,
+   "h": 4,
+   "base_h": 2,
+   "over_rows": 2,
+   "door": "front-centre",
+   "examples": "a terrace of three Highmarrow town houses by Retro Diffusion (author, 25 Nov: 'use diffusion for the houses'), front wall facing the viewer, shrunk x2",
+   "added": "2026-11-25",
+   "hero_h": [
+    3.31,
+    4.42
+   ],
+   "hero_h_v1": [
+    2.4,
+    3.2
+   ]
+  },
+  "hm-row2": {
+   "w": 4,
+   "h": 4,
+   "base_h": 2,
+   "over_rows": 2,
+   "door": "front-centre",
+   "examples": "a pair of Highmarrow town houses by Retro Diffusion (author, 25 Nov: 'use diffusion for the houses'), front wall facing the viewer, shrunk x2",
+   "added": "2026-11-25",
+   "hero_h": [
+    3.31,
+    4.42
+   ],
+   "hero_h_v1": [
+    2.4,
+    3.2
+   ]
+  },
+  "plot": {
+   "tier": "plant",
+   "w": 3,
+   "h": 2,
+   "base_h": 2,
+   "over_rows": 0,
+   "examples": "a small crop plot in a town (cabbages, leeks, beans, barley, herbs, roots, squash): food for a siege",
+   "added": "2026-11-26",
+   "source": "author, 26 Nov: crop plots, animals, carts, stalls to fill empty space; one Gemini sheet (art/machine/sheet.py)",
+   "hero_h": [
+    0.5,
+    1.2
+   ],
+   "hero_h_note": "a plot lies on the ground: its picture height is its depth seen from the three-quarter view"
+  },
+  "plot-tree": {
+   "tier": "plant",
+   "w": 3,
+   "h": 4,
+   "base_h": 1,
+   "over_rows": 3,
+   "examples": "a small fruit tree in a stone-edged bed",
+   "added": "2026-11-26",
+   "source": "author, 26 Nov: crop plots, animals, carts, stalls to fill empty space; one Gemini sheet (art/machine/sheet.py)",
+   "hero_h": [
+    1.2,
+    2.0
+   ],
+   "was": "2x3 (changed 26 Nov by Highmarrow r17: a fruit tree at 1.6 H needs 59 px)"
+  },
+  "pen": {
+   "w": 3,
+   "h": 2,
+   "base_h": 2,
+   "over_rows": 0,
+   "examples": "a small animal pen or hen run with its hut",
+   "added": "2026-11-26",
+   "source": "author, 26 Nov: crop plots, animals, carts, stalls to fill empty space; one Gemini sheet (art/machine/sheet.py)",
+   "hero_h": [
+    0.5,
+    1.0
+   ]
+  },
+  "sty": {
+   "w": 3,
+   "h": 2,
+   "base_h": 1,
+   "over_rows": 1,
+   "examples": "a small stone pig sty with a roof",
+   "added": "2026-11-26",
+   "source": "author, 26 Nov: crop plots, animals, carts, stalls to fill empty space; one Gemini sheet (art/machine/sheet.py)",
+   "hero_h": [
+    0.7,
+    1.2
+   ]
+  },
+  "hives": {
+   "w": 2,
+   "h": 1,
+   "base_h": 1,
+   "over_rows": 0,
+   "examples": "beehive skeps on a bench",
+   "added": "2026-11-26",
+   "source": "author, 26 Nov: crop plots, animals, carts, stalls to fill empty space; one Gemini sheet (art/machine/sheet.py)",
+   "hero_h": [
+    0.3,
+    0.55
+   ]
+  },
+  "animal": {
+   "w": 2,
+   "h": 2,
+   "base_h": 1,
+   "over_rows": 1,
+   "examples": "a middle farm animal standing still (pig, goat, sheep)",
+   "added": "2026-11-26",
+   "source": "author, 26 Nov: crop plots, animals, carts, stalls to fill empty space; one Gemini sheet (art/machine/sheet.py)",
+   "hero_h": [
+    0.4,
+    0.65
+   ],
+   "was": "1x1 (changed 26 Nov by Highmarrow r17: a pig or sheep at 0.5 H is wider than one tile)"
+  },
+  "animal-big": {
+   "w": 3,
+   "h": 2,
+   "base_h": 1,
+   "over_rows": 1,
+   "examples": "a big farm animal standing still (cow, donkey)",
+   "added": "2026-11-26",
+   "source": "author, 26 Nov: crop plots, animals, carts, stalls to fill empty space; one Gemini sheet (art/machine/sheet.py)",
+   "hero_h": [
+    0.7,
+    0.95
+   ],
+   "was": "2x2 (changed 26 Nov by Highmarrow r17: a cow at 0.82 H is about 44 px long)"
+  },
+  "goods": {
+   "w": 2,
+   "h": 2,
+   "base_h": 1,
+   "over_rows": 1,
+   "examples": "a pile of goods (crates, sacks, barrels)",
+   "added": "2026-11-26",
+   "source": "author, 26 Nov: crop plots, animals, carts, stalls to fill empty space; one Gemini sheet (art/machine/sheet.py)",
+   "hero_h": [
+    0.5,
+    0.9
+   ]
+  },
+  "animal-small": {
+   "w": 1,
+   "h": 1,
+   "base_h": 1,
+   "over_rows": 0,
+   "hero_h": [
+    0.2,
+    0.45
+   ],
+   "examples": "a small animal standing still (hen, goose, cat, dog)",
+   "added": "2026-11-26"
+  },
+  "hm-house": {
+   "w": 5,
+   "h": 7,
+   "base_h": 3,
+   "over_rows": 4,
+   "door": "front-centre",
+   "examples": "one Highmarrow two-storey town house at the sizing rule (about 2.8 H tall, door 24 px), Retro Diffusion shape restyled by Gemini; generated at 2x and halved",
+   "added": "2026-11-26",
+   "source": "author, 26 Nov: 'the houses are too small. Let's make sure we have a consistent rule of sizing ... relative to the main character' (Highmarrow r17, sizes relative to the hero)",
+   "hero_h": [
+    3.31,
+    4.14
+   ],
+   "hero_h_v1": [
+    2.4,
+    3.0
+   ]
+  },
+  "hm-pair": {
+   "w": 8,
+   "h": 7,
+   "base_h": 3,
+   "over_rows": 4,
+   "door": "front-centre",
+   "examples": "a pair of attached Highmarrow town houses at the sizing rule (each about 2.8 H tall, 4 tiles of frontage each)",
+   "added": "2026-11-26",
+   "source": "author, 26 Nov: 'the houses are too small. Let's make sure we have a consistent rule of sizing ... relative to the main character' (Highmarrow r17, sizes relative to the hero)",
+   "hero_h": [
+    3.31,
+    4.14
+   ],
+   "hero_h_v1": [
+    2.4,
+    3.0
+   ]
+  },
+  "hm-inn": {
+   "w": 10,
+   "h": 8,
+   "base_h": 3,
+   "over_rows": 5,
+   "door": "front-centre",
+   "examples": "a big two-storey inn of a stone hill town at the sizing rule (the Crossroads Inn of Highmarrow)",
+   "added": "2026-11-26",
+   "source": "author, 26 Nov: 'the houses are too small. Let's make sure we have a consistent rule of sizing ... relative to the main character' (Highmarrow r17, sizes relative to the hero)",
+   "hero_h": [
+    3.59,
+    4.69
+   ],
+   "hero_h_v1": [
+    2.6,
+    3.4
+   ]
+  },
+  "set15-keep": {
+   "tier": "landmark",
+   "w": 14,
+   "h": 14,
+   "base_h": 6,
+   "over_rows": 8,
+   "check_base": true,
+   "examples": "the Highmarrow set's keep at 1.5x (set/pixel15/keep.png, 217 x 216): grand beside the rule-sized houses",
+   "added": "2026-11-26",
+   "source": "author, 26 Nov: 'the houses are too small. Let's make sure we have a consistent rule of sizing ... relative to the main character' (Highmarrow r17, sizes relative to the hero)",
+   "hero_h": [
+    6.21,
+    8.97
+   ],
+   "hero_h_v1": [
+    4.5,
+    6.5
+   ]
+  },
+  "set15-library": {
+   "tier": "landmark",
+   "w": 5,
+   "h": 14,
+   "base_h": 3,
+   "over_rows": 11,
+   "door": "front-centre",
+   "examples": "the Highmarrow set's library tower at 1.5x (set/pixel15/library-tower.png, 76 x 216)",
+   "added": "2026-11-26",
+   "source": "author, 26 Nov: 'the houses are too small. Let's make sure we have a consistent rule of sizing ... relative to the main character' (Highmarrow r17, sizes relative to the hero)",
+   "hero_h": [
+    6.21,
+    8.97
+   ],
+   "hero_h_v1": [
+    4.5,
+    6.5
+   ]
+  },
+  "set15-basilica": {
+   "tier": "landmark",
+   "w": 10,
+   "h": 15,
+   "base_h": 6,
+   "over_rows": 9,
+   "examples": "the Highmarrow set's basilica at 1.5x (set/pixel15/basilica.png, 148 x 240)",
+   "added": "2026-11-26",
+   "source": "author, 26 Nov: 'the houses are too small. Let's make sure we have a consistent rule of sizing ... relative to the main character' (Highmarrow r17, sizes relative to the hero)",
+   "hero_h": [
+    6.21,
+    9.66
+   ],
+   "hero_h_v1": [
+    4.5,
+    7.0
+   ]
+  },
+  "set15-gatehouse": {
+   "tier": "landmark",
+   "w": 11,
+   "h": 11,
+   "base_h": 0,
+   "over_rows": 11,
+   "examples": "the Highmarrow set's gatehouse at 1.5x (set/pixel15/gatehouse-front.png, 168 x 168); base 0 as set-gatehouse",
+   "added": "2026-11-26",
+   "source": "author, 26 Nov: 'the houses are too small. Let's make sure we have a consistent rule of sizing ... relative to the main character' (Highmarrow r17, sizes relative to the hero)",
+   "hero_h": [
+    5.52,
+    6.9
+   ],
+   "hero_h_v1": [
+    4.0,
+    5.0
+   ]
+  },
+  "hm-house4": {
+   "w": 4,
+   "h": 7,
+   "base_h": 3,
+   "over_rows": 4,
+   "door": "front-centre",
+   "examples": "one Highmarrow town house in a packed terrace: the hm-house pictures (53-58 px wide) in a 4-tile footprint, so neighbours stand almost wall to wall",
+   "added": "2026-11-26",
+   "source": "author, 26 Nov: 'medieval towns were very crowded ... pack more houses in the same area, basically almost wall to wall or with small gaps' (Highmarrow r18)",
+   "hero_h": [
+    3.31,
+    4.14
+   ],
+   "hero_h_v1": [
+    2.4,
+    3.0
+   ]
+  },
+  "hm-pair7": {
+   "w": 7,
+   "h": 7,
+   "base_h": 3,
+   "over_rows": 4,
+   "door": "front-centre",
+   "examples": "a pair of Highmarrow town houses in a packed terrace: the hm-pair pictures (104-111 px wide) in a 7-tile footprint (3.5 tiles a home, under frontage_min_tiles 4: the author's crowding asks it)",
+   "added": "2026-11-26",
+   "source": "author, 26 Nov: 'medieval towns were very crowded ... pack more houses in the same area, basically almost wall to wall or with small gaps' (Highmarrow r18)",
+   "hero_h": [
+    3.31,
+    4.14
+   ],
+   "hero_h_v1": [
+    2.4,
+    3.0
+   ]
+  },
+  "set15-castle": {
+   "tier": "landmark",
+   "w": 42,
+   "h": 24,
+   "base_h": 24,
+   "over_rows": 0,
+   "examples": "Highmarrow's inner castle in one picture (set/pixel15/castle-1.png, 666 x 384: curtain wall, corner towers, gatehouse, courtyard, keep, library tower); its courtyard and gate passage are walkable through the plan object's walk_mask (build.py)",
+   "added": "2026-11-26",
+   "source": "author, 26 Nov: the keep, library tower and basilica area redesigned as ONE coherent inner castle, about double its area (Highmarrow r19)",
+   "hero_h": [
+    11.04,
+    16.56
+   ],
+   "hero_h_v1": [
+    8,
+    12
+   ]
+  }
+ },
+ "interior_note": "Interiors (author, 25 Nov): furniture square to the room, never at an angle; homes humble, the inn a little warmer.",
+ "scale": {
+  "note": "The sizing rule (author, 26 Nov: 'the houses are too small. Let's make sure we have a consistent rule of sizing. We can do all relative to the main character'; chose: doors two-thirds of Rowan, as the approved Brindlemere cottages). Every piece is measured in H = Rowan's drawn height. A kind's hero_h = [min, max] is the height of its drawn picture in H; build.py checks it on every placed piece (res['scale']) and sheet.py pick sizes pieces to it. Footprints must be big enough to hold hero_h max.",
+  "hero": "rowan",
+  "hero_px": 37,
+  "hero_w_px": 15,
+  "tile": 16,
+  "door_h": 0.9,
+  "door_h_note": "v2 (author, 26 Nov, on the mock: \"Yes this is approved\"): a house door is 0.9 H tall (about 33 px), at least 14 px wide; v1 had 0.65 H (the Brindlemere cottage), which looked too small next to Rowan in the game. Landmarks: door at least 1.1 H",
+  "storey_h": 1.2,
+  "roof_h_max": 1.1,
+  "frontage_min_tiles": 5,
+  "frontage_note": "v2: one home is at least 5 tiles wide; a one-storey cottage is about 3 H tall with its roof, a two-storey town house about 3.5 H; landmarks at least 1.5x a town house",
+  "v1": {
+   "door_h": 0.65,
+   "note": "replaced 26 Nov"
+  }
+ }
+}

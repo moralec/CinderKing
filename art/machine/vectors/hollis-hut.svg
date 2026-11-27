@@ -1,0 +1,18 @@
+<!-- vectors/hollis-hut.svg - Old Hollis's hut, the storyteller's (1 unit = 1 game px; author, 27 Nov: "a new building for the old man that
+     tells the tale"). Small, old and a little crooked: one storey, 5 tiles wide, a sagging thatch with one chimney (smoke), the door at the
+     right (12 x 24) with a carved dragon over it, a small shuttered window, his bench by the wall at the left, a woodpile, a lantern. 80 x 80. -->
+<svg xmlns="http://www.w3.org/2000/svg" width="80" height="80" viewBox="0 0 80 80" shape-rendering="crispEdges">
+  <rect width="80" height="80" fill="#ff00ff"/>
+  <rect x="14" y="4" width="7" height="16" fill="#7a7068"/>
+  <polygon points="2,40 10,12 70,10 78,40" fill="#a88040"/>
+  <polygon points="10,12 40,6 70,10" fill="#b89050"/>
+  <rect x="6" y="40" width="68" height="30" fill="#c8b890"/>
+  <rect x="14" y="46" width="12" height="10" fill="#3a4a68"/><rect x="10" y="46" width="4" height="10" fill="#6a4a2a"/><rect x="26" y="46" width="4" height="10" fill="#6a4a2a"/>
+  <rect x="52" y="46" width="12" height="24" fill="#5a3a22"/>
+  <rect x="50" y="40" width="16" height="5" fill="#8a3a2a"/>
+  <rect x="46" y="48" width="3" height="5" fill="#d8a838"/>
+  <rect x="8" y="60" width="26" height="4" fill="#7a5a32"/><rect x="10" y="64" width="3" height="6" fill="#5a4022"/><rect x="29" y="64" width="3" height="6" fill="#5a4022"/>
+  <rect x="68" y="54" width="10" height="16" fill="#8a6a3a"/>
+  <rect x="6" y="67" width="68" height="3" fill="#a89878"/>
+  <rect x="48" y="70" width="20" height="8" fill="#c8b898"/>
+</svg>

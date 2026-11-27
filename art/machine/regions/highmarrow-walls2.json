@@ -1,0 +1,89 @@
+{
+ "region": "highmarrow-walls2",
+ "extends": "highmarrow-walls",
+ "note": "Highmarrow layer 2b (author, 25 Nov: 'tall, rock walls and really tall towers'): the wall kit with a deep wall-walk (walk_px 22) and a tall face (36 px, about 2.5 tiles) in honey-grey stone, few very tall round towers (3 x 6, the ward's 3 x 7) and a twin-tower gate as tall, all drawn over Rowan. Written 25 Nov 2026 by a subagent (Claude) for run r08.",
+ "curves": {
+  "wall": {
+   "kind": "wall",
+   "rows": 3,
+   "face": 36,
+   "vary": true,
+   "texture": "../machine/out/highmarrow/r02/tiles/limestone-ashlar.png",
+   "ramp": [
+    [
+     110,
+     100,
+     84
+    ],
+    [
+     150,
+     138,
+     116
+    ],
+    [
+     180,
+     168,
+     142
+    ],
+    [
+     206,
+     194,
+     166
+    ]
+   ],
+   "outline": [
+    52,
+    46,
+    40
+   ],
+   "light": [
+    222,
+    210,
+    180
+   ],
+   "dark": [
+    96,
+    86,
+    72
+   ],
+   "walkd": [
+    146,
+    136,
+    116
+   ],
+   "walk_px": 22,
+   "walk": [
+    184,
+    172,
+    146
+   ]
+  }
+ },
+ "generator": {
+  "kinds": {
+   "tower-big": "a very tall round medieval tower of rough honey-grey stone blocks with a tall pointed dark slate cone roof, narrow arrow slits, the tower fills the whole frame from top to bottom",
+   "tower-ward": "the tallest round medieval castle tower of rough honey-grey stone blocks with a very tall pointed dark slate cone roof and a little flag, arrow slits, the tower fills the whole frame from top to bottom",
+   "gatehouse-tall": "a tall medieval town gate of rough honey-grey stone: two very tall round towers with tall pointed dark slate cone roofs either side of a big dark arched gate passage, the gate fills the whole frame"
+  }
+ },
+ "stand_on": {
+  "tower-big": [
+   "solid",
+   "floor",
+   "tall"
+  ],
+  "tower-ward": [
+   "solid",
+   "floor",
+   "tall"
+  ],
+  "gatehouse-tall": [
+   "solid",
+   "floor"
+  ],
+  "gatehouse-xl": [
+   "solid",
+   "floor"
+  ]
+ }
+}

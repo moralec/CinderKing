@@ -1,0 +1,16 @@
+{
+ "what": "the village barn by the wheat fields: a big old timber-framed barn with dark weathered oak boards on a grey stone base, a steep golden straw thatch, tall double barn doors in the middle big enough for a cart, a small hayloft door above them, golden hay bales stacked at both corners, a pitchfork leaning on the wall",
+ "ref": "refs/cover-cottage-right.png",
+ "ref_what": "a building in the painting that sets the style of Brindlemere",
+ "style": "the same honey Cotswold limestone and golden-brown straw thatch or grey stone slates, the same warm evening light, clean dark outlines",
+ "size": [
+  128,
+  112
+ ],
+ "door": [
+  48,
+  60,
+  32,
+  40
+ ]
+}

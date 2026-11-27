@@ -1,0 +1,31 @@
+{
+ "extends": "interior-base",
+ "region": "interior-store",
+ "note": "A humble village shop (first: Fenn's Store, Mabel Fenn's shop in Brindlemere, the Prologue). Everything generic lives in interior-base.json; this file adds only the shop's things: Mabel's counter (kind counter-keeper, 6x2, base_h 1, over_rows 1: its top in her row goes into over.png over her lower half; measured on its height by the base's fill_height), shelves of goods, sacks and baskets, the lantern and the wall shelf on the whitewashed back wall (the base's wall-face strip), a two-tile door (two exit cells). History: r01 (25 Nov) used its own no-code shell and a style line naming the room (its file is kept in out/fenn-store/r01/interior-store-r01.json); r02 is the first run on interior-base.",
+ "tiers_note": "Humble homes and shops (author, 25 Nov): everything in the village shop is plain, old and home-made; furniture square to the room, never at an angle.",
+ "generator": {
+  "kinds": {
+   "counter-keeper": "a long tall plain wooden shop counter, a flat worn oak top seen from above with small brass weighing scales standing on it, a tall front of upright dark oak boards facing the viewer, as tall as it is deep",
+   "shelf": "a tall plain wooden shelf unit with solid sides and a solid back, three shelves full of clay jars and glass bottles",
+   "lamp": "one black iron lantern with a lit candle inside, hanging from a short iron wall bracket"
+  }
+ },
+ "room_fill": {
+  "max": 2,
+  "items": [
+   {
+    "kind": "sack",
+    "look": "one round wicker basket full of orange onions",
+    "where": "wall",
+    "max": 1
+   },
+   {
+    "kind": "sack",
+    "look": "one round wicker basket full of bundles of dried green herbs",
+    "where": "wall",
+    "max": 1
+   }
+  ],
+  "note": "the shop's onions and herbs as baskets on the floor by a wall (author's coordinator, 25 Nov: baskets, not cupboards); the base's rug, barrel and pot are left out, the shop's floor already has its goods"
+ }
+}

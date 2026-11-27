@@ -1,0 +1,2794 @@
+[
+ {
+  "id": "prologue-v1",
+  "kind": "cover",
+  "file": "covers/prologue-v1.png",
+  "w": 1200,
+  "h": 896,
+  "made_by": "Gemini 3.1 Flash Image via OpenRouter, box cover as style reference",
+  "prompt": "see localAI docs/designs/menus/cover-art/cost.jsonl",
+  "cost_usd": 0.07,
+  "date": "2026-11-24",
+  "license": "cloud-generated; credited in CREDITS.md",
+  "tags": [
+   "cover",
+   "Prologue: A Small Place",
+   "full size"
+  ],
+  "areas": [],
+  "status": "approved 2026-11-25",
+  "cat_kind": null,
+  "region": null
+ },
+ {
+  "id": "prologue-game",
+  "kind": "cover",
+  "file": "covers/prologue-game.png",
+  "w": 256,
+  "h": 192,
+  "made_by": "Gemini 3.1 Flash Image via OpenRouter, box cover as style reference",
+  "prompt": "see localAI docs/designs/menus/cover-art/cost.jsonl",
+  "cost_usd": 0,
+  "date": "2026-11-24",
+  "license": "cloud-generated; credited in CREDITS.md",
+  "tags": [
+   "cover",
+   "Prologue: A Small Place",
+   "game size, 32 colours"
+  ],
+  "areas": [],
+  "status": "approved 2026-11-25",
+  "cat_kind": null,
+  "region": null
+ },
+ {
+  "id": "ch1-v1",
+  "kind": "cover",
+  "file": "covers/ch1-v1.png",
+  "w": 1200,
+  "h": 896,
+  "made_by": "Gemini 3.1 Flash Image via OpenRouter, box cover as style reference",
+  "prompt": "see localAI docs/designs/menus/cover-art/cost.jsonl",
+  "cost_usd": 0.07,
+  "date": "2026-11-24",
+  "license": "cloud-generated; credited in CREDITS.md",
+  "tags": [
+   "cover",
+   "Chapter 1: The Restless Crypt",
+   "full size"
+  ],
+  "areas": [],
+  "status": "approved 2026-11-25",
+  "cat_kind": null,
+  "region": null
+ },
+ {
+  "id": "ch1-game",
+  "kind": "cover",
+  "file": "covers/ch1-game.png",
+  "w": 256,
+  "h": 192,
+  "made_by": "Gemini 3.1 Flash Image via OpenRouter, box cover as style reference",
+  "prompt": "see localAI docs/designs/menus/cover-art/cost.jsonl",
+  "cost_usd": 0,
+  "date": "2026-11-24",
+  "license": "cloud-generated; credited in CREDITS.md",
+  "tags": [
+   "cover",
+   "Chapter 1: The Restless Crypt",
+   "game size, 32 colours"
+  ],
+  "areas": [],
+  "status": "approved 2026-11-25",
+  "cat_kind": null,
+  "region": null
+ },
+ {
+  "id": "ch2-v1",
+  "kind": "cover",
+  "file": "covers/ch2-v1.png",
+  "w": 1200,
+  "h": 896,
+  "made_by": "Gemini 3.1 Flash Image via OpenRouter, box cover as style reference",
+  "prompt": "see localAI docs/designs/menus/cover-art/cost.jsonl",
+  "cost_usd": 0.07,
+  "date": "2026-11-24",
+  "license": "cloud-generated; credited in CREDITS.md",
+  "tags": [
+   "cover",
+   "Chapter 2: The Bell's Maker",
+   "full size"
+  ],
+  "areas": [],
+  "status": "approved 2026-11-25",
+  "cat_kind": null,
+  "region": null
+ },
+ {
+  "id": "ch2-game",
+  "kind": "cover",
+  "file": "covers/ch2-game.png",
+  "w": 256,
+  "h": 192,
+  "made_by": "Gemini 3.1 Flash Image via OpenRouter, box cover as style reference",
+  "prompt": "see localAI docs/designs/menus/cover-art/cost.jsonl",
+  "cost_usd": 0,
+  "date": "2026-11-24",
+  "license": "cloud-generated; credited in CREDITS.md",
+  "tags": [
+   "cover",
+   "Chapter 2: The Bell's Maker",
+   "game size, 32 colours"
+  ],
+  "areas": [],
+  "status": "approved 2026-11-25",
+  "cat_kind": null,
+  "region": null
+ },
+ {
+  "id": "ch3-v1",
+  "kind": "cover",
+  "file": "covers/ch3-v1.png",
+  "w": 1200,
+  "h": 896,
+  "made_by": "Gemini 3.1 Flash Image via OpenRouter, box cover as style reference",
+  "prompt": "see localAI docs/designs/menus/cover-art/cost.jsonl",
+  "cost_usd": 0.07,
+  "date": "2026-11-24",
+  "license": "cloud-generated; credited in CREDITS.md",
+  "tags": [
+   "cover",
+   "Chapter 3: Salt and Shadow",
+   "full size"
+  ],
+  "areas": [],
+  "status": "approved 2026-11-25",
+  "cat_kind": null,
+  "region": null
+ },
+ {
+  "id": "ch3-game",
+  "kind": "cover",
+  "file": "covers/ch3-game.png",
+  "w": 256,
+  "h": 192,
+  "made_by": "Gemini 3.1 Flash Image via OpenRouter, box cover as style reference",
+  "prompt": "see localAI docs/designs/menus/cover-art/cost.jsonl",
+  "cost_usd": 0,
+  "date": "2026-11-24",
+  "license": "cloud-generated; credited in CREDITS.md",
+  "tags": [
+   "cover",
+   "Chapter 3: Salt and Shadow",
+   "game size, 32 colours"
+  ],
+  "areas": [],
+  "status": "approved 2026-11-25",
+  "cat_kind": null,
+  "region": null
+ },
+ {
+  "id": "ch4-v1",
+  "kind": "cover",
+  "file": "covers/ch4-v1.png",
+  "w": 1200,
+  "h": 896,
+  "made_by": "Gemini 3.1 Flash Image via OpenRouter, box cover as style reference",
+  "prompt": "see localAI docs/designs/menus/cover-art/cost.jsonl",
+  "cost_usd": 0.07,
+  "date": "2026-11-24",
+  "license": "cloud-generated; credited in CREDITS.md",
+  "tags": [
+   "cover",
+   "Chapter 4: The Drowned Shrine",
+   "full size"
+  ],
+  "areas": [],
+  "status": "approved 2026-11-25",
+  "cat_kind": null,
+  "region": null
+ },
+ {
+  "id": "ch4-game",
+  "kind": "cover",
+  "file": "covers/ch4-game.png",
+  "w": 256,
+  "h": 192,
+  "made_by": "Gemini 3.1 Flash Image via OpenRouter, box cover as style reference",
+  "prompt": "see localAI docs/designs/menus/cover-art/cost.jsonl",
+  "cost_usd": 0,
+  "date": "2026-11-24",
+  "license": "cloud-generated; credited in CREDITS.md",
+  "tags": [
+   "cover",
+   "Chapter 4: The Drowned Shrine",
+   "game size, 32 colours"
+  ],
+  "areas": [],
+  "status": "approved 2026-11-25",
+  "cat_kind": null,
+  "region": null
+ },
+ {
+  "id": "ch5-v1",
+  "kind": "cover",
+  "file": "covers/ch5-v1.png",
+  "w": 1200,
+  "h": 896,
+  "made_by": "Gemini 3.1 Flash Image via OpenRouter, box cover as style reference",
+  "prompt": "see localAI docs/designs/menus/cover-art/cost.jsonl",
+  "cost_usd": 0.07,
+  "date": "2026-11-24",
+  "license": "cloud-generated; credited in CREDITS.md",
+  "tags": [
+   "cover",
+   "Chapter 5: The Dwarven Road",
+   "full size"
+  ],
+  "areas": [],
+  "status": "approved 2026-11-25",
+  "cat_kind": null,
+  "region": null
+ },
+ {
+  "id": "ch5-game",
+  "kind": "cover",
+  "file": "covers/ch5-game.png",
+  "w": 256,
+  "h": 192,
+  "made_by": "Gemini 3.1 Flash Image via OpenRouter, box cover as style reference",
+  "prompt": "see localAI docs/designs/menus/cover-art/cost.jsonl",
+  "cost_usd": 0,
+  "date": "2026-11-24",
+  "license": "cloud-generated; credited in CREDITS.md",
+  "tags": [
+   "cover",
+   "Chapter 5: The Dwarven Road",
+   "game size, 32 colours"
+  ],
+  "areas": [],
+  "status": "approved 2026-11-25",
+  "cat_kind": null,
+  "region": null
+ },
+ {
+  "id": "ch6-v1",
+  "kind": "cover",
+  "file": "covers/ch6-v1.png",
+  "w": 1200,
+  "h": 896,
+  "made_by": "Gemini 3.1 Flash Image via OpenRouter, box cover as style reference",
+  "prompt": "see localAI docs/designs/menus/cover-art/cost.jsonl",
+  "cost_usd": 0.07,
+  "date": "2026-11-24",
+  "license": "cloud-generated; credited in CREDITS.md",
+  "tags": [
+   "cover",
+   "Chapter 6: Winter's Tooth",
+   "full size"
+  ],
+  "areas": [],
+  "status": "approved 2026-11-25",
+  "cat_kind": null,
+  "region": null
+ },
+ {
+  "id": "ch6-game",
+  "kind": "cover",
+  "file": "covers/ch6-game.png",
+  "w": 256,
+  "h": 192,
+  "made_by": "Gemini 3.1 Flash Image via OpenRouter, box cover as style reference",
+  "prompt": "see localAI docs/designs/menus/cover-art/cost.jsonl",
+  "cost_usd": 0,
+  "date": "2026-11-24",
+  "license": "cloud-generated; credited in CREDITS.md",
+  "tags": [
+   "cover",
+   "Chapter 6: Winter's Tooth",
+   "game size, 32 colours"
+  ],
+  "areas": [],
+  "status": "approved 2026-11-25",
+  "cat_kind": null,
+  "region": null
+ },
+ {
+  "id": "ch7-v1",
+  "kind": "cover",
+  "file": "covers/ch7-v1.png",
+  "w": 1200,
+  "h": 896,
+  "made_by": "Gemini 3.1 Flash Image via OpenRouter, box cover as style reference",
+  "prompt": "see localAI docs/designs/menus/cover-art/cost.jsonl",
+  "cost_usd": 0.07,
+  "date": "2026-11-24",
+  "license": "cloud-generated; credited in CREDITS.md",
+  "tags": [
+   "cover",
+   "Chapter 7: The Ashen Choir",
+   "full size"
+  ],
+  "areas": [],
+  "status": "approved 2026-11-25",
+  "cat_kind": null,
+  "region": null
+ },
+ {
+  "id": "ch7-game",
+  "kind": "cover",
+  "file": "covers/ch7-game.png",
+  "w": 256,
+  "h": 192,
+  "made_by": "Gemini 3.1 Flash Image via OpenRouter, box cover as style reference",
+  "prompt": "see localAI docs/designs/menus/cover-art/cost.jsonl",
+  "cost_usd": 0,
+  "date": "2026-11-24",
+  "license": "cloud-generated; credited in CREDITS.md",
+  "tags": [
+   "cover",
+   "Chapter 7: The Ashen Choir",
+   "game size, 32 colours"
+  ],
+  "areas": [],
+  "status": "approved 2026-11-25",
+  "cat_kind": null,
+  "region": null
+ },
+ {
+  "id": "ch8-v1",
+  "kind": "cover",
+  "file": "covers/ch8-v1.png",
+  "w": 1200,
+  "h": 896,
+  "made_by": "Gemini 3.1 Flash Image via OpenRouter, box cover as style reference",
+  "prompt": "see localAI docs/designs/menus/cover-art/cost.jsonl",
+  "cost_usd": 0.07,
+  "date": "2026-11-24",
+  "license": "cloud-generated; credited in CREDITS.md",
+  "tags": [
+   "cover",
+   "Chapter 8: The Cinder King",
+   "full size"
+  ],
+  "areas": [],
+  "status": "approved 2026-11-25",
+  "cat_kind": null,
+  "region": null
+ },
+ {
+  "id": "ch8-game",
+  "kind": "cover",
+  "file": "covers/ch8-game.png",
+  "w": 256,
+  "h": 192,
+  "made_by": "Gemini 3.1 Flash Image via OpenRouter, box cover as style reference",
+  "prompt": "see localAI docs/designs/menus/cover-art/cost.jsonl",
+  "cost_usd": 0,
+  "date": "2026-11-24",
+  "license": "cloud-generated; credited in CREDITS.md",
+  "tags": [
+   "cover",
+   "Chapter 8: The Cinder King",
+   "game size, 32 colours"
+  ],
+  "areas": [],
+  "status": "approved 2026-11-25",
+  "cat_kind": null,
+  "region": null
+ },
+ {
+  "id": "cottage-test-grey",
+  "kind": "buildings",
+  "file": "buildings/cottage-test-grey.png",
+  "w": 96,
+  "h": 96,
+  "made_by": "Retro Diffusion v2 (rd_plus__topdown_asset)",
+  "prompt": "a small English Cotswold cottage, golden thatch, honey stone (came out grey)",
+  "seed": 7,
+  "cost_usd": null,
+  "date": "2026-11-25",
+  "license": "RD paid model, author's account",
+  "tags": [
+   "test"
+  ],
+  "areas": [
+   "brindlemere"
+  ],
+  "status": "test",
+  "cat_kind": "cottage",
+  "region": "cotswolds",
+  "size_check": "77x91 px in a 96x80 footprint: only shrunk x2"
+ },
+ {
+  "id": "oak-test",
+  "kind": "trees",
+  "file": "trees/oak-test.png",
+  "w": 64,
+  "h": 64,
+  "made_by": "Retro Diffusion v2 (rd_plus__topdown_asset)",
+  "prompt": "a large leafy oak tree, three-quarter top-down",
+  "seed": 7,
+  "cost_usd": null,
+  "date": "2026-11-25",
+  "license": "RD paid model, author's account",
+  "tags": [
+   "test"
+  ],
+  "areas": [
+   "brindlemere"
+  ],
+  "status": "test",
+  "cat_kind": "tree",
+  "region": "cotswolds",
+  "size_check": "54x64 px in a 48x64 footprint: only shrunk x2"
+ },
+ {
+  "id": "grass-dirt-test",
+  "kind": "tiles",
+  "file": "tiles/grass-dirt-test.png",
+  "w": 16,
+  "h": 16,
+  "made_by": "Retro Diffusion v2 (rd_tile__tileset_advanced)",
+  "prompt": "light brown dirt path / lush olive green grass",
+  "seed": 7,
+  "cost_usd": null,
+  "date": "2026-11-25",
+  "license": "RD paid model, author's account",
+  "tags": [
+   "test"
+  ],
+  "areas": [
+   "brindlemere"
+  ],
+  "status": "test",
+  "cat_kind": null,
+  "region": "cotswolds"
+ },
+ {
+  "id": "rowan-walk-test",
+  "kind": "characters",
+  "file": "characters/rowan-walk-test.png",
+  "w": 48,
+  "h": 48,
+  "made_by": "Retro Diffusion v2 (rd_animation__four_angle_walking)",
+  "prompt": "Rowan: blonde, blue steel armour, round wooden shield, sword; four-angle walk",
+  "seed": 7,
+  "cost_usd": null,
+  "date": "2026-11-25",
+  "license": "RD paid model, author's account",
+  "tags": [
+   "test"
+  ],
+  "areas": [
+   "brindlemere"
+  ],
+  "status": "reference: author liked it, 25 Nov (keep an eye on the shield)",
+  "cat_kind": "person",
+  "region": null
+ },
+ {
+  "id": "cottage-b",
+  "kind": "buildings",
+  "file": "buildings/cottage-b.png",
+  "w": 96,
+  "h": 80,
+  "made_by": "Retro Diffusion v2 (rd_plus__topdown_asset)",
+  "prompt": "a small English Cotswold cottage with a pair of chimneys, seen from above in three-quarter top-down view, like a 16-bit RPG town: golden thatched roof, warm honey-yellow Cotswold limestone walls (golden ochre stone, NOT grey), a green wooden door, one window with red flowers",
+  "seed": 11,
+  "cost_usd": 0.06,
+  "date": "2026-11-25",
+  "license": "RD paid model, author's account",
+  "tags": [
+   "cotswolds"
+  ],
+  "areas": [
+   "brindlemere"
+  ],
+  "status": "new",
+  "size_check": "83x73 px in a 96x80 footprint: fits 1:1",
+  "cat_kind": "cottage",
+  "region": "cotswolds"
+ },
+ {
+  "id": "cottage-a",
+  "kind": "buildings",
+  "file": "buildings/cottage-a.png",
+  "w": 96,
+  "h": 80,
+  "made_by": "Retro Diffusion v2 (rd_plus__topdown_asset)",
+  "prompt": "a small English Cotswold cottage, seen from above in three-quarter top-down view, like a 16-bit RPG town: golden thatched roof with a chimney, warm honey-yellow Cotswold limestone walls (golden ochre stone, NOT grey), a wooden front door and two small windows with flower boxes",
+  "seed": 11,
+  "cost_usd": 0.06,
+  "date": "2026-11-25",
+  "license": "RD paid model, author's account",
+  "tags": [
+   "cotswolds"
+  ],
+  "areas": [
+   "brindlemere"
+  ],
+  "status": "new",
+  "used_in": [
+   "brindlemere-v16"
+  ],
+  "size_check": "83x77 px in a 96x80 footprint: fits 1:1",
+  "cat_kind": "cottage",
+  "region": "cotswolds"
+ },
+ {
+  "id": "chapel-bell-tower",
+  "kind": "buildings",
+  "file": "buildings/chapel-bell-tower.png",
+  "w": 160,
+  "h": 144,
+  "made_by": "Retro Diffusion v2 (rd_plus__topdown_asset)",
+  "prompt": "a small English village stone chapel, seen from above in three-quarter top-down view, like a 16-bit RPG town: grey slate roof, a square bell tower with a bell in an arched opening, arched gothic windows, a wooden door",
+  "seed": 11,
+  "cost_usd": 0.06,
+  "date": "2026-11-25",
+  "license": "RD paid model, author's account",
+  "tags": [
+   "cotswolds"
+  ],
+  "areas": [
+   "brindlemere"
+  ],
+  "status": "new",
+  "used_in": [
+   "brindlemere-v16"
+  ],
+  "size_check": "76x141 px in a 112x144 footprint: fits 1:1",
+  "cat_kind": "chapel",
+  "region": "cotswolds"
+ },
+ {
+  "id": "brass-kettle-inn",
+  "kind": "buildings",
+  "file": "buildings/brass-kettle-inn.png",
+  "w": 192,
+  "h": 128,
+  "made_by": "Retro Diffusion v2 (rd_plus__topdown_asset)",
+  "prompt": "a large village inn, the Brass Kettle, seen from above in three-quarter top-down view, like a 16-bit RPG town: long golden thatched roof with dormer windows and two chimneys, warm honey-yellow Cotswold limestone walls (golden ochre stone, NOT grey), a wooden door with a hanging brass kettle sign, flower boxes under the windows",
+  "seed": 11,
+  "cost_usd": 0.06,
+  "date": "2026-11-25",
+  "license": "RD paid model, author's account",
+  "tags": [
+   "cotswolds"
+  ],
+  "areas": [
+   "brindlemere"
+  ],
+  "status": "do not use: too posh and modern for a medieval farming village (author, 25 Nov: use only the small houses)",
+  "size_check": "152x115 px in a 128x96 footprint: only shrunk x2",
+  "cat_kind": "inn",
+  "region": "cotswolds"
+ },
+ {
+  "id": "wheat-patch",
+  "kind": "props",
+  "file": "props/wheat-patch.png",
+  "w": 64,
+  "h": 64,
+  "made_by": "Retro Diffusion v2 (rd_plus__topdown_asset)",
+  "prompt": "a square patch of ripe golden wheat field, seen from above in three-quarter top-down view, like a 16-bit RPG town",
+  "seed": 11,
+  "cost_usd": 0.06,
+  "date": "2026-11-25",
+  "license": "RD paid model, author's account",
+  "tags": [
+   "cotswolds"
+  ],
+  "areas": [
+   "brindlemere"
+  ],
+  "status": "new",
+  "size_check": "60x62 px in a 64x64 footprint: fits 1:1",
+  "cat_kind": "field",
+  "region": "cotswolds"
+ },
+ {
+  "id": "oak-large",
+  "kind": "trees",
+  "file": "trees/oak-large.png",
+  "w": 64,
+  "h": 64,
+  "made_by": "Retro Diffusion v2 (rd_plus__topdown_asset)",
+  "prompt": "a large leafy English oak tree, seen from above in three-quarter top-down view, like a 16-bit RPG town, dark green round canopy, brown trunk",
+  "seed": 11,
+  "cost_usd": 0.06,
+  "date": "2026-11-25",
+  "license": "RD paid model, author's account",
+  "tags": [
+   "cotswolds"
+  ],
+  "areas": [
+   "brindlemere"
+  ],
+  "status": "new",
+  "used_in": [
+   "brindlemere-v16"
+  ],
+  "size_check": "44x62 px in a 64x80 footprint: fits 1:1",
+  "cat_kind": "tree-large",
+  "region": "cotswolds"
+ },
+ {
+  "id": "fenn-shop",
+  "kind": "buildings",
+  "file": "buildings/fenn-shop.png",
+  "w": 112,
+  "h": 80,
+  "made_by": "Retro Diffusion v2 (rd_plus__topdown_asset)",
+  "prompt": "a small village general store, seen from above in three-quarter top-down view, like a 16-bit RPG town: golden thatched roof, warm honey-yellow Cotswold limestone walls (golden ochre stone, NOT grey), an open shop window with bread and goods, a wooden hanging sign, crates and sacks beside the door",
+  "seed": 11,
+  "cost_usd": 0.06,
+  "date": "2026-11-25",
+  "license": "RD paid model, author's account",
+  "tags": [
+   "cotswolds"
+  ],
+  "areas": [
+   "brindlemere"
+  ],
+  "status": "new",
+  "size_check": "78x73 px in a 96x80 footprint: fits 1:1",
+  "cat_kind": "shop",
+  "region": "cotswolds"
+ },
+ {
+  "id": "drystone-wall",
+  "kind": "tiles",
+  "file": "tiles/drystone-wall.png",
+  "w": 16,
+  "h": 16,
+  "made_by": "Retro Diffusion v2 (rd_tile__tileset_advanced)",
+  "prompt": "honey-yellow dry-stone wall",
+  "seed": 11,
+  "cost_usd": 0.1,
+  "date": "2026-11-25",
+  "license": "RD paid model, author's account",
+  "tags": [
+   "cotswolds"
+  ],
+  "areas": [
+   "brindlemere"
+  ],
+  "status": "new",
+  "cat_kind": null,
+  "region": "cotswolds"
+ },
+ {
+  "id": "grass-pond",
+  "kind": "tiles",
+  "file": "tiles/grass-pond.png",
+  "w": 16,
+  "h": 16,
+  "made_by": "Retro Diffusion v2 (rd_tile__tileset_advanced)",
+  "prompt": "deep blue still pond water",
+  "seed": 11,
+  "cost_usd": 0.1,
+  "date": "2026-11-25",
+  "license": "RD paid model, author's account",
+  "tags": [
+   "cotswolds"
+  ],
+  "areas": [
+   "brindlemere"
+  ],
+  "status": "new",
+  "cat_kind": null,
+  "region": "cotswolds"
+ },
+ {
+  "id": "grass-dirt",
+  "kind": "tiles",
+  "file": "tiles/grass-dirt.png",
+  "w": 16,
+  "h": 16,
+  "made_by": "Retro Diffusion v2 (rd_tile__tileset_advanced)",
+  "prompt": "light brown dirt path",
+  "seed": 11,
+  "cost_usd": 0.1,
+  "date": "2026-11-25",
+  "license": "RD paid model, author's account",
+  "tags": [
+   "cotswolds"
+  ],
+  "areas": [
+   "brindlemere"
+  ],
+  "status": "new",
+  "cat_kind": null,
+  "region": "cotswolds"
+ },
+ {
+  "id": "grass-tallgrass",
+  "kind": "tiles",
+  "file": "tiles/grass-tallgrass.png",
+  "w": 16,
+  "h": 16,
+  "made_by": "Retro Diffusion v2 (rd_tile__tileset_advanced)",
+  "prompt": "tall wild grass, darker green",
+  "seed": 11,
+  "cost_usd": 0.1,
+  "date": "2026-11-25",
+  "license": "RD paid model, author's account",
+  "tags": [
+   "cotswolds"
+  ],
+  "areas": [
+   "brindlemere"
+  ],
+  "status": "new",
+  "cat_kind": null,
+  "region": "cotswolds"
+ },
+ {
+  "id": "drystone-wall",
+  "kind": "props",
+  "file": "props/drystone-wall.png",
+  "w": 64,
+  "h": 13,
+  "made_by": "Retro Diffusion v2 (rd_plus__topdown_asset)",
+  "prompt": "a straight horizontal section of honey-yellow Cotswold dry-stone wall, stacked flat stones, small in the centre of the frame with empty space around it, seen from above in three-quarter top-down view, like a 16-bit RPG town",
+  "seed": 11,
+  "cost_usd": 0.06,
+  "date": "2026-11-25",
+  "license": "RD paid model, author's account",
+  "tags": [
+   "cotswolds"
+  ],
+  "areas": [
+   "brindlemere"
+  ],
+  "status": "new",
+  "size_check": "64x13 px in a 16x16 footprint: only shrunk x4",
+  "cat_kind": "fence",
+  "region": "cotswolds"
+ },
+ {
+  "id": "clothesline",
+  "kind": "props",
+  "file": "props/clothesline.png",
+  "w": 36,
+  "h": 43,
+  "made_by": "Retro Diffusion v2 (rd_plus__topdown_asset)",
+  "prompt": "a village washing line between two wooden posts with a white shirt and blue trousers hanging, small in the centre of the frame with empty space around it, seen from above in three-quarter top-down view, like a 16-bit RPG town",
+  "seed": 11,
+  "cost_usd": 0.06,
+  "date": "2026-11-25",
+  "license": "RD paid model, author's account",
+  "tags": [
+   "cotswolds"
+  ],
+  "areas": [
+   "brindlemere"
+  ],
+  "status": "rejected 2026-11-27 (author: \"lets get the clothes drying out of commission or change the generation. It looks like the body of someone that has been hanged\")",
+  "size_check": "36x43 px in a 48x32 footprint: only shrunk x2",
+  "cat_kind": "washing-line",
+  "region": "cotswolds"
+ },
+ {
+  "id": "duck",
+  "kind": "props",
+  "file": "props/duck.png",
+  "w": 39,
+  "h": 22,
+  "made_by": "Retro Diffusion v2 (rd_plus__topdown_asset)",
+  "prompt": "a single mallard duck swimming, small in the centre of the frame with empty space around it, seen from above in three-quarter top-down view, like a 16-bit RPG town",
+  "seed": 11,
+  "cost_usd": 0.06,
+  "date": "2026-11-25",
+  "license": "RD paid model, author's account",
+  "tags": [
+   "cotswolds"
+  ],
+  "areas": [
+   "brindlemere"
+  ],
+  "status": "new",
+  "cat_kind": null,
+  "region": "cotswolds"
+ },
+ {
+  "id": "crates-sacks",
+  "kind": "props",
+  "file": "props/crates-sacks.png",
+  "w": 38,
+  "h": 37,
+  "made_by": "Retro Diffusion v2 (rd_plus__topdown_asset)",
+  "prompt": "stacked wooden crates and a grain sack, small in the centre of the frame with empty space around it, seen from above in three-quarter top-down view, like a 16-bit RPG town",
+  "seed": 11,
+  "cost_usd": 0.06,
+  "date": "2026-11-25",
+  "license": "RD paid model, author's account",
+  "tags": [
+   "cotswolds"
+  ],
+  "areas": [
+   "brindlemere"
+  ],
+  "status": "new",
+  "size_check": "38x37 px in a 16x16 footprint: only shrunk x3",
+  "cat_kind": "crate",
+  "region": "cotswolds"
+ },
+ {
+  "id": "reeds",
+  "kind": "props",
+  "file": "props/reeds.png",
+  "w": 41,
+  "h": 49,
+  "made_by": "Retro Diffusion v2 (rd_plus__topdown_asset)",
+  "prompt": "a clump of tall green reeds and cattails, small in the centre of the frame with empty space around it, seen from above in three-quarter top-down view, like a 16-bit RPG town",
+  "seed": 11,
+  "cost_usd": 0.06,
+  "date": "2026-11-25",
+  "license": "RD paid model, author's account",
+  "tags": [
+   "cotswolds"
+  ],
+  "areas": [
+   "brindlemere"
+  ],
+  "status": "new",
+  "used_in": [
+   "brindlemere-v16"
+  ],
+  "size_check": "41x49 px in a 16x16 footprint: only shrunk x3",
+  "cat_kind": "reeds",
+  "region": "cotswolds"
+ },
+ {
+  "id": "signpost",
+  "kind": "props",
+  "file": "props/signpost.png",
+  "w": 33,
+  "h": 39,
+  "made_by": "Retro Diffusion v2 (rd_plus__topdown_asset)",
+  "prompt": "a wooden crossroads signpost with two arrow boards, small in the centre of the frame with empty space around it, seen from above in three-quarter top-down view, like a 16-bit RPG town",
+  "seed": 11,
+  "cost_usd": 0.06,
+  "date": "2026-11-25",
+  "license": "RD paid model, author's account",
+  "tags": [
+   "cotswolds"
+  ],
+  "areas": [
+   "brindlemere"
+  ],
+  "status": "new",
+  "used_in": [
+   "brindlemere-v16"
+  ],
+  "size_check": "33x39 px in a 16x32 footprint: only shrunk x2",
+  "cat_kind": "signpost",
+  "region": "cotswolds"
+ },
+ {
+  "id": "well",
+  "kind": "props",
+  "file": "props/well.png",
+  "w": 36,
+  "h": 41,
+  "made_by": "Retro Diffusion v2 (rd_plus__topdown_asset)",
+  "prompt": "a round stone village well with a small thatched roof and a wooden bucket, small in the centre of the frame with empty space around it, seen from above in three-quarter top-down view, like a 16-bit RPG town",
+  "seed": 11,
+  "cost_usd": 0.06,
+  "date": "2026-11-25",
+  "license": "RD paid model, author's account",
+  "tags": [
+   "cotswolds"
+  ],
+  "areas": [
+   "brindlemere"
+  ],
+  "status": "new",
+  "used_in": [
+   "brindlemere-v16"
+  ],
+  "size_check": "36x41 px in a 32x32 footprint: only shrunk x2",
+  "cat_kind": "well",
+  "region": "cotswolds"
+ },
+ {
+  "id": "bench",
+  "kind": "props",
+  "file": "props/bench.png",
+  "w": 23,
+  "h": 13,
+  "made_by": "Retro Diffusion v2 (rd_plus__topdown_asset)",
+  "prompt": "a wooden park bench, small in the centre of the frame with empty space around it, seen from above in three-quarter top-down view, like a 16-bit RPG town",
+  "seed": 11,
+  "cost_usd": 0.06,
+  "date": "2026-11-25",
+  "license": "RD paid model, author's account",
+  "tags": [
+   "cotswolds"
+  ],
+  "areas": [
+   "brindlemere"
+  ],
+  "status": "new",
+  "used_in": [
+   "brindlemere-v16"
+  ],
+  "size_check": "23x13 px in a 32x16 footprint: fits 1:1",
+  "cat_kind": "bench",
+  "region": "cotswolds"
+ },
+ {
+  "id": "cart",
+  "kind": "props",
+  "file": "props/cart.png",
+  "w": 13,
+  "h": 21,
+  "made_by": "Retro Diffusion v2 (rd_plus__topdown_asset)",
+  "prompt": "a small wooden hand cart with two wheels, small in the centre of the frame with empty space around it, seen from above in three-quarter top-down view, like a 16-bit RPG town",
+  "seed": 11,
+  "cost_usd": 0.06,
+  "date": "2026-11-25",
+  "license": "RD paid model, author's account",
+  "tags": [
+   "cotswolds"
+  ],
+  "areas": [
+   "brindlemere"
+  ],
+  "status": "new",
+  "used_in": [
+   "brindlemere-v16"
+  ],
+  "size_check": "13x21 px in a 32x32 footprint: fits 1:1",
+  "cat_kind": "cart",
+  "region": "cotswolds"
+ },
+ {
+  "id": "barrels",
+  "kind": "props",
+  "file": "props/barrels.png",
+  "w": 50,
+  "h": 34,
+  "made_by": "Retro Diffusion v2 (rd_plus__topdown_asset)",
+  "prompt": "two wooden barrels side by side, small in the centre of the frame with empty space around it, seen from above in three-quarter top-down view, like a 16-bit RPG town",
+  "seed": 11,
+  "cost_usd": 0.06,
+  "date": "2026-11-25",
+  "license": "RD paid model, author's account",
+  "tags": [
+   "cotswolds"
+  ],
+  "areas": [
+   "brindlemere"
+  ],
+  "status": "new",
+  "used_in": [
+   "brindlemere-v16"
+  ],
+  "size_check": "50x34 px in a 16x16 footprint: only shrunk x3",
+  "cat_kind": "barrel",
+  "region": "cotswolds"
+ },
+ {
+  "id": "woodland-tree",
+  "kind": "trees",
+  "file": "trees/woodland-tree.png",
+  "w": 64,
+  "h": 64,
+  "made_by": "Retro Diffusion v2 (rd_plus__topdown_asset)",
+  "prompt": "a dense dark green deciduous tree with a round canopy and a short brown trunk, centred with space around it, three-quarter top-down view",
+  "seed": 12,
+  "cost_usd": 0.06,
+  "date": "2026-11-25",
+  "license": "RD paid model, author's account",
+  "tags": [
+   "cotswolds"
+  ],
+  "areas": [
+   "brindlemere"
+  ],
+  "status": "new",
+  "used_in": [
+   "brindlemere-v16"
+  ],
+  "size_check": "40x64 px in a 48x64 footprint: fits 1:1",
+  "cat_kind": "tree",
+  "region": "cotswolds"
+ },
+ {
+  "id": "rowan",
+  "kind": "characters",
+  "file": "characters/rowan.png",
+  "w": 48,
+  "h": 48,
+  "made_by": "Retro Diffusion v2 (rd_animation__four_angle_walking)",
+  "prompt": "a young hero with short very bright blonde hair, blue steel armour, a round wooden shield on his left arm and a sword, no helmet",
+  "seed": 7,
+  "cost_usd": 0.07,
+  "date": "2026-11-25",
+  "license": "RD paid model, author's account",
+  "tags": [
+   "walk",
+   "ck-13"
+  ],
+  "areas": [
+   "brindlemere"
+  ],
+  "status": "new",
+  "cat_kind": "person",
+  "region": null
+ },
+ {
+  "id": "orwyn",
+  "kind": "characters",
+  "file": "characters/orwyn.png",
+  "w": 48,
+  "h": 48,
+  "made_by": "Retro Diffusion v2 (rd_animation__four_angle_walking)",
+  "prompt": "an old man with a long grey beard and grey hair, a brown monk-like robe with a rope belt, kindly, a wooden staff",
+  "seed": 7,
+  "cost_usd": 0.07,
+  "date": "2026-11-25",
+  "license": "RD paid model, author's account",
+  "tags": [
+   "walk",
+   "ck-13"
+  ],
+  "areas": [
+   "brindlemere"
+  ],
+  "status": "new",
+  "cat_kind": "person",
+  "region": null
+ },
+ {
+  "id": "mabel-fenn",
+  "kind": "characters",
+  "file": "characters/mabel-fenn.png",
+  "w": 48,
+  "h": 48,
+  "made_by": "Retro Diffusion v2 (rd_animation__four_angle_walking)",
+  "prompt": "a plump middle-aged shopkeeper woman, brown hair under a white cap, a blue dress and a white apron",
+  "seed": 7,
+  "cost_usd": 0.07,
+  "date": "2026-11-25",
+  "license": "RD paid model, author's account",
+  "tags": [
+   "walk",
+   "ck-13"
+  ],
+  "areas": [
+   "brindlemere"
+  ],
+  "status": "new",
+  "cat_kind": "person",
+  "region": null
+ },
+ {
+  "id": "pella",
+  "kind": "characters",
+  "file": "characters/pella.png",
+  "w": 48,
+  "h": 48,
+  "made_by": "Retro Diffusion v2 (rd_animation__four_angle_walking)",
+  "prompt": "a young barmaid with auburn hair in a braid, a cream blouse, a brown apron and a red skirt",
+  "seed": 7,
+  "cost_usd": 0.07,
+  "date": "2026-11-25",
+  "license": "RD paid model, author's account",
+  "tags": [
+   "walk",
+   "ck-13"
+  ],
+  "areas": [
+   "brindlemere"
+  ],
+  "status": "new",
+  "cat_kind": "person",
+  "region": null
+ },
+ {
+  "id": "elder-maren",
+  "kind": "characters",
+  "file": "characters/elder-maren.png",
+  "w": 48,
+  "h": 48,
+  "made_by": "Retro Diffusion v2 (rd_animation__four_angle_walking)",
+  "prompt": "an elderly village elder woman, white hair in a bun, a long dark green dress and a grey shawl, dignified",
+  "seed": 7,
+  "cost_usd": 0.07,
+  "date": "2026-11-25",
+  "license": "RD paid model, author's account",
+  "tags": [
+   "walk",
+   "ck-13"
+  ],
+  "areas": [
+   "brindlemere"
+  ],
+  "status": "new",
+  "cat_kind": "person",
+  "region": null
+ },
+ {
+  "id": "rowan-leather",
+  "kind": "characters",
+  "file": "characters/rowan-leather.png",
+  "w": 48,
+  "h": 48,
+  "made_by": "Retro Diffusion v2 (rd_animation__four_angle_walking)",
+  "prompt": "a young man with short very bright golden-blonde hair, no helmet, slim build, brown leather armour over a cream shirt, a round wooden shield on his left arm and a short sword",
+  "seed": 21,
+  "cost_usd": 0.07,
+  "date": "2026-11-25",
+  "license": "RD paid model, author's account",
+  "tags": [
+   "walk",
+   "rowan",
+   "outfit"
+  ],
+  "areas": [
+   "all"
+  ],
+  "status": "superseded by -2 (shield redone, 25 Nov)",
+  "cat_kind": "person",
+  "region": null
+ },
+ {
+  "id": "rowan-tunic",
+  "kind": "characters",
+  "file": "characters/rowan-tunic.png",
+  "w": 48,
+  "h": 48,
+  "made_by": "Retro Diffusion v2 (rd_animation__four_angle_walking)",
+  "prompt": "a young man with short very bright golden-blonde hair, no helmet, slim build, a plain cream linen tunic with a brown belt, brown trousers and boots, unarmed",
+  "seed": 21,
+  "cost_usd": 0.07,
+  "date": "2026-11-25",
+  "license": "RD paid model, author's account",
+  "tags": [
+   "walk",
+   "rowan",
+   "outfit"
+  ],
+  "areas": [
+   "all"
+  ],
+  "status": "approved 2026-11-25 (CK-95)",
+  "cat_kind": "person",
+  "region": null
+ },
+ {
+  "id": "rowan-halfplate",
+  "kind": "characters",
+  "file": "characters/rowan-halfplate.png",
+  "w": 48,
+  "h": 48,
+  "made_by": "Retro Diffusion v2 (rd_animation__four_angle_walking)",
+  "prompt": "a young man with short very bright golden-blonde hair, no helmet, slim build, polished blue-steel half-plate armour, a round wooden shield on his left arm and a sword",
+  "seed": 21,
+  "cost_usd": 0.07,
+  "date": "2026-11-25",
+  "license": "RD paid model, author's account",
+  "tags": [
+   "walk",
+   "rowan",
+   "outfit"
+  ],
+  "areas": [
+   "all"
+  ],
+  "status": "superseded by -2 (shield redone, 25 Nov)",
+  "cat_kind": "person",
+  "region": null
+ },
+ {
+  "id": "rowan-chain",
+  "kind": "characters",
+  "file": "characters/rowan-chain.png",
+  "w": 48,
+  "h": 48,
+  "made_by": "Retro Diffusion v2 (rd_animation__four_angle_walking)",
+  "prompt": "a young man with short very bright golden-blonde hair, no helmet, slim build, a grey chain-mail shirt over a blue tunic, a round wooden shield on his left arm and a sword",
+  "seed": 21,
+  "cost_usd": 0.07,
+  "date": "2026-11-25",
+  "license": "RD paid model, author's account",
+  "tags": [
+   "walk",
+   "rowan",
+   "outfit"
+  ],
+  "areas": [
+   "all"
+  ],
+  "status": "new",
+  "cat_kind": "person",
+  "region": null
+ },
+ {
+  "id": "rowan-leather-2",
+  "kind": "characters",
+  "file": "characters/rowan-leather-2.png",
+  "w": 48,
+  "h": 48,
+  "made_by": "Retro Diffusion v2 (rd_animation__four_angle_walking)",
+  "prompt": "a young man with short very bright golden-blonde hair, no helmet, slim build, brown leather armour over a cream shirt, a large round brown WOODEN shield with an iron rim clearly visible on his left arm, a short sword in his right hand",
+  "seed": 22,
+  "cost_usd": 0.07,
+  "date": "2026-11-25",
+  "license": "RD paid model, author's account",
+  "tags": [
+   "walk",
+   "rowan",
+   "outfit"
+  ],
+  "areas": [
+   "all"
+  ],
+  "status": "new",
+  "cat_kind": "person",
+  "region": null
+ },
+ {
+  "id": "rowan-halfplate-2",
+  "kind": "characters",
+  "file": "characters/rowan-halfplate-2.png",
+  "w": 48,
+  "h": 48,
+  "made_by": "Retro Diffusion v2 (rd_animation__four_angle_walking)",
+  "prompt": "a young man with short very bright golden-blonde hair, no helmet, slim build, polished blue-steel half-plate armour, a large round brown WOODEN shield with an iron rim (wood, not metal) on his left arm, a sword in his right hand",
+  "seed": 22,
+  "cost_usd": 0.07,
+  "date": "2026-11-25",
+  "license": "RD paid model, author's account",
+  "tags": [
+   "walk",
+   "rowan",
+   "outfit"
+  ],
+  "areas": [
+   "all"
+  ],
+  "status": "new",
+  "cat_kind": "person",
+  "region": null
+ },
+ {
+  "id": "rowan-halfplate-ref",
+  "kind": "characters",
+  "file": "characters/rowan-halfplate-ref.png",
+  "w": 48,
+  "h": 48,
+  "made_by": "Retro Diffusion v2 (rd_animation__four_angle_walking)",
+  "prompt": "the same young man as in the reference image, same head, face, hair and body size, now wearing polished blue-steel half-plate armour with a round brown wooden shield on his left arm and a sword",
+  "seed": 22,
+  "cost_usd": 0.07,
+  "date": "2026-11-25",
+  "license": "RD paid model, author's account",
+  "tags": [
+   "walk",
+   "rowan",
+   "outfit",
+   "test"
+  ],
+  "areas": [
+   "all"
+  ],
+  "status": "new",
+  "cat_kind": "person",
+  "region": null
+ },
+ {
+  "id": "maren-cottage-wall-lost",
+  "kind": "buildings",
+  "file": "buildings/maren-cottage-wall-lost.png",
+  "w": 96,
+  "h": 80,
+  "made_by": "Retro Diffusion v2 (rd_plus__topdown_asset)",
+  "prompt": "the village elder's Cotswold cottage, seen from above in three-quarter top-down view, like a 16-bit RPG town (Pokemon FireRed style), square to the grid with its front wall facing the viewer, never rotated or isometric: golden thatched roof, warm honey-yellow Cotswold limestone walls (golden ochre stone, NOT grey), a tall stone chimney, a green wooden front door in the middle with a little stone porch, two leaded windows with flower boxes, lavender by the wall",
+  "seed": 11,
+  "cost_usd": 0.06,
+  "date": "2026-11-25",
+  "license": "RD paid model, author's account",
+  "tags": [
+   "cotswolds"
+  ],
+  "areas": [
+   "brindlemere"
+  ],
+  "status": "rejected: remove_bg erased the front wall (author, 25 Nov)",
+  "used_in": [
+   "brindlemere-v16"
+  ],
+  "cat_kind": null,
+  "region": "cotswolds"
+ },
+ {
+  "id": "orwyn-cottage",
+  "kind": "buildings",
+  "file": "buildings/orwyn-cottage.png",
+  "w": 192,
+  "h": 128,
+  "made_by": "Retro Diffusion v2 (rd_plus__topdown_asset)",
+  "prompt": "a large old English Cotswold cottage, seen from above in three-quarter top-down view, like a 16-bit RPG town (Pokemon FireRed style), square to the grid with its front wall facing the viewer, never rotated or isometric: golden thatched roof, warm honey-yellow Cotswold limestone walls (golden ochre stone, NOT grey), a long thatched roof with two eyebrow dormer windows and two chimneys, a lower thatched lean-to wing on the left end, a wooden front door with a small thatched porch in the middle of the front wall, flower boxes and climbing roses",
+  "seed": 11,
+  "cost_usd": 0.06,
+  "date": "2026-11-25",
+  "license": "RD paid model, author's account",
+  "tags": [
+   "cotswolds"
+  ],
+  "areas": [
+   "brindlemere"
+  ],
+  "status": "do not use: too posh and modern for a medieval farming village (author, 25 Nov: use only the small houses)",
+  "used_in": [
+   "brindlemere-v16"
+  ],
+  "size_check": "173x119 px in a 192x128 footprint: fits 1:1",
+  "cat_kind": "manor",
+  "region": "cotswolds"
+ },
+ {
+  "id": "fenn-store",
+  "kind": "buildings",
+  "file": "buildings/fenn-store.png",
+  "w": 112,
+  "h": 80,
+  "made_by": "Retro Diffusion v2 (rd_plus__topdown_asset)",
+  "prompt": "a small village general store, seen from above in three-quarter top-down view, like a 16-bit RPG town (Pokemon FireRed style), square to the grid with its front wall facing the viewer, never rotated or isometric: golden thatched roof, warm honey-yellow Cotswold limestone walls (golden ochre stone, NOT grey), a wooden shop door exactly in the centre of the front wall, an open shop window with bread and goods on the left of the door, a window on the right, a small wooden hanging sign",
+  "seed": 11,
+  "cost_usd": 0.06,
+  "date": "2026-11-25",
+  "license": "RD paid model, author's account",
+  "tags": [
+   "cotswolds",
+   "shop"
+  ],
+  "areas": [
+   "brindlemere"
+  ],
+  "status": "new",
+  "used_in": [
+   "brindlemere-v16"
+  ],
+  "size_check": "74x72 px in a 96x80 footprint: fits 1:1",
+  "cat_kind": "shop",
+  "region": "cotswolds"
+ },
+ {
+  "id": "forest-oak",
+  "kind": "trees",
+  "file": "trees/forest-oak.png",
+  "w": 64,
+  "h": 64,
+  "made_by": "Retro Diffusion v2 (rd_plus__topdown_asset)",
+  "prompt": "a dense dark olive-green English oak tree with a broad round canopy and a short thick brown trunk, muted dusk colours, centred with space around it, seen from above in three-quarter top-down view, like a 16-bit RPG town forest edge",
+  "seed": 11,
+  "cost_usd": 0.06,
+  "date": "2026-11-25",
+  "license": "RD paid model, author's account",
+  "tags": [
+   "cotswolds",
+   "forest"
+  ],
+  "areas": [
+   "brindlemere"
+  ],
+  "status": "new",
+  "used_in": [
+   "brindlemere-v16"
+  ],
+  "size_check": "46x62 px in a 64x80 footprint: fits 1:1",
+  "cat_kind": "tree-large",
+  "region": "cotswolds"
+ },
+ {
+  "id": "rowan-house",
+  "kind": "buildings",
+  "file": "buildings/rowan-house.png",
+  "w": 112,
+  "h": 80,
+  "made_by": "Retro Diffusion v2 (rd_plus__topdown_asset)",
+  "prompt": "a small English Cotswold family cottage, seen from above in three-quarter top-down view, like a 16-bit RPG town (Pokemon FireRed style), square to the grid with its front wall facing the viewer, never rotated or isometric: golden thatched roof, warm honey-yellow Cotswold limestone walls (golden ochre stone, NOT grey), one chimney, a wooden front door exactly in the centre of the front wall with a stone step, one small window with a flower box on each side of the door",
+  "seed": 11,
+  "cost_usd": 0.06,
+  "date": "2026-11-25",
+  "license": "RD paid model, author's account",
+  "tags": [
+   "cotswolds",
+   "home"
+  ],
+  "areas": [
+   "brindlemere"
+  ],
+  "status": "new",
+  "used_in": [
+   "brindlemere-v16"
+  ],
+  "size_check": "69x70 px in a 96x80 footprint: fits 1:1",
+  "cat_kind": "cottage",
+  "region": "cotswolds"
+ },
+ {
+  "id": "reeds-water",
+  "kind": "props",
+  "file": "props/reeds-water.png",
+  "w": 47,
+  "h": 63,
+  "made_by": "Retro Diffusion v2 (rd_plus__topdown_asset)",
+  "prompt": "a small clump of tall green reeds with two brown cattails growing straight out of still water, no soil, no pot, small in the centre of the frame with empty space around it, seen from above in three-quarter top-down view, like a 16-bit RPG town",
+  "seed": 11,
+  "cost_usd": 0.06,
+  "date": "2026-11-25",
+  "license": "RD paid model, author's account",
+  "tags": [
+   "cotswolds",
+   "pond"
+  ],
+  "areas": [
+   "brindlemere"
+  ],
+  "status": "test (came out growing in a stone basin; not used)",
+  "note": "trimmed from 64x64",
+  "cat_kind": "reeds",
+  "region": "cotswolds",
+  "size_check": "47x63 px in a 16x16 footprint: only shrunk x4"
+ },
+ {
+  "id": "walled-garden",
+  "kind": "props",
+  "file": "props/walled-garden.png",
+  "w": 117,
+  "h": 61,
+  "made_by": "Retro Diffusion v2 (rd_plus__topdown_asset)",
+  "prompt": "a rectangular cottage garden enclosed by a low honey-yellow Cotswold dry-stone wall on all four sides, seen from above in three-quarter top-down view like a 16-bit RPG town, square to the grid, never rotated: inside, green grass with small clumps of red, orange and blue flowers, the wall fills the whole frame edge to edge",
+  "seed": 11,
+  "cost_usd": 0.06,
+  "date": "2026-11-25",
+  "license": "RD paid model, author's account",
+  "tags": [
+   "cotswolds",
+   "wall"
+  ],
+  "areas": [
+   "brindlemere"
+  ],
+  "status": "new",
+  "used_in": [
+   "brindlemere-v16"
+  ],
+  "note": "white background flood-filled to transparent and trimmed (no resampling)",
+  "size_check": "117x61 px in a 128x64 footprint: fits 1:1",
+  "cat_kind": "walled-garden",
+  "region": "cotswolds"
+ },
+ {
+  "id": "kettle-inn",
+  "kind": "buildings",
+  "file": "buildings/kettle-inn.png",
+  "w": 112,
+  "h": 80,
+  "made_by": "Retro Diffusion v2 (rd_plus__topdown_asset)",
+  "prompt": "a village tavern, the Brass Kettle, seen from above in three-quarter top-down view, like a 16-bit RPG town (Pokemon FireRed style), square to the grid with its front wall facing the viewer, never rotated or isometric: golden thatched roof, warm honey-yellow Cotswold limestone walls (golden ochre stone, NOT grey), a thatched roof with a chimney at each end, a wide wooden double door exactly in the centre of the front wall, a hanging brass kettle sign on a bracket beside the door, lit windows with flower boxes either side",
+  "seed": 11,
+  "cost_usd": 0.06,
+  "date": "2026-11-25",
+  "license": "RD paid model, author's account",
+  "tags": [
+   "cotswolds",
+   "inn"
+  ],
+  "areas": [
+   "brindlemere"
+  ],
+  "status": "new",
+  "used_in": [
+   "brindlemere-v16"
+  ],
+  "size_check": "93x76 px in a 128x96 footprint: fits 1:1",
+  "cat_kind": "inn",
+  "region": "cotswolds"
+ },
+ {
+  "id": "reed-bed",
+  "kind": "props",
+  "file": "props/reed-bed.png",
+  "w": 42,
+  "h": 59,
+  "made_by": "Retro Diffusion v2 (rd_plus__topdown_asset)",
+  "prompt": "a few tall thin green reed stalks and two brown bulrush cattails, nothing at the bottom (no soil, no stones, no pot, no water), small in the centre of the frame with empty space around it, seen from the side and above like a 16-bit RPG pond edge",
+  "seed": 12,
+  "cost_usd": 0.06,
+  "date": "2026-11-25",
+  "license": "RD paid model, author's account",
+  "tags": [
+   "cotswolds",
+   "pond"
+  ],
+  "areas": [
+   "brindlemere"
+  ],
+  "status": "test (came out growing in a stone basin; not used)",
+  "note": "trimmed from 64x64",
+  "cat_kind": "reeds",
+  "region": "cotswolds",
+  "size_check": "42x59 px in a 16x16 footprint: only shrunk x4"
+ },
+ {
+  "id": "hedge-bush",
+  "kind": "props",
+  "file": "props/hedge-bush.png",
+  "w": 34,
+  "h": 35,
+  "made_by": "Retro Diffusion v2 (rd_plus__topdown_asset)",
+  "prompt": "a single round leafy green garden shrub, a low hedge bush about as wide as it is tall, dark olive green leaves, small in the centre of the frame with empty space around it, seen from above in three-quarter top-down view, like a 16-bit RPG town",
+  "seed": 11,
+  "cost_usd": 0.06,
+  "date": "2026-11-25",
+  "license": "RD paid model, author's account",
+  "tags": [
+   "cotswolds",
+   "bush"
+  ],
+  "areas": [
+   "brindlemere"
+  ],
+  "status": "new",
+  "used_in": [
+   "brindlemere-v16"
+  ],
+  "note": "trimmed from 64x64",
+  "size_check": "34x35 px in a 32x32 footprint: only shrunk x2",
+  "cat_kind": "bush",
+  "region": "cotswolds"
+ },
+ {
+  "id": "maren-cottage",
+  "kind": "buildings",
+  "file": "buildings/maren-cottage.png",
+  "w": 71,
+  "h": 71,
+  "made_by": "Retro Diffusion v2 (rd_plus__topdown_asset)",
+  "prompt": "the village elder's Cotswold cottage, seen from above in three-quarter top-down view, like a 16-bit RPG town (Pokemon FireRed style), square to the grid with its front wall facing the viewer, never rotated or isometric: golden thatched roof, warm honey-yellow Cotswold limestone walls (golden ochre stone, NOT grey), a tall stone chimney, a green wooden front door in the middle with a little stone porch, two leaded windows with flower boxes, lavender by the wall, on a plain flat solid magenta background",
+  "seed": 11,
+  "cost_usd": 0.06,
+  "date": "2026-11-25",
+  "license": "RD paid model, author's account",
+  "tags": [
+   "cotswolds"
+  ],
+  "areas": [
+   "brindlemere"
+  ],
+  "status": "used in brindlemere v16",
+  "notes": "background cut by flood fill from the corners (no remove_bg)",
+  "size_check": "71x71 px in a 96x80 footprint: fits 1:1",
+  "cat_kind": "cottage",
+  "region": "cotswolds"
+ },
+ {
+  "id": "rowan-leather-base",
+  "kind": "characters",
+  "file": "characters/rowan-leather-base.png",
+  "w": 48,
+  "h": 48,
+  "made_by": "tools/outfit.py: painted on the rowan-tunic base body (same head, hair, size)",
+  "prompt": null,
+  "seed": null,
+  "cost_usd": 0,
+  "date": "2026-11-25",
+  "license": "derived from the RD tunic sheet",
+  "tags": [
+   "walk",
+   "rowan",
+   "outfit"
+  ],
+  "areas": [
+   "all"
+  ],
+  "status": "approved 2026-11-25 (CK-95)",
+  "cat_kind": "person",
+  "region": null
+ },
+ {
+  "id": "rowan-chain-base",
+  "kind": "characters",
+  "file": "characters/rowan-chain-base.png",
+  "w": 48,
+  "h": 48,
+  "made_by": "tools/outfit.py: painted on the rowan-tunic base body (same head, hair, size)",
+  "prompt": null,
+  "seed": null,
+  "cost_usd": 0,
+  "date": "2026-11-25",
+  "license": "derived from the RD tunic sheet",
+  "tags": [
+   "walk",
+   "rowan",
+   "outfit"
+  ],
+  "areas": [
+   "all"
+  ],
+  "status": "approved 2026-11-25 (CK-95)",
+  "cat_kind": "person",
+  "region": null
+ },
+ {
+  "id": "rowan-halfplate-base",
+  "kind": "characters",
+  "file": "characters/rowan-halfplate-base.png",
+  "w": 48,
+  "h": 48,
+  "made_by": "tools/outfit.py: painted on the rowan-tunic base body (same head, hair, size)",
+  "prompt": null,
+  "seed": null,
+  "cost_usd": 0,
+  "date": "2026-11-25",
+  "license": "derived from the RD tunic sheet",
+  "tags": [
+   "walk",
+   "rowan",
+   "outfit"
+  ],
+  "areas": [
+   "all"
+  ],
+  "status": "approved 2026-11-25 (CK-95)",
+  "cat_kind": "person",
+  "region": null
+ },
+ {
+  "id": "orwyn-longhouse",
+  "kind": "buildings",
+  "file": "buildings/orwyn-longhouse.png",
+  "w": 192,
+  "h": 128,
+  "made_by": "Retro Diffusion v2 (rd_plus__topdown_asset)",
+  "prompt": "a humble medieval peasant longhouse from the 1300s, an old scholar's home in a farming village, seen from above in three-quarter top-down view like a 16-bit RPG town, square to the grid with its long front wall facing the viewer: one storey only, a long low roof of old weathered straw thatch, rough uneven honey-coloured rubble stone walls patched with daub, a plain plank door in the middle, two small square windows with wooden shutters and no glass, a woodpile and a water butt by the wall, bare earth in front, rustic and poor, no dormers, no porch, no lawn, no flower borders, on a plain flat solid magenta background",
+  "seed": 5,
+  "cost_usd": 0.06,
+  "date": "2026-11-25",
+  "license": "RD paid model, author's account",
+  "tags": [
+   "cotswolds",
+   "medieval"
+  ],
+  "areas": [
+   "brindlemere"
+  ],
+  "status": "not used (author chose the small library houses, 25 Nov)",
+  "cat_kind": "manor",
+  "region": "cotswolds"
+ },
+ {
+  "id": "orwyn-longhouse-2",
+  "kind": "buildings",
+  "file": "buildings/orwyn-longhouse-2.png",
+  "w": 192,
+  "h": 128,
+  "made_by": "Retro Diffusion v2 (rd_plus__topdown_asset)",
+  "prompt": "a LONG LOW medieval peasant longhouse, three times as wide as it is tall, from the 1300s, in an English farming village, seen from above in three-quarter top-down view like a 16-bit RPG town, its long front wall facing the viewer: one storey, a long low roof of old weathered golden straw thatch, rough warm honey-yellow Cotswold rubble stone walls (golden ochre, NOT grey), a plain plank door in the middle, two small shuttered windows without glass, a woodpile at one end, rustic and poor, no dormers, no porch, no lawn, no paved pad, on a plain flat solid magenta background",
+  "seed": 9,
+  "cost_usd": 0.06,
+  "date": "2026-11-25",
+  "license": "RD paid model, author's account",
+  "tags": [
+   "cotswolds",
+   "medieval"
+  ],
+  "areas": [
+   "brindlemere"
+  ],
+  "status": "not used (author chose the small library houses, 25 Nov)",
+  "cat_kind": "manor",
+  "region": "cotswolds"
+ },
+ {
+  "id": "rowan-v2",
+  "kind": "characters",
+  "file": "characters/rowan-v2.png",
+  "w": 48,
+  "h": 48,
+  "made_by": "Retro Diffusion v2 (rd_animation__four_angle_walking)",
+  "prompt": "a young man of about seventeen with short very bright golden-blonde hair, a warm healthy tanned face with rosy cheeks and clear dark eyes (skin clearly darker than his clothes, not pale, not white), no helmet, slim build, a plain undyed oatmeal-grey wool tunic with a brown leather belt, brown trousers and boots, unarmed",
+  "seed": 32,
+  "cost_usd": 0.07,
+  "date": "2026-11-25",
+  "license": "RD paid model, author's account",
+  "tags": [
+   "walk",
+   "rowan",
+   "v2"
+  ],
+  "areas": [
+   "all"
+  ],
+  "status": "new"
+ },
+ {
+  "id": "rowan-v2-2",
+  "kind": "characters",
+  "file": "characters/rowan-v2-2.png",
+  "w": 48,
+  "h": 48,
+  "made_by": "Retro Diffusion v2 (rd_animation__four_angle_walking)",
+  "prompt": "a young man of about seventeen with short very bright golden-blonde hair, a warm healthy tanned face with rosy cheeks and clear dark eyes (skin clearly darker than his clothes, not pale, not white), no helmet, slim build, a plain undyed oatmeal-grey wool tunic with a brown leather belt, brown trousers and boots, unarmed",
+  "seed": 33,
+  "cost_usd": 0.07,
+  "date": "2026-11-25",
+  "license": "RD paid model, author's account",
+  "tags": [
+   "walk",
+   "rowan",
+   "v2"
+  ],
+  "areas": [
+   "all"
+  ],
+  "status": "new"
+ },
+ {
+  "id": "rowan-v2-3",
+  "kind": "characters",
+  "file": "characters/rowan-v2-3.png",
+  "w": 48,
+  "h": 48,
+  "made_by": "Retro Diffusion v2 (rd_animation__four_angle_walking)",
+  "prompt": "a young man of about seventeen with short very bright golden-blonde hair, a warm healthy tanned face with rosy cheeks and clear dark eyes (skin clearly darker than his clothes, not pale, not white), no helmet, slim build, a plain undyed oatmeal-grey wool tunic with a brown leather belt, brown trousers and boots, unarmed",
+  "seed": 31,
+  "cost_usd": 0.07,
+  "date": "2026-11-25",
+  "license": "RD paid model, author's account",
+  "tags": [
+   "walk",
+   "rowan",
+   "v2"
+  ],
+  "areas": [
+   "all"
+  ],
+  "status": "new"
+ },
+ {
+  "id": "rowan-painted-0",
+  "kind": "characters",
+  "file": "characters/rowan-painted-0.png",
+  "w": 36,
+  "h": 36,
+  "made_by": "Gemini 3.1 Flash Image via OpenRouter (3x4 sheet, refs: pilot-sheet.png, base-t1.png, prologue-rowan.png) + characters/rowan-painted-src/cut36.py (36x36 frames, scale 0.0932, feet row 32)",
+  "prompt": "Image 1 is a painted walking sprite of our hero Rowan, enlarged from a tiny map sprite: its PROPORTIONS are what we need (a classic 16-bit RPG map figure like Pokemon FireRed: a BIG head, about one third of the whole figure's height, with a large readable face; a short compact body; short legs). Image 2 is a sprite sheet of Rowan whose face, hair, clothes and painted pixel-art style (soft painted shading, warm light from the top left, a thin dark outline) we want to keep. Redraw IMAGE 2 as the same 4 x 3 sheet with the SAME Rowan and the SAME poses, but with the proportions of image 1: head about one third of the figure's height, a big face with two clear dark eyes, eyebrows and a small mouth, so the face still reads when the figure is shrunk to 26 pixels tall.\nRowan: a lean young farm lad of seventeen. Short, tousled, VERY BRIGHT golden-blonde hair (sunny yellow, the brightest thing on him), no helmet, no hat. A WARM sun-tanned face, rosy-peach skin, clearly warm and never pale, never white, never orange. Clothes as in image 2: a plain grey-cream undyed wool tunic to mid-thigh with sleeves to the wrist, a brown leather belt, dark brown wool trousers, brown leather boots. Unarmed: nothing in his hands.\nTHE GRID IS EXACTLY 4 ROWS AND EXACTLY 3 COLUMNS: twelve cells, every cell the same size, no extra figures, no border. The character is the same size and centred in each cell, full body, with the top of the hair and both boots fully inside the cell and a small margin above the head. Row 1: walking towards the viewer (down), face visible. Row 2: walking left, in profile. Row 3: walking right, in profile. Row 4: walking away (up), seen only from behind: back of the blonde head, no face. Columns: left foot forward, standing, right foot forward. ONE single character: exactly the same face, hair, tunic, belt, trousers and boots in all twelve cells. Plain flat magenta background (#FF00FF) everywhere, no shadows or ground, no grid lines, no text, no labels.",
+  "seed": null,
+  "cost_usd": 0.0691,
+  "date": "2026-11-25",
+  "license": "cloud image model (Gemini via OpenRouter), made for the game; PROVENANCE row needed before use",
+  "tags": [
+   "walk",
+   "rowan",
+   "outfit",
+   "painted",
+   "outfit-frame-0"
+  ],
+  "areas": [
+   "all"
+  ],
+  "status": "not used: author chose rowan-v2-3 (25 Nov)",
+  "cat_kind": "person",
+  "region": null,
+  "note": "Rowan, tunic: game id rowan-0 (Outfit.frame()). One row of 10 frames of 36x36: down0 down1 down2 left0 left1 right0 right1 up0 up1 up2; figure 28 px with outline (29 seen from behind), feet on row 32; right = left mirrored. Raw sheet characters/rowan-painted-src/base-t2.png. Whole set (8 sheets, 2 portraits, retakes): $1.5161."
+ },
+ {
+  "id": "rowan-painted-1",
+  "kind": "characters",
+  "file": "characters/rowan-painted-1.png",
+  "w": 36,
+  "h": 36,
+  "made_by": "Gemini 3.1 Flash Image via OpenRouter (3x4 sheet, refs: base-t2.png) + characters/rowan-painted-src/cut36.py (36x36 frames, scale 0.0932, feet row 32)",
+  "prompt": "Image 1 is the approved sprite sheet of our hero Rowan, in the painted pixel-art style we love (soft painted shading, warm light from the top left, a thin dark outline). Redraw THIS SAME SHEET with the SAME Rowan: exactly the same face, the same warm sun-tanned rosy-peach skin (never pale, never white), the same very bright golden-blonde tousled hair with no helmet and no hat, the same big-headed RPG proportions, body and height, the same poses. Change ONLY his clothes, as follows.\nHe now wears LEATHER ARMOUR: a humble, worn brown boiled-leather jerkin (cuirass) with simple stitched seams and a few straps, over the sleeves of his grey-cream wool tunic, brown leather bracers on his forearms, his brown belt, dark brown trousers and brown boots. Plain medieval kit of a village lad, nothing fancy, no metal plates. Unarmed: no sword, no shield, nothing in his hands.\nTHE GRID IS EXACTLY 4 ROWS AND EXACTLY 3 COLUMNS, laid out exactly like image 1: the same twelve poses in the same cells, the same figure size and position in each cell, both boots fully inside the cell. Row 1: walking towards the viewer (down). Row 2: walking left, in profile. Row 3: walking right, in profile. Row 4: walking away (up), seen only from behind, no face. Columns: left foot forward, standing, right foot forward. Exactly the same outfit in all twelve cells. Plain flat magenta background (#FF00FF) everywhere, no shadows or ground, no grid lines, no text, no labels.",
+  "seed": null,
+  "cost_usd": 0.0679,
+  "date": "2026-11-25",
+  "license": "cloud image model (Gemini via OpenRouter), made for the game; PROVENANCE row needed before use",
+  "tags": [
+   "walk",
+   "rowan",
+   "outfit",
+   "painted",
+   "outfit-frame-1"
+  ],
+  "areas": [
+   "all"
+  ],
+  "status": "not used: author chose rowan-v2-3 (25 Nov)",
+  "cat_kind": "person",
+  "region": null,
+  "note": "Rowan, leather armour: game id rowan-1 (Outfit.frame()). One row of 10 frames of 36x36: down0 down1 down2 left0 left1 right0 right1 up0 up1 up2; figure 28 px with outline (29 seen from behind), feet on row 32; right = left mirrored. Raw sheet characters/rowan-painted-src/leather-t2.png. Whole set (8 sheets, 2 portraits, retakes): $1.5161."
+ },
+ {
+  "id": "rowan-painted-2",
+  "kind": "characters",
+  "file": "characters/rowan-painted-2.png",
+  "w": 36,
+  "h": 36,
+  "made_by": "Gemini 3.1 Flash Image via OpenRouter (3x4 sheet, refs: base-t2.png) + characters/rowan-painted-src/cut36.py (36x36 frames, scale 0.0932, feet row 32)",
+  "prompt": "Image 1 is the approved sprite sheet of our hero Rowan, in the painted pixel-art style we love (soft painted shading, warm light from the top left, a thin dark outline). Redraw THIS SAME SHEET with the SAME Rowan: exactly the same face, the same warm sun-tanned rosy-peach skin (never pale, never white), the same very bright golden-blonde tousled hair with no helmet and no hat, the same big-headed RPG proportions, body and height, the same poses. Change ONLY his clothes, as follows.\nHe now wears CHAIN MAIL: a grey iron chain-mail shirt (a short hauberk with short sleeves, reaching to mid-thigh) over his grey-cream wool tunic, whose sleeves show at the forearms, his brown leather belt over the mail, dark brown trousers and brown boots. Humble, slightly worn, plain grey steel rings, no plates, no coat of arms. Unarmed: no sword, no shield, nothing in his hands.\nTHE GRID IS EXACTLY 4 ROWS AND EXACTLY 3 COLUMNS, laid out exactly like image 1: the same twelve poses in the same cells, the same figure size and position in each cell, both boots fully inside the cell. Row 1: walking towards the viewer (down). Row 2: walking left, in profile. Row 3: walking right, in profile. Row 4: walking away (up), seen only from behind, no face. Columns: left foot forward, standing, right foot forward. Exactly the same outfit in all twelve cells. Plain flat magenta background (#FF00FF) everywhere, no shadows or ground, no grid lines, no text, no labels.",
+  "seed": null,
+  "cost_usd": 0.0679,
+  "date": "2026-11-25",
+  "license": "cloud image model (Gemini via OpenRouter), made for the game; PROVENANCE row needed before use",
+  "tags": [
+   "walk",
+   "rowan",
+   "outfit",
+   "painted",
+   "outfit-frame-2"
+  ],
+  "areas": [
+   "all"
+  ],
+  "status": "not used: author chose rowan-v2-3 (25 Nov)",
+  "cat_kind": "person",
+  "region": null,
+  "note": "Rowan, chain mail: game id rowan-2 (Outfit.frame()). One row of 10 frames of 36x36: down0 down1 down2 left0 left1 right0 right1 up0 up1 up2; figure 28 px with outline (29 seen from behind), feet on row 32; right = left mirrored. Raw sheet characters/rowan-painted-src/chain-t2.png. Whole set (8 sheets, 2 portraits, retakes): $1.5161."
+ },
+ {
+  "id": "rowan-painted-3",
+  "kind": "characters",
+  "file": "characters/rowan-painted-3.png",
+  "w": 36,
+  "h": 36,
+  "made_by": "Gemini 3.1 Flash Image via OpenRouter (3x4 sheet, refs: base-t2.png, ch1-rowan.png, pilot-sheet.png) + characters/rowan-painted-src/cut36.py (36x36 frames, scale 0.0932, feet row 32)",
+  "prompt": "Image 1 is the approved sprite sheet of our hero Rowan, in the painted pixel-art style we love (soft painted shading, warm light from the top left, a thin dark outline). Redraw THIS SAME SHEET with the SAME Rowan: exactly the same face, the same warm sun-tanned rosy-peach skin (never pale, never white), the same very bright golden-blonde tousled hair with no helmet and no hat, the same big-headed RPG proportions, body and height, the same poses. Change ONLY his clothes, as follows.\nHe now wears BLUE-STEEL HALF PLATE, like Rowan in image 2 (the chapter cover) and image 3 (our painted map sprite): a breastplate, shoulder pauldrons and arm plates of blue-tinted steel over a blue padded tunic, a brown leather belt, dark trousers, brown boots with steel knee guards. Practical, a little worn, no cape, no helmet. Unarmed: no sword, no shield, nothing in his hands.\nTHE GRID IS EXACTLY 4 ROWS AND EXACTLY 3 COLUMNS, laid out exactly like image 1: the same twelve poses in the same cells, the same figure size and position in each cell, both boots fully inside the cell. Row 1: walking towards the viewer (down). Row 2: walking left, in profile. Row 3: walking right, in profile. Row 4: walking away (up), seen only from behind, no face. Columns: left foot forward, standing, right foot forward. Exactly the same outfit in all twelve cells. Plain flat magenta background (#FF00FF) everywhere, no shadows or ground, no grid lines, no text, no labels.",
+  "seed": null,
+  "cost_usd": 0.0691,
+  "date": "2026-11-25",
+  "license": "cloud image model (Gemini via OpenRouter), made for the game; PROVENANCE row needed before use",
+  "tags": [
+   "walk",
+   "rowan",
+   "outfit",
+   "painted",
+   "outfit-frame-3"
+  ],
+  "areas": [
+   "all"
+  ],
+  "status": "not used: author chose rowan-v2-3 (25 Nov)",
+  "cat_kind": "person",
+  "region": null,
+  "note": "Rowan, blue-steel half plate: game id rowan-3 (Outfit.frame()). One row of 10 frames of 36x36: down0 down1 down2 left0 left1 right0 right1 up0 up1 up2; figure 28 px with outline (29 seen from behind), feet on row 32; right = left mirrored. Raw sheet characters/rowan-painted-src/plate-t2.png. Whole set (8 sheets, 2 portraits, retakes): $1.5161."
+ },
+ {
+  "id": "rowan-painted-4",
+  "kind": "characters",
+  "file": "characters/rowan-painted-4.png",
+  "w": 36,
+  "h": 36,
+  "made_by": "Gemini 3.1 Flash Image via OpenRouter (3x4 sheet, refs: base-t2.png, base-t2.png, plate-s-t1.png) + characters/rowan-painted-src/cut36.py (36x36 frames, scale 0.0932, feet row 32)",
+  "prompt": "Image 1 is the approved sprite sheet of our hero Rowan, in the painted pixel-art style we love (soft painted shading, warm light from the top left, a thin dark outline); image 2 is his base sheet, for his face; image 3 shows ONLY which shield he carries and where it sits in each cell (ignore its armour colour). Redraw IMAGE 1 EXACTLY, with the SAME Rowan: exactly the same face, the same warm sun-tanned rosy-peach skin (never pale, never white), the same very bright golden-blonde tousled hair with no helmet and no hat, the same big-headed RPG proportions, body and height (image 1, not image 3), the same poses and the same clothes (his plain grey-cream wool tunic, belt, trousers and boots, unchanged), in every cell including the view from behind. The ONLY change: he now carries a ROUND WOODEN SHIELD strapped to his left forearm, exactly the shield of image 3: small (about as wide as his torso), brown oak planks, a dark iron rim and a round iron boss in the centre, plain and worn. Wood, not metal; no painted device. He holds nothing else: no sword, no weapon.\nTHE GRID IS EXACTLY 4 ROWS AND EXACTLY 3 COLUMNS, laid out exactly like image 1: the same twelve poses in the same cells, the same figure size and position in each cell, both boots and the whole shield inside the cell. Row 1: walking towards the viewer (down): the shield on the RIGHT side of the picture. Rows 2 and 3: walking left, in profile: the round shield seen face-on, IN FRONT of his body, in ALL six of those cells. Row 4: walking away (up), seen only from behind, no face: his back shows the SAME CLOTHES AS ROW 4 OF IMAGE 1 (the grey-cream wool tunic), and the shield is on the LEFT side of the picture in ALL THREE cells, its plain wooden back showing. Columns: left foot forward, standing, right foot forward. Exactly the same outfit and shield in all twelve cells. Plain flat magenta background (#FF00FF) everywhere, no shadows or ground, no grid lines, no text, no labels.",
+  "seed": null,
+  "cost_usd": 0.0691,
+  "date": "2026-11-25",
+  "license": "cloud image model (Gemini via OpenRouter), made for the game; PROVENANCE row needed before use",
+  "tags": [
+   "walk",
+   "rowan",
+   "outfit",
+   "painted",
+   "outfit-frame-4"
+  ],
+  "areas": [
+   "all"
+  ],
+  "status": "not used: author chose rowan-v2-3 (25 Nov)",
+  "cat_kind": "person",
+  "region": null,
+  "note": "Rowan, tunic + round wooden shield: game id rowan-4 (Outfit.frame()). One row of 10 frames of 36x36: down0 down1 down2 left0 left1 right0 right1 up0 up1 up2; figure 28 px with outline (29 seen from behind), feet on row 32; right = left mirrored. Raw sheet characters/rowan-painted-src/tunic-s-t3.png. Whole set (8 sheets, 2 portraits, retakes): $1.5161."
+ },
+ {
+  "id": "rowan-painted-5",
+  "kind": "characters",
+  "file": "characters/rowan-painted-5.png",
+  "w": 36,
+  "h": 36,
+  "made_by": "Gemini 3.1 Flash Image via OpenRouter (3x4 sheet, refs: leather-t2.png, base-t2.png, plate-s-t1.png) + characters/rowan-painted-src/cut36.py (36x36 frames, scale 0.0932, feet row 32)",
+  "prompt": "Image 1 is the approved sprite sheet of our hero Rowan, in the painted pixel-art style we love (soft painted shading, warm light from the top left, a thin dark outline); image 2 is his base sheet, for his face; image 3 shows ONLY which shield he carries and where it sits in each cell (ignore its armour colour). Redraw IMAGE 1 EXACTLY, with the SAME Rowan: exactly the same face, the same warm sun-tanned rosy-peach skin (never pale, never white), the same very bright golden-blonde tousled hair with no helmet and no hat, the same big-headed RPG proportions, body and height (image 1, not image 3), the same poses and the same clothes (the same brown leather jerkin armour over the grey-cream tunic sleeves, unchanged), in every cell including the view from behind. The ONLY change: he now carries a ROUND WOODEN SHIELD strapped to his left forearm, exactly the shield of image 3: small (about as wide as his torso), brown oak planks, a dark iron rim and a round iron boss in the centre, plain and worn. Wood, not metal; no painted device. He holds nothing else: no sword, no weapon.\nTHE GRID IS EXACTLY 4 ROWS AND EXACTLY 3 COLUMNS, laid out exactly like image 1: the same twelve poses in the same cells, the same figure size and position in each cell, both boots and the whole shield inside the cell. Row 1: walking towards the viewer (down): the shield on the RIGHT side of the picture. Rows 2 and 3: walking left, in profile: the round shield seen face-on, IN FRONT of his body, in ALL six of those cells. Row 4: walking away (up), seen only from behind, no face: his back shows the SAME CLOTHES AS ROW 4 OF IMAGE 1 (the brown leather jerkin, with the grey-cream tunic sleeves), and the shield is on the LEFT side of the picture in ALL THREE cells, its plain wooden back showing. Columns: left foot forward, standing, right foot forward. Exactly the same outfit and shield in all twelve cells. Plain flat magenta background (#FF00FF) everywhere, no shadows or ground, no grid lines, no text, no labels.",
+  "seed": null,
+  "cost_usd": 0.0691,
+  "date": "2026-11-25",
+  "license": "cloud image model (Gemini via OpenRouter), made for the game; PROVENANCE row needed before use",
+  "tags": [
+   "walk",
+   "rowan",
+   "outfit",
+   "painted",
+   "outfit-frame-5"
+  ],
+  "areas": [
+   "all"
+  ],
+  "status": "not used: author chose rowan-v2-3 (25 Nov)",
+  "cat_kind": "person",
+  "region": null,
+  "note": "Rowan, leather armour + shield: game id rowan-5 (Outfit.frame()). One row of 10 frames of 36x36: down0 down1 down2 left0 left1 right0 right1 up0 up1 up2; figure 28 px with outline (29 seen from behind), feet on row 32; right = left mirrored. Raw sheet characters/rowan-painted-src/leather-s-t3.png. Whole set (8 sheets, 2 portraits, retakes): $1.5161."
+ },
+ {
+  "id": "rowan-painted-6",
+  "kind": "characters",
+  "file": "characters/rowan-painted-6.png",
+  "w": 36,
+  "h": 36,
+  "made_by": "Gemini 3.1 Flash Image via OpenRouter (3x4 sheet, refs: chain-t2.png, base-t2.png, plate-s-t1.png) + characters/rowan-painted-src/cut36.py (36x36 frames, scale 0.0932, feet row 32)",
+  "prompt": "Image 1 is the approved sprite sheet of our hero Rowan, in the painted pixel-art style we love (soft painted shading, warm light from the top left, a thin dark outline); image 2 is his base sheet, for his face; image 3 shows ONLY which shield he carries and where it sits in each cell (ignore its armour colour). Redraw IMAGE 1 EXACTLY, with the SAME Rowan: exactly the same face, the same warm sun-tanned rosy-peach skin (never pale, never white), the same very bright golden-blonde tousled hair with no helmet and no hat, the same big-headed RPG proportions, body and height (image 1, not image 3), the same poses and the same clothes (the same grey chain-mail shirt over the grey-cream tunic, unchanged), in every cell including the view from behind. The ONLY change: he now carries a ROUND WOODEN SHIELD strapped to his left forearm, exactly the shield of image 3: small (about as wide as his torso), brown oak planks, a dark iron rim and a round iron boss in the centre, plain and worn. Wood, not metal; no painted device. He holds nothing else: no sword, no weapon.\nTHE GRID IS EXACTLY 4 ROWS AND EXACTLY 3 COLUMNS, laid out exactly like image 1: the same twelve poses in the same cells, the same figure size and position in each cell, both boots and the whole shield inside the cell. Row 1: walking towards the viewer (down): the shield on the RIGHT side of the picture. Rows 2 and 3: walking left, in profile: the round shield seen face-on, IN FRONT of his body, in ALL six of those cells. Row 4: walking away (up), seen only from behind, no face: his back shows the SAME CLOTHES AS ROW 4 OF IMAGE 1 (the grey chain-mail shirt, ring texture visible on his back), and the shield is on the LEFT side of the picture in ALL THREE cells, its plain wooden back showing. Columns: left foot forward, standing, right foot forward. Exactly the same outfit and shield in all twelve cells. Plain flat magenta background (#FF00FF) everywhere, no shadows or ground, no grid lines, no text, no labels.",
+  "seed": null,
+  "cost_usd": 0.0691,
+  "date": "2026-11-25",
+  "license": "cloud image model (Gemini via OpenRouter), made for the game; PROVENANCE row needed before use",
+  "tags": [
+   "walk",
+   "rowan",
+   "outfit",
+   "painted",
+   "outfit-frame-6"
+  ],
+  "areas": [
+   "all"
+  ],
+  "status": "not used: author chose rowan-v2-3 (25 Nov)",
+  "cat_kind": "person",
+  "region": null,
+  "note": "Rowan, chain mail + shield: game id rowan-6 (Outfit.frame()). One row of 10 frames of 36x36: down0 down1 down2 left0 left1 right0 right1 up0 up1 up2; figure 28 px with outline (29 seen from behind), feet on row 32; right = left mirrored. Raw sheet characters/rowan-painted-src/chain-s-t3.png. Whole set (8 sheets, 2 portraits, retakes): $1.5161."
+ },
+ {
+  "id": "rowan-painted-7",
+  "kind": "characters",
+  "file": "characters/rowan-painted-7.png",
+  "w": 36,
+  "h": 36,
+  "made_by": "Gemini 3.1 Flash Image via OpenRouter (3x4 sheet, refs: plate-t2.png, base-t2.png, ch1-rowan.png) + characters/rowan-painted-src/cut36.py (36x36 frames, scale 0.0932, feet row 32)",
+  "prompt": "Image 1 is the approved sprite sheet of our hero Rowan, in the painted pixel-art style we love (soft painted shading, warm light from the top left, a thin dark outline); image 2 is his base sheet, for his face; image 3 is a chapter cover showing the round wooden shield he carries (ignore its painting style and proportions). Redraw IMAGE 1 EXACTLY, with the SAME Rowan: exactly the same face, the same warm sun-tanned rosy-peach skin (never pale, never white), the same very bright golden-blonde tousled hair with no helmet and no hat, the same big-headed RPG proportions, body and height (image 1, not image 3), the same poses and the same clothes (the same blue-steel half plate over a blue padded tunic, unchanged), in every cell including the view from behind. The ONLY change: he now carries a ROUND WOODEN SHIELD strapped to his left forearm, the shield of image 3: small (about as wide as his torso), brown oak planks, a dark iron rim and a round iron boss in the centre, plain and worn. Wood, not metal; no painted device. He holds nothing else: no sword, no weapon.\nTHE GRID IS EXACTLY 4 ROWS AND EXACTLY 3 COLUMNS, laid out exactly like image 1: the same twelve poses in the same cells, the same figure size and position in each cell, both boots and the whole shield inside the cell. Row 1: walking towards the viewer (down): the shield on the RIGHT side of the picture. Rows 2 and 3: walking left, in profile: the round shield seen face-on, IN FRONT of his body, in ALL six of those cells. Row 4: walking away (up), seen only from behind, no face: his back shows the SAME CLOTHES AS ROW 4 OF IMAGE 1 (the blue-steel back plate and blue padded tunic), and the shield is on the LEFT side of the picture in ALL THREE cells, its plain wooden back showing. Columns: left foot forward, standing, right foot forward. Exactly the same outfit and shield in all twelve cells. Plain flat magenta background (#FF00FF) everywhere, no shadows or ground, no grid lines, no text, no labels.",
+  "seed": null,
+  "cost_usd": 0.0691,
+  "date": "2026-11-25",
+  "license": "cloud image model (Gemini via OpenRouter), made for the game; PROVENANCE row needed before use",
+  "tags": [
+   "walk",
+   "rowan",
+   "outfit",
+   "painted",
+   "outfit-frame-7"
+  ],
+  "areas": [
+   "all"
+  ],
+  "status": "not used: author chose rowan-v2-3 (25 Nov)",
+  "cat_kind": "person",
+  "region": null,
+  "note": "Rowan, half plate + shield: game id rowan-7 (Outfit.frame()). One row of 10 frames of 36x36: down0 down1 down2 left0 left1 right0 right1 up0 up1 up2; figure 28 px with outline (29 seen from behind), feet on row 32; right = left mirrored. Raw sheet characters/rowan-painted-src/plate-s-t4.png. Whole set (8 sheets, 2 portraits, retakes): $1.5161."
+ },
+ {
+  "id": "rowan-painted-portrait",
+  "kind": "characters",
+  "file": "characters/rowan-painted-portrait.png",
+  "w": 16,
+  "h": 16,
+  "made_by": "Gemini 3.1 Flash Image via OpenRouter (bust, refs: base-t2, both cover crops, portrait-t1) shrunk with ImageMagick + 4 hand-set pixels (eyes, brows)",
+  "prompt": "Image 1 is the approved sprite sheet of our hero Rowan, in the painted pixel-art style we love (soft painted shading, warm light from the top left, a thin dark outline). Images 2 and 3 are Rowan on the chapter covers. Paint a MENU PORTRAIT of THIS SAME Rowan for the game's party screen, in the soft PAINTED pixel-art style of the chapter covers (images 2 and 3: many small pixels, gentle painted shading and warm light from the top left, not flat blocky shapes): a head-and-shoulders bust, facing the viewer, very slightly turned, filling the square. The same face as image 1: a lean seventeen-year-old farm lad, a warm sun-tanned face with rosy-peach skin (clearly warm, never pale, never white, never orange), two clear dark eyes, straight brows, a small calm determined mouth; the same short tousled VERY BRIGHT golden-blonde hair, no helmet, no hat; the collar and shoulders of his plain grey-cream undyed wool tunic. Big, simple, readable shapes so it still reads when shrunk to 16 x 16 pixels: a large head filling the upper two thirds, strong dark outline, few colours. Plain flat magenta background (#FF00FF), no frame, no text, no labels.",
+  "seed": null,
+  "cost_usd": 0.0696,
+  "date": "2026-11-25",
+  "license": "cloud image model (Gemini via OpenRouter), made for the game; PROVENANCE row needed before use",
+  "tags": [
+   "portrait",
+   "rowan",
+   "menu",
+   "painted"
+  ],
+  "areas": [
+   "all"
+  ],
+  "status": "not used: author chose rowan-v2-3 (25 Nov)",
+  "cat_kind": null,
+  "region": null,
+  "note": "Menu face: replaces frame 88 of assets/dungeon.png ('dun', 16x16; x 64, y 112), which js/menu.js draws at 2x at (140, 28) on the Party page and js/gearpage.js at 3x at (128, 48). Drop-in copy: characters/rowan-painted-src/dungeon-slot88-rowan-painted.png."
+ },
+ {
+  "id": "rowan-painted-portrait-32",
+  "kind": "characters",
+  "file": "characters/rowan-painted-portrait-32.png",
+  "w": 32,
+  "h": 32,
+  "made_by": "Gemini 3.1 Flash Image via OpenRouter (bust, refs: base-t2, both cover crops, portrait-t1) shrunk with ImageMagick",
+  "prompt": "Image 1 is the approved sprite sheet of our hero Rowan, in the painted pixel-art style we love (soft painted shading, warm light from the top left, a thin dark outline). Images 2 and 3 are Rowan on the chapter covers. Paint a MENU PORTRAIT of THIS SAME Rowan for the game's party screen, in the soft PAINTED pixel-art style of the chapter covers (images 2 and 3: many small pixels, gentle painted shading and warm light from the top left, not flat blocky shapes): a head-and-shoulders bust, facing the viewer, very slightly turned, filling the square. The same face as image 1: a lean seventeen-year-old farm lad, a warm sun-tanned face with rosy-peach skin (clearly warm, never pale, never white, never orange), two clear dark eyes, straight brows, a small calm determined mouth; the same short tousled VERY BRIGHT golden-blonde hair, no helmet, no hat; the collar and shoulders of his plain grey-cream undyed wool tunic. Big, simple, readable shapes so it still reads when shrunk to 16 x 16 pixels: a large head filling the upper two thirds, strong dark outline, few colours. Plain flat magenta background (#FF00FF), no frame, no text, no labels.",
+  "seed": null,
+  "cost_usd": 0,
+  "date": "2026-11-25",
+  "license": "cloud image model (Gemini via OpenRouter), made for the game; PROVENANCE row needed before use",
+  "tags": [
+   "portrait",
+   "rowan",
+   "menu",
+   "painted"
+  ],
+  "areas": [
+   "all"
+  ],
+  "status": "not used: author chose rowan-v2-3 (25 Nov)",
+  "cat_kind": null,
+  "region": null,
+  "note": "The same bust at 32x32 (the menu's on-screen size at 2x), for when the menu reads its own portrait instead of the dun tile."
+ },
+ {
+  "id": "rowan-r3-0",
+  "kind": "characters",
+  "file": "characters/rowan-r3-0.png",
+  "w": 36,
+  "h": 36,
+  "made_by": "tools/outfit_r3.py on characters/rowan-v2-3.png (head and hair pixels untouched), re-cut by tools/cut36.py (cut48 order, -sample to 36, feet on row 32)",
+  "prompt": null,
+  "seed": null,
+  "cost_usd": 0,
+  "date": "2026-11-25",
+  "license": "derived from the RD sheet rowan-v2-3 (RD paid model, author's account)",
+  "tags": [
+   "walk",
+   "rowan",
+   "outfit",
+   "outfit-frame-0"
+  ],
+  "areas": [
+   "all"
+  ],
+  "status": "new",
+  "cat_kind": "person",
+  "region": null,
+  "note": "Game id rowan-0 (Outfit.frame()): the base as is (leather vest over white linen sleeves). One row of 10 frames of 36x36: down0 down1 down2 left0 left1 right0 right1 up0 up1 up2; figure 27 px, feet on row 32. 48 px RD-layout version: characters/rowan-r3-src/rowan-r3-0-rd.png."
+ },
+ {
+  "id": "rowan-r3-1",
+  "kind": "characters",
+  "file": "characters/rowan-r3-1.png",
+  "w": 36,
+  "h": 36,
+  "made_by": "tools/outfit_r3.py on characters/rowan-v2-3.png (head and hair pixels untouched), re-cut by tools/cut36.py (cut48 order, -sample to 36, feet on row 32)",
+  "prompt": null,
+  "seed": null,
+  "cost_usd": 0,
+  "date": "2026-11-25",
+  "license": "derived from the RD sheet rowan-v2-3 (RD paid model, author's account)",
+  "tags": [
+   "walk",
+   "rowan",
+   "outfit",
+   "outfit-frame-1"
+  ],
+  "areas": [
+   "all"
+  ],
+  "status": "new",
+  "cat_kind": "person",
+  "region": null,
+  "note": "Game id rowan-1 (Outfit.frame()): leather armour (dark chestnut vest, tan leather sleeves). One row of 10 frames of 36x36: down0 down1 down2 left0 left1 right0 right1 up0 up1 up2; figure 27 px, feet on row 32. 48 px RD-layout version: characters/rowan-r3-src/rowan-r3-1-rd.png."
+ },
+ {
+  "id": "rowan-r3-2",
+  "kind": "characters",
+  "file": "characters/rowan-r3-2.png",
+  "w": 36,
+  "h": 36,
+  "made_by": "tools/outfit_r3.py on characters/rowan-v2-3.png (head and hair pixels untouched), re-cut by tools/cut36.py (cut48 order, -sample to 36, feet on row 32)",
+  "prompt": null,
+  "seed": null,
+  "cost_usd": 0,
+  "date": "2026-11-25",
+  "license": "derived from the RD sheet rowan-v2-3 (RD paid model, author's account)",
+  "tags": [
+   "walk",
+   "rowan",
+   "outfit",
+   "outfit-frame-2"
+  ],
+  "areas": [
+   "all"
+  ],
+  "status": "new",
+  "cat_kind": "person",
+  "region": null,
+  "note": "Game id rowan-2 (Outfit.frame()): chain mail (vest and sleeves to mail grey, checker rings). One row of 10 frames of 36x36: down0 down1 down2 left0 left1 right0 right1 up0 up1 up2; figure 27 px, feet on row 32. 48 px RD-layout version: characters/rowan-r3-src/rowan-r3-2-rd.png."
+ },
+ {
+  "id": "rowan-r3-3",
+  "kind": "characters",
+  "file": "characters/rowan-r3-3.png",
+  "w": 36,
+  "h": 36,
+  "made_by": "tools/outfit_r3.py on characters/rowan-v2-3.png (head and hair pixels untouched), re-cut by tools/cut36.py (cut48 order, -sample to 36, feet on row 32)",
+  "prompt": null,
+  "seed": null,
+  "cost_usd": 0,
+  "date": "2026-11-25",
+  "license": "derived from the RD sheet rowan-v2-3 (RD paid model, author's account)",
+  "tags": [
+   "walk",
+   "rowan",
+   "outfit",
+   "outfit-frame-3"
+  ],
+  "areas": [
+   "all"
+  ],
+  "status": "new",
+  "cat_kind": "person",
+  "region": null,
+  "note": "Game id rowan-3 (Outfit.frame()): blue-steel half plate (vest and sleeves blue steel, dark trousers). One row of 10 frames of 36x36: down0 down1 down2 left0 left1 right0 right1 up0 up1 up2; figure 27 px, feet on row 32. 48 px RD-layout version: characters/rowan-r3-src/rowan-r3-3-rd.png."
+ },
+ {
+  "id": "rowan-r3-4",
+  "kind": "characters",
+  "file": "characters/rowan-r3-4.png",
+  "w": 36,
+  "h": 36,
+  "made_by": "tools/outfit_r3.py on characters/rowan-v2-3.png (head and hair pixels untouched), re-cut by tools/cut36.py (cut48 order, -sample to 36, feet on row 32)",
+  "prompt": null,
+  "seed": null,
+  "cost_usd": 0,
+  "date": "2026-11-25",
+  "license": "derived from the RD sheet rowan-v2-3 (RD paid model, author's account)",
+  "tags": [
+   "walk",
+   "rowan",
+   "outfit",
+   "outfit-frame-4"
+  ],
+  "areas": [
+   "all"
+  ],
+  "status": "new",
+  "cat_kind": "person",
+  "region": null,
+  "note": "Game id rowan-4 (Outfit.frame()): the base as is (leather vest over white linen sleeves) + round wooden shield on his left arm. One row of 10 frames of 36x36: down0 down1 down2 left0 left1 right0 right1 up0 up1 up2; figure 27 px, feet on row 32. 48 px RD-layout version: characters/rowan-r3-src/rowan-r3-4-rd.png."
+ },
+ {
+  "id": "rowan-r3-5",
+  "kind": "characters",
+  "file": "characters/rowan-r3-5.png",
+  "w": 36,
+  "h": 36,
+  "made_by": "tools/outfit_r3.py on characters/rowan-v2-3.png (head and hair pixels untouched), re-cut by tools/cut36.py (cut48 order, -sample to 36, feet on row 32)",
+  "prompt": null,
+  "seed": null,
+  "cost_usd": 0,
+  "date": "2026-11-25",
+  "license": "derived from the RD sheet rowan-v2-3 (RD paid model, author's account)",
+  "tags": [
+   "walk",
+   "rowan",
+   "outfit",
+   "outfit-frame-5"
+  ],
+  "areas": [
+   "all"
+  ],
+  "status": "new",
+  "cat_kind": "person",
+  "region": null,
+  "note": "Game id rowan-5 (Outfit.frame()): leather armour (dark chestnut vest, tan leather sleeves) + round wooden shield on his left arm. One row of 10 frames of 36x36: down0 down1 down2 left0 left1 right0 right1 up0 up1 up2; figure 27 px, feet on row 32. 48 px RD-layout version: characters/rowan-r3-src/rowan-r3-5-rd.png."
+ },
+ {
+  "id": "rowan-r3-6",
+  "kind": "characters",
+  "file": "characters/rowan-r3-6.png",
+  "w": 36,
+  "h": 36,
+  "made_by": "tools/outfit_r3.py on characters/rowan-v2-3.png (head and hair pixels untouched), re-cut by tools/cut36.py (cut48 order, -sample to 36, feet on row 32)",
+  "prompt": null,
+  "seed": null,
+  "cost_usd": 0,
+  "date": "2026-11-25",
+  "license": "derived from the RD sheet rowan-v2-3 (RD paid model, author's account)",
+  "tags": [
+   "walk",
+   "rowan",
+   "outfit",
+   "outfit-frame-6"
+  ],
+  "areas": [
+   "all"
+  ],
+  "status": "new",
+  "cat_kind": "person",
+  "region": null,
+  "note": "Game id rowan-6 (Outfit.frame()): chain mail (vest and sleeves to mail grey, checker rings) + round wooden shield on his left arm. One row of 10 frames of 36x36: down0 down1 down2 left0 left1 right0 right1 up0 up1 up2; figure 27 px, feet on row 32. 48 px RD-layout version: characters/rowan-r3-src/rowan-r3-6-rd.png."
+ },
+ {
+  "id": "rowan-r3-7",
+  "kind": "characters",
+  "file": "characters/rowan-r3-7.png",
+  "w": 36,
+  "h": 36,
+  "made_by": "tools/outfit_r3.py on characters/rowan-v2-3.png (head and hair pixels untouched), re-cut by tools/cut36.py (cut48 order, -sample to 36, feet on row 32)",
+  "prompt": null,
+  "seed": null,
+  "cost_usd": 0,
+  "date": "2026-11-25",
+  "license": "derived from the RD sheet rowan-v2-3 (RD paid model, author's account)",
+  "tags": [
+   "walk",
+   "rowan",
+   "outfit",
+   "outfit-frame-7"
+  ],
+  "areas": [
+   "all"
+  ],
+  "status": "new",
+  "cat_kind": "person",
+  "region": null,
+  "note": "Game id rowan-7 (Outfit.frame()): blue-steel half plate (vest and sleeves blue steel, dark trousers) + round wooden shield on his left arm. One row of 10 frames of 36x36: down0 down1 down2 left0 left1 right0 right1 up0 up1 up2; figure 27 px, feet on row 32. 48 px RD-layout version: characters/rowan-r3-src/rowan-r3-7-rd.png."
+ },
+ {
+  "id": "rowan-r3-face",
+  "kind": "characters",
+  "file": "characters/rowan-r3-face.png",
+  "w": 16,
+  "h": 16,
+  "made_by": "16x16 crop at 1:1 of rowan-v2-3's down standing frame (frame x 16-31, y 10-25)",
+  "prompt": null,
+  "seed": null,
+  "cost_usd": 0,
+  "date": "2026-11-25",
+  "license": "derived from the RD sheet rowan-v2-3 (RD paid model, author's account)",
+  "tags": [
+   "portrait",
+   "rowan",
+   "menu"
+  ],
+  "areas": [
+   "all"
+  ],
+  "status": "new",
+  "cat_kind": null,
+  "region": null,
+  "note": "Menu face for frame 88 of assets/dungeon.png ('dun', x 64, y 112), drawn at 2x by js/menu.js (Party page) and 3x by js/gearpage.js. Drop-in sheet: characters/rowan-r3-src/dungeon-slot88-rowan-r3.png (only those 256 px differ)."
+ },
+ {
+  "id": "rowan-r3-face-32",
+  "kind": "characters",
+  "file": "characters/rowan-r3-face-32.png",
+  "w": 32,
+  "h": 32,
+  "made_by": "32x32 crop at 1:1 of rowan-v2-3's down standing frame (frame x 8-39, y 6-37): head and shoulders",
+  "prompt": null,
+  "seed": null,
+  "cost_usd": 0,
+  "date": "2026-11-25",
+  "license": "derived from the RD sheet rowan-v2-3 (RD paid model, author's account)",
+  "tags": [
+   "portrait",
+   "rowan",
+   "menu"
+  ],
+  "areas": [
+   "all"
+  ],
+  "status": "new",
+  "cat_kind": null,
+  "region": null,
+  "note": "The menu's on-screen size at 2x, for when the menu reads its own portrait instead of the dun tile."
+ },
+ {
+  "id": "larkspur-fields",
+  "kind": "worldmap",
+  "file": "worldmap/larkspur-fields.png",
+  "w": 64,
+  "h": 64,
+  "made_by": "Retro Diffusion v2 (rd_plus__topdown_map)",
+  "prompt": "a square tile of a hand-drawn fantasy world map seen straight from above, like the overworld map of a 16-bit RPG, crisp pixel art, no text, no border, the land fills the whole square edge to edge: green farm fields in patchwork squares, hedgerows, a few haystacks",
+  "seed": 5,
+  "cost_usd": 0.06,
+  "date": "2026-11-25",
+  "license": "RD paid model, author's account",
+  "tags": [
+   "worldmap"
+  ],
+  "areas": [
+   "world"
+  ],
+  "status": "new"
+ },
+ {
+  "id": "brindlemere",
+  "kind": "worldmap",
+  "file": "worldmap/brindlemere.png",
+  "w": 64,
+  "h": 64,
+  "made_by": "Retro Diffusion v2 (rd_plus__topdown_map)",
+  "prompt": "a square tile of a hand-drawn fantasy world map seen straight from above, like the overworld map of a 16-bit RPG, crisp pixel art, no text, no border, the land fills the whole square edge to edge: a tiny village of thatched cottages around a duck pond, a chapel tower, farm fields",
+  "seed": 5,
+  "cost_usd": 0.06,
+  "date": "2026-11-25",
+  "license": "RD paid model, author's account",
+  "tags": [
+   "worldmap"
+  ],
+  "areas": [
+   "world"
+  ],
+  "status": "new"
+ },
+ {
+  "id": "wreckers-coast",
+  "kind": "worldmap",
+  "file": "worldmap/wreckers-coast.png",
+  "w": 64,
+  "h": 64,
+  "made_by": "Retro Diffusion v2 (rd_plus__topdown_map)",
+  "prompt": "a square tile of a hand-drawn fantasy world map seen straight from above, like the overworld map of a 16-bit RPG, crisp pixel art, no text, no border, the land fills the whole square edge to edge: a rocky coast with a shipwreck, sea on the left third, cliffs, grass on the right",
+  "seed": 5,
+  "cost_usd": 0.06,
+  "date": "2026-11-25",
+  "license": "RD paid model, author's account",
+  "tags": [
+   "worldmap"
+  ],
+  "areas": [
+   "world"
+  ],
+  "status": "new"
+ },
+ {
+  "id": "highmarrow",
+  "kind": "worldmap",
+  "file": "worldmap/highmarrow.png",
+  "w": 64,
+  "h": 64,
+  "made_by": "Retro Diffusion v2 (rd_plus__topdown_map)",
+  "prompt": "a square tile of a hand-drawn fantasy world map seen straight from above, like the overworld map of a 16-bit RPG, crisp pixel art, no text, no border, the land fills the whole square edge to edge: a walled stone market town on a green hill, towers and a gate",
+  "seed": 5,
+  "cost_usd": 0.06,
+  "date": "2026-11-25",
+  "license": "RD paid model, author's account",
+  "tags": [
+   "worldmap"
+  ],
+  "areas": [
+   "world"
+  ],
+  "status": "new"
+ },
+ {
+  "id": "saltmere",
+  "kind": "worldmap",
+  "file": "worldmap/saltmere.png",
+  "w": 64,
+  "h": 64,
+  "made_by": "Retro Diffusion v2 (rd_plus__topdown_map)",
+  "prompt": "a square tile of a hand-drawn fantasy world map seen straight from above, like the overworld map of a 16-bit RPG, crisp pixel art, no text, no border, the land fills the whole square edge to edge: a small harbour town with a stone quay and fishing boats on the left edge, sea on the left third, green grass on the right",
+  "seed": 5,
+  "cost_usd": 0.06,
+  "date": "2026-11-25",
+  "license": "RD paid model, author's account",
+  "tags": [
+   "worldmap"
+  ],
+  "areas": [
+   "world"
+  ],
+  "status": "new"
+ },
+ {
+  "id": "autumn-hollow",
+  "kind": "worldmap",
+  "file": "worldmap/autumn-hollow.png",
+  "w": 64,
+  "h": 64,
+  "made_by": "Retro Diffusion v2 (rd_plus__topdown_map)",
+  "prompt": "a square tile of a hand-drawn fantasy world map seen straight from above, like the overworld map of a 16-bit RPG, crisp pixel art, no text, no border, the land fills the whole square edge to edge: an autumn forest in orange and red with a winding path",
+  "seed": 5,
+  "cost_usd": 0.06,
+  "date": "2026-11-25",
+  "license": "RD paid model, author's account",
+  "tags": [
+   "worldmap"
+  ],
+  "areas": [
+   "world"
+  ],
+  "status": "new"
+ },
+ {
+  "id": "willowfen",
+  "kind": "worldmap",
+  "file": "worldmap/willowfen.png",
+  "w": 64,
+  "h": 64,
+  "made_by": "Retro Diffusion v2 (rd_plus__topdown_map)",
+  "prompt": "a square tile of a hand-drawn fantasy world map seen straight from above, like the overworld map of a 16-bit RPG, crisp pixel art, no text, no border, the land fills the whole square edge to edge: a green fen with willow trees, reeds and winding streams",
+  "seed": 5,
+  "cost_usd": 0.06,
+  "date": "2026-11-25",
+  "license": "RD paid model, author's account",
+  "tags": [
+   "worldmap"
+  ],
+  "areas": [
+   "world"
+  ],
+  "status": "new"
+ },
+ {
+  "id": "thornwood",
+  "kind": "worldmap",
+  "file": "worldmap/thornwood.png",
+  "w": 64,
+  "h": 64,
+  "made_by": "Retro Diffusion v2 (rd_plus__topdown_map)",
+  "prompt": "a square tile of a hand-drawn fantasy world map seen straight from above, like the overworld map of a 16-bit RPG, crisp pixel art, no text, no border, the land fills the whole square edge to edge: a dense dark green forest with a small grey stone cemetery in a clearing",
+  "seed": 5,
+  "cost_usd": 0.06,
+  "date": "2026-11-25",
+  "license": "RD paid model, author's account",
+  "tags": [
+   "worldmap"
+  ],
+  "areas": [
+   "world"
+  ],
+  "status": "new"
+ },
+ {
+  "id": "blackmire",
+  "kind": "worldmap",
+  "file": "worldmap/blackmire.png",
+  "w": 64,
+  "h": 64,
+  "made_by": "Retro Diffusion v2 (rd_plus__topdown_map)",
+  "prompt": "a square tile of a hand-drawn fantasy world map seen straight from above, like the overworld map of a 16-bit RPG, crisp pixel art, no text, no border, the land fills the whole square edge to edge: a dark marshy swamp with black pools and dead trees",
+  "seed": 5,
+  "cost_usd": 0.06,
+  "date": "2026-11-25",
+  "license": "RD paid model, author's account",
+  "tags": [
+   "worldmap"
+  ],
+  "areas": [
+   "world"
+  ],
+  "status": "new"
+ },
+ {
+  "id": "cotswold-hen",
+  "kind": "animals",
+  "file": "animals/cotswold-hen.png",
+  "w": 9,
+  "h": 11,
+  "made_by": "Retro Diffusion rd_plus__topdown_asset (64x64, cutbg), shrunk by a whole factor to its size beside Rowan",
+  "prompt": "see art/machine/out/cotswold-set (27 Nov): hen",
+  "cost_usd": 0.06,
+  "date": "2026-11-27",
+  "license": "Retro Diffusion output (paid plan)",
+  "tags": [
+   "cotswold set",
+   "animal"
+  ],
+  "areas": [
+   "brindlemere"
+  ],
+  "status": "approved 2026-11-27 (author: \"yes this is approved\", on Brindlemere v3 with the set placed)",
+  "cat_kind": null,
+  "region": "cotswolds"
+ },
+ {
+  "id": "cotswold-rooster",
+  "kind": "animals",
+  "file": "animals/cotswold-rooster.png",
+  "w": 10,
+  "h": 12,
+  "made_by": "Retro Diffusion rd_plus__topdown_asset (64x64, cutbg), shrunk by a whole factor to its size beside Rowan",
+  "prompt": "see art/machine/out/cotswold-set (27 Nov): rooster",
+  "cost_usd": 0.06,
+  "date": "2026-11-27",
+  "license": "Retro Diffusion output (paid plan)",
+  "tags": [
+   "cotswold set",
+   "animal"
+  ],
+  "areas": [
+   "brindlemere"
+  ],
+  "status": "approved 2026-11-27 (author: \"yes this is approved\", on Brindlemere v3 with the set placed)",
+  "cat_kind": null,
+  "region": "cotswolds"
+ },
+ {
+  "id": "cotswold-duck",
+  "kind": "animals",
+  "file": "animals/cotswold-duck.png",
+  "w": 9,
+  "h": 8,
+  "made_by": "Retro Diffusion rd_plus__topdown_asset (64x64, cutbg), shrunk by a whole factor to its size beside Rowan",
+  "prompt": "see art/machine/out/cotswold-set (27 Nov): duck",
+  "cost_usd": 0.06,
+  "date": "2026-11-27",
+  "license": "Retro Diffusion output (paid plan)",
+  "tags": [
+   "cotswold set",
+   "animal"
+  ],
+  "areas": [
+   "brindlemere"
+  ],
+  "status": "approved 2026-11-27 (author: \"yes this is approved\", on Brindlemere v3 with the set placed)",
+  "cat_kind": null,
+  "region": "cotswolds"
+ },
+ {
+  "id": "cotswold-goose",
+  "kind": "animals",
+  "file": "animals/cotswold-goose.png",
+  "w": 9,
+  "h": 12,
+  "made_by": "Retro Diffusion rd_plus__topdown_asset (64x64, cutbg), shrunk by a whole factor to its size beside Rowan",
+  "prompt": "see art/machine/out/cotswold-set (27 Nov): goose",
+  "cost_usd": 0.06,
+  "date": "2026-11-27",
+  "license": "Retro Diffusion output (paid plan)",
+  "tags": [
+   "cotswold set",
+   "animal"
+  ],
+  "areas": [
+   "brindlemere"
+  ],
+  "status": "approved 2026-11-27 (author: \"yes this is approved\", on Brindlemere v3 with the set placed)",
+  "cat_kind": null,
+  "region": "cotswolds"
+ },
+ {
+  "id": "cotswold-cat",
+  "kind": "animals",
+  "file": "animals/cotswold-cat.png",
+  "w": 9,
+  "h": 12,
+  "made_by": "Retro Diffusion rd_plus__topdown_asset (64x64, cutbg), shrunk by a whole factor to its size beside Rowan",
+  "prompt": "see art/machine/out/cotswold-set (27 Nov): cat",
+  "cost_usd": 0.06,
+  "date": "2026-11-27",
+  "license": "Retro Diffusion output (paid plan)",
+  "tags": [
+   "cotswold set",
+   "animal"
+  ],
+  "areas": [
+   "brindlemere"
+  ],
+  "status": "approved 2026-11-27 (author: \"yes this is approved\", on Brindlemere v3 with the set placed)",
+  "cat_kind": null,
+  "region": "cotswolds"
+ },
+ {
+  "id": "cotswold-dog",
+  "kind": "animals",
+  "file": "animals/cotswold-dog.png",
+  "w": 10,
+  "h": 12,
+  "made_by": "Retro Diffusion rd_plus__topdown_asset (64x64, cutbg), shrunk by a whole factor to its size beside Rowan",
+  "prompt": "see art/machine/out/cotswold-set (27 Nov): dog",
+  "cost_usd": 0.06,
+  "date": "2026-11-27",
+  "license": "Retro Diffusion output (paid plan)",
+  "tags": [
+   "cotswold set",
+   "animal"
+  ],
+  "areas": [
+   "brindlemere"
+  ],
+  "status": "approved 2026-11-27 (author: \"yes this is approved\", on Brindlemere v3 with the set placed)",
+  "cat_kind": null,
+  "region": "cotswolds"
+ },
+ {
+  "id": "cotswold-sheep",
+  "kind": "animals",
+  "file": "animals/cotswold-sheep.png",
+  "w": 19,
+  "h": 17,
+  "made_by": "Retro Diffusion rd_plus__topdown_asset (64x64, cutbg), shrunk by a whole factor to its size beside Rowan",
+  "prompt": "see art/machine/out/cotswold-set (27 Nov): sheep",
+  "cost_usd": 0.06,
+  "date": "2026-11-27",
+  "license": "Retro Diffusion output (paid plan)",
+  "tags": [
+   "cotswold set",
+   "animal"
+  ],
+  "areas": [
+   "brindlemere"
+  ],
+  "status": "approved 2026-11-27 (author: \"yes this is approved\", on Brindlemere v3 with the set placed)",
+  "cat_kind": null,
+  "region": "cotswolds"
+ },
+ {
+  "id": "cotswold-cow",
+  "kind": "animals",
+  "file": "animals/cotswold-cow.png",
+  "w": 26,
+  "h": 23,
+  "made_by": "Retro Diffusion rd_plus__topdown_asset (64x64, cutbg), shrunk by a whole factor to its size beside Rowan",
+  "prompt": "see art/machine/out/cotswold-set (27 Nov): cow",
+  "cost_usd": 0.06,
+  "date": "2026-11-27",
+  "license": "Retro Diffusion output (paid plan)",
+  "tags": [
+   "cotswold set",
+   "animal"
+  ],
+  "areas": [
+   "brindlemere"
+  ],
+  "status": "approved 2026-11-27 (author: \"yes this is approved\", on Brindlemere v3 with the set placed)",
+  "cat_kind": null,
+  "region": "cotswolds"
+ },
+ {
+  "id": "cotswold-flower-cart",
+  "kind": "props",
+  "file": "props/cotswold-flower-cart.png",
+  "w": 11,
+  "h": 11,
+  "made_by": "Retro Diffusion rd_plus__topdown_asset (64x64, cutbg), shrunk by a whole factor to its size beside Rowan",
+  "prompt": "see art/machine/out/cotswold-set (27 Nov): flower-cart",
+  "cost_usd": 0.06,
+  "date": "2026-11-27",
+  "license": "Retro Diffusion output (paid plan)",
+  "tags": [
+   "cotswold set",
+   "prop"
+  ],
+  "areas": [
+   "brindlemere"
+  ],
+  "status": "approved 2026-11-27 (author: \"yes this is approved\", on Brindlemere v3 with the set placed)",
+  "cat_kind": null,
+  "region": "cotswolds"
+ },
+ {
+  "id": "cotswold-beehives",
+  "kind": "props",
+  "file": "props/cotswold-beehives.png",
+  "w": 24,
+  "h": 13,
+  "made_by": "Retro Diffusion rd_plus__topdown_asset (64x64, cutbg), shrunk by a whole factor to its size beside Rowan",
+  "prompt": "see art/machine/out/cotswold-set (27 Nov): beehives",
+  "cost_usd": 0.06,
+  "date": "2026-11-27",
+  "license": "Retro Diffusion output (paid plan)",
+  "tags": [
+   "cotswold set",
+   "prop"
+  ],
+  "areas": [
+   "brindlemere"
+  ],
+  "status": "approved 2026-11-27 (author: \"yes this is approved\", on Brindlemere v3 with the set placed)",
+  "cat_kind": null,
+  "region": "cotswolds"
+ },
+ {
+  "id": "cotswold-pumpkin-patch",
+  "kind": "props",
+  "file": "props/cotswold-pumpkin-patch.png",
+  "w": 16,
+  "h": 17,
+  "made_by": "Retro Diffusion rd_plus__topdown_asset (64x64, cutbg), shrunk by a whole factor to its size beside Rowan",
+  "prompt": "see art/machine/out/cotswold-set (27 Nov): pumpkin-patch",
+  "cost_usd": 0.06,
+  "date": "2026-11-27",
+  "license": "Retro Diffusion output (paid plan)",
+  "tags": [
+   "cotswold set",
+   "prop"
+  ],
+  "areas": [
+   "brindlemere"
+  ],
+  "status": "approved 2026-11-27 (author: \"yes this is approved\", on Brindlemere v3 with the set placed)",
+  "cat_kind": null,
+  "region": "cotswolds"
+ },
+ {
+  "id": "cotswold-milk-churns",
+  "kind": "props",
+  "file": "props/cotswold-milk-churns.png",
+  "w": 13,
+  "h": 13,
+  "made_by": "Retro Diffusion rd_plus__topdown_asset (64x64, cutbg), shrunk by a whole factor to its size beside Rowan",
+  "prompt": "see art/machine/out/cotswold-set (27 Nov): milk-churns",
+  "cost_usd": 0.06,
+  "date": "2026-11-27",
+  "license": "Retro Diffusion output (paid plan)",
+  "tags": [
+   "cotswold set",
+   "prop"
+  ],
+  "areas": [
+   "brindlemere"
+  ],
+  "status": "approved 2026-11-27 (author: \"yes this is approved\", on Brindlemere v3 with the set placed)",
+  "cat_kind": null,
+  "region": "cotswolds"
+ },
+ {
+  "id": "cotswold-crate-stack",
+  "kind": "props",
+  "file": "props/cotswold-crate-stack.png",
+  "w": 14,
+  "h": 20,
+  "made_by": "Retro Diffusion rd_plus__topdown_asset (64x64, cutbg), shrunk by a whole factor to its size beside Rowan",
+  "prompt": "see art/machine/out/cotswold-set (27 Nov): crate-stack",
+  "cost_usd": 0.06,
+  "date": "2026-11-27",
+  "license": "Retro Diffusion output (paid plan)",
+  "tags": [
+   "cotswold set",
+   "prop"
+  ],
+  "areas": [
+   "brindlemere"
+  ],
+  "status": "approved 2026-11-27 (author: \"yes this is approved\", on Brindlemere v3 with the set placed)",
+  "cat_kind": null,
+  "region": "cotswolds"
+ },
+ {
+  "id": "cotswold-hand-cart",
+  "kind": "props",
+  "file": "props/cotswold-hand-cart.png",
+  "w": 25,
+  "h": 19,
+  "made_by": "Retro Diffusion rd_plus__topdown_asset (64x64, cutbg), shrunk by a whole factor to its size beside Rowan",
+  "prompt": "see art/machine/out/cotswold-set (27 Nov): hand-cart",
+  "cost_usd": 0.06,
+  "date": "2026-11-27",
+  "license": "Retro Diffusion output (paid plan)",
+  "tags": [
+   "cotswold set",
+   "prop"
+  ],
+  "areas": [
+   "brindlemere"
+  ],
+  "status": "approved 2026-11-27 (author: \"yes this is approved\", on Brindlemere v3 with the set placed)",
+  "cat_kind": null,
+  "region": "cotswolds"
+ },
+ {
+  "id": "cotswold-apple-basket",
+  "kind": "props",
+  "file": "props/cotswold-apple-basket.png",
+  "w": 9,
+  "h": 9,
+  "made_by": "Retro Diffusion rd_plus__topdown_asset (64x64, cutbg), shrunk by a whole factor to its size beside Rowan",
+  "prompt": "see art/machine/out/cotswold-set (27 Nov): apple-basket",
+  "cost_usd": 0.06,
+  "date": "2026-11-27",
+  "license": "Retro Diffusion output (paid plan)",
+  "tags": [
+   "cotswold set",
+   "prop"
+  ],
+  "areas": [
+   "brindlemere"
+  ],
+  "status": "approved 2026-11-27 (author: \"yes this is approved\", on Brindlemere v3 with the set placed)",
+  "cat_kind": null,
+  "region": "cotswolds"
+ }
+]

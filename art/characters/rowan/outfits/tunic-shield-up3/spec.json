@@ -1,0 +1,44 @@
+{
+ "who": "Rowan, the hero: a farm boy of about sixteen, slim, bright golden honey-blond wavy hair, warm sun-tanned skin with rosy cheeks, wearing his grey-blue tunic, brown short cloak over one shoulder, grey-green trousers, brown sandals, and ONE round wooden shield with an iron rim and an iron boss, strapped to his RIGHT forearm",
+ "look": "Exactly the boy, outfit and shield of the reference picture, the same size in every frame. The shield is in EVERY frame, always on his RIGHT arm, never on the left arm, never two shields, never missing. Bright golden hair in every frame",
+ "refs": [
+  "rowan/outfits/tunic-shield-up3/ref.png",
+  "~/Work/CinderKing/art/machine/regions/refs/highmarrow-house.png"
+ ],
+ "refs_what": "the hero with his shield and a building from the same game (copy its painting style, lighting and outline)",
+ "style": "painterly 16-bit pixel art with clean dark outlines, light from the upper left, three-quarter top-down RPG proportions",
+ "cols": 8,
+ "rows": [
+  {
+   "name": "walk-up",
+   "frames": 8,
+   "delay": 10,
+   "what": "EVERY frame seen from BEHIND, his back to the viewer, never his face. His RIGHT arm is on the viewer's RIGHT, so ONE shield shows on the RIGHT side of the picture only (its wooden back and straps), nothing on the left side. Frame 1 standing; frames 2-8 a smooth walk cycle away from the viewer"
+  },
+  {
+   "name": "walk-up-b",
+   "frames": 8,
+   "delay": 10,
+   "what": "the same as row 1 again: from behind, ONE shield on the right side of the picture only"
+  }
+ ],
+ "height_px": 37,
+ "frame": 48,
+ "feet_y": 44,
+ "colors": 24,
+ "mirrors": [],
+ "assign": {
+  "walk-up": [
+   0,
+   [
+    0,
+    1,
+    3,
+    4,
+    5,
+    6,
+    7
+   ]
+  ]
+ }
+}

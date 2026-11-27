@@ -1,0 +1,268 @@
+{
+ "region": "interior-base",
+ "note": "Shared base for every interior region (house, inn, store, and later ones). A room's region file says \"extends\": \"interior-base\" and overrides only what differs (catalogue.region merges dicts key by key; lists and strings are replaced). Written 25 Nov 2026 (Claude subagent, Rowan's house runs r01-r03). Everything here is opt-in machine behaviour, so the outdoor regions are unchanged. What it gives a room: (1) ground = one floor/wall-top tileset (plain side = floor boards, X side = flat honey-stone wall tops) plus ground.face, a wall-face strip drawn on the back wall above every floor cell (no wall-face objects needed; windows and shelves go on it as wall-hanging objects, any column); (2) fill.ground_drawn: wall cells are drawn by the ground and not counted as bare, only furniture cells are; (3) generator.fill_all + keep_aspect + despeckle + box_check: every prop is generated at its footprint's shape, asked to fill the frame, cleaned of stray specks, must fill 75% of its footprint on the longer side, and is regenerated once if it fails that or keeps a box of background (corners of the picture as returned not magenta, or a flat opaque ring round it); (4) room_fill: small things on free floor by the walls, never on the door, the arrival, the walk from the door to the bed/chest/counter (reach), never in front of planned furniture, every floor cell kept reachable, capped by max; (5) furniture cells: the walk grid marks furniture solid and plan.json road_cells lists them so floor is drawn under them; the room's door is the grid's exit(s) (a door may be two cells wide: give two exits), not a 'D'.",
+ "lessons": [
+  "The style line names only the object, never the room: 'floor boards, plaster' made Retro Diffusion paint a floor behind each prop, and the corner cut ate the prop (house r01, store r01).",
+  "One-tile props came out 9-14 px when asked small: interiors use fill_all with the full-frame suffix (store r01).",
+  "A person stands behind a counter: give the counter a piece about 32 px tall so its over rows cover the keeper's lower half (the store's counter-keeper kind; over_rows 2 with a taller piece is better than 1).",
+  "Back walls of a home or shop are whitewashed plaster, not grey stone; side and front wall tops are quiet flat stone, not busy tiles."
+ ],
+ "style": "one piece of furniture or one household object from a poor medieval English village of the 1300s, like a 16-bit RPG house interior object (Pokemon FireRed style) but European medieval, drawn alone as one single object, no floor, no wall, no room around it",
+ "tiers": {
+  "home": "plain and sturdy, made by village hands",
+  "landmark": "plain and sturdy, made by village hands",
+  "prop": "plain, old and worn, made by village hands in the 1300s, no carving, no paint, no glass",
+  "plant": ""
+ },
+ "generator": {
+  "prompt_style": "rd_plus__topdown_asset",
+  "min_px": 64,
+  "cutbg": true,
+  "seed": 21,
+  "fill_all": true,
+  "keep_aspect": true,
+  "despeckle": true,
+  "box_check": true,
+  "suffix": "seen from above in three-quarter top-down view, STRICT RULE: square to the grid with its front facing the viewer, straight edges, never rotated, never at an angle, never isometric, large, filling the frame almost to its edges with a thin margin of plain background on every side",
+  "small_suffix": "seen from above in three-quarter top-down view, STRICT RULE: square to the grid with its front facing the viewer, straight edges, never rotated, never at an angle, never isometric, large, filling the frame almost to its edges with a thin margin of plain background on every side",
+  "building": "front facing the viewer",
+  "kinds": {
+   "bed": "a plain wooden single bed seen from above, a wooden headboard at the top, a white pillow, a rough brown wool blanket covering the whole mattress down to the foot board",
+   "chest-large": "one closed low wooden storage box chest standing flat on the floor, no legs, a flat wooden lid, two dark iron bands and an iron lock on its front, warm brown wood, its front facing the viewer",
+   "chest": "one closed small wooden chest with iron bands, its front facing the viewer",
+   "cupboard": "a plain tall wooden kitchen dresser, two closed doors below, one shelf with two clay plates above",
+   "hearth": "a rough stone fireplace with a small fire of glowing logs and a black iron pot hanging over it, a stone chimney breast above",
+   "table": "a plain square wooden table on four legs, its top seen from above, one candle on it",
+   "table-long": "a long plain wooden trestle table, its top seen from above",
+   "chair": "a small round three-legged wooden stool",
+   "rug": "a plain worn rectangular rug of coarse brown woven wool with a frayed fringe, lying flat, nothing on it",
+   "pot": "a green leafy plant in a round terracotta pot",
+   "barrel": "one wooden water barrel with iron hoops, standing upright",
+   "keg": "one small wooden keg on its side on a little stand",
+   "sack": "one full cloth sack of flour, tied at the top, standing upright",
+   "crate": "one wooden crate of plain boards",
+   "shelf": "a plain tall wooden shelf unit with clay jars and folded cloth on its shelves",
+   "wall-hanging": "a small square cottage window, a dark oak frame with a cross of wooden mullions, bright pale daylight in its four openings, open wooden shutters at both sides",
+   "counter": "a long plain wooden counter, its top seen from above, its front of upright boards facing the viewer"
+  },
+  "shadow_cut": true,
+  "fill_height": [
+   "counter",
+   "counter-keeper"
+  ],
+  "fill_note": "fill_height: kinds measured on their height (a counter a keeper stands behind must be tall enough that its over rows hide the keeper's lower half, by rule, no hand step). shadow_cut: a generated drop shadow (thick dark grey reached from the outside) is cut, a one-pixel outline is kept (the inn's tables)."
+ },
+ "tile": 16,
+ "tilesets": {
+  "floor": {
+   "file": "machine:regions/tiles/interior-planks-stone.png",
+   "measure": true,
+   "why": "FIRST on purpose: the machine takes the floor everywhere from the first tileset's plain side (dark oak boards). Made once 25 Nov (house r03, rd_tile__tileset_advanced, seed 22, $0.10)"
+  },
+  "wall": {
+   "file": "machine:regions/tiles/interior-stone-top.png",
+   "measure": true,
+   "why": "the wall tops: only its X side is drawn (honey sandstone blocks) over the floor. Made once 25 Nov (house r03, seed 21, $0.10; its plain side came out as bricks, so it is not the floor)"
+  }
+ },
+ "layout": [
+  [
+   0,
+   0,
+   0
+  ],
+  [
+   0,
+   1,
+   0
+  ],
+  [
+   0,
+   2,
+   0
+  ],
+  [
+   3,
+   2,
+   1
+  ],
+  [
+   1,
+   2,
+   2
+  ],
+  [
+   2,
+   2,
+   3
+  ],
+  [
+   3,
+   0,
+   4
+  ],
+  [
+   3,
+   1,
+   5
+  ],
+  [
+   3,
+   3,
+   6
+  ],
+  [
+   1,
+   3,
+   7
+  ],
+  [
+   1,
+   0,
+   8
+  ],
+  [
+   3,
+   4,
+   9
+  ],
+  [
+   1,
+   1,
+   10
+  ],
+  [
+   2,
+   3,
+   11
+  ],
+  [
+   2,
+   0,
+   12
+  ],
+  [
+   1,
+   4,
+   13
+  ],
+  [
+   2,
+   4,
+   14
+  ],
+  [
+   2,
+   1,
+   15
+  ],
+  [
+   0,
+   3,
+   15
+  ],
+  [
+   0,
+   4,
+   15
+  ]
+ ],
+ "ground": {
+  "cells": {
+   ".": "grass",
+   "D": "grass",
+   "T": "wall"
+  },
+  "cells_note": "'grass' is the tileset's plain side (the floor boards); solid cells are wall tops unless plan.json lists them in road_cells (furniture: floor drawn under it)",
+  "road": "planks",
+  "order": [
+   "wall"
+  ],
+  "stream_fix": false,
+  "edges": {
+   "wall": "tileset"
+  },
+  "face": {
+   "file": "machine:regions/tiles/interior-wall-face.png",
+   "rows": 2,
+   "why": "made once 25 Nov (house r03, rd_tile__single_tile 64x32, $0.06; regions/index-fragment.json): whitewashed plaster under a dark oak beam, a honey-stone skirting; repeated left to right on the back wall (ground.py draw_face). An inn may override it with its own strip."
+  }
+ },
+ "palette": {
+  "grass": {
+   "h_to": 0.0,
+   "h_from": 0.0,
+   "h_keep": 1.0,
+   "s": 1.0,
+   "v": 1.0
+  },
+  "wall": {
+   "h_to": 0.0,
+   "h_from": 0.0,
+   "h_keep": 1.0,
+   "s": 1.0,
+   "v": 0.9
+  },
+  "floor": {
+   "h_to": 0.0,
+   "h_from": 0.0,
+   "h_keep": 1.0,
+   "s": 1.0,
+   "v": 1.0
+  }
+ },
+ "fill": {
+  "edge_band": 2,
+  "edge": [],
+  "inner": [],
+  "bare_below": 0.45,
+  "target": 0.05,
+  "passes": 1,
+  "ground_drawn": true
+ },
+ "room_fill": {
+  "max": 6,
+  "door_margin": 1,
+  "reach": [
+   "bed",
+   "chest-large",
+   "chest",
+   "counter",
+   "counter-keeper"
+  ],
+  "items": [
+   {
+    "kind": "rug",
+    "where": "middle",
+    "max": 1
+   },
+   {
+    "kind": "barrel",
+    "where": "wall",
+    "max": 1
+   },
+   {
+    "kind": "pot",
+    "where": "wall",
+    "max": 1
+   },
+   {
+    "kind": "sack",
+    "where": "wall",
+    "max": 1
+   }
+  ],
+  "note": "items in order, each {kind, look, where: wall | near:<kind> | middle | face, max}; a room overrides the list. plan.json 'reach': [names] adds pieces the player must reach; plan.json 'room_fill': false turns it off.",
+  "items_note": "where: wall (beside a wall), near:<kind> (beside that piece), middle (a walk-on rug near the room's centre), open (a table or bench in open floor with a free ring round it: an inn's middle), face (a wall hanging on the back wall). Solid items never block the walk from the door to the reach pieces; every floor cell stays reachable."
+ },
+ "stand_on": {
+  "default": [
+   "solid"
+  ],
+  "rug": [
+   "floor"
+  ]
+ },
+ "tilesets_note": "Two tilesets: 'floor' gives the plain floor (it must be the first key), 'wall' the wall tops' stone and its corners. A room can override either.",
+ "palette_note": "HSV shift per ground type; 'floor' is listed only because every tileset needs an entry for its X side (the floor tileset's X side is never drawn)."
+}

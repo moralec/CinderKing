@@ -1,0 +1,44 @@
+{
+ "extends": "interior-base",
+ "region": "interior-house",
+ "note": "A humble cottage room (first: Rowan's house, the Prologue). Everything generic lives in interior-base.json; this file adds only the home's things. History: runs r01-r02 (25 Nov) used a style line that named the room and lost most pieces to the background cut; r03 is the first run on interior-base.",
+ "tiers_note": "Humble homes (author, 25 Nov): everything in a cottage room is plain, old and home-made; furniture square to the room, never at an angle.",
+ "room_fill": {
+  "max": 6,
+  "items": [
+   {
+    "kind": "crate",
+    "look": "a low pile of split firewood logs stacked lengthwise, warm brown bark and pale cut ends, wide and low",
+    "where": "near:hearth",
+    "max": 1
+   },
+   {
+    "kind": "rug",
+    "where": "middle",
+    "max": 1
+   },
+   {
+    "kind": "wall-hanging",
+    "look": "a brown hooded wool cloak hanging from one wooden peg",
+    "where": "face",
+    "max": 1
+   },
+   {
+    "kind": "barrel",
+    "where": "wall",
+    "max": 1
+   },
+   {
+    "kind": "sack",
+    "look": "a round wicker basket full of red apples",
+    "where": "wall",
+    "max": 1
+   },
+   {
+    "kind": "pot",
+    "where": "wall",
+    "max": 1
+   }
+  ]
+ }
+}

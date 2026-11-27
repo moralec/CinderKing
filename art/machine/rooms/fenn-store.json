@@ -1,0 +1,287 @@
+{
+ "id": "fenn-store",
+ "name": "Fenn's Store",
+ "size": [
+  16,
+  12
+ ],
+ "anchor": "machine:out/fenn-store/r01/result.png",
+ "anchor_what": "Fenn's Store as the game drew it before (pieces on a shell)",
+ "room": "a humble medieval English village shop of the 1300s: honey oak floor boards, pale limewashed plaster walls with dark timber posts, goods everywhere",
+ "walls": {
+  "top": "#e8e4dc",
+  "face": "#d0c8b8",
+  "side": "#e8e4dc",
+  "floor": "#b07a40"
+ },
+ "door": {
+  "at": [
+   8,
+   11
+  ],
+  "out": [
+   8,
+   10
+  ]
+ },
+ "blocks": [
+  {
+   "id": "shelf-jars",
+   "cells": [
+    1,
+    0,
+    3,
+    2
+   ],
+   "col": "#9050a0",
+   "solid": true,
+   "what": "a tall wooden shelf unit standing against the top wall at the left, full of clay jars, bottles and pots"
+  },
+  {
+   "id": "backshelf",
+   "cells": [
+    6,
+    0,
+    10,
+    1
+   ],
+   "col": "#40a0a0",
+   "solid": true,
+   "wall": true,
+   "what": "wooden wall shelves behind the counter with folded cloth, coils of rope, candles and boxes"
+  },
+  {
+   "id": "shelf-cloth",
+   "cells": [
+    12,
+    0,
+    14,
+    2
+   ],
+   "col": "#3c64a0",
+   "solid": true,
+   "what": "a tall wooden shelf unit standing against the top wall at the right, full of folded bolts of cloth, leather goods and coils of rope"
+  },
+  {
+   "id": "counter-left",
+   "cells": [
+    5,
+    2,
+    5,
+    3
+   ],
+   "col": "#4a2c18",
+   "solid": true,
+   "counter": true,
+   "what": "the short left end of the shop counter, running back to the wall"
+  },
+  {
+   "id": "counter",
+   "cells": [
+    5,
+    4,
+    11,
+    4
+   ],
+   "col": "#4a2c18",
+   "solid": true,
+   "counter": true,
+   "what": "the shop counter: a long straight dark wooden counter with a set of brass scales on top, square to the room"
+  },
+  {
+   "id": "counter-right",
+   "cells": [
+    11,
+    2,
+    11,
+    3
+   ],
+   "col": "#4a2c18",
+   "solid": true,
+   "counter": true,
+   "what": "the short right end of the shop counter, running back to the wall"
+  },
+  {
+   "id": "sacks",
+   "cells": [
+    1,
+    5,
+    1,
+    6
+   ],
+   "col": "#e6e0c8",
+   "solid": true,
+   "what": "two sacks of flour against the left wall"
+  },
+  {
+   "id": "barrel-l",
+   "cells": [
+    1,
+    8,
+    1,
+    8
+   ],
+   "col": "#5a8040",
+   "solid": true,
+   "what": "a barrel of grain"
+  },
+  {
+   "id": "veg",
+   "cells": [
+    1,
+    9,
+    2,
+    9
+   ],
+   "col": "#40a060",
+   "solid": true,
+   "what": "a low crate of cabbages and turnips"
+  },
+  {
+   "id": "apples",
+   "cells": [
+    14,
+    5,
+    14,
+    5
+   ],
+   "col": "#c03030",
+   "solid": true,
+   "what": "a basket of red apples"
+  },
+  {
+   "id": "barrels-r",
+   "cells": [
+    14,
+    7,
+    14,
+    8
+   ],
+   "col": "#5a8040",
+   "solid": true,
+   "what": "two barrels against the right wall, one with salted fish"
+  },
+  {
+   "id": "crate-r",
+   "cells": [
+    13,
+    9,
+    14,
+    9
+   ],
+   "col": "#b07840",
+   "solid": true,
+   "what": "a low crate of candles and soap"
+  }
+ ],
+ "spots": {
+  "counter": [
+   8,
+   3
+  ],
+  "shelf-jars": [
+   2,
+   2
+  ],
+  "shelf-cloth": [
+   13,
+   2
+  ]
+ },
+ "spot_notes": {
+  "counter": "Mabel's place behind the counter; Rowan talks to her from 8,5 across the counter cell 8,4",
+  "shelf-jars": "faced from 2,3",
+  "shelf-cloth": "faced from 13,3"
+ },
+ "marks": {
+  "run": "out/fenn-store/p01",
+  "rows": [
+   "TTTTTTTTTTTTTTTT",
+   "TTTTTTTTTTTTTTTT",
+   "TTTTTTTTTTTTTTTT",
+   "TTTT.T.....T.TTT",
+   "T....TTTTTTT...T",
+   "TT............TT",
+   "TT.............T",
+   "T..............T",
+   "TT............TT",
+   "TTT..........TTT",
+   "TTT..........TTT",
+   "TTTTTTT..TTTTTTT"
+  ],
+  "door": [
+   8,
+   11
+  ],
+  "arrival": [
+   8,
+   10
+  ],
+  "doors": {
+   "door-west": {
+    "at": [
+     7,
+     11
+    ],
+    "out": [
+     7,
+     10
+    ]
+   }
+  },
+  "counters": [
+   [
+    5,
+    3
+   ],
+   [
+    5,
+    4
+   ],
+   [
+    6,
+    4
+   ],
+   [
+    7,
+    4
+   ],
+   [
+    8,
+    4
+   ],
+   [
+    9,
+    4
+   ],
+   [
+    10,
+    4
+   ],
+   [
+    11,
+    4
+   ],
+   [
+    11,
+    3
+   ]
+  ],
+  "over": [],
+  "spots": {
+   "counter": [
+    8,
+    3
+   ],
+   "shelf-jars": [
+    2,
+    3
+   ],
+   "shelf-cloth": [
+    13,
+    3
+   ]
+  },
+  "note": "Marked from p01 (27 Nov): the back wall rows 0-2; the shelf of jars 1..3 x 3 (faced from 2,4), the shelf of cloth 13..14 x 3 (faced from 13,4); the counter top row 4 (5..11) with its ends 5,3 and 11,3: the counter cells; its front panel in row 5 stays floor, so Rowan stands at 8,5 and Mabel at 8,3 is one counter cell away. Sacks 1,5..6, apples 14,5, barrels 1,8 14,8 13..14,9, vegetables 1..2 x 9..10, crate 13..14,10. The doorway gap is two cells (7..8, 11). Lane 8,10 -> 8,5 clear. No over layer (nothing to walk behind)."
+ }
+}

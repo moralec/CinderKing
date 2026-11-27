@@ -1,0 +1,201 @@
+{
+ "id": "kettle-cellar",
+ "name": "The Kettle's Cellar",
+ "size": [
+  12,
+  10
+ ],
+ "anchor": "machine:out/brass-kettle/r01/result.png",
+ "anchor_what": "the Brass Kettle inn upstairs, as the game drew it (the same inn, the same style)",
+ "room": "the small stone cellar under a medieval English village inn: rough grey stone walls, worn stone flag floor, dim warm light from one lantern, cool and dusty",
+ "walls": {
+  "top": "#8a8478",
+  "face": "#6c665c",
+  "side": "#8a8478",
+  "floor": "#5c5650"
+ },
+ "door": null,
+ "blocks": [
+  {
+   "id": "stairs",
+   "cells": [
+    5,
+    0,
+    6,
+    2
+   ],
+   "col": "#c08850",
+   "solid": false,
+   "what": "a wooden stairway in the middle of the top wall, its steps rising away from the viewer up to the inn"
+  },
+  {
+   "id": "lantern",
+   "cells": [
+    3,
+    0,
+    3,
+    1
+   ],
+   "col": "#f0d040",
+   "solid": true,
+   "wall": true,
+   "what": "an iron lantern on a hook on the wall, lit"
+  },
+  {
+   "id": "rack",
+   "cells": [
+    1,
+    2,
+    2,
+    3
+   ],
+   "col": "#5a8040",
+   "solid": true,
+   "what": "a wooden rack with three big barrels lying on their sides, round ends facing the viewer"
+  },
+  {
+   "id": "shelf",
+   "cells": [
+    8,
+    0,
+    10,
+    1
+   ],
+   "col": "#9050a0",
+   "solid": true,
+   "wall": true,
+   "what": "a plank shelf on the wall with wheels of cheese and stone jars"
+  },
+  {
+   "id": "sacks",
+   "cells": [
+    9,
+    2,
+    10,
+    2
+   ],
+   "col": "#e6e0c8",
+   "solid": true,
+   "what": "sacks of grain and flour against the wall"
+  },
+  {
+   "id": "kegs",
+   "cells": [
+    1,
+    7,
+    1,
+    8
+   ],
+   "col": "#a06030",
+   "solid": true,
+   "what": "two small kegs stacked in the corner"
+  },
+  {
+   "id": "crates",
+   "cells": [
+    10,
+    6,
+    10,
+    8
+   ],
+   "col": "#b07840",
+   "solid": true,
+   "what": "a stack of wooden crates against the right wall"
+  },
+  {
+   "id": "straw",
+   "cells": [
+    7,
+    7,
+    8,
+    7
+   ],
+   "col": "#d8c060",
+   "solid": false,
+   "what": "a little loose straw scattered on the floor"
+  }
+ ],
+ "doors": {
+  "door": {
+   "at": [
+    5,
+    2
+   ],
+   "out": [
+    5,
+    3
+   ],
+   "dir": "up"
+  },
+  "door-east": {
+   "at": [
+    6,
+    2
+   ],
+   "out": [
+    6,
+    3
+   ],
+   "dir": "up"
+  }
+ },
+ "spots": {
+  "rat": [
+   6,
+   6
+  ]
+ },
+ "spot_notes": {
+  "rat": "where the Ham Thief waits; open floor 2..9 x 4..8 for the fight"
+ },
+ "marks": {
+  "run": "out/kettle-cellar/p01",
+  "rows": [
+   "TTTTTTTTTTTT",
+   "TTTTTTTTTTTT",
+   "TTTTTTTTTTTT",
+   "TTT......TTT",
+   "T..........T",
+   "T..........T",
+   "T.........TT",
+   "TT........TT",
+   "TT........TT",
+   "TTTTTTTTTTTT"
+  ],
+  "door": null,
+  "arrival": null,
+  "doors": {
+   "door": {
+    "at": [
+     5,
+     3
+    ],
+    "out": [
+     5,
+     4
+    ],
+    "dir": "up"
+   },
+   "door-east": {
+    "at": [
+     6,
+     3
+    ],
+    "out": [
+     6,
+     4
+    ],
+    "dir": "up"
+   }
+  },
+  "counters": [],
+  "over": [],
+  "spots": {
+   "rat": [
+    6,
+    6
+   ]
+  },
+  "note": "Marked from p01 (27 Nov): the stone wall rows 0-2; the wooden stairs up 5..6 x 0..3, their foot (5,3 and 6,3) the door cells, entered with up from row 4; the barrel rack 1..2 x 3, sacks 9..10 x 3, kegs 1,7..8, crates 10,6..8; the straw is floor. Open floor 2..9 x 4..8 for the rat fight; the rat waits at 6,6. No over layer."
+ }
+}

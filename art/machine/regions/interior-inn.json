@@ -1,0 +1,76 @@
+{
+ "extends": "interior-base",
+ "region": "interior-inn",
+ "note": "A village inn's common room (first: the Brass Kettle in Brindlemere, the Prologue). Everything generic lives in interior-base.json (floor and wall-top tilesets, the back wall face strip, prop checks, room fill); this file adds only the inn's things: a little warmer, kegs, trestle tables, the bar the keeper stands behind (counter-keeper, fill_height from the base), the stairs down to the cellar in the back-right corner. History: r01 (25 Nov) had its own shell (wall-face objects, a grey-stone tileset) and a style line that named the room, so most pieces came out as little rooms and were cut to debris; r02 is the first run on interior-base. Written by a subagent (Claude).",
+ "style": "one piece of furniture or one object from a medieval English village inn of the 1300s, warm firelit oak and iron, like a 16-bit RPG interior object (Pokemon FireRed style) but European medieval, drawn alone as one single object, no floor, no wall, no room around it",
+ "tiers": {
+  "home": "plain and sturdy, made by village hands, a little better kept than a cottage",
+  "landmark": "plain and sturdy, made by village hands, a little better kept than a cottage",
+  "prop": "plain, old and well used, made by village hands in the 1300s, no carving, no paint, no glass"
+ },
+ "tiers_note": "Humble homes, the inn a little warmer (author, 25 Nov; sizes.json interior_note).",
+ "generator": {
+  "kinds": {
+   "counter-keeper": "a long plain warm honey-brown oak inn bar counter seen from the front and a little from above, a tall front of upright honey oak boards, a flat worn oak top with two pewter tankards on it, the counter fills the frame almost to its edges",
+   "table-trestle": "a long plain oak trestle table seen from above and a little from the front, a flat top of long worn boards, two trestle legs, a clay jug and two pewter tankards on it",
+   "keg": "one oak ale keg lying on its side on a low wooden cradle, iron hoops, its round end with a wooden tap facing the viewer",
+   "chair": "a small round three-legged wooden stool",
+   "stairs-down": "a square opening in a wooden floor with steep wooden stairs going down into darkness, a plank edge around it, seen from above",
+   "wall-hanging": "a small square cottage window, a dark oak frame with a cross of wooden mullions, bright pale daylight in its four openings, open wooden shutters at both sides"
+  },
+  "kinds_note": "counter-keeper: honey-brown, not dark oak: the base's shadow cut takes dark grey pixels reached from the outside, and it cut away the dark front of r02's first counter"
+ },
+ "palette_note": "The base's floor boards a touch warmer (firelight).",
+ "palette": {
+  "grass": {
+   "h_to": 0.005,
+   "h_from": 0.0,
+   "h_keep": 1.0,
+   "s": 1.06,
+   "v": 1.0
+  }
+ },
+ "room_fill": {
+  "max": 8,
+  "reach": [
+   "counter-keeper",
+   "stairs-down"
+  ],
+  "items": [
+   {
+    "kind": "crate",
+    "look": "a low pile of split firewood logs stacked lengthwise, warm brown bark and pale cut ends, wide and low",
+    "where": "near:hearth",
+    "max": 1
+   },
+   {
+    "kind": "rug",
+    "where": "middle",
+    "max": 1
+   },
+   {
+    "kind": "wall-hanging",
+    "where": "face",
+    "max": 1
+   },
+   {
+    "kind": "wall-hanging",
+    "look": "a brown hooded wool cloak hanging from one wooden peg",
+    "where": "face",
+    "max": 1
+   },
+   {
+    "kind": "sack",
+    "look": "a round wicker basket full of red apples",
+    "where": "near:table-trestle",
+    "max": 1
+   }
+  ],
+  "note": "The inn's room fill: firewood by the hearth, a rug in the middle, a window and a cloak on the back wall, barrels, a basket and a keg by the walls; the walk from the door to the bar and to the stairs stays free. No barrel or keg in the fill: the 'wall' rule put a barrel on the top half of the stairs (a walk-on piece's upper row is not taken); the plan has kegs and a barrel enough. The apple basket goes beside a table (as 'wall' it too landed on the stairs' top row)."
+ },
+ "stand_on": {
+  "stairs-down": [
+   "floor"
+  ]
+ }
+}

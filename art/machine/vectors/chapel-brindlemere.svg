@@ -1,0 +1,30 @@
+<!-- vectors/chapel-brindlemere.svg - Brindlemere's chapel, drawn by hand at game scale (1 unit = 1 game px; author, 27 Nov: "manually do
+     the vectors for the buildings. The church, etc"). A bell tower in front with an open belfry and a stone spire, the nave behind with a
+     slate roof, two arched windows each side, buttresses, an arched door at the tower's foot. Door: 16 x 32 (a landmark's door, 0.9 x Rowan;
+     houses keep 12 x 24). Flat placeholder colours on magenta: the painter replaces them. 112 x 160 = 7 x 10 tiles. -->
+<svg xmlns="http://www.w3.org/2000/svg" width="112" height="160" viewBox="0 0 112 160" shape-rendering="crispEdges">
+  <rect width="112" height="160" fill="#ff00ff"/>
+  <!-- the nave behind: roof and walls -->
+  <polygon points="6,78 18,56 94,56 106,78" fill="#5a6470"/>
+  <rect x="10" y="78" width="92" height="66" fill="#b8b0a0"/>
+  <rect x="10" y="140" width="92" height="4" fill="#9a9284"/>
+  <!-- buttresses -->
+  <rect x="10" y="84" width="5" height="60" fill="#a39b8c"/><rect x="97" y="84" width="5" height="60" fill="#a39b8c"/>
+  <!-- arched windows of the nave, two each side of the tower -->
+  <path d="M19 108 v-12 a4 4 0 0 1 8 0 v12 z" fill="#3a4a68"/><path d="M31 108 v-12 a4 4 0 0 1 8 0 v12 z" fill="#3a4a68"/>
+  <path d="M73 108 v-12 a4 4 0 0 1 8 0 v12 z" fill="#3a4a68"/><path d="M85 108 v-12 a4 4 0 0 1 8 0 v12 z" fill="#3a4a68"/>
+  <!-- the tower in front -->
+  <rect x="40" y="40" width="32" height="104" fill="#c4bcac"/>
+  <rect x="40" y="70" width="32" height="2" fill="#9a9284"/><rect x="40" y="100" width="32" height="2" fill="#9a9284"/>
+  <!-- the belfry: two open arches with a bell -->
+  <path d="M45 66 v-14 a5 5 0 0 1 10 0 v14 z" fill="#2a2a32"/><path d="M57 66 v-14 a5 5 0 0 1 10 0 v14 z" fill="#2a2a32"/>
+  <rect x="58" y="56" width="8" height="7" fill="#b88838"/>
+  <!-- the spire and its cross -->
+  <polygon points="38,40 56,6 74,40" fill="#6e7884"/>
+  <rect x="55" y="0" width="2" height="8" fill="#5a5048"/><rect x="52" y="2" width="8" height="2" fill="#5a5048"/>
+  <!-- a round window over the door -->
+  <circle cx="56" cy="88" r="5" fill="#3a4a68"/>
+  <!-- the arched door (16 x 32) and its step -->
+  <path d="M48 144 v-24 a8 8 0 0 1 16 0 v24 z" fill="#5a3a22"/>
+  <rect x="44" y="144" width="24" height="8" fill="#c8b898"/>
+</svg>

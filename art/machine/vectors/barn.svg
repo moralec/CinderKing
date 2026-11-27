@@ -1,0 +1,13 @@
+<!-- vectors/barn.svg - the barn by the wheat fields (game scale): a big timber-framed barn on a stone base, a steep thatch, tall double
+     doors (32 x 40, a cart's), a hayloft door above, hay bales and a pitchfork. 8 x 7 tiles: 128 x 112. -->
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="112" viewBox="0 0 128 112" shape-rendering="crispEdges">
+  <rect width="128" height="112" fill="#ff00ff"/>
+  <polygon points="2,52 26,4 102,4 126,52" fill="#c89048"/>
+  <rect x="8" y="52" width="112" height="48" fill="#8a6a42"/>
+  <rect x="8" y="88" width="112" height="12" fill="#a8a090"/>
+  <rect x="8" y="52" width="3" height="36" fill="#5a4024"/><rect x="117" y="52" width="3" height="36" fill="#5a4024"/><rect x="36" y="52" width="3" height="36" fill="#5a4024"/><rect x="89" y="52" width="3" height="36" fill="#5a4024"/>
+  <rect x="56" y="30" width="16" height="16" fill="#3a2a1a"/>
+  <rect x="48" y="60" width="32" height="40" fill="#4a3018"/><rect x="63" y="60" width="2" height="40" fill="#2a1a0a"/>
+  <rect x="14" y="88" width="18" height="12" fill="#d8b860"/><rect x="96" y="90" width="16" height="10" fill="#d8b860"/>
+  <rect x="44" y="100" width="40" height="8" fill="#b8a888"/>
+</svg>

@@ -1,0 +1,96 @@
+{
+ "who": "Rowan, the hero: a farm boy of about sixteen from a humble medieval village, slim, short messy straw-blond hair, a plain off-white linen tunic belted at the waist, brown trousers, brown leather boots, a small brown satchel on a strap",
+ "look": "Kind, curious face; simple and humble, not a knight",
+ "refs": [
+  "rowan/ref-rowan-0.png",
+  "~/Work/CinderKing/art/machine/regions/refs/highmarrow-house.png"
+ ],
+ "refs_what": "the hero as he looks now (a row of his old walking frames: copy his hair, face and clothes) and a building from the same game (copy its painting style, lighting and outline)",
+ "style": "painterly 16-bit pixel art with clean dark outlines, light from the upper left, muted warm colours",
+ "cols": 6,
+ "rows": [
+  {
+   "name": "walk-down",
+   "frames": 6,
+   "delay": 10,
+   "what": "EVERY frame facing the viewer (down): a smooth walk cycle towards the viewer, left foot forward, passing, right foot forward, passing, arms swinging opposite to the legs"
+  },
+  {
+   "name": "walk-left",
+   "frames": 6,
+   "delay": 10,
+   "what": "EVERY frame in pure side view facing LEFT (nose pointing to the left edge of the picture): a smooth walk cycle to the left, legs striding, arms swinging"
+  },
+  {
+   "name": "walk-up",
+   "frames": 6,
+   "delay": 10,
+   "what": "EVERY frame seen from behind, facing away from the viewer (up): a smooth walk cycle away from the viewer"
+  },
+  {
+   "name": "idle-down",
+   "frames": 6,
+   "delay": 22,
+   "what": "EVERY frame facing the viewer, standing still with feet apart: a slow breathing loop, shoulders and chest rise a little over three frames and fall over three frames, hair moves very slightly, one blink in frame 4"
+  },
+  {
+   "name": "idle-left",
+   "frames": 6,
+   "delay": 22,
+   "what": "EVERY frame in pure side view facing LEFT, standing still: the same slow breathing loop, one blink in frame 4"
+  },
+  {
+   "name": "fidget-down",
+   "frames": 6,
+   "delay": 16,
+   "what": "EVERY frame facing the viewer, standing in place, a short bored gesture after waiting: looks left, looks right, scratches the back of his head, stretches both arms up, yawns, back to standing"
+  }
+ ],
+ "height_px": 37,
+ "frame": 48,
+ "feet_y": 44,
+ "colors": 32,
+ "mirrors": [
+  {
+   "name": "walk-right",
+   "mirror": "walk-left"
+  },
+  {
+   "name": "idle-right",
+   "mirror": "idle-left"
+  }
+ ],
+ "assign": {
+  "walk-down": [
+   0,
+   0,
+   11
+  ],
+  "walk-left": [
+   1,
+   0,
+   11
+  ],
+  "walk-up": [
+   2,
+   0,
+   11
+  ],
+  "idle-down": [
+   3,
+   0,
+   10
+  ],
+  "idle-left": [
+   4,
+   0,
+   5
+  ],
+  "fidget-down": [
+   4,
+   6,
+   10
+  ]
+ },
+ "note": "s2 came back as 5 rows x 12 (Gemini doubled the frames and put idle-left and the fidget in one row); assign maps them"
+}

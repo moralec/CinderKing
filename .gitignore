@@ -16,3 +16,24 @@ art/machine/out/
 
 # the suite's screenshots of a v2 run (tests/run.mjs --v2)
 tests/out/
+
+# art/: code, plans, specs and finals go in; generation runs and intermediates
+# stay local (author 27 Nov: docs/ and art/ go into git)
+art/**/__pycache__/
+art/**/*.lock
+art/**/tmp/
+art/**/runs/
+art/**/check/
+art/**/variants/
+# art/characters: scripts, specs and the final sheets/portraits only
+# (the game's own copies live in game-v2/assets)
+art/characters/**/*.png
+art/characters/**/*.gif
+art/characters/**/*.jpg
+art/characters/**/*.webp
+!art/characters/rowan/final/**
+!art/characters/rowan/game-sheets/**
+!art/characters/rowan/portraits/final/**
+!art/characters/portraits/final/**
+# art/library: index and pieces in; the painted generation sources stay local
+art/library/characters/rowan-painted-src/*.png

@@ -1,0 +1,16 @@
+{
+ "what": "the village watermill on the stream: two storeys of honey limestone under a grey stone-slate roof with a chimney, an oak door at the left with flour sacks beside it, small-paned windows, and at the right side a big wooden water wheel turning over a stone mill race of blue water",
+ "ref": "refs/cover-cottage-right.png",
+ "ref_what": "a building in the painting that sets the style of Brindlemere",
+ "style": "the same honey Cotswold limestone and golden-brown straw thatch or grey stone slates, the same warm evening light, clean dark outlines",
+ "size": [
+  144,
+  112
+ ],
+ "door": [
+  16,
+  76,
+  12,
+  24
+ ]
+}

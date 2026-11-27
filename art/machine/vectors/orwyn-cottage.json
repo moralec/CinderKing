@@ -1,0 +1,16 @@
+{
+ "what": "Orwyn's cottage by the duck pond: a long low one-storey cottage with golden straw thatch and two small dormers, honey limestone walls, a stone chimney at the right, an oak door left of centre, fishing nets hung to dry on the wall, two long fishing rods leaning by a wooden bench beside the door, a stone step",
+ "ref": "refs/cover-cottage-right.png",
+ "ref_what": "a building in the painting that sets the style of Brindlemere",
+ "style": "the same honey Cotswold limestone and golden-brown straw thatch or grey stone slates, the same warm evening light, clean dark outlines",
+ "size": [
+  160,
+  80
+ ],
+ "door": [
+  56,
+  46,
+  12,
+  24
+ ]
+}

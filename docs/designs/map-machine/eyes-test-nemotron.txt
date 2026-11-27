@@ -1,0 +1,11 @@
+[0m
+> build · nemotron-3.5-super-vl-free
+Big house, upper-left: front door column 15, row 10
+Grey stone building (church), upper-middle: front door column 33, row 14
+Small pavilion below grey building: front door column 32, row 16
+Thatched cottage, upper-right (left): front door column 40, row 10
+Thatched cottage, upper-right (right): front door column 45, row 10
+House, mid-right: front door column 42, row 15
+House, lower-right: front door column 42, row 19
+House, lower middle-right: front door column 30, row 25
+Pond extent: columns 3–34, rows 20–30

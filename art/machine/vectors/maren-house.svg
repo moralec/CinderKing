@@ -1,0 +1,20 @@
+<!-- vectors/maren-house.svg - Elder Maren's house (game scale). The oldest, grandest home: two storeys of grey stone, a steep slate roof,
+     two chimneys, a round window in the gable, a stone porch with two posts over a carved door (12 x 24), ivy, a low fence round an herb
+     garden. 8 x 8 tiles: 128 x 128. -->
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128" shape-rendering="crispEdges">
+  <rect width="128" height="128" fill="#ff00ff"/>
+  <rect x="18" y="2" width="9" height="22" fill="#7a7068"/><rect x="101" y="2" width="9" height="22" fill="#7a7068"/>
+  <polygon points="4,56 16,10 112,10 124,56" fill="#5a6470"/>
+  <polygon points="48,56 64,20 80,56" fill="#a8a090"/><circle cx="64" cy="42" r="6" fill="#3a4a68"/>
+  <rect x="8" y="56" width="112" height="52" fill="#a8a090"/>
+  <rect x="8" y="82" width="112" height="2" fill="#88806e"/>
+  <rect x="20" y="62" width="12" height="14" fill="#3a4a68"/><rect x="44" y="62" width="12" height="14" fill="#3a4a68"/><rect x="72" y="62" width="12" height="14" fill="#3a4a68"/><rect x="96" y="62" width="12" height="14" fill="#3a4a68"/>
+  <rect x="20" y="88" width="14" height="14" fill="#3a4a68"/><rect x="94" y="88" width="14" height="14" fill="#3a4a68"/>
+  <polygon points="50,84 64,74 78,84" fill="#6e7884"/><rect x="51" y="84" width="3" height="24" fill="#88806e"/><rect x="74" y="84" width="3" height="24" fill="#88806e"/>
+  <rect x="58" y="84" width="12" height="24" fill="#4a2e1a"/>
+  <rect x="8" y="58" width="10" height="48" fill="#4a7a3a"/><rect x="110" y="70" width="10" height="36" fill="#4a7a3a"/>
+  <rect x="8" y="105" width="112" height="3" fill="#98907e"/>
+  <rect x="54" y="108" width="20" height="8" fill="#c8b898"/>
+  <rect x="6" y="116" width="44" height="3" fill="#7a5a32"/><rect x="78" y="116" width="44" height="3" fill="#7a5a32"/>
+  <rect x="10" y="110" width="36" height="6" fill="#6a9a4a"/><rect x="82" y="110" width="36" height="6" fill="#8a6aa8"/>
+</svg>

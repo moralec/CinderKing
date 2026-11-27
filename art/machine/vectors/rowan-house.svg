@@ -1,0 +1,16 @@
+<!-- vectors/rowan-house.svg - Rowan's house (1 unit = 1 game px). One storey with a loft, 6 tiles wide; the door in the middle (12 x 24)
+     under a small porch, a window each side with a flower box, two dormers in the thatch, a chimney at the right, a water butt. 96 x 88. -->
+<svg xmlns="http://www.w3.org/2000/svg" width="96" height="88" viewBox="0 0 96 88" shape-rendering="crispEdges">
+  <rect width="96" height="88" fill="#ff00ff"/>
+  <rect x="72" y="2" width="8" height="18" fill="#7a7068"/>
+  <polygon points="2,46 12,10 84,10 94,46" fill="#c89048"/>
+  <rect x="22" y="26" width="10" height="10" fill="#3a4a68"/><rect x="64" y="26" width="10" height="10" fill="#3a4a68"/>
+  <rect x="6" y="46" width="84" height="32" fill="#d8c8a0"/>
+  <rect x="14" y="54" width="14" height="12" fill="#3a4a68"/><rect x="14" y="66" width="14" height="3" fill="#a84868"/>
+  <rect x="68" y="54" width="14" height="12" fill="#3a4a68"/><rect x="68" y="66" width="14" height="3" fill="#a84868"/>
+  <rect x="42" y="54" width="12" height="24" fill="#5a3a22"/>
+  <polygon points="36,54 48,44 60,54" fill="#a87838"/>
+  <rect x="84" y="66" width="6" height="10" fill="#6a5a3a"/>
+  <rect x="6" y="75" width="84" height="3" fill="#b8a880"/>
+  <rect x="38" y="78" width="20" height="8" fill="#c8b898"/>
+</svg>

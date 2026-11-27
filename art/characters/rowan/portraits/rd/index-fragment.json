@@ -1,0 +1,50 @@
+[
+ {
+  "id": "rowan-calm",
+  "kind": "portrait",
+  "file": "portrait/rowan-calm.png",
+  "w": 64,
+  "h": 64,
+  "made_by": "Retro Diffusion v2 (rd_plus__default)",
+  "prompt": "pixel art RPG dialogue portrait of a sixteen year old farm boy, bright golden honey blond wavy hair, warm tanned skin, rosy cheeks, large dark expressive eyes, grey-blue tunic, brown cloak over one shoulder, calm expression, head and shoulders, facing the viewer",
+  "seed": 11,
+  "cost_usd": 0.06,
+  "date": "2026-11-26",
+  "license": "RD paid model, author's account",
+  "tags": [],
+  "areas": [],
+  "status": "run piece (not in the library)"
+ },
+ {
+  "id": "rowan-happy",
+  "kind": "portrait",
+  "file": "portrait/rowan-happy.png",
+  "w": 64,
+  "h": 64,
+  "made_by": "Retro Diffusion v2 (rd_plus__default)",
+  "prompt": "pixel art RPG dialogue portrait of a sixteen year old farm boy, bright golden honey blond wavy hair, warm tanned skin, rosy cheeks, large dark expressive eyes, grey-blue tunic, brown cloak over one shoulder, happy expression, head and shoulders, facing the viewer",
+  "seed": 11,
+  "cost_usd": 0.06,
+  "date": "2026-11-26",
+  "license": "RD paid model, author's account",
+  "tags": [],
+  "areas": [],
+  "status": "run piece (not in the library)"
+ },
+ {
+  "id": "rowan-worried",
+  "kind": "portrait",
+  "file": "portrait/rowan-worried.png",
+  "w": 64,
+  "h": 64,
+  "made_by": "Retro Diffusion v2 (rd_plus__default)",
+  "prompt": "pixel art RPG dialogue portrait of a sixteen year old farm boy, bright golden honey blond wavy hair, warm tanned skin, rosy cheeks, large dark expressive eyes, grey-blue tunic, brown cloak over one shoulder, worried expression, head and shoulders, facing the viewer",
+  "seed": 11,
+  "cost_usd": 0.06,
+  "date": "2026-11-26",
+  "license": "RD paid model, author's account",
+  "tags": [],
+  "areas": [],
+  "status": "run piece (not in the library)"
+ }
+]

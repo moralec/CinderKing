@@ -1,0 +1,12 @@
+{
+ "region": "highmarrow-set",
+ "extends": "highmarrow-walls2",
+ "note": "Highmarrow from the painted set (author, 25 Nov: cut from the painting, repainted by Gemini, pixelated to one 40-colour palette): the walls laid with curves.py from the set's wall strip (kind strip: each column of the painted wall drawn whole on the wall's line), towers, gates and landmarks are the set's pieces. Written 25 Nov 2026 by a subagent (Claude) for run r10.",
+ "curves": {
+  "wall": {"kind": "strip", "strip": "../machine/out/highmarrow/set/pixel/wall-strip.png", "face_top": 21, "face": 19, "rows": 2,
+           "texture": "../machine/out/highmarrow/set/pixel/wall-strip.png",
+           "ramp": [[47,43,55],[84,75,74],[99,93,98],[115,111,105]], "outline": [40,36,40], "light": [140,134,124], "dark": [47,43,55],
+           "walk": [124,118,108], "walkd": [84,75,74]}
+ },
+ "stand_on": {"set-gatehouse": ["solid", "floor"], "set-houses": ["solid"], "set-houses-s": ["solid"]}
+}

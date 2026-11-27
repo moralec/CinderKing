@@ -1,0 +1,80 @@
+{
+ "region": "highmarrow-mountain",
+ "extends": "highmarrow-carcassonne",
+ "note": "Highmarrow layer 1 (author, 25 Nov: build in layers, each approved before the next): the flat mountain top, sheer rock cliffs round it, grass and pines at the edges, the switchback road. Cliff faces use a Retro Diffusion rock texture in its own colours (curves.py raw) with the rough rim, ledges, cracks and boulders. Written 25 Nov 2026 by a subagent (Claude) for run r06.",
+ "curves": {
+  "cliff": {
+   "kind": "cliff",
+   "rough": true,
+   "raw": false,
+   "rows": 5,
+   "seed": 7,
+   "texture": "../machine/out/highmarrow/r06/tiles/cliff-face-2.png",
+   "ramp": [
+    [
+     58,
+     54,
+     52
+    ],
+    [
+     96,
+     90,
+     84
+    ],
+    [
+     134,
+     126,
+     114
+    ],
+    [
+     172,
+     164,
+     148
+    ]
+   ],
+   "light": [
+    214,
+    208,
+    192
+   ],
+   "dark": [
+    44,
+    40,
+    38
+   ],
+   "foot": [
+    72,
+    100,
+    42
+   ],
+   "note": "cliff-face-2 (rd_plus__environment: vertical rock columns) recoloured to 4 grey-brown tones; the first try (rd_tile__single_tile, cliff-face.png) was flat noise"
+  }
+ },
+ "generator": {
+  "kinds": {
+   "boulder": "one rough grey granite boulder, round and lumpy, a little moss",
+   "pine": "one tall dark green pine tree, a narrow pointed crown, a short brown trunk"
+  }
+ },
+ "fill": {
+  "areas": {
+   "forest": [
+    "pine",
+    "tree",
+    "bush"
+   ],
+   "ledge": [
+    "boulder",
+    "shrub",
+    "bush"
+   ],
+   "plateau": [
+    "shrub"
+   ]
+  },
+  "areas_density": {
+   "ledge": 0.1,
+   "plateau": 0.0
+  }
+ }
+}

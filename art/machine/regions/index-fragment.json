@@ -1,0 +1,159 @@
+[
+ {
+  "id": "grass-wheat",
+  "kind": "tiles",
+  "file": "tiles/grass-wheat.png",
+  "w": 16,
+  "h": 16,
+  "made_by": "Retro Diffusion v2 (rd_tile__tileset_advanced)",
+  "prompt": "golden ripe wheat field, dense rows of tall wheat stalks with ears",
+  "seed": 11,
+  "cost_usd": 0.1,
+  "date": "2026-11-25",
+  "license": "RD paid model, author's account",
+  "tags": [],
+  "areas": [],
+  "status": "run piece (not in the library)",
+  "region": "cotswolds"
+ },
+ {
+  "id": "interior-wall-face",
+  "kind": "tiles",
+  "file": "tiles/interior-wall-face.png",
+  "w": 64,
+  "h": 32,
+  "made_by": "Retro Diffusion v2 (rd_tile__single_tile)",
+  "prompt": "the inside back wall of a medieval cottage seen straight from the front: smooth whitewashed cream limewash plaster, one dark oak timber beam along the top edge, a low skirting of honey stone blocks along the bottom edge, seamless left to right",
+  "seed": 21,
+  "cost_usd": 0.06,
+  "date": "2026-11-25",
+  "license": "RD paid model, author's account",
+  "tags": [],
+  "areas": [
+   "rowan-house"
+  ],
+  "status": "run piece (not in the library)",
+  "region": "interior-base",
+  "note": "made once for every interior on interior-base (house r03), kept in art/machine/regions/tiles until the author adopts it"
+ },
+ {
+  "id": "interior-planks-stone",
+  "kind": "tiles",
+  "file": "tiles/interior-planks-stone.png",
+  "w": 16,
+  "h": 16,
+  "made_by": "Retro Diffusion v2 (rd_tile__tileset_advanced)",
+  "prompt": "smooth flat honey-coloured sandstone slab, plain, very few joints",
+  "seed": 22,
+  "cost_usd": 0.1,
+  "date": "2026-11-25",
+  "license": "RD paid model, author's account",
+  "tags": [],
+  "areas": [
+   "rowan-house"
+  ],
+  "status": "run piece (not in the library)",
+  "region": "interior-base",
+  "note": "made once for every interior on interior-base (house r03), kept in art/machine/regions/tiles until the author adopts it"
+ },
+ {
+  "id": "interior-stone-top",
+  "kind": "tiles",
+  "file": "tiles/interior-stone-top.png",
+  "w": 16,
+  "h": 16,
+  "made_by": "Retro Diffusion v2 (rd_tile__tileset_advanced)",
+  "prompt": "flat smooth honey-coloured sandstone wall top, a few large plain blocks with thin dark joints, calm and quiet",
+  "seed": 21,
+  "cost_usd": 0.1,
+  "date": "2026-11-25",
+  "license": "RD paid model, author's account",
+  "tags": [],
+  "areas": [
+   "rowan-house"
+  ],
+  "status": "run piece (not in the library)",
+  "region": "interior-base",
+  "note": "wall tops for interior-base (its X side); house r03"
+ },
+ {
+  "id": "crypt-wall-face",
+  "kind": "tiles",
+  "file": "tiles/crypt-wall-face.png",
+  "w": 64,
+  "h": 32,
+  "made_by": "Retro Diffusion v2 (rd_tile__single_tile)",
+  "prompt": "the inside wall of a dark medieval stone crypt seen straight from the front: courses of small pale lavender-grey bricks with dark mortar, damp and stained, darker at the foot, a row of grey capstones along the top edge, seamless left to right",
+  "seed": 31,
+  "cost_usd": 0.06,
+  "date": "2026-11-25",
+  "license": "RD paid model, author's account",
+  "tags": [],
+  "areas": [
+   "crypt-f1"
+  ],
+  "status": "run piece (not in the library)",
+  "region": "crypt",
+  "note": "made once for the crypt region (crypt-f1 r01), kept in art/machine/regions/tiles until the author adopts it"
+ },
+ {
+  "id": "crypt-flag-rubble",
+  "kind": "tiles",
+  "file": "tiles/crypt-flag-rubble.png",
+  "w": 16,
+  "h": 16,
+  "made_by": "Retro Diffusion v2 (rd_tile__tileset_advanced)",
+  "prompt": "loose rubble of broken pale grey stones and small rocks scattered thickly",
+  "seed": 31,
+  "cost_usd": 0.1,
+  "date": "2026-11-25",
+  "license": "RD paid model, author's account",
+  "tags": [],
+  "areas": [
+   "crypt-f1"
+  ],
+  "status": "run piece (not in the library)",
+  "region": "crypt",
+  "note": "made once for the crypt region (crypt-f1 r01), kept in art/machine/regions/tiles until the author adopts it"
+ },
+ {
+  "id": "crypt-flag-brick",
+  "kind": "tiles",
+  "file": "tiles/crypt-flag-brick.png",
+  "w": 16,
+  "h": 16,
+  "made_by": "Retro Diffusion v2 (rd_tile__tileset_advanced)",
+  "prompt": "light pale grey stone brick wall top, small pale lavender-grey bricks in neat courses with dark mortar lines",
+  "seed": 31,
+  "cost_usd": 0.1,
+  "date": "2026-11-25",
+  "license": "RD paid model, author's account",
+  "tags": [],
+  "areas": [
+   "crypt-f1"
+  ],
+  "status": "run piece (not in the library)",
+  "region": "crypt",
+  "note": "made once for the crypt region (crypt-f1 r01), kept in art/machine/regions/tiles until the author adopts it"
+ },
+ {
+  "id": "crypt-rubble-tex",
+  "kind": "tiles",
+  "file": "tiles/crypt-rubble-tex.png",
+  "w": 64,
+  "h": 64,
+  "made_by": "Retro Diffusion v2 (rd_tile__single_tile)",
+  "prompt": "a floor covered with loose rubble seen from straight above: many small broken pale grey stones and rocks, dark gaps between them, scattered thickly, seamless",
+  "seed": 31,
+  "cost_usd": 0.06,
+  "date": "2026-11-25",
+  "license": "RD paid model, author's account",
+  "tags": [],
+  "areas": [
+   "crypt-f1"
+  ],
+  "status": "run piece (not in the library)",
+  "region": "crypt",
+  "note": "made once for the crypt region (crypt-f1 r01), kept in art/machine/regions/tiles until the author adopts it"
+ }
+]

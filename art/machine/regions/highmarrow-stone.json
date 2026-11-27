@@ -1,0 +1,225 @@
+{
+ "region": "highmarrow-stone",
+ "extends": "cotswolds",
+ "note": "Style file of Highmarrow as a stone hill town (author, 25 Nov, after run 1: 'it should be more unique, more of a stone town'; painting highmarrow-stone-b-hilltop.png): pale limestone, grey slate roofs, an oval wall with square towers, a grand south gatehouse, the keep at the top, a church with a spire, the round library tower, stone houses (no thatch, no library cottages), terraced gardens, cliffs all round. Extends cotswolds.json for the grass, roads and the layout contract; library_regions only for the library's trees. References: the Chapter 2 cover (art/library/covers/ch2-v1.png) and the world-map cell. Written 25 Nov 2026 by a subagent (Claude) for run r02.",
+ "library_regions": [
+  "cotswolds"
+ ],
+ "library_regions_note": "trees only: every building kind in the plan asks for a new piece",
+ "style": "a walled medieval hill town of pale grey-cream limestone and grey slate roofs, sunlit, like a 16-bit RPG town (Pokemon FireRed style) but European medieval",
+ "tiers": {
+  "home": "a humble medieval stone house of the 1300s: one storey, pale grey-cream limestone walls, a steep grey slate roof, small shuttered windows, a plain wooden door; no thatch, no dormers, no porch, no lawn, no flower borders",
+  "landmark": "grand and magnificent, massive dressed pale grey-cream limestone, rich carved stone, grey slate roofs; far bigger and finer than the humble one-storey stone houses around it",
+  "prop": "plain, old and weathered, of pale limestone and dark timber, made by town hands in the 1300s"
+ },
+ "generator": {
+  "keep_aspect": true,
+  "despeckle": true,
+  "shadow_cut": true,
+  "suffix": "seen from above in three-quarter top-down view, square to the grid with its front facing the viewer, never rotated or isometric, one single object, large, filling the whole frame edge to edge, no ground, no grass and no platform around it, no cast shadow",
+  "kinds": {
+   "stonehouse": "a small humble one-storey house of pale grey-cream limestone blocks with a steep grey slate roof and one chimney",
+   "inn": "the Crossroads Inn: a long humble one-storey inn of pale grey-cream limestone with a steep grey slate roof, a hanging wooden sign by the door, two barrels by the wall",
+   "shop": "a humble medieval smithy of pale grey-cream limestone with a grey slate roof, a big stone forge chimney, an open front with a glowing forge, an anvil in front",
+   "gatehouse-grand": "a grand medieval city gatehouse of pale grey-cream limestone: two tall square crenellated towers either side of a tall arched gate passage with a raised portcullis, a red banner above the arch",
+   "keep": "a massive square medieval castle keep of pale grey-cream limestone, four round corner towers with grey slate cone roofs, battlements, a big arched wooden gate in the middle of the front wall",
+   "library-tower": "a tall slender round library tower of carved pale grey-cream limestone, a pointed conical red-brown tiled roof, narrow arched windows up its height, an arched wooden door at its foot",
+   "chapel": "a grand medieval stone church of pale grey-cream limestone with a tall pointed grey slate spire on a square bell tower at its front, tall pointed Gothic windows, a steep grey slate roof",
+   "wall-tower": "a square medieval town wall tower of pale grey-cream limestone with a red-brown tiled pyramid roof, arrow slits, seen from the front",
+   "well": "a round stone fountain with a carved basin of pale limestone and blue water, a small spout in the middle",
+   "statue": "a medieval stone wayside cross of pale limestone on a square stepped base",
+   "flowerbed": "a small raised garden bed edged with pale stone, rows of red and yellow flowers, wide and short",
+   "veg-rows": "a small raised vegetable bed edged with pale stone, rows of cabbages and leeks, wide and short",
+   "wall-tower-round": "a big round medieval town wall tower of pale grey-cream limestone with a pointed red-brown tiled cone roof, arrow slits, seen from the front"
+  },
+  "gen_scale": {},
+  "gen_scale_note": "r02 round 1: RD drew the stone house at half its 64 px frame (34 px) and the tower at two thirds; generated at 96x96 and 64x88 they trim to the footprint at k=1; round 2: at 1.5x and 0.67x both came out just over the footprint (k=2), so 1.25x (80x80) and 0.5x (48x64); r03: stonehouse is 5x4 now, its frame is 80x64 by keep_aspect, no scale"
+ },
+ "tilesets": {
+  "cobble": {
+   "file": "../machine/out/highmarrow/r02/tiles/grass-cobble.png",
+   "measure": true,
+   "why": "new in r02: small pale limestone cobbles (streets, the fountain square, the gate passage; plan fields)"
+  },
+  "cliff": {
+   "file": "../machine/out/highmarrow/r02/tiles/grass-cliff-2.png",
+   "measure": true,
+   "why": "new in r02: grey limestone cliffs and scree outside the walls (plan grounds) (second try, seed 12: the first, grass-cliff.png, drew masonry)"
+  }
+ },
+ "ground": {
+  "field": "cobble",
+  "field_on_solid": true,
+  "order": [
+   "dirt",
+   "tall",
+   "cliff",
+   "cobble",
+   "water"
+  ],
+  "edges": {
+   "dirt": "diagonal",
+   "water": "diagonal",
+   "tall": "tileset",
+   "cobble": "tileset",
+   "cliff": "diagonal",
+   "wheat": "diagonal"
+  }
+ },
+ "palette": {
+  "cobble": {
+   "h_to": 0.11,
+   "h_from": 0.0,
+   "h_keep": 0.0,
+   "s": 0.28,
+   "v": 1.08
+  },
+  "cliff": {
+   "h_to": 0.09,
+   "h_from": 0.0,
+   "h_keep": 0.0,
+   "s": 0.18,
+   "v": 0.9
+  },
+  "grass": {
+   "h_to": -0.035,
+   "h_from": 0.0,
+   "h_keep": 1.0,
+   "s": 0.8,
+   "v": 0.86
+  }
+ },
+ "fill": {
+  "edge": [],
+  "inner": [],
+  "village": null,
+  "note_hm": "no filler: outside the walls the plan's cliff ground shows (the painting's slopes and cliffs), with a few planned trees; inside, every solid cell is a planned object",
+  "areas": {
+   "garden": [
+    "veg-rows",
+    "flowerbed",
+    "shrub"
+   ]
+  },
+  "areas_note": "plan fill_areas.garden: the terraced gardens inside the walls get vegetable rows, flower beds and shrubs"
+ },
+ "stand_on": {
+  "gatehouse-grand": [
+   "solid",
+   "floor"
+  ],
+  "veg-rows": [
+   "solid"
+  ],
+  "flowerbed": [
+   "solid"
+  ]
+ },
+ "wall_kit": {
+  "texture": "../machine/out/highmarrow/r02/tiles/limestone-ashlar.png",
+  "note": "wall-front, wall-walk and wall-corner are composed by r02/scripts/wallkit.py from this seamless Retro Diffusion tile (rd_tile__single_tile): Retro Diffusion topdown pieces cannot draw a straight wall run (r01: towers, gates or a thin band every time)"
+ },
+ "palette_note": "cobble and cliff stone pixels to a pale cream-grey and a grey limestone (the generated sets are mauve and blue-grey)",
+ "palette_note_r2": "grass turned toward the painting's sunlit yellow-green; cliff bands cut diagonally (the tileset's corners stepped in blocks)",
+ "curves": {
+  "wall": {
+   "kind": "wall",
+   "texture": "../machine/out/highmarrow/r02/tiles/limestone-ashlar.png",
+   "ramp": [
+    [
+     150,
+     140,
+     122
+    ],
+    [
+     196,
+     187,
+     164
+    ],
+    [
+     218,
+     210,
+     188
+    ],
+    [
+     238,
+     232,
+     214
+    ]
+   ],
+   "outline": [
+    62,
+    56,
+    52
+   ],
+   "light": [
+    240,
+    234,
+    216
+   ],
+   "dark": [
+    160,
+    150,
+    130
+   ],
+   "walk": [
+    198,
+    190,
+    168
+   ],
+   "walkd": [
+    150,
+    142,
+    124
+   ]
+  },
+  "cliff": {
+   "kind": "cliff",
+   "texture": "../machine/out/highmarrow/r02/tiles/grass-cliff-2.png",
+   "crop": [
+    32,
+    16,
+    16,
+    16
+   ],
+   "ramp": [
+    [
+     100,
+     96,
+     88
+    ],
+    [
+     132,
+     126,
+     114
+    ],
+    [
+     160,
+     154,
+     140
+    ],
+    [
+     190,
+     184,
+     168
+    ]
+   ],
+   "light": [
+    220,
+    214,
+    194
+   ],
+   "dark": [
+    70,
+    66,
+    62
+   ],
+   "foot": [
+    74,
+    86,
+    40
+   ]
+  }
+ },
+ "curves_note": "curves.py: the oval town wall (pale limestone, from the r02 ashlar tile) and the terraced cliffs round the plateau (rock from the r02 cliff tileset's full tile)"
+}

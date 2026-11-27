@@ -1,0 +1,54 @@
+{
+ "region": "highmarrow-walls",
+ "extends": "highmarrow-mountain",
+ "note": "Highmarrow layer 2 (walls on the approved rock of layer 1): the double wall, round towers, the gates and the keep's ward; with layer 1's fixes: the cliff texture's repeat broken (curves vary), the rock between the tiers and the plateau grass varied (ground variation). Written 25 Nov 2026 by a subagent (Claude) for run r07.",
+ "curves": {
+  "cliff": {
+   "vary": true
+  }
+ },
+ "ground": {
+  "variation": {
+   "cliff": {
+    "amp": 0.16,
+    "scale": 2.5,
+    "moss": [
+     86,
+     112,
+     52
+    ],
+    "moss_share": 0.14,
+    "scree": 0.07
+   },
+   "grass": {
+    "amp": 0.06,
+    "scale": 4
+   }
+  }
+ },
+ "generator": {
+  "kinds": {
+   "gate-small": "a small medieval town gate of pale grey limestone: a pointed stone arch with an open dark passage, two narrow round turrets with pointed dark slate cone roofs either side",
+   "tower-joint": "a small round medieval wall tower of pale grey limestone with a tall pointed dark slate cone roof, narrow arrow slits, seen from the front"
+  }
+ },
+ "stand_on": {
+  "gatehouse": [
+   "solid",
+   "floor"
+  ],
+  "gatehouse-grand": [
+   "solid",
+   "floor"
+  ],
+  "gate-small": [
+   "solid",
+   "floor"
+  ],
+  "tower-joint": [
+   "solid",
+   "floor",
+   "tall"
+  ]
+ }
+}

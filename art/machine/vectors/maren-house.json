@@ -1,0 +1,16 @@
+{
+ "what": "Elder Maren's house, the oldest and finest home in the village: two storeys of weathered grey Cotswold stone under a steep grey stone-slate roof with two tall chimneys, a round window in the front gable, a little stone porch on two posts over a carved oak door, small-paned windows, thick ivy climbing the walls, a low wooden fence round an herb garden of green herbs and lavender, a stone step",
+ "ref": "refs/cover-chapel.png",
+ "ref_what": "a building in the painting that sets the style of Brindlemere",
+ "style": "the same honey Cotswold limestone and golden-brown straw thatch or grey stone slates, the same warm evening light, clean dark outlines",
+ "size": [
+  128,
+  128
+ ],
+ "door": [
+  58,
+  84,
+  12,
+  24
+ ]
+}

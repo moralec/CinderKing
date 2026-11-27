@@ -1,0 +1,18 @@
+<!-- vectors/brass-kettle.svg - the Brass Kettle, Pella's inn (1 unit = 1 game px). Two storeys, 9 tiles wide; a wide double door (18 x 24),
+     the kettle sign on its bracket, a bay window at the left, two chimneys, three dormers in the thatch, a bench by the door. 144 x 128. -->
+<svg xmlns="http://www.w3.org/2000/svg" width="144" height="128" viewBox="0 0 144 128" shape-rendering="crispEdges">
+  <rect width="144" height="128" fill="#ff00ff"/>
+  <rect x="22" y="2" width="9" height="22" fill="#7a7068"/><rect x="112" y="2" width="9" height="22" fill="#7a7068"/>
+  <polygon points="2,58 16,14 128,14 142,58" fill="#c89048"/>
+  <rect x="30" y="36" width="12" height="12" fill="#3a4a68"/><rect x="66" y="36" width="12" height="12" fill="#3a4a68"/><rect x="102" y="36" width="12" height="12" fill="#3a4a68"/>
+  <rect x="6" y="58" width="132" height="58" fill="#d8c8a0"/>
+  <rect x="6" y="86" width="132" height="2" fill="#a89878"/>
+  <rect x="18" y="64" width="14" height="14" fill="#3a4a68"/><rect x="48" y="64" width="14" height="14" fill="#3a4a68"/><rect x="82" y="64" width="14" height="14" fill="#3a4a68"/><rect x="112" y="64" width="14" height="14" fill="#3a4a68"/>
+  <rect x="12" y="92" width="28" height="18" fill="#8a6a3a"/><rect x="15" y="95" width="22" height="12" fill="#3a4a68"/>
+  <rect x="63" y="92" width="18" height="24" fill="#5a3a22"/>
+  <rect x="84" y="90" width="12" height="2" fill="#3a3028"/><rect x="88" y="92" width="10" height="10" fill="#b88838"/>
+  <rect x="106" y="94" width="14" height="12" fill="#3a4a68"/>
+  <rect x="100" y="110" width="22" height="4" fill="#7a5a32"/>
+  <rect x="6" y="113" width="132" height="3" fill="#b8a880"/>
+  <rect x="58" y="116" width="28" height="8" fill="#c8b898"/>
+</svg>

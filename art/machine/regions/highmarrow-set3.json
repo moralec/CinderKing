@@ -1,0 +1,37 @@
+{
+ "region": "highmarrow-set3",
+ "extends": "highmarrow-set2",
+ "note": "Highmarrow at the sizing rule relative to the hero (author, 26 Nov: 'the houses are too small ... do all relative to the main character'; houses humble, landmarks grand). The set's wall strip 1.5 x (set/pixel15/wall-strip3.png, 72 x 60 from wall-strip2's 48 x 40: the wall stands 60 px = 1.6 H), its face numbers scaled with it (face_top 21 -> 32, face 19 -> 28, walk_px 22 -> 33, rows 2 -> 3). House kinds hm-house / hm-pair / hm-inn generated at 2x their footprint (the fit halves them to about 2.8 H). Written 26 Nov 2026 by a subagent (Claude) for run r17.",
+ "curves": {
+  "wall": {
+   "strip": "../machine/out/highmarrow/set/pixel15/wall-strip3.png",
+   "texture": "../machine/out/highmarrow/set/pixel15/wall-strip3.png",
+   "face_top": 32,
+   "face": 28,
+   "walk_px": 33,
+   "rows": 3
+  }
+ },
+ "generator": {
+  "gen_scale": {
+   "hm-row3": 2.5,
+   "hm-row2": 2.5,
+   "hm-house": 2.0,
+   "hm-pair": 2.0,
+   "hm-inn": 2.0
+  },
+  "gen_scale_note_set3": "hm-house 5x7, hm-pair 8x7, hm-inn 10x8 footprints generated at 2x (160x224, 256x224, 320x256): Retro Diffusion fills most of the frame, the fit halves it, so a house lands near 100 px tall (2.7 H) with a door of about 24 px"
+ },
+ "stand_on": {
+  "set15-gatehouse": [
+   "solid",
+   "floor"
+  ],
+  "well": [
+   "solid"
+  ],
+  "statue": [
+   "solid"
+  ]
+ }
+}

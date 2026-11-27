@@ -1,0 +1,88 @@
+{
+ "region": "highmarrow",
+ "extends": "cotswolds",
+ "note": "Style file of Highmarrow (Chapter 2: the walled market town on a hill north of the Thornwood). Extends cotswolds.json (the same honey stone, olive grass and dirt roads; its library cottages and trees through library_regions) and adds the landmark kinds of a walled town (town wall, wall towers, gatehouse, gates, keep, library tower and hall), cobbles for the streets and the market square, and the town's props. Real places: Shaftesbury (a hill town), Castle Combe (the market cross), York (the walls). Written 25 Nov 2026 by a subagent (Claude) for the first Highmarrow run.",
+ "library_regions": [
+  "cotswolds"
+ ],
+ "library_regions_note": "pieces.py and run.py read the library pieces of these regions too: the only homes are the library's small cottages (author, 25 Nov: humble homes, grand landmarks; only the library's small houses).",
+ "style": "a walled English market town of the 1300s on a hill, warm honey-yellow limestone, dusky olive greens, like a 16-bit RPG town (Pokemon FireRed style) but European medieval",
+ "tiers": {
+  "home": "a humble medieval town of the 1300s: one storey, rough honey stone, old golden thatch, shuttered windows without glass; no dormers, no porch, no lawn, no flower borders",
+  "landmark": "grand and magnificent, massive dressed honey-yellow limestone, rich carved stone, crenellations, arrow slits; far bigger and finer than the humble one-storey thatched cottages around it"
+ },
+ "generator": {
+  "keep_aspect": true,
+  "keep_aspect_note": "generate at the footprint's shape (a 1x2 wall block at 64x128, a 4x9 tower at 64x144), so tall and wide landmarks are not squeezed into a square frame",
+  "kinds": {
+   "town-wall": "one straight section of a tall crenellated town curtain wall of big honey-yellow ashlar blocks, battlements along the top, the front face of the wall seen square on, it fills the frame edge to edge with no towers and no ends",
+   "town-wall-side": "a straight section of a town wall-walk seen from above: a flagstone walk between two low crenellated parapets of honey-yellow stone running from the top to the bottom of the frame, edge to edge",
+   "wall-tower": "a square crenellated town wall tower of honey-yellow ashlar seen from the front, battlements on top, two arrow slits, large, filling the whole frame, no ground, no grass",
+   "gatehouse": "a grand medieval town gatehouse: two round crenellated towers of honey-yellow ashlar either side of a tall pointed gate arch, an open dark passage through the middle with a raised portcullis, a carved coat of arms above the arch, no road, no ground and no grass around it",
+   "gate-small": "a small medieval town gate: a pointed stone arch with an open dark passage, two narrow crenellated turrets either side, honey-yellow ashlar",
+   "keep": "a massive square medieval castle keep of honey-yellow ashlar, four corner turrets with battlements, a grey slate roof inside the walls, narrow arrow slits, a big arched wooden gate in the middle of the front wall",
+   "tower": "a tall slender round library tower of carved honey-yellow stone, a pointed conical grey slate roof, narrow Gothic tracery windows up its height, a small arched door at its foot",
+   "hall": "a long medieval stone library hall of carved honey-yellow ashlar, a steep grey slate roof, tall pointed Gothic tracery windows along the front, a carved arched oak door in the middle",
+   "statue": "a medieval stone market cross: a tall carved stone shaft with a small cross on top, standing on four square stone steps",
+   "stall": "a medieval market stall: a wooden trestle with a striped red and cream cloth awning, baskets of apples and bread on it",
+   "wagon": "a covered wooden merchant wagon with a cream canvas hood and four spoked wheels, seen from the side",
+   "fence": "one square section of a plain wooden post-and-rail fence, two rails between two posts, square to the grid",
+   "inn": "the Crossroads Inn: a long humble one-storey thatched inn of rough honey stone, a hanging wooden sign by the door, two barrels by the wall",
+   "shop": "a humble medieval smithy: a low rough-stone workshop with an old thatched roof, a big stone forge chimney, an open front with a glowing forge, an anvil and a water trough in front",
+   "wall-run": "a long straight section of a tall crenellated medieval town curtain wall seen square on from the front, big honey-yellow ashlar blocks, a row of battlements along the top, the wall runs off both the left and the right edges of the frame, no towers, no ends, no ground, no grass",
+   "wall-run-side": "a long straight medieval town wall seen from directly above, running from the top edge to the bottom edge of the frame: a pale flagstone wall-walk between two crenellated honey-yellow stone parapets, edge to edge, no towers, no ground, no grass"
+  },
+  "suffix": "seen from above in three-quarter top-down view, square to the grid with its front facing the viewer, never rotated or isometric, one single object, large, filling the whole frame edge to edge, no ground, no grass and no platform around it, no cast shadow",
+  "suffix_note_hm": "r01: the landmarks came out at 60-70% of their frames (a small gatehouse on a paved platform); asked to fill the frame",
+  "despeckle": true,
+  "shadow_cut": true,
+  "clean_note_hm": "r01 round 2: the small gate's arch kept its magenta and the keep a purple cast shadow; despeckle (clear_bg from the corners' colour) and shadow_cut clear them"
+ },
+ "tilesets": {
+  "cobble": {
+   "file": "../machine/out/highmarrow/r01/tiles/grass-cobble.png",
+   "measure": true,
+   "why": "new in run r01 (rd_tile__tileset_advanced): honey-grey cobbles for the streets and the market square (plan.json fields)"
+  }
+ },
+ "ground": {
+  "field": "cobble",
+  "field_note": "plan.json \"fields\" are the cobbled streets and the market square: walkable cells there are drawn as cobbles (the gate passages too)",
+  "order": [
+   "dirt",
+   "tall",
+   "cobble",
+   "water"
+  ],
+  "edges": {
+   "dirt": "diagonal",
+   "water": "diagonal",
+   "tall": "tileset",
+   "cobble": "tileset",
+   "wheat": "diagonal"
+  },
+  "field_on_solid": true,
+  "field_on_solid_note": "ground.py: props standing in the market square (well, cross, stalls, barrels) sit on cobbles"
+ },
+ "palette": {
+  "cobble": {
+   "h_to": 0.1,
+   "h_from": 0.0,
+   "h_keep": 0.0,
+   "s": 0.45,
+   "v": 1.0
+  }
+ },
+ "stand_on": {
+  "gatehouse": [
+   "solid",
+   "floor"
+  ],
+  "gate-small": [
+   "solid",
+   "floor"
+  ]
+ },
+ "stand_note_hm": "gatehouse and gate-small have base 0: their bottom row stands on the solid tower cells and the walkable (cobbled, not road) passage between them",
+ "palette_note_hm": "cobble: the generated set is mauve; all its stone pixels are turned to a pale honey-grey (hue 0.1, saturation x0.45) to sit with the honey limestone"
+}

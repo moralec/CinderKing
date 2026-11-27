@@ -1,0 +1,191 @@
+{
+ "extends": "interior-base",
+ "region": "crypt",
+ "note": "Style file of the Hollow Crypt (Chapter 1: the crypt under the Thornwood cemetery; the Gravecaller and his bell below). Real place: the medieval charnel crypts of England (Rothwell, Hythe). Extends interior-base for its back-wall face (the top hall's brick wall with torches and the arched stair up is a 2-row face; the dividing walls get a 1-row face), its furniture cells (solid, floor drawn under them through plan road_cells), fill_all/keep_aspect/despeckle/box_check and room_fill. What differs: one dungeon tileset (flagstone floor outside, damp grey brick wall tops inside) used for both floor and wall, a rubble tileset on 'G' cells (the rubble room: fights anywhere, the game's ':'), a brick wall-face strip, crypt kinds and a crypt room fill. Written 25 Nov 2026 (Claude subagent, crypt-f1 run r01).",
+ "style": "one object from a cold medieval English charnel crypt of the 1300s under a churchyard, damp grey stone, like a 16-bit RPG dungeon object (Pokemon FireRed style) but European medieval, drawn alone as one single object, no floor, no wall, no room around it",
+ "tiers": {
+  "home": "old grey stone, plain and heavy",
+  "landmark": "grand and solemn, the finest carved thing in the crypt, cold grey limestone with Gothic carving, worn and damp",
+  "prop": "old, worn and damp, grey stone and black iron of the 1300s",
+  "plant": ""
+ },
+ "tiers_note": "Humble homes, grand landmarks (author, 25 Nov): the arched stair up, the stairs down and the Gravecaller's throne are tier landmark in sizes.json (grand line); coffins, pillars, torches, urns the prop line.",
+ "generator": {
+  "seed": 31,
+  "kinds": {
+   "tomb": "one long closed stone coffin lying flat, a carved lid with a small cross on top, plain grey stone sides, seen from above with its long side facing the viewer",
+   "throne": "a tall high-backed stone throne seen from the front, carved grey stone, a pointed Gothic back, two armrests, a worn dark red cushion",
+   "stair-arch": "a round stone archway in a brick wall seen straight from the front, a stone stair of grey steps going up into darkness inside the arch, carved voussoir stones round the arch, two square stone jambs down to the ground",
+   "stairs-dungeon": "a square stone stairwell seen from above, grey stone steps going down into darkness, a low brick wall round its back and right side, its open front facing the viewer",
+   "torch": "one burning wooden torch held in a black iron wall sconce, a bright orange flame on top, tall and narrow",
+   "pillar": "one short square grey stone pillar, a plain block capital, worn and damp",
+   "chest": "one closed old wooden treasure chest with black iron bands and an iron lock, its front facing the viewer",
+   "chair": "one plain high-backed grey stone chair seen from the front, narrow and tall",
+   "pot": "one tall grey clay burial urn with a lid, cracked",
+   "bones": "a small scattered pile of old grey bones and a skull, lying flat",
+   "crate": "a small heap of fallen grey stones and broken masonry"
+  }
+ },
+ "tilesets": {
+  "floor": {
+   "file": "machine:regions/tiles/crypt-flag-brick.png",
+   "measure": true,
+   "why": "FIRST on purpose (the floor everywhere is the first set's plain side): cold blue-grey flagstones with moss and cracks. One dungeon set made once 25 Nov (crypt-f1 r01, rd_tile__tileset_advanced): plain side = flagstones, X side = damp grey brick wall tops"
+  },
+  "wall": {
+   "file": "machine:regions/tiles/crypt-flag-brick.png",
+   "measure": true,
+   "why": "the same set: only its X side (damp grey brick wall tops) is drawn, over the floor. Its own inner side came out as pale grain, so its X pixels are drawn from x_texture (the brick face strip, lightened by palette 'wall'; ground.py apply_textures): wall tops in the same brick as the face, as the painting has them",
+   "x_texture": "machine:regions/tiles/crypt-wall-face.png"
+  },
+  "rubble": {
+   "file": "machine:regions/tiles/crypt-flag-rubble.png",
+   "measure": true,
+   "why": "the rubble room ('G' cells: fights anywhere). The set (25 Nov, crypt-f1 r01, seed 31) gives the shapes; its inner side came out as pale grain, so the X pixels come from x_texture crypt-rubble-tex.png (rd_tile__single_tile 64x64, $0.06): loose grey rubble",
+   "x_texture": "machine:regions/tiles/crypt-rubble-tex.png"
+  }
+ },
+ "ground": {
+  "cells": {
+   ".": "grass",
+   "D": "grass",
+   "T": "wall",
+   "G": "rubble"
+  },
+  "order": [
+   "rubble",
+   "wall"
+  ],
+  "edges": {
+   "wall": "tileset",
+   "rubble": "tileset"
+  },
+  "face": {
+   "file": "machine:regions/tiles/crypt-wall-face-dark.png",
+   "rows": 2,
+   "why": "made once 25 Nov (crypt-f1 r01, rd_tile__single_tile 64x32): damp grey brick seen from the front, darker at the foot; the top hall gets both rows, the dividing walls only the bottom row. Round 1: the face is the same strip darkened (magick -modulate 68,85: colour only, no resampling) so the face reads apart from the lighter wall tops, as in the painting"
+  }
+ },
+ "palette": {
+  "grass": {
+   "h_to": 0.56,
+   "h_from": 0.0,
+   "h_keep": 0.0,
+   "s": 2.2,
+   "v": 1.08
+  },
+  "floor": {
+   "h_to": 0.0,
+   "h_from": 0.0,
+   "h_keep": 1.0,
+   "s": 1.0,
+   "v": 1.0
+  },
+  "wall": {
+   "h_to": 0.0,
+   "h_from": 0.0,
+   "h_keep": 1.0,
+   "s": 1.0,
+   "v": 0.9
+  },
+  "rubble": {
+   "h_to": 0.0,
+   "h_from": 0.0,
+   "h_keep": 1.0,
+   "s": 1.0,
+   "v": 1.0
+  }
+ },
+ "room_fill": {
+  "max": 6,
+  "reach": [
+   "chest",
+   "throne",
+   "stairs-dungeon"
+  ],
+  "items": [
+   {
+    "kind": "bones",
+    "look": "a pale ivory skull and two long bones lying crossed, drawn alone, nothing under them",
+    "where": "wall",
+    "max": 2
+   },
+   {
+    "kind": "pot",
+    "where": "wall",
+    "max": 2
+   }
+  ],
+  "note_crypt": "r01 round 2: the rubble-heap crate dropped (it came out as a dark box twice); the rubble room is the tileset"
+ },
+ "stand_on": {
+  "default": [
+   "solid"
+  ],
+  "bones": [
+   "floor"
+  ],
+  "rug": [
+   "floor"
+  ],
+  "stair-arch": [
+   "solid",
+   "floor"
+  ],
+  "stairs-dungeon": [
+   "floor",
+   "solid"
+  ],
+  "torch": [
+   "solid"
+  ]
+ },
+ "tilesets_note": "Run r01 (25 Nov) paid for: crypt-flag-brick and crypt-flag-rubble seed 31 (kept), the same two at seed 32 (pink bricks, no rubble: not used), crypt-wall-face (kept), crypt-rubble-tex (kept), crypt-floor-tex (mossy brick courses, not used); all in out/crypt-f1/r01/tiles, the kept ones copied to regions/tiles. x_texture is opt-in (ground.py apply_textures, added 25 Nov).",
+ "palette_note": "grass = the floor (the set's plain side, neutral grey as made): pushed to the painting's cold blue-grey; wall = the brick tops, lighter than the face",
+ "light": {
+  "note": "light layer (light.py, opt-in; 25 Nov after the author's OK of r01): darker cold stone, warm amber pools round every torch in 4 flat bands with dithered edges, the flames kept bright; light.png is the light alone for the game",
+  "ambient": [
+   0.6,
+   0.66,
+   0.8
+  ],
+  "sources": {
+   "torch": {
+    "radius": 4.5,
+    "colour": [
+     255,
+     146,
+     48
+    ],
+    "centre": "flame"
+   }
+  },
+  "bands": [
+   [
+    0.3,
+    1.0
+   ],
+   [
+    0.55,
+    0.72
+   ],
+   [
+    0.8,
+    0.44
+   ],
+   [
+    1.0,
+    0.2
+   ]
+  ],
+  "dither": 0.12,
+  "gain": 0.8,
+  "glow": 0.2,
+  "flame": {
+   "r_min": 200,
+   "g_min": 90,
+   "b_max": 140
+  },
+  "replace": 0.6
+ }
+}
