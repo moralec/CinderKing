@@ -1,0 +1,36 @@
+{
+ "overlays": 1,
+ "storm": {
+  "tint": "#28324a",
+  "alpha": 0.45,
+  "rain": {
+   "drops": 60,
+   "angle": 20
+  },
+  "flash": {
+   "every": [
+    3000,
+    6000
+   ],
+   "ms": 90,
+   "sound": "thunder"
+  }
+ },
+ "storm-indoor": {
+  "tint": "#28324a",
+  "alpha": 0.25,
+  "flash": {
+   "every": [
+    4000,
+    8000
+   ],
+   "ms": 90,
+   "sound": "thunder"
+  },
+  "loop": "rain"
+ },
+ "night": {
+  "tint": "#101a40",
+  "alpha": 0.6
+ }
+}

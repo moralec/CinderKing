@@ -1,0 +1,110 @@
+{
+ "cast": 1,
+ "note": "Frames: one row of 10 of 48 x 48: down0 down1 down2 left0 left1 right0 right1 up0 up1 up2 (the current build's data/people.json). Rowan's sheets: rowan-<n>, n = armour weight (0 none, 1 light, 2 medium, 3 heavy) + 4 with a shield. Pictures: PROVENANCE.md.",
+ "frame": {
+  "w": 48,
+  "h": 48,
+  "count": 10,
+  "feet": 44,
+  "stand": {
+   "down": 0,
+   "left": 3,
+   "right": 5,
+   "up": 7
+  },
+  "walk": {
+   "down": [
+    1,
+    2
+   ],
+   "left": [
+    4
+   ],
+   "right": [
+    6
+   ],
+   "up": [
+    8,
+    9
+   ]
+  }
+ },
+ "hero": {
+  "id": "rowan",
+  "name": "Rowan",
+  "portrait": "assets/portraits/rowan",
+  "moods": [
+   "calm",
+   "happy",
+   "worried"
+  ],
+  "sheets": {
+   "rowan-0": "assets/people/rowan-0.png",
+   "rowan-1": "assets/people/rowan-1.png",
+   "rowan-2": "assets/people/rowan-2.png",
+   "rowan-3": "assets/people/rowan-3.png",
+   "rowan-4": "assets/people/rowan-4.png",
+   "rowan-5": "assets/people/rowan-5.png",
+   "rowan-6": "assets/people/rowan-6.png",
+   "rowan-7": "assets/people/rowan-7.png"
+  },
+  "outfits": {
+   "armor": {
+    "none": 0,
+    "light": 1,
+    "medium": 2,
+    "heavy": 3
+   },
+   "shield": 4
+  },
+  "battle": {
+   "sheet": "rowan",
+   "scale": 2
+  }
+ },
+ "people": {
+  "orwyn": {
+   "name": "Orwyn",
+   "title": "warden of the pond",
+   "sheet": "assets/people/orwyn.png",
+   "portrait": "assets/portraits/orwyn",
+   "moods": [
+    "calm",
+    "happy",
+    "worried"
+   ]
+  },
+  "elder-maren": {
+   "name": "Elder Maren",
+   "sheet": "assets/people/elder-maren.png",
+   "portrait": "assets/portraits/elder-maren",
+   "moods": [
+    "calm",
+    "happy",
+    "worried"
+   ]
+  },
+  "pella-thrushcombe": {
+   "name": "Pella Thrushcombe",
+   "short": "Pella",
+   "sheet": "assets/people/pella-thrushcombe.png",
+   "portrait": "assets/portraits/pella-thrushcombe",
+   "moods": [
+    "calm",
+    "happy",
+    "worried"
+   ]
+  },
+  "mabel-fenn": {
+   "name": "Mabel Fenn",
+   "short": "Mabel",
+   "sheet": "assets/people/mabel-fenn.png",
+   "portrait": "assets/portraits/mabel-fenn",
+   "moods": [
+    "calm",
+    "happy",
+    "worried"
+   ]
+  }
+ }
+}

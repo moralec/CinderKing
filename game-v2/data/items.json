@@ -1,0 +1,38 @@
+{
+ "items": 1,
+ "list": [
+  {
+   "id": "moonpetal-draught",
+   "name": "Moonpetal Draught",
+   "kind": "potion",
+   "icon": "ui:bottle",
+   "desc": "A little bottle of Orwyn's moonpetal draught."
+  },
+  {
+   "id": "fathers-note",
+   "name": "Father's Note",
+   "kind": "note",
+   "icon": "ui:note",
+   "desc": "A folded note in my father's hand.",
+   "read": "For the road. Come home when you can. - D."
+  },
+  {
+   "id": "brass-key",
+   "name": "Brass Key",
+   "kind": "key",
+   "icon": "ui:key",
+   "desc": "A little brass key. It was my father's."
+  },
+  {
+   "id": "healing-draught",
+   "name": "Healing Draught",
+   "kind": "potion",
+   "icon": "ui:potion",
+   "effect": {
+    "heal": "2d4+2"
+   },
+   "desc": "A red draught. It restores 2d4+2 HP.",
+   "use_note": "Elder Maren's draught. I'll drink it when I'm hurt."
+  }
+ ]
+}

@@ -1,0 +1,34 @@
+{
+ "texts": 1,
+ "received": "Rowan received {items}.",
+ "quest_added": "Quest added: {name}",
+ "level_up": "Rowan is now level {level}.",
+ "saved": "Game saved.",
+ "menu": {
+  "items": "Items",
+  "gear": "Gear",
+  "sheet": "Party",
+  "journal": "Quest",
+  "save": "Save"
+ },
+ "title": {
+  "new": "New game",
+  "continue": "Continue",
+  "credits": "Credits",
+  "tagline": [
+   "A tale",
+   "of",
+   "Aldermoor"
+  ]
+ },
+ "credits": [
+  "The Cinder King",
+  "Made with Phaser 3"
+ ],
+ "shop": {
+  "ask": "Buy {name} for {price} gp?",
+  "poor": "Not enough gold.",
+  "bought": "Rowan bought {name}."
+ },
+ "nobody_home": "Nobody home."
+}
