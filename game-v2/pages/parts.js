@@ -1,0 +1,291 @@
+// pages/parts.js — shared drawing parts for every page (part 1 of 3: group, panel, label, bar).
+// Named exports only. Draws only through the engine object it receives.
+
+/**
+ * group() — a container that collects handles and destroys them all.
+ */
+export function group() {
+  const handles = [];
+  return {
+    add(handle) { handles.push(handle); return handle; },
+    destroy() {
+      for (const h of handles) { if (h.destroy) h.destroy(); }
+      handles.length = 0;
+    },
+  };
+}
+
+/**
+ * panel(engine, rect, opts) — one styled box.
+ * rect is [x, y, w, h]; opts has {style, layer}.
+ */
+export function panel(engine, rect, opts) {
+  const [x, y, w, h] = rect;
+  const layer = opts && opts.layer ? opts.layer : 'page';
+
+  // Resolve style: opts.style or layouts.parts.panel
+  const layouts = engine.content.layouts;
+  const defStyle = layouts.parts.panel;
+  const src = (opts && opts.style) ? opts.style : defStyle;
+
+  const style = {
+    fill: hexToNum(src.fill),
+    alpha: src.alpha,
+    edge: src.edge !== null && src.edge !== undefined ? hexToNum(src.edge) : null,
+    radius: src.radius,
+  };
+
+  const handle = engine.draw.box(layer, x, y, w, h, style);
+
+  return {
+    destroy() { handle.destroy(); },
+  };
+}
+
+/**
+ * label(engine, at, text, opts) — writes text on the screen.
+ * at is [x, y]; opts has {ink, right, layer}.
+ */
+export function label(engine, at, text, opts) {
+  const [x, y] = at;
+  const layer = opts && opts.layer ? opts.layer : 'page';
+  const layouts = engine.content.layouts;
+
+  const ink = (opts && opts.ink) ? opts.ink : layouts.parts.ink;
+  const right = opts && opts.right ? opts.right : false;
+
+  const handle = engine.text.write(layer, x, y, text, { ink, right });
+
+  return {
+    set(newText) { handle.set(newText); },
+    destroy() { handle.destroy(); },
+  };
+}
+
+/**
+ * bar(engine, rect, value, max, ink, opts) — a filled bar with back + fill.
+ * rect is [x, y, w, h]; opts has {min, layer}.
+ */
+export function bar(engine, rect, value, max, ink, opts) {
+  const [x, y, w, h] = rect;
+  const layer = opts && opts.layer ? opts.layer : 'page';
+  const layouts = engine.content.layouts;
+  const minPx = opts && opts.min !== undefined ? opts.min : 0;
+
+  const backNum = hexToNum(layouts.parts.back);
+  const inkNum = hexToNum(ink);
+
+  // Draw the back first
+  const backRect = engine.draw.rect(layer, x, y, w, h, backNum, 1);
+
+  // Compute filled width
+  let part = 1;
+  if (max != null && max !== 0) {
+    part = value / max;
+    if (part < 0) part = 0;
+    if (part > 1) part = 1;
+  }
+  let fw = Math.round(w * part);
+  if (fw < minPx) fw = minPx;
+
+  let fillHandle = null;
+
+  function computeFw(val, mx) {
+    let p = 1;
+    if (mx != null && mx !== 0) {
+      p = val / mx;
+      if (p < 0) p = 0;
+      if (p > 1) p = 1;
+    }
+    let f = Math.round(w * p);
+    if (f < minPx) f = minPx;
+    return f;
+  }
+
+  function drawFill(fw) {
+    if (fillHandle) fillHandle.destroy();
+    fillHandle = null;
+    if (fw > 0) {
+      fillHandle = engine.draw.rect(layer, x, y, fw, h, inkNum, 1);
+    }
+  }
+
+  drawFill(fw);
+
+  return {
+    set(val, mx) {
+      const newFw = computeFw(val, mx);
+      drawFill(newFw);
+    },
+    destroy() {
+      backRect.destroy();
+      if (fillHandle) fillHandle.destroy();
+    },
+  };
+}
+
+/**
+ * icon(engine, at, id, opts) — load and draw a single image.
+ * at is [x, y]; id is 'folder:name' (e.g. 'ui:heart'); opts has {layer}.
+ */
+export async function icon(engine, at, id, opts) {
+  const [x, y] = at;
+  const layer = opts && opts.layer ? opts.layer : 'page';
+  const colon = id.indexOf(':');
+  if (colon < 0) throw new Error(`icon id must include folder: name, got "${id}"`);
+  const path = 'assets/' + id.slice(0, colon) + '/' + id.slice(colon + 1) + '.png';
+  await engine.screen.loadImage(id, path);
+  const handle = engine.draw.image(layer, id, x, y);
+  return {
+    destroy() { handle.destroy(); },
+  };
+}
+
+/**
+ * portrait(engine, at, who, mood, opts) — load and draw a 64x64 face.
+ * at is [x, y]; who is a person id; mood defaults to 'calm'; opts has {layer}.
+ */
+export async function portrait(engine, at, who, mood, opts) {
+  const [x, y] = at;
+  const layer = opts && opts.layer ? opts.layer : 'page';
+  const cast = engine.content.cast;
+  const p = who === cast.hero.id ? cast.hero : cast.people[who];
+  if (!p) throw new Error(`portrait: no such person in cast: "${who}"`);
+  const m = mood === null || mood === undefined ? 'calm' : mood;
+  const key = 'portrait:' + who + ':' + m;
+  await engine.screen.loadImage(key, p.portrait + '-' + m + '.png');
+  const handle = engine.draw.image(layer, key, x, y);
+  return {
+    destroy() { handle.destroy(); },
+  };
+}
+
+/**
+ * sprite(engine, at, sheet, frame, scale, opts) — load a sheet and draw a frame.
+ * at is [x, y]; sheet is the path of the sheet; frame is the frame index;
+ * scale defaults to 1; opts has {layer}.
+ */
+export async function sprite(engine, at, sheet, frame, scale, opts) {
+  const [x, y] = at;
+  const layer = opts && opts.layer ? opts.layer : 'page';
+  const s = scale === undefined ? 1 : scale;
+  const fw = engine.content.cast.frame.w;
+  const fh = engine.content.cast.frame.h;
+  await engine.screen.loadSheet(sheet, sheet, fw, fh);
+  const handle = engine.draw.sprite(layer, sheet, frame, x, y, {scale: s});
+  return {
+    destroy() { handle.destroy(); },
+  };
+}
+
+/**
+ * list(engine, rect, rows, opts) — a scrollable list with a cursor.
+ * rect is [x, y, w, h]; rows is an array of strings;
+ * opts has {visible, gap, layer}. gap defaults to layouts.parts.row,
+ * visible to Math.floor(h / gap).
+ * Returns {index(), move(d), setRows(rows), destroy()}.
+ */
+export function list(engine, rect, rows, opts) {
+  const [x, y, w, h] = rect;
+  const layer = opts && opts.layer ? opts.layer : 'page';
+  const layouts = engine.content.layouts;
+
+  const gap = opts && opts.gap !== undefined ? opts.gap : layouts.parts.row;
+  const visible = opts && opts.visible !== undefined ? opts.visible : Math.floor(h / gap);
+
+  let top = 0;
+  let cursor = 0;
+  let handles = [];
+
+  function clearHandles() {
+    for (const h of handles) { if (h.destroy) h.destroy(); }
+    handles.length = 0;
+  }
+
+  function adjustTop() {
+    if (rows.length === 0) return;
+    if (cursor < top) {
+      top = cursor;
+    } else if (cursor > top + visible - 1) {
+      top = cursor - visible + 1;
+    }
+    // Clamp top to valid range
+    if (rows.length <= visible) {
+      top = 0;
+    } else {
+      const maxTop = rows.length - visible;
+      if (top > maxTop) top = maxTop;
+      if (top < 0) top = 0;
+    }
+  }
+
+  function writeLines() {
+    clearHandles();
+
+    // Write visible row lines
+    for (let i = 0; i < visible; i++) {
+      const rowIdx = top + i;
+      const ry = y + i * gap;
+      if (rowIdx >= rows.length) break; // no more rows to show
+      let text = rows[rowIdx];
+      let prefix = layouts.parts.blank;
+      if (rowIdx === cursor) {
+        prefix = layouts.parts.cursor;
+      }
+      const handle = engine.text.write(layer, x, ry, prefix + text, { right: false });
+      handles.push(handle);
+    }
+
+    // Write more_up arrow (right-aligned at rect right edge)
+    const moreUpText = top > 0 ? layouts.parts.more_up : '';
+    const moreUpHandle = engine.text.write(layer, x + w, y, moreUpText, { right: true });
+    handles.push(moreUpHandle);
+
+    // Write more_down arrow (right-aligned at last visible row)
+    const lastVisibleRow = top + visible - 1;
+    const moreDownText = lastVisibleRow < rows.length - 1 ? layouts.parts.more_down : '';
+    const moreDownY = y + (visible - 1) * gap;
+    const moreDownHandle = engine.text.write(layer, x + w, moreDownY, moreDownText, { right: true });
+    handles.push(moreDownHandle);
+  }
+
+  writeLines(); // initial draw
+
+  return {
+    index() {
+      if (rows.length === 0) return 0;
+      return cursor;
+    },
+    move(d) {
+      if (rows.length === 0) return;
+      cursor = cursor + d;
+      // Wrap
+      if (cursor < 0) cursor = rows.length - 1;
+      if (cursor >= rows.length) cursor = 0;
+      adjustTop();
+      writeLines();
+    },
+    setRows(newRows) {
+      rows = newRows;
+      if (cursor >= rows.length) {
+        cursor = rows.length - 1;
+        if (cursor < 0) cursor = 0;
+      }
+      adjustTop();
+      writeLines();
+    },
+    destroy() {
+      clearHandles();
+    },
+  };
+}
+
+// Convert a hex colour string '#rrggbb' to a number 0xRRGGBB.
+function hexToNum(s) {
+  if (s == null) return 0;
+  if (typeof s === 'number') return s;
+  if (typeof s !== 'string') throw new Error(`expected hex colour string, got ${typeof s}`);
+  const n = parseInt(s.slice(1), 16);
+  if (isNaN(n)) throw new Error(`invalid colour string: ${s}`);
+  return n;
+}
