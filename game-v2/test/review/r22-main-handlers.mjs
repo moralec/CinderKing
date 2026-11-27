@@ -4,6 +4,15 @@
 // free. Run from the build folder: node test/review/r22-main-handlers.mjs
 import {harness} from './_lib.mjs';
 import {openReal} from './_game.mjs';
+import fs from 'node:fs';
+// the shield's cell: the `reeds` spot of Brindlemere's map file (it moves when the map is redone), and a walkable cell beside it to
+// stand on, facing it (27 Nov: the spot moved 29,29 -> 28,30 so the over layer's reeds no longer hide the shield)
+const BM = JSON.parse(fs.readFileSync(new URL('../../data/maps/brindlemere.tmj', import.meta.url), 'utf8'));
+const SPOT = BM.layers.find((l) => l.name === 'places').objects.find((o) => o.type === 'spot' && o.name === 'reeds');
+const SX = Math.floor(SPOT.x / BM.tilewidth), SY = Math.floor(SPOT.y / BM.tileheight);
+const WALK = BM.layers.find((l) => l.name === 'walk').data;
+const [STX, STY, SDIR] = [[0, 1, 'up'], [-1, 0, 'right'], [1, 0, 'left'], [0, -1, 'down']]
+  .map(([dx, dy, d]) => [SX + dx, SY + dy, d]).find(([x, y]) => WALK[y * BM.width + x] === 1);
 const T = harness('r22-main-handlers');
 const dog = setTimeout(() => { console.log('FAIL r22-main-handlers: took too long'); process.exit(1); }, 90000);
 let g = null;
@@ -29,14 +38,14 @@ try {
   T.must(await g.ev(`return __game.mode;`) === 'walk' && !g.errors.some((x) => /unknown command/.test(x)), `picking a book does not throw "unknown command: open" (errors ${JSON.stringify(g.errors)})`);
   // the shield picked up: its cell is free
   await g.ev(`const e = __main.engine; await e.walk.enter('brindlemere#rowan', null); await __game.actions.setQuest('lost-things', 1);
-    await e.actors.put('rowan', 29, 30, 'up'); e.state.at = {map: 'brindlemere', x: 29, y: 30, facing: 'up'}; return 1;`);
+    await e.actors.put('rowan', ${STX}, ${STY}, '${SDIR}'); e.state.at = {map: 'brindlemere', x: ${STX}, y: ${STY}, facing: '${SDIR}'}; return 1;`);
   await g.idle();
   for (let i = 0; i < 5; i++) {
     await g.press('Space'); await g.wait(400);
     if (await g.ev(`return __main.engine.state.quests['lost-things'].stage === 2 && __game.mode === 'walk';`)) break;
   }
   T.must(await g.ev(`return __main.engine.state.quests['lost-things'].stage;`) === 2, 'A on the shield finds it (stage 2)');
-  T.must(await g.ev(`return __game.blocked(29, 29);`) === false, 'and its cell is no longer blocked by a thing nobody can see');
+  T.must(await g.ev(`return __game.blocked(${SX}, ${SY});`) === false, 'and its cell is no longer blocked by a thing nobody can see');
   T.must(g.errors.length === 0, `no errors in the page (${g.errors.slice(0, 3).join(' | ')})`);
 } catch (e) { T.must(false, 'threw: ' + (e && e.message)); }
 finally { if (g) await g.close(); clearTimeout(dog); }
