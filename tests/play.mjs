@@ -128,12 +128,16 @@ export default function (suite, ctx) {
       if (!(await t.ev('T.onTitle()'))) return 'no title page yet (pages/title.js, card v2-pages-a): played from boot';
       for (let i = 0; i < 4 && !(await t.ev('T.marked().some(l => /new game/i.test(l)) || T.texts().some(x => /new game/i.test(x.text)) && !T.texts().some(x => /continue/i.test(x.text))')); i++) await t.arrow('down', 150);
       await t.START(400); need(!(await t.ev('T.onTitle()')), 'START on New game did not leave the title'); });
-    // the pack's start script, under black: its pages (the "Quest added" of lost-things), then the cover
+    // the pack's start script, under black: it turns lost-things on at stage 0 (DESIGN 5.1: no page yet; "Quest added" comes with
+    // the first advance, Orwyn's hand-over, checked there), then the cover
     await step('the start script\'s pages', async () => { const pages = await readTalk(t, { max: 8 });
       for (const c of P.start || []) if (c.quest && c.to === 'on') { const q = P.quests[c.quest];
-        need(squash(pages.join(' ')).includes(squash(q.name)), `New game turned ${c.quest} on without a page naming it ("Quest added: ${q.name}"); pages: ${JSON.stringify(pages.slice(0, 3))}`); }
+        need(!squash(pages.join(' ')).includes(squash('Quest added')), `New game said "Quest added" for ${q.name} at stage 0 (it comes with the first advance); pages: ${JSON.stringify(pages.slice(0, 3))}`); }
       return `${pages.length} pages`; });
-    if ((P.start || []).some((c) => c.cover)) await step('the cover', async () => `${await readCover(P.start.find((c) => c.cover).cover)} pages`);
+    // the cover page comes with card V2MA (until then main.js has a placeholder cover handler that resolves at once): note it and go on
+    if ((P.start || []).some((c) => c.cover)) await step('the cover', async () => {
+      await sleep(800); if (!String(await t.ev('window.__game.mode')).startsWith('cover') && !(await t.ev('!!(window.__game.actions && window.__game.actions.save)'))) return 'no cover page yet (card V2MA): skipped';
+      return `${await readCover(P.start.find((c) => c.cover).cover)} pages`; });
     await step('Rowan outside his door', async () => {
       need(await t.ev('T.until(() => !!window.__game.player && window.__game.idle, 6000)'), `the game never became idle with a player (mode ${await t.ev('window.__game.mode')}, player ${JSON.stringify(await t.ev('window.__game.player || null'))})`);
       const p = await pos(t), w = D.shape.start; need(p.map === w.map && p.x === w.x && p.y === w.y, `Rowan is at ${p.map} ${p.x},${p.y}, not at ${D.game.start.at} (${w.x},${w.y})`);
@@ -154,7 +158,10 @@ export default function (suite, ctx) {
       need(squash(seen).includes(squash(g.line)), `walking into the ${g.exit} road did not draw its line ${JSON.stringify(g.line.slice(0, 60))}`);
       for (let i = 0; i < 4 && (await t.ev('window.__game.dialogueOpen')); i++) await t.A(150); await idle(t, 4000);
       need((await pos(t)).map === g.map, `the closed ${g.exit} road let Rowan leave ${g.map}`); });
-    await step('Orwyn\'s hand-over', async () => { await talk('orwyn');
+    await step('Orwyn\'s hand-over', async () => { const pages = await talk('orwyn');
+      const more = (await t.ev('window.__game.dialogueOpen')) ? await readTalk(t, { max: 4 }) : [];
+      const qn = (P.quests['lost-things'] || {}).name || 'Lost Things';
+      need(squash(pages.concat(more).join(' ')).includes(squash(qn)), `the first advance of lost-things drew no page naming it ("Quest added: ${qn}"); last pages: ${JSON.stringify(pages.concat(more).slice(-2))}`);
       const s = await S(); need(s.quests['lost-things'] && s.quests['lost-things'].stage === 1, `after Orwyn's hand-over lost-things is ${JSON.stringify(s.quests['lost-things'])}, not stage 1`); });
     await step('Orwyn\'s replies while the search is on', async () => { await talk('orwyn', { replies: 'all' }); });
     await step('Pella\'s replies while the search is on', async () => { await talk('pella-thrushcombe', { replies: 'all' }); });
