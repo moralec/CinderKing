@@ -1,0 +1,17 @@
+{
+ "map": "brindlemere",
+ "window": {
+  "x": 7,
+  "y": 15,
+  "w": 24,
+  "h": 16
+ },
+ "model": "google/gemini-3.1-flash-image",
+ "refs": [
+  "/home/moralec/Work/CinderKing/board/designs/painted-map-test/runs/v3/plan-4x.png",
+  "/home/moralec/Work/CinderKing/board/designs/painted-map-test/runs/v3/anchor1-4x.png",
+  "/home/moralec/Work/CinderKing/board/designs/painted-map-test/runs/v3/anchor2-4x.png",
+  "/home/moralec/Work/CinderKing/board/designs/painted-map-test/runs/v3/cover-1024.png"
+ ],
+ "variant": "v3"
+}
