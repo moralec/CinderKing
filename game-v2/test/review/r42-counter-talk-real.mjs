@@ -1,7 +1,8 @@
 // r42: talking across a counter in the real game (author, 27 Nov: "we need to make sure that the bars themselves is something you can
 // activate to talk to the characters"). From New game: outside the Kettle's door in Brindlemere, the arrow into the door, up the lane
 // to the bar, A: Pella's words are drawn on the box; the same at Fenn's Store with Mabel behind her counter. Keys only once outside
-// each door. Real game, headless Chromium. Run from game-v2/: node test/review/r42-counter-talk-real.mjs
+// each door. Then (27 Nov, "Anywhere standing next to the bar") along the lane to the far end of the counter, away from the keeper,
+// and A there still draws their words. Real game, headless Chromium. Run from game-v2/: node test/review/r42-counter-talk-real.mjs
 import { harness } from './_lib.mjs';
 import { openReal } from './_game.mjs';
 const T = harness('review-r42-counter-talk-real');
@@ -12,7 +13,7 @@ const where = () => g.ev('return {...window.__game.player};');
 const key = async (k) => { await g.press(k); await g.wait(60); await g.idle(4000); };
 const squash = (s) => String(s).toLowerCase().replace(/[^a-z0-9]/g, '');
 try {
-  for (const [door, room, who, bar] of [['kettle', 'brass-kettle', 'pella-thrushcombe', { x: 9, y: 5 }], ['fenn', 'fenn-store', 'mabel-fenn', { x: 8, y: 5 }]]) {
+  for (const [door, room, who, bar0, farX] of [['kettle', 'brass-kettle', 'pella-thrushcombe', { x: 9, y: 5 }, 12], ['fenn', 'fenn-store', 'mabel-fenn', { x: 8, y: 5 }, 11]]) {
     // outside the door, then the arrow into it (the door cell is next to its out cell)
     const dir = await g.ev(`const e = __main.engine; await e.walk.enter('brindlemere#${door}', null);
       const d = e.map.current().doors['${door}']; return d.y < d.out.y ? 'up' : d.y > d.out.y ? 'down' : d.x < d.out.x ? 'left' : 'right';`);
@@ -21,9 +22,12 @@ try {
     let p = await where();
     T.must(p.map === room, `the arrow ${dir} into Brindlemere's ${door} door leads into ${room} (at ${JSON.stringify(p)})`);
     if (p.map !== room) continue;
+    const bar = { x: farX, y: bar0.y };
     // up the lane to the bar: the lane is clear, so only up (and sideways onto the bar's column if the doorway put him beside it)
-    for (let i = 0; i < 4 && p.x !== bar.x; i++) { await key(p.x < bar.x ? 'ArrowRight' : 'ArrowLeft'); p = await where(); }
-    for (let i = 0; i < 14 && p.y > bar.y; i++) { await key('ArrowUp'); p = await where(); }
+    for (let i = 0; i < 4 && p.x !== bar0.x; i++) { await key(p.x < bar0.x ? 'ArrowRight' : 'ArrowLeft'); p = await where(); }
+    for (let i = 0; i < 14 && p.y > bar0.y; i++) { await key('ArrowUp'); p = await where(); }
+    // along the lane in front of the counter to its far end (the keeper is not across from it)
+    for (let i = 0; i < 6 && p.x < farX; i++) { await key('ArrowRight'); p = await where(); }
     await key('ArrowUp');   // against the counter: he only turns
     p = await where();
     T.must(p.x === bar.x && p.y === bar.y && p.facing === 'up', `Rowan stands at the ${room} counter ${bar.x},${bar.y} facing up (at ${JSON.stringify(p)})`);

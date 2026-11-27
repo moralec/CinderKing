@@ -192,7 +192,7 @@ export default function (suite, ctx) {
     await step('wearing the gear', async () => {
       need(await t.ev('"menuOpen" in window.__game'), 'no Start menu in the hook (pages/menu.js, card v2-pages-a)');
       await t.menu('Gear'); await t.A(200);
-      for (const id of ['rapier', 'leather-armor', 'shield']) { const nm = (D.item[id] || {}).name || id; if (await t.cursorTo(new RegExp(nm.slice(0, 10), 'i'), { max: 12 })) await t.A(200); }
+      for (const id of ['rapier', 'leather-armor', 'shield']) { const nm = (D.item[id] || {}).name || id; if (await t.cursorTo(new RegExp(nm.slice(0, 10), 'i'), { max: 12 })) { await t.A(250); await t.A(250); } } // V2IC: A opens the item card, A again wears it
       for (let i = 0; i < 4; i++) await t.B(150); model.armed = true;
       const t0 = Date.now(); let seen = ''; while (Date.now() - t0 < 3000 && !/fits/i.test(seen)) { seen = await allText(t); await sleep(80); }
       need(/it fits/i.test(seen), 'wearing the gear did not show the hint "It fits. Almost."'); });

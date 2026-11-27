@@ -175,12 +175,29 @@ export function createWalk(engine) {
         const tx = rowan.x + dx;
         const ty = rowan.y + dy;
         let o = engine.actors.at(tx, ty);
-        // Nothing on a counter cell: the person on its far side (across one or two counter cells) is talked to (A2, 27 Nov).
+        // Nothing on a counter cell: the person behind that counter anywhere along it is talked to (A2, 27 Nov: "anywhere standing
+        // next to the bar"). The counter is the connected run of counter cells holding the faced cell; the keeper stands on a cell next
+        // to the run on its far side (a run cell + Rowan's facing, not itself a counter cell); of several, the nearest to the faced cell.
         if (!o && counterAt(engine.map.current(), tx, ty)) {
-          let fx = tx + dx, fy = ty + dy;
-          if (counterAt(engine.map.current(), fx, fy)) { fx += dx; fy += dy; }
-          const p = engine.actors.at(fx, fy);
-          if (p && p.kind === 'person') o = p;
+          const m = engine.map.current();
+          const run = new Set([`${tx},${ty}`]);
+          const todo = [[tx, ty]];
+          while (todo.length) {
+            const [cx0, cy0] = todo.pop();
+            for (const [nx, ny] of [[cx0 + 1, cy0], [cx0 - 1, cy0], [cx0, cy0 + 1], [cx0, cy0 - 1]]) {
+              if (!run.has(`${nx},${ny}`) && counterAt(m, nx, ny)) { run.add(`${nx},${ny}`); todo.push([nx, ny]); }
+            }
+          }
+          let best = null, bestD = Infinity;
+          for (const key of run) {
+            const [cx0, cy0] = key.split(',').map(Number);
+            const fx = cx0 + dx, fy = cy0 + dy;
+            if (run.has(`${fx},${fy}`)) continue;
+            const p = engine.actors.at(fx, fy);
+            const d = Math.abs(fx - tx) + Math.abs(fy - ty);
+            if (p && p.kind === 'person' && p.id !== 'rowan' && d < bestD) { best = p; bestD = d; }
+          }
+          if (best) o = best;
         }
         if (!o) return;
         if (o.kind === 'person') {

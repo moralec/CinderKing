@@ -2,6 +2,7 @@
 // you can activate to talk to the characters"). The map file marks the bar's cells as `counter` objects (APPENDIX-A A2, amendment of
 // 27 Nov); core/tiled.js reads them (map.counters, counterAt) and they stay solid; A facing a counter cell talks to the person on its
 // far side (one or two counter cells deep), as if Rowan faced them; a thing on the counter still takes A first (systems/walk.js).
+// Anywhere along the counter (27 Nov, "Anywhere standing next to the bar"): the connected run of counter cells, its keeper on the far side.
 // Node: the real exported room files + the real walk with a small stand-in engine. Run from game-v2/: node test/review/r41-counter-talk.mjs
 import fs from 'node:fs';
 import {harness, load, fresh} from './_lib.mjs';
@@ -44,7 +45,7 @@ function engineFor(map, actors) {
     },
     fx: {overlay() {}, isBlack: () => false, async fade() {}},
     content: {maps: {[map.id]: map}, overlays: {}, pack: {places: [], things: [{id: 'tankard', at: 'elsewhere#x', says: [{pages: ['A tankard, still wet.']}]}],
-      talks: {pella: [{greet: ['Evening, love.']}]}, quests: {}}},
+      talks: {pella: [{greet: ['Evening, love.']}], mabel: [{greet: ['Fenn\'s, what can I get you?']}], dorrin: [{greet: ['Not me, friend.']}]}, quests: {}}},
     state: {...fresh(), seen: {lines: {}}},
     runner: {running: () => false, async run(script) { for (const c of script) if (c.say) said.push({who: c.who || null, pages: c.say}); }},
     talk: {async say() {}, async choose() { return 0; }},
@@ -73,5 +74,26 @@ if (kettle) {
   // a solid cell that is not a counter (a wall post 1,5): nobody is talked to across it
   const e3 = engineFor(kettle, [{id: 'rowan', kind: 'person', x: 2, y: 5, facing: 'left'}, {...pella(), x: 0, y: 5}]); await e3.walk.mode.press('a');
   T.must(e3.said.length === 0, `across a solid cell that is no counter, A talks to nobody (said ${JSON.stringify(e3.said)})`);
+  // anywhere along the bar (author, 27 Nov: "Anywhere standing next to the bar"): from each cell in front of the Kettle's bar
+  // (5..12, row 5, facing up), A talks to Pella behind it at 9,3 (the counter is the connected run of counter cells; the keeper
+  // stands next to it on the far side)
+  for (let x = 5; x <= 12; x++) {
+    const e4 = engineFor(kettle, [{id: 'rowan', kind: 'person', x, y: 5, facing: 'up'}, pella()]); await e4.walk.mode.press('a');
+    T.must(e4.said.length === 1 && e4.said[0].who === 'pella', `the Kettle: from ${x},5 facing the bar (${x},4), A talks to Pella at 9,3 (said ${JSON.stringify(e4.said)})`);
+  }
+  // of two people behind the bar, the one nearest the faced cell is talked to
+  const e5 = engineFor(kettle, [{id: 'rowan', kind: 'person', x: 7, y: 5, facing: 'up'}, pella(), {id: 'dorrin', kind: 'person', x: 6, y: 3}]); await e5.walk.mode.press('a');
+  T.must(e5.said.length === 1 && e5.said[0].who === 'dorrin', `two behind the bar: from 7,5 the nearer (6,3) is talked to, not Pella at 9,3 (said ${JSON.stringify(e5.said)})`);
+  // a person on Rowan's own side of the bar is not its keeper
+  const e6 = engineFor(kettle, [{id: 'rowan', kind: 'person', x: 12, y: 5, facing: 'up'}, {id: 'dorrin', kind: 'person', x: 10, y: 5}]); await e6.walk.mode.press('a');
+  T.must(e6.said.length === 0, `a person on Rowan's side of the bar is not talked to across it (said ${JSON.stringify(e6.said)})`);
 } else T.must(false, 'brass-kettle.tmj does not parse');
+const fenn = (() => { try { return tiled.parseMap(tmj('fenn-store')); } catch { return null; } })();
+if (fenn) {
+  // from each cell in front of Fenn's counter (5..11, row 5, facing up), A talks to Mabel behind it at 8,3
+  for (let x = 5; x <= 11; x++) {
+    const e = engineFor(fenn, [{id: 'rowan', kind: 'person', x, y: 5, facing: 'up'}, {id: 'mabel', kind: 'person', x: 8, y: 3, facing: 'down'}]); await e.walk.mode.press('a');
+    T.must(e.said.length === 1 && e.said[0].who === 'mabel', `Fenn's Store: from ${x},5 facing the counter (${x},4), A talks to Mabel at 8,3 (said ${JSON.stringify(e.said)})`);
+  }
+} else T.must(false, 'fenn-store.tmj does not parse');
 T.end();
