@@ -7,7 +7,8 @@
    "kind": "potion",
    "icon": "ui:bottle",
    "desc": "A little bottle of Orwyn's moonpetal draught.",
-   "quest": true
+   "quest": true,
+   "use_note": "Orwyn's moonpetal draught. He says I'll need it more than he will."
   },
   {
    "id": "fathers-note",
@@ -24,7 +25,9 @@
    "kind": "key",
    "icon": "ui:key",
    "desc": "A little brass key. It was my father's.",
-   "quest": true
+   "quest": true,
+   "use_note": "It should open Father's old chest by my bed.",
+   "used_note": "It opened Father's chest. His gear is mine now."
   },
   {
    "id": "healing-draught",

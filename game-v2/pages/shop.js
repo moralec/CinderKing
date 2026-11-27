@@ -1,7 +1,7 @@
 import { group, panel, label, list } from './parts.js';
 import { wares, buy, sell, sellPrice } from '../core/shop-rules.js';
 import { rows as bagRows } from '../core/bag.js';
-import { derive, whatIf } from '../core/hero.js';
+import { openItemCard } from './itemcard.js';
 
 /** Substitute {key} placeholders in a template string. */
 function tpl(s, v) {
@@ -72,21 +72,16 @@ export async function openShop(engine, { shop }) {
   // Empty-list label at the list corner
   const emptyLabel = g.add(label(engine, [L.list[0], L.list[1]], ''));
 
-  // Question state: -1 means no question asked
-  let askedIndex = -1;
-
   // Sell list state
   let sellList = false;
 
-  function dropQuestion() {
-    if (askedIndex >= 0) {
-      lines[0].set('');
-      askedIndex = -1;
-    }
-  }
-
   function updateGold() {
     goldLabel.set(tpl(T.gold, { gold: Math.floor(engine.state.gold) }));
+  }
+
+  /** Sell price helper: sellPrice(item) — item is from items[id]. */
+  function sellPriceFor(id) {
+    return sellPrice(items[id]);
   }
 
   /** Build Sell list rows from bag items (not worn), sorted by name. */
@@ -96,32 +91,7 @@ export async function openShop(engine, { shop }) {
     return bagOnly.map((r) => pricedRow(r.name + (r.count > 1 ? ' x' + r.count : ''), sellPrice(items[r.id]), L.cols));
   }
 
-  /** Write the comparison line for a wearable item on the Buy list. */
-  function writeComparison(idx) {
-    if (sellList) {
-      lines[1].set('');
-      return;
-    }
-    const w = wareList[idx];
-    if (!w) { lines[1].set(''); return; }
-    const item = items[w.id];
-    const slot = item.slot || (item.kind === 'weapon' || item.kind === 'armor' || item.kind === 'shield' ? item.kind : null);
-    if (!slot) {
-      lines[1].set('');
-      return;
-    }
-    const d = derive(engine.state.hero, items, rules);
-    const w2 = whatIf(engine.state.hero, w.id, items, rules);
-    const isWeapon = item.kind === 'weapon';
-    const diff = isWeapon ? w2.attack : w2.ac;
-    const now = isWeapon ? d.attack : d.ac;
-    const word = isWeapon ? I.atk : I.ac;
-    if (diff === 0) {
-      lines[1].set(I.same);
-    } else {
-      lines[1].set(tpl(I.compare, { what: word, now, then: now + diff }));
-    }
-  }
+
 
   function switchToSell() {
     sellList = true;
@@ -135,6 +105,10 @@ export async function openShop(engine, { shop }) {
     emptyLabel.set(rows.length === 0 ? I.empty : '');
   }
 
+  function dropQuestion() {
+    lines[0].set('');
+  }
+
   function switchToBuy() {
     sellList = false;
     dropQuestion();
@@ -143,51 +117,49 @@ export async function openShop(engine, { shop }) {
     theList.setRows(rows);
     theList.move(-theList.index());
     lines[0].set('');
-    writeComparison(0);            // card 658: the second line is written again on switching lists (it was left empty)
+    lines[1].set('');
     emptyLabel.set('');
   }
 
-  // Third line always shows keys; the second, what the first ware changes, from the opening (card 658)
+  // Third line always shows keys
   lines[2].set(T.keys);
-  writeComparison(0);
 
-  function press(action) {
+  async function press(action) {
     if (action === 'up' || action === 'down') {
       theList.move(action === 'down' ? 1 : -1);
       dropQuestion();
-      if (sellList) {
-        lines[1].set('');
-      } else {
-        writeComparison(theList.index());
-      }
       return;
     }
     if (action === 'a') {
       if (sellList) {
-        // Sell at once
+        // Sell: open item card
         const idx = theList.index();
         const allRows = bagRows(engine.state, items);
         const bagOnly = allRows.filter((r) => !r.worn);
         if (idx < bagOnly.length) {
           const r = bagOnly[idx];
-          const result = sell(engine.state, r.id, items);
-          if (result.ok) {
-            lines[0].set(tpl(T.sold, { name: r.name, gold: result.gold }));
-          } else {
-            lines[0].set(T.cant_sell);
+          const ok = await openItemCard(engine, { id: r.id, ctx: 'sell', price: sellPriceFor(r.id) });
+          if (ok) {
+            const result = sell(engine.state, r.id, items);
+            if (result.ok) {
+              lines[0].set(tpl(T.sold, { name: r.name, gold: result.gold }));
+            } else {
+              lines[0].set(T.cant_sell);
+            }
+            updateGold();
+            // Rebuild rows (cursor stays inside new rows via setRows)
+            const newRows = buildSellRows();
+            theList.setRows(newRows);
+            emptyLabel.set(newRows.length === 0 ? I.empty : '');
           }
-          updateGold();
-          // Rebuild rows (cursor stays inside new rows via setRows)
-          const newRows = buildSellRows();
-          theList.setRows(newRows);
-          emptyLabel.set(newRows.length === 0 ? I.empty : '');
         }
       } else {
+        // Buy: open item card
         const idx = theList.index();
         if (!wareList[idx]) return;  // a shop with no wares: nothing to ask about
-        if (askedIndex === idx) {
-          // Second A on same row: buy
-          const w = wareList[idx];
+        const w = wareList[idx];
+        const ok = await openItemCard(engine, { id: w.id, ctx: 'buy', price: w.price });
+        if (ok) {
           const result = buy(engine.state, w.id, items, w.pack);
           if (result.ok) {
             lines[0].set(tpl(T.bought, { name: wareName(w) }));
@@ -195,13 +167,6 @@ export async function openShop(engine, { shop }) {
             lines[0].set(T.poor);
           }
           updateGold();
-          askedIndex = -1;
-        } else {
-          // First A (or different row): ask about current cursor
-          dropQuestion();
-          askedIndex = idx;
-          const w = wareList[idx];
-          lines[0].set(tpl(T.ask, { name: wareName(w), price: w.price }));
         }
       }
       return;
@@ -215,16 +180,12 @@ export async function openShop(engine, { shop }) {
       return;
     }
     if (action === 'b') {
-      if (askedIndex >= 0) {
-        dropQuestion();
-      } else {
-        g.destroy();
-        engine.input.pop(mode);
-        if (engine.input.top() && engine.input.top().name === 'walk' && engine.hud) {
-          engine.hud.show(true);
-        }
-        _resolve();
+      g.destroy();
+      engine.input.pop(mode);
+      if (engine.input.top() && engine.input.top().name === 'walk' && engine.hud) {
+        engine.hud.show(true);
       }
+      _resolve();
     }
   }
 

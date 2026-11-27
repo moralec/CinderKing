@@ -386,7 +386,92 @@
     221
    ]
   ],
-  "cols": 37
+  "cols": 37,
+  "gap": 16,
+  "row_cols": 34,
+  "icon_dx": 8,
+  "icon_dy": -4,
+  "icons": {
+   "potion": "ui:potion",
+   "shield": "ui:shield"
+  }
+ },
+ "card": {
+  "note": "the item card the author approved (CK-42, CK-55, CK-121; docs/designs/item-views/C-flow-v2/08-dagger-card.png, the 256x192 screen at 4x): every number of the old card x1.25 for the 320x240 screen",
+  "ground": "#b8d890",
+  "panels": [
+   [
+    5,
+    5,
+    310,
+    48
+   ],
+   [
+    5,
+    58,
+    310,
+    50
+   ],
+   [
+    5,
+    113,
+    310,
+    62
+   ],
+   [
+    5,
+    180,
+    310,
+    55
+   ]
+  ],
+  "icon": [
+   17,
+   13
+  ],
+  "icon_scale": 2,
+  "name": [
+   62,
+   14
+  ],
+  "line": [
+   62,
+   31
+  ],
+  "facts": [
+   15,
+   65
+  ],
+  "gap": 12,
+  "cols": 36,
+  "head_y": 120,
+  "cols_x": [
+   15,
+   95,
+   195
+  ],
+  "rows_y": [
+   133,
+   145,
+   157
+  ],
+  "mark_x": 295,
+  "foot": [
+   [
+    15,
+    188
+   ],
+   [
+    15,
+    203
+   ],
+   [
+    15,
+    218
+   ]
+  ],
+  "up": "#308030",
+  "down": "#c03828"
  },
  "shop": {
   "panel": [
