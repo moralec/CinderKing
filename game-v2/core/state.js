@@ -50,35 +50,32 @@ export function questStage(state, id) {
 
 /**
  * Change a quest's state.
- *  - 'on'  : start or keep a quest on at stage 1.
+ *  - 'on'  : start a quest at stage 0 (off quest); on quest is unchanged.
  *  - 'advance' : bump stage by 1 (throws if quest is off).
- *  - 'done' : mark done (start at stage 1 if off).
+ *  - 'done' : mark done (stage 0 if off).
  * Returns `{ first }` – true only when stage went from 0 to 1.
  */
 export function moveQuest(state, id, to) {
   const q = state.quests[id];
   const before = q ? q.stage : 0;
-  let first = false;
 
   if (to === 'on') {
     if (!q) {
-      state.quests[id] = { stage: 1, done: false };
-      first = true;
+      state.quests[id] = { stage: 0, done: false };
     }
   } else if (to === 'advance') {
     if (!q) throw new Error(`quest not on: "${id}"`);
     q.stage += 1;
   } else if (to === 'done') {
     if (!q) {
-      state.quests[id] = { stage: 1, done: true };
-      first = true;
+      state.quests[id] = { stage: 0, done: true };
     } else {
       q.done = true;
     }
   }
 
   const after = state.quests[id].stage;
-  if (before === 0 && after === 1) first = true;
+  const first = before === 0 && after === 1;
   return { first };
 }
 

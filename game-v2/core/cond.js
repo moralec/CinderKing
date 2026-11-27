@@ -1,0 +1,133 @@
+/** core/cond.js – parse a condition string into a structured object. */
+
+/**
+ * Parse a condition text into {form, id, a, b, inner}.
+ * Throws Error('unknown condition: "<text>"') for anything unrecognized.
+ */
+export function parse(text) {
+  // ── armed (no arguments) ────────────────────────────────────
+  if (text === 'armed') return { form: 'armed' };
+
+  // ── not:<condition> (recursive) ─────────────────────────────
+  if (text.startsWith('not:')) {
+    const inner = parse(text.slice(4));
+    return { form: 'not', inner };
+  }
+
+  // ── chapter-<N> ─────────────────────────────────────────────
+  const mChapter = /^chapter-(\d+)$/.exec(text);
+  if (mChapter) return { form: 'chapter', a: Number(mChapter[1]) };
+
+  // ── done:<quest> / active:<quest> ───────────────────────────
+  const mDone = /^done:(.+)$/.exec(text);
+  if (mDone) return { form: 'done', id: mDone[1] };
+
+  const mActive = /^active:(.+)$/.exec(text);
+  if (mActive) return { form: 'active', id: mActive[1] };
+
+  // ── stage:<quest>:<n> or stage:<quest>:<a>-<b> ──────────────
+  const mStage = /^stage:(.+):(\d+)-(\d+)$/.exec(text);
+  if (mStage) return { form: 'stage', id: mStage[1], a: Number(mStage[2]), b: Number(mStage[3]) };
+
+  const mStageN = /^stage:(.+):(\d+)$/.exec(text);
+  if (mStageN) return { form: 'stage', id: mStageN[1], a: Number(mStageN[2]), b: Number(mStageN[2]) };
+
+  // ── has:<item> / used:<id> ──────────────────────────────────
+  const mHas = /^has:(.+)$/.exec(text);
+  if (mHas) return { form: 'has', id: mHas[1] };
+
+  const mUsed = /^used:(.+)$/.exec(text);
+  if (mUsed) return { form: 'used', id: mUsed[1] };
+
+  // ── gold:<n> ────────────────────────────────────────────────
+  const mGold = /^gold:(\d+)$/.exec(text);
+  if (mGold) return { form: 'gold', a: Number(mGold[1]) };
+
+  // ── plain flag (lowercase letters, digits, hyphens; starts letter/digit) ──
+  if (/^[a-z0-9][a-z0-9-]*$/.test(text)) return { form: 'flag', id: text };
+
+  // ── nothing matched ─────────────────────────────────────────
+  throw new Error('unknown condition: "' + text + '"');
+}
+
+/** Evaluate a condition (string, list, null/undefined/[]) against state. */
+import { has, armed } from './bag.js';
+
+export function cond(when, state, quests) {
+  // null, undefined, or [] → true
+  if (when == null || when === []) return true;
+
+  // list of conditions → all must be true
+  if (Array.isArray(when)) {
+    return when.every(function (c) {
+      return cond(c, state, quests);
+    });
+  }
+
+  // single string → parse and evaluate
+  const p = parse(when);
+  return evaluate(p, state, quests);
+}
+
+function evaluate(p, state, quests) {
+  switch (p.form) {
+
+    // ── flag ──────────────────────────────────────────────────
+    case 'flag':
+      return state.flags.includes(p.id);
+
+    // ── done:<quest> ──────────────────────────────────────────
+    case 'done': {
+      const q = state.quests[p.id];
+      return !!q && q.done;
+    }
+
+    // ── active:<quest> ────────────────────────────────────────
+    case 'active': {
+      const q = state.quests[p.id];
+      return !!q && !q.done;
+    }
+
+    // ── stage:<quest>:<a>-<b> ─────────────────────────────────
+    case 'stage': {
+      const q = state.quests[p.id];
+      if (!q || q.done) return false;
+      return p.a <= q.stage && q.stage <= p.b;
+    }
+
+    // ── chapter-N ─────────────────────────────────────────────
+    case 'chapter': {
+      for (const qid of Object.keys(quests)) {
+        const qdef = quests[qid];
+        if (qdef.kind === 'main' && qdef.chapter === p.a) {
+          const q = state.quests[qid];
+          if (q && (q.stage > 0 || q.done)) return true;
+        }
+      }
+      return false;
+    }
+
+    // ── not:<condition> ───────────────────────────────────────
+    case 'not':
+      return !evaluate(p.inner, state, quests);
+
+    // ── has:<item> ────────────────────────────────────────────
+    case 'has':
+      return has(state, p.id);
+
+    // ── used:<id> ─────────────────────────────────────────────
+    case 'used':
+      return state.used.includes(p.id);
+
+    // ── armed ─────────────────────────────────────────────────
+    case 'armed':
+      return armed(state);
+
+    // ── gold:<n> ──────────────────────────────────────────────
+    case 'gold':
+      return state.gold >= p.a;
+
+    default:
+      throw new Error('unknown condition form: "' + p.form + '"');
+  }
+}
