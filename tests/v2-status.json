@@ -2,9 +2,9 @@
  "status": 1,
  "note": "Every test id of the suite on engine v2 (job T-01, DESIGN 8.1): kept (runs unchanged), re-pointed (same question, asked of the new data: `source`), waiting (`until` the card, milestone or chapter that brings it back), retired (`why`), or new (a v2 test). `needs` names capabilities probed on the running build (a page expression on window.__game, or a data expression on loadData's result): a test whose needs are not all there is WAIT, and it turns on by itself when they are. tests/run.mjs --v2 refuses to run while a registered id is missing here. Enumerated with `node tests/run.mjs --list` on game/ (v0.7), 27 Nov 2026, plus balance.calibration (--calibrate only).",
  "counts": {
-  "retired": 24,
+  "retired": 25,
   "re-pointed": 38,
-  "kept": 19,
+  "kept": 18,
   "waiting": 40,
   "new": 8
  },
@@ -142,8 +142,8 @@
    "brings": "a pack with a boss battle (Chapter 1)"
   },
   "two_lands": {
-   "data": "Object.keys(D.backdrops || {}).length > 2",
-   "brings": "a second land (Chapter 1)"
+   "data": "new Set(D.world.zones.map(z => z.biome)).size > 1",
+   "brings": "a second land (Chapter 1): two biomes among the maps (backdrops.json's top-level keys counted note, horizon, default and biomes as lands; V2-TRIAGE)"
   },
   "loot_data": {
    "data": "false",
@@ -323,14 +323,8 @@
    "why": "reads the Credits page from the title (pages/title.js openCredits, words from data/texts.json credits)"
   },
   "credits.kenney": {
-   "status": "kept",
-   "until": "pages",
-   "card": "v2-pages-a (store, title, menu)",
-   "needs": [
-    "title",
-    "credits_text"
-   ],
-   "why": "reads the Credits page from the title (pages/title.js openCredits, words from data/texts.json credits)"
+   "status": "retired",
+   "why": "game-v2 ships no Kenney art: the Kenney line was dropped from data/texts.json credits on purpose (PROVENANCE.md, game-v2/data 27 Nov); the CC0 foe pictures are credited as Dungeon Crawl Stone Soup, a line still awaiting the author's word (V2-TRIAGE, class c)"
   },
   "credits.font": {
    "status": "kept",
@@ -452,7 +446,7 @@
   },
   "ui.title.new": {
    "status": "re-pointed",
-   "source": "the start from game.json start.at (loadData's stand-in world.zones) instead of the hook's world.zones",
+   "source": "the start from game.json start.at (loadData's stand-in world.zones) instead of the hook's world.zones, after the start script's pages and the Prologue cover",
    "until": "pages",
    "card": "v2-pages-a (store, title, menu)",
    "needs": [
@@ -739,7 +733,7 @@
   },
   "ui.battle.portrait": {
    "status": "re-pointed",
-   "source": "foes from data/srd/monsters.json and the pack's encounters (A4.6) instead of world.zones creatures",
+   "source": "foes from data/srd/monsters.json and the pack's encounters (A4.6) instead of world.zones creatures; on v2 the portrait is told by its sheet and size (gfx/draw.js drawn() lists no frame, so the frame is not checked) and the foe without a portrait is not fought (systems/battle.js refuses it: no old picture to keep)",
    "until": "battle",
    "card": "v2-battle-a (battle, defeat)",
    "needs": [

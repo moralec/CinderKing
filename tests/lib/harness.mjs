@@ -149,6 +149,14 @@ const HELPERS_V2 = `Object.assign(window.T, {
   view() { const s = window.__game.screen; return { w: s.w, h: s.h, map: s.h, panel: s.h, box: s.h - 4, strip: false, scale: s.scale }; },
   offscreen() { const V = T.view(); return T.texts().filter(a => a.x < 0 || a.y < 0 || a.x + a.w > V.w || a.y + a.h > V.h).map(a => JSON.stringify(a.text.slice(0, 24)) + ' at ' + a.x + ',' + a.y + ' size ' + a.w + 'x' + a.h); },
   spills() { return []; },
+  // how many of a thing the bag holds: v2's inventory is rows {id, name, count, worn, kind} (core/bag.js rows), worn rows not counted
+  has(name) { return window.__game.inventory.filter(r => r && r.name === name && !r.worn).reduce((n, r) => n + r.count, 0); },
+  // the things in the bag, counted (a row of 2 potions is 2): what inventory.length counts on the old build
+  bagCount() { return window.__game.inventory.reduce((n, r) => n + (r.worn ? 0 : r.count), 0); },
+  // close whatever is open; a battle is ended with winBattle (set-up only), or, on a build without it, left with B and A
+  shut() { const g = window.__game, a = g.actions;
+    for (let i = 0; i < 400; i++) { if (g.dialogueOpen) a.pressA(); else if (g.battle && g.battle.active) { if (typeof a.winBattle !== 'function' || !a.winBattle()) a.pressA(); }
+      else if (g.shop || g.menuOpen) a.pressB(); else return true; } return false; },
   // the words of a layer as drawn, top to bottom (the conversation box is the layer 'box')
   layerText(layer) { return T.texts().filter(t => t.layer === layer).sort((a, b) => a.y - b.y || a.x - b.x).map(t => t.text).join('\\n'); },
   // a cell Rowan cannot step on: the hook's blocked(x, y) on the current map when it has one; else the map file's walk grid (solid,

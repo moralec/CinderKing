@@ -154,7 +154,7 @@ export function createWalk(engine) {
    */
   const press = async (action) => {
     let onFreeCell = false;
-    let ranBefore = 0;
+    let fought = false; // a fight started on this step: running stops (V2SF used the test fixture's engine.ran, which the real engine lacks)
     // While busy nothing else starts (a drain here would run a script under a step or a fade); an arrow is kept only if Rowan is
     // mid-step (see `pending`).
     if (_busy) {
@@ -409,7 +409,7 @@ export function createWalk(engine) {
       }
 
       // 6. Free cell: step and update state.
-      ranBefore = engine.ran.length;
+      fought = false;
       onFreeCell = await stepRowan(dir);
       setAt(state, m.id, tx, ty, dir);
 
@@ -420,6 +420,7 @@ export function createWalk(engine) {
           const enc = encounterFor(pack, m.id, zones, state);
           if (enc !== null && engine.rng.chance(enc.rate)) {
             const foe = enc.foes[engine.rng.int(enc.foes.length)];
+            fought = true;
             await engine.battle.fight(foe, { backdrop: enc.backdrop ?? null });
             // a lost fight may have moved him home: work the map out again, refresh the HUD (gold, XP), fade in if left black
             await afterScript();
@@ -430,7 +431,7 @@ export function createWalk(engine) {
       _busy = false;
     }
     // Running on: chain the next step when on a free cell, still running, direction still held, no fight.
-    if (!pending && onFreeCell && engine.ran.length === ranBefore && engine.input.down && engine.input.down('b') && engine.input.down(dir)) {
+    if (!pending && onFreeCell && !fought && engine.input.down && engine.input.down('b') && engine.input.down(dir)) {
       await press(dir);
     }
     if (pending) {

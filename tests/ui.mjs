@@ -6,6 +6,7 @@
 import { KEY, sleep, sigDist } from './lib/harness.mjs';
 import { offersRest, isSettlement } from './data.mjs';
 import { helpers } from './lib/gate.mjs';
+import { resolve as resolveV2 } from './lib/v2data.mjs';
 
 const esc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 const row = (name) => new RegExp(esc(name.slice(0, 10)), 'i');          // a row may cut a long name: its first 10 letters
@@ -16,6 +17,11 @@ const hook = (t, e) => t.ev(`window.__game.${e}`);
 let V2WORLD = null;
 const zonesOf = (t) => (t.v2 ? Promise.resolve(V2WORLD.zones) : hook(t, 'world.zones'));
 const carried = (t, name) => t.ev(`T.has(${JSON.stringify(name)})`);
+/** A through the open conversation box; the words of each page (v2: the box's drawn words, the hook has no lastMessage) */
+async function readTold(t, max = 40) { if (!t.v2) return t.readAll(max); const told = [];
+  for (let i = 0; i < max; i++) { const st = await t.state(); if (!st.dialogue) { if (st.idle || st.battle || st.menu) break; await sleep(40); continue; } told.push(await t.ev(`T.layerText('box')`)); await t.A(60); }
+  return told; }
+const lostRe = /^(lose|lost)$/;   // the result of a lost fight: 'lose' on the old build, 'lost' on v2 (systems/battle.js)
 
 /** texts that lie over each other, leave the canvas, or run from the view into the status strip */
 async function layout(t, where) {
@@ -47,17 +53,28 @@ async function cmd(t, word, oldKey) {
 }
 /** in a battle: drink with the keys. Item on the command menu opens the list of the bag, A takes the row. (Old screen: START.) */
 async function drink(t, name) {
-  const n0 = await t.ev(`window.__game.inventory.length`);
+  const n0 = await bagCount(t);
   await cmd(t, 'Item', KEY.START);
-  if ((await t.ev(`window.__game.inventory.length`)) < n0) return true;
-  if (name && (await t.cursorTo(row(name), { max: 12 }))) { await t.A(200); if ((await t.ev(`window.__game.inventory.length`)) < n0) return true; }
+  if ((await bagCount(t)) < n0) return true;
+  if (name && (await t.cursorTo(row(name), { max: 12 }))) { await t.A(200); if ((await bagCount(t)) < n0) return true; }
   return false;
 }
+/** the things in the bag, counted: on v2 the inventory is rows with a count (two potions are one row), on the old build a list of names */
+const bagCount = (t) => t.ev(t.v2 ? 'T.bagCount()' : 'window.__game.inventory.length');
+/** v2: a wear set-up (actions.equip) fires the pack's `wear` triggers (P: the hint "It fits. Almost."), which wait for the next key
+ *  on the map: a B (nothing else on the map) lets them run, then the game is idle again before the test's own keys */
+const settle = async (t) => { if (!t.v2) return; await t.B(80); await t.ev('T.idle(6000)'); await sleep(50); };
 async function openShop(t, id) {
   const m = await t.ev(`window.__game.npcs.find(n => n.id === ${JSON.stringify(id)})`); t.must(m, `the merchant ${id} is not in the game`);
   await press(t, m); await t.readAll();
   t.must((await t.state()).shop, `A on the merchant ${id} and A through the greeting opened no shop (window.__game.shop is null)`);
 }
+/** is a drawn picture the battle's foe? old build: any UI picture drawn at 2x or more; v2 (drawn() lists no scale or frame): a picture
+ *  of the portrait sheet of data/battle.json */
+const foePic = (D) => (D.v2 ? (x) => !!D.portraits && x.key === D.portraits.sheet : (x) => x.scene === 'UI' && x.scale >= 2);
+/** v2: the foe of the start pack's first `battle` command (a script step { battle: <monster id> }) */
+function packFoe(D) { let id = null; const walk = (o) => { if (id) return; if (Array.isArray(o)) o.forEach(walk); else if (o && typeof o === 'object') { if (typeof o.battle === 'string' && D.mon[o.battle]) { id = o.battle; return; } Object.values(o).forEach(walk); } };
+  walk(D.pack || {}); return id; }
 /** what the page says of the row under the cursor: the page itself, or else the item card that A opens on it (B then goes back) */
 async function peek(t, read, ok) { let v = await read(); if (ok(v)) return v; await t.A(200); v = await read(); await t.B(200); return v; }
 
@@ -71,9 +88,9 @@ export default function (suite, { data: D }) {
     .filter((id) => D.item[id]);
   // the gear the story gives before chapter 1 (meta.start.tutorial): a hero who starts empty-handed is armed as the tutorial arms him
   const TUTORIAL = ((W.meta.start && W.meta.start.tutorial) || []).filter((id) => D.item[id] && ['weapon', 'armor'].includes(D.item[id].kind));   // the weapon and the armour
-  const arm = (t) => setup(t, `for (const id of ${JSON.stringify(TUTORIAL)}) { const h = window.__game.party[0]; if (!Object.values(h.equipment).includes(id) && a.addItem(id)) a.equip(id); }`);
+  const arm = async (t) => { await setup(t, `for (const id of ${JSON.stringify(TUTORIAL)}) { const h = window.__game.party[0]; if (!Object.values(h.equipment).includes(id) && a.addItem(id)) a.equip(id); }`); await settle(t); };
   const fill = async (t) => { await arm(t); return setup(t, `for (const id of ${JSON.stringify(BAG)}) a.addItem(id); a.setEncounters(false)`); };
-  const bagNames = [...new Set(BAG.map((id) => D.item[id].name))];
+  const bagNames = [...new Set([...BAG, ...(D.v2 ? TUTORIAL : [])].map((id) => D.item[id].name))];   // what fill() leaves carried or worn
 
   // ---------------------------------------------------------------- title
   suite.test('ui.title.new', 'title: a fresh page shows the title; START starts a new game in the start zone', async (t) => {
@@ -82,6 +99,8 @@ export default function (suite, { data: D }) {
     const bad = await layout(t, 'title'); t.must(!bad.length, bad.join(' | '));
     await t.START(250);
     t.must(!(await t.ev('T.onTitle()')), 'START does not leave the title');
+    // v2: a new game runs the pack's start script (its pages, then the Prologue's cover, a page mode): read through as play() does
+    if (t.v2) { await t.ev('T.idle()'); for (let i = 0; i < 4 && (await t.ev('TA.intro() || !!window.__game.dialogueOpen')); i++) { await t.pastIntro(); await t.readAll(); } await t.ev('T.idle()'); }
     const st = await t.state(), want = (await zonesOf(t)).find((z) => z.id === startZone).map;
     t.must(st.map === want && st.idle && !st.dialogue && !st.menu, `after START the game is not ready in the start zone: ${JSON.stringify({ map: st.map, idle: st.idle, dialogue: st.dialogue, menu: st.menu })}`);
   });
@@ -188,7 +207,7 @@ export default function (suite, { data: D }) {
   });
 
   suite.test('ui.items.unequip', 'Items: worn gear is in the list too, and A on it takes it off', async (t) => {
-    await t.play(); await fill(t); await setup(t, `a.equip('shield')`);
+    await t.play(); await fill(t); await setup(t, `a.equip('shield')`); await settle(t);
     const sh = D.item.shield, h0 = await t.ev('T.hero()'); t.must(h0.equipment.shield === 'shield', 'set-up: the shield is not worn');
     await itemsList(t, [...bagNames, sh.name]);
     t.must(await t.cursorTo(row(sh.name), { max: 24 }), `worn gear is not in the list: the cursor never reaches a row "${sh.name}"`);
@@ -320,7 +339,8 @@ export default function (suite, { data: D }) {
       await t.ev('TA.setHp(T.hero().maxHp)');
       t.must(await hook(t, `actions.forceBattle(${JSON.stringify(weak.id)})`), 'set-up: forceBattle returned false'); await sleep(60);
       await cmd(t, 'Run', KEY.B); await t.readAll();
-      const st = await t.state(); if (st.battle) failed++; else if (st.result === 'fled') fled++; else if (st.result === 'lose') failed++;
+      // the result first: a v2 battle tells the flight and waits for A on the battle screen (still active, result 'fled')
+      const st = await t.state(); if (st.result === 'fled') fled++; else if (st.battle || lostRe.test(st.result)) failed++;
       await setup(t, 'T.shut()'); await t.ev('T.idle()');
     }
     t.must(failed > 0 && fled > 0, `${fled} of ${fled + failed} tries to run got away, ${failed} failed: ${failed ? 'running never works' : 'running always works, so no fight has to be fought'}`);
@@ -342,19 +362,22 @@ export default function (suite, { data: D }) {
   suite.test('ui.defeat.price', 'defeat: a lost battle costs something (gold, things or HP) and the hero wakes in a settlement, not where he fell', async (t) => {
     await t.play(); await setup(t, `a.setEncounters(false); a.addGold(100); a.addItem('dagger')`);
     const zones = await zonesOf(t), safe = new Set(zones.filter((z) => isSettlement(W.zones.find((d) => d.id === z.id))).map((z) => z.map));
-    const wild = zones.find((z) => !safe.has(z.map)); await t.ev(`T.go(${JSON.stringify(wild.map)})`);
-    const s0 = await t.state(), n0 = await hook(t, 'inventory.length');
+    // v2: the Prologue has no wild land (every map is Brindlemere or a room of it); fights come from its wheat, so he loses on the start map
+    const wild = t.v2 ? null : zones.find((z) => !safe.has(z.map)); if (wild) await t.ev(`T.go(${JSON.stringify(wild.map)})`);
+    const homeAt = t.v2 ? resolveV2(D, D.game.start.home) : null;
+    const s0 = await t.state(), n0 = await bagCount(t);
     t.must(await hook(t, `actions.forceBattle(${JSON.stringify(strong.id)})`), 'set-up: forceBattle returned false'); await sleep(100);
     for (let i = 0; i < 80 && (await t.state()).battle; i++) await t.A(40);
-    const res = (await t.state()).result; t.must(res === 'lose', `set-up: the fight with ${strong.name} ended with ${res}`);
+    const res = (await t.state()).result; t.must(lostRe.test(res), `set-up: the fight with ${strong.name} ended with ${res}`);
     const told = [], unfit = [];
-    for (let i = 0; i < 40; i++) { const st = await t.state(); if (!st.dialogue) { if (st.idle) break; await sleep(40); continue; } told.push(st.page); unfit.push(...(await layout(t, `defeat page ${i + 1}`))); await t.A(60); }
+    for (let i = 0; i < 40; i++) { const st = await t.state(); if (!st.dialogue) { if (st.idle) break; await sleep(40); continue; } told.push(t.v2 ? await t.ev(`T.layerText('box')`) : st.page); unfit.push(...(await layout(t, `defeat page ${i + 1}`))); await t.A(60); }
     await t.ev('T.idle()'); await sleep(600);
-    const s1 = await t.state(), n1 = await hook(t, 'inventory.length');
+    const s1 = await t.state(), n1 = await bagCount(t);
     const price = [s1.gold < s0.gold && `${s0.gold - s1.gold} gp`, n1 < n0 && `${n0 - n1} things`, s1.hp < s1.maxHp && `HP ${s1.hp}/${s1.maxHp}`].filter(Boolean);
     t.must(price.length, `the defeat cost nothing: gold ${s0.gold} -> ${s1.gold}, HP ${s1.hp}/${s1.maxHp}, the bag as it was; it said ${JSON.stringify(told.slice(-1)[0] || '')}. Losing is the best healing in the game`);
     const homes = new Set((W.sites || []).filter((x) => safe.has((zones.find((z) => z.id === x.zone) || {}).map)).map((x) => x.id));   // the houses of the settlements
-    t.must(safe.has(s1.map) || homes.has(s1.map), `the hero wakes on ${s1.map} at ${s1.x},${s1.y}, where he fell (${s0.map}); that is neither a settlement nor a house of one`);
+    if (homeAt) t.must(s1.map === homeAt.map && (s1.map !== s0.map || s1.x !== s0.x || s1.y !== s0.y), `the hero wakes on ${s1.map} at ${s1.x},${s1.y} (he fell on ${s0.map} ${s0.x},${s0.y}); game.json start.home is ${D.game.start.home}`);
+    else t.must(safe.has(s1.map) || homes.has(s1.map), `the hero wakes on ${s1.map} at ${s1.x},${s1.y}, where he fell (${s0.map}); that is neither a settlement nor a house of one`);
     t.must(!s1.battle && s1.idle, 'after the defeat the game does not take input');
     t.must(!unfit.length, unfit.slice(0, 2).join(' | '));
     return `cost ${price.join(', ')}; woke on ${s1.map}`;
@@ -366,21 +389,23 @@ export default function (suite, { data: D }) {
   suite.test('ui.defeat.home', 'defeat: from three far zones and for every outcome the hero wakes at home in the start town (by his bed), and the telling names the place; inside a site he wakes at its door', async (t) => {
     await t.play(); await setup(t, 'a.setEncounters(false)');
     const zones = await zonesOf(t), z0 = W.zones.find((z) => z.id === startZone), town = zones.find((z) => z.id === startZone).map;
-    const home = new Set([town, ...(W.sites || []).filter((x) => x.zone === startZone).map((x) => x.id)]), bed = await hook(t, 'landmarks.bed');
-    const far = W.zones.filter((z) => !isSettlement(z)).sort((a, b) => (Math.abs(b.x - z0.x) + Math.abs(b.y - z0.y)) - (Math.abs(a.x - z0.x) + Math.abs(a.y - z0.y))).slice(0, 3);
+    // v2: the bed is game.json start.home (rowan-house#bedside) and the Prologue has no far zone: the defeats are on the start map
+    const bed = t.v2 ? resolveV2(D, D.game.start.home) : await hook(t, 'landmarks.bed');
+    const home = new Set(t.v2 ? [bed.map] : [town, ...(W.sites || []).filter((x) => x.zone === startZone).map((x) => x.id)]);
+    const far = t.v2 ? [z0] : W.zones.filter((z) => !isSettlement(z)).sort((a, b) => (Math.abs(b.x - z0.x) + Math.abs(b.y - z0.y)) - (Math.abs(a.x - z0.x) + Math.abs(a.y - z0.y))).slice(0, 3);
     const outcomes = (D.defeat && D.defeat.outcomes) || [null], bad = [];
     const lose = async (map, o) => { await t.ev(`T.go(${JSON.stringify(map)})`); await setup(t, 'a.addGold(100)'); if (o) await t.ev(`TA.forceDefeat(${JSON.stringify(o)})`);
       t.must(await hook(t, `actions.forceBattle(${JSON.stringify(strong.id)})`), 'set-up: forceBattle returned false'); await sleep(80);
       for (let i = 0; i < 80 && (await t.state()).battle; i++) await t.A(40);
-      t.must((await t.state()).result === 'lose', `set-up: the fight with ${strong.name} was not lost`);
-      const told = await t.readAll(); await t.ev('T.idle()'); await sleep(500); await t.ev('TA.setHp(T.hero().maxHp)'); return { told, st: await t.state() }; };
+      t.must(lostRe.test((await t.state()).result), `set-up: the fight with ${strong.name} was not lost`);
+      const told = await readTold(t); await t.ev('T.idle()'); await sleep(500); await t.ev('TA.setHp(T.hero().maxHp)'); return { told, st: await t.state() }; };
     for (const z of far) for (const o of outcomes) { const r = await lose(zones.find((x) => x.id === z.id).map, o), w = `${z.name}${o ? ', outcome ' + o : ''}`;
       if (!home.has(r.st.map)) { bad.push(`${w}: he wakes on ${r.st.map}, not at home in ${z0.name}`); continue; }
       if (bed && (r.st.map !== bed.map || Math.abs(r.st.x - bed.x) + Math.abs(r.st.y - bed.y) > 3)) bad.push(`${w}: he wakes at ${r.st.map} ${r.st.x},${r.st.y}, not by his bed (${bed.map} ${bed.x},${bed.y})`);
       if (!r.told.some((p) => p.includes(z0.name) || /\b(home|your (own )?(bed|house))\b/i.test(p))) bad.push(`${w}: the telling does not say where he wakes (${JSON.stringify(r.told.slice(-1)[0] || '')})`); }
     const site = (W.sites || []).find((x) => (x.encounters || []).length);
     if (site) { const r = await lose(site.id, outcomes[0]); if (r.st.map !== site.id) bad.push(`a defeat inside ${site.name} wakes him on ${r.st.map}: there he must wake at the site's door, to try again`); }
-    await t.ev('TA.forceDefeat(null)');
+    if (!t.v2) await t.ev('TA.forceDefeat(null)');   // v2: force() fixes the next fall only (systems/defeat.js), nothing to clear
     t.must(!bad.length, `${bad.length} of ${far.length * outcomes.length + (site ? 1 : 0)} defeats: ${bad.slice(0, 3).join('; ')}`);
     return `${far.map((z) => z.name).join(', ')} x ${outcomes.length} outcomes`;
   }, { timeout: 240000 });
@@ -444,8 +469,10 @@ export default function (suite, { data: D }) {
 
   suite.test('ui.battle.nobox', 'battle: the foe is drawn on the battle ground, not on a black box (under a quarter of the area around it is near-black)', async (t) => {
     await t.play(); const bad = [];
-    for (const m of [weak, strong, D.mon[W.quests.main[0].steps.find((s) => s.type === 'defeat').monster]]) {
-      await fight(t, m.id, 2); const mapH = await t.ev('T.view().map'), all = (await t.ev('T.sprites()')).filter((x) => x.scene === 'UI' && x.y < mapH && x.scale >= 2), foe = all.sort((a, b) => b.w * b.h - a.w * a.h)[0];
+    // the third foe: the first quest foe (old: main quest 1's defeat step; v2: the start pack's first `battle` command, the Ham Thief)
+    const questFoe = D.v2 ? D.mon[packFoe(D)] : D.mon[W.quests.main[0].steps.find((s) => s.type === 'defeat').monster];
+    for (const m of [weak, strong, questFoe].filter(Boolean)) {
+      await fight(t, m.id, 2); const mapH = await t.ev('T.view().map'), all = (await t.ev('T.sprites()')).filter((x) => foePic(D)(x) && x.y < mapH), foe = all.sort((a, b) => b.w * b.h - a.w * a.h)[0];
       t.must(foe, 'no foe picture is drawn in the battle');
       const sh = await t.share([Math.max(0, foe.x - 4), Math.max(0, foe.y - 2), Math.min(foe.w + 8, (await t.ev('T.view().w')) - foe.x), foe.h + 4], dark);
       if (sh >= 0.25) bad.push(`${m.name}: ${Math.round(100 * sh)} % of the area around the foe is near-black`);
@@ -468,12 +495,13 @@ export default function (suite, { data: D }) {
     await t.play(); await fill(t); await t.menu('Items'); await t.A(200); await setup(t, 'if (g.dialogueOpen) a.pressA()');
     const lines = await t.lines(), all = lines.join('\n');
     const worn = /\b(worn|wearing|equipped|equipment)\b/i.test(all) || lines.some((l) => /\S\s+E$/.test(l));     // a heading, or the mark E at the end of each worn row
-    const bag = /\b(bag|pack|carried|carrying)\b/i.test(all) || lines.some((l) => /^\s*ITEMS\b/.test(l));     // a heading, or the list's own title
+    const title = t.v2 ? /^\s*items\b/i : /^\s*ITEMS\b/;     // the list's own title: v2 writes it "Items" (the approved design: no headings, E for worn)
+    const bag = /\b(bag|pack|carried|carrying)\b/i.test(all) || lines.some((l) => title.test(l));     // a heading, or the list's own title
     t.must(worn && bag, `the Items page has no heading (nor an E mark) for worn gear and one for the bag (it shows: ${JSON.stringify(all.split('\n').filter((l) => !/^\s*>?\s*(Party|Items|Quest|Map|Credits|Save|Load|Close)$/.test(l)).slice(-6))})`);
   });
 
   suite.test('ui.items.hint', 'Items: the row under the cursor says in words what A will do (drink, wear or wield, take off)', async (t) => {
-    await t.play(); await fill(t); await setup(t, `a.equip('shield')`);
+    await t.play(); await fill(t); await setup(t, `a.equip('shield')`); await settle(t);
     await itemsList(t, [...bagNames, D.item.shield.name]);
     const says = async (name, re) => { t.must(await t.cursorTo(row(name), { max: 24 }), `the cursor never reaches "${name}"`); const all = await peek(t, async () => (await t.lines()).join('\n'), (v) => re.test(v)); t.must(re.test(all), `with the cursor on "${name}" nothing on the page (nor on the card A opens) says what A does (wanted ${re})`); };
     await says(D.item['potion-of-healing'].name, /\b(drink|use)\b/i);
@@ -555,11 +583,14 @@ export default function (suite, { data: D }) {
     const P = D.portraits; t.must(P, 'data/portraits.json is missing: every foe is a 16 x 16 map picture drawn at 3x');
     const map = P.monsters || P.portraits || P, ids = D.monsters.map((m) => m.id), with_ = ids.filter((id) => map[id]).slice(0, 3), without = ids.find((id) => !map[id]);
     t.must(with_.length, 'data/portraits.json maps no creature of the data');
-    await t.play(); const bad = [], big = async () => (await t.ev('T.sprites()')).filter((x) => x.scene === 'UI' && x.scale >= 2).sort((a, b) => b.w * b.h - a.w * a.h)[0];
+    await t.play(); const bad = [], big = async () => (await t.ev('T.sprites()')).filter(foePic(D)).sort((a, b) => b.w * b.h - a.w * a.h)[0];
     for (const id of with_) { await fight(t, id, 2); const f = await big(), e = map[id], fr = Array.isArray(e) ? e[e.length - 1] : e.frame;
-      if (!f || f.w !== 64 || f.h !== 64) bad.push(`${id}: the foe is drawn ${f ? f.w + ' x ' + f.h : 'not at all'}, not 64 x 64`); else if (fr != null && String(f.frame) !== String(fr)) bad.push(`${id}: frame ${f.frame}, the map says ${fr}`);
+      if (!f || f.w !== 64 || f.h !== 64) bad.push(`${id}: the foe is drawn ${f ? f.w + ' x ' + f.h : 'not at all'}, not 64 x 64`); else if (fr != null && t.v2 && f.frame == null) t.note(`${id}: drawn 64 x 64 from the portrait sheet; its frame is not checked (v2 draw.drawn() lists no frame)`); else if (fr != null && String(f.frame) !== String(fr)) bad.push(`${id}: frame ${f.frame}, the map says ${fr}`);
       await setup(t, 'T.shut()'); await t.ev('T.idle()'); }
-    if (without) { await fight(t, without, 2); if (!(await big())) bad.push(`${without} (no portrait) is not drawn at all`); await setup(t, 'T.shut()'); }
+    // v2 has no old 16 x 16 foe picture to fall back on: a foe without a portrait in data/battle.json is refused by the battle
+    // (systems/battle.js 'no portrait'), so only the half with portraits is asked of it
+    if (without && t.v2) t.note(`${without} has no portrait: not fought on v2 (no old picture to keep)`);
+    else if (without) { await fight(t, without, 2); if (!(await big())) bad.push(`${without} (no portrait) is not drawn at all`); await setup(t, 'T.shut()'); }
     t.must(!bad.length, bad.join('; '));
   });
 
@@ -578,7 +609,7 @@ export default function (suite, { data: D }) {
     const cut = []; let log = [];
     for (let i = 0; i < 24 && (await t.state()).battle; i++) { await t.A(60); log = await t.ev('window.__game.battle.log.slice()');
       const drawn = (await t.texts()).map((x) => x.text).join('\n').toLowerCase().replace(/[^a-z0-9]/g, ''), lastLine = String(log[log.length - 1] || '').split('\n').pop();
-      await t.ev(`window.__longest = Math.max(window.__longest || 0, ...T.lines().map(l => l.trimEnd().length))`);
+      await t.ev(`(() => { for (const l of T.lines()) { const n = l.trimEnd().length; if (n > (window.__longest || 0)) { window.__longest = n; window.__longLine = l.trimEnd(); } } })()`);
       if ((await t.state()).battle && !drawn.includes(lastLine.toLowerCase().replace(/[^a-z0-9]/g, ''))) cut.push(lastLine); }
     await t.ev('TA.setHp(T.hero().maxHp)'); await setup(t, 'T.shut()');
     log = log.flatMap((l) => String(l).split('\n')).filter((l) => l.trim());
@@ -596,8 +627,9 @@ export default function (suite, { data: D }) {
     const bad = [];
     if (notS.length) bad.push(`${notS.length} of ${log.length} log lines are not sentences, such as ${JSON.stringify(notS.slice(-2))}`);
     if (anon.length > log.length * 2 / 3) bad.push(`only ${log.length - anon.length} of ${log.length} lines name who acts`);
-    const long = (await t.ev('window.__longest || 0'));
-    if (long > 29) bad.push(`a line of ${long} letters is drawn in the battle: the box holds 29`);
+    // the log box's width: 29 letters on the old screen; on v2 the layout's own (data/layouts.json battle.log.cols, 320 px screen)
+    const long = (await t.ev('window.__longest || 0')), cols = (D.v2 && D.layouts && D.layouts.battle.log.cols) || 29;
+    if (long > cols) bad.push(`a line of ${long} letters is drawn in the battle: the box holds ${cols} (${JSON.stringify(await t.ev('window.__longLine || ""'))})`);
     if (mine.size < 3 || theirs.size < 3) bad.push(`the hero's blows are told in ${mine.size} ways and the foe's in ${theirs.size} (wanted at least 3 each over ${log.length} lines)`);
     for (const [k, l] of Object.entries(ends)) if (!l || !sentence(l)) bad.push(`the ${k} is not told in a sentence (${JSON.stringify(l || '')})`);
     if (!ends.flee) bad.push('no flight could be told (B never got away in 30 tries)');

@@ -1,6 +1,7 @@
 // hook.js part 1: window.__game — the test suite reads the game only through here.
 // part 2 (step 702): player, party, inventory, gold, battle, menuOpen, menuOptions,
 //   dialogueOpen, quests, start, places, flags, credits, blocked, actions.
+// set-ups (V2-TRIAGE): party[0].cls/stats/equipment, actions.setHp, actions.winBattle (systems/battle.js win()).
 
 /**
  * Install window.__game so the test suite can read engine state without
@@ -81,6 +82,15 @@ export function installHook(engine) {
         attack: d.attack,
         damage: d.damage,
         xpNext: d.xpNext,
+        // the class and ability scores (copies: the suite reads them, it writes through actions), and what he wears by slot, as the
+        // old hook's equipment {weapon, armor, shield} (null where empty) — T-01 gap 3
+        cls: hero.cls,
+        stats: Object.assign({}, hero.stats),
+        equipment: {
+          weapon: hero.worn.weapon || null,
+          armor: hero.worn.armor || null,
+          shield: hero.worn.shield || null,
+        },
       }];
     },
     configurable: true,
@@ -231,6 +241,9 @@ export function installHook(engine) {
     return false;
   };
 
+  // the outfit changes the equip set-up asks for, one at a time (see equip)
+  var outfitChain = Promise.resolve();
+
   // `actions` — set-ups for tests (A10).
   window.__game.actions = {
     // Press a key through the top input mode.
@@ -284,10 +297,33 @@ export function installHook(engine) {
       } catch (_) {
         return false;
       }
-      engine.actors.setOutfit(outfit(engine.state.hero, engine.content.items, engine.content.cast));
+      // One outfit change after another: two set-ups in one tick (a weapon, then armour) ran two setOutfit at once, and the first,
+      // when its sheet came, drew the second's sheet before it was loaded ('unknown key: "sheet:rowan-1"').
+      var key = outfit(engine.state.hero, engine.content.items, engine.content.cast);
+      outfitChain = outfitChain.then(function () { return engine.actors.setOutfit(key); }).catch(function (e) { console.error(e); });
       engine.triggers.fire('wear', { item: id });
       if (engine.hud) engine.hud.refresh();
       return true;
+    },
+
+    // Set Rowan's HP (a set-up: a hurt or a healed hero; T-01 gap 4). Clamped to 1..derive().maxHp: the state never holds an HP the
+    // game itself could not reach (setHp(99999) heals him to full). Returns the HP now held.
+    setHp: function (n) {
+      var hero = engine.state.hero;
+      var d = derive(hero, engine.content.items, engine.content.srd.rules);
+      var hp = Math.max(1, Math.min(d.maxHp, Math.floor(Number(n))));
+      if (!Number.isFinite(hp)) return false;
+      hero.hp = hp;
+      if (engine.hud) engine.hud.refresh();
+      return hp;
+    },
+
+    // End the open fight as won (a set-up: the fight is not the thing under test; T-01 gap 5). The battle system's own win: the
+    // spoils and the won lines as a won fight gives them, the screen closed, the fight's promise resolved 'won' (so the script that
+    // started it runs its win branch). False when no fight is open.
+    winBattle: function () {
+      if (!engine.battle || !engine.battle.active() || typeof engine.battle.win !== 'function') return false;
+      return engine.battle.win() === true;
     },
 
     // Set a flag.

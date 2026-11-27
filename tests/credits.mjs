@@ -1,4 +1,4 @@
-// credits.mjs - the credits a player can read ON SCREEN (Start menu, Credits, A turns the pages) carry what the licences ask.
+// credits.mjs - the credits a player can read ON SCREEN (Start menu, Credits, A turns the pages; on v2 Down scrolls) carry what the licences ask.
 // The required SRD sentence is read from the build's own data/srd/ATTRIBUTION.md (the quoted block), so the test follows the file.
 // Letters and digits are compared, not line breaks: the page is 18 letters wide and breaks words where it must.
 const squash = (s) => String(s).toLowerCase().replace(/[^a-z0-9]/g, '');
@@ -12,7 +12,9 @@ async function readCredits(t, ctx) {
   if (onTitle) { for (let i = 0; i < 4 && !(await t.ev('T.marked().some(l => /Credits/.test(l))')); i++) await t.key('ArrowDown', 45, 250); await t.START(300); }
   else { await t.pastTitle(); await t.pastIntro(); await t.readAll(); await t.menu('Credits'); }
   const V = await t.ev('T.view()'), pages = [], grab = async () => (await t.texts()).filter((x) => x.y < (onTitle ? V.h : V.map)).map((x) => x.text).join('\n');
-  for (let i = 0; i < 40; i++) { const p = await grab(); if (pages.includes(p)) break; pages.push(p); await t.A(200); }
+  // v2 (pages/title.js openCredits): one page that scrolls a row per Down, A or B closes it: Down until the drawn rows stop changing
+  if (t.v2) for (let i = 0; i < 80; i++) { const p = await grab(); if (pages.includes(p)) break; pages.push(p); await t.key('ArrowDown', 45, 120); }
+  else for (let i = 0; i < 40; i++) { const p = await grab(); if (pages.includes(p)) break; pages.push(p); await t.A(200); }
   await t.ev('T.shut()');
   return (ctx.shared.credits = pages.join('\n'));
 }

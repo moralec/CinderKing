@@ -71,6 +71,7 @@ export function loadV2(dir) {
   D.pack = D.packs.P || Object.values(D.packs)[0] || null;
   D.cast = opt(F.cast); D.texts = opt(F.texts); D.layouts = opt(F.layouts); D.shops = opt(F.shops); D.covers = opt(F.covers);
   D.overlays = opt(F.overlays); D.defeat = opt(F.defeat); D.battle = opt(F.battle); D.backdrops = opt(F.backdrops);
+  D.portraits = (D.battle && D.battle.portraits) || null;   // v2 keeps the foe portraits in data/battle.json (PROVENANCE 27 Nov)
   const srd = F.srd || {};
   D.rules = opt(srd.rules);
   const srdItems = (opt(srd.items) || {}).items || [], storyItems = (opt(F.items) || {}).list || [];
@@ -104,7 +105,24 @@ function worldStandIn(D) {
   const keeper = Object.fromEntries(S.shops.map((s) => [s.keeper, s]));
   const npcs = S.people.map((p) => { const at = p.places.find((q) => q.map && !q.unresolved) || {};
     return { id: p.id, name: p.name, zone: at.map || null, x: at.x, y: at.y, role: keeper[p.id] ? 'merchant' : 'villager', stock: keeper[p.id] ? keeper[p.id].wares : [], lines: [] }; });
-  return { meta: { start: { zone: startMap, x: S.start && S.start.x, y: S.start && S.start.y, tutorial: [] }, story: [] }, zones, npcs, sites: [], quests: { main: [], side: [] }, quest_items: [] };
+  return { meta: { start: { zone: startMap, x: S.start && S.start.x, y: S.start && S.start.y, tutorial: startGear(D) }, story: startChronicle(D) }, zones, npcs, sites: [], quests: { main: [], side: [] }, quest_items: [] };
+}
+
+/** the old meta.story: the chronicle of the cover the start pack's `start` script opens (data/covers.json) */
+function startChronicle(D) {
+  const step = ((D.pack && D.pack.start) || []).find((x) => x && x.cover), covers = (D.covers && D.covers.covers) || [];
+  const c = step && covers.find((k) => k.id === step.cover);
+  return c && Array.isArray(c.chronicle) ? c.chronicle.slice() : [];
+}
+
+/** the old meta.start.tutorial: the first gear the start pack gives (the first `give` with a weapon in it: the chest's rapier,
+ *  leather armour and shield), only the things that are worn */
+function startGear(D) {
+  const gives = [], walk = (o) => { if (Array.isArray(o)) o.forEach(walk); else if (o && typeof o === 'object') { if (Array.isArray(o.give)) gives.push(o.give); Object.values(o).forEach(walk); } };
+  walk(D.pack || {});
+  const wears = (id) => D.item[id] && ['weapon', 'armor', 'shield'].includes(D.item[id].kind);
+  const g = gives.find((ids) => ids.some((id) => D.item[id] && D.item[id].kind === 'weapon'));
+  return g ? g.filter(wears) : [];
 }
 
 /** the shape made from an old build's data (world.json): the start, the zones as maps, the people, the merchants, the quests */

@@ -32,7 +32,7 @@ function drinkable(item) {
 /**
  * Create a battle controller.
  * @param {object} engine – the engine object.
- * @returns {{fight: Function, active: Function, view: Function}}
+ * @returns {{fight: Function, active: Function, view: Function, win: Function}}
  */
 export function createBattle(engine) {
   const content = engine.content;
@@ -66,6 +66,7 @@ export function createBattle(engine) {
   let backdropHandles = [];
   let foeSpriteHandle = null;
   let heroSpriteHandle = null;
+  let winNow = null;     // the open fight's set-up win (win() below); null between fights
 
   async function fight(foeId, opts) {
     opts = opts || {};
@@ -321,6 +322,18 @@ export function createBattle(engine) {
 
     activeFlag = true;
 
+    // A set-up for the test hook (hook.js actions.winBattle; never reached by a key): the foe falls, the fight ends 'won' through
+    // the same turn() and close() a won fight takes (spoils, lines, screen closed, promise resolved).
+    winNow = () => {
+      if (!activeFlag || resultValue) return false;
+      if (listOpen) closeList();
+      f.foeHp = 0;
+      f.over = 'won';
+      turn([]);
+      close();
+      return true;
+    };
+
     /** The ending lines for the fight's result; on 'won' the spoils are given here, once. */
     function resultLines() {
       const lines = [];
@@ -367,6 +380,7 @@ export function createBattle(engine) {
         engine.hud.show(true);
       }
       activeFlag = false;
+      winNow = null;
       if (resultValue === 'lost') {
         return engine.defeat.fall().then(() => {
           fight._resolve(resultValue);
@@ -396,5 +410,10 @@ export function createBattle(engine) {
     };
   }
 
-  return { fight, active, view };
+  /** Test set-up only (hook.js actions.winBattle): end the open fight as won. True when a fight was open and is now won. */
+  function win() {
+    return winNow ? winNow() : false;
+  }
+
+  return { fight, active, view, win };
 }
