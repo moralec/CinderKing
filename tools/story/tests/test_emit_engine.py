@@ -1,0 +1,402 @@
+"""emit_engine.py (engine v2 DESIGN 6.1, APPENDIX-A A4): the Prologue sheet becomes the engine's story pack.
+
+The pack validates against A4, every player string passes the quote check, each scene's key moments are in it, and a
+small stand-in for the engine's runner plays the Prologue's main path through the pack (the journal's notes in the order
+found, the east gate opening with Chapter 1)."""
+import contextlib
+import copy
+import io
+import json
+import os
+import tempfile
+import unittest
+
+import helpers
+import compile as C
+import conds
+import emit_engine as EE
+import emit_phaser as E
+import quote
+import sheet
+
+SHEET_P = os.path.join(helpers.ROOT, "story", "sheets", "P.json")
+WALK_MAPS = os.path.join(helpers.ROOT, "sprints", "cards", "v2-walk-b", "assets", "game", "data", "maps")
+
+
+def load(path):
+    with open(path, encoding="utf-8") as f:
+        return json.load(f)
+
+
+@unittest.skipUnless(helpers.have_build(helpers.CK96A), "CK96A build not here")
+class Pack(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.build = E.Build(helpers.CK96A)
+        cls.sheet = load(SHEET_P)
+        with open(helpers.SCRIPT, encoding="utf-8") as f:
+            cls.script = quote.Script(f.read())
+        cls.titles = [t["title"] for t in load(os.path.join(helpers.ROOT, "story", "titles.json"))["titles"]]
+        cls.flags = load(os.path.join(helpers.ROOT, "story", "flags.json"))["flags"]
+        cls.maps = EE.load_maps(helpers.ROOT, [WALK_MAPS] if os.path.isdir(WALK_MAPS) else [])
+        cls.pack, cls.items, cls.res = cls.emit(cls.sheet)
+
+    @classmethod
+    def emit(cls, sh):
+        c = C.Compiler(sh, cls.script, cls.titles, cls.flags, cls.build)
+        c.run()
+        assert not c.errors and not c.holds, c.errors + c.holds
+        return EE.emit(c, sh, "P", cls.build, cls.maps, list(cls.flags), cls.script, helpers.ROOT)
+
+    def ctx(self):
+        return EE.context_for(self.build, self.maps, list(self.flags), helpers.ROOT)
+
+    # --- the whole pack ------------------------------------------------------------------------------------------
+
+    def test_emits_without_errors(self):
+        self.assertEqual(self.res["errors"], [])
+
+    def test_the_pack_validates_against_a4(self):
+        self.assertEqual(list(self.pack), EE.PACK_KEYS)
+        errs, _ = EE.validate(self.pack, self.ctx(), self.items)
+        self.assertEqual(errs, [])
+
+    def test_two_emits_are_the_same_bytes(self):
+        pack2, items2, _ = self.emit(copy.deepcopy(self.sheet))
+        self.assertEqual(EE.dumps(self.pack), EE.dumps(pack2))
+        self.assertEqual(EE.dumps(self.items), EE.dumps(items2))
+
+    def test_every_player_string_is_a_quote_kept_or_new(self):
+        new = [t for _, t in self.res["new"]]
+        kept = [v for _, v in self.res["kept"]]
+        self.assertEqual(EE.quote_check(self.pack, self.items, self.script, new, kept), [])
+        bad = copy.deepcopy(self.pack)
+        bad["locks"][0]["line"] = "Listen to it out there. Orwyn's right: nobody goes anywhere tonight."
+        errs = EE.quote_check(bad, self.items, self.script, new, kept)
+        self.assertEqual(len(errs), 1)
+        self.assertTrue(errs[0].startswith('locks[0].line: "Listen to it out there.'), errs)
+
+    def test_a_wrong_quote_in_a_code_only_section_fails_the_compile(self):
+        sh = copy.deepcopy(self.sheet)
+        next(s for s in sh["scenes"] if s["scene"] == 5)["things"]["bed"]["says"][0]["pages"] = ["Go to bed?"]
+        c = C.Compiler(sh, self.script, self.titles, self.flags, self.build)
+        c.run()
+        self.assertTrue(any('"Go to bed?" is not in the script' in e for e in c.errors), c.errors)
+
+    def test_the_staging_carries_no_player_words(self):
+        """STAGING's words are only the title (a quote) and the closed-house line (declared new)."""
+        st = copy.deepcopy(EE.STAGING["P"])
+        title, doors = st.pop("title"), st.pop("doors")
+        self.assertEqual(self.script.find(title)[0], "quote")
+        self.assertEqual(doors, {"*": {"line": {"new": "Nobody home."}}})
+        texts = []
+
+        def walk(v, key=None):
+            if isinstance(v, dict):
+                for k, x in v.items():
+                    walk(x, k)
+            elif isinstance(v, list):
+                for x in v:
+                    walk(x, key)
+            elif isinstance(v, str) and key in ("say", "text", "line", "hint", "note", "greet", "pages"):
+                texts.append(v)
+        walk({k: v for k, v in st.items() if k not in ("books", "not_data")})
+        self.assertEqual(texts, [])
+
+    def test_validator_catches_mistakes(self):
+        ctx = self.ctx()
+        cases = [
+            (lambda p: p["scenes"]["p5-storm"].append({"shake": 1}), "needs an engine change"),
+            (lambda p: p["things"][0]["says"][0].update(when="stage:lost-things:9"), "stages run"),
+            (lambda p: p["journal"][0].update(when="mornin"), "is not a flag"),
+            (lambda p: p["things"][6]["says"][0]["choice"][0]["do"].__setitem__(0, {"run": "p7"}), 'no scene "p7"'),
+            (lambda p: p["places"][2].update(who="maren"), "is not in the cast"),
+            (lambda p: p["things"][3]["says"][1]["do"][1].update(give=["sword"]), 'no item "sword"'),
+            (lambda p: p["triggers"].append(dict(p["triggers"][0], id="oak-shield")), "also an object's"),
+            (lambda p: p.pop("texts"), "keys"),
+        ]
+        if self.maps.get("brindlemere", {}).get("tmj"):
+            cases.append((lambda p: p["gates"][0].update(exit="eats"), 'no exit "eats"'))
+        for mutate, want in cases:
+            p = copy.deepcopy(self.pack)
+            mutate(p)
+            errs, _ = EE.validate(p, ctx, self.items)
+            self.assertTrue(any(want in e for e in errs), f"{want}: {errs}")
+
+    def test_spots_come_from_the_map_exports(self):
+        for th in self.pack["things"]:
+            mid, spot = th["at"].split("#")
+            if spot == "bookshelf":
+                continue                 # not exported yet: a gap the report names
+            self.assertIn(spot, self.maps[mid]["spots"], th["id"])
+        self.assertTrue(any("rowan-house#bookshelf" in g for g in self.res["gaps"]))
+
+    def test_cli_writes_the_pack_items_and_report(self):
+        with tempfile.TemporaryDirectory() as d:
+            args = ["P", "--emit", "engine", "--out", d, "--build", helpers.CK96A]
+            if os.path.isdir(WALK_MAPS):
+                args += ["--maps", WALK_MAPS]
+            with contextlib.redirect_stdout(io.StringIO()):
+                self.assertEqual(C.main(args), 0)
+            self.assertEqual(load(os.path.join(d, "P.json")), self.pack)
+            self.assertEqual(load(os.path.join(d, "items.P.json"))["list"][1]["id"], "fathers-note")
+            with open(os.path.join(d, "emit-engine-report.md"), encoding="utf-8") as f:
+                rep = f.read()
+            for s in range(8):
+                self.assertIn(f"**Scene {s}**", rep)
+
+    # --- each scene's key moments --------------------------------------------------------------------------------
+
+    def talk(self, who, when):
+        return next(t for t in self.pack["talks"][who] if t.get("when") == when)
+
+    def thing(self, tid):
+        return next(t for t in self.pack["things"] if t["id"] == tid)
+
+    def test_scene0_opening(self):
+        self.assertEqual(self.pack["start"], [{"quest": "lost-things", "to": "on"}, {"cover": "prologue"}])
+        pella = self.pack["talks"]["pella-thrushcombe"][-1]
+        self.assertEqual(pella["greet"], ["Morning, Rowan. Up early, for once."])
+        self.assertEqual([r["say"] for r in pella["replies"] if not r.get("when")],
+                         ["What's that noise downstairs?", "Anything to eat?", "See you, Pella"])
+        maren = self.pack["talks"]["elder-maren"][-1]
+        self.assertTrue(maren["turn"] and "when" not in maren)
+        self.assertEqual(sorted(g["exit"] for g in self.pack["gates"]), ["east", "north", "south", "west"])
+        self.assertEqual(self.pack["doors"]["*"]["line"], {"new": "Nobody home."})
+        self.assertEqual(self.pack["encounters"][0]["when"], "armed")
+
+    def test_scene1_orwyn_by_the_pond(self):
+        t = self.talk("orwyn", "stage:lost-things:0")
+        self.assertEqual(t["greet"][0], "Rowan, lad. Good, you're up.")
+        self.assertEqual(t["do"], [{"quest": "lost-things", "to": "advance"}])
+        on = self.talk("orwyn", "active:lost-things")
+        self.assertEqual([r.get("when") for r in on["replies"]], [None, None, "hollis-tale", None])
+        order = [t.get("when") for t in self.pack["talks"]["orwyn"]]
+        self.assertLess(order.index("stage:lost-things:0"), order.index("active:lost-things"))
+        self.assertTrue(any(j["when"] == "stage:lost-things:1-3" for j in self.pack["journal"]))
+
+    def test_scene2_the_finds(self):
+        for tid, spot in (("oak-shield", "reeds"), ("moonpetal-bottle", "north-grass"), ("brass-key-nest", "magpie-nest")):
+            th = self.thing(tid)
+            self.assertEqual(th["at"], f"brindlemere#{spot}")
+            self.assertIn(f"not:used:{tid}", th["show"])
+            found = th["says"][0]
+            self.assertTrue(found["once"])
+            self.assertEqual(found["do"][0], {"quest": "lost-things", "to": "advance"})
+            self.assertEqual(found["do"][1]["quest"], "lost-things")
+            self.assertEqual(th["says"][1]["pages"], [{"text": "Someone's things. Orwyn will know whose."}])
+
+    def test_scene3_the_key(self):
+        t = self.talk("orwyn", "stage:lost-things:4")
+        self.assertEqual(t["do"], [{"give": ["brass-key", "moonpetal-draught"], "xp": 25,
+                                    "line": "Rowan received the Brass Key and a Moonpetal Draught."},
+                                   {"quest": "lost-things", "to": "done"}])
+        self.assertEqual(self.talk("elder-maren", "done:lost-things")["greet"], ["Your father's key? Well. Well, well."])
+        self.assertEqual({i["id"] for i in self.items["list"]}, {"moonpetal-draught", "fathers-note"})
+
+    def test_scene4_the_chest(self):
+        ch = self.thing("fathers-chest")
+        self.assertEqual(ch["at"], "rowan-house#chest")
+        self.assertEqual(ch["says"][0]["when"], "chest-opened")       # the empty line before the opening (C2)
+        self.assertEqual(ch["says"][1]["when"], ["done:lost-things", "has:brass-key"])
+        self.assertEqual(ch["says"][1]["do"], [{"take": ["brass-key"]},
+                                               {"give": ["rapier", "leather-armor", "shield", "healing-draught", "fathers-note"]},
+                                               {"set-flag": "chest-opened"}])
+        fits = next(t for t in self.pack["triggers"] if t["id"] == "p4-fits")
+        self.assertEqual((fits["on"], fits["once"], fits["do"]), ("wear", True, [{"hint": "It fits. Almost."}]))
+        note = next(i for i in self.items["list"] if i["id"] == "fathers-note")
+        self.assertEqual(note["read"], "For the road. Come home when you can. - D.")
+
+    def test_scene5_the_storm_and_the_night_at_home(self):
+        tr = next(t for t in self.pack["triggers"] if t["id"] == "p5-storm")
+        self.assertEqual((tr["on"], tr["map"], tr["from"], tr["when"], tr["run"]),
+                         ("enter", "brindlemere", "rowan-house", ["chest-opened", "not:storm-night"], "p5-storm"))
+        s = self.pack["scenes"]["p5-storm"]
+        say = next(c for c in s if "say" in c)
+        self.assertEqual((say["who"], len(say["say"]), say["say"][-1]), ("orwyn", 4, "Go on. Inside with you."))
+        self.assertIn({"set-flag": "storm-night"}, s)
+        self.assertEqual(s[-1], {"travel": "rowan-house#door"})
+        night = ["storm-night", "not:morning"]
+        self.assertEqual(self.pack["locks"][0]["when"], night)
+        self.assertEqual(self.thing("hearth")["says"][0]["when"], night)
+        self.assertEqual([r["say"] for r in self.thing("hearth")["says"][0]["choice"]], ["Eat", "Not now"])
+        self.assertEqual([r["do"][0]["open"] for r in self.thing("bookshelf")["says"][0]["choice"]], ["book"] * 3)
+        bed = self.thing("bed")["says"][0]
+        self.assertEqual((bed["when"], bed["choice"][0]["do"]), (night, [{"run": "p6-night"}]))
+
+    def test_scene6_the_night_and_the_bell(self):
+        s = self.pack["scenes"]["p6-night"]
+        self.assertEqual(sum(1 for c in s if c.get("sound") == "bell"), 3)
+        self.assertIn({"place": "rowan", "at": "rowan-house#bed", "pose": "sit"}, s)
+        self.assertIn({"set-flag": "morning"}, s)
+        lines = [p["text"] for c in s if "say" in c for p in c["say"]]
+        self.assertEqual(lines[:4], ["You fall asleep to the sound of the rain.", "A bell. Far off, towards Thornwood.",
+                                     "The rain has stopped. The bell has stopped.",
+                                     "You lie awake for a long time. Then you sleep."])
+
+    def test_scene7_the_morning(self):
+        s = self.pack["scenes"]["p6-night"]
+        self.assertEqual(s[-1], {"say": [{"text": "Morning. The storm has gone. The village smells of wet grass."}]})
+        self.assertIn({"quest": "the-restless-crypt", "to": "on"}, s)
+        m = self.talk("elder-maren", "stage:the-restless-crypt:0")
+        self.assertEqual(m["do"][-1], {"cover": "ch1"})
+        self.assertEqual(m["do"][0]["give"], ["healing-draught"])
+        self.assertEqual(self.talk("mabel-fenn", "morning")["greet"], ["Did you hear it? The bell? Half the village was up."])
+        self.assertEqual(self.talk("orwyn", "morning")["greet"][0], "Morning, lad. You heard it too, then.")
+        east = next(g for g in self.pack["gates"] if g["exit"] == "east")
+        self.assertEqual((east["until"], east["block"]), ("chapter-1", "east-gate"))
+        self.assertEqual(self.pack["journal"][0]["when"], "stage:the-restless-crypt:1")
+
+    # --- a play through the pack -----------------------------------------------------------------------------------
+
+    def test_the_main_path_plays_through_the_pack(self):
+        r = Runner(self.pack)
+        r.run(self.pack["start"])
+        self.assertEqual(r.covers, ["prologue"])
+        self.assertIsNone(r.journal_now())                      # the journal stays empty (Scene 0)
+        self.assertEqual(r.press_thing("oak-shield"), ["Someone's things. Orwyn will know whose."])
+        self.assertEqual(r.gate("east"), self.pack["gates"][0]["line"])
+        r.talk("orwyn")                                          # the hand-over
+        self.assertEqual(r.state["quests"]["lost-things"]["stage"], 1)
+        said = []
+        for tid in ("brass-key-nest", "oak-shield", "moonpetal-bottle"):
+            said.append(r.press_thing(tid)[-1])
+        self.assertEqual(said, ["Two more to find.", "One more to find.", "That is all three."])
+        self.assertEqual(r.state["notes"]["lost-things"], ["I found the key.", "I found the shield.", "I found the draught."])
+        self.assertEqual(r.press_thing("oak-shield"), [])        # used: never answers again
+        self.assertEqual(r.journal_now(), "I have all three of Orwyn's things. He is waiting by the pond.")
+        r.talk("orwyn")
+        self.assertTrue(r.state["quests"]["lost-things"]["done"])
+        self.assertEqual(r.state["bag"], {"brass-key": 1, "moonpetal-draught": 1})
+        r.press_thing("fathers-chest")
+        self.assertIn("chest-opened", r.state["flags"])
+        self.assertNotIn("brass-key", r.state["bag"])
+        self.assertEqual(r.press_thing("fathers-chest"), ["Empty, but for the smell of cedar and old leather."])
+        r.state["hero"]["worn"]["weapon"] = "rapier"
+        self.assertEqual(r.wear("rapier"), ["It fits. Almost."])
+        self.assertEqual(r.wear("shield"), [])                   # once
+        self.assertTrue(conds.evaluate(self.pack["encounters"][0]["when"], r.state))
+        r.enter("brindlemere", "rowan-house")                    # the storm
+        self.assertIn("storm-night", r.state["flags"])
+        self.assertEqual(r.door("rowan-house#door"), self.pack["locks"][0]["line"])
+        self.assertEqual(r.press_thing("hearth", "Eat"), ["The stew from yesterday, still warm in the pot.",
+                                                          "You eat by the fire. You feel better."])
+        r.press_thing("bed", "Yes")                              # the night
+        self.assertIn("morning", r.state["flags"])
+        self.assertIsNone(r.door("rowan-house#door"))           # the door opens again
+        self.assertEqual(r.journal_now(), "I heard a bell in the night, from Thornwood. Orwyn said we would go fishing this morning.")
+        self.assertEqual(r.gate("east"), self.pack["gates"][0]["line"])
+        r.talk("elder-maren")                                    # the hand-over of The Restless Crypt
+        self.assertEqual(r.covers, ["prologue", "ch1"])
+        self.assertIsNone(r.gate("east"))                        # chapter-1: the east road opens
+        self.assertIsNotNone(r.gate("north"))
+        self.assertTrue(r.journal_now().startswith("The Thornwood bell rang last night."))
+        self.assertEqual(r.door("brindlemere#kettle"), "Nobody home.")
+
+
+class Runner:
+    """A stand-in for the engine's story core and runner, enough to play the pack's story (no maps, no screens)."""
+    def __init__(self, pack):
+        self.p = pack
+        self.state = {"flags": [], "quests": {}, "used": [], "gold": 15, "bag": {}, "hero": {"worn": {}}, "notes": {}}
+        self.covers, self.said = [], []
+
+    def ok(self, when):
+        return conds.evaluate(when, self.state, self.p["quests"])
+
+    def run(self, script):
+        for cmd in script:
+            w = next(iter(cmd))
+            if w == "say":
+                self.said += [x["text"] if isinstance(x, dict) else x for x in cmd["say"]]
+            elif w == "hint":
+                self.said.append(cmd["hint"])
+            elif w == "quest":
+                q = self.state["quests"].setdefault(cmd["quest"], {"stage": 0, "done": False})
+                if cmd["to"] == "advance":
+                    q["stage"] += 1
+                elif cmd["to"] == "done":
+                    q["done"] = True
+            elif w == "note":
+                self.state["notes"].setdefault(cmd["quest"], []).append(cmd["note"])
+            elif w == "give":
+                for i in cmd["give"]:
+                    self.state["bag"][i] = self.state["bag"].get(i, 0) + 1
+            elif w == "take":
+                for i in cmd["take"]:
+                    self.state["bag"][i] -= 1
+                    if not self.state["bag"][i]:
+                        del self.state["bag"][i]
+            elif w == "set-flag":
+                self.state["flags"].append(cmd["set-flag"])
+            elif w == "if":
+                self.run(cmd["do"] if self.ok(cmd["if"]) else cmd.get("else", []))
+            elif w == "cover":
+                self.covers.append(cmd["cover"])
+            elif w == "run":
+                self.run(self.p["scenes"][cmd["run"]])
+
+    def talk(self, who):
+        self.said = []
+        t = next(t for t in self.p["talks"][who] if self.ok(t.get("when")))
+        self.said += [x["text"] if isinstance(x, dict) else x for x in t["greet"]]
+        self.run(t.get("do", []))
+        return self.said
+
+    def press_thing(self, tid, pick=None):
+        self.said = []
+        th = next(t for t in self.p["things"] if t["id"] == tid)
+        for e in th["says"]:
+            if not self.ok(e.get("when")) or (e.get("once") and tid in self.state["used"]):
+                continue
+            self.said += [x["text"] for x in e.get("pages", [])]
+            if e.get("once"):
+                self.state["used"].append(tid)
+            if e.get("choice"):
+                r = next(r for r in e["choice"] if r["say"] == (pick or e["choice"][-1]["say"]))
+                self.run(r.get("do", []))
+            self.run(e.get("do", []))
+            break
+        return self.said
+
+    def trigger(self, kind, match):
+        self.said = []
+        for t in self.p["triggers"]:
+            if t["on"] == kind and match(t) and self.ok(t.get("when")) and not (t.get("once") and t["id"] in self.state["used"]):
+                if t.get("once"):
+                    self.state["used"].append(t["id"])
+                self.run(self.p["scenes"][t["run"]] if "run" in t else t["do"])
+        return self.said
+
+    def wear(self, item):
+        return self.trigger("wear", lambda t: item in t["items"])
+
+    def enter(self, mid, frm):
+        return self.trigger("enter", lambda t: t["map"] == mid and t.get("from") in (None, frm))
+
+    def gate(self, exit_):
+        g = next(g for g in self.p["gates"] if g["exit"] == exit_)
+        return None if self.ok(g["until"]) else g["line"]
+
+    def door(self, ref):
+        for lk in self.p["locks"]:
+            if lk["door"] == ref and self.ok(lk["when"]):
+                return lk["line"]
+        if ref.split("#")[0] == "rowan-house":
+            return None
+        line = self.p["doors"]["*"]["line"]
+        return line["new"] if isinstance(line, dict) else line
+
+    def journal_now(self):
+        return next((j["text"] for j in self.p["journal"] if self.ok(j.get("when"))), None)
+
+
+class Rates(unittest.TestCase):
+    def test_rate_from_the_sheets_words(self):
+        self.assertEqual(EE._rate("about one in 8-10 steps"), 0.11)
+        self.assertEqual(EE._rate("one in 10 steps"), 0.1)
+        self.assertIsNone(EE._rate("often"))
+
+
+if __name__ == "__main__":
+    unittest.main()

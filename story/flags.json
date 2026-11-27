@@ -1,0 +1,29 @@
+{
+ "note": "Design D3: the plain story flags a sheet's conditions may use, and what sets each one (a card, or an events.set-flag in a sheet). A condition naming a flag that is not here fails the compile, so a typo cannot pass. The fixed forms (chapter-N, done:<quest>, active:<quest>, stage:<quest>:<n>, stage:<quest>:<a>-<b>) need no entry.",
+ "flags": {
+  "hollis-tale": {
+   "set_by": {
+    "card": "CK-68"
+   },
+   "what": "Old Hollis's tale (The Champion Under the Mountain) has been heard"
+  },
+  "chest-opened": {
+   "set_by": {
+    "sheet": "P scene 4: fathers-chest"
+   },
+   "what": "Rowan has opened his father's chest"
+  },
+  "storm-night": {
+   "set_by": {
+    "sheet": "P scene 5: storm"
+   },
+   "what": "the storm night has begun (Orwyn sent Rowan home)"
+  },
+  "morning": {
+   "set_by": {
+    "sheet": "P scene 6: night"
+   },
+   "what": "the morning after the bell (the Prologue's last scene)"
+  }
+ }
+}

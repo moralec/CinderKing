@@ -1,0 +1,770 @@
+{
+ "note": "Page heights measured headless in the game's own js/talkbox.js (tests/helpers.py node_measure): v2 = the build with CK-148's long-page block, v1 = CK96A (before it). Regenerate: python3 -c 'import helpers; helpers.make_golden(\"/tmp/x\")' in tools/story/tests.",
+ "npcs": [
+  {
+   "id": "orwyn",
+   "name": "Orwyn"
+  },
+  {
+   "id": "pella-thrushcombe",
+   "name": "Pella Thrushcombe",
+   "short": "Pella"
+  },
+  {
+   "id": "elder-maren",
+   "name": "Elder Maren"
+  },
+  {
+   "id": "mabel-fenn",
+   "name": "Mabel Fenn"
+  },
+  {
+   "id": "old-hollis",
+   "name": "Old Hollis"
+  }
+ ],
+ "faces": [
+  "orwyn",
+  "pella-thrushcombe",
+  "elder-maren",
+  "mabel-fenn"
+ ],
+ "pages": [
+  {
+   "page": "Elder Maren: Brindlemere has stood by its pond for three hundred years.",
+   "replies": 0,
+   "v2": {
+    "h": 62,
+    "y0": 78,
+    "face": true,
+    "rows": 4
+   },
+   "v1": {
+    "h": 62,
+    "y0": 78,
+    "face": true,
+    "rows": 4
+   }
+  },
+  {
+   "page": "Elder Maren: Orwyn was looking for you, Rowan. Down by the water.",
+   "replies": 0,
+   "v2": {
+    "h": 62,
+    "y0": 78,
+    "face": true,
+    "rows": 4
+   },
+   "v1": {
+    "h": 62,
+    "y0": 78,
+    "face": true,
+    "rows": 4
+   }
+  },
+  {
+   "page": "Mabel Fenn: Fenn's Store. Rope, rations, a blade if you must. Coin first, dear.",
+   "replies": 0,
+   "v2": {
+    "h": 69,
+    "y0": 71,
+    "face": true,
+    "rows": 5
+   },
+   "v1": {
+    "h": 69,
+    "y0": 71,
+    "face": true,
+    "rows": 5
+   }
+  },
+  {
+   "page": "Pella Thrushcombe: Morning, Rowan. Up early, for once.",
+   "replies": 3,
+   "v2": {
+    "h": 106,
+    "y0": 34,
+    "face": true,
+    "rows": 3
+   },
+   "v1": {
+    "h": 106,
+    "y0": 34,
+    "face": true,
+    "rows": 3
+   }
+  },
+  {
+   "page": "Pella Thrushcombe: Rats. Big ones, by the sound of it. Don't you go down there; I'll deal with it.",
+   "replies": 4,
+   "v2": {
+    "h": 138,
+    "y0": 2,
+    "face": true,
+    "rows": 6
+   },
+   "v1": {
+    "h": 149,
+    "y0": -9,
+    "face": true,
+    "rows": 7
+   }
+  },
+  {
+   "page": "Pella Thrushcombe: Bread and a heel of cheese. On the house... this once.",
+   "replies": 0,
+   "v2": {
+    "h": 69,
+    "y0": 71,
+    "face": true,
+    "rows": 5
+   },
+   "v1": {
+    "h": 69,
+    "y0": 71,
+    "face": true,
+    "rows": 5
+   }
+  },
+  {
+   "page": "You eat at the bar. It's good.",
+   "replies": 4,
+   "v2": {
+    "h": 94,
+    "y0": 46,
+    "face": false,
+    "rows": 2
+   },
+   "v1": {
+    "h": 94,
+    "y0": 46,
+    "face": false,
+    "rows": 2
+   }
+  },
+  {
+   "page": "Pella Thrushcombe: Orwyn was in early, grumbling about the wind. He'll want you.",
+   "replies": 0,
+   "v2": {
+    "h": 69,
+    "y0": 71,
+    "face": true,
+    "rows": 5
+   },
+   "v1": {
+    "h": 69,
+    "y0": 71,
+    "face": true,
+    "rows": 5
+   }
+  },
+  {
+   "page": "Orwyn: How are you getting on, lad?",
+   "replies": 4,
+   "v2": {
+    "h": 120,
+    "y0": 20,
+    "face": true,
+    "rows": 3
+   },
+   "v1": {
+    "h": 120,
+    "y0": 20,
+    "face": true,
+    "rows": 3
+   }
+  },
+  {
+   "page": "Orwyn: If I knew that, I'd have fetched them myself.",
+   "replies": 0,
+   "v2": {
+    "h": 62,
+    "y0": 78,
+    "face": true,
+    "rows": 4
+   },
+   "v1": {
+    "h": 62,
+    "y0": 78,
+    "face": true,
+    "rows": 4
+   }
+  },
+  {
+   "page": "Orwyn: The wind went every which way last night. Try the edges of the village, where things fetch up.",
+   "replies": 4,
+   "v2": {
+    "h": 138,
+    "y0": 2,
+    "face": true,
+    "rows": 6
+   },
+   "v1": {
+    "h": 138,
+    "y0": 2,
+    "face": true,
+    "rows": 6
+   }
+  },
+  {
+   "page": "Orwyn: He was the best tracker the Greenway had. Quiet man. Stubborn. Like you.",
+   "replies": 0,
+   "v2": {
+    "h": 91,
+    "y0": 49,
+    "face": true,
+    "rows": 7
+   },
+   "v1": {
+    "h": 91,
+    "y0": 49,
+    "face": true,
+    "rows": 7
+   }
+  },
+  {
+   "page": "Orwyn: He'll be back. You'll see.",
+   "replies": 4,
+   "v2": {
+    "h": 120,
+    "y0": 20,
+    "face": true,
+    "rows": 3
+   },
+   "v1": {
+    "h": 120,
+    "y0": 20,
+    "face": true,
+    "rows": 3
+   }
+  },
+  {
+   "page": "Orwyn: Hollis and his dragon. Every child in Brindlemere's had that one.",
+   "replies": 0,
+   "v2": {
+    "h": 69,
+    "y0": 71,
+    "face": true,
+    "rows": 5
+   },
+   "v1": {
+    "h": 69,
+    "y0": 71,
+    "face": true,
+    "rows": 5
+   }
+  },
+  {
+   "page": "Orwyn: I'll tell you a thing he gets wrong, though. Sir Cador? My grandmother always said the champion was a woman. And that she came through here once, on her way south.",
+   "replies": 0,
+   "v2": {
+    "h": 113,
+    "y0": 27,
+    "face": true,
+    "rows": 9
+   },
+   "v1": {
+    "h": 135,
+    "y0": 5,
+    "face": true,
+    "rows": 11
+   }
+  },
+  {
+   "page": "Orwyn: Don't tell Hollis I said so. He'd never forgive me.",
+   "replies": 4,
+   "v2": {
+    "h": 120,
+    "y0": 20,
+    "face": true,
+    "rows": 4
+   },
+   "v1": {
+    "h": 120,
+    "y0": 20,
+    "face": true,
+    "rows": 4
+   }
+  },
+  {
+   "page": "Orwyn: Good lad.",
+   "replies": 0,
+   "v2": {
+    "h": 62,
+    "y0": 78,
+    "face": true,
+    "rows": 2
+   },
+   "v1": {
+    "h": 62,
+    "y0": 78,
+    "face": true,
+    "rows": 2
+   }
+  },
+  {
+   "page": "Elder Maren: Something big and round went rolling past my door in the night. Down towards the water, I think.",
+   "replies": 0,
+   "v2": {
+    "h": 91,
+    "y0": 49,
+    "face": true,
+    "rows": 7
+   },
+   "v1": {
+    "h": 91,
+    "y0": 49,
+    "face": true,
+    "rows": 7
+   }
+  },
+  {
+   "page": "Pella Thrushcombe: A little bottle? There was something glinting in the grass across the road this morning. North side.",
+   "replies": 4,
+   "v2": {
+    "h": 138,
+    "y0": 2,
+    "face": false,
+    "rows": 6
+   },
+   "v1": {
+    "h": 149,
+    "y0": -9,
+    "face": true,
+    "rows": 7
+   }
+  },
+  {
+   "page": "Mabel Fenn: A key, you say? Magpies love a key, dear. Try the trees on the west side.",
+   "replies": 0,
+   "v2": {
+    "h": 80,
+    "y0": 60,
+    "face": true,
+    "rows": 6
+   },
+   "v1": {
+    "h": 80,
+    "y0": 60,
+    "face": true,
+    "rows": 6
+   }
+  },
+  {
+   "page": "Orwyn: Rowan, lad. Good, you're up.",
+   "replies": 0,
+   "v2": {
+    "h": 62,
+    "y0": 78,
+    "face": true,
+    "rows": 3
+   },
+   "v1": {
+    "h": 62,
+    "y0": 78,
+    "face": true,
+    "rows": 3
+   }
+  },
+  {
+   "page": "Orwyn: I had a bad night of it. The wind took my things clean across the village: my old oak shield, a moonpetal draught, and a little brass key.",
+   "replies": 0,
+   "v2": {
+    "h": 102,
+    "y0": 38,
+    "face": true,
+    "rows": 8
+   },
+   "v1": {
+    "h": 124,
+    "y0": 16,
+    "face": true,
+    "rows": 10
+   }
+  },
+  {
+   "page": "Orwyn: The key matters most. It was your father's. He left it with me, for the day you were ready.",
+   "replies": 0,
+   "v2": {
+    "h": 80,
+    "y0": 60,
+    "face": true,
+    "rows": 6
+   },
+   "v1": {
+    "h": 80,
+    "y0": 60,
+    "face": true,
+    "rows": 6
+   }
+  },
+  {
+   "page": "Orwyn: Fetch me all three, and we'll see if that day is today.",
+   "replies": 0,
+   "v2": {
+    "h": 62,
+    "y0": 78,
+    "face": true,
+    "rows": 4
+   },
+   "v1": {
+    "h": 62,
+    "y0": 78,
+    "face": true,
+    "rows": 4
+   }
+  },
+  {
+   "page": "Pella Thrushcombe: Found them all? Go on then, he's waiting.",
+   "replies": 4,
+   "v2": {
+    "h": 120,
+    "y0": 20,
+    "face": true,
+    "rows": 4
+   },
+   "v1": {
+    "h": 120,
+    "y0": 20,
+    "face": true,
+    "rows": 4
+   }
+  },
+  {
+   "page": "Orwyn: Orwyn's oak shield, half in the reeds.",
+   "replies": 0,
+   "v2": {
+    "h": 62,
+    "y0": 78,
+    "face": true,
+    "rows": 3
+   },
+   "v1": {
+    "h": 62,
+    "y0": 78,
+    "face": true,
+    "rows": 3
+   }
+  },
+  {
+   "page": "Orwyn: A little bottle of moonpetal draught, glinting in the grass.",
+   "replies": 0,
+   "v2": {
+    "h": 69,
+    "y0": 71,
+    "face": true,
+    "rows": 5
+   },
+   "v1": {
+    "h": 69,
+    "y0": 71,
+    "face": true,
+    "rows": 5
+   }
+  },
+  {
+   "page": "Orwyn: A little brass key, tangled in a magpie's nest. It is warm from the sun.",
+   "replies": 0,
+   "v2": {
+    "h": 80,
+    "y0": 60,
+    "face": true,
+    "rows": 6
+   },
+   "v1": {
+    "h": 80,
+    "y0": 60,
+    "face": true,
+    "rows": 6
+   }
+  },
+  {
+   "page": "Orwyn: Go on, lad. The chest won't open itself.",
+   "replies": 2,
+   "v2": {
+    "h": 92,
+    "y0": 48,
+    "face": true,
+    "rows": 4
+   },
+   "v1": {
+    "h": 92,
+    "y0": 48,
+    "face": true,
+    "rows": 4
+   }
+  },
+  {
+   "page": "Orwyn: He'll be back. You'll see.",
+   "replies": 0,
+   "v2": {
+    "h": 62,
+    "y0": 78,
+    "face": true,
+    "rows": 3
+   },
+   "v1": {
+    "h": 62,
+    "y0": 78,
+    "face": true,
+    "rows": 3
+   }
+  },
+  {
+   "page": "Orwyn: He packed that chest the night before he left. Wouldn't tell me what was in it.",
+   "replies": 4,
+   "v2": {
+    "h": 138,
+    "y0": 2,
+    "face": true,
+    "rows": 6
+   },
+   "v1": {
+    "h": 138,
+    "y0": 2,
+    "face": true,
+    "rows": 6
+   }
+  },
+  {
+   "page": "Elder Maren: Your father's key? Well. Well, well.",
+   "replies": 0,
+   "v2": {
+    "h": 62,
+    "y0": 78,
+    "face": true,
+    "rows": 4
+   },
+   "v1": {
+    "h": 62,
+    "y0": 78,
+    "face": true,
+    "rows": 4
+   }
+  },
+  {
+   "page": "Pella Thrushcombe: A key? To what? ...Go on, then, don't keep a girl guessing.",
+   "replies": 3,
+   "v2": {
+    "h": 124,
+    "y0": 16,
+    "face": true,
+    "rows": 6
+   },
+   "v1": {
+    "h": 124,
+    "y0": 16,
+    "face": true,
+    "rows": 6
+   }
+  },
+  {
+   "page": "Orwyn: All three. You're quicker than your father was at your age.",
+   "replies": 0,
+   "v2": {
+    "h": 69,
+    "y0": 71,
+    "face": true,
+    "rows": 5
+   },
+   "v1": {
+    "h": 69,
+    "y0": 71,
+    "face": true,
+    "rows": 5
+   }
+  },
+  {
+   "page": "Orwyn: Keep the draught. You'll need it more than I will. The shield's mine; it's seen enough.",
+   "replies": 0,
+   "v2": {
+    "h": 80,
+    "y0": 60,
+    "face": true,
+    "rows": 6
+   },
+   "v1": {
+    "h": 80,
+    "y0": 60,
+    "face": true,
+    "rows": 6
+   }
+  },
+  {
+   "page": "Orwyn: And the key. Your father's chest, by your bed. He told me: \"When Rowan can find his way round the village without falling in the pond, give it to him.\"",
+   "replies": 0,
+   "v2": {
+    "h": 113,
+    "y0": 27,
+    "face": true,
+    "rows": 9
+   },
+   "v1": {
+    "h": 124,
+    "y0": 16,
+    "face": true,
+    "rows": 10
+   }
+  },
+  {
+   "page": "Orwyn: Go on. Open it.",
+   "replies": 0,
+   "v2": {
+    "h": 62,
+    "y0": 78,
+    "face": true,
+    "rows": 3
+   },
+   "v1": {
+    "h": 62,
+    "y0": 78,
+    "face": true,
+    "rows": 3
+   }
+  },
+  {
+   "page": "Orwyn: If I knew that, I'd have fetched them myself. The wind went every which way last night. Try the edges of the village, where things fetch up.",
+   "replies": 0,
+   "v2": {
+    "h": 102,
+    "y0": 38,
+    "face": true,
+    "rows": 8
+   },
+   "v1": {
+    "h": 113,
+    "y0": 27,
+    "face": true,
+    "rows": 9
+   }
+  },
+  {
+   "page": "Orwyn: If I knew that, I'd have fetched them myself. The wind went every which way last night. Try the edges of the village, where things fetch up.",
+   "replies": 2,
+   "v2": {
+    "h": 132,
+    "y0": 8,
+    "face": true,
+    "rows": 8
+   },
+   "v1": {
+    "h": 143,
+    "y0": -3,
+    "face": true,
+    "rows": 9
+   }
+  },
+  {
+   "page": "Orwyn: If I knew that, I'd have fetched them myself. The wind went every which way last night. Try the edges of the village, where things fetch up.",
+   "replies": 3,
+   "v2": {
+    "h": 135,
+    "y0": 5,
+    "face": false,
+    "rows": 7
+   },
+   "v1": {
+    "h": 157,
+    "y0": -17,
+    "face": true,
+    "rows": 9
+   }
+  },
+  {
+   "page": "Orwyn: If I knew that, I'd have fetched them myself. The wind went every which way last night. Try the edges of the village, where things fetch up.",
+   "replies": 4,
+   "v2": {
+    "h": 149,
+    "y0": -9,
+    "face": false,
+    "rows": 7
+   },
+   "v1": {
+    "h": 171,
+    "y0": -31,
+    "face": true,
+    "rows": 9
+   }
+  },
+  {
+   "page": "Orwyn: If I knew that, I'd have fetched them myself. The wind went every which way last night. Try the edges of the village, where things fetch up.",
+   "replies": 5,
+   "v2": {
+    "h": 163,
+    "y0": -23,
+    "face": false,
+    "rows": 7
+   },
+   "v1": {
+    "h": 185,
+    "y0": -45,
+    "face": true,
+    "rows": 9
+   }
+  },
+  {
+   "page": "Pella Thrushcombe: Rats. Big ones, by the sound of it. Don't you go down there; I'll deal with it.",
+   "replies": 5,
+   "v2": {
+    "h": 141,
+    "y0": -1,
+    "face": false,
+    "rows": 5
+   },
+   "v1": {
+    "h": 163,
+    "y0": -23,
+    "face": true,
+    "rows": 7
+   }
+  },
+  {
+   "page": "Old Hollis: Sit, sit. You've the look of a boy who's been told this one wrong. Everybody tells it wrong. I tell it right.",
+   "replies": 2,
+   "v2": {
+    "h": 121,
+    "y0": 19,
+    "face": false,
+    "rows": 7
+   },
+   "v1": {
+    "h": 121,
+    "y0": 19,
+    "face": false,
+    "rows": 7
+   }
+  },
+  {
+   "page": "You eat at the bar. It's good.",
+   "replies": 3,
+   "v2": {
+    "h": 80,
+    "y0": 60,
+    "face": false,
+    "rows": 2
+   },
+   "v1": {
+    "h": 80,
+    "y0": 60,
+    "face": false,
+    "rows": 2
+   }
+  },
+  {
+   "page": "Orwyn: The wind went every which way last night. The wind went every which way last night. The wind went every which way last night. The wind went every which way last night.",
+   "replies": 4,
+   "v2": {
+    "h": 171,
+    "y0": -31,
+    "face": false,
+    "rows": 9
+   },
+   "v1": {
+    "h": 171,
+    "y0": -31,
+    "face": true,
+    "rows": 9
+   }
+  }
+ ]
+}

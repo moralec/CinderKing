@@ -1,0 +1,41 @@
+{
+ "chapter": "P",
+ "note": "Design D4: the entries this chapter's compile emitted (person, field, condition). A recompile replaces these and keeps the build's other entries. Kept here because the game data carries no chapter tag.",
+ "owned": [
+  {
+   "npc": "elder-maren",
+   "field": "after",
+   "when": "done:lost-things"
+  },
+  {
+   "npc": "elder-maren",
+   "field": "after",
+   "when": "stage:lost-things:1-3"
+  },
+  {
+   "npc": "mabel-fenn",
+   "field": "after",
+   "when": "stage:lost-things:1-3"
+  },
+  {
+   "npc": "pella-thrushcombe",
+   "field": "talk",
+   "when": "done:lost-things"
+  },
+  {
+   "npc": "pella-thrushcombe",
+   "field": "talk",
+   "when": null
+  },
+  {
+   "npc": "orwyn",
+   "field": "talk",
+   "when": "done:lost-things"
+  },
+  {
+   "npc": "orwyn",
+   "field": "talk",
+   "when": "active:lost-things"
+  }
+ ]
+}

@@ -1,0 +1,1334 @@
+"""The engine emitter (engine v2 DESIGN 6.1; APPENDIX-A A4): a chapter's whole story pack, data/story/<chapter>.json.
+
+    python3 tools/story/compile.py P --emit engine --out tools/story/out [--build <old build>] [--maps <dir of .tmj>]
+
+The compiler (compile.py) still does every check on the sheet first: each string a quote of the approved script, kept
+from the old build or declared new (D2), every script line placed, conditions, the box measure. Only a clean compile is
+emitted. This module then turns the compiler's model plus the sheet's sections the Phaser emitter could not write
+(things, events, locks, gives_quest) into the pack, in A4's key order, so two compiles of one sheet are the same bytes.
+
+Sheet 2 still says some of the engine's data in prose ("the first time Rowan steps out of his house after opening the
+chest"). Until the sheet moves to version 3 (DESIGN 6.1, APPENDIX-C C2), STAGING below holds what the prose means for
+the engine: spots, which commands a scene runs, the conditions of the storm night. STAGING carries no player words of its
+own (its pages are references into the sheet), except the pack title (a quote, checked) and the closed-house line
+(new text, approved by the author 27 Nov). Every STAGING entry used is listed in the report as an assumption.
+
+After emitting, validate() checks the pack against A4 (keys, commands of the vocabulary, conditions, flags, spots of the
+map exports, people, items, scenes) and quote_check() checks every player-facing string in it once more.
+"""
+import glob
+import json
+import os
+import re
+
+import conds
+import fit
+from emit_phaser import DELETE
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.dirname(os.path.dirname(HERE))
+
+PACK_KEYS = ["pack", "chapter", "title", "from", "flags", "start", "places", "talks", "things", "scenes", "triggers",
+             "quests", "journal", "gates", "locks", "doors", "lights", "encounters", "texts"]
+
+# APPENDIX-A A9, used when game-v2/src/core/vocab.json does not exist yet (job T-00 writes it).
+VOCAB_DEFAULT = {
+    "vocab": 1,
+    "conditions": ["flag", "done", "active", "stage", "chapter", "not", "has", "used", "armed", "gold"],
+    "commands": ["say", "choice", "hint", "set-flag", "quest", "note", "give", "take", "heal", "if", "fade", "wait",
+                 "overlay", "place", "move", "face", "travel", "sound", "loop", "cover", "open", "battle", "run"],
+    "triggers": ["enter", "wear"],
+    "objects": ["door", "exit", "block", "zone", "spot"],
+    "pages": ["shop", "book"]}
+
+# APPENDIX-A A8 (the ids the small files will hold), used until game-v2/data/ has them.
+AUDIO = {"sounds": {"thunder", "bell", "door"}, "loops": {"rain", "birdsong"}}
+OVERLAYS = {"storm", "storm-indoor", "night"}
+
+
+class Ref:
+    """A reference to words in the sheet: pages of an event of a scene (optionally a slice), or a flag it sets."""
+    def __init__(self, scene, event, field="pages", lo=None, hi=None, who=None):
+        self.scene, self.event, self.field, self.lo, self.hi, self.who = scene, event, field, lo, hi, who
+
+    def __repr__(self):
+        return f"Ref(Scene {self.scene} {self.event}.{self.field}[{self.lo}:{self.hi}])"
+
+
+class QuestOn:
+    """The quest a scene's gives_quest turns on."""
+    def __init__(self, scene):
+        self.scene = scene
+
+
+# --- what the sheet's prose means for the engine, until sheet 3 -------------------------------------------------------
+
+STAGING = {"P": {
+    "title": "A Small Place",
+    "start": [{"quest": "lost-things", "to": "on"}, {"cover": "prologue"}],
+    "maps": {"rowan's house": "rowan-house", "brindlemere": "brindlemere"},
+    "quests": {"lost-things": {"kind": "side", "chapter": "P"},
+               "the-restless-crypt": {"kind": "main", "chapter": 1}},
+    "places": [
+        {"who": "orwyn", "when": ["storm-night", "not:morning"], "at": None},
+        {"who": "orwyn", "at": "brindlemere#pond-bench", "facing": "down"},
+        {"who": "elder-maren", "at": "brindlemere#maren-door", "facing": "down"},
+        {"who": "pella-thrushcombe", "at": "brass-kettle#bar", "facing": "down"},
+        {"who": "mabel-fenn", "at": "fenn-store#counter", "facing": "down"}],
+    # the fetch steps of a quest: which object each step's find is, where it lies, its picture
+    "finds": {"lost-things": {1: {"id": "oak-shield", "at": "brindlemere#reeds", "sprite": "ui:shield"},
+                              2: {"id": "moonpetal-bottle", "at": "brindlemere#north-grass", "sprite": "ui:bottle"},
+                              3: {"id": "brass-key-nest", "at": "brindlemere#magpie-nest", "sprite": "ui:key"}}},
+    "gates": {"brindlemere": {"to": {"east": "thornwood#west"}, "block": {"east": "east-gate"}}},
+    # "the storm night": a flag that holds until another is set; Scene 5's objects and lock use the span
+    "spans": {"storm-night": "morning"},
+    "books": {"A Child's History of Aldermoor": "book-aldermoor",
+              "The Warden's Book of the Greenway": "book-wardens-greenway",
+              "The Hearth Book": "book-hearth"},
+    "events": {
+        "storm": {"trigger": {"id": "p5-storm", "on": "enter", "map": "brindlemere", "from": "rowan-house",
+                              "when": ["chest-opened", "not:storm-night"], "once": True, "run": "p5-storm"}},
+        "night": {"scene": "p6-night"},
+        "wear-line": {"trigger": {"id": "p4-fits", "on": "wear", "items": ["rapier", "leather-armor", "shield"],
+                                  "once": True}},
+        "encounters": {"map": "brindlemere", "foes": ["rat"]},
+        "cover": {"cover": "ch1"},
+    },
+    "scenes": {
+        "p5-storm": [
+            {"overlay": "storm"}, {"place": "orwyn", "at": "brindlemere#rowan-gate", "facing": "up"},
+            {"fade": "in"}, {"sound": "thunder"},
+            {"say": Ref(5, "scene"), "who": Ref(5, "scene", "who")},
+            {"face": "rowan", "dir": "up"}, {"move": "rowan", "path": ["up"]}, {"sound": "door"},
+            {"set-flag": Ref(5, "storm", "set-flag")}, {"travel": "rowan-house#door"}],
+        "p6-night": [
+            {"fade": "out"}, {"loop": "rain"}, {"say": Ref(6, "night", lo=0, hi=1)},
+            {"loop": None}, {"wait": 1200}, {"sound": "bell"}, {"wait": 1800}, {"sound": "bell"}, {"wait": 1800},
+            {"sound": "bell"},
+            {"overlay": "night"}, {"place": "rowan", "at": "rowan-house#bed", "pose": "sit"}, {"fade": "in"},
+            {"say": Ref(6, "night", lo=1, hi=4)},
+            {"fade": "out"}, {"set-flag": Ref(6, "night", "set-flag")}, {"quest": QuestOn(7), "to": "on"},
+            {"overlay": None}, {"place": "rowan", "at": "rowan-house#bedside", "facing": "down"}, {"fade": "in"},
+            {"loop": "birdsong"},
+            {"say": Ref(7, "scene")}]},
+    "lights": [
+        {"map": "brindlemere", "when": ["storm-night", "not:morning"], "overlay": "storm"},
+        {"map": "rowan-house", "when": ["storm-night", "not:morning"], "overlay": "storm-indoor"}],
+    "doors": {"*": {"line": {"new": "Nobody home."}}},
+    "items": {"fathers-note": {"kind": "note", "icon": "ui:note"},
+              "moonpetal-draught": {"kind": "potion", "icon": "ui:bottle"}},
+    # what the pack cannot carry yet: listed in the report as gaps
+    "known_gaps": [
+        "the chest before the key is silent: its line \"Your father's chest. Locked, as it has been for two winters.\" is "
+        "deferred by the sheet to CK-149",
+        "the chest's give has no `line`, so the engine's standard received line (data/texts.json) follows the chest's "
+        "pages; the script gives no received line here",
+        "after Maren's hand-over, Maren falls back to her Scene 3 line (done:lost-things) and Pella keeps her Scene 3 talk "
+        "in the morning: the script gives them no later words, and Pella's Rats in the Kettle (\"kept as today\") is job "
+        "T-40, not in the sheet",
+        "The Restless Crypt is on (stage 0) from the night, so the journal's quest list shows it before Maren hands it "
+        "over, with no text (APPENDIX-C C2 turns it on in the night)",
+        "no morning light: the overlays of A8 have none (the script's \"morning light\" is an art question, like the "
+        "set dressing)",
+        "the find spots are Claude's first placement (tools/maps/places/brindlemere.json): magpie-nest is at x 43 of 64, "
+        "while the script and Mabel put the key on the west side; check reeds (\"south-east, by the water\") too",
+        "Pella and Mabel stand in rooms not exported yet (brass-kettle, fenn-store); until then the Kettle's and the "
+        "store's doors answer \"Nobody home.\" and the two cannot be reached",
+        "the east gate's open and shut pictures, and the map thornwood, do not exist yet",
+    ],
+    # events that are not engine data (an art question): listed in the report as gaps
+    "not_data": {"set-dressing": "the morning's look (puddles, a fallen branch, two rods by the bench) is art: a second "
+                                 "picture of Brindlemere or sprites shown when: morning (APPENDIX-C, Scene 7)"},
+}}
+
+ASSUMED = [
+    "the pack title \"A Small Place\" (story/titles.json; the sheet has no title)",
+    "start: lost-things on at stage 0, then the cover \"prologue\" (Scene 0: the only mission is Orwyn's; the cover)",
+    "places: Orwyn at brindlemere#pond-bench, off the map on the storm night; Maren at brindlemere#maren-door; Pella at "
+    "brass-kettle#bar and Mabel at fenn-store#counter (those two rooms are not exported yet), all facing down",
+    "finds: the shield at brindlemere#reeds, the draught at brindlemere#north-grass, the key at brindlemere#magpie-nest "
+    "(spots of tools/maps/places/brindlemere.json); ids oak-shield, moonpetal-bottle, brass-key-nest (A7); sprites "
+    "ui:shield, ui:bottle, ui:key",
+    "gates: the east road leads to thornwood#west (no such map yet) and its drawn gate is the block east-gate; the other "
+    "roads have no `to` (closed until chapter-2)",
+    "the storm night is [storm-night, not:morning]: used for the hearth, the bed, the house door's lock and the lights",
+    "p5-storm and p6-night: the command lists of DESIGN 4.3 (Orwyn at brindlemere#rowan-gate facing up; Rowan walks up "
+    "and travels to rowan-house#door; the bell three times with waits of 1800 ms; Rowan sits up at rowan-house#bed; "
+    "the morning at rowan-house#bedside); the quest the-restless-crypt is turned on in the night (APPENDIX-C C2)",
+    "the wear trigger p4-fits fires on the rapier, leather-armor or shield, once",
+    "encounters: the wheat zone (the places file's fields) of brindlemere, rate from the sheet's \"about one in 8-10 "
+    "steps\" (1/9), foes [\"rat\"] as a stand-in: the Prologue's foe list is not decided",
+    "Maren's hand-over ends with the cover \"ch1\" (the sheet's cover event, when Rowan takes Maren's mission)",
+    "the bookshelf's three books open texts book-aldermoor, book-wardens-greenway, book-hearth (their chapters are CK-151)",
+    "items: fathers-note kind note, icon ui:note; moonpetal-draught kind potion, icon ui:bottle",
+    "lost-things: 25 xp on Orwyn's last talk (the old build's reward; the script: \"25 XP as today\")",
+    "a person's entries: quest-step talks first (later stage first), then talks with a condition (later scene first), "
+    "then lines with a condition, then a talk with no condition, then plain lines",
+]
+
+
+# --- inputs -------------------------------------------------------------------------------------------------------------
+
+def load_json(path, default=None):
+    try:
+        with open(path, encoding="utf-8") as f:
+            return json.load(f)
+    except FileNotFoundError:
+        return default
+
+
+def load_vocab(root=ROOT):
+    v = load_json(os.path.join(root, "game-v2", "src", "core", "vocab.json"))
+    return (v, "game-v2/src/core/vocab.json") if v else (VOCAB_DEFAULT, "APPENDIX-A A9 (vocab.json not written yet)")
+
+
+def load_maps(root=ROOT, extra_dirs=()):
+    """{map id: {"spots", "doors", "exits", "blocks", "zones", "source"}} from the map exports: the places files
+    (tools/maps/places/*.json) and any .tmj in the given folders or game-v2/data/maps/ (a .tmj wins; the installed
+    one last). A name missing from an installed map is an error; from any other export, a warning (a gap)."""
+    maps = {}
+    for p in sorted(glob.glob(os.path.join(root, "tools", "maps", "places", "*.json"))):
+        d = load_json(p)
+        m = maps.setdefault(d["id"], {"spots": set(), "doors": set(), "exits": set(), "blocks": set(), "zones": set(),
+                                      "source": os.path.relpath(p, root), "tmj": False})
+        m["spots"] |= set(d.get("spots", {}))
+        m["doors"] |= set(d.get("to", {}))
+        if d.get("block"):
+            m["blocks"].add(d["block"])
+        if d.get("fields"):
+            m["zones"].add(d["fields"])
+    installed = os.path.join(root, "game-v2", "data", "maps")
+    for folder in [*extra_dirs, installed]:
+        for p in sorted(glob.glob(os.path.join(folder, "*.tmj"))):
+            t = load_json(p)
+            mid = next((x["value"] for x in t.get("properties", []) if x["name"] == "id"), None)
+            if not mid:
+                continue
+            m = {"spots": set(), "doors": set(), "exits": set(), "blocks": set(), "zones": set(),
+                 "source": os.path.relpath(p, root), "tmj": True,
+                 "installed": os.path.abspath(folder) == os.path.abspath(installed)}
+            for layer in t.get("layers", []):
+                for o in layer.get("objects", []) if layer.get("type") == "objectgroup" else []:
+                    key = {"spot": "spots", "door": "doors", "exit": "exits", "block": "blocks", "zone": "zones"}.get(o.get("type"))
+                    if key:
+                        m[key].add(o["name"])
+            maps[mid] = m
+    return maps
+
+
+# --- the emitter ------------------------------------------------------------------------------------------------------
+
+class Emitter:
+    def __init__(self, c, sh, chapter, build, maps, flags_registry, root=ROOT):
+        self.c, self.sh, self.chapter, self.b = c, sh, chapter, build
+        self.maps, self.flags_registry, self.root = maps, flags_registry, root
+        self.st = STAGING.get(chapter)
+        if self.st is None:
+            raise SystemExit(f"emit_engine: no staging for chapter {chapter} (sheet 3 will make it unnecessary)")
+        self.errors, self.warnings, self.gaps = [], [], []
+        self.new = [(p, t) for p, t, _ in c.new]          # new texts the compiler listed
+        self.kept = [(p, v) for p, v in c.kept]
+        self.scenes_done = {}                            # scene -> [what it became]
+        self.used_events = set()
+
+    def became(self, scene, what):
+        self.scenes_done.setdefault(scene, []).append(what)
+
+    # words of the code-only sections (the compiler has already checked each one)
+    def text(self, v, path):
+        if isinstance(v, str):
+            return v
+        if isinstance(v, dict) and "new" in v:
+            return v["new"]
+        self.errors.append(f"{path}: {v!r} cannot be written here (kept has no old-build field in this section)")
+        return ""
+
+    def narration(self, pages, path):
+        """Object and narration pages: every page a {"text"} (no speaker)."""
+        out = []
+        for i, p in enumerate(pages or []):
+            if isinstance(p, dict) and "text" in p:
+                out.append({"text": self.text(p["text"], f"{path}[{i}]")})
+            else:
+                out.append({"text": self.text(p, f"{path}[{i}]")})
+        return out
+
+    def spoken(self, pages, path):
+        out = []
+        for i, p in enumerate(pages or []):
+            out.append({"text": self.text(p["text"], f"{path}[{i}]")} if isinstance(p, dict) and "text" in p
+                       else self.text(p, f"{path}[{i}]"))
+        return out
+
+    def scene_of(self, n):
+        return next((s for s in self.sh["scenes"] if s["scene"] == n), None)
+
+    def event(self, scene, name, path="staging"):
+        sc = self.scene_of(scene) or {}
+        ev = next((e for e in sc.get("events") or [] if e.get("event") == name), None)
+        if ev is None:
+            self.errors.append(f"{path}: Scene {scene} has no event \"{name}\"")
+        else:
+            self.used_events.add((scene, name, id(ev)))
+        return ev
+
+    def resolve(self, v, path):
+        """A staging value with its references into the sheet filled in."""
+        if isinstance(v, Ref):
+            ev = self.event(v.scene, v.event, path) or {}
+            if v.field == "pages":
+                pages = ev.get("pages") or []
+                pages = pages[v.lo:v.hi] if v.lo is not None else pages
+                return (self.spoken if ev.get("who") else self.narration)(pages, f"{path}<{v!r}>")
+            return ev.get(v.field)
+        if isinstance(v, QuestOn):
+            gq = (self.scene_of(v.scene) or {}).get("gives_quest") or {}
+            if len(gq) != 1:
+                self.errors.append(f"{path}: Scene {v.scene} should give one quest, gives {sorted(gq)}")
+                return None
+            return next(iter(gq))
+        if isinstance(v, dict):
+            return {k: self.resolve(x, f"{path}.{k}") for k, x in v.items()}
+        if isinstance(v, list):
+            return [self.resolve(x, f"{path}[{i}]") for i, x in enumerate(v)]
+        return v
+
+    def at(self, prose, path):
+        """'rowan's house: the chest at the foot of the bed' -> 'rowan-house#chest' (a spot or door of the export)."""
+        if isinstance(prose, str) and re.match(r'^[a-z0-9-]+#[a-z0-9-]+$', prose):
+            return prose
+        m = re.match(r"^(.+?):\s*(?:the\s+)?(.+)$", str(prose))
+        mid = self.st["maps"].get(m.group(1).strip().lower()) if m else None
+        if not mid:
+            self.errors.append(f"{path}: \"{prose}\" names no map the staging knows")
+            return None
+        known = self.maps.get(mid, {})
+        names = (known.get("spots", set()) | known.get("doors", set()))
+        words = re.findall(r"[a-z]+", m.group(2).lower())
+        spot = next((w for w in words if w in names), None)
+        if spot is None:
+            spot = words[0]
+            self.gaps.append(f"{path}: \"{prose}\" -> {mid}#{spot}, a spot the map export does not have yet "
+                             f"(add it to tools/maps/places/{mid}.json)")
+        return f"{mid}#{spot}"
+
+    def span(self, when):
+        """Scene objects on the storm night: storm-night -> [storm-night, not:morning]."""
+        if isinstance(when, str) and when in self.st["spans"]:
+            return [when, "not:" + self.st["spans"][when]]
+        return when
+
+    # --- sections -------------------------------------------------------------------------------------------------
+
+    def emit(self):
+        st, c, b = self.st, self.c, self.b
+        lengths = b.quest_lengths()
+        quests_meta = {}
+        quest_ids = list(c.model["quests"])
+        for sc in self.sh["scenes"]:
+            for qid in (sc.get("gives_quest") or {}):
+                if qid not in quest_ids:
+                    quest_ids.append(qid)
+        for qid in quest_ids:
+            bq = b.quest(qid) or {}
+            stq = st["quests"].get(qid, {})
+            meta = {"name": bq.get("name"), "kind": stq.get("kind"), "chapter": stq.get("chapter"), "giver": bq.get("giver")}
+            for sc in self.sh["scenes"]:
+                g = (sc.get("gives_quest") or {}).get(qid)
+                if g and g.get("giver"):
+                    meta["giver"] = g["giver"]
+            if meta["name"]:
+                self.kept.append((f"quests.{qid}.name", meta["name"]))
+            quests_meta[qid] = meta
+
+        talks, things, journal = {}, [], []
+        step_talks = {}
+        # quest steps: talks for talk steps, objects for fetch steps
+        for qid, qm in c.model["quests"].items():
+            bq = b.quest(qid) or {"steps": []}
+            steps = dict(qm["steps"])
+            setf = dict((k, v) for k, v in qm["set"] if not _is_delete(v))
+            fetch = [n for n in sorted(steps) if n < len(bq["steps"]) and bq["steps"][n].get("type") == "fetch"]
+            for n in sorted(steps):
+                fields = dict((k, v) for k, v in steps[n] if not _is_delete(v))
+                bstep = bq["steps"][n] if n < len(bq["steps"]) else {}
+                if bstep.get("type") == "talk":
+                    who = bstep.get("npc")
+                    last = n == len(bq["steps"]) - 1
+                    do = []
+                    if fields.get("gives"):
+                        g = {"give": list(fields["gives"])}
+                        xp = (bq.get("reward") or {}).get("xp") if last else None
+                        if xp:
+                            g["xp"] = xp
+                        if fields.get("received"):
+                            g["line"] = fields["received"]
+                        do.append(g)
+                    do.append({"quest": qid, "to": "done" if last else "advance"})
+                    t = {"when": f"stage:{qid}:{n}", "greet": list(fields.get("pages") or []), "do": do}
+                    step_talks.setdefault(who, []).append((qid, n, t))
+                    self.became(_scene_of_step(self.sh, qid, n), f"{who}'s talk at stage:{qid}:{n} ({do[-1]['to']})")
+                elif bstep.get("type") == "fetch":
+                    pass
+                else:
+                    self.errors.append(f"quests.{qid}.steps.{n}: the old build says type {bstep.get('type')!r}; the "
+                                       f"engine emitter writes talk and fetch steps")
+            if fetch:
+                things += self.finds(qid, fetch, steps, setf, lengths)
+            for n in sorted(steps):
+                for k, _ in steps[n]:
+                    if k in ("name", "log"):
+                        self.gaps.append(f"quests.{qid}.steps.{n}.{k}: an old-build field with no place in the pack "
+                                         f"(the engine's journal shows notes, not step logs): not written")
+        # people
+        for pid, ch in c.model["people"].items():
+            lst = []
+            for qid, n, t in sorted(step_talks.pop(pid, []), key=lambda x: (x[0], -x[1])):
+                lst.append(t)
+            plain_talk = []
+            for e in ch["talk"] or []:
+                t = self.talk(e)
+                (lst if e.get("when") else plain_talk).append(t)
+            for e in ch["after"] or []:
+                lst.append(self.lines(e["lines"], e["when"]))
+            lst += plain_talk
+            if ch["lines"]:
+                lst.append(self.lines(ch["lines"], None))
+            talks[pid] = lst
+        for pid, rest in step_talks.items():
+            talks[pid] = [t for _, _, t in sorted(rest, key=lambda x: (x[0], -x[1]))]
+        for pid, lst in talks.items():
+            self.shadow_check(f"talks.{pid}", lst)
+
+        # the sheet's own objects (Scene 4's chest, Scene 5's hearth, bookshelf, bed)
+        for sc in self.sh["scenes"]:
+            for tid, th in (sc.get("things") or {}).items():
+                things.append(self.thing(sc["scene"], tid, th))
+
+        # events: triggers, scenes, journal lines, encounters
+        triggers, scenes, encounters = [], {}, []
+        for name, tmpl in st["scenes"].items():
+            scenes[name] = self.resolve(tmpl, f"scenes.{name}")
+        for sc in self.sh["scenes"]:
+            sn = sc["scene"]
+            for ei, ev in enumerate(sc.get("events") or []):
+                kind, P = ev.get("event"), f"scenes[{sn}].events[{ei}]"
+                if kind == "journal":
+                    continue
+                spec = st["events"].get(kind, {})
+                if kind == "storm":
+                    triggers.append(dict(spec["trigger"]))
+                    self.became(sn, f"the trigger {spec['trigger']['id']} (enter brindlemere from rowan-house) runs "
+                                    f"scenes.{spec['trigger']['run']}")
+                elif kind == "scene":
+                    host = "p5-storm" if ev.get("who") else "p6-night"
+                    self.became(sn, f"the pages of scenes.{host} ({'Orwyn at the gate' if ev.get('who') else 'the morning line, by the bed'})")
+                elif kind == "night":
+                    self.became(sn, f"scenes.{spec['scene']} (fade, rain, the bell three times, Rowan sitting up, "
+                                    f"three lines, morning) sets {ev.get('set-flag')}")
+                elif kind == "wear-line":
+                    t = dict(spec["trigger"])
+                    t["do"] = [{"hint": self.text(ev["text"], P + ".text")}]
+                    triggers.append(t)
+                    self.became(sn, f"the wear trigger {t['id']} with the hint \"{t['do'][0]['hint']}\"")
+                elif kind == "encounters":
+                    rate = _rate(ev.get("rate"))
+                    zone = next(iter(sorted(self.maps.get(spec["map"], {}).get("zones", set()))), None)
+                    if rate is None or not zone:
+                        self.errors.append(f"{P}: encounters need a rate (\"one in a-b steps\") and the map's fields zone")
+                        continue
+                    encounters.append({"map": spec["map"], "zone": zone, "when": "armed", "rate": rate, "foes": list(spec["foes"])})
+                    self.became(sn, f"encounters: {spec['map']} zone {zone}, when armed, rate {rate}, foes {spec['foes']} (stand-in)")
+                elif kind == "cover":
+                    self.became(sn, f"the cover \"{spec['cover']}\" at the end of the hand-over talk")
+                elif kind in st["not_data"]:
+                    self.gaps.append(f"Scene {sn}, event {kind}: {st['not_data'][kind]}")
+                else:
+                    self.errors.append(f"{P}: the engine emitter does not know the event \"{kind}\"")
+
+        # the cover after a hand-over: the giver's step-0 talk of the quest a scene gives
+        for sc in self.sh["scenes"]:
+            if any(e.get("event") == "cover" for e in sc.get("events") or []):
+                for qid, g in (sc.get("gives_quest") or {}).items():
+                    tl = next((t for t in talks.get(g["giver"], []) if t.get("when") == f"stage:{qid}:0"), None)
+                    if tl is None:
+                        self.errors.append(f"scenes[{sc['scene']}].gives_quest.{qid}: {g['giver']} has no stage-0 talk to end with the cover")
+                    else:
+                        tl["do"].append({"cover": st["events"]["cover"]["cover"]})
+                for qid, g in (sc.get("gives_quest") or {}).items():
+                    self.became(sc["scene"], f"{qid} turned on in scenes.p6-night; {g['giver']} hands it over at stage 0")
+
+        journal = self.journal(lengths)
+
+        # gates, locks
+        gates = []
+        for g in c.model["gates"]:
+            mid = g["zone"]
+            gst = st["gates"].get(mid, {})
+            for side, line in g["exits"].items():
+                e = {"map": mid, "exit": side}
+                if gst.get("to", {}).get(side):
+                    e["to"] = gst["to"][side]
+                if gst.get("block", {}).get(side):
+                    e["block"] = gst["block"][side]
+                e["until"] = g["until"]
+                e["line"] = line
+                gates.append(e)
+        if gates:
+            self.became(0, f"gates: {', '.join(g['exit'] + ' until ' + g['until'] for g in gates)}")
+        locks = []
+        for sc in self.sh["scenes"]:
+            for li, lk in enumerate(sc.get("locks") or []):
+                P = f"scenes[{sc['scene']}].locks[{li}]"
+                starts = [e["set-flag"] for e in sc.get("events") or [] if e.get("set-flag")]
+                when = starts + ["not:" + lk["until"]] if lk.get("until") else starts
+                locks.append({"door": self.at(lk["door"], P + ".door"), "when": when, "line": self.text(lk["line"], P + ".line")})
+                self.became(sc["scene"], f"the lock on {locks[-1]['door']} while {when}")
+
+        flags_used = set()
+        pack_tmp = {"places": st["places"], "talks": talks, "things": things, "scenes": scenes, "triggers": triggers,
+                    "journal": journal, "gates": gates, "locks": locks, "lights": st["lights"], "encounters": encounters,
+                    "start": st["start"]}
+        for when in _all_conditions(pack_tmp):
+            p = conds.base(conds.parse(when)) if _parses(when) else None
+            if p and p[0] == "flag":
+                flags_used.add(p[1])
+        for cmd in _all_commands(pack_tmp):
+            if "set-flag" in cmd:
+                flags_used.add(cmd["set-flag"])
+        flags = [f for f in self.flags_registry if f in flags_used] + sorted(flags_used - set(self.flags_registry))
+
+        self.places_note(st["places"])
+        pack = {
+            "pack": 1, "chapter": self.chapter, "title": st["title"],
+            "from": {"sheet": f"story/sheets/{self.chapter}.json", "script": self.sh["script"], "vocab": 1},
+            "flags": flags,
+            "start": [dict(x) for x in st["start"]],
+            "places": [dict(x) for x in st["places"]],
+            "talks": talks,
+            "things": things,
+            "scenes": scenes,
+            "triggers": triggers,
+            "quests": {q: {k: v for k, v in m.items() if v is not None} for q, m in quests_meta.items()},
+            "journal": journal,
+            "gates": gates,
+            "locks": locks,
+            "doors": json.loads(json.dumps(st["doors"])),
+            "lights": [dict(x) for x in st["lights"]],
+            "encounters": encounters,
+            "texts": {},
+        }
+        self.became(0, "the pack's start script: " + json.dumps(st["start"]))
+        for d in st["doors"].values():
+            if isinstance(d.get("line"), dict) and "new" in d["line"]:
+                self.new.append(("doors.*.line", d["line"]["new"]))
+        items = self.items()
+        self.gaps += [f"deferred by the sheet (Scene {sn}) to {card}: \"{q}\"" for sn, q, card in self.c.defers]
+        self.gaps += st.get("known_gaps", [])
+        return pack, items
+
+    def finds(self, qid, fetch, steps, setf, lengths):
+        """The things of a fetch group: one object per find, any order, a count line after each (A4.3)."""
+        a, z = fetch[0], fetch[-1]
+        st = self.st["finds"].get(qid, {})
+        gen = [g for sc in self.sh["scenes"] for g in sc.get("generated") or []]
+        counts = {}                                   # finds left -> page
+        for i, g in enumerate(gen):
+            counts[len(gen) - i] = {"text": self.text(g["text"], "generated")}
+        if setf.get("found_all"):
+            counts[0] = {"text": setf["found_all"]}
+        out = []
+        for n in fetch:
+            f = st.get(n)
+            if f is None:
+                self.errors.append(f"quests.{qid}.steps.{n}: no staging for this find (id, spot, sprite)")
+                continue
+            fields = dict((k, v) for k, v in steps[n] if not _is_delete(v))
+            do = [{"quest": qid, "to": "advance"}]
+            if fields.get("journal"):
+                do.append({"note": fields["journal"], "quest": qid})
+            for left, page in sorted(counts.items(), key=lambda x: -x[0]):
+                stage = z + 1 - left
+                do.append({"if": f"stage:{qid}:{stage}", "do": [{"say": [page]}]})
+            says = [{"when": f"stage:{qid}:{a}-{z}", "once": True,
+                     "pages": [{"text": p} if isinstance(p, str) else p for p in fields.get("pages") or []], "do": do}]
+            if setf.get("before"):
+                says.append({"when": f"stage:{qid}:{a - 1}", "pages": [{"text": setf["before"]}]})
+            out.append({"id": f["id"], "at": f["at"], "sprite": f["sprite"],
+                        "show": [f"stage:{qid}:{a - 1}-{z}", f"not:used:{f['id']}"], "says": says})
+            self.became(_scene_of_step(self.sh, qid, n), f"the object {f['id']} at {f['at']} (advance, note, count line)")
+        return out
+
+    def talk(self, e):
+        t = {}
+        if e.get("when"):
+            t["when"] = e["when"]
+        if e.get("mood"):
+            t["mood"] = e["mood"]
+        t["greet"] = list(e["greet"])
+        reps = []
+        for r in e.get("replies") or []:
+            x = {"say": r["say"]}
+            for k in ("when", "mood"):
+                if r.get(k):
+                    x[k] = r[k]
+            if r.get("pages"):
+                x["pages"] = list(r["pages"])
+            if r.get("leave"):
+                x["leave"] = True
+            reps.append(x)
+        if reps:
+            t["replies"] = reps
+        return t
+
+    def lines(self, lines, when):
+        t = {}
+        if when:
+            t["when"] = when
+        if len(lines) > 1:
+            t["turn"] = True
+        t["greet"] = list(lines)
+        return t
+
+    def shadow_check(self, path, entries):
+        seen, open_ = set(), False
+        for i, e in enumerate(entries):
+            w = json.dumps(e.get("when"))
+            if open_:
+                self.warnings.append(f"{path}[{i}] ({w}) comes after an entry with no condition and is never reached")
+            elif w in seen:
+                self.warnings.append(f"{path}[{i}] ({w}) repeats an earlier condition and is never reached")
+            seen.add(w)
+            if e.get("when") is None:
+                open_ = True
+
+    def thing(self, sn, tid, th):
+        P = f"scenes[{sn}].things.{tid}"
+        out = {"id": tid, "at": self.at(th.get("at"), P + ".at"), "says": []}
+        entries = []
+        for i, s in enumerate(th.get("says") or []):
+            PS = f"{P}.says[{i}]"
+            e = {}
+            when = s.get("when")
+            if th.get("needs"):
+                if s.get("effect"):              # the entry that uses the needed item
+                    when = ([when] if isinstance(when, str) else list(when or [])) + [f"has:{th['needs']}"]
+            when = self.span(when)
+            if when:
+                e["when"] = when
+            pages = self.narration(s.get("pages"), PS + ".pages")
+            if pages:
+                e["pages"] = pages
+            if s.get("choice"):
+                ch = s["choice"]
+                if ch.get("ask"):
+                    e["ask"] = self.text(ch["ask"], PS + ".choice.ask")
+                reps = []
+                for ri, r in enumerate(ch.get("replies") or []):
+                    PR = f"{PS}.choice.replies[{ri}]"
+                    x = {"say": self.text(r["say"], PR + ".say")}
+                    if r.get("when"):
+                        x["when"] = r["when"]
+                    do = []
+                    rp = self.narration(r.get("pages"), PR + ".pages")
+                    if rp:
+                        do.append({"say": rp})
+                    do += self.effect(r.get("effect"), PR)
+                    if tid == "bookshelf" and x["say"] in self.st["books"]:
+                        do.append({"open": "book", "with": {"text": self.st["books"][x["say"]]}})
+                    if do:
+                        x["do"] = do
+                    reps.append(x)
+                e["choice"] = reps
+            do = self.effect(s.get("effect"), PS)
+            if do:
+                e["do"] = do
+            entries.append((e, s.get("effect") or {}))
+        # newest state first: an entry whose condition is a flag another entry sets goes before that entry (C2)
+        ordered = [e for e, _ in entries]
+        for i, (e, eff) in enumerate(entries):
+            f = eff.get("set-flag")
+            if not f:
+                continue
+            for j, (e2, _) in enumerate(entries):
+                w = e2.get("when")
+                if j > i and (w == f or (isinstance(w, list) and f in w)):
+                    ordered.remove(e2)
+                    ordered.insert(ordered.index(e), e2)
+        out["says"] = ordered
+        what = {"fathers-chest": "the chest (empty line first; opens with has:brass-key: take the key, give the gear and the note, set chest-opened)",
+                "hearth": "the hearth (Eat: a line and heal full / Not now) on the storm night",
+                "bookshelf": "the bookshelf: a choice of three books, each opening a book text",
+                "bed": "the bed: Go to sleep? Yes runs p6-night / Not yet, on the storm night"}.get(tid, f"the object {tid}")
+        self.became(sn, f"{what} at {out['at']}")
+        return out
+
+    def effect(self, eff, path):
+        if not eff:
+            return []
+        out = []
+        for k in eff:
+            if k not in ("take", "give", "set-flag", "heal", "event"):
+                self.errors.append(f"{path}.effect: unknown effect \"{k}\"")
+        if eff.get("take"):
+            out.append({"take": list(eff["take"])})
+        if eff.get("give"):
+            out.append({"give": list(eff["give"])})
+        if eff.get("set-flag"):
+            out.append({"set-flag": eff["set-flag"]})
+        if eff.get("heal"):
+            out.append({"heal": eff["heal"]})
+        if eff.get("event"):
+            name = self.st["events"].get(eff["event"], {}).get("scene")
+            if not name:
+                self.errors.append(f"{path}.effect: the event \"{eff['event']}\" is no scene")
+            else:
+                out.append({"run": name})
+        return out
+
+    def journal(self, lengths):
+        """Newest first: later scene first, within a scene later entry first and higher stage first."""
+        rows = []
+        for sc in self.sh["scenes"]:
+            sn = sc["scene"]
+            k = 0
+            for qid, pmap in (sc.get("journal") or {}).items():
+                full = self.c.model["journal"].get(qid, [])
+                for key in pmap:
+                    lo, _, hi = str(key).partition('-')
+                    lo, hi = int(lo), int(hi or lo)
+                    text = full[lo] if lo < len(full) else ""
+                    if not text:
+                        continue                       # an empty page: the journal stays empty (Scene 0)
+                    n = lengths.get(qid)
+                    if n is not None and lo == n:
+                        when = f"done:{qid}"
+                    else:
+                        when = f"stage:{qid}:{lo}" + (f"-{hi}" if hi != lo else "")
+                    rows.append(((sn, k, lo), {"when": when, "quest": qid, "text": text}))
+                    k += 1
+            for ei, ev in enumerate(sc.get("events") or []):
+                if ev.get("event") != "journal":
+                    continue
+                P = f"scenes[{sn}].events[{ei}]"
+                if ev.get("quest") and ev.get("stage") is not None:
+                    e = {"when": f"stage:{ev['quest']}:{ev['stage']}", "quest": ev["quest"]}
+                elif _parses(ev.get("when")):
+                    e = {"when": ev["when"]}
+                else:
+                    self.errors.append(f"{P}: a journal entry's when must be a condition or name a quest stage")
+                    continue
+                e["text"] = self.text(ev["text"], P + ".text")
+                rows.append(((sn, 100 + ei, 0), e))
+                self.became(sn, f"the journal line when {e['when']}")
+        rows.sort(key=lambda r: (-r[0][0], -r[0][1], -r[0][2]))
+        return [r[1] for r in rows]
+
+    def items(self):
+        out = []
+        for iid, fields in self.c.model["items"].items():
+            f = dict((k, v) for k, v in fields if not _is_delete(v))
+            meta = self.st["items"].get(iid, {})
+            it = {"id": iid, "name": f.get("name"), "kind": meta.get("kind"), "icon": meta.get("icon")}
+            if f.get("desc"):
+                it["desc"] = f["desc"]
+            if f.get("read"):
+                it["read"] = f["read"]
+            for k in f:
+                if k not in ("name", "desc", "read"):
+                    self.gaps.append(f"items.{iid}.{k}: \"{f[k]}\" has no field in A5's item shape: not written")
+            out.append({k: v for k, v in it.items() if v is not None})
+        return {"items": 1, "list": out}
+
+    def places_note(self, places):
+        for p in places:
+            if p.get("at"):
+                mid = p["at"].split("#")[0]
+                if mid not in self.maps:
+                    self.gaps.append(f"places: {p['who']} stands at {p['at']}, a room the map machine has not exported yet")
+
+
+def _is_delete(v):
+    return v is DELETE
+
+
+def _parses(c):
+    try:
+        conds.parse(c)
+        return True
+    except ValueError:
+        return False
+
+
+def _rate(prose):
+    m = re.search(r'one in (\d+)\s*-\s*(\d+)', str(prose or ""))
+    if m:
+        return round(2 / (int(m.group(1)) + int(m.group(2))), 2)
+    m = re.search(r'one in (\d+)', str(prose or ""))
+    return round(1 / int(m.group(1)), 2) if m else None
+
+
+def _scene_of_step(sh, qid, n):
+    for sc in sh["scenes"]:
+        if str(n) in ((sc.get("quests") or {}).get(qid, {}).get("steps") or {}):
+            return sc["scene"]
+    return None
+
+
+# --- walking a pack ---------------------------------------------------------------------------------------------------
+
+def _scripts(pack):
+    """Every script in the pack: (path, list of commands)."""
+    out = [("start", pack.get("start") or [])]
+    for name, s in (pack.get("scenes") or {}).items():
+        out.append((f"scenes.{name}", s))
+    for pid, lst in (pack.get("talks") or {}).items():
+        for i, t in enumerate(lst):
+            if t.get("do"):
+                out.append((f"talks.{pid}[{i}].do", t["do"]))
+            for j, r in enumerate(t.get("replies") or []):
+                if r.get("do"):
+                    out.append((f"talks.{pid}[{i}].replies[{j}].do", r["do"]))
+    for i, th in enumerate(pack.get("things") or []):
+        for j, e in enumerate(th.get("says") or []):
+            if e.get("do"):
+                out.append((f"things[{i}].says[{j}].do", e["do"]))
+            for k, r in enumerate(e.get("choice") or []):
+                if r.get("do"):
+                    out.append((f"things[{i}].says[{j}].choice[{k}].do", r["do"]))
+    for i, t in enumerate(pack.get("triggers") or []):
+        if t.get("do"):
+            out.append((f"triggers[{i}].do", t["do"]))
+    return out
+
+
+def _walk_commands(script, path):
+    for i, cmd in enumerate(script):
+        yield f"{path}[{i}]", cmd
+        for key in ("do", "else", "win", "lose"):
+            if isinstance(cmd.get(key), list):
+                yield from _walk_commands(cmd[key], f"{path}[{i}].{key}")
+        if isinstance(cmd.get("choice"), list):
+            for j, r in enumerate(cmd["choice"]):
+                if isinstance(r.get("do"), list):
+                    yield from _walk_commands(r["do"], f"{path}[{i}].choice[{j}].do")
+
+
+def _all_commands(pack):
+    for path, s in _scripts(pack):
+        for _, cmd in _walk_commands(s, path):
+            yield cmd
+
+
+def _all_conditions(pack):
+    def norm(w):
+        return [] if w is None else ([w] if isinstance(w, str) else list(w))
+    for p in pack.get("places") or []:
+        yield from norm(p.get("when"))
+    for lst in (pack.get("talks") or {}).values():
+        for t in lst:
+            yield from norm(t.get("when"))
+            for r in t.get("replies") or []:
+                yield from norm(r.get("when"))
+    for th in pack.get("things") or []:
+        yield from norm(th.get("show"))
+        for e in th.get("says") or []:
+            yield from norm(e.get("when"))
+            for r in e.get("choice") or []:
+                yield from norm(r.get("when"))
+    for key in ("triggers", "journal", "locks", "lights", "encounters"):
+        for e in pack.get(key) or []:
+            yield from norm(e.get("when"))
+    for g in pack.get("gates") or []:
+        yield from norm(g.get("until"))
+    for cmd in _all_commands(pack):
+        if "if" in cmd:
+            yield from norm(cmd["if"])
+        for r in cmd.get("choice") or []:
+            yield from norm(r.get("when"))
+
+
+def player_strings(pack, items=None):
+    """Every string the player reads: (path, text)."""
+    out = [("title", pack["title"])]
+
+    def pages(v, path):
+        for i, p in enumerate(v or []):
+            if isinstance(p, dict):
+                out.append((f"{path}[{i}].text", p.get("text")))
+            else:
+                out.append((f"{path}[{i}]", p))
+
+    for pid, lst in (pack.get("talks") or {}).items():
+        for i, t in enumerate(lst):
+            pages(t.get("greet"), f"talks.{pid}[{i}].greet")
+            for j, r in enumerate(t.get("replies") or []):
+                out.append((f"talks.{pid}[{i}].replies[{j}].say", r["say"]))
+                pages(r.get("pages"), f"talks.{pid}[{i}].replies[{j}].pages")
+    for i, th in enumerate(pack.get("things") or []):
+        for j, e in enumerate(th.get("says") or []):
+            pages(e.get("pages"), f"things[{i}].says[{j}].pages")
+            if e.get("ask"):
+                out.append((f"things[{i}].says[{j}].ask", e["ask"]))
+            for k, r in enumerate(e.get("choice") or []):
+                out.append((f"things[{i}].says[{j}].choice[{k}].say", r["say"]))
+    for path, s in _scripts(pack):
+        for p, cmd in _walk_commands(s, path):
+            if "say" in cmd:
+                pages(cmd["say"], p + ".say")
+            for k in ("hint", "note", "line", "ask"):
+                if isinstance(cmd.get(k), str):
+                    out.append((f"{p}.{k}", cmd[k]))
+            for j, r in enumerate(cmd.get("choice") or []):
+                out.append((f"{p}.choice[{j}].say", r["say"]))
+    for i, e in enumerate(pack.get("journal") or []):
+        out.append((f"journal[{i}].text", e["text"]))
+    for key in ("gates", "locks"):
+        for i, e in enumerate(pack.get(key) or []):
+            out.append((f"{key}[{i}].line", e["line"]))
+    for k, d in (pack.get("doors") or {}).items():
+        line = d.get("line")
+        out.append((f"doors.{k}.line", line["new"] if isinstance(line, dict) else line))
+    for q, m in (pack.get("quests") or {}).items():
+        out.append((f"quests.{q}.name", m.get("name")))
+    for k, v in (pack.get("texts") or {}).items():
+        out.append((f"texts.{k}", v if isinstance(v, str) else json.dumps(v)))
+    for i, it in enumerate((items or {}).get("list") or []):
+        for k in ("name", "desc", "read"):
+            if it.get(k):
+                out.append((f"items[{i}].{k}", it[k]))
+    return out
+
+
+def quote_check(pack, items, script, new_texts, kept_texts):
+    """Every player string is a quote of the script, declared new, or kept from the old build (D2). [] = clean."""
+    new_texts, kept_texts = set(new_texts), set(kept_texts)
+    errs = []
+    for path, s in player_strings(pack, items):
+        if not isinstance(s, str) or not s:
+            errs.append(f"{path}: {s!r} is not a text")
+            continue
+        if s in new_texts or s in kept_texts:
+            continue
+        status, _ = script.find(s)
+        if status != "quote":
+            close, sc = script.closest(s)
+            errs.append(f'{path}: "{s}" is not in the script, not declared new and not kept' +
+                        (f' (closest: "{close}", Scene {sc})' if close else ''))
+    return errs
+
+
+# --- the A4 check -----------------------------------------------------------------------------------------------------
+
+CMD_FIELDS = {
+    "say": ({"say"}, {"who", "mood"}), "choice": ({"choice"}, {"ask"}), "hint": ({"hint"}, {"ms"}),
+    "set-flag": ({"set-flag"}, set()), "quest": ({"quest", "to"}, set()), "note": ({"note", "quest"}, set()),
+    "give": ({"give"}, {"gold", "xp", "line"}), "take": ({"take"}, {"gold"}), "heal": ({"heal"}, set()),
+    "if": ({"if", "do"}, {"else"}), "fade": ({"fade"}, {"ms"}), "wait": ({"wait"}, set()),
+    "overlay": ({"overlay"}, set()), "place": ({"place", "at"}, {"facing", "pose"}),
+    "move": ({"move"}, {"to", "path"}), "face": ({"face", "dir"}, set()), "travel": ({"travel"}, {"facing"}),
+    "sound": ({"sound"}, set()), "loop": ({"loop"}, set()), "cover": ({"cover"}, set()),
+    "open": ({"open", "with"}, set()), "battle": ({"battle"}, {"as", "boss", "win", "lose"}), "run": ({"run"}, set()),
+}
+DIRS = {"up", "down", "left", "right"}
+
+
+class Context:
+    """What the pack may name: people, items, covers, monsters, maps, flags, quests (with their step counts)."""
+    def __init__(self, people, items, covers, monsters, maps, flags_registry, quest_lengths, vocab=VOCAB_DEFAULT):
+        self.people, self.items, self.covers, self.monsters = set(people), set(items), set(covers), set(monsters)
+        self.maps, self.flags_registry, self.quest_lengths, self.vocab = maps, set(flags_registry), dict(quest_lengths), vocab
+
+
+def validate(pack, ctx, items=None):
+    """(errors, warnings) of the pack against APPENDIX-A A4. Warnings: names in maps that are not exported yet, texts
+    the pack names but does not hold yet."""
+    E, W = [], []
+    if list(pack) != PACK_KEYS:
+        E.append(f"pack: keys {list(pack)}, A4 wants {PACK_KEYS}")
+    if pack.get("pack") != 1:
+        E.append("pack: \"pack\" must be 1")
+    for k, t in (("flags", list), ("start", list), ("places", list), ("talks", dict), ("things", list),
+                 ("scenes", dict), ("triggers", list), ("quests", dict), ("journal", list), ("gates", list),
+                 ("locks", list), ("doors", dict), ("lights", list), ("encounters", list), ("texts", dict)):
+        if not isinstance(pack.get(k), t):
+            E.append(f"pack.{k}: expected {t.__name__}")
+            return E, W
+    if set(pack["from"]) != {"sheet", "script", "vocab"}:
+        E.append("pack.from: wants sheet, script, vocab")
+    flags = set(pack["flags"])
+    for f in flags - ctx.flags_registry:
+        E.append(f"flags: \"{f}\" is not in story/flags.json")
+    new_items = {i["id"] for i in (items or {}).get("list") or []}
+    all_items = ctx.items | new_items
+    quests = dict(ctx.quest_lengths)
+    for q in pack["quests"]:
+        quests.setdefault(q, 99)
+    once_ids = {t["id"] for t in pack["things"] if any(e.get("once") for e in t.get("says") or [])}
+    once_ids |= {t["id"] for t in pack["triggers"] if t.get("once")}
+    forms = set(ctx.vocab["conditions"])
+
+    def cond(w, path):
+        for c in ([] if w is None else [w] if isinstance(w, str) else w):
+            try:
+                p = conds.parse(c)
+            except ValueError as e:
+                E.append(f"{path}: {e}")
+                continue
+            q = p
+            while True:
+                if q[0] not in forms:
+                    E.append(f"{path}: \"{c}\" needs an engine change: the form {q[0]} is not in the vocabulary")
+                if q[0] != "not":
+                    break
+                q = q[1]
+            for e in conds.check(c, quests, flags, all_items, once_ids):
+                E.append(f"{path}: {e}")
+
+    def place(ref, path, kinds=("spots", "doors"), null_ok=False):
+        if ref is None and null_ok:
+            return
+        if not isinstance(ref, str) or not re.match(r'^[a-z0-9-]+#[a-z0-9-]+$', ref):
+            E.append(f"{path}: \"{ref}\" is not a place map#name")
+            return
+        mid, name = ref.split("#")
+        m = ctx.maps.get(mid)
+        if m is None:
+            W.append(f"{path}: {ref}: the map {mid} is not exported yet (not checked)")
+            return
+        if not any(name in m[k] for k in kinds):
+            (E if m.get("installed") else W).append(f"{path}: {ref}: no {' or '.join(k[:-1] for k in kinds)} \"{name}\" in "
+                                             f"{m['source']}")
+
+    def who(x, path, hero_ok=True):
+        if x == "rowan" and hero_ok:
+            return
+        if x not in ctx.people:
+            E.append(f"{path}: \"{x}\" is not in the cast")
+
+    def pages(v, path, allow_empty=False):
+        if not isinstance(v, list) or (not v and not allow_empty):
+            E.append(f"{path}: expected a list of pages")
+            return
+        for i, p in enumerate(v):
+            if isinstance(p, dict):
+                if set(p) != {"text"} or not isinstance(p["text"], str) or not p["text"]:
+                    E.append(f"{path}[{i}]: a narration page is {{\"text\": \"...\"}}")
+            elif not isinstance(p, str) or not p:
+                E.append(f"{path}[{i}]: a page is a string or {{\"text\"}}")
+
+    def script(s, path):
+        if not isinstance(s, list):
+            E.append(f"{path}: a script is a list of commands")
+            return
+        for i, cmd in enumerate(s):
+            P = f"{path}[{i}]"
+            if not isinstance(cmd, dict) or not cmd:
+                E.append(f"{P}: a command is an object")
+                continue
+            word = next(iter(cmd))
+            if word not in ctx.vocab["commands"]:
+                E.append(f"{P}: \"{word}\" needs an engine change: not a command of the vocabulary")
+                continue
+            need, opt = CMD_FIELDS[word]
+            if not need <= set(cmd) or set(cmd) - need - opt:
+                E.append(f"{P}: {word} takes {sorted(need)} and optionally {sorted(opt)}, has {sorted(cmd)}")
+            if word == "say":
+                pages(cmd["say"], P + ".say")
+                if cmd.get("who"):
+                    who(cmd["who"], P + ".who", hero_ok=False)
+            elif word == "choice":
+                choice(cmd["choice"], P + ".choice")
+            elif word == "set-flag" and cmd["set-flag"] not in flags:
+                E.append(f"{P}: set-flag \"{cmd['set-flag']}\" is not in the pack's flags")
+            elif word == "quest":
+                if cmd["quest"] not in pack["quests"]:
+                    E.append(f"{P}: no quest \"{cmd['quest']}\" in the pack")
+                if cmd["to"] not in ("on", "advance", "done"):
+                    E.append(f"{P}: quest to must be on, advance or done")
+            elif word == "note" and cmd["quest"] not in pack["quests"]:
+                E.append(f"{P}: no quest \"{cmd['quest']}\" in the pack")
+            elif word in ("give", "take"):
+                for it in cmd[word]:
+                    if it not in all_items:
+                        E.append(f"{P}: no item \"{it}\"")
+            elif word == "heal" and not (cmd["heal"] == "full" or isinstance(cmd["heal"], int)):
+                E.append(f"{P}: heal is \"full\" or a number")
+            elif word == "if":
+                cond(cmd["if"], P + ".if")
+                script(cmd["do"], P + ".do")
+                if "else" in cmd:
+                    script(cmd["else"], P + ".else")
+            elif word == "fade" and cmd["fade"] not in ("in", "out"):
+                E.append(f"{P}: fade is in or out")
+            elif word == "wait" and not isinstance(cmd["wait"], int):
+                E.append(f"{P}: wait is milliseconds")
+            elif word == "overlay" and cmd["overlay"] is not None and cmd["overlay"] not in OVERLAYS:
+                E.append(f"{P}: no overlay \"{cmd['overlay']}\" (A8)")
+            elif word == "place":
+                who(cmd["place"], P + ".place")
+                place(cmd["at"], P + ".at", null_ok=cmd["place"] != "rowan")
+                if cmd.get("facing") and cmd["facing"] not in DIRS:
+                    E.append(f"{P}: facing {cmd['facing']}")
+            elif word == "move":
+                who(cmd["move"], P + ".move")
+                if ("to" in cmd) == ("path" in cmd):
+                    E.append(f"{P}: move takes to or path")
+                if "path" in cmd and not all(d in DIRS for d in cmd["path"]):
+                    E.append(f"{P}: a path is a list of up/down/left/right")
+                if "to" in cmd:
+                    place(cmd["to"], P + ".to")
+            elif word == "face":
+                who(cmd["face"], P + ".face")
+                if cmd["dir"] not in DIRS:
+                    E.append(f"{P}: dir {cmd['dir']}")
+            elif word == "travel":
+                place(cmd["travel"], P + ".travel")
+            elif word == "sound" and cmd["sound"] not in AUDIO["sounds"]:
+                E.append(f"{P}: no sound \"{cmd['sound']}\" (A8)")
+            elif word == "loop" and cmd["loop"] is not None and cmd["loop"] not in AUDIO["loops"]:
+                E.append(f"{P}: no loop \"{cmd['loop']}\" (A8)")
+            elif word == "cover" and cmd["cover"] not in ctx.covers:
+                E.append(f"{P}: no cover \"{cmd['cover']}\"")
+            elif word == "open":
+                if cmd["open"] not in ctx.vocab["pages"]:
+                    E.append(f"{P}: \"{cmd['open']}\" is not a page")
+                elif cmd["open"] == "book" and cmd["with"].get("text") not in pack["texts"]:
+                    W.append(f"{P}: the book text \"{cmd['with'].get('text')}\" is not in the pack's texts yet")
+            elif word == "battle":
+                if cmd["battle"] not in ctx.monsters:
+                    E.append(f"{P}: no monster \"{cmd['battle']}\"")
+            elif word == "run" and cmd["run"] not in pack["scenes"]:
+                E.append(f"{P}: no scene \"{cmd['run']}\"")
+
+    def choice(reps, path):
+        if not isinstance(reps, list) or not reps:
+            E.append(f"{path}: a choice is a list of replies")
+            return
+        for j, r in enumerate(reps):
+            if set(r) - {"say", "when", "do"} or not isinstance(r.get("say"), str):
+                E.append(f"{path}[{j}]: a reply is say, when, do")
+            cond(r.get("when"), f"{path}[{j}].when")
+            if "do" in r:
+                script(r["do"], f"{path}[{j}].do")
+
+    script(pack["start"], "start")
+    for name, s in pack["scenes"].items():
+        if not re.match(r'^[a-z0-9-]+$', name):
+            E.append(f"scenes: \"{name}\" is not an id")
+        script(s, f"scenes.{name}")
+    for i, p in enumerate(pack["places"]):
+        P = f"places[{i}]"
+        if set(p) - {"who", "when", "at", "facing", "pose"} or "who" not in p or "at" not in p:
+            E.append(f"{P}: a place is who, when, at, facing, pose")
+        who(p.get("who"), P + ".who", hero_ok=False)
+        cond(p.get("when"), P + ".when")
+        place(p.get("at"), P + ".at", null_ok=True)
+    for pid, lst in pack["talks"].items():
+        who(pid, f"talks.{pid}", hero_ok=False)
+        for i, t in enumerate(lst):
+            P = f"talks.{pid}[{i}]"
+            if set(t) - {"when", "turn", "mood", "greet", "replies", "do"} or "greet" not in t:
+                E.append(f"{P}: a talk is when, turn, mood, greet, replies, do")
+            cond(t.get("when"), P + ".when")
+            pages(t.get("greet"), P + ".greet")
+            if t.get("turn") and t.get("replies"):
+                E.append(f"{P}: plain lines (turn) have no replies")
+            if t.get("turn") and len(t.get("greet") or []) < 2:
+                E.append(f"{P}: turn wants more than one greet page")
+            if "do" in t:
+                script(t["do"], P + ".do")
+            for j, r in enumerate(t.get("replies") or []):
+                PR = f"{P}.replies[{j}]"
+                if set(r) - {"say", "when", "mood", "pages", "leave", "do"} or not isinstance(r.get("say"), str):
+                    E.append(f"{PR}: a reply is say, when, mood, pages, leave, do")
+                cond(r.get("when"), PR + ".when")
+                if "pages" in r:
+                    pages(r["pages"], PR + ".pages")
+                if "do" in r:
+                    script(r["do"], PR + ".do")
+    ids = set()
+    for i, th in enumerate(pack["things"]):
+        P = f"things[{i}]"
+        if set(th) - {"id", "at", "sprite", "show", "solid", "says"} or not {"id", "at", "says"} <= set(th):
+            E.append(f"{P}: a thing is id, at, sprite, show, solid, says")
+        if th.get("id") in ids:
+            E.append(f"{P}: id \"{th.get('id')}\" twice")
+        ids.add(th.get("id"))
+        place(th.get("at"), P + ".at")
+        cond(th.get("show"), P + ".show")
+        for j, e in enumerate(th.get("says") or []):
+            PE = f"{P}.says[{j}]"
+            if set(e) - {"when", "once", "pages", "ask", "choice", "do"}:
+                E.append(f"{PE}: an entry is when, once, pages, ask, choice, do")
+            cond(e.get("when"), PE + ".when")
+            if "pages" in e:
+                pages(e["pages"], PE + ".pages")
+            if "choice" in e:
+                choice(e["choice"], PE + ".choice")
+            if "do" in e:
+                script(e["do"], PE + ".do")
+    for i, t in enumerate(pack["triggers"]):
+        P = f"triggers[{i}]"
+        if not t.get("id") or t.get("on") not in ctx.vocab["triggers"]:
+            E.append(f"{P}: a trigger has an id and on: {ctx.vocab['triggers']}")
+        if t.get("id") in ids:
+            E.append(f"{P}: id \"{t.get('id')}\" is also an object's")
+        ids.add(t.get("id"))
+        if t.get("on") == "enter" and (not t.get("map") or t["map"] not in ctx.maps):
+            W.append(f"{P}: enter map {t.get('map')} is not exported yet")
+        if t.get("on") == "wear" and not all(x in all_items for x in t.get("items") or [None]):
+            E.append(f"{P}: wear items must be items")
+        if ("run" in t) == ("do" in t):
+            E.append(f"{P}: a trigger has run or do")
+        if "run" in t and t["run"] not in pack["scenes"]:
+            E.append(f"{P}: no scene \"{t['run']}\"")
+        if "do" in t:
+            script(t["do"], P + ".do")
+        cond(t.get("when"), P + ".when")
+    for q, m in pack["quests"].items():
+        if set(m) - {"name", "kind", "chapter", "giver"} or m.get("kind") not in ("main", "side") or not m.get("name"):
+            E.append(f"quests.{q}: name, kind (main or side), chapter, giver")
+        if m.get("giver"):
+            who(m["giver"], f"quests.{q}.giver", hero_ok=False)
+    for i, e in enumerate(pack["journal"]):
+        if set(e) - {"when", "quest", "text"} or not e.get("text"):
+            E.append(f"journal[{i}]: when, quest, text")
+        if e.get("quest") and e["quest"] not in pack["quests"]:
+            E.append(f"journal[{i}]: no quest \"{e['quest']}\"")
+        cond(e.get("when"), f"journal[{i}].when")
+    for i, g in enumerate(pack["gates"]):
+        P = f"gates[{i}]"
+        if set(g) - {"map", "exit", "to", "block", "until", "line"} or not {"map", "exit", "until", "line"} <= set(g):
+            E.append(f"{P}: map, exit, to, block, until, line")
+        m = ctx.maps.get(g.get("map"))
+        if m and m.get("tmj") and g.get("exit") not in m["exits"]:
+            E.append(f"{P}: no exit \"{g.get('exit')}\" on {g.get('map')}")
+        if m and g.get("block") and g["block"] not in m["blocks"]:
+            E.append(f"{P}: no block \"{g['block']}\" on {g.get('map')}")
+        if g.get("to"):
+            place(g["to"], P + ".to")
+        cond(g.get("until"), P + ".until")
+    for i, lk in enumerate(pack["locks"]):
+        if set(lk) != {"door", "when", "line"}:
+            E.append(f"locks[{i}]: door, when, line")
+        place(lk.get("door"), f"locks[{i}].door", kinds=("doors",))
+        cond(lk.get("when"), f"locks[{i}].when")
+    for k, d in pack["doors"].items():
+        if k != "*":
+            place(k, f"doors.{k}", kinds=("doors",))
+        line = d.get("line")
+        if not (isinstance(line, str) or (isinstance(line, dict) and set(line) == {"new"})):
+            E.append(f"doors.{k}: line is a text or {{\"new\": text}}")
+    for i, l in enumerate(pack["lights"]):
+        if set(l) - {"map", "when", "overlay"} or l.get("overlay") not in OVERLAYS:
+            E.append(f"lights[{i}]: map, when, overlay (an overlay of A8)")
+        cond(l.get("when"), f"lights[{i}].when")
+    for i, e in enumerate(pack["encounters"]):
+        if set(e) - {"map", "zone", "when", "rate", "foes"} or not (0 < e.get("rate", 0) <= 1):
+            E.append(f"encounters[{i}]: map, zone, when, rate (0-1), foes")
+        m = ctx.maps.get(e.get("map"))
+        if m and e.get("zone") not in m["zones"]:
+            E.append(f"encounters[{i}]: no zone \"{e.get('zone')}\" on {e.get('map')}")
+        for f in e.get("foes") or []:
+            if f not in ctx.monsters:
+                E.append(f"encounters[{i}]: no monster \"{f}\"")
+        cond(e.get("when"), f"encounters[{i}].when")
+    used_flags = set()
+    for c in _all_conditions(pack):
+        if _parses(c) and conds.base(conds.parse(c))[0] == "flag":
+            used_flags.add(conds.base(conds.parse(c))[1])
+    for cmd in _all_commands(pack):
+        if "set-flag" in cmd:
+            used_flags.add(cmd["set-flag"])
+    for f in used_flags - flags:
+        E.append(f"flags: \"{f}\" is used but not in the pack's flags")
+    return E, W
+
+
+def fit_check(pack, build, k):
+    """The box measure (fit.py, the old build's numbers until data/layouts.json) on the pages the compiler did not
+    measure: objects, scenes, triggers. [(level, message)]."""
+    out = []
+    names = {n["id"]: (n.get("short") or n["name"]) for n in build.world["npcs"]}
+
+    def check(p, who, replies, path):
+        said = p["text"] if isinstance(p, dict) else p
+        name = None if isinstance(p, dict) else names.get(who)
+        face = (not isinstance(p, dict)) and who in build.portraits
+        verdict, m = fit.fit(said, name, face, replies, "v2", k)
+        if verdict == "face-dropped":
+            out.append(("warning", f"{path}: fits only without the face: \"{said}\""))
+        elif verdict == "fail":
+            out.append(("error", f"{path}: too tall for the box ({len(m['rows'])} rows): \"{said}\""))
+
+    for i, th in enumerate(pack["things"]):
+        for j, e in enumerate(th["says"]):
+            ps = e.get("pages") or []
+            for n, p in enumerate(ps):
+                check(p, None, len(e.get("choice") or []) if n == len(ps) - 1 else 0, f"things[{i}].says[{j}].pages[{n}]")
+    for path, s in _scripts(pack):
+        if path.startswith("talks."):
+            continue                      # the compiler measured the talks
+        for p, cmd in _walk_commands(s, path):
+            for n, pg in enumerate(cmd.get("say") or []):
+                check(pg, cmd.get("who"), 0, f"{p}.say[{n}]")
+    return out
+
+
+def dumps(obj):
+    return json.dumps(obj, indent=1, ensure_ascii=False) + "\n"
+
+
+def context_for(build, maps, flags_registry, root=ROOT):
+    srd = os.path.join(build.folder, "data", "srd")
+    srd_items = [i["id"] for i in (load_json(os.path.join(srd, "items.json"), {}) or {}).get("items", [])]
+    mons = load_json(os.path.join(srd, "monsters.json"), {}) or {}
+    mons = [m["id"] for m in (mons.get("monsters") or mons.get("list") or [])] if isinstance(mons, dict) else []
+    covers = [c["id"] for c in (load_json(os.path.join(build.folder, "data", "covers.json"), {}) or {}).get("covers", [])]
+    people = [n["id"] for n in build.world["npcs"]]
+    items = [i["id"] for i in build.world["quest_items"]] + srd_items
+    vocab, _ = load_vocab(root)
+    return Context(people, items, covers, mons, maps, flags_registry, build.quest_lengths(), vocab)
+
+
+def emit(c, sh, chapter, build, maps, flags_registry, script, root=ROOT):
+    """The pack, the chapter's new items (A5), and the report's parts: {errors, warnings, gaps, ...}."""
+    em = Emitter(c, sh, chapter, build, maps, flags_registry, root)
+    pack, items = em.emit()
+    ctx = context_for(build, maps, flags_registry, root)
+    v_err, v_warn = validate(pack, ctx, items)
+    q_err = quote_check(pack, items, script, [t for _, t in em.new], [v for _, v in em.kept if isinstance(v, str)])
+    fits = fit_check(pack, build, c.k)
+    return pack, items, {
+        "errors": em.errors + v_err + q_err + [m for lvl, m in fits if lvl == "error"],
+        "warnings": em.warnings + v_warn + [m for lvl, m in fits if lvl == "warning"],
+        "gaps": em.gaps, "became": em.scenes_done, "new": em.new, "kept": em.kept,
+        "strings": len(player_strings(pack, items)), "maps": maps}
+
+
+def report(chapter, pack, items, res, compiler, vocab_src, build_dir):
+    L = [f"# Engine emit of chapter {chapter}", "",
+         f"- Sheet: `story/sheets/{chapter}.json` (sheet {compiler.sh.get('sheet')}); script: `{compiler.sh['script']}`",
+         f"- Old build (for kept text, quest names and step kinds, the box measure): `{build_dir}`",
+         f"- Vocabulary: {vocab_src}",
+         f"- Map exports: " + "; ".join(f"{k}: {v['source']}" for k, v in sorted(res["maps"].items())),
+         f"- Outputs: `{chapter}.json` (the pack, A4), `items.{chapter}.json` (the chapter's new items, A5)", ""]
+    ok = not res["errors"]
+    counts = {k: len(v) for k, v in pack.items() if isinstance(v, (list, dict)) and k not in ("from",)}
+    L.append(f"**Result: {'emitted' if ok else 'FAILED'}.** " + ", ".join(f"{k} {n}" for k, n in counts.items())
+             + f"; {res['strings']} player strings, every one a quote, kept or declared new.")
+
+    def section(title, lines):
+        L.extend(["", f"## {title}", ""])
+        L.extend(lines if lines else ["(none)"])
+
+    section("Errors", [f"- {e}" for e in res["errors"]])
+    section("What each scene became", [f"- **Scene {s}**: " + "; ".join(dict.fromkeys(w)) for s, w in
+                                       sorted(res["became"].items(), key=lambda x: (x[0] is None, x[0] or 0))])
+    section("Assumed (staging until sheet 3; check each)", [f"- {a}" for a in ASSUMED])
+    section("Gaps", [f"- {g}" for g in res["gaps"]])
+    section("Warnings", [f"- {w}" for w in res["warnings"]])
+    section("New text (for the author)", [f"- {p}: \"{t}\"" for p, t in res["new"]])
+    section("Kept from the old build", [f"- {p}: \"{v}\"" for p, v in res["kept"]])
+    return "\n".join(L) + "\n"

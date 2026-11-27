@@ -1,0 +1,769 @@
+{
+ "sheet": 2,
+ "chapter": "P",
+ "script": "story/PROLOGUE-SCRIPT.md",
+ "note": "The Prologue as data, from the approved script (story/PROLOGUE-SCRIPT.md). Scenes 0-3 (the proof, design D9a: compiled against the CK96A build it gives card CK-148's data, chunks 373-375). Scenes 4-7 come with the trial (D9b).",
+ "scenes": [
+  {
+   "scene": 0,
+   "title": "The opening",
+   "people": {
+    "elder-maren": {
+     "lines": [
+      {
+       "lines": [
+        "Brindlemere has stood by its pond for three hundred years.",
+        "Orwyn was looking for you, Rowan. Down by the water."
+       ]
+      }
+     ]
+    },
+    "mabel-fenn": {
+     "lines": [
+      {
+       "lines": [
+        "Fenn's Store. Rope, rations, a blade if you must. Coin first, dear.",
+        {
+         "kept": true
+        },
+        {
+         "kept": true
+        }
+       ]
+      }
+     ]
+    },
+    "pella-thrushcombe": {
+     "talks": [
+      {
+       "greet": [
+        "Morning, Rowan. Up early, for once."
+       ],
+       "replies": [
+        {
+         "say": "What's that noise downstairs?",
+         "mood": "worried",
+         "pages": [
+          "Rats. Big ones, by the sound of it. Don't you go down there; I'll deal with it."
+         ]
+        },
+        {
+         "say": "Anything to eat?",
+         "mood": "happy",
+         "pages": [
+          "Bread and a heel of cheese. On the house... this once.",
+          {
+           "text": "You eat at the bar. It's good."
+          }
+         ]
+        },
+        {
+         "say": "See you, Pella",
+         "leave": true,
+         "pages": [
+          "Orwyn was in early, grumbling about the wind. He'll want you."
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   "gates": [
+    {
+     "zone": "brindlemere",
+     "until": "chapter-1",
+     "exits": {
+      "east": "Hmm... the Thornwood road. Brother Tobin's graveyard is in there, and the old crypt. Not a place to wander on my own."
+     }
+    },
+    {
+     "zone": "brindlemere",
+     "until": "chapter-2",
+     "exits": {
+      "north": "The north road. Father took this way, two winters ago. Days of walking, and I've nothing packed.",
+      "south": "Willowfen. Reeds, mud and midges... and worse, people say. No thank you.",
+      "west": "The coast road. Wreckers out that way, Pella says. And I'd never be back before dark."
+     }
+    }
+   ],
+   "defer": [
+    {
+     "quote": "Every road begins at home.",
+     "card": "CK-144",
+     "note": "the cover, data/covers.json: not this emitter's file"
+    },
+    {
+     "quote": "Two winters ago the Wardens of the Greenway called your father to the Hollowhorn Hills.",
+     "card": "CK-144",
+     "note": "the chronicle's line 3 (story/CHAPTERS.md), data/covers.json; not yet in the build"
+    },
+    {
+     "quote": "Sit, sit. You've the look of a boy who's been told this one wrong. Everybody tells it wrong. I tell it right.",
+     "card": "CK-68"
+    },
+    {
+     "quote": "Sit and listen?",
+     "card": "CK-68"
+    },
+    {
+     "quote": "Is it true? Of course it's true. The dragon part, anyway. The rest I might have improved.",
+     "card": "CK-68"
+    },
+    {
+     "quote": "Orwyn's been hollering for you, lad. Go on.",
+     "card": "CK-68"
+    },
+    {
+     "quote": "Your father's chest. Locked, as it has been for two winters.",
+     "card": "CK-149"
+    }
+   ],
+   "omit": [
+    {
+     "quote": "The shop opens as usual",
+     "why": "a stage note: the shop works as today"
+    }
+   ]
+  },
+  {
+   "scene": 1,
+   "title": "Orwyn by the pond: My father's things",
+   "people": {
+    "orwyn": {
+     "talks": [
+      {
+       "when": "active:lost-things",
+       "greet": [
+        "How are you getting on, lad?"
+       ],
+       "replies": [
+        {
+         "say": "Any idea where they went?",
+         "pages": [
+          "If I knew that, I'd have fetched them myself.",
+          "The wind went every which way last night. Try the edges of the village, where things fetch up."
+         ]
+        },
+        {
+         "say": "Tell me about my father",
+         "pages": [
+          "He was the best tracker the Greenway had. Quiet man. Stubborn. Like you.",
+          "He'll be back. You'll see."
+         ]
+        },
+        {
+         "say": "Hollis told me about the dragon",
+         "when": "hollis-tale",
+         "wide": "the approved script's label (31 letters) and CK-148's data; it runs past the box edge once hollis-tale is set (CK-68): the author to shorten or keep",
+         "pages": [
+          "Hollis and his dragon. Every child in Brindlemere's had that one.",
+          "I'll tell you a thing he gets wrong, though. Sir Cador? My grandmother always said the champion was a woman. And that she came through here once, on her way south.",
+          "Don't tell Hollis I said so. He'd never forgive me."
+         ]
+        },
+        {
+         "say": "I'll keep looking",
+         "leave": true,
+         "pages": [
+          "Good lad."
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "elder-maren": {
+     "lines": [
+      {
+       "when": "stage:lost-things:1-3",
+       "lines": [
+        "Brindlemere has stood by its pond for three hundred years.",
+        "Something big and round went rolling past my door in the night. Down towards the water, I think."
+       ]
+      }
+     ]
+    },
+    "pella-thrushcombe": {
+     "talks": [
+      {
+       "extend": {
+        "scene": 0,
+        "talk": 0
+       },
+       "replies": [
+        {
+         "say": "Seen anything of Orwyn's?",
+         "when": "stage:lost-things:1-3",
+         "pages": [
+          "A little bottle? There was something glinting in the grass across the road this morning. North side."
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "mabel-fenn": {
+     "lines": [
+      {
+       "when": "stage:lost-things:1-3",
+       "lines": [
+        "A key, you say? Magpies love a key, dear. Try the trees on the west side."
+       ]
+      }
+     ]
+    }
+   },
+   "quests": {
+    "lost-things": {
+     "set": {
+      "wait": null
+     },
+     "steps": {
+      "0": {
+       "pages": [
+        "Rowan, lad. Good, you're up.",
+        "I had a bad night of it. The wind took my things clean across the village: my old oak shield, a moonpetal draught, and a little brass key.",
+        "The key matters most. It was your father's. He left it with me, for the day you were ready.",
+        "Fetch me all three, and we'll see if that day is today."
+       ]
+      }
+     }
+    }
+   },
+   "journal": {
+    "lost-things": {
+     "0": "",
+     "1-3": "The wind scattered three of Orwyn's things across the village: his oak shield, a moonpetal draught and a little brass key. The key was my father's."
+    }
+   },
+   "defer": [
+    {
+     "quote": "Orwyn's things? Wind like that, lad, everything ends up where it shouldn't. Look where nobody looks.",
+     "card": "CK-68"
+    }
+   ]
+  },
+  {
+   "scene": 2,
+   "title": "Finding the three things",
+   "people": {
+    "pella-thrushcombe": {
+     "talks": [
+      {
+       "extend": {
+        "scene": 0,
+        "talk": 0
+       },
+       "replies": [
+        {
+         "say": "Seen anything of Orwyn's?",
+         "when": "stage:lost-things:4",
+         "pages": [
+          "Found them all? Go on then, he's waiting."
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   "quests": {
+    "lost-things": {
+     "set": {
+      "before": "Someone's things. Orwyn will know whose.",
+      "found_all": "That is all three."
+     },
+     "steps": {
+      "1": {
+       "pages": [
+        "Orwyn's oak shield, half in the reeds."
+       ],
+       "journal": "I found the shield."
+      },
+      "2": {
+       "name": {
+        "new": "Orwyn's moonpetal draught"
+       },
+       "log": {
+        "new": "Find the moonpetal draught, north of the road."
+       },
+       "pages": [
+        "A little bottle of moonpetal draught, glinting in the grass."
+       ],
+       "journal": {
+        "new": "I found the draught.",
+        "from": "the draught."
+       }
+      },
+      "3": {
+       "pages": [
+        "A little brass key, tangled in a magpie's nest. It is warm from the sun."
+       ],
+       "journal": {
+        "new": "I found the key.",
+        "from": "the key."
+       }
+      }
+     }
+    }
+   },
+   "journal": {
+    "lost-things": {
+     "4": "I have all three of Orwyn's things. He is waiting by the pond."
+    }
+   },
+   "generated": [
+    {
+     "text": "Two more to find.",
+     "by": "fetch-counter-words"
+    },
+    {
+     "text": "One more to find.",
+     "by": "fetch-counter-words"
+    }
+   ]
+  },
+  {
+   "scene": 3,
+   "title": "The key",
+   "people": {
+    "orwyn": {
+     "talks": [
+      {
+       "when": "done:lost-things",
+       "greet": [
+        "Go on, lad. The chest won't open itself."
+       ],
+       "replies": [
+        {
+         "say": "Tell me about my father",
+         "pages": [
+          "He was the best tracker the Greenway had. Quiet man. Stubborn. Like you.",
+          "He'll be back. You'll see.",
+          "He packed that chest the night before he left. Wouldn't tell me what was in it."
+         ]
+        },
+        {
+         "say": "I'm going",
+         "leave": true,
+         "pages": []
+        }
+       ]
+      }
+     ]
+    },
+    "elder-maren": {
+     "lines": [
+      {
+       "when": "done:lost-things",
+       "lines": [
+        "Your father's key? Well. Well, well."
+       ]
+      }
+     ]
+    },
+    "pella-thrushcombe": {
+     "talks": [
+      {
+       "when": "done:lost-things",
+       "greet": [
+        "A key? To what? ...Go on, then, don't keep a girl guessing."
+       ],
+       "replies": [
+        {
+         "say": "What's that noise downstairs?",
+         "mood": "worried",
+         "pages": [
+          "Rats. Big ones, by the sound of it. Don't you go down there; I'll deal with it."
+         ]
+        },
+        {
+         "say": "Anything to eat?",
+         "mood": "happy",
+         "pages": [
+          "Bread and a heel of cheese. On the house... this once.",
+          {
+           "text": "You eat at the bar. It's good."
+          }
+         ]
+        },
+        {
+         "say": "See you, Pella",
+         "leave": true,
+         "pages": [
+          "Orwyn was in early, grumbling about the wind. He'll want you."
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   "quests": {
+    "lost-things": {
+     "steps": {
+      "4": {
+       "gives": [
+        "brass-key",
+        "moonpetal-draught"
+       ],
+       "received": "Rowan received the Brass Key and a Moonpetal Draught.",
+       "pages": [
+        "All three. You're quicker than your father was at your age.",
+        "Keep the draught. You'll need it more than I will. The shield's mine; it's seen enough.",
+        "And the key. Your father's chest, by your bed. He told me: \"When Rowan can find his way round the village without falling in the pond, give it to him.\"",
+        "Go on. Open it."
+       ]
+      }
+     }
+    }
+   },
+   "items": {
+    "moonpetal-draught": {
+     "name": "Moonpetal Draught",
+     "desc": {
+      "new": "A little bottle of Orwyn's moonpetal draught."
+     },
+     "use_note": {
+      "new": "Orwyn's moonpetal draught. He says I'll need it more than he will."
+     }
+    }
+   },
+   "journal": {
+    "lost-things": {
+     "5": "The brass key opens my father's chest, the one by my bed. Orwyn says it is time."
+    }
+   }
+  },
+  {
+   "scene": 4,
+   "title": "The chest",
+   "things": {
+    "fathers-chest": {
+     "at": "rowan's house: the chest at the foot of the bed",
+     "needs": "brass-key",
+     "says": [
+      {
+       "when": "done:lost-things",
+       "pages": [
+        "The key turns stiffly. Inside, wrapped in an old cloak: a rapier, a leather jerkin, a round wooden shield, and a healing draught.",
+        "Under them, a note in your father's hand: \"For the road. Come home when you can. - D.\"",
+        "Wear them: START, then Gear."
+       ],
+       "effect": {
+        "give": [
+         "rapier",
+         "leather-armor",
+         "shield",
+         "healing-draught",
+         "fathers-note"
+        ],
+        "take": [
+         "brass-key"
+        ],
+        "set-flag": "chest-opened"
+       }
+      },
+      {
+       "when": "chest-opened",
+       "pages": [
+        "Empty, but for the smell of cedar and old leather."
+       ]
+      }
+     ]
+    }
+   },
+   "items": {
+    "fathers-note": {
+     "name": {
+      "new": "Father's Note"
+     },
+     "desc": {
+      "new": "A folded note in my father's hand."
+     },
+     "read": "For the road. Come home when you can. - D."
+    }
+   },
+   "events": [
+    {
+     "event": "wear-line",
+     "when": "first time Rowan wears the rapier, the jerkin or the shield",
+     "text": "It fits. Almost.",
+     "how": "a short line over the map, no box"
+    },
+    {
+     "event": "journal",
+     "when": "chest-opened",
+     "text": "My father's gear was in the chest, and a note: \"For the road. Come home when you can.\" I should show Orwyn."
+    },
+    {
+     "event": "encounters",
+     "when": "Rowan holds a weapon",
+     "where": "the wheat fields (never the village streets)",
+     "rate": "about one in 8-10 steps"
+    }
+   ],
+   "omit": [
+    {
+     "quote": "(the father: Daveth, author 27 Nov; he signs with his initial)",
+     "why": "a note to the author"
+    }
+   ]
+  },
+  {
+   "scene": 5,
+   "title": "The storm, and the night at home",
+   "events": [
+    {
+     "event": "storm",
+     "when": "the first time Rowan steps out of his house after opening the chest",
+     "does": "the map darkens to storm light, rain sweeps across the screen, thunder, a white flash every few seconds (an overlay on the map as it is)",
+     "set-flag": "storm-night"
+    },
+    {
+     "event": "scene",
+     "when": "storm-night",
+     "who": "orwyn",
+     "place": "at the gate, two tiles below Rowan's door, facing him",
+     "pages": [
+      "There you are. Look at you: your father to the life.",
+      "Feel that wind? A big storm is coming, lad.",
+      "I'd get some rest if I were you. We can go fishing in the morning.",
+      "Go on. Inside with you."
+     ],
+     "after": "Rowan turns and walks back in by himself; the door shuts"
+    },
+    {
+     "event": "journal",
+     "when": "storm-night",
+     "text": "A storm. Orwyn sent me home to get some rest. We are going fishing in the morning."
+    }
+   ],
+   "locks": [
+    {
+     "door": "rowan's house: the front door",
+     "until": "morning",
+     "line": "Listen to it out there. Orwyn's right: no one's going anywhere tonight."
+    }
+   ],
+   "things": {
+    "hearth": {
+     "at": "rowan's house: the hearth",
+     "says": [
+      {
+       "when": "storm-night",
+       "pages": [
+        "The stew from yesterday, still warm in the pot."
+       ],
+       "choice": {
+        "replies": [
+         {
+          "say": "Eat",
+          "pages": [
+           "You eat by the fire. You feel better."
+          ],
+          "effect": {
+           "heal": "full"
+          }
+         },
+         {
+          "say": "Not now",
+          "pages": []
+         }
+        ]
+       }
+      }
+     ]
+    },
+    "bookshelf": {
+     "at": "rowan's house: the bookshelf",
+     "says": [
+      {
+       "pages": [],
+       "choice": {
+        "replies": [
+         {
+          "say": "A Child's History of Aldermoor",
+          "pages": []
+         },
+         {
+          "say": "The Warden's Book of the Greenway",
+          "pages": []
+         },
+         {
+          "say": "The Hearth Book",
+          "pages": []
+         }
+        ]
+       }
+      }
+     ],
+     "note": "each book has three chapters, text in story/BOOKS.md"
+    },
+    "bed": {
+     "at": "rowan's house: the bed",
+     "says": [
+      {
+       "when": "storm-night",
+       "pages": [
+        "Go to sleep?"
+       ],
+       "choice": {
+        "replies": [
+         {
+          "say": "Yes",
+          "pages": [],
+          "effect": {
+           "event": "night"
+          }
+         },
+         {
+          "say": "Not yet",
+          "pages": []
+         }
+        ]
+       }
+      }
+     ]
+    }
+   },
+   "defer": [
+    {
+     "quote": "A Child's History of Aldermoor",
+     "card": "CK-151",
+     "note": "the books' chapters: story/BOOKS.md, the reader's own card"
+    }
+   ]
+  },
+  {
+   "scene": 6,
+   "title": "The night and the bell",
+   "events": [
+    {
+     "event": "night",
+     "pages": [
+      {
+       "text": "You fall asleep to the sound of the rain."
+      },
+      {
+       "text": "A bell. Far off, towards Thornwood."
+      },
+      {
+       "text": "The rain has stopped. The bell has stopped."
+      },
+      {
+       "text": "You lie awake for a long time. Then you sleep."
+      }
+     ],
+     "does": "fade to black; rain (sound); black a moment; the bell tolls three times (sound); fade up on Rowan's room at night, dark blue, Rowan sitting up in bed; the lines; fade to black, then up on the room in the morning light, birdsong (sound)",
+     "set-flag": "morning"
+    }
+   ]
+  },
+  {
+   "scene": 7,
+   "title": "The morning",
+   "events": [
+    {
+     "event": "scene",
+     "when": "morning",
+     "pages": [
+      {
+       "text": "Morning. The storm has gone. The village smells of wet grass."
+      }
+     ],
+     "does": "Rowan stands by his bed"
+    },
+    {
+     "event": "journal",
+     "when": "morning",
+     "text": "I heard a bell in the night, from Thornwood. Orwyn said we would go fishing this morning."
+    },
+    {
+     "event": "set-dressing",
+     "when": "morning",
+     "does": "outside: morning light; puddles and a fallen branch by the road; Orwyn by the pond with two rods leaning on the bench"
+    },
+    {
+     "event": "cover",
+     "when": "Rowan takes Maren's mission",
+     "does": "the Chapter 1 flash (cover, CHAPTER 1, The Restless Crypt, its premise) and its chronicle, then back to play; the Prologue ends"
+    },
+    {
+     "event": "journal",
+     "when": "Rowan takes Maren's mission",
+     "quest": "the-restless-crypt",
+     "stage": 1,
+     "text": "The Thornwood bell rang last night. Elder Maren has sent me east, to ask Brother Tobin at the cemetery what happened.",
+     "note": "the crypt quest's journal page 1 (Chapter 1's journal is kept as it is otherwise)"
+    }
+   ],
+   "people": {
+    "orwyn": {
+     "talks": [
+      {
+       "when": "morning",
+       "greet": [
+        "Morning, lad. You heard it too, then.",
+        "The fish can wait. Elder Maren's been asking for you."
+       ],
+       "replies": [
+        {
+         "say": "I'm going",
+         "leave": true,
+         "pages": []
+        }
+       ]
+      }
+     ]
+    },
+    "mabel-fenn": {
+     "lines": [
+      {
+       "when": "morning",
+       "lines": [
+        "Did you hear it? The bell? Half the village was up."
+       ]
+      }
+     ]
+    }
+   },
+   "gives_quest": {
+    "the-restless-crypt": {
+     "giver": "elder-maren",
+     "when": "morning",
+     "note": "the first night, so not 'every night'"
+    }
+   },
+   "quests": {
+    "the-restless-crypt": {
+     "steps": {
+      "0": {
+       "pages": [
+        "The Thornwood bell rang last night, Rowan. You heard it.",
+        "Brother Tobin keeps the graveyard there. Go east through the gate and ask him what happened. Take this."
+       ],
+       "gives": [
+        "healing-draught"
+       ],
+       "received": "Rowan received a healing draught."
+      }
+     }
+    }
+   },
+   "defer": [
+    {
+     "quote": "Bells don't ring themselves, lad. Not that one.",
+     "card": "CK-68"
+    }
+   ],
+   "omit": [
+    {
+     "quote": "the shop is open;",
+     "why": "a stage note (Mabel's shop is open in the morning), not a line"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,27 @@
+{
+ "emitter": "phaser",
+ "note": "Design D6: the sheet features and condition forms today's Phaser build can understand, and how to detect each in a build (a regular expression searched in one file). A feature the build lacks is listed as needs code, with what the code must do; the card's code steps come from that list. detect null: the build never has it, so using it is always needs code.",
+ "features": {
+  "cond:flag": {"detect": {"file": "js/closed.js", "regex": "G\\.quest\\.flags"}, "does": "Closed.reached(flag) is true once a story event has set the plain flag"},
+  "cond:done": {"detect": {"file": "js/closed.js", "regex": "done:"}, "does": "Closed.reached('done:<quest>') is true once the quest is done"},
+  "cond:chapter": {"detect": {"file": "js/closed.js", "regex": "chapter-"}, "does": "Closed.reached('chapter-N') is true once Chapter N's main quest is past stage 0"},
+  "cond:active": {"detect": {"file": "js/closed.js", "regex": "active:"}, "does": "Closed.reached('active:<quest>') is true while the quest is on (js/closed.js)"},
+  "cond:stage": {"detect": {"file": "js/closed.js", "regex": "stage:"}, "does": "Closed.reached('stage:<quest>:<a>-<b>') (and :<n>) is true while the quest is on and its stage is between a and b (js/closed.js)"},
+  "talk-list": {"detect": {"file": "js/talkbox.js", "regex": "which\\s*\\(\\s*npc\\s*\\)"}, "does": "a person's \"talk\" may be a list: the first whose \"when\" is reached is used (no \"when\": always); a leave reply with no pages just ends the talk (Talk.which, js/talkbox.js)"},
+  "reply-when": {"detect": {"file": "js/talkbox.js", "regex": "r\\.when"}, "does": "a reply with a \"when\" shows only once its condition is reached (js/talkbox.js)"},
+  "lines-when": {"detect": {"file": "js/folklines.js", "regex": "entry\\.when"}, "does": "a person's \"after\" entry may use \"when\" (any condition) instead of \"done\" (js/folklines.js)"},
+  "long-page": {"detect": {"file": "js/talkbox.js", "regex": "noFace"}, "does": "a long page fits the screen: rows past the face use the whole box, and a page still too tall is drawn without the face (js/talkbox.js)"},
+  "quest-before": {"detect": {"file": "js/treasures.js", "regex": "q\\.before"}, "does": "a fetch quest's \"before\" line is what its things say before the quest's first step is done (js/treasures.js)"},
+  "found-all": {"detect": {"file": "js/fetchgroup.js", "regex": "found_all"}, "does": "the quest's \"found_all\" line follows the last find (js/fetchgroup.js)"},
+  "step-journal": {"detect": {"file": "js/journal.js", "regex": "\\.journal\\)"}, "does": "each find adds its step's \"journal\" line to the quest's journal page while the things are being found (js/journal.js)"},
+  "step-received": {"detect": {"file": "js/questfinish.js", "regex": "step\\.received"}, "does": "a step's \"received\" line replaces the \"You got: <name>.\" lines; no \"0 gp\" (js/questfinish.js)"},
+  "giver-talks": {"detect": {"file": "js/treasures.js", "regex": "TALK\\.some"}, "does": "a quest giver with talks talks through the talk list like everyone else (his quest step first, then his talks, then his lines) (js/treasures.js)"},
+  "fetch-counter-words": {"detect": {"file": "js/fetchgroup.js", "regex": "'Two'"}, "does": "the fetch counter in words: \"Two more to find.\", \"One more to find.\" (js/fetchgroup.js)"},
+  "gates": {"detect": {"file": "js/closed.js", "regex": "DB\\.world\\.closed"}, "does": "roads closed until a flag, with Rowan's line (data/world.json \"closed\")"},
+  "place": {"detect": null, "does": "a person stands where a flag says (zone, at)"},
+  "gives_quest": {"detect": null, "does": "a person gives a quest on a given talk"},
+  "things": {"detect": null, "does": "an object Rowan can press, with lines by flag and an optional choice with effects"},
+  "locks": {"detect": null, "does": "a door or exit closed until a flag, with Rowan's line"},
+  "events": {"detect": null, "does": "what the game must do: storm, fade, set-flag, cover, encounters"}
+ }
+}
