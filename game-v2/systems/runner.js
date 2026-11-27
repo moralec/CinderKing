@@ -1,0 +1,107 @@
+/** Step 580: script runner — run a list of command objects one after another. */
+
+/**
+ * Create a runner. `handlers` maps command words to async (step) => ... functions.
+ * `cond` is a predicate on the when-object (used from step 581).
+ * `input` is optional (used from step 582).
+ * Returns {run, running, mode}.
+ */
+export function createRunner(handlers, cond, input) {
+  let running_ = false;
+  let queue_ = [];
+
+  const mode = {
+    name: 'script',
+    press() {},
+    busy() { return running_; },
+  };
+
+  function running() {
+    return running_;
+  }
+
+  async function runInPlace(steps) {
+    for (const step of steps) {
+      const word = Object.keys(step)[0];
+      if (word === 'if') {
+        await runIf(step);
+      } else if (word === 'run') {
+        await runRun(step);
+      } else if (word === 'choice') {
+        await runChoice(step);
+      } else {
+        const handler = handlers[word];
+        if (!handler) {
+          throw new Error('unknown command: "' + word + '"');
+        }
+        await handler(step);
+      }
+    }
+  }
+
+  async function runIf(step) {
+    if (cond(step.if)) {
+      if (step.do) {
+        await runInPlace(step.do);
+      }
+    } else {
+      if (step.else) {
+        await runInPlace(step.else);
+      }
+    }
+  }
+
+  async function runRun(step) {
+    const sceneSteps = await handlers.scene(step.run);
+    await runInPlace(sceneSteps);
+  }
+
+  async function runChoice(step) {
+    const shown = step.choice.filter((reply) => !reply.when || cond(reply.when));
+    const i = await handlers.choice(step, shown);
+    if (!Number.isInteger(i) || i < 0 || i >= shown.length) {
+      throw new Error('choice out of range: ' + i);
+    }
+    if (shown[i].do) {
+      await runInPlace(shown[i].do);
+    }
+  }
+
+  async function runNext() {
+    const item = queue_.shift();
+    if (!item) return;
+    if (!running_) {
+      running_ = true;
+      if (input) input.push(mode);
+    }
+    try {
+      await runInPlace(item.steps);
+      item.resolve();
+    } catch (e) {
+      item.reject(e);
+    } finally {
+      if (queue_.length === 0) {
+        if (input) input.pop(mode);
+        running_ = false;
+      }
+      if (queue_.length > 0) {
+        runNext();
+      }
+    }
+  }
+
+  async function run(steps) {
+    if (!Array.isArray(steps)) {
+      throw new Error('not a script: ' + JSON.stringify(steps));
+    }
+
+    return new Promise((resolve, reject) => {
+      queue_.push({ steps, resolve, reject });
+      if (!running_) {
+        runNext();
+      }
+    });
+  }
+
+  return { run, running, mode };
+}

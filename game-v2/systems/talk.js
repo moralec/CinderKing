@@ -1,0 +1,202 @@
+// systems/talk.js - the conversation box (APPENDIX-D D19): pages, a choice of replies, a hint over the map.
+// Draws the box and takes keys; never chooses what is said or changes state, so the runner and story stay in charge.
+import { fitPage } from '../core/textfit.js';
+
+/** Layout colours are '#rrggbb' strings; engine.draw wants numbers. */
+function hex(s) {
+  return typeof s === 'number' ? s : parseInt(String(s).slice(1), 16);
+}
+
+export function createTalk(engine) {
+  const layout = engine.content.layouts.talk;
+  const measure = layout.measure;
+  const cast = engine.content.cast;
+  const ink = hex(layout.ink);
+  let openFlag = false;
+  let handles = [];
+
+  function destroyAll() {
+    for (const h of handles) h.destroy();
+    handles = [];
+  }
+
+  // One box at a time: a second say/choose would draw over the first and steal its keys.
+  function claim() {
+    if (openFlag) throw new Error('the talk box is already open');
+  }
+
+  /** Draw one page (with the replies under it when given). Returns what choose needs to place the cursor. */
+  async function drawPage(page, who, mood, replies = []) {
+    // A {text} page (narration) or a string with no who has no speaker: no name, no face.
+    const isNarration = page !== null && typeof page === 'object';
+    const text = isNarration ? page.text : (page || '');
+
+    let speaker = null;
+    if (!isNarration && who) {
+      speaker = who === cast.hero.id ? cast.hero : cast.people[who];
+      if (!speaker) throw new Error('unknown person: "' + who + '"');
+    }
+    const name = speaker ? (speaker.short || speaker.name) : null;
+    const hasFace = Boolean(speaker && speaker.portrait);
+
+    let moodVal = null;
+    if (hasFace) {
+      const moods = speaker.moods || ['calm'];
+      moodVal = mood == null ? moods[0] : mood;
+      if (!moods.includes(moodVal)) throw new Error('no mood "' + moodVal + '" for "' + who + '"');
+    }
+
+    // fitPage sees the replies so the box grows tall enough to hold them.
+    const fit = fitPage({ name, text, replies, face: hasFace }, measure);
+    if (!fit.fits) throw new Error('page does not fit the box: "' + text + '"');
+
+    // The portrait must be loaded before draw.image can use its key.
+    let faceKey = null;
+    if (fit.face) {
+      faceKey = 'face:' + who + ':' + moodVal;
+      await engine.screen.loadImage(faceKey, speaker.portrait + '-' + moodVal + '.png');
+    }
+
+    const top = fit.top;
+    const h = fit.height;
+    const style = { fill: hex(layout.box.fill), edge: hex(layout.box.edge), radius: layout.box.radius };
+
+    // Two boxes, one inside the other, make the picture's 2 px edge (draw.box gives 1 px).
+    handles.push(engine.draw.box('box', layout.box.x - 1, top - 1, layout.box.w + 2, h + 2, style));
+    handles.push(engine.draw.box('box', layout.box.x, top, layout.box.w, h, style));
+
+    if (fit.face) {
+      const fx = layout.face.x;
+      const fy = top + layout.face.y;
+      handles.push(engine.draw.rect('box', fx - 1, fy - 1, measure.face + 2, measure.face + 2, ink));
+      handles.push(engine.draw.rect('box', fx, fy, measure.face, measure.face, hex(layout.face.back)));
+      handles.push(engine.draw.image('box', faceKey, fx, fy));
+    }
+
+    // Rows beside the face start at text_x; the rest, or all of them with no face, at wide_x.
+    fit.rows.forEach((row, i) => {
+      const x = (fit.face && i < measure.rows_beside ? layout.text_x : layout.wide_x) + (row.indent ? layout.indent : 0);
+      handles.push(engine.text.write('box', x, top + layout.text_y + i * measure.row, row.text, { ink }));
+    });
+
+    if (replies.length === 0) return null;
+
+    // The head is whichever is taller, the face or the rows; the rule and replies sit under it.
+    const head = Math.max(fit.face ? measure.face : 0, fit.rows.length * measure.row);
+    const base = top + measure.pad_top + head;
+    handles.push(engine.draw.rect('box', layout.rule.x, base + layout.rule.gap, layout.rule.w, 1, hex(layout.rule.ink)));
+    const replyY = (i) => base + measure.pad_bottom + i * measure.reply;
+    replies.forEach((r, i) => {
+      handles.push(engine.text.write('box', layout.reply_x, replyY(i), r, { ink }));
+    });
+    const cursor = engine.text.write('box', layout.cursor.x, replyY(0), layout.cursor.text, { ink });
+    handles.push(cursor);
+    return { cursor, replyY };
+  }
+
+  /** Show a list of pages. Resolves when the last page is turned with A. */
+  async function say(pages, who, mood) {
+    claim();
+    if (pages.length === 0) return;
+
+    // Set only once a page is drawn, so an A pressed before that does nothing.
+    let turn = null;
+    const mode = {
+      name: 'talk',
+      press(action) {
+        if (action === 'a' && turn) {
+          const t = turn;
+          turn = null;
+          t();
+        }
+      },
+      busy() { return false; }
+    };
+    engine.input.push(mode);
+    openFlag = true;
+
+    try {
+      for (const page of pages) {
+        await drawPage(page, who, mood);
+        await new Promise((resolve) => { turn = resolve; });
+        destroyAll();
+      }
+    } finally {
+      // The same clean-up whether the pages ran out or one threw.
+      destroyAll();
+      engine.input.pop(mode);
+      openFlag = false;
+    }
+  }
+
+  /** Is the box currently shown? */
+  function open() {
+    return openFlag;
+  }
+
+  /** Show `ask` with replies under it. Resolves with the index picked: A the one under the cursor, B the last. */
+  async function choose(ask, replies, who = null, mood = null) {
+    claim();
+    if (!Array.isArray(replies) || replies.length === 0) throw new Error('no replies to choose from');
+    if (replies.length > measure.replies_max) throw new Error('too many replies: ' + replies.length);
+
+    let drawn = null; // null until the box is drawn (and again once picked), so those keys do nothing
+    let at = 0;
+    let resolvePick = null;
+    const picked = new Promise((resolve) => { resolvePick = resolve; });
+    const pick = (i) => { drawn = null; resolvePick(i); };
+
+    const mode = {
+      name: 'talk',
+      press(action) {
+        if (!drawn) return;
+        const n = replies.length;
+        if (action === 'down' || action === 'up') {
+          at = (at + (action === 'down' ? 1 : n - 1)) % n;
+          drawn.cursor.move(layout.cursor.x, drawn.replyY(at));
+        } else if (action === 'a') {
+          pick(at);
+        } else if (action === 'b') {
+          pick(n - 1); // the last reply is the way to leave
+        }
+      },
+      busy() { return false; }
+    };
+    engine.input.push(mode);
+    openFlag = true;
+
+    try {
+      // `ask` null is a page with no speaker and no words: only the replies.
+      const page = ask === null ? { text: '' } : ask;
+      drawn = await drawPage(page, ask === null ? null : who, mood, replies);
+      return await picked;
+    } finally {
+      drawn = null;
+      destroyAll();
+      engine.input.pop(mode);
+      openFlag = false;
+    }
+  }
+
+  /** A short line over the map, no box and no keys; resolves when it is gone. */
+  async function hint(text, ms) {
+    const wait = ms == null ? engine.config.HINT_MS : ms;
+    const h = layout.hint;
+    const w = engine.text.width(text);
+    const x = Math.floor((engine.config.SCREEN.W - w) / 2);
+    const y = h.y;
+    // Its own handles, not the box's: a hint over an open box must leave the box alone.
+    const back = engine.draw.rect('box', x - h.pad, y - h.pad, w + 2 * h.pad, engine.config.FONT.size + 2 * h.pad,
+      hex(h.back), h.alpha);
+    const line = engine.text.write('box', x, y, text, { ink: h.ink });
+    try {
+      // The game's clock, so a paused game holds the hint too.
+      await engine.clock.after(wait);
+    } finally {
+      line.destroy();
+      back.destroy();
+    }
+  }
+
+  return { say, choose, hint, open };
+}
