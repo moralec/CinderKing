@@ -3,6 +3,7 @@
   {
    "id": "prologue",
    "label": "PROLOGUE",
+   "heading": "Prologue",
    "title": "A Small Place",
    "line": "Every road begins at home.",
    "image": "assets/covers/prologue.png",
@@ -18,6 +19,7 @@
   {
    "id": "ch1",
    "label": "CHAPTER 1",
+   "heading": "Chapter 1",
    "title": "The Restless Crypt",
    "line": "A bell tolls beneath the graveyard. Nobody rings it.",
    "image": "assets/covers/ch1.png",

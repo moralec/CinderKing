@@ -148,11 +148,30 @@ export async function openCover(engine, { id }) {
   if (!cover) throw new Error(`no such cover: "${id}"`);
 
   const L = engine.content.layouts.cover;
+  const C = L.chronicle;
   const W = engine.config.SCREEN.W;
   const H = engine.config.SCREEN.H;
 
   // Helper: hex string to number.
   const hex = (s) => parseInt(s.slice(1), 16);
+  const T = engine.content.texts;
+
+  // Pre-compute chronicle pages from sentences using the packing rule.
+  const chroniclePages = [];
+  {
+    let page = [], y = C.text[1];
+    for (const s of cover.chronicle) {
+      const h = rows(s, C.cols, C.cols, 0).length * C.row;
+      if (page.length && y + h > C.bottom) {
+        chroniclePages.push(page);
+        page = [];
+        y = C.text[1];
+      }
+      page.push(s);
+      y += h + C.gap;
+    }
+    if (page.length) chroniclePages.push(page);
+  }
 
   // The page contract: push the mode and hide the HUD first. They came after the picture's load, so for that time the arrows still
   // walked Rowan on the map under the cover and the HUD stayed up. Keys are ignored until the cover is drawn (card 660).
@@ -163,8 +182,9 @@ export async function openCover(engine, { id }) {
 
   const pageGroup = group();
 
-  // 1. Black background (stays through the whole page).
-  pageGroup.add(engine.draw.rect('page', 0, 0, W, H, hex(L.back), 1));
+  // 1. Black background (stays through the whole page). Keep its handle so we can destroy it on first A.
+  const black = engine.draw.rect('page', 0, 0, W, H, hex(L.back), 1);
+  pageGroup.add(black);
 
   // 2. Cover group: image, band, label, title, strip, line text.
   const coverGroup = group();
@@ -200,7 +220,7 @@ export async function openCover(engine, { id }) {
     engine.state.seen.covers.push(id);
   }
 
-  // State for chronicle pages.
+  // Chronicle page state.
   let chronicleGroup = null;
   let pageIndex = 0;
   coverDrawn = true;
@@ -210,36 +230,63 @@ export async function openCover(engine, { id }) {
     chronicleGroup = group();
     pageGroup.add(chronicleGroup);
 
-    const chapter = cover.chronicle[pageIndex];
-    const chapterRows = rows(chapter, L.cols, L.cols, 0);
-    for (let i = 0; i < chapterRows.length; i++) {
-      const r = chapterRows[i];
-      const x = L.text[0] + (r.indent ? L.indent : 0);
-      const y = L.text[1] + i * L.gap;
-      chronicleGroup.add(label(engine, [x, y], r.text, { ink: L.ink }));
+    // 1. The veil: dark see-through panel over the whole screen.
+    chronicleGroup.add(engine.draw.rect('page', 0, 0, W, H, hex(C.veil), C.veil_alpha));
+
+    // 2. The red ribbon with a notch cut in its bottom.
+    chronicleGroup.add(engine.draw.rect('page', ...C.ribbon, hex(C.ribbon_ink), 1));
+    for (const nr of C.notch) {
+      chronicleGroup.add(engine.draw.rect('page', ...nr, hex(C.veil), 1));
     }
+
+    // 3. The heading (use label when there is no heading).
+    const headingText = cover.heading || cover.label;
+    chronicleGroup.add(label(engine, C.heading, headingText, { ink: C.heading_ink }));
+
+    // 4. The thin light rule down the left.
+    chronicleGroup.add(engine.draw.rect('page', ...C.rule, hex(C.rule_ink), 1));
+
+    // 5. The page's paragraphs: each sentence's rows, flush left.
+    const page = chroniclePages[pageIndex];
+    let y = C.text[1];
+    for (const sentence of page) {
+      const sentenceRows = rows(sentence, C.cols, C.cols, 0);
+      for (let k = 0; k < sentenceRows.length; k++) {
+        const r = sentenceRows[k];
+        const x = C.text[0] + (r.indent ? C.indent : 0);
+        chronicleGroup.add(label(engine, [x, y + k * C.row], r.text, { ink: C.ink }));
+      }
+      y += sentenceRows.length * C.row + C.gap;
+    }
+
+    // 6. The prompt: disc, "A", "Continue...".
+    const pc = C.prompt;
+    chronicleGroup.add(engine.draw.box('page', ...pc.circle, { fill: hex(pc.circle_ink), edge: hex(pc.circle_ink), alpha: 1, radius: pc.circle[2] / 2 }));
+    chronicleGroup.add(label(engine, pc.a, T.cover.more, { ink: pc.a_ink }));
+    chronicleGroup.add(label(engine, pc.at, T.cover.continue, { ink: pc.ink }));
   }
 
   function onPress(action) {
-      if (action !== 'a' || !coverDrawn) return;
+    if (action !== 'a' || !coverDrawn) return;
 
-      if (cover.chronicle && cover.chronicle.length > 0) {
-        if (!chronicleGroup) {
-          // First 'a': destroy cover group, show first chronicle page.
-          coverGroup.destroy();
-          showChroniclePage();
-        } else if (pageIndex < cover.chronicle.length - 1) {
-          // Next chronicle page.
-          pageIndex++;
-          showChroniclePage();
-        } else {
-          // Last chronicle page: close.
-          close();
-        }
+    if (cover.chronicle && cover.chronicle.length > 0) {
+      if (!chronicleGroup) {
+        // First 'a': destroy cover group AND black (the map shows through), show first chronicle page.
+        coverGroup.destroy();
+        black.destroy();
+        showChroniclePage();
+      } else if (pageIndex < chroniclePages.length - 1) {
+        // Next chronicle page.
+        pageIndex++;
+        showChroniclePage();
       } else {
-        // No chronicle: close immediately.
+        // Last chronicle page: close.
         close();
       }
+    } else {
+      // No chronicle: close immediately.
+      close();
+    }
   }
 
   let resolvePromise;

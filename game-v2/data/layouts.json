@@ -544,6 +544,16 @@
   ]
  },
  "cover": {
+  "chronicle": {
+   "note": "the chronicle page the author approved (CK-84; docs/designs/menus/ck84-green-cover-and-page.png, right half: the old 256x192 screen at 2x; the author's screenshot board/designs/small-fixes-1/chronicle-style-lost.png): the old js/prologue.js numbers x1.25 for the 320x240 screen; one font size now, so the heading is 8 px",
+   "veil": "#0c1420", "veil_alpha": 0.9,
+   "ribbon": [12, 15, 18, 15], "ribbon_ink": "#a03028",
+   "notch": [[20, 24, 2, 1], [19, 25, 4, 1], [18, 26, 6, 1], [16, 27, 10, 1], [15, 28, 12, 1], [13, 29, 16, 1]],
+   "heading": [38, 19], "heading_ink": "#f8f8e8",
+   "rule": [14, 42, 1, 166], "rule_ink": "#d8d8c8",
+   "text": [25, 45], "row": 12, "gap": 6, "cols": 35, "indent": 0, "bottom": 207, "ink": "#e8e8d8",
+   "prompt": {"circle": [182, 219, 12, 12], "circle_ink": "#d8d8c8", "a": [184, 221], "a_ink": "#0c1420", "at": [200, 221], "ink": "#a8b0b8"}
+  },
   "back": "#000000",
   "image": [
    32,

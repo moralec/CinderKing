@@ -213,7 +213,8 @@
   "turn": "A: turn the page  B: close"
  },
  "cover": {
-  "more": "A"
+  "more": "A",
+  "continue": "Continue..."
  },
  "battle": {
   "attack": "Attack",

@@ -248,15 +248,21 @@ export async function start() {
 }
 
 /**
- * New game: run the pack's start script, enter the start place,
- * set Rowan's facing, show the HUD, then push the walking mode.
+ * New game: enter the start place, run the pack's start script,
+ * refresh the map, set Rowan's facing, show the HUD, then push the walking mode.
  */
 export async function newGame(engine) {
-  // Run the pack's start script (cover is shown over the title's black).
+  // The chronicle is a dark see-through panel over the map (CK-84); enter the map first
+  // so the cover and chronicle lie over Brindlemere, not over black.
+  await engine.walk.enter(engine.content.game.start.at, null);
+
+  // Run the pack's start script (cover is drawn over the map; its own black hides it,
+  // and the chronicle's veil shows the map through).
   await engine.runner.run(engine.content.pack.start || []);
 
-  // Enter the start place on the map.
-  await engine.walk.enter(engine.content.game.start.at, null);
+  // The script has switched a quest on, so people, things, blocks and light must be
+  // worked out again (enter did so before the script ran).
+  await engine.walk.refresh();
 
   // Set Rowan's facing if specified in game.start.
   if (engine.content.game.start.facing) {
