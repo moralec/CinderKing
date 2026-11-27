@@ -15,8 +15,8 @@ export function rows(text, cols, colsWide, besideRows) {
 
   // Split text into sentences using the golden-page pattern
   const sentencePattern = /[^.!?]+[.!?]+["')]*|[^.!?]+$/g;
-  const pieces = text.match(sentencePattern);
-  if (!pieces) return [];
+  // Text with no sentence the pattern can read ("...", "?!") is one piece, as fit.py does; never drop it.
+  const pieces = text.match(sentencePattern) || [text];
 
   // Trim each piece; drop empty ones
   const trimmed = pieces.map(p => p.trim()).filter(p => p.length > 0);
@@ -99,7 +99,8 @@ export function fitPage(page, measure) {
   const tryDraw = (withFace) => {
     const cols = withFace ? measure.cols_beside : measure.cols_wide;
     const colsWide = measure.cols_wide;
-    const besideRows = withFace && name ? measure.rows_beside - 1 : 0;
+    // With the face, the name (when there is one) takes one of the rows beside it; a nameless page keeps them all.
+    const besideRows = withFace ? measure.rows_beside - (name ? 1 : 0) : 0;
     const textRows = rows(text, cols, colsWide, besideRows);
 
     // Build result rows: name first, then text rows

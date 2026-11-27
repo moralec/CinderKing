@@ -83,10 +83,20 @@ function checkHit(d20, bonus, ac) {
  * @param {{hp: number, ac: number, attacks: Array<{bonus: number, damage: string}>}} foe
  * @param {{int: (n: number) => number, roll: (d: string) => number, next: () => number}} rng
  * @param {{boss?: boolean, as?: string, flee?: number}} [opts]
- * @returns {{heroHp: number, foeHp: number, round: number, over: string|null, boss: boolean, log: Array, _hero: object, _foe: object, _rng: object, _as: string, _flee: number}}
+ * @returns {{heroHp: number, foeHp: number, round: number, over: string|null, boss: boolean, log: Array, _hero: object, _foe: object, _rng: object, as: string, flee: number}}
  */
 export function newFight(heroNow, foe, rng, opts) {
   opts = opts || {};
+  // A hero or foe with a missing number would fight on NaN or null (a null hp loses at the first hit), so say which.
+  for (const k of ['hp', 'maxHp', 'ac', 'attack']) {
+    if (!Number.isFinite(heroNow[k])) throw new Error('bad hero ' + k + ': ' + JSON.stringify(heroNow[k]));
+  }
+  if (heroNow.hp < 1) throw new Error('bad hero hp: ' + heroNow.hp);
+  if (typeof heroNow.damage !== 'string') throw new Error('bad hero damage: ' + JSON.stringify(heroNow.damage));
+  const atk = foe.attacks && foe.attacks[0];
+  if (!Number.isFinite(foe.hp) || !Number.isFinite(foe.ac) || !atk || !Number.isFinite(atk.bonus) || typeof atk.damage !== 'string') {
+    throw new Error('bad foe: "' + foe.id + '"');
+  }
   var boss = !!opts.boss;
   var as = opts.as || foe.name;
   var flee = opts.flee !== undefined ? opts.flee : 0.6;
@@ -108,8 +118,9 @@ export function newFight(heroNow, foe, rng, opts) {
   };
   fight._foe = foe;
   fight._rng = rng;
-  fight._as = as;
-  fight._flee = flee;
+  // `as` (the name the screen words the foe by) and `flee` are public, as the card names them.
+  fight.as = as;
+  fight.flee = flee;
 
   return fight;
 }
@@ -217,7 +228,9 @@ function doAttack(fight) {
 function doItem(fight, action) {
   var maxHp = fight._maxHp;
   var heal = action.heal;
-  var restored = Math.min(heal, maxHp - fight.heroHp);
+  if (!Number.isInteger(heal) || heal < 0) throw new Error('bad heal: ' + JSON.stringify(heal));
+  // Never negative: a hero above maxHp (a later buff) must not lose HP by drinking.
+  var restored = Math.max(0, Math.min(heal, maxHp - fight.heroHp));
   fight.heroHp += restored;
 
   var event = { kind: 'drink', roll: null, dmg: restored, hp: fight.heroHp };
@@ -229,7 +242,7 @@ function doItem(fight, action) {
 
 /**
  * Try to run away; foe answers on fail or boss.
- * @param {{heroHp: number, _foe: object, _rng: object, _hero: object, _flee: number, boss: boolean}} fight
+ * @param {{heroHp: number, _foe: object, _rng: object, _hero: object, flee: number, boss: boolean}} fight
  * @returns {Array} events
  */
 function doRun(fight) {
@@ -244,7 +257,7 @@ function doRun(fight) {
   }
 
   var roll = rng.next();
-  if (roll < fight._flee) {
+  if (roll < fight.flee) {
     fight.over = 'fled';
     fight.round += 1;
     return [];
@@ -320,6 +333,8 @@ export function spoils(foe, rng, rate) {
  * @returns {{won: number, lost: number, rounds: number}}
  */
 export function simulate(heroNow, foe, n, seed) {
+  // n = 0 would give an average of NaN rounds.
+  if (!Number.isInteger(n) || n < 1) throw new Error('bad fight count: ' + JSON.stringify(n));
   const rng = makeRng(seed);
   let won = 0;
   let lost = 0;

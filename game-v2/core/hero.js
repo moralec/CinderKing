@@ -117,7 +117,8 @@ export function derive(hero, items, rules) {
     const dmgText = weapon.damage;
     const m = /^\d+d\d+([+-]\d+)?$/.exec(dmgText);
     if (m) {
-      const dice = dmgText.slice(0, m[0].length);
+      // The dice alone: m[0] is the whole text, so slicing to it kept a '+K' and gave '1d8+1+3' (rng.roll throws).
+      const dice = m[1] ? dmgText.slice(0, -m[1].length) : dmgText;
       const k = m[1] ? parseInt(m[1], 10) : 0;
       let total = k + attackAbility;
       for (const slot of Object.keys(hero.worn)) {
