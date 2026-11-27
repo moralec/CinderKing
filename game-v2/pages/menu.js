@@ -112,96 +112,163 @@ export async function openMenu(engine) {
 }
 
 /**
- * openJournal(engine) — the Journal page (mode name 'page:journal').
+ * openJournal(engine) — the Journal page (mode name 'page:journal'), part 1 of 2.
  */
 export async function openJournal(engine) {
   const layouts = engine.content.layouts;
   const texts = engine.content.texts;
-  const journalLayout = layouts.journal;
-  const SCREEN = engine.config.SCREEN;
+  const cast = engine.content.cast;
+  const pack = engine.content.pack;
+  const L = layouts.journal;
+  const F = L.faces;
+  const T = texts.journal;
+  const j = journal(pack, engine.state);
 
-  // Build the full line list.
-  const j = journal(engine.content.pack, engine.state);
-  const lines = [];
-
-  // Title in soft ink.
-  lines.push({ text: texts.journal.title, ink: layouts.parts.soft, indent: false });
-
-  if (j.now === null && j.quests.length === 0) {
-    // Nothing to show.
-    lines.push({ text: texts.journal.none, ink: layouts.parts.ink, indent: false });
-  } else {
-    // Rows of j.now.
-    if (j.now) {
-      const nowRows = rows(j.now, journalLayout.cols, journalLayout.cols, 0);
-      for (const r of nowRows) {
-        lines.push({ text: r.text, ink: layouts.parts.ink, indent: r.indent });
-      }
+  // Build pages: one per quest, sorted: main not-done first, then side not-done, then done.
+  const pages = [];
+  for (const q of j.quests) {
+    const giver = pack.quests[q.id].giver;
+    // Validate giver before anything is pushed or drawn.
+    if (giver !== cast.hero.id && !cast.people[giver]) {
+      throw new Error('journal: no face for "' + giver + '"');
     }
-    // Each quest.
-    for (const q of j.quests) {
-      lines.push({ text: '', ink: layouts.parts.ink, indent: false });
-      lines.push({ text: q.name, ink: layouts.parts.soft, indent: false });
-      // Text rows.
-      if (q.text) {
-        const textRows = rows(q.text, journalLayout.cols, journalLayout.cols, 0);
-        for (const r of textRows) {
-          lines.push({ text: r.text, ink: layouts.parts.ink, indent: r.indent });
-        }
-      }
-      // Notes, cut into rows like the rest (card 645): a note longer than a row ran off the panel.
-      for (const note of q.notes) {
-        for (const r of rows(note, journalLayout.cols, journalLayout.cols, 0)) {
-          lines.push({ text: r.text, ink: layouts.parts.ink, indent: r.indent });
-        }
-      }
-    }
+    pages.push({
+      id: q.id,
+      who: giver,
+      heading: q.name,
+      words: q.text,
+      notes: q.notes,
+      done: q.status === 'done',
+      kind: pack.quests[q.id].kind,
+    });
   }
 
-  // Mutable references.
-  let currentGroup = null;
-  let currentLabels = [];
-  let top = 0;
+  // Sort: not-done main first, not-done side next, done last (each group in original order).
+  const notDone = pages.filter((p) => !p.done);
+  const done = pages.filter((p) => p.done);
+  const main = notDone.filter((p) => p.kind === 'main');
+  const side = notDone.filter((p) => p.kind === 'side');
+  const sorted = [...main, ...side, ...done];
 
-  function drawVisible() {
+  // Rowan's own page: when j.now is not null and no quest has text === j.now, put a page at the front.
+  const ownPage = (j.now && !sorted.some((p) => p.words === j.now))
+    ? { who: cast.hero.id, heading: T.now, words: j.now, notes: [], done: false, kind: 'main' }
+    : null;
+  if (ownPage) sorted.unshift(ownPage);
+
+  // Where it opens: first quest page (not Rowan's own) that is not done; when there is none, on 0.
+  let sel = sorted.findIndex((p) => !p.done && p.id !== undefined);
+  if (sel < 0) sel = 0;
+
+  // Scroll position for the chosen page's rows.
+  let top = 0;
+  let currentGroup = null;
+
+  // Draw everything into one group.
+  async function drawPage() {
     if (currentGroup) currentGroup.destroy();
     const g = group();
-    // Back rect.
-    g.add(engine.draw.rect('page', 0, 0, SCREEN.W, SCREEN.H, parseInt(journalLayout.back.slice(1), 16), 1));
+
+    // Background.
+    g.add(engine.draw.rect('page', 0, 0, engine.config.SCREEN.W, engine.config.SCREEN.H, parseInt(L.back.slice(1), 16), 1));
     // Panel.
-    g.add(panel(engine, journalLayout.panel, { style: layouts.parts.card }));
+    g.add(panel(engine, L.panel, { style: layouts.parts.card }));
 
-    currentLabels = [];
-    const x = journalLayout.x;
-    const y = journalLayout.y;
-    const rowH = journalLayout.row;
+    // Title and back key.
+    g.add(label(engine, L.title, T.title, { ink: L.title_ink }));
+    g.add(label(engine, [L.back_key.right, L.back_key.y], T.back, { ink: layouts.parts.soft, right: true }));
 
-    for (let i = 0; i < journalLayout.visible && top + i < lines.length; i++) {
-      const line = lines[top + i];
-      const lx = x + (line.indent ? journalLayout.indent : 0);
-      const ly = y + i * rowH;
-      const lbl = g.add(label(engine, [lx, ly], line.text, { ink: line.ink }));
-      currentLabels.push(lbl);
+    if (sorted.length === 0) {
+      g.add(label(engine, [L.x, L.y], T.none, { ink: layouts.parts.ink }));
+      currentGroup = g;
+      return;
+    }
+
+    // Faces row.
+    const first = Math.max(0, sel - F.max + 1);
+    for (let i = 0; i < F.max && first + i < sorted.length; i++) {
+      const page = sorted[first + i];
+      const idx = i;
+      const x = F.x + idx * F.step;
+      const y = F.y;
+
+      // Frame for the selected page.
+      if (first + i === sel) {
+        g.add(engine.draw.box('page', x - F.pad, y - F.pad, F.size + 2 * F.pad, F.size + 2 * F.pad, {
+          fill: parseInt(layouts.parts.card.fill.slice(1), 16),
+          edge: parseInt(L.frame_ink.slice(1), 16),
+          alpha: 1,
+          radius: 0,
+        }));
+        g.add(engine.draw.box('page', x - F.pad + 1, y - F.pad + 1, F.size + 2 * F.pad - 2, F.size + 2 * F.pad - 2, {
+          fill: parseInt(layouts.parts.card.fill.slice(1), 16),
+          edge: parseInt(L.frame_ink.slice(1), 16),
+          alpha: 1,
+          radius: 0,
+        }));
+      }
+
+      // Portrait.
+      const who = page.who;
+      const portrait = who === cast.hero.id ? cast.hero.portrait : cast.people[who].portrait;
+      const key = 'portrait:' + who + ':calm';
+      await engine.screen.loadImage(key, portrait + '-calm.png');
+      g.add(engine.draw.image('page', key, x, y, { scale: F.scale, alpha: page.done ? F.faded : 1 }));
+    }
+
+    // Rule.
+    g.add(engine.draw.rect('page', L.rule[0], L.rule[1], L.rule[2], L.rule[3], parseInt(layouts.parts.ink.slice(1), 16), 1));
+
+    // Heading of selected page.
+    const selPage = sorted[sel];
+    g.add(engine.draw.rect('page', L.heading.square[0], L.heading.square[1], L.heading.square[2], L.heading.square[3], parseInt(L.title_ink.slice(1), 16), 1));
+    g.add(label(engine, L.heading.at, selPage.heading, { ink: L.title_ink }));
+
+    // Page rows: combined list of entry text rows + all rows of each note.
+    const entryRows = selPage.words !== null ? rows(selPage.words, L.cols, L.cols, 0) : [];
+    const combinedRows = [...entryRows];
+    for (const note of selPage.notes) {
+      combinedRows.push(...rows(note, L.cols, L.cols, 0));
+    }
+    const totalRows = combinedRows.length;
+    const maxTop = Math.max(0, totalRows - L.visible);
+    if (top > maxTop) top = maxTop;
+    for (let i = 0; i < L.visible; i++) {
+      const ri = top + i;
+      if (ri >= totalRows) break;
+      const r = combinedRows[ri];
+      g.add(label(engine, [L.x + (r.indent ? L.indent : 0), L.y + i * L.row], r.text, { ink: layouts.parts.ink }));
     }
 
     currentGroup = g;
   }
 
-  drawVisible();
-
   const mode = {
     name: 'page:journal',
-    press(action) {
-      if (action === 'down') {
-        const maxTop = Math.max(0, lines.length - journalLayout.visible);
+    async press(action) {
+      if (action === 'left' && sel > 0) {
+        sel--;
+        top = 0;
+        await drawPage();
+      } else if (action === 'right' && sel < sorted.length - 1) {
+        sel++;
+        top = 0;
+        await drawPage();
+      } else if (action === 'up' && top > 0) {
+        top--;
+        await drawPage();
+      } else if (action === 'down') {
+        const selPage = sorted[sel];
+        const entryRows = selPage.words !== null ? rows(selPage.words, L.cols, L.cols, 0) : [];
+        const combinedRows = [...entryRows];
+        for (const note of selPage.notes) {
+          combinedRows.push(...rows(note, L.cols, L.cols, 0));
+        }
+        const totalRows = combinedRows.length;
+        const maxTop = Math.max(0, totalRows - L.visible);
         if (top < maxTop) {
           top++;
-          drawVisible();
-        }
-      } else if (action === 'up') {
-        if (top > 0) {
-          top--;
-          drawVisible();
+          await drawPage();
         }
       } else if (action === 'a' || action === 'b') {
         currentGroup.destroy();
@@ -221,6 +288,8 @@ export async function openJournal(engine) {
   if (engine.hud) {
     engine.hud.show(false);
   }
+
+  await drawPage();
 
   return promise;
 }

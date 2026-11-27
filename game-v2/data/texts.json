@@ -73,7 +73,9 @@
  },
  "journal": {
   "title": "Quest",
-  "none": "Nothing to note yet."
+  "none": "Nothing to note yet.",
+  "back": "B: back",
+  "now": "Where I am"
  },
  "sheet": {
   "title": "{name}, {cls}",
