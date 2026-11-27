@@ -1,0 +1,337 @@
+/** Battle rules: a fight as data, d20 against AC, events only. */
+
+import {makeRng} from './rng.js';
+
+/**
+ * Check if a string is a plain number (no 'd' in it).
+ * @param {string} s
+ * @returns {boolean}
+ */
+function isPlainNumber(s) {
+  return typeof s === 'string' && !s.includes('d');
+}
+
+/**
+ * Roll a dice string like '1d8+3' using the given rng.
+ * @param {string} dice
+ * @param {{roll: (d: string) => number}} rng
+ * @returns {number}
+ */
+function rollDice(dice, rng) {
+  return rng.roll(dice);
+}
+
+/**
+ * Parse a dice string and return the dice portion for crit doubling.
+ * E.g. '1d8+3' -> '1d8', '2d4-1' -> '2d4'.
+ * @param {string} dice
+ * @returns {string | null}
+ */
+function dicePart(dice) {
+  var m = dice.match(/^(\d+)d(\d+)/);
+  return m ? m[0] : null;
+}
+
+/**
+ * Compute damage for a single attack (no crit doubling).
+ * @param {string} damage
+ * @param {{roll: (d: string) => number}} rng
+ * @returns {number}
+ */
+function damageOnce(damage, rng) {
+  if (isPlainNumber(damage)) {
+    return Number(damage);
+  }
+  return rollDice(damage, rng);
+}
+
+/**
+ * Compute damage including crit doubling.
+ * @param {string} damage
+ * @param {{roll: (d: string) => number}} rng
+ * @returns {number}
+ */
+function damageWithCrit(damage, rng) {
+  if (isPlainNumber(damage)) {
+    return Number(damage);
+  }
+  // Roll full damage once, then roll just the dice portion again.
+  var total = rollDice(damage, rng);
+  var dp = dicePart(damage);
+  if (dp) {
+    total += rollDice(dp, rng);
+  }
+  return total;
+}
+
+/**
+ * Check if an attack hits.
+ * @param {number} d20
+ * @param {number} bonus
+ * @param {number} ac
+ * @returns {{hit: boolean, crit: boolean}}
+ */
+function checkHit(d20, bonus, ac) {
+  if (d20 === 20) return { hit: true, crit: true };
+  if (d20 === 1) return { hit: false, crit: false };
+  return { hit: d20 + bonus >= ac, crit: false };
+}
+
+/**
+ * Start a new fight.
+ * @param {{hp: number, maxHp: number, ac: number, attack: number, damage: string}} heroNow
+ * @param {{hp: number, ac: number, attacks: Array<{bonus: number, damage: string}>}} foe
+ * @param {{int: (n: number) => number, roll: (d: string) => number, next: () => number}} rng
+ * @param {{boss?: boolean, as?: string, flee?: number}} [opts]
+ * @returns {{heroHp: number, foeHp: number, round: number, over: string|null, boss: boolean, log: Array, _hero: object, _foe: object, _rng: object, _as: string, _flee: number}}
+ */
+export function newFight(heroNow, foe, rng, opts) {
+  opts = opts || {};
+  var boss = !!opts.boss;
+  var as = opts.as || foe.name;
+  var flee = opts.flee !== undefined ? opts.flee : 0.6;
+
+  var fight = {
+    heroHp: heroNow.hp,
+    foeHp: foe.hp,
+    round: 0,
+    over: null,
+    boss: boss,
+    log: [{ kind: 'start', roll: null, dmg: 0, hp: foe.hp }],
+    _maxHp: heroNow.maxHp
+  };
+
+  fight._hero = {
+    ac: heroNow.ac,
+    attack: heroNow.attack,
+    damage: heroNow.damage
+  };
+  fight._foe = foe;
+  fight._rng = rng;
+  fight._as = as;
+  fight._flee = flee;
+
+  return fight;
+}
+
+/**
+ * Process one action in a fight.
+ * @param {{heroHp: number, foeHp: number, round: number, over: string|null, log: Array, _hero: object, _foe: object, _rng: object}} fight
+ * @param {{type: string}} action
+ * @returns {Array} events
+ */
+export function act(fight, action) {
+  if (fight.over !== null) {
+    throw new Error('fight is over: "' + fight.over + '"');
+  }
+
+  if (action.type === 'attack') {
+    return doAttack(fight);
+  }
+
+  if (action.type === 'item') {
+    return doItem(fight, action);
+  }
+
+  if (action.type === 'run') {
+    return doRun(fight);
+  }
+
+  throw new Error('unknown action: "' + action.type + '"');
+}
+
+/**
+ * Execute one round of attack: hero attacks, then foe answers.
+ * @param {{heroHp: number, foeHp: number, round: number, over: string|null, log: Array, _hero: object, _foe: object, _rng: object}} fight
+ * @returns {Array} events
+ */
+function doAttack(fight) {
+  fight.round += 1;
+  var events = [];
+  var hero = fight._hero;
+  var foe = fight._foe;
+  var rng = fight._rng;
+
+  // Hero attacks
+  var d20h = rng.int(20) + 1;
+  var hResult = checkHit(d20h, hero.attack, foe.ac);
+
+  var hKind, hDmg;
+  if (hResult.crit) {
+    hKind = 'hero_crit';
+    hDmg = Math.max(1, damageWithCrit(hero.damage, rng));
+  } else if (hResult.hit) {
+    hKind = 'hero_hit';
+    hDmg = Math.max(1, damageOnce(hero.damage, rng));
+  } else {
+    hKind = 'hero_miss';
+    hDmg = 0;
+  }
+
+  fight.foeHp = Math.max(0, fight.foeHp - hDmg);
+  var hEvent = { kind: hKind, roll: d20h, dmg: hDmg, hp: fight.foeHp };
+  events.push(hEvent);
+  fight.log.push(hEvent);
+
+  // Check if foe is down
+  if (fight.foeHp <= 0) {
+    fight.over = 'won';
+    return events;
+  }
+
+  // Foe attacks back
+  var foeAtk = foe.attacks[0];
+  var d20f = rng.int(20) + 1;
+  var fResult = checkHit(d20f, foeAtk.bonus, hero.ac);
+
+  var fKind, fDmg;
+  if (fResult.crit) {
+    fKind = 'foe_crit';
+    fDmg = Math.max(1, damageWithCrit(foeAtk.damage, rng));
+  } else if (fResult.hit) {
+    fKind = 'foe_hit';
+    fDmg = Math.max(1, damageOnce(foeAtk.damage, rng));
+  } else {
+    fKind = 'foe_miss';
+    fDmg = 0;
+  }
+
+  fight.heroHp = Math.max(0, fight.heroHp - fDmg);
+  var fEvent = { kind: fKind, roll: d20f, dmg: fDmg, hp: fight.heroHp };
+  events.push(fEvent);
+  fight.log.push(fEvent);
+
+  if (fight.heroHp <= 0) {
+    fight.over = 'lost';
+  }
+
+  return events;
+}
+
+/**
+ * Drink a healing item, then the foe answers.
+ * @param {{heroHp: number, _maxHp: number, _foe: object, _rng: object, _hero: object}} fight
+ * @param {{heal: number}} action
+ * @returns {Array} events
+ */
+function doItem(fight, action) {
+  var maxHp = fight._maxHp;
+  var heal = action.heal;
+  var restored = Math.min(heal, maxHp - fight.heroHp);
+  fight.heroHp += restored;
+
+  var event = { kind: 'drink', roll: null, dmg: restored, hp: fight.heroHp };
+  fight.log.push(event);
+
+  var events = [event];
+  return foeAnswer(fight, events);
+}
+
+/**
+ * Try to run away; foe answers on fail or boss.
+ * @param {{heroHp: number, _foe: object, _rng: object, _hero: object, _flee: number, boss: boolean}} fight
+ * @returns {Array} events
+ */
+function doRun(fight) {
+  var rng = fight._rng;
+  var events = [];
+
+  if (fight.boss) {
+    var event = { kind: 'boss_flee', roll: null, dmg: 0, hp: fight.heroHp };
+    events.push(event);
+    fight.log.push(event);
+    return foeAnswer(fight, events);
+  }
+
+  var roll = rng.next();
+  if (roll < fight._flee) {
+    fight.over = 'fled';
+    fight.round += 1;
+    return [];
+  }
+
+  var event = { kind: 'flee_fail', roll: null, dmg: 0, hp: fight.heroHp };
+  events.push(event);
+  fight.log.push(event);
+  return foeAnswer(fight, events);
+}
+
+/**
+ * Foe attacks back and increments round.
+ * @param {{heroHp: number, foeHp: number, round: number, over: string|null, log: Array, _hero: object, _foe: object, _rng: object}} fight
+ * @param {Array} events
+ * @returns {Array}
+ */
+function foeAnswer(fight, events) {
+  var foe = fight._foe;
+  var hero = fight._hero;
+  var rng = fight._rng;
+  var foeAtk = foe.attacks[0];
+  var d20f = rng.int(20) + 1;
+  var fResult = checkHit(d20f, foeAtk.bonus, hero.ac);
+
+  var fKind, fDmg;
+  if (fResult.crit) {
+    fKind = 'foe_crit';
+    fDmg = Math.max(1, damageWithCrit(foeAtk.damage, rng));
+  } else if (fResult.hit) {
+    fKind = 'foe_hit';
+    fDmg = Math.max(1, damageOnce(foeAtk.damage, rng));
+  } else {
+    fKind = 'foe_miss';
+    fDmg = 0;
+  }
+
+  fight.heroHp = Math.max(0, fight.heroHp - fDmg);
+  var fEvent = { kind: fKind, roll: d20f, dmg: fDmg, hp: fight.heroHp };
+  events.push(fEvent);
+  fight.log.push(fEvent);
+
+  if (fight.heroHp <= 0) {
+    fight.over = 'lost';
+  }
+
+  fight.round += 1;
+  return events;
+}
+
+/**
+ * What a won fight gives.
+ * @param {{xp: number, items?: string[]}} foe
+ * @param {{int:()=>number, roll:()=>number, next:()=>number}} rng
+ * @param {number} [rate] default 0.1
+ * @returns {{xp: number, gold: number, items: string[]}}
+ */
+export function spoils(foe, rng, rate) {
+  rate = rate ?? 0.1;
+  return {
+    xp: foe.xp,
+    gold: Math.max(1, Math.round(foe.xp * rate)),
+    items: foe.items ? [...foe.items] : []
+  };
+}
+
+/**
+ * Run n simulated fights, attack only, for balance checking.
+ * @param {{hp: number, maxHp: number, ac: number, attack: number, damage: string}} heroNow
+ * @param {{hp: number, ac: number, attacks: Array}} foe
+ * @param {number} n number of fights
+ * @param {number} seed for the rng
+ * @returns {{won: number, lost: number, rounds: number}}
+ */
+export function simulate(heroNow, foe, n, seed) {
+  const rng = makeRng(seed);
+  let won = 0;
+  let lost = 0;
+  let totalRounds = 0;
+  for (let i = 0; i < n; i++) {
+    const fight = newFight(heroNow, foe, rng);
+    while (fight.over === null) {
+      act(fight, {type: 'attack'});
+    }
+    totalRounds += fight.round;
+    if (fight.over === 'won') won++;
+    if (fight.over === 'lost') lost++;
+  }
+  return {won, lost, rounds: totalRounds / n};
+}
