@@ -1,0 +1,158 @@
+// input.js part 1+2: the stack of modes, keys, and held-arrow repeat (page D35).
+// No imports; config is passed in. Works in Node with no window.
+
+/** Seven valid action names the game recognises. */
+const ACTIONS = ['up', 'down', 'left', 'right', 'a', 'b', 'start'];
+
+/** Non-direction actions that never repeat when held. */
+const NO_REPEAT = new Set(['a', 'b', 'start']);
+
+/**
+ * createInput(config) — returns the input API object.
+ * config is accepted so every part can read KEYS, PAD, REPEAT_MS.
+ */
+export function createInput(config) {
+  const stack = [];
+
+  // Part 2: key event tracking for held-arrow repeat.
+  // Maps action (up/down/left/right) -> { downTime, held: bool }.
+  const held = {};
+
+  /** push(mode) — put a mode on top of the stack. */
+  function push(mode) {
+    if (mode && typeof mode === 'object') {
+      if (typeof mode.name !== 'string') {
+        throw new Error('mode must have a string name');
+      }
+      if (typeof mode.press !== 'function') {
+        throw new Error('mode "' + mode.name + '" must have a press function');
+      }
+    } else {
+      throw new Error('mode must be an object with name and press');
+    }
+    stack.push(mode);
+  }
+
+  /** pop(mode) — remove a mode from the top of the stack. */
+  function pop(mode) {
+    const top = stack[stack.length - 1];
+    if (top !== mode) {
+      const name = mode && mode.name;
+      throw new Error('not the top mode: "' + (name || '') + '"');
+    }
+    stack.pop();
+  }
+
+  /** top() — the top mode, or null when the stack is empty. */
+  function top() {
+    return stack.length > 0 ? stack[stack.length - 1] : null;
+  }
+
+  /** press(action) — hand an action to the top mode's press. */
+  function press(action) {
+    if (!ACTIONS.includes(action)) {
+      throw new Error('unknown action: "' + action + '"');
+    }
+    const t = stack[stack.length - 1];
+    if (t) {
+      t.press(action);
+    }
+  }
+
+  // Part 2: wire up window key events when in a browser.
+  if (typeof window !== 'undefined') {
+    const KEYS = config.KEYS;
+    const REPEAT_MS = config.REPEAT_MS;
+
+    window.addEventListener('keydown', (event) => {
+      const action = KEYS[event.code];
+      if (action === undefined) return; // not a game key, ignore
+      event.preventDefault();
+      // Ignore browser's own auto-repeat.
+      if (event.repeat) return;
+      press(action);
+      // Track held direction for repeat.
+      if (!NO_REPEAT.has(action)) {
+        // When a second arrow goes down while the first is held, only the second repeats.
+        for (const k of Object.keys(held)) {
+          held[k].active = false;
+        }
+        held[action] = { downTime: performance.now(), active: true };
+      }
+    });
+
+    window.addEventListener('keyup', (event) => {
+      const action = KEYS[event.code];
+      if (action === undefined) return;
+      event.preventDefault();
+      delete held[action];
+    });
+  }
+
+  // Track which pad actions are currently down across polls.
+  const padDown = new Set();
+
+  /** poll() — called every frame; repeats held direction keys and reads game pads. */
+  function poll() {
+    const now = performance.now();
+    const repeatMs = config.REPEAT_MS;
+    const buttonsMap = config.PAD.buttons;
+    const stickThreshold = config.PAD.stick;
+
+    // Read game pads: build a set of actions currently down.
+    const newDown = new Set();
+    if (typeof navigator.getGamepads === 'function') {
+      const pads = navigator.getGamepads();
+      for (const pad of pads) {
+        if (!pad) continue;
+        // Check each button mapped in config.PAD.buttons.
+        for (const [idx, action] of Object.entries(buttonsMap)) {
+          const n = Number(idx);
+          if (pad.buttons[n] && pad.buttons[n].pressed) {
+            newDown.add(action);
+          }
+        }
+        // Check stick axes: threshold determines when axis counts.
+        if (pad.axes[0] > stickThreshold) newDown.add('right');
+        if (pad.axes[0] < -stickThreshold) newDown.add('left');
+        if (pad.axes[1] > stickThreshold) newDown.add('down');
+        if (pad.axes[1] < -stickThreshold) newDown.add('up');
+      }
+    }
+
+    // Detect new presses: actions that went down this poll.
+    for (const action of newDown) {
+      if (!padDown.has(action)) {
+        press(action);
+        padDown.add(action);
+        // Track held direction for repeat (like arrow keys).
+        if (!NO_REPEAT.has(action)) {
+          for (const k of Object.keys(held)) {
+            held[k].active = false;
+          }
+          held[action] = { downTime: now, active: true };
+        }
+      }
+    }
+
+    // Repeat held direction keys.
+    for (const action of Object.keys(held)) {
+      const h = held[action];
+      if (!h || !h.active) continue;
+      if (now - h.downTime >= repeatMs) {
+        press(action);
+        h.downTime = now;
+      }
+    }
+
+    // Release actions that are no longer down.
+    for (const action of padDown) {
+      if (!newDown.has(action)) {
+        delete held[action];
+        padDown.delete(action);
+      }
+    }
+  }
+
+  return {push, pop, top, press, poll};
+}

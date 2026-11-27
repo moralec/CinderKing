@@ -1,0 +1,12 @@
+{
+  "name": "cinder-king",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "bundle": "esbuild main.js --bundle --format=iife --global-name=CinderKing --outfile=dist/game.js"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2"
+  }
+}
