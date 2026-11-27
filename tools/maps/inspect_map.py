@@ -15,7 +15,12 @@ The checklist the eyes use for every section (write findings to board/designs/ma
   1. magenta / purple fringes or shadows        5. seams between painted pieces
   2. pieces cut off or partly erased            6. items or doors hidden under the over layer
   3. pixels bigger than the world's             7. anything that looks like hanging clothes (washing lines are banned)
-  4. objects floating or misaligned with the ground
+  4. objects floating or misaligned with the ground  8. a painted path or road Rowan cannot walk, or a wall, fence or water edge
+                                                    he can walk through (author 27 Nov: "lets make sure all paths are walkable")
+For 8, lay the run's walk.png beside the section: mark_area.py's path check finds the path cells by the road's own colours (sampled
+at the base run's road cells; a cell is path when most of its pixels are road-coloured) and frames in magenta every path cell that is
+solid outside a building, wall, fence or the story's closed gate (its roads.json lists them, with the rule that made each solid); the
+same run reports walk cells on water, inside a building, wall or gate box, or on the map's edge that is not an exit.
 Fixes go through the machine (keyer.py, the run's scripts, run.py build, export_tmj.py), never by painting the exported picture.
 """
 import argparse, json, os, subprocess, sys

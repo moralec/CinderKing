@@ -1,7 +1,7 @@
 {
  "id": "brindlemere",
  "name": "Brindlemere",
- "places": "brindlemere-painted",
+ "places": "brindlemere",
  "run": "out/brindlemere/p01-painted",
  "base": "out/brindlemere/r05",
  "note_rows": "walk grid marked from the painting w1 (patched): '.' walk, 'T' solid, 'W' water, 'D' door (art/machine/areas/brindlemere-painted.json)",
@@ -80,7 +80,7 @@
   ],
   "reeds:north": [
    20,
-   22,
+   23,
    22,
    24
   ],
@@ -113,6 +113,12 @@
    9,
    61,
    11
+  ],
+  "wall:hollis": [
+   3,
+   33,
+   5,
+   33
   ],
   "well": [
    36,
@@ -152,18 +158,6 @@
   ]
  },
  "solid": [
-  [
-   3,
-   32
-  ],
-  [
-   4,
-   32
-  ],
-  [
-   5,
-   32
-  ],
   [
    11,
    25
@@ -594,6 +588,13 @@
   ]
  },
  "spots_on_solid": {},
+ "paths": {
+  "min": 0.5,
+  "share": 0.5,
+  "start": "rowan",
+  "allow_solid": {},
+  "note": "author 27 Nov: \"lets make sure all paths are walkable\". Fixed 27 Nov: the low stone wall south of Hollis's hut is its own box wall:hollis (3..5,33); the solid row 3..5,32 on the road above it went (it cut the west lane from the south lane); reeds:north starts at row 23, the clump, not on the road at row 22."
+ },
  "over": {
   "stencil": "out/brindlemere/r05/over.png",
   "clear": [
@@ -636,5 +637,5 @@
  },
  "block": "east-gate",
  "fields_zone": "wheat",
- "note_places": "The painted Brindlemere (whole-map painting w1, patched: art/machine/out/brindlemere/p01-painted; marked by art/machine/mark_area.py from art/machine/areas/brindlemere-painted.json, 27 Nov). NOT yet in the game: for the author's look (board/designs/painted-map-test/ready/). Same door targets, block, zone name and spots as brindlemere.json; no spot moved: every one is still on a walkable, reachable cell of the painting with no over-layer pixel on it (reeds 28,30 = the bank at the east reed clump's south foot; pond-bench 10,26 = beside the repainted bench at 8..9,26)."
+ "note_places": "The painted Brindlemere (whole-map painting w1, patched: art/machine/out/brindlemere/p01-painted; marked by art/machine/mark_area.py from art/machine/areas/brindlemere-painted.json, 27 Nov). In the game since 27 Nov (the author: \"yes please\"); every painted path is walkable (mark_area.py's path check). Same door targets, block, zone name and spots as brindlemere.json; no spot moved: every one is still on a walkable, reachable cell of the painting with no over-layer pixel on it (reeds 28,30 = the bank at the east reed clump's south foot; pond-bench 10,26 = beside the repainted bench at 8..9,26)."
 }
