@@ -86,6 +86,16 @@ class Script:
                     if p:
                         self.segments.append(Segment(sc, ln, p))
         self.scenes = sorted({s for s, _, _ in self.logical if s is not None})
+        self.sources = []           # further quotable texts (add): quotes only, never coverage
+
+    def add(self, other, name):
+        """Make another text quotable too (story/BOOKS.md beside the chapter's script). Its segments are searched after
+        the script's own, with no scene; coverage (spans, scenes) stays the script's."""
+        for seg in other.segments:
+            seg.scene = None
+            self.segments.append(seg)
+        self.sources.append(name)
+        return self
 
     @staticmethod
     def _tokens(t):

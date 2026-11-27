@@ -2,7 +2,7 @@
 """The script compiler (docs/designs/script-compiler/DESIGN.md, draft 2, approved 26 Nov 2026).
 
     python3 tools/story/compile.py <chapter> --build <build folder> --out <dir>
-    python3 tools/story/compile.py <chapter> --emit engine --out <dir> [--build <old build>] [--maps <dir>]
+    python3 tools/story/compile.py <chapter> --emit engine --out <dir> [--build <old build>] [--maps <dir>] [--books <file>]
 
 Reads story/sheets/<chapter>.json (the sheet, written from the approved script), checks every string against the script
 (quote / kept / new, D2), coverage of the scenes the sheet covers, conditions (D3), ids, capabilities (D6) and the box
@@ -10,7 +10,8 @@ measure (D5); orders and merges talks across scenes (D4); and writes into --out:
 (the patched copies), world.edits.json and journal.edits.json (line edits), diff.txt, expect.json, report.md and
 <chapter>.owned.json (which entries the chapter owns). Nothing goes into a build by itself.
 With --emit engine (engine v2, tools/story/emit_engine.py) the same checks run, and --out gets the whole story pack
-<chapter>.json (APPENDIX-A A4), items.<chapter>.json (the chapter's new items, A5) and emit-engine-report.md. The old
+<chapter>.json (APPENDIX-A A4), items.<chapter>.json (the chapter's new items, A5), emit-engine-report.md, and the books
+the bookshelf opens (data/books.json; --books, default <out>/books.json). The old
 build is still read for kept text, quest names and step kinds and the box measure (default: $CK96A_BUILD or CK96A).
 Exit 0: compiled (needs code is listed, not an error). Exit 1: errors or holds (report.md says which).
 """
@@ -93,6 +94,7 @@ class Compiler:
             else:
                 close, sc = self.script.closest(v)
                 self.errors.append(f'{path}: "{v}" is not in the script' +
+                                   ''.join(f' or {src}' for src in getattr(self.script, "sources", [])) +
                                    (f' (closest: "{close}", Scene {sc})' if close else ''))
             return v
         if isinstance(v, dict) and "kept" in v:
@@ -297,11 +299,31 @@ class Compiler:
                 self.errors.append(f"journal.{qid}: {n} pages, the quest has {want} steps (one page per stage, and the last is done)")
             jmodel[qid] = [jm.get(i, "") for i in range(n)]
         self.model = {"people": people, "quests": qmodel, "items": {k: self.dedupe(v, f"items.{k}") for k, v in items.items()},
-                      "gates": gates, "journal": jmodel}
+                      "gates": gates, "journal": jmodel, "books": self.books(sh.get("books"))}
 
         self.check_conds(lengths)
         self.check_coverage()
         self.check_fit(lengths)
+
+    def books(self, bk):
+        """The sheet's books (data/books.json): each string a quote of a quotable text (story/BOOKS.md), kept or new."""
+        if not bk:
+            return None
+        out = {}
+        for k in ("ask", "back", "mark"):
+            if k in bk:
+                out[k] = self.text(bk[k], f"books.{k}")
+        out["list"] = []
+        for bi, b in enumerate(bk["list"]):
+            PB = f"books.list[{bi}]"
+            book = {"id": b["id"], "title": self.text(b["title"], PB + ".title")}
+            if b.get("note"):
+                book["note"] = self.text(b["note"], PB + ".note")
+            book["chapters"] = [{"title": self.text(ch["title"], f"{PB}.chapters[{ci}].title"),
+                                 "text": self.text(ch["text"], f"{PB}.chapters[{ci}].text")}
+                                for ci, ch in enumerate(b["chapters"])]
+            out["list"].append(book)
+        return out
 
     def reply(self, r, PR):
         out = {"say": self.text(r["say"], PR)}
@@ -635,6 +657,16 @@ def write_outputs(c, out, chapter, build_dir):
     return not failed
 
 
+def load_script(root, sh):
+    """The chapter's script as quotable text, with the sheet's further quotable texts (story/BOOKS.md) added."""
+    with open(os.path.join(root, sh["script"]), encoding="utf-8") as f:
+        script = quote.Script(f.read())
+    for src in sh.get("quotable") or []:
+        with open(os.path.join(root, src), encoding="utf-8") as f:
+            script.add(quote.Script(f.read()), src)
+    return script
+
+
 CK96A = os.environ.get("CK96A_BUILD", os.path.expanduser("~/Work/localAI/bench/coding-semi/runs/CK96A/qwen3635ba3b/work"))
 
 
@@ -646,6 +678,8 @@ def main(argv=None):
     ap.add_argument("--build", help="a build folder (its data/ and js/); required for phaser, the old build for engine")
     ap.add_argument("--maps", action="append", default=[], help="engine: a folder of exported .tmj maps (repeatable)")
     ap.add_argument("--out", required=True, help="where to write the outputs")
+    ap.add_argument("--books", help="engine: where to write the books (default: <out>/books.json; the game's is "
+                                    "game-v2/data/books.json)")
     ap.add_argument("--root", default=ROOT, help="the CinderKing repo (story/ lives here)")
     ap.add_argument("--sheet", help="default: story/sheets/<chapter>.json")
     ap.add_argument("--owned", help="default: story/sheets/<chapter>.owned.json when it exists")
@@ -661,8 +695,7 @@ def main(argv=None):
         for e in errs:
             print(e, file=sys.stderr)
         return 1
-    with open(os.path.join(a.root, sh["script"]), encoding="utf-8") as f:
-        script = quote.Script(f.read())
+    script = load_script(a.root, sh)
     titles = [t["title"] for t in (load_json(os.path.join(a.root, "story", "titles.json"), {}) or {}).get("titles", [])]
     flags = (load_json(os.path.join(a.root, "story", "flags.json"), {}) or {}).get("flags", {})
     build = emit_phaser.Build(a.build)
@@ -705,8 +738,14 @@ def write_engine(c, sh, script, flags, build, a):
             f.write(emit_engine.dumps(pack))
         with open(os.path.join(a.out, f"items.{a.chapter}.json"), "w", encoding="utf-8") as f:
             f.write(emit_engine.dumps(items))
+        if res.get("books"):
+            bpath = a.books or os.path.join(a.out, "books.json")
+            os.makedirs(os.path.dirname(os.path.abspath(bpath)), exist_ok=True)
+            with open(bpath, "w", encoding="utf-8") as f:
+                f.write(emit_engine.dumps(res["books"]))
+            res["books_path"] = bpath
     with open(rpath, "w", encoding="utf-8") as f:
-        f.write(emit_engine.report(a.chapter, pack, items, res, c, vocab_src, a.build))
+        f.write(emit_engine.report(a.chapter, pack, items, res, c, vocab_src, a.build, a.root))
     for e in res["errors"]:
         print(e, file=sys.stderr)
     print(f"{'emitted' if ok else 'FAILED'}: {len(res['errors'])} error(s), {len(res['gaps'])} gap(s), "

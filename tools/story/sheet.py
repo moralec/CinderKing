@@ -15,7 +15,13 @@ import json
 
 SHEET_VERSION = 2
 
-TOP = {"sheet", "chapter", "script", "scenes", "note"}
+TOP = {"sheet", "chapter", "script", "scenes", "note", "quotable", "books"}
+# "quotable": further texts a quote may come from (story/BOOKS.md), searched after the script; never covered.
+# "books": the books the bookshelf opens (data/books.json): {"ask", "back", "mark", "list": [{"id", "title", "note",
+# "chapters": [{"title", "text"}]}]}, every string a quote (of a quotable text) like the rest of the sheet.
+BOOKS = {"ask", "back", "mark", "list"}
+BOOK = {"id", "title", "note", "chapters"}
+CHAPTER = {"title", "text"}
 SCENE = {"scene", "title", "people", "quests", "gives_quest", "things", "items", "journal", "gates", "locks", "events",
          "defer", "omit", "generated", "note"}
 PERSON = {"talks", "lines", "place", "new"}
@@ -80,6 +86,39 @@ def validate(sh):
     for k in ("chapter", "script", "scenes"):
         if k not in sh:
             errs.append(f"sheet: missing \"{k}\"")
+    q = sh.get("quotable", [])
+    if not (isinstance(q, list) and all(isinstance(x, str) and x for x in q)):
+        errs.append("sheet.quotable: expected a list of paths")
+    if "books" in sh and keys(sh["books"], BOOKS, "books"):
+        bk = sh["books"]
+        for k in ("ask", "back", "mark"):
+            if k in bk:
+                string_value(bk[k], f"books.{k}")
+        ids = set()
+        if not isinstance(bk.get("list"), list) or not bk["list"]:
+            errs.append("books.list: expected a list of books")
+        for bi, b in enumerate(bk.get("list") or []):
+            PB = f"books.list[{bi}]"
+            if not keys(b, BOOK, PB):
+                continue
+            if not isinstance(b.get("id"), str) or not b["id"] or b["id"] in ids:
+                errs.append(f"{PB}: \"id\" missing or twice")
+            ids.add(b.get("id"))
+            for k in ("title", "note"):
+                if k in b:
+                    string_value(b[k], f"{PB}.{k}")
+                elif k == "title":
+                    errs.append(f"{PB}: missing \"title\"")
+            if not isinstance(b.get("chapters"), list) or not b["chapters"]:
+                errs.append(f"{PB}.chapters: expected a list of chapters")
+            for ci, ch in enumerate(b.get("chapters") or []):
+                PC = f"{PB}.chapters[{ci}]"
+                if keys(ch, CHAPTER, PC):
+                    for k in ("title", "text"):
+                        if k not in ch:
+                            errs.append(f"{PC}: missing \"{k}\"")
+                        else:
+                            string_value(ch[k], f"{PC}.{k}")
     seen = set()
     for si, sc in enumerate(sh.get("scenes") or []):
         P = f"scenes[{si}]"

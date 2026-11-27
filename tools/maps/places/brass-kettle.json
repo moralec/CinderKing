@@ -1,0 +1,12 @@
+{"places": 1,
+ "note": "What the exporter adds to the Brass Kettle r02 (art/machine/out/brass-kettle/r02): the front door's target (the run's grid door 10,13, arrival 10,12), the cellar stairs and the story's spots. The stairs (the stairs-down piece at 15..16, 2..3, on the back wall) are two door cells entered only with up (the author, 26 Nov: entered pressing up; arriving back up puts Rowan below them, so pressing down to leave the pub never sends him into the cellar); their top row is made solid so he never walks onto them from the side. No `to` for the stairs: the map machine has no kettle-cellar run yet. Spots by Claude (27 Nov): Pella stands behind the bar (the run's grid file: 9,3, 'behind the bar'); hearth and dresser are furniture cells Rowan faces from the floor below them.",
+ "id": "brass-kettle", "name": "The Brass Kettle",
+ "to": {"door": "brindlemere#kettle"},
+ "doors": {
+  "stairs": {"at": [15, 3], "out": [15, 4], "dir": "up"},
+  "stairs-east": {"at": [16, 3], "out": [16, 4], "dir": "up"}},
+ "solid": [[15, 2], [16, 2]],
+ "spots": {
+  "bar": [9, 3],
+  "hearth": [2, 3],
+  "dresser": [10, 2]}}

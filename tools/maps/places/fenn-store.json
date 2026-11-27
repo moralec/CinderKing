@@ -1,0 +1,11 @@
+{"places": 1,
+ "note": "What the exporter adds to Fenn's Store r02 (art/machine/out/fenn-store/r02): the doorway (the run's grid gives it as two exit cells, 7,11 and 8,11, with the entry 8,10 facing up; both are doors back to Brindlemere's fenn door), and the story's spots. Spots by Claude (27 Nov): Mabel stands behind her counter (the grid file: 9,3, 'behind the counter'); the two shelves (shelf-jars at 1..2, 1..3 and shelf-cloth at 13..14, 1..3 of placed.json) are furniture cells Rowan faces from the floor below them.",
+ "id": "fenn-store", "name": "Fenn's Store",
+ "to": {"door": "brindlemere#fenn", "door-west": "brindlemere#fenn"},
+ "doors": {
+  "door": {"at": [8, 11], "out": [8, 10]},
+  "door-west": {"at": [7, 11], "out": [7, 10]}},
+ "spots": {
+  "counter": [9, 3],
+  "shelf-jars": [1, 3],
+  "shelf-cloth": [13, 3]}}

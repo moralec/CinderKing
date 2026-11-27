@@ -20,7 +20,8 @@ import quote
 import sheet
 
 SHEET_P = os.path.join(helpers.ROOT, "story", "sheets", "P.json")
-WALK_MAPS = os.path.join(helpers.ROOT, "sprints", "cards", "v2-walk-b", "assets", "game", "data", "maps")
+GAME_MAPS = os.path.join(helpers.ROOT, "game-v2", "data", "maps")      # the exports the game and the cards share
+BOOKS_MD = os.path.join(helpers.ROOT, "story", "BOOKS.md")
 
 
 def load(path):
@@ -34,11 +35,10 @@ class Pack(unittest.TestCase):
     def setUpClass(cls):
         cls.build = E.Build(helpers.CK96A)
         cls.sheet = load(SHEET_P)
-        with open(helpers.SCRIPT, encoding="utf-8") as f:
-            cls.script = quote.Script(f.read())
+        cls.script = C.load_script(helpers.ROOT, cls.sheet)        # the script, and story/BOOKS.md beside it
         cls.titles = [t["title"] for t in load(os.path.join(helpers.ROOT, "story", "titles.json"))["titles"]]
         cls.flags = load(os.path.join(helpers.ROOT, "story", "flags.json"))["flags"]
-        cls.maps = EE.load_maps(helpers.ROOT, [WALK_MAPS] if os.path.isdir(WALK_MAPS) else [])
+        cls.maps = EE.load_maps(helpers.ROOT, [GAME_MAPS] if os.path.isdir(GAME_MAPS) else [])
         cls.pack, cls.items, cls.res = cls.emit(cls.sheet)
 
     @classmethod
@@ -49,7 +49,7 @@ class Pack(unittest.TestCase):
         return EE.emit(c, sh, "P", cls.build, cls.maps, list(cls.flags), cls.script, helpers.ROOT)
 
     def ctx(self):
-        return EE.context_for(self.build, self.maps, list(self.flags), helpers.ROOT)
+        return EE.context_for(self.build, self.maps, list(self.flags), helpers.ROOT, self.res["books"])
 
     # --- the whole pack ------------------------------------------------------------------------------------------
 
@@ -69,7 +69,7 @@ class Pack(unittest.TestCase):
     def test_every_player_string_is_a_quote_kept_or_new(self):
         new = [t for _, t in self.res["new"]]
         kept = [v for _, v in self.res["kept"]]
-        self.assertEqual(EE.quote_check(self.pack, self.items, self.script, new, kept), [])
+        self.assertEqual(EE.quote_check(self.pack, self.items, self.script, new, kept, self.res["books"]), [])
         bad = copy.deepcopy(self.pack)
         bad["locks"][0]["line"] = "Listen to it out there. Orwyn's right: nobody goes anywhere tonight."
         errs = EE.quote_check(bad, self.items, self.script, new, kept)
@@ -126,20 +126,25 @@ class Pack(unittest.TestCase):
     def test_spots_come_from_the_map_exports(self):
         for th in self.pack["things"]:
             mid, spot = th["at"].split("#")
-            if spot == "bookshelf":
-                continue                 # not exported yet: a gap the report names
             self.assertIn(spot, self.maps[mid]["spots"], th["id"])
-        self.assertTrue(any("rowan-house#bookshelf" in g for g in self.res["gaps"]))
+        for p in self.pack["places"]:
+            if p["at"]:
+                mid, spot = p["at"].split("#")
+                self.assertIn(spot, self.maps[mid]["spots"], p["who"])
+        self.assertFalse(any("a spot the map export does not have yet" in g for g in self.res["gaps"]), self.res["gaps"])
+        self.assertFalse(any("not exported yet" in w and "thornwood" not in w for w in self.res["warnings"]), self.res["warnings"])
 
     def test_cli_writes_the_pack_items_and_report(self):
         with tempfile.TemporaryDirectory() as d:
-            args = ["P", "--emit", "engine", "--out", d, "--build", helpers.CK96A]
-            if os.path.isdir(WALK_MAPS):
-                args += ["--maps", WALK_MAPS]
+            args = ["P", "--emit", "engine", "--out", d, "--build", helpers.CK96A,
+                    "--books", os.path.join(d, "data", "books.json")]
+            if os.path.isdir(GAME_MAPS):
+                args += ["--maps", GAME_MAPS]
             with contextlib.redirect_stdout(io.StringIO()):
                 self.assertEqual(C.main(args), 0)
             self.assertEqual(load(os.path.join(d, "P.json")), self.pack)
             self.assertEqual(load(os.path.join(d, "items.P.json"))["list"][1]["id"], "fathers-note")
+            self.assertEqual(load(os.path.join(d, "data", "books.json")), self.res["books"])
             with open(os.path.join(d, "emit-engine-report.md"), encoding="utf-8") as f:
                 rep = f.read()
             for s in range(8):
@@ -291,11 +296,101 @@ class Pack(unittest.TestCase):
         self.assertIsNone(r.gate("east"))                        # chapter-1: the east road opens
         self.assertIsNotNone(r.gate("north"))
         self.assertTrue(r.journal_now().startswith("The Thornwood bell rang last night."))
-        self.assertEqual(r.door("brindlemere#kettle"), "Nobody home.")
+        self.assertIsNone(r.door("brindlemere#kettle"))           # the Kettle's room is exported: the door opens
+        self.assertEqual(r.door("brindlemere#barn"), "Nobody home.")
+
+    # --- the chest's locked line (CK-149's line, built here) ------------------------------------------------------
+
+    def test_the_chest_is_locked_until_rowan_has_the_key(self):
+        ch = self.thing("fathers-chest")
+        locked = "Your father's chest. Locked, as it has been for two winters."
+        self.assertEqual(ch["says"][-1], {"when": "not:has:brass-key", "pages": [{"text": locked}]})
+        r = Runner(self.pack)
+        r.run(self.pack["start"])
+        self.assertEqual(r.press_thing("fathers-chest"), [locked])          # Scene 0: no key
+        r.state["quests"]["lost-things"] = {"stage": 4, "done": True}
+        r.state["bag"]["brass-key"] = 1                                        # Orwyn's gift (Scene 3)
+        self.assertTrue(r.press_thing("fathers-chest")[0].startswith("The key turns stiffly."))
+        self.assertEqual(r.press_thing("fathers-chest"), ["Empty, but for the smell of cedar and old leather."])
+        sh = self.sheet
+        self.assertFalse(any(d["card"] == "CK-149" for s in sh["scenes"] for d in s.get("defer") or []))
+        self.assertFalse(any("CK-149" in g for g in self.res["gaps"]))
+
+    # --- the books (story/BOOKS.md as data/books.json) -----------------------------------------------------------
+
+    def test_the_books_are_three_with_three_chapters_each(self):
+        bk = self.res["books"]
+        self.assertEqual(list(bk), ["books", "ask", "back", "mark", "list"])
+        self.assertEqual((bk["books"], bk["ask"], bk["back"], bk["mark"]), (1, "Which chapter?", "Put it back", "read"))
+        self.assertEqual([b["id"] for b in bk["list"]], ["book-aldermoor", "book-wardens-greenway", "book-hearth"])
+        self.assertEqual([b["title"] for b in bk["list"]], ["A Child's History of Aldermoor",
+                                                            "The Warden's Book of the Greenway", "The Hearth Book"])
+        for b in bk["list"]:
+            self.assertEqual(set(b), {"id", "title", "note", "chapters"})
+            self.assertEqual(len(b["chapters"]), 3, b["id"])
+            for ch in b["chapters"]:
+                self.assertEqual(set(ch), {"title", "text"})
+        self.assertEqual(bk["list"][2]["chapters"][2]["title"], "The Bell of Thornwood")
+        self.assertTrue(bk["list"][0]["chapters"][2]["text"].endswith("The last page has been torn out."))
+
+    def test_every_book_line_is_a_quote_of_books_md(self):
+        with open(BOOKS_MD, encoding="utf-8") as f:
+            books = quote.Script(f.read())
+        strings = [s for p, s in EE.player_strings(self.pack, None, self.res["books"]) if p.startswith("books.")]
+        self.assertEqual(len(strings), 3 + 3 * 2 + 9 * 2)
+        for s in strings:
+            self.assertEqual(books.find(s)[0], "quote", s)
+        bad = copy.deepcopy(self.res["books"])
+        bad["list"][1]["chapters"][2]["text"] = "A warden owes the road two things."
+        errs = EE.quote_check(self.pack, self.items, self.script, [], [v for _, v in self.res["kept"]] +
+                              [t for _, t in self.res["new"]], bad)
+        self.assertEqual(len(errs), 1)
+        self.assertTrue(errs[0].startswith("books.list[1].chapters[2].text:"), errs)
+
+    def test_a_wrong_book_line_fails_the_compile(self):
+        sh = copy.deepcopy(self.sheet)
+        sh["books"]["list"][0]["chapters"][1]["text"] = "After the Star-Kings came the barrow kings. They sleep."
+        c = C.Compiler(sh, self.script, self.titles, self.flags, self.build)
+        c.run()
+        self.assertTrue(any(e.startswith("books.list[0].chapters[1].text:") and "or story/BOOKS.md" in e
+                            for e in c.errors), c.errors)
+        # without BOOKS.md as a quotable text, the books do not compile at all
+        with open(helpers.SCRIPT, encoding="utf-8") as f:
+            bare = quote.Script(f.read())
+        c = C.Compiler(copy.deepcopy(self.sheet), bare, self.titles, self.flags, self.build)
+        c.run()
+        self.assertTrue(any(e.startswith("books.list[0].note:") for e in c.errors), c.errors)
+
+    def test_the_sheet_checks_the_books_shape(self):
+        self.assertEqual(sheet.validate(self.sheet), [])
+        sh = copy.deepcopy(self.sheet)
+        sh["books"]["list"][1]["chapters"][0].pop("text")
+        sh["books"]["list"][2]["id"] = "book-aldermoor"
+        sh["books"]["list"][0]["pages"] = []
+        errs = sheet.validate(sh)
+        self.assertTrue(any('books.list[1].chapters[0]: missing "text"' in e for e in errs), errs)
+        self.assertTrue(any('books.list[2]: "id" missing or twice' in e for e in errs), errs)
+        self.assertTrue(any('books.list[0]: unknown key "pages"' in e for e in errs), errs)
+
+    def test_the_bookshelf_opens_each_book_in_the_reader(self):
+        shelf = self.thing("bookshelf")
+        self.assertEqual(shelf["at"], "rowan-house#bookshelf")
+        e = shelf["says"][0]
+        self.assertEqual(e["ask"], "Which book?")
+        ids = [b["id"] for b in self.res["books"]["list"]]
+        self.assertEqual([(r["say"], r["do"]) for r in e["choice"]],
+                         [(b["title"], [{"open": "book", "with": {"text": b["id"]}}]) for b in self.res["books"]["list"]])
+        p = copy.deepcopy(self.pack)
+        next(t for t in p["things"] if t["id"] == "bookshelf")["says"][0]["choice"][0]["do"][0]["with"]["text"] = "book-x"
+        errs, _ = EE.validate(p, self.ctx(), self.items)
+        self.assertTrue(any('no book "book-x"' in x for x in errs), errs)
+        self.assertEqual(len(ids), 3)
 
 
 class Runner:
     """A stand-in for the engine's story core and runner, enough to play the pack's story (no maps, no screens)."""
+    ROOMS = {"rowan-house#door", "brindlemere#rowan", "brindlemere#kettle", "brindlemere#fenn"}   # doors with a `to`
+
     def __init__(self, pack):
         self.p = pack
         self.state = {"flags": [], "quests": {}, "used": [], "gold": 15, "bag": {}, "hero": {"worn": {}}, "notes": {}}
@@ -382,7 +477,7 @@ class Runner:
         for lk in self.p["locks"]:
             if lk["door"] == ref and self.ok(lk["when"]):
                 return lk["line"]
-        if ref.split("#")[0] == "rowan-house":
+        if ref in self.ROOMS:
             return None
         line = self.p["doors"]["*"]["line"]
         return line["new"] if isinstance(line, dict) else line

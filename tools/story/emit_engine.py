@@ -82,9 +82,6 @@ STAGING = {"P": {
     "gates": {"brindlemere": {"to": {"east": "thornwood#west"}, "block": {"east": "east-gate"}}},
     # "the storm night": a flag that holds until another is set; Scene 5's objects and lock use the span
     "spans": {"storm-night": "morning"},
-    "books": {"A Child's History of Aldermoor": "book-aldermoor",
-              "The Warden's Book of the Greenway": "book-wardens-greenway",
-              "The Hearth Book": "book-hearth"},
     "events": {
         "storm": {"trigger": {"id": "p5-storm", "on": "enter", "map": "brindlemere", "from": "rowan-house",
                               "when": ["chest-opened", "not:storm-night"], "once": True, "run": "p5-storm"}},
@@ -119,8 +116,6 @@ STAGING = {"P": {
               "moonpetal-draught": {"kind": "potion", "icon": "ui:bottle"}},
     # what the pack cannot carry yet: listed in the report as gaps
     "known_gaps": [
-        "the chest before the key is silent: its line \"Your father's chest. Locked, as it has been for two winters.\" is "
-        "deferred by the sheet to CK-149",
         "the chest's give has no `line`, so the engine's standard received line (data/texts.json) follows the chest's "
         "pages; the script gives no received line here",
         "after Maren's hand-over, Maren falls back to her Scene 3 line (done:lost-things) and Pella keeps her Scene 3 talk "
@@ -130,10 +125,17 @@ STAGING = {"P": {
         "over, with no text (APPENDIX-C C2 turns it on in the night)",
         "no morning light: the overlays of A8 have none (the script's \"morning light\" is an art question, like the "
         "set dressing)",
-        "the find spots are Claude's first placement (tools/maps/places/brindlemere.json): magpie-nest is at x 43 of 64, "
-        "while the script and Mabel put the key on the west side; check reeds (\"south-east, by the water\") too",
-        "Pella and Mabel stand in rooms not exported yet (brass-kettle, fenn-store); until then the Kettle's and the "
-        "store's doors answer \"Nobody home.\" and the two cannot be reached",
+        "the find spots are Claude's placement (tools/maps/places/brindlemere.json): magpie-nest moved west (5,22, by the "
+        "trees, as the script and Mabel say); reeds (29,29, the pond's east bank) is still to check against \"south-east, "
+        "by the water\"",
+        "the Brass Kettle's cellar stairs (brass-kettle#stairs and #stairs-east, entered only with up) have no `to`: the map "
+        "machine has no kettle-cellar run, so until one is exported they answer the pack's \"Nobody home.\" (doors \"*\"); "
+        "the author may want a line of their own there",
+        "Pella and Mabel stand behind the bar and the counter (brass-kettle#bar, fenn-store#counter): Rowan talks to them "
+        "from beside it (the engine has no talking across a counter)",
+        "rowan-house#bookshelf is the tall cupboard by the window: the room's picture has no bookshelf drawn",
+        "the books' chapters are whole texts (data/books.json): the reader splits each into boxes; the box measure is not "
+        "run on them",
         "the east gate's open and shut pictures, and the map thornwood, do not exist yet",
     ],
     # events that are not engine data (an art question): listed in the report as gaps
@@ -145,7 +147,7 @@ ASSUMED = [
     "the pack title \"A Small Place\" (story/titles.json; the sheet has no title)",
     "start: lost-things on at stage 0, then the cover \"prologue\" (Scene 0: the only mission is Orwyn's; the cover)",
     "places: Orwyn at brindlemere#pond-bench, off the map on the storm night; Maren at brindlemere#maren-door; Pella at "
-    "brass-kettle#bar and Mabel at fenn-store#counter (those two rooms are not exported yet), all facing down",
+    "brass-kettle#bar and Mabel at fenn-store#counter (behind the bar and the counter), all facing down",
     "finds: the shield at brindlemere#reeds, the draught at brindlemere#north-grass, the key at brindlemere#magpie-nest "
     "(spots of tools/maps/places/brindlemere.json); ids oak-shield, moonpetal-bottle, brass-key-nest (A7); sprites "
     "ui:shield, ui:bottle, ui:key",
@@ -159,7 +161,11 @@ ASSUMED = [
     "encounters: the wheat zone (the places file's fields) of brindlemere, rate from the sheet's \"about one in 8-10 "
     "steps\" (1/9), foes [\"rat\"] as a stand-in: the Prologue's foe list is not decided",
     "Maren's hand-over ends with the cover \"ch1\" (the sheet's cover event, when Rowan takes Maren's mission)",
-    "the bookshelf's three books open texts book-aldermoor, book-wardens-greenway, book-hearth (their chapters are CK-151)",
+    "the bookshelf's three books open the books of the sheet (data/books.json; ids book-aldermoor, "
+    "book-wardens-greenway, book-hearth) by their titles: {\"open\": \"book\", \"with\": {\"text\": <id>}}",
+    "data/books.json is {\"books\": 1, \"ask\", \"back\", \"mark\", \"list\": [{id, title, note, chapters: [{title, "
+    "text}]}]}: A4 keeps book texts under the pack's `texts` with no shape and D30 reads them there; the books are "
+    "game-wide, so they get a file of their own (A1's manifest and D30 to name it)",
     "items: fathers-note kind note, icon ui:note; moonpetal-draught kind potion, icon ui:bottle",
     "lost-things: 25 xp on Orwyn's last talk (the old build's reward; the script: \"25 XP as today\")",
     "a person's entries: quest-step talks first (later stage first), then talks with a condition (later scene first), "
@@ -230,6 +236,8 @@ class Emitter:
         self.kept = [(p, v) for p, v in c.kept]
         self.scenes_done = {}                            # scene -> [what it became]
         self.used_events = set()
+        self.books = c.model.get("books")
+        self.book_by_title = {b["title"]: b["id"] for b in (self.books or {}).get("list", [])}
 
     def became(self, scene, what):
         self.scenes_done.setdefault(scene, []).append(what)
@@ -634,8 +642,11 @@ class Emitter:
                     if rp:
                         do.append({"say": rp})
                     do += self.effect(r.get("effect"), PR)
-                    if tid == "bookshelf" and x["say"] in self.st["books"]:
-                        do.append({"open": "book", "with": {"text": self.st["books"][x["say"]]}})
+                    book = self.book_by_title.get(x["say"]) if tid == "bookshelf" else None
+                    if book:
+                        do.append({"open": "book", "with": {"text": book}})
+                    elif tid == "bookshelf":
+                        self.errors.append(f"{PR}: the book \"{x['say']}\" is not in the sheet's books")
                     if do:
                         x["do"] = do
                     reps.append(x)
@@ -656,9 +667,9 @@ class Emitter:
                     ordered.remove(e2)
                     ordered.insert(ordered.index(e), e2)
         out["says"] = ordered
-        what = {"fathers-chest": "the chest (empty line first; opens with has:brass-key: take the key, give the gear and the note, set chest-opened)",
+        what = {"fathers-chest": "the chest (empty line first; opens with has:brass-key: take the key, give the gear and the note, set chest-opened; the locked line while not:has:brass-key)",
                 "hearth": "the hearth (Eat: a line and heal full / Not now) on the storm night",
-                "bookshelf": "the bookshelf: a choice of three books, each opening a book text",
+                "bookshelf": "the bookshelf: Which book? a choice of three books, each opening its book in the reader (data/books.json)",
                 "bed": "the bed: Go to sleep? Yes runs p6-night / Not yet, on the storm night"}.get(tid, f"the object {tid}")
         self.became(sn, f"{what} at {out['at']}")
         return out
@@ -739,6 +750,15 @@ class Emitter:
                     self.gaps.append(f"items.{iid}.{k}: \"{f[k]}\" has no field in A5's item shape: not written")
             out.append({k: v for k, v in it.items() if v is not None})
         return {"items": 1, "list": out}
+
+    def books_file(self):
+        """data/books.json: the books the bookshelf opens, from the sheet's books (each string checked as a quote)."""
+        if not self.books:
+            return None
+        out = {"books": 1}
+        out.update({k: self.books[k] for k in ("ask", "back", "mark") if k in self.books})
+        out["list"] = [dict(b) for b in self.books["list"]]
+        return out
 
     def places_note(self, places):
         for p in places:
@@ -848,9 +868,19 @@ def _all_conditions(pack):
             yield from norm(r.get("when"))
 
 
-def player_strings(pack, items=None):
+def player_strings(pack, items=None, books=None):
     """Every string the player reads: (path, text)."""
     out = [("title", pack["title"])]
+    for k in ("ask", "back", "mark"):
+        if (books or {}).get(k):
+            out.append((f"books.{k}", books[k]))
+    for i, b in enumerate((books or {}).get("list") or []):
+        out.append((f"books.list[{i}].title", b["title"]))
+        if b.get("note"):
+            out.append((f"books.list[{i}].note", b["note"]))
+        for j, ch in enumerate(b["chapters"]):
+            out.append((f"books.list[{i}].chapters[{j}].title", ch["title"]))
+            out.append((f"books.list[{i}].chapters[{j}].text", ch["text"]))
 
     def pages(v, path):
         for i, p in enumerate(v or []):
@@ -900,11 +930,12 @@ def player_strings(pack, items=None):
     return out
 
 
-def quote_check(pack, items, script, new_texts, kept_texts):
-    """Every player string is a quote of the script, declared new, or kept from the old build (D2). [] = clean."""
+def quote_check(pack, items, script, new_texts, kept_texts, books=None):
+    """Every player string is a quote of the script (or of a quotable text the sheet adds: story/BOOKS.md), declared
+    new, or kept from the old build (D2). [] = clean."""
     new_texts, kept_texts = set(new_texts), set(kept_texts)
     errs = []
-    for path, s in player_strings(pack, items):
+    for path, s in player_strings(pack, items, books):
         if not isinstance(s, str) or not s:
             errs.append(f"{path}: {s!r} is not a text")
             continue
@@ -935,7 +966,9 @@ DIRS = {"up", "down", "left", "right"}
 
 class Context:
     """What the pack may name: people, items, covers, monsters, maps, flags, quests (with their step counts)."""
-    def __init__(self, people, items, covers, monsters, maps, flags_registry, quest_lengths, vocab=VOCAB_DEFAULT):
+    def __init__(self, people, items, covers, monsters, maps, flags_registry, quest_lengths, vocab=VOCAB_DEFAULT,
+                 books=None):
+        self.books = set(books or ())               # the ids of data/books.json
         self.people, self.items, self.covers, self.monsters = set(people), set(items), set(covers), set(monsters)
         self.maps, self.flags_registry, self.quest_lengths, self.vocab = maps, set(flags_registry), dict(quest_lengths), vocab
 
@@ -1093,8 +1126,8 @@ def validate(pack, ctx, items=None):
             elif word == "open":
                 if cmd["open"] not in ctx.vocab["pages"]:
                     E.append(f"{P}: \"{cmd['open']}\" is not a page")
-                elif cmd["open"] == "book" and cmd["with"].get("text") not in pack["texts"]:
-                    W.append(f"{P}: the book text \"{cmd['with'].get('text')}\" is not in the pack's texts yet")
+                elif cmd["open"] == "book" and cmd["with"].get("text") not in set(pack["texts"]) | ctx.books:
+                    E.append(f"{P}: no book \"{cmd['with'].get('text')}\" (data/books.json, the pack's texts)")
             elif word == "battle":
                 if cmd["battle"] not in ctx.monsters:
                     E.append(f"{P}: no monster \"{cmd['battle']}\"")
@@ -1280,7 +1313,7 @@ def dumps(obj):
     return json.dumps(obj, indent=1, ensure_ascii=False) + "\n"
 
 
-def context_for(build, maps, flags_registry, root=ROOT):
+def context_for(build, maps, flags_registry, root=ROOT, books=None):
     srd = os.path.join(build.folder, "data", "srd")
     srd_items = [i["id"] for i in (load_json(os.path.join(srd, "items.json"), {}) or {}).get("items", [])]
     mons = load_json(os.path.join(srd, "monsters.json"), {}) or {}
@@ -1289,35 +1322,42 @@ def context_for(build, maps, flags_registry, root=ROOT):
     people = [n["id"] for n in build.world["npcs"]]
     items = [i["id"] for i in build.world["quest_items"]] + srd_items
     vocab, _ = load_vocab(root)
-    return Context(people, items, covers, mons, maps, flags_registry, build.quest_lengths(), vocab)
+    return Context(people, items, covers, mons, maps, flags_registry, build.quest_lengths(), vocab,
+                   [b["id"] for b in (books or {}).get("list", [])])
 
 
 def emit(c, sh, chapter, build, maps, flags_registry, script, root=ROOT):
     """The pack, the chapter's new items (A5), and the report's parts: {errors, warnings, gaps, ...}."""
     em = Emitter(c, sh, chapter, build, maps, flags_registry, root)
     pack, items = em.emit()
-    ctx = context_for(build, maps, flags_registry, root)
+    books = em.books_file()
+    ctx = context_for(build, maps, flags_registry, root, books)
     v_err, v_warn = validate(pack, ctx, items)
-    q_err = quote_check(pack, items, script, [t for _, t in em.new], [v for _, v in em.kept if isinstance(v, str)])
+    q_err = quote_check(pack, items, script, [t for _, t in em.new], [v for _, v in em.kept if isinstance(v, str)], books)
     fits = fit_check(pack, build, c.k)
     return pack, items, {
         "errors": em.errors + v_err + q_err + [m for lvl, m in fits if lvl == "error"],
         "warnings": em.warnings + v_warn + [m for lvl, m in fits if lvl == "warning"],
         "gaps": em.gaps, "became": em.scenes_done, "new": em.new, "kept": em.kept,
-        "strings": len(player_strings(pack, items)), "maps": maps}
+        "strings": len(player_strings(pack, items, books)), "maps": maps, "books": books}
 
 
-def report(chapter, pack, items, res, compiler, vocab_src, build_dir):
+def report(chapter, pack, items, res, compiler, vocab_src, build_dir, root=ROOT):
     L = [f"# Engine emit of chapter {chapter}", "",
          f"- Sheet: `story/sheets/{chapter}.json` (sheet {compiler.sh.get('sheet')}); script: `{compiler.sh['script']}`",
          f"- Old build (for kept text, quest names and step kinds, the box measure): `{build_dir}`",
          f"- Vocabulary: {vocab_src}",
          f"- Map exports: " + "; ".join(f"{k}: {v['source']}" for k, v in sorted(res["maps"].items())),
-         f"- Outputs: `{chapter}.json` (the pack, A4), `items.{chapter}.json` (the chapter's new items, A5)", ""]
+         f"- Outputs: `{chapter}.json` (the pack, A4), `items.{chapter}.json` (the chapter's new items, A5)"
+         + (f", `{os.path.relpath(res['books_path'], root)}` (the books, {len(res['books']['list'])})"
+            if res.get("books_path") else ""), ""]
     ok = not res["errors"]
     counts = {k: len(v) for k, v in pack.items() if isinstance(v, (list, dict)) and k not in ("from",)}
+    nb = len((res.get("books") or {}).get("list") or [])
     L.append(f"**Result: {'emitted' if ok else 'FAILED'}.** " + ", ".join(f"{k} {n}" for k, n in counts.items())
-             + f"; {res['strings']} player strings, every one a quote, kept or declared new.")
+             + (f"; books {nb}, chapters {sum(len(b['chapters']) for b in res['books']['list'])}" if nb else "")
+             + f"; {res['strings']} player strings, every one a quote (of the script or "
+             + (", ".join(getattr(compiler.script, "sources", [])) or "no other text") + "), kept or declared new.")
 
     def section(title, lines):
         L.extend(["", f"## {title}", ""])

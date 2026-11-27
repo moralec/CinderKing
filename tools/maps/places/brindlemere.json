@@ -1,0 +1,13 @@
+{"places": 1,
+ "note": "What the exporter adds to Brindlemere r04 that the map machine does not know: the door targets (only doors whose room exists in the game), the name of the gate's block, the zone name of the fields, and the story's spots. Spot cells are a first placement by Claude (27 Nov), on walkable cells near what the Prologue describes; move them here, never in the .tmj. magpie-nest moved west (27 Nov: the script and Mabel put the key on the west side, under the trees): 5,22, a grass cell between the west tree line and the round tree at 6..8, 20..23, reached from the road at row 21.",
+ "id": "brindlemere", "name": "Brindlemere",
+ "to": {"rowan": "rowan-house#door", "kettle": "brass-kettle#door", "fenn": "fenn-store#door"},
+ "block": "east-gate",
+ "fields": "wheat",
+ "spots": {
+  "maren-door": [7, 18],
+  "pond-bench": [10, 26],
+  "reeds": [29, 29],
+  "north-grass": [30, 15],
+  "magpie-nest": [5, 22],
+  "rowan-gate": [43, 35]}}

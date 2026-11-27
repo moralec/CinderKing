@@ -581,6 +581,14 @@
        "set-flag": "chest-opened"
       }
      ]
+    },
+    {
+     "when": "not:has:brass-key",
+     "pages": [
+      {
+       "text": "Your father's chest. Locked, as it has been for two winters."
+      }
+     ]
     }
    ]
   },
@@ -626,6 +634,7 @@
    "at": "rowan-house#bookshelf",
    "says": [
     {
+     "ask": "Which book?",
      "choice": [
       {
        "say": "A Child's History of Aldermoor",
