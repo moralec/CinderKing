@@ -770,6 +770,47 @@
      ]
     }
    ]
+  },
+  {
+   "id": "crossroads-sign",
+   "at": "brindlemere#crossroads-sign",
+   "says": [
+    {
+     "pages": [
+      {
+       "text": "An old signpost on the Thornreach road, its paint long gone grey."
+      },
+      {
+       "text": "North: Larkspur Fields. East: Thornwood. South: Willowfen. West: Wrecker's Coast."
+      },
+      {
+       "text": "Under WEST someone has scratched: \"and mind the hag's lights.\""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "notice-sign",
+   "at": "brindlemere#notice-sign",
+   "says": [
+    {
+     "pages": [
+      {
+       "text": "Notices, pinned three deep. The ink has run in the rain."
+      },
+      {
+       "text": "HARVEST HOME at the chapel of Aurelan, the first dawn after the wheat is in. Bring a dish. Bring a bench."
+      },
+      {
+       "text": "LOST: a brown goose that answers to Duchess. Last seen chasing the ducks off the pond. Ask at the Kettle."
+      },
+      {
+       "text": "HONEY at the beekeeper's door. Knock gently. The bees do not like surprises."
+      }
+     ]
+    }
+   ]
   }
  ],
  "scenes": {
