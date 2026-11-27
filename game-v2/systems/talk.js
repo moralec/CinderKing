@@ -74,9 +74,10 @@ export function createTalk(engine) {
     }
 
     // Rows beside the face start at text_x; the rest, or all of them with no face, at wide_x.
+    const nameInk = name != null && layout.name_ink ? hex(layout.name_ink) : ink;
     fit.rows.forEach((row, i) => {
       const x = (fit.face && i < measure.rows_beside ? layout.text_x : layout.wide_x) + (row.indent ? layout.indent : 0);
-      handles.push(engine.text.write('box', x, top + layout.text_y + i * measure.row, row.text, { ink }));
+      handles.push(engine.text.write('box', x, top + layout.text_y + i * measure.row, row.text, { ink: i === 0 && name != null ? nameInk : ink }));
     });
 
     if (replies.length === 0) return null;

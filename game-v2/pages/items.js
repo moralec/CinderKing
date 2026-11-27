@@ -53,7 +53,7 @@ function openPage(engine, modeName, title, onlyGear) {
   g.add(panel(engine, L.panel, { style: parts.card }));
 
   // Title
-  g.add(label(engine, L.title, title));
+  g.add(label(engine, L.title, title, { ink: engine.content.layouts.parts.title_ink }));
 
   // Picture group (inside the page group)
   let picGroup = group();

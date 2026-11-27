@@ -20,7 +20,8 @@
   "cursor": ">",
   "blank": " ",
   "more_up": "^",
-  "more_down": "v"
+  "more_down": "v",
+  "title_ink": "#8a4a1c"
  },
  "hud": {
   "left": {
@@ -96,6 +97,7 @@
    "radius": 4
   },
   "ink": "#203020",
+  "name_ink": "#8a4a1c",
   "face": {
    "x": 9,
    "y": 6,

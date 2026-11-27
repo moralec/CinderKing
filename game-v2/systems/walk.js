@@ -19,9 +19,12 @@ export function createWalk(engine) {
   // enter forgets it, so Rowan never walks straight back out of a door he has just come through.
   let stepping = false;
   let pending = null;
+  // B held on the map: run (twice the walking speed, WALK_MS / 2). No down(): walking pace.
   const stepRowan = async (dir) => {
+    const isRun = engine.input.down && engine.input.down('b');
+    const t = isRun ? engine.config.WALK_MS / 2 : undefined;
     stepping = true;
-    try { await engine.actors.step('rowan', dir); } finally { stepping = false; }
+    try { await engine.actors.step('rowan', dir, t); return true; } finally { stepping = false; }
   };
 
   // Refresh function defined outside the return object so `enter` can call it.
@@ -150,6 +153,8 @@ export function createWalk(engine) {
    * @returns {Promise<void>}
    */
   const press = async (action) => {
+    let onFreeCell = false;
+    let ranBefore = 0;
     // While busy nothing else starts (a drain here would run a script under a step or a fade); an arrow is kept only if Rowan is
     // mid-step (see `pending`).
     if (_busy) {
@@ -404,7 +409,8 @@ export function createWalk(engine) {
       }
 
       // 6. Free cell: step and update state.
-      await stepRowan(dir);
+      ranBefore = engine.ran.length;
+      onFreeCell = await stepRowan(dir);
       setAt(state, m.id, tx, ty, dir);
 
       // 7. Encounter check (encounters after a step in a zone).
@@ -422,6 +428,10 @@ export function createWalk(engine) {
       }
     } finally {
       _busy = false;
+    }
+    // Running on: chain the next step when on a free cell, still running, direction still held, no fight.
+    if (!pending && onFreeCell && engine.ran.length === ranBefore && engine.input.down && engine.input.down('b') && engine.input.down(dir)) {
+      await press(dir);
     }
     if (pending) {
       const next = pending;

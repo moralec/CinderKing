@@ -70,7 +70,7 @@ export async function openSheet(engine) {
   g.add(await portrait(engine, L.portrait, engine.content.cast.hero.id, 'calm').catch(undo));
 
   // 5. Name and level.
-  g.add(label(engine, L.name, tpl(T.title, { name: hero.name, cls: hero.cls })));
+  g.add(label(engine, L.name, tpl(T.title, { name: hero.name, cls: hero.cls }), { ink: engine.content.layouts.parts.title_ink }));
   g.add(label(engine, L.level, tpl(T.level, { level: hero.level })));
 
   // 6. Gold (rounded down) and coin icon.

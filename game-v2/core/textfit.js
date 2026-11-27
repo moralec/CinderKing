@@ -10,7 +10,7 @@
  * @param {number} besideRows rows that sit beside the face
  * @returns {{text: string, indent: boolean}[]}
  */
-export function rows(text, cols, colsWide, besideRows) {
+export function rows(text, cols, colsWide, besideRows, hang = false) {
   if (!text || text.trim() === '') return [];
 
   // Split text into sentences using the golden-page pattern
@@ -52,7 +52,7 @@ export function rows(text, cols, colsWide, besideRows) {
         rowNum++;
         const isBeside = rowNum <= besideRows;
         const baseLimit = isBeside ? cols : colsWide;
-        const limit = isFirstWord ? baseLimit : baseLimit - 1;
+        const limit = isFirstWord ? baseLimit : (hang ? baseLimit - 1 : baseLimit);
 
         currentText = word;
         currentIndent = !isFirstWord;
@@ -61,13 +61,13 @@ export function rows(text, cols, colsWide, besideRows) {
         // Row has content — try to add the word
         const isBeside = rowNum <= besideRows;
         const baseLimit = isBeside ? cols : colsWide;
-        const limit = currentIndent ? baseLimit - 1 : baseLimit;
+        const limit = currentIndent && hang ? baseLimit - 1 : baseLimit;
 
         if (currentText.length + 1 + word.length <= limit) {
           currentText += ' ' + word;
         } else {
           // Finish current row, start a new (continuation) row
-          result.push({ text: currentText, indent: currentIndent });
+          result.push({ text: currentText, indent: currentIndent && hang });
           rowNum++;
           currentText = word;
           currentIndent = true;
@@ -77,7 +77,7 @@ export function rows(text, cols, colsWide, besideRows) {
 
     // Push the last row of the sentence
     if (currentText !== '') {
-      result.push({ text: currentText, indent: currentIndent });
+      result.push({ text: currentText, indent: currentIndent && hang });
     }
   }
 
@@ -101,7 +101,7 @@ export function fitPage(page, measure) {
     const colsWide = measure.cols_wide;
     // With the face, the name (when there is one) takes one of the rows beside it; a nameless page keeps them all.
     const besideRows = withFace ? measure.rows_beside - (name ? 1 : 0) : 0;
-    const textRows = rows(text, cols, colsWide, besideRows);
+    const textRows = rows(text, cols, colsWide, besideRows, true);
 
     // Build result rows: name first, then text rows
     const resultRows = [];

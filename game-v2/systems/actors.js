@@ -177,9 +177,17 @@ export function createActors(engine) {
   // One step of one tile in dir, by the clock. Returns a promise.
   // The sprite is always drawn from the map position (cell plus the part of the step still to go), never from where it was on the
   // screen: when Rowan walks the camera moves, so every screen point changes each frame, his own and everyone else's.
-  async function step(who, dir) {
+  async function step(who, dir, ms) {
     if (!people.has(who)) {
       throw new Error(who + ' is not on the map');
+    }
+    let stepMs = engine.config.WALK_MS;
+    if (ms !== undefined && ms !== null) {
+      if (typeof ms === 'number' && !isNaN(ms) && ms > 0) {
+        stepMs = ms;
+      } else {
+        throw new Error('bad step time: ' + ms);
+      }
     }
     const walkFrames = cast.frame.walk[dir] ?? cast.frame.walk.down;
     const p = people.get(who);
@@ -188,7 +196,7 @@ export function createActors(engine) {
     p.x += ux; p.y += uy; p.facing = dir;
     steps.set(who, (steps.get(who) || 0) + 1);
     const t0 = engine.clock.now();
-    const WALK_MS = engine.config.WALK_MS;
+    const WALK_MS = stepMs;
     // Draw at whole pixels so Rowan and the camera move together and he never shivers a pixel against the map.
     const drawAt = (k) => {
       const back = Math.round(k * TILE) - TILE;

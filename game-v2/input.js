@@ -19,6 +19,10 @@ export function createInput(config) {
   // only (the pad is read fresh every frame), and a key's keyup does not end a direction the pad pressed last.
   const held = {};
 
+  // Part 3: key code tracking for down(action).
+  // Maps action -> Set of key codes currently down, so down() can report held state.
+  const keyCodes = {};
+
   // Make `action` the one held direction (the last pressed is the only one that repeats).
   function hold(action, now, src) {
     for (const k of Object.keys(held)) held[k].active = false;
@@ -83,6 +87,9 @@ export function createInput(config) {
       // Ignore browser's own auto-repeat.
       if (event.repeat) return;
       press(action);
+      // Track key codes for down(action).
+      if (!keyCodes[action]) keyCodes[action] = new Set();
+      keyCodes[action].add(event.code);
       // Track held direction for repeat.
       // When a second arrow goes down while the first is held, only the second repeats.
       if (!NO_REPEAT.has(action)) hold(action, performance.now(), 'key');
@@ -92,14 +99,24 @@ export function createInput(config) {
       const action = KEYS[event.code];
       if (action === undefined) return;
       event.preventDefault();
+      // Remove this key code from the action's set.
+      if (keyCodes[action]) keyCodes[action].delete(event.code);
       release('key', action);
     });
 
     // A key let go while the window is not in front sends no keyup (alt-tab, a click elsewhere, a system dialog), and the held
     // arrow would then repeat for ever; so leaving the window lets go of every key.
-    window.addEventListener('blur', () => release('key'));
+    window.addEventListener('blur', () => {
+      release('key');
+      for (const k of Object.keys(keyCodes)) keyCodes[k].clear();
+    });
     if (typeof document !== 'undefined') {
-      document.addEventListener('visibilitychange', () => { if (document.hidden) release('key'); });
+      document.addEventListener('visibilitychange', () => {
+        if (document.hidden) {
+          release('key');
+          for (const k of Object.keys(keyCodes)) keyCodes[k].clear();
+        }
+      });
     }
   }
 
@@ -169,5 +186,16 @@ export function createInput(config) {
     }
   }
 
-  return {push, pop, top, press, poll};
+  /** down(action) — is this action held now? True while a game key of that action is down
+   *  or while the pad holds it (in padDown since the last poll()); else false.
+   *  Throws for an action not in ACTIONS. */
+  function down(action) {
+    if (!ACTIONS.includes(action)) {
+      throw new Error('unknown action: "' + action + '"');
+    }
+    if (keyCodes[action] && keyCodes[action].size > 0) return true;
+    return padDown.has(action);
+  }
+
+  return {push, pop, top, press, poll, down};
 }

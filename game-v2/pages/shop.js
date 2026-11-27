@@ -53,7 +53,7 @@ export async function openShop(engine, { shop }) {
   g.add(panel(engine, L.panel, { style: engine.content.layouts.parts.card }));
 
   // Title (starts as "Buy")
-  const titleLabel = g.add(label(engine, L.title, T.buy));
+  const titleLabel = g.add(label(engine, L.title, T.buy, { ink: engine.content.layouts.parts.title_ink }));
 
   // Gold (right-aligned)
   const goldLabel = g.add(label(engine, [L.gold.right, L.gold.y],
