@@ -2,7 +2,7 @@
 // whole steps (the rule of gfx/screen.js), the game's own bitmap font drawn glyph by glyph from its sheet (the layout gfx/text.js reads).
 // Imports nothing from the engine. Books 2 and 3 are story/BOOKS.md (approved 26 Nov) word for word. Book 1 is the DRAFT of the full
 // schoolbook (story/drafts/BOOK-1-childs-history.md, for the author's approval; its three approved chapters unchanged), with a picture
-// page opening each chapter: dev/book-pics/star-that-fell.png for chapter 1, a framed placeholder for the rest.
+// page opening each chapter: dev/book-pics/<chapter-slug>.png for every chapter (a framed placeholder if one is missing).
 
 const W = 320, H = 240;
 const FONT_IMG = 'assets/fonts/press-start-8.png';
@@ -30,7 +30,7 @@ const BOOKS = [
         "The desert clans say tall people walked out of the glass, with eyes like the inside of a flame. They called them the Star-Kings.",
         "The scholars of Highmarrow say only that a star fell, and that its iron would melt in no forge. Whoever held it became a king.",
       ]},
-      {title: "The Spires in the Sand", approved: false, pic: null, paras: [
+      {title: "The Spires in the Sand", approved: false, pic: 'dev/book-pics/spires-in-the-sand.png', paras: [
         "The desert clans know more stories about the Star-Kings than anyone. They say the star fell for three nights, burning green, and that on the fourth morning the Star-Kings walked out of the glass.",
         "For a long age the Star-Kings ruled the sand. They built tall spires of pale stone. They made their own tombs before they died, and they ruled from them, sitting in the cool dark while the sun burned outside.",
         "One pale spire still stands, at Sunspire Oasis. The clans keep their market under it. Their blue tents stand in a ring round a spring, and at night they sit by their fires and tell tales. The clans have maps of the desert that no one else has.",
@@ -40,11 +40,11 @@ const BOOKS = [
         "In the end the Star-Kings went the way of all kings. Their spires cracked, and their tombs filled with sand.",
         "Some say they are only waiting. Others say that is just a story for the end of a long night.",
       ]},
-      {title: "The Barrow Kings", approved: true, pic: null, paras: [
+      {title: "The Barrow Kings", approved: true, pic: 'dev/book-pics/barrow-kings.png', paras: [
         "After the Star-Kings came the barrow kings of the green north. They were buried in the hills with their gold and their horses.",
         "The book says they sleep.",
       ]},
-      {title: "The Dwarves of Karn Doruhl", approved: false, pic: null, paras: [
+      {title: "The Dwarves of Karn Doruhl", approved: false, pic: 'dev/book-pics/dwarves-of-karn-doruhl.png', paras: [
         "Far in the north, inside the mountains, live the dwarves. Their home is called Karn Doruhl. It is older than any kingdom of men. Its halls are cut from the stone, and its gate is made of grey iron.",
         "The dwarves are short and strong, and they are the best smiths in the world. They are exact in everything they do. They are proud, and their memories are very long.",
         "Their god is Drevan Underhill, the Forge-Father. He keeps craft and stone. In the middle of Karn Doruhl is the Great Forge, which is a temple and a workshop at the same time. Every year the dwarves keep the day of the first spark.",
@@ -54,12 +54,12 @@ const BOOKS = [
         "The dwarves believe every debt is paid in the end. They write down every one, and they never cross one out until it is paid.",
         "Ask a dwarf about the old kings of men, and you may hear a grumble about a sword that was never paid for. It is best, the book says, not to ask twice.",
       ]},
-      {title: "Thornreach, the Kingdom of Roads", approved: true, pic: null, paras: [
+      {title: "Thornreach, the Kingdom of Roads", approved: true, pic: 'dev/book-pics/thornreach-kingdom-of-roads.png', paras: [
         "Then came Thornreach: a ford, a fortress, and then a kingdom of roads. It paved the way from the sea to the mountains, and on every hill along the roads it built a stone beacon, so that a fire lit at the edge of the world could reach the capital before morning.",
         "For six hundred years, the book says, a traveller could walk from Saltmere to the ice and sleep safe every night.",
         "The last page has been torn out.",
       ]},
-      {title: "The Night of Ash", approved: false, pic: null, paras: [
+      {title: "The Night of Ash", approved: false, pic: 'dev/book-pics/night-of-ash.png', paras: [
         "It was the last night of summer, and Thornreach was dancing.",
         "The harvest was in. The king had opened his gardens to the people, and lanterns hung in the orchards all the way from the river to the palace steps. Some say the music could be heard at the beacon hill of Pinewatch, three days away. That cannot be true. But it is what people remembered.",
         "A little after midnight, far in the north, a beacon was lit. Then the next one, and the next. The fires were not being lit by men. They were being passed. Something was flying down the line of beacons, faster than any rider.",
@@ -70,7 +70,7 @@ const BOOKS = [
         "Where the dragon flew that night, the ground never healed. That is the Emberscar. The rich farms of the north became Ashfall Reach, where only the burnt stumps of the orchards stand.",
         "That is why we call it the Night of Ash.",
       ]},
-      {title: "The Champion and the Mountain", approved: false, pic: null, paras: [
+      {title: "The Champion and the Mountain", approved: false, pic: 'dev/book-pics/champion-and-mountain.png', paras: [
         "The dragon did not stay in the ruins. It flew north, to the fire mountain at the end of the world. The mountain is called Cindermaw. It is a long way from here, and that is a good thing, the grown-ups say.",
         "The champion followed it.",
         "Every village tells this part its own way. Some say the hunt took seven years. Others say it took twelve. All of them agree that the champion went up through the smoking ground of the Emberscar, all the way to the mountain.",
@@ -81,7 +81,7 @@ const BOOKS = [
         "No one knows what happened to the champion after that. Some say the champion died on the mountain. Others say the champion came home and lived quietly to a great age.",
         "The book does not know. It says only that we should remember the champion, whoever it was, when we see the mountain smoke.",
       ]},
-      {title: "The Years After the Burning", approved: false, pic: null, paras: [
+      {title: "The Years After the Burning", approved: false, pic: 'dev/book-pics/years-after-burning.png', paras: [
         "After the Night of Ash, the grown-ups began to count the years again, starting from that night. Each new year is one more year After the Burning.",
         "The people who lived through the fire walked south along the old roads. The villages along the roads gave them bread and beds. Some of them died on the way, and the villages buried them.",
         "The priests of Mother Hesk carried the dead of Thornreach to the old graveyard at Thornwood, because it was the oldest holy ground near the road. That is why the graveyard is so big for so small a place.",
@@ -90,7 +90,7 @@ const BOOKS = [
         "About two hundred years after the Burning, three scholars of Highmarrow began to gather every book about the Burning they could find. They called themselves the Lantern Society. Their library is the biggest in the land.",
         "Not so long ago, the merchants of Saltmere bought out the old harbour guilds and became the Saltmere Combine.",
       ]},
-      {title: "The Gods and Their Days", approved: false, pic: null, paras: [
+      {title: "The Gods and Their Days", approved: false, pic: 'dev/book-pics/gods-and-their-days.png', paras: [
         "The gods are far away. No one has ever seen one, and they do not answer when you call them. But the grown-ups say they listen, and so we keep their days.",
         "Aurelan is the Dawn Warden. He keeps the sun, promises, and the road. Travellers pray to him before a journey, and an oath sworn at dawn is the strongest oath there is. His flower is the blue larkspur, which people wear at harvest. Every village chapel rings its dawn bell for him at harvest and at weddings. His great day is Midsummer, when everyone gets up early to see the sun rise.",
         "Mother Hesk is the Hearth. She keeps the home, the harvest, and the dead laid to rest. Farmers love her, and so do mothers and gravekeepers. Her days are the Harvest Home, when the last cart comes in, and the Day of the Dead in autumn. When a baby is born, the grown-ups thank Mother Hesk. When someone sets out on a long road, they ask Aurelan to bring them home.",
@@ -98,7 +98,7 @@ const BOOKS = [
         "Ysolde of the Tides is the Moon on the water. She keeps sailors, and secrets. The people of Saltmere and the fen-folk keep her day at every full moon.",
         "A promise made to a god should be kept. A secret told to Ysolde should be kept too, the book says, even from your best friend.",
       ]},
-      {title: "The Cold North", approved: false, pic: null, paras: [
+      {title: "The Cold North", approved: false, pic: 'dev/book-pics/cold-north.png', paras: [
         "Aldermoor is a big land. Here is how it goes, from the top of the map to the bottom.",
         "At the very top is Frostfang Shore. The seal-hunters camp there in summer. It is the last place on any map that has a name. After it, the maps only say: here be ice.",
         "Below it is the Rimewater, a river of ice that never melts. Nobody lives there. In hard winters, pilgrims of Mother Hesk carry their dead up onto the ice and leave them to sleep. People say a great white wyrm lives in the ice and guards the sleepers.",
@@ -108,7 +108,7 @@ const BOOKS = [
         "Greywether Moor is wide and brown. Men cut peat there to burn in winter. At night small lights dance over the moor. The priests of Mother Hesk say they are the souls of people who were never buried. Others say they are only marsh-lights. Nobody knows.",
         "Children who live near the moor are told never to follow the lights, whatever they are.",
       ]},
-      {title: "The Heartland and the Sea", approved: false, pic: null, paras: [
+      {title: "The Heartland and the Sea", approved: false, pic: 'dev/book-pics/heartland-and-sea.png', paras: [
         "In the middle of the map is the heartland, where most people live.",
         "On the west coast is Saltmere, the harbour town. Its roofs are black with tar, and it smells of fish and nets. Everything that comes by sea passes through the Combine's counting-house. They pray to Ysolde of the Tides, and they like coin almost as much.",
         "North of Saltmere, on the cliffs at Gullcry, stands a lighthouse. The merchants built it to keep their ships away from the Wrecker's Coast. That coast is a beach of broken ships. On dark nights a sea hag lights false lamps there, to bring ships onto the rocks. Never follow a light on the shore at night.",
@@ -118,7 +118,7 @@ const BOOKS = [
         "In the south-west, on the old road, are small villages with a pond and a chapel. One of them is Brindlemere, which is known for its honey.",
         "Past the villages, the caravan road runs across the Mistral Downs toward the desert.",
       ]},
-      {title: "The Fens and the Far South", approved: false, pic: null, paras: [
+      {title: "The Fens and the Far South", approved: false, pic: 'dev/book-pics/fens-and-far-south.png', paras: [
         "South of the villages the ground turns soft and wet. Blackmire was once a road of Thornreach. Now it lies under the water and sinks a little more every year.",
         "The fen-folk live at Willowfen in villages of reeds. They catch eels, and they keep the old festivals more faithfully than any town.",
         "Near the fens is Autumn Hollow, a wood where it is always autumn. The priests say a goddess of the harvest once rested there.",

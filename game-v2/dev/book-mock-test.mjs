@@ -90,11 +90,20 @@ try {
   ok(pix.ink > pix.all * 0.15 && pix.brown > 50, `the canvas shows the print in the reader's inks (ink ${pix.ink}, brown ${pix.brown} of ${pix.all} pixels)`);
   await shot('picture-spread.png');
 
-  // Chapter 2 has no picture yet: a framed placeholder with its title.
+  // Every chapter has its own print now (no placeholders): each picture file is set and drawn on its spread's left page.
+  ok(chapters.every(c => c.pic) && new Set(chapters.map(c => c.pic)).size === chapters.length, `all ${chapters.length} chapters name their own picture`);
+  const drawnAll = [];
+  for (let ci = 0; ci < chapters.length; ci++) {
+    await goTo(picAt[ci]); const q = await st(); const d = q.pics.find(p => p.src === chapters[ci].pic);
+    if (d && d.x >= 5 && d.x + d.w <= 159 && d.w <= 140 && d.h <= 180) drawnAll.push(ci);
+  }
+  ok(drawnAll.length === chapters.length, `every chapter's print is drawn on its left page within 140 x 180 (${drawnAll.length} of ${chapters.length})`);
+  for (let i = 0; i < 80 && (await st()).page > picAt[0]; i++) await key('ArrowLeft');   // back to chapter 1's spread
   ok(await goTo(picAt[1]), 'Right reaches the opening spread of chapter 2');
   s = await st();
-  ok(s.pics.some(p => p.src === null) && seen(s, '(picture to come)') && seen(s, 'The Spires in the Sand'), 'chapter 2: a framed placeholder box labelled with its title, "(picture to come)"');
-  await shot('placeholder-spread.png');
+  const spires = s.pics.find(p => p.src && p.src.endsWith('spires-in-the-sand.png'));
+  ok(spires && !seen(s, '(picture to come)') && seen(s, 'The Spires in the Sand'), 'chapter 2: its print, no placeholder');
+  await shot('chapter-2-spread.png');
   // Two text spreads: the middle of chapter 2, and the middle of The Night of Ash.
   const textSpread = (ci) => lay.findIndex((p, i) => i % 2 === 0 && p.kind === 'text' && p.ch === ci && lay[i + 1]?.kind === 'text' && lay[i + 1].ch === ci);
   ok(await goTo(textSpread(1)), 'a spread of text on both pages in chapter 2 (pages ' + (textSpread(1) + 1) + '-' + (textSpread(1) + 2) + ')');
