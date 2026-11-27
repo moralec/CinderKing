@@ -121,6 +121,10 @@ export function createWalk(engine) {
       // Update the game state.
       setAt(engine.state, mapName, p.x, p.y, p.facing);
 
+      // The HUD shows the new place's name before the screen fades in (author, 27 Nov: "Location titles do not update immediately
+      // when entering a new area").
+      if (engine.hud) await engine.hud.refresh();
+
       // Fire the enter trigger.
       if (engine.triggers) {
         engine.triggers.fire('enter', { map: mapName, from });
