@@ -1,0 +1,136 @@
+// gfx/screen.js: the one place the game's canvas is made (page D31).
+// A SCREEN.W x SCREEN.H picture shown as large as fits in whole steps only (so every game pixel is the same size on screen),
+// with the eight layers of config.LAYERS to draw on. It imports nothing: config is passed in and Phaser is the page's global.
+
+// config.RENDERER names, mapped lazily so a bad name is reported before Phaser is touched.
+const RENDERERS = {auto: 'AUTO', canvas: 'CANVAS', webgl: 'WEBGL'};
+
+// The largest whole step (at least 1) at which the picture fits the window.
+function wholeStep(W, H) {
+  return Math.max(1, Math.min(Math.floor(window.innerWidth / W), Math.floor(window.innerHeight / H)));
+}
+
+export function boot(config, onFrame) {
+  return new Promise((resolve, reject) => {
+    const {W, H} = config.SCREEN;
+    const name = config.RENDERER;
+    if (!Object.prototype.hasOwnProperty.call(RENDERERS, name)) {
+      reject(new Error(`unknown renderer: "${name}"`));
+      return;
+    }
+
+    let game = null;
+    let scale = 1;
+
+    // The canvas keeps its W x H pixels; only its shown size changes, so drawing code never sees the scale.
+    function fit() {
+      if (!game || !game.canvas) return;
+      scale = wholeStep(W, H);
+      const style = game.canvas.style;
+      style.position = 'absolute';
+      style.width = `${W * scale}px`;
+      style.height = `${H * scale}px`;
+      style.imageRendering = 'pixelated';
+      style.left = `${Math.floor((window.innerWidth - W * scale) / 2)}px`;
+      style.top = `${Math.floor((window.innerHeight - H * scale) / 2)}px`;
+    }
+
+    const scene = {
+      key: 'screen',
+      create() {
+        const layers = new Map();
+        config.LAYERS.forEach((layerName, i) => {
+          const layer = this.add.layer();
+          layer.setDepth(i);   // the place in the list is the depth, so a later layer draws in front
+          layers.set(layerName, layer);
+        });
+        fit();
+        // Phaser may restyle the canvas when it sees the window change, so fit again after it does.
+        game.scale.on('resize', fit);
+        window.addEventListener('resize', fit);
+
+        const screen = makeScreen(this, W, H, () => scale, layers);
+        loadFont(this, screen, config.FONT).then(() => resolve(screen), reject);
+      },
+      update(time, delta) {
+        onFrame(time, delta);
+      },
+    };
+
+    game = new Phaser.Game({
+      type: Phaser[RENDERERS[name]],
+      width: W,
+      height: H,
+      pixelArt: true,
+      roundPixels: true,
+      backgroundColor: '#000000',
+      parent: document.body,
+      scale: {mode: Phaser.Scale.NONE},
+      banner: false,
+      scene,
+    });
+  });
+}
+
+// The Screen the other gfx/ files draw through.
+function makeScreen(scene, W, H, getScale, layers) {
+  // Phaser's loader runs one batch at a time, so loads go through a queue: each starts when the one before has ended, failed or not.
+  let queue = Promise.resolve();
+
+  function load(key, url, add) {
+    const job = queue.then(() => runLoad(key, url, add));
+    queue = job.catch(() => {});
+    return job;
+  }
+
+  function runLoad(key, url, add) {
+    return new Promise((resolve, reject) => {
+      if (scene.textures.exists(key)) { resolve(); return; }
+      let failed = false;
+      const onError = (file) => { if (file && file.key === key) failed = true; };
+      scene.load.on('loaderror', onError);
+      scene.load.once('complete', () => {
+        scene.load.off('loaderror', onError);
+        if (failed || !scene.textures.exists(key)) reject(new Error(`could not load picture: "${url}"`));
+        else resolve();
+      });
+      add();
+      scene.load.start();
+    });
+  }
+
+  return {
+    w: W,
+    h: H,
+    get scale() { return getScale(); },   // a getter, so it is right after a resize
+    scene,
+    layer(name) {
+      const layer = layers.get(name);
+      if (!layer) throw new Error(`unknown layer: "${name}"`);
+      return layer;
+    },
+    loadImage(key, url) {
+      return load(key, url, () => scene.load.image(key, url));
+    },
+    loadSheet(key, url, fw, fh) {
+      return load(key, url, () => scene.load.spritesheet(key, url, {frameWidth: fw, frameHeight: fh}));
+    },
+    has(key) {
+      return scene.textures.exists(key);
+    },
+    free(key) {
+      if (scene.textures.exists(key)) scene.textures.remove(key);
+    },
+    async getJson(path) {
+      const res = await fetch(path);
+      if (!res.ok) throw new Error(`could not load JSON: "${path}" (${res.status})`);
+      return res.json();
+    },
+  };
+}
+
+// The bitmap font must be ready before anyone writes, so boot waits for it.
+async function loadFont(scene, screen, FONT) {
+  const [, json] = await Promise.all([screen.loadImage(FONT.key, FONT.image), screen.getJson(FONT.data)]);
+  scene.cache.bitmapFont.add(FONT.key, Phaser.GameObjects.RetroFont.Parse(scene, {...json, image: FONT.key}));
+}
