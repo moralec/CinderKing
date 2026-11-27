@@ -245,3 +245,19 @@ class SheetSchema(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class QuotableJson(unittest.TestCase):
+    """A quotable .json source (an old build's data): each string is one paragraph; a quote never spans two (27 Nov)."""
+    def test_strings_quotable_one_by_one(self):
+        with tempfile.TemporaryDirectory() as d:
+            with open(os.path.join(d, "script.md"), "w") as f:
+                f.write("## Scene 1. One\n\n**Pella:** Morning.\n")
+            with open(os.path.join(d, "old.json"), "w") as f:
+                json.dump({"a": ["Bless you. Supper is on the house.", {"b": "It is still *down* there."}], "n": 3}, f)
+            s = C.load_script(d, {"script": "script.md", "quotable": ["old.json"]})
+        self.assertEqual(s.find("Bless you.")[0], "quote")
+        self.assertEqual(s.find("It is still down there.")[0], "quote")
+        self.assertEqual(s.find('house." , {"b"')[0], "missing")
+        self.assertEqual(s.find("on the house. It is still")[0], "missing")
+        self.assertEqual(s.sources, ["old.json"])

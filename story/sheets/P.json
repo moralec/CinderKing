@@ -3,7 +3,9 @@
  "chapter": "P",
  "script": "story/PROLOGUE-SCRIPT.md",
  "quotable": [
-  "story/BOOKS.md"
+  "story/BOOKS.md",
+  "~/Work/localAI/bench/coding-semi/runs/CK148C/qwen3635ba3b/work/data/world.json",
+  "~/Work/localAI/bench/coding-semi/runs/CK148C/qwen3635ba3b/work/data/journal.json"
  ],
  "note": "The Prologue as data, from the approved script (story/PROLOGUE-SCRIPT.md). Scenes 0-3 (the proof, design D9a: compiled against the CK96A build it gives card CK-148's data, chunks 373-375). Scenes 4-7 come with the trial (D9b).",
  "scenes": [
@@ -726,6 +728,23 @@
        ]
       }
      ]
+    },
+    "pella-thrushcombe": {
+     "talks": [
+      {
+       "when": "stage:cellar-rats:1",
+       "greet": [
+        "It is still down there. I can hear it chewing."
+       ]
+      },
+      {
+       "when": "done:cellar-rats",
+       "greet": [
+        "Back behind my own bar, thanks to you. That ham is avenged.",
+        "I asked Mabel about the crate. She sells nothing stamped with ash."
+       ]
+      }
+     ]
     }
    },
    "gives_quest": {
@@ -749,6 +768,26 @@
        "received": "Rowan received a healing draught."
       }
      }
+    },
+    "cellar-rats": {
+     "steps": {
+      "0": {
+       "pages": [
+        {
+         "kept": true
+        }
+       ]
+      },
+      "2": {
+       "pages": [
+        "Bless you.",
+        "Odd thing: it nested in a crate that is not mine. Stamped with a ring of ash."
+       ],
+       "gives": [
+        "healing-draught"
+       ]
+      }
+     }
     }
    },
    "defer": [
@@ -762,7 +801,23 @@
      "quote": "the shop is open;",
      "why": "a stage note (Mabel's shop is open in the morning), not a line"
     }
-   ]
+   ],
+   "journal": {
+    "cellar-rats": {
+     "0": {
+      "kept": true
+     },
+     "1": {
+      "kept": true
+     },
+     "2": {
+      "kept": true
+     },
+     "3": {
+      "kept": true
+     }
+    }
+   }
   }
  ],
  "books": {

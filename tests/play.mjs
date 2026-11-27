@@ -98,6 +98,19 @@ export default function (suite, ctx) {
     /** what a script gives, for the run's own state (has, armed) */
     function applyDo(list) { for (const c of list || []) { if (c.give) for (const id of c.give) model.has.add(id); if (c.take) for (const id of c.take) model.has.delete(id);
       if (c.do) applyDo(c.do); } }
+    /** what a talk that ends a quest paid (gold, XP, things), against what its data says: feeds story.rewards */
+    const purse = () => t.ev('({ gold: window.__game.gold, xp: (window.__game.party || [{}])[0].xp, bag: (window.__game.inventory || []).map((r) => r.id || (r.item && r.item.id) || r.name) })');
+    async function paying(quest, who, fn) {
+      const tk = talkOf(D, who, await S()), g = (tk && tk.do || []).find((c) => c.give) || { give: [] };
+      const b = await purse(); await fn(); const a = await purse();
+      SS.paid.push({ quest, want: { xp: g.xp || 0, gold: g.gold || 0 }, gold: a.gold - b.gold, xp: a.xp - b.xp, items: (g.give || []).filter((id) => !a.bag.includes(id)) }); }
+    /** fight to the end with A on Attack (an arrow still held from the walk when the fight began can leave the cursor on Item or Run) */
+    async function fightOut() {
+      for (let i = 0; i < 300 && (await t.ev('window.__game.mode === "battle"')); i++) {
+        const marked = await t.ev('T.marked()');
+        if (marked.some((m) => /^(item|run)\b/i.test(m))) { for (let k = 0; k < 3 && !(await t.ev('T.marked().some((m) => /^attack/i.test(m))')); k++) await t.arrow('up', 120); }
+        await t.A(150); }
+      return !(await t.ev('window.__game.mode === "battle"')); }
     /** A on a thing: its first true entry (pages, a choice) */
     async function useThing(id, { pick = null } = {}) {
       const th = (P.things || []).find((x) => x.id === id); need(th, `the pack has no thing ${id}`);
@@ -111,7 +124,7 @@ export default function (suite, ctx) {
       return { entry: e, pages }; }
     /** the say pages of a script, in order, outside any if */
     const sayPages = (list) => (list || []).flatMap((c) => (c.say ? c.say.map(pageText) : c.run && P.scenes[c.run] ? sayPages(P.scenes[c.run]) : []));
-    async function readScene(id) { const want = sayPages(P.scenes[id]), got = [];
+    async function readScene(id, before = []) { const want = sayPages(P.scenes[id]), got = [...before];   // before: pages of it already read (a choice's readTalk reads on into the scene)
       for (let i = 0; i < 60; i++) { const b = await box(t); if (b) { got.push(b); await t.A(120); continue; } if (await t.ev('window.__game.idle && window.__game.mode === "walk"')) break; await sleep(120); }
       const m = missing(got, want); need(!m.length, `the scene ${id} did not draw ${JSON.stringify(m[0])} (${got.length} pages read)`); return got; }
     const coverUp = (id) => t.ev(`/^page:(cover|reader)/.test(String(window.__game.mode || ''))`);
@@ -171,7 +184,7 @@ export default function (suite, ctx) {
       need((s1.quests['lost-things'] || {}).stage === st0 + 1, `${th.id}: lost-things went from stage ${st0} to ${(s1.quests['lost-things'] || {}).stage}`);
       const counts = (th.says.find((e) => e.once).do || []).filter((c) => c.if && cond(c.if, s1)).flatMap((c) => sayPages(c.do));
       const m = missing(pages, counts); need(!m.length, `${th.id}: the count line ${JSON.stringify(m[0])} was not drawn`); });
-    await step('Orwyn takes the things and gives the key', async () => { await talk('orwyn');
+    await step('Orwyn takes the things and gives the key', async () => { await paying('lost-things', 'orwyn', () => talk('orwyn'));
       const s = await S(); need(s.quests['lost-things'] && s.quests['lost-things'].done, `lost-things is ${JSON.stringify(s.quests['lost-things'])}, not done`); });
     await step('Orwyn\'s replies after the search', async () => { await talk('orwyn', { replies: 'all' }); });
     await step('the chest', async () => { const ch = (P.things || []).find((x) => /#chest$/.test(x.at || '')); need(ch, 'the pack has no thing at a #chest spot');
@@ -183,14 +196,6 @@ export default function (suite, ctx) {
       for (let i = 0; i < 4; i++) await t.B(150); model.armed = true;
       const t0 = Date.now(); let seen = ''; while (Date.now() - t0 < 3000 && !/fits/i.test(seen)) { seen = await allText(t); await sleep(80); }
       need(/it fits/i.test(seen), 'wearing the gear did not show the hint "It fits. Almost."'); });
-    await step('one fight in the wheat', async () => {
-      const enc = (P.encounters || [])[0]; need(enc, 'the pack has no encounters'); await goMap(enc.map);
-      const z = D.maps[enc.map].zones.filter((q) => q.name === enc.zone).flatMap((q) => q.cells); need(z.length, `no zone ${enc.zone} on ${enc.map}`);
-      let fought = false;
-      for (let i = 0; i < 120 && !fought; i++) { const c = z[(i * 7) % z.length]; await walkTo(t, D, c[0], c[1]); fought = await t.ev('window.__game.mode === "battle"'); }
-      need(fought, 'no fight started in 120 walks across the wheat');
-      for (let i = 0; i < 300 && (await t.ev('window.__game.mode === "battle"')); i++) await t.A(150);
-      need(!(await t.ev('window.__game.mode === "battle"')), 'the fight did not end'); });
     await step('the storm scene', async () => { await goMap('rowan-house'); await goMap('brindlemere');
       const s = await readScene('p5-storm'); need((await S()).flags.includes('storm-night'), 'the storm scene did not set storm-night'); return `${s.length} pages`; });
     await step('save in the storm night, reload, Continue', async () => {
@@ -205,10 +210,34 @@ export default function (suite, ctx) {
     await step('one book', async () => { await useThing('bookshelf');
       need(await t.ev('T.until(() => /^page:(book|reader)/.test(String(window.__game.mode || "")), 3000)'), 'no book page opened from the bookshelf');
       await t.B(200); await idle(t, 3000); });
-    await step('the bed, the night and the morning line', async () => { await useThing('bed', { pick: 'Yes' }); await readScene('p6-night');
+    await step('the bed, the night and the morning line', async () => { const { pages } = await useThing('bed', { pick: 'Yes' }); await readScene('p6-night', pages);
       need((await S()).flags.includes('morning'), 'the night did not end in the morning'); });
     await step('Orwyn in the morning', async () => { await talk('orwyn', { expectWhen: 'morning' }); });
     await step('Mabel in the morning', async () => { await talk('mabel-fenn', { expectWhen: 'morning' }); });
+    // the script (Scene 4): fights in the wheat once he holds a weapon; but the first step out of the house after the chest is the storm
+    // (Scene 5), and the night keeps him in, so the first field fight can only come in the morning (Scene 7), before Maren's hand-over
+    // ends the Prologue
+    await step('one fight in the wheat', async () => {
+      const enc = (P.encounters || [])[0]; need(enc, 'the pack has no encounters'); await goMap(enc.map);
+      const z = D.maps[enc.map].zones.filter((q) => q.name === enc.zone).flatMap((q) => q.cells); need(z.length, `no zone ${enc.zone} on ${enc.map}`);
+      let fought = false;
+      for (let i = 0; i < 120 && !fought; i++) { const c = z[(i * 7) % z.length]; await walkTo(t, D, c[0], c[1]); fought = await t.ev('window.__game.mode === "battle"'); }
+      need(fought, 'no fight started in 120 walks across the wheat');
+      need(await fightOut(), 'the fight did not end'); });
+    // Rats in the Kettle (Scene 7: Pella gives it in the morning, "kept as today"): her hand-over, the Ham Thief in the cellar, her reward
+    await step('Pella gives Rats in the Kettle', async () => { const pages = await talk('pella-thrushcombe', { expectWhen: 'stage:cellar-rats:0' });
+      const qn = (P.quests['cellar-rats'] || {}).name || 'Rats in the Kettle';
+      need(squash(pages.join(' ')).includes(squash(qn)), `Pella's hand-over drew no page naming ${JSON.stringify(qn)} ("Quest added"); pages: ${JSON.stringify(pages.slice(-2))}`);
+      const s = await S(); need(s.quests['cellar-rats'] && s.quests['cellar-rats'].stage === 1, `after Pella's hand-over cellar-rats is ${JSON.stringify(s.quests['cellar-rats'])}, not stage 1`); });
+    await step('the Ham Thief in the cellar', async () => {
+      const th = (P.things || []).find((x) => JSON.stringify(x.says || []).includes('"battle"')); need(th, 'the pack has no thing that starts a fight');
+      await faceAt(th.at); await t.A(150);
+      need(await t.ev('T.until(() => window.__game.mode === "battle", 4000)'), `A on ${th.id} at ${th.at} started no fight (mode ${await t.ev('window.__game.mode')})`);
+      need(await fightOut(), 'the fight with the Ham Thief did not end');
+      for (let i = 0; i < 6 && (await t.ev('!!window.__game.dialogueOpen')); i++) await t.A(150); await idle(t, 4000);
+      const s = await S(); need(s.quests['cellar-rats'] && s.quests['cellar-rats'].stage === 2, `after the fight cellar-rats is ${JSON.stringify(s.quests['cellar-rats'])}, not stage 2 (lost the fight? mode ${await t.ev('window.__game.mode')}, at ${JSON.stringify(await pos(t))})`); });
+    await step('Pella\'s reward', async () => { await paying('cellar-rats', 'pella-thrushcombe', () => talk('pella-thrushcombe', { expectWhen: 'stage:cellar-rats:2' }));
+      const s = await S(); need(s.quests['cellar-rats'] && s.quests['cellar-rats'].done, `after Pella's last talk cellar-rats is ${JSON.stringify(s.quests['cellar-rats'])}, not done`); });
     await step('Maren\'s hand-over', async () => { await t.ev('true'); const tk = talkOf(D, 'elder-maren', await S()); need(tk && /restless-crypt/.test(JSON.stringify(tk.when)), `Maren's talk now is ${JSON.stringify(tk && tk.when)}, not the hand-over`);
       const s = await S(), at = placeOf(D, 'elder-maren', s); await faceAt(at); await t.A(120); const pages = await readTalk(t, { stop: () => false, max: 8 });
       const m = missing(pages, tk.greet); need(!m.length, `Maren did not say ${JSON.stringify(m[0])}`); });

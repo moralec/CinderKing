@@ -662,9 +662,24 @@ def load_script(root, sh):
     with open(os.path.join(root, sh["script"]), encoding="utf-8") as f:
         script = quote.Script(f.read())
     for src in sh.get("quotable") or []:
-        with open(os.path.join(root, src), encoding="utf-8") as f:
-            script.add(quote.Script(f.read()), src)
+        with open(os.path.join(root, os.path.expanduser(src)), encoding="utf-8") as f:
+            raw = f.read()
+        if src.endswith(".json"):
+            # an old build's data (its world.json, journal.json): every string in it is one quotable paragraph, so a quote
+            # never runs across two strings or the JSON around them (27 Nov: Rats in the Kettle, quoted from the old game)
+            raw = "\n\n".join(_json_strings(json.loads(raw)))
+        script.add(quote.Script(raw), src)
     return script
+
+
+def _json_strings(v):
+    if isinstance(v, str):
+        return [v.replace("*", "")] if v.strip() else []
+    if isinstance(v, dict):
+        return [s for x in v.values() for s in _json_strings(x)]
+    if isinstance(v, list):
+        return [s for x in v for s in _json_strings(x)]
+    return []
 
 
 CK96A = os.environ.get("CK96A_BUILD", os.path.expanduser("~/Work/localAI/bench/coding-semi/runs/CK96A/qwen3635ba3b/work"))

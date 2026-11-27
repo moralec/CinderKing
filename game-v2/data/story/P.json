@@ -122,6 +122,51 @@
   ],
   "pella-thrushcombe": [
    {
+    "when": "stage:cellar-rats:2",
+    "greet": [
+     "Bless you.",
+     "Odd thing: it nested in a crate that is not mine. Stamped with a ring of ash."
+    ],
+    "do": [
+     {
+      "give": [
+       "healing-draught"
+      ],
+      "gold": 10,
+      "xp": 50
+     },
+     {
+      "quest": "cellar-rats",
+      "to": "done"
+     }
+    ]
+   },
+   {
+    "when": "stage:cellar-rats:0",
+    "greet": [
+     "Something the size of a dog is in my cellar. It ate a ham. A whole ham!"
+    ],
+    "do": [
+     {
+      "quest": "cellar-rats",
+      "to": "advance"
+     }
+    ]
+   },
+   {
+    "when": "stage:cellar-rats:1",
+    "greet": [
+     "It is still down there. I can hear it chewing."
+    ]
+   },
+   {
+    "when": "done:cellar-rats",
+    "greet": [
+     "Back behind my own bar, thanks to you. That ham is avenged.",
+     "I asked Mabel about the crate. She sells nothing stamped with ash."
+    ]
+   },
+   {
     "when": "done:lost-things",
     "greet": [
      "A key? To what? ...Go on, then, don't keep a girl guessing."
@@ -535,6 +580,29 @@
    ]
   },
   {
+   "id": "ham-thief",
+   "at": "kettle-cellar#rat",
+   "sprite": "foes:giant-rat",
+   "show": "stage:cellar-rats:1",
+   "says": [
+    {
+     "when": "stage:cellar-rats:1",
+     "do": [
+      {
+       "battle": "giant-rat",
+       "as": "the Ham Thief",
+       "win": [
+        {
+         "quest": "cellar-rats",
+         "to": "advance"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
    "id": "fathers-chest",
    "at": "rowan-house#chest",
    "says": [
@@ -819,6 +887,10 @@
     "to": "on"
    },
    {
+    "quest": "cellar-rats",
+    "to": "on"
+   },
+   {
     "overlay": null
    },
    {
@@ -882,6 +954,12 @@
    "kind": "main",
    "chapter": 1,
    "giver": "elder-maren"
+  },
+  "cellar-rats": {
+   "name": "Rats in the Kettle",
+   "kind": "side",
+   "chapter": "P",
+   "giver": "pella-thrushcombe"
   }
  },
  "journal": [
@@ -893,6 +971,26 @@
   {
    "when": "morning",
    "text": "I heard a bell in the night, from Thornwood. Orwyn said we would go fishing this morning."
+  },
+  {
+   "when": "done:cellar-rats",
+   "quest": "cellar-rats",
+   "text": "Pella's cellar is safe. The rat had nested in a crate that is not hers, stamped with a ring of ash."
+  },
+  {
+   "when": "stage:cellar-rats:2",
+   "quest": "cellar-rats",
+   "text": "The Ham Thief is dead: a giant rat. Pella will want to know her cellar is safe."
+  },
+  {
+   "when": "stage:cellar-rats:1",
+   "quest": "cellar-rats",
+   "text": "Something the size of a dog lives in the cellar of the Brass Kettle. It ate a whole ham. Pella says the stairs are inside the inn."
+  },
+  {
+   "when": "stage:cellar-rats:0",
+   "quest": "cellar-rats",
+   "text": "Pella at the Brass Kettle looks worried about something."
   },
   {
    "when": "storm-night",

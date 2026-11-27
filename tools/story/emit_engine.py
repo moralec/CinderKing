@@ -68,7 +68,12 @@ STAGING = {"P": {
     "start": [{"quest": "lost-things", "to": "on"}, {"cover": "prologue"}],
     "maps": {"rowan's house": "rowan-house", "brindlemere": "brindlemere"},
     "quests": {"lost-things": {"kind": "side", "chapter": "P"},
-               "the-restless-crypt": {"kind": "main", "chapter": 1}},
+               "the-restless-crypt": {"kind": "main", "chapter": 1},
+               "cellar-rats": {"kind": "side", "chapter": "P"}},
+    # the defeat steps of a quest (the old build's "defeat" steps): the object A starts the fight on, where it stands, its picture
+    "defeats": {"cellar-rats": {1: {"id": "ham-thief", "at": "kettle-cellar#rat", "sprite": "foes:giant-rat"}}},
+    # quests whose last talk pays the old build's reward gold as well as its XP
+    "pays_gold": ("cellar-rats",),
     "places": [
         {"who": "orwyn", "when": ["storm-night", "not:morning"], "at": None},
         {"who": "orwyn", "at": "brindlemere#pond-bench", "facing": "down"},
@@ -105,6 +110,7 @@ STAGING = {"P": {
             {"overlay": "night"}, {"place": "rowan", "at": "rowan-house#bed", "pose": "sit"}, {"fade": "in"},
             {"say": Ref(6, "night", lo=1, hi=4)},
             {"fade": "out"}, {"set-flag": Ref(6, "night", "set-flag")}, {"quest": QuestOn(7), "to": "on"},
+            {"quest": "cellar-rats", "to": "on"},
             {"overlay": None}, {"place": "rowan", "at": "rowan-house#bedside", "facing": "down"}, {"fade": "in"},
             {"loop": "birdsong"},
             {"say": Ref(7, "scene")}]},
@@ -118,9 +124,16 @@ STAGING = {"P": {
     "known_gaps": [
         "the chest's give has no `line`, so the engine's standard received line (data/texts.json) follows the chest's "
         "pages; the script gives no received line here",
-        "after Maren's hand-over, Maren falls back to her Scene 3 line (done:lost-things) and Pella keeps her Scene 3 talk "
-        "in the morning: the script gives them no later words, and Pella's Rats in the Kettle (\"kept as today\") is job "
-        "T-40, not in the sheet",
+        "after Maren's hand-over, Maren falls back to her Scene 3 line (done:lost-things): the script gives her no later words",
+        "Rats in the Kettle (Scene 7, \"kept as today\") is the old game's quest cellar-rats, its words quoted from the old "
+        "build's data (CK148C data/world.json and journal.json, the sheet's quotable sources): on in the night with the crypt (since "
+        "commit 6692705 the journal lists a quest only from its first advance, so its stage-0 page \"Pella at the Brass Kettle "
+        "looks worried about something.\" is never shown); Pella hands it over at stage 0; the Ham Thief (giant-rat) waits in the cellar; Pella pays the old reward (50 XP, 10 gp, "
+        "a healing draught; potion-of-healing is the healing draught here). Her last page is cut to \"Bless you.\": \"Supper is "
+        "on the house\" must go (author, 24 Nov)",
+        "the Kettle's cellar (kettle-cellar) is a PLACEHOLDER room cut from the Kettle's own picture "
+        "(art/machine/out/kettle-cellar/p00-placeholder/make.py), not a map machine run; the Ham Thief's picture is the old "
+        "build's giant-rat portrait shrunk to 16 px (assets/foes/giant-rat.png)",
         "The Restless Crypt is on (stage 0) from the night, so the journal's quest list shows it before Maren hands it "
         "over, with no text (APPENDIX-C C2 turns it on in the night)",
         "no morning light: the overlays of A8 have none (the script's \"morning light\" is an art question, like the "
@@ -128,9 +141,8 @@ STAGING = {"P": {
         "the find spots are Claude's placement (tools/maps/places/brindlemere.json): magpie-nest moved west (5,22, by the "
         "trees, as the script and Mabel say); reeds (29,29, the pond's east bank) is still to check against \"south-east, "
         "by the water\"",
-        "the Brass Kettle's cellar stairs (brass-kettle#stairs and #stairs-east, entered only with up) have no `to`: the map "
-        "machine has no kettle-cellar run, so until one is exported they answer the pack's \"Nobody home.\" (doors \"*\"); "
-        "the author may want a line of their own there",
+        "the Brass Kettle's cellar stairs (brass-kettle#stairs and #stairs-east, entered only with up) lead to "
+        "kettle-cellar#door, and its stairs back to brass-kettle#stairs (arriving below them)",
         "Pella and Mabel stand behind the bar and the counter (brass-kettle#bar, fenn-store#counter): Rowan talks to them "
         "from beside it (the engine has no talking across a counter)",
         "rowan-house#bookshelf is the tall cupboard by the window: the room's picture has no bookshelf drawn",
@@ -168,6 +180,8 @@ ASSUMED = [
     "\"ask\", \"back\", \"mark\", \"list\": [{id, title, blurb, chapters}]}): the reader reads the pack's; the file "
     "keeps them game-wide for later chapters",
     "items: fathers-note kind note, icon ui:note; moonpetal-draught kind potion, icon ui:bottle",
+    "cellar-rats (Rats in the Kettle): side, chapter P, turned on in p6-night after the crypt; its defeat step is the object "
+    "ham-thief at kettle-cellar#rat (sprite foes:giant-rat, shown at stage 1); the last talk gives the old reward's gold too",
     "lost-things: 25 xp on Orwyn's last talk (the old build's reward; the script: \"25 XP as today\")",
     "a person's entries: quest-step talks first (later stage first), then talks with a condition (later scene first), "
     "then lines with a condition, then a talk with no condition, then plain lines",
@@ -358,8 +372,10 @@ class Emitter:
             steps = dict(qm["steps"])
             setf = dict((k, v) for k, v in qm["set"] if not _is_delete(v))
             fetch = [n for n in sorted(steps) if n < len(bq["steps"]) and bq["steps"][n].get("type") == "fetch"]
-            for n in sorted(steps):
-                fields = dict((k, v) for k, v in steps[n] if not _is_delete(v))
+            # a defeat step needs no words in the sheet: its object is staged (STAGING "defeats")
+            fights = {i for i, x in enumerate(bq["steps"]) if x.get("type") == "defeat" and i in self.st.get("defeats", {}).get(qid, {})}
+            for n in sorted(set(steps) | fights):
+                fields = dict((k, v) for k, v in steps.get(n, []) if not _is_delete(v))
                 bstep = bq["steps"][n] if n < len(bq["steps"]) else {}
                 if bstep.get("type") == "talk":
                     who = bstep.get("npc")
@@ -368,6 +384,9 @@ class Emitter:
                     if fields.get("gives"):
                         g = {"give": list(fields["gives"])}
                         xp = (bq.get("reward") or {}).get("xp") if last else None
+                        gold = (bq.get("reward") or {}).get("gold") if last and qid in self.st.get("pays_gold", ()) else None
+                        if gold:
+                            g["gold"] = gold
                         if xp:
                             g["xp"] = xp
                         if fields.get("received"):
@@ -379,9 +398,13 @@ class Emitter:
                     self.became(_scene_of_step(self.sh, qid, n), f"{who}'s talk at stage:{qid}:{n} ({do[-1]['to']})")
                 elif bstep.get("type") == "fetch":
                     pass
+                elif bstep.get("type") == "defeat":
+                    th = self.defeat(qid, n, bstep, fields)
+                    if th:
+                        things.append(th)
                 else:
                     self.errors.append(f"quests.{qid}.steps.{n}: the old build says type {bstep.get('type')!r}; the "
-                                       f"engine emitter writes talk and fetch steps")
+                                       f"engine emitter writes talk, fetch and defeat steps")
             if fetch:
                 things += self.finds(qid, fetch, steps, setf, lengths)
             for n in sorted(steps):
@@ -535,6 +558,28 @@ class Emitter:
         self.gaps += [f"deferred by the sheet (Scene {sn}) to {card}: \"{q}\"" for sn, q, card in self.c.defers]
         self.gaps += st.get("known_gaps", [])
         return pack, items
+
+    def defeat(self, qid, n, bstep, fields):
+        """A defeat step (the old build's {"type": "defeat", "monster", "as"}): an object at the staged spot, shown while the
+        quest is at that stage; A on it starts the fight, and winning it advances the quest."""
+        f = self.st.get("defeats", {}).get(qid, {}).get(n)
+        if f is None:
+            self.errors.append(f"quests.{qid}.steps.{n}: no staging for this defeat (id, spot, sprite)")
+            return None
+        fight = {"battle": bstep.get("monster")}
+        if bstep.get("as"):
+            fight["as"] = bstep["as"]
+            self.kept.append((f"quests.{qid}.steps.{n}.as", bstep["as"]))
+        fight["win"] = [{"quest": qid, "to": "advance"}]
+        e = {"when": f"stage:{qid}:{n}"}
+        pages = self.narration(fields.get("pages"), f"quests.{qid}.steps.{n}.pages")
+        if pages:
+            e["pages"] = pages
+        e["do"] = [fight]
+        sn = _scene_of_step(self.sh, qid, n) or next((sc["scene"] for sc in self.sh["scenes"] if qid in (sc.get("quests") or {})), None)
+        self.became(sn, f"the object {f['id']} at {f['at']}: A starts the fight with "
+                                                      f"{bstep.get('monster')} ({bstep.get('as')}); winning advances {qid}")
+        return {"id": f["id"], "at": f["at"], "sprite": f["sprite"], "show": f"stage:{qid}:{n}", "says": [e]}
 
     def finds(self, qid, fetch, steps, setf, lengths):
         """The things of a fetch group: one object per find, any order, a count line after each (A4.3)."""
@@ -925,7 +970,7 @@ def player_strings(pack, items=None, books=None):
         for p, cmd in _walk_commands(s, path):
             if "say" in cmd:
                 pages(cmd["say"], p + ".say")
-            for k in ("hint", "note", "line", "ask"):
+            for k in ("hint", "note", "line", "ask", "as"):
                 if isinstance(cmd.get(k), str):
                     out.append((f"{p}.{k}", cmd[k]))
             for j, r in enumerate(cmd.get("choice") or []):

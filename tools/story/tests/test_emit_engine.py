@@ -105,13 +105,14 @@ class Pack(unittest.TestCase):
 
     def test_validator_catches_mistakes(self):
         ctx = self.ctx()
+        th = lambda p, tid: next(t for t in p["things"] if t["id"] == tid)   # by id: quest objects come first (ham-thief, 27 Nov)
         cases = [
             (lambda p: p["scenes"]["p5-storm"].append({"shake": 1}), "needs an engine change"),
             (lambda p: p["things"][0]["says"][0].update(when="stage:lost-things:9"), "stages run"),
             (lambda p: p["journal"][0].update(when="mornin"), "is not a flag"),
-            (lambda p: p["things"][6]["says"][0]["choice"][0]["do"].__setitem__(0, {"run": "p7"}), 'no scene "p7"'),
+            (lambda p: th(p, "bed")["says"][0]["choice"][0]["do"].__setitem__(0, {"run": "p7"}), 'no scene "p7"'),
             (lambda p: p["places"][2].update(who="maren"), "is not in the cast"),
-            (lambda p: p["things"][3]["says"][1]["do"][1].update(give=["sword"]), 'no item "sword"'),
+            (lambda p: th(p, "fathers-chest")["says"][1]["do"][1].update(give=["sword"]), 'no item "sword"'),
             (lambda p: p["triggers"].append(dict(p["triggers"][0], id="oak-shield")), "also an object's"),
             (lambda p: p.pop("texts"), "keys"),
         ]

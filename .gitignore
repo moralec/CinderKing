@@ -9,3 +9,10 @@ MEMORY.md
 INBOX.md
 HANDOVER.md
 logs/
+agent/
+
+# map machine run folders (bulky, kept locally)
+art/machine/out/
+
+# the suite's screenshots of a v2 run (tests/run.mjs --v2)
+tests/out/
