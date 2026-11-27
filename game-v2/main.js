@@ -8,7 +8,7 @@ import { createFx } from './gfx/fx.js';
 import { createInput } from './input.js';
 import { installHook } from './hook.js';
 import { loadContent } from './core/content.js';
-import { newState } from './core/state.js';
+import { newState, setAt } from './core/state.js';
 import { makeRng } from './core/rng.js';
 import { cond } from './core/cond.js';
 import { createMap } from './systems/map.js';
@@ -31,88 +31,30 @@ function onFrame() {
 let clock, input, screen, text, draw, fx, engine, content, state, rng;
 
 /**
- * Wrapper around screen.getJson: reads every file from the build
- * folder (which has the complete manifest and all data files) while
- * the <base> points at the game tree.  The game tree's game.json
- * omits several file entries that loadContent requires.  But
- * cast.json and the story pack must come from the game tree —
- * the build versions list people whose pictures do not exist in
- * the tree.
- */
-function buildJson(path) {
-  if (path === 'data/game.json') return screen.getJson('/data/game.json');
-  if (path === 'data/cast.json') return screen.getJson(path);
-  if (path === 'data/story/P.json') return screen.getJson(path);
-  return screen.getJson('/' + path);
-}
-
-/**
  * Build the runner's table of handlers (D20). Each handler takes a step
  * and returns a promise that ends when the command has finished.
  */
 function handlersFor(engine) {
-  return {
-    // The six state words: set-flag, quest, note, give, take, heal (shared handler).
-    'set-flag': async (step) => {
-      const r = applyEffect(step, engine.state, engine.content);
-      const lines = r.lines.slice();
-      if (r.questAdded) {
-        lines.push(engine.content.texts.quest_added.replace('{name}', r.questAdded));
-      }
-      for (const line of lines) {
-        await engine.talk.say([{ text: line }], null, null);
-      }
-    },
-    'quest': async (step) => {
-      const r = applyEffect(step, engine.state, engine.content);
-      const lines = r.lines.slice();
-      if (r.questAdded) {
-        lines.push(engine.content.texts.quest_added.replace('{name}', r.questAdded));
-      }
-      for (const line of lines) {
-        await engine.talk.say([{ text: line }], null, null);
-      }
-    },
-    'note': async (step) => {
-      const r = applyEffect(step, engine.state, engine.content);
-      const lines = r.lines.slice();
-      if (r.questAdded) {
-        lines.push(engine.content.texts.quest_added.replace('{name}', r.questAdded));
-      }
-      for (const line of lines) {
-        await engine.talk.say([{ text: line }], null, null);
-      }
-    },
-    'give': async (step) => {
-      const r = applyEffect(step, engine.state, engine.content);
-      const lines = r.lines.slice();
-      if (r.questAdded) {
-        lines.push(engine.content.texts.quest_added.replace('{name}', r.questAdded));
-      }
-      for (const line of lines) {
-        await engine.talk.say([{ text: line }], null, null);
-      }
-    },
-    'take': async (step) => {
-      const r = applyEffect(step, engine.state, engine.content);
-      const lines = r.lines.slice();
-      if (r.questAdded) {
-        lines.push(engine.content.texts.quest_added.replace('{name}', r.questAdded));
-      }
-      for (const line of lines) {
-        await engine.talk.say([{ text: line }], null, null);
-      }
-    },
-    'heal': async (step) => {
-      const r = applyEffect(step, engine.state, engine.content);
-      const lines = r.lines.slice();
-      if (r.questAdded) {
-        lines.push(engine.content.texts.quest_added.replace('{name}', r.questAdded));
-      }
-      for (const line of lines) {
-        await engine.talk.say([{ text: line }], null, null);
-      }
-    },
+  // The six state words (EFFECTS: set-flag, quest, note, give, take, heal) share one handler: the change through core/effects.js,
+  // then each line it gives (a received line, "Quest added") as narration, one A each.
+  const effect = async (step) => {
+    const r = applyEffect(step, engine.state, engine.content);
+    const lines = r.lines.slice();
+    if (r.questAdded) {
+      lines.push(engine.content.texts.quest_added.replace('{name}', r.questAdded));
+    }
+    for (const line of lines) {
+      await engine.talk.say([{ text: line }], null, null);
+    }
+  };
+  // Rowan placed, walked or turned by a script (the night scene's bed and bedside) is where the game is: the state (a save, the
+  // hook's player) must say so too, not the cell he stood on before the script. Other people are not in the state.
+  const heroMoved = (who) => {
+    if (who !== engine.content.cast.hero.id) return;
+    const w = engine.actors.where(who);
+    if (w) setAt(engine.state, engine.map.current().id, w.x, w.y, w.facing);
+  };
+  const handlers = {
     // say: show pages through the talk box.
     say: async (step) => {
       await engine.talk.say(step.say, step.who ?? null, step.mood ?? null);
@@ -151,6 +93,7 @@ function handlersFor(engine) {
         const p = resolve(engine.content, step.at);
         if (p.map === engine.map.current().id) {
           await engine.actors.put(step.place, p.x, p.y, step.facing ?? p.facing, step.pose ?? null);
+          heroMoved(step.place);
         }
         // On another map: do nothing (the pack's places draw people when that map is entered).
       }
@@ -168,16 +111,20 @@ function handlersFor(engine) {
         }
         await engine.actors.walkTo(step.move, p.x, p.y);
       }
+      heroMoved(step.move);
     },
     // face: turn a person.
     face: async (step) => {
       engine.actors.face(step.face, step.dir);
+      heroMoved(step.face);
     },
     // travel: go to another map.
     travel: async (step) => {
       await engine.walk.enter(step.travel, engine.map.current().id);
-      if (step.travel.facing) {
-        engine.actors.face('rowan', step.travel.facing);
+      // The facing is the step's own key ({travel: 'map#place', facing}); step.travel is a string and has none.
+      if (step.facing) {
+        engine.actors.face(engine.content.cast.hero.id, step.facing);
+        heroMoved(engine.content.cast.hero.id);
       }
     },
     // scene: not a command — the runner asks it for run.
@@ -186,7 +133,11 @@ function handlersFor(engine) {
     sound: async () => {},  // replaced by audio.js (card V2MA)
     loop: async () => {},   // replaced by audio.js (card V2MA)
     cover: async () => {},  // replaced by cover page (card V2MA)
+    // open: a placeholder until the pages come (cards V2PA/V2PB); without it the bookshelf in Rowan's house threw "unknown command".
+    open: async () => {},
   };
+  for (const word of EFFECTS) handlers[word] = effect;
+  return handlers;
 }
 
 /**
@@ -208,7 +159,7 @@ export async function start() {
   fx = createFx(screen, draw, clock);
 
   // 4. Load content, create state, create RNG.
-  content = await loadContent(buildJson);
+  content = await loadContent(screen.getJson);
   state = newState(content.game, content.srd.rules);
   rng = makeRng(state.rng);
 

@@ -1,0 +1,13 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><link rel="icon" href="data:,"><title>The Cinder King (review page)</title>
+<!-- the real game as index.html starts it (main.js start() on the real data), with the Engine kept in window.__main.engine for the review tests. -->
+<base href="/">
+<style>html, body { margin: 0; height: 100%; background: #000; overflow: hidden; }</style></head>
+<body>
+<script src="/vendor/phaser.min.js"></script>
+<script type="module">
+window.__main = { engine: null, error: null };
+try { const { start } = await import('/main.js'); window.__main.engine = await start(); }
+catch (e) { window.__main.error = String(e && e.stack || e); console.error(e); }
+</script>
+</body></html>

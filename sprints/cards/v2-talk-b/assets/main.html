@@ -1,0 +1,14 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><link rel="icon" href="data:,"><title>The Cinder King (card test page)</title>
+<!-- the game as index.html starts it (main.js start()), but on the card's little game tree: every data file and picture is read from
+     assets/game/ (the <base>), the code from the build folder. window.__main.engine is the Engine start() resolves with. -->
+<base href="/plans/v2-talk-b/assets/game/">
+<style>html, body { margin: 0; height: 100%; background: #000; overflow: hidden; }</style></head>
+<body>
+<script src="/vendor/phaser.min.js"></script>
+<script type="module">
+window.__main = { engine: null, error: null };
+try { const { start } = await import('/main.js'); window.__main.engine = await start(); }
+catch (e) { window.__main.error = String(e && e.stack || e); console.error(e); }
+</script>
+</body></html>

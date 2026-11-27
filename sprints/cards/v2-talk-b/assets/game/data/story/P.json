@@ -1,0 +1,297 @@
+{
+ "pack": 1,
+ "chapter": "P",
+ "title": "A Small Place",
+ "note": "A test pack for the talk cards (v2-talk-b), grown from the walking cards' pack: the Prologue's people, gates, locks and door lines, plus talks, things that answer A, a scene and a trigger. Not the compiled pack.",
+ "flags": [
+  "storm-night",
+  "morning",
+  "road-open",
+  "chest-opened",
+  "fed",
+  "evening"
+ ],
+ "places": [
+  {
+   "who": "elder-maren",
+   "when": [
+    "storm-night",
+    "not:morning"
+   ],
+   "at": null
+  },
+  {
+   "who": "elder-maren",
+   "at": "brindlemere#maren-door",
+   "facing": "down"
+  },
+  {
+   "who": "pella-thrushcombe",
+   "at": "brindlemere#pond-bench",
+   "facing": "left"
+  }
+ ],
+ "talks": {
+  "elder-maren": [
+   {
+    "turn": true,
+    "greet": [
+     "Brindlemere has stood by its pond for three hundred years.",
+     "Orwyn was looking for you, Rowan. Down by the water."
+    ]
+   }
+  ],
+  "pella-thrushcombe": [
+   {
+    "when": "stage:lost-things:0",
+    "greet": [
+     "Rowan! Orwyn's lost his things in the wind.",
+     "Go and help him look, would you?"
+    ],
+    "mood": "worried",
+    "do": [
+     {
+      "quest": "lost-things",
+      "to": "advance"
+     }
+    ]
+   },
+   {
+    "greet": [
+     "Morning, Rowan. Up early, for once."
+    ],
+    "replies": [
+     {
+      "say": "What's that noise downstairs?",
+      "mood": "worried",
+      "pages": [
+       "Rats. Big ones, by the sound of it. Don't you go down there; I'll deal with it."
+      ]
+     },
+     {
+      "say": "Anything to eat?",
+      "mood": "happy",
+      "when": "not:fed",
+      "pages": [
+       "Bread and a heel of cheese. On the house... this once.",
+       {
+        "text": "You eat at the bar. It's good."
+       }
+      ],
+      "do": [
+       {
+        "set-flag": "fed"
+       }
+      ]
+     },
+     {
+      "say": "Seen anything of Orwyn's?",
+      "when": "stage:lost-things:1-3",
+      "pages": [
+       "A little bottle? There was something glinting in the grass across the road this morning. North side."
+      ]
+     },
+     {
+      "say": "See you, Pella",
+      "leave": true,
+      "pages": [
+       "Orwyn was in early, grumbling about the wind. He'll want you."
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "things": [
+  {
+   "id": "lost-coin",
+   "at": "brindlemere#reeds",
+   "sprite": "ui:coin",
+   "solid": false,
+   "show": "not:used:lost-coin",
+   "says": [
+    {
+     "once": true,
+     "pages": [
+      {
+       "text": "A coin, half in the mud."
+      }
+     ],
+     "do": [
+      {
+       "give": [],
+       "gold": 1
+      }
+     ]
+    },
+    {
+     "pages": [
+      {
+       "text": "Just mud now."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "old-chest",
+   "at": "rowan-house#chest",
+   "says": [
+    {
+     "when": "chest-opened",
+     "pages": [
+      {
+       "text": "Empty, but for the smell of cedar."
+      }
+     ]
+    },
+    {
+     "pages": [
+      {
+       "text": "Father's old chest."
+      },
+      {
+       "text": "Open it?"
+      }
+     ],
+     "choice": [
+      {
+       "say": "Yes",
+       "do": [
+        {
+         "set-flag": "chest-opened"
+        },
+        {
+         "say": [
+          {
+           "text": "The lid creaks open. It is empty."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "say": "Not now"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "scenes": {
+  "evening": [
+   {
+    "overlay": "night"
+   },
+   {
+    "say": [
+     {
+      "text": "The sun is going down over the pond."
+     }
+    ]
+   },
+   {
+    "set-flag": "evening"
+   },
+   {
+    "fade": "in"
+   }
+  ]
+ },
+ "triggers": [
+  {
+   "id": "home-again",
+   "on": "enter",
+   "map": "brindlemere",
+   "from": "rowan-house",
+   "when": "chest-opened",
+   "once": true,
+   "run": "evening"
+  }
+ ],
+ "quests": {
+  "lost-things": {
+   "name": "Lost Things",
+   "kind": "side",
+   "chapter": "P",
+   "giver": "orwyn"
+  }
+ },
+ "journal": [],
+ "gates": [
+  {
+   "map": "brindlemere",
+   "exit": "east",
+   "to": "rowan-house#door",
+   "block": "east-gate",
+   "until": "road-open",
+   "line": "Hmm... the Thornwood road. Brother Tobin's graveyard is in there, and the old crypt. Not a place to wander on my own."
+  },
+  {
+   "map": "brindlemere",
+   "exit": "north",
+   "until": "chapter-2",
+   "line": "The north road. Father took this way, two winters ago. Days of walking, and I've nothing packed."
+  },
+  {
+   "map": "brindlemere",
+   "exit": "south",
+   "until": "chapter-2",
+   "line": "Willowfen. Reeds, mud and midges... and worse, people say. No thank you."
+  },
+  {
+   "map": "brindlemere",
+   "exit": "west",
+   "until": "chapter-2",
+   "line": "The coast road. Wreckers out that way, Pella says. And I'd never be back before dark."
+  }
+ ],
+ "locks": [
+  {
+   "door": "rowan-house#door",
+   "when": [
+    "storm-night",
+    "not:morning"
+   ],
+   "line": "Listen to it out there. Orwyn's right: no one's going anywhere tonight."
+  }
+ ],
+ "doors": {
+  "*": {
+   "line": {
+    "new": "Nobody home."
+   }
+  },
+  "brindlemere#barn": {
+   "line": {
+    "new": "The barn is barred from inside."
+   }
+  }
+ },
+ "lights": [
+  {
+   "map": "brindlemere",
+   "when": [
+    "storm-night",
+    "not:morning"
+   ],
+   "overlay": "storm"
+  },
+  {
+   "map": "rowan-house",
+   "when": [
+    "storm-night",
+    "not:morning"
+   ],
+   "overlay": "storm-indoor"
+  }
+ ],
+ "encounters": [],
+ "texts": {},
+ "start": [
+  {
+   "quest": "lost-things",
+   "to": "on"
+  }
+ ]
+}

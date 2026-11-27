@@ -53,6 +53,8 @@ export function createRunner(handlers, cond, input) {
 
   async function runRun(step) {
     const sceneSteps = await handlers.scene(step.run);
+    // A scene id the pack does not have would otherwise fail later as "undefined is not iterable", naming nothing.
+    if (!Array.isArray(sceneSteps)) throw new Error('unknown scene: "' + step.run + '"');
     await runInPlace(sceneSteps);
   }
 

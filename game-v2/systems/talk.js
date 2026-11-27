@@ -97,6 +97,8 @@ export function createTalk(engine) {
   /** Show a list of pages. Resolves when the last page is turned with A. */
   async function say(pages, who, mood) {
     claim();
+    // A string here would be shown one letter a page.
+    if (!Array.isArray(pages)) throw new Error('pages is not a list: ' + JSON.stringify(pages));
     if (pages.length === 0) return;
 
     // Set only once a page is drawn, so an A pressed before that does nothing.
@@ -110,7 +112,9 @@ export function createTalk(engine) {
           t();
         }
       },
-      busy() { return false; }
+      // Busy until the page is drawn (a portrait may still be loading): the hook's idle must not say "waiting for a key" while an A
+      // would be dropped.
+      busy() { return !turn; }
     };
     engine.input.push(mode);
     openFlag = true;
@@ -160,7 +164,7 @@ export function createTalk(engine) {
           pick(n - 1); // the last reply is the way to leave
         }
       },
-      busy() { return false; }
+      busy() { return !drawn; } // as say: busy until the box and its replies are drawn
     };
     engine.input.push(mode);
     openFlag = true;

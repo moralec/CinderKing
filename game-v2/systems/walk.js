@@ -64,6 +64,19 @@ export function createWalk(engine) {
     }
   };
 
+  // After every script the walk runs (a thing's entry, a talk's script, a reply's do), the same four things: the triggers it queued
+  // (the map a script travelled to) run now; places, things, blocks and light are worked out again; the HUD shows what a give or a
+  // take changed (a talk can hand over gold or XP as well as a thing); and a script that travelled leaves the screen black (enter
+  // does not fade in while a script runs), so it fades in here when it ends, as DESIGN 4.3 says ("or ends").
+  const afterScript = async () => {
+    if (engine.triggers && !engine.runner.running() && engine.triggers.waiting() > 0) {
+      await engine.triggers.drain();
+    }
+    await refresh();
+    if (engine.hud) await engine.hud.refresh();
+    if (engine.fx.isBlack() && !engine.runner.running()) await engine.fx.fade('in');
+  };
+
   /**
    * Enter a map by reference 'map#name'.
    * @param {string} ref – place reference like 'brindlemere#rowan'.
@@ -121,16 +134,22 @@ export function createWalk(engine) {
    * @returns {Promise<void>}
    */
   const press = async (action) => {
+    // While busy nothing else starts (a drain here would run a script under a step or a fade); an arrow is kept only if Rowan is
+    // mid-step (see `pending`).
+    if (_busy) {
+      if (stepping && ['up', 'down', 'left', 'right'].includes(action)) pending = action;
+      return;
+    }
+
     // A press while triggers wait: drain them and do nothing else.
     if (engine.triggers && engine.triggers.waiting() > 0 && !engine.runner.running()) {
-      await engine.triggers.drain();
-      await refresh();
+      _busy = true;
+      try { await afterScript(); } finally { _busy = false; }
       return;
     }
 
     // A on a thing: run its first true entry (step 601).
     if (action === 'a') {
-      if (_busy) return Promise.resolve();
       _busy = true;
       try {
         const rowan = engine.actors.where('rowan');
@@ -158,10 +177,7 @@ export function createWalk(engine) {
             const { page, mood, next } = lineFor(t, turn(state, who));
             setTurn(state, who, next);
             await engine.runner.run([{ say: [page], who, mood }]);
-            if (engine.triggers && !engine.runner.running() && engine.triggers.waiting() > 0) {
-              await engine.triggers.drain();
-            }
-            await refresh();
+            await afterScript();
             return;
           }
           // 4. No replies: greeting + do
@@ -169,10 +185,7 @@ export function createWalk(engine) {
             const script = [{ say: t.greet, who, mood: t.mood ?? null }];
             if (t.do) { script.push(...t.do); }
             await engine.runner.run(script);
-            if (engine.triggers && !engine.runner.running() && engine.triggers.waiting() > 0) {
-              await engine.triggers.drain();
-            }
-            await refresh();
+            await afterScript();
             return;
           }
           // 5. Replies: loop until leave or no shown replies
@@ -196,10 +209,7 @@ export function createWalk(engine) {
               }
               if (r.do) {
                 await engine.runner.run(r.do);
-                if (engine.triggers && !engine.runner.running() && engine.triggers.waiting() > 0) {
-                  await engine.triggers.drain();
-                }
-                await refresh();
+                await afterScript();
               }
               if (r.leave) break;
               pages = [t.greet[t.greet.length - 1]];
@@ -214,10 +224,7 @@ export function createWalk(engine) {
               }
             }
           }
-          if (engine.triggers && !engine.runner.running() && engine.triggers.waiting() > 0) {
-            await engine.triggers.drain();
-          }
-          await refresh();
+          await afterScript();
           return;
         }
         // o.kind === 'thing'
@@ -254,13 +261,7 @@ export function createWalk(engine) {
         if (e.once) {
           markUsed(engine.state, thing.id);
         }
-        if (engine.triggers && !engine.runner.running() && engine.triggers.waiting() > 0) {
-          await engine.triggers.drain();
-        }
-        await refresh();
-        if (engine.hud) {
-          await engine.hud.refresh();
-        }
+        await afterScript();
       } finally {
         _busy = false;
       }
@@ -270,12 +271,6 @@ export function createWalk(engine) {
     // a, b, start do nothing in this part.
     const dir = ['up', 'down', 'left', 'right'].includes(action) ? action : null;
     if (!dir) return;
-
-    // While busy, the press is kept only if Rowan is mid-step (see `pending`).
-    if (_busy) {
-      if (stepping) pending = dir;
-      return;
-    }
 
     _busy = true;
     try {

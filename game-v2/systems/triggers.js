@@ -36,11 +36,16 @@ export function createTriggers(engine) {
         return currentDrain;
       }
       const runNext = async () => {
-        while (queue.length > 0) {
-          const script = queue.shift();
-          await engine.runner.run(script);
+        // finally: a script that throws must not leave this drain in place, or every later drain() would hand back the same
+        // rejected promise, the queue would never empty and the walk (which drains on every press while scripts wait) would lock.
+        try {
+          while (queue.length > 0) {
+            const script = queue.shift();
+            await engine.runner.run(script);
+          }
+        } finally {
+          currentDrain = null;
         }
-        currentDrain = null;
       };
       currentDrain = runNext();
       return currentDrain;
