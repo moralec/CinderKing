@@ -91,16 +91,11 @@ export const REPLAY = [
     const s2 = await st();
     H.must(JSON.stringify(s2) === JSON.stringify(s0), `after a page reload actions.load() gave ${JSON.stringify(s2)}, saved ${JSON.stringify(s0)}`);
   } },
-  { id: 'R3-20', what: 'the town edge leads to the forest and back', run: async (t, H) => {
-    H.portals(['door', 'exit', 'toForest', 'toTown', 'crypt', 'cryptExit']);
-    const start = await H.pos();
-    H.must(await H.through('toForest'), 'walking onto landmarks.toForest did not change the map');
-    const f = await H.pos();
-    H.must(await H.through('toTown'), `in the forest (${f.map}) walking onto landmarks.toTown did not change the map`);
-    const back = await H.pos(); H.must(back.map === start.map, `toTown led to ${back.map}, not ${start.map}`);
-  } },
+  // R3-21 before R3-20 (25 Nov): in the Prologue the town's exits stay closed until Elder Maren gives her quest (card CK-71)
   { id: 'R3-21', what: 'the quest giver starts the quest: stage 0 -> 1', run: async (t, H) => {
     H.portals(['door', 'exit', 'toForest', 'toTown', 'crypt', 'cryptExit']);
+    // the giver's quest waits for the end of the Prologue (card CK-71, data "until"): that is set up, not played here
+    await H.ev('window.T && T.ready ? T.ready(window.__game.quests.main[0].id) : true', null);
     const s0 = await H.ev('window.__game.quest.stage', null);
     const g = await H.lm('giver'); H.must(g, 'landmarks.giver missing');
     const r = await H.walkTo(g.x, g.y, true); H.must(r.ok, 'cannot reach the quest giver: ' + r.why);
@@ -108,5 +103,17 @@ export const REPLAY = [
     let pages = 0; for (let i = 0; i < 14 && (await H.ev('window.__game.dialogueOpen', false)); i++) { pages++; await H.A(300); }
     const s1 = await H.ev('window.__game.quest.stage', null);
     H.must(s0 === 0 && s1 === 1 && pages >= 2, `talking to the quest giver: ${pages} page(s), quest.stage ${s0} -> ${s1} (wanted >= 2 pages and 0 -> 1)`);
+  } },
+  { id: 'R3-20', what: 'the town edge leads to the forest and back', run: async (t, H) => {
+    H.portals(['door', 'exit', 'toForest', 'toTown', 'crypt', 'cryptExit']);
+    // in the Prologue the exits stay closed until Elder Maren gives her quest (card CK-71): start it first, as a player would
+    if ((await H.ev('window.__game.quest.stage', null)) === 0) { await H.ev('window.T && T.ready ? T.ready(window.__game.quests.main[0].id) : true', null); const g = await H.lm('giver');
+      if (g) { const r = await H.walkTo(g.x, g.y, true); if (r.ok) { await H.face(g.x, g.y); await H.A(600);
+        for (let i = 0; i < 14 && (await H.ev('window.__game.dialogueOpen', false)); i++) await H.A(300); } } }
+    const start = await H.pos();
+    H.must(await H.through('toForest'), 'walking onto landmarks.toForest did not change the map');
+    const f = await H.pos();
+    H.must(await H.through('toTown'), `in the forest (${f.map}) walking onto landmarks.toTown did not change the map`);
+    const back = await H.pos(); H.must(back.map === start.map, `toTown led to ${back.map}, not ${start.map}`);
   } },
 ];

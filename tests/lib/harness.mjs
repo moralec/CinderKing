@@ -11,28 +11,30 @@ import fs from 'node:fs';
 import path from 'node:path';
 import zlib from 'node:zlib';
 import * as D from './driver.mjs';
-import { ADAPTER, BOOTED } from './adapter.mjs';
+import { ADAPTER, BOOTED, ADAPTER_V2, BOOTED_V2 } from './adapter.mjs';
+import { loadV2, shapeOld } from './v2data.mjs';
 
 /** the keys of the game (README of the game: arrows move, Space or Z is A, Escape or X is B, Enter is START) */
 export const KEY = { A: 'Space', B: 'Escape', START: 'Enter', up: 'ArrowUp', down: 'ArrowDown', left: 'ArrowLeft', right: 'ArrowRight' };
-export const VIEW = { w: 256, h: 192, map: 144, box: 140 };   // the canvas; the map view is its top 144 rows, the status strip the rest
+export const VIEW = { w: 256, h: 192, map: 144, box: 140 };   // the canvas before card CK-161 (256 x 192; the map view its top 144 rows, the status strip the rest);
+// from CK-161 the game says its size in js/screen.js (SCREEN = { W, H, MAP }): in the page read it with T.view(), which falls back to VIEW
 export const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.json': 'application/json', '.png': 'image/png',
   '.md': 'text/plain', '.txt': 'text/plain', '.woff2': 'font/woff2', '.ttf': 'font/ttf', '.css': 'text/css', '.svg': 'image/svg+xml' };
 
 /** Serve a folder on a free local port. Returns { url, port, close() }. */
-export async function serve(dir) {
+export async function serve(dir, { page = 'index.html', overlay = {} } = {}) {
   const root = path.resolve(dir);
   const server = http.createServer((req, res) => {
-    const f = path.join(root, decodeURIComponent(req.url.split(/[?#]/)[0]));
-    if (!f.startsWith(root) || !fs.existsSync(f) || fs.statSync(f).isDirectory()) { res.writeHead(404); res.end(); return; }
+    const rel = decodeURIComponent(req.url.split(/[?#]/)[0]), f = overlay[rel] || path.join(root, rel);   // overlay: a built file served from elsewhere (--bundle)
+    if ((!overlay[rel] && !f.startsWith(root)) || !fs.existsSync(f) || fs.statSync(f).isDirectory()) { res.writeHead(404); res.end(); return; }
     res.writeHead(200, { 'Content-Type': TYPES[path.extname(f)] || 'application/octet-stream', 'Cache-Control': 'no-store' });
     fs.createReadStream(f).pipe(res);
   });
   await new Promise((r) => server.listen(0, '127.0.0.1', r));
   const port = server.address().port;
-  return { port, url: `http://127.0.0.1:${port}/index.html`, close: () => new Promise((r) => { server.closeAllConnections?.(); server.close(() => r()); }) };
+  return { port, url: `http://127.0.0.1:${port}/${page}`, close: () => new Promise((r) => { server.closeAllConnections?.(); server.close(() => r()); }) };
 }
 
 // ---------------------------------------------------------------------------------------------------------------------------
@@ -61,8 +63,11 @@ const HELPERS = `window.T = {
     return bad; },
   offscreen() { const W = window.game.scale.width, H = window.game.scale.height;
     return T.texts().filter(a => a.scene === 'UI' && (a.x < 0 || a.y < 0 || a.x + a.w > W || a.y + a.h > H)).map(a => JSON.stringify(a.text.slice(0, 24)) + ' at ' + a.x + ',' + a.y + ' size ' + a.w + 'x' + a.h); },
-  // texts of the view that run below the text area: every box of the view (dialogue, menu, shop, battle log) ends at y ${VIEW.box}
-  spills() { return T.texts().filter(a => a.scene === 'UI' && a.y < ${VIEW.map} && a.y + a.h > ${VIEW.box} + 1).map(a => JSON.stringify(a.text.slice(0, 24)) + ' ends at y ' + (a.y + a.h) + ', below its box'); },
+  // texts of the view that run below the text area: every box of the view (dialogue, menu, shop, battle log) ends at y view().box
+  // the canvas and the map view of this build: { w, h, map, box } (card CK-161: js/screen.js; older builds: VIEW)
+  view() { const S = typeof SCREEN === 'object' ? SCREEN : null, w = window.game.scale.width, h = window.game.scale.height, map = S ? S.MAP : ${VIEW.map};
+    return { w, h, map, panel: S && S.PANEL != null ? S.PANEL : map, box: map - 4, strip: map < h }; },
+  spills() { const V = T.view(); return T.texts().filter(a => a.scene === 'UI' && a.y < V.map && a.y + a.h > V.box + 1).map(a => JSON.stringify(a.text.slice(0, 24)) + ' ends at y ' + (a.y + a.h) + ', below its box'); },
   // the pictures drawn right now: [{ scene, key, frame, x, y, w, h, scale, depth }] (x, y = the top left corner on the canvas of its scene)
   sprites() { const out = [], walk = (o, key, depth) => { if (!o.visible || o.alpha === 0) return;
       if (o.type === 'Container') { for (const c of o.list) walk(c, key, o.depth); return; }
@@ -106,9 +111,9 @@ const HELPERS = `window.T = {
     while (todo.length) { const [cx, cy] = todo.pop(); for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { const nx = cx + dx, ny = cy + dy, k = nx + ',' + ny;
       if (nx < 0 || ny < 0 || nx >= m.width || ny >= m.height || seen.has(k) || g.blocked(nx, ny)) continue; seen.add(k); todo.push([nx, ny]); } }
     return seen; },
-  // close whatever is open, through the hook; a battle is ended with winBattle (set-up only)
+  // close whatever is open, through the hook; a battle is ended with winBattle (set-up only); Rowan's replies (card CK-96) are left with B
   shut() { const g = window.__game, a = g.actions;
-    for (let i = 0; i < 400; i++) { if (g.dialogueOpen) a.pressA(); else if (g.shop) a.pressB(); else if (g.battle && g.battle.active) { if (!a.winBattle()) a.pressA(); }
+    for (let i = 0; i < 400; i++) { if (g.dialogueOpen) { if (typeof Talk === "object" && Talk.choosing && Talk.choosing()) a.pressB(); else a.pressA(); } else if (g.shop) a.pressB(); else if (g.battle && g.battle.active) { if (!a.winBattle()) a.pressA(); }
       else if (g.menuOpen) a.pressB(); else return true; } return false; },
   // set-up play through the hook: face a thing, press A, read every page; fights end at once (winBattle) unless fight = false
   async hookPress(at, fight = true) { const g = window.__game, s = await T.standBy(at); await g.actions.move(s.dir, 1); await T.sleep(20);
@@ -117,14 +122,78 @@ const HELPERS = `window.T = {
       else if (g.battle && g.battle.active) { if (!fight) break; g.actions.winBattle(); await T.sleep(20); } else if (!TA.idle()) await T.sleep(20); else break; }
     return pages; },
   quest(kind, i) { return window.__game.quests[kind][i]; },
+  // set-up: a quest that waits for the story (its data "until", card CK-71: Maren's and Pella's wait for the end of the Prologue) is
+  // made startable: "done:<quest>" marks that quest done, any other flag is set. Builds with no "until" are left as they are.
+  ready(id) { if (typeof Closed !== 'object' || typeof Tales !== 'object') return true; const q = Tales.all().find((x) => x.id === id), u = q && q.until;
+    if (!u || Closed.reached(u)) return true; const m = /^done:(.+)$/.exec(u);
+    if (m) { const p = Tales.all().find((x) => x.id === m[1]); if (p && Tales.isFirst(p)) G.quest.stage = p.steps.length; else if (p) G.quests[p.id] = p.steps.length; }
+    else if (!G.quest.flags.includes(u)) G.quest.flags.push(u);
+    if (typeof World === 'object' && World.refresh) World.refresh(); return Closed.reached(u); },
   // set-up: play quest kind/i through the hook from its current stage up to (not including) step upto (default: to the end)
-  async hookPlay(kind, i, upto) { const q = () => T.quest(kind, i), end = upto == null ? q().steps.length : upto;
+  async hookPlay(kind, i, upto) { const q = () => T.quest(kind, i), end = upto == null ? q().steps.length : upto; if (q().stage === 0) T.ready(q().id);
     for (let k = q().stage; k < end; k++) { const st = q().steps[k]; await T.hookPress(st.at); T.shut();
       if (q().stage !== k + 1) throw new Error('set-up: quest ' + q().id + ' step ' + (k + 1) + ' (' + st.type + ') did not advance through the hook (stage ' + q().stage + ')'); }
     return true; },
 };`;
 
-function decodePng(buf) {   // 8-bit RGB/RGBA, non-interlaced (Chromium screenshots)
+// On a v2 build (game-v2/) the same window.T, answered from the hook: what is drawn is window.__game.drawn() (text rows with their
+// boxes, picture parts with theirs), the screen is window.__game.screen. Nothing here names Phaser or any engine variable.
+const HELPERS_V2 = `Object.assign(window.T, {
+  scenes() { return []; },
+  all() { const g = window.__game; return g && typeof g.drawn === 'function' ? g.drawn() : []; },
+  texts() { return T.all().filter(x => typeof x.text === 'string' && x.text.trim()).map(x => ({ scene: 'UI', layer: x.layer, depth: x.layer, text: x.text,
+    rows: Array.isArray(x.rows) ? x.rows : String(x.text).split('\\n'), x: Math.round(x.x), y: Math.round(x.y), w: Math.round(x.w), h: Math.round(x.h) })); },
+  sprites() { return T.all().filter(x => x.kind).map(x => ({ scene: 'UI', layer: x.layer, depth: x.layer, kind: x.kind, key: x.id, frame: x.frame ?? null,
+    x: Math.round(x.x), y: Math.round(x.y), w: Math.round(x.w), h: Math.round(x.h) })); },
+  // no status strip on a v2 build: the HUD lies over the map (card CK-161B); a box ends 4 px above the screen's bottom
+  view() { const s = window.__game.screen; return { w: s.w, h: s.h, map: s.h, panel: s.h, box: s.h - 4, strip: false, scale: s.scale }; },
+  offscreen() { const V = T.view(); return T.texts().filter(a => a.x < 0 || a.y < 0 || a.x + a.w > V.w || a.y + a.h > V.h).map(a => JSON.stringify(a.text.slice(0, 24)) + ' at ' + a.x + ',' + a.y + ' size ' + a.w + 'x' + a.h); },
+  spills() { return []; },
+  // the words of a layer as drawn, top to bottom (the conversation box is the layer 'box')
+  layerText(layer) { return T.texts().filter(t => t.layer === layer).sort((a, b) => a.y - b.y || a.x - b.x).map(t => t.text).join('\\n'); },
+  // a cell Rowan cannot step on: the hook's blocked(x, y) on the current map when it has one; else the map file's walk grid (solid,
+  // water, doors) and the people the hook says stand there (places)
+  cellBlocked(map, x, y) { const g = window.__game, d = T.v2data && T.v2data.grids[map];
+    if (typeof g.blocked === 'function' && g.player && g.player.map === map) return !!g.blocked(x, y);
+    if (!d || x < 0 || y < 0 || x >= d.w || y >= d.h) return true; const k = d.walk[y * d.w + x]; if (k === 2 || k === 3 || k === 4) return true;
+    return (g.places || []).some(p => p.x === x && p.y === y); },
+  portals(map) { const d = T.v2data && T.v2data.grids[map], out = new Set(); if (d) for (const c of d.portals) out.add(c); return out; },
+  async standBy(at) { if (!at || at.map == null) throw new Error('set-up: the target has no place (at = ' + JSON.stringify(at) + ')');
+    const ports = T.portals(at.map), opts = [['up', 0, 1], ['down', 0, -1], ['left', 1, 0], ['right', -1, 0]];
+    for (const pass of [0, 1]) for (const [dir, dx, dy] of opts) { const x = at.x + dx, y = at.y + dy;
+      if (T.cellBlocked(at.map, x, y) || (pass === 0 && ports.has(x + ',' + y))) continue; await T.go(at.map, x, y); return { x, y, dir }; }
+    throw new Error('no free tile next to ' + at.map + ' ' + at.x + ',' + at.y); },
+  reach(x, y) { const g = window.__game, map = g.player.map, d = T.v2data.grids[map], seen = new Set([x + ',' + y]), todo = [[x, y]];
+    while (todo.length) { const [cx, cy] = todo.pop(); for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { const nx = cx + dx, ny = cy + dy, k = nx + ',' + ny;
+      if (seen.has(k) || T.cellBlocked(map, nx, ny)) continue; seen.add(k); todo.push([nx, ny]); } }
+    return seen; },
+  state() { const g = window.__game, q = g.player || {}, h = TA.hero() || {}, b = g.battle || null;
+    return { map: q.map ?? null, x: q.x ?? null, y: q.y ?? null, facing: q.facing ?? null, mode: g.mode ?? null, dialogue: !!g.dialogueOpen, page: g.lastMessage ?? null,
+      menu: !!g.menuOpen, shop: g.shop ? g.shop.npc || true : null, battle: !!(b && b.active), result: b ? b.result : null,
+      foe: b && b.enemy ? { id: b.enemy.id, name: b.enemy.name, hp: b.enemy.hp, maxHp: b.enemy.maxHp } : null, log: b && b.log ? b.log.length : 0,
+      hp: h.hp ?? null, maxHp: h.maxHp ?? null, level: h.level ?? null, xp: h.xp ?? null, ac: h.ac ?? null, gold: g.gold ?? null, won: !!g.won, idle: TA.idle() }; },
+  // set-up: Rowan to a map (its first door's out cell, from the data) or to a cell of it: actions.travel takes a 'map#name' or a
+  // saved place {map, x, y, facing} (hook.js part 4 -> walk.enter, systems/walk.js part 3c)
+  async go(map, x, y) { const a = window.__game.actions || {}; if (typeof a.travel !== 'function') throw new Error('set-up: the hook has no actions.travel (engine v2 gap: hook.js part 4, card v2-m4-a step 704)');
+    const e = (T.v2data && T.v2data.entries[map]) || null; if (x == null && !e) throw new Error('set-up: no place to enter the map ' + map + ' by (no door with an out cell in its file)');
+    const r = await a.travel(x == null ? { map, x: e.x, y: e.y, facing: e.facing || 'down' } : { map, x, y, facing: 'down' });
+    if (r === false) throw new Error('set-up: travel(' + [map, x, y].filter(v => v != null).join(', ') + ') returned false');
+    if (!(await T.until(() => TA.idle() && window.__game.player && window.__game.player.map === map, 5000))) throw new Error('set-up: after travel to ' + map + ' the game never became idle there');
+    await T.sleep(30); return true; },
+});`;
+
+/** what the in-page helpers of a v2 build know of the data: each map's walk grid, doors and exits (portals), and a cell to enter it by */
+function pageData(D) {
+  const entries = {}, grids = {};
+  for (const m of Object.values(D.maps || {})) {
+    const d = m.doors.find((q) => q.out), facing = d ? (d.out.y > d.y ? 'down' : d.out.y < d.y ? 'up' : d.out.x > d.x ? 'right' : 'left') : null;
+    if (d) entries[m.id] = { x: d.out.x, y: d.out.y, facing };
+    grids[m.id] = { w: m.w, h: m.h, walk: m.walk || [], portals: [...m.doors.map((q) => q.x + ',' + q.y), ...m.exits.flatMap((e) => e.cells.map(([x, y]) => x + ',' + y))] };
+  }
+  return { entries, grids };
+}
+
+export function decodePng(buf) {   // 8-bit RGB/RGBA, non-interlaced (Chromium screenshots)
   let q = 8, w = 0, h = 0, ct = 0; const idat = [];
   while (q < buf.length) { const len = buf.readUInt32BE(q), type = buf.toString('ascii', q + 4, q + 8), data = buf.subarray(q + 8, q + 8 + len);
     if (type === 'IHDR') { w = data.readUInt32BE(0); h = data.readUInt32BE(4); ct = data[9]; } else if (type === 'IDAT') idat.push(data); else if (type === 'IEND') break;
@@ -145,11 +214,13 @@ const short = (errs) => [...new Set(errs)].slice(0, 4).join(' | ').slice(0, 900)
 
 /** One browser with one page on a served game folder. `await Session.start(dir)`, then s.t is the test context. */
 export class Session {
-  static async start(dir, { viewport = { width: 1024, height: 768 } } = {}) {
+  /** opts.v2: an engine-v2 build (read through window.__game only); opts.page: the page to open (index.html, or index-bundle.html for
+   *  --bundle); opts.overlay: { '/path': file } served instead of the folder's own file (a bundle built elsewhere) */
+  static async start(dir, { viewport = { width: 1024, height: 768 }, v2 = false, page = 'index.html', overlay = {}, data = null } = {}) {
     const s = new Session();
-    s.dir = path.resolve(dir);
-    if (!fs.existsSync(path.join(s.dir, 'index.html'))) throw new Error(`no index.html in ${s.dir}`);
-    s.server = await serve(s.dir);
+    s.dir = path.resolve(dir); s.v2 = !!v2; s.pageFile = page; s.v2data = v2 && data ? pageData(data) : { entries: {}, grids: {} };
+    if (!fs.existsSync(path.join(s.dir, page))) throw new Error(`no ${page} in ${s.dir}`);
+    s.server = await serve(s.dir, { page, overlay });
     s.browser = await D.launch(viewport);
     s.page = null; s.errMark = 0;
     s.t = s.context();
@@ -163,7 +234,7 @@ export class Session {
   context() {
     const s = this;
     const t = {
-      D, dir: s.dir, url: s.server.url, notes: [], data: {},
+      D, dir: s.dir, url: s.server.url, v2: s.v2, notes: [], data: {},
       /** evaluate a JS expression in the page (promises are awaited); returns its value as JSON */
       ev: (expr, timeout = 60000) => D.evaluate(s.page, `(async () => (${expr}))()`, { timeout }),
       must(cond, msg) { if (!cond) throw new Error(msg); },
@@ -175,11 +246,19 @@ export class Session {
         const url = s.server.url + (query ? '?' + query : '');
         if (!s.page) s.page = await D.openPage(s.browser, url, { timeout: 20000 }); else await D.navigate(s.page, url, 20000);
         if (clear) { await D.tryEval(s.page, 'localStorage.clear()'); await D.navigate(s.page, url, 20000); }
+        if (s.v2) {   // engine v2: ready through the hook; the helpers answer from the hook only
+          const ok2 = await D.waitFor(s.page, BOOTED_V2, 15000);
+          if (!ok2) throw new Error('the v2 game did not become ready (window.__game.ready) within 15 s' + (s.errors().length ? '; page errors: ' + short(s.errors()) : '; no page error'));
+          await D.wait(200); await D.evaluate(s.page, ADAPTER_V2); await D.evaluate(s.page, HELPERS); await D.evaluate(s.page, HELPERS_V2);
+          await D.evaluate(s.page, `window.T.v2data = ${JSON.stringify(s.v2data)}; true`); return; }
         const ok = await D.waitFor(s.page, BOOTED, 10000);
         if (!ok) throw new Error('the game did not start within 10 s' + (s.errors().length ? '; page errors: ' + short(s.errors()) : '; no page error: is a script tag missing or out of order?'));
         await D.wait(200); await D.evaluate(s.page, ADAPTER); await D.evaluate(s.page, HELPERS); },
       /** a new game, past the title as a player gets past it: START until the title is gone */
-      async play(opts) { await t.open(opts); await t.pastTitle(); await t.readAll(); },   // readAll: an intro told in dialogue pages
+      async play(opts) { await t.open(opts); await t.pastTitle(); await t.pastIntro(); await t.readAll();   // readAll: an intro told in dialogue pages
+        if (s.v2) for (let i = 0; i < 4 && ((await t.ev('TA.intro() || !!window.__game.dialogueOpen'))); i++) { await t.pastIntro(); await t.readAll(); } },   // v2: the start script's pages, then the cover
+      /** the story's opening (drawn over the map, not a dialogue) read through with A, so a test starts on the map */
+      async pastIntro(max = 12) { for (let i = 0; i < max && (await t.ev('TA.intro()')); i++) await t.A(150); },
       async pastTitle() { for (let i = 0; i < 4 && (await t.ev('T.onTitle()')); i++) { await t.START(); await sleep(150); }
         if (await t.ev('T.onTitle()')) throw new Error('START does not leave the title screen');
         await t.ev('T.idle()'); },
@@ -188,6 +267,7 @@ export class Session {
       A: (after) => t.key(KEY.A, 45, after), B: (after) => t.key(KEY.B, 45, after), START: (after) => t.key(KEY.START, 45, after),
       /** one tap of an arrow: one step on the map (or a turn towards a blocked tile), one row in a list. Lists take a move every 170 ms. */
       async arrow(dir, after = 200) {
+        if (s.v2 && !(await t.ev('!!window.__game.player'))) { await D.keyDown(s.page, KEY[dir]); await sleep(110); await D.keyUp(s.page, KEY[dir]); await sleep(after); return false; }   // v2 before hook part 2: no player to watch
         const before = await t.ev(`(() => { const q = window.__game.player; return q.x + ',' + q.y + ',' + q.map + ',' + q.facing; })()`);
         await D.keyDown(s.page, KEY[dir]);
         const t0 = Date.now(); let moved = false;
@@ -215,10 +295,10 @@ export class Session {
         return pages; },
       // ---- pictures ----
       shot: (file) => D.screenshot(s.page, file),
-      /** one screenshot: at(x, y) = the colour [r, g, b] of canvas pixel x, y (the canvas is 256 x 192) */
+      /** one screenshot: at(x, y) = the colour [r, g, b] of canvas pixel x, y (canvas pixels: 256 x 192, or SCREEN from card CK-161) */
       async grab() {
         const r = await D.evaluate(s.page, `(() => { const b = document.querySelector('canvas').getBoundingClientRect(); return { x: b.left, y: b.top, w: b.width, h: b.height }; })()`);
-        const img = decodePng(await D.screenshot(s.page)), k = r.w / VIEW.w;
+        const img = decodePng(await D.screenshot(s.page)), k = r.w / ((await D.evaluate(s.page, s.v2 ? 'window.__game.screen.w' : 'window.game.scale.width')) || VIEW.w);
         return { at(x, y) { const sx = Math.min(img.w - 1, Math.floor(r.x + (x + 0.5) * k)), sy = Math.min(img.h - 1, Math.floor(r.y + (y + 0.5) * k)), o = (sy * img.w + sx) * img.bpp; return [img.px[o], img.px[o + 1], img.px[o + 2]]; } }; },
       /** the share of canvas pixels of a box [x, y, w, h] for which test([r, g, b]) holds */
       async share(box, test) { const g = await t.grab(), [x0, y0, w, h] = box; let n = 0, k = 0;
@@ -236,7 +316,7 @@ export class Session {
           hist[((R >> 5) << 6) | ((G >> 5) << 3) | (B >> 5)]++; sum += L; s2 += L * L; k++; }
         const n = k || 1; for (let i = 0; i < 512; i++) hist[i] /= n;
         return { hist, flat: Math.max(...hist), bins: hist.filter((v) => v > 0.01).length, distinct: hist.filter((v) => v > 0.002).length, sd: Math.sqrt(Math.max(0, s2 / n - (sum / n) ** 2)) }; },
-      page: () => s.page, errors: () => s.errors(),
+      page: () => s.page, errors: () => s.errors(), session: s,
     };
     return t;
   }
@@ -244,7 +324,9 @@ export class Session {
 
 // ---------------------------------------------------------------------------------------------------------------------------
 // The game's data, read from disk: the truth the suite checks the game against.
-export function loadData(dir) {
+export function loadData(dir, { v2 = null } = {}) {
+  // an engine-v2 build (data/game.json, or a folder with no data/world.json when --v2 asks): its files in the one shape (lib/v2data.mjs)
+  if (v2 === true || (v2 == null && fs.existsSync(path.join(dir, 'data/game.json')))) return loadV2(dir);
   const j = (f) => JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8'));
   const opt = (f) => (fs.existsSync(path.join(dir, f)) ? j(f) : null);
   const world = j('data/world.json'), monsters = j('data/srd/monsters.json').monsters, items = j('data/srd/items.json').items, rules = j('data/srd/rules.json');
@@ -254,5 +336,7 @@ export function loadData(dir) {
   const thing = { ...Object.fromEntries((world.quest_items || []).map((i) => [i.id, i])), ...item };
   const quests = [...world.quests.main.map((q, i) => ({ ...q, kind: 'main', index: i })), ...world.quests.side.map((q, i) => ({ ...q, kind: 'side', index: i }))];
   const nameOf = (id) => (thing[id] ? thing[id].name : id);
-  return { dir, world, monsters, items, rules, sprites, defeat, portraits, attribution, mon, item, thing, quests, nameOf };
+  const D = { dir, world, monsters, items, rules, sprites, defeat, portraits, attribution, mon, item, thing, quests, nameOf };
+  D.shape = shapeOld(D);
+  return D;
 }

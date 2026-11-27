@@ -14,6 +14,7 @@ node tests/run.mjs <game dir> --only story,ui
 node tests/run.mjs <game dir> --only ui.items --must ui.items     # the gate of the step that builds the Items page
 node tests/run.mjs <game dir> --strict   # the gate of a finished round: nothing may fail, expected or not
 node tests/run.mjs --list                # every test, with the ones expected to fail today
+node tests/run.mjs --v2                  # engine v2 (game-v2/) in headless Chrome, through window.__game only: V2-T01.md
 ```
 
 It needs Node 22 or newer and Chromium (`/usr/bin/chromium`, or the env `Q1_CHROMIUM`). Nothing else: the runner serves the folder

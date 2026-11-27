@@ -6,8 +6,12 @@ const squash = (s) => String(s).toLowerCase().replace(/[^a-z0-9]/g, '');
 /** every credits page as drawn: START, cursor to Credits, A through the pages until the first one comes back */
 async function readCredits(t, ctx) {
   if (ctx.shared.credits != null) return ctx.shared.credits;
-  await t.play(); await t.menu('Credits');
-  const pages = [], grab = async () => (await t.texts()).filter((x) => x.y < 144).map((x) => x.text).join('\n');
+  // Credits on the title (card CK-77) when the title offers them; else the Start menu's entry (older builds)
+  await t.open();
+  const onTitle = await t.ev(`T.onTitle() && T.texts().some(x => /(^|\\n)\\W?\\s*Credits\\b/.test(x.text))`);
+  if (onTitle) { for (let i = 0; i < 4 && !(await t.ev('T.marked().some(l => /Credits/.test(l))')); i++) await t.key('ArrowDown', 45, 250); await t.START(300); }
+  else { await t.pastTitle(); await t.pastIntro(); await t.readAll(); await t.menu('Credits'); }
+  const V = await t.ev('T.view()'), pages = [], grab = async () => (await t.texts()).filter((x) => x.y < (onTitle ? V.h : V.map)).map((x) => x.text).join('\n');
   for (let i = 0; i < 40; i++) { const p = await grab(); if (pages.includes(p)) break; pages.push(p); await t.A(200); }
   await t.ev('T.shut()');
   return (ctx.shared.credits = pages.join('\n'));

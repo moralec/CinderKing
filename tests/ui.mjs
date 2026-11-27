@@ -11,6 +11,10 @@ const esc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 const row = (name) => new RegExp(esc(name.slice(0, 10)), 'i');          // a row may cut a long name: its first 10 letters
 const setup = (t, js) => t.ev(`(() => { const g = window.__game, a = g.actions; ${js}; return true; })()`);
 const hook = (t, e) => t.ev(`window.__game.${e}`);
+// the zones of the world as the game has them: the hook's world.zones; on a v2 build (no world on the hook) the maps of game.json, as
+// loadData's stand-in world gives them (re-pointed, tests/v2-status.json)
+let V2WORLD = null;
+const zonesOf = (t) => (t.v2 ? Promise.resolve(V2WORLD.zones) : hook(t, 'world.zones'));
 const carried = (t, name) => t.ev(`T.has(${JSON.stringify(name)})`);
 
 /** texts that lie over each other, leave the canvas, or run from the view into the status strip */
@@ -54,9 +58,12 @@ async function openShop(t, id) {
   await press(t, m); await t.readAll();
   t.must((await t.state()).shop, `A on the merchant ${id} and A through the greeting opened no shop (window.__game.shop is null)`);
 }
+/** what the page says of the row under the cursor: the page itself, or else the item card that A opens on it (B then goes back) */
+async function peek(t, read, ok) { let v = await read(); if (ok(v)) return v; await t.A(200); v = await read(); await t.B(200); return v; }
 
 export default function (suite, { data: D }) {
   const W = D.world, startZone = W.meta.start.zone;
+  V2WORLD = D.v2 ? W : null;
   const merchant = W.npcs.find((n) => n.role === 'merchant' && n.zone === startZone) || W.npcs.find((n) => n.role === 'merchant');
   const weak = [...D.monsters].sort((a, b) => a.xp - b.xp || a.hp - b.hp).find((m) => m.hp >= 5) || D.monsters[0];     // a foe that lasts a few rounds and cannot kill a level-5 hero fast
   const strong = [...D.monsters].sort((a, b) => b.xp - a.xp)[0];
@@ -75,13 +82,13 @@ export default function (suite, { data: D }) {
     const bad = await layout(t, 'title'); t.must(!bad.length, bad.join(' | '));
     await t.START(250);
     t.must(!(await t.ev('T.onTitle()')), 'START does not leave the title');
-    const st = await t.state(), want = (await hook(t, 'world.zones')).find((z) => z.id === startZone).map;
+    const st = await t.state(), want = (await zonesOf(t)).find((z) => z.id === startZone).map;
     t.must(st.map === want && st.idle && !st.dialogue && !st.menu, `after START the game is not ready in the start zone: ${JSON.stringify({ map: st.map, idle: st.idle, dialogue: st.dialogue, menu: st.menu })}`);
   });
 
   suite.test('ui.title.continue', 'title: with a save, the title offers Continue and START on it brings the saved game back', async (t) => {
     await t.play();
-    const other = (await hook(t, 'world.zones')).find((z) => z.id !== startZone && D.world.zones.find((d) => d.id === z.id).neighbours);
+    const other = (await zonesOf(t)).find((z) => z.id !== startZone && (t.v2 || D.world.zones.find((d) => d.id === z.id).neighbours));
     await t.ev(`T.go(${JSON.stringify(other.map)})`); await setup(t, 'a.addGold(123); a.save(); T.shut()');
     const saved = await t.state();
     await t.open({ clear: false });                                          // nothing reads the hook before the keys below
@@ -93,13 +100,19 @@ export default function (suite, { data: D }) {
   });
 
   // ---------------------------------------------------------------- status bar
-  const strip = (t) => t.ev(`T.texts().filter(x => x.y >= 144).map(x => x.text)`);
+  // the status values: the strip under the map, or (card CK-161B, the map fills the screen) the HUD at the top: HP and XP as bars, the level, a coin and the gold, the place's banner
+  const strip = (t) => t.ev(`(() => { const V = T.view(); return T.texts().filter(x => V.strip ? x.y >= V.map : x.scene === 'UI' && x.y < 64).map(x => x.text) })()`);
+  const goldRe = async (t) => ((await t.ev('T.view().strip')) ? /\d\s*gp\b/i : /^\s*\d+\s*$/);
+  // the share of the HUD's HP bar that is filled (green or red), read from the picture (card CK-161B: the bar at x 20-109, y 10-15)
+  const hpBar = async (t) => { const g = await t.grab(); let n = 0; for (let x = 20; x < 110; x++) { const [r, gg, b] = g.at(x, 12); if ((gg > 140 && r < 120) || (r > 170 && gg < 100)) n++; } return n / 90; };
   suite.test('ui.status.values', 'status bar: HP, level and gold are the hero\'s, and follow when they change', async (t) => {
     await t.play();
     const check = async (when) => { const st = await t.state(), s = (await strip(t)).join(' | ');
-      t.must(new RegExp(`\\b${st.hp}\\s*/\\s*${st.maxHp}\\b`).test(s), `${when}: the bar does not show HP ${st.hp}/${st.maxHp} (it shows: ${s})`);
-      t.must(new RegExp(`L(v|vl|evel)\\.?\\s*${st.level}\\b`, 'i').test(s), `${when}: the bar does not show level ${st.level} (it shows: ${s})`);
-      t.must(new RegExp(`\\b${Math.floor(st.gold)}\\s*gp\\b`, 'i').test(s), `${when}: the bar does not show ${Math.floor(st.gold)} gp (it shows: ${s})`); };
+      if (await t.ev('T.view().strip')) t.must(new RegExp(`\\b${st.hp}\\s*/\\s*${st.maxHp}\\b`).test(s), `${when}: the bar does not show HP ${st.hp}/${st.maxHp} (it shows: ${s})`);
+      else { const part = await hpBar(t); t.must(Math.abs(part - st.hp / st.maxHp) <= 0.04, `${when}: the HP bar is ${Math.round(100 * part)} % full for HP ${st.hp}/${st.maxHp}`); }
+      if (await t.ev('T.view().strip')) t.must(new RegExp(`L(v|vl|evel)\\.?\\s*${st.level}\\b`, 'i').test(s), `${when}: the bar does not show level ${st.level} (it shows: ${s})`);
+      else t.must((await t.ev('T.texts().filter(x => x.scene === "UI" && x.y < 40 && x.x < 120).map(x => x.text)')).includes(String(st.level)), `${when}: the HUD does not show level ${st.level} (it shows: ${s})`);
+      t.must(new RegExp((await t.ev('T.view().strip')) ? `\\b${Math.floor(st.gold)}\\s*gp\\b` : `(^|\\|)\\s*${Math.floor(st.gold)}\\s*($|\\|)`, 'i').test(s), `${when}: the bar does not show ${Math.floor(st.gold)} gp (it shows: ${s})`); };
     await check('new game');
     await setup(t, `a.addGold(42); a.grantXp(${D.rules.level_xp[1]}); T.shut()`); await sleep(120);
     await check('after 42 gp and a level');
@@ -109,7 +122,7 @@ export default function (suite, { data: D }) {
 
   suite.test('ui.status.zone', 'status bar: it names the place the hero is in, in every zone, without running over the other values', async (t) => {
     await t.play(); await setup(t, 'a.setEncounters(false)');
-    const zones = await hook(t, 'world.zones'), bad = [];
+    const zones = await zonesOf(t), bad = [];
     for (const z of zones) { await t.ev(`T.go(${JSON.stringify(z.map)})`); await sleep(60);
       const s = (await strip(t)).join(' | '); if (!s.toLowerCase().includes(z.name.toLowerCase())) bad.push(`${z.name}: not named (the bar shows: ${s})`);
       bad.push(...(await layout(t, z.name))); if (bad.length > 4) break; }
@@ -154,7 +167,8 @@ export default function (suite, { data: D }) {
     const name = D.item['potion-of-healing'].name, n0 = await carried(t, name);
     await itemsList(t, bagNames);
     t.must(await t.cursorTo(row(name), { max: 20 }), `the cursor never reaches a row "${name}"`);
-    await t.A(200); await t.readAll();
+    await t.A(200); if ((await t.state()).hp === 1 && !(await t.state()).dialogue) await t.A(200);     // A opens the item card, A on it drinks
+    await t.readAll();
     const st = await t.state(), n1 = await carried(t, name);
     t.must(st.hp > 1 && n1 === n0 - 1, `after A on "${name}": HP ${st.hp}/${st.maxHp} (was 1), ${n1} potions (were ${n0})`);
   });
@@ -164,7 +178,8 @@ export default function (suite, { data: D }) {
     const h0 = await t.ev('T.hero()'), old = D.item[h0.equipment.armor], neu = D.item['chain-shirt'];
     await itemsList(t, bagNames);
     t.must(await t.cursorTo(row(neu.name), { max: 20 }), `the cursor never reaches a row "${neu.name}"`);
-    await t.A(200); await t.readAll();
+    await t.A(200); if ((await t.ev('T.hero()')).equipment.armor !== neu.id && !(await t.state()).dialogue) await t.A(200);     // A opens the item card, A on it wears
+    await t.readAll();
     const h1 = await t.ev('T.hero()');
     t.must(h1.equipment.armor === neu.id, `after A on "${neu.name}" the hero wears ${h1.equipment.armor}`);
     t.must(h1.ac !== h0.ac, `the armour class stayed ${h0.ac}`);
@@ -177,7 +192,8 @@ export default function (suite, { data: D }) {
     const sh = D.item.shield, h0 = await t.ev('T.hero()'); t.must(h0.equipment.shield === 'shield', 'set-up: the shield is not worn');
     await itemsList(t, [...bagNames, sh.name]);
     t.must(await t.cursorTo(row(sh.name), { max: 24 }), `worn gear is not in the list: the cursor never reaches a row "${sh.name}"`);
-    await t.A(200); await t.readAll();
+    await t.A(200); if ((await t.ev('T.hero()')).equipment.shield && !(await t.state()).dialogue) await t.A(200);     // A opens the item card, A on it takes off
+    await t.readAll();
     const h1 = await t.ev('T.hero()');
     t.must(!h1.equipment.shield && h1.ac === h0.ac - sh.ac_bonus && (await carried(t, sh.name)) >= 1, `after A on the worn "${sh.name}": shield slot ${h1.equipment.shield}, AC ${h0.ac} -> ${h1.ac}`);
   });
@@ -186,7 +202,8 @@ export default function (suite, { data: D }) {
     await t.play(); await arm(t);
     const eq = (await t.ev('T.hero()')).equipment, names = [eq.weapon, eq.armor].filter(Boolean).map((id) => D.item[id].name);
     t.must(names.length === 2, `set-up: a new hero should hold a weapon and wear armour (${JSON.stringify(eq)})`);
-    let all = ''; for (const o of ['Party', 'Items']) { await t.menu(o); all += (await t.lines()).join('\n') + '\n'; }
+    // the page may open on A (card CK-77) or show while the cursor is on its entry (older builds): read both
+    let all = ''; for (const o of ['Party', 'Items']) { await t.menu(o); all += (await t.lines()).join('\n') + '\n'; await t.A(300); all += (await t.lines()).join('\n') + '\n'; await t.B(200); await t.B(200); }
     const miss = names.filter((n) => !row(n).test(all));
     t.must(!miss.length, `neither page shows ${miss.join(' or ')} (the Items page says: ${JSON.stringify(all.split('\n').filter((l) => /nothing|empty/i.test(l)))})`);
   });
@@ -251,7 +268,7 @@ export default function (suite, { data: D }) {
     await t.play();
     const bed = await hook(t, 'landmarks.bed');
     t.must(bed && bed.map != null, 'window.__game.landmarks.bed is missing: there is no bed to rest in');
-    const zones = await hook(t, 'world.zones'), town = zones.find((z) => z.id === startZone).map, home = (W.sites || []).filter((x) => x.zone === startZone).map((x) => x.id);
+    const zones = await zonesOf(t), town = zones.find((z) => z.id === startZone).map, home = (W.sites || []).filter((x) => x.zone === startZone).map((x) => x.id);
     t.must(bed.map === town || home.includes(bed.map), `the bed is on ${bed.map}, not in the start town (${town}) or a house of it (${home.join(', ')})`);
     // on foot from the start tile, random fights on: no battle on the way
     const H = helpers(t);
@@ -324,7 +341,7 @@ export default function (suite, { data: D }) {
 
   suite.test('ui.defeat.price', 'defeat: a lost battle costs something (gold, things or HP) and the hero wakes in a settlement, not where he fell', async (t) => {
     await t.play(); await setup(t, `a.setEncounters(false); a.addGold(100); a.addItem('dagger')`);
-    const zones = await hook(t, 'world.zones'), safe = new Set(zones.filter((z) => isSettlement(W.zones.find((d) => d.id === z.id))).map((z) => z.map));
+    const zones = await zonesOf(t), safe = new Set(zones.filter((z) => isSettlement(W.zones.find((d) => d.id === z.id))).map((z) => z.map));
     const wild = zones.find((z) => !safe.has(z.map)); await t.ev(`T.go(${JSON.stringify(wild.map)})`);
     const s0 = await t.state(), n0 = await hook(t, 'inventory.length');
     t.must(await hook(t, `actions.forceBattle(${JSON.stringify(strong.id)})`), 'set-up: forceBattle returned false'); await sleep(100);
@@ -348,7 +365,7 @@ export default function (suite, { data: D }) {
   // crypt, a house) still wakes him at that site's door, on the same map, so the fight can be tried again.
   suite.test('ui.defeat.home', 'defeat: from three far zones and for every outcome the hero wakes at home in the start town (by his bed), and the telling names the place; inside a site he wakes at its door', async (t) => {
     await t.play(); await setup(t, 'a.setEncounters(false)');
-    const zones = await hook(t, 'world.zones'), z0 = W.zones.find((z) => z.id === startZone), town = zones.find((z) => z.id === startZone).map;
+    const zones = await zonesOf(t), z0 = W.zones.find((z) => z.id === startZone), town = zones.find((z) => z.id === startZone).map;
     const home = new Set([town, ...(W.sites || []).filter((x) => x.zone === startZone).map((x) => x.id)]), bed = await hook(t, 'landmarks.bed');
     const far = W.zones.filter((z) => !isSettlement(z)).sort((a, b) => (Math.abs(b.x - z0.x) + Math.abs(b.y - z0.y)) - (Math.abs(a.x - z0.x) + Math.abs(a.y - z0.y))).slice(0, 3);
     const outcomes = (D.defeat && D.defeat.outcomes) || [null], bad = [];
@@ -376,7 +393,7 @@ export default function (suite, { data: D }) {
     await press(t, await t.ev(`T.quest('main', ${n}).steps[${k}].at`)); await t.readAll();
     t.must((await t.state()).battle, `set-up: A on ${st.as} started no battle`);
     await t.ev('TA.setHp(99999)'); await t.A(150);
-    const view = (await t.texts()).filter((x) => x.y < 144).map((x) => x.text).join('\n'), ok = [st.as, st.short].filter(Boolean).some((nm) => view.includes(nm));
+    const mapH = await t.ev('T.view().map'), view = (await t.texts()).filter((x) => x.y < mapH).map((x) => x.text).join('\n'), ok = [st.as, st.short].filter(Boolean).some((nm) => view.includes(nm));
     const bad = await layout(t, 'boss battle');
     await setup(t, 'T.shut()');
     t.must(ok, `the battle screen shows neither ${JSON.stringify(st.as)}${st.short ? ' nor ' + JSON.stringify(st.short) : ' (the step has no `short` name)'}; it shows ${JSON.stringify(view.split('\n').filter((l) => l.includes(st.as.slice(0, 5))))}`);
@@ -384,25 +401,25 @@ export default function (suite, { data: D }) {
   }, { timeout: 180000 });
 
   // ---------------------------------------------------------------- the author's notes on v0.6 (feedback/round4-author.md)
-  const VIEWBOX = [0, 0, 256, 144], dark = (c) => c[0] < 48 && c[1] < 48 && c[2] < 48;
-  const viewText = async (t) => (await t.texts()).filter((x) => x.y < 144).map((x) => x.text).join('\n');
+  const VIEWBOX = async (t) => { const V = await t.ev('T.view()'); return [0, 0, V.w, V.map]; }, dark = (c) => c[0] < 48 && c[1] < 48 && c[2] < 48;
+  const viewText = async (t) => { const mapH = await t.ev('T.view().map'); return (await t.texts()).filter((x) => x.y < mapH).map((x) => x.text).join('\n'); };
 
   suite.test('ui.title.animated', 'title: something moves on the title screen (two pictures 0.5 s apart differ)', async (t) => {
     await t.open(); t.must(await t.ev('T.onTitle()'), 'a fresh page shows no title');
-    let most = 0; for (let i = 0; i < 4; i++) most = Math.max(most, await t.motion(VIEWBOX, 500));
+    let most = 0; for (let i = 0; i < 4; i++) most = Math.max(most, await t.motion(await VIEWBOX(t), 500));
     t.must(most >= 0.0005, `the title is a still picture: ${(100 * most).toFixed(2)} % of its pixels change in half a second (wanted at least 0.05 %)`);
     return `${(100 * most).toFixed(2)} % of the pixels move`;
   });
 
   suite.test('ui.title.nostatus', 'title: the status bar (HP, level, gold, the place) is not drawn on the title screen', async (t) => {
     await t.open(); t.must(await t.ev('T.onTitle()'), 'a fresh page shows no title');
-    const bar = (await strip(t)).filter((s) => /HP\s*\d|Lv\.?\s*\d|\d\s*gp\b|START:/i.test(s) || W.zones.some((z) => z.name === s.trim()));
+    const bar = (await strip(t)).filter((s) => /HP\s*\d|^HP$|Lv\.?\s*\d|\d\s*gp\b|START:/i.test(s) || W.zones.some((z) => z.name === s.trim()));
     t.must(!bar.length, `the title shows the status bar: ${bar.join(' | ')}`);
   });
 
   suite.test('ui.intro', 'a new game opens with the story: after START the introduction (meta.story of the data) is told before the hero can move', async (t) => {
     await t.open(); await t.pastTitle();
-    let told = ''; for (let i = 0; i < 60; i++) { const st = await t.state(); told += ' ' + (await viewText(t)); if (!st.dialogue && st.idle && i > 0) break; await t.A(120); }
+    let told = ''; for (let i = 0; i < 60; i++) { const st = await t.state(); told += ' ' + (await viewText(t)); if (!st.dialogue && st.idle && i > 0 && !(await t.ev('TA.intro()'))) break; await t.A(120); }   // a cover and the prologue are read through
     const sq = (x) => String(x).toLowerCase().replace(/[^a-z0-9]/g, ''), miss = W.meta.story.filter((line) => !sq(told).includes(sq(line).slice(0, 40)));
     t.must(miss.length < W.meta.story.length, `after START the game is on the map at once: none of the ${W.meta.story.length} sentences of the story's introduction is shown (the first: ${JSON.stringify(W.meta.story[0].slice(0, 60))})`);
     t.must(!miss.length, `${miss.length} of the ${W.meta.story.length} sentences of the introduction are not shown`);
@@ -428,9 +445,9 @@ export default function (suite, { data: D }) {
   suite.test('ui.battle.nobox', 'battle: the foe is drawn on the battle ground, not on a black box (under a quarter of the area around it is near-black)', async (t) => {
     await t.play(); const bad = [];
     for (const m of [weak, strong, D.mon[W.quests.main[0].steps.find((s) => s.type === 'defeat').monster]]) {
-      await fight(t, m.id, 2); const all = (await t.ev('T.sprites()')).filter((x) => x.scene === 'UI' && x.y < 144 && x.scale >= 2), foe = all.sort((a, b) => b.w * b.h - a.w * a.h)[0];
+      await fight(t, m.id, 2); const mapH = await t.ev('T.view().map'), all = (await t.ev('T.sprites()')).filter((x) => x.scene === 'UI' && x.y < mapH && x.scale >= 2), foe = all.sort((a, b) => b.w * b.h - a.w * a.h)[0];
       t.must(foe, 'no foe picture is drawn in the battle');
-      const sh = await t.share([Math.max(0, foe.x - 4), Math.max(0, foe.y - 2), Math.min(foe.w + 8, 256 - foe.x), foe.h + 4], dark);
+      const sh = await t.share([Math.max(0, foe.x - 4), Math.max(0, foe.y - 2), Math.min(foe.w + 8, (await t.ev('T.view().w')) - foe.x), foe.h + 4], dark);
       if (sh >= 0.25) bad.push(`${m.name}: ${Math.round(100 * sh)} % of the area around the foe is near-black`);
       await setup(t, 'T.shut()'); await t.ev('T.idle()'); }
     t.must(!bad.length, bad.join(' | ') + ': the foe stands on a dark box');
@@ -449,14 +466,16 @@ export default function (suite, { data: D }) {
 
   suite.test('ui.items.sections', 'Items: what is worn and what is in the bag are two labelled groups', async (t) => {
     await t.play(); await fill(t); await t.menu('Items'); await t.A(200); await setup(t, 'if (g.dialogueOpen) a.pressA()');
-    const all = (await t.lines()).join('\n');
-    t.must(/\b(worn|wearing|equipped|equipment)\b/i.test(all) && /\b(bag|pack|carried|carrying)\b/i.test(all), `the Items page has no heading for worn gear and one for the bag (it shows: ${JSON.stringify(all.split('\n').filter((l) => !/^\s*>?\s*(Party|Items|Quest|Map|Credits|Save|Load|Close)$/.test(l)).slice(-6))})`);
+    const lines = await t.lines(), all = lines.join('\n');
+    const worn = /\b(worn|wearing|equipped|equipment)\b/i.test(all) || lines.some((l) => /\S\s+E$/.test(l));     // a heading, or the mark E at the end of each worn row
+    const bag = /\b(bag|pack|carried|carrying)\b/i.test(all) || lines.some((l) => /^\s*ITEMS\b/.test(l));     // a heading, or the list's own title
+    t.must(worn && bag, `the Items page has no heading (nor an E mark) for worn gear and one for the bag (it shows: ${JSON.stringify(all.split('\n').filter((l) => !/^\s*>?\s*(Party|Items|Quest|Map|Credits|Save|Load|Close)$/.test(l)).slice(-6))})`);
   });
 
   suite.test('ui.items.hint', 'Items: the row under the cursor says in words what A will do (drink, wear or wield, take off)', async (t) => {
     await t.play(); await fill(t); await setup(t, `a.equip('shield')`);
     await itemsList(t, [...bagNames, D.item.shield.name]);
-    const says = async (name, re) => { t.must(await t.cursorTo(row(name), { max: 24 }), `the cursor never reaches "${name}"`); const all = (await t.lines()).join('\n'); t.must(re.test(all), `with the cursor on "${name}" nothing on the page says what A does (wanted ${re})`); };
+    const says = async (name, re) => { t.must(await t.cursorTo(row(name), { max: 24 }), `the cursor never reaches "${name}"`); const all = await peek(t, async () => (await t.lines()).join('\n'), (v) => re.test(v)); t.must(re.test(all), `with the cursor on "${name}" nothing on the page (nor on the card A opens) says what A does (wanted ${re})`); };
     await says(D.item['potion-of-healing'].name, /\b(drink|use)\b/i);
     await says(D.item['chain-shirt'].name, /\b(wear|equip|put on)\b/i);
     await says(D.item.shield.name, /\b(take off|remove|unequip)\b/i);
@@ -467,12 +486,13 @@ export default function (suite, { data: D }) {
     const h = await t.ev('T.hero()'), neu = D.item['chain-shirt'], ac1 = await t.ev(`(() => { const a = window.__game.actions; a.equip('chain-shirt'); const v = T.hero().ac; a.equip(${JSON.stringify(h.equipment.armor)}); return v; })()`);
     await itemsList(t, bagNames);
     t.must(await t.cursorTo(row(neu.name), { max: 24 }), `the cursor never reaches "${neu.name}"`);
-    let all = await viewText(t);
-    t.must(new RegExp(`\\b${h.ac}\\b[\\s\\S]{0,16}\\b${ac1}\\b`).test(all), `with the cursor on "${neu.name}" the page does not show the armour class now and with it (${h.ac} and ${ac1})`);
+    const acRe = new RegExp(`\\b${h.ac}\\b[\\s\\S]{0,16}\\b${ac1}\\b`);
+    let all = await peek(t, () => viewText(t), (v) => acRe.test(v));     // the page, or the item card A opens on the row
+    t.must(acRe.test(all), `with the cursor on "${neu.name}" the page (nor the card A opens) does not show the armour class now and with it (${h.ac} and ${ac1})`);
     t.must(/better|worse|▲|▼|\+\d/i.test(all), 'nothing marks the change as better or worse');
-    t.must(await t.cursorTo(row(D.item.dagger.name), { max: 24 }), 'the cursor never reaches the dagger'); all = await viewText(t);
+    t.must(await t.cursorTo(row(D.item.dagger.name), { max: 24 }), 'the cursor never reaches the dagger'); all = await peek(t, () => viewText(t), (v) => v.includes(D.item[h.equipment.weapon].damage) && v.includes(D.item.dagger.damage));
     t.must(all.includes(D.item[h.equipment.weapon].damage) && all.includes(D.item.dagger.damage), `with the cursor on the dagger the page does not show the damage now (${D.item[h.equipment.weapon].damage}) and with it (${D.item.dagger.damage})`);
-    t.must(await t.cursorTo(row(D.item.torch.name), { max: 24 }), 'the cursor never reaches the torch'); all = await viewText(t);
+    t.must(await t.cursorTo(row(D.item.torch.name), { max: 24 }), 'the cursor never reaches the torch'); all = await peek(t, () => viewText(t), (v) => /can(no|')t|no use|not usable|nothing to do/i.test(v));
     t.must(/can(no|')t|no use|not usable|nothing to do/i.test(all), 'a thing that cannot be used (a torch) does not say so');
   });
 
@@ -483,10 +503,11 @@ export default function (suite, { data: D }) {
     const ac1 = await t.ev(`(() => { const a = window.__game.actions; a.addItem(${JSON.stringify(armour.id)}); a.equip(${JSON.stringify(armour.id)}); const v = T.hero().ac; a.equip(${JSON.stringify(h.equipment.armor)}); return v; })()`);
     await openShop(t, m.id);
     t.must(await t.cursorTo(row(armour.name), { max: m.stock.length + 2 }), `the cursor never reaches "${armour.name}"`);
-    let all = await viewText(t);
-    t.must(new RegExp(`\\b${h.ac}\\b[\\s\\S]{0,16}\\b${ac1}\\b`).test(all), `with the cursor on "${armour.name}" the shop does not show the hero's armour class now and with it (${h.ac} and ${ac1}); it shows only the name and the price`);
+    const acRe = new RegExp(`\\b${h.ac}\\b[\\s\\S]{0,16}\\b${ac1}\\b`);
+    let all = await peek(t, () => viewText(t), (v) => acRe.test(v));     // the list, or the item card the first A opens (B takes it back)
+    t.must(acRe.test(all), `with the cursor on "${armour.name}" the shop (nor the card A opens) does not show the hero's armour class now and with it (${h.ac} and ${ac1}); it shows only the name and the price`);
     t.must(/better|worse|same|▲|▼|\+\d/i.test(all), 'nothing marks the change as better or worse');
-    t.must(await t.cursorTo(row(wep.name), { max: m.stock.length + 2, dir: 'up' }), `the cursor never reaches "${wep.name}"`); all = await viewText(t);
+    t.must(await t.cursorTo(row(wep.name), { max: m.stock.length + 2, dir: 'up' }), `the cursor never reaches "${wep.name}"`); all = await peek(t, () => viewText(t), (v) => v.includes(D.item[h.equipment.weapon].damage) && v.includes(wep.damage));
     t.must(all.includes(D.item[h.equipment.weapon].damage) && all.includes(wep.damage), `with the cursor on "${wep.name}" the shop does not show the damage now (${D.item[h.equipment.weapon].damage}) and with it (${wep.damage})`);
   });
 
@@ -495,7 +516,7 @@ export default function (suite, { data: D }) {
   // uses the whole canvas, down to its bottom edge. (The Start menu may keep it or hide it.)
   suite.test('ui.status.maponly', 'status bar: on the map only: in a battle the place and the gold are not drawn, and the battle screen uses the full height of the canvas', async (t) => {
     await t.play(); const zone = W.zones.find((z) => z.id === startZone).name;
-    const onMap = (await strip(t)).join(' | '); t.must(/\d\s*gp\b/i.test(onMap), `set-up: on the map the bar shows no gold (${onMap})`);
+    const gRe = await goldRe(t), onMap = (await strip(t)); t.must(onMap.some((s) => gRe.test(s)), `set-up: on the map the bar shows no gold (${onMap.join(' | ')})`);
     await fight(t, weak.id);
     const lines = await t.lines(), bar = lines.filter((l) => /\d\s*gp\b/i.test(l) || l.trim() === zone || /START:\s*menu/i.test(l));
     const low = [...(await t.texts()), ...(await t.ev('T.sprites()'))].filter((x) => x.scene === 'UI' && x.y + x.h > 150 && !bar.includes(x.text)).length;
@@ -544,7 +565,7 @@ export default function (suite, { data: D }) {
 
   suite.test('ui.battle.backdrop', 'battle: the backdrop behind the fight is the zone\'s biome: the same foe in two biomes stands before two different pictures', async (t) => {
     await t.play(); await setup(t, 'a.setEncounters(false)');
-    const zones = await hook(t, 'world.zones'), pick = [zones.find((z) => z.biome === 'volcanic'), zones.find((z) => z.biome === 'snow'), zones.find((z) => z.biome === 'forest' || z.biome === 'swamp')].filter(Boolean), sig = [];
+    const zones = await zonesOf(t), pick = [zones.find((z) => z.biome === 'volcanic'), zones.find((z) => z.biome === 'snow'), zones.find((z) => z.biome === 'forest' || z.biome === 'swamp')].filter(Boolean), sig = [];
     for (const z of pick) { await t.ev(`T.go(${JSON.stringify(z.map)})`); await fight(t, weak.id, 2); sig.push(await t.signature(0, 36 / 192, 0.6, 100 / 192)); await setup(t, 'T.shut()'); await t.ev('T.idle()'); }
     const d = []; for (let i = 0; i < sig.length; i++) for (let j = i + 1; j < sig.length; j++) d.push(sigDist(sig[i], sig[j]));
     t.must(d.length && Math.min(...d) >= 0.2, `the battle looks the same in ${pick.map((z) => z.biome).join(', ')} (colour distance ${d.map((x) => x.toFixed(2)).join(', ')}; wanted 0.2 or more)`);
@@ -607,7 +628,7 @@ export default function (suite, { data: D }) {
 
   suite.test('ui.doors.houses', 'houses: every settlement has house doors (window.__game.doors), and walking into each leads to an interior and back out', async (t) => {
     await t.play(); await setup(t, 'a.setEncounters(false)');
-    const doors = (await hook(t, 'doors')) || null, zones = await hook(t, 'world.zones');
+    const doors = (await hook(t, 'doors')) || null, zones = await zonesOf(t);
     t.must(Array.isArray(doors) && doors.length, 'window.__game.doors is missing: only the hero\'s own house can be entered');
     const towns = zones.filter((z) => isSettlement(W.zones.find((d) => d.id === z.id))), none = towns.filter((z) => !doors.some((d) => d.map === z.map)).map((z) => z.name);
     t.must(!none.length, `no house can be entered in ${none.join(', ')}`);

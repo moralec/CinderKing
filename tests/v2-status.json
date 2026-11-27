@@ -1,0 +1,1338 @@
+{
+ "status": 1,
+ "note": "Every test id of the suite on engine v2 (job T-01, DESIGN 8.1): kept (runs unchanged), re-pointed (same question, asked of the new data: `source`), waiting (`until` the card, milestone or chapter that brings it back), retired (`why`), or new (a v2 test). `needs` names capabilities probed on the running build (a page expression on window.__game, or a data expression on loadData's result): a test whose needs are not all there is WAIT, and it turns on by itself when they are. tests/run.mjs --v2 refuses to run while a registered id is missing here. Enumerated with `node tests/run.mjs --list` on game/ (v0.7), 27 Nov 2026, plus balance.calibration (--calibrate only).",
+ "counts": {
+  "retired": 24,
+  "re-pointed": 38,
+  "kept": 19,
+  "waiting": 40,
+  "new": 8
+ },
+ "capabilities": {
+  "player": {
+   "page": "g.player != null",
+   "brings": "hook.js part 2 (v2-talk-b step 607)"
+  },
+  "talk": {
+   "page": "\"dialogueOpen\" in g",
+   "brings": "hook.js part 2 (v2-talk-b step 607)"
+  },
+  "quests_hook": {
+   "page": "g.quests != null",
+   "brings": "hook.js part 2"
+  },
+  "map": {
+   "page": "g.drawn().some(p => p.layer === \"ground\")",
+   "brings": "systems/map.js wired by main.js part 2"
+  },
+  "hud": {
+   "page": "g.drawn().some(p => p.layer === \"hud\")",
+   "brings": "pages/hud.js wired by main.js part 2"
+  },
+  "blocked": {
+   "page": "typeof g.blocked === \"function\"",
+   "brings": "hook: blocked(x, y) (A10; not in any card yet)"
+  },
+  "places": {
+   "page": "g.places != null",
+   "brings": "hook: places (A10; not in any card yet)"
+  },
+  "npcs": {
+   "page": "Array.isArray(g.npcs)",
+   "brings": "hook: npcs (A10 kept; not in any card yet)"
+  },
+  "travel": {
+   "page": "typeof a.travel === \"function\"",
+   "brings": "hook: actions.travel (A10 kept; not in any card yet)"
+  },
+  "party": {
+   "page": "Array.isArray(g.party) && g.party.length > 0",
+   "brings": "hook: party (A10 kept; not in any card yet)"
+  },
+  "items": {
+   "page": "Array.isArray(g.inventory) && typeof a.addItem === \"function\"",
+   "brings": "hook: inventory, actions.addItem (A10 kept)"
+  },
+  "gold": {
+   "page": "typeof a.addGold === \"function\" && typeof g.gold === \"number\"",
+   "brings": "hook: gold, actions.addGold (A10 kept)"
+  },
+  "xp": {
+   "page": "typeof a.grantXp === \"function\"",
+   "brings": "hook: actions.grantXp (A10 kept)"
+  },
+  "save": {
+   "page": "typeof a.save === \"function\" && typeof a.load === \"function\"",
+   "brings": "hook: actions.save/load (A10 kept) with core/store.js"
+  },
+  "title": {
+   "page": "T.onTitle()",
+   "brings": "pages/title.js (v2-pages-a) opened by main.js"
+  },
+  "menu": {
+   "page": "\"menuOpen\" in g",
+   "brings": "pages/menu.js (v2-pages-a) and the hook's menuOpen"
+  },
+  "shop": {
+   "page": "\"shop\" in g",
+   "brings": "pages/shop.js (v2-pages-b) and the hook's shop"
+  },
+  "battle": {
+   "page": "\"battle\" in g && typeof a.forceBattle === \"function\"",
+   "brings": "systems/battle.js (v2-battle-a) and the hook's battle, actions.forceBattle"
+  },
+  "force_defeat": {
+   "page": "typeof a.forceDefeat === \"function\"",
+   "brings": "hook: actions.forceDefeat (A10 new)"
+  },
+  "landmarks": {
+   "page": "g.landmarks && g.landmarks.bed",
+   "brings": "hook: landmarks.bed (A10 kept)"
+  },
+  "doors": {
+   "page": "Array.isArray(g.doors)",
+   "brings": "hook: doors (A10 kept)"
+  },
+  "chests": {
+   "page": "Array.isArray(g.chests)",
+   "brings": "hook: chests (A10 kept)"
+  },
+  "credits_hook": {
+   "page": "g.credits != null",
+   "brings": "hook: credits (A10 kept)"
+  },
+  "game": {
+   "data": "!!D.game",
+   "brings": "data/game.json (the data agent)"
+  },
+  "pack": {
+   "data": "!!D.pack",
+   "brings": "data/story/P.json listed in game.json"
+  },
+  "srd": {
+   "data": "!!D.rules && D.monsters.length > 0 && D.items.length > 0",
+   "brings": "data/srd/ listed in game.json"
+  },
+  "attribution": {
+   "data": "D.attribution.length > 0",
+   "brings": "data/srd/ATTRIBUTION.md"
+  },
+  "credits_text": {
+   "data": "!!(D.texts && D.texts.credits)",
+   "brings": "data/texts.json credits"
+  },
+  "shops_data": {
+   "data": "D.shape.shops.length > 0",
+   "brings": "data/shops.json (T-30b)"
+  },
+  "covers": {
+   "data": "!!D.covers",
+   "brings": "data/covers.json (CK-144)"
+  },
+  "defeat_data": {
+   "data": "!!D.defeat",
+   "brings": "data/defeat.json"
+  },
+  "inn_data": {
+   "data": "JSON.stringify((D.pack || {}).talks || {}).includes('\"heal\"')",
+   "brings": "an inn's paid bed in a pack (T-40)"
+  },
+  "boss_data": {
+   "data": "JSON.stringify(Object.values(D.packs)).includes('\"boss\":true')",
+   "brings": "a pack with a boss battle (Chapter 1)"
+  },
+  "two_lands": {
+   "data": "Object.keys(D.backdrops || {}).length > 2",
+   "brings": "a second land (Chapter 1)"
+  },
+  "loot_data": {
+   "data": "false",
+   "brings": "chests with loot tables (Chapter 1)"
+  },
+  "all_rooms": {
+   "data": "Object.keys(D.maps).length > 0 && Object.values(D.maps).every(m => m.doors.every(d => d.to))",
+   "brings": "a room behind every house door"
+  },
+  "rats_data": {
+   "data": "JSON.stringify(Object.values(D.packs)).includes('cellar')",
+   "brings": "\"Rats in the Kettle\" as pack data with the cellar (T-40)"
+  },
+  "map_foes": {
+   "data": "false",
+   "brings": "quest foes standing on a map (Rats in the Kettle or Chapter 1)"
+  },
+  "chapter1": {
+   "data": "!!D.packs['1'] || !!D.packs[1]",
+   "brings": "Chapter 1's pack listed in game.json (rebuilt from its script)"
+  },
+  "chapter2": {
+   "data": "!!D.packs['2'] || !!D.packs[2]",
+   "brings": "Chapter 2's pack listed in game.json (rebuilt from its script)"
+  },
+  "chapter3": {
+   "data": "!!D.packs['3'] || !!D.packs[3]",
+   "brings": "Chapter 3's pack listed in game.json (rebuilt from its script)"
+  },
+  "chapter4": {
+   "data": "!!D.packs['4'] || !!D.packs[4]",
+   "brings": "Chapter 4's pack listed in game.json (rebuilt from its script)"
+  },
+  "chapter5": {
+   "data": "!!D.packs['5'] || !!D.packs[5]",
+   "brings": "Chapter 5's pack listed in game.json (rebuilt from its script)"
+  },
+  "chapter6": {
+   "data": "!!D.packs['6'] || !!D.packs[6]",
+   "brings": "Chapter 6's pack listed in game.json (rebuilt from its script)"
+  },
+  "chapter7": {
+   "data": "!!D.packs['7'] || !!D.packs[7]",
+   "brings": "Chapter 7's pack listed in game.json (rebuilt from its script)"
+  },
+  "chapter8": {
+   "data": "!!D.packs['8'] || !!D.packs[8]",
+   "brings": "Chapter 8's pack listed in game.json (rebuilt from its script)"
+  }
+ },
+ "families": {
+  "story.main.*": {
+   "status": "waiting",
+   "until": "its chapter",
+   "card": "a chapter rebuilt from its script (story.play.<chapter>)"
+  },
+  "story.side.*": {
+   "status": "waiting",
+   "until": "its chapter",
+   "card": "the chapter that holds the side quest"
+  },
+  "balance.boss.*": {
+   "status": "waiting",
+   "until": "its chapter",
+   "card": "the chapter's boss rebuilt"
+  },
+  "engine.replay.*": {
+   "status": "retired",
+   "why": "the rounds 1-3 replay measured the local-model benchmark's contract (DESIGN 8.1)"
+  }
+ },
+ "tests": {
+  "data.people": {
+   "status": "retired",
+   "why": "replaced by the data checker (tools/data/check.py, DESIGN 6.4 and 8.1: job T-10), which asks the same question of game.json, the packs and the maps"
+  },
+  "data.quests": {
+   "status": "retired",
+   "why": "replaced by the data checker (tools/data/check.py, DESIGN 6.4 and 8.1: job T-10), which asks the same question of game.json, the packs and the maps"
+  },
+  "data.quests.flow": {
+   "status": "retired",
+   "why": "replaced by the data checker (tools/data/check.py, DESIGN 6.4 and 8.1: job T-10), which asks the same question of game.json, the packs and the maps"
+  },
+  "data.quests.rewards": {
+   "status": "retired",
+   "why": "replaced by the data checker (tools/data/check.py, DESIGN 6.4 and 8.1: job T-10), which asks the same question of game.json, the packs and the maps"
+  },
+  "data.orphans": {
+   "status": "retired",
+   "why": "replaced by the data checker (tools/data/check.py, DESIGN 6.4 and 8.1: job T-10), which asks the same question of game.json, the packs and the maps"
+  },
+  "data.sprites": {
+   "status": "retired",
+   "why": "replaced by the data checker (tools/data/check.py, DESIGN 6.4 and 8.1: job T-10), which asks the same question of game.json, the packs and the maps"
+  },
+  "data.sprites.questitems": {
+   "status": "retired",
+   "why": "replaced by the data checker (tools/data/check.py, DESIGN 6.4 and 8.1: job T-10), which asks the same question of game.json, the packs and the maps"
+  },
+  "data.rest": {
+   "status": "retired",
+   "why": "replaced by the data checker (tools/data/check.py, DESIGN 6.4 and 8.1: job T-10), which asks the same question of game.json, the packs and the maps"
+  },
+  "data.notes": {
+   "status": "retired",
+   "why": "replaced by the data checker (tools/data/check.py, DESIGN 6.4 and 8.1: job T-10), which asks the same question of game.json, the packs and the maps"
+  },
+  "data.defeat": {
+   "status": "retired",
+   "why": "replaced by the data checker (tools/data/check.py, DESIGN 6.4 and 8.1: job T-10), which asks the same question of game.json, the packs and the maps"
+  },
+  "data.zones": {
+   "status": "retired",
+   "why": "about the 36 generated zones of world.json, which v2 does not have (DESIGN 8.1); the maps are checked by tools/data/check.py"
+  },
+  "data.placed": {
+   "status": "re-pointed",
+   "source": "the pack's places (A4.1) resolved on the map files, against the hook's `places` (who stands where now, A10)",
+   "until": "talk",
+   "card": "v2-talk-a, v2-talk-b",
+   "needs": [
+    "places",
+    "pack"
+   ]
+  },
+  "data.reachable": {
+   "status": "re-pointed",
+   "source": "\"reachable on foot\" stays a browser test (DESIGN 8.1): every person, thing and door of the pack walked to on the hook's blocked(x, y)",
+   "until": "talk",
+   "card": "v2-talk-a, v2-talk-b",
+   "needs": [
+    "blocked",
+    "travel",
+    "pack"
+   ]
+  },
+  "credits.srd.named": {
+   "status": "kept",
+   "until": "pages",
+   "card": "v2-pages-a (store, title, menu)",
+   "needs": [
+    "title",
+    "credits_text"
+   ],
+   "why": "reads the Credits page from the title (pages/title.js openCredits, words from data/texts.json credits)"
+  },
+  "credits.srd.sentence": {
+   "status": "kept",
+   "until": "pages",
+   "card": "v2-pages-a (store, title, menu)",
+   "needs": [
+    "title",
+    "credits_text",
+    "attribution"
+   ],
+   "why": "reads the Credits page from the title (pages/title.js openCredits, words from data/texts.json credits)"
+  },
+  "credits.unaffiliated": {
+   "status": "kept",
+   "until": "pages",
+   "card": "v2-pages-a (store, title, menu)",
+   "needs": [
+    "title",
+    "credits_text"
+   ],
+   "why": "reads the Credits page from the title (pages/title.js openCredits, words from data/texts.json credits)"
+  },
+  "credits.dawnlike": {
+   "status": "kept",
+   "until": "pages",
+   "card": "v2-pages-a (store, title, menu)",
+   "needs": [
+    "title",
+    "credits_text"
+   ],
+   "why": "reads the Credits page from the title (pages/title.js openCredits, words from data/texts.json credits)"
+  },
+  "credits.kenney": {
+   "status": "kept",
+   "until": "pages",
+   "card": "v2-pages-a (store, title, menu)",
+   "needs": [
+    "title",
+    "credits_text"
+   ],
+   "why": "reads the Credits page from the title (pages/title.js openCredits, words from data/texts.json credits)"
+  },
+  "credits.font": {
+   "status": "kept",
+   "until": "pages",
+   "card": "v2-pages-a (store, title, menu)",
+   "needs": [
+    "title",
+    "credits_text"
+   ],
+   "why": "reads the Credits page from the title (pages/title.js openCredits, words from data/texts.json credits)"
+  },
+  "credits.engine": {
+   "status": "kept",
+   "until": "pages",
+   "card": "v2-pages-a (store, title, menu)",
+   "needs": [
+    "title",
+    "credits_text"
+   ],
+   "why": "reads the Credits page from the title (pages/title.js openCredits, words from data/texts.json credits)"
+  },
+  "credits.hook": {
+   "status": "kept",
+   "until": "pages",
+   "card": "v2-pages-a (store, title, menu)",
+   "needs": [
+    "credits_hook"
+   ],
+   "why": "window.__game.credits (A10, kept)"
+  },
+  "ui.status.values": {
+   "status": "re-pointed",
+   "source": "the HP bar's place from data/layouts.json hud.hp.bar (the test reads the CK-161B strip x 20-109); HP, level, gold from the hook",
+   "until": "walk",
+   "card": "v2-walk-a, v2-walk-b (live in the game with main.js part 2 and hook.js part 2: v2-talk-b)",
+   "needs": [
+    "hud",
+    "party",
+    "gold",
+    "xp"
+   ],
+   "file": "pages/hud.js"
+  },
+  "ui.status.zone": {
+   "status": "re-pointed",
+   "source": "every map of game.json (loadData's stand-in world.zones) instead of the hook's world.zones",
+   "until": "walk",
+   "card": "v2-walk-a, v2-walk-b (live in the game with main.js part 2 and hook.js part 2: v2-talk-b)",
+   "needs": [
+    "hud",
+    "travel"
+   ],
+   "file": "pages/hud.js"
+  },
+  "ui.status.nobuttons": {
+   "status": "kept",
+   "until": "walk",
+   "card": "v2-walk-a, v2-walk-b (live in the game with main.js part 2 and hook.js part 2: v2-talk-b)",
+   "needs": [
+    "hud"
+   ],
+   "file": "pages/hud.js"
+  },
+  "ui.layout.talk": {
+   "status": "re-pointed",
+   "source": "every page of the pack's talks (D.pack.talks) instead of world.npcs lines",
+   "until": "talk",
+   "card": "v2-talk-a, v2-talk-b",
+   "needs": [
+    "talk",
+    "travel",
+    "npcs"
+   ],
+   "file": "systems/talk.js"
+  },
+  "ui.rest.bed": {
+   "status": "re-pointed",
+   "source": "the bed as a pack thing (rowan-house#bed, A4.3) instead of landmarks.bed; the heal as an effect (core/effects.js)",
+   "until": "talk",
+   "card": "v2-talk-a, v2-talk-b",
+   "needs": [
+    "talk",
+    "landmarks",
+    "party"
+   ],
+   "file": "core/effects.js (data: the bed)"
+  },
+  "ui.rest.inn": {
+   "status": "re-pointed",
+   "source": "an innkeeper's reply with {\"if\": \"gold:N\", \"do\": [take gold, heal full]} in the pack (A5) instead of a `rest` field",
+   "until": "m4",
+   "card": "T-40 (the inn's paid bed as pack data: the Prologue pack has none yet)",
+   "needs": [
+    "talk",
+    "party",
+    "inn_data"
+   ],
+   "file": "core/effects.js (data: the inn)"
+  },
+  "ui.menu.pages": {
+   "status": "kept",
+   "until": "pages",
+   "card": "v2-pages-a (store, title, menu)",
+   "needs": [
+    "menu"
+   ],
+   "file": "pages/menu.js"
+  },
+  "ui.layout.quest": {
+   "status": "re-pointed",
+   "source": "the Journal page from the pack's journal and notes (A4.5) instead of world.json quest steps",
+   "until": "pages",
+   "card": "v2-pages-a (store, title, menu)",
+   "needs": [
+    "menu",
+    "quests_hook"
+   ],
+   "file": "pages/menu.js"
+  },
+  "ui.title.new": {
+   "status": "re-pointed",
+   "source": "the start from game.json start.at (loadData's stand-in world.zones) instead of the hook's world.zones",
+   "until": "pages",
+   "card": "v2-pages-a (store, title, menu)",
+   "needs": [
+    "title"
+   ],
+   "file": "pages/title.js"
+  },
+  "ui.title.continue": {
+   "status": "re-pointed",
+   "source": "another map of game.json instead of a world.json zone with neighbours",
+   "until": "pages",
+   "card": "v2-pages-a (store, title, menu)",
+   "needs": [
+    "title",
+    "save",
+    "travel",
+    "gold"
+   ],
+   "file": "pages/title.js"
+  },
+  "ui.title.nostatus": {
+   "status": "kept",
+   "until": "pages",
+   "card": "v2-pages-a (store, title, menu)",
+   "needs": [
+    "title"
+   ],
+   "file": "pages/title.js"
+  },
+  "ui.title.animated": {
+   "status": "kept",
+   "until": "pages",
+   "card": "v2-pages-a (store, title, menu)",
+   "needs": [
+    "title"
+   ],
+   "file": "pages/title.js"
+  },
+  "ui.items.list": {
+   "status": "re-pointed",
+   "source": "the bag from data/srd/items.json and data/items.json as one table; the Prologue's gear (rapier, leather-armor, shield from the chest) instead of meta.start.tutorial",
+   "until": "pages",
+   "card": "v2-pages-b (sheet, items, shop, reader)",
+   "needs": [
+    "menu",
+    "items",
+    "party"
+   ],
+   "file": "pages/items.js"
+  },
+  "ui.items.drink": {
+   "status": "re-pointed",
+   "source": "the bag from data/srd/items.json and data/items.json as one table; the Prologue's gear (rapier, leather-armor, shield from the chest) instead of meta.start.tutorial",
+   "until": "pages",
+   "card": "v2-pages-b (sheet, items, shop, reader)",
+   "needs": [
+    "menu",
+    "items",
+    "party"
+   ],
+   "file": "pages/items.js"
+  },
+  "ui.items.equip": {
+   "status": "re-pointed",
+   "source": "the bag from data/srd/items.json and data/items.json as one table; the Prologue's gear (rapier, leather-armor, shield from the chest) instead of meta.start.tutorial",
+   "until": "pages",
+   "card": "v2-pages-b (sheet, items, shop, reader)",
+   "needs": [
+    "menu",
+    "items",
+    "party"
+   ],
+   "file": "pages/items.js"
+  },
+  "ui.items.unequip": {
+   "status": "re-pointed",
+   "source": "the bag from data/srd/items.json and data/items.json as one table; the Prologue's gear (rapier, leather-armor, shield from the chest) instead of meta.start.tutorial",
+   "until": "pages",
+   "card": "v2-pages-b (sheet, items, shop, reader)",
+   "needs": [
+    "menu",
+    "items",
+    "party"
+   ],
+   "file": "pages/items.js"
+  },
+  "ui.items.worn": {
+   "status": "re-pointed",
+   "source": "the bag from data/srd/items.json and data/items.json as one table; the Prologue's gear (rapier, leather-armor, shield from the chest) instead of meta.start.tutorial",
+   "until": "pages",
+   "card": "v2-pages-b (sheet, items, shop, reader)",
+   "needs": [
+    "menu",
+    "items",
+    "party"
+   ],
+   "file": "pages/items.js"
+  },
+  "ui.items.sections": {
+   "status": "re-pointed",
+   "source": "the bag from data/srd/items.json and data/items.json as one table; the Prologue's gear (rapier, leather-armor, shield from the chest) instead of meta.start.tutorial",
+   "until": "pages",
+   "card": "v2-pages-b (sheet, items, shop, reader)",
+   "needs": [
+    "menu",
+    "items",
+    "party"
+   ],
+   "file": "pages/items.js"
+  },
+  "ui.items.hint": {
+   "status": "re-pointed",
+   "source": "the bag from data/srd/items.json and data/items.json as one table; the Prologue's gear (rapier, leather-armor, shield from the chest) instead of meta.start.tutorial",
+   "until": "pages",
+   "card": "v2-pages-b (sheet, items, shop, reader)",
+   "needs": [
+    "menu",
+    "items",
+    "party"
+   ],
+   "file": "pages/items.js"
+  },
+  "ui.items.compare": {
+   "status": "re-pointed",
+   "source": "the bag from data/srd/items.json and data/items.json as one table; the Prologue's gear (rapier, leather-armor, shield from the chest) instead of meta.start.tutorial",
+   "until": "pages",
+   "card": "v2-pages-b (sheet, items, shop, reader)",
+   "needs": [
+    "menu",
+    "items",
+    "party"
+   ],
+   "file": "pages/items.js"
+  },
+  "ui.shop.buy": {
+   "status": "re-pointed",
+   "source": "data/shops.json (Fenn's Store, keeper mabel-fenn) instead of world.npcs merchants",
+   "until": "pages",
+   "card": "v2-pages-b (sheet, items, shop, reader)",
+   "needs": [
+    "shop",
+    "shops_data",
+    "items",
+    "travel"
+   ],
+   "file": "pages/shop.js"
+  },
+  "ui.shop.confirm": {
+   "status": "re-pointed",
+   "source": "data/shops.json (Fenn's Store, keeper mabel-fenn) instead of world.npcs merchants",
+   "until": "pages",
+   "card": "v2-pages-b (sheet, items, shop, reader)",
+   "needs": [
+    "shop",
+    "shops_data",
+    "items",
+    "travel"
+   ],
+   "file": "pages/shop.js"
+  },
+  "ui.shop.sell": {
+   "status": "re-pointed",
+   "source": "data/shops.json (Fenn's Store, keeper mabel-fenn) instead of world.npcs merchants",
+   "until": "pages",
+   "card": "v2-pages-b (sheet, items, shop, reader)",
+   "needs": [
+    "shop",
+    "shops_data",
+    "items",
+    "travel"
+   ],
+   "file": "pages/shop.js"
+  },
+  "ui.shop.compare": {
+   "status": "re-pointed",
+   "source": "data/shops.json (Fenn's Store, keeper mabel-fenn) instead of world.npcs merchants",
+   "until": "pages",
+   "card": "v2-pages-b (sheet, items, shop, reader)",
+   "needs": [
+    "shop",
+    "shops_data",
+    "items",
+    "travel"
+   ],
+   "file": "pages/shop.js"
+  },
+  "ui.shop.scroll": {
+   "status": "re-pointed",
+   "source": "data/shops.json (Fenn's Store, keeper mabel-fenn) instead of world.npcs merchants",
+   "until": "pages",
+   "card": "v2-pages-b (sheet, items, shop, reader)",
+   "needs": [
+    "shop",
+    "shops_data",
+    "items",
+    "travel"
+   ],
+   "file": "pages/shop.js"
+  },
+  "ui.layout.shops": {
+   "status": "re-pointed",
+   "source": "data/shops.json (Fenn's Store, keeper mabel-fenn) instead of world.npcs merchants",
+   "until": "pages",
+   "card": "v2-pages-b (sheet, items, shop, reader)",
+   "needs": [
+    "shop",
+    "shops_data",
+    "items",
+    "travel"
+   ],
+   "file": "pages/shop.js"
+  },
+  "ui.battle.menu": {
+   "status": "re-pointed",
+   "source": "foes from data/srd/monsters.json and the pack's encounters (A4.6) instead of world.zones creatures",
+   "until": "battle",
+   "card": "v2-battle-a (battle, defeat)",
+   "needs": [
+    "battle",
+    "party",
+    "items"
+   ],
+   "file": "systems/battle.js"
+  },
+  "ui.battle.narration": {
+   "status": "re-pointed",
+   "source": "foes from data/srd/monsters.json and the pack's encounters (A4.6) instead of world.zones creatures",
+   "until": "battle",
+   "card": "v2-battle-a (battle, defeat)",
+   "needs": [
+    "battle",
+    "party",
+    "items"
+   ],
+   "file": "systems/battle.js"
+  },
+  "ui.battle.potion": {
+   "status": "re-pointed",
+   "source": "foes from data/srd/monsters.json and the pack's encounters (A4.6) instead of world.zones creatures",
+   "until": "battle",
+   "card": "v2-battle-a (battle, defeat)",
+   "needs": [
+    "battle",
+    "party",
+    "items"
+   ],
+   "file": "systems/battle.js"
+  },
+  "ui.battle.turn": {
+   "status": "re-pointed",
+   "source": "foes from data/srd/monsters.json and the pack's encounters (A4.6) instead of world.zones creatures",
+   "until": "battle",
+   "card": "v2-battle-a (battle, defeat)",
+   "needs": [
+    "battle",
+    "party",
+    "items"
+   ],
+   "file": "systems/battle.js"
+  },
+  "ui.battle.nobox": {
+   "status": "re-pointed",
+   "source": "foes from data/srd/monsters.json and the pack's encounters (A4.6) instead of world.zones creatures",
+   "until": "battle",
+   "card": "v2-battle-a (battle, defeat)",
+   "needs": [
+    "battle",
+    "party",
+    "items"
+   ],
+   "file": "systems/battle.js"
+  },
+  "ui.battle.controls": {
+   "status": "re-pointed",
+   "source": "foes from data/srd/monsters.json and the pack's encounters (A4.6) instead of world.zones creatures",
+   "until": "battle",
+   "card": "v2-battle-a (battle, defeat)",
+   "needs": [
+    "battle",
+    "party",
+    "items"
+   ],
+   "file": "systems/battle.js"
+  },
+  "ui.battle.portrait": {
+   "status": "re-pointed",
+   "source": "foes from data/srd/monsters.json and the pack's encounters (A4.6) instead of world.zones creatures",
+   "until": "battle",
+   "card": "v2-battle-a (battle, defeat)",
+   "needs": [
+    "battle",
+    "party",
+    "items"
+   ],
+   "file": "systems/battle.js"
+  },
+  "ui.flee.fails": {
+   "status": "re-pointed",
+   "source": "foes from data/srd/monsters.json and the pack's encounters (A4.6) instead of world.zones creatures",
+   "until": "battle",
+   "card": "v2-battle-a (battle, defeat)",
+   "needs": [
+    "battle",
+    "party",
+    "items"
+   ],
+   "file": "systems/battle.js"
+  },
+  "ui.layout.battle": {
+   "status": "re-pointed",
+   "source": "foes from data/srd/monsters.json and the pack's encounters (A4.6) instead of world.zones creatures",
+   "until": "battle",
+   "card": "v2-battle-a (battle, defeat)",
+   "needs": [
+    "battle",
+    "party",
+    "items"
+   ],
+   "file": "systems/battle.js"
+  },
+  "ui.status.maponly": {
+   "status": "re-pointed",
+   "source": "foes from data/srd/monsters.json and the pack's encounters (A4.6) instead of world.zones creatures",
+   "until": "battle",
+   "card": "v2-battle-a (battle, defeat)",
+   "needs": [
+    "battle",
+    "party",
+    "items"
+   ],
+   "file": "systems/battle.js"
+  },
+  "ui.flee.boss": {
+   "status": "waiting",
+   "until": "chapter-1",
+   "card": "Chapter 1 rebuilt (a pack `battle` command with boss: true; the Prologue has no boss)",
+   "needs": [
+    "battle",
+    "boss_data"
+   ],
+   "file": "systems/battle.js"
+  },
+  "ui.battle.names": {
+   "status": "waiting",
+   "until": "chapter-8",
+   "card": "the last boss rebuilt in its chapter (the test reads the last boss's name)",
+   "needs": [
+    "battle",
+    "boss_data"
+   ],
+   "file": "systems/battle.js"
+  },
+  "ui.battle.backdrop": {
+   "status": "waiting",
+   "until": "chapter-1",
+   "card": "a second land with its own backdrop (the same foe in two biomes; Brindlemere is the only land of the Prologue)",
+   "needs": [
+    "battle",
+    "two_lands"
+   ],
+   "file": "systems/battle.js"
+  },
+  "ui.defeat.price": {
+   "status": "re-pointed",
+   "source": "waking at game.json start.home instead of world.json sites",
+   "until": "battle",
+   "card": "v2-battle-a (battle, defeat)",
+   "needs": [
+    "battle",
+    "travel",
+    "defeat_data"
+   ],
+   "file": "systems/defeat.js"
+  },
+  "ui.defeat.home": {
+   "status": "re-pointed",
+   "source": "waking at game.json start.home (rowan-house#bedside) instead of landmarks.bed and three far zones",
+   "until": "battle",
+   "card": "v2-battle-a (battle, defeat)",
+   "needs": [
+    "battle",
+    "travel",
+    "defeat_data",
+    "force_defeat"
+   ],
+   "file": "systems/defeat.js"
+  },
+  "ui.intro": {
+   "status": "re-pointed",
+   "source": "the Prologue's cover and chronicle (data/covers.json, the pack's start script) instead of meta.story",
+   "until": "pages",
+   "card": "v2-pages-b (sheet, items, shop, reader)",
+   "needs": [
+    "title",
+    "covers"
+   ],
+   "file": "pages/reader.js"
+  },
+  "ui.chests.loot": {
+   "status": "waiting",
+   "until": "chapter-1",
+   "card": "Chapter 1 (chests with drawn loot, APPENDIX-B)",
+   "needs": [
+    "chests",
+    "loot_data"
+   ]
+  },
+  "ui.doors.houses": {
+   "status": "waiting",
+   "until": "rooms",
+   "card": "when the other houses of Brindlemere get rooms (APPENDIX-B); today 3 of 11 doors lead in",
+   "needs": [
+    "doors",
+    "all_rooms"
+   ]
+  },
+  "ui.map.foes": {
+   "status": "waiting",
+   "until": "m4",
+   "card": "\"Rats in the Kettle\" (T-40) or Chapter 1: quest foes drawn on the map (APPENDIX-B)",
+   "needs": [
+    "battle",
+    "map_foes"
+   ]
+  },
+  "story.main.1": {
+   "status": "waiting",
+   "until": "chapter-1",
+   "needs": [
+    "chapter1"
+   ],
+   "card": "Chapter 1 rebuilt from its script; it comes back as story.play.1 (DESIGN 8.1: the per-chapter plays are replaced by story.play.<chapter>)"
+  },
+  "story.main.2": {
+   "status": "waiting",
+   "until": "chapter-2",
+   "needs": [
+    "chapter2"
+   ],
+   "card": "Chapter 2 rebuilt from its script; it comes back as story.play.2 (DESIGN 8.1: the per-chapter plays are replaced by story.play.<chapter>)"
+  },
+  "story.main.3": {
+   "status": "waiting",
+   "until": "chapter-3",
+   "needs": [
+    "chapter3"
+   ],
+   "card": "Chapter 3 rebuilt from its script; it comes back as story.play.3 (DESIGN 8.1: the per-chapter plays are replaced by story.play.<chapter>)"
+  },
+  "story.main.4": {
+   "status": "waiting",
+   "until": "chapter-4",
+   "needs": [
+    "chapter4"
+   ],
+   "card": "Chapter 4 rebuilt from its script; it comes back as story.play.4 (DESIGN 8.1: the per-chapter plays are replaced by story.play.<chapter>)"
+  },
+  "story.main.5": {
+   "status": "waiting",
+   "until": "chapter-5",
+   "needs": [
+    "chapter5"
+   ],
+   "card": "Chapter 5 rebuilt from its script; it comes back as story.play.5 (DESIGN 8.1: the per-chapter plays are replaced by story.play.<chapter>)"
+  },
+  "story.main.6": {
+   "status": "waiting",
+   "until": "chapter-6",
+   "needs": [
+    "chapter6"
+   ],
+   "card": "Chapter 6 rebuilt from its script; it comes back as story.play.6 (DESIGN 8.1: the per-chapter plays are replaced by story.play.<chapter>)"
+  },
+  "story.main.7": {
+   "status": "waiting",
+   "until": "chapter-7",
+   "needs": [
+    "chapter7"
+   ],
+   "card": "Chapter 7 rebuilt from its script; it comes back as story.play.7 (DESIGN 8.1: the per-chapter plays are replaced by story.play.<chapter>)"
+  },
+  "story.main.8": {
+   "status": "waiting",
+   "until": "chapter-8",
+   "needs": [
+    "chapter8"
+   ],
+   "card": "Chapter 8 rebuilt from its script; it comes back as story.play.8 (DESIGN 8.1: the per-chapter plays are replaced by story.play.<chapter>)"
+  },
+  "story.side.cellar-rats": {
+   "status": "waiting",
+   "until": "m4",
+   "needs": [
+    "rats_data"
+   ],
+   "card": "\"Rats in the Kettle\" as pack data with the Kettle's cellar (T-40, open question 10)"
+  },
+  "story.side.the-missing-shepherd": {
+   "status": "waiting",
+   "until": "its chapter",
+   "needs": [
+    "chapter1"
+   ],
+   "card": "the chapter that holds this side quest, rebuilt from its script (it comes back inside that chapter's story.play)"
+  },
+  "story.side.greymaw": {
+   "status": "waiting",
+   "until": "its chapter",
+   "needs": [
+    "chapter1"
+   ],
+   "card": "the chapter that holds this side quest, rebuilt from its script (it comes back inside that chapter's story.play)"
+  },
+  "story.side.the-dark-lighthouse": {
+   "status": "waiting",
+   "until": "its chapter",
+   "needs": [
+    "chapter1"
+   ],
+   "card": "the chapter that holds this side quest, rebuilt from its script (it comes back inside that chapter's story.play)"
+  },
+  "story.side.goblin-toll": {
+   "status": "waiting",
+   "until": "its chapter",
+   "needs": [
+    "chapter1"
+   ],
+   "card": "the chapter that holds this side quest, rebuilt from its script (it comes back inside that chapter's story.play)"
+  },
+  "story.side.the-barrow-king": {
+   "status": "waiting",
+   "until": "its chapter",
+   "needs": [
+    "chapter1"
+   ],
+   "card": "the chapter that holds this side quest, rebuilt from its script (it comes back inside that chapter's story.play)"
+  },
+  "story.side.scorpion-venom": {
+   "status": "waiting",
+   "until": "its chapter",
+   "needs": [
+    "chapter1"
+   ],
+   "card": "the chapter that holds this side quest, rebuilt from its script (it comes back inside that chapter's story.play)"
+  },
+  "story.side.the-stone-garden": {
+   "status": "waiting",
+   "until": "its chapter",
+   "needs": [
+    "chapter1"
+   ],
+   "card": "the chapter that holds this side quest, rebuilt from its script (it comes back inside that chapter's story.play)"
+  },
+  "story.side.troll-bridge": {
+   "status": "waiting",
+   "until": "its chapter",
+   "needs": [
+    "chapter1"
+   ],
+   "card": "the chapter that holds this side quest, rebuilt from its script (it comes back inside that chapter's story.play)"
+  },
+  "story.side.the-sun-king": {
+   "status": "waiting",
+   "until": "its chapter",
+   "needs": [
+    "chapter1"
+   ],
+   "card": "the chapter that holds this side quest, rebuilt from its script (it comes back inside that chapter's story.play)"
+  },
+  "story.side.giants-ransom": {
+   "status": "waiting",
+   "until": "its chapter",
+   "needs": [
+    "chapter1"
+   ],
+   "card": "the chapter that holds this side quest, rebuilt from its script (it comes back inside that chapter's story.play)"
+  },
+  "story.side.the-pale-lady": {
+   "status": "waiting",
+   "until": "its chapter",
+   "needs": [
+    "chapter1"
+   ],
+   "card": "the chapter that holds this side quest, rebuilt from its script (it comes back inside that chapter's story.play)"
+  },
+  "story.ending.card": {
+   "status": "waiting",
+   "until": "chapter-8",
+   "needs": [
+    "chapter8"
+   ],
+   "card": "the ending (DESIGN 8.1: the three ending tests wait)"
+  },
+  "story.ending.credits": {
+   "status": "waiting",
+   "until": "chapter-8",
+   "needs": [
+    "chapter8"
+   ],
+   "card": "the ending (DESIGN 8.1: the three ending tests wait)"
+  },
+  "story.ending.title": {
+   "status": "waiting",
+   "until": "chapter-8",
+   "needs": [
+    "chapter8"
+   ],
+   "card": "the ending (DESIGN 8.1: the three ending tests wait)"
+  },
+  "story.boss.intro": {
+   "status": "waiting",
+   "until": "chapter-1",
+   "needs": [
+    "chapter1",
+    "boss_data"
+   ],
+   "card": "the first boss rebuilt (DESIGN 8.1: boss intro waits)"
+  },
+  "story.rewards": {
+   "status": "re-pointed",
+   "source": "every quest the play finished paid its pack `give` (A4.5: a reward is a give in the script that ends the quest), from story.play.<chapter>",
+   "until": "m4",
+   "card": "story.play.P reaching \"Orwyn takes the things\" with items readable (hook inventory)",
+   "needs": [
+    "items",
+    "pack"
+   ]
+  },
+  "story.quest.added": {
+   "status": "kept",
+   "source": "general rule (DESIGN 8.1), now fed by story.play.P: the \"Quest added\" page of each quest it begins",
+   "until": "talk",
+   "card": "v2-talk-a, v2-talk-b",
+   "needs": [
+    "talk",
+    "pack"
+   ]
+  },
+  "story.pages.whole": {
+   "status": "kept",
+   "source": "general rule, fed by story.play.P; the authored pages are the pack's",
+   "until": "talk",
+   "card": "v2-talk-a, v2-talk-b",
+   "needs": [
+    "talk",
+    "pack"
+   ]
+  },
+  "story.pages.fit": {
+   "status": "kept",
+   "source": "general rule, fed by story.play.P (every page it reads: no overlap, nothing off the screen)",
+   "until": "talk",
+   "card": "v2-talk-a, v2-talk-b",
+   "needs": [
+    "talk",
+    "pack"
+   ]
+  },
+  "balance.hero.fixed": {
+   "status": "kept",
+   "until": "talk",
+   "card": "hook party (A10) with main.js part 2 (v2-talk-b); the hero from game.json start.hero",
+   "needs": [
+    "party"
+   ]
+  },
+  "balance.hero.hp": {
+   "status": "kept",
+   "until": "talk",
+   "card": "hook party (A10)",
+   "needs": [
+    "party",
+    "srd"
+   ]
+  },
+  "balance.levels": {
+   "status": "kept",
+   "until": "talk",
+   "card": "hook party and actions.grantXp (A10)",
+   "needs": [
+    "party",
+    "xp",
+    "srd"
+   ]
+  },
+  "balance.boss.1": {
+   "status": "waiting",
+   "until": "chapter-1",
+   "needs": [
+    "chapter1",
+    "boss_data"
+   ],
+   "card": "Chapter 1's boss rebuilt (DESIGN 8.1: boss tests wait for each boss's chapter); the simulation then runs on core/battle-rules.js"
+  },
+  "balance.boss.2": {
+   "status": "waiting",
+   "until": "chapter-2",
+   "needs": [
+    "chapter2",
+    "boss_data"
+   ],
+   "card": "Chapter 2's boss rebuilt (DESIGN 8.1: boss tests wait for each boss's chapter); the simulation then runs on core/battle-rules.js"
+  },
+  "balance.boss.3": {
+   "status": "waiting",
+   "until": "chapter-3",
+   "needs": [
+    "chapter3",
+    "boss_data"
+   ],
+   "card": "Chapter 3's boss rebuilt (DESIGN 8.1: boss tests wait for each boss's chapter); the simulation then runs on core/battle-rules.js"
+  },
+  "balance.boss.4": {
+   "status": "waiting",
+   "until": "chapter-4",
+   "needs": [
+    "chapter4",
+    "boss_data"
+   ],
+   "card": "Chapter 4's boss rebuilt (DESIGN 8.1: boss tests wait for each boss's chapter); the simulation then runs on core/battle-rules.js"
+  },
+  "balance.boss.5": {
+   "status": "waiting",
+   "until": "chapter-5",
+   "needs": [
+    "chapter5",
+    "boss_data"
+   ],
+   "card": "Chapter 5's boss rebuilt (DESIGN 8.1: boss tests wait for each boss's chapter); the simulation then runs on core/battle-rules.js"
+  },
+  "balance.boss.6": {
+   "status": "waiting",
+   "until": "chapter-6",
+   "needs": [
+    "chapter6",
+    "boss_data"
+   ],
+   "card": "Chapter 6's boss rebuilt (DESIGN 8.1: boss tests wait for each boss's chapter); the simulation then runs on core/battle-rules.js"
+  },
+  "balance.boss.7": {
+   "status": "waiting",
+   "until": "chapter-7",
+   "needs": [
+    "chapter7",
+    "boss_data"
+   ],
+   "card": "Chapter 7's boss rebuilt (DESIGN 8.1: boss tests wait for each boss's chapter); the simulation then runs on core/battle-rules.js"
+  },
+  "balance.boss.8": {
+   "status": "waiting",
+   "until": "chapter-8",
+   "needs": [
+    "chapter8",
+    "boss_data"
+   ],
+   "card": "Chapter 8's boss rebuilt (DESIGN 8.1: boss tests wait for each boss's chapter); the simulation then runs on core/battle-rules.js"
+  },
+  "balance.rewards.curve": {
+   "status": "waiting",
+   "until": "chapter-2",
+   "needs": [
+    "chapter2"
+   ],
+   "card": "two chapters rebuilt (chapters must pay more as they go)"
+  },
+  "balance.level.final": {
+   "status": "waiting",
+   "until": "chapter-8",
+   "needs": [
+    "chapter8"
+   ],
+   "card": "the last boss rebuilt"
+  },
+  "balance.calibration": {
+   "status": "retired",
+   "why": "calibrated the v0.5 simulation against the v0.5 review (only with --calibrate); v2 records its bands from the current build in job T-30b"
+  },
+  "engine.replay.R1-01": {
+   "status": "retired",
+   "why": "the rounds 1-3 replay measured the local-model benchmark's contract (DESIGN 8.1)"
+  },
+  "engine.replay.R1-03": {
+   "status": "retired",
+   "why": "the rounds 1-3 replay measured the local-model benchmark's contract (DESIGN 8.1)"
+  },
+  "engine.replay.R1-06": {
+   "status": "retired",
+   "why": "the rounds 1-3 replay measured the local-model benchmark's contract (DESIGN 8.1)"
+  },
+  "engine.replay.R1-08": {
+   "status": "retired",
+   "why": "the rounds 1-3 replay measured the local-model benchmark's contract (DESIGN 8.1)"
+  },
+  "engine.replay.R2-12": {
+   "status": "retired",
+   "why": "the rounds 1-3 replay measured the local-model benchmark's contract (DESIGN 8.1)"
+  },
+  "engine.replay.R2-14": {
+   "status": "retired",
+   "why": "the rounds 1-3 replay measured the local-model benchmark's contract (DESIGN 8.1)"
+  },
+  "engine.replay.R2-17": {
+   "status": "retired",
+   "why": "the rounds 1-3 replay measured the local-model benchmark's contract (DESIGN 8.1)"
+  },
+  "engine.replay.R2-18": {
+   "status": "retired",
+   "why": "the rounds 1-3 replay measured the local-model benchmark's contract (DESIGN 8.1)"
+  },
+  "engine.replay.R3-21": {
+   "status": "retired",
+   "why": "the rounds 1-3 replay measured the local-model benchmark's contract (DESIGN 8.1)"
+  },
+  "engine.replay.R3-20": {
+   "status": "retired",
+   "why": "the rounds 1-3 replay measured the local-model benchmark's contract (DESIGN 8.1)"
+  },
+  "engine.drawn": {
+   "status": "kept",
+   "until": "talk",
+   "card": "the map drawn at New game (systems/map.js, v2-walk-a; wired by main.js part 2, v2-talk-b)",
+   "needs": [
+    "map"
+   ]
+  },
+  "engine.zones": {
+   "status": "retired",
+   "why": "about the 36 generated zones, retired with them (DESIGN 8.1)"
+  },
+  "engine.r4": {
+   "status": "retired",
+   "why": "the round 4 checker measured the local-model benchmark's contract (DESIGN 8.1)"
+  },
+  "v2.boot": {
+   "status": "new",
+   "what": "boot: ready, no page error, 320x240 in whole steps, the pixel font loaded",
+   "until": "base (landed)",
+   "needs": []
+  },
+  "v2.screen": {
+   "status": "new",
+   "what": "screen: exact 2x, 4x, 2x at three windows",
+   "until": "base (landed)",
+   "needs": []
+  },
+  "v2.text": {
+   "status": "new",
+   "what": "text: every drawn text has ink where drawn() says",
+   "until": "the first page that writes (HUD or title)",
+   "needs": []
+  },
+  "v2.walk": {
+   "status": "new",
+   "what": "walk: one tile an arrow, solid cells, the camera, the over picture",
+   "until": "walk + main.js/hook.js part 2 (v2-talk-b)",
+   "needs": []
+  },
+  "v2.doors": {
+   "status": "new",
+   "what": "doors: into Rowan's house and back out",
+   "until": "walk + main.js/hook.js part 2 (v2-talk-b)",
+   "needs": []
+  },
+  "v2.hud": {
+   "status": "new",
+   "what": "HUD: place, gold, bars; ref-hud-top.png",
+   "until": "pages/hud.js (v2-walk-b) wired by main.js part 2",
+   "needs": []
+  },
+  "v2.talk": {
+   "status": "new",
+   "what": "talk: Maren's lines, Orwyn's hand-over and replies",
+   "until": "talk (v2-talk-a, v2-talk-b)",
+   "needs": []
+  },
+  "story.play.P": {
+   "status": "new",
+   "what": "the Prologue with keys only, New game to the Chapter 1 cover",
+   "until": "M4 (every card through v2-m4-a)",
+   "needs": []
+  }
+ }
+}

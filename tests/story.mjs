@@ -18,6 +18,9 @@ export default function (suite, ctx) {
   const authored = new Set();
   for (const n of W.npcs) for (const l of n.lines || []) { authored.add(l.trim()); authored.add(`${n.name}: ${l}`.trim()); }
   for (const q of D.quests) for (const s of q.steps) for (const p of [...(s.pages || []), ...(s.intro || [])]) { authored.add(p.trim()); const who = s.npc && W.npcs.find((n) => n.id === s.npc); if (who) authored.add(`${who.name}: ${p}`.trim()); }
+  // a v2 build: every string of its story packs is a page someone wrote (greetings, replies, lines, narration)
+  const strings = (v) => (typeof v === 'string' ? [v] : Array.isArray(v) ? v.flatMap(strings) : v && typeof v === 'object' ? Object.values(v).flatMap(strings) : []);
+  for (const pk of Object.values(D.packs || {})) for (const s of strings({ talks: pk.talks, things: pk.things, scenes: pk.scenes, gates: pk.gates, locks: pk.locks, doors: pk.doors })) authored.add(s.trim());
 
   const snap = (t) => t.ev(`(() => { const g = window.__game, h = g.party[0]; return { inv: g.inventory.slice(), gold: g.gold, xp: h.xp, level: h.level, maxHp: h.maxHp, ac: h.ac, won: !!g.won }; })()`);
   const count = (inv, name) => inv.filter((n) => n === name).length;
@@ -25,6 +28,7 @@ export default function (suite, ctx) {
   /** one step of a quest with the keys. Returns { pre, post, fought, rounds } (the pages before and after a fight). */
   async function doStep(t, q, k, watchEnd = false) {
     const step = q.steps[k], where = `${q.id} step ${k + 1} (${step.type}${step.npc ? ' ' + step.npc : ''}${step.as ? ' ' + step.as : ''})`;
+    if (k === 0 && q.until) await t.ev(`T.ready('${q.id}')`);   // set-up: a quest that waits for the story (data "until", card CK-71)
     const v = await t.ev(`T.quest('${q.kind}', ${q.index})`);
     t.must(v.stage === k, `${where}: the quest is at stage ${v.stage}, not ${k}`);
     const b = await snap(t);
@@ -99,7 +103,7 @@ export default function (suite, ctx) {
     const st = await t.state();
     if (st.menu) { await t.ev('T.shut()'); throw new Error('START after the ending opens the Start menu: there is no credits roll'); }
     let all = '';
-    for (let i = 0; i < 40 && !(await t.ev('T.onTitle()')); i++) { all += (await t.texts()).filter((x) => x.y < 144).map((x) => x.text).join('\n') + '\n'; await t.A(200); }
+    for (let i = 0; i < 40 && !(await t.ev('T.onTitle()')); i++) { const mapH = await t.ev('T.view().map'); all += (await t.texts()).filter((x) => x.y < mapH).map((x) => x.text).join('\n') + '\n'; await t.A(200); }
     t.must(squash(all).includes(squash('System Reference Document 5.1')), 'the credits after the ending do not name the System Reference Document 5.1');
   }, { needs: lastId });
 
@@ -113,7 +117,9 @@ export default function (suite, ctx) {
   }, { needs: lastId });
 
   // ---------------------------------------------------------------- side quests, on a new game
-  side.forEach((q0, i) => {
+  // a side quest that another waits for (data "until": "done:<id>", card CK-71: the Prologue's Lost Things) is played first
+  const waitedOn = (q) => (D.quests.some((x) => x.until === 'done:' + q.id) ? 1 : 0);
+  side.map((q0, i) => [q0, i]).sort((a, b) => waitedOn(b[0]) - waitedOn(a[0])).forEach(([q0, i]) => {
     const q = { ...q0, kind: 'side', index: i };
     suite.test(`story.side.${q.id}`, `side quest ${q.name}: its ${q.steps.length} steps in order with the keys`, async (t) => {
       if (!S.sidesOpen) { await t.play(); await t.ev('window.__game.actions.setEncounters(false)'); S.sidesOpen = true; } else await t.ev('T.shut()');

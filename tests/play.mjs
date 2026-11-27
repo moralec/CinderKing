@@ -1,0 +1,212 @@
+// play.mjs - story.play.P: the Prologue played with real keys from New game to the Chapter 1 cover (APPENDIX-C C4, DESIGN 8.1 "How
+// story.play plays", kind 1). Loaded only by `node tests/run.mjs --v2`, as part of `story`.
+//
+// One run, in a fixed order. Rowan walks by a path found on the walk grid (window.__game.blocked when the hook has it, else the map
+// file's walk layer) and every step is an arrow key; talks and objects are A, replies are the arrows and A, pages are A. After each
+// step the words drawn (window.__game.drawn()) are compared with the story pack's words (data/story/P.json: the data is the truth).
+// The run stops at the FIRST step that does not happen and says which, so the line of the report is how far the Prologue plays today.
+// A screenshot of each step goes to tests/out/v2/play-NN-<step>.png.
+//
+// The state used to know which talk should answer is the hook's (flags, quests) plus what the run itself has been given; the
+// conditions are worked out by the suite (lib/v2play.mjs cond), never by the engine.
+import fs from 'node:fs';
+import path from 'node:path';
+import { sleep } from './lib/harness.mjs';
+import { resolve } from './lib/v2data.mjs';
+import { pos, idle, grid, walkTo, faceTo, box, allText, readTalk, missing, pageText, placeOf, talkOf, squash, cond, findPath } from './lib/v2play.mjs';
+
+class StepFail extends Error {}
+
+export default function (suite, ctx) {
+  const D = ctx.data, OUT = path.join(ctx.here, 'out', 'v2'), P = D.pack;
+
+  suite.test('story.play.P', 'the Prologue with keys only, New game to the Chapter 1 cover (APPENDIX-C C4); stops at the first step that does not happen', async (t) => {
+    if (!D.game) suite.wait('no data/game.json in the build (the data agent fills game-v2/data)');
+    if (!P) suite.wait('no story pack in data/game.json (data/story/P.json, from tools/story/emit_engine.py)');
+    const model = { has: new Set(), used: new Set(), armed: false, turns: {} }, done = [];
+    // what the play shows feeds the story part's general rules (story.pages.whole, story.pages.fit, story.quest.added, story.rewards)
+    const SS = ctx.shared.story || (ctx.shared.story = { done: {}, paid: [], pages: [], unfit: [], bosses: [], starts: [] });
+    readTalk.onPage = async (tt, txt) => { SS.pages.push(txt.replace(/\n/g, ' ').replace(/^\s*[▶>]\s*/, ''));
+      const lay = await tt.ev('({ over: T.overlaps(), off: T.offscreen() })'); for (const x of [...lay.over, ...lay.off]) SS.unfit.push(`story.play.P: ${x}`);
+      const qa = /quest added|new quest/i.test(txt) && Object.values(P.quests || {}).find((q) => squash(txt).includes(squash(q.name)));
+      if (qa && !SS.starts.some((x) => x.name === qa.name)) SS.starts.push({ quest: qa.name, name: qa.name, pages: [txt] }); };
+    const S = async () => { const h = await t.ev('({ flags: window.__game.flags || [], quests: window.__game.quests || {} })');
+      const chapters = Object.entries(P.quests || {}).filter(([id, q]) => q.kind === 'main' && h.quests[id] && (h.quests[id].done || h.quests[id].stage > 0)).map(([, q]) => q.chapter);
+      return { ...h, chapters, has: model.has, used: model.used, armed: model.armed }; };
+    const fail = (why) => { throw new StepFail(why); };
+    const need = (c, why) => { if (!c) fail(why); };
+    let n = 0;
+    const step = async (name, fn) => {
+      n++; let note;
+      try { note = await fn(); } catch (e) { const why = e instanceof StepFail ? e.message : 'error: ' + String(e && e.message || e).split('\n')[0];
+        await snap(`${String(n).padStart(2, '0')}-FAILED-${name}`);
+        throw new Error(`step ${n} "${name}" did not happen: ${why}. Played before it: ${done.length ? done.join(', ') : 'nothing'}`); }
+      done.push(name); await snap(`${String(n).padStart(2, '0')}-${name}`); if (note) t.note(`${name}: ${note}`); };
+    const snap = async (name) => { try { fs.mkdirSync(OUT, { recursive: true }); await t.shot(path.join(OUT, 'play-' + name.replace(/[^a-z0-9-]+/gi, '-') + '.png')); } catch { /* no picture */ } };
+
+    // ---- moving between maps: through the door that leads there (walk to its out cell, the arrow into it)
+    const doorDir = (d) => ({ '0,-1': 'up', '0,1': 'down', '-1,0': 'left', '1,0': 'right' }[`${d.x - d.out.x},${d.y - d.out.y}`]);
+    async function goMap(map) {
+      for (let hop = 0; hop < 3; hop++) {
+        const p = await pos(t); if (p.map === map) return;
+        const here = D.maps[p.map]; need(here, `no map file for ${p.map}`);
+        const direct = here.doors.find((d) => d.to && d.to.split('#')[0] === map && d.out);
+        const via = direct || here.doors.find((d) => d.to && d.out && D.maps[d.to.split('#')[0]] && D.maps[d.to.split('#')[0]].doors.some((e) => e.to && e.to.split('#')[0] === map));
+        need(via, `no door on ${p.map} leads towards ${map}`);
+        const r = await walkTo(t, D, via.out.x, via.out.y); need(r.ok, `walking to the door ${p.map}#${via.name}: ${r.why}`);
+        await t.arrow(doorDir(via), 60);
+        await t.ev(`T.until(() => window.__game.player.map !== ${JSON.stringify(p.map)} && window.__game.idle, 5000)`); await idle(t, 4000);
+        const q = await pos(t); need(q.map !== p.map, `the arrow ${doorDir(via)} into the door ${p.map}#${via.name} did not lead anywhere (box: ${JSON.stringify((await box(t)).slice(0, 80))})`);
+      }
+      need((await pos(t)).map === map, `could not reach ${map}`);
+    }
+    /** walk to a place's cell and face it: a person or a thing at 'map#name' */
+    async function faceAt(ref) {
+      const at = typeof ref === 'string' ? resolve(D, ref) : ref; need(at, `the place ${JSON.stringify(ref)} is not a spot or door of an installed map`);
+      await goMap(at.map); const f = await faceTo(t, D, at.x, at.y); need(f.ok, `to ${at.map} ${at.x},${at.y}: ${f.why}`);
+    }
+    const closed = () => t.ev('T.until(() => !window.__game.dialogueOpen && window.__game.idle, 4000)');
+    /** talk to a person as the pack says they answer now; replies: 'all' (each shown reply, then the leaving one) or 'leave' */
+    async function talk(who, { replies = 'leave', expectWhen } = {}) {
+      const s = await S(), at = placeOf(D, who, s); need(at, `the pack places ${who} nowhere now`);
+      const tk = talkOf(D, who, s); need(tk, `the pack gives ${who} no talk now`);
+      if (expectWhen) need(JSON.stringify(tk.when) === JSON.stringify(expectWhen), `the state makes ${who}'s talk ${JSON.stringify(tk.when)}, not ${JSON.stringify(expectWhen)} (flags ${JSON.stringify(s.flags)}, quests ${JSON.stringify(s.quests)})`);
+      await faceAt(at); await t.A(120);
+      const key = who + ':' + JSON.stringify(tk.when);
+      if (tk.turn) { const i = model.turns[key] || 0; model.turns[key] = i + 1; const got = (await readTalk(t)).join('\n'), w = pageText(tk.greet[i % tk.greet.length]);
+        need(squash(got).includes(squash(w)), `${who}'s line ${i + 1} should be ${JSON.stringify(w)}; drawn: ${JSON.stringify(got.slice(0, 140))}`); await closed(); return [got]; }
+      const shown = (tk.replies || []).filter((r) => cond(r.when, s)), hidden = (tk.replies || []).filter((r) => !cond(r.when, s) && !shown.some((x) => x.say === r.say));
+      const upTo = (txt) => shown.length && shown.every((r) => squash(txt).includes(squash(r.say)));
+      const pages = await readTalk(t, { stop: upTo });
+      const miss = missing(pages, tk.greet || []); need(!miss.length, `${who} did not say ${JSON.stringify(miss[0])}`);
+      if (!shown.length) { await closed(); applyDo(tk.do); return pages; }
+      const last = pages[pages.length - 1] || '';
+      for (const r of shown) need(squash(last).includes(squash(r.say)), `${who}'s replies do not show ${JSON.stringify(r.say)}`);
+      for (const r of hidden) need(!squash(last).includes(squash(r.say)), `${who}'s replies show ${JSON.stringify(r.say)}, whose condition ${JSON.stringify(r.when)} is false`);
+      if (replies === 'all') for (let i = 0; i < shown.length; i++) { if (shown[i].leave) continue;
+        await cursorTo(shown[i].say); await t.A(120);
+        const got = await readTalk(t, { stop: upTo }), m = missing(got, shown[i].pages || []);
+        need(!m.length, `${who}'s reply ${JSON.stringify(shown[i].say)} did not draw ${JSON.stringify(m[0])}`); }
+      const lv = shown.filter((r) => r.leave).pop() || shown[shown.length - 1];
+      await cursorTo(lv.say); await t.A(120); const tail = await readTalk(t); const m = missing(tail, lv.pages || []);
+      need(!m.length, `${who}'s reply ${JSON.stringify(lv.say)} did not draw ${JSON.stringify(m[0])}`); await closed();
+      return pages; }
+    const cursorRow = () => t.ev(`(() => { const b = T.texts().filter(x => x.layer === 'box'), c = b.find(x => /^\\s*[▶>]\\s*$/.test(x.text)); if (!c) return null;
+      const r = b.filter(x => x !== c && Math.abs(x.y - c.y) <= 3 && x.x > c.x).sort((p, q) => p.x - q.x)[0]; return r ? r.text : null; })()`);
+    async function cursorTo(say) { for (let i = 0; i < 8; i++) { if (squash((await cursorRow()) || '') === squash(say)) return; await t.arrow('down', 120); }
+      fail(`the cursor never reached the reply ${JSON.stringify(say)} (on ${JSON.stringify(await cursorRow())})`); }
+    /** what a script gives, for the run's own state (has, armed) */
+    function applyDo(list) { for (const c of list || []) { if (c.give) for (const id of c.give) model.has.add(id); if (c.take) for (const id of c.take) model.has.delete(id);
+      if (c.do) applyDo(c.do); } }
+    /** A on a thing: its first true entry (pages, a choice) */
+    async function useThing(id, { pick = null } = {}) {
+      const th = (P.things || []).find((x) => x.id === id); need(th, `the pack has no thing ${id}`);
+      const s = await S(), e = th.says.find((x) => cond(x.when, s) && !(x.once && model.used.has(id))); need(e, `no entry of ${id} is true now`);
+      await faceAt(th.at); await t.A(120);
+      const choice = e.choice ? e.choice.filter((c) => cond(c.when, s)) : [];
+      const pages = await readTalk(t, { stop: choice.length ? (txt) => choice.every((c) => squash(txt).includes(squash(c.say))) : null });
+      const m = missing(pages, e.pages || []); need(!m.length, `${id} did not draw ${JSON.stringify(m[0])}`);
+      if (choice.length) { const c = choice.find((x) => x.say === pick) || choice[0]; await cursorTo(c.say); await t.A(150); applyDo(c.do); pages.push(...(await readTalk(t))); }
+      if (e.once) model.used.add(id); applyDo(e.do); await idle(t, 4000);
+      return { entry: e, pages }; }
+    /** the say pages of a script, in order, outside any if */
+    const sayPages = (list) => (list || []).flatMap((c) => (c.say ? c.say.map(pageText) : c.run && P.scenes[c.run] ? sayPages(P.scenes[c.run]) : []));
+    async function readScene(id) { const want = sayPages(P.scenes[id]), got = [];
+      for (let i = 0; i < 60; i++) { const b = await box(t); if (b) { got.push(b); await t.A(120); continue; } if (await t.ev('window.__game.idle && window.__game.mode === "walk"')) break; await sleep(120); }
+      const m = missing(got, want); need(!m.length, `the scene ${id} did not draw ${JSON.stringify(m[0])} (${got.length} pages read)`); return got; }
+    const coverUp = (id) => t.ev(`/^page:(cover|reader)/.test(String(window.__game.mode || ''))`);
+    async function readCover(id) { const c = D.covers && (D.covers[id] || (D.covers.covers || {})[id]);
+      need(D.covers, 'data/covers.json is not in the build (game.json files.covers)'); need(await t.ev('T.until(() => /^page:(cover|reader)/.test(String(window.__game.mode || "")), 4000)'), `the cover "${id}" is not up (mode ${await t.ev('window.__game.mode')})`);
+      const seen = []; for (let i = 0; i < 20 && (await coverUp(id)); i++) { seen.push(await allText(t)); await t.A(200); }
+      if (c && c.title) need(squash(seen.join(' ')).includes(squash(c.title)), `the cover "${id}" does not draw its title ${JSON.stringify(c.title)}`);
+      await idle(t, 4000); return seen.length; }
+
+    // ------------------------------------------------------------------------------------------------------------------------
+    await t.open();
+    await step('boot', async () => need(await t.ev('window.__game.ready'), 'window.__game.ready is not true'));
+    await step('New game', async () => {
+      if (!(await t.ev('T.onTitle()'))) return 'no title page yet (pages/title.js, card v2-pages-a): played from boot';
+      for (let i = 0; i < 4 && !(await t.ev('T.marked().some(l => /new game/i.test(l)) || T.texts().some(x => /new game/i.test(x.text)) && !T.texts().some(x => /continue/i.test(x.text))')); i++) await t.arrow('down', 150);
+      await t.START(400); need(!(await t.ev('T.onTitle()')), 'START on New game did not leave the title'); });
+    // the pack's start script, under black: its pages (the "Quest added" of lost-things), then the cover
+    await step('the start script\'s pages', async () => { const pages = await readTalk(t, { max: 8 });
+      for (const c of P.start || []) if (c.quest && c.to === 'on') { const q = P.quests[c.quest];
+        need(squash(pages.join(' ')).includes(squash(q.name)), `New game turned ${c.quest} on without a page naming it ("Quest added: ${q.name}"); pages: ${JSON.stringify(pages.slice(0, 3))}`); }
+      return `${pages.length} pages`; });
+    if ((P.start || []).some((c) => c.cover)) await step('the cover', async () => `${await readCover(P.start.find((c) => c.cover).cover)} pages`);
+    await step('Rowan outside his door', async () => {
+      need(await t.ev('T.until(() => !!window.__game.player && window.__game.idle, 6000)'), `the game never became idle with a player (mode ${await t.ev('window.__game.mode')}, player ${JSON.stringify(await t.ev('window.__game.player || null'))})`);
+      const p = await pos(t), w = D.shape.start; need(p.map === w.map && p.x === w.x && p.y === w.y, `Rowan is at ${p.map} ${p.x},${p.y}, not at ${D.game.start.at} (${w.x},${w.y})`);
+      const s = await S(); for (const c of P.start || []) if (c.quest && c.to === 'on') need(s.quests[c.quest] && s.quests[c.quest].stage === 0, `the start script did not turn ${c.quest} on (quests ${JSON.stringify(s.quests)})`); });
+    // each person's first words
+    for (const who of ['elder-maren', 'mabel-fenn', 'pella-thrushcombe']) await step(`${who}: first words`, async () => { await talk(who, { replies: 'all' }); });
+    // each road's line (a closed gate: the exit turns him back; a drawn gate stops him where it stands)
+    for (const g of (P.gates || []).filter((x) => x.line)) await step(`the ${g.exit} road's line`, async () => {
+      await goMap(g.map); const m = D.maps[g.map], ex = m.exits.find((e) => e.name === g.exit), bl = g.block && m.blocks.find((b) => b.name === g.block);
+      need(ex || bl, `the map ${g.map} has no exit ${g.exit}`);
+      const G = await grid(t, D, g.map), p = await pos(t); let target = null, dir = null;
+      for (const cellset of [ex && ex.cells, bl && bl.cells].filter(Boolean)) { for (const [x, y] of cellset) for (const [d, dx, dy] of [['up', 0, 1], ['down', 0, -1], ['left', 1, 0], ['right', -1, 0]]) {
+        if (target) break; if (G.kind(x + dx, y + dy) === 'free' && findPath(G, p, { x: x + dx, y: y + dy })) { target = { x: x + dx, y: y + dy }; dir = d; } } if (target) break; }
+      need(target, `no free cell from which to walk into the ${g.exit} road`);
+      const r = await walkTo(t, D, target.x, target.y); need(r.ok, r.why);
+      await t.arrow(dir, 60); const t0 = Date.now(); let seen = '';
+      while (Date.now() - t0 < 2500 && !squash(seen).includes(squash(g.line))) { seen = await allText(t); await sleep(80); }
+      need(squash(seen).includes(squash(g.line)), `walking into the ${g.exit} road did not draw its line ${JSON.stringify(g.line.slice(0, 60))}`);
+      for (let i = 0; i < 4 && (await t.ev('window.__game.dialogueOpen')); i++) await t.A(150); await idle(t, 4000);
+      need((await pos(t)).map === g.map, `the closed ${g.exit} road let Rowan leave ${g.map}`); });
+    await step('Orwyn\'s hand-over', async () => { await talk('orwyn');
+      const s = await S(); need(s.quests['lost-things'] && s.quests['lost-things'].stage === 1, `after Orwyn's hand-over lost-things is ${JSON.stringify(s.quests['lost-things'])}, not stage 1`); });
+    await step('Orwyn\'s replies while the search is on', async () => { await talk('orwyn', { replies: 'all' }); });
+    await step('Pella\'s replies while the search is on', async () => { await talk('pella-thrushcombe', { replies: 'all' }); });
+    const finds = (P.things || []).filter((x) => (x.says || []).some((e) => e.once && JSON.stringify(e.do || []).includes('"advance"')));
+    for (const th of finds) await step(`the find: ${th.id}`, async () => { const s0 = await S(), st0 = (s0.quests['lost-things'] || {}).stage;
+      const { pages } = await useThing(th.id); const s1 = await S();
+      need((s1.quests['lost-things'] || {}).stage === st0 + 1, `${th.id}: lost-things went from stage ${st0} to ${(s1.quests['lost-things'] || {}).stage}`);
+      const counts = (th.says.find((e) => e.once).do || []).filter((c) => c.if && cond(c.if, s1)).flatMap((c) => sayPages(c.do));
+      const m = missing(pages, counts); need(!m.length, `${th.id}: the count line ${JSON.stringify(m[0])} was not drawn`); });
+    await step('Orwyn takes the things and gives the key', async () => { await talk('orwyn');
+      const s = await S(); need(s.quests['lost-things'] && s.quests['lost-things'].done, `lost-things is ${JSON.stringify(s.quests['lost-things'])}, not done`); });
+    await step('Orwyn\'s replies after the search', async () => { await talk('orwyn', { replies: 'all' }); });
+    await step('the chest', async () => { const ch = (P.things || []).find((x) => /#chest$/.test(x.at || '')); need(ch, 'the pack has no thing at a #chest spot');
+      await useThing(ch.id); need((await S()).flags.includes('chest-opened'), 'the chest did not set chest-opened'); });
+    await step('wearing the gear', async () => {
+      need(await t.ev('"menuOpen" in window.__game'), 'no Start menu in the hook (pages/menu.js, card v2-pages-a)');
+      await t.menu('Gear'); await t.A(200);
+      for (const id of ['rapier', 'leather-armor', 'shield']) { const nm = (D.item[id] || {}).name || id; if (await t.cursorTo(new RegExp(nm.slice(0, 10), 'i'), { max: 12 })) await t.A(200); }
+      for (let i = 0; i < 4; i++) await t.B(150); model.armed = true;
+      const t0 = Date.now(); let seen = ''; while (Date.now() - t0 < 3000 && !/fits/i.test(seen)) { seen = await allText(t); await sleep(80); }
+      need(/it fits/i.test(seen), 'wearing the gear did not show the hint "It fits. Almost."'); });
+    await step('one fight in the wheat', async () => {
+      const enc = (P.encounters || [])[0]; need(enc, 'the pack has no encounters'); await goMap(enc.map);
+      const z = D.maps[enc.map].zones.filter((q) => q.name === enc.zone).flatMap((q) => q.cells); need(z.length, `no zone ${enc.zone} on ${enc.map}`);
+      let fought = false;
+      for (let i = 0; i < 120 && !fought; i++) { const c = z[(i * 7) % z.length]; await walkTo(t, D, c[0], c[1]); fought = await t.ev('window.__game.mode === "battle"'); }
+      need(fought, 'no fight started in 120 walks across the wheat');
+      for (let i = 0; i < 300 && (await t.ev('window.__game.mode === "battle"')); i++) await t.A(150);
+      need(!(await t.ev('window.__game.mode === "battle"')), 'the fight did not end'); });
+    await step('the storm scene', async () => { await goMap('rowan-house'); await goMap('brindlemere');
+      const s = await readScene('p5-storm'); need((await S()).flags.includes('storm-night'), 'the storm scene did not set storm-night'); return `${s.length} pages`; });
+    await step('save in the storm night, reload, Continue', async () => {
+      const before = await pos(t); await t.menu('Save'); await t.A(300); for (let i = 0; i < 4; i++) await t.B(150);
+      await t.open({ clear: false }); need(await t.ev('T.onTitle() && T.sees(/continue/i)'), 'after a reload the title offers no Continue');
+      await t.START(500); await t.ev('T.until(() => window.__game.player && window.__game.idle, 6000)');
+      const p = await pos(t); need(p.map === before.map && p.x === before.x && p.y === before.y, `Continue put Rowan at ${p.map} ${p.x},${p.y}, saved at ${before.map} ${before.x},${before.y}`); });
+    await step('the door\'s refusal', async () => { const lk = (P.locks || [])[0]; need(lk, 'the pack has no lock'); const at = resolve(D, lk.door), d = D.maps[at.map].doors.find((q) => q.name === lk.door.split('#')[1]);
+      const r = await walkTo(t, D, d.out.x, d.out.y); need(r.ok, r.why); await t.arrow(doorDir(d), 60); const got = (await readTalk(t)).join(' ');
+      need(squash(got).includes(squash(lk.line)), `the locked door did not say ${JSON.stringify(lk.line)}`); need((await pos(t)).map === at.map, 'the locked door let Rowan out'); });
+    await step('the hearth', async () => { await useThing('hearth', { pick: 'Eat' }); });
+    await step('one book', async () => { await useThing('bookshelf');
+      need(await t.ev('T.until(() => /^page:(book|reader)/.test(String(window.__game.mode || "")), 3000)'), 'no book page opened from the bookshelf');
+      await t.B(200); await idle(t, 3000); });
+    await step('the bed, the night and the morning line', async () => { await useThing('bed', { pick: 'Yes' }); await readScene('p6-night');
+      need((await S()).flags.includes('morning'), 'the night did not end in the morning'); });
+    await step('Orwyn in the morning', async () => { await talk('orwyn', { expectWhen: 'morning' }); });
+    await step('Mabel in the morning', async () => { await talk('mabel-fenn', { expectWhen: 'morning' }); });
+    await step('Maren\'s hand-over', async () => { await t.ev('true'); const tk = talkOf(D, 'elder-maren', await S()); need(tk && /restless-crypt/.test(JSON.stringify(tk.when)), `Maren's talk now is ${JSON.stringify(tk && tk.when)}, not the hand-over`);
+      const s = await S(), at = placeOf(D, 'elder-maren', s); await faceAt(at); await t.A(120); const pages = await readTalk(t, { stop: () => false, max: 8 });
+      const m = missing(pages, tk.greet); need(!m.length, `Maren did not say ${JSON.stringify(m[0])}`); });
+    await step('the Chapter 1 cover', async () => `${await readCover('ch1')} pages`);
+    readTalk.onPage = null;
+    return `${done.length} steps: ${done.join(', ')}`;
+  }, { timeout: 900000 });
+}
