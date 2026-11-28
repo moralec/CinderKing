@@ -385,7 +385,8 @@ export function createWalk(engine) {
       if (exitName) {
         const line = gateFor(pack, m.id, exitName, state);
         if (line) {
-          await engine.runner.run([{ say: [line] }]);
+          const g = (pack.gates || []).find((x) => x.map === m.id && x.exit === exitName && x.line === line);
+          await engine.runner.run([g && g.who ? { say: [line], who: g.who, mood: g.mood ?? null } : { say: [line] }]);
           return;
         }
         // Look up the gate to find the to target.
@@ -406,7 +407,8 @@ export function createWalk(engine) {
           if (cells.some((c) => c.x === tx && c.y === ty)) {
             const line = gateFor(pack, m.id, bname, state);
             if (line) {
-              await engine.runner.run([{ say: [line] }]);
+              const g = (pack.gates || []).find((x) => x.map === m.id && x.block === bname && x.line === line);
+              await engine.runner.run([g && g.who ? { say: [line], who: g.who, mood: g.mood ?? null } : { say: [line] }]);
             }
             return;
           }
