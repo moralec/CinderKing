@@ -1,0 +1,52 @@
+# Maren's cottage, the pilot house (DRAFT 28 Nov, for the author; not wired)
+
+Card CK-165 (the plan's block 3 item 12: "A pilot house (Maren's cottage): painted room, her bookshelf, two things to look at, words
+for approval"). The room is painted (board/designs/maren-cottage/p01-room.png, beside Rowan's house in p01-beside-rowan.png; one
+Gemini call, $0.07; spec art/machine/rooms/maren-cottage.json). It is not in the game: once you approve the room and the words below,
+it is marked (walk grid, spots), exported as data/maps/maren-cottage.tmj, and the door "maren" on the village map leads in.
+
+Sources: story/LORE.md (Brindlemere was a waystation on the Thornreach road; after the Night of Ash the village fed the survivors and
+buried those who died on the way; the champion rested here; only the chapel's records and Hollis remember, muddled), COMPENDIUM.md
+(the honey, the duck pond, Mother Hesk's Harvest Home), CHAPTERS.md (Maren sends Rowan east; the bell's founder's mark she does not
+know). Nothing about the crypt's secret. Each line is narration (no face) unless it says Maren; each sentence a row.
+
+## When Maren is home
+
+Today Maren stands outside her door (the Prologue's places). Proposal: in the morning, after she gives the mission, she goes back in and
+sits at her desk; A on her there gives one line, never about Rowan's quest:
+
+> **Elder Maren:** Two hundred souls, and every one of them owes the chapel a candle. I write it all down. Somebody has to.
+
+## Things to look at (A on them)
+
+**The painting** (top wall):
+> A small painting of a stone house by a long road, under a dawn sky.
+> In the corner, in faded paint: "The Waystation, before the Ash."
+
+**The hearth** (what is cooking):
+> Barley and onion stew, with a ham bone in it.
+> It smells better than anything at home.
+
+**The desk** (the open ledger):
+> The village ledger, open at today: "Bell rang at the dead of night. From Thornwood? M."
+> Under it, in the same hand: "Ask Tobin."
+
+## Her bookshelf: one book
+
+**The Brindlemere Rolls** (blurb on the shelf page: "Maren's copy of the village records, the oldest pages in another hand."), three
+short chapters in the approved reader, each with a picture like book 1's:
+
+1. *The Waystation* - when Brindlemere was a stop on the Thornreach road: carters, a well, a stone house that fed travellers.
+2. *The Year of Ash* - the old clerk's list: "fed: 340; buried by the road: 41"; a woman in armour who rested three days and paid in
+   star-shaped coins (a wink at Hollis's tale, never named).
+3. *Harvest Homes* - a light chapter: the best honey, the duck that would not leave the chapel, the year the bell rang for a wedding
+   twice.
+
+Each chapter about 150 words, drafted after you agree the outline.
+
+**Open points for you:**
+
+1. The room as painted? (The door came out in the middle of the bottom wall, not the left: fine either way.)
+2. Maren inside in the morning, or always outside?
+3. The ledger line points at the bell: too much of the plot, or the right nudge?
+4. The book: these three chapters, or other ones?
