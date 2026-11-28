@@ -255,8 +255,14 @@ export function createWalk(engine) {
               markAsked(state, r.id);
             }
             if (r.leave || r.do) {
+              let sayResult;
               if (r.pages && r.pages.length > 0) {
-                await engine.talk.say(r.pages, who, r.mood ?? null);
+                sayResult = r.skip
+                  ? await engine.talk.say(r.pages, who, r.mood ?? null, {skip: true})
+                  : await engine.talk.say(r.pages, who, r.mood ?? null);
+              }
+              if (r.skip && sayResult === false) {
+                break;
               }
               if (r.do) {
                 await engine.runner.run(r.do);

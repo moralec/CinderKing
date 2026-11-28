@@ -95,15 +95,21 @@ export function createTalk(engine) {
     return { cursor, replyY };
   }
 
-  /** Show a list of pages. Resolves when the last page is turned with A. */
-  async function say(pages, who, mood) {
+  /** Show a list of pages. Resolves true when every page is turned with A (or pages is empty).
+      With opts.skip true, a B press on a drawn page closes the box and resolves false. */
+  async function say(pages, who, mood, opts = {}) {
     claim();
     // A string here would be shown one letter a page.
     if (!Array.isArray(pages)) throw new Error('pages is not a list: ' + JSON.stringify(pages));
-    if (pages.length === 0) return;
+    if (pages.length === 0) return true;
+
+    const skip = !!opts.skip;
 
     // Set only once a page is drawn, so an A pressed before that does nothing.
     let turn = null;
+    let resolveFn = null;
+    let left = false;
+    const picked = new Promise((resolve) => { resolveFn = resolve; });
     const mode = {
       name: 'talk',
       press(action) {
@@ -111,6 +117,12 @@ export function createTalk(engine) {
           const t = turn;
           turn = null;
           t();
+        } else if (action === 'b' && skip && turn) {
+          left = true;
+          const t = turn;
+          turn = null;
+          resolveFn(false);
+          t(); // let the loop exit so the finally block runs
         }
       },
       // Busy until the page is drawn (a portrait may still be loading): the hook's idle must not say "waiting for a key" while an A
@@ -120,18 +132,24 @@ export function createTalk(engine) {
     engine.input.push(mode);
     openFlag = true;
 
+    let threw = false;
     try {
       for (const page of pages) {
+        if (left) throw new Error('left');
         await drawPage(page, who, mood);
         await new Promise((resolve) => { turn = resolve; });
         destroyAll();
       }
+      resolveFn(true);
+    } catch {
+      threw = true;
     } finally {
       // The same clean-up whether the pages ran out or one threw.
       destroyAll();
       engine.input.pop(mode);
       openFlag = false;
     }
+    return picked;
   }
 
   /** Is the box currently shown? */
