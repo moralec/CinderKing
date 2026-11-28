@@ -9,7 +9,7 @@ export const SAVE_VERSION = 2;
 /** The keys stored in a save record. */
 const SAVE_KEYS = [
   'save', 'saved', 'playtime', 'at', 'hero', 'bag', 'gold',
-  'flags', 'quests', 'notes', 'used', 'seen', 'rng',
+  'flags', 'quests', 'notes', 'used', 'asked', 'seen', 'rng',
 ];
 
 /** Returns true when storage has a save this game can read. */
@@ -36,6 +36,7 @@ function parse(text) {
       throw new Error(`upgrade of save version ${n} gave version ${isObj(obj) ? obj.save : obj}, expected ${n + 1}`);
     }
   }
+  if (obj.asked === undefined) obj.asked = [];
   return broken(obj) ? null : obj;
 }
 
@@ -53,6 +54,7 @@ function broken(s) {
   if (!isObj(s.bag) || !Object.values(s.bag).every((n) => Number.isInteger(n) && n > 0)) return 'bag';
   if (!isNum(s.gold) || s.gold < 0) return 'gold';
   if (!isStrList(s.flags) || !isStrList(s.used)) return 'flags';
+  if (!isStrList(s.asked)) return 'asked';
   if (!isObj(s.quests) || !Object.values(s.quests).every(isObj)) return 'quests';
   if (!isObj(s.notes) || !Object.values(s.notes).every(isStrList)) return 'notes';
   if (!isObj(s.seen) || !isStrList(s.seen.covers) || !isObj(s.seen.lines)) return 'seen';

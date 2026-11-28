@@ -3,7 +3,7 @@
 import { placesOn, thingsOn, gateFor, lockFor, closedBlocks, lightFor, entryFor, talkFor, lineFor, repliesFor, encounterFor } from '../core/story.js';
 import { doorAt, exitAt, zonesAt, counterAt } from '../core/tiled.js';
 import { resolve } from '../core/content.js';
-import { setAt, markUsed, turn, setTurn } from '../core/state.js';
+import { setAt, markUsed, turn, setTurn, markAsked } from '../core/state.js';
 
 /**
  * Create the walking mode object.
@@ -250,6 +250,10 @@ export function createWalk(engine) {
             const ask = pages.length > 0 ? pages[pages.length - 1] : null;
             const i = await engine.talk.choose(ask, shown.map((r) => r.say), who, mood);
             const r = shown[i];
+            // Mark the reply asked if it has an id and once or then (step 823).
+            if (typeof r.id === 'string' && (r.once || r.then)) {
+              markAsked(state, r.id);
+            }
             if (r.leave || r.do) {
               if (r.pages && r.pages.length > 0) {
                 await engine.talk.say(r.pages, who, r.mood ?? null);

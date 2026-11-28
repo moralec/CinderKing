@@ -23,6 +23,7 @@ export function newState(game, rules) {
     quests: {},
     notes: {},
     used: [],
+    asked: [],
     seen: { covers: [], lines: {} },
     rng: 1,
   };
@@ -96,6 +97,20 @@ export function markUsed(state, id) {
 /** True when id is already in state.used. */
 export function isUsed(state, id) {
   return state.used.includes(id);
+}
+
+/** Add id to state.asked once; duplicates are ignored. */
+export function markAsked(state, id) {
+  if (!state.asked) state.asked = [];
+  if (!state.asked.includes(id)) {
+    state.asked.push(id);
+  }
+}
+
+/** True when id is already in state.asked. */
+export function wasAsked(state, id) {
+  if (!state.asked) return false;
+  return state.asked.includes(id);
 }
 
 /** Append text to state.notes[quest], creating the list if needed. */

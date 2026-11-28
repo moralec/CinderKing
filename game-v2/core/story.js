@@ -1,7 +1,7 @@
 /** core/story.js – pick what is true now from a chapter pack. */
 
 import { cond } from './cond.js';
-import { isUsed, questStatus } from './state.js';
+import { isUsed, questStatus, wasAsked } from './state.js';
 
 /**
  * Return the first talk for *who* whose `when` is true, or null.
@@ -44,7 +44,16 @@ export function repliesFor(talk, state, quests) {
   // quests passes straight to cond: a chapter-N condition without it throws there rather than reading as false.
   const out = [];
   for (const r of talk.replies) {
-    if (cond(r.when, state, quests)) out.push(r);
+    if (!cond(r.when, state, quests)) continue;
+    // An exit is never hidden: a reply with leave: true is always shown as-is.
+    if (r.leave) { out.push(r); continue; }
+    // A reply with an id that has been asked: apply once / then rules.
+    if (r.id && wasAsked(state, r.id)) {
+      if (r.once) continue; // asked once: gone
+      if (r.then) { out.push(r.then); continue; } // replace with follow-up
+      // id with neither once nor then: keep the reply as today
+    }
+    out.push(r);
   }
   return out;
 }

@@ -177,7 +177,16 @@
       "mood": "worried",
       "pages": [
        "Rats. Big ones, by the sound of it. Don't you go down there; I'll deal with it."
-      ]
+      ],
+      "id": "pella-thrushcombe.whats-that-noise-downstairs",
+      "then": {
+       "say": "Still those rats?",
+       "mood": "worried",
+       "pages": [
+        "Still at it. Scratching all night long.",
+        "I said I'll deal with it, Rowan, and I will. Stay out of my cellar."
+       ]
+      }
      },
      {
       "say": "Anything to eat?",
@@ -187,7 +196,14 @@
        {
         "text": "You eat at the bar. It's good."
        }
-      ]
+      ],
+      "id": "pella-thrushcombe.anything-to-eat",
+      "then": {
+       "say": "Any more of that cheese?",
+       "pages": [
+        "This once, I said. Mabel sells rations, if you've the coin."
+       ]
+      }
      },
      {
       "say": "See you, Pella",
@@ -208,7 +224,16 @@
       "mood": "worried",
       "pages": [
        "Rats. Big ones, by the sound of it. Don't you go down there; I'll deal with it."
-      ]
+      ],
+      "id": "pella-thrushcombe.whats-that-noise-downstairs",
+      "then": {
+       "say": "Still those rats?",
+       "mood": "worried",
+       "pages": [
+        "Still at it. Scratching all night long.",
+        "I said I'll deal with it, Rowan, and I will. Stay out of my cellar."
+       ]
+      }
      },
      {
       "say": "Anything to eat?",
@@ -218,21 +243,37 @@
        {
         "text": "You eat at the bar. It's good."
        }
-      ]
+      ],
+      "id": "pella-thrushcombe.anything-to-eat",
+      "then": {
+       "say": "Any more of that cheese?",
+       "pages": [
+        "This once, I said. Mabel sells rations, if you've the coin."
+       ]
+      }
      },
      {
       "say": "Seen anything of Orwyn's?",
       "when": "stage:lost-things:1-3",
       "pages": [
        "A little bottle? There was something glinting in the grass across the road this morning. North side."
-      ]
+      ],
+      "id": "pella-thrushcombe.seen-anything-of-orwyns.stage-lost-things-1-3",
+      "then": {
+       "say": "Where was that glint again?",
+       "pages": [
+        "Across the road, north side. In the grass. Honestly, Rowan."
+       ]
+      }
      },
      {
       "say": "Seen anything of Orwyn's?",
       "when": "stage:lost-things:4",
       "pages": [
        "Found them all? Go on then, he's waiting."
-      ]
+      ],
+      "id": "pella-thrushcombe.seen-anything-of-orwyns.stage-lost-things-4",
+      "once": true
      },
      {
       "say": "See you, Pella",
@@ -308,7 +349,14 @@
        "He was the best tracker the Greenway had. Quiet man. Stubborn. Like you.",
        "He'll be back. You'll see.",
        "He packed that chest the night before he left. Wouldn't tell me what was in it."
-      ]
+      ],
+      "id": "orwyn.tell-me-about-my-father.done-lost-things",
+      "then": {
+       "say": "Anything more about him?",
+       "pages": [
+        "Open the chest, lad. Whatever he left you, it's in there, not in me."
+       ]
+      }
      },
      {
       "say": "I'm going",
@@ -327,14 +375,31 @@
       "pages": [
        "If I knew that, I'd have fetched them myself.",
        "The wind went every which way last night. Try the edges of the village, where things fetch up."
-      ]
+      ],
+      "id": "orwyn.any-idea-where-they-went",
+      "then": {
+       "say": "Nothing else to go on?",
+       "pages": [
+        "The edges, lad. Where the wind drops things.",
+        "Look low, by the water. And look up, too. The wind doesn't only blow along the ground."
+       ]
+      }
      },
      {
       "say": "Tell me about my father",
       "pages": [
        "He was the best tracker the Greenway had. Quiet man. Stubborn. Like you.",
        "He'll be back. You'll see."
-      ]
+      ],
+      "id": "orwyn.tell-me-about-my-father.active-lost-things",
+      "then": {
+       "say": "C'mon, tell me something new.",
+       "pages": [
+        "Something new? Hm.",
+        "He couldn't carry a tune in a bucket. Sang anyway, every time we took the boat out. Scared off more fish than he ever caught.",
+        "That's all you'll get out of me today, lad."
+       ]
+      }
      },
      {
       "say": "Hollis told me about the dragon",
@@ -343,7 +408,9 @@
        "Hollis and his dragon. Every child in Brindlemere's had that one.",
        "I'll tell you a thing he gets wrong, though. Sir Cador? My grandmother always said the champion was a woman. And that she came through here once, on her way south.",
        "Don't tell Hollis I said so. He'd never forgive me."
-      ]
+      ],
+      "id": "orwyn.hollis-told-me-about-the-dragon",
+      "once": true
      },
      {
       "say": "I'll keep looking",
