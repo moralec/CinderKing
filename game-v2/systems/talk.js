@@ -25,8 +25,20 @@ export function createTalk(engine) {
     if (openFlag) throw new Error('the talk box is already open');
   }
 
+  /** The (i) help tab above the box (layouts talk.help): a dark tab, a gold disc with its letter, the rows. */
+  function drawHelp(rows, boxTop) {
+    const H = layout.help;
+    const h = 2 * H.pad + rows.length * H.row - 3;
+    const top = boxTop - 1 - H.gap - h;
+    handles.push(engine.draw.box('box', H.x, top, H.w, h, { fill: hex(H.fill), edge: hex(H.edge), alpha: H.alpha, radius: H.radius }));
+    const B = H.badge, bx = H.x + B.x, by = top + Math.floor((h - B.size) / 2);
+    handles.push(engine.draw.box('box', bx, by, B.size, B.size, { fill: hex(B.fill), edge: hex(B.edge), radius: B.size / 2 }));
+    handles.push(engine.text.write('box', bx + 2, by + 2, B.text, { ink: hex(B.ink) }));
+    rows.forEach((r, i) => handles.push(engine.text.write('box', H.x + H.text_x, top + H.pad + i * H.row, r, { ink: hex(H.ink) })));
+  }
+
   /** Draw one page (with the replies under it when given). Returns what choose needs to place the cursor. */
-  async function drawPage(page, who, mood, replies = []) {
+  async function drawPage(page, who, mood, replies = [], help = null) {
     // A {text} page (narration) or a string with no who has no speaker: no name, no face.
     const isNarration = page !== null && typeof page === 'object';
     const text = isNarration ? page.text : (page || '');
@@ -64,6 +76,8 @@ export function createTalk(engine) {
     // Two boxes, one inside the other, make the picture's 2 px edge (draw.box gives 1 px).
     handles.push(engine.draw.box('box', layout.box.x - 1, top - 1, layout.box.w + 2, h + 2, style));
     handles.push(engine.draw.box('box', layout.box.x, top, layout.box.w, h, style));
+
+    if (help) drawHelp(help, top);
 
     if (fit.face) {
       const fx = layout.face.x;
@@ -104,6 +118,8 @@ export function createTalk(engine) {
     if (pages.length === 0) return true;
 
     const skip = !!opts.skip;
+    const help = opts.help || null;
+    if (help) for (const r of help) if (String(r).length > layout.help.cols) throw new Error('help row too long: "' + r + '"');
 
     // Set only once a page is drawn, so an A pressed before that does nothing.
     let turn = null;
@@ -136,7 +152,7 @@ export function createTalk(engine) {
     try {
       for (const page of pages) {
         if (left) throw new Error('left');
-        await drawPage(page, who, mood);
+        await drawPage(page, who, mood, [], help);
         await new Promise((resolve) => { turn = resolve; });
         destroyAll();
       }
@@ -192,7 +208,7 @@ export function createTalk(engine) {
     try {
       // `ask` null is a page with no speaker and no words: only the replies.
       const page = ask === null ? { text: '' } : ask;
-      drawn = await drawPage(page, ask === null ? null : who, mood, replies);
+      drawn = await drawPage(page, ask === null ? null : who, mood, replies, null);
       return await picked;
     } finally {
       drawn = null;
