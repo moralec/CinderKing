@@ -122,6 +122,9 @@ STAGING = {"P": {
     # (new text, wired 27 Nov at the author's "wire everything now", to review there), narration with no speaker
     "signs": {"file": "story/drafts/SIGNS.md",
               "at": {"crossroads-sign": "brindlemere#crossroads-sign", "notice-sign": "brindlemere#notice-sign"}},
+    # a reply asked once goes, or gives way to a follow-up (the author, 27 Nov; card V2RA): which, and the follow-ups' words, from the
+    # drafts file (new text, wired 28 Nov at the author's "wire everything now", to review there); a leave reply never
+    "follow-ups": {"file": "story/drafts/FOLLOW-UPS.md"},
     "items": {"fathers-note": {"kind": "note", "icon": "ui:note", "quest": True},
               "moonpetal-draught": {"kind": "potion", "icon": "ui:bottle", "quest": True}},
     # what the pack cannot carry yet: listed in the report as gaps
@@ -189,6 +192,8 @@ ASSUMED = [
     "the signs: crossroads-sign at brindlemere#crossroads-sign (the signpost by the road, directions) and notice-sign at "
     "brindlemere#notice-sign (the board by Fenn's, village notices), their words from story/drafts/SIGNS.md (new text, wired "
     "27 Nov, to review); no sprite (painted on the map), solid as the map cell already is",
+    "follow-ups: a reply Rowan has asked goes (`once`) or gives way to its follow-up (`then`), each with an `id` the save's `asked` "
+    "remembers; which, and the follow-ups' words, from story/drafts/FOLLOW-UPS.md (new text, wired 28 Nov, to review)",
     "lost-things: 25 xp on Orwyn's last talk (the old build's reward; the script: \"25 XP as today\")",
     "a person's entries: quest-step talks first (later stage first), then talks with a condition (later scene first), "
     "then lines with a condition, then a talk with no condition, then plain lines",
@@ -426,7 +431,7 @@ class Emitter:
                 lst.append(t)
             plain_talk = []
             for e in ch["talk"] or []:
-                t = self.talk(e)
+                t = self.talk(e, pid)
                 (lst if e.get("when") else plain_talk).append(t)
             for e in ch["after"] or []:
                 lst.append(self.lines(e["lines"], e["when"]))
@@ -438,6 +443,7 @@ class Emitter:
             talks[pid] = [t for _, _, t in sorted(rest, key=lambda x: (x[0], -x[1]))]
         for pid, lst in talks.items():
             self.shadow_check(f"talks.{pid}", lst)
+        self.follow_ups_unused()
 
         # the sheet's own objects (Scene 4's chest, Scene 5's hearth, bookshelf, bed)
         for sc in self.sh["scenes"]:
@@ -622,7 +628,7 @@ class Emitter:
             self.became(_scene_of_step(self.sh, qid, n), f"the object {f['id']} at {f['at']} (advance, note, count line)")
         return out
 
-    def talk(self, e):
+    def talk(self, e, pid=None):
         t = {}
         if e.get("when"):
             t["when"] = e["when"]
@@ -639,10 +645,92 @@ class Emitter:
                 x["pages"] = list(r["pages"])
             if r.get("leave"):
                 x["leave"] = True
+            self.follow_up(pid, e, x)
             reps.append(x)
         if reps:
             t["replies"] = reps
         return t
+
+    def follow_ups(self):
+        """STAGING "follow-ups": the drafts file's sections, {(person, say, condition or None): {once} or {then}} (read once)."""
+        if hasattr(self, "_fu"):
+            return self._fu
+        self._fu, self._fu_used, self._fu_new = {}, set(), set()
+        fu = self.st.get("follow-ups")
+        if not fu:
+            return self._fu
+        try:
+            with open(os.path.join(self.root, fu["file"]), encoding="utf-8") as f:
+                lines = f.read().splitlines()
+        except FileNotFoundError:
+            self.errors.append(f"follow-ups: {fu['file']} does not exist")
+            return self._fu
+        cur = None
+        for ln in lines:
+            m = re.match(r"^##\s+([a-z0-9-]+):\s+(.+?)(?:\s+\(([^()]+)\))?\s*$", ln)
+            if m:
+                cur = {"once": False, "say": None, "mood": None, "pages": []}
+                self._fu[(m.group(1), m.group(2), m.group(3))] = cur
+            elif ln.startswith("## ") or ln.startswith("---"):
+                cur = None
+            elif cur is not None and ln.strip() == "once":
+                cur["once"] = True
+            elif cur is not None and ln.startswith("then: "):
+                cur["say"] = ln[6:].strip()
+            elif cur is not None and ln.startswith("mood: "):
+                cur["mood"] = ln[6:].strip()
+            elif cur is not None and ln.startswith("> ") and ln[2:].strip():
+                cur["pages"].append(ln[2:].strip())
+        return self._fu
+
+    def follow_up(self, pid, talk, x):
+        """Give reply *x* of *pid*'s talk its `id` and `once` or `then` from the drafts file. A heading's condition names the
+        talk's or the reply's `when`; a heading with it wins over one without."""
+        fus = self.follow_ups()
+        if not fus or pid is None:
+            return
+        cw = lambda w: None if w is None else (", ".join(w) if isinstance(w, list) else str(w))
+        tries = [(pid, x["say"], c) for c in (cw(x.get("when")), cw(talk.get("when"))) if c] + [(pid, x["say"], None)]
+        key = next((k for k in tries if k in fus), None)
+        if key is None:
+            if not x.get("leave"):
+                self.warnings.append(f"follow-ups: {pid}'s reply \"{x['say']}\" has no section: it can be asked again and again")
+            return
+        self._fu_used.add(key)
+        f = fus[key]
+        P = f"follow-ups.{pid}: {x['say']}" + (f" ({key[2]})" if key[2] else "")
+        if x.get("leave"):
+            self.errors.append(f"{P}: the reply ends the talk; an exit is never hidden and has no follow-up")
+            return
+        if f["once"] == bool(f["say"]):
+            self.errors.append(f"{P}: a section is either `once` or `then: ...` with its pages")
+            return
+        slug = lambda v: re.sub(r"[^a-z0-9]+", "-", v.lower().replace("'", "")).strip("-")
+        x["id"] = ".".join([pid, slug(x["say"])] + ([slug(key[2])] if key[2] else []))
+        if f["once"]:
+            x["once"] = True
+            return
+        if not f["pages"]:
+            self.errors.append(f"{P}: the follow-up \"{f['say']}\" has no `> ` pages")
+            return
+        if not fit.reply_fits(f["say"], self.c.k):
+            self.errors.append(f"{P}: the follow-up \"{f['say']}\" is {len(f['say'])} letters, the box holds "
+                               f"{(248 - fit.REPLY_X) // self.c.k['CW']}")
+        x["then"] = {"say": f["say"]}
+        if f["mood"]:
+            x["then"]["mood"] = f["mood"]
+        x["then"]["pages"] = list(f["pages"])
+        if x["id"] not in self._fu_new:
+            self._fu_new.add(x["id"])
+            self.new.append((f"follow-ups.{x['id']}.say", f["say"]))
+            for i, t in enumerate(f["pages"]):
+                self.new.append((f"follow-ups.{x['id']}.pages[{i}]", t))
+
+    def follow_ups_unused(self):
+        for k in self.follow_ups():
+            if k not in self._fu_used:
+                self.warnings.append(f"follow-ups: the section \"{k[0]}: {k[1]}\"" + (f" ({k[2]})" if k[2] else "")
+                                     + " matches no reply: not written")
 
     def lines(self, lines, when):
         t = {}
@@ -918,6 +1006,8 @@ def _scripts(pack):
             for j, r in enumerate(t.get("replies") or []):
                 if r.get("do"):
                     out.append((f"talks.{pid}[{i}].replies[{j}].do", r["do"]))
+                if isinstance(r.get("then"), dict) and r["then"].get("do"):
+                    out.append((f"talks.{pid}[{i}].replies[{j}].then.do", r["then"]["do"]))
     for i, th in enumerate(pack.get("things") or []):
         for j, e in enumerate(th.get("says") or []):
             if e.get("do"):
@@ -1008,6 +1098,9 @@ def player_strings(pack, items=None, books=None):
             for j, r in enumerate(t.get("replies") or []):
                 out.append((f"talks.{pid}[{i}].replies[{j}].say", r["say"]))
                 pages(r.get("pages"), f"talks.{pid}[{i}].replies[{j}].pages")
+                if isinstance(r.get("then"), dict):
+                    out.append((f"talks.{pid}[{i}].replies[{j}].then.say", r["then"].get("say")))
+                    pages(r["then"].get("pages"), f"talks.{pid}[{i}].replies[{j}].then.pages")
     for i, th in enumerate(pack.get("things") or []):
         for j, e in enumerate(th.get("says") or []):
             pages(e.get("pages"), f"things[{i}].says[{j}].pages")
@@ -1289,13 +1382,34 @@ def validate(pack, ctx, items=None):
                 script(t["do"], P + ".do")
             for j, r in enumerate(t.get("replies") or []):
                 PR = f"{P}.replies[{j}]"
-                if set(r) - {"say", "when", "mood", "pages", "leave", "do"} or not isinstance(r.get("say"), str):
-                    E.append(f"{PR}: a reply is say, when, mood, pages, leave, do")
+                if set(r) - {"say", "when", "mood", "pages", "leave", "do", "id", "once", "then"} or not isinstance(r.get("say"), str):
+                    E.append(f"{PR}: a reply is say, when, mood, pages, leave, do, id, once, then")
                 cond(r.get("when"), PR + ".when")
                 if "pages" in r:
                     pages(r["pages"], PR + ".pages")
                 if "do" in r:
                     script(r["do"], PR + ".do")
+                # asked once (card V2RA): `once` hides it, `then` replaces it; either needs an id; an exit is never hidden
+                if "once" in r or "then" in r:
+                    if r.get("leave"):
+                        E.append(f"{PR}: a leave reply is never hidden (no once, no then)")
+                    if "once" in r and "then" in r:
+                        E.append(f"{PR}: once or then, not both")
+                    if "once" in r and r["once"] is not True:
+                        E.append(f"{PR}.once: true or absent")
+                    if not isinstance(r.get("id"), str) or not re.match(r"^[a-z0-9.-]+$", r.get("id") or ""):
+                        E.append(f"{PR}: once or then wants an id (letters, digits, - and .)")
+                elif "id" in r:
+                    E.append(f"{PR}: an id without once or then")
+                if "then" in r:
+                    th = r["then"]
+                    if not isinstance(th, dict) or set(th) - {"say", "mood", "pages", "do"} or not isinstance(th.get("say"), str):
+                        E.append(f"{PR}.then: a follow-up is say, mood, pages, do")
+                    else:
+                        if "pages" in th:
+                            pages(th["pages"], PR + ".then.pages")
+                        if "do" in th:
+                            script(th["do"], PR + ".then.do")
     ids = set()
     for i, th in enumerate(pack["things"]):
         P = f"things[{i}]"
@@ -1416,6 +1530,14 @@ def fit_check(pack, build, k):
             ps = e.get("pages") or []
             for n, p in enumerate(ps):
                 check(p, None, len(e.get("choice") or []) if n == len(ps) - 1 else 0, f"things[{i}].says[{j}].pages[{n}]")
+    # the follow-ups (card V2RA), which the compiler never saw: spoken by the talk's person, the replies under the last page
+    for pid, lst in (pack.get("talks") or {}).items():
+        for i, t in enumerate(lst):
+            n = conds.most_at_once([r.get("when") for r in t.get("replies") or []], build.quest_lengths(), t.get("when"))
+            for j, r in enumerate(t.get("replies") or []):
+                ps = (r.get("then") or {}).get("pages") or []
+                for m, p in enumerate(ps):
+                    check(p, pid, n if m == len(ps) - 1 else 0, f"talks.{pid}[{i}].replies[{j}].then.pages[{m}]")
     for path, s in _scripts(pack):
         if path.startswith("talks."):
             continue                      # the compiler measured the talks

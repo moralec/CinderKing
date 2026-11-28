@@ -46,6 +46,15 @@ aim 60 fps, accept a steady 30.
   costs 1 gp, one at a time. Data: shops.json wares as {id, pack}; shop.js shows and buys packs.
 - 27 Nov (author: "Yea that's ok" to marking story items): items the story needs carry `quest: true`; a defeat that robs Rowan
   takes any bag item except those.
+- 28 Nov (author, 27 Nov: "once you ask a quesiton once (tell mea botu my father) you should not be able to ask it again. Insted
+  either it dissapear or a follow-up appears"; card V2RA, steps 820-824): a talk's reply (A4.2) may carry `id` with `once: true` (gone
+  once asked) or `then: {say, mood, pages, do}` (its follow-up, a reply of the same shape shown in its place once asked, asked as often
+  as he likes). The same id may stand in several talks of one person. A reply with `leave: true` is never hidden and carries neither;
+  a reply with neither is asked again and again, as before; things' `choice` steps do not change. The ids asked are a new list in the
+  state and the save, `asked` (A7, like `used`; a save without it loads with `[]`, still version 2). D2 `markAsked(state, id)`,
+  `wasAsked(state, id)`; D5 `repliesFor` leaves out an asked `once` reply and returns an asked reply's `then` object in its place; D17
+  the talk loop marks the picked reply; D14 saves `asked`. The words are drafts (story/drafts/FOLLOW-UPS.md, read by the emitter's
+  STAGING "follow-ups"; wired 28 Nov at the author's "wire everything now", to review).
 
 ## Review findings
 

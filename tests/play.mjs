@@ -13,7 +13,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { sleep } from './lib/harness.mjs';
 import { resolve } from './lib/v2data.mjs';
-import { pos, idle, grid, walkTo, faceTo, box, allText, readTalk, missing, pageText, placeOf, talkOf, squash, cond, findPath } from './lib/v2play.mjs';
+import { pos, idle, grid, walkTo, faceTo, box, allText, readTalk, missing, pageText, placeOf, talkOf, squash, cond, findPath, repliesNow, markAsked } from './lib/v2play.mjs';
 
 class StepFail extends Error {}
 
@@ -23,7 +23,7 @@ export default function (suite, ctx) {
   suite.test('story.play.P', 'the Prologue with keys only, New game to the Chapter 1 cover (APPENDIX-C C4); stops at the first step that does not happen', async (t) => {
     if (!D.game) suite.wait('no data/game.json in the build (the data agent fills game-v2/data)');
     if (!P) suite.wait('no story pack in data/game.json (data/story/P.json, from tools/story/emit_engine.py)');
-    const model = { has: new Set(), used: new Set(), armed: false, turns: {} }, done = [];
+    const model = { has: new Set(), used: new Set(), armed: false, turns: {}, asked: new Set() }, done = [];
     // what the play shows feeds the story part's general rules (story.pages.whole, story.pages.fit, story.quest.added, story.rewards)
     const SS = ctx.shared.story || (ctx.shared.story = { done: {}, paid: [], pages: [], unfit: [], bosses: [], starts: [] });
     readTalk.onPage = async (tt, txt) => { SS.pages.push(txt.replace(/\n/g, ' ').replace(/^\s*[▶>]\s*/, ''));
@@ -75,19 +75,21 @@ export default function (suite, ctx) {
       const key = who + ':' + JSON.stringify(tk.when);
       if (tk.turn) { const i = model.turns[key] || 0; model.turns[key] = i + 1; const got = (await readTalk(t)).join('\n'), w = pageText(tk.greet[i % tk.greet.length]);
         need(squash(got).includes(squash(w)), `${who}'s line ${i + 1} should be ${JSON.stringify(w)}; drawn: ${JSON.stringify(got.slice(0, 140))}`); await closed(); return [got]; }
-      const shown = (tk.replies || []).filter((r) => cond(r.when, s)), hidden = (tk.replies || []).filter((r) => !cond(r.when, s) && !shown.some((x) => x.say === r.say));
-      const upTo = (txt) => shown.length && shown.every((r) => squash(txt).includes(squash(r.say)));
+      // the replies shown now: an asked one is gone or shown as its follow-up (card V2RA), so the run keeps what it asked
+      let now = repliesNow(tk, s, model.asked);
+      const shown = now, hidden = (tk.replies || []).filter((r) => !shown.includes(r) && !shown.some((x) => x.say === r.say));
+      const upTo = (txt) => now.length && now.every((r) => squash(txt).includes(squash(r.say)));
       const pages = await readTalk(t, { stop: upTo });
       const miss = missing(pages, tk.greet || []); need(!miss.length, `${who} did not say ${JSON.stringify(miss[0])}`);
       if (!shown.length) { await closed(); applyDo(tk.do); return pages; }
       const last = pages[pages.length - 1] || '';
       for (const r of shown) need(squash(last).includes(squash(r.say)), `${who}'s replies do not show ${JSON.stringify(r.say)}`);
-      for (const r of hidden) need(!squash(last).includes(squash(r.say)), `${who}'s replies show ${JSON.stringify(r.say)}, whose condition ${JSON.stringify(r.when)} is false`);
+      for (const r of hidden) need(!squash(last).includes(squash(r.say)), `${who}'s replies show ${JSON.stringify(r.say)}, whose condition ${JSON.stringify(r.when)} is false or which was asked`);
       if (replies === 'all') for (let i = 0; i < shown.length; i++) { if (shown[i].leave) continue;
-        await cursorTo(shown[i].say); await t.A(120);
+        await cursorTo(shown[i].say); await t.A(120); markAsked(tk, shown[i], model.asked); now = repliesNow(tk, s, model.asked);
         const got = await readTalk(t, { stop: upTo }), m = missing(got, shown[i].pages || []);
         need(!m.length, `${who}'s reply ${JSON.stringify(shown[i].say)} did not draw ${JSON.stringify(m[0])}`); }
-      const lv = shown.filter((r) => r.leave).pop() || shown[shown.length - 1];
+      const lv = now.filter((r) => r.leave).pop() || now[now.length - 1];
       await cursorTo(lv.say); await t.A(120); const tail = await readTalk(t); const m = missing(tail, lv.pages || []);
       need(!m.length, `${who}'s reply ${JSON.stringify(lv.say)} did not draw ${JSON.stringify(m[0])}`); await closed();
       return pages; }

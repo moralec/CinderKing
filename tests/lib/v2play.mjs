@@ -134,6 +134,22 @@ export function placeOf(D, who, S) {
   for (const p of (D.pack && D.pack.places) || []) if (p.who === who && cond(p.when, S)) return p.at ? resolve(D, p.at) : null;
   return null;
 }
+/** the replies a talk shows now (core/story.js repliesFor): its `when` true; one asked before (its id in `asked`) is gone when `once`,
+ *  shown as its follow-up `then` when it has one (card V2RA); a leave reply is never hidden */
+export function repliesNow(talk, S, asked = new Set()) {
+  const out = [];
+  for (const r of (talk && talk.replies) || []) {
+    if (!cond(r.when, S)) continue;
+    if (!r.leave && r.id && asked.has(r.id)) { if (r.once) continue; if (r.then) { out.push(r.then); continue; } }
+    out.push(r);
+  }
+  return out;
+}
+/** remember a picked reply as asked (the reply, or the follow-up shown in its place); one with neither once nor then is not kept */
+export function markAsked(talk, r, asked) {
+  const o = r.id ? r : ((talk && talk.replies) || []).find((x) => x.then === r);
+  if (o && o.id && (o.once || o.then)) asked.add(o.id);
+}
 /** the talk a person gives now (first true entry) */
 export const talkOf = (D, who, S) => (((D.pack && D.pack.talks) || {})[who] || []).find((x) => cond(x.when, S)) || null;
 

@@ -14,7 +14,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { decodePng, sleep } from './lib/harness.mjs';
 import { resolve } from './lib/v2data.mjs';
-import { pos, idle, grid, walkTo, faceTo, box, allText, readTalk, missing, pageText, placeOf, talkOf, squash, cond } from './lib/v2play.mjs';
+import { pos, idle, grid, walkTo, faceTo, box, allText, readTalk, missing, pageText, placeOf, talkOf, squash, cond, repliesNow, markAsked } from './lib/v2play.mjs';
 
 /** the story state as the hook tells it (flags, quests), plus what the test itself knows (things given) */
 export const storyState = async (t, extra = {}) => ({ ...(await t.ev('({ flags: window.__game.flags || [], quests: window.__game.quests || {} })')), has: new Set(), used: new Set(), armed: false, ...extra });
@@ -223,7 +223,7 @@ export default function (suite, ctx) {
     const talk2 = talkOf(D, 'orwyn', S);
     if (!talk2 || !talk2.replies) return `Maren ${heard.length} lines; Orwyn ${pages.length} pages; no replies at this stage`;
     await t.A(120);
-    const shown = talk2.replies.filter((r) => cond(r.when, S)), hidden = talk2.replies.filter((r) => !cond(r.when, S) && !shown.some((s) => s.say === r.say));
+    const asked = new Set(), shown = repliesNow(talk2, S, asked), hidden = talk2.replies.filter((r) => !shown.includes(r) && !shown.some((s) => s.say === r.say));
     const upTo = await readTalk(t, { stop: (txt) => shown.every((r) => squash(txt).includes(squash(r.say))) });
     const last = upTo[upTo.length - 1] || '';
     for (const r of shown) t.must(squash(last).includes(squash(r.say)), `Orwyn's replies do not show ${JSON.stringify(r.say)} (box: ${JSON.stringify(last.slice(0, 160))})`);
@@ -234,8 +234,9 @@ export default function (suite, ctx) {
     if (pick > 0) {
       for (let i = 0; i < 6 && squash(await cursorRow(t) || '') !== squash(shown[pick].say); i++) await t.arrow('down', 120);
       t.must(squash(await cursorRow(t) || '') === squash(shown[pick].say), `ArrowDown never put the cursor on ${JSON.stringify(shown[pick].say)} (cursor on ${JSON.stringify(await cursorRow(t))})`);
-      await t.A(120);
-      const got = await readTalk(t, { stop: (txt) => shown.every((r) => squash(txt).includes(squash(r.say))) });
+      await t.A(120); markAsked(talk2, shown[pick], asked);
+      const now = repliesNow(talk2, S, asked);   // an asked reply is gone or shown as its follow-up (card V2RA)
+      const got = await readTalk(t, { stop: (txt) => now.every((r) => squash(txt).includes(squash(r.say))) });
       const m2 = missing(got, shown[pick].pages || []); t.must(!m2.length, `after A on ${JSON.stringify(shown[pick].say)} the box did not draw ${JSON.stringify(m2[0])}`);
       t.must(squash(got[got.length - 1] || '').includes(squash(shown[0].say)), 'after the reply\'s pages the replies did not come back');
     }
