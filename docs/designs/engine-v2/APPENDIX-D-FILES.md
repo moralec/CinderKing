@@ -103,7 +103,7 @@ script leaves the bag, the key and the flag as Scene 4 says; `give` with `line` 
 | `thingsOn(pack, mapId, state)` | | `[{id, spot, sprite, solid}]`: the things of this map; `sprite` is `null` when its `show` is false |
 | `entryFor(thing, state)` | | the first entry of `thing.says` that is true and not used up, or `null` |
 | `placesOn(pack, mapId, state)` | | `[{who, spot, facing, pose}]`: for each person, their first true `places` entry, if it is on this map |
-| `gateFor(pack, mapId, exitOrBlock, state)` | | the gate's `line` while it is closed, else `null` |
+| `gateFor(pack, mapId, exitOrBlock, state)` | | the `line` of the first matching gate that is closed (an open one lets the next answer; card V2GT), else `null` |
 | `closedBlocks(pack, mapId, state)` | | the names of this map's `block` objects that are closed now |
 | `lockFor(pack, doorRef, state)` | `'map#door'` | the `line` while locked, else `null`; for a door with no `to`, the line of `pack.doors` |
 | `lightFor(pack, mapId, state)` | | an overlay id or `null` |

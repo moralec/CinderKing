@@ -231,7 +231,7 @@ A chapter is `{title, paras, pic?}`: `paras` is a list of paragraphs (the sheet 
 | `{"sound": "<id>"}`, `{"loop": "<id>" \| null}` | ids of `data/audio.json` |
 | `{"cover": "<id>"}` | an id of `data/covers.json` |
 | `{"open": "shop" \| "book", "with": {...}}` | waits until the page closes: `{"shop": "<shop id>"}`, `{"shelf": ["<book id>", ...]}` (the shelf page, then the book) or `{"text": "<book id>"}` (one book) |
-| `{"battle": "<monster>", "as": "the Ham Thief", "boss": true, "win": [...], "lose": [...]}` | |
+| `{"battle": "<monster>", "as": "the Ham Thief", "boss": true, "backdrop": "cellar", "win": [...], "lose": [...]}` | `backdrop`: a biome of `data/backdrops.json` |
 | `{"run": "<scene>"}` | |
 
 ```json
@@ -292,13 +292,17 @@ on at 0; one higher with each `advance`; done (`DESIGN.md` section 5.1). A rewar
 
 - **A gate** is closed until its condition. While closed, its exit turns Rowan back with the line, and the cells of its `block` (if it
   names one) are solid, so the drawn gate stops him where it stands. When open, the exit leads to `to`. An exit with no gate must
-  have a `to` somewhere; the checker says so.
+  have a `to` somewhere; the checker says so. An exit may have more than one gate (card V2GT, 28 Nov): the first **closed** one
+  answers, an open one lets the next speak. The Prologue's east road: until `chapter-1` Rowan's line (with `to` and the drawn gate),
+  then, with no `block`, until `chapter-2` the honest end ("The road to Thornwood: Chapter 1. ..."), because Thornwood is not made yet.
 - **A lock** is closed while its condition is true.
 - **`doors`** gives the line for doors that lead nowhere yet: `"*"` for all of them, or one by its `map#door` name. The line shown is
   new text, not in the script, so it is listed for the author (open question 11); the one above is a stand-in.
 - **`lights`**: the first true entry for a map is its light; no entry means none. Light is worked out, never saved.
 - **`rate`** is the chance of a fight on each step in the zone (the sheet says "about one in 8 to 10 steps"). The foe list is an
-  illustration; the Prologue's is decided on its Encounters piece.
+  illustration; the Prologue's is decided on its Encounters piece. An encounter, and a `battle` command, may name the fight's
+  `backdrop` (a biome of `data/backdrops.json`; card V2BL: the wheat field's rats `town`, the Ham Thief `cellar`); none gives the
+  default.
 
 ## A5. Items, shops, the engine's own words
 
@@ -347,7 +351,8 @@ parts at these numbers; there is no layout language. A rectangle is `[x, y, w, h
 (each book's `[cover, dark]`), `shelf` and `icon` (the shelf page), the open book (`cover`, `pages`, `page_y`, `page_h`, `text_y`,
 `rows`, `gap`, `foot_y`, `margin`, `cols`, `cap_cols`, `indent`, `cap_scale`, `shade_w`, `edges`, `spine`, `title_y`, `ornament`,
 `ornament_dy`, `pic`, `hint`) and the page turn (`turn_ms`, `turn_w`, `shadow_alpha`); `texts.book` holds its words. `core/bookpages.js`
-and `pages/reader.js` read it; the reader's tests compare its screens with the mock-up's at every pixel.
+and `pages/reader.js` read it; the reader's tests compare its screens with the mock-up's at every pixel. `battle.shadows` (card
+V2BL) are the two shadows of the approved battle picture: `{ink, alpha, hero: {y, rows: [[x, w], ...]}, foe: {...}}`, one rect a row.
 
 `talk.measure` is what `tools/story/fit.py` and `core/textfit.js` both read. **Every number above is a placeholder** until it is read
 off its picture.
