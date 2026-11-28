@@ -1,0 +1,31 @@
+{
+ "places": 1,
+ "note": "The painted room (out/maren-cottage/p01, art/machine/paint_room.py + mark_room.py, 27 Nov): a whole painted picture, marked afterwards. Marked from p01 (28 Nov): the painter put the door in the bottom wall at 7,10 (the plan had 3,10). Back wall rows 0-1, its face reaches 0.4 into row 2 (walkable under it, as in Rowan's house); bookshelf 1..3 x 1..2 (faced from row 3); painting at 5,1 (faced from 5,2); hearth 9..11 x 0..2 and the wood basket 12,2; desk 1..2 x 4..6 with its chair 3,5..6; spinning wheel 11..12 x 4..5; round table 8..9 x 5..6 and its bench 8..9 x 7; bed 11..12 x 6..9; herb cupboard 1..3 x 8..9; the rug is floor. The lane 7,9 -> 7,3 is clear. No over layer. Wired 28 Nov under the author's \"wire everything now\" (27 Nov), TO REVIEW: not approved yet (board/designs/maren-cottage/, story/drafts/MAREN-COTTAGE.md).",
+ "id": "maren-cottage",
+ "name": "Maren's cottage",
+ "to": {
+  "door": "brindlemere#maren"
+ },
+ "spots": {
+  "bookshelf": [
+   2,
+   2
+  ],
+  "painting": [
+   5,
+   1
+  ],
+  "hearth": [
+   10,
+   2
+  ],
+  "desk": [
+   2,
+   6
+  ],
+  "maren-desk": [
+   4,
+   5
+  ]
+ }
+}

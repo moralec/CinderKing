@@ -6,7 +6,8 @@
  "to": {
   "rowan": "rowan-house#door",
   "kettle": "brass-kettle#door",
-  "fenn": "fenn-store#door"
+  "fenn": "fenn-store#door",
+  "maren": "maren-cottage#door"
  },
  "block": "east-gate",
  "fields": "wheat",

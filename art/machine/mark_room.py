@@ -19,7 +19,8 @@ TO = {'rowan-house': {'door': 'brindlemere#rowan'},
       'brass-kettle': {'door': 'brindlemere#kettle', 'door-west': 'brindlemere#kettle',
                        'stairs': 'kettle-cellar#door', 'stairs-east': 'kettle-cellar#door'},
       'fenn-store': {'door': 'brindlemere#fenn', 'door-west': 'brindlemere#fenn'},
-      'kettle-cellar': {'door': 'brass-kettle#stairs', 'door-east': 'brass-kettle#stairs'}}
+      'kettle-cellar': {'door': 'brass-kettle#stairs', 'door-east': 'brass-kettle#stairs'},
+      'maren-cottage': {'door': 'brindlemere#maren'}}
 
 
 def main():
@@ -63,8 +64,8 @@ def main():
     subprocess.run(cmd, shell=True, check=True)
     places = {'places': 1,
               'note': (f'The painted room ({m["run"]}, art/machine/paint_room.py + mark_room.py, 27 Nov): a whole painted picture, marked '
-                       f'afterwards. ' + m['note'] + ' Approved by the author 27 Nov and exported '
-                       '(board/designs/painted-rooms/).'),
+                       f'afterwards. ' + m['note'] + ' ' + m.get('status', 'Approved by the author 27 Nov and exported '
+                       '(board/designs/painted-rooms/).')),
               'id': rid, 'name': spec['name'], 'to': TO[rid]}
     if m.get('doors'): places['doors'] = m['doors']
     places['spots'] = m['spots']

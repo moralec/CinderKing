@@ -130,6 +130,11 @@ STAGING = {"P": {
     # a reply asked once goes, or gives way to a follow-up (the author, 27 Nov; card V2RA): which, and the follow-ups' words, from the
     # drafts file (new text, wired 28 Nov at the author's "wire everything now", to review there); a leave reply never
     "follow-ups": {"file": "story/drafts/FOLLOW-UPS.md"},
+    # things to look at in the pilot house (CK-165, 28 Nov): read like the signs, from the house's drafts file (new text, wired at the
+    # author's "wire everything now", to review there)
+    "looks": {"file": "story/drafts/MAREN-COTTAGE.md",
+              "at": {"maren-painting": "maren-cottage#painting", "maren-hearth": "maren-cottage#hearth",
+                     "maren-ledger": "maren-cottage#desk"}},
     "items": {"fathers-note": {"kind": "note", "icon": "ui:note", "quest": True},
               "moonpetal-draught": {"kind": "potion", "icon": "ui:bottle", "quest": True}},
     # what the pack cannot carry yet: listed in the report as gaps
@@ -468,7 +473,7 @@ class Emitter:
             for tid, th in (sc.get("things") or {}).items():
                 things.append(self.thing(sc["scene"], tid, th))
         # the signs (STAGING "signs": their words from the drafts file)
-        things += self.signs()
+        things += self.signs("looks") + self.signs()      # the signs stay last (card V2SG step 811)
 
         # events: triggers, scenes, journal lines, encounters
         triggers, scenes, encounters = [], {}, []
@@ -784,10 +789,10 @@ class Emitter:
             if e.get("when") is None:
                 open_ = True
 
-    def signs(self):
-        """STAGING "signs": one thing per sign, {id, at, says: [{pages: [{text}]}]}, its pages the `> ` lines under `## <id>` of
-        the drafts file (new text: listed for the author)."""
-        sg = self.st.get("signs")
+    def signs(self, key="signs"):
+        """STAGING "signs" (or "looks"): one thing per sign, {id, at, says: [{pages: [{text}]}]}, its pages the `> ` lines under
+        `## <id>` of the drafts file (new text: listed for the author). Lines under any other heading belong to no thing."""
+        sg = self.st.get(key)
         if not sg:
             return []
         path = os.path.join(self.root, sg["file"])
@@ -795,7 +800,7 @@ class Emitter:
             with open(path, encoding="utf-8") as f:
                 lines = f.read().splitlines()
         except FileNotFoundError:
-            self.errors.append(f"signs: {sg['file']} does not exist")
+            self.errors.append(f"{key}: {sg['file']} does not exist")
             return []
         words, cur = {}, None
         for ln in lines:
@@ -803,25 +808,27 @@ class Emitter:
             if m:
                 cur = m.group(1)
                 words.setdefault(cur, [])
+            elif ln.startswith("#"):
+                cur = None
             elif cur and ln.startswith("> ") and ln[2:].strip():
                 words[cur].append(ln[2:].strip())
         out = []
         for tid, at in sg["at"].items():
             pages = words.get(tid) or []
             if not pages:
-                self.errors.append(f"signs.{tid}: {sg['file']} has no `## {tid}` with `> ` lines")
+                self.errors.append(f"{key}.{tid}: {sg['file']} has no `## {tid}` with `> ` lines")
                 continue
             mid, spot = at.split("#")
             if spot not in self.maps.get(mid, {}).get("spots", set()):
                 # the spot comes with the map (card V2SG step 810 adds it to the installed .tmj): until then no sign, not an error
-                self.gaps.append(f"signs.{tid}: the map {mid} has no spot \"{spot}\" yet (card V2SG step 810): the sign is not written")
+                self.gaps.append(f"{key}.{tid}: the map {mid} has no spot \"{spot}\" yet (card V2SG step 810): the sign is not written")
                 continue
             for i, t in enumerate(pages):
                 self.new.append((f"things.{tid}.says[0].pages[{i}]", t))
-            out.append({"id": tid, "at": self.at(at, f"signs.{tid}.at"), "says": [{"pages": [{"text": t} for t in pages]}]})
+            out.append({"id": tid, "at": self.at(at, f"{key}.{tid}.at"), "says": [{"pages": [{"text": t} for t in pages]}]})
         for tid in words:
             if tid not in sg["at"]:
-                self.warnings.append(f"signs: {sg['file']} has a sign `{tid}` the staging places nowhere: not written")
+                self.warnings.append(f"{key}: {sg['file']} has a sign `{tid}` the staging places nowhere: not written")
         return out
 
     def thing(self, sn, tid, th):

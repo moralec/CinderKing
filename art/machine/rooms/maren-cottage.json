@@ -1,26 +1,253 @@
 {
  "id": "maren-cottage",
  "name": "Maren's cottage",
- "size": [14, 11],
+ "size": [
+  14,
+  11
+ ],
  "anchor": "machine:out/rowan-house/p03/result.png",
  "anchor_what": "Rowan's house as the game paints it (the approved room style: the same village, the same hand)",
  "room": "the inside of the village elder's cottage in a medieval English village of the 1300s: tidy and lived-in, warm firelight, scrubbed pale oak floor boards, whitewashed stone walls, an old woman who keeps the village's records",
- "walls": {"top": "#d8d0b8", "face": "#b8b098", "side": "#d8d0b8", "floor": "#a07850"},
- "door": {"at": [3, 10], "out": [3, 9]},
+ "walls": {
+  "top": "#d8d0b8",
+  "face": "#b8b098",
+  "side": "#d8d0b8",
+  "floor": "#a07850"
+ },
+ "door": {
+  "at": [
+   7,
+   10
+  ],
+  "out": [
+   7,
+   9
+  ]
+ },
  "blocks": [
-  {"id": "bookshelf", "cells": [1, 0, 3, 2], "col": "#3c64a0", "solid": true, "what": "a tall wooden bookshelf against the top wall, crammed with bound ledgers, rolled papers and a few old books"},
-  {"id": "painting", "cells": [5, 0, 6, 1], "col": "#c06020", "solid": true, "what": "a small framed painting hung on the top wall: a stone waystation beside a long road under a dawn sky"},
-  {"id": "window", "cells": [8, 0, 8, 1], "col": "#90c8e0", "solid": true, "what": "a small window with wooden shutters open in the top wall"},
-  {"id": "hearth", "cells": [10, 0, 12, 2], "col": "#808080", "solid": true, "what": "a stone hearth built into the top wall, a low fire, a black iron pot of stew hanging over it on a hook"},
-  {"id": "desk", "cells": [1, 4, 2, 5], "col": "#8c2830", "solid": true, "what": "a writing desk against the left wall, an open ledger on it, an inkpot and a quill, a candle"},
-  {"id": "chair", "cells": [3, 5, 3, 5], "col": "#c06020", "solid": true, "what": "a wooden chair with a cushion, pulled up to the desk"},
-  {"id": "table", "cells": [8, 5, 9, 6], "col": "#d8a040", "solid": true, "what": "a round wooden table with a jug, two cups and a loaf on a board"},
-  {"id": "bench", "cells": [8, 7, 9, 7], "col": "#e0c070", "solid": true, "what": "a low wooden bench beside the table"},
-  {"id": "bed", "cells": [11, 6, 12, 8], "col": "#e6e0c8", "solid": true, "what": "a narrow bed against the right wall with a patchwork quilt"},
-  {"id": "spinning-wheel", "cells": [12, 3, 12, 4], "col": "#5a8040", "solid": true, "what": "a wooden spinning wheel with a basket of wool"},
-  {"id": "herbs", "cells": [1, 8, 1, 9], "col": "#40a060", "solid": true, "what": "bunches of dried herbs hanging over a small cupboard"},
-  {"id": "rug", "cells": [5, 6, 6, 8], "col": "#c89a50", "solid": false, "what": "a round braided rag rug lying flat on the floor"}
+  {
+   "id": "bookshelf",
+   "cells": [
+    1,
+    0,
+    3,
+    2
+   ],
+   "col": "#3c64a0",
+   "solid": true,
+   "what": "a tall wooden bookshelf against the top wall, crammed with bound ledgers, rolled papers and a few old books"
+  },
+  {
+   "id": "painting",
+   "cells": [
+    5,
+    0,
+    6,
+    1
+   ],
+   "col": "#c06020",
+   "solid": true,
+   "what": "a small framed painting hung on the top wall: a stone waystation beside a long road under a dawn sky"
+  },
+  {
+   "id": "window",
+   "cells": [
+    8,
+    0,
+    8,
+    1
+   ],
+   "col": "#90c8e0",
+   "solid": true,
+   "what": "a small window with wooden shutters open in the top wall"
+  },
+  {
+   "id": "hearth",
+   "cells": [
+    10,
+    0,
+    12,
+    2
+   ],
+   "col": "#808080",
+   "solid": true,
+   "what": "a stone hearth built into the top wall, a low fire, a black iron pot of stew hanging over it on a hook"
+  },
+  {
+   "id": "desk",
+   "cells": [
+    1,
+    4,
+    2,
+    5
+   ],
+   "col": "#8c2830",
+   "solid": true,
+   "what": "a writing desk against the left wall, an open ledger on it, an inkpot and a quill, a candle"
+  },
+  {
+   "id": "chair",
+   "cells": [
+    3,
+    5,
+    3,
+    5
+   ],
+   "col": "#c06020",
+   "solid": true,
+   "what": "a wooden chair with a cushion, pulled up to the desk"
+  },
+  {
+   "id": "table",
+   "cells": [
+    8,
+    5,
+    9,
+    6
+   ],
+   "col": "#d8a040",
+   "solid": true,
+   "what": "a round wooden table with a jug, two cups and a loaf on a board"
+  },
+  {
+   "id": "bench",
+   "cells": [
+    8,
+    7,
+    9,
+    7
+   ],
+   "col": "#e0c070",
+   "solid": true,
+   "what": "a low wooden bench beside the table"
+  },
+  {
+   "id": "bed",
+   "cells": [
+    11,
+    6,
+    12,
+    8
+   ],
+   "col": "#e6e0c8",
+   "solid": true,
+   "what": "a narrow bed against the right wall with a patchwork quilt"
+  },
+  {
+   "id": "spinning-wheel",
+   "cells": [
+    12,
+    3,
+    12,
+    4
+   ],
+   "col": "#5a8040",
+   "solid": true,
+   "what": "a wooden spinning wheel with a basket of wool"
+  },
+  {
+   "id": "herbs",
+   "cells": [
+    1,
+    8,
+    1,
+    9
+   ],
+   "col": "#40a060",
+   "solid": true,
+   "what": "bunches of dried herbs hanging over a small cupboard"
+  },
+  {
+   "id": "rug",
+   "cells": [
+    5,
+    6,
+    6,
+    8
+   ],
+   "col": "#c89a50",
+   "solid": false,
+   "what": "a round braided rag rug lying flat on the floor"
+  }
  ],
- "spots": {"bookshelf": [2, 2], "painting": [5, 1], "hearth": [11, 2], "desk": [2, 5]},
- "spot_notes": {"bookshelf": "faced from 2,3", "painting": "faced from 5,2", "hearth": "faced from 11,3", "desk": "faced from 2,6 or 3,4"}
+ "spots": {
+  "bookshelf": [
+   2,
+   2
+  ],
+  "painting": [
+   5,
+   1
+  ],
+  "hearth": [
+   10,
+   2
+  ],
+  "desk": [
+   2,
+   6
+  ],
+  "maren-desk": [
+   4,
+   5
+  ]
+ },
+ "spot_notes": {
+  "bookshelf": "faced from 2,3 (1,3 and 3,3 face its other parts)",
+  "painting": "faced from 5,2",
+  "hearth": "faced from 10,3",
+  "desk": "faced from 2,7 (the ledger lies at 2,5)",
+  "maren-desk": "floor beside her chair, where Maren stands in the morning"
+ },
+ "marks": {
+  "run": "out/maren-cottage/p01",
+  "rows": [
+   "TTTTTTTTTTTTTT",
+   "TTTTTTTTTTTTTT",
+   "TTTT.....TTTTT",
+   "T............T",
+   "TTT........TTT",
+   "TTTT....TT.TTT",
+   "TTTT....TT.TTT",
+   "T.......TT.TTT",
+   "TTTT.......TTT",
+   "TTTT.......TTT",
+   "TTTTTTT.TTTTTT"
+  ],
+  "door": [
+   7,
+   10
+  ],
+  "arrival": [
+   7,
+   9
+  ],
+  "doors": {},
+  "counters": [],
+  "over": [],
+  "spots": {
+   "bookshelf": [
+    2,
+    2
+   ],
+   "painting": [
+    5,
+    1
+   ],
+   "hearth": [
+    10,
+    2
+   ],
+   "desk": [
+    2,
+    6
+   ],
+   "maren-desk": [
+    4,
+    5
+   ]
+  },
+  "note": "Marked from p01 (28 Nov): the painter put the door in the bottom wall at 7,10 (the plan had 3,10). Back wall rows 0-1, its face reaches 0.4 into row 2 (walkable under it, as in Rowan's house); bookshelf 1..3 x 1..2 (faced from row 3); painting at 5,1 (faced from 5,2); hearth 9..11 x 0..2 and the wood basket 12,2; desk 1..2 x 4..6 with its chair 3,5..6; spinning wheel 11..12 x 4..5; round table 8..9 x 5..6 and its bench 8..9 x 7; bed 11..12 x 6..9; herb cupboard 1..3 x 8..9; the rug is floor. The lane 7,9 -> 7,3 is clear. No over layer.",
+  "status": "Wired 28 Nov under the author's \"wire everything now\" (27 Nov), TO REVIEW: not approved yet (board/designs/maren-cottage/, story/drafts/MAREN-COTTAGE.md)."
+ }
 }

@@ -924,6 +924,54 @@
    ]
   },
   {
+   "id": "maren-painting",
+   "at": "maren-cottage#painting",
+   "says": [
+    {
+     "pages": [
+      {
+       "text": "A small painting of a stone house by a long road, under a dawn sky."
+      },
+      {
+       "text": "In the corner, in faded paint: \"The Waystation, before the Ash.\""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "maren-hearth",
+   "at": "maren-cottage#hearth",
+   "says": [
+    {
+     "pages": [
+      {
+       "text": "Barley and onion stew, with a ham bone in it."
+      },
+      {
+       "text": "It smells better than anything at home."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "maren-ledger",
+   "at": "maren-cottage#desk",
+   "says": [
+    {
+     "pages": [
+      {
+       "text": "The village ledger, open at this week: \"Thatch for the chapel roof. Pella's barrels in.\""
+      },
+      {
+       "text": "Under it, in the same hand: \"Ask Hollis to stop telling the children about dragons. M.\""
+      }
+     ]
+    }
+   ]
+  },
+  {
    "id": "crossroads-sign",
    "at": "brindlemere#crossroads-sign",
    "says": [
