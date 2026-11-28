@@ -471,7 +471,7 @@ export function createWalk(engine) {
 
   return {
     /** Input stack entry: arrow keys / actions. */
-    mode: { name: 'walk', press: press, busy: () => _busy },
+    mode: { name: 'walk', press: press, busy: () => _busy, resumed: () => { if (engine.hud) engine.hud.show(true); } },
 
     /** Re-evaluate what the story says for the current map. */
     refresh: refresh,

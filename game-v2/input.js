@@ -57,6 +57,8 @@ export function createInput(config) {
       throw new Error('not the top mode: "' + (name || '') + '"');
     }
     stack.pop();
+    const now = stack[stack.length - 1];
+    if (now && typeof now.resumed === 'function') now.resumed();
   }
 
   /** top() — the top mode, or null when the stack is empty. */
