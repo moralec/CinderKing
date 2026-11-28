@@ -132,6 +132,11 @@ STAGING = {"P": {
     "follow-ups": {"file": "story/drafts/FOLLOW-UPS.md"},
     # things to look at in the pilot house (CK-165, 28 Nov): read like the signs, from the house's drafts file (new text, wired at the
     # author's "wire everything now", to review there)
+    # the village's things to look at (the author, 28 Nov: "the well, the fields, etc ... Same exactly as the signposts"): read like
+    # the signs, from the drafts file (new text, wired at "wire everything now", to review there)
+    "scenery": {"file": "story/drafts/SCENERY.md",
+                "at": {k: "brindlemere#" + k for k in ["well", "wheat-north", "wheat-west", "hay", "honey-jars", "kettle-cart",
+                                                         "fenn-barrow", "garden-bed", "pond", "mill-wheel", "waystation-ruin", "woodpile"]}},
     "looks": {"file": "story/drafts/MAREN-COTTAGE.md",
               "at": {"maren-painting": "maren-cottage#painting", "maren-hearth": "maren-cottage#hearth",
                      "maren-ledger": "maren-cottage#desk"}},
@@ -473,7 +478,7 @@ class Emitter:
             for tid, th in (sc.get("things") or {}).items():
                 things.append(self.thing(sc["scene"], tid, th))
         # the signs (STAGING "signs": their words from the drafts file)
-        things += self.signs("looks") + self.signs()      # the signs stay last (card V2SG step 811)
+        things += self.signs("looks") + self.signs("scenery") + self.signs()      # the signs stay last (card V2SG step 811)
 
         # events: triggers, scenes, journal lines, encounters
         triggers, scenes, encounters = [], {}, []

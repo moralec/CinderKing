@@ -47,6 +47,54 @@
   "hollis-bench": [
    5,
    31
+  ],
+  "well": [
+   37,
+   26
+  ],
+  "wheat-north": [
+   44,
+   9
+  ],
+  "wheat-west": [
+   20,
+   5
+  ],
+  "hay": [
+   5,
+   9
+  ],
+  "honey-jars": [
+   20,
+   14
+  ],
+  "kettle-cart": [
+   36,
+   20
+  ],
+  "fenn-barrow": [
+   50,
+   20
+  ],
+  "garden-bed": [
+   48,
+   28
+  ],
+  "pond": [
+   14,
+   26
+  ],
+  "mill-wheel": [
+   25,
+   40
+  ],
+  "woodpile": [
+   4,
+   33
+  ],
+  "waystation-ruin": [
+   54,
+   40
   ]
  }
 }

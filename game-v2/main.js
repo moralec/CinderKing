@@ -254,11 +254,20 @@ export async function start() {
 export async function newGame(engine) {
   // The chronicle is a dark see-through panel over the map (CK-84); enter the map first
   // so the cover and chronicle lie over Brindlemere, not over black.
+  // A black sheet over everything until the cover is up: entering draws the map and Rowan, and the author saw them for a
+  // moment before the Prologue cover (28 Nov). The cover pushes its mode and draws its own black at once, so the sheet goes then.
+  const S = engine.config.SCREEN;
+  const sheet = engine.draw.rect('page', 0, 0, S.W, S.H, 0x000000, 1);
   await engine.walk.enter(engine.content.game.start.at, null);
 
   // Run the pack's start script (cover is drawn over the map; its own black hides it,
   // and the chronicle's veil shows the map through).
-  await engine.runner.run(engine.content.pack.start || []);
+  let ran = false;
+  const run = engine.runner.run(engine.content.pack.start || []).finally(() => { ran = true; });
+  const coverUp = () => { const top = engine.input.top(); return !!top && String(top.name).startsWith('page:cover'); };
+  while (!ran && !coverUp()) await new Promise((r) => setTimeout(r, 0));
+  sheet.destroy();
+  await run;
 
   // The script has switched a quest on, so people, things, blocks and light must be
   // worked out again (enter did so before the script ran).

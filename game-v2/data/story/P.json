@@ -972,6 +972,198 @@
    ]
   },
   {
+   "id": "well",
+   "at": "brindlemere#well",
+   "says": [
+    {
+     "pages": [
+      {
+       "text": "The village well, with a little roof of shingles over it."
+      },
+      {
+       "text": "The rope is new. The bucket is not."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "wheat-north",
+   "at": "brindlemere#wheat-north",
+   "says": [
+    {
+     "pages": [
+      {
+       "text": "Wheat, almost ready, from the wall to the trees."
+      },
+      {
+       "text": "When it is in, the chapel holds the Harvest Home."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "wheat-west",
+   "at": "brindlemere#wheat-west",
+   "says": [
+    {
+     "pages": [
+      {
+       "text": "A small field of wheat, fenced against the sheep."
+      },
+      {
+       "text": "Somebody has left a scythe leaning on the fence, and a hat on the scythe."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "hay",
+   "at": "brindlemere#hay",
+   "says": [
+    {
+     "pages": [
+      {
+       "text": "Bales of hay, rolled tight for the winter."
+      },
+      {
+       "text": "It smells of summer still."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "honey-jars",
+   "at": "brindlemere#honey-jars",
+   "says": [
+    {
+     "pages": [
+      {
+       "text": "Clay jars, sealed with wax. Brindlemere honey."
+      },
+      {
+       "text": "A bee is walking round the rim of one, very slowly, looking for a way in."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "kettle-cart",
+   "at": "brindlemere#kettle-cart",
+   "says": [
+    {
+     "pages": [
+      {
+       "text": "A cart with empty barrels, waiting to go back to the brewer."
+      },
+      {
+       "text": "One wheel has been mended with rope."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "fenn-barrow",
+   "at": "brindlemere#fenn-barrow",
+   "says": [
+    {
+     "pages": [
+      {
+       "text": "Turnips, apples and onions, set out in crates."
+      },
+      {
+       "text": "The prices are chalked on a slate. Somebody has rubbed one out and written it lower."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "garden-bed",
+   "at": "brindlemere#garden-bed",
+   "says": [
+    {
+     "pages": [
+      {
+       "text": "Beans on sticks, and cabbages in rows."
+      },
+      {
+       "text": "The weeding has been done by somebody patient."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "pond",
+   "at": "brindlemere#pond",
+   "says": [
+    {
+     "pages": [
+      {
+       "text": "The duck pond. Still and green at the edges."
+      },
+      {
+       "text": "Something plops under the lily pads, and is gone."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mill-wheel",
+   "at": "brindlemere#mill-wheel",
+   "says": [
+    {
+     "pages": [
+      {
+       "text": "The mill wheel turns, slow and patient, dripping."
+      },
+      {
+       "text": "Every turn it groans, as if it has done this too long."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "waystation-ruin",
+   "at": "brindlemere#waystation-ruin",
+   "says": [
+    {
+     "pages": [
+      {
+       "text": "An old stone house with no roof. A tree grows inside it."
+      },
+      {
+       "text": "Over the door, worn almost smooth, a carved cup and a loaf: the sign of a house that fed travellers."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "woodpile",
+   "at": "brindlemere#woodpile",
+   "says": [
+    {
+     "pages": [
+      {
+       "text": "Split logs, stacked as neat as a wall."
+      },
+      {
+       "text": "Whoever stacked them had a great deal of time."
+      }
+     ]
+    }
+   ]
+  },
+  {
    "id": "crossroads-sign",
    "at": "brindlemere#crossroads-sign",
    "says": [
