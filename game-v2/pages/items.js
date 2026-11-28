@@ -62,7 +62,9 @@ function openPage(engine, modeName, title, onlyGear) {
   // List
   let visibleRows = []; // {id, name, count, worn, kind, text}
   let top = 0; // track scroll position ourselves
-  const theList = list(engine, L.list, [], { gap: L.gap });
+  // a row fills the list's width ("E" and "x2" end at its right edge), so the scroll markers go in their own column between the
+  // list and the panel's edge (they were drawn over the last row's "x2")
+  const theList = list(engine, L.list, [], { gap: L.gap, moreRight: L.panel[0] + L.panel[2] - 4 });
   g.add(theList);
 
   // Box

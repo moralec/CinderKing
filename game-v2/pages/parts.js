@@ -192,6 +192,9 @@ export function list(engine, rect, rows, opts) {
 
   const gap = opts && opts.gap !== undefined ? opts.gap : layouts.parts.row;
   const visible = opts && opts.visible !== undefined ? opts.visible : Math.floor(h / gap);
+  // where the ^ and v markers end (right-aligned): the rect's right edge, unless the page keeps them in a column of their own
+  // beyond its rows (opts.moreRight), so a row that fills the rect (the Items page's "x2") is not written over
+  const moreRight = opts && opts.moreRight !== undefined ? opts.moreRight : x + w;
 
   let top = 0;
   let cursor = 0;
@@ -238,14 +241,14 @@ export function list(engine, rect, rows, opts) {
 
     // Write more_up arrow (right-aligned at rect right edge)
     const moreUpText = top > 0 ? layouts.parts.more_up : '';
-    const moreUpHandle = engine.text.write(layer, x + w, y, moreUpText, { right: true });
+    const moreUpHandle = engine.text.write(layer, moreRight, y, moreUpText, { right: true });
     handles.push(moreUpHandle);
 
     // Write more_down arrow (right-aligned at last visible row)
     const lastVisibleRow = top + visible - 1;
     const moreDownText = lastVisibleRow < rows.length - 1 ? layouts.parts.more_down : '';
     const moreDownY = y + (visible - 1) * gap;
-    const moreDownHandle = engine.text.write(layer, x + w, moreDownY, moreDownText, { right: true });
+    const moreDownHandle = engine.text.write(layer, moreRight, moreDownY, moreDownText, { right: true });
     handles.push(moreDownHandle);
   }
 
