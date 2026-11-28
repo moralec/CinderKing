@@ -1,4 +1,5 @@
 import { counterAt } from '../core/tiled.js';
+import { entryFor } from '../core/story.js';
 
 export function createHint(engine) {
   const L = engine.content.layouts.hint;
@@ -23,29 +24,38 @@ export function createHint(engine) {
     const p = engine.actors.where('rowan');
     if (!p) { hide(); return; }
 
-    // 3. Faced cell
-    let tx = p.x, ty = p.y;
-    if (p.facing === 'up') ty -= 1;
-    else if (p.facing === 'down') ty += 1;
-    else if (p.facing === 'left') tx -= 1;
-    else if (p.facing === 'right') tx += 1;
-
-    // 4. Check what's at the faced cell
-    const o = engine.actors.at(tx, ty);
-    let top;
-    if (o && o.kind === 'person' && o.id !== 'rowan') {
-      // person: above the head
-      top = ty * engine.config.TILE + engine.config.TILE + L.person_dy;
-    } else if (o && o.kind === 'thing') {
-      // thing: at cell top + thing_dy
-      top = ty * engine.config.TILE + L.thing_dy;
-    } else if (counterAt(engine.map.current(), tx, ty)) {
-      // counter cell (even if someone stands on it, as long as it's not a person/thing target)
-      top = ty * engine.config.TILE + L.thing_dy;
-    } else {
-      hide();
-      return;
+    // 3. The target: the faced cell, then the cells around Rowan, then a door into a room (step 864)
+    const step = { up: [0, -1], right: [1, 0], down: [0, 1], left: [-1, 0] };
+    const m = engine.map.current();
+    const T = engine.config.TILE;
+    const usable = (x, y) => {
+      const o = engine.actors.at(x, y);
+      if (o && o.kind === 'person' && o.id !== 'rowan') return y * T + T + L.person_dy;
+      if (o && o.kind === 'thing') {
+        const t = engine.content.pack.things.find((k) => k.id === o.id);
+        return t && entryFor(t, engine.state, engine.content.pack.quests) ? y * T + L.thing_dy : null;
+      }
+      return null;
+    };
+    const [fdx, fdy] = step[p.facing] || [0, 0];
+    let tx = p.x + fdx, ty = p.y + fdy;
+    let top = usable(tx, ty);
+    if (top == null && !engine.actors.at(tx, ty) && counterAt(m, tx, ty)) top = ty * T + L.thing_dy;
+    if (top == null) {
+      for (const [dx, dy] of Object.values(step)) {
+        const t2 = usable(p.x + dx, p.y + dy);
+        if (t2 != null) { tx = p.x + dx; ty = p.y + dy; top = t2; break; }
+      }
     }
+    if (top == null) {
+      const rooms = engine.content.game.maps;
+      const doors = Object.values(m.doors || {});
+      for (const [dx, dy] of [[fdx, fdy], ...Object.values(step)]) {
+        const d = doors.find((d) => d.x === p.x + dx && d.y === p.y + dy && d.to && rooms.includes(d.to.split('#')[0]));
+        if (d) { tx = d.x; ty = d.y; top = ty * T + L.thing_dy; break; }
+      }
+    }
+    if (top == null) { hide(); return; }
 
     // 5. Bob
     const bob = Math.floor(engine.clock.now() / L.bob_ms) % 2 ? L.bob : 0;

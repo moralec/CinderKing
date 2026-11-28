@@ -207,6 +207,20 @@ export function createWalk(engine) {
           }
           if (best) o = best;
         }
+        // Nothing faced: a person or a thing with something to say beside him; he turns to it (step 865)
+        if (!o && !counterAt(engine.map.current(), tx, ty)) {
+          for (const [d, [ax, ay]] of [['up', [0, -1]], ['right', [1, 0]], ['down', [0, 1]], ['left', [-1, 0]]]) {
+            const n = engine.actors.at(rowan.x + ax, rowan.y + ay);
+            if (!n || n.id === 'rowan') continue;
+            if (n.kind === 'thing') {
+              const t = engine.content.pack.things.find((k) => k.id === n.id);
+              if (!t || !entryFor(t, engine.state, engine.content.pack.quests)) continue;
+            } else if (n.kind !== 'person') continue;
+            engine.actors.face('rowan', d);
+            o = n;
+            break;
+          }
+        }
         if (!o) return;
         if (o.kind === 'person') {
           // A on a person: run their talk
@@ -471,7 +485,7 @@ export function createWalk(engine) {
 
   return {
     /** Input stack entry: arrow keys / actions. */
-    mode: { name: 'walk', press: press, busy: () => _busy, resumed: () => { if (engine.hud) engine.hud.show(true); } },
+    mode: { name: 'walk', press: press, busy: () => _busy },
 
     /** Re-evaluate what the story says for the current map. */
     refresh: refresh,
