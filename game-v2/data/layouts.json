@@ -1088,5 +1088,47 @@
         ]
       }
     }
+  },
+  "hint": {
+    "note": "The arrow over what A would use (author 28 Nov, mockup B, board/designs/interact-hint/): when Rowan stands still on the walking map facing a person, a thing or a counter, a small gold arrow points down at it. rows: one per pixel row from the top, [dx from the cell's middle, width, 1 = a gold middle inside the dark edge]. thing_dy: the arrow's top from the faced cell's top; person_dy: from the person's feet (the bottom of their cell), above the head. It bobs bob px every bob_ms.",
+    "layer": "hud",
+    "ink": "#203020",
+    "fill": "#f8e070",
+    "rows": [
+      [
+        -5,
+        11,
+        0
+      ],
+      [
+        -4,
+        9,
+        1
+      ],
+      [
+        -3,
+        7,
+        1
+      ],
+      [
+        -2,
+        5,
+        1
+      ],
+      [
+        -1,
+        3,
+        1
+      ],
+      [
+        0,
+        1,
+        0
+      ]
+    ],
+    "thing_dy": -10,
+    "person_dy": -50,
+    "bob": 1,
+    "bob_ms": 400
   }
 }
