@@ -141,7 +141,8 @@ export function createTalk(engine) {
         destroyAll();
       }
       resolveFn(true);
-    } catch {
+    } catch (e) {
+      if (!left) throw e;
       threw = true;
     } finally {
       // The same clean-up whether the pages ran out or one threw.
