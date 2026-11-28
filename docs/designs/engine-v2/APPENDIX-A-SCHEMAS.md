@@ -194,8 +194,17 @@ The bed, with the author's line used in Scenes 5 and 6:
    "choice": [{"say": "Yes", "do": [{"run": "p6-night"}]}, {"say": "Not yet"}]}]}
 ```
 
-The bookshelf is data only: a choice of three books, each `{"open": "book", "with": {"text": "<text id>"}}` on a text kept under
-`texts` (from `story/BOOKS.md`).
+The bookshelf is data only: `{"open": "book", "with": {"shelf": ["<book id>", ...]}}` (no choice box: the reader's shelf page picks
+the book; card V2BR, 28 Nov). A book is kept under the pack's `texts` (and listed in `data/books.json` `list`), written by the story compiler from the sheet:
+
+```json
+"book-aldermoor": {"title": "A Child's History of Aldermoor", "blurb": "A small schoolbook with a cracked spine.",
+ "chapters": [{"title": "The Star That Fell", "paras": ["Long ago, ...", "..."], "pic": {"src": "assets/books/star-that-fell.png", "w": 129, "h": 180}}]}
+```
+
+A chapter is `{title, paras, pic?}`: `paras` is a list of paragraphs (the sheet may give one `text` instead; the compiler makes it
+`paras`); when any chapter of a book has a picture, every chapter has one (`tools/story/emit_engine.py` `book_pic`, the prints in
+`game-v2/dev/book-pics/` copied to `assets/books/`).
 
 ### A4.4 `scenes` and `triggers`
 
@@ -221,7 +230,7 @@ The bookshelf is data only: a choice of three books, each `{"open": "book", "wit
 | `{"travel": "map#name", "facing": "up"}` | Rowan to another map, with the usual short fade |
 | `{"sound": "<id>"}`, `{"loop": "<id>" \| null}` | ids of `data/audio.json` |
 | `{"cover": "<id>"}` | an id of `data/covers.json` |
-| `{"open": "shop" \| "book", "with": {...}}` | waits until the page closes: `{"shop": "<shop id>"}` or `{"text": "<text id>"}` |
+| `{"open": "shop" \| "book", "with": {...}}` | waits until the page closes: `{"shop": "<shop id>"}`, `{"shelf": ["<book id>", ...]}` (the shelf page, then the book) or `{"text": "<book id>"}` (one book) |
 | `{"battle": "<monster>", "as": "the Ham Thief", "boss": true, "win": [...], "lose": [...]}` | |
 | `{"run": "<scene>"}` | |
 
@@ -333,6 +342,12 @@ parts at these numbers; there is no layout language. A rectangle is `[x, y, w, h
  "sheet": {"panel": [8, 8, 304, 224], "portrait": [16, 16], "name": [88, 16], "rows": [88, 32, 216, 120], "gold": {"right": 16, "y": 212}},
  "battle": {"backdrop": [0, 0, 320, 120], "hero": [56, 72], "foe": [208, 40], "menu": [8, 168, 96, 64], "log": [112, 168, 200, 64]}}
 ```
+
+`book` (card V2BR, 28 Nov) is the approved open-book mock-up (`game-v2/dev/book-mock.js`) as numbers: `colours` (the inks), `covers`
+(each book's `[cover, dark]`), `shelf` and `icon` (the shelf page), the open book (`cover`, `pages`, `page_y`, `page_h`, `text_y`,
+`rows`, `gap`, `foot_y`, `margin`, `cols`, `cap_cols`, `indent`, `cap_scale`, `shade_w`, `edges`, `spine`, `title_y`, `ornament`,
+`ornament_dy`, `pic`, `hint`) and the page turn (`turn_ms`, `turn_w`, `shadow_alpha`); `texts.book` holds its words. `core/bookpages.js`
+and `pages/reader.js` read it; the reader's tests compare its screens with the mock-up's at every pixel.
 
 `talk.measure` is what `tools/story/fit.py` and `core/textfit.js` both read. **Every number above is a placeholder** until it is read
 off its picture.

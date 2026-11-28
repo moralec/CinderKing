@@ -128,6 +128,18 @@ it. **Must not:** draw.
 **Reads:** A6 `talk.measure`. **Uses:** nothing. **Tests:** every page of `tools/story/tests/golden_pages.json` gives the rows and
 height recorded there.
 
+### D6a. `core/bookpages.js` (local, 160 lines; card V2BR, 28 Nov)
+
+**Does:** lays a book out as the pages of the two-page reader. **Must not:** draw.
+
+| Export | Arguments | Returns |
+|---|---|---|
+| `centred(str, cols)` | a string; letters a row | the words wrapped into rows of at most `cols` letters |
+| `chapterRows(ch, L)` | a chapter `{title, paras}`; A6 `book` | `[{text, col, title, cap}]`: the title rows centred, then the paragraphs (the first with its drop capital `cap` over `L.cap_cols`, later ones indented by `L.indent`) |
+| `paginate(book, L)` | a book `{title, chapters}`; A6 `book` | `[{kind, ch, rows}]`: endpaper and title page, then per chapter its picture page (when it has `pic`) and text pages of `L.rows` rows |
+
+**Reads:** A6 `book`. **Uses:** nothing. **Tests:** card V2BR steps 792, 793 (`pages-expected.json`, the mock-up's pages).
+
 ## D7 to D11. Rules (pure)
 
 ### D7. `core/hero.js` (local, 170 lines)
@@ -435,8 +447,13 @@ a ware changes for the hero. **Uses:** `shop-rules.js`, `hero.js` (`whatIf`). **
 ### D30. `pages/reader.js` (local, 110 lines)
 
 `openCover(engine, {id})`: a chapter cover (the 256x192 picture framed in the middle, its label, title and line), then its chronicle
-pages. `openBook(engine, {text})`: a text of `content.pack.texts` with chapters; A turns the page, B closes. **Tests (suite):**
-`ui.intro`; a screenshot against `cover.png`; the bookshelf's three books open.
+pages. `openBook(engine, {shelf} | {text})` (card V2BR, 28 Nov: the approved open-book mock-up): `{shelf: [ids]}` shows the shelf page
+(a book icon per book in its cover colours, the chosen book's blurb, "A: open"; Up/Down pick), A opens the book; `{text: id}` opens one
+book. The book is a two-page spread of `core/bookpages.js` `paginate`: Right/Left turn a page with a four-frame turning sheet
+(`layouts.book.turn_ms`), each chapter's picture on the left page facing its first page; B goes back to the shelf (or closes), B on
+the shelf closes. An unknown book rejects naming it before anything is drawn. **Reads:** A6 `book`, `texts.book`, `content.pack.texts`.
+**Tests:** card V2BR steps 795-797 (pixel compares with the mock-up), V2BR2 step 834; review r22, r29, r30, r31; `ui.intro`; a
+screenshot against `cover.png`.
 
 ## D31 to D36. Drawing layer, input, sound
 
