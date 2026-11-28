@@ -4,10 +4,11 @@
  "script": "story/PROLOGUE-SCRIPT.md",
  "quotable": [
   "story/BOOKS.md",
+  "story/TALES.md",
   "~/Work/localAI/bench/coding-semi/runs/CK148C/qwen3635ba3b/work/data/world.json",
   "~/Work/localAI/bench/coding-semi/runs/CK148C/qwen3635ba3b/work/data/journal.json"
  ],
- "note": "The Prologue as data, from the approved script (story/PROLOGUE-SCRIPT.md). Scenes 0-3 (the proof, design D9a: compiled against the CK96A build it gives card CK-148's data, chunks 373-375). Scenes 4-7 come with the trial (D9b).",
+ "note": "The Prologue as data, from the approved script (story/PROLOGUE-SCRIPT.md). Scenes 0-3 (the proof, design D9a: compiled against the CK96A build it gives card CK-148's data, chunks 373-375). Scenes 4-7 come with the trial (D9b). Old Hollis (Scenes 0, 1, 7) and the morning light: 28 Nov, card V2PP.",
  "scenes": [
   {
    "scene": 0,
@@ -72,6 +73,55 @@
        ]
       }
      ]
+    },
+    "old-hollis": {
+     "new": {
+      "name": "Old Hollis",
+      "face": true
+     },
+     "talks": [
+      {
+       "greet": [
+        "Sit, sit. You've the look of a boy who's been told this one wrong. Everybody tells it wrong. I tell it right.",
+        {
+         "text": "Sit and listen?"
+        }
+       ],
+       "replies": [
+        {
+         "say": "Sit down",
+         "leave": true,
+         "skip": true,
+         "pages": [
+          "Three hundred years ago, give or take a winter, there was a kingdom called Thornreach, and a dragon called the Cinder King, and the dragon ate the kingdom in a night. You know that bit. Everyone knows that bit.",
+          "What they don't know is Sir Cador.",
+          "Sir Cador was the king's own champion, the biggest man in Thornreach, with a beard you could hide a goose in.",
+          "When the city burned he took the king's sword, the one the dwarves made, Winter's Tooth, and he walked out through the fire with it. Not ran.",
+          "Walked.",
+          "My grandmother's grandmother saw him go past this very pond. That's why the ducks won't nest on the east bank, she said. Still won't. Go and look.",
+          "Seven years he hunted that dragon. Seven years! Up through the Emberscar where the ground still smokes, up to the mountain at the end of the world.",
+          "And there, at the mouth of Cindermaw, Sir Cador and the Cinder King had it out.",
+          "The dragon breathed, and Cador held up his shield, and the shield melted. The dragon bit, and Cador swung Winter's Tooth, and the blade went into the beast's chest a hand deep.",
+          "And the blade broke. Snapped clean in three. The dragon screamed so loud they heard it in Saltmere, and he crawled back down into the mountain to lick his hurt, and he hasn't come out since.",
+          "So the lords built a wall across the road, the Cindergate, to keep him in. And Sir Cador?",
+          "Some say he died on the mountain. Some say he came home and kept bees. I say he's up there still, standing guard, with three pieces of a sword in his pack.",
+          "Is it true? Of course it's true. The dragon part, anyway. The rest I might have improved.",
+          "Orwyn's been hollering for you, lad. Go on."
+         ],
+         "effect": {
+          "set-flag": "hollis-tale"
+         }
+        },
+        {
+         "say": "Another time",
+         "leave": true,
+         "pages": [
+          "Orwyn's been hollering for you, lad. Go on."
+         ]
+        }
+       ]
+      }
+     ]
     }
    },
    "gates": [
@@ -96,28 +146,12 @@
     {
      "quote": "Every road begins at home.",
      "card": "CK-144",
-     "note": "the cover, data/covers.json: not this emitter's file"
+     "note": "the cover, data/covers.json: not this emitter's file (in the game since card V2CH)"
     },
     {
      "quote": "Two winters ago the Wardens of the Greenway called your father to the Hollowhorn Hills.",
      "card": "CK-144",
-     "note": "the chronicle's line 3 (story/CHAPTERS.md), data/covers.json; not yet in the build"
-    },
-    {
-     "quote": "Sit, sit. You've the look of a boy who's been told this one wrong. Everybody tells it wrong. I tell it right.",
-     "card": "CK-68"
-    },
-    {
-     "quote": "Sit and listen?",
-     "card": "CK-68"
-    },
-    {
-     "quote": "Is it true? Of course it's true. The dragon part, anyway. The rest I might have improved.",
-     "card": "CK-68"
-    },
-    {
-     "quote": "Orwyn's been hollering for you, lad. Go on.",
-     "card": "CK-68"
+     "note": "the chronicle's line 3 (story/CHAPTERS.md), data/covers.json: not this emitter's file (in the game since card V2CH)"
     }
    ],
    "omit": [
@@ -209,7 +243,68 @@
       {
        "when": "stage:lost-things:1-3",
        "lines": [
+        "Fenn's Store. Rope, rations, a blade if you must. Coin first, dear.",
         "A key, you say? Magpies love a key, dear. Try the trees on the west side."
+       ]
+      }
+     ]
+    },
+    "old-hollis": {
+     "talks": [
+      {
+       "when": [
+        "stage:lost-things:1-3",
+        "not:hollis-tale"
+       ],
+       "greet": [
+        "Sit, sit. You've the look of a boy who's been told this one wrong. Everybody tells it wrong. I tell it right.",
+        {
+         "text": "Sit and listen?"
+        }
+       ],
+       "replies": [
+        {
+         "say": "Sit down",
+         "leave": true,
+         "skip": true,
+         "pages": [
+          "Three hundred years ago, give or take a winter, there was a kingdom called Thornreach, and a dragon called the Cinder King, and the dragon ate the kingdom in a night. You know that bit. Everyone knows that bit.",
+          "What they don't know is Sir Cador.",
+          "Sir Cador was the king's own champion, the biggest man in Thornreach, with a beard you could hide a goose in.",
+          "When the city burned he took the king's sword, the one the dwarves made, Winter's Tooth, and he walked out through the fire with it. Not ran.",
+          "Walked.",
+          "My grandmother's grandmother saw him go past this very pond. That's why the ducks won't nest on the east bank, she said. Still won't. Go and look.",
+          "Seven years he hunted that dragon. Seven years! Up through the Emberscar where the ground still smokes, up to the mountain at the end of the world.",
+          "And there, at the mouth of Cindermaw, Sir Cador and the Cinder King had it out.",
+          "The dragon breathed, and Cador held up his shield, and the shield melted. The dragon bit, and Cador swung Winter's Tooth, and the blade went into the beast's chest a hand deep.",
+          "And the blade broke. Snapped clean in three. The dragon screamed so loud they heard it in Saltmere, and he crawled back down into the mountain to lick his hurt, and he hasn't come out since.",
+          "So the lords built a wall across the road, the Cindergate, to keep him in. And Sir Cador?",
+          "Some say he died on the mountain. Some say he came home and kept bees. I say he's up there still, standing guard, with three pieces of a sword in his pack.",
+          "Is it true? Of course it's true. The dragon part, anyway. The rest I might have improved.",
+          "Orwyn's things? Wind like that, lad, everything ends up where it shouldn't. Look where nobody looks."
+         ],
+         "effect": {
+          "set-flag": "hollis-tale"
+         }
+        },
+        {
+         "say": "Another time",
+         "leave": true,
+         "pages": [
+          "Orwyn's things? Wind like that, lad, everything ends up where it shouldn't. Look where nobody looks."
+         ]
+        }
+       ]
+      }
+     ],
+     "lines": [
+      {
+       "when": [
+        "stage:lost-things:1-3",
+        "hollis-tale"
+       ],
+       "lines": [
+        "Orwyn's things? Wind like that, lad, everything ends up where it shouldn't. Look where nobody looks."
        ]
       }
      ]
@@ -237,13 +332,7 @@
      "0": "",
      "1-3": "The wind scattered three of Orwyn's things across the village: his oak shield, a moonpetal draught and a little brass key. The key was my father's."
     }
-   },
-   "defer": [
-    {
-     "quote": "Orwyn's things? Wind like that, lad, everything ends up where it shouldn't. Look where nobody looks.",
-     "card": "CK-68"
-    }
-   ]
+   }
   },
   {
    "scene": 2,
@@ -708,13 +797,6 @@
        "greet": [
         "Morning, lad. You heard it too, then.",
         "The fish can wait. Elder Maren's been asking for you."
-       ],
-       "replies": [
-        {
-         "say": "I'm going",
-         "leave": true,
-         "pages": []
-        }
        ]
       }
      ]
@@ -742,6 +824,16 @@
        "greet": [
         "Back behind my own bar, thanks to you. That ham is avenged.",
         "I asked Mabel about the crate. She sells nothing stamped with ash."
+       ]
+      }
+     ]
+    },
+    "old-hollis": {
+     "lines": [
+      {
+       "when": "morning",
+       "lines": [
+        "Bells don't ring themselves, lad. Not that one."
        ]
       }
      ]
@@ -790,12 +882,6 @@
      }
     }
    },
-   "defer": [
-    {
-     "quote": "Bells don't ring themselves, lad. Not that one.",
-     "card": "CK-68"
-    }
-   ],
    "omit": [
     {
      "quote": "the shop is open;",

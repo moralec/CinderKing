@@ -1,0 +1,5 @@
+[
+ {"id": "chunk-830", "file": "chunk-830.md", "feature": "engine-v2", "integration": false, "title": "systems/talk.js: say can be left with B (opts.skip) and resolves true when read to the end, false when left", "touches": ["systems/talk.js"], "test": "node plans/v2-prologue-pass/tests/step-830.mjs"},
+ {"id": "chunk-831", "file": "chunk-831.md", "feature": "engine-v2", "integration": false, "title": "systems/walk.js: a reply with skip is read with B allowed; left with B, its do is not run and the talk ends", "touches": ["systems/walk.js"], "test": "node plans/v2-prologue-pass/tests/step-831.mjs"},
+ {"id": "chunk-832", "file": "chunk-832.md", "feature": "engine-v2", "integration": false, "title": "data: the Prologue pack with Old Hollis, the morning light and the text pass", "touches": ["data/story/P.json"], "test": "node plans/v2-prologue-pass/tests/step-832.mjs"}
+]

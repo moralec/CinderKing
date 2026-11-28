@@ -159,6 +159,10 @@ export default function (suite, ctx) {
       const s = await S(); for (const c of P.start || []) if (c.quest && c.to === 'on') need(s.quests[c.quest] && s.quests[c.quest].stage === 0, `the start script did not turn ${c.quest} on (quests ${JSON.stringify(s.quests)})`); });
     // each person's first words
     for (const who of ['elder-maren', 'mabel-fenn', 'pella-thrushcombe']) await step(`${who}: first words`, async () => { await talk(who, { replies: 'all' }); });
+    // Old Hollis on his bench (the script, Scenes 0, 1 and 7; card V2PP): played when the pack has him. Before Orwyn's mission:
+    // his greeting, "Sit and listen?", and "Another time" (the leave reply talk() takes)
+    const HOLLIS = !!(P.talks || {})['old-hollis'];
+    if (HOLLIS) await step('old-hollis: first words', async () => { await talk('old-hollis'); });
     // each road's line (a closed gate: the exit turns him back; a drawn gate stops him where it stands)
     for (const g of (P.gates || []).filter((x) => x.line)) await step(`the ${g.exit} road's line`, async () => {
       await goMap(g.map); const m = D.maps[g.map], ex = m.exits.find((e) => e.name === g.exit), bl = g.block && m.blocks.find((b) => b.name === g.block);
@@ -178,6 +182,18 @@ export default function (suite, ctx) {
       const qn = (P.quests['lost-things'] || {}).name || 'Lost Things';
       need(squash(pages.concat(more).join(' ')).includes(squash(qn)), `the first advance of lost-things drew no page naming it ("Quest added: ${qn}"); last pages: ${JSON.stringify(pages.concat(more).slice(-2))}`);
       const s = await S(); need(s.quests['lost-things'] && s.quests['lost-things'].stage === 1, `after Orwyn's hand-over lost-things is ${JSON.stringify(s.quests['lost-things'])}, not stage 1`); });
+    // Hollis's tale, read to the end with A (B would leave it): it sets hollis-tale, so Orwyn's dragon reply shows in the next step
+    if (HOLLIS) await step('Old Hollis tells his tale', async () => {
+      const s = await S(), tk = talkOf(D, 'old-hollis', s); need(tk && tk.replies, `Old Hollis has no talk with replies now (${JSON.stringify(tk && tk.when)})`);
+      const sit = tk.replies.find((r) => r.say === 'Sit down'); need(sit, 'Old Hollis offers no "Sit down"');
+      await faceAt(placeOf(D, 'old-hollis', s)); await t.A(120);
+      const pages = await readTalk(t, { stop: (txt) => tk.replies.every((r) => squash(txt).includes(squash(r.say))) });
+      const miss = missing(pages, tk.greet || []); need(!miss.length, `Old Hollis did not say ${JSON.stringify(miss[0])}`);
+      await cursorTo('Sit down'); await t.A(120);
+      const tale = await readTalk(t, { max: 40 }); const m = missing(tale, sit.pages || []);
+      need(!m.length, `the tale did not draw ${JSON.stringify(m[0])} (${tale.length} pages read)`); await closed();
+      need((await S()).flags.includes('hollis-tale'), 'the tale read to the end did not set hollis-tale');
+      return `${tale.length} pages`; });
     await step('Orwyn\'s replies while the search is on', async () => { await talk('orwyn', { replies: 'all' }); });
     await step('Pella\'s replies while the search is on', async () => { await talk('pella-thrushcombe', { replies: 'all' }); });
     const finds = (P.things || []).filter((x) => (x.says || []).some((e) => e.once && JSON.stringify(e.do || []).includes('"advance"')));
@@ -216,6 +232,7 @@ export default function (suite, ctx) {
       need((await S()).flags.includes('morning'), 'the night did not end in the morning'); });
     await step('Orwyn in the morning', async () => { await talk('orwyn', { expectWhen: 'morning' }); });
     await step('Mabel in the morning', async () => { await talk('mabel-fenn', { expectWhen: 'morning' }); });
+    if (HOLLIS) await step('Old Hollis in the morning', async () => { await talk('old-hollis', { expectWhen: 'morning' }); });
     // the script (Scene 4): fights in the wheat once he holds a weapon; but the first step out of the house after the chest is the storm
     // (Scene 5), and the night keeps him in, so the first field fight can only come in the morning (Scene 7), before Maren's hand-over
     // ends the Prologue

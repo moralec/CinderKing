@@ -58,13 +58,20 @@ def base(p):
 
 
 def feature(cond):
-    """The capability a build needs to understand this condition (the outer form: not:x needs cond:not)."""
+    """The capability a build needs to understand this condition (the outer form: not:x needs cond:not; a list: cond:list)."""
+    if isinstance(cond, list):
+        return "cond:list"
     return "cond:" + parse(cond)[0]
 
 
 def check(cond, quests, flags, items=None, used_ids=None):
     """Problems with a condition (empty list = fine). quests: {id: number of steps}; flags: set of registered flags;
-    items / used_ids (optional): the known item ids for has:, and the ids of once-objects and once-triggers for used:."""
+    items / used_ids (optional): the known item ids for has:, and the ids of once-objects and once-triggers for used:.
+    A list of conditions (all must hold, as the pack writes them) is checked one by one."""
+    if isinstance(cond, list):
+        if not cond:
+            return ["an empty list is not a condition"]
+        return [e for c in cond for e in check(c, quests, flags, items, used_ids)]
     try:
         p = base(parse(cond))
     except ValueError as e:
@@ -112,12 +119,22 @@ def _nots(p):
 
 
 def holds(cond, state):
+    if isinstance(cond, list):
+        return all(holds(c, state) for c in cond)
     return cond is None or _holds(parse(cond), state)
+
+
+def flat(conds):
+    """The single conditions of a list of `when`s, each None, a condition or a list of them (all must hold)."""
+    out = []
+    for c in conds:
+        out += flat(c) if isinstance(c, list) else [c]
+    return out
 
 
 def states(conds, quests):
     """Every combination of the named quests' states: 'off' (not yet given), a stage 0..n-1 while on, 'done'."""
-    names = sorted({base(parse(c))[1] for c in conds if c and base(parse(c))[0] in QUEST_FORMS})
+    names = sorted({base(parse(c))[1] for c in flat(conds) if c and base(parse(c))[0] in QUEST_FORMS})
     choices = [["off"] + list(range(quests.get(q, 1))) + ["done"] for q in names]
     for combo in itertools.product(*choices):
         yield dict(zip(names, combo))
@@ -140,6 +157,8 @@ def words(cond, quest_names=None, flags=None):
     """A condition in words, for the readable play (D10)."""
     if cond is None:
         return "Otherwise (no condition)"
+    if isinstance(cond, list):
+        return "; and ".join(words(c, quest_names, flags) for c in cond)
     p = parse(cond)
     qn = lambda q: (quest_names or {}).get(q, q)
     if p[0] == "not":

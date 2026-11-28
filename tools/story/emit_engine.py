@@ -43,7 +43,7 @@ VOCAB_DEFAULT = {
 
 # APPENDIX-A A8 (the ids the small files will hold), used until game-v2/data/ has them.
 AUDIO = {"sounds": {"thunder", "bell", "door"}, "loops": {"rain", "birdsong"}}
-OVERLAYS = {"storm", "storm-indoor", "night"}
+OVERLAYS = {"storm", "storm-indoor", "night", "morning"}   # morning: the script's "morning light" (Scenes 6-7), data/overlays.json
 
 
 class Ref:
@@ -79,7 +79,10 @@ STAGING = {"P": {
         {"who": "orwyn", "at": "brindlemere#pond-bench", "facing": "down"},
         {"who": "elder-maren", "at": "brindlemere#maren-door", "facing": "down"},
         {"who": "pella-thrushcombe", "at": "brass-kettle#bar", "facing": "down"},
-        {"who": "mabel-fenn", "at": "fenn-store#counter", "facing": "down"}],
+        {"who": "mabel-fenn", "at": "fenn-store#counter", "facing": "down"},
+        # Old Hollis "on the bench by his hut" (Scenes 0 and 7): the bench under his window, 4..5,31 (a solid cell of the hut,
+        # like the signs: Rowan talks to him from the lane below, 5,32); no sitting picture yet, so he stands at it facing down
+        {"who": "old-hollis", "at": "brindlemere#hollis-bench", "facing": "down"}],
     # the fetch steps of a quest: which object each step's find is, where it lies, its picture
     "finds": {"lost-things": {1: {"id": "oak-shield", "at": "brindlemere#reeds", "sprite": "ui:shield"},
                               2: {"id": "moonpetal-bottle", "at": "brindlemere#north-grass", "sprite": "ui:bottle"},
@@ -111,12 +114,14 @@ STAGING = {"P": {
             {"say": Ref(6, "night", lo=1, hi=4)},
             {"fade": "out"}, {"set-flag": Ref(6, "night", "set-flag")}, {"quest": QuestOn(7), "to": "on"},
             {"quest": "cellar-rats", "to": "on"},
-            {"overlay": None}, {"place": "rowan", "at": "rowan-house#bedside", "facing": "down"}, {"fade": "in"},
+            {"overlay": "morning"}, {"place": "rowan", "at": "rowan-house#bedside", "facing": "down"}, {"fade": "in"},
             {"loop": "birdsong"},
             {"say": Ref(7, "scene")}]},
     "lights": [
         {"map": "brindlemere", "when": ["storm-night", "not:morning"], "overlay": "storm"},
-        {"map": "rowan-house", "when": ["storm-night", "not:morning"], "overlay": "storm-indoor"}],
+        {"map": "rowan-house", "when": ["storm-night", "not:morning"], "overlay": "storm-indoor"},
+        {"map": "brindlemere", "when": ["morning", "stage:the-restless-crypt:0"], "overlay": "morning"},
+        {"map": "rowan-house", "when": ["morning", "stage:the-restless-crypt:0"], "overlay": "morning"}],
     "doors": {"*": {"line": {"new": "Nobody home."}}},
     # the signs Rowan reads with A (CK-163, card V2SG): a thing per sign at its spot, its pages the words of the drafts file
     # (new text, wired 27 Nov at the author's "wire everything now", to review there), narration with no speaker
@@ -143,8 +148,16 @@ STAGING = {"P": {
         "build's giant-rat portrait shrunk to 16 px (assets/foes/giant-rat.png)",
         "The Restless Crypt is on (stage 0) from the night, so the journal's quest list shows it before Maren hands it "
         "over, with no text (APPENDIX-C C2 turns it on in the night)",
-        "no morning light: the overlays of A8 have none (the script's \"morning light\" is an art question, like the "
-        "set dressing)",
+        "the morning light (Scenes 6-7) is a warm tint over the map, the overlay \"morning\" of data/overlays.json (new: A8 had "
+        "storm, storm-indoor and night): on in Rowan's room as the night ends (p6-night) and on brindlemere and rowan-house from "
+        "the morning until Maren's hand-over (stage:the-restless-crypt:0); the Kettle and Fenn's are indoors and keep their light; "
+        "the puddles and the fallen branch are art (set-dressing, below)",
+        "Old Hollis stands at brindlemere#hollis-bench (the bench under his hut's window, 5,31) facing down: the script has him "
+        "on the bench, but the cast has no sitting picture (a pose for later art); his walking sheet and portrait are stand-ins "
+        "cut from the sprite pilot's Hollis (PROVENANCE.md, marked STAND-IN)",
+        "Old Hollis's tale (story/TALES.md piece 5, word for word): 12 pages, cut at the sentences; the TALES paragraph's "
+        "\"He taps his nose.\" is left out, as the script's last line has it; B on any page of it ends the talk (reply `skip`, "
+        "card V2PP) and hollis-tale is then not set: the tale counts as heard only when its last page is turned",
         "the find spots are Claude's placement (tools/maps/places/brindlemere.json): magpie-nest moved west (5,22, by the "
         "trees, as the script and Mabel say); reeds (29,29, the pond's east bank) is still to check against \"south-east, "
         "by the water\"",
@@ -194,6 +207,11 @@ ASSUMED = [
     "27 Nov, to review); no sprite (painted on the map), solid as the map cell already is",
     "follow-ups: a reply Rowan has asked goes (`once`) or gives way to its follow-up (`then`), each with an `id` the save's `asked` "
     "remembers; which, and the follow-ups' words, from story/drafts/FOLLOW-UPS.md (new text, wired 28 Nov, to review)",
+    "Old Hollis (new to the cast: old-hollis) at brindlemere#hollis-bench facing down, all the Prologue long; his Scene 1 talk "
+    "while lost-things is at 1-3 and the tale not heard, his hint as a line once it is ([stage:lost-things:1-3, hollis-tale]); "
+    "\"Sit down\" sets hollis-tale after the last page (`do`), B leaves at any page (`skip`)",
+    "the morning light: the overlay morning on brindlemere and rowan-house while [morning, stage:the-restless-crypt:0], and in "
+    "p6-night in place of no overlay when the room fades up in the morning",
     "lost-things: 25 xp on Orwyn's last talk (the old build's reward; the script: \"25 XP as today\")",
     "a person's entries: quest-step talks first (later stage first), then talks with a condition (later scene first), "
     "then lines with a condition, then a talk with no condition, then plain lines",
@@ -645,6 +663,10 @@ class Emitter:
                 x["pages"] = list(r["pages"])
             if r.get("leave"):
                 x["leave"] = True
+            if r.get("skip"):
+                x["skip"] = True
+            if r.get("effect"):
+                x["do"] = self.effect(r["effect"], f"talks.{pid}: {r['say']}")
             self.follow_up(pid, e, x)
             reps.append(x)
         if reps:
@@ -1382,8 +1404,11 @@ def validate(pack, ctx, items=None):
                 script(t["do"], P + ".do")
             for j, r in enumerate(t.get("replies") or []):
                 PR = f"{P}.replies[{j}]"
-                if set(r) - {"say", "when", "mood", "pages", "leave", "do", "id", "once", "then"} or not isinstance(r.get("say"), str):
-                    E.append(f"{PR}: a reply is say, when, mood, pages, leave, do, id, once, then")
+                if set(r) - {"say", "when", "mood", "pages", "leave", "do", "id", "once", "then", "skip"} or not isinstance(r.get("say"), str):
+                    E.append(f"{PR}: a reply is say, when, mood, pages, leave, do, id, once, then, skip")
+                # B leaves at any page (card V2PP): only an exit with pages, and true or absent
+                if "skip" in r and (r["skip"] is not True or not r.get("leave") or not r.get("pages")):
+                    E.append(f"{PR}.skip: true, on a leave reply with pages")
                 cond(r.get("when"), PR + ".when")
                 if "pages" in r:
                     pages(r["pages"], PR + ".pages")
@@ -1551,13 +1576,13 @@ def dumps(obj):
     return json.dumps(obj, indent=1, ensure_ascii=False) + "\n"
 
 
-def context_for(build, maps, flags_registry, root=ROOT, books=None):
+def context_for(build, maps, flags_registry, root=ROOT, books=None, new_people=()):
     srd = os.path.join(build.folder, "data", "srd")
     srd_items = [i["id"] for i in (load_json(os.path.join(srd, "items.json"), {}) or {}).get("items", [])]
     mons = load_json(os.path.join(srd, "monsters.json"), {}) or {}
     mons = [m["id"] for m in (mons.get("monsters") or mons.get("list") or [])] if isinstance(mons, dict) else []
     covers = [c["id"] for c in (load_json(os.path.join(build.folder, "data", "covers.json"), {}) or {}).get("covers", [])]
-    people = [n["id"] for n in build.world["npcs"]]
+    people = [n["id"] for n in build.world["npcs"]] + list(new_people)    # the sheet's new people (Old Hollis)
     items = [i["id"] for i in build.world["quest_items"]] + srd_items
     vocab, _ = load_vocab(root)
     return Context(people, items, covers, mons, maps, flags_registry, build.quest_lengths(), vocab,
@@ -1569,7 +1594,7 @@ def emit(c, sh, chapter, build, maps, flags_registry, script, root=ROOT):
     em = Emitter(c, sh, chapter, build, maps, flags_registry, root)
     pack, items = em.emit()
     books = em.books_file()
-    ctx = context_for(build, maps, flags_registry, root, books)
+    ctx = context_for(build, maps, flags_registry, root, books, getattr(c, "new_people", {}))
     v_err, v_warn = validate(pack, ctx, items)
     q_err = quote_check(pack, items, script, [t for _, t in em.new], [v for _, v in em.kept if isinstance(v, str)], books)
     fits = fit_check(pack, build, c.k)

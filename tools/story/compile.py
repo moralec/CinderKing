@@ -335,6 +335,21 @@ class Compiler:
         if r.get("leave"):
             out["leave"] = True
         out["pages"] = [self.page(p, f"{PR}.pages[{k}]") for k, p in enumerate(r["pages"])]
+        # what picking it does once its pages are read (Old Hollis's tale sets hollis-tale): the things' effect words
+        if r.get("effect"):
+            bad = sorted(set(r["effect"]) - {"take", "give", "set-flag", "heal"})
+            if bad:
+                self.errors.append(f"{PR}.effect: unknown effect {bad} (take, give, set-flag, heal)")
+            if r["effect"].get("set-flag") and r["effect"]["set-flag"] not in self.flags:
+                self.errors.append(f'{PR}.effect.set-flag: "{r["effect"]["set-flag"]}" is not a flag in story/flags.json')
+            out["effect"] = dict(r["effect"])
+            self.use("reply-effect", PR)
+        # B leaves at any page of its pages (the script, Scene 0: Hollis's tale); the effect is then not done
+        if r.get("skip"):
+            if not r.get("leave"):
+                self.errors.append(f"{PR}.skip: only a reply that ends the talk (leave) may be left with B")
+            out["skip"] = True
+            self.use("reply-skip", PR)
         if not fit.reply_fits(out["say"], self.k):
             room = (248 - fit.REPLY_X) // self.k["CW"]
             msg = f'{PR}: the reply "{out["say"]}" is {len(out["say"])} letters, the box holds {room}'
@@ -420,7 +435,7 @@ class Compiler:
 
         def pages(pp, npc, replies_last, path):
             name = (npc.get("short") or npc.get("name")) if npc else None
-            face = bool(npc) and npc["id"] in b.portraits
+            face = bool(npc) and (npc["id"] in b.portraits or bool(npc.get("face")))   # a new person with a portrait: "face": true
             for i, p in enumerate(pp):
                 last = i == len(pp) - 1
                 if isinstance(p, dict):

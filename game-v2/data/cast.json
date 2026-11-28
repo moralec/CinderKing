@@ -105,6 +105,15 @@
     "happy",
     "worried"
    ]
+  },
+  "old-hollis": {
+   "name": "Old Hollis",
+   "title": "teller of tales",
+   "sheet": "assets/people/old-hollis.png",
+   "portrait": "assets/portraits/old-hollis",
+   "moods": [
+    "calm"
+   ]
   }
  }
 }

@@ -593,11 +593,16 @@
   "notice-sign": [
    55,
    19
+  ],
+  "hollis-bench": [
+   5,
+   31
   ]
  },
  "spots_on_solid": {
   "crossroads-sign": "the signpost at the crossroads (CK-163, card V2SG): its post is solid; Rowan reads it with A from a cell beside it (36,30 / 35,31 / 37,31 side cells or 36,32)",
-  "notice-sign": "the notice board by Fenn's (CK-163, card V2SG): its post is solid; Rowan reads it with A from 55,20 below it"
+  "notice-sign": "the notice board by Fenn's (CK-163, card V2SG): its post is solid; Rowan reads it with A from 55,20 below it",
+  "hollis-bench": "Old Hollis at the bench under his hut's window (card V2PP; the Prologue script: \"on the bench by his hut\"): the bench is a solid cell of the hut (house:hollis); Rowan talks to him with A from the lane cell below it, 5,32"
  },
  "paths": {
   "min": 0.5,

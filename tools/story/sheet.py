@@ -26,7 +26,9 @@ SCENE = {"scene", "title", "people", "quests", "gives_quest", "things", "items",
          "defer", "omit", "generated", "note"}
 PERSON = {"talks", "lines", "place", "new"}
 TALK = {"when", "greet", "replies", "mood", "extend", "before"}
-REPLY = {"say", "pages", "when", "mood", "leave", "wide"}   # "wide": why a reply over 29 letters is let through (a warning)
+# "wide": why a reply over 29 letters is let through (a warning); "effect": what picking it does once its pages are read
+# (set-flag, give, take, heal: Old Hollis's tale); "skip": B leaves at any page of it (a leave reply; card V2PP)
+REPLY = {"say", "pages", "when", "mood", "leave", "wide", "effect", "skip"}
 LINES = {"when", "lines"}
 QUEST = {"set", "steps", "new"}
 GATE = {"zone", "until", "exits", "opens"}

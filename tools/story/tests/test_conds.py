@@ -8,6 +8,18 @@ QUESTS = {"lost-things": 5, "cellar-rats": 3}
 FLAGS = {"hollis-tale"}
 
 
+class Lists(unittest.TestCase):
+    def test_a_list_must_all_hold(self):
+        # [stage:lost-things:1-3, not:hollis-tale]: Old Hollis's Scene 1 talk (card V2PP)
+        self.assertEqual(conds.check(["stage:lost-things:1-3", "not:hollis-tale"], QUESTS, FLAGS), [])
+        self.assertEqual(conds.check(["stage:lost-things:1-3", "hollis-tales"], QUESTS, FLAGS),
+                         ['"hollis-tales" is not a flag in story/flags.json (closest: "hollis-tale")'])
+        self.assertEqual(conds.check([], QUESTS, FLAGS), ["an empty list is not a condition"])
+        self.assertEqual(conds.feature(["hollis-tale"]), "cond:list")
+        self.assertIn("; and ", conds.words(["stage:lost-things:1-3", "hollis-tale"]))
+        self.assertEqual(conds.most_at_once([None, "not:done:lost-things"], QUESTS, ["stage:lost-things:1-3", "hollis-tale"]), 2)
+
+
 class Forms(unittest.TestCase):
     def test_forms(self):
         self.assertEqual(conds.parse("chapter-1"), ("chapter", 1))

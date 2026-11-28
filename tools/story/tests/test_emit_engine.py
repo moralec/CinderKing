@@ -49,7 +49,8 @@ class Pack(unittest.TestCase):
         return EE.emit(c, sh, "P", cls.build, cls.maps, list(cls.flags), cls.script, helpers.ROOT)
 
     def ctx(self):
-        return EE.context_for(self.build, self.maps, list(self.flags), helpers.ROOT, self.res["books"])
+        new_people = [pid for sc in self.sheet["scenes"] for pid, p in (sc.get("people") or {}).items() if p.get("new")]   # Old Hollis
+        return EE.context_for(self.build, self.maps, list(self.flags), helpers.ROOT, self.res["books"], new_people)
 
     # --- the whole pack ------------------------------------------------------------------------------------------
 
@@ -252,6 +253,36 @@ class Pack(unittest.TestCase):
         east = next(g for g in self.pack["gates"] if g["exit"] == "east")
         self.assertEqual((east["until"], east["block"]), ("chapter-1", "east-gate"))
         self.assertEqual(self.pack["journal"][0]["when"], "stage:the-restless-crypt:1")
+
+    def test_old_hollis_on_his_bench(self):
+        # the script, Scenes 0, 1 and 7 (card V2PP): his bench, his tale (B leaves at any page; hollis-tale after the last page)
+        self.assertIn({"who": "old-hollis", "at": "brindlemere#hollis-bench", "facing": "down"}, self.pack["places"])
+        t0 = self.talk("old-hollis", None)
+        self.assertEqual(t0["greet"][1], {"text": "Sit and listen?"})
+        sit, later = t0["replies"]
+        self.assertEqual((sit["say"], sit["leave"], sit["skip"], sit["do"]), ("Sit down", True, True, [{"set-flag": "hollis-tale"}]))
+        self.assertEqual(sit["pages"][0][:23], "Three hundred years ago")
+        self.assertEqual(sit["pages"][-2:], ["Is it true? Of course it's true. The dragon part, anyway. The rest I might have improved.",
+                                             "Orwyn's been hollering for you, lad. Go on."])
+        self.assertEqual((later["say"], later["pages"]), ("Another time", ["Orwyn's been hollering for you, lad. Go on."]))
+        hint = "Orwyn's things? Wind like that, lad, everything ends up where it shouldn't. Look where nobody looks."
+        t1 = self.talk("old-hollis", ["stage:lost-things:1-3", "not:hollis-tale"])
+        self.assertEqual([r["pages"][-1] for r in t1["replies"]], [hint, hint])
+        self.assertEqual(self.talk("old-hollis", ["stage:lost-things:1-3", "hollis-tale"])["greet"], [hint])
+        self.assertEqual(self.talk("old-hollis", "morning")["greet"], ["Bells don't ring themselves, lad. Not that one."])
+
+    def test_the_morning_light(self):
+        self.assertIn({"overlay": "morning"}, self.pack["scenes"]["p6-night"])
+        self.assertNotIn({"overlay": None}, self.pack["scenes"]["p6-night"])
+        lit = [l["map"] for l in self.pack["lights"] if l["overlay"] == "morning"]
+        self.assertEqual(lit, ["brindlemere", "rowan-house"])
+        self.assertTrue(all(l["when"] == ["morning", "stage:the-restless-crypt:0"] for l in self.pack["lights"] if l["overlay"] == "morning"))
+
+    def test_skip_only_on_a_leave_reply(self):
+        p = copy.deepcopy(self.pack)
+        p["talks"]["old-hollis"][0]["replies"][0].pop("leave")
+        errs, _ = EE.validate(p, self.ctx(), self.items)
+        self.assertTrue(any(".skip: true, on a leave reply with pages" in e for e in errs), errs)
 
     # --- a play through the pack -----------------------------------------------------------------------------------
 

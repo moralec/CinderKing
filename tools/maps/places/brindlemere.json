@@ -1,6 +1,6 @@
 {
  "places": 1,
- "note": "The painted Brindlemere (whole-map painting w1, patched: art/machine/out/brindlemere/p01-painted; marked by art/machine/mark_area.py from art/machine/areas/brindlemere-painted.json, 27 Nov). In the game since 27 Nov (the author: \"yes please\"); every painted path is walkable (mark_area.py's path check). Same door targets, block, zone name and spots as brindlemere.json; no spot moved: every one is still on a walkable, reachable cell of the painting with no over-layer pixel on it (reeds 28,30 = the bank at the east reed clump's south foot; pond-bench 10,26 = beside the repainted bench at 8..9,26).",
+ "note": "The painted Brindlemere (whole-map painting w1, patched: art/machine/out/brindlemere/p01-painted; marked by art/machine/mark_area.py from art/machine/areas/brindlemere-painted.json, 27 Nov). In the game since 27 Nov (the author: \"yes please\"); every painted path is walkable (mark_area.py's path check). Same door targets, block, zone name and spots as brindlemere.json; no spot moved: every one is still on a walkable, reachable cell of the painting with no over-layer pixel on it (reeds 28,30 = the bank at the east reed clump's south foot; pond-bench 10,26 = beside the repainted bench at 8..9,26). hollis-bench 5,31 (28 Nov, card V2PP): the bench under Hollis's window, a solid cell of the hut; Old Hollis stands there and Rowan talks to him from 5,32 below.",
  "id": "brindlemere",
  "name": "Brindlemere",
  "to": {
@@ -42,6 +42,10 @@
   "notice-sign": [
    55,
    19
+  ],
+  "hollis-bench": [
+   5,
+   31
   ]
  }
 }
