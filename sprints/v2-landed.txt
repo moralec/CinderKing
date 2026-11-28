@@ -24,3 +24,5 @@ v2-replies-once
 v2-prologue-pass
 v2-say-errors
 v2-book-reader
+v2-shelf-redraw
+v2-battle-look

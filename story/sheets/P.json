@@ -904,7 +904,18 @@
       "kept": true
      }
     }
-   }
+   },
+   "gates": [
+    {
+     "zone": "brindlemere",
+     "until": "chapter-2",
+     "exits": {
+      "east": {
+       "new": "The road to Thornwood: Chapter 1. It is still being written, so for now the Prologue ends here."
+      }
+     }
+    }
+   ]
   }
  ],
  "books": {

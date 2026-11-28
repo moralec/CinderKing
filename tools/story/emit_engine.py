@@ -529,15 +529,19 @@ class Emitter:
         journal = self.journal(lengths)
 
         # gates, locks
-        gates = []
+        gates, staged = [], set()
         for g in c.model["gates"]:
             mid = g["zone"]
             gst = st["gates"].get(mid, {})
             for side, line in g["exits"].items():
                 e = {"map": mid, "exit": side}
-                if gst.get("to", {}).get(side):
+                # the road's end and its drawn gate belong to the first gate of an exit; a later one (the east road's honest
+                # end after the Prologue) only speaks once the first is open (core/story.js gateFor: the first closed gate answers)
+                first = (mid, side) not in staged
+                staged.add((mid, side))
+                if first and gst.get("to", {}).get(side):
                     e["to"] = gst["to"][side]
-                if gst.get("block", {}).get(side):
+                if first and gst.get("block", {}).get(side):
                     e["block"] = gst["block"][side]
                 e["until"] = g["until"]
                 e["line"] = line

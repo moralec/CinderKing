@@ -1235,6 +1235,12 @@
    "exit": "west",
    "until": "chapter-2",
    "line": "The coast road. Wreckers out that way, Pella says. And I'd never be back before dark."
+  },
+  {
+   "map": "brindlemere",
+   "exit": "east",
+   "until": "chapter-2",
+   "line": "The road to Thornwood: Chapter 1. It is still being written, so for now the Prologue ends here."
   }
  ],
  "locks": [

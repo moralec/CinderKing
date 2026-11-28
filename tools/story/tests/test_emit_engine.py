@@ -169,7 +169,11 @@ class Pack(unittest.TestCase):
                          ["What's that noise downstairs?", "Anything to eat?", "See you, Pella"])
         maren = self.pack["talks"]["elder-maren"][-1]
         self.assertTrue(maren["turn"] and "when" not in maren)
-        self.assertEqual(sorted(g["exit"] for g in self.pack["gates"]), ["east", "north", "south", "west"])
+        self.assertEqual(sorted(g["exit"] for g in self.pack["gates"]), ["east", "east", "north", "south", "west"])
+        # the east road: the first gate (Scene 0, until chapter-1) owns the road's end and the drawn gate; the second (Scene 7,
+        # until chapter-2) is the Prologue's honest end, a line only
+        east = [g for g in self.pack["gates"] if g["exit"] == "east"]
+        self.assertEqual([(g["until"], "to" in g, "block" in g) for g in east], [("chapter-1", True, True), ("chapter-2", False, False)])
         self.assertEqual(self.pack["doors"]["*"]["line"], {"new": "Nobody home."})
         self.assertEqual(self.pack["encounters"][0]["when"], "armed")
 

@@ -27,7 +27,9 @@ export async function grid(t, D, mapId) {
   const hasBlocked = await t.ev('typeof window.__game.blocked === "function"');
   if (hasBlocked && m) {   // the game's own answer, cell by cell (doors and exits are told apart from the file)
     const solid = await t.ev(`(() => { const out = []; for (let y = 0; y < ${m.h}; y++) for (let x = 0; x < ${m.w}; x++) out.push(window.__game.blocked(x, y) ? 1 : 0); return out; })()`);
-    return { w: m.w, h: m.h, from: 'hook', kind: (x, y) => (x < 0 || y < 0 || x >= m.w || y >= m.h ? 'solid' : special(m, x, y) || (solid[y * m.w + x] ? 'solid' : 'free')) };
+    // a drawn gate (a block) the game reports open is a free cell: the east gate after Maren's mission (card V2GT)
+    const kind = (x, y) => { const sp = special(m, x, y), s = solid[y * m.w + x]; return sp === 'block' && !s ? 'free' : sp || (s ? 'solid' : 'free'); };
+    return { w: m.w, h: m.h, from: 'hook', kind: (x, y) => (x < 0 || y < 0 || x >= m.w || y >= m.h ? 'solid' : kind(x, y)) };
   }
   if (!m) return null;
   return { w: m.w, h: m.h, from: 'file', kind: (x, y) => { const k = kindAt(m, x, y); if (k === WALK.solid || k === WALK.water) return 'solid'; return special(m, x, y) || (k === WALK.door ? 'door' : 'free'); } };

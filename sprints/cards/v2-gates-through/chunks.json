@@ -1,0 +1,3 @@
+[
+ {"id": "chunk-836", "file": "chunk-836.md", "feature": "engine-v2", "integration": false, "title": "core/story.js: gateFor: the first closed gate of an exit answers (the east road's honest end)", "touches": ["core/story.js"], "test": "node plans/v2-gates-through/tests/step-836.mjs"}
+]

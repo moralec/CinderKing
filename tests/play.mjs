@@ -164,7 +164,9 @@ export default function (suite, ctx) {
     const HOLLIS = !!(P.talks || {})['old-hollis'];
     if (HOLLIS) await step('old-hollis: first words', async () => { await talk('old-hollis'); });
     // each road's line (a closed gate: the exit turns him back; a drawn gate stops him where it stands)
-    for (const g of (P.gates || []).filter((x) => x.line)) await step(`the ${g.exit} road's line`, async () => {
+    // (a later gate of the same exit speaks only once the first is open: the east road's honest end, after the Chapter 1 cover)
+    const firstGate = (g) => (P.gates || []).find((x) => x.map === g.map && x.exit === g.exit) === g;
+    const road = async (g) => {
       await goMap(g.map); const m = D.maps[g.map], ex = m.exits.find((e) => e.name === g.exit), bl = g.block && m.blocks.find((b) => b.name === g.block);
       need(ex || bl, `the map ${g.map} has no exit ${g.exit}`);
       const G = await grid(t, D, g.map), p = await pos(t); let target = null, dir = null;
@@ -176,7 +178,8 @@ export default function (suite, ctx) {
       while (Date.now() - t0 < 2500 && !squash(seen).includes(squash(g.line))) { seen = await allText(t); await sleep(80); }
       need(squash(seen).includes(squash(g.line)), `walking into the ${g.exit} road did not draw its line ${JSON.stringify(g.line.slice(0, 60))}`);
       for (let i = 0; i < 4 && (await t.ev('window.__game.dialogueOpen')); i++) await t.A(150); await idle(t, 4000);
-      need((await pos(t)).map === g.map, `the closed ${g.exit} road let Rowan leave ${g.map}`); });
+      need((await pos(t)).map === g.map, `the closed ${g.exit} road let Rowan leave ${g.map}`); };
+    for (const g of (P.gates || []).filter((x) => x.line && firstGate(x))) await step(`the ${g.exit} road's line`, () => road(g));
     await step('Orwyn\'s hand-over', async () => { const pages = await talk('orwyn');
       const more = (await t.ev('window.__game.dialogueOpen')) ? await readTalk(t, { max: 4 }) : [];
       const qn = (P.quests['lost-things'] || {}).name || 'Lost Things';
@@ -261,6 +264,8 @@ export default function (suite, ctx) {
       const s = await S(), at = placeOf(D, 'elder-maren', s); await faceAt(at); await t.A(120); const pages = await readTalk(t, { stop: () => false, max: 8 });
       const m = missing(pages, tk.greet); need(!m.length, `Maren did not say ${JSON.stringify(m[0])}`); });
     await step('the Chapter 1 cover', async () => `${await readCover('ch1')} pages`);
+    // the Prologue's end: the road Maren opened is open (its drawn gate too), and its end says so honestly (card V2GT)
+    for (const g of (P.gates || []).filter((x) => x.line && !firstGate(x))) await step(`the ${g.exit} road's end`, async () => { await idle(t, 4000); await road(g); });
     readTalk.onPage = null;
     return `${done.length} steps: ${done.join(', ')}`;
   }, { timeout: 900000 });

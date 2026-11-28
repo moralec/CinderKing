@@ -942,5 +942,19 @@
   "retries": 0,
   "stop_on_fail": true,
   "start_dir": "/home/moralec/Work/CinderKing/game-v2"
+ },
+ {
+  "round": "V2GT",
+  "folder": "v2-gates-through",
+  "theme": "engine v2: the east road's honest end (gateFor: the first closed gate of an exit answers)",
+  "steps": [
+   836
+  ],
+  "needs": [],
+  "check": "for t in plans/v2-gates-through/tests/step-*.mjs; do node $t || exit 1; done",
+  "cap": 60,
+  "retries": 0,
+  "stop_on_fail": true,
+  "start_dir": "/home/moralec/Work/CinderKing/game-v2"
  }
 ]
