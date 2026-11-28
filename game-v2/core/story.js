@@ -163,7 +163,8 @@ export function gateFor(pack, mapId, exitOrBlock, state) {
     if (g.exit !== exitOrBlock && g.block !== exitOrBlock) continue;
     // Gate found – check if it is closed (until condition is false)
     if (!cond(g.until, state, pack.quests)) return g.line;
-    return null;
+    // An open gate lets the next gate of the same exit answer
+    continue;
   }
   return null;
 }
