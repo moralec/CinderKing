@@ -3,9 +3,16 @@
 // so the tests can read the screen (drawn()). It never wraps: rows break only at '\n' (wrapping belongs to core/textfit.js).
 import {FONT} from '../config.js';
 
-// The widest row of str, in pixels: every letter is FONT.size wide.
-function widthOf(str) {
-  return Math.max(0, ...String(str).split('\n').map(row => [...row].length * FONT.size));
+// The widest row of str, in pixels: every letter is FONT.size wide (times scale).
+function widthOf(str, scale = 1) {
+  return Math.max(0, ...String(str).split('\n').map(row => [...row].length * FONT.size)) * scale;
+}
+
+// opts.scale: a whole number of times larger, default 1 (the book's drop capital, card V2BR).
+function scaleOf(scale) {
+  if (scale === undefined) return 1;
+  if (!Number.isInteger(scale) || scale < 1) throw new Error(`text scale must be a whole number above 0: "${scale}"`);
+  return scale;
 }
 
 // '#rrggbb' or a number, as the number Phaser's tint wants.
@@ -55,21 +62,23 @@ export function createText(screen) {
 
   // Where the text's top-left really is: for right-aligned text x is the right edge.
   function place(item) {
-    item.obj.setPosition(item.right ? item.x - widthOf(item.text) : item.x, item.y);
+    item.obj.setPosition(item.right ? item.x - widthOf(item.text, item.scale) : item.x, item.y);
   }
 
   function write(layer, x, y, str, opts = {}) {
     const lay = screen.layer(layer);   // throws for an unknown name
     checkLetters(str);
     const tint = opts.ink === undefined ? null : inkOf(opts.ink);
+    const scale = scaleOf(opts.scale);
 
     // The font's own lineSpacing puts rows FONT.line apart, so no spacing is added here.
     const obj = scene.add.bitmapText(0, 0, fontFor(tint), str);
     obj.setOrigin(0, 0);
+    if (scale !== 1) obj.setScale(scale);   // whole steps only, so every font pixel becomes a square of scale x scale
     if (tint !== null && !canvasMode) obj.setTint(tint);
     lay.add(obj);
 
-    const item = {obj, layer, x, y, text: str, right: !!opts.right, shown: true, dead: false};
+    const item = {obj, layer, x, y, text: str, right: !!opts.right, scale, shown: true, dead: false};
     place(item);
     items.push(item);
 
@@ -105,14 +114,14 @@ export function createText(screen) {
   function drawn() {
     return items.filter(item => item.shown).map(item => {
       const rows = item.text.split('\n');
-      const w = widthOf(item.text);
+      const w = widthOf(item.text, item.scale);
       return {
         text: item.text,
         rows,
         x: item.right ? item.x - w : item.x,
         y: item.y,
         w,
-        h: rows.length * FONT.line - (FONT.line - FONT.size),
+        h: (rows.length * FONT.line - (FONT.line - FONT.size)) * item.scale,
         layer: item.layer,
       };
     });

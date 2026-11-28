@@ -455,7 +455,7 @@ of 640x480, 1280x960 and 1000x700 the canvas is exactly 2x, 4x and 2x.
 
 | Export | Arguments | Returns |
 |---|---|---|
-| `createText(screen)` | | `{write(layer, x, y, str, opts), drawn(), width(str)}`: `write` returns `{set(str), move(x, y), show(on), destroy()}`; `opts`: `{ink, right}`; `drawn()` is every visible text now as `{text, rows, x, y, w, h, layer}` |
+| `createText(screen)` | | `{write(layer, x, y, str, opts), drawn(), width(str)}`: `write` returns `{set(str), move(x, y), show(on), destroy()}`; `opts`: `{ink, right, scale}` (`scale`: a whole number, default 1, every letter that many times larger: the book's drop capital, card V2BR); `drawn()` is every visible text now as `{text, rows, x, y, w, h, layer}` |
 
 Bitmap font (the spike uses Phaser's ordinary text behind the same exports). **Tests (suite):** `v2.text`: what `drawn()` reports is
 where the pixels are.
