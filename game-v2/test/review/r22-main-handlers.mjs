@@ -28,17 +28,20 @@ try {
   T.must(sameAt(r) && r.w.x === 4 && r.w.facing === 'up', `move and face do too (player ${JSON.stringify(r.p)}, sprite ${JSON.stringify(r.w)})`);
   r = await g.ev(`await __main.engine.runner.run([{travel: 'brindlemere#rowan', facing: 'left'}]); ${where}`);
   T.must(sameAt(r) && r.map === 'brindlemere' && r.w.facing === 'left', `travel turns Rowan to the step's facing (player ${JSON.stringify(r.p)}, sprite ${JSON.stringify(r.w)})`);
-  // the bookshelf, with real keys: A, then A on the first book
+  // the bookshelf, with real keys: A opens the shelf page (card V2BR: no "Which book?" box), A the first book, B back to the shelf, B
   await g.ev(`const e = __main.engine; await e.walk.enter('rowan-house#door', null); await e.actors.put('rowan', 4, 3, 'up'); e.state.at = {map: 'rowan-house', x: 4, y: 3, facing: 'up'}; return 1;`);
   await g.idle();
   await g.press('Space'); await g.wait(400);
   const t = await g.texts();
-  T.must(t.includes('Which book?'), `A on the bookshelf asks which book (texts ${JSON.stringify(t)})`);
+  T.must(t.includes('The bookshelf') && await g.ev(`return __game.mode;`) === 'page:book', `A on the bookshelf opens the shelf page (texts ${JSON.stringify(t)})`);
   await g.press('Space'); await g.wait(500);
+  T.must((await g.texts()).includes('B: close   </>: turn'), 'A on the shelf opens the first book');
   // since card v2-m4-a (step 699) `open` is the real page: the book opens, and B closes it back to the map
   T.must(await g.ev(`return __game.mode;`) === 'page:book' && !g.errors.some((x) => /unknown command/.test(x)), `picking a book opens it, no "unknown command: open" (mode ${await g.ev(`return __game.mode;`)}, errors ${JSON.stringify(g.errors)})`);
   await g.press('Escape'); await g.wait(500);
-  T.must(await g.ev(`return __game.mode;`) === 'walk', `B closes the book, back on the map (mode ${await g.ev(`return __game.mode;`)})`);
+  T.must((await g.texts()).includes('The bookshelf'), 'B closes the book back to the shelf');
+  await g.press('Escape'); await g.wait(500);
+  T.must(await g.ev(`return __game.mode;`) === 'walk', `B on the shelf closes it, back on the map (mode ${await g.ev(`return __game.mode;`)})`);
   // the shield picked up: its cell is free
   await g.ev(`const e = __main.engine; await e.walk.enter('brindlemere#rowan', null); await __game.actions.setQuest('lost-things', 1);
     await e.actors.put('rowan', ${STX}, ${STY}, '${SDIR}'); e.state.at = {map: 'brindlemere', x: ${STX}, y: ${STY}, facing: '${SDIR}'}; return 1;`);

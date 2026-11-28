@@ -23,3 +23,4 @@ v2-signs
 v2-replies-once
 v2-prologue-pass
 v2-say-errors
+v2-book-reader

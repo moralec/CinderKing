@@ -11,21 +11,202 @@
    "chapters": [
     {
      "title": "The Star That Fell",
-     "pages": [
-      "Long ago, before anyone counted the years, a star fell in the south and burnt the sand into glass. The desert clans say tall people walked out of the glass, with eyes like the inside of a flame. They called them the Star-Kings. The scholars of Highmarrow say only that a star fell, and that its iron would melt in no forge. Whoever held it became a king."
-     ]
+     "paras": [
+      "Long ago, before anyone counted the years, a star fell in the south and burnt the sand into glass.",
+      "The desert clans say tall people walked out of the glass, with eyes like the inside of a flame. They called them the Star-Kings.",
+      "The scholars of Highmarrow say only that a star fell, and that its iron would melt in no forge. Whoever held it became a king."
+     ],
+     "pic": {
+      "src": "assets/books/star-that-fell.png",
+      "w": 129,
+      "h": 180
+     }
+    },
+    {
+     "title": "The Spires in the Sand",
+     "paras": [
+      "The desert clans know more stories about the Star-Kings than anyone. They say the star fell for three nights, burning green, and that on the fourth morning the Star-Kings walked out of the glass.",
+      "For a long age the Star-Kings ruled the sand. They built tall spires of pale stone. They made their own tombs before they died, and they ruled from them, sitting in the cool dark while the sun burned outside.",
+      "One pale spire still stands, at Sunspire Oasis. The clans keep their market under it. Their blue tents stand in a ring round a spring, and at night they sit by their fires and tell tales. The clans have maps of the desert that no one else has.",
+      "The clans say the Star-Kings were gods, and that one day they will come back.",
+      "The scholars of Highmarrow shake their heads at that. They say the Star-Kings were only men who held the star's iron, and that a spire is only a spire.",
+      "Not far from the oasis, half buried in the dunes, lies a whole city of tombs from the Star-Kings' age. It is called the Sepulchre of Sand. When the wind blows hard, the top of a doorway comes up out of the sand, and then the sand covers it again.",
+      "In the end the Star-Kings went the way of all kings. Their spires cracked, and their tombs filled with sand.",
+      "Some say they are only waiting. Others say that is just a story for the end of a long night."
+     ],
+     "pic": {
+      "src": "assets/books/spires-in-the-sand.png",
+      "w": 131,
+      "h": 180
+     }
     },
     {
      "title": "The Barrow Kings",
-     "pages": [
-      "After the Star-Kings came the barrow kings of the green north. They were buried in the hills with their gold and their horses. The book says they sleep."
-     ]
+     "paras": [
+      "After the Star-Kings came the barrow kings of the green north. They were buried in the hills with their gold and their horses.",
+      "The book says they sleep."
+     ],
+     "pic": {
+      "src": "assets/books/barrow-kings.png",
+      "w": 133,
+      "h": 180
+     }
+    },
+    {
+     "title": "The Dwarves of Karn Doruhl",
+     "paras": [
+      "Far in the north, inside the mountains, live the dwarves. Their home is called Karn Doruhl. It is older than any kingdom of men. Its halls are cut from the stone, and its gate is made of grey iron.",
+      "The dwarves are short and strong, and they are the best smiths in the world. They are exact in everything they do. They are proud, and their memories are very long.",
+      "Their god is Drevan Underhill, the Forge-Father. He keeps craft and stone. In the middle of Karn Doruhl is the Great Forge, which is a temple and a workshop at the same time. Every year the dwarves keep the day of the first spark.",
+      "The dwarves say the iron of the fallen star was Drevan's gift. They first dug it out of the mountains at a place they call the fallen star's scar, in Stonejaw Pass. Star-iron is worked only at the Great Forge, and only by their finest smiths.",
+      "Stonejaw Pass is the only road north through the mountains. The dwarves keep a fort on it, and every traveller pays a toll.",
+      "For hundreds of years the dwarves traded with the men of the south. Men brought grain. The dwarves gave iron, and good counsel.",
+      "The dwarves believe every debt is paid in the end. They write down every one, and they never cross one out until it is paid.",
+      "Ask a dwarf about the old kings of men, and you may hear a grumble about a sword that was never paid for. It is best, the book says, not to ask twice."
+     ],
+     "pic": {
+      "src": "assets/books/dwarves-of-karn-doruhl.png",
+      "w": 133,
+      "h": 180
+     }
     },
     {
      "title": "Thornreach, the Kingdom of Roads",
-     "pages": [
-      "Then came Thornreach: a ford, a fortress, and then a kingdom of roads. It paved the way from the sea to the mountains, and on every hill along the roads it built a stone beacon, so that a fire lit at the edge of the world could reach the capital before morning. For six hundred years, the book says, a traveller could walk from Saltmere to the ice and sleep safe every night. The last page has been torn out."
-     ]
+     "paras": [
+      "Then came Thornreach: a ford, a fortress, and then a kingdom of roads. It paved the way from the sea to the mountains, and on every hill along the roads it built a stone beacon, so that a fire lit at the edge of the world could reach the capital before morning.",
+      "For six hundred years, the book says, a traveller could walk from Saltmere to the ice and sleep safe every night.",
+      "The last page has been torn out."
+     ],
+     "pic": {
+      "src": "assets/books/thornreach-kingdom-of-roads.png",
+      "w": 135,
+      "h": 180
+     }
+    },
+    {
+     "title": "The Night of Ash",
+     "paras": [
+      "It was the last night of summer, and Thornreach was dancing.",
+      "The harvest was in. The king had opened his gardens to the people, and lanterns hung in the orchards all the way from the river to the palace steps. Some say the music could be heard at the beacon hill of Pinewatch, three days away. That cannot be true. But it is what people remembered.",
+      "A little after midnight, far in the north, a beacon was lit. Then the next one, and the next. The fires were not being lit by men. They were being passed. Something was flying down the line of beacons, faster than any rider.",
+      "It was a dragon, red as a coal, and bigger than the king's hall.",
+      "The dragon burned Thornreach in one night. The palace roof fell in before dawn. The king stood on the stair of his throne room with forty knights and a sword the dwarves had made him. The sword was called Winter's Tooth, and with it, the book says, the dragon was made to bleed for the first time.",
+      "The king did not live to see the morning. His champion carried the sword out of the burning city.",
+      "By sunrise Thornreach was ash. It fell softly on the orchards and on the dancers' ribbons.",
+      "Where the dragon flew that night, the ground never healed. That is the Emberscar. The rich farms of the north became Ashfall Reach, where only the burnt stumps of the orchards stand.",
+      "That is why we call it the Night of Ash."
+     ],
+     "pic": {
+      "src": "assets/books/night-of-ash.png",
+      "w": 132,
+      "h": 180
+     }
+    },
+    {
+     "title": "The Champion and the Mountain",
+     "paras": [
+      "The dragon did not stay in the ruins. It flew north, to the fire mountain at the end of the world. The mountain is called Cindermaw. It is a long way from here, and that is a good thing, the grown-ups say.",
+      "The champion followed it.",
+      "Every village tells this part its own way. Some say the hunt took seven years. Others say it took twelve. All of them agree that the champion went up through the smoking ground of the Emberscar, all the way to the mountain.",
+      "There, at the mouth of Cindermaw, the champion fought the dragon.",
+      "The book says the champion drove Winter's Tooth deep into the dragon. The dragon roared, and the great sword broke in three pieces. Then the dragon crawled down into the mountain, hurt, and it has not come out since.",
+      "The lords who were left after the Burning built a wall of stone across the road below the mountain, to keep the dragon in. They called it the Cindergate. Soldiers kept watch on it for a long time.",
+      "On some nights, people say, Cindermaw smokes. The grown-ups say that is only the dragon breathing in its sleep, far down in the dark.",
+      "No one knows what happened to the champion after that. Some say the champion died on the mountain. Others say the champion came home and lived quietly to a great age.",
+      "The book does not know. It says only that we should remember the champion, whoever it was, when we see the mountain smoke."
+     ],
+     "pic": {
+      "src": "assets/books/champion-and-mountain.png",
+      "w": 128,
+      "h": 180
+     }
+    },
+    {
+     "title": "The Years After the Burning",
+     "paras": [
+      "After the Night of Ash, the grown-ups began to count the years again, starting from that night. Each new year is one more year After the Burning.",
+      "The people who lived through the fire walked south along the old roads. The villages along the roads gave them bread and beds. Some of them died on the way, and the villages buried them.",
+      "The priests of Mother Hesk carried the dead of Thornreach to the old graveyard at Thornwood, because it was the oldest holy ground near the road. That is why the graveyard is so big for so small a place.",
+      "The capital was never built again. Its walls still stand, black and roofless. Once a year, on the Night of Ash, priests of Aurelan hold a service there at dawn, in the throne room that has no roof.",
+      "On the stones of the last fortress of Thornreach, the people built a new town on a high rock with only one road up. They called it Highmarrow. The people of Highmarrow say: \"Highmarrow forgets nothing, and forgives less.\"",
+      "About two hundred years after the Burning, three scholars of Highmarrow began to gather every book about the Burning they could find. They called themselves the Lantern Society. Their library is the biggest in the land.",
+      "Not so long ago, the merchants of Saltmere bought out the old harbour guilds and became the Saltmere Combine."
+     ],
+     "pic": {
+      "src": "assets/books/years-after-burning.png",
+      "w": 134,
+      "h": 180
+     }
+    },
+    {
+     "title": "The Gods and Their Days",
+     "paras": [
+      "The gods are far away. No one has ever seen one, and they do not answer when you call them. But the grown-ups say they listen, and so we keep their days.",
+      "Aurelan is the Dawn Warden. He keeps the sun, promises, and the road. Travellers pray to him before a journey, and an oath sworn at dawn is the strongest oath there is. His flower is the blue larkspur, which people wear at harvest. Every village chapel rings its dawn bell for him at harvest and at weddings. His great day is Midsummer, when everyone gets up early to see the sun rise.",
+      "Mother Hesk is the Hearth. She keeps the home, the harvest, and the dead laid to rest. Farmers love her, and so do mothers and gravekeepers. Her days are the Harvest Home, when the last cart comes in, and the Day of the Dead in autumn. When a baby is born, the grown-ups thank Mother Hesk. When someone sets out on a long road, they ask Aurelan to bring them home.",
+      "Drevan Underhill is the Forge-Father of the dwarves. He keeps craft and stone. Smiths of men pray to him too, quietly, when a hard job is on the anvil. His day is the first spark of the year.",
+      "Ysolde of the Tides is the Moon on the water. She keeps sailors, and secrets. The people of Saltmere and the fen-folk keep her day at every full moon.",
+      "A promise made to a god should be kept. A secret told to Ysolde should be kept too, the book says, even from your best friend."
+     ],
+     "pic": {
+      "src": "assets/books/gods-and-their-days.png",
+      "w": 130,
+      "h": 180
+     }
+    },
+    {
+     "title": "The Cold North",
+     "paras": [
+      "Aldermoor is a big land. Here is how it goes, from the top of the map to the bottom.",
+      "At the very top is Frostfang Shore. The seal-hunters camp there in summer. It is the last place on any map that has a name. After it, the maps only say: here be ice.",
+      "Below it is the Rimewater, a river of ice that never melts. Nobody lives there. In hard winters, pilgrims of Mother Hesk carry their dead up onto the ice and leave them to sleep. People say a great white wyrm lives in the ice and guards the sleepers.",
+      "East of the Rimewater rise the mountains, where the dwarves live, and the road through Stonejaw Pass. Further east still is Cindermaw, the fire mountain, with the Cindergate below it.",
+      "South of the ice and the mountains the land is green again. At Pinewatch they cut timber and trap furs. A broken stone tower stands on the hill there. It was once one of the old kingdom's beacons.",
+      "In the Hollowhorn Hills there are sheep, and more sheep, and the wind.",
+      "Greywether Moor is wide and brown. Men cut peat there to burn in winter. At night small lights dance over the moor. The priests of Mother Hesk say they are the souls of people who were never buried. Others say they are only marsh-lights. Nobody knows.",
+      "Children who live near the moor are told never to follow the lights, whatever they are."
+     ],
+     "pic": {
+      "src": "assets/books/cold-north.png",
+      "w": 133,
+      "h": 180
+     }
+    },
+    {
+     "title": "The Heartland and the Sea",
+     "paras": [
+      "In the middle of the map is the heartland, where most people live.",
+      "On the west coast is Saltmere, the harbour town. Its roofs are black with tar, and it smells of fish and nets. Everything that comes by sea passes through the Combine's counting-house. They pray to Ysolde of the Tides, and they like coin almost as much.",
+      "North of Saltmere, on the cliffs at Gullcry, stands a lighthouse. The merchants built it to keep their ships away from the Wrecker's Coast. That coast is a beach of broken ships. On dark nights a sea hag lights false lamps there, to bring ships onto the rocks. Never follow a light on the shore at night.",
+      "East of Saltmere are the Larkspur Fields. They grow so much wheat that they feed all of Highmarrow.",
+      "Highmarrow sits on its rock at the crossroads. It has slate roofs and a great market. It is proud and full of books, and it does not like strangers after dark.",
+      "East of Highmarrow is Gallows Heath, where the old kings hanged traitors. Redcaps live there now. They use the old gallows tree as their sign. Children should stay off the heath.",
+      "In the south-west, on the old road, are small villages with a pond and a chapel. One of them is Brindlemere, which is known for its honey.",
+      "Past the villages, the caravan road runs across the Mistral Downs toward the desert."
+     ],
+     "pic": {
+      "src": "assets/books/heartland-and-sea.png",
+      "w": 132,
+      "h": 180
+     }
+    },
+    {
+     "title": "The Fens and the Far South",
+     "paras": [
+      "South of the villages the ground turns soft and wet. Blackmire was once a road of Thornreach. Now it lies under the water and sinks a little more every year.",
+      "The fen-folk live at Willowfen in villages of reeds. They catch eels, and they keep the old festivals more faithfully than any town.",
+      "Near the fens is Autumn Hollow, a wood where it is always autumn. The priests say a goddess of the harvest once rested there.",
+      "Further south are the Oldking Barrows, the green hills where the barrow kings were buried. A lone priest keeps watch there. The fen-folk say that not all the kings sleep.",
+      "East, toward the desert, the sand of the Glasswind Dunes sings when the wind blows. Some say a city's glassworks were burned to dust there. The caravan clans tell it another way.",
+      "Then the south gets stranger. There are red canyons where kobolds dig, and only a rope bridge crosses them. There is a salt flat where the salt-cutters work at dawn and leave by noon. In a maze of green channels only the ferryman knows the way, and trolls ask for a toll.",
+      "There is a jungle no two maps agree on. There is an old temple of serpents, where some say the stone statues were once visitors. And far away, in the white wastes, a pyramid stands among the bones of something enormous.",
+      "Nobody knows how far the south goes. That is the end of this book, but not the end of the world."
+     ],
+     "pic": {
+      "src": "assets/books/fens-and-far-south.png",
+      "w": 131,
+      "h": 180
+     }
     }
    ]
   },
@@ -36,19 +217,19 @@
    "chapters": [
     {
      "title": "Reading a Trail",
-     "pages": [
+     "paras": [
       "A broken twig points the way its walker went. Bent grass stands up again in an hour; trodden moss in a day; a footprint in clay lasts a week of dry weather. Read the ground before the sky, and the sky before the people."
      ]
     },
     {
      "title": "The Beacons",
-     "pages": [
+     "paras": [
       "The old kingdom's beacons still stand on the hills along the roads, most of them roofless. A warden keeps the near ones clear of brambles, in case they are ever needed again. No one alive has seen one lit."
      ]
     },
     {
      "title": "What a Warden Owes",
-     "pages": [
+     "paras": [
       "A warden owes the road three things: to keep it open, to keep it honest, and to come home along it."
      ]
     }
@@ -61,19 +242,19 @@
    "chapters": [
     {
      "title": "Why We Bury Our Dead",
-     "pages": [
+     "paras": [
       "Mother Hesk keeps the hearth, the harvest, and the dead laid to rest. A body given to the earth with the right words sleeps; a body left without them wanders. That is why the priests of Hesk keep the graveyards, and why to wake the dead is the worst thing a person can do."
      ]
     },
     {
      "title": "The Day of the Dead",
-     "pages": [
+     "paras": [
       "In autumn, when the harvest is in, every village lights a candle for its dead. In Brindlemere the candles are set along the pond, and the children are told to be quiet and not to laugh. They laugh anyway. Mother Hesk, the book says, does not mind."
      ]
     },
     {
      "title": "The Bell of Thornwood",
-     "pages": [
+     "paras": [
       "In the old graveyard of Thornwood hangs a bell that came out of a great burning long ago. Once a year, on the Day of the Dead, its keeper rings it at dusk, so that those who died in the fire stay asleep."
      ]
     }

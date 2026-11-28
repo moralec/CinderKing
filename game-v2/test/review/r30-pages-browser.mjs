@@ -4,14 +4,14 @@
 // threw nothing. Then the two freezes/crashes of the original: Space on the Moonpetal Draught, and Gear with nothing to wear.
 // Updated for cards V2IC and V2JF (27 Nov): their words and numbers are added to the stage, and A on a row opens the item card.
 // Run from the build folder: node test/review/r30-pages-browser.mjs   (about 30 s)
-import path from 'node:path'; import {pathToFileURL} from 'node:url'; import {harness} from './_lib.mjs';
+import path from 'node:path'; import fs from 'node:fs'; import {pathToFileURL} from 'node:url'; import {harness} from './_lib.mjs';
 const T = harness('review-r30-pages-browser');
 const dog = setTimeout(() => { console.log('FAIL review-r30-pages-browser: the page froze (no answer in 90 s)'); process.exit(1); }, 90000);
 const B = await import(pathToFileURL(path.resolve('plans/v2-pages-b/tests/browser.mjs')).href);
 const st = await B.openStage();
 const count = () => st.ev(`const L = __stage.engine.screen.layer('page'); return {page: (L.list || L.getChildren()).length, all: __stage.engine.screen.scene.children.list.length,
   drawn: __stage.engine.draw.drawn().length, texts: __stage.engine.text.drawn().length, top: __stage.top()};`);
-const keys = async (...ks) => { for (const k of ks) { await st.press(k); await st.wait(90); } };
+const keys = async (...ks) => { for (const k of ks) { if (typeof k === 'number') { await st.wait(k); continue; } await st.press(k); await st.wait(90); } };
 try {
   await st.ev(`const j = async (p) => (await fetch('/plans/v2-pages-a/assets/game/data/' + p)).json();
     const c = __stage.engine.content, la = await j('layouts.json'), tx = await j('texts.json');
@@ -28,7 +28,7 @@ try {
     for (const cv of c.covers.covers) if (d781['covers headings'][cv.id]) cv.heading = d781['covers headings'][cv.id];
     // the stage's little game has no item pictures: the card and the list take them from the build folder's own assets/ui
     const scr = __stage.engine.screen, load0 = scr.loadImage.bind(scr);
-    scr.loadImage = (k, u) => load0(k, u.startsWith('assets/ui/') ? '/' + u : u);
+    scr.loadImage = (k, u) => load0(k, (u.startsWith('assets/ui/') || u.startsWith('assets/books/')) ? '/' + u : u);
     c.pack.journal = c.pack.journal || {}; c.pack.quests = c.pack.quests || {};
     const P = {}; for (const f of ['sheet', 'items', 'shop', 'reader', 'menu', 'title']) Object.assign(P, await __stage.use('pages/' + f + '.js'));
     Object.assign(__stage.engine.pages, P); window.__P = P; __stage.engine.storage = { m: {}, getItem(k) { return this.m[k] ?? null; }, setItem(k, v) { this.m[k] = String(v); } };
@@ -51,8 +51,11 @@ try {
   await run('items', '__P.openItems(__stage.engine)', ['ArrowDown', 'ArrowDown', 'Space', 'Space', 'ArrowUp', 'Space', 'Escape', 'Escape']);
   await run('gear', '__P.openGear(__stage.engine)', ['ArrowDown', 'Space', 'Space', 'Space', 'Space', 'Escape']);
   await run('shop', `__P.openShop(__stage.engine, {shop: 'fenn-store'})`, ['ArrowDown', 'Space', 'Space', 'ArrowRight', 'Space', 'Escape', 'ArrowLeft', 'Escape']);
-  const book = await st.ev('return Object.keys(__stage.engine.content.pack.texts)[0]');
-  await run('book', `__P.openBook(__stage.engine, {text: '${book}'})`, ['Space', 'Space', 'Space', 'ArrowDown', 'Space', 'Escape', 'Escape']);
+  // the reader of card V2BR reads the build's own books and book layout (the stage's are the old shape)
+  const rd = (f) => JSON.parse(fs.readFileSync(path.resolve(f), 'utf8'));
+  const bk = {texts: Object.fromEntries(Object.entries(rd('data/story/P.json').texts).filter(([, b]) => b && b.chapters)), layout: rd('data/layouts.json').book, words: rd('data/texts.json').book};
+  await st.ev(`const c = __stage.engine.content, d = ${JSON.stringify(bk)}; Object.assign(c.pack.texts, d.texts); c.layouts.book = d.layout; c.texts.book = d.words; return 1;`);
+  await run('book', `__P.openBook(__stage.engine, {shelf: ${JSON.stringify(Object.keys(bk.texts))}})`, ['ArrowDown', 'ArrowDown', 'Space', 'ArrowRight', 500, 'ArrowLeft', 500, 'Escape', 'Escape']);
   await run('cover', `__P.openCover(__stage.engine, {id: 'prologue'})`, Array(8).fill('Space'));
   await run('menu and every page from it', '__P.openMenu(__stage.engine)',
     ['Space', 'Escape', 'ArrowDown', 'Space', 'Escape', 'ArrowDown', 'Space', 'Escape', 'ArrowDown', 'Space', 'Escape', 'ArrowDown', 'Space', 'Space', 'Escape']);

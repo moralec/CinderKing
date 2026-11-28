@@ -208,9 +208,16 @@
   }
  },
  "book": {
-  "which": "Which chapter?",
-  "back": "Put it back",
-  "turn": "A: turn the page  B: close"
+  "shelf": "The bookshelf",
+  "open": "A: open",
+  "cursor": "▶",
+  "hint": "B: close   </>: turn",
+  "count": "{n} / {total}",
+  "pic_none": [
+   "",
+   "(picture",
+   "to come)"
+  ]
  },
  "cover": {
   "more": "A",

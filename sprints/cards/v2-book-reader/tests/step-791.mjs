@@ -14,11 +14,18 @@ if (lay) {
   const extra = Object.keys(B).filter((k) => !(k in W));
   must(!extra.length, `no old key is left in layouts.book (${extra.join(', ')})`);
   must(lay.cover && same(lay.cover.image, [32, 24]) && lay.card && lay.journal && lay.items, 'the other layouts are kept (cover, card, journal, items)');
+  const keepL = ["layouts","parts","hud","talk","menu","title","credits","journal","sheet","items","card","shop","book","cover","battle"];
+  const lostL = keepL.filter((k) => !(k in lay));
+  must(!lostL.length, `no key of data/layouts.json is lost (missing: ${lostL.join(', ')})`);
   must(lay.parts && lay.parts.card && lay.parts.card.fill === '#f8f8e8' && lay.parts.ink === '#203020', 'layouts.parts is kept');
 }
 if (texts) {
   must(same(texts.book, want['texts.book']), `data/texts.json "book" is the asset's "texts.book" (got ${JSON.stringify(texts.book)})`);
   must(texts.cover !== undefined && texts.items && texts.card && texts.journal, 'the other words of texts.json are kept');
+  // every top-level key of texts.json before the card stays (a model once wrote the file anew with only seven keys)
+  const keep = ["texts","received","quest_added","level_up","saved","menu","title","credits","shop","nobody_home","save","menu_help","journal","sheet","items","card","book","cover","battle"];
+  const lost = keep.filter((k) => !(k in texts));
+  must(!lost.length, `no key of data/texts.json is lost (missing: ${lost.join(', ')})`);
 }
 } catch (x) { failed++; console.log(`FAIL step-791: ${x && x.message}`); }
 console.log(failed ? 'FAIL step-791' : 'PASS step-791'); process.exit(failed ? 1 : 0);

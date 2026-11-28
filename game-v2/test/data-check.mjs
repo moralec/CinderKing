@@ -170,28 +170,45 @@ await section('the shop prices', async () => {
       notes.push(`shop ${id}: "${w.name}" is shown at ${w.price} gp, not a whole gp (card V2SP)`);
 });
 
-// the books: the reader's shape (pack.texts), every page and blurb fits the book's page, and the bookshelf opens each one
+// the books (card V2BR): the reader's shape (pack.texts: {title, blurb, chapters: [{title, paras, pic?}]}), each book lays out
+// (core/bookpages.js paginate), has its cover colours, its blurb fits the shelf, every picture is there at the size the data says
+// and fits the frame; the bookshelf opens books the pack has; data/books.json is the pack's books
 await section('the books', async () => {
-  const { rows: fitRows } = await import('../core/textfit.js');
-  const B = L.book, pageRows = Math.floor((B.foot[1] - B.text[1]) / B.gap), blurbRows = Math.floor((B.list[1] - B.gap - B.text[1]) / B.gap);
+  const { paginate, centred } = await import('../core/bookpages.js');
+  const { rows: fitRows } = await import('../core/textfit.js');   // the covers' chronicle, below
+  const B = L.book, aboutRows = Math.floor((B.shelf.hint[1] - B.shelf.about[1]) / B.gap);
+  const pngSize = (f) => { const b = fs.readFileSync(f); return [b.readUInt32BE(16), b.readUInt32BE(20)]; };
+  let n = 0;
   for (const [id, bk] of Object.entries(content.pack.texts)) {
     if (!bk || !bk.chapters) continue;
+    n++;
     check(typeof bk.title === 'string' && typeof bk.blurb === 'string', `book ${id}: title and blurb must be strings`);
-    if (typeof bk.blurb === 'string') { const n = fitRows(bk.blurb, B.cols, B.cols, 0).length;
-      check(n <= blurbRows, `book ${id}: the blurb takes ${n} rows, the page has ${blurbRows}`); }
+    if (typeof bk.blurb === 'string') { const r = centred(bk.blurb, B.shelf.about_cols).length;
+      check(r <= aboutRows, `book ${id}: the blurb takes ${r} rows on the shelf, it has ${aboutRows}`); }
+    const cv = (B.covers || {})[id];
+    check(Array.isArray(cv) && cv.length === 2 && cv.every((c) => /^#[0-9a-f]{6}$/i.test(c)), `book ${id}: no cover colours (layouts.book.covers)`);
+    let good = true;
     bk.chapters.forEach((ch, ci) => {
-      check(typeof ch.title === 'string' && Array.isArray(ch.pages) && ch.pages.length > 0, `book ${id} chapter ${ci}: needs a title and pages`);
-      (ch.pages || []).forEach((p, pi) => { const n = fitRows(p, B.cols, B.cols, 0).length;
-        check(n <= pageRows, `book ${id} "${ch.title}" page ${pi + 1}: ${n} rows, the page has ${pageRows}`); });
+      const ok = typeof ch.title === 'string' && Array.isArray(ch.paras) && ch.paras.length > 0 && ch.paras.every((x) => typeof x === 'string' && x);
+      check(ok, `book ${id} chapter ${ci}: needs a title and paragraphs`); good = good && ok;
+      if (ch.pic) { const f = path.join(ROOT, ch.pic.src);
+        if (!fs.existsSync(f)) { check(false, `book ${id} "${ch.title}": ${ch.pic.src} missing`); return; }
+        const [w, h] = pngSize(f);
+        check(w === ch.pic.w && h === ch.pic.h, `book ${id} "${ch.title}": ${ch.pic.src} is ${w} x ${h}, the data says ${ch.pic.w} x ${ch.pic.h}`);
+        check(w <= B.pic.w && h <= B.pic.h, `book ${id} "${ch.title}": ${ch.pic.src} is ${w} x ${h}, the frame holds ${B.pic.w} x ${B.pic.h}`); }
     });
+    if (good) { try { paginate(bk, B); } catch (e) { check(false, `book ${id}: does not lay out (${e.message})`); } }
   }
-  JSON.stringify(content.pack).replace(/"open":"book","with":\{"text":"([a-z0-9-]+)"\}/g, (_, id) => {
-    check(!!(content.pack.texts[id] && content.pack.texts[id].chapters), `the pack opens book "${id}": not in the pack's texts`); return _; });
+  JSON.stringify(content.pack).replace(/"open":"book","with":(\{[^}]*\})/g, (_, w) => {
+    const o = JSON.parse(w);
+    for (const id of o.shelf || [o.text]) check(!!(content.pack.texts[id] && content.pack.texts[id].chapters), `the pack opens book "${id}": not in the pack's texts`);
+    return _; });
   const booksFile = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/books.json'), 'utf8'));
   for (const b of booksFile.list) {
     const { id, ...rest } = b;
     check(JSON.stringify(content.pack.texts[id]) === JSON.stringify(rest), `data/books.json "${id}" differs from the pack's texts`);
   }
+  console.log(`books checked: ${n}`);
   const C = L.cover, chronRows = Math.floor((C.line.rect[1] - C.text[1]) / C.gap);
   for (const c of content.covers.covers) (c.chronicle || []).forEach((p, i) => { const n = fitRows(p, C.cols, C.cols, 0).length;
     check(n <= chronRows, `cover ${c.id} chronicle page ${i + 1}: ${n} rows, the page has ${chronRows}`); });

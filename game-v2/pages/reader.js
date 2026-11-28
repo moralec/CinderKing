@@ -1,119 +1,331 @@
 import { group, panel, label, list } from './parts.js';
 import { rows } from '../core/textfit.js';
+import { centred, paginate } from '../core/bookpages.js';
 
 /**
  * Open a book from the bookshelf, chapter by chapter.
  */
-export async function openBook(engine, { text }) {
-  const book = engine.content.pack.texts[text];
-  if (!book) throw new Error(`no such book: "${text}"`);
-
+export async function openBook(engine, { shelf, text }) {
+  const pack = engine.content.pack.texts;
   const L = engine.content.layouts.book;
   const T = engine.content.texts.book;
-  const soft = engine.content.layouts.parts.soft;
+  const K = L.colours;
+  const H = L.shelf;
+  const P = L.pic;
 
-  // One page group; viewGroup is a sub-group that we destroy/rebuild on view switch.
-  const pageGroup = group();
-  pageGroup.add(panel(engine, L.panel, { style: engine.content.layouts.parts.card }));
+  // Handles: one list for all handles; a redraw destroys them all and draws the view again.
+  const handles = [];
 
-  let viewGroup = group();
-  pageGroup.add(viewGroup);
-
-  // State
-  let chapterView = true;
-  let chapterIndex = 0;
-  let pageIndex = 0;
-
-  const chapterTitles = book.chapters.map(ch => ch.title);
-  const listRows = [...chapterTitles, T.back];
-
-  let listHandle = null;
-
-  function buildChapterView(fromLastPage) {
-    viewGroup.destroy();
-    viewGroup = group();
-    pageGroup.add(viewGroup);
-
-    // Title
-    viewGroup.add(label(engine, L.title, book.title));
-
-    // Blurb in rows
-    const blurbRows = rows(book.blurb, L.cols, L.cols, 0);
-    for (let i = 0; i < blurbRows.length; i++) {
-      const r = blurbRows[i];
-      viewGroup.add(label(engine, [L.text[0] + (r.indent ? L.indent : 0), L.text[1] + i * L.gap], r.text));
-    }
-
-    // "Which chapter?" heading in soft
-    viewGroup.add(label(engine, [L.list[0], L.list[1] - L.gap], T.which, { ink: soft }));
-
-    // Chapter list
-    listHandle = viewGroup.add(list(engine, L.list, listRows));
-
-    // Set cursor: 0 at opening, chapterIndex after reading last page
-    const targetCursor = fromLastPage ? chapterIndex : 0;
-    listHandle.move(targetCursor);
-
-    // Foot (empty on chapter view)
-    viewGroup.add(label(engine, L.foot, ''));
+  function destroyAll() {
+    for (const h of handles) { h.destroy(); }
+    handles.length = 0;
   }
 
-  function buildReadingView() {
-    viewGroup.destroy();
-    viewGroup = group();
-    pageGroup.add(viewGroup);
-
-    const ch = book.chapters[chapterIndex];
-    viewGroup.add(label(engine, L.title, ch.title));
-
-    const pageRows = rows(ch.pages[pageIndex], L.cols, L.cols, 0);
-    for (let i = 0; i < pageRows.length; i++) {
-      const r = pageRows[i];
-      viewGroup.add(label(engine, [L.text[0] + (r.indent ? L.indent : 0), L.text[1] + i * L.gap], r.text));
-    }
-
-    viewGroup.add(label(engine, L.foot, T.turn, { ink: soft }));
+  function drawRect(x, y, w, h, colour, alpha) {
+    handles.push(engine.draw.rect('page', x, y, w, h, parseInt(colour.slice(1), 16), alpha || 1));
   }
 
-  buildChapterView(false);
+  function drawText(x, y, str, opts) {
+    handles.push(engine.text.write('page', x, y, str, opts));
+  }
 
+  // ---- the shelf view ----
+  function drawShelf() {
+    drawRect(0, 0, 320, 240, K.table);
+    drawRect(...H.frame, K.brown);
+    drawRect(...H.paper, K.paper);
+    drawRect(...H.rule, K.edge);
+    drawText(...H.title, T.shelf, { ink: K.brown });
+
+    for (let i = 0; i < shelf.length; i++) {
+      const id = shelf[i];
+      const y = H.top + i * H.row;
+      const cv = L.covers[id];
+
+      if (i === cursor) {
+        drawText(H.cursor_x, y, T.cursor, { ink: K.ink });
+      }
+
+      for (const [dx, dy, w, h, c] of L.icon) {
+        let colour;
+        if (c === 'dark') colour = cv[1];
+        else if (c === 'cover') colour = cv[0];
+        else colour = K[c];
+        drawRect(H.icon_x + dx, y + L.icon_dy + dy, w, h, colour);
+      }
+
+      drawText(H.name_x, y, pack[id].title, { ink: K.ink });
+    }
+
+    const chosen = pack[shelf[cursor]];
+    const blurbRows = centred(chosen.blurb, H.about_cols);
+    for (let n = 0; n < blurbRows.length; n++) {
+      drawText(H.about[0], H.about[1] + n * L.gap, blurbRows[n], { ink: K.foot });
+    }
+
+    drawText(...H.hint, T.open, { ink: K.grey });
+  }
+
+  // ---- the open book view ----
+  let bookId = null;
+  let page = 0;
+  let pages = [];
+  let total = 0;
+
+  function drawBook(turn, spread) {
+    destroyAll();
+    const book = pack[bookId];
+    pages = paginate(book, L);
+    total = pages.length;
+
+    // 1. Table + cover.
+    drawRect(0, 0, 320, 240, K.table);
+    const cv = L.covers[bookId];
+    drawRect(...L.cover, cv[1]);
+    drawRect(L.cover[0] + 1, L.cover[1] + 1, L.cover[2] - 2, L.cover[3] - 2, cv[0]);
+
+    // 2. Page edges.
+    const [ex, ex2, en] = L.edges;
+    const leftN = total > 1 ? Math.round(page / (total - 1) * en) : 0;
+    const rightN = en - leftN;
+    for (let n = 0; n < leftN; n++) {
+      drawRect(ex - n, L.page_y + 1 + n, 1, L.page_h, n % 2 ? K.edge : K.edge_dark);
+    }
+    for (let n = 0; n < rightN; n++) {
+      drawRect(ex2 + n, L.page_y + 1 + n, 1, L.page_h, n % 2 ? K.edge : K.edge_dark);
+    }
+
+    // 3. Left page: paper + content.
+    drawPageContent(spread ? spread[0] : page, true);
+
+    // 4. Right page: paper + content.
+    drawPageContent(spread ? spread[1] : page + 1, false);
+
+    // 5. Sheet (turn animation): drawn after pages but before spine.
+    if (turn) {
+      const w = L.turn_w[turn.frame];
+      const right = (turn.dir === 1 && turn.frame < 2) || (turn.dir === -1 && turn.frame >= 2);
+      const x = right ? 161 : 5 + 154 - w;
+      drawRect(x, L.page_y - 1, w, L.page_h + 2, K.sheet);
+      for (let n = 0; n < L.rows; n++) {
+        drawRect(x + 3, L.text_y + 3 + n * L.gap, w - 6, 1, K.sheet_line);
+      }
+      // Free edge (dark line on the outer side of the sheet).
+      drawRect(right ? x + w - 1 : x, L.page_y - 1, 1, L.page_h + 2, K.edge_dark);
+      // Shadow beyond the free edge.
+      drawRect(right ? x + w : x - 3, L.page_y, 3, L.page_h, K.shadow, L.shadow_alpha);
+    }
+
+    // 6. Spine (drawn over the sheet).
+    drawRect(L.spine[0], L.page_y - 1, L.spine[1], L.page_h + 2, K.edge_dark);
+
+    // 7. Hint on the first spread only.
+    if (page === 0 && !turn) {
+      drawText(...L.hint, T.hint, { ink: K.table_ink });
+    }
+
+    // Advance the turn animation.
+    if (turn) {
+      engine.clock.after(L.turn_ms).then(() => {
+        if (turn.frame >= 3) {
+          page = turn.to;
+          turning = null;
+          drawBook();
+        } else {
+          turn.frame++;
+          const spread = turn.dir === 1 ? [page, turn.to + 1] : [turn.to, page + 1];
+          drawBook(turn, spread);
+        }
+      });
+    }
+  }
+
+  function drawPageContent(i, isLeft) {
+    if (i < 0 || i >= total) return;
+    const pg = pages[i];
+    const [x, w] = L.pages[isLeft ? 0 : 1];
+
+    // Paper.
+    drawRect(x, L.page_y, w, L.page_h, K.paper);
+    // Three shade steps toward the spine.
+    if (isLeft) {
+      for (let n = 0; n < 3; n++) {
+        const sx = x + w - (n + 1) * L.shade_w;
+        drawRect(sx, L.page_y, L.shade_w, L.page_h, K.shade[n]);
+      }
+    } else {
+      for (let n = 0; n < 3; n++) {
+        const sx = x + n * L.shade_w;
+        drawRect(sx, L.page_y, L.shade_w, L.page_h, K.shade[n]);
+      }
+    }
+
+    // Content.
+    drawPageContentInner(pg, i, x, w);
+  }
+
+  function drawPageContentInner(pg, i, x, w) {
+    if (!pg) return;
+    const kind = pg.kind;
+
+    if (kind === 'endpaper' || kind === 'blank' || kind === 'end') return;
+
+    if (kind === 'title') {
+      const rows = centred(pack[bookId].title, L.cols);
+      const top = L.title_y - rows.length * (L.gap / 2);
+      for (let n = 0; n < rows.length; n++) {
+        const mid = x + Math.floor(w / 2);
+        const tx = mid - Math.floor(engine.text.width(rows[n]) / 2);
+        drawText(tx, top + n * L.gap, rows[n], { ink: K.brown });
+      }
+      // Ornament.
+      const oy = top + rows.length * L.gap + L.ornament_dy;
+      const mid = x + Math.floor(w / 2);
+      for (const [dx, dy, ow, oh, c] of L.ornament) {
+        drawRect(mid + dx, oy + dy, ow, oh, K[c]);
+      }
+      return;
+    }
+
+    if (kind === 'pic') {
+      const ch = pack[bookId].chapters[pg.ch];
+      if (ch.pic) {
+        const px = x + Math.floor((w - ch.pic.w) / 2);
+        const py = P.y + Math.floor((P.h - ch.pic.h) / 2);
+        handles.push(engine.draw.image('page', 'book:' + ch.pic.src, px, py));
+      } else {
+        // Framed placeholder box.
+        const px = x + Math.floor((w - P.w) / 2);
+        for (const [d, c] of P.frame) {
+          drawRect(px + d, P.y + d, P.w - 2 * d, P.h - 2 * d, K[c]);
+        }
+        const rows = [...centred(ch.title, P.cols), ...T.pic_none];
+        const top = P.y + Math.floor((P.h - rows.length * L.gap) / 2);
+        for (let n = 0; n < rows.length; n++) {
+          if (rows[n] === '') continue;
+          const mid = x + Math.floor(w / 2);
+          const tx = mid - Math.floor(engine.text.width(rows[n]) / 2);
+          drawText(tx, top + n * L.gap, rows[n], { ink: K.grey });
+        }
+      }
+    } else if (kind === 'text') {
+      const tx = x + L.margin;
+      for (let n = 0; n < pg.rows.length; n++) {
+        const row = pg.rows[n];
+        const y = L.text_y + n * L.gap;
+        if (row.title) {
+          // Title row: centred on the page.
+          const mid = x + Math.floor(w / 2);
+          const textX = mid - Math.floor(engine.text.width(row.text) / 2);
+          drawText(textX, y, row.text, { ink: K.brown });
+        } else {
+          // Body row.
+          if (row.cap) {
+            drawText(tx, y + 1, row.cap, { ink: K.brown, scale: L.cap_scale });
+          }
+          if (row.text) {
+            const textX = tx + row.col * engine.text.width(' ');
+            drawText(textX, y, row.text, { ink: K.ink });
+          }
+        }
+      }
+    }
+
+    // Page count on pic and text pages.
+    if (kind === 'pic' || kind === 'text') {
+      const count = T.count.replace('{n}', i + 1).replace('{total}', total);
+      const mid = x + Math.floor(w / 2);
+      const textX = mid - Math.floor(engine.text.width(count) / 2);
+      drawText(textX, L.foot_y, count, { ink: K.foot });
+    }
+  }
+
+  // ---- state ----
+  let isShelf = false;
+  let turning = null;
+  let cursor = 0;
+
+  // Load pictures for the target book.
+  async function loadBookPictures(id) {
+    const book = pack[id];
+    for (const ch of book.chapters) {
+      if (ch.pic) {
+        await engine.screen.loadImage('book:' + ch.pic.src, ch.pic.src);
+      }
+    }
+  }
+
+  // Determine mode and load pictures.
+  if (text) {
+    // Open a book directly (no shelf behind it).
+    if (!pack[text]) throw new Error(`no such book: "${text}"`);
+    bookId = text;
+    isShelf = false;
+    await loadBookPictures(bookId);
+  } else {
+    // Show the bookshelf.
+    if (!shelf) throw new Error('openBook needs shelf or text');
+    for (const id of shelf) {
+      if (!pack[id]) throw new Error(`no such book: "${id}"`);
+    }
+    isShelf = true;
+    cursor = 0;
+    bookId = shelf[cursor];
+    await loadBookPictures(bookId);
+  }
+
+  // Capture whether we came from the shelf (for 'b' key behavior).
+  const fromShelf = isShelf;
+
+  // Push the mode and hide the HUD.
   const mode = {
     name: 'page:book',
     press(action) {
-      if (action === 'up' || action === 'down') {
-        if (chapterView) {
-          listHandle.move(action === 'down' ? 1 : -1);
+      if (isShelf) {
+        // ---- shelf mode ----
+        if (action === 'down') {
+          cursor = (cursor + 1) % shelf.length;
+          bookId = shelf[cursor];
+          drawShelf();
+        } else if (action === 'up') {
+          cursor = (cursor - 1 + shelf.length) % shelf.length;
+          bookId = shelf[cursor];
+          drawShelf();
+        } else if (action === 'a') {
+          // Open the chosen book.
+          isShelf = false;
+          page = 0;
+          drawBook();
+        } else if (action === 'b') {
+          close();
         }
-      } else if (action === 'a') {
-        if (chapterView) {
-          const idx = listHandle.index();
-          if (idx < chapterTitles.length) {
-            chapterIndex = idx;
-            pageIndex = 0;
-            chapterView = false;
-            buildReadingView();
+      } else {
+        // ---- book mode ----
+        if (action === 'right') {
+          if (turning) return;
+          const to = page + 2;
+          if (to < total) {
+            turning = { dir: 1, frame: 0, to };
+            drawBook(turning, [page, to + 1]);
+          }
+        } else if (action === 'left') {
+          if (turning) return;
+          const to = page - 2;
+          if (to >= 0) {
+            turning = { dir: -1, frame: 0, to };
+            drawBook(turning, [to, page + 1]);
+          }
+        } else if (action === 'b') {
+          if (turning) return;
+          if (fromShelf) {
+            // Back to the shelf with cursor on this book.
+            isShelf = true;
+            cursor = shelf.indexOf(bookId);
+            if (cursor < 0) cursor = 0;
+            drawShelf();
           } else {
-            // "Put it back" — close the book
             close();
           }
-        } else {
-          const ch = book.chapters[chapterIndex];
-          if (pageIndex < ch.pages.length - 1) {
-            pageIndex++;
-            buildReadingView();
-          } else {
-            // Last page — back to chapters, cursor on this chapter
-            chapterView = true;
-            buildChapterView(true);
-          }
-        }
-      } else if (action === 'b') {
-        if (chapterView) {
-          close();
-        } else {
-          // B goes back to the chapters with the cursor on the chapter last read (card 659), not on the first.
-          chapterView = true;
-          buildChapterView(true);
         }
       }
     }
@@ -122,13 +334,19 @@ export async function openBook(engine, { text }) {
   engine.input.push(mode);
   if (engine.hud) engine.hud.show(false);
 
+  if (isShelf) {
+    drawShelf();
+  } else {
+    drawBook();
+  }
+
   let resolvePromise;
   const promise = new Promise((resolve) => {
     resolvePromise = resolve;
   });
 
   function close() {
-    pageGroup.destroy();
+    destroyAll();
     engine.input.pop(mode);
     if (engine.input.top() && engine.input.top().name === 'walk' && engine.hud) {
       engine.hud.show(true);

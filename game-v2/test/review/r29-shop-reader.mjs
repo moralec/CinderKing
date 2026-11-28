@@ -46,12 +46,14 @@ T.must(threw === null, `A in a shop with no wares does not throw (got ${threw})`
 for (let i = 0; i < 3 && e.input.top().name === 'page:shop'; i++) { e.input.press('b'); await settle(); }
 await p;
 
-// --- book: B while reading the second chapter goes back with the cursor on it
-e = await E.mkEngine(); const id = Object.keys(e.content.pack.texts)[0]; const book = e.content.pack.texts[id];
-p = R.openBook(e, {text: id}); await settle();
-e.input.press('down'); await settle(); e.input.press('a'); await settle(); e.input.press('b'); await settle();
-const cur = E.texts(e).find((t) => t.str.startsWith(e.content.layouts.parts.cursor));
-T.must(cur && cur.str.slice(1) === book.chapters[1].title, `B goes back to the chapters with the cursor on the chapter just read (got "${cur && cur.str}")`);
+// --- book (card V2BR): B in the second book goes back to the shelf with the cursor on that book; B again closes
+e = await E.mkEngine(); const ids = Object.keys(e.content.pack.texts).filter((k) => e.content.pack.texts[k].chapters); const H = e.content.layouts.book.shelf;
+p = R.openBook(e, {shelf: ids}); await settle();
+e.input.press('down'); await settle(); e.input.press('a'); await settle();
+T.must(E.texts(e).some((t) => t.str === e.content.texts.book.hint), 'A on the shelf opens the second book');
+e.input.press('b'); await settle();
+const cur = E.texts(e).find((t) => t.str === e.content.texts.book.cursor);
+T.must(cur && cur.y === H.top + H.row, `B goes back to the shelf with the cursor on the book just read (got ${JSON.stringify(cur)})`);
 e.input.press('b'); await p;
 
 // --- cover: its mode is pushed before the picture loads

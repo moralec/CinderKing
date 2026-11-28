@@ -35,7 +35,7 @@ try {
     const during = await count();
     T.must(during.top !== 'walk', `${name}: its mode is on top while open (top ${during.top})`);
     T.must(during.texts > 0, `${name}: writes on the screen while open (${during.texts} texts)`);
-    for (const s of steps) { if (Array.isArray(s)) await shot(s[1]); else await keys(s); }
+    for (const s of steps) { if (typeof s === 'number') await g.wait(s); else if (Array.isArray(s)) await shot(s[1]); else await keys(s); }
     await g.wait(400);
     const done = await g.ev('return window.__done'), after = await count();
     T.must(done === true, `${name}: closes with the keys (got ${done}; top ${after.top})`);
@@ -67,15 +67,15 @@ try {
   // Mabel's shop: the second ware's card, buy it, the Sell list, the first thing's card, sell it, back, leave
   await run("shop (Mabel's)", `__P.openShop(__main.engine, {shop: 'fenn-store'})`,
     [['shot', 'shop'], 'ArrowDown', 'Space', ['shot', 'shop-card'], 'Space', 'ArrowRight', ['shot', 'shop-sell'], 'Space', ['shot', 'shop-sell-card'], 'Space', 'ArrowLeft', 'Escape']);
-  // every book: each chapter read to its end, then put back
-  const books = await g.ev('return Object.entries(__main.engine.content.pack.texts).filter(([, b]) => b && b.chapters).map(([id, b]) => [id, b.chapters.map((c) => c.pages.length)])');
+  // every book (card V2BR): the shelf page, each book opened, every spread turned to the end, B back to the shelf; B closes the shelf
+  const books = await g.ev(`const e = __main.engine, {paginate} = await import('/core/bookpages.js'); return Object.entries(e.content.pack.texts).filter(([, b]) => b && b.chapters).map(([id, b]) => [id, paginate(b, e.content.layouts.book).length])`);
   T.must(books.length === 3, `the pack holds the three books (got ${books.map((b) => b[0])})`);
-  for (const [id, pages] of books) {
-    const steps = [['shot', `book-${id}`]];
-    pages.forEach((n, ci) => { steps.push('Space'); if (ci === 0) steps.push(['shot', `book-${id}-1`]); for (let i = 0; i < n; i++) steps.push('Space'); steps.push('ArrowDown'); });
-    steps.push('Space');                                     // "Put it back"
-    await run(`book ${id}`, `__P.openBook(__main.engine, {text: '${id}'})`, steps);
-  }
+  const steps = [['shot', 'book-shelf']];
+  books.forEach(([id, n], bi) => { if (bi) steps.push('ArrowDown'); steps.push('Space', 400, ['shot', `book-${id}`]);
+    for (let i = 0; i < Math.ceil(n / 2) - 1; i++) { steps.push('ArrowRight', 350); if (i === 0) steps.push(['shot', `book-${id}-1`]); }
+    steps.push('Escape', 300); });
+  steps.push('Escape');
+  await run('books', `__P.openBook(__main.engine, {shelf: ${JSON.stringify(books.map((b) => b[0]))}})`, steps);
   // the Prologue's cover and chronicle
   // since card V2CH the chronicle packs its sentences onto as few pages as fit (pages/reader.js): one A for the cover, one a page;
   // a press too many reached the map under it (A there started a script)
