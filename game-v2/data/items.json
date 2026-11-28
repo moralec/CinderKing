@@ -40,6 +40,70 @@
    },
    "desc": "A red draught. It restores 2d4+2 HP.",
    "use_note": "Elder Maren's draught. I'll drink it when I'm hurt."
+  },
+  {
+   "id": "smooth-stone",
+   "name": "Smooth Stone",
+   "kind": "keepsake",
+   "icon": "keepsakes:smooth-stone",
+   "desc": "A flat grey stone, worn smooth by the mill-race.",
+   "use_note": "Good for skimming. Too good to throw away."
+  },
+  {
+   "id": "jays-feather",
+   "name": "Jay's Feather",
+   "kind": "keepsake",
+   "icon": "keepsakes:jays-feather",
+   "desc": "A jay's wing feather, barred bright blue.",
+   "use_note": "Pella says a blue feather means a letter is coming."
+  },
+  {
+   "id": "thornreach-penny",
+   "name": "Thornreach Penny",
+   "kind": "keepsake",
+   "icon": "keepsakes:thornreach-penny",
+   "desc": "A blackened copper coin. The city on it burned long ago.",
+   "use_note": "Old Hollis would know whose face this is."
+  },
+  {
+   "id": "old-horseshoe",
+   "name": "Old Horseshoe",
+   "kind": "keepsake",
+   "icon": "keepsakes:old-horseshoe",
+   "desc": "A rusty horseshoe, three nails still in it.",
+   "use_note": "Hung points-up, it keeps the luck in. Everyone knows that."
+  },
+  {
+   "id": "corn-dolly",
+   "name": "Corn Dolly",
+   "kind": "keepsake",
+   "icon": "keepsakes:corn-dolly",
+   "desc": "A little figure plaited from last year's straw.",
+   "use_note": "From Mother Hesk's Harvest Home. Bad luck to burn one before spring."
+  },
+  {
+   "id": "carved-knight",
+   "name": "Carved Knight",
+   "kind": "keepsake",
+   "icon": "keepsakes:carved-knight",
+   "desc": "A wooden knight the size of my thumb, her sword snapped off.",
+   "use_note": "Someone carved her armour with care. A lady knight, then."
+  },
+  {
+   "id": "candle-stub",
+   "name": "Candle Stub",
+   "kind": "keepsake",
+   "icon": "keepsakes:candle-stub",
+   "desc": "The stub of a beeswax dawn candle.",
+   "use_note": "Smells of honey. Dawn candles are lit for travellers."
+  },
+  {
+   "id": "waystation-token",
+   "name": "Waystation Token",
+   "kind": "keepsake",
+   "icon": "keepsakes:waystation-token",
+   "desc": "A wooden token stamped with a road and a star.",
+   "use_note": "Travellers paid with these here, once. Nobody takes them now."
   }
  ]
 }

@@ -137,6 +137,19 @@ STAGING = {"P": {
     "scenery": {"file": "story/drafts/SCENERY.md",
                 "at": {k: "brindlemere#" + k for k in ["well", "wheat-north", "wheat-west", "hay", "honey-jars", "kettle-cart",
                                                          "fenn-barrow", "garden-bed", "pond", "mill-wheel", "waystation-ruin", "woodpile"]}},
+    # looking unlocks talking (the author, 28 Nov: "look at the apples, think 'those look delicious' and then ask the lady and get one
+    # for free"): the drafts file's sections; new text, wired at "wire everything now", to review there
+    "observations": {"file": "story/drafts/OBSERVATIONS.md"},
+    # Rowan's own lines show his face (the author, 28 Nov: "every time certain self reflection appears it should include his face"): the
+    # pack's narration pages that are his thoughts, said as Rowan; and his reflection when the game starts, after the cover (new text)
+    "thoughts": {"who": "rowan", "mood": "calm",
+                 "lines": ["Two more to find.", "One more to find.", "That is all three.", "Someone's things. Orwyn will know whose."],
+                 "intro": ["Another morning in Brindlemere. The same pond, the same chapel, the same faces I have known all my life.",
+                           "Two winters since the Wardens called Father away to the Hollowhorn Hills.",
+                           "Orwyn will be down at the pond already. He always is."]},
+    # the keepsakes (CK-165; wired 28 Nov at the author's "wire everything now", to review): the table of the drafts file, one thing
+    # per row at its spot (A picks it up once: its desc as the page, the item given; the item itself is in data/items.json)
+    "keepsakes": {"file": "story/drafts/KEEPSAKES.md", "map": "brindlemere"},
     "looks": {"file": "story/drafts/MAREN-COTTAGE.md",
               "at": {"maren-painting": "maren-cottage#painting", "maren-hearth": "maren-cottage#hearth",
                      "maren-ledger": "maren-cottage#desk"}},
@@ -478,7 +491,7 @@ class Emitter:
             for tid, th in (sc.get("things") or {}).items():
                 things.append(self.thing(sc["scene"], tid, th))
         # the signs (STAGING "signs": their words from the drafts file)
-        things += self.signs("looks") + self.signs("scenery") + self.signs()      # the signs stay last (card V2SG step 811)
+        things += self.keepsakes() + self.signs("looks") + self.signs("scenery") + self.signs()      # the signs stay last (card V2SG step 811)
 
         # events: triggers, scenes, journal lines, encounters
         triggers, scenes, encounters = [], {}, []
@@ -567,10 +580,13 @@ class Emitter:
                 locks.append({"door": self.at(lk["door"], P + ".door"), "when": when, "line": self.text(lk["line"], P + ".line")})
                 self.became(sc["scene"], f"the lock on {locks[-1]['door']} while {when}")
 
+        self.observations(talks, things)
+        start = self.thoughts(talks, things, scenes, st["start"])
+
         flags_used = set()
         pack_tmp = {"places": st["places"], "talks": talks, "things": things, "scenes": scenes, "triggers": triggers,
                     "journal": journal, "gates": gates, "locks": locks, "lights": st["lights"], "encounters": encounters,
-                    "start": st["start"]}
+                    "start": start}
         for when in _all_conditions(pack_tmp):
             p = conds.base(conds.parse(when)) if _parses(when) else None
             if p and p[0] == "flag":
@@ -585,7 +601,7 @@ class Emitter:
             "pack": 1, "chapter": self.chapter, "title": st["title"],
             "from": {"sheet": f"story/sheets/{self.chapter}.json", "script": self.sh["script"], "vocab": 1},
             "flags": flags,
-            "start": [dict(x) for x in st["start"]],
+            "start": [dict(x) for x in start],
             "places": [dict(x) for x in st["places"]],
             "talks": talks,
             "things": things,
@@ -794,6 +810,166 @@ class Emitter:
             if e.get("when") is None:
                 open_ = True
 
+    def observations(self, talks, things):
+        """STAGING "observations": per `## <id>` section of the drafts file (`- key: value` lines: look, thinks, talk, says, then,
+        gets), the thing `look` gets Rowan's thought (his face) and sets looked-<id>; the person `talk` gets a first talk, true once
+        looked-<id> is set and got-<id> is not: `says` (pages split by " | "), then `then` as narration, the rewards, got-<id>."""
+        ob = self.st.get("observations")
+        if not ob:
+            return
+        path = os.path.join(self.root, ob["file"])
+        try:
+            with open(path, encoding="utf-8") as f:
+                lines = f.read().splitlines()
+        except FileNotFoundError:
+            self.errors.append(f"observations: {ob['file']} does not exist")
+            return
+        secs, cur = {}, None
+        for ln in lines:
+            m = re.match(r"^##\s+([a-z0-9-]+)\s*$", ln)
+            if m:
+                cur = m.group(1); secs[cur] = {}
+                continue
+            if ln.startswith("#"):
+                cur = None
+            m = re.match(r"^- (look|thinks|talk|says|then|gets):\s*(.+)$", ln)
+            if cur and m:
+                secs[cur][m.group(1)] = m.group(2).strip()
+        th = self.st.get("thoughts") or {"who": "rowan", "mood": "calm"}
+        for oid, o in secs.items():
+            P = f"observations.{oid}"
+            miss = [k for k in ("look", "thinks", "talk", "says", "gets") if k not in o]
+            if miss:
+                self.errors.append(f"{P}: {ob['file']} lacks {', '.join(miss)}")
+                continue
+            thing = next((t for t in things if t["id"] == o["look"]), None)
+            if not thing:
+                self.errors.append(f"{P}: no thing \"{o['look']}\" in the pack")
+                continue
+            if o["talk"] not in talks:
+                self.errors.append(f"{P}: \"{o['talk']}\" has no talks in the pack")
+                continue
+            looked, got = "looked-" + oid, "got-" + oid
+            entry = thing["says"][0]
+            entry["do"] = list(entry.get("do") or []) + [{"say": [o["thinks"]], "who": th["who"], "mood": th["mood"]},
+                                                          {"set-flag": looked}]
+            self.new.append((f"things.{o['look']}.thinks", o["thinks"]))
+            do = []
+            if o.get("then"):
+                do.append({"say": [{"text": o["then"]}]})
+                self.new.append((f"{P}.then", o["then"]))
+            give = {"give": []}
+            for part in [x.strip() for x in o["gets"].split(",") if x.strip()]:
+                k, _, v = part.partition(" ")
+                if k == "heal":
+                    do.append({"heal": int(v) if v.isdigit() else v})
+                elif k == "xp":
+                    give["xp"] = int(v)
+                elif k == "gold":
+                    give["gold"] = int(v)
+                elif k == "item":
+                    give["give"].append(v)
+                else:
+                    self.errors.append(f"{P}.gets: unknown \"{part}\"")
+            if give["give"] or give.get("xp") or give.get("gold"):
+                do.append(give)
+            do.append({"set-flag": got})
+            says = [x.strip() for x in o["says"].split("|") if x.strip()]
+            for i, t in enumerate(says):
+                self.new.append((f"talks.{o['talk']}.{oid}[{i}]", t))
+            # never in the way of a quest: while one of the person's talks that moves a quest is true, that talk comes first
+            busy = []
+            for t in talks.get(o["talk"], []):
+                w = t.get("when")
+                if isinstance(w, str) and any("quest" in step for step in t.get("do") or []):
+                    busy.append("not:" + w)
+            talks.setdefault(o["talk"], []).insert(0, {"when": [looked, "not:" + got] + busy, "greet": says, "do": do})
+            self.became(0, f"looking at {o['look']} then talking to {o['talk']}: {oid} (once)")
+
+    def thoughts(self, talks, things, scenes, start):
+        """STAGING "thoughts": narration that is Rowan's own (`lines`) is said as him, with his face: a say step whose pages are all
+        such lines gets `who`; a thing's entry whose pages are all such lines says them in its `do` instead. And `intro`, his
+        reflection, is said after the start script's cover. Returns the start script."""
+        th = self.st.get("thoughts")
+        if not th:
+            return [dict(x) for x in start]
+        mine = set(th["lines"])
+        txt = lambda pg: pg if isinstance(pg, str) else (pg.get("text") if isinstance(pg, dict) and set(pg) == {"text"} else None)
+        def walk(o):
+            if isinstance(o, dict):
+                if "say" in o and isinstance(o["say"], list) and "who" not in o and o["say"] and all(txt(p) in mine for p in o["say"]):
+                    o["say"] = [txt(p) for p in o["say"]]
+                    o["who"], o["mood"] = th["who"], th["mood"]
+                for v in o.values():
+                    walk(v)
+            elif isinstance(o, list):
+                for v in o:
+                    walk(v)
+        for t in things:
+            for e in t.get("says") or []:
+                pg = e.get("pages") or []
+                if pg and all(txt(p) in mine for p in pg) and not e.get("choice") and not e.get("ask"):
+                    del e["pages"]
+                    e["do"] = [{"say": [txt(p) for p in pg], "who": th["who"], "mood": th["mood"]}] + list(e.get("do") or [])
+        walk(things); walk(scenes); walk(talks)
+        out = [dict(x) for x in start]
+        if th.get("intro"):
+            out.append({"say": list(th["intro"]), "who": th["who"], "mood": th["mood"]})
+            for i, t in enumerate(th["intro"]):
+                self.new.append((f"start.intro[{i}]", t))
+        return out
+
+    def keepsake_rows(self):
+        """The drafts file's keepsakes table (| # | Name | Where | desc | use_note | Sells |) as [(slug, name, desc, use_note)];
+        [] with no STAGING "keepsakes" or no file (an error)."""
+        ks = self.st.get("keepsakes")
+        if not ks:
+            return []
+        if getattr(self, "_ks_rows", None) is not None:
+            return self._ks_rows
+        path = os.path.join(self.root, ks["file"])
+        rows = []
+        try:
+            with open(path, encoding="utf-8") as f:
+                lines = f.read().splitlines()
+        except FileNotFoundError:
+            self.errors.append(f"keepsakes: {ks['file']} does not exist")
+            lines = []
+        for ln in lines:
+            cells = [c.strip() for c in ln.strip().strip("|").split("|")]
+            if len(cells) < 6 or not cells[0].isdigit():
+                continue
+            slug = re.sub(r"[^a-z0-9]+", "-", cells[1].lower().replace("'", "")).strip("-")
+            rows.append((slug, cells[1], cells[3], cells[4]))
+        self._ks_rows = rows
+        return rows
+
+    def keepsake_items(self):
+        """One item per keepsake: {id, name, kind: keepsake, icon: keepsakes:<slug>, desc, use_note} (new text: listed)."""
+        out = []
+        for slug, name, desc, note in self.keepsake_rows():
+            self.new.append((f"items.{slug}.name", name))
+            self.new.append((f"items.{slug}.desc", desc))
+            self.new.append((f"items.{slug}.use_note", note))
+            out.append({"id": slug, "name": name, "kind": "keepsake", "icon": "keepsakes:" + slug, "desc": desc, "use_note": note})
+        return out
+
+    def keepsakes(self):
+        """STAGING "keepsakes": one thing per row of the table at its spot <map>#ks-<slug>: {id: ks-<slug>, sprite: keepsakes:<slug>,
+        show: [not:used:ks-<slug>], says: [{once, pages: [desc], do: [{give: [<slug>]}]}]}; a spot not yet on the map is a gap."""
+        ks = self.st.get("keepsakes")
+        out = []
+        for slug, name, desc, note in self.keepsake_rows():
+            tid = spot = "ks-" + slug
+            if spot not in self.maps.get(ks["map"], {}).get("spots", set()):
+                self.gaps.append(f"keepsakes.{slug}: the map {ks['map']} has no spot \"{spot}\" yet: not placed")
+                continue
+            self.new.append((f"things.{tid}.says[0].pages[0]", desc))
+            out.append({"id": tid, "at": self.at(f"{ks['map']}#{spot}", f"keepsakes.{slug}.at"), "sprite": "keepsakes:" + slug,
+                        "show": ["not:used:" + tid],
+                        "says": [{"once": True, "pages": [{"text": desc}], "do": [{"give": [slug]}]}]})
+        return out
+
     def signs(self, key="signs"):
         """STAGING "signs" (or "looks"): one thing per sign, {id, at, says: [{pages: [{text}]}]}, its pages the `> ` lines under
         `## <id>` of the drafts file (new text: listed for the author). Lines under any other heading belong to no thing."""
@@ -984,7 +1160,7 @@ class Emitter:
                 if k not in ("name", "desc", "read", "use_note", "used_note"):
                     self.gaps.append(f"items.{iid}.{k}: \"{f[k]}\" has no field in A5's item shape: not written")
             out.append({k: v for k, v in it.items() if v is not None})
-        return {"items": 1, "list": out}
+        return {"items": 1, "list": out + self.keepsake_items()}
 
     def book_pic(self, slug, P):
         """A chapter's picture: game-v2/dev/book-pics/<slug>.png as the game's assets/books/<slug>.png with its size, or None (the
@@ -1349,7 +1525,8 @@ def validate(pack, ctx, items=None):
             if word == "say":
                 pages(cmd["say"], P + ".say")
                 if cmd.get("who"):
-                    who(cmd["who"], P + ".who", hero_ok=False)
+                    # Rowan may say his own thoughts, with his face (the author, 28 Nov; STAGING "thoughts")
+                    who(cmd["who"], P + ".who")
             elif word == "choice":
                 choice(cmd["choice"], P + ".choice")
             elif word == "set-flag" and cmd["set-flag"] not in flags:

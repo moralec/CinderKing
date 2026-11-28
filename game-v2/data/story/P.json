@@ -11,7 +11,15 @@
   "hollis-tale",
   "chest-opened",
   "storm-night",
-  "morning"
+  "morning",
+  "looked-apples",
+  "got-apples",
+  "looked-pond",
+  "got-pond",
+  "looked-waystation",
+  "got-waystation",
+  "looked-honey",
+  "got-honey"
  ],
  "start": [
   {
@@ -20,6 +28,15 @@
   },
   {
    "cover": "prologue"
+  },
+  {
+   "say": [
+    "Another morning in Brindlemere. The same pond, the same chapel, the same faces I have known all my life.",
+    "Two winters since the Wardens called Father away to the Hollowhorn Hills.",
+    "Orwyn will be down at the pond already. He always is."
+   ],
+   "who": "rowan",
+   "mood": "calm"
   }
  ],
  "places": [
@@ -105,6 +122,35 @@
   ],
   "mabel-fenn": [
    {
+    "when": [
+     "looked-apples",
+     "not:got-apples"
+    ],
+    "greet": [
+     "You've been eyeing my apples, dear. I saw you.",
+     "Go on, take one. Greta would never forgive me for letting a boy go hungry."
+    ],
+    "do": [
+     {
+      "say": [
+       {
+        "text": "You eat it on the step. It is crisp and sweet."
+       }
+      ]
+     },
+     {
+      "heal": 3
+     },
+     {
+      "give": [],
+      "xp": 10
+     },
+     {
+      "set-flag": "got-apples"
+     }
+    ]
+   },
+   {
     "when": "morning",
     "greet": [
      "Did you hear it? The bell? Half the village was up."
@@ -128,6 +174,37 @@
    }
   ],
   "pella-thrushcombe": [
+   {
+    "when": [
+     "looked-honey",
+     "not:got-honey",
+     "not:stage:cellar-rats:2",
+     "not:stage:cellar-rats:0"
+    ],
+    "greet": [
+     "You smell of the beekeeper's yard. Been at the honey jars?",
+     "Here. A spoonful on bread, on the house. Don't tell Mabel."
+    ],
+    "do": [
+     {
+      "say": [
+       {
+        "text": "It is the best thing you have eaten all week."
+       }
+      ]
+     },
+     {
+      "heal": 1
+     },
+     {
+      "give": [],
+      "xp": 5
+     },
+     {
+      "set-flag": "got-honey"
+     }
+    ]
+   },
    {
     "when": "stage:cellar-rats:2",
     "greet": [
@@ -295,6 +372,26 @@
   "old-hollis": [
    {
     "when": [
+     "looked-waystation",
+     "not:got-waystation"
+    ],
+    "greet": [
+     "The old stone house? That was the waystation, when the road was busy.",
+     "Every cart from Thornreach to the sea stopped there for bread and a bed.",
+     "My grandmother poured the soup there, after the Night of Ash. For the ones who came walking out of the smoke."
+    ],
+    "do": [
+     {
+      "give": [],
+      "xp": 15
+     },
+     {
+      "set-flag": "got-waystation"
+     }
+    ]
+   },
+   {
+    "when": [
      "stage:lost-things:1-3",
      "not:hollis-tale"
     ],
@@ -400,6 +497,28 @@
    }
   ],
   "orwyn": [
+   {
+    "when": [
+     "looked-pond",
+     "not:got-pond",
+     "not:stage:lost-things:4",
+     "not:stage:lost-things:0"
+    ],
+    "greet": [
+     "You've been staring at the pond. Old Pike, is it?",
+     "He was old when I was your age. Took a duck clean off the water the summer you were born.",
+     "Leave him be, lad. Some things here are older than the rest of us."
+    ],
+    "do": [
+     {
+      "give": [],
+      "xp": 10
+     },
+     {
+      "set-flag": "got-pond"
+     }
+    ]
+   },
    {
     "when": "stage:lost-things:4",
     "greet": [
@@ -563,10 +682,10 @@
        "do": [
         {
          "say": [
-          {
-           "text": "Two more to find."
-          }
-         ]
+          "Two more to find."
+         ],
+         "who": "rowan",
+         "mood": "calm"
         }
        ]
       },
@@ -575,10 +694,10 @@
        "do": [
         {
          "say": [
-          {
-           "text": "One more to find."
-          }
-         ]
+          "One more to find."
+         ],
+         "who": "rowan",
+         "mood": "calm"
         }
        ]
       },
@@ -587,10 +706,10 @@
        "do": [
         {
          "say": [
-          {
-           "text": "That is all three."
-          }
-         ]
+          "That is all three."
+         ],
+         "who": "rowan",
+         "mood": "calm"
         }
        ]
       }
@@ -598,9 +717,13 @@
     },
     {
      "when": "stage:lost-things:0",
-     "pages": [
+     "do": [
       {
-       "text": "Someone's things. Orwyn will know whose."
+       "say": [
+        "Someone's things. Orwyn will know whose."
+       ],
+       "who": "rowan",
+       "mood": "calm"
       }
      ]
     }
@@ -637,10 +760,10 @@
        "do": [
         {
          "say": [
-          {
-           "text": "Two more to find."
-          }
-         ]
+          "Two more to find."
+         ],
+         "who": "rowan",
+         "mood": "calm"
         }
        ]
       },
@@ -649,10 +772,10 @@
        "do": [
         {
          "say": [
-          {
-           "text": "One more to find."
-          }
-         ]
+          "One more to find."
+         ],
+         "who": "rowan",
+         "mood": "calm"
         }
        ]
       },
@@ -661,10 +784,10 @@
        "do": [
         {
          "say": [
-          {
-           "text": "That is all three."
-          }
-         ]
+          "That is all three."
+         ],
+         "who": "rowan",
+         "mood": "calm"
         }
        ]
       }
@@ -672,9 +795,13 @@
     },
     {
      "when": "stage:lost-things:0",
-     "pages": [
+     "do": [
       {
-       "text": "Someone's things. Orwyn will know whose."
+       "say": [
+        "Someone's things. Orwyn will know whose."
+       ],
+       "who": "rowan",
+       "mood": "calm"
       }
      ]
     }
@@ -711,10 +838,10 @@
        "do": [
         {
          "say": [
-          {
-           "text": "Two more to find."
-          }
-         ]
+          "Two more to find."
+         ],
+         "who": "rowan",
+         "mood": "calm"
         }
        ]
       },
@@ -723,10 +850,10 @@
        "do": [
         {
          "say": [
-          {
-           "text": "One more to find."
-          }
-         ]
+          "One more to find."
+         ],
+         "who": "rowan",
+         "mood": "calm"
         }
        ]
       },
@@ -735,10 +862,10 @@
        "do": [
         {
          "say": [
-          {
-           "text": "That is all three."
-          }
-         ]
+          "That is all three."
+         ],
+         "who": "rowan",
+         "mood": "calm"
         }
        ]
       }
@@ -746,9 +873,13 @@
     },
     {
      "when": "stage:lost-things:0",
-     "pages": [
+     "do": [
       {
-       "text": "Someone's things. Orwyn will know whose."
+       "say": [
+        "Someone's things. Orwyn will know whose."
+       ],
+       "who": "rowan",
+       "mood": "calm"
       }
      ]
     }
@@ -924,6 +1055,206 @@
    ]
   },
   {
+   "id": "ks-smooth-stone",
+   "at": "brindlemere#ks-smooth-stone",
+   "sprite": "keepsakes:smooth-stone",
+   "show": [
+    "not:used:ks-smooth-stone"
+   ],
+   "says": [
+    {
+     "once": true,
+     "pages": [
+      {
+       "text": "A flat grey stone, worn smooth by the mill-race."
+      }
+     ],
+     "do": [
+      {
+       "give": [
+        "smooth-stone"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ks-jays-feather",
+   "at": "brindlemere#ks-jays-feather",
+   "sprite": "keepsakes:jays-feather",
+   "show": [
+    "not:used:ks-jays-feather"
+   ],
+   "says": [
+    {
+     "once": true,
+     "pages": [
+      {
+       "text": "A jay's wing feather, barred bright blue."
+      }
+     ],
+     "do": [
+      {
+       "give": [
+        "jays-feather"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ks-thornreach-penny",
+   "at": "brindlemere#ks-thornreach-penny",
+   "sprite": "keepsakes:thornreach-penny",
+   "show": [
+    "not:used:ks-thornreach-penny"
+   ],
+   "says": [
+    {
+     "once": true,
+     "pages": [
+      {
+       "text": "A blackened copper coin. The city on it burned long ago."
+      }
+     ],
+     "do": [
+      {
+       "give": [
+        "thornreach-penny"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ks-old-horseshoe",
+   "at": "brindlemere#ks-old-horseshoe",
+   "sprite": "keepsakes:old-horseshoe",
+   "show": [
+    "not:used:ks-old-horseshoe"
+   ],
+   "says": [
+    {
+     "once": true,
+     "pages": [
+      {
+       "text": "A rusty horseshoe, three nails still in it."
+      }
+     ],
+     "do": [
+      {
+       "give": [
+        "old-horseshoe"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ks-corn-dolly",
+   "at": "brindlemere#ks-corn-dolly",
+   "sprite": "keepsakes:corn-dolly",
+   "show": [
+    "not:used:ks-corn-dolly"
+   ],
+   "says": [
+    {
+     "once": true,
+     "pages": [
+      {
+       "text": "A little figure plaited from last year's straw."
+      }
+     ],
+     "do": [
+      {
+       "give": [
+        "corn-dolly"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ks-carved-knight",
+   "at": "brindlemere#ks-carved-knight",
+   "sprite": "keepsakes:carved-knight",
+   "show": [
+    "not:used:ks-carved-knight"
+   ],
+   "says": [
+    {
+     "once": true,
+     "pages": [
+      {
+       "text": "A wooden knight the size of my thumb, her sword snapped off."
+      }
+     ],
+     "do": [
+      {
+       "give": [
+        "carved-knight"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ks-candle-stub",
+   "at": "brindlemere#ks-candle-stub",
+   "sprite": "keepsakes:candle-stub",
+   "show": [
+    "not:used:ks-candle-stub"
+   ],
+   "says": [
+    {
+     "once": true,
+     "pages": [
+      {
+       "text": "The stub of a beeswax dawn candle."
+      }
+     ],
+     "do": [
+      {
+       "give": [
+        "candle-stub"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ks-waystation-token",
+   "at": "brindlemere#ks-waystation-token",
+   "sprite": "keepsakes:waystation-token",
+   "show": [
+    "not:used:ks-waystation-token"
+   ],
+   "says": [
+    {
+     "once": true,
+     "pages": [
+      {
+       "text": "A wooden token stamped with a road and a star."
+      }
+     ],
+     "do": [
+      {
+       "give": [
+        "waystation-token"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
    "id": "maren-painting",
    "at": "maren-cottage#painting",
    "says": [
@@ -1047,6 +1378,18 @@
       {
        "text": "A bee is walking round the rim of one, very slowly, looking for a way in."
       }
+     ],
+     "do": [
+      {
+       "say": [
+        "I could eat a whole jar of that."
+       ],
+       "who": "rowan",
+       "mood": "calm"
+      },
+      {
+       "set-flag": "looked-honey"
+      }
      ]
     }
    ]
@@ -1078,6 +1421,18 @@
       },
       {
        "text": "The prices are chalked on a slate. Somebody has rubbed one out and written it lower."
+      }
+     ],
+     "do": [
+      {
+       "say": [
+        "Those apples look delicious."
+       ],
+       "who": "rowan",
+       "mood": "calm"
+      },
+      {
+       "set-flag": "looked-apples"
       }
      ]
     }
@@ -1111,6 +1466,18 @@
       {
        "text": "Something plops under the lily pads, and is gone."
       }
+     ],
+     "do": [
+      {
+       "say": [
+        "Something big lives in that pond. Everyone says so."
+       ],
+       "who": "rowan",
+       "mood": "calm"
+      },
+      {
+       "set-flag": "looked-pond"
+      }
      ]
     }
    ]
@@ -1142,6 +1509,18 @@
       },
       {
        "text": "Over the door, worn almost smooth, a carved cup and a loaf: the sign of a house that fed travellers."
+      }
+     ],
+     "do": [
+      {
+       "say": [
+        "A house that fed travellers. Old Hollis would know whose."
+       ],
+       "who": "rowan",
+       "mood": "calm"
+      },
+      {
+       "set-flag": "looked-waystation"
       }
      ]
     }

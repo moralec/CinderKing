@@ -24,6 +24,54 @@
     "sheet": "P scene 6: night"
    },
    "what": "the morning after the bell (the Prologue's last scene)"
+  },
+  "looked-apples": {
+   "set_by": {
+    "staging": "observations.apples: A on fenn-barrow (story/drafts/OBSERVATIONS.md)"
+   },
+   "what": "Rowan has looked at fenn-barrow: mabel-fenn's talk about it is open"
+  },
+  "got-apples": {
+   "set_by": {
+    "staging": "observations.apples: mabel-fenn's talk about fenn-barrow, once"
+   },
+   "what": "mabel-fenn has said it and given the reward"
+  },
+  "looked-pond": {
+   "set_by": {
+    "staging": "observations.pond: A on pond (story/drafts/OBSERVATIONS.md)"
+   },
+   "what": "Rowan has looked at pond: orwyn's talk about it is open"
+  },
+  "got-pond": {
+   "set_by": {
+    "staging": "observations.pond: orwyn's talk about pond, once"
+   },
+   "what": "orwyn has said it and given the reward"
+  },
+  "looked-waystation": {
+   "set_by": {
+    "staging": "observations.waystation: A on waystation-ruin (story/drafts/OBSERVATIONS.md)"
+   },
+   "what": "Rowan has looked at waystation-ruin: old-hollis's talk about it is open"
+  },
+  "got-waystation": {
+   "set_by": {
+    "staging": "observations.waystation: old-hollis's talk about waystation-ruin, once"
+   },
+   "what": "old-hollis has said it and given the reward"
+  },
+  "looked-honey": {
+   "set_by": {
+    "staging": "observations.honey: A on honey-jars (story/drafts/OBSERVATIONS.md)"
+   },
+   "what": "Rowan has looked at honey-jars: pella-thrushcombe's talk about it is open"
+  },
+  "got-honey": {
+   "set_by": {
+    "staging": "observations.honey: pella-thrushcombe's talk about honey-jars, once"
+   },
+   "what": "pella-thrushcombe has said it and given the reward"
   }
  }
 }

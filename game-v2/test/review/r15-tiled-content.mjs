@@ -34,7 +34,7 @@ T.must(/out/.test(badOut) && /door/.test(badOut), `a door whose out is "7" throw
 
 // --- the four real maps: walk grid, doors, exits, spots ---
 const expect = {
-  brindlemere: {w: 64, h: 44, doors: 11, exits: 4, spots: 21, blocks: 1},   // V2SG: + crossroads-sign, notice-sign; V2PP: + hollis-bench; 28 Nov: + the twelve village things (SCENERY.md)
+  brindlemere: {w: 64, h: 44, doors: 11, exits: 4, spots: 29, blocks: 1},   // V2SG: + crossroads-sign, notice-sign; V2PP: + hollis-bench; 28 Nov: + the twelve village things (SCENERY.md), the eight keepsakes (KEEPSAKES.md)
   'rowan-house': {w: 14, h: 11, doors: 1, exits: 0, spots: 5, blocks: 0},
   'brass-kettle': {w: 18, h: 14, doors: 4, exits: 0, spots: 2, blocks: 0},   // the painted room p04 (27 Nov): two doorway cells, two stairs
   'fenn-store': {w: 16, h: 12, doors: 2, exits: 0, spots: 3, blocks: 0},

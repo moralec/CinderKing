@@ -95,6 +95,38 @@
   "waystation-ruin": [
    54,
    40
+  ],
+  "ks-smooth-stone": [
+   26,
+   41
+  ],
+  "ks-jays-feather": [
+   40,
+   10
+  ],
+  "ks-thornreach-penny": [
+   10,
+   29
+  ],
+  "ks-old-horseshoe": [
+   11,
+   4
+  ],
+  "ks-corn-dolly": [
+   19,
+   12
+  ],
+  "ks-carved-knight": [
+   27,
+   13
+  ],
+  "ks-candle-stub": [
+   25,
+   2
+  ],
+  "ks-waystation-token": [
+   60,
+   37
   ]
  }
 }

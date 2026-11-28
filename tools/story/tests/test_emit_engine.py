@@ -162,7 +162,9 @@ class Pack(unittest.TestCase):
         return next(t for t in self.pack["things"] if t["id"] == tid)
 
     def test_scene0_opening(self):
-        self.assertEqual(self.pack["start"], [{"quest": "lost-things", "to": "on"}, {"cover": "prologue"}])
+        self.assertEqual(self.pack["start"][:2], [{"quest": "lost-things", "to": "on"}, {"cover": "prologue"}])
+        # then Rowan's reflection, with his face (STAGING "thoughts", the author 28 Nov)
+        self.assertEqual({k: v for k, v in self.pack["start"][2].items() if k != "say"}, {"who": "rowan", "mood": "calm"})
         pella = self.pack["talks"]["pella-thrushcombe"][-1]
         self.assertEqual(pella["greet"], ["Morning, Rowan. Up early, for once."])
         self.assertEqual([r["say"] for r in pella["replies"] if not r.get("when")],
@@ -196,7 +198,8 @@ class Pack(unittest.TestCase):
             self.assertTrue(found["once"])
             self.assertEqual(found["do"][0], {"quest": "lost-things", "to": "advance"})
             self.assertEqual(found["do"][1]["quest"], "lost-things")
-            self.assertEqual(th["says"][1]["pages"], [{"text": "Someone's things. Orwyn will know whose."}])
+            # Rowan's own thought, said as him with his face (STAGING "thoughts", 28 Nov)
+            self.assertEqual(th["says"][1]["do"][0], {"say": ["Someone's things. Orwyn will know whose."], "who": "rowan", "mood": "calm"})
 
     def test_scene3_the_key(self):
         t = self.talk("orwyn", "stage:lost-things:4")
@@ -204,7 +207,8 @@ class Pack(unittest.TestCase):
                                     "line": "Rowan received the Brass Key and a Moonpetal Draught."},
                                    {"quest": "lost-things", "to": "done"}])
         self.assertEqual(self.talk("elder-maren", "done:lost-things")["greet"], ["Your father's key? Well. Well, well."])
-        self.assertEqual({i["id"] for i in self.items["list"]}, {"moonpetal-draught", "fathers-note"})
+        # the Prologue's own items, and the keepsakes (STAGING "keepsakes", 28 Nov)
+        self.assertEqual({i["id"] for i in self.items["list"] if i.get("kind") != "keepsake"}, {"moonpetal-draught", "fathers-note"})
 
     def test_scene4_the_chest(self):
         ch = self.thing("fathers-chest")
@@ -285,7 +289,8 @@ class Pack(unittest.TestCase):
 
     def test_skip_only_on_a_leave_reply(self):
         p = copy.deepcopy(self.pack)
-        p["talks"]["old-hollis"][0]["replies"][0].pop("leave")
+        hollis = next(t for t in p["talks"]["old-hollis"] if t.get("replies"))   # (an observation's talk comes first, 28 Nov)
+        hollis["replies"][0].pop("leave")
         errs, _ = EE.validate(p, self.ctx(), self.items)
         self.assertTrue(any(".skip: true, on a leave reply with pages" in e for e in errs), errs)
 

@@ -30,13 +30,19 @@ import { openItems, openGear } from './pages/items.js';
 import { openSheet } from './pages/sheet.js';
 import { openShop } from './pages/shop.js';
 import { openCover, openBook } from './pages/reader.js';
+import { createHint } from './systems/hint.js';
+import { createAnimals } from './systems/animals.js';
 import { applyEffect, EFFECTS } from './core/effects.js';
 
 // onFrame: called every frame by the screen; ticks the clock and polls input.
 function onFrame() {
   clock.tick();
   input.poll();
+  for (const f of everyFrame) f();
 }
+
+// What runs every frame after the clock and input: the hint arrow (V2HA), the animals (V2AN).
+const everyFrame = [];
 
 // Module-scoped references so onFrame can see them.
 let clock, input, screen, text, draw, fx, content, state;
@@ -230,6 +236,13 @@ export async function start() {
   engine.battle = createBattle(engine);
   engine.defeat = createDefeat(engine);
   engine.hud = createHud(engine);
+  // the gold arrow over what A would use (author 28 Nov, mockup B; card V2HA)
+  engine.hint = createHint(engine);
+  everyFrame.push(() => engine.hint.update());
+  // the animals of the maps (CK-90; card V2AN): their data, their sheets, then every frame
+  engine.animals = createAnimals(engine, await screen.getJson('data/animals.json'));
+  await engine.animals.load();
+  everyFrame.push(() => engine.animals.update());
 
   // 9. Install the hook and mark ready.
   installHook(engine);

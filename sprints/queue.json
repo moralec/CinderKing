@@ -985,5 +985,19 @@
   "retries": 0,
   "stop_on_fail": true,
   "start_dir": "/home/moralec/Work/CinderKing/game-v2"
+ },
+ {
+  "round": "V2RV",
+  "folder": "v2-road-voice",
+  "theme": "engine v2: the road lines in Rowan's voice (a gate's who and mood)",
+  "steps": [
+   855
+  ],
+  "needs": [],
+  "check": "for t in plans/v2-road-voice/tests/step-*.mjs; do node $t || exit 1; done",
+  "cap": 60,
+  "retries": 0,
+  "stop_on_fail": true,
+  "start_dir": "/home/moralec/Work/CinderKing/game-v2"
  }
 ]

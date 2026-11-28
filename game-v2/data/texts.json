@@ -235,5 +235,6 @@
   "found": "You find {items}.",
   "level": "Lv {level}",
   "ac": "AC {ac}"
- }
+ },
+ "keepsakes": "Keepsakes {n}/{all}"
 }
