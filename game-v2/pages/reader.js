@@ -31,6 +31,7 @@ export async function openBook(engine, { shelf, text }) {
 
   // ---- the shelf view ----
   function drawShelf() {
+    destroyAll();
     drawRect(0, 0, 320, 240, K.table);
     drawRect(...H.frame, K.brown);
     drawRect(...H.paper, K.paper);
