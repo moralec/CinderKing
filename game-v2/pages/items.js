@@ -167,7 +167,21 @@ function openPage(engine, modeName, title, onlyGear) {
   // Write the box text (keys line)
   function writeBox() {
     lines[0].set(T.look);
-    lines[1].set('');
+    // Keepsake count: only on the Items page (not Gear), when the bag holds any keepsakes
+    if (!onlyGear) {
+      const all = Object.values(items).filter((it) => it.kind === 'keepsake').length;
+      let n = 0;
+      for (const id of Object.keys(state.bag)) {
+        if (items[id] && items[id].kind === 'keepsake') n++;
+      }
+      if (n > 0) {
+        lines[1].set(T.keepsakes.replace('{n}', n).replace('{all}', all));
+      } else {
+        lines[1].set('');
+      }
+    } else {
+      lines[1].set('');
+    }
     lines[2].set('');
   }
 

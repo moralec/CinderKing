@@ -85,6 +85,9 @@ export function rows(state, items) {
     bag.push({id, name: data.name, count: state.bag[id], worn: false, kind: data.kind});
   }
   worn.sort((a, b) => a.name.localeCompare(b.name));
-  bag.sort((a, b) => a.name.localeCompare(b.name));
-  return [...worn, ...bag];
+  const other = bag.filter((r) => r.kind !== 'keepsake');
+  const keep = bag.filter((r) => r.kind === 'keepsake');
+  other.sort((a, b) => a.name.localeCompare(b.name));
+  keep.sort((a, b) => a.name.localeCompare(b.name));
+  return [...worn, ...other, ...keep];
 }
