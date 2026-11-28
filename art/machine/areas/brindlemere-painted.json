@@ -64,7 +64,7 @@
    4,
    27,
    8,
-   31
+   30
   ],
   "house:watermill": [
    18,
@@ -457,6 +457,18 @@
   [
    63,
    43
+  ],
+  [
+   4,
+   31
+  ],
+  [
+   6,
+   31
+  ],
+  [
+   8,
+   31
   ]
  ],
  "open": [
@@ -601,8 +613,7 @@
  },
  "spots_on_solid": {
   "crossroads-sign": "the signpost at the crossroads (CK-163, card V2SG): its post is solid; Rowan reads it with A from a cell beside it (36,30 / 35,31 / 37,31 side cells or 36,32)",
-  "notice-sign": "the notice board by Fenn's (CK-163, card V2SG): its post is solid; Rowan reads it with A from 55,20 below it",
-  "hollis-bench": "Old Hollis at the bench under his hut's window (card V2PP; the Prologue script: \"on the bench by his hut\"): the bench is a solid cell of the hut (house:hollis); Rowan talks to him with A from the lane cell below it, 5,32"
+  "notice-sign": "the notice board by Fenn's (CK-163, card V2SG): its post is solid; Rowan reads it with A from 55,20 below it"
  },
  "paths": {
   "min": 0.5,
@@ -653,5 +664,5 @@
  },
  "block": "east-gate",
  "fields_zone": "wheat",
- "note_places": "The painted Brindlemere (whole-map painting w1, patched: art/machine/out/brindlemere/p01-painted; marked by art/machine/mark_area.py from art/machine/areas/brindlemere-painted.json, 27 Nov). In the game since 27 Nov (the author: \"yes please\"); every painted path is walkable (mark_area.py's path check). Same door targets, block, zone name and spots as brindlemere.json; no spot moved: every one is still on a walkable, reachable cell of the painting with no over-layer pixel on it (reeds 28,30 = the bank at the east reed clump's south foot; pond-bench 10,26 = beside the repainted bench at 8..9,26)."
+ "note_places": "The painted Brindlemere (whole-map painting w1, patched: art/machine/out/brindlemere/p01-painted; marked by art/machine/mark_area.py from art/machine/areas/brindlemere-painted.json, 27 Nov). In the game since 27 Nov (the author: \"yes please\"); every painted path is walkable (mark_area.py's path check). Same door targets, block, zone name and spots as brindlemere.json; no spot moved: every one is still on a walkable, reachable cell of the painting with no over-layer pixel on it (reeds 28,30 = the bank at the east reed clump's south foot; pond-bench 10,26 = beside the repainted bench at 8..9,26). hollis-bench 5,31 (28 Nov, card V2PP): the bench under Hollis's window; the hut's box house:hollis ends at row 30 and its row 31 is solid cell by cell (4, 6, 8; the door 7) so the bench is a walkable tile of its own, where Old Hollis stands (a person stands on a tile of their own: suite data.placed); Rowan talks to him from 5,32 below."
 }
