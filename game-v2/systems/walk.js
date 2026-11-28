@@ -1,6 +1,7 @@
 /** systems/walk.js – the walking mode (step 540: enter, refresh, busy, mode). */
 
 import { placesOn, thingsOn, gateFor, lockFor, closedBlocks, lightFor, entryFor, talkFor, lineFor, repliesFor, encounterFor } from '../core/story.js';
+import { derive } from '../core/hero.js';
 import { doorAt, exitAt, zonesAt, counterAt } from '../core/tiled.js';
 import { resolve } from '../core/content.js';
 import { setAt, markUsed, turn, setTurn, markAsked } from '../core/state.js';
@@ -435,7 +436,14 @@ export function createWalk(engine) {
           if (enc !== null && engine.rng.chance(enc.rate)) {
             const foe = enc.foes[engine.rng.int(enc.foes.length)];
             fought = true;
-            await engine.battle.fight(foe, { backdrop: enc.backdrop ?? null });
+            const levelBefore = state.hero.level;
+            const result = await engine.battle.fight(foe, { backdrop: enc.backdrop ?? null });
+            if (result === 'won') engine.triggers.fire('win', { foe });
+            if (state.hero.level > levelBefore) engine.triggers.fire('level', { level: state.hero.level });
+            if (result !== 'lost') {
+              const maxHp = derive(state.hero, engine.content.items, engine.content.srd.rules).maxHp;
+              if ((state.hero.hp ?? maxHp) * 2 <= maxHp) engine.triggers.fire('hurt', {});
+            }
             // a lost fight may have moved him home: work the map out again, refresh the HUD (gold, XP), fade in if left black
             await afterScript();
           }

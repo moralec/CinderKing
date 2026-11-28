@@ -315,15 +315,17 @@ export function encounterFor(pack, mapId, zoneNames, state) {
 
 /**
  * Return the triggers of `pack.triggers` that match, in pack order.
- * `kind` is one of `'enter'` or `'wear'` (any other throws).
+ * `kind` is one of `'enter'`, `'wear'`, `'win'`, `'level'`, or `'hurt'`
+ * (any other throws).
  * `detail` shape depends on kind:
  *   `'enter'`: `{map, from}`
  *   `'wear'`: `{item}`
+ *   `'win'`, `'level'`, `'hurt'`: no detail fields needed.
  * A trigger is included when its `when` is true and it is not
  * (`once` and `isUsed(state, trigger.id)`).
  */
 export function triggersFor(pack, kind, detail, state) {
-  if (kind !== 'enter' && kind !== 'wear') {
+  if (!['enter', 'wear', 'win', 'level', 'hurt'].includes(kind)) {
     throw new Error('unknown trigger kind: "' + kind + '"');
   }
   const trigs = pack.triggers;
