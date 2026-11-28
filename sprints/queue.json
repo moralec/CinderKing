@@ -1,0 +1,918 @@
+[
+ {
+  "round": "CK122",
+  "folder": "ck122-kettle-cellar",
+  "theme": "card CK-122: Brindlemere V2.1, the cellar from inside the Kettle, Pella at her bar (light)",
+  "steps": [
+   310,
+   311,
+   312
+  ],
+  "cap": 60,
+  "needs": []
+ },
+ {
+  "round": "CK71A",
+  "folder": "ck71a-prologue-exits",
+  "theme": "card CK-71, first slice: the town's exits closed in the Prologue with a line you can read (light)",
+  "steps": [
+   300,
+   301,
+   302,
+   303,
+   304,
+   305
+  ],
+  "cap": 60,
+  "needs": [
+   "CK122"
+  ]
+ },
+ {
+  "round": "CK121",
+  "folder": "ck121-quest-item-note",
+  "theme": "card CK-121: quest items say what they are for, in Rowan's voice (light)",
+  "steps": [
+   306,
+   307,
+   308,
+   309
+  ],
+  "cap": 60,
+  "needs": []
+ },
+ {
+  "round": "CK77",
+  "folder": "ck77-start-menu",
+  "theme": "card CK-77: the Start menu deep dive: Credits on the title, the seven entries, a narrow list over the map (light)",
+  "steps": [
+   260,
+   261,
+   262,
+   263
+  ],
+  "cap": 60,
+  "needs": []
+ },
+ {
+  "round": "CK81",
+  "folder": "ck81-save-page",
+  "theme": "card CK-81: the Save page: play time, the summary box, 'Record your journey here?' (light)",
+  "steps": [
+   270,
+   271
+  ],
+  "cap": 60,
+  "needs": [
+   "CK77"
+  ]
+ },
+ {
+  "round": "CK59",
+  "folder": "ck59-party-page",
+  "theme": "card CK-59: the Party page says how Rowan's numbers are made (light)",
+  "steps": [
+   280,
+   281,
+   282,
+   283
+  ],
+  "cap": 60,
+  "needs": [
+   "CK77"
+  ]
+ },
+ {
+  "round": "CK80",
+  "folder": "ck80-quest-journal",
+  "theme": "card CK-80: the Quest journal, Rowan's notes, faces, the chapter's cover (light)",
+  "steps": [
+   290,
+   291,
+   292,
+   293
+  ],
+  "cap": 60,
+  "needs": [
+   "CK77"
+  ]
+ },
+ {
+  "round": "CK15",
+  "folder": "ck15-map-screen",
+  "theme": "card CK-15: the Map screen: the painted world map, one cell per area, Rowan, the flag, the open lands, a cursor (light)",
+  "steps": [
+   330,
+   331,
+   332,
+   333,
+   334,
+   335,
+   336,
+   337
+  ],
+  "cap": 90,
+  "needs": [
+   "CK77",
+   "CK71A"
+  ]
+ },
+ {
+  "round": "CK74",
+  "folder": "ck74-crypt-floor1",
+  "theme": "card CK-74: Hollow Crypt V2.0: floor 1 from the map machine, with its torch light (light; layout card)",
+  "steps": [
+   340,
+   341,
+   342,
+   343
+  ],
+  "cap": 75,
+  "needs": [
+   "CK122"
+  ]
+ },
+ {
+  "round": "CK80B",
+  "folder": "ck80b-quest-journal",
+  "theme": "card CK-80, second try: the Quest journal on the new Start menu (light)",
+  "steps": [
+   290,
+   291,
+   292,
+   293
+  ],
+  "cap": 60,
+  "needs": [
+   "CK77"
+  ],
+  "satisfies": [
+   "CK80"
+  ]
+ },
+ {
+  "round": "CK75",
+  "folder": "ck75-highmarrow-v2",
+  "theme": "card CK-75: Highmarrow V2.0, the hill town on its 64 x 48 map, one road up from the south (light)",
+  "steps": [
+   350,
+   351,
+   352,
+   353
+  ],
+  "cap": 75,
+  "needs": [
+   "CK80B"
+  ]
+ },
+ {
+  "round": "CK132",
+  "folder": "ck132-highmarrow-houses",
+  "theme": "card CK-132: Highmarrow V2.1, the houses repainted in the wall's limestone and grey slate (light; two pictures copied)",
+  "steps": [
+   354
+  ],
+  "cap": 30,
+  "needs": [
+   "CK75"
+  ]
+ },
+ {
+  "round": "CK133",
+  "folder": "ck133-highmarrow-variety",
+  "theme": "card CK-133: Highmarrow V2.2, twelve designs of house instead of four (light; two pictures copied)",
+  "steps": [
+   355
+  ],
+  "cap": 30,
+  "needs": [
+   "CK132"
+  ]
+ },
+ {
+  "round": "CK136",
+  "folder": "ck136-rowan-v2",
+  "theme": "cards CK-136 + CK-138: Rowan v2 in his 8 looks (light; nine pictures copied)",
+  "steps": [
+   356
+  ],
+  "cap": 30,
+  "needs": [
+   "CK133"
+  ]
+ },
+ {
+  "round": "CK141",
+  "folder": "ck141-bag-fixes",
+  "theme": "card CK-141: the bag works (empty bag message, the Items list panel) and the Gear page shows the new Rowan (light; three small code steps)",
+  "steps": [
+   357,
+   358,
+   359
+  ],
+  "cap": 45,
+  "needs": [
+   "CK136"
+  ]
+ },
+ {
+  "round": "CK143",
+  "folder": "ck143-rowan-face",
+  "theme": "card CK-142: Rowan v3, drawn by Retro Diffusion like the other characters (light; nine pictures copied, one look for every outfit)",
+  "steps": [
+   360
+  ],
+  "cap": 30,
+  "needs": [
+   "CK141"
+  ]
+ },
+ {
+  "round": "CK71B",
+  "folder": "ck71b-prologue-gates",
+  "theme": "card CK-71: the Prologue's gates as the script has them: the roads say Rowan's thoughts, Maren's and Pella's missions wait for Orwyn's, Maren's Scene 0 lines (light; one data step, three small code steps)",
+  "steps": [
+   361,
+   362,
+   363,
+   364
+  ],
+  "cap": 60,
+  "needs": [
+   "CK143"
+  ]
+ },
+ {
+  "round": "CK96A",
+  "folder": "ck96a-talk-box",
+  "theme": "card CK-96: one conversation box for everyone: portraits, a sentence a row, Rowan's replies with a cursor; Pella's Scene 0 talk (light; pictures, two data lines, a new file in five blocks, one line of ending.js)",
+  "steps": [
+   365,
+   366,
+   367,
+   368,
+   369,
+   370,
+   371,
+   372
+  ],
+  "cap": 75,
+  "needs": [
+   "CK71B"
+  ]
+ },
+ {
+  "round": "CK148A",
+  "folder": "ck148a-orwyn-v2",
+  "theme": "card CK-148: Orwyn's lost things v2, Scenes 1-3 of the approved script: his lines and talks, the hints, the counter in words, the journal, the handover (light; three data steps, eight small code steps)",
+  "steps": [
+   373,
+   374,
+   375,
+   376,
+   377,
+   378,
+   379,
+   380,
+   381,
+   382,
+   383
+  ],
+  "cap": 90,
+  "needs": [
+   "CK96A"
+  ]
+ },
+ {
+  "round": "CK148B",
+  "folder": "ck148a-orwyn-v2",
+  "theme": "card CK-148, second try (the first ran out of time at step 382): Orwyn's lost things v2, Scenes 1-3 of the approved script: his lines and talks, the hints, the counter in words, the journal, the handover (light; three data steps, eight small code steps)",
+  "steps": [
+   373,
+   374,
+   375,
+   376,
+   377,
+   378,
+   379,
+   380,
+   381,
+   382,
+   383
+  ],
+  "cap": 150,
+  "needs": [
+   "CK96A"
+  ],
+  "satisfies": [
+   "CK148A",
+   "CK148"
+  ]
+ },
+ {
+  "round": "CK148C",
+  "folder": "ck148a-orwyn-v2",
+  "theme": "card CK-148, third try (step 378's test also wanted step 379's long pages; fixed): Orwyn's lost things v2, Scenes 1-3 of the approved script: his lines and talks, the hints, the counter in words, the journal, the handover (light; three data steps, eight small code steps)",
+  "steps": [
+   373,
+   374,
+   375,
+   376,
+   377,
+   378,
+   379,
+   380,
+   381,
+   382,
+   383
+  ],
+  "cap": 150,
+  "needs": [
+   "CK96A"
+  ],
+  "satisfies": [
+   "CK148A",
+   "CK148B",
+   "CK148"
+  ]
+ },
+ {
+  "round": "CK161A",
+  "folder": "ck161a-screen",
+  "theme": "card CK-161, part A: every screen number in js/screen.js (no visible change), then 320 x 240 (light; 17 small steps, exact code)",
+  "steps": [
+   384,
+   385,
+   386,
+   387,
+   388,
+   389,
+   390,
+   391,
+   392,
+   393,
+   394,
+   395,
+   396,
+   397,
+   398,
+   399,
+   400
+  ],
+  "cap": 150,
+  "needs": [
+   "CK148"
+  ]
+ },
+ {
+  "round": "CK161B",
+  "folder": "ck161b-hud",
+  "theme": "card CK-161, part B: the map fills the screen, the HUD (heart, star, pin, coin), the whole portraits, the character sheet, Rowan in battle (light; 6 steps, exact code)",
+  "steps": [
+   401,
+   402,
+   403,
+   404,
+   405,
+   406
+  ],
+  "cap": 90,
+  "needs": [
+   "CK161A"
+  ]
+ },
+ {
+  "round": "V2CA",
+  "folder": "v2-core-a",
+  "theme": "engine v2, card A: the pure core (rng, clock, state, bag), six steps (light)",
+  "steps": [
+   409,
+   410,
+   411,
+   412,
+   413,
+   414
+  ],
+  "cap": 90,
+  "needs": [],
+  "start_dir": "/home/moralec/Work/CinderKing/game-v2",
+  "check": "for t in plans/v2-core-a/tests/step-*.mjs; do node $t || exit 1; done",
+  "retries": 0,
+  "stop_on_fail": true
+ },
+ {
+  "round": "V2CB",
+  "folder": "v2-core-b",
+  "theme": "engine v2, card B: engine-v2 (light)",
+  "steps": [
+   415,
+   416,
+   417
+  ],
+  "cap": 90,
+  "needs": [],
+  "start_dir": "/home/moralec/Work/CinderKing/game-v2",
+  "check": "for t in plans/v2-core-b/tests/step-*.mjs; do node $t || exit 1; done",
+  "retries": 0,
+  "stop_on_fail": true
+ },
+ {
+  "round": "V2CE",
+  "folder": "v2-core-e",
+  "theme": "engine v2, card E: engine-v2 (light)",
+  "steps": [
+   460,
+   461,
+   462,
+   463,
+   464,
+   465,
+   466,
+   467
+  ],
+  "cap": 90,
+  "needs": [],
+  "start_dir": "/home/moralec/Work/CinderKing/game-v2",
+  "check": "for t in plans/v2-core-e/tests/step-*.mjs; do node $t || exit 1; done",
+  "retries": 0,
+  "stop_on_fail": true
+ },
+ {
+  "round": "V2CD",
+  "folder": "v2-core-d",
+  "theme": "engine v2, card D: hero rules and story effects (light)",
+  "steps": [
+   449,
+   440,
+   441,
+   442,
+   443,
+   444,
+   445,
+   446,
+   447,
+   448
+  ],
+  "cap": 90,
+  "needs": [
+   "V2CE"
+  ],
+  "start_dir": "/home/moralec/Work/CinderKing/game-v2",
+  "check": "for t in plans/v2-core-d/tests/step-*.mjs; do node $t || exit 1; done",
+  "retries": 0,
+  "stop_on_fail": true
+ },
+ {
+  "round": "V2CC",
+  "folder": "v2-core-c",
+  "theme": "engine v2, card C: text fitting, shop rules, the rng fix, battle rules (light)",
+  "steps": [
+   420,
+   421,
+   422,
+   423,
+   424,
+   425,
+   426,
+   427
+  ],
+  "cap": 90,
+  "needs": [
+   "V2CD"
+  ],
+  "start_dir": "/home/moralec/Work/CinderKing/game-v2",
+  "check": "for t in plans/v2-core-c/tests/step-*.mjs; do node $t || exit 1; done",
+  "retries": 0,
+  "stop_on_fail": true
+ },
+ {
+  "round": "V2WA",
+  "folder": "v2-walk-a",
+  "theme": "engine v2, walk A: map reader, data loader, map, people (light)",
+  "steps": [
+   520,
+   521,
+   522,
+   523,
+   524,
+   525,
+   526,
+   527,
+   528
+  ],
+  "cap": 120,
+  "needs": [
+   "V2BB"
+  ],
+  "start_dir": "/home/moralec/Work/CinderKing/game-v2",
+  "check": "for t in plans/v2-walk-a/tests/step-*.mjs; do node $t || exit 1; done",
+  "retries": 0,
+  "stop_on_fail": true
+ },
+ {
+  "round": "V2WB",
+  "folder": "v2-walk-b",
+  "theme": "engine v2, walk B: walking and doors, page parts, the HUD (light)",
+  "steps": [
+   540,
+   541,
+   542,
+   543,
+   544,
+   545,
+   546
+  ],
+  "cap": 120,
+  "needs": [
+   "V2WA"
+  ],
+  "start_dir": "/home/moralec/Work/CinderKing/game-v2",
+  "check": "for t in plans/v2-walk-b/tests/step-*.mjs; do node $t || exit 1; done",
+  "retries": 0,
+  "stop_on_fail": true
+ },
+ {
+  "round": "V2CF",
+  "folder": "v2-core-f",
+  "theme": "engine v2, card F: gold kept exactly to the hundredth (light)",
+  "steps": [
+   571
+  ],
+  "cap": 30,
+  "needs": [
+   "V2WB"
+  ],
+  "start_dir": "/home/moralec/Work/CinderKing/game-v2",
+  "check": "node plans/v2-core-f/tests/step-571.mjs",
+  "retries": 0,
+  "stop_on_fail": true
+ },
+ {
+  "round": "V2BB",
+  "folder": "v2-base-b",
+  "theme": "engine v2, base B: drawing, fades, input, the hook, boot, page and bundle (light)",
+  "steps": [
+   486,
+   487,
+   488,
+   489,
+   490,
+   491,
+   492,
+   493,
+   494
+  ],
+  "cap": 120,
+  "needs": [],
+  "start_dir": "/home/moralec/Work/CinderKing/game-v2",
+  "check": "for t in plans/v2-base-b/tests/step-*.mjs; do node $t || exit 1; done",
+  "retries": 0,
+  "stop_on_fail": true
+ },
+ {
+  "round": "V2TA",
+  "folder": "v2-talk-a",
+  "theme": "engine v2, talk A: the script runner, the conversation box (light)",
+  "steps": [
+   580,
+   581,
+   582,
+   583,
+   584,
+   585
+  ],
+  "cap": 120,
+  "needs": [
+   "V2CF"
+  ],
+  "retries": 0,
+  "stop_on_fail": true,
+  "start_dir": "/home/moralec/Work/CinderKing/game-v2",
+  "check": "for t in plans/v2-talk-a/tests/step-*.mjs; do node $t || exit 1; done"
+ },
+ {
+  "round": "V2TB2",
+  "folder": "v2-talk-b",
+  "theme": "engine v2, talk B: triggers, A on people and things, the overlay tint, boot part 2, hook part 2 (light)",
+  "steps": [
+   600,
+   601,
+   602,
+   603,
+   604,
+   605,
+   606,
+   607
+  ],
+  "cap": 120,
+  "needs": [],
+  "retries": 0,
+  "stop_on_fail": true,
+  "start_dir": "/home/moralec/Work/CinderKing/game-v2",
+  "check": "for t in plans/v2-talk-b/tests/step-*.mjs; do node $t || exit 1; done"
+ },
+ {
+  "round": "V2PA2",
+  "folder": "v2-pages-a",
+  "theme": "engine v2, pages A: saving, the menu, items (light)",
+  "steps": [
+   640,
+   641,
+   642,
+   643,
+   644,
+   645,
+   646
+  ],
+  "cap": 150,
+  "needs": [
+   "V2TB2"
+  ],
+  "retries": 0,
+  "stop_on_fail": true,
+  "start_dir": "/home/moralec/Work/CinderKing/game-v2",
+  "check": "for t in plans/v2-pages-a/tests/step-*.mjs; do node $t || exit 1; done"
+ },
+ {
+  "round": "V2PB2",
+  "folder": "v2-pages-b",
+  "theme": "engine v2, pages B: sheet, shop, title, reader (light)",
+  "steps": [
+   650,
+   651,
+   652,
+   653,
+   654,
+   655,
+   656,
+   657,
+   658,
+   659,
+   660
+  ],
+  "cap": 150,
+  "needs": [
+   "V2PA2"
+  ],
+  "retries": 0,
+  "stop_on_fail": true,
+  "start_dir": "/home/moralec/Work/CinderKing/game-v2",
+  "check": "for t in plans/v2-pages-b/tests/step-*.mjs; do node $t || exit 1; done"
+ },
+ {
+  "round": "V2XA2",
+  "folder": "v2-battle-a",
+  "theme": "engine v2, battle A: battle and defeat (light)",
+  "steps": [
+   670,
+   671,
+   672,
+   673,
+   674,
+   675
+  ],
+  "cap": 150,
+  "needs": [
+   "V2PB2"
+  ],
+  "retries": 0,
+  "stop_on_fail": true,
+  "start_dir": "/home/moralec/Work/CinderKing/game-v2",
+  "check": "for t in plans/v2-battle-a/tests/step-*.mjs; do node $t || exit 1; done"
+ },
+ {
+  "round": "V2MA2",
+  "folder": "v2-m4-a",
+  "theme": "engine v2, M4 wiring: sound, rain and lightning, menu from walking, New game/Continue, the hook's actions (light)",
+  "steps": [
+   690,
+   691,
+   692,
+   693,
+   694,
+   695,
+   696,
+   697,
+   698,
+   699,
+   700,
+   701,
+   702,
+   703,
+   704
+  ],
+  "cap": 150,
+  "needs": [
+   "V2XA2"
+  ],
+  "retries": 0,
+  "stop_on_fail": true,
+  "start_dir": "/home/moralec/Work/CinderKing/game-v2",
+  "check": "for t in plans/v2-m4-a/tests/step-*.mjs; do node $t || exit 1; done"
+ },
+ {
+  "round": "V2SP2",
+  "folder": "v2-shop-packs",
+  "theme": "engine v2, shop packs: no price under 1 gp, packs for supplies, weapons 1 gp (light)",
+  "steps": [
+   761,
+   762,
+   763
+  ],
+  "cap": 60,
+  "needs": [],
+  "retries": 0,
+  "stop_on_fail": true,
+  "start_dir": "/home/moralec/Work/CinderKing/game-v2",
+  "check": "for t in plans/v2-shop-packs/tests/step-*.mjs; do node $t || exit 1; done"
+ },
+ {
+  "round": "V2IC",
+  "folder": "v2-items-card",
+  "theme": "engine v2: item cards (A on an item opens its page), icons, the shop opens the same card (light)",
+  "steps": [
+   770,
+   771,
+   772,
+   773,
+   774,
+   775,
+   776,
+   777
+  ],
+  "cap": 150,
+  "needs": [],
+  "retries": 0,
+  "stop_on_fail": true,
+  "start_dir": "/home/moralec/Work/CinderKing/game-v2",
+  "check": "for t in plans/v2-items-card/tests/step-*.mjs; do node $t || exit 1; done"
+ },
+ {
+  "round": "V2JF",
+  "folder": "v2-journal-faces",
+  "theme": "engine v2: the quest journal with faces, one quest a page (light)",
+  "steps": [
+   778,
+   779,
+   780
+  ],
+  "cap": 150,
+  "needs": [
+   "V2IC"
+  ],
+  "retries": 0,
+  "stop_on_fail": true,
+  "start_dir": "/home/moralec/Work/CinderKing/game-v2",
+  "check": "for t in plans/v2-journal-faces/tests/step-*.mjs; do node $t || exit 1; done"
+ },
+ {
+  "round": "V2CH",
+  "folder": "v2-chronicle",
+  "theme": "engine v2: the red-ribbon chronicle page (light)",
+  "steps": [
+   781,
+   782,
+   783
+  ],
+  "cap": 150,
+  "needs": [
+   "V2JF"
+  ],
+  "retries": 0,
+  "stop_on_fail": true,
+  "start_dir": "/home/moralec/Work/CinderKing/game-v2",
+  "check": "for t in plans/v2-chronicle/tests/step-*.mjs; do node $t || exit 1; done"
+ },
+ {
+  "round": "V2SF",
+  "folder": "v2-small-fixes-a",
+  "theme": "engine v2: small fixes A (brown names, flush wrapping, hold B to run)",
+  "steps": [
+   800,
+   801,
+   802,
+   803,
+   804,
+   805,
+   806
+  ],
+  "needs": [
+   "V2CH"
+  ],
+  "check": "for t in plans/v2-small-fixes-a/tests/step-*.mjs; do node $t || exit 1; done",
+  "cap": 150,
+  "retries": 0,
+  "stop_on_fail": true,
+  "start_dir": "/home/moralec/Work/CinderKing/game-v2"
+ },
+ {
+  "round": "V2SG",
+  "folder": "v2-signs",
+  "theme": "engine v2: the village signs",
+  "steps": [
+   810,
+   811
+  ],
+  "needs": [
+   "V2SF"
+  ],
+  "check": "for t in plans/v2-signs/tests/step-*.mjs; do node $t || exit 1; done",
+  "cap": 150,
+  "retries": 0,
+  "stop_on_fail": true,
+  "start_dir": "/home/moralec/Work/CinderKing/game-v2"
+ },
+ {
+  "round": "V2RA",
+  "folder": "v2-replies-once",
+  "theme": "engine v2: a reply asked once goes, or gives way to a follow-up",
+  "steps": [
+   820,
+   821,
+   822,
+   823,
+   824
+  ],
+  "needs": [],
+  "check": "for t in plans/v2-replies-once/tests/step-*.mjs; do node $t || exit 1; done",
+  "cap": 150,
+  "retries": 0,
+  "stop_on_fail": true,
+  "start_dir": "/home/moralec/Work/CinderKing/game-v2"
+ },
+ {
+  "round": "V2PP2",
+  "folder": "v2-prologue-pass",
+  "theme": "engine v2: the Prologue pass (Old Hollis's tale left with B, the morning light)",
+  "steps": [
+   830,
+   831,
+   832
+  ],
+  "needs": [
+   "V2RA2"
+  ],
+  "check": "for t in plans/v2-prologue-pass/tests/step-*.mjs; do node $t || exit 1; done",
+  "cap": 150,
+  "retries": 0,
+  "stop_on_fail": true,
+  "start_dir": "/home/moralec/Work/CinderKing/game-v2"
+ },
+ {
+  "round": "V2RA2",
+  "folder": "v2-replies-once",
+  "theme": "engine v2: a reply asked once goes, or gives way to a follow-up",
+  "steps": [
+   820,
+   821,
+   822,
+   823,
+   824
+  ],
+  "needs": [],
+  "check": "for t in plans/v2-replies-once/tests/step-*.mjs; do node $t || exit 1; done",
+  "cap": 150,
+  "retries": 0,
+  "stop_on_fail": true,
+  "start_dir": "/home/moralec/Work/CinderKing/game-v2"
+ },
+ {
+  "round": "V2PP3",
+  "folder": "v2-say-errors",
+  "theme": "engine v2: say rejects again when a page cannot be drawn (a regression of V2PP2)",
+  "steps": [
+   833
+  ],
+  "needs": [
+   "V2PP2"
+  ],
+  "check": "for t in plans/v2-say-errors/tests/step-*.mjs; do node $t || exit 1; done",
+  "cap": 60,
+  "retries": 0,
+  "stop_on_fail": true,
+  "start_dir": "/home/moralec/Work/CinderKing/game-v2"
+ },
+ {
+  "round": "V2BR",
+  "folder": "v2-book-reader",
+  "theme": "engine v2: the open-book reader of the approved mock-up, with book 1's 12 chapters and their pictures",
+  "steps": [
+   792,
+   793,
+   790,
+   791,
+   795,
+   796,
+   797,
+   798
+  ],
+  "needs": [
+   "V2PP3"
+  ],
+  "check": "for t in plans/v2-book-reader/tests/step-*.mjs; do node $t || exit 1; done",
+  "cap": 150,
+  "retries": 0,
+  "stop_on_fail": true,
+  "start_dir": "/home/moralec/Work/CinderKing/game-v2"
+ }
+]

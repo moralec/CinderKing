@@ -193,10 +193,10 @@ ASSUMED = [
     "encounters: the wheat zone (the places file's fields) of brindlemere, rate from the sheet's \"about one in 8-10 "
     "steps\" (1/9), foes [\"rat\"] as a stand-in: the Prologue's foe list is not decided",
     "Maren's hand-over ends with the cover \"ch1\" (the sheet's cover event, when Rowan takes Maren's mission)",
-    "the bookshelf's three books open the books of the sheet (data/books.json; ids book-aldermoor, "
-    "book-wardens-greenway, book-hearth) by their titles: {\"open\": \"book\", \"with\": {\"text\": <id>}}",
-    "the books are in the reader's shape (D30, pages/reader.js) in the pack's `texts` ({id: {title, blurb, chapters: "
-    "[{title, pages: [text]}]}}, the sheet's note as the blurb, each chapter one page) and in data/books.json ({\"books\": 1, "
+    "the bookshelf opens the reader's shelf of the sheet's books in order (data/books.json; ids book-aldermoor, "
+    "book-wardens-greenway, book-hearth): {\"open\": \"book\", \"with\": {\"shelf\": [<id>...]}} (card V2BR)",
+    "the books are in the reader's shape (card V2BR, pages/reader.js) in the pack's `texts` ({id: {title, blurb, chapters: "
+    "[{title, paras, pic?}]}}, the sheet's note as the blurb; book 1's chapters with their pictures) and in data/books.json ({\"books\": 1, "
     "\"ask\", \"back\", \"mark\", \"list\": [{id, title, blurb, chapters}]}): the reader reads the pack's; the file "
     "keeps them game-wide for later chapters",
     "items: fathers-note kind note, icon ui:note; moonpetal-draught kind potion, icon ui:bottle",
@@ -847,15 +847,18 @@ class Emitter:
                     if rp:
                         do.append({"say": rp})
                     do += self.effect(r.get("effect"), PR)
-                    book = self.book_by_title.get(x["say"]) if tid == "bookshelf" else None
-                    if book:
-                        do.append({"open": "book", "with": {"text": book}})
-                    elif tid == "bookshelf":
+                    if tid == "bookshelf" and x["say"] not in self.book_by_title:
                         self.errors.append(f"{PR}: the book \"{x['say']}\" is not in the sheet's books")
                     if do:
                         x["do"] = do
                     reps.append(x)
                 e["choice"] = reps
+                if tid == "bookshelf":
+                    # the reader's own shelf page picks the book (card V2BR): no choice box, the books in the sheet's order
+                    e.pop("ask", None)
+                    e.pop("choice")
+                    e["do"] = [{"open": "book", "with": {"shelf": [self.book_by_title[r["say"]] for r in reps
+                                                                  if r["say"] in self.book_by_title]}}]
             do = self.effect(s.get("effect"), PS)
             if do:
                 e["do"] = do
@@ -874,7 +877,7 @@ class Emitter:
         out["says"] = ordered
         what = {"fathers-chest": "the chest (empty line first; opens with has:brass-key: take the key, give the gear and the note, set chest-opened; the locked line while not:has:brass-key)",
                 "hearth": "the hearth (Eat: a line and heal full / Not now) on the storm night",
-                "bookshelf": "the bookshelf: Which book? a choice of three books, each opening its book in the reader (data/books.json)",
+                "bookshelf": "the bookshelf: the reader's shelf page of the three books (data/books.json; card V2BR)",
                 "bed": "the bed: Go to sleep? Yes runs p6-night / Not yet, on the storm night"}.get(tid, f"the object {tid}")
         self.became(sn, f"{what} at {out['at']}")
         return out
@@ -956,16 +959,34 @@ class Emitter:
             out.append({k: v for k, v in it.items() if v is not None})
         return {"items": 1, "list": out}
 
+    def book_pic(self, slug, P):
+        """A chapter's picture: game-v2/dev/book-pics/<slug>.png as the game's assets/books/<slug>.png with its size, or None (the
+        reader's framed placeholder) while it is not painted (card V2BR)."""
+        f = os.path.join(self.root, "game-v2", "dev", "book-pics", slug + ".png")
+        if not os.path.exists(f):
+            self.gaps.append(f"{P}: the picture {slug} is not painted yet (game-v2/dev/book-pics/{slug}.png): a placeholder")
+            return None
+        with open(f, "rb") as fh:
+            head = fh.read(24)
+        return {"src": f"assets/books/{slug}.png", "w": int.from_bytes(head[16:20], "big"), "h": int.from_bytes(head[20:24], "big")}
+
     def reader_books(self):
-        """The sheet's books in the reader's shape (D30, pages/reader.js): {id: {title, blurb, chapters: [{title, pages}]}}.
-        The sheet's `note` is the blurb; a chapter's `text` is one page (every chapter of the Prologue's books fits one page of
-        the book layout; test/data-check.mjs checks it)."""
+        """The sheet's books in the reader's shape (card V2BR, pages/reader.js and core/bookpages.js): {id: {title, blurb,
+        chapters: [{title, paras, pic?}]}}. The sheet's `note` is the blurb; a chapter's `text` is its one paragraph. A book whose
+        sheet gives pictures has `pic` on every chapter ({src, w, h}, or null for a picture still to come); the reader lays it out
+        with picture pages."""
         out = {}
         for b in (self.books or {}).get("list", []):
             book = {"title": b["title"]}
             if b.get("note"):
                 book["blurb"] = b["note"]
-            book["chapters"] = [{"title": ch["title"], "pages": [ch["text"]]} for ch in b["chapters"]]
+            pics = any("pic" in ch for ch in b["chapters"])
+            book["chapters"] = []
+            for ci, ch in enumerate(b["chapters"]):
+                c = {"title": ch["title"], "paras": list(ch["paras"])}
+                if pics:
+                    c["pic"] = self.book_pic(ch["pic"], f"books.{b['id']}.chapters[{ci}]") if ch.get("pic") else None
+                book["chapters"].append(c)
             out[b["id"]] = book
         return out
 
@@ -1101,8 +1122,8 @@ def player_strings(pack, items=None, books=None):
             out.append((f"{P}.blurb", b["blurb"]))
         for j, ch in enumerate(b["chapters"]):
             out.append((f"{P}.chapters[{j}].title", ch["title"]))
-            for k, pg in enumerate(ch["pages"]):
-                out.append((f"{P}.chapters[{j}].pages[{k}]", pg))
+            for k, pg in enumerate(ch["paras"]):
+                out.append((f"{P}.chapters[{j}].paras[{k}]", pg))
 
     for i, b in enumerate((books or {}).get("list") or []):
         book(b, f"books.list[{i}]")
@@ -1357,8 +1378,10 @@ def validate(pack, ctx, items=None):
             elif word == "open":
                 if cmd["open"] not in ctx.vocab["pages"]:
                     E.append(f"{P}: \"{cmd['open']}\" is not a page")
-                elif cmd["open"] == "book" and cmd["with"].get("text") not in set(pack["texts"]) | ctx.books:
-                    E.append(f"{P}: no book \"{cmd['with'].get('text')}\" (data/books.json, the pack's texts)")
+                elif cmd["open"] == "book":
+                    for bid in cmd["with"].get("shelf") or [cmd["with"].get("text")]:
+                        if bid not in set(pack["texts"]) | ctx.books:
+                            E.append(f"{P}: no book \"{bid}\" (data/books.json, the pack's texts)")
             elif word == "battle":
                 if cmd["battle"] not in ctx.monsters:
                     E.append(f"{P}: no monster \"{cmd['battle']}\"")

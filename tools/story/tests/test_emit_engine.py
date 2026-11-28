@@ -21,6 +21,7 @@ import sheet
 
 SHEET_P = os.path.join(helpers.ROOT, "story", "sheets", "P.json")
 GAME_MAPS = os.path.join(helpers.ROOT, "game-v2", "data", "maps")      # the exports the game and the cards share
+BOOK1_MD = os.path.join(helpers.ROOT, "story", "drafts", "BOOK-1-childs-history.md")
 BOOKS_MD = os.path.join(helpers.ROOT, "story", "BOOKS.md")
 
 
@@ -227,7 +228,7 @@ class Pack(unittest.TestCase):
         self.assertEqual(self.pack["locks"][0]["when"], night)
         self.assertEqual(self.thing("hearth")["says"][0]["when"], night)
         self.assertEqual([r["say"] for r in self.thing("hearth")["says"][0]["choice"]], ["Eat", "Not now"])
-        self.assertEqual([r["do"][0]["open"] for r in self.thing("bookshelf")["says"][0]["choice"]], ["book"] * 3)
+        self.assertEqual(self.thing("bookshelf")["says"][0]["do"][0]["open"], "book")
         bed = self.thing("bed")["says"][0]
         self.assertEqual((bed["when"], bed["choice"][0]["do"]), (night, [{"run": "p6-night"}]))
 
@@ -359,12 +360,23 @@ class Pack(unittest.TestCase):
                                                             "The Warden's Book of the Greenway", "The Hearth Book"])
         for b in bk["list"]:
             self.assertEqual(set(b), {"id", "title", "blurb", "chapters"})
+        # book 1: the approved 12 chapters (story/drafts/BOOK-1-childs-history.md), each with its picture (card V2BR)
+        b1 = bk["list"][0]["chapters"]
+        self.assertEqual(len(b1), 12)
+        self.assertEqual([len(ch["paras"]) for ch in b1], [3, 8, 2, 8, 3, 9, 9, 7, 6, 8, 8, 8])
+        for ch in b1:
+            self.assertEqual(list(ch), ["title", "paras", "pic"])
+            if ch["pic"] is not None:
+                self.assertTrue(ch["pic"]["src"].startswith("assets/books/") and ch["pic"]["w"] <= 140 and ch["pic"]["h"] <= 180, ch)
+        self.assertEqual(b1[0]["pic"], {"src": "assets/books/star-that-fell.png", "w": 129, "h": 180})
+        self.assertTrue(any(ch["paras"][-1].endswith("The last page has been torn out.") for ch in b1))
+        # books 2 and 3: three chapters of one paragraph each, no pictures
+        for b in bk["list"][1:]:
             self.assertEqual(len(b["chapters"]), 3, b["id"])
             for ch in b["chapters"]:
-                self.assertEqual(set(ch), {"title", "pages"})
-                self.assertEqual(len(ch["pages"]), 1)
+                self.assertEqual(list(ch), ["title", "paras"])
+                self.assertEqual(len(ch["paras"]), 1)
         self.assertEqual(bk["list"][2]["chapters"][2]["title"], "The Bell of Thornwood")
-        self.assertTrue(bk["list"][0]["chapters"][2]["pages"][0].endswith("The last page has been torn out."))
 
     def test_the_pack_holds_the_books_as_the_reader_reads_them(self):
         # D30: pages/reader.js reads content.pack.texts[id] = {title, blurb, chapters: [{title, pages: [...]}]}
@@ -377,26 +389,32 @@ class Pack(unittest.TestCase):
     def test_every_book_line_is_a_quote_of_books_md(self):
         with open(BOOKS_MD, encoding="utf-8") as f:
             books = quote.Script(f.read())
-        strings = [s for p, s in EE.player_strings(self.pack, None, self.res["books"]) if p.startswith("books.")]
-        self.assertEqual(len(strings), 3 + 3 * 2 + 9 * 2)
+        with open(BOOK1_MD, encoding="utf-8") as f:
+            book1 = quote.Script(f.read())
+        strings = [(p, s) for p, s in EE.player_strings(self.pack, None, self.res["books"]) if p.startswith("books.")]
+        # ask/back/mark; title and blurb of each book; book 1: 12 chapter titles and 79 paragraphs; books 2-3: 3 chapters of one
+        self.assertEqual(len(strings), 3 + 3 * 2 + 12 + 79 + 2 * 3 * 2)
         pstrings = [s for p, s in EE.player_strings(self.pack, None, None) if p.startswith("texts.")]
-        self.assertEqual(sorted(pstrings), sorted(strings[3:]))
-        for s in strings:
-            self.assertEqual(books.find(s)[0], "quote", s)
+        self.assertEqual(sorted(pstrings), sorted(s for _, s in strings[3:]))
+        for p, s in strings:
+            src = book1 if p.startswith("books.list[0].chapters") else books
+            self.assertEqual(src.find(s)[0], "quote", s)
         bad = copy.deepcopy(self.res["books"])
-        bad["list"][1]["chapters"][2]["pages"][0] = "A warden owes the road two things."
+        bad["list"][1]["chapters"][2]["paras"][0] = "A warden owes the road two things."
         errs = EE.quote_check(self.pack, self.items, self.script, [], [v for _, v in self.res["kept"]] +
                               [t for _, t in self.res["new"]], bad)
         self.assertEqual(len(errs), 1)
-        self.assertTrue(errs[0].startswith("books.list[1].chapters[2].pages[0]:"), errs)
+        self.assertTrue(errs[0].startswith("books.list[1].chapters[2].paras[0]:"), errs)
 
     def test_a_wrong_book_line_fails_the_compile(self):
         sh = copy.deepcopy(self.sheet)
-        sh["books"]["list"][0]["chapters"][1]["text"] = "After the Star-Kings came the barrow kings. They sleep."
+        sh["books"]["list"][2]["chapters"][1]["text"] = "Mother Hesk said many things. None of them kind."
+        sh["books"]["list"][0]["chapters"][1]["paras"][0] = "The spires stood in the sand, and nobody built them."
         c = C.Compiler(sh, self.script, self.titles, self.flags, self.build)
         c.run()
-        self.assertTrue(any(e.startswith("books.list[0].chapters[1].text:") and "or story/BOOKS.md" in e
+        self.assertTrue(any(e.startswith("books.list[2].chapters[1].text:") and "or story/BOOKS.md" in e
                             for e in c.errors), c.errors)
+        self.assertTrue(any(e.startswith("books.list[0].chapters[1].paras[0]:") for e in c.errors), c.errors)
         # without BOOKS.md as a quotable text, the books do not compile at all
         with open(helpers.SCRIPT, encoding="utf-8") as f:
             bare = quote.Script(f.read())
@@ -410,21 +428,23 @@ class Pack(unittest.TestCase):
         sh["books"]["list"][1]["chapters"][0].pop("text")
         sh["books"]["list"][2]["id"] = "book-aldermoor"
         sh["books"]["list"][0]["pages"] = []
+        sh["books"]["list"][0]["chapters"][0]["text"] = "both"
+        sh["books"]["list"][0]["chapters"][1]["pic"] = "Not A Slug"
         errs = sheet.validate(sh)
-        self.assertTrue(any('books.list[1].chapters[0]: missing "text"' in e for e in errs), errs)
+        self.assertTrue(any('books.list[0].chapters[0]: needs "text" or "paras", not both' in e for e in errs), errs)
+        self.assertTrue(any('books.list[0].chapters[1].pic: expected a picture slug' in e for e in errs), errs)
+        self.assertTrue(any('books.list[1].chapters[0]: needs "text" or "paras"' in e for e in errs), errs)
         self.assertTrue(any('books.list[2]: "id" missing or twice' in e for e in errs), errs)
         self.assertTrue(any('books.list[0]: unknown key "pages"' in e for e in errs), errs)
 
     def test_the_bookshelf_opens_each_book_in_the_reader(self):
         shelf = self.thing("bookshelf")
         self.assertEqual(shelf["at"], "rowan-house#bookshelf")
-        e = shelf["says"][0]
-        self.assertEqual(e["ask"], "Which book?")
         ids = [b["id"] for b in self.res["books"]["list"]]
-        self.assertEqual([(r["say"], r["do"]) for r in e["choice"]],
-                         [(b["title"], [{"open": "book", "with": {"text": b["id"]}}]) for b in self.res["books"]["list"]])
+        # card V2BR: the reader's own shelf page picks the book; no choice box
+        self.assertEqual(shelf["says"], [{"do": [{"open": "book", "with": {"shelf": ids}}]}])
         p = copy.deepcopy(self.pack)
-        next(t for t in p["things"] if t["id"] == "bookshelf")["says"][0]["choice"][0]["do"][0]["with"]["text"] = "book-x"
+        next(t for t in p["things"] if t["id"] == "bookshelf")["says"][0]["do"][0]["with"]["shelf"][1] = "book-x"
         errs, _ = EE.validate(p, self.ctx(), self.items)
         self.assertTrue(any('no book "book-x"' in x for x in errs), errs)
         self.assertEqual(len(ids), 3)

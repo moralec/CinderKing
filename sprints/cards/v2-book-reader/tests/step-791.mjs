@@ -1,0 +1,24 @@
+// step 791 (data): node plans/v2-book-reader/tests/step-791.mjs   (in the build folder; exit 0 = pass)
+// layouts.book and texts.book become the approved mock-up's numbers, colours and words (dev/book-mock.js), exactly as the asset gives them.
+import path from 'node:path'; import fs from 'node:fs';
+let failed = 0; const must = (ok, msg) => { if (!ok) { failed++; console.log(`FAIL step-791: ${msg}`); } };
+const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+const rd = (rel) => { try { return JSON.parse(fs.readFileSync(path.resolve(process.cwd(), rel), 'utf8')); } catch (e) { must(false, `${rel} is not valid JSON: ${e.message}`); return null; } };
+try {
+const want = rd('plans/v2-book-reader/assets/data-791.json');
+const lay = rd('data/layouts.json'), texts = rd('data/texts.json');
+if (lay) {
+  const B = lay.book || {}, W = want['layouts.book'];
+  const off = Object.keys(W).filter((k) => !same(B[k], W[k]));
+  must(!off.length, `data/layouts.json "book" is the asset's "layouts.book" (differs at ${off.slice(0, 6).join(', ')})`);
+  const extra = Object.keys(B).filter((k) => !(k in W));
+  must(!extra.length, `no old key is left in layouts.book (${extra.join(', ')})`);
+  must(lay.cover && same(lay.cover.image, [32, 24]) && lay.card && lay.journal && lay.items, 'the other layouts are kept (cover, card, journal, items)');
+  must(lay.parts && lay.parts.card && lay.parts.card.fill === '#f8f8e8' && lay.parts.ink === '#203020', 'layouts.parts is kept');
+}
+if (texts) {
+  must(same(texts.book, want['texts.book']), `data/texts.json "book" is the asset's "texts.book" (got ${JSON.stringify(texts.book)})`);
+  must(texts.cover !== undefined && texts.items && texts.card && texts.journal, 'the other words of texts.json are kept');
+}
+} catch (x) { failed++; console.log(`FAIL step-791: ${x && x.message}`); }
+console.log(failed ? 'FAIL step-791' : 'PASS step-791'); process.exit(failed ? 1 : 0);

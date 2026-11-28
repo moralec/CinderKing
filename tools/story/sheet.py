@@ -11,6 +11,7 @@ the field from the build (CK-148 removes the old "wait").
 
 The scenes a sheet covers are the "scene" numbers of its "scenes"; coverage checks only those.
 """
+import re
 import json
 
 SHEET_VERSION = 2
@@ -18,10 +19,11 @@ SHEET_VERSION = 2
 TOP = {"sheet", "chapter", "script", "scenes", "note", "quotable", "books"}
 # "quotable": further texts a quote may come from (story/BOOKS.md), searched after the script; never covered.
 # "books": the books the bookshelf opens (data/books.json): {"ask", "back", "mark", "list": [{"id", "title", "note",
-# "chapters": [{"title", "text"}]}]}, every string a quote (of a quotable text) like the rest of the sheet.
+# "chapters": [{"title", "text"}]}]}, every string a quote (of a quotable text) like the rest of the sheet. A chapter may give
+# "paras" (its paragraphs, a list) in place of "text", and "pic": the slug of its picture (game-v2/dev/book-pics/<slug>.png; card V2BR).
 BOOKS = {"ask", "back", "mark", "list"}
 BOOK = {"id", "title", "note", "chapters"}
-CHAPTER = {"title", "text"}
+CHAPTER = {"title", "text", "paras", "pic"}
 SCENE = {"scene", "title", "people", "quests", "gives_quest", "things", "items", "journal", "gates", "locks", "events",
          "defer", "omit", "generated", "note"}
 PERSON = {"talks", "lines", "place", "new"}
@@ -116,11 +118,21 @@ def validate(sh):
             for ci, ch in enumerate(b.get("chapters") or []):
                 PC = f"{PB}.chapters[{ci}]"
                 if keys(ch, CHAPTER, PC):
-                    for k in ("title", "text"):
-                        if k not in ch:
-                            errs.append(f"{PC}: missing \"{k}\"")
-                        else:
-                            string_value(ch[k], f"{PC}.{k}")
+                    if "title" not in ch:
+                        errs.append(f"{PC}: missing \"title\"")
+                    else:
+                        string_value(ch["title"], f"{PC}.title")
+                    if ("text" in ch) == ("paras" in ch):
+                        errs.append(f"{PC}: needs \"text\" or \"paras\", not both")
+                    elif "text" in ch:
+                        string_value(ch["text"], f"{PC}.text")
+                    elif not isinstance(ch["paras"], list) or not ch["paras"]:
+                        errs.append(f"{PC}.paras: expected a list of paragraphs")
+                    else:
+                        for k, x in enumerate(ch["paras"]):
+                            string_value(x, f"{PC}.paras[{k}]")
+                    if "pic" in ch and not (isinstance(ch["pic"], str) and re.fullmatch(r"[a-z0-9-]+", ch["pic"])):
+                        errs.append(f"{PC}.pic: expected a picture slug (letters, digits and -)")
     seen = set()
     for si, sc in enumerate(sh.get("scenes") or []):
         P = f"scenes[{si}]"

@@ -319,9 +319,15 @@ class Compiler:
             book = {"id": b["id"], "title": self.text(b["title"], PB + ".title")}
             if b.get("note"):
                 book["note"] = self.text(b["note"], PB + ".note")
-            book["chapters"] = [{"title": self.text(ch["title"], f"{PB}.chapters[{ci}].title"),
-                                 "text": self.text(ch["text"], f"{PB}.chapters[{ci}].text")}
-                                for ci, ch in enumerate(b["chapters"])]
+            book["chapters"] = []
+            for ci, ch in enumerate(b["chapters"]):
+                PC = f"{PB}.chapters[{ci}]"
+                paras = ch["paras"] if "paras" in ch else [ch["text"]]
+                c = {"title": self.text(ch["title"], PC + ".title"),
+                     "paras": [self.text(x, PC + ".text" if "text" in ch else f"{PC}.paras[{k}]") for k, x in enumerate(paras)]}
+                if "pic" in ch:
+                    c["pic"] = ch["pic"]
+                book["chapters"].append(c)
             out["list"].append(book)
         return out
 

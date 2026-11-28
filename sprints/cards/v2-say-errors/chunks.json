@@ -1,0 +1,3 @@
+[
+ {"id": "chunk-833", "file": "chunk-833.md", "feature": "engine-v2", "integration": false, "title": "systems/talk.js: say rejects again when a page cannot be drawn (unknown speaker, unknown mood, a page too long); B still leaves", "touches": ["systems/talk.js"], "test": "node plans/v2-say-errors/tests/step-833.mjs"}
+]
