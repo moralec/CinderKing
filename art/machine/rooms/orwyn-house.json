@@ -1,0 +1,287 @@
+{
+ "id": "orwyn-house",
+ "name": "Orwyn's house",
+ "size": [
+  16,
+  11
+ ],
+ "anchor": "machine:out/rowan-house/p03/result.png",
+ "anchor_what": "Rowan's house as the game paints it (the approved room style: the same village, the same hand)",
+ "room": "the inside of an old fisherman's cottage in a medieval English village of the 1300s that has become a scholar's library: more shelf than house, books everywhere, warm lamplight, dark oak floor boards, whitewashed stone walls, an old man who was once a town watchman and now reads everything",
+ "walls": {
+  "top": "#d8d0b8",
+  "face": "#b8b098",
+  "side": "#d8d0b8",
+  "floor": "#8a6440"
+ },
+ "door": {
+  "at": [
+   8,
+   10
+  ],
+  "out": [
+   8,
+   9
+  ]
+ },
+ "blocks": [
+  {
+   "id": "shelf-west",
+   "cells": [
+    1,
+    0,
+    4,
+    1
+   ],
+   "col": "#3c64a0",
+   "solid": true,
+   "what": "a tall bookshelf against the top wall, packed tight with leather-bound books of every size"
+  },
+  {
+   "id": "shield",
+   "cells": [
+    6,
+    0,
+    6,
+    1
+   ],
+   "col": "#c06020",
+   "solid": true,
+   "what": "an old round oak shield hung on the top wall, battered, with an iron rim"
+  },
+  {
+   "id": "window",
+   "cells": [
+    8,
+    0,
+    8,
+    1
+   ],
+   "col": "#90c8e0",
+   "solid": true,
+   "what": "a small window with wooden shutters open in the top wall"
+  },
+  {
+   "id": "shelf-east",
+   "cells": [
+    10,
+    0,
+    14,
+    1
+   ],
+   "col": "#3c64a0",
+   "solid": true,
+   "what": "a long bookshelf against the top wall, books stacked upright and sideways, rolled maps on the top shelf"
+  },
+  {
+   "id": "shelf-side",
+   "cells": [
+    1,
+    3,
+    1,
+    7
+   ],
+   "col": "#3c64a0",
+   "solid": true,
+   "what": "a tall bookshelf along the left wall, full of books, jars and a brass spyglass"
+  },
+  {
+   "id": "desk",
+   "cells": [
+    3,
+    4,
+    5,
+    5
+   ],
+   "col": "#8c2830",
+   "solid": true,
+   "what": "a big reading desk with an open book, an oil lamp, a quill, an inkpot and a folded letter with a wax seal"
+  },
+  {
+   "id": "chair",
+   "cells": [
+    4,
+    6,
+    4,
+    6
+   ],
+   "col": "#c06020",
+   "solid": true,
+   "what": "a worn wooden armchair with a cushion, pulled up to the desk"
+  },
+  {
+   "id": "stack",
+   "cells": [
+    7,
+    4,
+    7,
+    4
+   ],
+   "col": "#d8a040",
+   "solid": true,
+   "what": "a waist-high stack of books on the floor"
+  },
+  {
+   "id": "charts",
+   "cells": [
+    10,
+    5,
+    12,
+    6
+   ],
+   "col": "#d8a040",
+   "solid": true,
+   "what": "a table covered in unrolled sea charts held down by stones, a compass on top"
+  },
+  {
+   "id": "bed",
+   "cells": [
+    14,
+    3,
+    14,
+    5
+   ],
+   "col": "#e0c070",
+   "solid": true,
+   "what": "a narrow bed against the right wall, a book left open face-down on the blanket"
+  },
+  {
+   "id": "rods",
+   "cells": [
+    14,
+    8,
+    14,
+    9
+   ],
+   "col": "#5a8040",
+   "solid": true,
+   "what": "fishing rods leaning in the corner, a coiled net and a wicker creel on the floor"
+  },
+  {
+   "id": "stove",
+   "cells": [
+    1,
+    9,
+    2,
+    9
+   ],
+   "col": "#808080",
+   "solid": true,
+   "what": "a small iron stove with a kettle on it"
+  }
+ ],
+ "spots": {
+  "shelf-west": [
+   2,
+   3
+  ],
+  "shield": [
+   6,
+   2
+  ],
+  "shelf-east": [
+   10,
+   3
+  ],
+  "desk": [
+   5,
+   6
+  ],
+  "charts": [
+   11,
+   7
+  ],
+  "bed-book": [
+   13,
+   4
+  ],
+  "rods": [
+   13,
+   8
+  ],
+  "side-shelf": [
+   1,
+   6
+  ],
+  "stack": [
+   7,
+   6
+  ],
+  "stove": [
+   1,
+   9
+  ]
+ },
+ "spot_notes": "marked after painting (mark_room.py)",
+ "marks": {
+  "run": "out/orwyn-house/p01",
+  "rows": [
+   "TTTTTTTTTTTTTTTT",
+   "TTTTTTTTTTTTTTTT",
+   "TTTTTTTTTTTTTTTT",
+   "TTTTTT...TTTTTTT",
+   "TT.TTTTT.....TTT",
+   "TT.TTTTT..TTTTTT",
+   "TT.TTTTT..TTTTTT",
+   "TT..T.....TTTTTT",
+   "TT...........TTT",
+   "TT...........TTT",
+   "TTTTTTTT.TTTTTTT"
+  ],
+  "door": [
+   8,
+   10
+  ],
+  "arrival": [
+   8,
+   9
+  ],
+  "doors": {},
+  "counters": [],
+  "over": [],
+  "spots": {
+   "shelf-west": [
+    2,
+    3
+   ],
+   "shield": [
+    6,
+    2
+   ],
+   "shelf-east": [
+    10,
+    3
+   ],
+   "desk": [
+    5,
+    6
+   ],
+   "charts": [
+    11,
+    7
+   ],
+   "bed-book": [
+    13,
+    4
+   ],
+   "rods": [
+    13,
+    8
+   ],
+   "side-shelf": [
+    1,
+    6
+   ],
+   "stack": [
+    7,
+    6
+   ],
+   "stove": [
+    1,
+    9
+   ]
+  },
+  "note": "Marked from p01 (28 Nov), the painting looked at cell by cell (about 79 x 77 px a cell): the back wall and its face fill rows 0-2; the west bookshelf 1..5 x 0..3, the shield on the wall at 6,1..2, the window 8, the east bookshelf 10..14 x 0..3; book stacks at 5,3 and 9,3 and the tall one at 7,4..6; the side shelf (jars, spyglass) 1 x 3..7; the reading desk 3..7 x 4..6 and its armchair 4,7; the chart table 10..12 x 5..7; the bed 13..14 x 3..6; the rods, net and creel 13..14 x 7..9; the stove 1 x 8..9. Door in the bottom wall at 8,10. The lane 8,9 -> 8,3 is clear. The bed's book is faced from 12,4 (13,7 is shut in by the rods: solid).",
+  "status": "Wired 28 Nov at the author's approval (\"Big library at his home, an area we should create and wired with more books\"), TO REVIEW: board/designs/orwyn-library/."
+ }
+}

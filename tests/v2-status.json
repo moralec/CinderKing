@@ -134,7 +134,7 @@
    "brings": "data/defeat.json"
   },
   "inn_data": {
-   "data": "JSON.stringify((D.pack || {}).talks || {}).includes('\"heal\"')",
+   "data": "JSON.stringify((D.pack || {}).talks || {}).includes('\"heal\":\"full\"')",
    "brings": "an inn's paid bed in a pack (T-40)"
   },
   "boss_data": {

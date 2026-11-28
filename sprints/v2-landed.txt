@@ -29,3 +29,4 @@ v2-battle-look
 v2-gates-through
 v2-hint-arrow
 v2-animals
+v2-road-voice

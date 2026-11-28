@@ -592,6 +592,22 @@
       "book-hearth": [
         "#8a5a1e",
         "#5a3810"
+      ],
+      "book-night-watch": [
+        "#3a4a6a",
+        "#222c42"
+      ],
+      "book-herbs-greenway": [
+        "#5a7a3a",
+        "#364a22"
+      ],
+      "book-wreckers-charts": [
+        "#2a5a6a",
+        "#183842"
+      ],
+      "book-dwarven-grammar": [
+        "#5a5048",
+        "#38302a"
       ]
     },
     "shelf": {

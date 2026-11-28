@@ -199,7 +199,10 @@ class Pack(unittest.TestCase):
             self.assertEqual(found["do"][0], {"quest": "lost-things", "to": "advance"})
             self.assertEqual(found["do"][1]["quest"], "lost-things")
             # Rowan's own thought, said as him with his face (STAGING "thoughts", 28 Nov)
-            self.assertEqual(th["says"][1]["do"][0], {"say": ["Someone's things. Orwyn will know whose."], "who": "rowan", "mood": "calm"})
+            self.assertEqual({k: v for k, v in th["says"][1]["do"][0].items() if k != "say"}, {"who": "rowan", "mood": "calm"})
+        # each find its own line before the mission, never the same twice (STAGING "before_each", the author 28 Nov)
+        befores = [t["says"][1]["do"][0]["say"][0] for t in self.pack["things"] if t["id"] in ("oak-shield", "moonpetal-bottle", "brass-key-nest")]
+        self.assertEqual(len(set(befores)), 3, befores)
 
     def test_scene3_the_key(self):
         t = self.talk("orwyn", "stage:lost-things:4")
@@ -275,9 +278,10 @@ class Pack(unittest.TestCase):
                                              "Orwyn's been hollering for you, lad. Go on."])
         self.assertEqual((later["say"], later["pages"]), ("Another time", ["Orwyn's been hollering for you, lad. Go on."]))
         hint = "Orwyn's things? Wind like that, lad, everything ends up where it shouldn't. Look where nobody looks."
+        after_tale = "Still hunting Orwyn's things? Think like the wind, lad. Where would you drop a thing you'd stolen?"   # ROWAN-VOICE.md (no line twice)
         t1 = self.talk("old-hollis", ["stage:lost-things:1-3", "not:hollis-tale"])
         self.assertEqual([r["pages"][-1] for r in t1["replies"]], [hint, hint])
-        self.assertEqual(self.talk("old-hollis", ["stage:lost-things:1-3", "hollis-tale"])["greet"], [hint])
+        self.assertEqual(self.talk("old-hollis", ["stage:lost-things:1-3", "hollis-tale"])["greet"], [after_tale])
         self.assertEqual(self.talk("old-hollis", "morning")["greet"], ["Bells don't ring themselves, lad. Not that one."])
 
     def test_the_morning_light(self):
@@ -301,7 +305,7 @@ class Pack(unittest.TestCase):
         r.run(self.pack["start"])
         self.assertEqual(r.covers, ["prologue"])
         self.assertIsNone(r.journal_now())                      # the journal stays empty (Scene 0)
-        self.assertEqual(r.press_thing("oak-shield"), ["Someone's things. Orwyn will know whose."])
+        self.assertEqual(r.press_thing("oak-shield"), ["Somebody's shield, half in the reeds. Orwyn will know whose."])
         self.assertEqual(r.gate("east"), self.pack["gates"][0]["line"])
         r.talk("orwyn")                                          # the hand-over
         self.assertEqual(r.state["quests"]["lost-things"]["stage"], 1)
@@ -364,8 +368,10 @@ class Pack(unittest.TestCase):
         bk = self.res["books"]
         self.assertEqual(list(bk), ["books", "ask", "back", "mark", "list"])
         self.assertEqual((bk["books"], bk["ask"], bk["back"], bk["mark"]), (1, "Which chapter?", "Put it back", "read"))
-        self.assertEqual([b["id"] for b in bk["list"]], ["book-aldermoor", "book-wardens-greenway", "book-hearth"])
-        self.assertEqual([b["title"] for b in bk["list"]], ["A Child's History of Aldermoor",
+        # Rowan's three first, then Orwyn's four (his library, 28 Nov)
+        self.assertEqual([b["id"] for b in bk["list"]], ["book-aldermoor", "book-wardens-greenway", "book-hearth", "book-night-watch",
+                                                         "book-herbs-greenway", "book-wreckers-charts", "book-dwarven-grammar"])
+        self.assertEqual([b["title"] for b in bk["list"][:3]], ["A Child's History of Aldermoor",
                                                             "The Warden's Book of the Greenway", "The Hearth Book"])
         for b in bk["list"]:
             self.assertEqual(set(b), {"id", "title", "blurb", "chapters"})
@@ -380,11 +386,17 @@ class Pack(unittest.TestCase):
         self.assertEqual(b1[0]["pic"], {"src": "assets/books/star-that-fell.png", "w": 129, "h": 180})
         self.assertTrue(any(ch["paras"][-1].endswith("The last page has been torn out.") for ch in b1))
         # books 2 and 3: three chapters of one paragraph each, no pictures
-        for b in bk["list"][1:]:
+        for b in bk["list"][1:3]:
             self.assertEqual(len(b["chapters"]), 3, b["id"])
             for ch in b["chapters"]:
                 self.assertEqual(list(ch), ["title", "paras"])
                 self.assertEqual(len(ch["paras"]), 1)
+        # Orwyn's books 4-7 (28 Nov): three chapters each, a few paragraphs, no pictures
+        for b in bk["list"][3:]:
+            self.assertEqual(len(b["chapters"]), 3, b["id"])
+            for ch in b["chapters"]:
+                self.assertEqual(list(ch), ["title", "paras"])
+                self.assertTrue(2 <= len(ch["paras"]) <= 3, (b["id"], ch["title"]))
         self.assertEqual(bk["list"][2]["chapters"][2]["title"], "The Bell of Thornwood")
 
     def test_the_pack_holds_the_books_as_the_reader_reads_them(self):
@@ -402,7 +414,9 @@ class Pack(unittest.TestCase):
             book1 = quote.Script(f.read())
         strings = [(p, s) for p, s in EE.player_strings(self.pack, None, self.res["books"]) if p.startswith("books.")]
         # ask/back/mark; title and blurb of each book; book 1: 12 chapter titles and 79 paragraphs; books 2-3: 3 chapters of one
-        self.assertEqual(len(strings), 3 + 3 * 2 + 12 + 79 + 2 * 3 * 2)
+        # paragraph; Orwyn's books 4-7 (28 Nov): 3 chapters each, titles and their paragraphs
+        orwyn = [b for b in self.res["books"]["list"][3:]]
+        self.assertEqual(len(strings), 3 + 7 * 2 + 12 + 79 + 2 * 3 * 2 + sum(len(b["chapters"]) + sum(len(c["paras"]) for c in b["chapters"]) for b in orwyn))
         pstrings = [s for p, s in EE.player_strings(self.pack, None, None) if p.startswith("texts.")]
         self.assertEqual(sorted(pstrings), sorted(s for _, s in strings[3:]))
         for p, s in strings:
@@ -449,7 +463,7 @@ class Pack(unittest.TestCase):
     def test_the_bookshelf_opens_each_book_in_the_reader(self):
         shelf = self.thing("bookshelf")
         self.assertEqual(shelf["at"], "rowan-house#bookshelf")
-        ids = [b["id"] for b in self.res["books"]["list"]]
+        ids = [b["id"] for b in self.res["books"]["list"]][:3]     # Rowan's three (Orwyn's are on his shelves, 28 Nov)
         # card V2BR: the reader's own shelf page picks the book; no choice box
         self.assertEqual(shelf["says"], [{"do": [{"open": "book", "with": {"shelf": ids}}]}])
         p = copy.deepcopy(self.pack)

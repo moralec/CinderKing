@@ -9,7 +9,8 @@ const want = rd('plans/v2-book-reader/assets/data-791.json');
 const lay = rd('data/layouts.json'), texts = rd('data/texts.json');
 if (lay) {
   const B = lay.book || {}, W = want['layouts.book'];
-  const off = Object.keys(W).filter((k) => !same(B[k], W[k]));
+  // (28 Nov: Orwyn's library adds books, so the covers may hold more than the asset's three; those three stay as they were)
+  const off = Object.keys(W).filter((k) => k === 'covers' ? !Object.keys(W.covers).every((id) => same((B.covers || {})[id], W.covers[id])) : !same(B[k], W[k]));
   must(!off.length, `data/layouts.json "book" is the asset's "layouts.book" (differs at ${off.slice(0, 6).join(', ')})`);
   const extra = Object.keys(B).filter((k) => !(k in W));
   must(!extra.length, `no old key is left in layouts.book (${extra.join(', ')})`);

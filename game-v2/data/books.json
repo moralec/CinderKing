@@ -259,6 +259,120 @@
      ]
     }
    ]
+  },
+  {
+   "id": "book-night-watch",
+   "title": "The Night Watch of Highmarrow",
+   "blurb": "A watchman's handbook, its corners worn round.",
+   "chapters": [
+    {
+     "title": "One Road Up",
+     "paras": [
+      "Highmarrow sits on a sheer rock with one road up, and the town is built from the stones of Thornreach's last fortress.",
+      "The gate shuts at dusk. A watchman's first duty is the lamp above it; his second is to know every face that passes under it.",
+      "The town has a saying, and the book prints it on its first page: Highmarrow forgets nothing, and forgives less."
+     ]
+    },
+    {
+     "title": "The Library Gate",
+     "paras": [
+      "The Lantern Society's library holds more books about the Burning than anywhere in Aldermoor. The watch keeps its door at night.",
+      "No lamp burns inside but the reader's own, and no book leaves without the Loremistress's mark.",
+      "A good library watchman, the book says, learns to read upside down across a desk. A bad one falls asleep in the histories."
+     ]
+    },
+    {
+     "title": "The Night of Ash",
+     "paras": [
+      "Once a year, on the Night of Ash, the watch stands bareheaded at the gate from midnight to dawn, and no one is let in or out.",
+      "The book does not say why. Every watchman knows, it says, and leaves it there."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "book-herbs-greenway",
+   "title": "Herbs of the Greenway",
+   "blurb": "A herbal, with pressed flowers still between its pages.",
+   "chapters": [
+    {
+     "title": "Moonpetal",
+     "paras": [
+      "A small white flower that opens only under a full moon, on the edge of still water. The fen-folk say it is Ysolde's.",
+      "Steeped in clean water it makes a draught for fever and for wounds. Keep it dark, keep it cool, and keep it for the day you need it."
+     ]
+    },
+    {
+     "title": "Willow Bark and Feverfew",
+     "paras": [
+      "Willow bark for an aching head, chewed slowly. Feverfew for the same, if you can stand the taste.",
+      "Neither is magic, the herbal says. Both are better than nothing, and nothing is what most travellers carry."
+     ]
+    },
+    {
+     "title": "Blue Larkspur",
+     "paras": [
+      "Aurelan's flower, worn at the harvest in Larkspur Fields. Never eat it: it is as poisonous as it is pretty.",
+      "Pretty and proud, the herbal says, like most things that are sacred."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "book-wreckers-charts",
+   "title": "Charts of the Wrecker's Coast",
+   "blurb": "Sea charts sewn into a canvas cover, stiff with salt.",
+   "chapters": [
+    {
+     "title": "Saltmere Harbour",
+     "paras": [
+      "Everything that comes by sea passes Saltmere's counting-house. The Combine counts every ship, every crate and every coin.",
+      "The chart marks the harbour mouth, the safe moorings, and a note in a careful hand: pay the harbour-master first."
+     ]
+    },
+    {
+     "title": "Gullcry Light",
+     "paras": [
+      "Saltmere's merchants built the lighthouse on Gullcry Cliffs to keep their ships off the Wrecker's Coast.",
+      "Its keepers trim the lamp from dusk to dawn. On the chart it is the only light drawn in gold."
+     ]
+    },
+    {
+     "title": "False Lights",
+     "paras": [
+      "South of Gullcry the chart is drawn with broken hulls. A warning is written across them in red:",
+      "When the light at Gullcry is dark, and another burns lower down the shore, do not steer for it. Steer for the open sea."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "book-dwarven-grammar",
+   "title": "A Grammar of the Dwarven Tongue",
+   "blurb": "A heavy grammar. Someone's pencil notes give up on page four.",
+   "chapters": [
+    {
+     "title": "Greetings",
+     "paras": [
+      "The first words a traveller learns at Karn Doruhl are the greeting: May your forge stay hot.",
+      "The answer is: And your debts be few. To answer anything else, the grammar warns, is to be remembered."
+     ]
+    },
+    {
+     "title": "Numbers",
+     "paras": [
+      "The dwarves count in twelves, on the joints of their fingers. A dwarf, the book says, counts his debts before he counts his sheep.",
+      "There are eleven words for owing, sorted by how long ago."
+     ]
+    },
+    {
+     "title": "The Word for Paid",
+     "paras": [
+      "The grammar lists no word for paid. The nearest, the author writes, means not yet.",
+      "He adds that he asked about this in the market hall at Karn Doruhl, and was not answered."
+     ]
+    }
+   ]
   }
  ]
 }

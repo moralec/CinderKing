@@ -1,0 +1,266 @@
+<title>CinderKing Prologue Review</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;700&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&display=swap">
+<style>
+/* Layout: a reviewer's ledger. A sticky bar with the count and Save; a group index; each item a card holding the lines as the
+   game shows them (Rowan's face on his thoughts, answers as choices), then the verdict buttons and a note. */
+:root {
+  --bg: #eef1ec; --surface: #fbfcfa; --ink: #1d2721; --muted: #5d6b62; --line: #d3dbd4;
+  --accent: #2f6f62; --accent-ink: #ffffff; --ok: #2e7d4f; --ok-bg: #e2f1e7; --warn: #a15c07; --warn-bg: #fbeedb;
+  --later: #5b5f8a; --later-bg: #e8e9f4; --say-bg: #f2f5f1; --thought-bg: #eef3f7;
+  --display: "Pixelify Sans", "Courier New", monospace; --text: "Literata", Georgia, "Times New Roman", serif;
+  --ui: system-ui, -apple-system, "Segoe UI", sans-serif; --mono: ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #141a17; --surface: #1c2420; --ink: #e4ebe6; --muted: #9aa8a0; --line: #2f3a34;
+  --accent: #6cc0ab; --accent-ink: #0f1613; --ok: #7fd3a0; --ok-bg: #1f3428; --warn: #f0b45f; --warn-bg: #3a2c16;
+  --later: #aab0e6; --later-bg: #262941; --say-bg: #222b26; --thought-bg: #1f2a31; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #141a17; --surface: #1c2420; --ink: #e4ebe6; --muted: #9aa8a0; --line: #2f3a34;
+  --accent: #6cc0ab; --accent-ink: #0f1613; --ok: #7fd3a0; --ok-bg: #1f3428; --warn: #f0b45f; --warn-bg: #3a2c16;
+  --later: #aab0e6; --later-bg: #262941; --say-bg: #222b26; --thought-bg: #1f2a31; color-scheme: dark }
+* { box-sizing: border-box }
+body { background: var(--bg); color: var(--ink); font-family: var(--ui); font-size: 15px; line-height: 1.5 }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--surface) }
+.wrap { max-width: 760px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)) }
+header.top { padding-block: 28px 8px }
+h1 { font-family: var(--display); font-weight: 700; font-size: 30px; line-height: 1.1; margin: 0; letter-spacing: .01em; text-wrap: balance }
+.lede { color: var(--muted); max-width: 62ch; margin: 8px 0 0 }
+.bar { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--surface); border-bottom: 1px solid var(--line) }
+.bar .wrap { display: flex; align-items: center; gap: 12px; padding-block: 10px; flex-wrap: wrap }
+.meter { flex: 1 1 180px; min-width: 0; display: flex; flex-direction: column; gap: 4px }
+.meter b { font-variant-numeric: tabular-nums }
+.track { height: 6px; border-radius: 3px; background: var(--line); overflow: hidden }
+.track i { display: block; height: 100%; background: var(--accent); width: 0; transition: width .3s }
+.status { font-size: 13px; color: var(--muted); min-width: 0 }
+button { font: inherit; cursor: pointer }
+.save { background: var(--accent); color: var(--accent-ink); border: 0; border-radius: 6px; padding: 8px 16px; font-weight: 600 }
+.save:disabled { opacity: .5; cursor: default }
+.filter { display: flex; gap: 6px; align-items: center; font-size: 13px; color: var(--muted) }
+.filter input { accent-color: var(--accent) }
+nav.groups { display: flex; flex-wrap: wrap; gap: 6px; padding-block: 16px 4px }
+nav.groups a { font-size: 13px; color: var(--ink); text-decoration: none; border: 1px solid var(--line); border-radius: 999px; padding: 4px 10px; background: var(--surface) }
+nav.groups a span { color: var(--muted); font-variant-numeric: tabular-nums; margin-left: 4px }
+nav.groups a:focus-visible, button:focus-visible, textarea:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px }
+section.group { padding-block: 20px 4px; display: flex; flex-direction: column; gap: 14px }
+section.group > h2 { font-family: var(--display); font-weight: 500; font-size: 20px; margin: 8px 0 0 }
+section.group > p.why { margin: -8px 0 0; color: var(--muted); font-size: 14px; max-width: 64ch }
+article.item { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 16px; display: flex; flex-direction: column; gap: 12px; min-width: 0 }
+article.item[data-v="ok"] { border-left: 4px solid var(--ok) }
+article.item[data-v="change"] { border-left: 4px solid var(--warn) }
+article.item[data-v="later"] { border-left: 4px solid var(--later) }
+.item h3 { margin: 0; font-size: 16px; font-weight: 600; text-wrap: balance }
+.item .note { margin: 0; font-size: 13px; color: var(--muted) }
+.lines { display: flex; flex-direction: column; gap: 6px; font-family: var(--text); font-size: 15px; line-height: 1.55; min-width: 0 }
+.ln { display: grid; grid-template-columns: 64px 1fr; gap: 10px; align-items: start; padding: 6px 10px; border-radius: 6px; background: var(--say-bg) }
+.ln .who { font-family: var(--ui); font-size: 12px; font-weight: 600; color: var(--muted); padding-top: 3px; text-transform: uppercase; letter-spacing: .04em }
+.ln.thought { background: var(--thought-bg); grid-template-columns: 64px 1fr }
+.ln.thought .who { display: flex; flex-direction: column; gap: 4px; align-items: flex-start }
+.ln.thought img { width: 40px; height: 40px; image-rendering: pixelated; border-radius: 4px }
+.ln.ask { background: transparent; border: 1px dashed var(--line) }
+.ln.ask .t::before { content: "▸ "; color: var(--accent) }
+.ln.narr { background: transparent; font-style: italic; color: var(--ink) }
+.ln .tag { display: block; font-family: var(--ui); font-style: normal; font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: .05em }
+.lhead { font-family: var(--ui); font-weight: 600; font-size: 13px; margin: 6px 0 0; color: var(--accent) }
+.pics { display: flex; gap: 12px; flex-wrap: wrap; align-items: flex-end }
+.pics img { image-rendering: pixelated; background: var(--say-bg); border: 1px solid var(--line); border-radius: 4px; max-width: 100% }
+.pics img.small { width: 96px; height: 96px; object-fit: contain }
+.sounds { display: flex; flex-direction: column; gap: 8px }
+.sounds label { display: grid; grid-template-columns: 80px 1fr; gap: 10px; align-items: center; font-size: 13px; color: var(--muted) }
+.sounds audio { width: 100%; max-width: 360px; height: 32px }
+.verdict { display: flex; flex-wrap: wrap; gap: 8px; align-items: center }
+.verdict button { border: 1px solid var(--line); background: transparent; color: var(--ink); border-radius: 6px; padding: 6px 12px; font-size: 14px }
+.verdict button[aria-pressed="true"].ok { background: var(--ok-bg); border-color: var(--ok); color: var(--ok); font-weight: 600 }
+.verdict button[aria-pressed="true"].change { background: var(--warn-bg); border-color: var(--warn); color: var(--warn); font-weight: 600 }
+.verdict button[aria-pressed="true"].later { background: var(--later-bg); border-color: var(--later); color: var(--later); font-weight: 600 }
+textarea { width: 100%; min-height: 44px; resize: vertical; font: 14px/1.4 var(--ui); color: var(--ink); background: var(--bg); border: 1px solid var(--line); border-radius: 6px; padding: 8px 10px }
+.src { font-family: var(--mono); font-size: 11px; color: var(--muted); overflow-wrap: anywhere }
+.banner { margin: 12px 0 0; padding: 10px 12px; border-radius: 6px; background: var(--warn-bg); color: var(--warn); font-size: 14px }
+footer { padding-block: 32px 48px; color: var(--muted); font-size: 13px }
+@media (max-width: 480px) { .ln, .ln.thought { grid-template-columns: 1fr; gap: 2px } .ln.thought .who { flex-direction: row; align-items: center } .ln.thought img { width: 32px; height: 32px } }
+@media (prefers-reduced-motion: reduce) { .track i { transition: none } }
+</style>
+
+<div class="bar"><div class="wrap">
+  <div class="meter"><span><b id="count">0 of 0</b> decided</span><div class="track"><i id="fill"></i></div></div>
+  <label class="filter"><input type="checkbox" id="only-open"> Only undecided</label>
+  <span class="status" id="status" aria-live="polite">Loading…</span>
+  <button class="save" id="save" disabled>Save</button>
+</div></div>
+
+<div class="wrap">
+  <header class="top">
+    <h1>Prologue review</h1>
+    <p class="lede">Everything wired into the Prologue that is still waiting for your word, and the open decisions. Pick a verdict on each, add a note where you want a change, and Save. Claude reads the saved answers and works from them.</p>
+    <div id="banner" class="banner" hidden></div>
+  </header>
+  <nav class="groups" id="groups" aria-label="Groups"></nav>
+  <main id="list"><p class="note">Loading the items…</p></main>
+  <footer id="foot">Built 28 Nov from the drafts in story/drafts and story/BOOKS.md.</footer>
+</div>
+
+<script>
+const GROUPS = {
+  tips: ["Rowan's tips", "His own thoughts as hints, once each, at the moment they help."],
+  voice: ["Rowan's voice", "His first thought, and the three finds' lines that replaced the one repeated line."],
+  looks: ["Looking and asking", "Look at a thing, Rowan thinks, then the next talk with that person opens on it. Small XP and gifts."],
+  talks: ["Deeper talks", "Answers that open one after another, like getting a real person talking."],
+  keepsakes: ["Keepsakes", "The eight small finds: picture, words, and who remarks on it."],
+  library: ["Orwyn's library", "His house, its looks, and the four books on his shelves."],
+  maren: ["Maren's cottage", "Four open points from the cottage design."],
+  decide: ["Other decisions", "Older open questions from the board."]
+};
+let DATA = null, answers = {}, savedJson = '{}', artifact = null, canSave = true, timer = null, saving = false;
+const $ = (id) => document.getElementById(id);
+const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+const stashKey = 'prologue-review-unsaved';
+
+function vclass(item, idx) {
+  const c = item.choices[idx] || '';
+  if (/^later$/i.test(c)) return 'later';
+  return idx === 0 ? 'ok' : 'change';
+}
+function vkind(item) {
+  const a = answers[item.id]; if (!a || a.choice == null) return null;
+  return vclass(item, item.choices.indexOf(a.choice));
+}
+
+function lineEl(ln) {
+  if (ln.head) return el('p', 'lhead', ln.head);
+  const thought = ln.who === 'Rowan' && ln.mood && !ln.ask;
+  const row = el('div', 'ln' + (thought ? ' thought' : '') + (ln.ask ? ' ask' : '') + (!ln.who ? ' narr' : ''));
+  const who = el('div', 'who');
+  if (thought) { const img = el('img'); img.src = DATA.faces[ln.mood] || DATA.faces.calm; img.alt = 'Rowan, ' + ln.mood; who.append(img); }
+  who.append(document.createTextNode(ln.who ? (ln.ask ? 'You ask' : ln.who) : ''));
+  const t = el('div', 't');
+  if (ln.tag) t.append(el('span', 'tag', ln.tag));
+  t.append(document.createTextNode(ln.text));
+  row.append(who, t);
+  return row;
+}
+
+function itemEl(item) {
+  const art = el('article', 'item'); art.id = 'i-' + item.id;
+  art.append(el('h3', null, item.title));
+  if (item.note) art.append(el('p', 'note', item.note));
+  if (item.pics) { const p = el('div', 'pics'); for (const s of item.pics) { const img = el('img', /keepsake|rowan-/.test(s) || item.group === 'keepsakes' ? 'small' : null); img.src = s; img.alt = item.title; img.loading = 'lazy'; p.append(img); } art.append(p); }
+  if (item.sounds) { const box = el('div', 'sounds'); for (const s of item.sounds) { const lab = el('label'); lab.append(el('span', null, s.replace(/^media\/|\.ogg$/g, ''))); const a = el('audio'); a.controls = true; a.preload = 'none'; a.src = s; lab.append(a); box.append(lab); } art.append(box); }
+  if (item.lines.length) { const box = el('div', 'lines'); for (const ln of item.lines) box.append(lineEl(ln)); art.append(box); }
+  const v = el('div', 'verdict'); v.setAttribute('role', 'group'); v.setAttribute('aria-label', 'Verdict');
+  item.choices.forEach((c, i) => {
+    const b = el('button', vclass(item, i), c); b.type = 'button';
+    b.setAttribute('aria-pressed', String((answers[item.id] || {}).choice === c));
+    b.addEventListener('click', () => { const a = answers[item.id] || {}; a.choice = a.choice === c ? null : c; answers[item.id] = a; changed(item); });
+    v.append(b);
+  });
+  art.append(v);
+  const ta = el('textarea'); ta.id = 'note-' + item.id; ta.placeholder = 'A note for Claude (what to change, or anything else)'; ta.value = (answers[item.id] || {}).note || '';
+  ta.addEventListener('input', () => { const a = answers[item.id] || {}; a.note = ta.value; answers[item.id] = a; changed(item, true); });
+  art.append(ta);
+  if (item.source) art.append(el('div', 'src', item.source));
+  paint(item, art);
+  return art;
+}
+
+function paint(item, art) {
+  art = art || $('i-' + item.id); if (!art) return;
+  const k = vkind(item); if (k) art.dataset.v = k; else delete art.dataset.v;
+  const a = answers[item.id] || {};
+  art.querySelectorAll('.verdict button').forEach((b) => b.setAttribute('aria-pressed', String(a.choice === b.textContent)));
+  art.hidden = $('only-open').checked && !!a.choice;
+}
+
+function render() {
+  const list = $('list'); list.replaceChildren();
+  const nav = $('groups'); nav.replaceChildren();
+  for (const [g, [name, why]] of Object.entries(GROUPS)) {
+    const items = DATA.items.filter((i) => i.group === g); if (!items.length) continue;
+    const sec = el('section', 'group'); sec.id = g;
+    sec.append(el('h2', null, name), el('p', 'why', why));
+    for (const it of items) sec.append(itemEl(it));
+    list.append(sec);
+    const a = el('a'); a.href = '#' + g; a.append(document.createTextNode(name)); const n = el('span'); n.dataset.g = g; a.append(n); nav.append(a);
+  }
+  counts();
+}
+
+function counts() {
+  const done = DATA.items.filter((i) => (answers[i.id] || {}).choice).length;
+  $('count').textContent = done + ' of ' + DATA.items.length;
+  $('fill').style.width = (100 * done / DATA.items.length) + '%';
+  document.querySelectorAll('nav.groups span[data-g]').forEach((s) => {
+    const its = DATA.items.filter((i) => i.group === s.dataset.g);
+    s.textContent = its.filter((i) => (answers[i.id] || {}).choice).length + '/' + its.length;
+  });
+}
+
+function dirty() { return JSON.stringify(clean()) !== savedJson; }
+function clean() { const o = {}; for (const [k, a] of Object.entries(answers)) if (a && (a.choice || (a.note || '').trim())) o[k] = { choice: a.choice || null, note: (a.note || '').trim() }; return o; }
+function stash() { try { sessionStorage.setItem(stashKey, JSON.stringify(answers)); } catch (e) {} }
+
+function changed(item, typing) {
+  paint(item); counts(); stash();
+  const d = dirty();
+  $('save').disabled = !d || !canSave || saving;
+  status(d ? (canSave ? 'Unsaved changes' : 'Saving is not available here') : 'All saved');
+  clearTimeout(timer);
+  if (d && canSave) timer = setTimeout(save, typing ? 6000 : 3000);
+}
+function status(t) { $('status').textContent = t; }
+
+async function save() {
+  clearTimeout(timer);
+  if (!artifact || !canSave || saving || !dirty()) return;
+  saving = true; $('save').disabled = true; status('Saving…');
+  const body = { saved: new Date().toISOString(), answers: clean() };
+  stash();
+  try {
+    await artifact.publish({ 'answers.json': { content: JSON.stringify(body, null, 1), contentType: 'application/json' } });
+    savedJson = JSON.stringify(body.answers);
+    try { sessionStorage.removeItem(stashKey); } catch (e) {}
+    status('Saved ' + new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }));
+  } catch (e) {
+    const code = e && e.code;
+    if (code === 'conflict') status('A newer version arrived; the page is reloading with your changes kept');
+    else if (code === 'not_writer' || code === 'not_granted' || code === 'capability_disabled') { canSave = false; readOnly(); }
+    else if (code === 'rate_limited') { status('Saving too fast; trying again shortly'); timer = setTimeout(save, 15000); }
+    else status('Could not save (' + (code || 'error') + '). Your choices are still on the page; press Save to try again.');
+  } finally {
+    saving = false; $('save').disabled = !dirty() || !canSave;
+  }
+}
+
+function readOnly() {
+  const b = $('banner'); b.hidden = false;
+  b.textContent = 'Saving is not available in this view. You can still look through everything; to record answers, open the artifact as its owner.';
+  status('Read only'); $('save').disabled = true;
+}
+
+$('save').addEventListener('click', save);
+$('only-open').addEventListener('change', () => DATA && DATA.items.forEach((i) => paint(i)));
+
+(async function start() {
+  try {
+    const [items, saved] = await Promise.all([
+      fetch('items.json').then((r) => r.json()),
+      fetch('answers.json', { cache: 'no-store' }).then((r) => r.ok ? r.json() : { answers: {} }).catch(() => ({ answers: {} }))
+    ]);
+    DATA = items;
+    answers = JSON.parse(JSON.stringify(saved.answers || {}));
+    savedJson = JSON.stringify(saved.answers || {});
+    let restored = false;
+    try { const s = sessionStorage.getItem(stashKey); if (s) { answers = Object.assign(answers, JSON.parse(s)); restored = true; } } catch (e) {}
+    render();
+    status(saved.saved ? 'Last saved ' + new Date(saved.saved).toLocaleString([], { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }) : 'Nothing saved yet');
+    if (restored && dirty()) changed(DATA.items[0]);
+  } catch (e) {
+    $('list').replaceChildren(el('p', 'banner', 'The items did not load. Reload the page to try again.'));
+    status('');
+    return;
+  }
+  try { artifact = window.claude && window.claude.use ? await window.claude.use('artifact') : null; } catch (e) { artifact = null; }
+  if (!artifact) { canSave = false; readOnly(); }
+  else if (dirty()) $('save').disabled = false;
+})();
+</script>

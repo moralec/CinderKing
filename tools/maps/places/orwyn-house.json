@@ -1,0 +1,51 @@
+{
+ "places": 1,
+ "note": "The painted room (out/orwyn-house/p01, art/machine/paint_room.py + mark_room.py, 27 Nov): a whole painted picture, marked afterwards. Marked from p01 (28 Nov), the painting looked at cell by cell (about 79 x 77 px a cell): the back wall and its face fill rows 0-2; the west bookshelf 1..5 x 0..3, the shield on the wall at 6,1..2, the window 8, the east bookshelf 10..14 x 0..3; book stacks at 5,3 and 9,3 and the tall one at 7,4..6; the side shelf (jars, spyglass) 1 x 3..7; the reading desk 3..7 x 4..6 and its armchair 4,7; the chart table 10..12 x 5..7; the bed 13..14 x 3..6; the rods, net and creel 13..14 x 7..9; the stove 1 x 8..9. Door in the bottom wall at 8,10. The lane 8,9 -> 8,3 is clear. The bed's book is faced from 12,4 (13,7 is shut in by the rods: solid). Wired 28 Nov at the author's approval (\"Big library at his home, an area we should create and wired with more books\"), TO REVIEW: board/designs/orwyn-library/.",
+ "id": "orwyn-house",
+ "name": "Orwyn's house",
+ "to": {
+  "door": "brindlemere#orwyn"
+ },
+ "spots": {
+  "shelf-west": [
+   2,
+   3
+  ],
+  "shield": [
+   6,
+   2
+  ],
+  "shelf-east": [
+   10,
+   3
+  ],
+  "desk": [
+   5,
+   6
+  ],
+  "charts": [
+   11,
+   7
+  ],
+  "bed-book": [
+   13,
+   4
+  ],
+  "rods": [
+   13,
+   8
+  ],
+  "side-shelf": [
+   1,
+   6
+  ],
+  "stack": [
+   7,
+   6
+  ],
+  "stove": [
+   1,
+   9
+  ]
+ }
+}

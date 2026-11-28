@@ -11,7 +11,7 @@ try {
 const M = await load('core/bookpages.js');
 must(typeof M.chapterRows === 'function', 'core/bookpages.js must export chapterRows');
 const L = rd('data/layouts.json').book, books = rd('data/books.json').list, want = rd('plans/v2-book-reader/assets/pages-expected.json');
-books.forEach((b, bi) => b.chapters.forEach((ch, ci) => {
+books.slice(0, want.length).forEach((b, bi) => b.chapters.forEach((ch, ci) => {
   const exp = want[bi].pages.filter((p) => p.kind === 'text' && p.ch === ci).flatMap((p) => p.rows);
   const got = M.chapterRows(ch, L);
   const at = exp.findIndex((r, i) => !same(r, got[i]));

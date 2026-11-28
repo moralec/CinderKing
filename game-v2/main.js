@@ -237,12 +237,19 @@ export async function start() {
   engine.defeat = createDefeat(engine);
   engine.hud = createHud(engine);
   // the gold arrow over what A would use (author 28 Nov, mockup B; card V2HA)
-  engine.hint = createHint(engine);
-  everyFrame.push(() => engine.hint.update());
+  // (a build without the hint's look or without animals, e.g. an older test stage, simply has none)
+  if (engine.content.layouts && engine.content.layouts.hint) {
+    engine.hint = createHint(engine);
+    everyFrame.push(() => engine.hint.update());
+  }
   // the animals of the maps (CK-90; card V2AN): their data, their sheets, then every frame
-  engine.animals = createAnimals(engine, await screen.getJson('data/animals.json'));
-  await engine.animals.load();
-  everyFrame.push(() => engine.animals.update());
+  const animalFile = ((engine.content.game || {}).files || {}).animals;   // game.json files.animals
+  const animalData = animalFile ? await screen.getJson(animalFile) : null;
+  if (animalData && animalData.kinds) {
+    engine.animals = createAnimals(engine, animalData);
+    await engine.animals.load();
+    everyFrame.push(() => engine.animals.update());
+  }
 
   // 9. Install the hook and mark ready.
   installHook(engine);

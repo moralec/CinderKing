@@ -119,7 +119,8 @@
   "same": "No change.",
   "look": "A: look  B: back",
   "worn_mark": "E",
-  "count_mark": "x{n}"
+  "count_mark": "x{n}",
+  "keepsakes": "Keepsakes {n}/{all}"
  },
  "card": {
   "now": "NOW",
@@ -235,6 +236,5 @@
   "found": "You find {items}.",
   "level": "Lv {level}",
   "ac": "AC {ac}"
- },
- "keepsakes": "Keepsakes {n}/{all}"
+ }
 }

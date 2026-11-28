@@ -37,7 +37,8 @@
    "rules": "data/srd/rules.json",
    "items": "data/srd/items.json",
    "monsters": "data/srd/monsters.json"
-  }
+  },
+  "animals": "data/animals.json"
  },
  "maps": [
   "brindlemere",
@@ -45,7 +46,8 @@
   "brass-kettle",
   "fenn-store",
   "kettle-cellar",
-  "maren-cottage"
+  "maren-cottage",
+  "orwyn-house"
  ],
  "packs": [
   {

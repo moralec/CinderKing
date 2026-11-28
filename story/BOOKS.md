@@ -60,3 +60,79 @@ the children are told to be quiet and not to laugh. They laugh anyway. Mother He
 **The Bell of Thornwood**
 In the old graveyard of Thornwood hangs a bell that came out of a great burning long ago. Once a year, on the Day of the Dead, its keeper
 rings it at dusk, so that those who died in the fire stay asleep.
+
+---
+
+# The books in Orwyn's house (DRAFT 28 Nov, wired, to review)
+
+The author, 28 Nov: Orwyn "plays the role of tutor so he should be a knowledgeable man. After leaving the watch he gets focused on the
+books. Big library at his home, an area we should create and wired with more books." His shelves (orwyn-house, the painted room):
+the west shelf holds books 4 and 5, the east shelf books 6 and 7. Facts from story/LORE.md and COMPENDIUM.md; like the books in
+Rowan's house they keep out what the chapters reveal in play (who opened the gate, the Quiet Night, the countess, the champion's
+tomb, the Choir, the dragon's name).
+
+## 4. The Night Watch of Highmarrow
+
+*A watchman's handbook, its corners worn round.*
+
+**One Road Up**
+Highmarrow sits on a sheer rock with one road up, and the town is built from the stones of Thornreach's last fortress.
+The gate shuts at dusk. A watchman's first duty is the lamp above it; his second is to know every face that passes under it.
+The town has a saying, and the book prints it on its first page: Highmarrow forgets nothing, and forgives less.
+
+**The Library Gate**
+The Lantern Society's library holds more books about the Burning than anywhere in Aldermoor. The watch keeps its door at night.
+No lamp burns inside but the reader's own, and no book leaves without the Loremistress's mark.
+A good library watchman, the book says, learns to read upside down across a desk. A bad one falls asleep in the histories.
+
+**The Night of Ash**
+Once a year, on the Night of Ash, the watch stands bareheaded at the gate from midnight to dawn, and no one is let in or out.
+The book does not say why. Every watchman knows, it says, and leaves it there.
+
+## 5. Herbs of the Greenway
+
+*A herbal, with pressed flowers still between its pages.*
+
+**Moonpetal**
+A small white flower that opens only under a full moon, on the edge of still water. The fen-folk say it is Ysolde's.
+Steeped in clean water it makes a draught for fever and for wounds. Keep it dark, keep it cool, and keep it for the day you need it.
+
+**Willow Bark and Feverfew**
+Willow bark for an aching head, chewed slowly. Feverfew for the same, if you can stand the taste.
+Neither is magic, the herbal says. Both are better than nothing, and nothing is what most travellers carry.
+
+**Blue Larkspur**
+Aurelan's flower, worn at the harvest in Larkspur Fields. Never eat it: it is as poisonous as it is pretty.
+Pretty and proud, the herbal says, like most things that are sacred.
+
+## 6. Charts of the Wrecker's Coast
+
+*Sea charts sewn into a canvas cover, stiff with salt.*
+
+**Saltmere Harbour**
+Everything that comes by sea passes Saltmere's counting-house. The Combine counts every ship, every crate and every coin.
+The chart marks the harbour mouth, the safe moorings, and a note in a careful hand: pay the harbour-master first.
+
+**Gullcry Light**
+Saltmere's merchants built the lighthouse on Gullcry Cliffs to keep their ships off the Wrecker's Coast.
+Its keepers trim the lamp from dusk to dawn. On the chart it is the only light drawn in gold.
+
+**False Lights**
+South of Gullcry the chart is drawn with broken hulls. A warning is written across them in red:
+When the light at Gullcry is dark, and another burns lower down the shore, do not steer for it. Steer for the open sea.
+
+## 7. A Grammar of the Dwarven Tongue
+
+*A heavy grammar. Someone's pencil notes give up on page four.*
+
+**Greetings**
+The first words a traveller learns at Karn Doruhl are the greeting: May your forge stay hot.
+The answer is: And your debts be few. To answer anything else, the grammar warns, is to be remembered.
+
+**Numbers**
+The dwarves count in twelves, on the joints of their fingers. A dwarf, the book says, counts his debts before he counts his sheep.
+There are eleven words for owing, sorted by how long ago.
+
+**The Word for Paid**
+The grammar lists no word for paid. The nearest, the author writes, means not yet.
+He adds that he asked about this in the market hall at Karn Doruhl, and was not answered.

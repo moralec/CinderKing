@@ -72,6 +72,168 @@
     "staging": "observations.honey: pella-thrushcombe's talk about honey-jars, once"
    },
    "what": "pella-thrushcombe has said it and given the reward"
+  },
+  "asked-father": {
+   "set_by": {
+    "staging": "talks: orwyn's answer [Tell me about my father] (story/drafts/TALKS.md)"
+   },
+   "what": "Rowan has asked orwyn [Tell me about my father]: the next answer of the chain is open"
+  },
+  "asked-wardens": {
+   "set_by": {
+    "staging": "talks: orwyn's answer [I'm curious about the Wardens] (story/drafts/TALKS.md)"
+   },
+   "what": "Rowan has asked orwyn [I'm curious about the Wardens]: the next answer of the chain is open"
+  },
+  "asked-hills": {
+   "set_by": {
+    "staging": "talks: orwyn's answer [What happened in the Hollowhorn Hills?] (story/drafts/TALKS.md)"
+   },
+   "what": "Rowan has asked orwyn [What happened in the Hollowhorn Hills?]: the next answer of the chain is open"
+  },
+  "asked-orwyn-past": {
+   "set_by": {
+    "staging": "talks: orwyn's answer [Were you really in the watch?] (story/drafts/TALKS.md)"
+   },
+   "what": "Rowan has asked orwyn [Were you really in the watch?]: the next answer of the chain is open"
+  },
+  "asked-books": {
+   "set_by": {
+    "staging": "talks: orwyn's answer [All those books of yours?] (story/drafts/TALKS.md)"
+   },
+   "what": "Rowan has asked orwyn [All those books of yours?]: the next answer of the chain is open"
+  },
+  "asked-bar": {
+   "set_by": {
+    "staging": "talks: pella's answer [Need a hand behind the bar?] (story/drafts/TALKS.md)"
+   },
+   "what": "Rowan has asked pella [Need a hand behind the bar?]: the next answer of the chain is open"
+  },
+  "asked-small": {
+   "set_by": {
+    "staging": "talks: pella's answer [Remember when we were small?] (story/drafts/TALKS.md)"
+   },
+   "what": "Rowan has asked pella [Remember when we were small?]: the next answer of the chain is open"
+  },
+  "asked-crate": {
+   "set_by": {
+    "staging": "talks: pella's answer [Who brought that crate in?] (story/drafts/TALKS.md)"
+   },
+   "what": "Rowan has asked pella [Who brought that crate in?]: the next answer of the chain is open"
+  },
+  "asked-anything": {
+   "set_by": {
+    "staging": "talks: pella's answer [Anything for you, Pella] (story/drafts/TALKS.md)"
+   },
+   "what": "Rowan has asked pella [Anything for you, Pella]: the next answer of the chain is open"
+  },
+  "asked-mother": {
+   "set_by": {
+    "staging": "talks: mabel-fenn's answer [Did you know my mother?] (story/drafts/TALKS.md)"
+   },
+   "what": "Rowan has asked mabel-fenn [Did you know my mother?]: the next answer of the chain is open"
+  },
+  "asked-greta": {
+   "set_by": {
+    "staging": "talks: mabel-fenn's answer [Heard from Greta?] (story/drafts/TALKS.md)"
+   },
+   "what": "Rowan has asked mabel-fenn [Heard from Greta?]: the next answer of the chain is open"
+  },
+  "asked-horseshoe": {
+   "set_by": {
+    "staging": "talks: mabel-fenn's answer [Show her the old horseshoe] (story/drafts/TALKS.md)"
+   },
+   "what": "Rowan has asked mabel-fenn [Show her the old horseshoe]: the next answer of the chain is open"
+  },
+  "asked-corn-dolly": {
+   "set_by": {
+    "staging": "talks: mabel-fenn's answer [Show her the corn dolly] (story/drafts/TALKS.md)"
+   },
+   "what": "Rowan has asked mabel-fenn [Show her the corn dolly]: the next answer of the chain is open"
+  },
+  "asked-candle": {
+   "set_by": {
+    "staging": "talks: elder-maren's answer [Show her the candle stub] (story/drafts/TALKS.md)"
+   },
+   "what": "Rowan has asked elder-maren [Show her the candle stub]: the next answer of the chain is open"
+  },
+  "asked-token": {
+   "set_by": {
+    "staging": "talks: elder-maren's answer [Show her the waystation token] (story/drafts/TALKS.md)"
+   },
+   "what": "Rowan has asked elder-maren [Show her the waystation token]: the next answer of the chain is open"
+  },
+  "asked-knight": {
+   "set_by": {
+    "staging": "talks: old-hollis's answer [Show him the carved knight] (story/drafts/TALKS.md)"
+   },
+   "what": "Rowan has asked old-hollis [Show him the carved knight]: the next answer of the chain is open"
+  },
+  "asked-penny": {
+   "set_by": {
+    "staging": "talks: old-hollis's answer [Show him the old penny] (story/drafts/TALKS.md)"
+   },
+   "what": "Rowan has asked old-hollis [Show him the old penny]: the next answer of the chain is open"
+  },
+  "asked-stone": {
+   "set_by": {
+    "staging": "talks: orwyn's answer [Show him the smooth stone] (story/drafts/TALKS.md)"
+   },
+   "what": "Rowan has asked orwyn [Show him the smooth stone]: the next answer of the chain is open"
+  },
+  "asked-feather": {
+   "set_by": {
+    "staging": "talks: pella's answer [Show her the jay's feather] (story/drafts/TALKS.md)"
+   },
+   "what": "Rowan has asked pella [Show her the jay's feather]: the next answer of the chain is open"
+  },
+  "looked-well": {
+   "set_by": {
+    "staging": "observations.well: A on well (story/drafts/OBSERVATIONS.md)"
+   },
+   "what": "Rowan has looked at well: elder-maren's talk about it is open"
+  },
+  "got-well": {
+   "set_by": {
+    "staging": "observations.well: elder-maren's talk about well, once"
+   },
+   "what": "elder-maren has said it and given the reward"
+  },
+  "looked-wheat": {
+   "set_by": {
+    "staging": "observations.wheat: A on wheat-north (story/drafts/OBSERVATIONS.md)"
+   },
+   "what": "Rowan has looked at wheat-north: mabel-fenn's talk about it is open"
+  },
+  "got-wheat": {
+   "set_by": {
+    "staging": "observations.wheat: mabel-fenn's talk about wheat-north, once"
+   },
+   "what": "mabel-fenn has said it and given the reward"
+  },
+  "looked-barrels": {
+   "set_by": {
+    "staging": "observations.barrels: A on kettle-cart (story/drafts/OBSERVATIONS.md)"
+   },
+   "what": "Rowan has looked at kettle-cart: pella-thrushcombe's talk about it is open"
+  },
+  "got-barrels": {
+   "set_by": {
+    "staging": "observations.barrels: pella-thrushcombe's talk about kettle-cart, once"
+   },
+   "what": "pella-thrushcombe has said it and given the reward"
+  },
+  "looked-mill": {
+   "set_by": {
+    "staging": "observations.mill: A on mill-wheel (story/drafts/OBSERVATIONS.md)"
+   },
+   "what": "Rowan has looked at mill-wheel: orwyn's talk about it is open"
+  },
+  "got-mill": {
+   "set_by": {
+    "staging": "observations.mill: orwyn's talk about mill-wheel, once"
+   },
+   "what": "orwyn has said it and given the reward"
   }
  }
 }

@@ -153,6 +153,11 @@ export default function (suite, ctx) {
     if ((P.start || []).some((c) => c.cover)) await step('the cover', async () => {
       await sleep(800); if (!String(await t.ev('window.__game.mode')).startsWith('cover') && !(await t.ev('!!(window.__game.actions && window.__game.actions.save)'))) return 'no cover page yet (card V2MA): skipped';
       return `${await readCover(P.start.find((c) => c.cover).cover)} pages`; });
+    // after the cover, the start script may go on with Rowan's own reflection, with his face (the author, 28 Nov): read its pages
+    const afterCover = (P.start || []).slice((P.start || []).findIndex((c) => c.cover) + 1);
+    if ((P.start || []).some((c) => c.cover) && afterCover.some((c) => c.say)) await step('Rowan\'s first thought', async () => {
+      const pages = await readTalk(t, { max: 12 }); const m = missing(pages, sayPages(afterCover));
+      need(!m.length, `after the cover the start script did not draw ${JSON.stringify(m[0])} (${pages.length} pages read)`); return `${pages.length} pages`; });
     await step('Rowan outside his door', async () => {
       need(await t.ev('T.until(() => !!window.__game.player && window.__game.idle, 6000)'), `the game never became idle with a player (mode ${await t.ev('window.__game.mode')}, player ${JSON.stringify(await t.ev('window.__game.player || null'))})`);
       const p = await pos(t), w = D.shape.start; need(p.map === w.map && p.x === w.x && p.y === w.y, `Rowan is at ${p.map} ${p.x},${p.y}, not at ${D.game.start.at} (${w.x},${w.y})`);

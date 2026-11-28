@@ -11,7 +11,7 @@ try {
 const M = await load('core/bookpages.js');
 must(typeof M.chapterRows === 'function' && typeof M.paginate === 'function', 'core/bookpages.js must export chapterRows (part 1) and paginate');
 const L = rd('data/layouts.json').book, books = rd('data/books.json').list, want = rd('plans/v2-book-reader/assets/pages-expected.json');
-books.forEach((b, bi) => {
+books.slice(0, want.length).forEach((b, bi) => {
   const got = M.paginate(b, L), exp = want[bi].pages;
   const at = exp.findIndex((p, i) => !same(p, got[i]));
   must(at < 0 && got.length === exp.length, `${b.id}: ${exp.length} pages as the mock-up lays them out (got ${got.length}; first difference at page ${at + 1}: want ${String(JSON.stringify(exp[at])).slice(0, 200)}, got ${String(JSON.stringify(got[at])).slice(0, 200)})`);

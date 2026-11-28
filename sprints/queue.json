@@ -999,5 +999,35 @@
   "retries": 0,
   "stop_on_fail": true,
   "start_dir": "/home/moralec/Work/CinderKing/game-v2"
+ },
+ {
+  "round": "V2KS",
+  "folder": "v2-keepsakes",
+  "theme": "engine v2: the keepsakes last in the bag, and their count on the Items page",
+  "steps": [
+   850,
+   851
+  ],
+  "needs": [],
+  "check": "for t in plans/v2-keepsakes/tests/step-*.mjs; do node $t || exit 1; done",
+  "cap": 60,
+  "retries": 0,
+  "stop_on_fail": true,
+  "start_dir": "/home/moralec/Work/CinderKing/game-v2"
+ },
+ {
+  "round": "V2TP",
+  "folder": "v2-tip-triggers",
+  "theme": "engine v2: moments for Rowan's tips (win, level, hurt triggers)",
+  "steps": [
+   860,
+   861
+  ],
+  "needs": [],
+  "check": "for t in plans/v2-tip-triggers/tests/step-*.mjs; do node $t || exit 1; done",
+  "cap": 60,
+  "retries": 0,
+  "stop_on_fail": true,
+  "start_dir": "/home/moralec/Work/CinderKing/game-v2"
  }
 ]

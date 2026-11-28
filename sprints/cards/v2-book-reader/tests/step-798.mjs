@@ -7,7 +7,7 @@ const run = (dir) => { const r = spawnSync('node', ['test/data-check.mjs'], {cwd
 try {
 const ok = run(process.cwd());
 must(ok.code === 0 && /data-check: all good/.test(ok.out), `node test/data-check.mjs passes on the build's data (exit ${ok.code}: ${ok.out.split('\n').filter((l) => /^FAIL/.test(l)).slice(0, 5).join(' | ')})`);
-must(/books checked: 3/.test(ok.out), 'and prints "books checked: 3"');
+must(/books checked: [3-9]/.test(ok.out), 'and prints "books checked: <n>" (3 then; more since Orwyn\'s library, 28 Nov)');
 const src = fs.readFileSync(path.resolve(process.cwd(), 'test/data-check.mjs'), 'utf8');
 must(!/B\.foot\[1\]|B\.list\[1\]|ch\.pages/.test(src), 'the old book layout (foot, list, chapter pages) is no longer read');
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'v2br-798-'));

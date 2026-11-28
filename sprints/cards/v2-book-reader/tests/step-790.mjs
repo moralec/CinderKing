@@ -20,7 +20,7 @@ if (books) {
   must(same(Object.keys(books), ['books', 'ask', 'back', 'mark', 'list']) && books.books === 1 && books.ask === before.ask && books.back === before.back && books.mark === before.mark,
     `data/books.json keeps {books: 1, ask, back, mark, list} (got keys ${JSON.stringify(Object.keys(books))})`);
   const list = books.list || [];
-  must(same(list.map((b) => b.id), ['book-aldermoor', 'book-wardens-greenway', 'book-hearth']), `the three books in order (got ${JSON.stringify(list.map((b) => b.id))})`);
+  must(same(list.slice(0, 3).map((b) => b.id), ['book-aldermoor', 'book-wardens-greenway', 'book-hearth']), `the three books first, in order (28 Nov: Orwyn's library adds more after them) (got ${JSON.stringify(list.map((b) => b.id))})`);
   const b1 = list[0] || {};
   must(b1.title === want.title && b1.blurb === want.blurb && same(Object.keys(b1), ['id', 'title', 'blurb', 'chapters']), 'book 1 keeps its id, title and blurb');
   const ch = b1.chapters || [];

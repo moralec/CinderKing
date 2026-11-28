@@ -19,7 +19,34 @@
   "looked-waystation",
   "got-waystation",
   "looked-honey",
-  "got-honey"
+  "got-honey",
+  "asked-father",
+  "asked-wardens",
+  "asked-hills",
+  "asked-orwyn-past",
+  "asked-books",
+  "asked-bar",
+  "asked-small",
+  "asked-crate",
+  "asked-anything",
+  "asked-mother",
+  "asked-greta",
+  "asked-horseshoe",
+  "asked-corn-dolly",
+  "asked-candle",
+  "asked-token",
+  "asked-knight",
+  "asked-penny",
+  "asked-stone",
+  "asked-feather",
+  "looked-well",
+  "got-well",
+  "looked-wheat",
+  "got-wheat",
+  "looked-barrels",
+  "got-barrels",
+  "looked-mill",
+  "got-mill"
  ],
  "start": [
   {
@@ -77,6 +104,67 @@
  "talks": {
   "elder-maren": [
    {
+    "when": [
+     "looked-well",
+     "not:got-well",
+     "not:stage:the-restless-crypt:0"
+    ],
+    "greet": [
+     "Admiring my well? The rolls say it was dug the year the survivors came, after the Night of Ash.",
+     "Three hundred and forty fed at this village's doors, and forty-one buried by the road.",
+     "The village has forgotten. The rolls have not."
+    ],
+    "do": [
+     {
+      "give": [],
+      "xp": 10
+     },
+     {
+      "set-flag": "got-well"
+     }
+    ]
+   },
+   {
+    "when": [
+     "has:waystation-token",
+     "not:asked-token",
+     "not:stage:the-restless-crypt:0"
+    ],
+    "greet": [
+     "Rowan, is that... a waystation token? The rolls say the travellers paid with these, a bed and a bowl apiece.",
+     "I have never held one. May I? ...Thank you. Keep it safe."
+    ],
+    "do": [
+     {
+      "give": [],
+      "xp": 5
+     },
+     {
+      "set-flag": "asked-token"
+     }
+    ]
+   },
+   {
+    "when": [
+     "has:candle-stub",
+     "not:asked-candle",
+     "not:stage:the-restless-crypt:0"
+    ],
+    "greet": [
+     "Is that a dawn candle you're carrying? From the chapel. We light them for travellers, so the road brings them home.",
+     "Keep it. Someone in this village should be lighting one for your father."
+    ],
+    "do": [
+     {
+      "give": [],
+      "xp": 5
+     },
+     {
+      "set-flag": "asked-candle"
+     }
+    ]
+   },
+   {
     "when": "stage:the-restless-crypt:0",
     "greet": [
      "The Thornwood bell rang last night, Rowan. You heard it.",
@@ -102,6 +190,36 @@
     "when": "done:lost-things",
     "greet": [
      "Your father's key? Well. Well, well."
+    ],
+    "replies": [
+     {
+      "say": "Why did Father have to go?",
+      "pages": [
+       "The Wardens asked for him by name. The letter came to me, as elder, and I signed it.",
+       "I think of that signature every day, Rowan. And I would sign it again. That is what being elder is."
+      ],
+      "once": true,
+      "id": "elder-maren.father",
+      "do": [
+       {
+        "say": [
+         "She signed it. Somebody had to."
+        ],
+        "who": "rowan",
+        "mood": "worried"
+       },
+       {
+        "set-flag": "asked-father"
+       }
+      ]
+     },
+     {
+      "say": "Goodbye, Elder",
+      "pages": [
+       "I'm in my cottage most evenings, if you want a cup of something."
+      ],
+      "leave": true
+     }
     ]
    },
    {
@@ -121,6 +239,25 @@
    }
   ],
   "mabel-fenn": [
+   {
+    "when": [
+     "looked-wheat",
+     "not:got-wheat"
+    ],
+    "greet": [
+     "Been out by the north wheat? Greta and I gleaned those fields as girls.",
+     "She always found more than me, and let me carry it home so I'd look the clever one. That's sisters."
+    ],
+    "do": [
+     {
+      "give": [],
+      "xp": 5
+     },
+     {
+      "set-flag": "got-wheat"
+     }
+    ]
+   },
    {
     "when": [
      "looked-apples",
@@ -151,9 +288,95 @@
     ]
    },
    {
+    "when": [
+     "has:corn-dolly",
+     "not:asked-corn-dolly"
+    ],
+    "greet": [
+     "Oh, a corn dolly! One of Pella's, from the Harvest Home. She plaits the best in the village. Keep it till spring, mind."
+    ],
+    "do": [
+     {
+      "give": [],
+      "xp": 5
+     },
+     {
+      "set-flag": "asked-corn-dolly"
+     }
+    ]
+   },
+   {
+    "when": [
+     "has:old-horseshoe",
+     "not:asked-horseshoe"
+    ],
+    "greet": [
+     "Is that a horseshoe, dear? Points up, always points up, or the luck runs out of it. Nail it over your door."
+    ],
+    "do": [
+     {
+      "give": [],
+      "xp": 5
+     },
+     {
+      "set-flag": "asked-horseshoe"
+     }
+    ]
+   },
+   {
     "when": "morning",
     "greet": [
      "Did you hear it? The bell? Half the village was up."
+    ]
+   },
+   {
+    "when": "done:lost-things",
+    "greet": [
+     "Back again, dear? You've got your father's walk, you know."
+    ],
+    "replies": [
+     {
+      "say": "Did you know my mother?",
+      "pages": [
+       "Know her? Elin sat on that step and shelled peas with me every summer.",
+       "She had a laugh you could hear at the pond. You have it too, when you forget yourself."
+      ],
+      "once": true,
+      "id": "mabel-fenn.mother",
+      "do": [
+       {
+        "say": [
+         "I don't remember her laugh. I wish I did."
+        ],
+        "who": "rowan",
+        "mood": "worried"
+       },
+       {
+        "set-flag": "asked-mother"
+       }
+      ]
+     },
+     {
+      "say": "Heard from Greta?",
+      "pages": [
+       "Not a word since the thaw. Pinewatch is a long way, and Greta never could hold a pen.",
+       "If you're ever up that way, she hunts from the old beacon tower. Tell her to write to her sister."
+      ],
+      "once": true,
+      "id": "mabel-fenn.greta",
+      "do": [
+       {
+        "set-flag": "asked-greta"
+       }
+      ]
+     },
+     {
+      "say": "Bye, Mabel",
+      "pages": [
+       "Mind how you go, dear."
+      ],
+      "leave": true
+     }
     ]
    },
    {
@@ -174,6 +397,27 @@
    }
   ],
   "pella-thrushcombe": [
+   {
+    "when": [
+     "looked-barrels",
+     "not:got-barrels",
+     "not:stage:cellar-rats:2",
+     "not:stage:cellar-rats:0"
+    ],
+    "greet": [
+     "Counting my barrels, are you? Two of ale, one of cider.",
+     "And one I never ordered, that came with a carter last month. I've not dared open it."
+    ],
+    "do": [
+     {
+      "give": [],
+      "xp": 5
+     },
+     {
+      "set-flag": "got-barrels"
+     }
+    ]
+   },
    {
     "when": [
      "looked-honey",
@@ -202,6 +446,27 @@
      },
      {
       "set-flag": "got-honey"
+     }
+    ]
+   },
+   {
+    "when": [
+     "has:jays-feather",
+     "not:asked-feather",
+     "not:stage:cellar-rats:2",
+     "not:stage:cellar-rats:0"
+    ],
+    "greet": [
+     "Is that a jay's feather in your pocket? A blue feather! A letter's coming, then.",
+     "...Maybe from your father. Wouldn't that be something."
+    ],
+    "do": [
+     {
+      "give": [],
+      "xp": 5
+     },
+     {
+      "set-flag": "asked-feather"
      }
     ]
    },
@@ -248,6 +513,96 @@
     "greet": [
      "Back behind my own bar, thanks to you. That ham is avenged.",
      "I asked Mabel about the crate. She sells nothing stamped with ash."
+    ],
+    "replies": [
+     {
+      "say": "Need a hand behind the bar?",
+      "pages": [
+       "You? Behind my bar? You'd drink the profits.",
+       "Look at you, though. When did you get so tall? You'll be a proper man one of these days, Rowan.",
+       "Don't look so pleased with yourself. It wasn't a compliment. It was a warning to my barrels."
+      ],
+      "once": true,
+      "id": "pella-thrushcombe.bar",
+      "do": [
+       {
+        "say": [
+         "A proper man. She said a proper man."
+        ],
+        "who": "rowan",
+        "mood": "happy"
+       },
+       {
+        "set-flag": "asked-bar"
+       }
+      ]
+     },
+     {
+      "say": "Remember when we were small?",
+      "pages": [
+       "You followed me everywhere. Like a duckling.",
+       "You fell in the pond trying to catch me a frog, and Orwyn fished you out by the collar.",
+       "You did catch it, though. I kept it a whole week. Don't you dare tell anyone."
+      ],
+      "when": "asked-bar",
+      "once": true,
+      "id": "pella-thrushcombe.small",
+      "do": [
+       {
+        "say": [
+         "She remembers the frog. Of course she remembers the frog."
+        ],
+        "who": "rowan",
+        "mood": "worried"
+       },
+       {
+        "set-flag": "asked-small"
+       }
+      ]
+     },
+     {
+      "say": "Who brought that crate in?",
+      "pages": [
+       "A carter, about a month back. One night, paid in Saltmere silver, gone before dawn.",
+       "I remember his boots better than his face. Good boots. Too good for a carter."
+      ],
+      "once": true,
+      "id": "pella-thrushcombe.crate",
+      "do": [
+       {
+        "set-flag": "asked-crate"
+       }
+      ]
+     },
+     {
+      "say": "Anything for you, Pella",
+      "pages": [
+       "Careful. Say things like that, and the whole village will talk.",
+       "...Thank you, Rowan. Truly."
+      ],
+      "when": "asked-crate",
+      "once": true,
+      "id": "pella-thrushcombe.anything",
+      "do": [
+       {
+        "say": [
+         "Why did I say that out loud?"
+        ],
+        "who": "rowan",
+        "mood": "happy"
+       },
+       {
+        "set-flag": "asked-anything"
+       }
+      ]
+     },
+     {
+      "say": "Bye, Pella",
+      "pages": [
+       "Mind the step on your way out, hero of the cellar. And don't let it go to your head."
+      ],
+      "leave": true
+     }
     ]
    },
    {
@@ -288,6 +643,51 @@
         "This once, I said. Mabel sells rations, if you've the coin."
        ]
       }
+     },
+     {
+      "say": "Need a hand behind the bar?",
+      "pages": [
+       "You? Behind my bar? You'd drink the profits.",
+       "Look at you, though. When did you get so tall? You'll be a proper man one of these days, Rowan.",
+       "Don't look so pleased with yourself. It wasn't a compliment. It was a warning to my barrels."
+      ],
+      "once": true,
+      "id": "pella-thrushcombe.bar",
+      "do": [
+       {
+        "say": [
+         "A proper man. She said a proper man."
+        ],
+        "who": "rowan",
+        "mood": "happy"
+       },
+       {
+        "set-flag": "asked-bar"
+       }
+      ]
+     },
+     {
+      "say": "Remember when we were small?",
+      "pages": [
+       "You followed me everywhere. Like a duckling.",
+       "You fell in the pond trying to catch me a frog, and Orwyn fished you out by the collar.",
+       "You did catch it, though. I kept it a whole week. Don't you dare tell anyone."
+      ],
+      "when": "asked-bar",
+      "once": true,
+      "id": "pella-thrushcombe.small",
+      "do": [
+       {
+        "say": [
+         "She remembers the frog. Of course she remembers the frog."
+        ],
+        "who": "rowan",
+        "mood": "worried"
+       },
+       {
+        "set-flag": "asked-small"
+       }
+      ]
      },
      {
       "say": "See you, Pella",
@@ -392,6 +792,44 @@
    },
    {
     "when": [
+     "has:thornreach-penny",
+     "not:asked-penny"
+    ],
+    "greet": [
+     "Is that a penny, lad? Give it here. ...A Thornreach penny! Before the Burning, that is. Look, the city's towers, all six of them.",
+     "Three hundred years in the mud and still a better coin than anything Saltmere mints."
+    ],
+    "do": [
+     {
+      "give": [],
+      "xp": 5
+     },
+     {
+      "set-flag": "asked-penny"
+     }
+    ]
+   },
+   {
+    "when": [
+     "has:carved-knight",
+     "not:asked-knight"
+    ],
+    "greet": [
+     "What's that in your hand, lad? Let's see. ...Ha! That's Sir Cador! My father carved a dozen of these for the village children.",
+     "Though whoever had this one gave him a lady's face. Children. No respect for history."
+    ],
+    "do": [
+     {
+      "give": [],
+      "xp": 5
+     },
+     {
+      "set-flag": "asked-knight"
+     }
+    ]
+   },
+   {
+    "when": [
      "stage:lost-things:1-3",
      "not:hollis-tale"
     ],
@@ -449,7 +887,7 @@
      "hollis-tale"
     ],
     "greet": [
-     "Orwyn's things? Wind like that, lad, everything ends up where it shouldn't. Look where nobody looks."
+     "Still hunting Orwyn's things? Think like the wind, lad. Where would you drop a thing you'd stolen?"
     ]
    },
    {
@@ -499,6 +937,27 @@
   "orwyn": [
    {
     "when": [
+     "looked-mill",
+     "not:got-mill",
+     "not:stage:lost-things:4",
+     "not:stage:lost-things:0"
+    ],
+    "greet": [
+     "The mill wheel? Your father mended that paddle the summer before he left.",
+     "Stood up to his waist in the race all afternoon, swearing at it. I never saw him happier."
+    ],
+    "do": [
+     {
+      "give": [],
+      "xp": 5
+     },
+     {
+      "set-flag": "got-mill"
+     }
+    ]
+   },
+   {
+    "when": [
      "looked-pond",
      "not:got-pond",
      "not:stage:lost-things:4",
@@ -516,6 +975,27 @@
      },
      {
       "set-flag": "got-pond"
+     }
+    ]
+   },
+   {
+    "when": [
+     "has:smooth-stone",
+     "not:asked-stone",
+     "not:stage:lost-things:4",
+     "not:stage:lost-things:0"
+    ],
+    "greet": [
+     "What's that you're turning over in your fingers? Now that is a skimming stone. Your father could make one jump nine times across the pond.",
+     "I never got past four. Don't tell him I told you."
+    ],
+    "do": [
+     {
+      "give": [],
+      "xp": 5
+     },
+     {
+      "set-flag": "asked-stone"
      }
     ]
    },
@@ -583,7 +1063,90 @@
        "pages": [
         "Open the chest, lad. Whatever he left you, it's in there, not in me."
        ]
-      }
+      },
+      "do": [
+       {
+        "set-flag": "asked-father"
+       }
+      ]
+     },
+     {
+      "say": "I'm curious about the Wardens",
+      "pages": [
+       "The Wardens of the Greenway? A handful of rangers, lad. No more than that.",
+       "They keep the forest roads open between the towns. No banners, no castles. A green cloak, a good bow and a long walk.",
+       "Villages love them. Cities have never heard of them. Your father liked it that way."
+      ],
+      "when": "asked-father",
+      "once": true,
+      "id": "orwyn.wardens",
+      "do": [
+       {
+        "set-flag": "asked-wardens"
+       }
+      ]
+     },
+     {
+      "say": "And the Hollowhorn Hills?",
+      "pages": [
+       "Goblins came down off the high moor two winters back and took the sheep farms one by one.",
+       "Sergeant Brakenridge holds what's left, with too few men. The Wardens asked for your father by name. Nobody reads a trail like Daveth.",
+       "His letters came every month. Then, in the spring, they stopped."
+      ],
+      "when": "asked-wardens",
+      "once": true,
+      "id": "orwyn.hills",
+      "do": [
+       {
+        "say": [
+         "Stopped. Not ended. Stopped."
+        ],
+        "who": "rowan",
+        "mood": "worried"
+       },
+       {
+        "set-flag": "asked-hills"
+       }
+      ]
+     },
+     {
+      "say": "Were you really in the watch?",
+      "pages": [
+       "Twenty years in the Highmarrow watch. That oak shield and I kept the library gate, nights.",
+       "A quiet post. Too quiet for most. I spent it reading by the lamp, every book they'd let me borrow.",
+       "When my knee gave out I came home with a cart full of them. Taught you your letters out of them, didn't I?"
+      ],
+      "when": "asked-hills",
+      "once": true,
+      "id": "orwyn.watch",
+      "do": [
+       {
+        "set-flag": "asked-orwyn-past"
+       }
+      ]
+     },
+     {
+      "say": "All those books of yours?",
+      "pages": [
+       "My house is more shelf than house. Histories, herbals, sea charts, a dwarf's grammar I still can't read.",
+       "The Loremistress of Highmarrow still writes to me, now and then. She says I have the best library south of the hills. She's being kind.",
+       "Come and read whenever you like. A man who reads is never only where he stands."
+      ],
+      "when": "asked-orwyn-past",
+      "once": true,
+      "id": "orwyn.books",
+      "do": [
+       {
+        "say": [
+         "Orwyn's house always did smell of old paper."
+        ],
+        "who": "rowan",
+        "mood": "happy"
+       },
+       {
+        "set-flag": "asked-books"
+       }
+      ]
      },
      {
       "say": "I'm going",
@@ -626,7 +1189,12 @@
         "He couldn't carry a tune in a bucket. Sang anyway, every time we took the boat out. Scared off more fish than he ever caught.",
         "That's all you'll get out of me today, lad."
        ]
-      }
+      },
+      "do": [
+       {
+        "set-flag": "asked-father"
+       }
+      ]
      },
      {
       "say": "Hollis told me about the dragon",
@@ -720,7 +1288,7 @@
      "do": [
       {
        "say": [
-        "Someone's things. Orwyn will know whose."
+        "Somebody's shield, half in the reeds. Orwyn will know whose."
        ],
        "who": "rowan",
        "mood": "calm"
@@ -798,7 +1366,7 @@
      "do": [
       {
        "say": [
-        "Someone's things. Orwyn will know whose."
+        "A little bottle in the grass. Someone will be missing this."
        ],
        "who": "rowan",
        "mood": "calm"
@@ -876,7 +1444,7 @@
      "do": [
       {
        "say": [
-        "Someone's things. Orwyn will know whose."
+        "A brass key in a magpie's nest. I'll leave it be until I know whose it is."
        ],
        "who": "rowan",
        "mood": "calm"
@@ -1255,6 +1823,160 @@
    ]
   },
   {
+   "id": "orwyn-shelf-west",
+   "at": "orwyn-house#shelf-west",
+   "says": [
+    {
+     "do": [
+      {
+       "open": "book",
+       "with": {
+        "shelf": [
+         "book-night-watch",
+         "book-herbs-greenway"
+        ]
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "orwyn-shelf-east",
+   "at": "orwyn-house#shelf-east",
+   "says": [
+    {
+     "do": [
+      {
+       "open": "book",
+       "with": {
+        "shelf": [
+         "book-wreckers-charts",
+         "book-dwarven-grammar"
+        ]
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "orwyn-shield",
+   "at": "orwyn-house#shield",
+   "says": [
+    {
+     "pages": [
+      {
+       "text": "Orwyn's old oak shield, back on its hook. Highmarrow's watch mark is still on the rim, under the dents."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "orwyn-desk",
+   "at": "orwyn-house#desk",
+   "says": [
+    {
+     "pages": [
+      {
+       "text": "An open book on the desk, a page of notes in Orwyn's square hand beside it."
+      },
+      {
+       "text": "Two letters with red seals. One is stamped with a little lantern. You don't read other people's letters. Probably."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "orwyn-charts",
+   "at": "orwyn-house#charts",
+   "says": [
+    {
+     "pages": [
+      {
+       "text": "Sea charts weighed down with stones, a brass compass on top."
+      },
+      {
+       "text": "Somebody has drawn a careful circle round a stretch of coast south of Gullcry, and written one word beside it: \"Again?\""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "orwyn-bed-book",
+   "at": "orwyn-house#bed-book",
+   "says": [
+    {
+     "pages": [
+      {
+       "text": "A book left face down on the blanket: \"The Last Days of Thornreach\", read halfway."
+      },
+      {
+       "text": "Orwyn has underlined one line twice: \"The gate was barred at dusk.\""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "orwyn-rods",
+   "at": "orwyn-house#rods",
+   "says": [
+    {
+     "pages": [
+      {
+       "text": "Fishing rods, a net and a creel. The creel still smells of this morning's catch."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "orwyn-side-shelf",
+   "at": "orwyn-house#side-shelf",
+   "says": [
+    {
+     "pages": [
+      {
+       "text": "Jars of dried herbs, each labelled, and a brass spyglass."
+      },
+      {
+       "text": "Through the spyglass, the window shows the chapel's bell tower close enough to touch."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "orwyn-stack",
+   "at": "orwyn-house#stack",
+   "says": [
+    {
+     "pages": [
+      {
+       "text": "A stack of books as tall as you are. The top one is a dwarf's grammar with a pencil stuck in it at page four."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "orwyn-stove",
+   "at": "orwyn-house#stove",
+   "says": [
+    {
+     "pages": [
+      {
+       "text": "A small iron stove, still warm, and a copper kettle. Orwyn never lets it go cold."
+      }
+     ]
+    }
+   ]
+  },
+  {
    "id": "maren-painting",
    "at": "maren-cottage#painting",
    "says": [
@@ -1314,6 +2036,18 @@
       {
        "text": "The rope is new. The bucket is not."
       }
+     ],
+     "do": [
+      {
+       "say": [
+        "The old well. The stones at the bottom look older than the ones at the top."
+       ],
+       "who": "rowan",
+       "mood": "calm"
+      },
+      {
+       "set-flag": "looked-well"
+      }
      ]
     }
    ]
@@ -1329,6 +2063,18 @@
       },
       {
        "text": "When it is in, the chapel holds the Harvest Home."
+      }
+     ],
+     "do": [
+      {
+       "say": [
+        "Good wheat this year. Somebody will be busy come harvest."
+       ],
+       "who": "rowan",
+       "mood": "calm"
+      },
+      {
+       "set-flag": "looked-wheat"
       }
      ]
     }
@@ -1405,6 +2151,18 @@
       },
       {
        "text": "One wheel has been mended with rope."
+      }
+     ],
+     "do": [
+      {
+       "say": [
+        "Barrels for the Kettle. Pella must be expecting a thirsty week."
+       ],
+       "who": "rowan",
+       "mood": "calm"
+      },
+      {
+       "set-flag": "looked-barrels"
       }
      ]
     }
@@ -1493,6 +2251,18 @@
       },
       {
        "text": "Every turn it groans, as if it has done this too long."
+      }
+     ],
+     "do": [
+      {
+       "say": [
+        "The mill wheel. One paddle is newer than all the rest."
+       ],
+       "who": "rowan",
+       "mood": "calm"
+      },
+      {
+       "set-flag": "looked-mill"
       }
      ]
     }
@@ -1835,25 +2605,33 @@
    "to": "thornwood#west",
    "block": "east-gate",
    "until": "chapter-1",
-   "line": "Hmm... the Thornwood road. Brother Tobin's graveyard is in there, and the old crypt. Not a place to wander on my own."
+   "line": "Hmm... the Thornwood road. Brother Tobin's graveyard is in there, and the old crypt. Not a place to wander on my own.",
+   "who": "rowan",
+   "mood": "calm"
   },
   {
    "map": "brindlemere",
    "exit": "north",
    "until": "chapter-2",
-   "line": "The north road. Father took this way, two winters ago. Days of walking, and I've nothing packed."
+   "line": "The north road. Father took this way, two winters ago. Days of walking, and I've nothing packed.",
+   "who": "rowan",
+   "mood": "calm"
   },
   {
    "map": "brindlemere",
    "exit": "south",
    "until": "chapter-2",
-   "line": "Willowfen. Reeds, mud and midges... and worse, people say. No thank you."
+   "line": "Willowfen. Reeds, mud and midges... and worse, people say. No thank you.",
+   "who": "rowan",
+   "mood": "calm"
   },
   {
    "map": "brindlemere",
    "exit": "west",
    "until": "chapter-2",
-   "line": "The coast road. Wreckers out that way, Pella says. And I'd never be back before dark."
+   "line": "The coast road. Wreckers out that way, Pella says. And I'd never be back before dark.",
+   "who": "rowan",
+   "mood": "calm"
   },
   {
    "map": "brindlemere",
@@ -2175,6 +2953,116 @@
      "title": "The Bell of Thornwood",
      "paras": [
       "In the old graveyard of Thornwood hangs a bell that came out of a great burning long ago. Once a year, on the Day of the Dead, its keeper rings it at dusk, so that those who died in the fire stay asleep."
+     ]
+    }
+   ]
+  },
+  "book-night-watch": {
+   "title": "The Night Watch of Highmarrow",
+   "blurb": "A watchman's handbook, its corners worn round.",
+   "chapters": [
+    {
+     "title": "One Road Up",
+     "paras": [
+      "Highmarrow sits on a sheer rock with one road up, and the town is built from the stones of Thornreach's last fortress.",
+      "The gate shuts at dusk. A watchman's first duty is the lamp above it; his second is to know every face that passes under it.",
+      "The town has a saying, and the book prints it on its first page: Highmarrow forgets nothing, and forgives less."
+     ]
+    },
+    {
+     "title": "The Library Gate",
+     "paras": [
+      "The Lantern Society's library holds more books about the Burning than anywhere in Aldermoor. The watch keeps its door at night.",
+      "No lamp burns inside but the reader's own, and no book leaves without the Loremistress's mark.",
+      "A good library watchman, the book says, learns to read upside down across a desk. A bad one falls asleep in the histories."
+     ]
+    },
+    {
+     "title": "The Night of Ash",
+     "paras": [
+      "Once a year, on the Night of Ash, the watch stands bareheaded at the gate from midnight to dawn, and no one is let in or out.",
+      "The book does not say why. Every watchman knows, it says, and leaves it there."
+     ]
+    }
+   ]
+  },
+  "book-herbs-greenway": {
+   "title": "Herbs of the Greenway",
+   "blurb": "A herbal, with pressed flowers still between its pages.",
+   "chapters": [
+    {
+     "title": "Moonpetal",
+     "paras": [
+      "A small white flower that opens only under a full moon, on the edge of still water. The fen-folk say it is Ysolde's.",
+      "Steeped in clean water it makes a draught for fever and for wounds. Keep it dark, keep it cool, and keep it for the day you need it."
+     ]
+    },
+    {
+     "title": "Willow Bark and Feverfew",
+     "paras": [
+      "Willow bark for an aching head, chewed slowly. Feverfew for the same, if you can stand the taste.",
+      "Neither is magic, the herbal says. Both are better than nothing, and nothing is what most travellers carry."
+     ]
+    },
+    {
+     "title": "Blue Larkspur",
+     "paras": [
+      "Aurelan's flower, worn at the harvest in Larkspur Fields. Never eat it: it is as poisonous as it is pretty.",
+      "Pretty and proud, the herbal says, like most things that are sacred."
+     ]
+    }
+   ]
+  },
+  "book-wreckers-charts": {
+   "title": "Charts of the Wrecker's Coast",
+   "blurb": "Sea charts sewn into a canvas cover, stiff with salt.",
+   "chapters": [
+    {
+     "title": "Saltmere Harbour",
+     "paras": [
+      "Everything that comes by sea passes Saltmere's counting-house. The Combine counts every ship, every crate and every coin.",
+      "The chart marks the harbour mouth, the safe moorings, and a note in a careful hand: pay the harbour-master first."
+     ]
+    },
+    {
+     "title": "Gullcry Light",
+     "paras": [
+      "Saltmere's merchants built the lighthouse on Gullcry Cliffs to keep their ships off the Wrecker's Coast.",
+      "Its keepers trim the lamp from dusk to dawn. On the chart it is the only light drawn in gold."
+     ]
+    },
+    {
+     "title": "False Lights",
+     "paras": [
+      "South of Gullcry the chart is drawn with broken hulls. A warning is written across them in red:",
+      "When the light at Gullcry is dark, and another burns lower down the shore, do not steer for it. Steer for the open sea."
+     ]
+    }
+   ]
+  },
+  "book-dwarven-grammar": {
+   "title": "A Grammar of the Dwarven Tongue",
+   "blurb": "A heavy grammar. Someone's pencil notes give up on page four.",
+   "chapters": [
+    {
+     "title": "Greetings",
+     "paras": [
+      "The first words a traveller learns at Karn Doruhl are the greeting: May your forge stay hot.",
+      "The answer is: And your debts be few. To answer anything else, the grammar warns, is to be remembered."
+     ]
+    },
+    {
+     "title": "Numbers",
+     "paras": [
+      "The dwarves count in twelves, on the joints of their fingers. A dwarf, the book says, counts his debts before he counts his sheep.",
+      "There are eleven words for owing, sorted by how long ago."
+     ]
+    },
+    {
+     "title": "The Word for Paid",
+     "paras": [
+      "The grammar lists no word for paid. The nearest, the author writes, means not yet.",
+      "He adds that he asked about this in the market hall at Karn Doruhl, and was not answered."
      ]
     }
    ]

@@ -1,0 +1,4 @@
+[
+ {"id": "chunk-860", "file": "chunk-860.md", "feature": "engine-v2", "integration": false, "title": "core/story.js: triggersFor knows win, level and hurt", "touches": ["core/story.js"], "test": "node plans/v2-tip-triggers/tests/step-860.mjs"},
+ {"id": "chunk-861", "file": "chunk-861.md", "feature": "engine-v2", "integration": false, "title": "systems/walk.js: after a random fight, fire win, level and hurt", "touches": ["systems/walk.js"], "test": "node plans/v2-tip-triggers/tests/step-861.mjs"}
+]

@@ -1,0 +1,90 @@
+<title>Brindlemere Talk Map</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;700&family=Inter:wght@400;600&display=swap">
+<style>
+/* Layout: a story strip, then one column of people, each a stack of talks in the order the game checks them */
+:root{--bg:#eef0e6;--paper:#f8f9f2;--ink:#203020;--soft:#5b6a55;--line:#cfd5c3;--gold:#c99a1e;--goldbg:#f8e9b0;--look:#2f7a4a;--lookbg:#d7eedc;--later:#3a5f8a;--laterbg:#dbe6f2;
+--disp:"Pixelify Sans",ui-monospace,monospace;--body:Inter,system-ui,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#141a14;--paper:#1c241c;--ink:#e4ead9;--soft:#9fae96;--line:#334033;--gold:#e8c45a;--goldbg:#3d3418;--look:#7fd39a;--lookbg:#1d3a26;--later:#9cc0ea;--laterbg:#1d2c3f;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#141a14;--paper:#1c241c;--ink:#e4ead9;--soft:#9fae96;--line:#334033;--gold:#e8c45a;--goldbg:#3d3418;--look:#7fd39a;--lookbg:#1d3a26;--later:#9cc0ea;--laterbg:#1d2c3f;color-scheme:dark}
+body{background:var(--bg);color:var(--ink);font:15px/1.5 var(--body)}
+main{max-width:860px;margin:0 auto;padding-block:28px 60px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:grid;gap:22px}
+h1,h2,h3{font-family:var(--disp);text-wrap:balance;margin:0}
+h1{font-size:2rem}h2{font-size:1.35rem}h3{font-size:1.1rem}
+.lede{color:var(--soft);max-width:65ch;margin:.4rem 0 0}
+.strip{display:flex;flex-wrap:wrap;gap:6px;padding:0;margin:0;list-style:none;counter-reset:s}
+.strip li{counter-increment:s;background:var(--paper);border:1px solid var(--line);border-radius:4px;padding:4px 9px;font-size:.85rem}
+.strip li::before{content:counter(s) ". ";color:var(--soft);font-variant-numeric:tabular-nums}
+.legend{display:flex;flex-wrap:wrap;gap:12px;font-size:.85rem;color:var(--soft)}
+.chip{display:inline-block;font-size:.7rem;letter-spacing:.06em;text-transform:uppercase;font-weight:600;padding:1px 7px;border-radius:3px;margin-right:8px;background:var(--line);color:var(--ink)}
+.k-quest .chip{background:var(--goldbg);color:var(--ink);box-shadow:inset 0 0 0 1px var(--gold)}
+.k-look .chip{background:var(--lookbg);color:var(--look)}
+.k-after .chip{background:var(--laterbg);color:var(--later)}
+.box{background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:16px 18px}
+.box table{width:100%;border-collapse:collapse;font-size:.9rem}
+.box th,.box td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+.box th{font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:var(--soft)}
+.scroll{overflow-x:auto}
+.person{background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:16px 18px;display:grid;gap:10px}
+.person header{display:flex;gap:14px;align-items:center}
+.person header img{image-rendering:pixelated;border-radius:4px;background:var(--bg);flex:none}
+.person header div{min-width:0}.role,.at{margin:0}.at{color:var(--soft);font-size:.85rem}
+.hint{margin:0;color:var(--soft);font-size:.8rem}
+.talk{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:12px;padding:10px 0;border-top:1px dashed var(--line)}
+.talk.k-look{background:linear-gradient(90deg,var(--lookbg),transparent 60%);margin:0 -18px;padding:10px 18px}
+.when{font-size:.85rem;font-weight:600}
+.when .chip{display:block;width:max-content;margin-bottom:4px}
+.said p{margin:0 0 4px;max-width:65ch}
+.reps{list-style:none;padding:0;margin:6px 0 0;display:grid;gap:5px;font-size:.88rem}
+.reps li span{display:block;color:var(--soft)}
+.reps i{color:var(--soft);font-size:.8rem}
+.gifts{display:flex;flex-wrap:wrap;gap:5px;margin-top:4px}
+.gift{font-style:normal;font-size:.75rem;background:var(--goldbg);border-radius:3px;padding:1px 6px;margin-right:4px}
+.rowan{display:flex;gap:14px;align-items:flex-start}
+.rowan img{image-rendering:pixelated;border-radius:4px;flex:none}
+.rowan ul{list-style:none;margin:0;padding:0;display:grid;gap:6px;min-width:0}
+.rowan li b{display:block;font-size:.8rem;color:var(--soft);font-weight:600}
+.rowan li span{display:block}
+.ideas li{margin-bottom:6px;max-width:70ch}
+.tag{text-transform:uppercase;font-size:.7rem;text-transform:uppercase;letter-spacing:.06em;color:var(--gold);font-weight:700}
+@media (max-width:560px){.talk{grid-template-columns:1fr;gap:4px}}
+.lore{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 22px;padding:10px 0 4px}
+.lore h4,.talkhead{font-family:var(--disp);font-size:.95rem;margin:0 0 4px;color:var(--soft)}
+.lore ul,.plain{list-style:none;margin:0;padding:0;display:grid;gap:5px;font-size:.88rem}
+.tg{display:inline-block;font-size:.62rem;letter-spacing:.06em;text-transform:uppercase;font-weight:700;padding:0 5px;border-radius:3px;margin-right:6px;vertical-align:1px}
+.t-set .tg{background:var(--line);color:var(--soft)}
+.t-idea .tg{background:var(--goldbg);color:var(--ink);box-shadow:inset 0 0 0 1px var(--gold)}
+.t-idea{font-style:italic}
+.talkhead{margin-top:6px}
+@media (max-width:560px){.lore{grid-template-columns:1fr}}
+</style>
+<main>
+<div><h1>Brindlemere Talk Map</h1>
+<p class="lede">Every person in the Prologue: what they know for the story, who they are, how they tie to Rowan and to each other, everything they can say, and what opens each conversation. Grey tags are already in the story files; gold tags were my proposals, all approved on 28 Nov and now wired in the game, to review. Built from the compiled story pack, 28 Nov.</p></div>
+
+<div class="box"><h3>The story, in order</h3>
+<ol class="strip" style="margin-top:8px">
+<li>Rowan's first thought, at his door</li><li>Orwyn asks for his three lost things</li><li>The search</li><li>All three found, the key</li><li>The chest and the storm night</li><li>The morning after</li><li>Rats in the Kettle</li><li>Elder Maren: Chapter 1</li></ol></div>
+
+<div class="legend"><span><span class="chip">default</span>any time</span><span class="k-quest"><span class="chip">quest</span>during a quest stage</span><span class="k-look"><span class="chip">look, then ask</span>after Rowan looks at something (new)</span><span class="k-after"><span class="chip">later</span>after a task or the night</span></div>
+
+<div class="box"><h3>Look, then ask (new, wired, to review)</h3>
+<p class="lede" style="margin-bottom:8px">Rowan presses A on a thing in the village, thinks a line with his face, and the person who owns that thing has something new to say, once. A small reward, no fight. While their quest talk is due, that comes first.</p>
+<div class="scroll"><table><tr><th>Look at</th><th>Rowan thinks</th><th>Then ask</th><th>Gets</th></tr>{{LOOKS}}</table></div></div>
+
+<div class="box"><h3>Rowan</h3>
+{{ROWANLORE}}<h4 class="talkhead">What he says, with his face</h4><div class="rowan" style="margin-top:8px"><img src="{{ROWANFACE}}" alt="Rowan" width="56" height="56"><ul>{{ROWAN}}</ul></div>
+<p class="hint" style="margin-top:8px">The road lines ("The coast road...") join this list when card V2RV lands: the engine change is on the GPU now.</p></div>
+
+{{CARDS}}
+
+<div class="box"><h3>Named, not yet met</h3><ul class="plain">{{OFFSTAGE}}</ul></div>
+<div class="box ideas"><h3>Wired 28 Nov, from your approval</h3><ul>
+<li><span class="tag">wired</span> Four more look-then-ask talks: the well (Maren), the north wheat (Mabel and Greta), the Kettle's barrels (Pella, a barrel nobody ordered), the mill wheel (Orwyn, the father's paddle).</li>
+<li><span class="tag">wired</span> The keepsakes are noticed: carry one, and the person who knows it remarks on it once, for 5 XP.</li>
+<li><span class="tag">wired</span> Chained answers: ask once and the next topic opens. Orwyn: father, the Wardens, the Hollowhorn Hills, the watch, his books. Pella: the bar, when we were small; after the rats, the crate and the carter.</li>
+<li><span class="tag">wired</span> Orwyn's house, the library: a painted room behind his door, two shelves of four new books, eight things to look at.</li>
+<li><span class="tag">wired</span> Mabel speaks of Rowan's mother (named Elin, new) and of Greta; Maren of the paper she signed.</li>
+<li><span class="tag">later</span> Hollis's Chapter 5 payoff, Greta's letter at Pinewatch, the father's last letter: they wait for their chapters.</li>
+</ul></div>
+</main>

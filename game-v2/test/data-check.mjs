@@ -208,6 +208,10 @@ await section('the books', async () => {
     const { id, ...rest } = b;
     check(JSON.stringify(content.pack.texts[id]) === JSON.stringify(rest), `data/books.json "${id}" differs from the pack's texts`);
   }
+  // every book has its cover colours (data/layouts.json book.covers): pages/reader.js draws the shelf and the cover from them, and a
+  // book without them stops the shelf page (28 Nov, Orwyn's library)
+  const covers = (content.layouts.book || {}).covers || {};
+  for (const b of booksFile.list) check(Array.isArray(covers[b.id]) && covers[b.id].length === 2, `data/layouts.json book.covers has no colours for "${b.id}"`);
   console.log(`books checked: ${n}`);
   const C = L.cover, chronRows = Math.floor((C.line.rect[1] - C.text[1]) / C.gap);
   for (const c of content.covers.covers) (c.chronicle || []).forEach((p, i) => { const n = fitRows(p, C.cols, C.cols, 0).length;

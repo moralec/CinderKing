@@ -20,7 +20,8 @@ TO = {'rowan-house': {'door': 'brindlemere#rowan'},
                        'stairs': 'kettle-cellar#door', 'stairs-east': 'kettle-cellar#door'},
       'fenn-store': {'door': 'brindlemere#fenn', 'door-west': 'brindlemere#fenn'},
       'kettle-cellar': {'door': 'brass-kettle#stairs', 'door-east': 'brass-kettle#stairs'},
-      'maren-cottage': {'door': 'brindlemere#maren'}}
+      'maren-cottage': {'door': 'brindlemere#maren'},
+      'orwyn-house': {'door': 'brindlemere#orwyn'}}
 
 
 def main():

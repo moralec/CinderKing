@@ -3174,6 +3174,12 @@
      "kind": "done",
      "text": "Option C, approved as a flow (23 Nov): the lists stay simple (E for worn, ×N for counts); A opens the item's card: one page, the facts in sentences, ROWAN NOW / WITH IT with ▲/▼, one plain sentence, the money row and the keys.",
      "by": "migration"
+    },
+    {
+     "date": "2026-11-27 21:47",
+     "kind": "note",
+     "text": "27 Nov: approved in the old game but not carried into engine v2 (author: \"we are missing the items deep dive\", \"how about the quests with faces\", \"Cover & chronicle is sent back to get the real red ribbon\"); engine-v2 cards being written (V2IC item card, V2JF journal with faces, V2CH chronicle).",
+     "by": "claude"
     }
    ]
   },
@@ -3663,6 +3669,12 @@
      "kind": "done",
      "text": "The list stays simple: E for worn, xN for counts, a note row.",
      "by": "migration"
+    },
+    {
+     "date": "2026-11-27 21:47",
+     "kind": "note",
+     "text": "27 Nov: approved in the old game but not carried into engine v2 (author: \"we are missing the items deep dive\", \"how about the quests with faces\", \"Cover & chronicle is sent back to get the real red ribbon\"); engine-v2 cards being written (V2IC item card, V2JF journal with faces, V2CH chronicle).",
+     "by": "claude"
     }
    ]
   },
@@ -5278,6 +5290,12 @@
      "kind": "done",
      "text": "CK80 did not land (25 Nov): it was checked before the new Start menu, where the Quest page opens on A. CK80B (queued) presses A, keeps the journal from also opening the small page under it, and still lets Party open its own page; checked on the newest build; ui and fast slice 0 fail.",
      "by": "migration"
+    },
+    {
+     "date": "2026-11-27 21:47",
+     "kind": "note",
+     "text": "27 Nov: approved in the old game but not carried into engine v2 (author: \"we are missing the items deep dive\", \"how about the quests with faces\", \"Cover & chronicle is sent back to get the real red ribbon\"); engine-v2 cards being written (V2IC item card, V2JF journal with faces, V2CH chronicle).",
+     "by": "claude"
     }
    ]
   },
@@ -5487,6 +5505,12 @@
      "kind": "done",
      "text": "Card run CK84 (queued 25 Nov after CK87B, light): step 229 puts the prologue's sentences one below another (CK87's build printed them on top of each other; its test did not check), step 230 shows the Prologue's cover after START (fade in, A turns it to the chronicle); the nine covers ship in data/covers.json. Validated red/green; screenshots checked.",
      "by": "migration"
+    },
+    {
+     "date": "2026-11-27 21:47",
+     "kind": "note",
+     "text": "27 Nov: approved in the old game but not carried into engine v2 (author: \"we are missing the items deep dive\", \"how about the quests with faces\", \"Cover & chronicle is sent back to get the real red ribbon\"); engine-v2 cards being written (V2IC item card, V2JF journal with faces, V2CH chronicle).",
+     "by": "claude"
     }
    ]
   },
@@ -9461,6 +9485,379 @@
      "date": "2026-11-27 12:08",
      "kind": "doing",
      "text": "Brindlemere v3 approved (27 Nov); finishing touches (pond shape and size, filler bushes, longer wall runs), then the game card after the screen cards",
+     "by": "claude"
+    }
+   ]
+  },
+  {
+   "id": "CK-163",
+   "title": "Small fixes, round 1 (author's playtest of the new engine)",
+   "area": "Hero (Rowan)",
+   "tests": [],
+   "sources": [
+    {
+     "by": "Author",
+     "ref": "27 Nov, playtest: \"small bugs\" (the reeds drawn over Rowan's face; the shield looks like an icon)"
+    },
+    {
+     "by": "Author",
+     "ref": "27 Nov: \"He should be able to read the sign (lets log this for a round of small fixes)\""
+    },
+    {
+     "by": "Author",
+     "ref": "27 Nov, on the talk box: \"Do you think the name (Orwyn) should be under the portrait?\"; \"Lets do some mockups\""
+    },
+    {
+     "by": "Author",
+     "ref": "27 Nov: \"for the flags, once you ask a question once (tell me about my father) you should not be able to ask it again. Instead either it disappear or a follow-up appears (e.g. Cmon, tell me something I do not know already)\""
+    },
+    {
+     "by": "Author",
+     "ref": "27 Nov: \"weird looking cow\""
+    },
+    {
+     "by": "Author",
+     "ref": "27 Nov: \"Problematic borders\" (Rowan standing on the chapel's roof)"
+    },
+    {
+     "by": "Author",
+     "ref": "27 Nov: \"we should get rid of the items that prevent the character to walk straight from the door to a character, and you should be able to talk to the character across the bar\""
+    },
+    {
+     "by": "Author",
+     "ref": "27 Nov: \"we need to replace this\" (the waystation ruin)"
+    },
+    {
+     "by": "Author",
+     "ref": "27 Nov: \"New version is way more complete. Some feedback. 1. We lost this style for the text\" (the old game's Prologue chronicle pages)"
+    },
+    {
+     "by": "Author",
+     "ref": "27 Nov: \"we need a better bookshelf\""
+    },
+    {
+     "by": "Author",
+     "ref": "27 Nov: \"We can add little icons for each book here, and also use the same style of title as for the individuals (brown)\""
+    },
+    {
+     "by": "Author",
+     "ref": "27 Nov: \"Also there is no text that goes beyond one page. But if there is you should navigate it with the arrows.\""
+    },
+    {
+     "by": "Author",
+     "ref": "27 Nov: \"Hold B to run in the map makes sense\""
+    },
+    {
+     "by": "Author",
+     "ref": "27 Nov: \"lets make these plants plants that can't hide the character\""
+    },
+    {
+     "by": "Author",
+     "ref": "27 Nov: \"Items should show the icons\""
+    }
+   ],
+   "issue": {
+    "text": "Found while playing the new engine (27 Nov): (1) the reeds, trees and roofs are one 'over' picture always drawn above Rowan, so standing in front of the reeds their base covers his face; (2) Orwyn's shield is the small DawnLike bag icon lying on the grass, not a painted piece 'half in the reeds'; (3) the signpost by the road can't be read (A does nothing) and its painted letters are gibberish ('I-K ROOLS'); (4) left from the map inspection: Kettle cellar stairs, a dim clay pot, a woodpile over the road, Fenn's doorstep, Orwyn's nets (may read as hanging cloth).",
+    "shots": [
+     {
+      "src": "designs/small-fixes-1/reeds-over-rowan.png",
+      "caption": "the reeds' base drawn over Rowan, and the shield icon"
+     },
+     {
+      "src": "designs/small-fixes-1/sign-unreadable.png",
+      "caption": "the signpost: no words when read, gibberish letters"
+     },
+     {
+      "src": "designs/small-fixes-1/reeds-behind-ok.png",
+      "caption": "Rowan behind the reeds: hidden by them, as he should be (the depth fix must keep this)"
+     },
+     {
+      "src": "designs/small-fixes-1/cow-weird.png",
+      "caption": "the cow: a stretched blob with stick legs, its back legs missing"
+     },
+     {
+      "src": "designs/small-fixes-1/chapel-roof-walk.png",
+      "caption": "Rowan walks onto the chapel roof and is drawn over it"
+     },
+     {
+      "src": "designs/small-fixes-1/kettle-path-bar.png",
+      "caption": "the Kettle: stools in the way from the door to Pella; Pella can't be spoken to across the bar"
+     },
+     {
+      "src": "designs/small-fixes-1/waystation-replace.png",
+      "caption": "the waystation ruin: a flat facade with floating blocks; to be replaced"
+     },
+     {
+      "src": "designs/small-fixes-1/chronicle-style-lost.png",
+      "caption": "the old game's chronicle pages (the style to keep): dark panel over the map, red banner and title, a rule down the left, paragraphs, (A) Continue..."
+     },
+     {
+      "src": "designs/small-fixes-1/bookshelf.png",
+      "caption": "Rowan's 'bookshelf' is a cupboard with no books (the room picture had none)"
+     },
+     {
+      "src": "designs/small-fixes-1/book-reader.png",
+      "caption": "the book reader: plain title; also a wrapped line indented by one letter ('spine.') and 'Put it back' one letter left of the chapters"
+     },
+     {
+      "src": "designs/small-fixes-1/reeds-never-hide.png",
+      "caption": "the reed clumps: should never hide Rowan"
+     },
+     {
+      "src": "designs/small-fixes-1/items-no-icons.png",
+      "caption": "the Items page: no icons; 'Bag' looks like an item; the page title is plain"
+     }
+    ]
+   },
+   "proposal": {
+    "points": [
+     "Tall things (trees, reeds, roofs, carts) become separate pieces sorted by their base, like people by their feet: a short amendment to the engine design (map format and map drawing), for your approval.",
+     "The oak shield painted as a world piece at the map's scale, tilted in the reeds; the bag keeps the small icon.",
+     "The signpost becomes a thing Rowan reads with A (its words from the script or new, for your approval), its painted board repainted plain or with a readable word.",
+     "The map inspection's leftovers fixed through the machine.",
+     "The speaker's name set apart from the words (mockups: A now, B frame brown, C coin gold, D deep red, E a name tab on the box edge). Recommended: B (it reads as a name, matches the frame, changes nothing else). Under the portrait does not fit: 8 letters at most, and no height spare.",
+     "A reply asked once does not come back as it was: it disappears, or a follow-up takes its place (\"Cmon, tell me something I do not know already\"), with the person's own new answer. Engine: each reply remembers it was asked (a flag per person and reply); data: per reply 'once' or a follow-up reply and answer. The follow-up words for each Prologue reply are drafted from the script for your approval.",
+     "The cow replaced by a proper painted cow from the machine (side view, four legs, the map's scale), checked by the section inspector.",
+     "Building borders: every building's roof and walls are solid on the walk grid (only its door is entered), and a building is drawn in front of Rowan when he passes behind it (the depth-sorted pieces). The section inspector gains a check: walkable cells inside any building's picture.",
+     "Rooms: a clear straight walk from the door to every person who stays there (the map machine keeps that lane free of furniture; the section inspector checks it). Counters: A facing a bar or shop counter talks to the person standing behind it (engine: talking reaches across a cell marked 'counter'; the Kettle's bar and Fenn's counter are marked).",
+     "The waystation ruin replaced with a new vector-drawn piece (walls with depth, rubble on the ground, the same footprint) through the machine, for your approval.",
+     "The cover's chronicle pages drawn in the old game's approved style (the screenshot): pages/reader.js openCover's chronicle part plus its layout keys; checked against the screenshot.",
+     "A real bookshelf in Rowan's room (rows of book spines, his father's three books readable among them), painted by the machine at the room's scale, standing where the cupboard is.",
+     "The book reader: each book gets a small icon beside its title (a cover in the book's own colour), the title in the approved name brown; fix the one-letter indent on wrapped lines and line 'Put it back' up with the chapters.",
+     "Books and long texts: when a chapter runs past one page, Left/Right turn the pages back and forth (a small page count, e.g. 1/2, shows there is more); A still turns forward, B closes.",
+     "Controls: holding B on the map makes Rowan run (twice the walking speed); B does nothing else on the map.",
+     "Reed clumps and other low plants are drawn on the ground only (never over Rowan) and are solid, so he walks around them, never behind them; only trees, roofs and tall pieces can hide him.",
+     "Items page: each row shows the item's icon before its name (the data already names one: ui:key, ui:bottle...); the section headings (Bag, Worn) in the approved brown and not indented like items; the page title in brown; the chosen item's description at the foot of the page."
+    ],
+    "mocks": [
+     {
+      "src": "designs/small-fixes-1/talk-name-mockups.png",
+      "caption": "The speaker's name: A now, B frame brown, C coin gold, D deep red, E a name tab"
+     }
+    ]
+   },
+   "events": [
+    {
+     "date": "2026-11-27 20:41",
+     "kind": "note",
+     "text": "moved to the piece prologue/maps: the author's round of small fixes from the first playtest of the new engine",
+     "by": "claude"
+    },
+    {
+     "date": "2026-11-27 20:41",
+     "kind": "ask",
+     "text": "What should the signpost say? I can use a line from the script if one fits, or propose: 'North: Pinewatch. East: the Cindergate road. South: Thornwood. West: home.' Also: OK to write the short design amendment for depth-sorted tall pieces?",
+     "by": "claude"
+    },
+    {
+     "date": "2026-11-27 20:42",
+     "kind": "answer",
+     "text": "Author, 27 Nov: \"The world should be alive without the character. Some random notice or something for signs in the middle of the map. directions for signs close to the road\"",
+     "by": "author"
+    },
+    {
+     "date": "2026-11-27 20:47",
+     "kind": "note",
+     "text": "Author, 27 Nov: \"Lets do cost all in red and negative\": read as every cost shown in red with a minus (shop prices '-10 gp', gold lost on defeat, a toll); gains stay as they are. To confirm.",
+     "by": "claude"
+    },
+    {
+     "date": "2026-11-27 20:48",
+     "kind": "note",
+     "text": "Withdrawn: the author's \"cost all in red and negative\" message was meant for another chat; no change to cost display.",
+     "by": "claude"
+    },
+    {
+     "date": "2026-11-27 20:54",
+     "kind": "ask",
+     "text": "Which name style (A-E, mockups on the card)? I recommend B. And for replies asked once: disappear, or a follow-up? I suggest a follow-up where the person has more to say, and disappear otherwise; I'll draft the follow-up words for you.",
+     "by": "claude"
+    },
+    {
+     "date": "2026-11-27 20:55",
+     "kind": "answer",
+     "text": "Author, 27 Nov, on the speaker's name: \"brown is approved\" (option B: the name in the frame's brown)",
+     "by": "author"
+    },
+    {
+     "date": "2026-11-27 21:52",
+     "kind": "answer",
+     "text": "Author, 27 Nov, on the painted rooms (board/designs/painted-rooms/): \"images are super approved for the rooms. However, we need to make sure that the bars themselves is something you can activate to talk to the characters\"",
+     "by": "author"
+    },
+    {
+     "date": "2026-11-27 23:01",
+     "kind": "answer",
+     "text": "Author, 27 Nov: \"2. Keep [Orwyn's net]. 3. Keep as is [door widths]. 4. Anywhere standing next to the bar [talks to the keeper].\"",
+     "by": "author"
+    },
+    {
+     "date": "2026-11-28 11:44",
+     "kind": "note",
+     "text": "28 Nov: replies asked once (V2RA2, 9337e08) and the speaker's name in brown landed; say rejects again on a bad page (V2PP3, 045a284).",
+     "by": "claude"
+    },
+    {
+     "date": "2026-11-28 13:11",
+     "kind": "note",
+     "text": "28 Nov: wired, to review: the east road's honest end after Maren's mission (\"The road to Thornwood: Chapter 1. It is still being written, so for now the Prologue ends here.\"; card V2GT), the father's note Use line, battle shadows and a cellar backdrop for the Ham Thief (V2BL; board/designs/battle-v2/cellar-backdrop.png), five synthesized sounds (not listened to).",
+     "by": "claude"
+    }
+   ]
+  },
+  {
+   "id": "CK-164",
+   "title": "Books worth hours: deep lore, and books that look like books",
+   "area": "Story bible",
+   "tests": [],
+   "sources": [
+    {
+     "by": "Author",
+     "ref": "27 Nov: \"I think this is an opportunity to really go deep into the lore. Make the books look like books and have more text, so the player can spend hours reading\""
+    },
+    {
+     "by": "Author",
+     "ref": "27 Nov, on the book mockup (board/designs/book-reader/, game-v2/dev/book-mock.html): \"Mockup is great. Only thing missing is that we should put some pictures in the books. Not in the cover, but on the left page at the start of every chapter or something like this\""
+    }
+   ],
+   "issue": {
+    "text": "Today the three books in Rowan's house hold about 640 words in nine one-page chapters (story/BOOKS.md, approved 26 Nov). The lore behind them is about 5,300 words (LORE.md, TALES.md, COMPENDIUM.md). The reader is a plain cream box.",
+    "shots": [
+     {
+      "src": "designs/small-fixes-1/book-reader.png",
+      "caption": "the reader today"
+     }
+    ]
+   },
+   "proposal": {
+    "points": [
+     "Look: an open book across the screen, two parchment pages with a spine, a drop capital, the chapter title in brown, a page count (1/12), Left/Right turn pages with a short page-turn, an icon per book on the shelf list.",
+     "Text: each of the three books grows to a real book, 8 to 12 chapters of several pages, written from LORE/TALES/COMPENDIUM in each book's own voice (the child's schoolbook, the warden's field book, the hearth book of sayings and recipes), keeping the approved chapters as they are and adding around them. Drafted a book at a time for your approval, never placed in the game before you approve.",
+     "More books as the world opens: a shelf per town (Highmarrow's Lantern Society library first), each book adding lore the story never has to spell out.",
+     "Lore rule kept: the books stand apart from the story and are not about Rowan (author, 26 Nov).",
+     "Each chapter opens on a spread with a picture on the left page (an illustration in the book's own style: woodcut-like for the schoolbook, field sketches for the warden's book, kitchen drawings for the hearth book) and the chapter's first page on the right."
+    ],
+    "mocks": [
+     {
+      "src": "designs/book-reader/spread-1.png",
+      "caption": "the mockup: two pages, B closes, arrows turn pages"
+     },
+     {
+      "src": "designs/book-reader/shelf.png",
+      "caption": "the bookshelf"
+     }
+    ]
+   },
+   "events": [
+    {
+     "date": "2026-11-27 21:21",
+     "kind": "note",
+     "text": "moved to the piece story-bible/books: the author's deep-lore books",
+     "by": "claude"
+    },
+    {
+     "date": "2026-11-27 21:21",
+     "kind": "ask",
+     "text": "Shall I start with a mockup of the open-book reader and the full draft of one book (A Child's History of Aldermoor, 8-12 chapters) for you to read and approve, then the other two?",
+     "by": "claude"
+    },
+    {
+     "date": "2026-11-27 21:32",
+     "kind": "answer",
+     "text": "Author, 27 Nov: \"Mockup is great\"; pictures on the left page at the start of every chapter.",
+     "by": "author"
+    },
+    {
+     "date": "2026-11-27 21:34",
+     "kind": "doing",
+     "text": "Drafting A Child's History of Aldermoor (8-12 chapters, approved chapters kept word for word) and one chapter illustration (The Star That Fell), shown in the playable mockup for the author's approval.",
+     "by": "claude"
+    },
+    {
+     "date": "2026-11-27 21:53",
+     "kind": "answer",
+     "text": "Author, 27 Nov: \"this mockup is approved\" (the playable book reader, game-v2/dev/book-mock.html: open book, chapter picture on the left page, B closes, arrows turn pages)",
+     "by": "author"
+    },
+    {
+     "date": "2026-11-27 23:01",
+     "kind": "answer",
+     "text": "Author, 27 Nov, on the draft of A Child's History of Aldermoor (story/drafts/BOOK-1-childs-history.md, with its six new details): \"Its great. you can wire it in. One at the time\"",
+     "by": "author"
+    },
+    {
+     "date": "2026-11-27 23:16",
+     "kind": "note",
+     "text": "Author, 27 Nov: \"Lets make sure all chapters have pictures. Go ahead with your criteria and I will change if I don't like any.\" All 12 chapters of book 1 being illustrated in chapter 1's style (under $1.50); the reader card picks them up.",
+     "by": "claude"
+    },
+    {
+     "date": "2026-11-28 11:44",
+     "kind": "note",
+     "text": "28 Nov: the open-book reader and book 1 (12 chapters, 12 pictures) are in game-v2 (card V2BR, landed 5354e24): the bookshelf opens a shelf page, A opens the book, Right/Left turn pages. One fix on the GPU: the shelf page drew over itself on Up/Down (card V2BR2). Books 2 and 3 keep their three approved chapters.",
+     "by": "claude"
+    },
+    {
+     "date": "2026-11-28 11:44",
+     "kind": "doing",
+     "text": "Book 1 with its 12 pictures is in the game (V2BR); the shelf page's redraw fix is on the GPU (V2BR2). Book 2's full draft waits for the author.",
+     "by": "claude"
+    }
+   ]
+  },
+  {
+   "id": "CK-165",
+   "title": "Life in Brindlemere: a world that goes on without Rowan",
+   "area": "Story bible",
+   "tests": [],
+   "sources": [
+    {
+     "by": "Author",
+     "ref": "27 Nov: \"I suggest we generate more rooms in some of the houses, with random NPCs? Also more bookshelves with some additional books. I really want this game to be deep into the lore, so we give something to the player that really ties. That is also an option to collect random items like rope and other simple things (lets check what those could be?) so the character can start collecting. And maybe even the option to stop to see some paintings in some houses, what is being cooked, etc. The whole idea that there is a life here that happens outside the story is important. We are also missing the guy that tells the story, no?\""
+    },
+    {
+     "by": "Author",
+     "ref": "27 Nov: \"The world should be alive without the character\""
+    }
+   ],
+   "issue": {
+    "text": "Brindlemere has four rooms (Rowan's house, the Kettle, Fenn's, the cellar); the other houses say \"Nobody home.\". Old Hollis, the storyteller of Scene 0 (story/PROLOGUE-SCRIPT.md: \"Sit, sit. You've the look of a boy who's been told this one wrong.\"), was deferred (CK-68) and is not in the game. Nothing can be collected that is not part of a quest.",
+    "shots": []
+   },
+   "proposal": {
+    "points": [
+     "Old Hollis first: his hut and bench (the map has them), his sprite and portrait (Retro Diffusion like the others), and his tale from the approved script, told as Scene 0 has it; later, one tale from story/TALES.md each time you sit with him.",
+     "More rooms, painted whole like the approved rooms: two or three houses open (e.g. Maren's cottage, the miller's, a farmhouse), each with its people going about their day (a line or two each, changing with the story's flags and the morning), never about Rowan.",
+     "Things to look at (A on them): paintings on walls, what is cooking in a pot, a letter on a table, a child's toy: one or two lines each, written from the lore; every house has two or three.",
+     "More bookshelves, one per open house, each with one book of its owner's (a farmer's almanac, Maren's book of village records, the miller's ledger of tales), short books in the approved reader.",
+     "Small things to collect: not the rule-book's gear (rope, torch, rations are for sale), but keepsakes found around the village, each with a line in the item card: a river-smooth stone, a jay's blue feather, an old Thornreach coin, a horseshoe, a corn dolly, a carved wooden knight; a 'Keepsakes' section in Items counts them (8 in Brindlemere). A few sell to Mabel; most are just for collecting.",
+     "Every new word drafted from LORE/TALES/COMPENDIUM for your approval, house by house, before it enters the game."
+    ],
+    "mocks": []
+   },
+   "events": [
+    {
+     "date": "2026-11-27 22:34",
+     "kind": "note",
+     "text": "moved to the piece prologue/characters: the author's living world",
+     "by": "claude"
+    },
+    {
+     "date": "2026-11-27 22:34",
+     "kind": "ask",
+     "text": "Which first? My suggestion: 1) Old Hollis (his words are approved already), 2) the keepsakes list for your approval, 3) one more house as a pilot (Maren's cottage: a painted room, her bookshelf, two things to look at), then the rest.",
+     "by": "claude"
+    },
+    {
+     "date": "2026-11-28 11:44",
+     "kind": "note",
+     "text": "28 Nov: Old Hollis is in the game with his approved words (card V2PP2, 1f9eee7; his bench is a walkable tile, 20d8789). Next as suggested: the keepsakes list for approval, then Maren's cottage as the pilot house.",
+     "by": "claude"
+    },
+    {
+     "date": "2026-11-28 13:11",
+     "kind": "note",
+     "text": "28 Nov: wired, to review: Maren's cottage (painted room, her door leads in, the painting, the hearth and the ledger answer A; story/drafts/MAREN-COTTAGE.md, board/designs/maren-cottage/). Drafted, not wired: the eight keepsakes (story/drafts/KEEPSAKES.md), Maren inside in the morning, her book The Brindlemere Rolls (outline).",
      "by": "claude"
     }
    ]

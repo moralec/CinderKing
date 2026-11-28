@@ -69,7 +69,7 @@ try {
     [['shot', 'shop'], 'ArrowDown', 'Space', ['shot', 'shop-card'], 'Space', 'ArrowRight', ['shot', 'shop-sell'], 'Space', ['shot', 'shop-sell-card'], 'Space', 'ArrowLeft', 'Escape']);
   // every book (card V2BR): the shelf page, each book opened, every spread turned to the end, B back to the shelf; B closes the shelf
   const books = await g.ev(`const e = __main.engine, {paginate} = await import('/core/bookpages.js'); return Object.entries(e.content.pack.texts).filter(([, b]) => b && b.chapters).map(([id, b]) => [id, paginate(b, e.content.layouts.book).length])`);
-  T.must(books.length === 3, `the pack holds the three books (got ${books.map((b) => b[0])})`);
+  T.must(books.length >= 3, `the pack holds the three books (and Orwyn's since 28 Nov) (got ${books.map((b) => b[0])})`);
   const steps = [['shot', 'book-shelf']];
   books.forEach(([id, n], bi) => { if (bi) steps.push('ArrowDown'); steps.push('Space', 400, ['shot', `book-${id}`]);
     for (let i = 0; i < Math.ceil(n / 2) - 1; i++) { steps.push('ArrowRight', 350); if (i === 0) steps.push(['shot', `book-${id}-1`]); }

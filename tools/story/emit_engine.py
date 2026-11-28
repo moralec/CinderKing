@@ -16,6 +16,7 @@ own (its pages are references into the sheet), except the pack title (a quote, c
 After emitting, validate() checks the pack against A4 (keys, commands of the vocabulary, conditions, flags, spots of the
 map exports, people, items, scenes) and quote_check() checks every player-facing string in it once more.
 """
+import copy
 import glob
 import json
 import os
@@ -142,14 +143,26 @@ STAGING = {"P": {
     "observations": {"file": "story/drafts/OBSERVATIONS.md"},
     # Rowan's own lines show his face (the author, 28 Nov: "every time certain self reflection appears it should include his face"): the
     # pack's narration pages that are his thoughts, said as Rowan; and his reflection when the game starts, after the cover (new text)
-    "thoughts": {"who": "rowan", "mood": "calm",
-                 "lines": ["Two more to find.", "One more to find.", "That is all three.", "Someone's things. Orwyn will know whose."],
-                 "intro": ["Another morning in Brindlemere. The same pond, the same chapel, the same faces I have known all my life.",
-                           "Two winters since the Wardens called Father away to the Hollowhorn Hills.",
-                           "Orwyn will be down at the pond already. He always is."]},
+    # Rowan's own words and the lines that replace repeats (the author, 28 Nov): story/drafts/ROWAN-VOICE.md, sections intro,
+    # before <find id>, reword <person> <when...>; new text, wired, to review
+    "voice": {"file": "story/drafts/ROWAN-VOICE.md"},
+    # deeper talks (the author, 28 Nov: "just like with a real person you can get them out more"): chained answers, new talks,
+    # the keepsakes shown to people; story/drafts/TALKS.md (its head says how to write it); new text, wired, to review
+    "talks": {"file": "story/drafts/TALKS.md"},
+    "thoughts": {"who": "rowan", "mood": "calm", "roads": True,
+                 "lines": ["Two more to find.", "One more to find.", "That is all three.", "Someone's things. Orwyn will know whose."]},
     # the keepsakes (CK-165; wired 28 Nov at the author's "wire everything now", to review): the table of the drafts file, one thing
     # per row at its spot (A picks it up once: its desc as the page, the item given; the item itself is in data/items.json)
     "keepsakes": {"file": "story/drafts/KEEPSAKES.md", "map": "brindlemere"},
+    # Orwyn's house, the library (the author, 28 Nov): its things' words and its two shelves of books (story/BOOKS.md 4-7); new
+    # text, wired, to review
+    "library": {"file": "story/drafts/ORWYN-HOUSE.md",
+                "at": {"orwyn-shield": "orwyn-house#shield", "orwyn-desk": "orwyn-house#desk", "orwyn-charts": "orwyn-house#charts",
+                       "orwyn-bed-book": "orwyn-house#bed-book", "orwyn-rods": "orwyn-house#rods",
+                       "orwyn-side-shelf": "orwyn-house#side-shelf", "orwyn-stack": "orwyn-house#stack",
+                       "orwyn-stove": "orwyn-house#stove"},
+                "shelves": {"orwyn-shelf-west": ["orwyn-house#shelf-west", ["book-night-watch", "book-herbs-greenway"]],
+                            "orwyn-shelf-east": ["orwyn-house#shelf-east", ["book-wreckers-charts", "book-dwarven-grammar"]]}},
     "looks": {"file": "story/drafts/MAREN-COTTAGE.md",
               "at": {"maren-painting": "maren-cottage#painting", "maren-hearth": "maren-cottage#hearth",
                      "maren-ledger": "maren-cottage#desk"}},
@@ -491,7 +504,7 @@ class Emitter:
             for tid, th in (sc.get("things") or {}).items():
                 things.append(self.thing(sc["scene"], tid, th))
         # the signs (STAGING "signs": their words from the drafts file)
-        things += self.keepsakes() + self.signs("looks") + self.signs("scenery") + self.signs()      # the signs stay last (card V2SG step 811)
+        things += self.keepsakes() + self.shelves() + self.signs("library") + self.signs("looks") + self.signs("scenery") + self.signs()      # the signs stay last (card V2SG step 811)
 
         # events: triggers, scenes, journal lines, encounters
         triggers, scenes, encounters = [], {}, []
@@ -568,6 +581,11 @@ class Emitter:
                     e["block"] = gst["block"][side]
                 e["until"] = g["until"]
                 e["line"] = line
+                # the roads' lines are Rowan's own thoughts: said as him, with his face (STAGING "thoughts" roads; card V2RV,
+                # systems/walk.js passes a gate's who and mood); a later gate of the same exit (the honest end) stays narration
+                th = st.get("thoughts") or {}
+                if first and th.get("roads"):
+                    e["who"], e["mood"] = th["who"], th["mood"]
                 gates.append(e)
         if gates:
             self.became(0, f"gates: {', '.join(g['exit'] + ' until ' + g['until'] for g in gates)}")
@@ -580,8 +598,17 @@ class Emitter:
                 locks.append({"door": self.at(lk["door"], P + ".door"), "when": when, "line": self.text(lk["line"], P + ".line")})
                 self.became(sc["scene"], f"the lock on {locks[-1]['door']} while {when}")
 
+        for pid, when, greet in self.voice()["reword"]:
+            for t in talks.get(pid, []):
+                if t.get("when") == when and greet:
+                    t["greet"] = list(greet)
+                    for i, x in enumerate(greet):
+                        self.new.append((f"talks.{pid}.reword[{i}]", x))
+        self.deeper(talks)
         self.observations(talks, things)
         start = self.thoughts(talks, things, scenes, st["start"])
+
+        self.repeats(talks, things)
 
         flags_used = set()
         pack_tmp = {"places": st["places"], "talks": talks, "things": things, "scenes": scenes, "triggers": triggers,
@@ -674,8 +701,11 @@ class Emitter:
                 do.append({"if": f"stage:{qid}:{stage}", "do": [{"say": [page]}]})
             says = [{"when": f"stage:{qid}:{a}-{z}", "once": True,
                      "pages": [{"text": p} if isinstance(p, str) else p for p in fields.get("pages") or []], "do": do}]
-            if setf.get("before"):
-                says.append({"when": f"stage:{qid}:{a - 1}", "pages": [{"text": setf["before"]}]})
+            before = self.voice()["before"].get(f["id"]) or setf.get("before")
+            if before:
+                says.append({"when": f"stage:{qid}:{a - 1}", "pages": [{"text": before}]})
+                if before != setf.get("before"):
+                    self.new.append((f"things.{f['id']}.before", before))
             out.append({"id": f["id"], "at": f["at"], "sprite": f["sprite"],
                         "show": [f"stage:{qid}:{a - 1}-{z}", f"not:used:{f['id']}"], "says": says})
             self.became(_scene_of_step(self.sh, qid, n), f"the object {f['id']} at {f['at']} (advance, note, count line)")
@@ -810,6 +840,198 @@ class Emitter:
             if e.get("when") is None:
                 open_ = True
 
+    def deeper(self, talks):
+        """STAGING "talks": the sections of story/drafts/TALKS.md (reply, talk, mark), applied to the pack's talks."""
+        tf = self.st.get("talks")
+        if not tf:
+            return
+        try:
+            with open(os.path.join(self.root, tf["file"]), encoding="utf-8") as f:
+                lines = f.read().splitlines()
+        except FileNotFoundError:
+            self.errors.append(f"talks: {tf['file']} does not exist")
+            return
+        secs, cur = [], None
+        for ln in lines:
+            m = re.match(r"^## (reply|talk|mark) ([a-z0-9-]+) ([a-z0-9-]+)\s*$", ln)
+            if m:
+                cur = {"kind": m.group(1), "who": m.group(2), "id": m.group(3), "pages": []}
+                secs.append(cur)
+                continue
+            if ln.startswith("#"):
+                cur = None
+            if not cur:
+                continue
+            m = re.match(r"^- (in|ask|when|sets|rowan|gets|leave|after):\s*(.+)$", ln)
+            if m:
+                cur[m.group(1)] = m.group(2).strip()
+            elif ln.startswith("> "):
+                cur["pages"].append(ln[2:].strip())
+        th = self.st.get("thoughts") or {"who": "rowan", "mood": "calm"}
+        def person(w, P):
+            pid = w if w in talks else next((k for k in talks if k.startswith(w + "-")), None)
+            if not pid:
+                self.errors.append(f"{P}: no person \"{w}\" with talks in the pack")
+            return pid
+        def conds(x):
+            c = x.split()
+            return c[0] if len(c) == 1 else c
+        key = lambda w: " ".join(w) if isinstance(w, list) else (w or "")
+        made = {}
+        for sec in [x for x in secs if x["kind"] == "talk"]:
+            P = f"talks-file.talk {sec['who']} {sec['id']}"
+            pid = person(sec["who"], P)
+            if not pid:
+                continue
+            t = {"when": conds(sec["when"]), "greet": list(sec["pages"]), "replies": []}
+            lst = talks[pid]
+            at = next((i + 1 for i, x in enumerate(lst) if key(x.get("when")) == sec.get("after")), None)
+            if sec.get("after") and at is None:
+                self.errors.append(f"{P}: no talk of {pid} with the conditions \"{sec['after']}\" to come after")
+                at = 0
+            lst.insert(at or 0, t)
+            made[(pid, sec["id"])] = t
+            for i, x in enumerate(sec["pages"]):
+                self.new.append((f"talks.{pid}.{sec['id']}.greet[{i}]", x))
+        for sec in secs:
+            P = f"talks-file.{sec['kind']} {sec['who']} {sec['id']}"
+            pid = person(sec["who"], P)
+            if not pid or sec["kind"] == "talk":
+                continue
+            if sec["kind"] == "mark":
+                hit = [r for t in talks[pid] for r in t.get("replies") or [] if r.get("say") == sec.get("ask")]
+                if not hit:
+                    self.errors.append(f"{P}: no answer \"{sec.get('ask')}\" of {pid}")
+                for r in hit:
+                    r["do"] = list(r.get("do") or []) + [{"set-flag": sec["sets"]}]
+                continue
+            where = sec.get("in", "replies")
+            if where == "notice":
+                # a remark, said unprompted once its condition holds (a keepsake in the bag): a talk before their usual ones,
+                # never ahead of a talk that moves a quest (as the observations)
+                flag = sec.get("sets") or f"asked-{sec['id']}"
+                busy = ["not:" + t["when"] for t in talks[pid] if isinstance(t.get("when"), str) and any("quest" in x for x in t.get("do") or [])]
+                w = ([sec["when"]] if " " not in sec.get("when", "") else sec["when"].split()) if sec.get("when") else []
+                do = []
+                if sec.get("rowan"):
+                    mood, _, text = sec["rowan"].partition("|")
+                    do.append({"say": [text.strip()], "who": th["who"], "mood": mood.strip()})
+                if sec.get("gets"):
+                    g = {"give": []}
+                    for part in [x.strip() for x in sec["gets"].split(",") if x.strip()]:
+                        k, _, v = part.partition(" ")
+                        g[k] = int(v)
+                    do.append(g)
+                do.append({"set-flag": flag})
+                talks[pid].insert(0, {"when": w + ["not:" + flag] + busy, "greet": list(sec["pages"]), "do": do})
+                for i, x in enumerate(sec["pages"]):
+                    self.new.append((f"talks.{pid}.{sec['id']}[{i}]", x))
+                self.became(0, f"{pid}: notices {sec['when']}")
+                continue
+            hosts = []
+            for w1 in [x.strip() for x in where.split(";")]:
+                if w1 == "replies":
+                    hosts += [t for t in talks[pid] if t.get("replies") and t not in made.values()]
+                elif w1.startswith("talk "):
+                    hosts += [made[(pid, w1[5:].strip())]] if (pid, w1[5:].strip()) in made else []
+                elif w1.startswith("when "):
+                    hosts += [t for t in talks[pid] if key(t.get("when")) == w1[5:].strip()]
+            if len(sec.get("ask", "")) > 29:
+                self.errors.append(f"{P}: the answer \"{sec['ask']}\" is {len(sec['ask'])} letters, the box holds 29")
+            if not hosts:
+                self.errors.append(f"{P}: no talk for \"in: {where}\"")
+                continue
+            r = {"say": sec["ask"], "pages": list(sec["pages"])}
+            self.new.append((f"talks.{pid}.{sec['id']}.say", sec["ask"]))
+            if sec.get("when"):
+                r["when"] = conds(sec["when"])
+            if sec.get("leave") == "yes":
+                r["leave"] = True
+            else:
+                r["once"], r["id"] = True, f"{pid}.{sec['id']}"
+                do = []
+                if sec.get("rowan"):
+                    mood, _, text = sec["rowan"].partition("|")
+                    do.append({"say": [text.strip()], "who": th["who"], "mood": mood.strip()})
+                    self.new.append((f"talks.{pid}.{sec['id']}.rowan", text.strip()))
+                if sec.get("gets"):
+                    g = {"give": []}
+                    for part in [x.strip() for x in sec["gets"].split(",") if x.strip()]:
+                        k, _, v = part.partition(" ")
+                        if k in ("xp", "gold"):
+                            g[k] = int(v)
+                        else:
+                            self.errors.append(f"{P}.gets: unknown \"{part}\"")
+                    do.append(g)
+                do.append({"set-flag": sec.get("sets") or f"asked-{sec['id']}"})
+                r["do"] = do
+            for i, x in enumerate(sec["pages"]):
+                self.new.append((f"talks.{pid}.{sec['id']}[{i}]", x))
+            for t in hosts:
+                reps = t.setdefault("replies", [])
+                at = next((i for i, x in enumerate(reps) if x.get("leave")), len(reps))
+                reps.insert(at, copy.deepcopy(r))
+            self.became(0, f"{pid}: the answer [{sec['ask']}]" + (f" (when {sec['when']})" if sec.get("when") else ""))
+
+    def voice(self):
+        """STAGING "voice": {intro: [pages], before: {find id: line}, reword: [(person, when, [pages])]} from the drafts file."""
+        v = {"intro": [], "before": {}, "reword": []}
+        vf = self.st.get("voice")
+        if not vf:
+            return v
+        try:
+            with open(os.path.join(self.root, vf["file"]), encoding="utf-8") as f:
+                lines = f.read().splitlines()
+        except FileNotFoundError:
+            self.errors.append(f"voice: {vf['file']} does not exist")
+            return v
+        cur = None
+        for ln in lines:
+            if ln.startswith("## "):
+                cur = ln[3:].split()
+                if cur[0] == "reword":
+                    v["reword"].append((cur[1], cur[2:], []))
+                continue
+            if not ln.startswith("> ") or not cur:
+                continue
+            t = ln[2:].strip()
+            if cur[0] == "intro":
+                v["intro"].append(t)
+            elif cur[0] == "before":
+                v["before"][cur[1]] = t
+            elif cur[0] == "reword":
+                v["reword"][-1][2].append(t)
+        return v
+
+    def repeats(self, talks, things):
+        """No line twice (the author, 28 Nov): a page said by two different things, or by two different people, is an error.
+        (The same person's line under two of their own story states is one line, heard once per state, and is allowed.)"""
+        seen = {}
+        def pages(o):
+            if isinstance(o, str):
+                yield o
+            elif isinstance(o, dict):
+                if "if" in o:          # a branch on the story's state (the finds' counter: each line is heard once, by whichever find)
+                    return
+                if set(o) == {"text"}:
+                    yield o["text"]
+                for k, v in o.items():
+                    if k in ("pages", "greet", "say", "do", "replies", "then", "says"):
+                        yield from pages(v)
+            elif isinstance(o, list):
+                for v in o:
+                    yield from pages(v)
+        for t in things:
+            for x in set(pages(t.get("says") or [])):
+                seen.setdefault(x, set()).add("thing " + t["id"])
+        for pid, lst in talks.items():
+            for x in set(pages(lst)):
+                if isinstance(x, str) and " " in x:
+                    seen.setdefault(x, set()).add("person " + pid)
+        for x, who in sorted(seen.items()):
+            if len(who) > 1 and len(x) > 12:
+                self.errors.append(f"repeats: \"{x}\" is said by {', '.join(sorted(who))} (the author: never the same line twice)")
+
     def observations(self, talks, things):
         """STAGING "observations": per `## <id>` section of the drafts file (`- key: value` lines: look, thinks, talk, says, then,
         gets), the thing `look` gets Rowan's thought (his face) and sets looked-<id>; the person `talk` gets a first talk, true once
@@ -893,7 +1115,7 @@ class Emitter:
         th = self.st.get("thoughts")
         if not th:
             return [dict(x) for x in start]
-        mine = set(th["lines"])
+        mine = set(th["lines"]) | set(self.voice()["before"].values())
         txt = lambda pg: pg if isinstance(pg, str) else (pg.get("text") if isinstance(pg, dict) and set(pg) == {"text"} else None)
         def walk(o):
             if isinstance(o, dict):
@@ -913,9 +1135,10 @@ class Emitter:
                     e["do"] = [{"say": [txt(p) for p in pg], "who": th["who"], "mood": th["mood"]}] + list(e.get("do") or [])
         walk(things); walk(scenes); walk(talks)
         out = [dict(x) for x in start]
-        if th.get("intro"):
-            out.append({"say": list(th["intro"]), "who": th["who"], "mood": th["mood"]})
-            for i, t in enumerate(th["intro"]):
+        intro = self.voice()["intro"]
+        if intro:
+            out.append({"say": list(intro), "who": th["who"], "mood": th["mood"]})
+            for i, t in enumerate(intro):
                 self.new.append((f"start.intro[{i}]", t))
         return out
 
@@ -968,6 +1191,22 @@ class Emitter:
             out.append({"id": tid, "at": self.at(f"{ks['map']}#{spot}", f"keepsakes.{slug}.at"), "sprite": "keepsakes:" + slug,
                         "show": ["not:used:" + tid],
                         "says": [{"once": True, "pages": [{"text": desc}], "do": [{"give": [slug]}]}]})
+        return out
+
+    def shelves(self):
+        """STAGING "library" shelves: a bookshelf thing per shelf, A opens the book page with its books (as Rowan's shelf)."""
+        out = []
+        for tid, (at, ids) in ((self.st.get("library") or {}).get("shelves") or {}).items():
+            mid, spot = at.split("#")
+            if spot not in self.maps.get(mid, {}).get("spots", set()):
+                self.gaps.append(f"library.{tid}: the map {mid} has no spot \"{spot}\" yet: not placed")
+                continue
+            known = {b["id"] for b in (self.books or {}).get("list", [])}
+            for b in ids:
+                if b not in known:
+                    self.errors.append(f"library.{tid}: no book \"{b}\" in the sheet's books")
+            out.append({"id": tid, "at": at, "says": [{"do": [{"open": "book", "with": {"shelf": list(ids)}}]}]})
+            self.became(0, f"the shelf {tid} at {at}: {', '.join(ids)}")
         return out
 
     def signs(self, key="signs"):
@@ -1717,7 +1956,7 @@ def validate(pack, ctx, items=None):
         cond(e.get("when"), f"journal[{i}].when")
     for i, g in enumerate(pack["gates"]):
         P = f"gates[{i}]"
-        if set(g) - {"map", "exit", "to", "block", "until", "line"} or not {"map", "exit", "until", "line"} <= set(g):
+        if set(g) - {"map", "exit", "to", "block", "until", "line", "who", "mood"} or not {"map", "exit", "until", "line"} <= set(g):
             E.append(f"{P}: map, exit, to, block, until, line")
         m = ctx.maps.get(g.get("map"))
         if m and m.get("tmj") and g.get("exit") not in m["exits"]:
@@ -1790,7 +2029,14 @@ def fit_check(pack, build, k):
     # the follow-ups (card V2RA), which the compiler never saw: spoken by the talk's person, the replies under the last page
     for pid, lst in (pack.get("talks") or {}).items():
         for i, t in enumerate(lst):
-            n = conds.most_at_once([r.get("when") for r in t.get("replies") or []], build.quest_lengths(), t.get("when"))
+            # a chain (story/drafts/TALKS.md): an answer asked once that opens the next is gone when the next shows, so the next
+            # takes its place in the list rather than adding to it
+            reps = t.get("replies") or []
+            opened = {d["set-flag"]: r for r in reps if r.get("once") for d in r.get("do") or [] if "set-flag" in d}
+            def chained(r):
+                w = r.get("when") or []
+                return any(isinstance(x, str) and x in opened and opened[x] is not r for x in ([w] if isinstance(w, str) else w))
+            n = conds.most_at_once([r.get("when") for r in reps if not chained(r)], build.quest_lengths(), t.get("when"))
             for j, r in enumerate(t.get("replies") or []):
                 ps = (r.get("then") or {}).get("pages") or []
                 for m, p in enumerate(ps):
