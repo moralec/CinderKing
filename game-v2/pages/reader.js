@@ -293,10 +293,10 @@ export async function openBook(engine, { shelf, text }) {
           bookId = shelf[cursor];
           drawShelf();
         } else if (action === 'a') {
-          // Open the chosen book.
+          // Open the chosen book, once its pictures are loaded.
           isShelf = false;
           page = 0;
-          drawBook();
+          loadBookPictures(bookId).then(drawBook);
         } else if (action === 'b') {
           close();
         }
