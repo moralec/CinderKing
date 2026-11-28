@@ -970,5 +970,20 @@
   "retries": 0,
   "stop_on_fail": true,
   "start_dir": "/home/moralec/Work/CinderKing/game-v2"
+ },
+ {
+  "round": "V2AN",
+  "folder": "v2-animals",
+  "theme": "engine v2: the animals of Brindlemere move (CK-90: wander, rest, eat; hens run from Rowan)",
+  "steps": [
+   845,
+   846
+  ],
+  "needs": [],
+  "check": "for t in plans/v2-animals/tests/step-*.mjs; do node $t || exit 1; done",
+  "cap": 60,
+  "retries": 0,
+  "stop_on_fail": true,
+  "start_dir": "/home/moralec/Work/CinderKing/game-v2"
  }
 ]

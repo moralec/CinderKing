@@ -1,0 +1,4 @@
+[
+ {"id": "chunk-845", "file": "chunk-845.md", "feature": "engine-v2", "integration": false, "title": "core/herd.js: animals that wander inside their area, rest and eat, and run from Rowan (pure, seeded)", "touches": ["core/herd.js"], "test": "node plans/v2-animals/tests/step-845.mjs"},
+ {"id": "chunk-846", "file": "chunk-846.md", "feature": "engine-v2", "integration": false, "title": "systems/animals.js: the herds of the map now shown, drawn as sprites on the actors layer every frame", "touches": ["systems/animals.js"], "test": "node plans/v2-animals/tests/step-845.mjs && node plans/v2-animals/tests/step-846.mjs"}
+]
