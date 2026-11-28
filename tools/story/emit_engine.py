@@ -962,8 +962,14 @@ class Emitter:
                 it["desc"] = f["desc"]
             if f.get("read"):
                 it["read"] = f["read"]
+            # what Rowan thinks on Use, and once it is used (A5; core/itemfacts.js reads use_note): kept since 27 Nov
+            if meta.get("quest"):
+                it["quest"] = True
+            for k in ("use_note", "used_note"):
+                if f.get(k):
+                    it[k] = f[k]
             for k in f:
-                if k not in ("name", "desc", "read"):
+                if k not in ("name", "desc", "read", "use_note", "used_note"):
                     self.gaps.append(f"items.{iid}.{k}: \"{f[k]}\" has no field in A5's item shape: not written")
             out.append({k: v for k, v in it.items() if v is not None})
         return {"items": 1, "list": out}

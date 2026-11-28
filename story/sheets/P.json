@@ -579,7 +579,10 @@
      "desc": {
       "new": "A folded note in my father's hand."
      },
-     "read": "For the road, when it calls you. - D."
+     "read": "For the road, when it calls you. - D.",
+     "use_note": {
+      "new": "Father's words. I'll keep them with me, for the road."
+     }
     }
    },
    "events": [

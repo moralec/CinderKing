@@ -17,7 +17,8 @@
    "icon": "ui:note",
    "desc": "A folded note in my father's hand.",
    "read": "For the road, when it calls you. - D.",
-   "quest": true
+   "quest": true,
+   "use_note": "Father's words. I'll keep them with me, for the road."
   },
   {
    "id": "brass-key",
