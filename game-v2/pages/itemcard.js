@@ -6,12 +6,12 @@ import { card } from '../core/itemfacts.js';
 /**
  * Open the item card page.
  * @param {{config:{SCREEN:{W:number,H:number}},content:any,state:any,screen:{loadImage:(key:string,url:string)=>Promise<void>},draw:{rect:(l,x,y,w,h,c,a)=>any,box:(l,x,y,w,h,s)=>any,image:(l,k,x,y,o)=>any},text:{write:(l,x,y,s,o)=>any,width:(s:string)=>number},input:{push:(m:any)=>void,pop:(m:any)=>void,top:()=>any,press:(a:string)=>void},hud:{show:(b:boolean)=>Promise<void>}} engine
- * @param {{id:string, ctx?:string, price?:number}} args
+ * @param {{id:string, ctx?:string, price?:number, pack?:number}} args
  * @returns {Promise<boolean>} true when A did the thing, false when B went back
  */
-export async function openItemCard(engine, { id, ctx = 'bag', price }) {
-  // Compute what to draw — rejects before anything is pushed/drawn
-  const c = card(id, engine.state, engine.content, ctx, price);
+export async function openItemCard(engine, { id, ctx = 'bag', price, pack = 1 }) {
+  // Compute what to draw — rejects before anything is pushed/drawn. `pack`: a shop's pack ("Torch (x10)"), named so on the card.
+  const c = card(id, engine.state, engine.content, ctx, price, pack);
 
   const L = engine.content.layouts.card;
   const T = engine.content.texts.card;
@@ -41,8 +41,11 @@ export async function openItemCard(engine, { id, ctx = 'bag', price }) {
     const folder = c.icon.slice(0, colon);
     const name = c.icon.slice(colon + 1);
     const url = 'assets/' + folder + '/' + name + '.png';
-    await engine.screen.loadImage(c.icon, url);
-    g.add(engine.draw.image('page', c.icon, L.icon[0], L.icon[1], { scale: L.icon_scale }));
+    // A picture that fails to load leaves the card without it: the mode is pushed already, so a rejection here would leave the
+    // card on the stack with no keys and the page under it busy for good.
+    let loaded = true;
+    try { await engine.screen.loadImage(c.icon, url); } catch (e) { loaded = false; }
+    if (loaded) g.add(engine.draw.image('page', c.icon, L.icon[0], L.icon[1], { scale: L.icon_scale }));
   }
 
   // 4. Name and line

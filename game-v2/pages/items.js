@@ -79,7 +79,9 @@ function openPage(engine, modeName, title, onlyGear) {
     const bagRowsList = bagRows(state, items);
     const entries = [];
     for (const r of bagRowsList) {
-      if (onlyGear && !canWear(r)) continue;
+      // Gear: what is worn, and the bag's things that can be worn. A bag row carries no `slot`, so ask the item itself (a ring,
+      // kind 'magic' with slot 'ring', was left off the Gear page, and a worn ring vanished from it).
+      if (onlyGear && !r.worn && !canWear(items[r.id])) continue;
       const mark = r.worn ? T.worn_mark : (r.count > 1 ? T.count_mark.replace('{n}', r.count) : '');
       const maxLen = L.row_cols - 3 - mark.length;
       const displayName = r.name.length > maxLen ? r.name.slice(0, maxLen) : r.name;
@@ -111,6 +113,9 @@ function openPage(engine, modeName, title, onlyGear) {
     if (top < 0) top = 0;
   }
 
+  // Busy flag: true while the card is open; keys reaching the page do nothing
+  let busy = false;
+
   // Redraw pictures for currently visible rows
   let drawingId = 0; // counter to discard stale async icons
 
@@ -135,7 +140,8 @@ function openPage(engine, modeName, title, onlyGear) {
         const y = L.list[1] + i * L.gap + L.icon_dy;
         const p = icon(engine, [x, y], ik);
         p.then(handle => {
-          if (myId !== drawingId) {
+          // stale, or arriving while the card is open (it would be drawn over the card): the card's close draws them again
+          if (myId !== drawingId || busy) {
             handle.destroy();
           } else {
             newGroup.add(handle);
@@ -165,8 +171,6 @@ function openPage(engine, modeName, title, onlyGear) {
 
   writeBox();
 
-  // Busy flag: true while the card is open; keys reaching the page do nothing
-  let busy = false;
 
   // Press handler
   function press(action) {
@@ -190,6 +194,7 @@ function openPage(engine, modeName, title, onlyGear) {
       // Open the item card; when it resolves, perform the action if A was pressed
       openItemCard(engine, { id: row.id, ctx: 'bag' }).then((ok) => {
         busy = false;
+        redrawPictures(); // the ones that arrived while the card was open were dropped
         if (!ok) return; // B was pressed on the card, nothing changed
 
         // ok is true — perform the action based on act
@@ -229,8 +234,8 @@ function openPage(engine, modeName, title, onlyGear) {
           updateList();
           writeBox();
         } else if (act === 'off') {
-          // Take off the item
-          const slot = item.slot || item.kind;
+          // Take off the item, from the slot it is worn in
+          const slot = Object.keys(state.hero.worn).find((k) => state.hero.worn[k] === row.id);
           takeOff(state, slot);
           // Update outfit
           engine.actors.setOutfit(outfit(state.hero, items, cast));
@@ -238,7 +243,7 @@ function openPage(engine, modeName, title, onlyGear) {
           updateList();
           writeBox();
         }
-      });
+      }, () => { busy = false; }); // a card that cannot open (an unknown item) must not leave the page deaf to B
       return;
     }
   }

@@ -2,6 +2,7 @@
 // v2-pages-a added so the menu, journal and title can open too), driven with real keys. Each page is opened, used and closed, and
 // afterwards the page layer holds exactly what it held before (no drawing left behind: memory), the walk mode is on top and the page
 // threw nothing. Then the two freezes/crashes of the original: Space on the Moonpetal Draught, and Gear with nothing to wear.
+// Updated for cards V2IC and V2JF (27 Nov): their words and numbers are added to the stage, and A on a row opens the item card.
 // Run from the build folder: node test/review/r30-pages-browser.mjs   (about 30 s)
 import path from 'node:path'; import {pathToFileURL} from 'node:url'; import {harness} from './_lib.mjs';
 const T = harness('review-r30-pages-browser');
@@ -16,6 +17,18 @@ try {
     const c = __stage.engine.content, la = await j('layouts.json'), tx = await j('texts.json');
     for (const k of ['menu', 'journal', 'title', 'credits']) c.layouts[k] = la[k];
     for (const k of ['menu_help', 'journal', 'save', 'saved', 'title', 'credits']) c.texts[k] = tx[k];
+    // the item card's (card V2IC, step 770) and the journal's (card V2JF, step 778) words and numbers, which the stage predates
+    const d770 = await (await fetch('/plans/v2-items-card/assets/data-770.json')).json(), d778 = await (await fetch('/plans/v2-journal-faces/assets/data-778.json')).json();
+    c.texts.card = d770['texts.card']; c.layouts.card = d770['layouts.card'];
+    Object.assign(c.texts.items, d770['texts.items+']); Object.assign(c.layouts.items, d770['layouts.items+']);
+    c.layouts.journal = d778['layouts.journal']; Object.assign(c.texts.journal, d778['texts.journal+']);
+    // and the chronicle's (card V2CH, step 781): its look, the "Continue..." word and each cover's heading
+    const d781 = await (await fetch('/plans/v2-chronicle/assets/data-781.json')).json();
+    c.layouts.cover.chronicle = d781['layouts.cover.chronicle']; Object.assign(c.texts.cover, d781['texts.cover+']);
+    for (const cv of c.covers.covers) if (d781['covers headings'][cv.id]) cv.heading = d781['covers headings'][cv.id];
+    // the stage's little game has no item pictures: the card and the list take them from the build folder's own assets/ui
+    const scr = __stage.engine.screen, load0 = scr.loadImage.bind(scr);
+    scr.loadImage = (k, u) => load0(k, u.startsWith('assets/ui/') ? '/' + u : u);
     c.pack.journal = c.pack.journal || {}; c.pack.quests = c.pack.quests || {};
     const P = {}; for (const f of ['sheet', 'items', 'shop', 'reader', 'menu', 'title']) Object.assign(P, await __stage.use('pages/' + f + '.js'));
     Object.assign(__stage.engine.pages, P); window.__P = P; __stage.engine.storage = { m: {}, getItem(k) { return this.m[k] ?? null; }, setItem(k, v) { this.m[k] = String(v); } };
@@ -34,9 +47,10 @@ try {
     T.must(after.top === 'walk', `${name}: the walk mode is on top again (got ${after.top})`);
   };
   await run('sheet', '__P.openSheet(__stage.engine)', ['Escape']);
-  await run('items', '__P.openItems(__stage.engine)', ['ArrowDown', 'ArrowDown', 'Space', 'ArrowUp', 'Space', 'Escape']);
-  await run('gear', '__P.openGear(__stage.engine)', ['ArrowDown', 'Space', 'Space', 'Escape']);
-  await run('shop', `__P.openShop(__stage.engine, {shop: 'fenn-store'})`, ['ArrowDown', 'Space', 'Space', 'ArrowRight', 'Space', 'ArrowLeft', 'Escape']);
+  // since card V2IC A opens the item card (Escape on it goes back), and A on the card does the thing
+  await run('items', '__P.openItems(__stage.engine)', ['ArrowDown', 'ArrowDown', 'Space', 'Space', 'ArrowUp', 'Space', 'Escape', 'Escape']);
+  await run('gear', '__P.openGear(__stage.engine)', ['ArrowDown', 'Space', 'Space', 'Space', 'Space', 'Escape']);
+  await run('shop', `__P.openShop(__stage.engine, {shop: 'fenn-store'})`, ['ArrowDown', 'Space', 'Space', 'ArrowRight', 'Space', 'Escape', 'ArrowLeft', 'Escape']);
   const book = await st.ev('return Object.keys(__stage.engine.content.pack.texts)[0]');
   await run('book', `__P.openBook(__stage.engine, {text: '${book}'})`, ['Space', 'Space', 'Space', 'ArrowDown', 'Space', 'Escape', 'Escape']);
   await run('cover', `__P.openCover(__stage.engine, {id: 'prologue'})`, Array(8).fill('Space'));
@@ -51,7 +65,7 @@ try {
   await st.ev(`const c = __stage.engine.content; c.items['moonpetal-draught'] = {id: 'moonpetal-draught', name: 'Moonpetal Draught', kind: 'potion', icon: 'ui:bottle'};
     const s = __stage.engine.state; s.hero.worn = {}; s.bag = {'moonpetal-draught': 1, 'fathers-note': 1};`);
   const errs0 = st.errors.length;
-  await run('items with the Moonpetal Draught', '__P.openItems(__stage.engine)', ['ArrowDown', 'Space', 'Escape']);
+  await run('items with the Moonpetal Draught', '__P.openItems(__stage.engine)', ['ArrowDown', 'Space', 'Space', 'Escape', 'Escape']);
   T.must(st.errors.length === errs0 && (await st.ev(`return __stage.engine.state.bag['moonpetal-draught']`)) === 1, `Space on the Moonpetal Draught throws nothing and keeps it (errors: ${st.errors.slice(errs0).join('; ')})`);
   // last, as it froze the original: Gear with nothing that can be worn
   await run('gear with nothing to wear', '__P.openGear(__stage.engine)', ['ArrowDown', 'Space', 'Escape']);

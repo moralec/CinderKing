@@ -3,7 +3,7 @@
 // are texts.sheet's rows; a negative attack reads "-1". Title: a key while the art loads does not throw. Menu: keys that reach it while
 // a page it opened is still opening do nothing; a page that fails leaves the menu drawn; the journal cuts long notes into rows.
 // Run from the build folder: node test/review/r28-sheet-title-menu.mjs
-import path from 'node:path'; import {pathToFileURL} from 'node:url'; import {load, harness} from './_lib.mjs';
+import path from 'node:path'; import fs from 'node:fs'; import {pathToFileURL} from 'node:url'; import {load, harness} from './_lib.mjs';
 const T = harness('review-r28-sheet-title-menu');
 const E = await import(pathToFileURL(path.resolve('plans/v2-pages-b/tests/engine.mjs')).href); const F = E.F;
 const FA = await import(pathToFileURL(path.resolve('plans/v2-pages-a/tests/fakes.mjs')).href);
@@ -74,8 +74,13 @@ T.must(FA.screenText(a.text).includes('>Party'), `after a page fails the menu is
 a.input.press('b'); await pm; process.off('unhandledRejection', onErr);
 
 // --- journal: a note longer than a row is cut into rows
+// the journal's words and numbers of card V2JF (step 778), which the fixture predates
+const J778 = JSON.parse(fs.readFileSync(path.resolve('plans/v2-journal-faces/assets/data-778.json'), 'utf8'));
+contentA.layouts.journal = J778['layouts.journal']; contentA.texts.journal = {...contentA.texts.journal, ...J778['texts.journal+']};
 a = mkA(); const J = contentA.layouts.journal;
-const q = Object.keys(contentA.pack.quests)[0];
+// (card V2JF: a quest's page shows the face of its giver, and a giver the cast does not know is refused; the fixture's cast has no
+// Orwyn, so the note goes on a quest whose giver it has)
+const q = Object.keys(contentA.pack.quests).find((k) => contentA.cast.people[contentA.pack.quests[k].giver]);
 a.state = {flags: [], quests: {[q]: {stage: 1, done: false}}, notes: {[q]: ['I found my father\'s old oak shield lying in the long grass behind the Brass Kettle, wet with rain.']}, used: [], at: {map: 'brindlemere'}, seen: {covers: [], lines: {}}};
 const pj = Me.openJournal(a); await settle();
 const long = a.text.live().filter((h) => h.str.length > J.cols);

@@ -1,5 +1,5 @@
-// core/itemfacts.js — what a thing is (facts) for the item card
-// (part 1 of 3; later parts add table, foot, card)
+// core/itemfacts.js — the item card as plain data: what a thing is (facts), what it changes for Rowan (table), the money row and
+// the keys (foot), all of it at once (card)
 import { rows } from './textfit.js';
 import { derive } from './hero.js';
 import { sellPrice } from './shop-rules.js';
@@ -123,7 +123,8 @@ function weaponFacts(item, state, T, L) {
     propText = props.join(', ');
     propText = propText[0].toUpperCase() + propText.slice(1) + '.';
   }
-  if (propText) result.push(propText);
+  // a long list ("Heavy, loading, two-handed, range 100/400.") is wrapped to the box's width; the weight row then gives way
+  if (propText) result.push(...rows(propText, L.cols, L.cols, 0).map((r) => r.text));
 
   // (3) weight rows
   return result.concat(weightRows(item, state, T, L));
@@ -173,17 +174,18 @@ function drinkableFacts(item, state, T, L) {
 
   // Parse heal dice text like "2d4+2" or "1d4-1"
   const healText = item.effect.heal;
-  const m = /^(\d+)d(\d+)([+-])(\d+)$/.exec(healText);
+  // "NdD+K", "NdD-K" or plain "NdD" (the spec allows all three; a plain one threw 'bad dice')
+  const m = /^(\d+)d(\d+)(?:([+-])(\d+))?$/.exec(healText);
   if (!m) throw new Error('bad dice: "' + healText + '"');
 
   const n = parseInt(m[1], 10);
   const d = parseInt(m[2], 10);
-  const sign = m[3];
-  const k = parseInt(m[4], 10);
-  const signedK = sign === '+' ? k : -k;
+  const sign = m[3] || '';
+  const k = m[4] ? parseInt(m[4], 10) : 0;
+  const signedK = sign === '-' ? -k : k;
 
-  // dice display: "NdD + K" or "NdD - K"
-  const diceDisp = sign === '+' ? `${n}d${d} + ${k}` : `${n}d${d} - ${k}`;
+  // dice display: "NdD + K", "NdD - K" or "NdD"
+  const diceDisp = sign === '' ? `${n}d${d}` : sign === '+' ? `${n}d${d} + ${k}` : `${n}d${d} - ${k}`;
   const lo = n + signedK;
   const hi = n * d + signedK;
 
@@ -233,6 +235,11 @@ function avg(dmg) {
     return n * (face + 1) / 2 + k;
   }
   return parseFloat(dmg);
+}
+
+/** The slot key `id` is worn in (one of the values of hero.worn), or null: the rule "worn" is by value, not by the item's own slot. */
+function wornSlot(id, hero) {
+  return Object.keys(hero.worn).find((k) => hero.worn[k] === id) ?? null;
 }
 
 /** cmp(a, b) = 'up' if b>a, 'down' if b<a, else '' */
@@ -294,8 +301,9 @@ export function table(id, state, content) {
   const slot = item.slot || (item.kind === 'weapon' || item.kind === 'armor' || item.kind === 'shield' ? item.kind : null);
   if (slot) {
     // Find which slot key this item occupies
-    const slotKey = item.slot || item.kind;
-    const isWorn = hero.worn[slotKey] === id;
+    const wornIn = wornSlot(id, hero);
+    const isWorn = wornIn !== null;
+    const slotKey = isWorn ? wornIn : slot;
     const wornCopy = { ...hero.worn };
     if (isWorn) {
       delete wornCopy[slotKey];
@@ -316,7 +324,7 @@ export function table(id, state, content) {
       head = [H, T.now, T.with];
     }
 
-    const swapRow = fill(T.swap, { from: from, to: to });
+    const swapRow = fitSwap(T, from, to, L.cols);
 
     if (slotKey === 'weapon') {
       return {
@@ -350,6 +358,19 @@ export function table(id, state, content) {
     marks: ['', '', ''],
     sentence: isQuestOrNote ? '' : T.nothing
   };
+}
+
+/** The swap row on one line of the box: two long names ("E Studded Leather Armor → Red Dragon Scale Mail") ran past the box's
+ *  right edge, so the longer name is cut a letter at a time, ending in '.', until the row fits `cols` letters. */
+function fitSwap(T, from, to, cols) {
+  let row = fill(T.swap, { from, to });
+  while (row.length > cols) {
+    if (from.length >= to.length && from.length > 4) from = from.replace(/\.$/, '').slice(0, -1).trimEnd() + '.';
+    else if (to.length > 4) to = to.replace(/\.$/, '').slice(0, -1).trimEnd() + '.';
+    else break;
+    row = fill(T.swap, { from, to });
+  }
+  return row;
 }
 
 /** Difference in average damage (after - before). */
@@ -437,8 +458,7 @@ export function foot(id, state, content, ctx = 'bag', price) {
       can = true;
     }
   } else if (ctx === 'sell') {
-    const slot = item.slot || (item.kind === 'weapon' || item.kind === 'armor' || item.kind === 'shield' ? item.kind : null);
-    const isWorn = slot && state.hero.worn[slot] === id;
+    const isWorn = wornSlot(id, state.hero) !== null;
     if (isWorn) {
       money = T.worn_sell;
       keys = T.keys_back;
@@ -473,9 +493,17 @@ export function foot(id, state, content, ctx = 'bag', price) {
  * @param {number} [price]
  * @returns {{id: string, name: string, line: string, icon: string|null, act: string|null, facts: string[], head: string[], rows: any[], marks: string[], sentence: string, money: string, keys: string, can: boolean, red: boolean}}
  */
-export function card(id, state, content, ctx = 'bag', price) {
+export function card(id, state, content, ctx = 'bag', price, pack = 1) {
   const f = facts(id, state, content);
   const t = table(id, state, content);
   const ft = foot(id, state, content, ctx, price);
-  return { ...f, ...t, ...ft };
+  const c = { ...f, ...t, ...ft };
+  // From a shop's Buy list the card names what is bought and what it costs THERE: a pack ("Torch (x10)") and the shop's whole-gp
+  // price (a club is 1 gp in a shop, 0.1 gp in the SRD), so the line under the name agrees with "A buy 1 gp" (card V2SP).
+  if (ctx === 'buy') {
+    const T = content.texts.card;
+    if (pack > 1) c.name = c.name + ' (' + fill(content.texts.items.count_mark, { n: pack }) + ')';
+    c.line = fill(T.line, { kind: kindWord(content.items[id], T), price });
+  }
+  return c;
 }

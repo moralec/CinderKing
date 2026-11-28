@@ -54,8 +54,9 @@ try {
   await run('menu and every entry', '__P.openMenu(__main.engine)', [
     ['shot', 'menu'],
     'Space', ['shot', 'menu-sheet'], 'Escape',
-    'ArrowDown', 'Space', ['shot', 'menu-gear'], 'ArrowDown', 'Space', ['shot', 'menu-gear-worn'], 'Escape',
-    'ArrowDown', 'Space', ['shot', 'menu-items'], 'Space', ['shot', 'menu-items-after-a'], 'Escape',
+    // since card V2IC A on a row opens the item card, and A on the card does the thing (Escape on the card goes back)
+    'ArrowDown', 'Space', ['shot', 'menu-gear'], 'ArrowDown', 'Space', ['shot', 'menu-gear-card'], 'Space', ['shot', 'menu-gear-worn'], 'Escape',
+    'ArrowDown', 'Space', ['shot', 'menu-items'], 'Space', ['shot', 'menu-items-card'], 'Escape', 'Escape',
     'ArrowDown', 'Space', ['shot', 'menu-journal'], 'Escape',
     'ArrowDown', 'Space', ['shot', 'menu-save'], 'Space',
     'Escape']);
@@ -63,9 +64,9 @@ try {
   T.must(!!save && JSON.parse(save).gold === 15.37, `the menu's Save wrote the save, gold to the hundredth (got ${save && JSON.parse(save).gold})`);
   // the sheet on its own
   await run('sheet', '__P.openSheet(__main.engine)', [['shot', 'sheet'], 'Escape']);
-  // Mabel's shop: buy the second ware, the Sell list, sell, back, leave
+  // Mabel's shop: the second ware's card, buy it, the Sell list, the first thing's card, sell it, back, leave
   await run("shop (Mabel's)", `__P.openShop(__main.engine, {shop: 'fenn-store'})`,
-    [['shot', 'shop'], 'ArrowDown', 'Space', ['shot', 'shop-ask'], 'Space', 'ArrowRight', ['shot', 'shop-sell'], 'Space', 'ArrowLeft', 'Escape']);
+    [['shot', 'shop'], 'ArrowDown', 'Space', ['shot', 'shop-card'], 'Space', 'ArrowRight', ['shot', 'shop-sell'], 'Space', ['shot', 'shop-sell-card'], 'Space', 'ArrowLeft', 'Escape']);
   // every book: each chapter read to its end, then put back
   const books = await g.ev('return Object.entries(__main.engine.content.pack.texts).filter(([, b]) => b && b.chapters).map(([id, b]) => [id, b.chapters.map((c) => c.pages.length)])');
   T.must(books.length === 3, `the pack holds the three books (got ${books.map((b) => b[0])})`);
@@ -76,7 +77,16 @@ try {
     await run(`book ${id}`, `__P.openBook(__main.engine, {text: '${id}'})`, steps);
   }
   // the Prologue's cover and chronicle
-  const pages = await g.ev(`return __main.engine.content.covers.covers.find((c) => c.id === 'prologue').chronicle.length`);
+  // since card V2CH the chronicle packs its sentences onto as few pages as fit (pages/reader.js): one A for the cover, one a page;
+  // a press too many reached the map under it (A there started a script)
+  const pages = await g.ev(`const e = __main.engine, C = e.content.layouts.cover.chronicle, {rows} = await import('/core/textfit.js');
+    let n = 0, y = C.text[1], on = 0;
+    for (const s of e.content.covers.covers.find((c) => c.id === 'prologue').chronicle) {
+      const h = rows(s, C.cols, C.cols, 0).length * C.row;
+      if (on && y + h > C.bottom) { n++; on = 0; y = C.text[1]; }
+      on++; y += h + C.gap;
+    }
+    return n + (on ? 1 : 0);`);
   await run('cover prologue', `__P.openCover(__main.engine, {id: 'prologue'})`, [['shot', 'cover'], ...Array(pages + 1).fill('Space')]);
   // a battle against the rat (the Prologue's one foe, in the wheat): Item opens the potions and B shuts them, then Attack until won
   await g.ev(`window.__done = false; __main.engine.battle.fight('rat', {backdrop: 'plains'}).then((r) => { window.__res = r; window.__done = true; }, (e) => { window.__done = 'threw ' + (e && e.stack || e); });`);

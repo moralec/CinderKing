@@ -212,8 +212,10 @@ export async function openJournal(engine) {
       const who = page.who;
       const portrait = who === cast.hero.id ? cast.hero.portrait : cast.people[who].portrait;
       const key = 'portrait:' + who + ':calm';
-      await engine.screen.loadImage(key, portrait + '-calm.png');
-      g.add(engine.draw.image('page', key, x, y, { scale: F.scale, alpha: page.done ? F.faded : 1 }));
+      // a face that fails to load is left out: the page is pushed already and must still close with B
+      let loaded = true;
+      try { await engine.screen.loadImage(key, portrait + '-calm.png'); } catch (e) { loaded = false; }
+      if (loaded) g.add(engine.draw.image('page', key, x, y, { scale: F.scale, alpha: page.done ? F.faded : 1 }));
     }
 
     // Rule.
@@ -243,20 +245,29 @@ export async function openJournal(engine) {
     currentGroup = g;
   }
 
+  // Keys are ignored while the page is being drawn (the faces load one by one): a second draw started meanwhile left the first
+  // one's group on the screen for good, and B during the first draw threw (no group yet) or closed under a group still being drawn.
+  let drawing = false;
+  async function redraw() {
+    drawing = true;
+    try { await drawPage(); } finally { drawing = false; }
+  }
+
   const mode = {
     name: 'page:journal',
     async press(action) {
+      if (drawing) return;
       if (action === 'left' && sel > 0) {
         sel--;
         top = 0;
-        await drawPage();
+        await redraw();
       } else if (action === 'right' && sel < sorted.length - 1) {
         sel++;
         top = 0;
-        await drawPage();
+        await redraw();
       } else if (action === 'up' && top > 0) {
         top--;
-        await drawPage();
+        await redraw();
       } else if (action === 'down') {
         const selPage = sorted[sel];
         const entryRows = selPage.words !== null ? rows(selPage.words, L.cols, L.cols, 0) : [];
@@ -268,7 +279,7 @@ export async function openJournal(engine) {
         const maxTop = Math.max(0, totalRows - L.visible);
         if (top < maxTop) {
           top++;
-          await drawPage();
+          await redraw();
         }
       } else if (action === 'a' || action === 'b') {
         currentGroup.destroy();
@@ -289,7 +300,7 @@ export async function openJournal(engine) {
     engine.hud.show(false);
   }
 
-  await drawPage();
+  await redraw();
 
   return promise;
 }

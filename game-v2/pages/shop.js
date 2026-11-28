@@ -124,7 +124,16 @@ export async function openShop(engine, { shop }) {
   // Third line always shows keys
   lines[2].set(T.keys);
 
+  // The card over the list: the page is busy (keys that reach it do nothing) while it is open, and a card that cannot open
+  // (a bad price) counts as B instead of an unhandled rejection from a key press.
+  let busy = false;
+  async function openCard(args) {
+    busy = true;
+    try { return await openItemCard(engine, args); } catch (e) { return false; } finally { busy = false; }
+  }
+
   async function press(action) {
+    if (busy) return;
     if (action === 'up' || action === 'down') {
       theList.move(action === 'down' ? 1 : -1);
       dropQuestion();
@@ -138,7 +147,7 @@ export async function openShop(engine, { shop }) {
         const bagOnly = allRows.filter((r) => !r.worn);
         if (idx < bagOnly.length) {
           const r = bagOnly[idx];
-          const ok = await openItemCard(engine, { id: r.id, ctx: 'sell', price: sellPriceFor(r.id) });
+          const ok = await openCard({ id: r.id, ctx: 'sell', price: sellPriceFor(r.id) });
           if (ok) {
             const result = sell(engine.state, r.id, items);
             if (result.ok) {
@@ -158,7 +167,7 @@ export async function openShop(engine, { shop }) {
         const idx = theList.index();
         if (!wareList[idx]) return;  // a shop with no wares: nothing to ask about
         const w = wareList[idx];
-        const ok = await openItemCard(engine, { id: w.id, ctx: 'buy', price: w.price });
+        const ok = await openCard({ id: w.id, ctx: 'buy', price: w.price, pack: w.pack });
         if (ok) {
           const result = buy(engine.state, w.id, items, w.pack);
           if (result.ok) {
