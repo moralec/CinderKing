@@ -243,6 +243,7 @@ export function installHook(engine) {
 
   // the outfit changes the equip set-up asks for, one at a time (see equip)
   var outfitChain = Promise.resolve();
+  var outfitPending = 0; // outfit changes asked and not yet done
 
   // `actions` — set-ups for tests (A10).
   window.__game.actions = {
@@ -299,8 +300,14 @@ export function installHook(engine) {
       }
       // One outfit change after another: two set-ups in one tick (a weapon, then armour) ran two setOutfit at once, and the first,
       // when its sheet came, drew the second's sheet before it was loaded ('unknown key: "sheet:rowan-1"').
+      // The first change starts at once (setOutfit is asked in this call, as before the chain); a change asked while one is still
+      // loading waits for it.
       var key = outfit(engine.state.hero, engine.content.items, engine.content.cast);
-      outfitChain = outfitChain.then(function () { return engine.actors.setOutfit(key); }).catch(function (e) { console.error(e); });
+      var go = function () { try { return Promise.resolve(engine.actors.setOutfit(key)); } catch (e) { return Promise.reject(e); } };
+      outfitPending++;
+      outfitChain = (outfitPending === 1 ? go() : outfitChain.then(go))
+        .catch(function (e) { console.error(e); })
+        .then(function () { outfitPending--; });
       engine.triggers.fire('wear', { item: id });
       if (engine.hud) engine.hud.refresh();
       return true;

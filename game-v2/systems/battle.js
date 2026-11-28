@@ -202,7 +202,7 @@ export function createBattle(engine) {
       { heroName, foeName: f.as, FoeName: f.as.charAt(0).toUpperCase() + f.as.slice(1) });
     toldLines.push(startLine);
     shownLines = [startLine];
-    logLabels[0].set(startLine);
+    showLast();
 
     // 6. Push the battle mode.
     const foeNames = { foeName: f.as, FoeName: f.as.charAt(0).toUpperCase() + f.as.slice(1), heroName };
@@ -226,10 +226,26 @@ export function createBattle(engine) {
       return lines;
     }
 
-    // The log's rows show the last turn's lines (the last log.rows of them), from the first row down; rows left over are ''.
+    // A line longer than the log box (layouts.battle.log.cols letters) is wrapped at the words onto the next rows (data/battle.json:
+    // "a longer line is wrapped"); a long battle name ("You strike. Bandit Captain slips aside.", 39) ran past the panel's edge.
+    // Only the drawn rows are wrapped: view().log keeps each line whole.
+    function wrapLine(line) {
+      const cols = logLayout.cols;
+      if (!cols || line.length <= cols) return [line];
+      const out = []; let row = '';
+      for (const word of line.split(/\s+/).filter(Boolean)) {
+        if (row && row.length + 1 + word.length > cols) { out.push(row); row = word; } else row = row ? row + ' ' + word : word;
+      }
+      if (row) out.push(row);
+      return out;
+    }
+
+    // The log's rows show the last turn's lines (the last log.rows rows of them, as wrapped), from the first row down; rows left
+    // over are ''.
     function showLast() {
-      const from = Math.max(0, shownLines.length - logLayout.rows);
-      for (let i = 0; i < logLayout.rows; i++) logLabels[i].set(shownLines[from + i] || '');
+      const shown = shownLines.flatMap(wrapLine);
+      const from = Math.max(0, shown.length - logLayout.rows);
+      for (let i = 0; i < logLayout.rows; i++) logLabels[i].set(shown[from + i] || '');
     }
 
     // After a turn of any kind: HP saved, bars and HP label, the telling, and the end of the fight when it is over.
