@@ -173,7 +173,7 @@ export function buildHandlers(engine) {
     // battle: the win/lose branch runs in place, before this handler resolves (waiting on engine.runner.run would queue it behind
     // the script running this handler), through one inner runner of the same table, made the first time, with no input.
     battle: async (step) => {
-      const r = await engine.battle.fight(step.battle, { boss: !!step.boss, as: step.as ?? null });
+      const r = await engine.battle.fight(step.battle, { boss: !!step.boss, as: step.as ?? null, ...(step.backdrop ? { backdrop: step.backdrop } : {}) });
       const branch = r === 'won' ? step.win : r === 'lost' ? step.lose : null;
       if (!branch) return;
       if (!inner) inner = createRunner(handlers, (when) => cond(when, engine.state, engine.content.pack.quests));

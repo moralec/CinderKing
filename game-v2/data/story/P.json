@@ -766,6 +766,7 @@
       {
        "battle": "giant-rat",
        "as": "the Ham Thief",
+       "backdrop": "cellar",
        "win": [
         {
          "quest": "cellar-rats",
@@ -1295,7 +1296,8 @@
    "rate": 0.11,
    "foes": [
     "rat"
-   ]
+   ],
+   "backdrop": "town"
   }
  ],
  "texts": {

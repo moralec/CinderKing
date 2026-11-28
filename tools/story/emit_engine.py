@@ -71,7 +71,7 @@ STAGING = {"P": {
                "the-restless-crypt": {"kind": "main", "chapter": 1},
                "cellar-rats": {"kind": "side", "chapter": "P"}},
     # the defeat steps of a quest (the old build's "defeat" steps): the object A starts the fight on, where it stands, its picture
-    "defeats": {"cellar-rats": {1: {"id": "ham-thief", "at": "kettle-cellar#rat", "sprite": "foes:giant-rat"}}},
+    "defeats": {"cellar-rats": {1: {"id": "ham-thief", "at": "kettle-cellar#rat", "sprite": "foes:giant-rat", "backdrop": "cellar"}}},
     # quests whose last talk pays the old build's reward gold as well as its XP
     "pays_gold": ("cellar-rats",),
     "places": [
@@ -96,7 +96,7 @@ STAGING = {"P": {
         "night": {"scene": "p6-night"},
         "wear-line": {"trigger": {"id": "p4-fits", "on": "wear", "items": ["rapier", "leather-armor", "shield"],
                                   "once": True}},
-        "encounters": {"map": "brindlemere", "foes": ["rat"]},
+        "encounters": {"map": "brindlemere", "foes": ["rat"], "backdrop": "town"},
         "cover": {"cover": "ch1"},
     },
     "scenes": {
@@ -502,7 +502,10 @@ class Emitter:
                     if rate is None or not zone:
                         self.errors.append(f"{P}: encounters need a rate (\"one in a-b steps\") and the map's fields zone")
                         continue
-                    encounters.append({"map": spec["map"], "zone": zone, "when": "armed", "rate": rate, "foes": list(spec["foes"])})
+                    enc = {"map": spec["map"], "zone": zone, "when": "armed", "rate": rate, "foes": list(spec["foes"])}
+                    if spec.get("backdrop"):
+                        enc["backdrop"] = spec["backdrop"]
+                    encounters.append(enc)
                     self.became(sn, f"encounters: {spec['map']} zone {zone}, when armed, rate {rate}, foes {spec['foes']} (stand-in)")
                 elif kind == "cover":
                     self.became(sn, f"the cover \"{spec['cover']}\" at the end of the hand-over talk")
@@ -603,6 +606,8 @@ class Emitter:
         if bstep.get("as"):
             fight["as"] = bstep["as"]
             self.kept.append((f"quests.{qid}.steps.{n}.as", bstep["as"]))
+        if f.get("backdrop"):
+            fight["backdrop"] = f["backdrop"]
         fight["win"] = [{"quest": qid, "to": "advance"}]
         e = {"when": f"stage:{qid}:{n}"}
         pages = self.narration(fields.get("pages"), f"quests.{qid}.steps.{n}.pages")
@@ -1211,7 +1216,7 @@ CMD_FIELDS = {
     "overlay": ({"overlay"}, set()), "place": ({"place", "at"}, {"facing", "pose"}),
     "move": ({"move"}, {"to", "path"}), "face": ({"face", "dir"}, set()), "travel": ({"travel"}, {"facing"}),
     "sound": ({"sound"}, set()), "loop": ({"loop"}, set()), "cover": ({"cover"}, set()),
-    "open": ({"open", "with"}, set()), "battle": ({"battle"}, {"as", "boss", "win", "lose"}), "run": ({"run"}, set()),
+    "open": ({"open", "with"}, set()), "battle": ({"battle"}, {"as", "boss", "backdrop", "win", "lose"}), "run": ({"run"}, set()),
 }
 DIRS = {"up", "down", "left", "right"}
 
@@ -1219,8 +1224,9 @@ DIRS = {"up", "down", "left", "right"}
 class Context:
     """What the pack may name: people, items, covers, monsters, maps, flags, quests (with their step counts)."""
     def __init__(self, people, items, covers, monsters, maps, flags_registry, quest_lengths, vocab=VOCAB_DEFAULT,
-                 books=None):
+                 books=None, backdrops=None):
         self.books = set(books or ())               # the ids of data/books.json
+        self.backdrops = None if backdrops is None else set(backdrops)   # data/backdrops.json biomes (None: not checked)
         self.people, self.items, self.covers, self.monsters = set(people), set(items), set(covers), set(monsters)
         self.maps, self.flags_registry, self.quest_lengths, self.vocab = maps, set(flags_registry), dict(quest_lengths), vocab
 
@@ -1385,6 +1391,8 @@ def validate(pack, ctx, items=None):
             elif word == "battle":
                 if cmd["battle"] not in ctx.monsters:
                     E.append(f"{P}: no monster \"{cmd['battle']}\"")
+                if "backdrop" in cmd and ctx.backdrops is not None and cmd["backdrop"] not in ctx.backdrops:
+                    E.append(f"{P}: no backdrop \"{cmd['backdrop']}\" (data/backdrops.json biomes)")
             elif word == "run" and cmd["run"] not in pack["scenes"]:
                 E.append(f"{P}: no scene \"{cmd['run']}\"")
 
@@ -1536,8 +1544,10 @@ def validate(pack, ctx, items=None):
             E.append(f"lights[{i}]: map, when, overlay (an overlay of A8)")
         cond(l.get("when"), f"lights[{i}].when")
     for i, e in enumerate(pack["encounters"]):
-        if set(e) - {"map", "zone", "when", "rate", "foes"} or not (0 < e.get("rate", 0) <= 1):
-            E.append(f"encounters[{i}]: map, zone, when, rate (0-1), foes")
+        if set(e) - {"map", "zone", "when", "rate", "foes", "backdrop"} or not (0 < e.get("rate", 0) <= 1):
+            E.append(f"encounters[{i}]: map, zone, when, rate (0-1), foes, backdrop?")
+        if "backdrop" in e and ctx.backdrops is not None and e["backdrop"] not in ctx.backdrops:
+            E.append(f"encounters[{i}]: no backdrop \"{e['backdrop']}\" (data/backdrops.json biomes)")
         m = ctx.maps.get(e.get("map"))
         if m and e.get("zone") not in m["zones"]:
             E.append(f"encounters[{i}]: no zone \"{e.get('zone')}\" on {e.get('map')}")
@@ -1608,8 +1618,9 @@ def context_for(build, maps, flags_registry, root=ROOT, books=None, new_people=(
     people = [n["id"] for n in build.world["npcs"]] + list(new_people)    # the sheet's new people (Old Hollis)
     items = [i["id"] for i in build.world["quest_items"]] + srd_items
     vocab, _ = load_vocab(root)
+    backdrops = (load_json(os.path.join(root, "game-v2", "data", "backdrops.json"), {}) or {}).get("biomes")
     return Context(people, items, covers, mons, maps, flags_registry, build.quest_lengths(), vocab,
-                   [b["id"] for b in (books or {}).get("list", [])])
+                   [b["id"] for b in (books or {}).get("list", [])], backdrops)
 
 
 def emit(c, sh, chapter, build, maps, flags_registry, script, root=ROOT):

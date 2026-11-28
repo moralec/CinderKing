@@ -1008,6 +1008,85 @@
       "hp_low": "#c84830",
       "low": 0.3,
       "text": "#203020"
+    },
+    "shadows": {
+      "note": "the shadows under Rowan and the foe in ref-battle.png: one rect a row (x, w) from y down, in ink at alpha (the ground darkened by a quarter)",
+      "ink": "#000000",
+      "alpha": 0.25,
+      "hero": {
+        "y": 164,
+        "rows": [
+          [
+            28,
+            16
+          ],
+          [
+            22,
+            28
+          ],
+          [
+            19,
+            34
+          ],
+          [
+            18,
+            36
+          ],
+          [
+            18,
+            36
+          ],
+          [
+            19,
+            34
+          ],
+          [
+            22,
+            28
+          ],
+          [
+            28,
+            16
+          ]
+        ]
+      },
+      "foe": {
+        "y": 100,
+        "rows": [
+          [
+            263,
+            26
+          ],
+          [
+            254,
+            44
+          ],
+          [
+            250,
+            52
+          ],
+          [
+            248,
+            56
+          ],
+          [
+            248,
+            56
+          ],
+          [
+            250,
+            52
+          ],
+          [
+            254,
+            44
+          ],
+          [
+            263,
+            26
+          ]
+        ]
+      }
     }
   }
 }

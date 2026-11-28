@@ -928,5 +928,19 @@
   "retries": 0,
   "stop_on_fail": true,
   "start_dir": "/home/moralec/Work/CinderKing/game-v2"
+ },
+ {
+  "round": "V2BL",
+  "folder": "v2-battle-look",
+  "theme": "engine v2: the battle as the approved picture: the shadows under Rowan and the foe",
+  "steps": [
+   835
+  ],
+  "needs": [],
+  "check": "for t in plans/v2-battle-look/tests/step-*.mjs; do node $t || exit 1; done",
+  "cap": 60,
+  "retries": 0,
+  "stop_on_fail": true,
+  "start_dir": "/home/moralec/Work/CinderKing/game-v2"
  }
 ]
