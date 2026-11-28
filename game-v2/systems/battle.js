@@ -137,6 +137,18 @@ export function createBattle(engine) {
     // Ground near
     backdropHandles.push(engine.draw.rect('page', 0, bands.near, W, H - bands.near, colorNum(bd.ground[0]), 1));
 
+    // --- The shadows ---
+    const shadows = layouts.battle.shadows;
+    const shadowInk = parseInt(shadows.ink.slice(1), 16);
+    for (let i = 0; i < shadows.hero.rows.length; i++) {
+      const [x, w] = shadows.hero.rows[i];
+      backdropHandles.push(engine.draw.rect('page', x, shadows.hero.y + i, w, 1, shadowInk, shadows.alpha));
+    }
+    for (let i = 0; i < shadows.foe.rows.length; i++) {
+      const [x, w] = shadows.foe.rows[i];
+      backdropHandles.push(engine.draw.rect('page', x, shadows.foe.y + i, w, 1, shadowInk, shadows.alpha));
+    }
+
     // --- The foe's portrait ---
     const P = battle.portraits;
     await engine.screen.loadSheet(P.sheet, P.sheet, P.size, P.size);
