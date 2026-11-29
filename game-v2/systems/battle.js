@@ -2,6 +2,14 @@
  * Named exports only. Draws only through the engine object it receives.
  */
 
+/**
+ * Add an id to state.seen.ids, once.
+ */
+function markSeen(state, id) {
+  if (!state.seen.ids) state.seen.ids = [];
+  if (!state.seen.ids.includes(id)) state.seen.ids.push(id);
+}
+
 import { newFight, act, spoils } from '../core/battle-rules.js';
 import { derive, grantXp, outfit } from '../core/hero.js';
 import { add, remove, addGold } from '../core/bag.js';
@@ -394,6 +402,8 @@ export function createBattle(engine) {
 
     /** Close the battle: destroy group, pop mode, maybe call defeat.fall(), resolve. */
     function close() {
+      // Record the fight as seen.
+      markSeen(engine.state, 'fight:' + (opts.id || foeId));
       // Destroy backdrop rectangles.
       for (const h of backdropHandles) { if (h.destroy) h.destroy(); }
       backdropHandles = [];

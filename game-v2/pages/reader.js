@@ -3,6 +3,14 @@ import { rows } from '../core/textfit.js';
 import { centred, paginate } from '../core/bookpages.js';
 
 /**
+ * Add an id to state.seen.ids, once.
+ */
+function markSeen(state, id) {
+  if (!state.seen.ids) state.seen.ids = [];
+  if (!state.seen.ids.includes(id)) state.seen.ids.push(id);
+}
+
+/**
  * Open a book from the bookshelf, chapter by chapter.
  */
 export async function openBook(engine, { shelf, text }) {
@@ -102,7 +110,18 @@ export async function openBook(engine, { shelf, text }) {
     // 4. Right page: paper + content.
     drawPageContent(spread ? spread[1] : page + 1, false);
 
-    // 5. Sheet (turn animation): drawn after pages but before spine.
+    // 5. Mark chapters as read when a spread lands on a chapter's last page.
+    if (!turn) {
+      for (const pi of [page, page + 1]) {
+        const pg = pages[pi];
+        if (!pg || pg.ch === null) continue;
+        const next = pages[pi + 1];
+        if (next && next.ch === pg.ch) continue;
+        markSeen(engine.state, 'book:' + bookId + '.' + (pg.ch + 1));
+      }
+    }
+
+    // 6. Sheet (turn animation): drawn after pages but before spine.
     if (turn) {
       const w = L.turn_w[turn.frame];
       const right = (turn.dir === 1 && turn.frame < 2) || (turn.dir === -1 && turn.frame >= 2);
