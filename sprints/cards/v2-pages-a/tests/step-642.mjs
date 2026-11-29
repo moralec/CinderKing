@@ -34,7 +34,8 @@ for (const [s, x, y] of [['A tale', 222, 24], ['of', 234, 36], ['Aldermoor', 213
   must(h && h.x === x && h.y === y && h.opts.ink === '#c8c8b8' && h.layer === 'page', `the tagline row "${s}" centred on x 240 (text 6 px a letter here): at ${x},${y} in #c8c8b8 (got ${h && JSON.stringify([h.x, h.y, h.opts.ink])})`); }
 let ng = at(e, '>New game'), cr = at(e, ' Credits');
 must(ng && ng.x === 204 && ng.y === 96 && ng.opts.ink === '#a2a29b', `with no save the first entry is ">New game" at 204,96 in #a2a29b (texts: ${JSON.stringify(words(e))})`);
-must(cr && cr.x === 204 && cr.y === 108, 'then " Credits" at 204,108');
+// since V2CT (29 Nov) Controls sits between New game and Credits
+must(at(e, ' Controls') && at(e, ' Controls').y === 108 && cr && cr.x === 204 && cr.y === 120, 'then " Controls" at 204,108 and " Credits" at 204,120');
 must(!words(e).some((s) => /Continue/.test(s)), 'no Continue without a save');
 // the sparks rise by the clock
 let sp = sparks(e);
@@ -44,20 +45,21 @@ for (let i = 0; i < 20; i++) await clk.advance(50);
 sp = sparks(e);
 must(sp[0] && sp[0].x === 8 && sp[0].y === 206 && sp[1].y === 192, `after 1000 ms they have risen 12 px (speed 12): spark 0 at 8,206, spark 1 at 45,192 (got ${sp.slice(0, 2).map((h) => [h.x, h.y]).join(' ')})`);
 // keys
+await F.keys(e.input, 'down'); must(at(e, '>Controls'), 'down moves the cursor to Controls');
 await F.keys(e.input, 'down');
 must(at(e, ' New game') && at(e, '>Credits'), `down moves the cursor to Credits (texts: ${JSON.stringify(words(e))})`);
 await F.keys(e.input, 'down'); must(at(e, '>New game'), 'down from the last entry wraps to the first');
 await F.keys(e.input, 'up'); must(at(e, '>Credits'), 'up from the first wraps to the last');
 // Credits opens the credits through engine.pages and comes back
 let closeCredits = null, creditsMode = {name: 'page:credits', press() {}};
-e.pages.openCredits = (eng) => { must(eng === e, 'openCredits is given the engine'); e.input.push(creditsMode); return new Promise((r) => { closeCredits = () => { e.input.pop(creditsMode); r(); }; }); };
+e.pages.openCredits = (eng, key) => { must(eng === e && (key === undefined || key === 'credits'), 'openCredits is given the engine (and "credits")'); e.input.push(creditsMode); return new Promise((r) => { closeCredits = () => { e.input.pop(creditsMode); r(); }; }); };
 await F.keys(e.input, 'a');
 must(typeof closeCredits === 'function', 'A on Credits calls engine.pages.openCredits(engine)');
 must(res === null, 'the title is still open while the credits are');
 if (closeCredits) { closeCredits(); await F.flush(); await F.flush(); }
 must(at(e, '>Credits') && e.input.top().name === 'title', 'after the credits close the title is there again, the cursor on Credits');
 await F.keys(e.input, 'b', 'left', 'right'); must(res === null && at(e, '>Credits'), 'B, left and right do nothing');
-await F.keys(e.input, 'up', 'a');
+await F.keys(e.input, 'up', 'up', 'a');
 must(res === 'new', `A on New game resolves "new" (got ${JSON.stringify(res)})`);
 must(e.draw.live().filter((h) => h.layer === 'page').length === 0 && e.text.live().filter((h) => h.layer === 'page').length === 0, 'closing frees everything the title drew');
 must(e.input.top() && e.input.top().name === 'walk', 'closing pops the title mode');
@@ -66,7 +68,7 @@ const before = e.draw.all.length; for (let i = 0; i < 4; i++) await clk.advance(
 must(e.draw.all.length === before && sparks(e).length === 0, 'the sparks stop when the page closes');
 // with a save: Continue first; START picks
 ({e, clk} = mk(true)); res = null; T.openTitle(e).then((v) => { res = v; }); for (let i = 0; i < 4; i++) await F.flush();
-must(at(e, '>Continue') && at(e, ' New game') && at(e, ' Credits') && at(e, ' New game').y === 108 && at(e, ' Credits').y === 120, `with a save the entries are >Continue, New game, Credits (texts: ${JSON.stringify(words(e))})`);
+must(at(e, '>Continue') && at(e, ' New game') && at(e, ' Credits') && at(e, ' New game').y === 108 && at(e, ' Credits').y === 132, `with a save the entries are >Continue, New game, Controls, Credits (texts: ${JSON.stringify(words(e))})`);
 await F.keys(e.input, 'start');
 must(res === 'continue', `START on Continue resolves "continue" (got ${JSON.stringify(res)})`);
 } catch (e) { failed++; console.log(`FAIL step-642: ${e && e.message}`); }

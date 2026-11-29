@@ -32,13 +32,9 @@
   "asked-mother",
   "asked-greta",
   "asked-horseshoe",
-  "asked-corn-dolly",
   "asked-candle",
-  "asked-token",
   "asked-knight",
   "asked-penny",
-  "asked-stone",
-  "asked-feather",
   "looked-well",
   "got-well",
   "looked-wheat",
@@ -46,7 +42,16 @@
   "looked-barrels",
   "got-barrels",
   "looked-mill",
-  "got-mill"
+  "got-mill",
+  "tip-keepsake",
+  "tip-gear",
+  "tip-armed",
+  "tip-shop",
+  "tip-morning",
+  "tip-first-win",
+  "tip-level",
+  "tip-hurt",
+  "containers-taught"
  ],
  "start": [
   {
@@ -58,12 +63,15 @@
   },
   {
    "say": [
-    "Another morning in Brindlemere. The same pond, the same chapel, the same faces I have known all my life.",
-    "Two winters since the Wardens called Father away to the Hollowhorn Hills.",
-    "Orwyn will be down at the pond already. He always is."
+    "Another morning in Brindlemere. Orwyn will be down at the pond already."
    ],
    "who": "rowan",
    "mood": "calm"
+  },
+  {
+   "say": [
+    "Walk with the [arrow keys], use [A] to interact, and press [START] for options."
+   ]
   }
  ],
  "places": [
@@ -78,6 +86,12 @@
   {
    "who": "orwyn",
    "at": "brindlemere#pond-bench",
+   "facing": "down"
+  },
+  {
+   "who": "elder-maren",
+   "when": "morning",
+   "at": "maren-cottage#maren-desk",
    "facing": "down"
   },
   {
@@ -126,26 +140,6 @@
    },
    {
     "when": [
-     "has:waystation-token",
-     "not:asked-token",
-     "not:stage:the-restless-crypt:0"
-    ],
-    "greet": [
-     "Rowan, is that... a waystation token? The rolls say the travellers paid with these, a bed and a bowl apiece.",
-     "I have never held one. May I? ...Thank you. Keep it safe."
-    ],
-    "do": [
-     {
-      "give": [],
-      "xp": 5
-     },
-     {
-      "set-flag": "asked-token"
-     }
-    ]
-   },
-   {
-    "when": [
      "has:candle-stub",
      "not:asked-candle",
      "not:stage:the-restless-crypt:0"
@@ -175,7 +169,7 @@
       "give": [
        "healing-draught"
       ],
-      "line": "Rowan received a healing draught."
+      "line": "Rowan received [a healing draught]."
      },
      {
       "quest": "the-restless-crypt",
@@ -270,10 +264,10 @@
     "do": [
      {
       "say": [
-       {
-        "text": "You eat it on the step. It is crisp and sweet."
-       }
-      ]
+       "Crisp and sweet. I eat it right there on the step."
+      ],
+      "who": "rowan",
+      "mood": "calm"
      },
      {
       "heal": 3
@@ -284,24 +278,6 @@
      },
      {
       "set-flag": "got-apples"
-     }
-    ]
-   },
-   {
-    "when": [
-     "has:corn-dolly",
-     "not:asked-corn-dolly"
-    ],
-    "greet": [
-     "Oh, a corn dolly! One of Pella's, from the Harvest Home. She plaits the best in the village. Keep it till spring, mind."
-    ],
-    "do": [
-     {
-      "give": [],
-      "xp": 5
-     },
-     {
-      "set-flag": "asked-corn-dolly"
      }
     ]
    },
@@ -432,10 +408,10 @@
     "do": [
      {
       "say": [
-       {
-        "text": "It is the best thing you have eaten all week."
-       }
-      ]
+       "Best thing I've eaten all week."
+      ],
+      "who": "rowan",
+      "mood": "calm"
      },
      {
       "heal": 1
@@ -446,27 +422,6 @@
      },
      {
       "set-flag": "got-honey"
-     }
-    ]
-   },
-   {
-    "when": [
-     "has:jays-feather",
-     "not:asked-feather",
-     "not:stage:cellar-rats:2",
-     "not:stage:cellar-rats:0"
-    ],
-    "greet": [
-     "Is that a jay's feather in your pocket? A blue feather! A letter's coming, then.",
-     "...Maybe from your father. Wouldn't that be something."
-    ],
-    "do": [
-     {
-      "give": [],
-      "xp": 5
-     },
-     {
-      "set-flag": "asked-feather"
      }
     ]
    },
@@ -597,6 +552,38 @@
       ]
      },
      {
+      "say": "I found something of yours",
+      "pages": [
+       "Is that... my knight! I lost her behind the barn when I was seven. I cried for a week.",
+       "Gran carved her. She said a lady knight slept at the old waystation once, on her way south, the year after the fire.",
+       "Old Hollis tells it with a Sir Cador. Gran always said Hollis never could get a story straight.",
+       "She's going on the shelf behind the bar. Here. For bringing her home."
+      ],
+      "when": "has:carved-knight",
+      "once": true,
+      "id": "pella-thrushcombe.knight",
+      "do": [
+       {
+        "take": [
+         "carved-knight"
+        ]
+       },
+       {
+        "give": [
+         "healing-draught"
+        ],
+        "xp": 25
+       },
+       {
+        "quest": "pellas-knight",
+        "to": "done"
+       },
+       {
+        "set-flag": "asked-knight"
+       }
+      ]
+     },
+     {
       "say": "Bye, Pella",
       "pages": [
        "Mind the step on your way out, hero of the cellar. And don't let it go to your head."
@@ -690,6 +677,38 @@
       ]
      },
      {
+      "say": "I found something of yours",
+      "pages": [
+       "Is that... my knight! I lost her behind the barn when I was seven. I cried for a week.",
+       "Gran carved her. She said a lady knight slept at the old waystation once, on her way south, the year after the fire.",
+       "Old Hollis tells it with a Sir Cador. Gran always said Hollis never could get a story straight.",
+       "She's going on the shelf behind the bar. Here. For bringing her home."
+      ],
+      "when": "has:carved-knight",
+      "once": true,
+      "id": "pella-thrushcombe.knight",
+      "do": [
+       {
+        "take": [
+         "carved-knight"
+        ]
+       },
+       {
+        "give": [
+         "healing-draught"
+        ],
+        "xp": 25
+       },
+       {
+        "quest": "pellas-knight",
+        "to": "done"
+       },
+       {
+        "set-flag": "asked-knight"
+       }
+      ]
+     },
+     {
       "say": "See you, Pella",
       "pages": [
        "Orwyn was in early, grumbling about the wind. He'll want you."
@@ -760,6 +779,38 @@
       "once": true
      },
      {
+      "say": "I found something of yours",
+      "pages": [
+       "Is that... my knight! I lost her behind the barn when I was seven. I cried for a week.",
+       "Gran carved her. She said a lady knight slept at the old waystation once, on her way south, the year after the fire.",
+       "Old Hollis tells it with a Sir Cador. Gran always said Hollis never could get a story straight.",
+       "She's going on the shelf behind the bar. Here. For bringing her home."
+      ],
+      "when": "has:carved-knight",
+      "once": true,
+      "id": "pella-thrushcombe.knight",
+      "do": [
+       {
+        "take": [
+         "carved-knight"
+        ]
+       },
+       {
+        "give": [
+         "healing-draught"
+        ],
+        "xp": 25
+       },
+       {
+        "quest": "pellas-knight",
+        "to": "done"
+       },
+       {
+        "set-flag": "asked-knight"
+       }
+      ]
+     },
+     {
       "say": "See you, Pella",
       "pages": [
        "Orwyn was in early, grumbling about the wind. He'll want you."
@@ -792,44 +843,6 @@
    },
    {
     "when": [
-     "has:thornreach-penny",
-     "not:asked-penny"
-    ],
-    "greet": [
-     "Is that a penny, lad? Give it here. ...A Thornreach penny! Before the Burning, that is. Look, the city's towers, all six of them.",
-     "Three hundred years in the mud and still a better coin than anything Saltmere mints."
-    ],
-    "do": [
-     {
-      "give": [],
-      "xp": 5
-     },
-     {
-      "set-flag": "asked-penny"
-     }
-    ]
-   },
-   {
-    "when": [
-     "has:carved-knight",
-     "not:asked-knight"
-    ],
-    "greet": [
-     "What's that in your hand, lad? Let's see. ...Ha! That's Sir Cador! My father carved a dozen of these for the village children.",
-     "Though whoever had this one gave him a lady's face. Children. No respect for history."
-    ],
-    "do": [
-     {
-      "give": [],
-      "xp": 5
-     },
-     {
-      "set-flag": "asked-knight"
-     }
-    ]
-   },
-   {
-    "when": [
      "stage:lost-things:1-3",
      "not:hollis-tale"
     ],
@@ -840,6 +853,27 @@
      }
     ],
     "replies": [
+     {
+      "say": "Whose face is on this?",
+      "pages": [
+       "Give it here. Ha! A Thornreach penny. See the three towers on the back? That's the old capital.",
+       "Burned the night the sky went black, three hundred years gone. The ones who got out came down this road.",
+       "Paid for their bread with pennies like this one. Some of that bread was never paid for at all, mind.",
+       "Keep it. Mabel will give you a couple of coins for it, the old magpie."
+      ],
+      "when": "has:thornreach-penny",
+      "once": true,
+      "id": "old-hollis.penny",
+      "do": [
+       {
+        "give": [],
+        "xp": 10
+       },
+       {
+        "set-flag": "asked-penny"
+       }
+      ]
+     },
      {
       "say": "Sit down",
       "pages": [
@@ -870,6 +904,135 @@
       "say": "Another time",
       "pages": [
        "Orwyn's things? Wind like that, lad, everything ends up where it shouldn't. Look where nobody looks."
+      ],
+      "leave": true
+     }
+    ]
+   },
+   {
+    "when": [
+     "not:hollis-tale",
+     "not:morning"
+    ],
+    "greet": [
+     "Sit, sit. You've the look of a boy who's been told this one wrong. Everybody tells it wrong. I tell it right.",
+     {
+      "text": "Sit and listen?"
+     }
+    ],
+    "replies": [
+     {
+      "say": "Whose face is on this?",
+      "pages": [
+       "Give it here. Ha! A Thornreach penny. See the three towers on the back? That's the old capital.",
+       "Burned the night the sky went black, three hundred years gone. The ones who got out came down this road.",
+       "Paid for their bread with pennies like this one. Some of that bread was never paid for at all, mind.",
+       "Keep it. Mabel will give you a couple of coins for it, the old magpie."
+      ],
+      "when": "has:thornreach-penny",
+      "once": true,
+      "id": "old-hollis.penny",
+      "do": [
+       {
+        "give": [],
+        "xp": 10
+       },
+       {
+        "set-flag": "asked-penny"
+       }
+      ]
+     },
+     {
+      "say": "Sit down",
+      "pages": [
+       "Three hundred years ago, give or take a winter, there was a kingdom called Thornreach, and a dragon called the Cinder King, and the dragon ate the kingdom in a night. You know that bit. Everyone knows that bit.",
+       "What they don't know is Sir Cador.",
+       "Sir Cador was the king's own champion, the biggest man in Thornreach, with a beard you could hide a goose in.",
+       "When the city burned he took the king's sword, the one the dwarves made, Winter's Tooth, and he walked out through the fire with it. Not ran.",
+       "Walked.",
+       "My grandmother's grandmother saw him go past this very pond. That's why the ducks won't nest on the east bank, she said. Still won't. Go and look.",
+       "Seven years he hunted that dragon. Seven years! Up through the Emberscar where the ground still smokes, up to the mountain at the end of the world.",
+       "And there, at the mouth of Cindermaw, Sir Cador and the Cinder King had it out.",
+       "The dragon breathed, and Cador held up his shield, and the shield melted. The dragon bit, and Cador swung Winter's Tooth, and the blade went into the beast's chest a hand deep.",
+       "And the blade broke. Snapped clean in three. The dragon screamed so loud they heard it in Saltmere, and he crawled back down into the mountain to lick his hurt, and he hasn't come out since.",
+       "So the lords built a wall across the road, the Cindergate, to keep him in. And Sir Cador?",
+       "Some say he died on the mountain. Some say he came home and kept bees. I say he's up there still, standing guard, with three pieces of a sword in his pack.",
+       "Is it true? Of course it's true. The dragon part, anyway. The rest I might have improved.",
+       "Orwyn's been hollering for you, lad. Go on."
+      ],
+      "leave": true,
+      "skip": true,
+      "do": [
+       {
+        "set-flag": "hollis-tale"
+       }
+      ]
+     },
+     {
+      "say": "Another time",
+      "pages": [
+       "Orwyn's been hollering for you, lad. Go on."
+      ],
+      "leave": true
+     }
+    ]
+   },
+   {
+    "when": [
+     "hollis-tale",
+     "not:morning",
+     "not:stage:lost-things:1-3"
+    ],
+    "greet": [
+     "Back again? Most folk can't sit through it once."
+    ],
+    "replies": [
+     {
+      "say": "Whose face is on this?",
+      "pages": [
+       "Give it here. Ha! A Thornreach penny. See the three towers on the back? That's the old capital.",
+       "Burned the night the sky went black, three hundred years gone. The ones who got out came down this road.",
+       "Paid for their bread with pennies like this one. Some of that bread was never paid for at all, mind.",
+       "Keep it. Mabel will give you a couple of coins for it, the old magpie."
+      ],
+      "when": "has:thornreach-penny",
+      "once": true,
+      "id": "old-hollis.penny",
+      "do": [
+       {
+        "give": [],
+        "xp": 10
+       },
+       {
+        "set-flag": "asked-penny"
+       }
+      ]
+     },
+     {
+      "say": "Tell me the story again?",
+      "pages": [
+       "Three hundred years ago, give or take a winter, there was a kingdom called Thornreach, and a dragon called the Cinder King, and the dragon ate the kingdom in a night. You know that bit. Everyone knows that bit.",
+       "What they don't know is Sir Cador.",
+       "Sir Cador was the king's own champion, the biggest man in Thornreach, with a beard you could hide a goose in.",
+       "When the city burned he took the king's sword, the one the dwarves made, Winter's Tooth, and he walked out through the fire with it. Not ran.",
+       "Walked.",
+       "My grandmother's grandmother saw him go past this very pond. That's why the ducks won't nest on the east bank, she said. Still won't. Go and look.",
+       "Seven years he hunted that dragon. Seven years! Up through the Emberscar where the ground still smokes, up to the mountain at the end of the world.",
+       "And there, at the mouth of Cindermaw, Sir Cador and the Cinder King had it out.",
+       "The dragon breathed, and Cador held up his shield, and the shield melted. The dragon bit, and Cador swung Winter's Tooth, and the blade went into the beast's chest a hand deep.",
+       "And the blade broke. Snapped clean in three. The dragon screamed so loud they heard it in Saltmere, and he crawled back down into the mountain to lick his hurt, and he hasn't come out since.",
+       "So the lords built a wall across the road, the Cindergate, to keep him in. And Sir Cador?",
+       "Some say he died on the mountain. Some say he came home and kept bees. I say he's up there still, standing guard, with three pieces of a sword in his pack.",
+       "Is it true? Of course it's true. The dragon part, anyway. The rest I might have improved.",
+       "Orwyn's been hollering for you, lad. Go on."
+      ],
+      "leave": true,
+      "skip": true
+     },
+     {
+      "say": "Another time",
+      "pages": [
+       "Orwyn's been hollering for you, lad. Go on."
       ],
       "leave": true
      }
@@ -888,49 +1051,6 @@
     ],
     "greet": [
      "Still hunting Orwyn's things? Think like the wind, lad. Where would you drop a thing you'd stolen?"
-    ]
-   },
-   {
-    "greet": [
-     "Sit, sit. You've the look of a boy who's been told this one wrong. Everybody tells it wrong. I tell it right.",
-     {
-      "text": "Sit and listen?"
-     }
-    ],
-    "replies": [
-     {
-      "say": "Sit down",
-      "pages": [
-       "Three hundred years ago, give or take a winter, there was a kingdom called Thornreach, and a dragon called the Cinder King, and the dragon ate the kingdom in a night. You know that bit. Everyone knows that bit.",
-       "What they don't know is Sir Cador.",
-       "Sir Cador was the king's own champion, the biggest man in Thornreach, with a beard you could hide a goose in.",
-       "When the city burned he took the king's sword, the one the dwarves made, Winter's Tooth, and he walked out through the fire with it. Not ran.",
-       "Walked.",
-       "My grandmother's grandmother saw him go past this very pond. That's why the ducks won't nest on the east bank, she said. Still won't. Go and look.",
-       "Seven years he hunted that dragon. Seven years! Up through the Emberscar where the ground still smokes, up to the mountain at the end of the world.",
-       "And there, at the mouth of Cindermaw, Sir Cador and the Cinder King had it out.",
-       "The dragon breathed, and Cador held up his shield, and the shield melted. The dragon bit, and Cador swung Winter's Tooth, and the blade went into the beast's chest a hand deep.",
-       "And the blade broke. Snapped clean in three. The dragon screamed so loud they heard it in Saltmere, and he crawled back down into the mountain to lick his hurt, and he hasn't come out since.",
-       "So the lords built a wall across the road, the Cindergate, to keep him in. And Sir Cador?",
-       "Some say he died on the mountain. Some say he came home and kept bees. I say he's up there still, standing guard, with three pieces of a sword in his pack.",
-       "Is it true? Of course it's true. The dragon part, anyway. The rest I might have improved.",
-       "Orwyn's been hollering for you, lad. Go on."
-      ],
-      "leave": true,
-      "skip": true,
-      "do": [
-       {
-        "set-flag": "hollis-tale"
-       }
-      ]
-     },
-     {
-      "say": "Another time",
-      "pages": [
-       "Orwyn's been hollering for you, lad. Go on."
-      ],
-      "leave": true
-     }
     ]
    }
   ],
@@ -979,27 +1099,6 @@
     ]
    },
    {
-    "when": [
-     "has:smooth-stone",
-     "not:asked-stone",
-     "not:stage:lost-things:4",
-     "not:stage:lost-things:0"
-    ],
-    "greet": [
-     "What's that you're turning over in your fingers? Now that is a skimming stone. Your father could make one jump nine times across the pond.",
-     "I never got past four. Don't tell him I told you."
-    ],
-    "do": [
-     {
-      "give": [],
-      "xp": 5
-     },
-     {
-      "set-flag": "asked-stone"
-     }
-    ]
-   },
-   {
     "when": "stage:lost-things:4",
     "greet": [
      "All three. You're quicker than your father was at your age.",
@@ -1014,7 +1113,7 @@
        "moonpetal-draught"
       ],
       "xp": 25,
-      "line": "Rowan received the Brass Key and a Moonpetal Draught."
+      "line": "Rowan received [the Brass Key and a Moonpetal Draught]."
      },
      {
       "quest": "lost-things",
@@ -1231,12 +1330,14 @@
     {
      "when": "stage:lost-things:1-3",
      "once": true,
-     "pages": [
-      {
-       "text": "Orwyn's oak shield, half in the reeds."
-      }
-     ],
      "do": [
+      {
+       "say": [
+        "Orwyn's oak shield, half in the reeds. He'll want that back."
+       ],
+       "who": "rowan",
+       "mood": "calm"
+      },
       {
        "quest": "lost-things",
        "to": "advance"
@@ -1309,12 +1410,14 @@
     {
      "when": "stage:lost-things:1-3",
      "once": true,
-     "pages": [
-      {
-       "text": "A little bottle of moonpetal draught, glinting in the grass."
-      }
-     ],
      "do": [
+      {
+       "say": [
+        "A little bottle of moonpetal draught, glinting in the grass. Somebody dropped this."
+       ],
+       "who": "rowan",
+       "mood": "calm"
+      },
       {
        "quest": "lost-things",
        "to": "advance"
@@ -1387,12 +1490,14 @@
     {
      "when": "stage:lost-things:1-3",
      "once": true,
-     "pages": [
-      {
-       "text": "A little brass key, tangled in a magpie's nest. It is warm from the sun."
-      }
-     ],
      "do": [
+      {
+       "say": [
+        "A little brass key, tangled in a magpie's nest. Warm from the sun. Thief of a bird."
+       ],
+       "who": "rowan",
+       "mood": "calm"
+      },
       {
        "quest": "lost-things",
        "to": "advance"
@@ -1483,9 +1588,13 @@
    "says": [
     {
      "when": "chest-opened",
-     "pages": [
+     "do": [
       {
-       "text": "Empty, but for the smell of cedar and old leather."
+       "say": [
+        "Empty now. It still smells of cedar and old leather. Of him."
+       ],
+       "who": "rowan",
+       "mood": "calm"
       }
      ]
     },
@@ -1494,18 +1603,20 @@
       "done:lost-things",
       "has:brass-key"
      ],
-     "pages": [
-      {
-       "text": "The key turns stiffly. Inside, wrapped in an old cloak: a rapier, a leather jerkin, a round wooden shield, and a healing draught."
-      },
-      {
-       "text": "Under them, a note in your father's hand: \"For the road, when it calls you. - D.\""
-      },
-      {
-       "text": "Wear them: START, then Gear."
-      }
-     ],
      "do": [
+      {
+       "say": [
+        "The key turns, stiff. Inside, wrapped in his old cloak: his rapier, his leather jerkin, a round wooden shield, a healing draught.",
+        "And under them, a note in his hand: \"For the road, when it calls you. - D.\""
+       ],
+       "who": "rowan",
+       "mood": "calm"
+      },
+      {
+       "say": [
+        "Press [START], then [Gear], to wear them."
+       ]
+      },
       {
        "take": [
         "brass-key"
@@ -1527,9 +1638,13 @@
     },
     {
      "when": "not:has:brass-key",
-     "pages": [
+     "do": [
       {
-       "text": "Your father's chest. Locked, as it has been for two winters."
+       "say": [
+        "Father's chest. Locked, the way it's been for two winters."
+       ],
+       "who": "rowan",
+       "mood": "calm"
       }
      ]
     }
@@ -1544,29 +1659,60 @@
       "storm-night",
       "not:morning"
      ],
-     "pages": [
+     "do": [
       {
-       "text": "The stew from yesterday, still warm in the pot."
-      }
-     ],
-     "choice": [
-      {
-       "say": "Eat",
-       "do": [
+       "choice": [
         {
-         "say": [
+         "say": "Eat",
+         "do": [
           {
-           "text": "You eat by the fire. You feel better."
+           "say": [
+            "I eat by the fire. That's better."
+           ],
+           "who": "rowan",
+           "mood": "calm"
+          },
+          {
+           "heal": "full"
           }
          ]
         },
         {
-         "heal": "full"
+         "say": "Not now"
         }
-       ]
-      },
+       ],
+       "ask": "Yesterday's stew, still warm in the pot.",
+       "who": "rowan",
+       "mood": "calm"
+      }
+     ]
+    },
+    {
+     "do": [
       {
-       "say": "Not now"
+       "choice": [
+        {
+         "say": "Eat",
+         "do": [
+          {
+           "say": [
+            "Another bowl by the fire. I feel better for it."
+           ],
+           "who": "rowan",
+           "mood": "calm"
+          },
+          {
+           "heal": "full"
+          }
+         ]
+        },
+        {
+         "say": "Not now"
+        }
+       ],
+       "ask": "A pot of stew, keeping warm at the edge of the fire.",
+       "who": "rowan",
+       "mood": "calm"
       }
      ]
     }
@@ -1601,71 +1747,91 @@
       "storm-night",
       "not:morning"
      ],
-     "pages": [
+     "do": [
       {
-       "text": "Go to sleep?"
+       "choice": [
+        {
+         "say": "Yes",
+         "do": [
+          {
+           "run": "p6-night"
+          }
+         ]
+        },
+        {
+         "say": "Not yet"
+        }
+       ],
+       "ask": "Sleep now?",
+       "who": "rowan",
+       "mood": "calm"
       }
-     ],
-     "choice": [
+     ]
+    },
+    {
+     "do": [
       {
-       "say": "Yes",
+       "say": [
+        "My bed. Made, more or less."
+       ],
+       "who": "rowan",
+       "mood": "calm"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ks-old-horseshoe",
+   "at": "brindlemere#ks-old-horseshoe",
+   "says": [
+    {
+     "once": true,
+     "do": [
+      {
+       "say": [
+        "A rusty horseshoe, three nails still in it. That's luck, isn't it?"
+       ],
+       "who": "rowan",
+       "mood": "calm"
+      },
+      {
+       "give": [
+        "old-horseshoe"
+       ],
+       "line": "Rowan found [the Old Horseshoe].",
+       "xp": 5
+      },
+      {
+       "if": [
+        "not:containers-taught"
+       ],
        "do": [
         {
-         "run": "p6-night"
+         "say": [
+          "Barrels, crates and chests often hold things. Search them with [A]."
+         ]
+        },
+        {
+         "set-flag": "containers-taught"
         }
        ]
       },
       {
-       "say": "Not yet"
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "id": "ks-smooth-stone",
-   "at": "brindlemere#ks-smooth-stone",
-   "sprite": "keepsakes:smooth-stone",
-   "show": [
-    "not:used:ks-smooth-stone"
-   ],
-   "says": [
-    {
-     "once": true,
-     "pages": [
-      {
-       "text": "A flat grey stone, worn smooth by the mill-race."
-      }
-     ],
-     "do": [
-      {
-       "give": [
-        "smooth-stone"
-       ]
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "id": "ks-jays-feather",
-   "at": "brindlemere#ks-jays-feather",
-   "sprite": "keepsakes:jays-feather",
-   "show": [
-    "not:used:ks-jays-feather"
-   ],
-   "says": [
-    {
-     "once": true,
-     "pages": [
-      {
-       "text": "A jay's wing feather, barred bright blue."
-      }
-     ],
-     "do": [
-      {
-       "give": [
-        "jays-feather"
+       "if": [
+        "not:tip-keepsake"
+       ],
+       "do": [
+        {
+         "say": [
+          "I'll keep this. Somebody in the village might know what it is."
+         ],
+         "who": "rowan",
+         "mood": "calm"
+        },
+        {
+         "set-flag": "tip-keepsake"
+        }
        ]
       }
      ]
@@ -1675,72 +1841,56 @@
   {
    "id": "ks-thornreach-penny",
    "at": "brindlemere#ks-thornreach-penny",
-   "sprite": "keepsakes:thornreach-penny",
-   "show": [
-    "not:used:ks-thornreach-penny"
-   ],
+   "sprite": "containers:barrel",
+   "sprite_used": "containers:barrel-open",
    "says": [
     {
      "once": true,
-     "pages": [
-      {
-       "text": "A blackened copper coin. The city on it burned long ago."
-      }
-     ],
      "do": [
+      {
+       "say": [
+        "A blackened copper penny. The city stamped on it burned long before I was born."
+       ],
+       "who": "rowan",
+       "mood": "calm"
+      },
       {
        "give": [
         "thornreach-penny"
+       ],
+       "line": "Rowan found [the Thornreach Penny].",
+       "xp": 5
+      },
+      {
+       "if": [
+        "not:containers-taught"
+       ],
+       "do": [
+        {
+         "say": [
+          "Barrels, crates and chests often hold things. Search them with [A]."
+         ]
+        },
+        {
+         "set-flag": "containers-taught"
+        }
        ]
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "id": "ks-old-horseshoe",
-   "at": "brindlemere#ks-old-horseshoe",
-   "sprite": "keepsakes:old-horseshoe",
-   "show": [
-    "not:used:ks-old-horseshoe"
-   ],
-   "says": [
-    {
-     "once": true,
-     "pages": [
+      },
       {
-       "text": "A rusty horseshoe, three nails still in it."
-      }
-     ],
-     "do": [
-      {
-       "give": [
-        "old-horseshoe"
-       ]
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "id": "ks-corn-dolly",
-   "at": "brindlemere#ks-corn-dolly",
-   "sprite": "keepsakes:corn-dolly",
-   "show": [
-    "not:used:ks-corn-dolly"
-   ],
-   "says": [
-    {
-     "once": true,
-     "pages": [
-      {
-       "text": "A little figure plaited from last year's straw."
-      }
-     ],
-     "do": [
-      {
-       "give": [
-        "corn-dolly"
+       "if": [
+        "not:tip-keepsake"
+       ],
+       "do": [
+        {
+         "say": [
+          "I'll keep this. Somebody in the village might know what it is."
+         ],
+         "who": "rowan",
+         "mood": "calm"
+        },
+        {
+         "set-flag": "tip-keepsake"
+        }
        ]
       }
      ]
@@ -1750,22 +1900,64 @@
   {
    "id": "ks-carved-knight",
    "at": "brindlemere#ks-carved-knight",
-   "sprite": "keepsakes:carved-knight",
-   "show": [
-    "not:used:ks-carved-knight"
-   ],
+   "sprite": "containers:crate",
+   "sprite_used": "containers:crate-open",
    "says": [
     {
      "once": true,
-     "pages": [
-      {
-       "text": "A wooden knight the size of my thumb, her sword snapped off."
-      }
-     ],
      "do": [
+      {
+       "say": [
+        "A wooden knight the size of my thumb. Her sword's snapped off. Pella had one just like this when we were small."
+       ],
+       "who": "rowan",
+       "mood": "calm"
+      },
       {
        "give": [
         "carved-knight"
+       ],
+       "line": "Rowan found [the Carved Knight].",
+       "xp": 5
+      },
+      {
+       "quest": "pellas-knight",
+       "to": "on"
+      },
+      {
+       "quest": "pellas-knight",
+       "to": "advance"
+      },
+      {
+       "if": [
+        "not:containers-taught"
+       ],
+       "do": [
+        {
+         "say": [
+          "Barrels, crates and chests often hold things. Search them with [A]."
+         ]
+        },
+        {
+         "set-flag": "containers-taught"
+        }
+       ]
+      },
+      {
+       "if": [
+        "not:tip-keepsake"
+       ],
+       "do": [
+        {
+         "say": [
+          "I'll keep this. Somebody in the village might know what it is."
+         ],
+         "who": "rowan",
+         "mood": "calm"
+        },
+        {
+         "set-flag": "tip-keepsake"
+        }
        ]
       }
      ]
@@ -1775,47 +1967,56 @@
   {
    "id": "ks-candle-stub",
    "at": "brindlemere#ks-candle-stub",
-   "sprite": "keepsakes:candle-stub",
-   "show": [
-    "not:used:ks-candle-stub"
-   ],
+   "sprite": "containers:box",
+   "sprite_used": "containers:box-open",
    "says": [
     {
      "once": true,
-     "pages": [
-      {
-       "text": "The stub of a beeswax dawn candle."
-      }
-     ],
      "do": [
+      {
+       "say": [
+        "The stub of a beeswax dawn candle. It still smells of the chapel."
+       ],
+       "who": "rowan",
+       "mood": "calm"
+      },
       {
        "give": [
         "candle-stub"
+       ],
+       "line": "Rowan found [the Candle Stub].",
+       "xp": 5
+      },
+      {
+       "if": [
+        "not:containers-taught"
+       ],
+       "do": [
+        {
+         "say": [
+          "Barrels, crates and chests often hold things. Search them with [A]."
+         ]
+        },
+        {
+         "set-flag": "containers-taught"
+        }
        ]
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "id": "ks-waystation-token",
-   "at": "brindlemere#ks-waystation-token",
-   "sprite": "keepsakes:waystation-token",
-   "show": [
-    "not:used:ks-waystation-token"
-   ],
-   "says": [
-    {
-     "once": true,
-     "pages": [
+      },
       {
-       "text": "A wooden token stamped with a road and a star."
-      }
-     ],
-     "do": [
-      {
-       "give": [
-        "waystation-token"
+       "if": [
+        "not:tip-keepsake"
+       ],
+       "do": [
+        {
+         "say": [
+          "I'll keep this. Somebody in the village might know what it is."
+         ],
+         "who": "rowan",
+         "mood": "calm"
+        },
+        {
+         "set-flag": "tip-keepsake"
+        }
        ]
       }
      ]
@@ -1861,13 +2062,35 @@
    ]
   },
   {
+   "id": "maren-shelf",
+   "at": "maren-cottage#bookshelf",
+   "says": [
+    {
+     "do": [
+      {
+       "open": "book",
+       "with": {
+        "shelf": [
+         "book-brindlemere-rolls"
+        ]
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
    "id": "orwyn-shield",
    "at": "orwyn-house#shield",
    "says": [
     {
-     "pages": [
+     "do": [
       {
-       "text": "Orwyn's old oak shield, back on its hook. Highmarrow's watch mark is still on the rim, under the dents."
+       "say": [
+        "Orwyn's old oak shield, back on its hook. Highmarrow's watch mark is still on the rim, under the dents."
+       ],
+       "who": "rowan",
+       "mood": "calm"
       }
      ]
     }
@@ -1878,12 +2101,14 @@
    "at": "orwyn-house#desk",
    "says": [
     {
-     "pages": [
+     "do": [
       {
-       "text": "An open book on the desk, a page of notes in Orwyn's square hand beside it."
-      },
-      {
-       "text": "Two letters with red seals. One is stamped with a little lantern. You don't read other people's letters. Probably."
+       "say": [
+        "An open book, and a page of notes in Orwyn's square hand beside it.",
+        "Two letters with red seals, one stamped with a little lantern. I don't read other people's letters. Probably."
+       ],
+       "who": "rowan",
+       "mood": "calm"
       }
      ]
     }
@@ -1894,12 +2119,14 @@
    "at": "orwyn-house#charts",
    "says": [
     {
-     "pages": [
+     "do": [
       {
-       "text": "Sea charts weighed down with stones, a brass compass on top."
-      },
-      {
-       "text": "Somebody has drawn a careful circle round a stretch of coast south of Gullcry, and written one word beside it: \"Again?\""
+       "say": [
+        "Sea charts weighed down with stones, a brass compass on top.",
+        "A careful circle round a stretch of coast south of Gullcry, and one word beside it: \"Again?\""
+       ],
+       "who": "rowan",
+       "mood": "calm"
       }
      ]
     }
@@ -1910,12 +2137,14 @@
    "at": "orwyn-house#bed-book",
    "says": [
     {
-     "pages": [
+     "do": [
       {
-       "text": "A book left face down on the blanket: \"The Last Days of Thornreach\", read halfway."
-      },
-      {
-       "text": "Orwyn has underlined one line twice: \"The gate was barred at dusk.\""
+       "say": [
+        "\"The Last Days of Thornreach\", face down on his blanket. He's halfway through.",
+        "He's underlined one line twice: \"The gate was barred at dusk.\""
+       ],
+       "who": "rowan",
+       "mood": "calm"
       }
      ]
     }
@@ -1926,9 +2155,13 @@
    "at": "orwyn-house#rods",
    "says": [
     {
-     "pages": [
+     "do": [
       {
-       "text": "Fishing rods, a net and a creel. The creel still smells of this morning's catch."
+       "say": [
+        "Rods, a net and a creel. The creel still smells of this morning's catch."
+       ],
+       "who": "rowan",
+       "mood": "calm"
       }
      ]
     }
@@ -1939,12 +2172,14 @@
    "at": "orwyn-house#side-shelf",
    "says": [
     {
-     "pages": [
+     "do": [
       {
-       "text": "Jars of dried herbs, each labelled, and a brass spyglass."
-      },
-      {
-       "text": "Through the spyglass, the window shows the chapel's bell tower close enough to touch."
+       "say": [
+        "Jars of dried herbs, every one labelled. And a brass spyglass.",
+        "Through the spyglass, the chapel's bell tower looks close enough to touch."
+       ],
+       "who": "rowan",
+       "mood": "calm"
       }
      ]
     }
@@ -1955,9 +2190,13 @@
    "at": "orwyn-house#stack",
    "says": [
     {
-     "pages": [
+     "do": [
       {
-       "text": "A stack of books as tall as you are. The top one is a dwarf's grammar with a pencil stuck in it at page four."
+       "say": [
+        "A stack of books as tall as I am. A dwarf's grammar on top, a pencil stuck in it at page four."
+       ],
+       "who": "rowan",
+       "mood": "calm"
       }
      ]
     }
@@ -1968,9 +2207,13 @@
    "at": "orwyn-house#stove",
    "says": [
     {
-     "pages": [
+     "do": [
       {
-       "text": "A small iron stove, still warm, and a copper kettle. Orwyn never lets it go cold."
+       "say": [
+        "His little iron stove, still warm, and the copper kettle. He never lets it go cold."
+       ],
+       "who": "rowan",
+       "mood": "calm"
       }
      ]
     }
@@ -1981,12 +2224,14 @@
    "at": "maren-cottage#painting",
    "says": [
     {
-     "pages": [
+     "do": [
       {
-       "text": "A small painting of a stone house by a long road, under a dawn sky."
-      },
-      {
-       "text": "In the corner, in faded paint: \"The Waystation, before the Ash.\""
+       "say": [
+        "A small painting: a stone house by a long road, under a dawn sky.",
+        "In the corner, in faded paint: \"The Waystation, before the Ash.\""
+       ],
+       "who": "rowan",
+       "mood": "calm"
       }
      ]
     }
@@ -1997,12 +2242,14 @@
    "at": "maren-cottage#hearth",
    "says": [
     {
-     "pages": [
+     "do": [
       {
-       "text": "Barley and onion stew, with a ham bone in it."
-      },
-      {
-       "text": "It smells better than anything at home."
+       "say": [
+        "Barley and onion stew, with a ham bone in it.",
+        "It smells better than anything at home."
+       ],
+       "who": "rowan",
+       "mood": "calm"
       }
      ]
     }
@@ -2013,12 +2260,14 @@
    "at": "maren-cottage#desk",
    "says": [
     {
-     "pages": [
+     "do": [
       {
-       "text": "The village ledger, open at this week: \"Thatch for the chapel roof. Pella's barrels in.\""
-      },
-      {
-       "text": "Under it, in the same hand: \"Ask Hollis to stop telling the children about dragons. M.\""
+       "say": [
+        "The village ledger, open at this week: \"Thatch for the chapel roof. Pella's barrels in.\"",
+        "Under it, in the same hand: \"Ask Hollis to stop telling the children about dragons. M.\""
+       ],
+       "who": "rowan",
+       "mood": "calm"
       }
      ]
     }
@@ -2029,14 +2278,7 @@
    "at": "brindlemere#well",
    "says": [
     {
-     "pages": [
-      {
-       "text": "The village well, with a little roof of shingles over it."
-      },
-      {
-       "text": "The rope is new. The bucket is not."
-      }
-     ],
+     "when": "not:looked-well",
      "do": [
       {
        "say": [
@@ -2049,6 +2291,18 @@
        "set-flag": "looked-well"
       }
      ]
+    },
+    {
+     "do": [
+      {
+       "say": [
+        "The village well, under its little shingle roof.",
+        "The rope is new. The bucket isn't."
+       ],
+       "who": "rowan",
+       "mood": "calm"
+      }
+     ]
     }
    ]
   },
@@ -2057,14 +2311,7 @@
    "at": "brindlemere#wheat-north",
    "says": [
     {
-     "pages": [
-      {
-       "text": "Wheat, almost ready, from the wall to the trees."
-      },
-      {
-       "text": "When it is in, the chapel holds the Harvest Home."
-      }
-     ],
+     "when": "not:looked-wheat",
      "do": [
       {
        "say": [
@@ -2077,6 +2324,18 @@
        "set-flag": "looked-wheat"
       }
      ]
+    },
+    {
+     "do": [
+      {
+       "say": [
+        "Wheat, almost ready, from the wall to the trees.",
+        "Once it's in, the chapel holds the Harvest Home."
+       ],
+       "who": "rowan",
+       "mood": "calm"
+      }
+     ]
     }
    ]
   },
@@ -2085,12 +2344,14 @@
    "at": "brindlemere#wheat-west",
    "says": [
     {
-     "pages": [
+     "do": [
       {
-       "text": "A small field of wheat, fenced against the sheep."
-      },
-      {
-       "text": "Somebody has left a scythe leaning on the fence, and a hat on the scythe."
+       "say": [
+        "A small field of wheat, fenced against the sheep.",
+        "Somebody's left a scythe leaning on the fence, and a hat on the scythe."
+       ],
+       "who": "rowan",
+       "mood": "calm"
       }
      ]
     }
@@ -2101,12 +2362,14 @@
    "at": "brindlemere#hay",
    "says": [
     {
-     "pages": [
+     "do": [
       {
-       "text": "Bales of hay, rolled tight for the winter."
-      },
-      {
-       "text": "It smells of summer still."
+       "say": [
+        "Hay bales, rolled tight for the winter.",
+        "They still smell of summer."
+       ],
+       "who": "rowan",
+       "mood": "calm"
       }
      ]
     }
@@ -2117,14 +2380,7 @@
    "at": "brindlemere#honey-jars",
    "says": [
     {
-     "pages": [
-      {
-       "text": "Clay jars, sealed with wax. Brindlemere honey."
-      },
-      {
-       "text": "A bee is walking round the rim of one, very slowly, looking for a way in."
-      }
-     ],
+     "when": "not:looked-honey",
      "do": [
       {
        "say": [
@@ -2137,6 +2393,18 @@
        "set-flag": "looked-honey"
       }
      ]
+    },
+    {
+     "do": [
+      {
+       "say": [
+        "Clay jars, sealed with wax. Brindlemere honey.",
+        "A bee is walking round the rim of one, very slowly, looking for a way in. Good luck to it."
+       ],
+       "who": "rowan",
+       "mood": "calm"
+      }
+     ]
     }
    ]
   },
@@ -2145,14 +2413,7 @@
    "at": "brindlemere#kettle-cart",
    "says": [
     {
-     "pages": [
-      {
-       "text": "A cart with empty barrels, waiting to go back to the brewer."
-      },
-      {
-       "text": "One wheel has been mended with rope."
-      }
-     ],
+     "when": "not:looked-barrels",
      "do": [
       {
        "say": [
@@ -2165,6 +2426,18 @@
        "set-flag": "looked-barrels"
       }
      ]
+    },
+    {
+     "do": [
+      {
+       "say": [
+        "Empty barrels on the cart, waiting to go back to the brewer.",
+        "One wheel's been mended with rope."
+       ],
+       "who": "rowan",
+       "mood": "calm"
+      }
+     ]
     }
    ]
   },
@@ -2173,14 +2446,7 @@
    "at": "brindlemere#fenn-barrow",
    "says": [
     {
-     "pages": [
-      {
-       "text": "Turnips, apples and onions, set out in crates."
-      },
-      {
-       "text": "The prices are chalked on a slate. Somebody has rubbed one out and written it lower."
-      }
-     ],
+     "when": "not:looked-apples",
      "do": [
       {
        "say": [
@@ -2193,6 +2459,18 @@
        "set-flag": "looked-apples"
       }
      ]
+    },
+    {
+     "do": [
+      {
+       "say": [
+        "Turnips, apples and onions, set out in crates.",
+        "Prices chalked on a slate. Somebody's rubbed one out and written it lower."
+       ],
+       "who": "rowan",
+       "mood": "calm"
+      }
+     ]
     }
    ]
   },
@@ -2201,12 +2479,14 @@
    "at": "brindlemere#garden-bed",
    "says": [
     {
-     "pages": [
+     "do": [
       {
-       "text": "Beans on sticks, and cabbages in rows."
-      },
-      {
-       "text": "The weeding has been done by somebody patient."
+       "say": [
+        "Beans on sticks, and cabbages in rows.",
+        "Somebody patient did this weeding. Not me."
+       ],
+       "who": "rowan",
+       "mood": "calm"
       }
      ]
     }
@@ -2217,14 +2497,7 @@
    "at": "brindlemere#pond",
    "says": [
     {
-     "pages": [
-      {
-       "text": "The duck pond. Still and green at the edges."
-      },
-      {
-       "text": "Something plops under the lily pads, and is gone."
-      }
-     ],
+     "when": "not:looked-pond",
      "do": [
       {
        "say": [
@@ -2237,6 +2510,18 @@
        "set-flag": "looked-pond"
       }
      ]
+    },
+    {
+     "do": [
+      {
+       "say": [
+        "The duck pond, still and green at the edges.",
+        "Something plops under the lily pads. Gone."
+       ],
+       "who": "rowan",
+       "mood": "calm"
+      }
+     ]
     }
    ]
   },
@@ -2245,14 +2530,7 @@
    "at": "brindlemere#mill-wheel",
    "says": [
     {
-     "pages": [
-      {
-       "text": "The mill wheel turns, slow and patient, dripping."
-      },
-      {
-       "text": "Every turn it groans, as if it has done this too long."
-      }
-     ],
+     "when": "not:looked-mill",
      "do": [
       {
        "say": [
@@ -2265,6 +2543,18 @@
        "set-flag": "looked-mill"
       }
      ]
+    },
+    {
+     "do": [
+      {
+       "say": [
+        "The mill wheel, turning slow and patient, dripping.",
+        "It groans every turn, as if it's done this too long."
+       ],
+       "who": "rowan",
+       "mood": "calm"
+      }
+     ]
     }
    ]
   },
@@ -2273,14 +2563,7 @@
    "at": "brindlemere#waystation-ruin",
    "says": [
     {
-     "pages": [
-      {
-       "text": "An old stone house with no roof. A tree grows inside it."
-      },
-      {
-       "text": "Over the door, worn almost smooth, a carved cup and a loaf: the sign of a house that fed travellers."
-      }
-     ],
+     "when": "not:looked-waystation",
      "do": [
       {
        "say": [
@@ -2293,6 +2576,18 @@
        "set-flag": "looked-waystation"
       }
      ]
+    },
+    {
+     "do": [
+      {
+       "say": [
+        "The old stone house with no roof. There's a tree growing inside it.",
+        "Over the door, worn almost smooth, a carved cup and a loaf. A house that fed travellers, once."
+       ],
+       "who": "rowan",
+       "mood": "calm"
+      }
+     ]
     }
    ]
   },
@@ -2301,12 +2596,14 @@
    "at": "brindlemere#woodpile",
    "says": [
     {
-     "pages": [
+     "do": [
       {
-       "text": "Split logs, stacked as neat as a wall."
-      },
-      {
-       "text": "Whoever stacked them had a great deal of time."
+       "say": [
+        "Split logs, stacked as neat as a wall.",
+        "Whoever stacked these had a lot of time on their hands."
+       ],
+       "who": "rowan",
+       "mood": "calm"
       }
      ]
     }
@@ -2317,15 +2614,15 @@
    "at": "brindlemere#crossroads-sign",
    "says": [
     {
-     "pages": [
+     "do": [
       {
-       "text": "An old signpost on the Thornreach road, its paint long gone grey."
-      },
-      {
-       "text": "North: Larkspur Fields. East: Thornwood. South: Willowfen. West: Wrecker's Coast."
-      },
-      {
-       "text": "Under WEST someone has scratched: \"and mind the hag's lights.\""
+       "say": [
+        "The old signpost on the Thornreach road, its paint long gone grey.",
+        "North: Larkspur Fields. East: Thornwood. South: Willowfen. West: Wrecker's Coast.",
+        "Under WEST somebody's scratched: \"and mind the hag's lights.\""
+       ],
+       "who": "rowan",
+       "mood": "calm"
       }
      ]
     }
@@ -2336,18 +2633,16 @@
    "at": "brindlemere#notice-sign",
    "says": [
     {
-     "pages": [
+     "do": [
       {
-       "text": "Notices, pinned three deep. The ink has run in the rain."
-      },
-      {
-       "text": "HARVEST HOME at the chapel of Aurelan, the first dawn after the wheat is in. Bring a dish. Bring a bench."
-      },
-      {
-       "text": "LOST: a brown goose that answers to Duchess. Last seen chasing the ducks off the pond. Ask at the Kettle."
-      },
-      {
-       "text": "HONEY at the beekeeper's door. Knock gently. The bees do not like surprises."
+       "say": [
+        "Notices, pinned three deep. The ink's run in the rain.",
+        "HARVEST HOME at the chapel of Aurelan, the first dawn after the wheat is in. Bring a dish. Bring a bench.",
+        "LOST: a brown goose that answers to Duchess. Last seen chasing the ducks off the pond. Ask at the Kettle.",
+        "HONEY at the beekeeper's door. Knock gently. The bees do not like surprises."
+       ],
+       "who": "rowan",
+       "mood": "calm"
       }
      ]
     }
@@ -2408,10 +2703,10 @@
    },
    {
     "say": [
-     {
-      "text": "You fall asleep to the sound of the rain."
-     }
-    ]
+     "Rain on the roof. I'm asleep before I know it."
+    ],
+    "who": "rowan",
+    "mood": "calm"
    },
    {
     "loop": null
@@ -2447,16 +2742,12 @@
    },
    {
     "say": [
-     {
-      "text": "A bell. Far off, towards Thornwood."
-     },
-     {
-      "text": "The rain has stopped. The bell has stopped."
-     },
-     {
-      "text": "You lie awake for a long time. Then you sleep."
-     }
-    ]
+     "A bell. Far off, towards Thornwood.",
+     "The rain's stopped. The bell's stopped.",
+     "I lie awake a long time. Then I sleep."
+    ],
+    "who": "rowan",
+    "mood": "calm"
    },
    {
     "fade": "out"
@@ -2488,10 +2779,10 @@
    },
    {
     "say": [
-     {
-      "text": "Morning. The storm has gone. The village smells of wet grass."
-     }
-    ]
+     "Morning. The storm's gone. Everything smells of wet grass."
+    ],
+    "who": "rowan",
+    "mood": "calm"
    }
   ]
  },
@@ -2522,6 +2813,159 @@
    ],
    "once": true,
    "run": "p5-storm"
+  },
+  {
+   "id": "tip-gear",
+   "on": "enter",
+   "map": "brindlemere",
+   "from": "rowan-house",
+   "when": [
+    "morning",
+    "has:rapier",
+    "not:armed",
+    "not:tip-gear"
+   ],
+   "once": true,
+   "do": [
+    {
+     "say": [
+      "Father's rapier, and I'm carrying it like a loaf of bread. I should wear it properly."
+     ],
+     "who": "rowan",
+     "mood": "calm"
+    },
+    {
+     "set-flag": "tip-gear"
+    }
+   ]
+  },
+  {
+   "id": "tip-armed",
+   "on": "wear",
+   "items": [
+    "rapier"
+   ],
+   "when": [
+    "not:tip-armed"
+   ],
+   "once": true,
+   "do": [
+    {
+     "say": [
+      "Armed at last. The rats in the north wheat had better watch out."
+     ],
+     "who": "rowan",
+     "mood": "happy"
+    },
+    {
+     "set-flag": "tip-armed"
+    }
+   ]
+  },
+  {
+   "id": "tip-shop",
+   "on": "enter",
+   "map": "fenn-store",
+   "when": [
+    "gold:5",
+    "not:tip-shop"
+   ],
+   "once": true,
+   "do": [
+    {
+     "say": [
+      "Coin in my pocket, for once. I'd better spend it on something I need."
+     ],
+     "who": "rowan",
+     "mood": "calm"
+    },
+    {
+     "set-flag": "tip-shop"
+    }
+   ]
+  },
+  {
+   "id": "tip-morning",
+   "on": "enter",
+   "map": "brindlemere",
+   "from": "rowan-house",
+   "when": [
+    "morning",
+    "not:tip-morning"
+   ],
+   "once": true,
+   "do": [
+    {
+     "say": [
+      "Everyone's out of doors. The bell, the storm... Elder Maren will want to see me."
+     ],
+     "who": "rowan",
+     "mood": "worried"
+    },
+    {
+     "set-flag": "tip-morning"
+    }
+   ]
+  },
+  {
+   "id": "tip-first-win",
+   "on": "win",
+   "when": [
+    "not:tip-first-win"
+   ],
+   "once": true,
+   "do": [
+    {
+     "say": [
+      "Ha! Not bad for a boy who's only ever fought the washing line."
+     ],
+     "who": "rowan",
+     "mood": "happy"
+    },
+    {
+     "set-flag": "tip-first-win"
+    }
+   ]
+  },
+  {
+   "id": "tip-level",
+   "on": "level",
+   "when": [
+    "not:tip-level"
+   ],
+   "once": true,
+   "do": [
+    {
+     "say": [
+      "I'm getting better at this. Father would laugh to see it."
+     ],
+     "who": "rowan",
+     "mood": "happy"
+    },
+    {
+     "set-flag": "tip-level"
+    }
+   ]
+  },
+  {
+   "id": "tip-hurt",
+   "on": "hurt",
+   "when": [
+    "not:tip-hurt"
+   ],
+   "once": true,
+   "do": [
+    {
+     "say": [
+      "That hurt more than I'd like. There's a draught in my bag, if it comes to it."
+     ],
+     "who": "rowan",
+     "mood": "worried"
+    },
+    {
+     "set-flag": "tip-hurt"
+    }
+   ]
   }
  ],
  "quests": {
@@ -2539,6 +2983,12 @@
   },
   "cellar-rats": {
    "name": "Rats in the Kettle",
+   "kind": "side",
+   "chapter": "P",
+   "giver": "pella-thrushcombe"
+  },
+  "pellas-knight": {
+   "name": "Pella's Knight",
    "kind": "side",
    "chapter": "P",
    "giver": "pella-thrushcombe"
@@ -2596,6 +3046,16 @@
    "when": "stage:lost-things:1-3",
    "quest": "lost-things",
    "text": "The wind scattered three of Orwyn's things across the village: his oak shield, a moonpetal draught and a little brass key. The key was my father's."
+  },
+  {
+   "when": "done:pellas-knight",
+   "quest": "pellas-knight",
+   "text": "I gave Pella her knight back. Her gran said the knight who stayed here was a woman."
+  },
+  {
+   "when": "stage:pellas-knight:1",
+   "quest": "pellas-knight",
+   "text": "I found a little wooden knight behind the barn. I think it was Pella's."
   }
  ],
  "gates": [
@@ -2698,7 +3158,11 @@
    "when": "armed",
    "rate": 0.11,
    "foes": [
-    "rat"
+    "rat",
+    "rat",
+    "rat",
+    "fox",
+    "stray-dog"
    ],
    "backdrop": "town"
   }
@@ -2743,7 +3207,7 @@
      "title": "The Barrow Kings",
      "paras": [
       "After the Star-Kings came the barrow kings of the green north. They were buried in the hills with their gold and their horses.",
-      "The book says they sleep."
+      "They sleep."
      ],
      "pic": {
       "src": "assets/books/barrow-kings.png",
@@ -2761,7 +3225,7 @@
       "Stonejaw Pass is the only road north through the mountains. The dwarves keep a fort on it, and every traveller pays a toll.",
       "For hundreds of years the dwarves traded with the men of the south. Men brought grain. The dwarves gave iron, and good counsel.",
       "The dwarves believe every debt is paid in the end. They write down every one, and they never cross one out until it is paid.",
-      "Ask a dwarf about the old kings of men, and you may hear a grumble about a sword that was never paid for. It is best, the book says, not to ask twice."
+      "Ask a dwarf about the old kings of men, and you may hear a grumble about a sword that was never paid for. It is best not to ask twice."
      ],
      "pic": {
       "src": "assets/books/dwarves-of-karn-doruhl.png",
@@ -2773,8 +3237,7 @@
      "title": "Thornreach, the Kingdom of Roads",
      "paras": [
       "Then came Thornreach: a ford, a fortress, and then a kingdom of roads. It paved the way from the sea to the mountains, and on every hill along the roads it built a stone beacon, so that a fire lit at the edge of the world could reach the capital before morning.",
-      "For six hundred years, the book says, a traveller could walk from Saltmere to the ice and sleep safe every night.",
-      "The last page has been torn out."
+      "For six hundred years a traveller could walk from Saltmere to the ice and sleep safe every night."
      ],
      "pic": {
       "src": "assets/books/thornreach-kingdom-of-roads.png",
@@ -2789,7 +3252,7 @@
       "The harvest was in. The king had opened his gardens to the people, and lanterns hung in the orchards all the way from the river to the palace steps. Some say the music could be heard at the beacon hill of Pinewatch, three days away. That cannot be true. But it is what people remembered.",
       "A little after midnight, far in the north, a beacon was lit. Then the next one, and the next. The fires were not being lit by men. They were being passed. Something was flying down the line of beacons, faster than any rider.",
       "It was a dragon, red as a coal, and bigger than the king's hall.",
-      "The dragon burned Thornreach in one night. The palace roof fell in before dawn. The king stood on the stair of his throne room with forty knights and a sword the dwarves had made him. The sword was called Winter's Tooth, and with it, the book says, the dragon was made to bleed for the first time.",
+      "The dragon burned Thornreach in one night. The palace roof fell in before dawn. The king stood on the stair of his throne room with forty knights and a sword the dwarves had made him. The sword was called Winter's Tooth, and with it the dragon was made to bleed for the first time.",
       "The king did not live to see the morning. His champion carried the sword out of the burning city.",
       "By sunrise Thornreach was ash. It fell softly on the orchards and on the dancers' ribbons.",
       "Where the dragon flew that night, the ground never healed. That is the Emberscar. The rich farms of the north became Ashfall Reach, where only the burnt stumps of the orchards stand.",
@@ -2804,15 +3267,15 @@
     {
      "title": "The Champion and the Mountain",
      "paras": [
-      "The dragon did not stay in the ruins. It flew north, to the fire mountain at the end of the world. The mountain is called Cindermaw. It is a long way from here, and that is a good thing, the grown-ups say.",
+      "The dragon did not stay in the ruins. It flew north, to the fire mountain at the end of the world. The mountain is called Cindermaw. It is very far away.",
       "The champion followed it.",
       "Every village tells this part its own way. Some say the hunt took seven years. Others say it took twelve. All of them agree that the champion went up through the smoking ground of the Emberscar, all the way to the mountain.",
       "There, at the mouth of Cindermaw, the champion fought the dragon.",
-      "The book says the champion drove Winter's Tooth deep into the dragon. The dragon roared, and the great sword broke in three pieces. Then the dragon crawled down into the mountain, hurt, and it has not come out since.",
+      "The champion drove Winter's Tooth deep into the dragon. The dragon roared, and the great sword broke in three pieces. Then the dragon crawled down into the mountain, hurt, and it has not come out since.",
       "The lords who were left after the Burning built a wall of stone across the road below the mountain, to keep the dragon in. They called it the Cindergate. Soldiers kept watch on it for a long time.",
       "On some nights, people say, Cindermaw smokes. The grown-ups say that is only the dragon breathing in its sleep, far down in the dark.",
       "No one knows what happened to the champion after that. Some say the champion died on the mountain. Others say the champion came home and lived quietly to a great age.",
-      "The book does not know. It says only that we should remember the champion, whoever it was, when we see the mountain smoke."
+      "Nobody knows. Remember the champion, whoever it was, when you see the mountain smoke."
      ],
      "pic": {
       "src": "assets/books/champion-and-mountain.png",
@@ -2845,7 +3308,7 @@
       "Mother Hesk is the Hearth. She keeps the home, the harvest, and the dead laid to rest. Farmers love her, and so do mothers and gravekeepers. Her days are the Harvest Home, when the last cart comes in, and the Day of the Dead in autumn. When a baby is born, the grown-ups thank Mother Hesk. When someone sets out on a long road, they ask Aurelan to bring them home.",
       "Drevan Underhill is the Forge-Father of the dwarves. He keeps craft and stone. Smiths of men pray to him too, quietly, when a hard job is on the anvil. His day is the first spark of the year.",
       "Ysolde of the Tides is the Moon on the water. She keeps sailors, and secrets. The people of Saltmere and the fen-folk keep her day at every full moon.",
-      "A promise made to a god should be kept. A secret told to Ysolde should be kept too, the book says, even from your best friend."
+      "A promise made to a god should be kept. A secret told to Ysolde should be kept too, even from your best friend."
      ],
      "pic": {
       "src": "assets/books/gods-and-their-days.png",
@@ -2914,22 +3377,209 @@
    "blurb": "Your father's old warden's book. Green leather, dusty along the top. You have never really opened it.",
    "chapters": [
     {
+     "title": "The Greenway",
+     "paras": [
+      "This book belongs to a warden of the Greenway. If you have found it by the road, take it to the nearest chapel. The priest will know where to send it.",
+      "The Greenway is not one road. It is all the long roads between the towns: the forest roads, the hill roads, the drove roads over the downs, and the old paved roads of Thornreach that still run under the grass. Where a road goes through wild country, and no lord's men ride it, that road belongs to the Greenway.",
+      "The wardens keep those roads. There are not many of us. There never were.",
+      "A warden walks a stretch of road in all weathers. A warden clears what falls across it, marks what is dangerous on it, and brings travellers through. That is the whole of the work, and it is never finished.",
+      "In the villages people know us. They give a warden a bed and a meal, and they ask for news of the next valley. In the cities no one has heard of us, and that is as it should be. A warden is not a soldier, nor a lord's man, nor a tax-gatherer. We have no fortress and no banner. Our only hall is the road.",
+      "No one knows how old the Greenway is. Some say it is as old as Thornreach's roads, and that the first wardens kept the beacons for the king. Others say it began after the Burning, when the king's road-keepers were all dead and someone had to walk the roads again. Either way, the road is old.",
+      "Wardens pray to Aurelan, the Dawn Warden, who keeps the sun, the road, and every promise made on it. Set out at dawn when you can. At the first waystone, say the traveller's prayer:",
+      "What follows is what the wardens have learnt. No one hand wrote it. Each copy keeps what the last one found to be true, and leaves out what was not.",
+      "Read it slowly. Most of it was paid for."
+     ],
+     "pic": {
+      "src": "assets/books/greenway.png",
+      "w": 132,
+      "h": 180
+     }
+    },
+    {
      "title": "Reading a Trail",
      "paras": [
       "A broken twig points the way its walker went. Bent grass stands up again in an hour; trodden moss in a day; a footprint in clay lasts a week of dry weather. Read the ground before the sky, and the sky before the people."
-     ]
+     ],
+     "pic": {
+      "src": "assets/books/reading-a-trail.png",
+      "w": 125,
+      "h": 180
+     }
+    },
+    {
+     "title": "Marks on the Road",
+     "paras": [
+      "Every warden leaves marks, and every warden reads them. Learn them before you need them.",
+      "A notch cut in a tree at the height of your shoulder: this is a Greenway road. Two notches: the road forks ahead. A notch with a cross over it: the road is bad ahead; go round.",
+      "Three stones heaped by the path: water near. Three stones with a fourth set apart: water, but do not drink it.",
+      "A stick laid across the path, held down with a stone: a warden has gone this way and will come back the same way. Do not move it.",
+      "Cut your marks low and small. A traveller should not notice them. A thief should not understand them.",
+      "The old kingdom left marks of its own. Along its roads stand the waystones: tall grey stones, cut square, with a number on two of their faces. The number on one face is the leagues to the capital. The number on the other is the leagues to the next beacon. Many have fallen, and many are so worn that you must read them with your fingers.",
+      "The first number still counts down to Thornreach, though there is nothing at the end of it now but black walls. A warden reads the second number and leaves the first alone.",
+      "Where a waystone has fallen, set it up again if you can, facing the way it faced. Do not let anyone take one for a wall or a doorstep. A farmer who has done it will tell you the stone was lying there anyway. Tell him the road was lying there first.",
+      "Last: never trust a mark you did not expect. Wreckers and bandits have learnt some of ours. If a mark tells you to leave a good road for a bad one, keep to the road."
+     ],
+     "pic": {
+      "src": "assets/books/marks-on-the-road.png",
+      "w": 132,
+      "h": 180
+     }
+    },
+    {
+     "title": "Reading the Sky",
+     "paras": [
+      "After the ground, the sky.",
+      "Red at evening, fair in the morning. Red at morning, wet by noon. It is an old saying, and it is right more often than it is wrong.",
+      "When the swallows fly low, rain is coming. When the cows lie down in the field, it is close.",
+      "A ring round the moon means rain within three days. The fen-folk say that Ysolde has put on her shawl.",
+      "Our weather comes from the west, off the sea. If you see gulls far inland, over the fields and the heath, there is a storm behind them.",
+      "Mist in the hollows at dawn means a fine day. Mist on the hilltops means a wet one.",
+      "Do not steer by moss. Moss grows where it likes. On a clear night, find the star that does not move, and face it. Then the mountains are ahead of you and the sea is on your left hand. On a cloudy night, do not steer at all. Sit down and wait for morning.",
+      "In winter, walk only by day. Snow hides the road and the ditch alike, and it does not tell you which is which.",
+      "In a storm, stay in. No road is worth walking in the dark with the wind against you. That is not fear. It is the last thing a warden owes the road, and the first one a young warden forgets.",
+      "A warden who does not read the sky comes home wet. A warden who does not read the ground does not come home."
+     ],
+     "pic": {
+      "src": "assets/books/reading-the-sky.png",
+      "w": 132,
+      "h": 180
+     }
     },
     {
      "title": "The Beacons",
      "paras": [
       "The old kingdom's beacons still stand on the hills along the roads, most of them roofless. A warden keeps the near ones clear of brambles, in case they are ever needed again. No one alive has seen one lit."
-     ]
+     ],
+     "pic": {
+      "src": "assets/books/the-beacons.png",
+      "w": 130,
+      "h": 180
+     }
+    },
+    {
+     "title": "The Old Roads",
+     "paras": [
+      "The roads the wardens walk were laid by Thornreach. The best of them are older than any town that stands on them, except the dwarves'.",
+      "A Thornreach road is easy to know. It runs straight where it can. It is paved with flat stones laid edge to edge, with a ditch on both sides to take the rain. Where the paving has gone, you can still feel the hard line of it under your boots, and the grass grows thinner along it.",
+      "These are the roads a warden should know.",
+      "The King's Road runs north and east from the old capital, along the line of the beacons, to the Cindergate below the fire mountain. Few walk it now. No warden walks it into the burnt country, where the ground still smokes and the beacons are black.",
+      "The Thornreach road runs south-west from the old capital, past the heath and through the farm country and the little villages. Past the villages it goes down into the fens, and there it drowns. That stretch is called Blackmire. Do not walk it. The paving is still there, a foot under the water. So are the holes.",
+      "The caravan road crosses the Mistral Downs towards the desert. Walk the downs with a caravan, not alone. The raiders follow the caravans, and they are glad of a lone walker.",
+      "The coast road runs west to Saltmere, over open ground where you can see weather coming a day away. It is the easiest road in this book, and the dullest.",
+      "The king's road over Gallows Heath: walk it by day, walk it fast, and do not rest under the old tree.",
+      "Stonejaw Pass is the dwarves' road, not ours. It is the only way north through the mountains. Pay the toll without arguing. The dwarves keep their road better than we keep ours. Do not tell them so; they know.",
+      "Where two old roads crossed, the kingdom built a waystation: a well, a stable, a hall where travellers could sleep. Most of the halls are gone. Some of the waystations became villages, and the villages have forgotten why they are where they are. You can still tell them: a well in the middle, and a road that runs too straight past the chapel.",
+      "When Thornreach burned, its people came down these roads with what they could carry, and the villages fed them. Be kind to the villages. They have earned it."
+     ],
+     "pic": {
+      "src": "assets/books/the-old-roads.png",
+      "w": 132,
+      "h": 180
+     }
+    },
+    {
+     "title": "Making Camp",
+     "paras": [
+      "Stop two hours before dark. A camp made in the dark is a bad camp, and you will find out why at midnight.",
+      "Camp above water, not beside it. Beside it you will be cold, the midges will find you, and everything that drinks at night will come past your feet.",
+      "Do not camp in a hollow. Cold air runs downhill like water and lies in the bottom till morning. So does real water, after rain.",
+      "Do not camp on a barrow mound, or inside a ring of standing stones. Not because of the stories. Because of the people who told them.",
+      "Make your fire small. Burn dead wood that snaps, not green wood that bends; green wood smokes, and smoke can be seen from the next hill. Ash and oak burn long. Pine burns fast and spits. Before you sleep, bank the fire with earth so it keeps till morning. When you leave, drown it, stir it, and drown it again.",
+      "If there are two of you, split the night. The one who watches does not look into the fire, or the dark will be twice as dark when something moves in it.",
+      "Keep your boots by your head, and your blade by your hand.",
+      "When you go, leave the place as you found it. A camp that can be found is a camp that can be followed.",
+      "A warden carries: a cloak, flint and steel, a knife, a light blade, a jerkin of leather and a small round shield, a coil of rope, a water skin, bread and hard cheese for three days, a healing draught, a needle and thread, and this book.",
+      "Nothing that rattles."
+     ],
+     "pic": {
+      "src": "assets/books/making-camp.png",
+      "w": 133,
+      "h": 180
+     }
+    },
+    {
+     "title": "Water, Food and Herbs",
+     "paras": [
+      "You can go three days without food and be no worse than hungry. You cannot go three days without water. Think about water first.",
+      "Drink running water that runs over stones, and drink it above a farm, not below one. Boil fen water, and pond water, and any water that smells of anything.",
+      "The road feeds a warden who knows it. Blackberries and hazelnuts in autumn, wild garlic in spring, and the farmers' windfalls if you ask first. Leave mushrooms alone. Every warden who was sure about a mushroom was sure once too often.",
+      "A warden should know a few herbs:",
+      "Yarrow grows by every road. Its feathery leaves, crushed and pressed into a cut, stop the bleeding.",
+      "Willow bark, chewed, eases a fever and an aching head. The fen-folk have more willow than they need, and will give you some for an eel's worth of news.",
+      "Knitbone grows in wet ditches. Bind its leaves round a turned ankle or a cracked rib, and walk carefully for a week anyway.",
+      "Mint settles the stomach. So does not eating what the last person warned you about.",
+      "Moonpetal is the warden's flower. It grows by still water, and it opens only at night, white and small, like a scatter of coins in the reeds. Pick it under the moon, when it is open, and never take the root. Steeped and bottled, it makes a draught that eases pain and helps a wound to close. A good village keeps a bottle or two put by for its wardens.",
+      "The fen-folk say the flower opens because Ysolde is looking at it. The wardens say only that it opens, and that it is a long walk back to the village if you forgot to bring any."
+     ],
+     "pic": {
+      "src": "assets/books/water-food-herbs.png",
+      "w": 140,
+      "h": 173
+     }
+    },
+    {
+     "title": "Dangers of the Road",
+     "paras": [
+      "Most of what kills a warden is weather, water and a bad fall. After those come beasts. After beasts come people.",
+      "Wolves keep away from a fire and from a warden who stands still. Do not run. A wolf that comes close in daylight is sick or starving, and both kinds are dangerous. In a hard winter they hunt in packs along the roads, because the roads are where the food walks.",
+      "In the deep old woods there are spiders as big as a dog. They spin across the path at the height of your face. Walk with a stick held out in front of you, and if it comes back sticky, go another way.",
+      "Bandits are only hungry men with a plan. A warden carries little worth taking, and most bandits know it. Give them the road, remember their faces, and tell the next village.",
+      "Goblins come in numbers, and at dusk. One goblin is a coward. Ten goblins are a war-band. Do not fight them alone. Send word to the villages, and to the other wardens, and wait.",
+      "Redcaps keep to the heath and to the old gallows. Do not sleep there. Do not ask why.",
+      "Trolls in the southern channels will ask a toll. Pay it. Arguing costs more.",
+      "And never follow a light off the road at night. Not on the moor, not on the shore, not in the fen. Whatever is holding the lamp knows the way back. You do not.",
+      "Some things on the road are not in this book. No warden who met them came back to write them down."
+     ],
+     "pic": {
+      "src": "assets/books/dangers-of-the-road.png",
+      "w": 133,
+      "h": 180
+     }
+    },
+    {
+     "title": "The Dead on the Road",
+     "paras": [
+      "Sometimes the road gives you a body: a traveller taken by the cold, a carter fallen under his own wheels, an old man who sat down to rest and did not get up again.",
+      "A warden does not walk past.",
+      "First, look for a name: a letter, a ring, a token, a mark sewn into a coat. Keep it safe. Somewhere a door is waiting for that name.",
+      "If a chapel of Mother Hesk is near, carry the body there, and the priests will do the rest. If it is too far, bury the dead yourself, beside the road and off the paving. Dig deep enough that a fox cannot reach them. Lay them with their feet to the road and their head to the dawn. Then say the words the priests of Hesk taught the wardens long ago, for the dead who die too far from a priest:",
+      "Set a stone on the grave, and cut a warden's notch in it. At the next chapel, tell the priest where it is, so that the name can be written down.",
+      "When Thornreach burned, the priests of Mother Hesk carried its dead along these roads to the old graveyard at Thornwood. Some say the first wardens walked beside the carts. It may be true. It would be like us.",
+      "A warden does not dig up the dead, does not rob them, and does not wake them. If you ever hear that the dead are walking, do not go alone. Fetch the priests."
+     ],
+     "pic": {
+      "src": "assets/books/the-dead-on-the-road.png",
+      "w": 132,
+      "h": 180
+     }
+    },
+    {
+     "title": "The Warden's Oath",
+     "paras": [
+      "No one is born a warden, and no one is chosen. You ask.",
+      "An old warden takes you on, and you walk the road together for a year: a spring, a summer, an autumn and, worst of all, a winter. You carry the heavier pack. You make the fire, and you are told it is too big. You read the ground, and you are told what you missed.",
+      "At the end of the year, if the old warden says yes, you go out together before dawn to a waystone on the road. You stand facing the east, and when the first edge of the sun comes up you swear the oath to Aurelan, the Dawn Warden. It is short, because it must be remembered in bad weather:",
+      "Then the old warden gives you a green cloak and a copy of this book, and goes home to sleep.",
+      "There is no pay. The villages give a warden bread and a bed, and in a good year a pair of boots. There is no rank either, except that the warden who has walked longest is listened to first. When there is trouble on a far road, wardens are called from the near ones, and they go.",
+      "A warden may lay down the road when the legs will not carry it any more. There is no shame in it. The oath ends at the last waystone you walk.",
+      "But no one who has been a warden ever stops reading the ground."
+     ],
+     "pic": {
+      "src": "assets/books/the-wardens-oath.png",
+      "w": 134,
+      "h": 180
+     }
     },
     {
      "title": "What a Warden Owes",
      "paras": [
       "A warden owes the road three things: to keep it open, to keep it honest, and to come home along it."
-     ]
+     ],
+     "pic": {
+      "src": "assets/books/what-a-warden-owes.png",
+      "w": 123,
+      "h": 177
+     }
     }
    ]
   },
@@ -2946,7 +3596,7 @@
     {
      "title": "The Day of the Dead",
      "paras": [
-      "In autumn, when the harvest is in, every village lights a candle for its dead. In Brindlemere the candles are set along the pond, and the children are told to be quiet and not to laugh. They laugh anyway. Mother Hesk, the book says, does not mind."
+      "In autumn, when the harvest is in, every village lights a candle for its dead. In Brindlemere the candles are set along the pond, and the children are told to be quiet and not to laugh. They laugh anyway. Mother Hesk does not mind."
      ]
     },
     {
@@ -2974,14 +3624,14 @@
      "paras": [
       "The Lantern Society's library holds more books about the Burning than anywhere in Aldermoor. The watch keeps its door at night.",
       "No lamp burns inside but the reader's own, and no book leaves without the Loremistress's mark.",
-      "A good library watchman, the book says, learns to read upside down across a desk. A bad one falls asleep in the histories."
+      "A good library watchman learns to read upside down across a desk. A bad one falls asleep in the histories."
      ]
     },
     {
      "title": "The Night of Ash",
      "paras": [
       "Once a year, on the Night of Ash, the watch stands bareheaded at the gate from midnight to dawn, and no one is let in or out.",
-      "The book does not say why. Every watchman knows, it says, and leaves it there."
+      "Every watchman knows why, and leaves it there."
      ]
     }
    ]
@@ -3054,7 +3704,7 @@
     {
      "title": "Numbers",
      "paras": [
-      "The dwarves count in twelves, on the joints of their fingers. A dwarf, the book says, counts his debts before he counts his sheep.",
+      "The dwarves count in twelves, on the joints of their fingers. A dwarf counts his debts before he counts his sheep.",
       "There are eleven words for owing, sorted by how long ago."
      ]
     },
@@ -3064,6 +3714,51 @@
       "The grammar lists no word for paid. The nearest, the author writes, means not yet.",
       "He adds that he asked about this in the market hall at Karn Doruhl, and was not answered."
      ]
+    }
+   ]
+  },
+  "book-brindlemere-rolls": {
+   "title": "The Brindlemere Rolls",
+   "blurb": "Maren's copy of the village records, the oldest pages in another hand.",
+   "chapters": [
+    {
+     "title": "The Waystation",
+     "paras": [
+      "Before the Burning, the rolls begin, Brindlemere was a stop on the Thornreach road and little else. Carters watered their horses at the well and slept in the stone house by the green, which fed anyone who came with a coin or a story.",
+      "The clerk who kept the first pages wrote down every cart: what it carried, where it went, whether it paid. Salt to the south. Wool to the north. A bear in a cage, once, which did not pay.",
+      "The stone house is a ruin now. The well still answers."
+     ],
+     "pic": {
+      "src": "assets/books/the-waystation.png",
+      "w": 126,
+      "h": 180
+     }
+    },
+    {
+     "title": "The Year of Ash",
+     "paras": [
+      "The clerk's hand goes small and quick here. In the year the sky burnt, the road filled with people walking south out of the smoke, carrying what they could.",
+      "Fed at the village's doors: three hundred and forty. Buried by the road: forty-one. Each name the clerk could get is written in the margin, and some are only a word: a girl in red, the smith's man.",
+      "One line stands alone: a woman in armour rested three days, asked for nothing, and paid in coins shaped like stars."
+     ],
+     "pic": {
+      "src": "assets/books/the-year-of-ash.png",
+      "w": 139,
+      "h": 180
+     }
+    },
+    {
+     "title": "Harvest Homes",
+     "paras": [
+      "The later pages are lighter. The year the honey was so good that Mother Hesk sold it by the spoonful. The duck that walked into the chapel at midsummer and would not leave till the harvest was in.",
+      "The year the bell rang for a wedding twice, because the groom ran off after the first ringing and was fetched back for the second.",
+      "The rolls note that he was happy enough, in the end. They note it twice."
+     ],
+     "pic": {
+      "src": "assets/books/harvest-homes.png",
+      "w": 133,
+      "h": 180
+     }
     }
    ]
   }

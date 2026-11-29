@@ -1,4 +1,4 @@
-# Book 2: The Warden's Book of the Greenway (draft 28 Nov, for the author)
+# Book 2: The Warden's Book of the Greenway (approved 28 Nov, prologue review: wire it)
 
 Plan item 8 (sprints/PLAN-next-8h.md). The warden's book of story/BOOKS.md grown from three chapters to twelve. The three approved
 chapters (2, 5 and 12) are kept word for word; the nine new ones are written around them in the same voice: an old handbook of a
@@ -25,7 +25,16 @@ text the book prints. The note lines are not book text.
 
 ---
 
+- id: book-wardens-greenway
+- title: The Warden's Book of the Greenway
+- note: Your father's old warden's book. Green leather, dusty along the top. You have never really opened it.
+- status: approved 2026-11-28 (prologue review: "wire it")
+
+---
+
 ## 1. The Greenway
+
+![greenway](../../game-v2/assets/books/greenway.png)
 
 *NEW. Picture: greenway.png. Draws on: LORE factions (a handful of rangers, humble; guard the forest roads between towns; respected in villages, unknown in cities); LORE answer 4; LORE gods (Aurelan: the sun, oaths, the road; the Greenway's rangers pray to him); BOOKS.md cover note.*
 
@@ -39,7 +48,7 @@ A warden walks a stretch of road in all weathers. A warden clears what falls acr
 
 In the villages people know us. They give a warden a bed and a meal, and they ask for news of the next valley. In the cities no one has heard of us, and that is as it should be. A warden is not a soldier, nor a lord's man, nor a tax-gatherer. We have no fortress and no banner. Our only hall is the road.
 
-No one knows how old the Greenway is. Some say it is as old as Thornreach's roads, and that the first wardens kept the beacons for the king. Others say it began after the Burning, when the king's road-keepers were all dead and someone had to walk the roads again. This book does not choose. The road is old either way.
+No one knows how old the Greenway is. Some say it is as old as Thornreach's roads, and that the first wardens kept the beacons for the king. Others say it began after the Burning, when the king's road-keepers were all dead and someone had to walk the roads again. Either way, the road is old.
 
 Wardens pray to Aurelan, the Dawn Warden, who keeps the sun, the road, and every promise made on it. Set out at dawn when you can. At the first waystone, say the traveller's prayer:
 
@@ -51,11 +60,15 @@ Read it slowly. Most of it was paid for.
 
 ## 2. Reading a Trail
 
+![reading-a-trail](../../game-v2/assets/books/reading-a-trail.png)
+
 *APPROVED 26 Nov, unchanged. Picture: reading-a-trail.png. Draws on: BOOKS.md.*
 
 A broken twig points the way its walker went. Bent grass stands up again in an hour; trodden moss in a day; a footprint in clay lasts a week of dry weather. Read the ground before the sky, and the sky before the people.
 
 ## 3. Marks on the Road
+
+![marks-on-the-road](../../game-v2/assets/books/marks-on-the-road.png)
 
 *NEW. Picture: marks-on-the-road.png. Draws on: LORE patterns table (Thornreach's roads, waystones and ruined towers run under every region); TALES 1 (a beacon on every hill); LORE area Wrecker's Coast (the false lights; smugglers). The marks themselves and the waystones' numbers are new.*
 
@@ -78,6 +91,8 @@ Where a waystone has fallen, set it up again if you can, facing the way it faced
 Last: never trust a mark you did not expect. Wreckers and bandits have learnt some of ours. If a mark tells you to leave a good road for a bad one, keep to the road.
 
 ## 4. Reading the Sky
+
+![reading-the-sky](../../game-v2/assets/books/reading-the-sky.png)
 
 *NEW. Picture: reading-the-sky.png. Draws on: BOOKS.md ch. 2 ("the ground before the sky"); LORE gods (Ysolde, the moon on the water; fen-folk worship her); the world map (the sea in the west, the mountains in the north). Larkspur Fields left unnamed: it lies next to the sea, so "far inland" did not fit. The weather sayings are new.*
 
@@ -103,11 +118,15 @@ A warden who does not read the sky comes home wet. A warden who does not read th
 
 ## 5. The Beacons
 
+![the-beacons](../../game-v2/assets/books/the-beacons.png)
+
 *APPROVED 26 Nov, unchanged. Picture: the-beacons.png. Draws on: BOOKS.md.*
 
 The old kingdom's beacons still stand on the hills along the roads, most of them roofless. A warden keeps the near ones clear of brambles, in case they are ever needed again. No one alive has seen one lit.
 
 ## 6. The Old Roads
+
+![the-old-roads](../../game-v2/assets/books/the-old-roads.png)
 
 *NEW. Picture: the-old-roads.png. Draws on: TALES 1 (Thornreach paved the way from the sea to the mountains; six hundred years); LORE areas Brindlemere (once a waystation on the Thornreach road), the Cindergate and Emberscar (the beacon chain; the burnt road), Gallows Heath (the king's road; Redcaps), Blackmire (a drowned road of Thornreach), Stonejaw Pass (the only road north; the dwarf toll-fort), Mistral Downs (the caravan road), Saltmere; LORE "Brindlemere and Thornwood in the past" (the survivors came down the road). Kept off: the Cindergate's camp.*
 
@@ -135,6 +154,8 @@ When Thornreach burned, its people came down these roads with what they could ca
 
 ## 7. Making Camp
 
+![making-camp](../../game-v2/assets/books/making-camp.png)
+
 *NEW. Picture: making-camp.png. Draws on: LORE area Oldking Barrows (not all the kings sleep; book 1 ch. 12); COMPENDIUM VI (the barrow kings do not always sleep: true). The camp rules and the pack are new; the pack matches what the game gives a warden (a light blade, a jerkin, a shield, a healing draught).*
 
 Stop two hours before dark. A camp made in the dark is a bad camp, and you will find out why at midnight.
@@ -158,6 +179,8 @@ A warden carries: a cloak, flint and steel, a knife, a light blade, a jerkin of 
 Nothing that rattles.
 
 ## 8. Water, Food and Herbs
+
+![water-food-herbs](../../game-v2/assets/books/water-food-herbs.png)
 
 *NEW. Picture: water-food-herbs.png. Draws on: PROLOGUE-SCRIPT (the moonpetal draught, Orwyn's); LORE area Willowfen (fen-folk); LORE gods (Ysolde). Moonpetal's flower and how the draught is made are new; the other herbs are the plain herbs of an English hedge.*
 
@@ -183,6 +206,8 @@ The fen-folk say the flower opens because Ysolde is looking at it. The wardens s
 
 ## 9. Dangers of the Road
 
+![dangers-of-the-road](../../game-v2/assets/books/dangers-of-the-road.png)
+
 *NEW. Picture: dangers-of-the-road.png. Draws on: game-v2/data/battle.json (wolf, bandit, goblin, giant wolf spider); COMPENDIUM V (goblins, Redcaps, the sea hag, trolls, gnolls: the common dangers of the roads); LORE areas Gallows Heath, Wrecker's Coast, Greywether Moor, Mangrove Maze; book 1 (never follow the lights).*
 
 Most of what kills a warden is weather, water and a bad fall. After those come beasts. After beasts come people.
@@ -205,6 +230,8 @@ Some things on the road are not in this book. No warden who met them came back t
 
 ## 10. The Dead on the Road
 
+![the-dead-on-the-road](../../game-v2/assets/books/the-dead-on-the-road.png)
+
 *NEW. Picture: the-dead-on-the-road.png. Draws on: LORE gods (Mother Hesk: the dead laid to rest); BOOKS.md book 3 (a body given to the earth with the right words sleeps; one left without them wanders; to wake the dead is the worst thing); book 1 ch. 8 (the priests of Hesk carried Thornreach's dead to Thornwood; the villages fed the survivors). The burial words and "head to the dawn" are new.*
 
 Sometimes the road gives you a body: a traveller taken by the cold, a carter fallen under his own wheels, an old man who sat down to rest and did not get up again.
@@ -224,6 +251,8 @@ When Thornreach burned, the priests of Mother Hesk carried its dead along these 
 A warden does not dig up the dead, does not rob them, and does not wake them. If you ever hear that the dead are walking, do not go alone. Fetch the priests.
 
 ## 11. The Warden's Oath
+
+![the-wardens-oath](../../game-v2/assets/books/the-wardens-oath.png)
 
 *NEW. Picture: the-wardens-oath.png. Draws on: LORE gods (Aurelan: sun, oaths, the road); book 1 ch. 9 (an oath sworn at dawn is the strongest); BOOKS.md ch. 12 (the three things a warden owes). The year with an old warden, the oath's words and the green cloak are new.*
 
@@ -247,6 +276,8 @@ A warden may lay down the road when the legs will not carry it any more. There i
 But no one who has been a warden ever stops reading the ground.
 
 ## 12. What a Warden Owes
+
+![what-a-warden-owes](../../game-v2/assets/books/what-a-warden-owes.png)
 
 *APPROVED 26 Nov, unchanged. Picture: what-a-warden-owes.png. Draws on: BOOKS.md.*
 

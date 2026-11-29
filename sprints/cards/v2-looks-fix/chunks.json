@@ -1,0 +1,1 @@
+[{"id": "chunk-874", "file": "chunk-874.md", "feature": "engine-v2", "integration": false, "title": "systems/talk.js: a layout with no talk.game draws a no-speaker page as before", "touches": ["systems/talk.js"], "test": "node plans/v2-looks-fix/tests/step-874.mjs"}]

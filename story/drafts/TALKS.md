@@ -1,4 +1,4 @@
-# Deeper talks (DRAFT 28 Nov, wired, to review)
+# Deeper talks (approved 28 Nov, prologue review; wired)
 
 The author, 28 Nov: "[Tell me about my father] > we need more depth. If he asks once he gets that, then that changes to 'I am
 curious about the Wardens' and he gives more information. Just like with a real person you can get them out more." And: Orwyn the
@@ -7,7 +7,7 @@ their lives; teasing, flirty, almost platonic); and all of the talk map's propos
 
 Sources: story/LORE.md (the Wardens of the Greenway, Sergeant Brakenridge, the Hollowhorn Hills taken two winters ago, Highmarrow's
 library, the waystation after the Night of Ash), CHAPTERS.md (the letters stopped in the spring; Orwyn his old tutor),
-KEEPSAKES.md, MAREN-COTTAGE.md (the rolls: fed 340, buried 41). New names, to review: Rowan's mother **Elin**.
+KEEPSAKES.md, MAREN-COTTAGE.md (the rolls: fed 340, buried 41). Since 29 Nov (KEEPSAKES-V2, approved): the cut keepsakes' remarks and Hollis's knight are gone; the penny is Hollis's answer and the knight Pella's (Pella's Knight). New names, to review: Rowan's mother **Elin**.
 
 The story compiler reads this file (STAGING "talks" in tools/story/emit_engine.py). Sections:
 
@@ -139,14 +139,6 @@ The story compiler reads this file (STAGING "talks" in tools/story/emit_engine.p
 - gets: xp 5
 > Is that a horseshoe, dear? Points up, always points up, or the luck runs out of it. Nail it over your door.
 
-## reply mabel-fenn corn-dolly
-
-- in: notice
-- ask: Show her the corn dolly
-- when: has:corn-dolly
-- gets: xp 5
-> Oh, a corn dolly! One of Pella's, from the Harvest Home. She plaits the best in the village. Keep it till spring, mind.
-
 ## reply mabel-fenn bye
 
 - in: talk after-key
@@ -171,15 +163,6 @@ The story compiler reads this file (STAGING "talks" in tools/story/emit_engine.p
 > Is that a dawn candle you're carrying? From the chapel. We light them for travellers, so the road brings them home.
 > Keep it. Someone in this village should be lighting one for your father.
 
-## reply elder-maren token
-
-- in: notice
-- ask: Show her the waystation token
-- when: has:waystation-token
-- gets: xp 5
-> Rowan, is that... a waystation token? The rolls say the travellers paid with these, a bed and a bowl apiece.
-> I have never held one. May I? ...Thank you. Keep it safe.
-
 ## reply elder-maren bye
 
 - in: when done:lost-things
@@ -187,38 +170,28 @@ The story compiler reads this file (STAGING "talks" in tools/story/emit_engine.p
 - leave: yes
 > I'm in my cottage most evenings, if you want a cup of something.
 
-## reply old-hollis knight
-
-- in: notice
-- ask: Show him the carved knight
-- when: has:carved-knight
-- gets: xp 5
-> What's that in your hand, lad? Let's see. ...Ha! That's Sir Cador! My father carved a dozen of these for the village children.
-> Though whoever had this one gave him a lady's face. Children. No respect for history.
-
 ## reply old-hollis penny
 
-- in: notice
-- ask: Show him the old penny
+- in: replies
+- ask: Whose face is on this?
 - when: has:thornreach-penny
-- gets: xp 5
-> Is that a penny, lad? Give it here. ...A Thornreach penny! Before the Burning, that is. Look, the city's towers, all six of them.
-> Three hundred years in the mud and still a better coin than anything Saltmere mints.
+- gets: xp 10
+> Give it here. Ha! A Thornreach penny. See the three towers on the back? That's the old capital.
+> Burned the night the sky went black, three hundred years gone. The ones who got out came down this road.
+> Paid for their bread with pennies like this one. Some of that bread was never paid for at all, mind.
+> Keep it. Mabel will give you a couple of coins for it, the old magpie.
 
-## reply orwyn stone
+## reply pella knight
 
-- in: notice
-- ask: Show him the smooth stone
-- when: has:smooth-stone
-- gets: xp 5
-> What's that you're turning over in your fingers? Now that is a skimming stone. Your father could make one jump nine times across the pond.
-> I never got past four. Don't tell him I told you.
+- in: replies
+- ask: I found something of yours
+- when: has:carved-knight
+- takes: carved-knight
+- gives: healing-draught
+- gets: xp 25
+- quest: pellas-knight done
+> Is that... my knight! I lost her behind the barn when I was seven. I cried for a week.
+> Gran carved her. She said a lady knight slept at the old waystation once, on her way south, the year after the fire.
+> Old Hollis tells it with a Sir Cador. Gran always said Hollis never could get a story straight.
+> She's going on the shelf behind the bar. Here. For bringing her home.
 
-## reply pella feather
-
-- in: notice
-- ask: Show her the jay's feather
-- when: has:jays-feather
-- gets: xp 5
-> Is that a jay's feather in your pocket? A blue feather! A letter's coming, then.
-> ...Maybe from your father. Wouldn't that be something.

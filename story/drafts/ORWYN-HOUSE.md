@@ -1,4 +1,4 @@
-# Orwyn's house, the library (DRAFT 28 Nov, wired, to review)
+# Orwyn's house, the library (approved 28 Nov, prologue review; wired)
 
 The author, 28 Nov: Orwyn the tutor "should be a knowledgeable man. After leaving the watch he gets focused on the books. Big library at
 his home, an area we should create and wired with more books." The room is painted (art/machine/rooms/orwyn-house.json, out/orwyn-house/
@@ -13,32 +13,32 @@ letters), LORE.md (the Lantern Society), PROLOGUE-SCRIPT.md (his oak shield, his
 
 ## orwyn-desk
 
-> An open book on the desk, a page of notes in Orwyn's square hand beside it.
-> Two letters with red seals. One is stamped with a little lantern. You don't read other people's letters. Probably.
+> An open book, and a page of notes in Orwyn's square hand beside it.
+> Two letters with red seals, one stamped with a little lantern. I don't read other people's letters. Probably.
 
 ## orwyn-charts
 
 > Sea charts weighed down with stones, a brass compass on top.
-> Somebody has drawn a careful circle round a stretch of coast south of Gullcry, and written one word beside it: "Again?"
+> A careful circle round a stretch of coast south of Gullcry, and one word beside it: "Again?"
 
 ## orwyn-bed-book
 
-> A book left face down on the blanket: "The Last Days of Thornreach", read halfway.
-> Orwyn has underlined one line twice: "The gate was barred at dusk."
+> "The Last Days of Thornreach", face down on his blanket. He's halfway through.
+> He's underlined one line twice: "The gate was barred at dusk."
 
 ## orwyn-rods
 
-> Fishing rods, a net and a creel. The creel still smells of this morning's catch.
+> Rods, a net and a creel. The creel still smells of this morning's catch.
 
 ## orwyn-side-shelf
 
-> Jars of dried herbs, each labelled, and a brass spyglass.
-> Through the spyglass, the window shows the chapel's bell tower close enough to touch.
+> Jars of dried herbs, every one labelled. And a brass spyglass.
+> Through the spyglass, the chapel's bell tower looks close enough to touch.
 
 ## orwyn-stack
 
-> A stack of books as tall as you are. The top one is a dwarf's grammar with a pencil stuck in it at page four.
+> A stack of books as tall as I am. A dwarf's grammar on top, a pencil stuck in it at page four.
 
 ## orwyn-stove
 
-> A small iron stove, still warm, and a copper kettle. Orwyn never lets it go cold.
+> His little iron stove, still warm, and the copper kettle. He never lets it go cold.

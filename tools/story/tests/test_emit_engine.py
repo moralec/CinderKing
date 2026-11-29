@@ -5,6 +5,7 @@ small stand-in for the engine's runner plays the Prologue's main path through th
 found, the east gate opening with Chapter 1)."""
 import contextlib
 import copy
+import glob
 import io
 import json
 import os
@@ -22,7 +23,9 @@ import sheet
 SHEET_P = os.path.join(helpers.ROOT, "story", "sheets", "P.json")
 GAME_MAPS = os.path.join(helpers.ROOT, "game-v2", "data", "maps")      # the exports the game and the cards share
 BOOK1_MD = os.path.join(helpers.ROOT, "story", "drafts", "BOOK-1-childs-history.md")
+BOOK2_MD = os.path.join(helpers.ROOT, "story", "drafts", "BOOK-2-wardens-book.md")   # approved 28 Nov: 12 chapters
 BOOKS_MD = os.path.join(helpers.ROOT, "story", "BOOKS.md")
+BOOK_DRAFTS = sorted(glob.glob(os.path.join(helpers.ROOT, "story", "drafts", "BOOK-*.md")))   # 29 Nov: each book's only source
 
 
 def load(path):
@@ -112,9 +115,9 @@ class Pack(unittest.TestCase):
             (lambda p: p["scenes"]["p5-storm"].append({"shake": 1}), "needs an engine change"),
             (lambda p: p["things"][0]["says"][0].update(when="stage:lost-things:9"), "stages run"),
             (lambda p: p["journal"][0].update(when="mornin"), "is not a flag"),
-            (lambda p: th(p, "bed")["says"][0]["choice"][0]["do"].__setitem__(0, {"run": "p7"}), 'no scene "p7"'),
+            (lambda p: th(p, "bed")["says"][0]["do"][-1]["choice"][0]["do"].__setitem__(0, {"run": "p7"}), 'no scene "p7"'),
             (lambda p: p["places"][2].update(who="maren"), "is not in the cast"),
-            (lambda p: th(p, "fathers-chest")["says"][1]["do"][1].update(give=["sword"]), 'no item "sword"'),
+            (lambda p: next(d for d in th(p, "fathers-chest")["says"][1]["do"] if "give" in d).update(give=["sword"]), 'no item "sword"'),
             (lambda p: p["triggers"].append(dict(p["triggers"][0], id="oak-shield")), "also an object's"),
             (lambda p: p.pop("texts"), "keys"),
         ]
@@ -139,15 +142,14 @@ class Pack(unittest.TestCase):
 
     def test_cli_writes_the_pack_items_and_report(self):
         with tempfile.TemporaryDirectory() as d:
-            args = ["P", "--emit", "engine", "--out", d, "--build", helpers.CK96A,
-                    "--books", os.path.join(d, "data", "books.json")]
+            args = ["P", "--emit", "engine", "--out", d, "--build", helpers.CK96A]
             if os.path.isdir(GAME_MAPS):
                 args += ["--maps", GAME_MAPS]
             with contextlib.redirect_stdout(io.StringIO()):
                 self.assertEqual(C.main(args), 0)
             self.assertEqual(load(os.path.join(d, "P.json")), self.pack)
             self.assertEqual(load(os.path.join(d, "items.P.json"))["list"][1]["id"], "fathers-note")
-            self.assertEqual(load(os.path.join(d, "data", "books.json")), self.res["books"])
+            self.assertFalse(os.path.exists(os.path.join(d, "books.json")))     # gone 29 Nov: the books are the pack's texts
             with open(os.path.join(d, "emit-engine-report.md"), encoding="utf-8") as f:
                 rep = f.read()
             for s in range(8):
@@ -196,8 +198,11 @@ class Pack(unittest.TestCase):
             self.assertIn(f"not:used:{tid}", th["show"])
             found = th["says"][0]
             self.assertTrue(found["once"])
-            self.assertEqual(found["do"][0], {"quest": "lost-things", "to": "advance"})
-            self.assertEqual(found["do"][1]["quest"], "lost-things")
+            # the find is Rowan's thought first (29 Nov: the narrator is gone), then the quest steps
+            self.assertEqual((found["do"][0]["who"], found["do"][0]["mood"]), ("rowan", "calm"))
+            steps = [d for d in found["do"] if "say" not in d]
+            self.assertEqual(steps[0], {"quest": "lost-things", "to": "advance"})
+            self.assertEqual(steps[1]["quest"], "lost-things")
             # Rowan's own thought, said as him with his face (STAGING "thoughts", 28 Nov)
             self.assertEqual({k: v for k, v in th["says"][1]["do"][0].items() if k != "say"}, {"who": "rowan", "mood": "calm"})
         # each find its own line before the mission, never the same twice (STAGING "before_each", the author 28 Nov)
@@ -207,7 +212,7 @@ class Pack(unittest.TestCase):
     def test_scene3_the_key(self):
         t = self.talk("orwyn", "stage:lost-things:4")
         self.assertEqual(t["do"], [{"give": ["brass-key", "moonpetal-draught"], "xp": 25,
-                                    "line": "Rowan received the Brass Key and a Moonpetal Draught."},
+                                    "line": "Rowan received [the Brass Key and a Moonpetal Draught]."},
                                    {"quest": "lost-things", "to": "done"}])
         self.assertEqual(self.talk("elder-maren", "done:lost-things")["greet"], ["Your father's key? Well. Well, well."])
         # the Prologue's own items, and the keepsakes (STAGING "keepsakes", 28 Nov)
@@ -218,7 +223,10 @@ class Pack(unittest.TestCase):
         self.assertEqual(ch["at"], "rowan-house#chest")
         self.assertEqual(ch["says"][0]["when"], "chest-opened")       # the empty line before the opening (C2)
         self.assertEqual(ch["says"][1]["when"], ["done:lost-things", "has:brass-key"])
-        self.assertEqual(ch["says"][1]["do"], [{"take": ["brass-key"]},
+        # his two thoughts, then the how-to in the game-message box ([yellow] words), then the steps (29 Nov)
+        self.assertEqual(ch["says"][1]["do"][0]["who"], "rowan")
+        self.assertEqual(ch["says"][1]["do"][1], {"say": ["Press [START], then [Gear], to wear them."]})
+        self.assertEqual(ch["says"][1]["do"][2:], [{"take": ["brass-key"]},
                                                {"give": ["rapier", "leather-armor", "shield", "healing-draught", "fathers-note"]},
                                                {"set-flag": "chest-opened"}])
         fits = next(t for t in self.pack["triggers"] if t["id"] == "p4-fits")
@@ -238,24 +246,25 @@ class Pack(unittest.TestCase):
         night = ["storm-night", "not:morning"]
         self.assertEqual(self.pack["locks"][0]["when"], night)
         self.assertEqual(self.thing("hearth")["says"][0]["when"], night)
-        self.assertEqual([r["say"] for r in self.thing("hearth")["says"][0]["choice"]], ["Eat", "Not now"])
+        ask = self.thing("hearth")["says"][0]["do"][-1]          # Rowan asks it himself (29 Nov)
+        self.assertEqual((ask["who"], [r["say"] for r in ask["choice"]]), ("rowan", ["Eat", "Not now"]))
         self.assertEqual(self.thing("bookshelf")["says"][0]["do"][0]["open"], "book")
         bed = self.thing("bed")["says"][0]
-        self.assertEqual((bed["when"], bed["choice"][0]["do"]), (night, [{"run": "p6-night"}]))
+        self.assertEqual((bed["when"], bed["do"][-1]["ask"], bed["do"][-1]["choice"][0]["do"]), (night, "Sleep now?", [{"run": "p6-night"}]))
 
     def test_scene6_the_night_and_the_bell(self):
         s = self.pack["scenes"]["p6-night"]
         self.assertEqual(sum(1 for c in s if c.get("sound") == "bell"), 3)
         self.assertIn({"place": "rowan", "at": "rowan-house#bed", "pose": "sit"}, s)
         self.assertIn({"set-flag": "morning"}, s)
-        lines = [p["text"] for c in s if "say" in c for p in c["say"]]
-        self.assertEqual(lines[:4], ["You fall asleep to the sound of the rain.", "A bell. Far off, towards Thornwood.",
-                                     "The rain has stopped. The bell has stopped.",
-                                     "You lie awake for a long time. Then you sleep."])
+        lines = [p for c in s if "say" in c and c.get("who") == "rowan" for p in c["say"]]
+        self.assertEqual(lines[:4], ["Rain on the roof. I'm asleep before I know it.", "A bell. Far off, towards Thornwood.",
+                                     "The rain's stopped. The bell's stopped.",
+                                     "I lie awake a long time. Then I sleep."])
 
     def test_scene7_the_morning(self):
         s = self.pack["scenes"]["p6-night"]
-        self.assertEqual(s[-1], {"say": [{"text": "Morning. The storm has gone. The village smells of wet grass."}]})
+        self.assertEqual(s[-1], {"say": ["Morning. The storm's gone. Everything smells of wet grass."], "who": "rowan", "mood": "calm"})
         self.assertIn({"quest": "the-restless-crypt", "to": "on"}, s)
         m = self.talk("elder-maren", "stage:the-restless-crypt:0")
         self.assertEqual(m["do"][-1], {"cover": "ch1"})
@@ -269,9 +278,9 @@ class Pack(unittest.TestCase):
     def test_old_hollis_on_his_bench(self):
         # the script, Scenes 0, 1 and 7 (card V2PP): his bench, his tale (B leaves at any page; hollis-tale after the last page)
         self.assertIn({"who": "old-hollis", "at": "brindlemere#hollis-bench", "facing": "down"}, self.pack["places"])
-        t0 = self.talk("old-hollis", None)
+        t0 = self.talk("old-hollis", ["not:hollis-tale", "not:morning"])
         self.assertEqual(t0["greet"][1], {"text": "Sit and listen?"})
-        sit, later = t0["replies"]
+        sit, later = [r for r in t0["replies"] if not r.get("when")]   # (the penny's answer shows only while Rowan has it, 29 Nov)
         self.assertEqual((sit["say"], sit["leave"], sit["skip"], sit["do"]), ("Sit down", True, True, [{"set-flag": "hollis-tale"}]))
         self.assertEqual(sit["pages"][0][:23], "Three hundred years ago")
         self.assertEqual(sit["pages"][-2:], ["Is it true? Of course it's true. The dragon part, anyway. The rest I might have improved.",
@@ -280,9 +289,19 @@ class Pack(unittest.TestCase):
         hint = "Orwyn's things? Wind like that, lad, everything ends up where it shouldn't. Look where nobody looks."
         after_tale = "Still hunting Orwyn's things? Think like the wind, lad. Where would you drop a thing you'd stolen?"   # ROWAN-VOICE.md (no line twice)
         t1 = self.talk("old-hollis", ["stage:lost-things:1-3", "not:hollis-tale"])
-        self.assertEqual([r["pages"][-1] for r in t1["replies"]], [hint, hint])
+        self.assertEqual([r["pages"][-1] for r in t1["replies"] if not r.get("when")], [hint, hint])
         self.assertEqual(self.talk("old-hollis", ["stage:lost-things:1-3", "hollis-tale"])["greet"], [after_tale])
         self.assertEqual(self.talk("old-hollis", "morning")["greet"], ["Bells don't ring themselves, lad. Not that one."])
+        # the author's playthrough, 28 Nov: once heard, the offer is to hear it again (PLAYTHROUGH-FIXES.md 2)
+        t2 = self.talk("old-hollis", ["hollis-tale", "not:morning", "not:stage:lost-things:1-3"])
+        self.assertEqual(t2["greet"], ["Back again? Most folk can't sit through it once."])
+        self.assertEqual([r["say"] for r in t2["replies"] if not r.get("when")], ["Tell me the story again?", "Another time"])
+        # the base talk and "Back again?" give way to the morning line and to the lost-things hint after the tale (the game takes
+        # the first talk whose condition holds, and the compiler puts conditional sheet talks before the scenes' later lines)
+        for t in (t0, t2):
+            self.assertIn("not:morning", t["when"])
+        self.assertIn("not:stage:lost-things:1-3", t2["when"])
+        self.assertEqual([r for r in t2["replies"] if not r.get("when")][0]["pages"], sit["pages"])
 
     def test_the_morning_light(self):
         self.assertIn({"overlay": "morning"}, self.pack["scenes"]["p6-night"])
@@ -294,7 +313,7 @@ class Pack(unittest.TestCase):
     def test_skip_only_on_a_leave_reply(self):
         p = copy.deepcopy(self.pack)
         hollis = next(t for t in p["talks"]["old-hollis"] if t.get("replies"))   # (an observation's talk comes first, 28 Nov)
-        hollis["replies"][0].pop("leave")
+        next(r for r in hollis["replies"] if r.get("leave")).pop("leave")
         errs, _ = EE.validate(p, self.ctx(), self.items)
         self.assertTrue(any(".skip: true, on a leave reply with pages" in e for e in errs), errs)
 
@@ -322,16 +341,17 @@ class Pack(unittest.TestCase):
         r.press_thing("fathers-chest")
         self.assertIn("chest-opened", r.state["flags"])
         self.assertNotIn("brass-key", r.state["bag"])
-        self.assertEqual(r.press_thing("fathers-chest"), ["Empty, but for the smell of cedar and old leather."])
+        self.assertEqual(r.press_thing("fathers-chest"), ["Empty now. It still smells of cedar and old leather. Of him."])
         r.state["hero"]["worn"]["weapon"] = "rapier"
-        self.assertEqual(r.wear("rapier"), ["It fits. Almost."])
+        # the hint, then Rowan's tip (story/drafts/TIPS.md "armed", approved 28 Nov)
+        self.assertEqual(r.wear("rapier"), ["It fits. Almost.", "Armed at last. The rats in the north wheat had better watch out."])
         self.assertEqual(r.wear("shield"), [])                   # once
         self.assertTrue(conds.evaluate(self.pack["encounters"][0]["when"], r.state))
         r.enter("brindlemere", "rowan-house")                    # the storm
         self.assertIn("storm-night", r.state["flags"])
         self.assertEqual(r.door("rowan-house#door"), self.pack["locks"][0]["line"])
-        self.assertEqual(r.press_thing("hearth", "Eat"), ["The stew from yesterday, still warm in the pot.",
-                                                          "You eat by the fire. You feel better."])
+        self.assertEqual(r.press_thing("hearth", "Eat"), ["Yesterday's stew, still warm in the pot.",
+                                                          "I eat by the fire. That's better."])
         r.press_thing("bed", "Yes")                              # the night
         self.assertIn("morning", r.state["flags"])
         self.assertIsNone(r.door("rowan-house#door"))           # the door opens again
@@ -349,28 +369,28 @@ class Pack(unittest.TestCase):
 
     def test_the_chest_is_locked_until_rowan_has_the_key(self):
         ch = self.thing("fathers-chest")
-        locked = "Your father's chest. Locked, as it has been for two winters."
-        self.assertEqual(ch["says"][-1], {"when": "not:has:brass-key", "pages": [{"text": locked}]})
+        locked = "Father's chest. Locked, the way it's been for two winters."
+        self.assertEqual(ch["says"][-1], {"when": "not:has:brass-key", "do": [{"say": [locked], "who": "rowan", "mood": "calm"}]})
         r = Runner(self.pack)
         r.run(self.pack["start"])
         self.assertEqual(r.press_thing("fathers-chest"), [locked])          # Scene 0: no key
         r.state["quests"]["lost-things"] = {"stage": 4, "done": True}
         r.state["bag"]["brass-key"] = 1                                        # Orwyn's gift (Scene 3)
-        self.assertTrue(r.press_thing("fathers-chest")[0].startswith("The key turns stiffly."))
-        self.assertEqual(r.press_thing("fathers-chest"), ["Empty, but for the smell of cedar and old leather."])
+        self.assertTrue(r.press_thing("fathers-chest")[0].startswith("The key turns, stiff."))
+        self.assertEqual(r.press_thing("fathers-chest"), ["Empty now. It still smells of cedar and old leather. Of him."])
         sh = self.sheet
         self.assertFalse(any(d["card"] == "CK-149" for s in sh["scenes"] for d in s.get("defer") or []))
         self.assertFalse(any("CK-149" in g for g in self.res["gaps"]))
 
-    # --- the books (story/BOOKS.md as data/books.json) -----------------------------------------------------------
+    # --- the books (each read from its draft, story/drafts/BOOK-*.md, since 29 Nov) ----------------------------------
 
     def test_the_books_are_three_with_three_chapters_each(self):
         bk = self.res["books"]
-        self.assertEqual(list(bk), ["books", "ask", "back", "mark", "list"])
-        self.assertEqual((bk["books"], bk["ask"], bk["back"], bk["mark"]), (1, "Which chapter?", "Put it back", "read"))
+        self.assertEqual(list(bk), ["books", "list"])     # ask/back/mark went with data/books.json (the old menu shelf's words)
         # Rowan's three first, then Orwyn's four (his library, 28 Nov)
         self.assertEqual([b["id"] for b in bk["list"]], ["book-aldermoor", "book-wardens-greenway", "book-hearth", "book-night-watch",
-                                                         "book-herbs-greenway", "book-wreckers-charts", "book-dwarven-grammar"])
+                                                         "book-herbs-greenway", "book-wreckers-charts", "book-dwarven-grammar",
+                                                         "book-brindlemere-rolls"])     # Maren's (prologue review, 28 Nov)
         self.assertEqual([b["title"] for b in bk["list"][:3]], ["A Child's History of Aldermoor",
                                                             "The Warden's Book of the Greenway", "The Hearth Book"])
         for b in bk["list"]:
@@ -378,24 +398,29 @@ class Pack(unittest.TestCase):
         # book 1: the approved 12 chapters (story/drafts/BOOK-1-childs-history.md), each with its picture (card V2BR)
         b1 = bk["list"][0]["chapters"]
         self.assertEqual(len(b1), 12)
-        self.assertEqual([len(ch["paras"]) for ch in b1], [3, 8, 2, 8, 3, 9, 9, 7, 6, 8, 8, 8])
+        self.assertEqual([len(ch["paras"]) for ch in b1], [3, 8, 2, 8, 2, 9, 9, 7, 6, 8, 8, 8])
         for ch in b1:
             self.assertEqual(list(ch), ["title", "paras", "pic"])
             if ch["pic"] is not None:
                 self.assertTrue(ch["pic"]["src"].startswith("assets/books/") and ch["pic"]["w"] <= 140 and ch["pic"]["h"] <= 180, ch)
         self.assertEqual(b1[0]["pic"], {"src": "assets/books/star-that-fell.png", "w": 129, "h": 180})
-        self.assertTrue(any(ch["paras"][-1].endswith("The last page has been torn out.") for ch in b1))
+        self.assertFalse(any("torn out" in p or "the book says" in p.lower() for ch in b1 for p in ch["paras"]))   # the book speaks only as itself (28 Nov)
         # books 2 and 3: three chapters of one paragraph each, no pictures
-        for b in bk["list"][1:3]:
+        # book 2 (approved 28 Nov): the 12 chapters of story/drafts/BOOK-2-wardens-book.md, each with its picture
+        b2 = bk["list"][1]["chapters"]
+        self.assertEqual(len(b2), 12)
+        self.assertTrue(all(ch["pic"] and ch["pic"]["src"].startswith("assets/books/") for ch in b2))
+        self.assertEqual(b2[1]["title"], "Reading a Trail")
+        for b in bk["list"][2:3]:
             self.assertEqual(len(b["chapters"]), 3, b["id"])
             for ch in b["chapters"]:
                 self.assertEqual(list(ch), ["title", "paras"])
                 self.assertEqual(len(ch["paras"]), 1)
-        # Orwyn's books 4-7 (28 Nov): three chapters each, a few paragraphs, no pictures
+        # Orwyn's books 4-7 (28 Nov): three chapters each, a few paragraphs, no pictures; Maren's book 8: the same with a picture each
         for b in bk["list"][3:]:
             self.assertEqual(len(b["chapters"]), 3, b["id"])
             for ch in b["chapters"]:
-                self.assertEqual(list(ch), ["title", "paras"])
+                self.assertEqual(list(ch), ["title", "paras", "pic"] if b["id"] == "book-brindlemere-rolls" else ["title", "paras"])
                 self.assertTrue(2 <= len(ch["paras"]) <= 3, (b["id"], ch["title"]))
         self.assertEqual(bk["list"][2]["chapters"][2]["title"], "The Bell of Thornwood")
 
@@ -407,21 +432,20 @@ class Pack(unittest.TestCase):
             self.assertEqual(self.pack["texts"][b["id"]], {k: v for k, v in b.items() if k != "id"})
         self.assertEqual(self.pack["texts"]["book-aldermoor"]["blurb"], "A small schoolbook with a cracked spine.")
 
-    def test_every_book_line_is_a_quote_of_books_md(self):
-        with open(BOOKS_MD, encoding="utf-8") as f:
-            books = quote.Script(f.read())
-        with open(BOOK1_MD, encoding="utf-8") as f:
-            book1 = quote.Script(f.read())
+    def test_every_book_line_is_a_quote_of_its_draft(self):
+        # 29 Nov (design systems-before-ch1 piece 1): each book's draft is its only source, and every string still goes through the
+        # compiler's checks (quoted, one speaker, fits)
+        drafts = [quote.Script(open(f, encoding="utf-8").read()) for f in BOOK_DRAFTS]
+        self.assertEqual(len(drafts), len(self.res["books"]["list"]))
         strings = [(p, s) for p, s in EE.player_strings(self.pack, None, self.res["books"]) if p.startswith("books.")]
-        # ask/back/mark; title and blurb of each book; book 1: 12 chapter titles and 79 paragraphs; books 2-3: 3 chapters of one
-        # paragraph; Orwyn's books 4-7 (28 Nov): 3 chapters each, titles and their paragraphs
-        orwyn = [b for b in self.res["books"]["list"][3:]]
-        self.assertEqual(len(strings), 3 + 7 * 2 + 12 + 79 + 2 * 3 * 2 + sum(len(b["chapters"]) + sum(len(c["paras"]) for c in b["chapters"]) for b in orwyn))
+        want = sum(2 + len(b["chapters"]) + sum(len(c["paras"]) for c in b["chapters"]) for b in self.res["books"]["list"])
+        self.assertEqual(len(strings), want)          # each book's title and blurb, its chapter titles and paragraphs
         pstrings = [s for p, s in EE.player_strings(self.pack, None, None) if p.startswith("texts.")]
-        self.assertEqual(sorted(pstrings), sorted(s for _, s in strings[3:]))
+        self.assertEqual(sorted(pstrings), sorted(s for _, s in strings))
         for p, s in strings:
-            src = book1 if p.startswith("books.list[0].chapters") else books
-            self.assertEqual(src.find(s)[0], "quote", s)
+            n = int(p.split("[")[1].split("]")[0])
+            self.assertEqual(drafts[n].find(s)[0], "quote", (p, s))
+        self.assertFalse(any(s == "---" for _, s in strings))     # a separator is never book text (book 2 showed one until 29 Nov)
         bad = copy.deepcopy(self.res["books"])
         bad["list"][1]["chapters"][2]["paras"][0] = "A warden owes the road two things."
         errs = EE.quote_check(self.pack, self.items, self.script, [], [v for _, v in self.res["kept"]] +
@@ -429,36 +453,62 @@ class Pack(unittest.TestCase):
         self.assertEqual(len(errs), 1)
         self.assertTrue(errs[0].startswith("books.list[1].chapters[2].paras[0]:"), errs)
 
-    def test_a_wrong_book_line_fails_the_compile(self):
-        sh = copy.deepcopy(self.sheet)
-        sh["books"]["list"][2]["chapters"][1]["text"] = "Mother Hesk said many things. None of them kind."
-        sh["books"]["list"][0]["chapters"][1]["paras"][0] = "The spires stood in the sand, and nobody built them."
-        c = C.Compiler(sh, self.script, self.titles, self.flags, self.build)
-        c.run()
-        self.assertTrue(any(e.startswith("books.list[2].chapters[1].text:") and "or story/BOOKS.md" in e
-                            for e in c.errors), c.errors)
-        self.assertTrue(any(e.startswith("books.list[0].chapters[1].paras[0]:") for e in c.errors), c.errors)
-        # without BOOKS.md as a quotable text, the books do not compile at all
-        with open(helpers.SCRIPT, encoding="utf-8") as f:
-            bare = quote.Script(f.read())
-        c = C.Compiler(copy.deepcopy(self.sheet), bare, self.titles, self.flags, self.build)
-        c.run()
-        self.assertTrue(any(e.startswith("books.list[0].note:") for e in c.errors), c.errors)
+    def _book_compile(self, text):
+        """Compile the sheet with book 3 pointing at a draft holding `text` (in a scratch root); the compiler's errors."""
+        with tempfile.TemporaryDirectory() as d:
+            os.makedirs(os.path.join(d, "story", "drafts"))
+            with open(os.path.join(d, "story", "drafts", "BOOK-3-test.md"), "w", encoding="utf-8") as f:
+                f.write(text)
+            sh = copy.deepcopy(self.sheet)
+            sh["books"]["list"] = [{"id": "book-hearth", "draft": "story/drafts/BOOK-3-test.md"}]
+            c = C.Compiler(sh, self.script, self.titles, self.flags, self.build)
+            c.root = d
+            c.run()
+            return c.errors
+
+    GOOD_BOOK = "# Book 3\n\n- id: book-hearth\n- title: The Hearth Book\n- status: approved 2026-11-26\n\n## 1. Why We Bury Our Dead\n\n"
+
+    def test_a_book_draft_must_be_approved_whole_and_in_order(self):
+        errs = self._book_compile(self.GOOD_BOOK.replace("approved 2026-11-26", "to review") + "Some text.\n")
+        self.assertTrue(any("only an approved book builds" in e for e in errs), errs)
+        errs = self._book_compile(self.GOOD_BOOK + "Some text.\n\n## 3. The Bell of Thornwood\n\nMore.\n")
+        self.assertTrue(any("chapter 3 follows chapter 1" in e for e in errs), errs)
+        errs = self._book_compile(self.GOOD_BOOK + "*a note only*\n")
+        self.assertTrue(any('chapter "Why We Bury Our Dead" has no text' in e for e in errs), errs)
+        errs = self._book_compile(self.GOOD_BOOK.replace("- title: The Hearth Book\n", "") + "Some text.\n")
+        self.assertTrue(any('no "- title:" field' in e for e in errs), errs)
+        with tempfile.TemporaryDirectory() as d:
+            sh = copy.deepcopy(self.sheet)
+            sh["books"]["list"] = [{"id": "book-hearth", "draft": "story/drafts/BOOK-9-none.md"}]
+            c = C.Compiler(sh, self.script, self.titles, self.flags, self.build)
+            c.root = d
+            c.run()
+            self.assertTrue(any(e.startswith("books.list[0]:") and "BOOK-9-none.md" in e for e in c.errors), c.errors)
+
+    def test_the_draft_grammar(self):
+        # notes in italics and --- are not text; a paragraph's lines join with a space; the picture goes before the first paragraph
+        import bookdraft
+        with tempfile.TemporaryDirectory() as d:
+            f = os.path.join(d, "BOOK-3-x.md")
+            with open(f, "w", encoding="utf-8") as fh:
+                fh.write("# Book 3 (a note)\n\nIntro, not text.\n\n- id: book-x\n- title: X\n- note: A note line.\n"
+                         "- status: approved 2026-11-29\n\n---\n\n## 1. One\n\n*a note*\n\n![star-that-fell](../x.png)\n\n"
+                         "First line\nsecond line.\n\n---\n\nNext.\n\n## Not a chapter\n\nNot text either.\n")
+            b = bookdraft.read(f)
+            self.assertEqual((b["id"], b["title"], b["note"]), ("book-x", "X", "A note line."))
+            self.assertEqual(b["chapters"], [{"title": "One", "paras": ["First line second line.", "Next."], "pic": "star-that-fell"}])
 
     def test_the_sheet_checks_the_books_shape(self):
         self.assertEqual(sheet.validate(self.sheet), [])
+        self.assertTrue(all(set(b) == {"id", "draft"} for b in self.sheet["books"]["list"]))   # every book from its draft
         sh = copy.deepcopy(self.sheet)
-        sh["books"]["list"][1]["chapters"][0].pop("text")
         sh["books"]["list"][2]["id"] = "book-aldermoor"
-        sh["books"]["list"][0]["pages"] = []
-        sh["books"]["list"][0]["chapters"][0]["text"] = "both"
-        sh["books"]["list"][0]["chapters"][1]["pic"] = "Not A Slug"
+        sh["books"]["list"][1]["title"] = "both"
+        sh["books"]["list"][3]["draft"] = "story/BOOKS.md"
         errs = sheet.validate(sh)
-        self.assertTrue(any('books.list[0].chapters[0]: needs "text" or "paras", not both' in e for e in errs), errs)
-        self.assertTrue(any('books.list[0].chapters[1].pic: expected a picture slug' in e for e in errs), errs)
-        self.assertTrue(any('books.list[1].chapters[0]: needs "text" or "paras"' in e for e in errs), errs)
         self.assertTrue(any('books.list[2]: "id" missing or twice' in e for e in errs), errs)
-        self.assertTrue(any('books.list[0]: unknown key "pages"' in e for e in errs), errs)
+        self.assertTrue(any('books.list[1]: a book with a draft has only "id" and "draft"' in e for e in errs), errs)
+        self.assertTrue(any('books.list[3]: a book with a draft has only "id" and "draft"' in e for e in errs), errs)
 
     def test_the_bookshelf_opens_each_book_in_the_reader(self):
         shelf = self.thing("bookshelf")
@@ -516,6 +566,12 @@ class Runner:
                 self.covers.append(cmd["cover"])
             elif w == "run":
                 self.run(self.p["scenes"][cmd["run"]])
+            elif w == "choice":                      # a choice step (Rowan's own question since 29 Nov): its ask, then the pick
+                if cmd.get("ask"):
+                    self.said.append(cmd["ask"])
+                pick = getattr(self, "pick", None)
+                r = next(r for r in cmd["choice"] if r["say"] == (pick or cmd["choice"][-1]["say"]))
+                self.run(r.get("do", []))
 
     def talk(self, who):
         self.said = []
@@ -526,6 +582,7 @@ class Runner:
 
     def press_thing(self, tid, pick=None):
         self.said = []
+        self.pick = pick
         th = next(t for t in self.p["things"] if t["id"] == tid)
         for e in th["says"]:
             if not self.ok(e.get("when")) or (e.get("once") and tid in self.state["used"]):

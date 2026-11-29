@@ -264,7 +264,10 @@ export class Session {
         await D.wait(200); await D.evaluate(s.page, ADAPTER); await D.evaluate(s.page, HELPERS); },
       /** a new game, past the title as a player gets past it: START until the title is gone */
       async play(opts) { await t.open(opts); await t.pastTitle(); await t.pastIntro(); await t.readAll();   // readAll: an intro told in dialogue pages
-        if (s.v2) for (let i = 0; i < 4 && ((await t.ev('TA.intro() || !!window.__game.dialogueOpen'))); i++) { await t.pastIntro(); await t.readAll(); } },   // v2: the start script's pages, then the cover
+        if (s.v2) for (let i = 0; i < 4 && ((await t.ev('TA.intro() || !!window.__game.dialogueOpen'))); i++) { await t.pastIntro(); await t.readAll(); }   // v2: the start script's pages, then the cover
+        // Rowan's tips (story/drafts/TIPS.md, 28 Nov) are thoughts that open on entering a map, wearing, winning: a test that is not
+        // about them starts with them all said, so no thought box stands in its way (tests/play.mjs reads them; r52 checks them)
+        if (s.v2 && !(opts && opts.tips)) await t.ev(`(async () => { const p = await (await fetch('data/story/P.json')).json(); for (const x of p.triggers || []) if (x.id.startsWith('tip-')) window.__game.actions.setFlag(x.id); window.__game.actions.setFlag('tip-keepsake'); return true; })()`); },
       /** the story's opening (drawn over the map, not a dialogue) read through with A, so a test starts on the map */
       async pastIntro(max = 12) { for (let i = 0; i < max && (await t.ev('TA.intro()')); i++) await t.A(150); },
       async pastTitle() { for (let i = 0; i < 4 && (await t.ev('T.onTitle()')); i++) { await t.START(); await sleep(150); }

@@ -56,12 +56,12 @@ try {
   await st.wait(500);
   const s2 = await st.ev(`return __stage.engine.draw.drawn().filter((d) => d.kind === 'rect' && d.w === 2).map((d) => d.y).join(',');`);
   must(s1 && s1 !== s2, `the sparks move in half a second (${s1} then ${s2})`);
-  await st.press('ArrowDown'); await st.wait(100); await st.press('Space');
+  await st.press('ArrowDown'); await st.wait(100); await st.press('ArrowDown'); await st.wait(100); await st.press('Space');   // past Controls (V2CT)
   await st.waitFor(`__stage.top() === 'page:credits'`);
   const ct = await st.ev(`return __stage.engine.text.drawn().map((t) => t.text);`);
   must(ct.includes('The Cinder King') && ct.some((t) => /System Reference Document 5\.1/.test(t)), `A on Credits opens the credits (drawn: ${JSON.stringify(ct.slice(0, 6))})`);
   await st.press('Escape'); await st.waitFor(`__stage.top() === 'title'`);
-  await st.press('ArrowUp'); await st.wait(100); await st.press('Enter');
+  await st.press('ArrowUp'); await st.wait(100); await st.press('ArrowUp'); await st.wait(100); await st.press('Enter');
   must(await st.waitFor(`window.__res === 'new'`), 'back on the title, START on New game resolves "new"');
   must(st.errors.length === 0, `no errors in the page (${st.errors.slice(0, 3).join(' | ')})`);
 } catch (x) { must(false, 'browser: ' + (x && x.message)); } finally { if (st) await st.close(); }

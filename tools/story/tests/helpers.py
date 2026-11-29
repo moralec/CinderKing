@@ -15,7 +15,8 @@ CK96A = os.environ.get("CK96A_BUILD", os.path.expanduser("~/Work/localAI/bench/c
 CK148 = os.path.join(ROOT, "sprints", "cards", "ck148a-orwyn-v2")
 # A build with CK-148's code (the long-page block): a session scratch copy, so tests that need it skip when it is gone.
 CK148_BUILD = os.environ.get("CK148_BUILD", "")
-SCRIPT = os.path.join(ROOT, "story", "PROLOGUE-SCRIPT.md")
+# the script as the proof sheet quoted it (frozen 29 Nov when the narration became Rowan's thoughts); the live one is story/PROLOGUE-SCRIPT.md
+SCRIPT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data", "PROLOGUE-SCRIPT-proof.md")
 SHEET = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data", "P-proof.json")   # the proof sheet (Scenes 0-3), frozen 27 Nov; story/sheets/P.json grows
 
 

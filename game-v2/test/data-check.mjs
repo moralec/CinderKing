@@ -203,15 +203,12 @@ await section('the books', async () => {
     const o = JSON.parse(w);
     for (const id of o.shelf || [o.text]) check(!!(content.pack.texts[id] && content.pack.texts[id].chapters), `the pack opens book "${id}": not in the pack's texts`);
     return _; });
-  const booksFile = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/books.json'), 'utf8'));
-  for (const b of booksFile.list) {
-    const { id, ...rest } = b;
-    check(JSON.stringify(content.pack.texts[id]) === JSON.stringify(rest), `data/books.json "${id}" differs from the pack's texts`);
-  }
+  // data/books.json is gone (29 Nov, design systems-before-ch1 piece 1): the books live in their drafts, the pack's texts are the game's
+  check(!fs.existsSync(path.join(ROOT, 'data/books.json')), 'data/books.json is back: the books live only in the pack\'s texts now');
   // every book has its cover colours (data/layouts.json book.covers): pages/reader.js draws the shelf and the cover from them, and a
   // book without them stops the shelf page (28 Nov, Orwyn's library)
   const covers = (content.layouts.book || {}).covers || {};
-  for (const b of booksFile.list) check(Array.isArray(covers[b.id]) && covers[b.id].length === 2, `data/layouts.json book.covers has no colours for "${b.id}"`);
+  for (const id of Object.keys(content.pack.texts)) check(Array.isArray(covers[id]) && covers[id].length === 2, `data/layouts.json book.covers has no colours for "${id}"`);
   console.log(`books checked: ${n}`);
   const C = L.cover, chronRows = Math.floor((C.line.rect[1] - C.text[1]) / C.gap);
   for (const c of content.covers.covers) (c.chronicle || []).forEach((p, i) => { const n = fitRows(p, C.cols, C.cols, 0).length;

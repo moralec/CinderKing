@@ -30,3 +30,17 @@ v2-gates-through
 v2-hint-arrow
 v2-animals
 v2-road-voice
+v2-keepsakes
+v2-tip-triggers
+v2-book-pics
+v2-help-tab
+v2-hud-back
+v2-arrow-near
+v2-packs
+v2-chapter
+v2-seen
+v2-textblock
+v2-looks
+v2-controls
+v2-opened
+v2-looks-fix

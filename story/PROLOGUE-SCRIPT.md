@@ -40,7 +40,7 @@ Fade in: Rowan outside his front door, morning, late summer.
     page), ending: **Old Hollis:** Is it true? Of course it's true. The dragon part, anyway. The rest I might have improved.
     Then: **Old Hollis:** Orwyn's been hollering for you, lad. Go on.
   - Another time: **Old Hollis:** Orwyn's been hollering for you, lad. Go on.
-- **Rowan's house:** the chest by his bed: *Your father's chest. Locked, as it has been for two winters.* (The second chest with
+- **Rowan's house:** the chest by his bed: *Father's chest. Locked, the way it's been for two winters.* (The second chest with
   random loot is removed.)
 
 **The roads out** (Rowan's own thoughts, a box with no name; he stays):
@@ -94,9 +94,9 @@ The others keep their Scene 0 lines and, once Orwyn's mission is on, add one hin
 ## Scene 2. Finding the three things (approved 26 Nov: "perfect")
 
 [PLAY] Each thing lies on the ground, visible; any order. A on it:
-- the shield (south-east, by the water): *Orwyn's oak shield, half in the reeds. Two more to find.*
-- the draught (north of the road, in the grass): *A little bottle of moonpetal draught, glinting in the grass. One more to find.*
-- the key (west, under the trees): *A little brass key, tangled in a magpie's nest. It is warm from the sun. That is all three.*
+- the shield (south-east, by the water): *Orwyn's oak shield, half in the reeds. He'll want that back. Two more to find.*
+- the draught (north of the road, in the grass): *A little bottle of moonpetal draught, glinting in the grass. Somebody dropped this. One more to find.*
+- the key (west, under the trees): *A little brass key, tangled in a magpie's nest. Warm from the sun. Thief of a bird. That is all three.*
 (The counter follows the order. Before Scene 1 they answer: *Someone's things. Orwyn will know whose.*)
 
 **Journal:** each find adds a line (*I found the shield.* / *the draught.* / *the key.*); after all three: *I have all three of Orwyn's things.
@@ -116,7 +116,7 @@ Once all three are found the hints stop, e.g. **Pella:** Found them all? Go on t
 in the pond, give it to him."
 **Orwyn:** Go on. Open it.
 
-*Rowan received the Brass Key and a Moonpetal Draught.* (25 XP as today; no "0 gp" line.)
+*Rowan received [the Brass Key and a Moonpetal Draught].* (25 XP as today; no "0 gp" line.)
 
 **Journal:** *The brass key opens my father's chest, the one by my bed. Orwyn says it is time.*
 
@@ -133,14 +133,14 @@ The others: **Elder Maren:** Your father's key? Well. Well, well. **Pella:** A k
 
 [PLAY] Rowan goes home, to the chest at the foot of his bed, A.
 
-*The key turns stiffly. Inside, wrapped in an old cloak: a rapier, a leather jerkin, a round wooden shield, and a healing draught.*
-*Under them, a note in your father's hand: "For the road, when it calls you. - D."* (the father: Daveth, author 27 Nov; he signs with his initial) [the note's words changed 27 Nov; author: "For the road, when it calls you." makes a lot of sense. Is his destiny as a ranger]
-*Wear them: START, then Gear.*
+*The key turns, stiff. Inside, wrapped in his old cloak: his rapier, his leather jerkin, a round wooden shield, a healing draught.*
+*And under them, a note in his hand: "For the road, when it calls you. - D."* (the father: Daveth, author 27 Nov; he signs with his initial) [the note's words changed 27 Nov; author: "For the road, when it calls you." makes a lot of sense. Is his destiny as a ranger]
+*Press [START], then [Gear], to wear them.*
 
 **Journal:** *My father's gear was in the chest, and a note: "For the road, when it calls you." I should show Orwyn.*
 
 The first time Rowan wears the rapier, the jerkin or the shield (a short line over the map, no box): *It fits. Almost.*
-The chest afterwards: *Empty, but for the smell of cedar and old leather.*
+The chest afterwards: *Empty now. It still smells of cedar and old leather. Of him.*
 The note goes in the bag as a keepsake; read from Items: *For the road, when it calls you. - D.*
 
 **Fights** (author, 26 Nov: "let him fight in the fields now. It's good for money and XP"): once he holds a weapon, the wheat fields give
@@ -163,13 +163,13 @@ make the game more than missions").
 
 [PLAY] Inside, the storm night: rain on the roof, a flash at the window now and then.
 - **The door** (Rowan's thought): *Listen to it out there. Orwyn's right: no one's going anywhere tonight.*
-- **The hearth, the pot:** *The stew from yesterday, still warm in the pot.* **[Eat]** **[Not now]** -> *You eat by the fire. You feel
-  better.* (HP to full)
+- **The hearth, the pot:** *Yesterday's stew, still warm in the pot.* **[Eat]** **[Not now]** -> *I eat by the fire. That's
+  better.* (HP to full; the second bowl: *Another bowl by the fire. I feel better for it.*)
 - **The bookshelf:** three books, each with three short chapters to choose from (text: story/BOOKS.md):
   1. *A Child's History of Aldermoor* (worn; from his lessons with Orwyn)
   2. *The Warden's Book of the Greenway* (his father's, with notes in the margins)
   3. *The Hearth Book* (Mother Hesk's sayings; his mother's copy)
-- **The bed:** *Go to sleep?* **[Yes]** **[Not yet]** -> Scene 6.
+- **The bed:** *Sleep now?* **[Yes]** **[Not yet]** -> Scene 6.
 
 **Journal:** *A storm. Orwyn sent me home to get some rest. We are going fishing in the morning.*
 
@@ -177,22 +177,22 @@ make the game more than missions").
 
 ## Scene 6. The night and the bell (approved 26 Nov: "this is perfect")
 
-[PLAY] At his bed: *Go to sleep?* **[Yes]** **[Not yet]**. Yes:
+[PLAY] At his bed: *Sleep now?* **[Yes]** **[Not yet]**. Yes:
 
 [SCENE]
-- Fade to black. Rain on the roof (sound). *You fall asleep to the sound of the rain.*
+- Fade to black. Rain on the roof (sound). *Rain on the roof. I'm asleep before I know it.*
 - Black, a moment. Then the bell: one toll, a pause, a second, a third (sound). The screen fades up on Rowan's room at night, dark blue,
   Rowan sitting up in bed.
 - *A bell. Far off, towards Thornwood.*
-- *The rain has stopped. The bell has stopped.*
-- *You lie awake for a long time. Then you sleep.*
+- *The rain's stopped. The bell's stopped.*
+- *I lie awake a long time. Then I sleep.*
 - Fade to black, then up: Rowan's room in the morning light; birdsong (sound).
 
 ---
 
 ## Scene 7. The morning (approved 26 Nov: "this is pretty much ready")
 
-[SCENE] Rowan stands by his bed. *Morning. The storm has gone. The village smells of wet grass.*
+[SCENE] Rowan stands by his bed. *Morning. The storm's gone. Everything smells of wet grass.*
 
 **Journal:** *I heard a bell in the night, from Thornwood. Orwyn said we would go fishing this morning.*
 
@@ -202,7 +202,7 @@ make the game more than missions").
 - **Elder Maren** (gives **The Restless Crypt**; the first night, so not "every night"):
   **Elder Maren:** The Thornwood bell rang last night, Rowan. You heard it.
   **Elder Maren:** Brother Tobin keeps the graveyard there. Go east through the gate and ask him what happened. Take this.
-  *Rowan received a healing draught.*
+  *Rowan received [a healing draught].*
   **Journal:** *The Thornwood bell rang last night. Elder Maren has sent me east, to ask Brother Tobin at the cemetery what happened.*
   The road east to Thornwood opens.
 - **Pella** gives **Rats in the Kettle** (kept as today): the noise from the cellar is now her mission.

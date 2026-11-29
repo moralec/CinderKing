@@ -21,15 +21,15 @@ Brass Kettle, Fenn's store). Nothing about Rowan, his father or the crypt.
 
 The signpost at the crossroads south of the Kettle, by the road (brindlemere#crossroads-sign, cell 36, 31): directions.
 
-> An old signpost on the Thornreach road, its paint long gone grey.
+> The old signpost on the Thornreach road, its paint long gone grey.
 > North: Larkspur Fields. East: Thornwood. South: Willowfen. West: Wrecker's Coast.
-> Under WEST someone has scratched: "and mind the hag's lights."
+> Under WEST somebody's scratched: "and mind the hag's lights."
 
 ## notice-sign
 
 The board on a post beside Fenn's store, in the middle of the village (brindlemere#notice-sign, cell 55, 19): village notices.
 
-> Notices, pinned three deep. The ink has run in the rain.
+> Notices, pinned three deep. The ink's run in the rain.
 > HARVEST HOME at the chapel of Aurelan, the first dawn after the wheat is in. Bring a dish. Bring a bench.
 > LOST: a brown goose that answers to Duchess. Last seen chasing the ducks off the pond. Ask at the Kettle.
 > HONEY at the beekeeper's door. Knock gently. The bees do not like surprises.

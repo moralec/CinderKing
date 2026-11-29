@@ -1,4 +1,4 @@
-# Looking and asking (DRAFT 28 Nov, wired 28 Nov, to review)
+# Looking and asking (approved 28 Nov, prologue review; wired)
 
 The author, 28 Nov: "I would like some observations on the town (e.g. looking at the apples or at the water) to unlock certain
 conversations. For example you can look at the apples, think 'those look delicious' and then ask the lady and get one for free. Or
@@ -16,7 +16,7 @@ person says `says` (pages split by ` | `), then `then` (narration, if any), and 
 - thinks: Those apples look delicious.
 - talk: mabel-fenn
 - says: You've been eyeing my apples, dear. I saw you. | Go on, take one. Greta would never forgive me for letting a boy go hungry.
-- then: You eat it on the step. It is crisp and sweet.
+- then: Crisp and sweet. I eat it right there on the step.
 - gets: heal 3, xp 10
 
 ## pond
@@ -41,7 +41,7 @@ person says `says` (pages split by ` | `), then `then` (narration, if any), and 
 - thinks: I could eat a whole jar of that.
 - talk: pella-thrushcombe
 - says: You smell of the beekeeper's yard. Been at the honey jars? | Here. A spoonful on bread, on the house. Don't tell Mabel.
-- then: It is the best thing you have eaten all week.
+- then: Best thing I've eaten all week.
 - gets: heal 1, xp 5
 
 ---

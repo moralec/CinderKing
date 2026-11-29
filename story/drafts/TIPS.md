@@ -1,4 +1,4 @@
-# Rowan's tips (DRAFT 28 Nov, wired, to review)
+# Rowan's tips (approved 28 Nov; wired)
 
 The author, 28 Nov: "what are your thoughts on having some of his own reflections as tips! like 'I should put this on' or 'I can
 finally hunt down some rabbits in the tall grass'" -> "yes". Each tip is a thought in Rowan's voice, with his face, said once, at the
@@ -7,15 +7,19 @@ holds rats once he is armed: the pack's encounters).
 
 The story compiler reads the sections below (STAGING "tips" in tools/story/emit_engine.py): `## <id>` a tip; `- on:` the moment
 (`enter <map>`, `enter <map> from <map>`, `wear <item>`, `pickup keepsake`, and with card V2TP: `win`, `level`, `hurt`); `- when:`
-conditions (optional); `- mood:` his face (calm, happy, worried); `> ` the lines. Every tip sets the flag `tip-<id>` and only fires
-while it is not set.
+conditions (optional); `- mood:` his face (calm, happy, worried); `> ` the lines. Each tip fires once.
+
+The author, 28 Nov (all approved, one change): "not tips that tell the character how to do things. Those should be separate popups."
+Rowan's lines are his thoughts only; what to press goes in `- help:`, a separate popup marked (i) after the thought (mockup:
+board/designs/help-popup/; not wired until the author picks one).
 
 ## gear
 
 - on: enter brindlemere from rowan-house
 - when: morning has:rapier not:armed
 - mood: calm
-> Father's rapier, and I'm carrying it like a loaf of bread. I should wear it properly. START, then Gear.
+- help: Press START, then Gear, and choose the rapier.
+> Father's rapier, and I'm carrying it like a loaf of bread. I should wear it properly.
 
 ## armed
 

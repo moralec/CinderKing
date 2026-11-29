@@ -1,4 +1,4 @@
-# Maren's cottage, the pilot house (DRAFT 28 Nov, for the author: the room and its three things wired 28 Nov, to review; Maren inside and the book not wired)
+# Maren's cottage, the pilot house (approved 28 Nov, prologue review: the room as painted, Maren inside in the morning, the ledger keeps its one page, the book's three chapters to write)
 
 Card CK-165 (the plan's block 3 item 12: "A pilot house (Maren's cottage): painted room, her bookshelf, two things to look at, words
 for approval"). The room is painted (board/designs/maren-cottage/p01-room.png, beside Rowan's house in p01-beside-rowan.png; one
@@ -39,7 +39,7 @@ its spot in the room, each `> ` line one page of narration. Change the words her
 
 The painting on the top wall (maren-cottage#painting, faced from 5,2).
 
-> A small painting of a stone house by a long road, under a dawn sky.
+> A small painting: a stone house by a long road, under a dawn sky.
 > In the corner, in faded paint: "The Waystation, before the Ash."
 
 ## maren-hearth

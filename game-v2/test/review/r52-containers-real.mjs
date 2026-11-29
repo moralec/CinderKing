@@ -1,0 +1,57 @@
+// r52: keepsakes in barrels, crates and boxes, and Pella's Knight (story/drafts/KEEPSAKES-V2.md, approved 29 Nov: "most of the things
+// will be found in crates... barrels and boxes or chests should be the standard thing"). From New game: A on the crate by Rowan's
+// door gives the horseshoe and 5 XP, shows the one how-to (dark box, [A] yellow) once, and the crate stays, solid and opened; the
+// knight's crate behind the barn starts Pella's Knight; Pella's answer takes the knight, gives a draught and ends the quest.
+// Real game, headless Chromium. Run from game-v2/: node test/review/r52-containers-real.mjs
+import { harness } from './_lib.mjs';
+import { openReal } from './_game.mjs';
+const T = harness('review-r52-containers-real');
+const dog = setTimeout(() => { console.log('FAIL review-r52-containers-real: no answer in 170 s'); process.exit(1); }, 170000);
+const g = await openReal();
+const J = (x) => JSON.stringify(x);
+const st = () => g.ev(`const s = __main.engine.state; return { bag: s.bag, xp: s.hero.xp, flags: s.flags, used: s.used, quests: s.quests };`);
+// the box's text as read: a highlighted word is its own piece (V2LK), so pieces are joined and spaces squashed
+const box = () => g.ev(`return __main.engine.text.drawn().filter((t) => t.layer === 'box').map((t) => t.text).join(' ').replace(/\\s+/g, ' ').replace(/ ([.,])/g, '$1');`);
+const toEnd = async (seen) => { for (let i = 0; i < 14 && (await g.ev('return !!window.__game.dialogueOpen;')); i++) { if (seen) seen.push(await box()); await g.press('Space'); await g.wait(300); } await g.idle(4000); };
+try {
+  const pack = await g.ev(`return __main.engine.content.pack.things.filter((t) => t.id.startsWith('ks-')).map((t) => [t.id, t.sprite, t.sprite_used]);`);
+  T.must(J(pack.map((t) => t[0])) === J(['ks-old-horseshoe', 'ks-thornreach-penny', 'ks-carved-knight', 'ks-candle-stub']), `four keepsakes (got ${J(pack.map((t) => t[0]))})`);
+  T.must(pack[0][1] == null && pack.slice(1).every((t) => /^containers:(barrel|crate|box)$/.test(t[1]) && t[2] === t[1] + '-open'), `the horseshoe is in the barrel painted on the map (no picture); the others are containers with an opened picture (${J(pack)})`);
+  // the barrel painted by Rowan's house (46,32): from below it, facing up
+  let s0 = await st();
+  await g.ev(`await __main.engine.walk.enter({ map: 'brindlemere', x: 46, y: 33, facing: 'up' }, null); return true;`); await g.idle(5000);
+  await g.press('Space'); await g.wait(500);
+  const seen = []; await toEnd(seen);
+  let s1 = await st();
+  T.must(s1.bag['old-horseshoe'] === 1, `A on the barrel gives the horseshoe (bag ${J(s1.bag)})`);
+  T.must(s1.xp === s0.xp + 5, `and 5 XP (${s0.xp} -> ${s1.xp})`);
+  T.must(seen.some((b) => b.includes('Rowan found the Old Horseshoe.')), `the find is told: "Rowan found the Old Horseshoe." (boxes ${J(seen)})`);
+  T.must(seen.some((b) => b.includes('Search them with A.')), 'the how-to is shown after the first search');
+  T.must(s1.flags.includes('containers-taught') && s1.used.includes('ks-old-horseshoe'), 'the how-to is marked shown and the crate searched');
+  T.must(await g.ev(`return __main.engine.map.solid(46, 32) || !!(__main.engine.actors.at(46, 32) || {}).solid;`), 'the barrel still blocks the way');
+  await g.press('Space'); await g.wait(500);
+  T.must(!(await g.ev('return !!window.__game.dialogueOpen;')), 'A on the searched barrel says nothing more');
+  // the knight's crate behind the barn: Pella's Knight starts; the how-to is not shown again
+  await g.ev(`await __main.engine.walk.enter({ map: 'brindlemere', x: 11, y: 5, facing: 'up' }, null); return true;`); await g.idle(5000);
+  await g.press('Space'); await g.wait(500);
+  const seen2 = []; await toEnd(seen2);
+  s1 = await st();
+  T.must(s1.bag['carved-knight'] === 1, `the knight is in the bag (${J(s1.bag)})`);
+  T.must(s1.quests['pellas-knight'] && s1.quests['pellas-knight'].stage === 1, `Pella's Knight is on, stage 1 (${J(s1.quests['pellas-knight'])})`);
+  T.must(seen2.some((b) => b.includes("Quest added: Pella's Knight")), `"Quest added: Pella's Knight" is shown (${J(seen2)})`);
+  T.must(!seen2.some((b) => b.includes('Search them with A.')), 'the how-to is shown once only');
+  T.must((await g.ev(`return __main.engine.draw.drawn().filter((d) => d.id === 'containers:crate-open').length;`)) >= 1, 'the searched crate is drawn opened (containers:crate-open)');
+  // Pella's answer, run as the talk runs it
+  const rep = await g.ev(`for (const t of __main.engine.content.pack.talks['pella-thrushcombe']) for (const r of t.replies || []) if (r.id === 'pella-thrushcombe.knight') return r; return null;`);
+  T.must(rep && rep.when === 'has:carved-knight' && rep.say === 'I found something of yours', `Pella has the answer "I found something of yours" while Rowan has the knight (${J(rep && rep.say)})`);
+  if (rep) {
+    const xp0 = s1.xp, draughts = s1.bag['healing-draught'] || 0;
+    await g.ev(`window.__done = false; __main.engine.runner.run(${J(rep.do)}).then(() => { window.__done = true; }); return true;`);
+    for (let i = 0; i < 10 && !(await g.ev('return window.__done')); i++) { await g.press('Space'); await g.wait(300); }
+    const s2 = await st();
+    T.must(!s2.bag['carved-knight'] && (s2.bag['healing-draught'] || 0) === draughts + 1 && s2.xp === xp0 + 25, `the knight goes, a draught and 25 XP come (${J(s2.bag)}, xp ${xp0} -> ${s2.xp})`);
+    T.must(s2.quests['pellas-knight'] && s2.quests['pellas-knight'].done === true, `Pella's Knight is done (${J(s2.quests['pellas-knight'])})`);
+  }
+  T.must(g.errors.length === 0, `no page errors (${g.errors.slice(0, 2).join('; ')})`);
+} catch (x) { T.must(false, `threw: ${x && x.stack || x}`); }
+clearTimeout(dog); await g.close(); T.end();

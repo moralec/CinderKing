@@ -6,7 +6,9 @@
    "name": "Moonpetal Draught",
    "kind": "potion",
    "icon": "ui:bottle",
-   "desc": "A little bottle of Orwyn's moonpetal draught."
+   "desc": "A little bottle of Orwyn's moonpetal draught.",
+   "quest": true,
+   "use_note": "Orwyn's moonpetal draught. He says I'll need it more than he will."
   },
   {
    "id": "fathers-note",
@@ -14,7 +16,41 @@
    "kind": "note",
    "icon": "ui:note",
    "desc": "A folded note in my father's hand.",
-   "read": "For the road, when it calls you. - D."
+   "read": "For the road, when it calls you. - D.",
+   "quest": true,
+   "use_note": "Father's words. I'll keep them with me, for the road."
+  },
+  {
+   "id": "old-horseshoe",
+   "name": "Old Horseshoe",
+   "kind": "keepsake",
+   "icon": "keepsakes:old-horseshoe",
+   "desc": "A rusty horseshoe, three nails still in it.",
+   "use_note": "Hung points-up, it keeps the luck in. Everyone knows that."
+  },
+  {
+   "id": "thornreach-penny",
+   "name": "Thornreach Penny",
+   "kind": "keepsake",
+   "icon": "keepsakes:thornreach-penny",
+   "desc": "A blackened copper coin. The city on it burned long ago.",
+   "use_note": "Old Hollis would know whose face this is."
+  },
+  {
+   "id": "carved-knight",
+   "name": "Carved Knight",
+   "kind": "keepsake",
+   "icon": "keepsakes:carved-knight",
+   "desc": "A wooden knight the size of my thumb, her sword snapped off.",
+   "use_note": "Someone carved her armour with care. A lady knight, then."
+  },
+  {
+   "id": "candle-stub",
+   "name": "Candle Stub",
+   "kind": "keepsake",
+   "icon": "keepsakes:candle-stub",
+   "desc": "The stub of a beeswax dawn candle.",
+   "use_note": "Smells of honey. Dawn candles are lit for travellers."
   }
  ]
 }

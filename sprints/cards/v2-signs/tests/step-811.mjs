@@ -33,15 +33,17 @@ if (pack) {
     e.walk = W.createWalk(e); await e.walk.refresh(); await e.walk.mode.press('a');
     return {ran, things};
   }
-  const pagesOf = (id) => want.find((t) => t.id === id).says[0].pages;
+  // since 29 Nov a sign is read by Rowan (the words kept exactly; the narrator is gone): its entry's do is the say, with who rowan
+const pagesOf = (id) => want.find((t) => t.id === id).says[0].do;
   let r = await readSign(36, 32, 'up');
   must(r.things.some((t) => t.id === 'crossroads-sign' && t.x === 36 && t.y === 31), `the crossroads sign stands on 36,31 (things ${JSON.stringify(r.things.map((t) => [t.id, t.x, t.y]))})`);
-  must(r.ran.length === 1 && same(r.ran[0], [{say: pagesOf('crossroads-sign')}]), `A facing the crossroads sign (from 36,32, up) says its pages with no speaker (got ${JSON.stringify(r.ran)})`);
-  must(r.ran[0] && r.ran[0][0].say[1].text.startsWith('North: Larkspur Fields.'), 'its directions name the real neighbours (north Larkspur Fields)');
+  must(r.ran.length === 1 && same(r.ran[0], pagesOf('crossroads-sign')), `A facing the crossroads sign (from 36,32, up) Rowan reads it (got ${JSON.stringify(r.ran)})`);
+  must(r.ran[0] && (r.ran[0][0].say[1].text || r.ran[0][0].say[1]).startsWith('North: Larkspur Fields.'), 'its directions name the real neighbours (north Larkspur Fields)');
   r = await readSign(55, 20, 'up');
-  must(r.ran.length === 1 && same(r.ran[0], [{say: pagesOf('notice-sign')}]), `A facing the notice board (from 55,20, up) says its notices with no speaker (got ${JSON.stringify(r.ran)})`);
+  must(r.ran.length === 1 && same(r.ran[0], pagesOf('notice-sign')), `A facing the notice board (from 55,20, up) Rowan reads the notices (got ${JSON.stringify(r.ran)})`);
   r = await readSign(36, 32, 'left');
-  must(r.ran.length === 0, `facing away from the sign, A says nothing (got ${JSON.stringify(r.ran)})`);
+  // since V2AR (28 Nov, the author: found from any adjacent square): facing away, the sign beside him is read all the same
+  must(r.ran.length === 1 && same(r.ran[0], pagesOf('crossroads-sign')), `facing away from the sign beside him, A reads it (V2AR) (got ${JSON.stringify(r.ran)})`);
   r = await readSign(36, 32, 'up'); const r2 = await readSign(36, 32, 'up');
   must(r2.ran.length === 1, 'a sign is read again and again (not once)');
 }

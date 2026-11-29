@@ -3,10 +3,10 @@
 - Sheet: `story/sheets/P.json` (sheet 2); script: `story/PROLOGUE-SCRIPT.md`
 - Old build (for kept text, quest names and step kinds, the box measure): `/home/moralec/Work/localAI/bench/coding-semi/runs/CK96A/qwen3635ba3b/work`
 - Vocabulary: APPENDIX-A A9 (vocab.json not written yet)
-- Map exports: brass-kettle: game-v2/data/maps/brass-kettle.tmj; brindlemere: game-v2/data/maps/brindlemere.tmj; fenn-store: game-v2/data/maps/fenn-store.tmj; kettle-cellar: game-v2/data/maps/kettle-cellar.tmj; rowan-house: game-v2/data/maps/rowan-house.tmj
-- Outputs: `P.json` (the pack, A4), `items.P.json` (the chapter's new items, A5), `game-v2/data/books.json` (the books, 3)
+- Map exports: brass-kettle: game-v2/data/maps/brass-kettle.tmj; brindlemere: game-v2/data/maps/brindlemere.tmj; fenn-store: game-v2/data/maps/fenn-store.tmj; kettle-cellar: game-v2/data/maps/kettle-cellar.tmj; maren-cottage: game-v2/data/maps/maren-cottage.tmj; orwyn-house: game-v2/data/maps/orwyn-house.tmj; rowan-house: game-v2/data/maps/rowan-house.tmj
+- Outputs: `P.json` (the pack, A4), `items.P.json` (the chapter's new items, A5)
 
-**Result: emitted.** flags 4, start 2, places 5, talks 4, things 8, scenes 2, triggers 2, quests 3, journal 11, gates 4, locks 1, doors 1, lights 2, encounters 1, texts 3; books 3, chapters 9; 192 player strings, every one a quote (of the script or story/BOOKS.md, ~/Work/localAI/bench/coding-semi/runs/CK148C/qwen3635ba3b/work/data/world.json, ~/Work/localAI/bench/coding-semi/runs/CK148C/qwen3635ba3b/work/data/journal.json), kept or declared new.
+**Result: emitted.** flags 44, start 4, places 7, talks 5, things 40, scenes 2, triggers 9, quests 4, journal 13, gates 5, locks 1, doors 1, lights 4, encounters 1, texts 8; books 8, chapters 42; 950 player strings, every one a quote (of the script or story/BOOKS.md, story/drafts/BOOK-1-childs-history.md, story/drafts/BOOK-2-wardens-book.md, story/TALES.md, story/drafts/BOOK-3-hearth-book.md, story/drafts/BOOK-4-night-watch-of-highmarrow.md, story/drafts/BOOK-5-herbs-of-the-greenway.md, story/drafts/BOOK-6-charts-of-the-wreckers-coast.md, story/drafts/BOOK-7-grammar-of-the-dwarven-tongue.md, story/drafts/BOOK-8-brindlemere-rolls.md, ~/Work/localAI/bench/coding-semi/runs/CK148C/qwen3635ba3b/work/data/world.json, ~/Work/localAI/bench/coding-semi/runs/CK148C/qwen3635ba3b/work/data/journal.json, story/drafts/PLAYTHROUGH-FIXES.md, story/drafts/NARRATION-TO-THOUGHTS.md, story/drafts/KEEPSAKES-V2.md), kept or declared new.
 
 ## Errors
 
@@ -14,12 +14,12 @@
 
 ## What each scene became
 
-- **Scene 0**: gates: east until chapter-1, north until chapter-2, south until chapter-2, west until chapter-2; the pack's start script: [{"quest": "lost-things", "to": "on"}, {"cover": "prologue"}]
+- **Scene 0**: the shelf orwyn-shelf-west at orwyn-house#shelf-west: book-night-watch, book-herbs-greenway; the shelf orwyn-shelf-east at orwyn-house#shelf-east: book-wreckers-charts, book-dwarven-grammar; the shelf maren-shelf at maren-cottage#bookshelf: book-brindlemere-rolls; gates: east until chapter-1, north until chapter-2, south until chapter-2, west until chapter-2, east until chapter-2; orwyn: the answer [I'm curious about the Wardens] (when asked-father); orwyn: the answer [And the Hollowhorn Hills?] (when asked-wardens); orwyn: the answer [Were you really in the watch?] (when asked-hills); orwyn: the answer [All those books of yours?] (when asked-orwyn-past); pella-thrushcombe: the answer [Need a hand behind the bar?]; pella-thrushcombe: the answer [Remember when we were small?] (when asked-bar); pella-thrushcombe: the answer [Who brought that crate in?]; pella-thrushcombe: the answer [Anything for you, Pella] (when asked-crate); pella-thrushcombe: the answer [Bye, Pella]; mabel-fenn: the answer [Did you know my mother?]; mabel-fenn: the answer [Heard from Greta?]; mabel-fenn: notices has:old-horseshoe; mabel-fenn: the answer [Bye, Mabel]; elder-maren: the answer [Why did Father have to go?]; elder-maren: notices has:candle-stub; elder-maren: the answer [Goodbye, Elder]; old-hollis: the answer [Whose face is on this?] (when has:thornreach-penny); pella-thrushcombe: the answer [I found something of yours] (when has:carved-knight); looking at fenn-barrow then talking to mabel-fenn: apples (once); looking at pond then talking to orwyn: pond (once); looking at waystation-ruin then talking to old-hollis: waystation (once); looking at honey-jars then talking to pella-thrushcombe: honey (once); looking at well then talking to elder-maren: well (once); looking at wheat-north then talking to mabel-fenn: wheat (once); looking at kettle-cart then talking to pella-thrushcombe: barrels (once); looking at mill-wheel then talking to orwyn: mill (once); the tip tip-gear on enter brindlemere from rowan-house; the tip tip-armed on wear rapier; the tip tip-keepsake after the first keepsake picked up (4 keepsakes); the tip tip-shop on enter fenn-store; the tip tip-morning on enter brindlemere from rowan-house; the tip tip-first-win on win; the tip tip-level on level; the tip tip-hurt on hurt; the pack's start script: [{"quest": "lost-things", "to": "on"}, {"cover": "prologue"}]
 - **Scene 1**: orwyn's talk at stage:lost-things:0 (advance)
 - **Scene 2**: the object oak-shield at brindlemere#reeds (advance, note, count line); the object moonpetal-bottle at brindlemere#north-grass (advance, note, count line); the object brass-key-nest at brindlemere#magpie-nest (advance, note, count line)
 - **Scene 3**: orwyn's talk at stage:lost-things:4 (done)
-- **Scene 4**: the chest (empty line first; opens with has:brass-key: take the key, give the gear and the note, set chest-opened; the locked line while not:has:brass-key) at rowan-house#chest; the wear trigger p4-fits with the hint "It fits. Almost."; encounters: brindlemere zone wheat, when armed, rate 0.11, foes ['rat'] (stand-in); the journal line when chest-opened
-- **Scene 5**: the hearth (Eat: a line and heal full / Not now) on the storm night at rowan-house#hearth; the bookshelf: Which book? a choice of three books, each opening its book in the reader (data/books.json) at rowan-house#bookshelf; the bed: Go to sleep? Yes runs p6-night / Not yet, on the storm night at rowan-house#bed; the trigger p5-storm (enter brindlemere from rowan-house) runs scenes.p5-storm; the pages of scenes.p5-storm (Orwyn at the gate); the journal line when storm-night; the lock on rowan-house#door while ['storm-night', 'not:morning']
+- **Scene 4**: the chest (empty line first; opens with has:brass-key: take the key, give the gear and the note, set chest-opened; the locked line while not:has:brass-key) at rowan-house#chest; the wear trigger p4-fits with the hint "It fits. Almost."; encounters: brindlemere zone wheat, when armed, rate 0.11, foes ['rat', 'rat', 'rat', 'fox', 'stray-dog'] (stand-in); the journal line when chest-opened
+- **Scene 5**: the hearth (Eat: a line and heal full / Not now) on the storm night at rowan-house#hearth; the bookshelf: the reader's shelf page of the three books (data/books.json; card V2BR) at rowan-house#bookshelf; the bed: Go to sleep? Yes runs p6-night / Not yet, on the storm night at rowan-house#bed; the trigger p5-storm (enter brindlemere from rowan-house) runs scenes.p5-storm; the pages of scenes.p5-storm (Orwyn at the gate); the journal line when storm-night; the lock on rowan-house#door while ['storm-night', 'not:morning']
 - **Scene 6**: scenes.p6-night (fade, rain, the bell three times, Rowan sitting up, three lines, morning) sets morning
 - **Scene 7**: elder-maren's talk at stage:the-restless-crypt:0 (advance); pella-thrushcombe's talk at stage:cellar-rats:0 (advance); the object ham-thief at kettle-cellar#rat: A starts the fight with giant-rat (the Ham Thief); winning advances cellar-rats; pella-thrushcombe's talk at stage:cellar-rats:2 (done); the pages of scenes.p6-night (the morning line, by the bed); the cover "ch1" at the end of the hand-over talk; the-restless-crypt turned on in scenes.p6-night; elder-maren hands it over at stage 0; the journal line when morning; the journal line when stage:the-restless-crypt:1
 
@@ -35,10 +35,14 @@
 - the wear trigger p4-fits fires on the rapier, leather-armor or shield, once
 - encounters: the wheat zone (the places file's fields) of brindlemere, rate from the sheet's "about one in 8-10 steps" (1/9), foes ["rat"] as a stand-in: the Prologue's foe list is not decided
 - Maren's hand-over ends with the cover "ch1" (the sheet's cover event, when Rowan takes Maren's mission)
-- the bookshelf's three books open the books of the sheet (data/books.json; ids book-aldermoor, book-wardens-greenway, book-hearth) by their titles: {"open": "book", "with": {"text": <id>}}
-- the books are in the reader's shape (D30, pages/reader.js) in the pack's `texts` ({id: {title, blurb, chapters: [{title, pages: [text]}]}}, the sheet's note as the blurb, each chapter one page) and in data/books.json ({"books": 1, "ask", "back", "mark", "list": [{id, title, blurb, chapters}]}): the reader reads the pack's; the file keeps them game-wide for later chapters
+- the bookshelf opens the reader's shelf of the sheet's books in order (data/books.json; ids book-aldermoor, book-wardens-greenway, book-hearth): {"open": "book", "with": {"shelf": [<id>...]}} (card V2BR)
+- the books are in the reader's shape (card V2BR, pages/reader.js) in the pack's `texts` ({id: {title, blurb, chapters: [{title, paras, pic?}]}}, the sheet's note as the blurb; book 1's chapters with their pictures) and in data/books.json ({"books": 1, "ask", "back", "mark", "list": [{id, title, blurb, chapters}]}): the reader reads the pack's; the file keeps them game-wide for later chapters
 - items: fathers-note kind note, icon ui:note; moonpetal-draught kind potion, icon ui:bottle
 - cellar-rats (Rats in the Kettle): side, chapter P, turned on in p6-night after the crypt; its defeat step is the object ham-thief at kettle-cellar#rat (sprite foes:giant-rat, shown at stage 1); the last talk gives the old reward's gold too
+- the signs: crossroads-sign at brindlemere#crossroads-sign (the signpost by the road, directions) and notice-sign at brindlemere#notice-sign (the board by Fenn's, village notices), their words from story/drafts/SIGNS.md (new text, wired 27 Nov, to review); no sprite (painted on the map), solid as the map cell already is
+- follow-ups: a reply Rowan has asked goes (`once`) or gives way to its follow-up (`then`), each with an `id` the save's `asked` remembers; which, and the follow-ups' words, from story/drafts/FOLLOW-UPS.md (new text, wired 28 Nov, to review)
+- Old Hollis (new to the cast: old-hollis) at brindlemere#hollis-bench facing down, all the Prologue long; his Scene 1 talk while lost-things is at 1-3 and the tale not heard, his hint as a line once it is ([stage:lost-things:1-3, hollis-tale]); "Sit down" sets hollis-tale after the last page (`do`), B leaves at any page (`skip`)
+- the morning light: the overlay morning on brindlemere and rowan-house while [morning, stage:the-restless-crypt:0], and in p6-night in place of no overlay when the room fades up in the morning
 - lost-things: 25 xp on Orwyn's last talk (the old build's reward; the script: "25 XP as today")
 - a person's entries: quest-step talks first (later stage first), then talks with a condition (later scene first), then lines with a condition, then a talk with no condition, then plain lines
 
@@ -47,21 +51,17 @@
 - quests.lost-things.steps.2.name: an old-build field with no place in the pack (the engine's journal shows notes, not step logs): not written
 - quests.lost-things.steps.2.log: an old-build field with no place in the pack (the engine's journal shows notes, not step logs): not written
 - Scene 7, event set-dressing: the morning's look (puddles, a fallen branch, two rods by the bench) is art: a second picture of Brindlemere or sprites shown when: morning (APPENDIX-C, Scene 7)
-- items.moonpetal-draught.use_note: "Orwyn's moonpetal draught. He says I'll need it more than he will." has no field in A5's item shape: not written
-- deferred by the sheet (Scene 0) to CK-144 (the cover, data/covers.json: not this emitter's file): "Every road begins at home."
-- deferred by the sheet (Scene 0) to CK-144 (the chronicle's line 3 (story/CHAPTERS.md), data/covers.json; not yet in the build): "Two winters ago the Wardens of the Greenway called your father to the Hollowhorn Hills."
-- deferred by the sheet (Scene 0) to CK-68: "Sit, sit. You've the look of a boy who's been told this one wrong. Everybody tells it wrong. I tell it right."
-- deferred by the sheet (Scene 0) to CK-68: "Sit and listen?"
-- deferred by the sheet (Scene 0) to CK-68: "Is it true? Of course it's true. The dragon part, anyway. The rest I might have improved."
-- deferred by the sheet (Scene 0) to CK-68: "Orwyn's been hollering for you, lad. Go on."
-- deferred by the sheet (Scene 1) to CK-68: "Orwyn's things? Wind like that, lad, everything ends up where it shouldn't. Look where nobody looks."
-- deferred by the sheet (Scene 7) to CK-68: "Bells don't ring themselves, lad. Not that one."
+- tips.gear: its (i) help "Press START, then Gear, and choose the rapier." waits for the help popup (not wired)
+- deferred by the sheet (Scene 0) to CK-144 (the cover, data/covers.json: not this emitter's file (in the game since card V2CH)): "Every road begins at home."
+- deferred by the sheet (Scene 0) to CK-144 (the chronicle's line 3 (story/CHAPTERS.md), data/covers.json: not this emitter's file (in the game since card V2CH)): "Two winters ago the Wardens of the Greenway called your father to the Hollowhorn Hills."
 - the chest's give has no `line`, so the engine's standard received line (data/texts.json) follows the chest's pages; the script gives no received line here
 - after Maren's hand-over, Maren falls back to her Scene 3 line (done:lost-things): the script gives her no later words
 - Rats in the Kettle (Scene 7, "kept as today") is the old game's quest cellar-rats, its words quoted from the old build's data (CK148C data/world.json and journal.json, the sheet's quotable sources): on in the night with the crypt (since commit 6692705 the journal lists a quest only from its first advance, so its stage-0 page "Pella at the Brass Kettle looks worried about something." is never shown); Pella hands it over at stage 0; the Ham Thief (giant-rat) waits in the cellar; Pella pays the old reward (50 XP, 10 gp, a healing draught; potion-of-healing is the healing draught here). Her last page is cut to "Bless you.": "Supper is on the house" must go (author, 24 Nov)
 - the four Prologue rooms are the painted rooms the author approved on 27 Nov (board/designs/painted-rooms/; the Kettle's cellar is art/machine/out/kettle-cellar/p01, no longer a placeholder); the Ham Thief's picture is the old build's giant-rat portrait shrunk to 16 px (assets/foes/giant-rat.png)
 - The Restless Crypt is on (stage 0) from the night, so the journal's quest list shows it before Maren hands it over, with no text (APPENDIX-C C2 turns it on in the night)
-- no morning light: the overlays of A8 have none (the script's "morning light" is an art question, like the set dressing)
+- the morning light (Scenes 6-7) is a warm tint over the map, the overlay "morning" of data/overlays.json (new: A8 had storm, storm-indoor and night): on in Rowan's room as the night ends (p6-night) and on brindlemere and rowan-house from the morning until Maren's hand-over (stage:the-restless-crypt:0); the Kettle and Fenn's are indoors and keep their light; the puddles and the fallen branch are art (set-dressing, below)
+- Old Hollis stands at brindlemere#hollis-bench (the bench under his hut's window, 5,31) facing down: the script has him on the bench, but the cast has no sitting picture (a pose for later art); his walking sheet and portrait are stand-ins cut from the sprite pilot's Hollis (PROVENANCE.md, marked STAND-IN)
+- Old Hollis's tale (story/TALES.md piece 5, word for word): 12 pages, cut at the sentences; the TALES paragraph's "He taps his nose." is left out, as the script's last line has it; B on any page of it ends the talk (reply `skip`, card V2PP) and hollis-tale is then not set: the tale counts as heard only when its last page is turned
 - the find spots are Claude's placement (tools/maps/places/brindlemere.json): magpie-nest moved west (5,22, by the trees, as the script and Mabel say); reeds (29,29, the pond's east bank) is still to check against "south-east, by the water"
 - the Brass Kettle's cellar stairs (brass-kettle#stairs and #stairs-east, entered only with up) lead to kettle-cellar#door, and its stairs back to brass-kettle#stairs (arriving below them)
 - Pella and Mabel stand behind the bar and the counter (brass-kettle#bar, fenn-store#counter): Rowan talks to them across it (A facing a counter cell, APPENDIX-A A2 amendment of 27 Nov)
@@ -74,6 +74,9 @@
 - scenes[1].people.orwyn.talks[0].replies[2]: the reply "Hollis told me about the dragon" is 31 letters, the box holds 29 (let through: the approved script's label (31 letters) and CK-148's data; it runs past the box edge once hollis-tale is set (CK-68): the author to shorten or keep)
 - people.pella-thrushcombe.talk[3](no when).replies[2](Seen anything of Orwyn's?).pages[0]: fits only without the face (the game drops it): "A little bottle? There was something glinting in the grass across the road this morning. North side."
 - gates[0].to: thornwood#west: the map thornwood is not exported yet (not checked)
+- talks.pella-thrushcombe[6].replies[0].then.pages[1]: fits only without the face: "I said I'll deal with it, Rowan, and I will. Stay out of my cellar."
+- talks.pella-thrushcombe[7].replies[0].then.pages[1]: fits only without the face: "I said I'll deal with it, Rowan, and I will. Stay out of my cellar."
+- talks.pella-thrushcombe[7].replies[2].then.pages[0]: fits only without the face: "Across the road, north side. In the grass. Honestly, Rowan."
 
 ## New text (for the author)
 
@@ -85,7 +88,207 @@
 - scenes[3].items.moonpetal-draught.use_note: "Orwyn's moonpetal draught. He says I'll need it more than he will."
 - scenes[4].items.fathers-note.name: "Father's Note"
 - scenes[4].items.fathers-note.desc: "A folded note in my father's hand."
+- scenes[4].items.fathers-note.use_note: "Father's words. I'll keep them with me, for the road."
+- scenes[7].gates[0].exits.east: "The road to Thornwood: Chapter 1. It is still being written, so for now the Prologue ends here."
+- things.oak-shield.before: "Somebody's shield, half in the reeds. Orwyn will know whose."
+- things.moonpetal-bottle.before: "A little bottle in the grass. Someone will be missing this."
+- things.brass-key-nest.before: "A brass key in a magpie's nest. I'll leave it be until I know whose it is."
+- follow-ups.pella-thrushcombe.whats-that-noise-downstairs.say: "Still those rats?"
+- follow-ups.pella-thrushcombe.whats-that-noise-downstairs.pages[0]: "Still at it. Scratching all night long."
+- follow-ups.pella-thrushcombe.whats-that-noise-downstairs.pages[1]: "I said I'll deal with it, Rowan, and I will. Stay out of my cellar."
+- follow-ups.pella-thrushcombe.anything-to-eat.say: "Any more of that cheese?"
+- follow-ups.pella-thrushcombe.anything-to-eat.pages[0]: "This once, I said. Mabel sells rations, if you've the coin."
+- follow-ups.pella-thrushcombe.seen-anything-of-orwyns.stage-lost-things-1-3.say: "Where was that glint again?"
+- follow-ups.pella-thrushcombe.seen-anything-of-orwyns.stage-lost-things-1-3.pages[0]: "Across the road, north side. In the grass. Honestly, Rowan."
+- follow-ups.orwyn.tell-me-about-my-father.done-lost-things.say: "Anything more about him?"
+- follow-ups.orwyn.tell-me-about-my-father.done-lost-things.pages[0]: "Open the chest, lad. Whatever he left you, it's in there, not in me."
+- follow-ups.orwyn.any-idea-where-they-went.say: "Nothing else to go on?"
+- follow-ups.orwyn.any-idea-where-they-went.pages[0]: "The edges, lad. Where the wind drops things."
+- follow-ups.orwyn.any-idea-where-they-went.pages[1]: "Look low, by the water. And look up, too. The wind doesn't only blow along the ground."
+- follow-ups.orwyn.tell-me-about-my-father.active-lost-things.say: "C'mon, tell me something new."
+- follow-ups.orwyn.tell-me-about-my-father.active-lost-things.pages[0]: "Something new? Hm."
+- follow-ups.orwyn.tell-me-about-my-father.active-lost-things.pages[1]: "He couldn't carry a tune in a bucket. Sang anyway, every time we took the boat out. Scared off more fish than he ever caught."
+- follow-ups.orwyn.tell-me-about-my-father.active-lost-things.pages[2]: "That's all you'll get out of me today, lad."
+- things.ks-old-horseshoe.says[0].pages[0]: "A rusty horseshoe, three nails still in it. That's luck, isn't it?"
+- things.ks-old-horseshoe.give.line: "Rowan found [the Old Horseshoe]."
+- things.ks-old-horseshoe.teach: "Barrels, crates and chests often hold things. Search them with [A]."
+- things.ks-thornreach-penny.says[0].pages[0]: "A blackened copper penny. The city stamped on it burned long before I was born."
+- things.ks-thornreach-penny.give.line: "Rowan found [the Thornreach Penny]."
+- things.ks-thornreach-penny.teach: "Barrels, crates and chests often hold things. Search them with [A]."
+- things.ks-carved-knight.says[0].pages[0]: "A wooden knight the size of my thumb. Her sword's snapped off. Pella had one just like this when we were small."
+- things.ks-carved-knight.give.line: "Rowan found [the Carved Knight]."
+- things.ks-carved-knight.teach: "Barrels, crates and chests often hold things. Search them with [A]."
+- things.ks-candle-stub.says[0].pages[0]: "The stub of a beeswax dawn candle. It still smells of the chapel."
+- things.ks-candle-stub.give.line: "Rowan found [the Candle Stub]."
+- things.ks-candle-stub.teach: "Barrels, crates and chests often hold things. Search them with [A]."
+- things.orwyn-shield.says[0].pages[0]: "Orwyn's old oak shield, back on its hook. Highmarrow's watch mark is still on the rim, under the dents."
+- things.orwyn-desk.says[0].pages[0]: "An open book, and a page of notes in Orwyn's square hand beside it."
+- things.orwyn-desk.says[0].pages[1]: "Two letters with red seals, one stamped with a little lantern. I don't read other people's letters. Probably."
+- things.orwyn-charts.says[0].pages[0]: "Sea charts weighed down with stones, a brass compass on top."
+- things.orwyn-charts.says[0].pages[1]: "A careful circle round a stretch of coast south of Gullcry, and one word beside it: "Again?""
+- things.orwyn-bed-book.says[0].pages[0]: ""The Last Days of Thornreach", face down on his blanket. He's halfway through."
+- things.orwyn-bed-book.says[0].pages[1]: "He's underlined one line twice: "The gate was barred at dusk.""
+- things.orwyn-rods.says[0].pages[0]: "Rods, a net and a creel. The creel still smells of this morning's catch."
+- things.orwyn-side-shelf.says[0].pages[0]: "Jars of dried herbs, every one labelled. And a brass spyglass."
+- things.orwyn-side-shelf.says[0].pages[1]: "Through the spyglass, the chapel's bell tower looks close enough to touch."
+- things.orwyn-stack.says[0].pages[0]: "A stack of books as tall as I am. A dwarf's grammar on top, a pencil stuck in it at page four."
+- things.orwyn-stove.says[0].pages[0]: "His little iron stove, still warm, and the copper kettle. He never lets it go cold."
+- things.maren-painting.says[0].pages[0]: "A small painting: a stone house by a long road, under a dawn sky."
+- things.maren-painting.says[0].pages[1]: "In the corner, in faded paint: "The Waystation, before the Ash.""
+- things.maren-hearth.says[0].pages[0]: "Barley and onion stew, with a ham bone in it."
+- things.maren-hearth.says[0].pages[1]: "It smells better than anything at home."
+- things.maren-ledger.says[0].pages[0]: "The village ledger, open at this week: "Thatch for the chapel roof. Pella's barrels in.""
+- things.maren-ledger.says[0].pages[1]: "Under it, in the same hand: "Ask Hollis to stop telling the children about dragons. M.""
+- things.well.says[0].pages[0]: "The village well, under its little shingle roof."
+- things.well.says[0].pages[1]: "The rope is new. The bucket isn't."
+- things.wheat-north.says[0].pages[0]: "Wheat, almost ready, from the wall to the trees."
+- things.wheat-north.says[0].pages[1]: "Once it's in, the chapel holds the Harvest Home."
+- things.wheat-west.says[0].pages[0]: "A small field of wheat, fenced against the sheep."
+- things.wheat-west.says[0].pages[1]: "Somebody's left a scythe leaning on the fence, and a hat on the scythe."
+- things.hay.says[0].pages[0]: "Hay bales, rolled tight for the winter."
+- things.hay.says[0].pages[1]: "They still smell of summer."
+- things.honey-jars.says[0].pages[0]: "Clay jars, sealed with wax. Brindlemere honey."
+- things.honey-jars.says[0].pages[1]: "A bee is walking round the rim of one, very slowly, looking for a way in. Good luck to it."
+- things.kettle-cart.says[0].pages[0]: "Empty barrels on the cart, waiting to go back to the brewer."
+- things.kettle-cart.says[0].pages[1]: "One wheel's been mended with rope."
+- things.fenn-barrow.says[0].pages[0]: "Turnips, apples and onions, set out in crates."
+- things.fenn-barrow.says[0].pages[1]: "Prices chalked on a slate. Somebody's rubbed one out and written it lower."
+- things.garden-bed.says[0].pages[0]: "Beans on sticks, and cabbages in rows."
+- things.garden-bed.says[0].pages[1]: "Somebody patient did this weeding. Not me."
+- things.pond.says[0].pages[0]: "The duck pond, still and green at the edges."
+- things.pond.says[0].pages[1]: "Something plops under the lily pads. Gone."
+- things.mill-wheel.says[0].pages[0]: "The mill wheel, turning slow and patient, dripping."
+- things.mill-wheel.says[0].pages[1]: "It groans every turn, as if it's done this too long."
+- things.waystation-ruin.says[0].pages[0]: "The old stone house with no roof. There's a tree growing inside it."
+- things.waystation-ruin.says[0].pages[1]: "Over the door, worn almost smooth, a carved cup and a loaf. A house that fed travellers, once."
+- things.woodpile.says[0].pages[0]: "Split logs, stacked as neat as a wall."
+- things.woodpile.says[0].pages[1]: "Whoever stacked these had a lot of time on their hands."
+- things.crossroads-sign.says[0].pages[0]: "The old signpost on the Thornreach road, its paint long gone grey."
+- things.crossroads-sign.says[0].pages[1]: "North: Larkspur Fields. East: Thornwood. South: Willowfen. West: Wrecker's Coast."
+- things.crossroads-sign.says[0].pages[2]: "Under WEST somebody's scratched: "and mind the hag's lights.""
+- things.notice-sign.says[0].pages[0]: "Notices, pinned three deep. The ink's run in the rain."
+- things.notice-sign.says[0].pages[1]: "HARVEST HOME at the chapel of Aurelan, the first dawn after the wheat is in. Bring a dish. Bring a bench."
+- things.notice-sign.says[0].pages[2]: "LOST: a brown goose that answers to Duchess. Last seen chasing the ducks off the pond. Ask at the Kettle."
+- things.notice-sign.says[0].pages[3]: "HONEY at the beekeeper's door. Knock gently. The bees do not like surprises."
+- talks.old-hollis.reword[0]: "Still hunting Orwyn's things? Think like the wind, lad. Where would you drop a thing you'd stolen?"
+- talks.mabel-fenn.after-key.greet[0]: "Back again, dear? You've got your father's walk, you know."
+- talks.orwyn.wardens.say: "I'm curious about the Wardens"
+- talks.orwyn.wardens[0]: "The Wardens of the Greenway? A handful of rangers, lad. No more than that."
+- talks.orwyn.wardens[1]: "They keep the forest roads open between the towns. No banners, no castles. A green cloak, a good bow and a long walk."
+- talks.orwyn.wardens[2]: "Villages love them. Cities have never heard of them. Your father liked it that way."
+- talks.orwyn.hills.say: "And the Hollowhorn Hills?"
+- talks.orwyn.hills.rowan: "Stopped. Not ended. Stopped."
+- talks.orwyn.hills[0]: "Goblins came down off the high moor two winters back and took the sheep farms one by one."
+- talks.orwyn.hills[1]: "Sergeant Brakenridge holds what's left, with too few men. The Wardens asked for your father by name. Nobody reads a trail like Daveth."
+- talks.orwyn.hills[2]: "His letters came every month. Then, in the spring, they stopped."
+- talks.orwyn.watch.say: "Were you really in the watch?"
+- talks.orwyn.watch[0]: "Twenty years in the Highmarrow watch. That oak shield and I kept the library gate, nights."
+- talks.orwyn.watch[1]: "A quiet post. Too quiet for most. I spent it reading by the lamp, every book they'd let me borrow."
+- talks.orwyn.watch[2]: "When my knee gave out I came home with a cart full of them. Taught you your letters out of them, didn't I?"
+- talks.orwyn.books.say: "All those books of yours?"
+- talks.orwyn.books.rowan: "Orwyn's house always did smell of old paper."
+- talks.orwyn.books[0]: "My house is more shelf than house. Histories, herbals, sea charts, a dwarf's grammar I still can't read."
+- talks.orwyn.books[1]: "The Loremistress of Highmarrow still writes to me, now and then. She says I have the best library south of the hills. She's being kind."
+- talks.orwyn.books[2]: "Come and read whenever you like. A man who reads is never only where he stands."
+- talks.pella-thrushcombe.bar.say: "Need a hand behind the bar?"
+- talks.pella-thrushcombe.bar.rowan: "A proper man. She said a proper man."
+- talks.pella-thrushcombe.bar[0]: "You? Behind my bar? You'd drink the profits."
+- talks.pella-thrushcombe.bar[1]: "Look at you, though. When did you get so tall? You'll be a proper man one of these days, Rowan."
+- talks.pella-thrushcombe.bar[2]: "Don't look so pleased with yourself. It wasn't a compliment. It was a warning to my barrels."
+- talks.pella-thrushcombe.small.say: "Remember when we were small?"
+- talks.pella-thrushcombe.small.rowan: "She remembers the frog. Of course she remembers the frog."
+- talks.pella-thrushcombe.small[0]: "You followed me everywhere. Like a duckling."
+- talks.pella-thrushcombe.small[1]: "You fell in the pond trying to catch me a frog, and Orwyn fished you out by the collar."
+- talks.pella-thrushcombe.small[2]: "You did catch it, though. I kept it a whole week. Don't you dare tell anyone."
+- talks.pella-thrushcombe.crate.say: "Who brought that crate in?"
+- talks.pella-thrushcombe.crate[0]: "A carter, about a month back. One night, paid in Saltmere silver, gone before dawn."
+- talks.pella-thrushcombe.crate[1]: "I remember his boots better than his face. Good boots. Too good for a carter."
+- talks.pella-thrushcombe.anything.say: "Anything for you, Pella"
+- talks.pella-thrushcombe.anything.rowan: "Why did I say that out loud?"
+- talks.pella-thrushcombe.anything[0]: "Careful. Say things like that, and the whole village will talk."
+- talks.pella-thrushcombe.anything[1]: "...Thank you, Rowan. Truly."
+- talks.pella-thrushcombe.bye-after-rats.say: "Bye, Pella"
+- talks.pella-thrushcombe.bye-after-rats[0]: "Mind the step on your way out, hero of the cellar. And don't let it go to your head."
+- talks.mabel-fenn.mother.say: "Did you know my mother?"
+- talks.mabel-fenn.mother.rowan: "I don't remember her laugh. I wish I did."
+- talks.mabel-fenn.mother[0]: "Know her? Elin sat on that step and shelled peas with me every summer."
+- talks.mabel-fenn.mother[1]: "She had a laugh you could hear at the pond. You have it too, when you forget yourself."
+- talks.mabel-fenn.greta.say: "Heard from Greta?"
+- talks.mabel-fenn.greta[0]: "Not a word since the thaw. Pinewatch is a long way, and Greta never could hold a pen."
+- talks.mabel-fenn.greta[1]: "If you're ever up that way, she hunts from the old beacon tower. Tell her to write to her sister."
+- talks.mabel-fenn.horseshoe[0]: "Is that a horseshoe, dear? Points up, always points up, or the luck runs out of it. Nail it over your door."
+- talks.mabel-fenn.bye.say: "Bye, Mabel"
+- talks.mabel-fenn.bye[0]: "Mind how you go, dear."
+- talks.elder-maren.father.say: "Why did Father have to go?"
+- talks.elder-maren.father.rowan: "She signed it. Somebody had to."
+- talks.elder-maren.father[0]: "The Wardens asked for him by name. The letter came to me, as elder, and I signed it."
+- talks.elder-maren.father[1]: "I think of that signature every day, Rowan. And I would sign it again. That is what being elder is."
+- talks.elder-maren.candle[0]: "Is that a dawn candle you're carrying? From the chapel. We light them for travellers, so the road brings them home."
+- talks.elder-maren.candle[1]: "Keep it. Someone in this village should be lighting one for your father."
+- talks.elder-maren.bye.say: "Goodbye, Elder"
+- talks.elder-maren.bye[0]: "I'm in my cottage most evenings, if you want a cup of something."
+- talks.old-hollis.penny.say: "Whose face is on this?"
+- talks.old-hollis.penny[0]: "Give it here. Ha! A Thornreach penny. See the three towers on the back? That's the old capital."
+- talks.old-hollis.penny[1]: "Burned the night the sky went black, three hundred years gone. The ones who got out came down this road."
+- talks.old-hollis.penny[2]: "Paid for their bread with pennies like this one. Some of that bread was never paid for at all, mind."
+- talks.old-hollis.penny[3]: "Keep it. Mabel will give you a couple of coins for it, the old magpie."
+- talks.pella-thrushcombe.knight.say: "I found something of yours"
+- talks.pella-thrushcombe.knight[0]: "Is that... my knight! I lost her behind the barn when I was seven. I cried for a week."
+- talks.pella-thrushcombe.knight[1]: "Gran carved her. She said a lady knight slept at the old waystation once, on her way south, the year after the fire."
+- talks.pella-thrushcombe.knight[2]: "Old Hollis tells it with a Sir Cador. Gran always said Hollis never could get a story straight."
+- talks.pella-thrushcombe.knight[3]: "She's going on the shelf behind the bar. Here. For bringing her home."
+- things.fenn-barrow.thinks: "Those apples look delicious."
+- observations.apples.then: "Crisp and sweet. I eat it right there on the step."
+- talks.mabel-fenn.apples[0]: "You've been eyeing my apples, dear. I saw you."
+- talks.mabel-fenn.apples[1]: "Go on, take one. Greta would never forgive me for letting a boy go hungry."
+- things.pond.thinks: "Something big lives in that pond. Everyone says so."
+- talks.orwyn.pond[0]: "You've been staring at the pond. Old Pike, is it?"
+- talks.orwyn.pond[1]: "He was old when I was your age. Took a duck clean off the water the summer you were born."
+- talks.orwyn.pond[2]: "Leave him be, lad. Some things here are older than the rest of us."
+- things.waystation-ruin.thinks: "A house that fed travellers. Old Hollis would know whose."
+- talks.old-hollis.waystation[0]: "The old stone house? That was the waystation, when the road was busy."
+- talks.old-hollis.waystation[1]: "Every cart from Thornreach to the sea stopped there for bread and a bed."
+- talks.old-hollis.waystation[2]: "My grandmother poured the soup there, after the Night of Ash. For the ones who came walking out of the smoke."
+- things.honey-jars.thinks: "I could eat a whole jar of that."
+- observations.honey.then: "Best thing I've eaten all week."
+- talks.pella-thrushcombe.honey[0]: "You smell of the beekeeper's yard. Been at the honey jars?"
+- talks.pella-thrushcombe.honey[1]: "Here. A spoonful on bread, on the house. Don't tell Mabel."
+- things.well.thinks: "The old well. The stones at the bottom look older than the ones at the top."
+- talks.elder-maren.well[0]: "Admiring my well? The rolls say it was dug the year the survivors came, after the Night of Ash."
+- talks.elder-maren.well[1]: "Three hundred and forty fed at this village's doors, and forty-one buried by the road."
+- talks.elder-maren.well[2]: "The village has forgotten. The rolls have not."
+- things.wheat-north.thinks: "Good wheat this year. Somebody will be busy come harvest."
+- talks.mabel-fenn.wheat[0]: "Been out by the north wheat? Greta and I gleaned those fields as girls."
+- talks.mabel-fenn.wheat[1]: "She always found more than me, and let me carry it home so I'd look the clever one. That's sisters."
+- things.kettle-cart.thinks: "Barrels for the Kettle. Pella must be expecting a thirsty week."
+- talks.pella-thrushcombe.barrels[0]: "Counting my barrels, are you? Two of ale, one of cider."
+- talks.pella-thrushcombe.barrels[1]: "And one I never ordered, that came with a carter last month. I've not dared open it."
+- things.mill-wheel.thinks: "The mill wheel. One paddle is newer than all the rest."
+- talks.orwyn.mill[0]: "The mill wheel? Your father mended that paddle the summer before he left."
+- talks.orwyn.mill[1]: "Stood up to his waist in the race all afternoon, swearing at it. I never saw him happier."
+- start.intro[0]: "Another morning in Brindlemere. Orwyn will be down at the pond already."
+- start.tutorial[0]: "Walk with the [arrow keys], use [A] to interact, and press [START] for options."
+- tips.tip-gear[0]: "Father's rapier, and I'm carrying it like a loaf of bread. I should wear it properly."
+- tips.tip-armed[0]: "Armed at last. The rats in the north wheat had better watch out."
+- tips.tip-keepsake[0]: "I'll keep this. Somebody in the village might know what it is."
+- tips.tip-shop[0]: "Coin in my pocket, for once. I'd better spend it on something I need."
+- tips.tip-morning[0]: "Everyone's out of doors. The bell, the storm... Elder Maren will want to see me."
+- tips.tip-first-win[0]: "Ha! Not bad for a boy who's only ever fought the washing line."
+- tips.tip-level[0]: "I'm getting better at this. Father would laugh to see it."
+- tips.tip-hurt[0]: "That hurt more than I'd like. There's a draught in my bag, if it comes to it."
 - doors.*.line: "Nobody home."
+- items.old-horseshoe.name: "Old Horseshoe"
+- items.old-horseshoe.desc: "A rusty horseshoe, three nails still in it."
+- items.old-horseshoe.use_note: "Hung points-up, it keeps the luck in. Everyone knows that."
+- items.thornreach-penny.name: "Thornreach Penny"
+- items.thornreach-penny.desc: "A blackened copper coin. The city on it burned long ago."
+- items.thornreach-penny.use_note: "Old Hollis would know whose face this is."
+- items.carved-knight.name: "Carved Knight"
+- items.carved-knight.desc: "A wooden knight the size of my thumb, her sword snapped off."
+- items.carved-knight.use_note: "Someone carved her armour with care. A lady knight, then."
+- items.candle-stub.name: "Candle Stub"
+- items.candle-stub.desc: "The stub of a beeswax dawn candle."
+- items.candle-stub.use_note: "Smells of honey. Dawn candles are lit for travellers."
 
 ## Kept from the old build
 
@@ -99,4 +302,5 @@
 - quests.lost-things.name: "Lost Things"
 - quests.the-restless-crypt.name: "The Restless Crypt"
 - quests.cellar-rats.name: "Rats in the Kettle"
+- quests.pellas-knight.name: "Pella's Knight"
 - quests.cellar-rats.steps.1.as: "the Ham Thief"

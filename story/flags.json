@@ -234,6 +234,60 @@
     "staging": "observations.mill: orwyn's talk about mill-wheel, once"
    },
    "what": "orwyn has said it and given the reward"
+  },
+  "tip-keepsake": {
+   "set_by": {
+    "staging": "tips.keepsake: the first keepsake picked up (story/drafts/TIPS.md)"
+   },
+   "what": "Rowan has had his keepsake thought"
+  },
+  "tip-gear": {
+   "set_by": {
+    "staging": "tips.gear: its trigger (story/drafts/TIPS.md)"
+   },
+   "what": "Rowan has had this tip's thought"
+  },
+  "tip-armed": {
+   "set_by": {
+    "staging": "tips.armed: its trigger (story/drafts/TIPS.md)"
+   },
+   "what": "Rowan has had this tip's thought"
+  },
+  "tip-shop": {
+   "set_by": {
+    "staging": "tips.shop: its trigger (story/drafts/TIPS.md)"
+   },
+   "what": "Rowan has had this tip's thought"
+  },
+  "tip-morning": {
+   "set_by": {
+    "staging": "tips.morning: its trigger (story/drafts/TIPS.md)"
+   },
+   "what": "Rowan has had this tip's thought"
+  },
+  "tip-first-win": {
+   "set_by": {
+    "staging": "tips.first-win: its trigger (story/drafts/TIPS.md)"
+   },
+   "what": "Rowan has had this tip's thought"
+  },
+  "tip-level": {
+   "set_by": {
+    "staging": "tips.level: its trigger (story/drafts/TIPS.md)"
+   },
+   "what": "Rowan has had this tip's thought"
+  },
+  "tip-hurt": {
+   "set_by": {
+    "staging": "tips.hurt: its trigger (story/drafts/TIPS.md)"
+   },
+   "what": "Rowan has had this tip's thought"
+  },
+  "containers-taught": {
+   "set_by": {
+    "drafts": "story/drafts/KEEPSAKES.md: the first container searched (STAGING keepsakes teach)"
+   },
+   "what": "the how-to for barrels, crates and chests has been shown"
   }
  }
 }

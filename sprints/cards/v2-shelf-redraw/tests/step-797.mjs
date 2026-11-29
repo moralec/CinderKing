@@ -70,9 +70,9 @@ must((await g.texts()).some((s) => s === `${total - 2} / ${total}`), 'Left turns
 await g.press('Escape'); await g.wait(400);
 await g.press('ArrowDown'); await g.wait(200); await g.press('Space'); await g.wait(600);
 t = await g.texts();
-must(t.includes('Reading a Trail') && t.includes('B: close   </>: turn'), `Down and A open The Warden's Book of the Greenway (texts ${JSON.stringify(t)})`);
+must(t.includes("The Warden's Book") && t.includes('B: close   </>: turn'), `Down and A open The Warden's Book of the Greenway (texts ${JSON.stringify(t)})`);
 await g.press('ArrowRight'); await g.wait(500);
-must((await g.texts()).includes('The Beacons'), 'Right turns its pages');
+must((await g.texts()).includes('The Greenway'), 'Right turns its pages (to chapter 1)');
 await g.press('Escape'); await g.wait(400);
 must((await g.texts()).includes('The bookshelf'), 'Escape (B) closes it back to the shelf');
 await g.press('Escape'); await g.wait(400);

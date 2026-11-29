@@ -37,7 +37,7 @@ try {
     T.must(await g.ev('return __game.mode;') === 'walk', `B, B: back on the map (mode ${await g.ev('return __game.mode;')})`);
     p = await walk([['down', 4], ['right', 6], ['up', 5], ['left', 2]]); await key('ArrowUp'); p = await where();
     T.must(p.x === 6 && p.y === 3 && p.facing === 'up', `Rowan under the oak shield, 6,3 facing up (at ${JSON.stringify(p)})`);
-    const want = await g.ev(`const t = __main.engine.content.pack.things.find((x) => x.id === 'orwyn-shield'); const pg = t && t.says[0].pages[0]; return pg && (pg.text || pg);`);
+    const want = await g.ev(`const t = __main.engine.content.pack.things.find((x) => x.id === 'orwyn-shield'); const pg = t && (t.says[0].pages ? t.says[0].pages[0] : t.says[0].do.find((d) => d.say).say[0]); return pg && (pg.text || pg);`);
     await g.press('Space'); await g.wait(500);
     const box = await g.ev(`return __main.engine.text.drawn().filter((t) => t.layer === 'box').map((t) => t.text).join(' ');`);
     T.must(!!want && squash(box).includes(squash(want).slice(0, 24)), `A at the shield draws its words (box: ${JSON.stringify(box.slice(0, 120))})`);

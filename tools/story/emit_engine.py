@@ -38,7 +38,7 @@ VOCAB_DEFAULT = {
     "conditions": ["flag", "done", "active", "stage", "chapter", "not", "has", "used", "armed", "gold"],
     "commands": ["say", "choice", "hint", "set-flag", "quest", "note", "give", "take", "heal", "if", "fade", "wait",
                  "overlay", "place", "move", "face", "travel", "sound", "loop", "cover", "open", "battle", "run"],
-    "triggers": ["enter", "wear"],
+    "triggers": ["enter", "wear", "win", "level", "hurt"],
     "objects": ["door", "exit", "block", "zone", "spot"],
     "pages": ["shop", "book"]}
 
@@ -70,7 +70,8 @@ STAGING = {"P": {
     "maps": {"rowan's house": "rowan-house", "brindlemere": "brindlemere"},
     "quests": {"lost-things": {"kind": "side", "chapter": "P"},
                "the-restless-crypt": {"kind": "main", "chapter": 1},
-               "cellar-rats": {"kind": "side", "chapter": "P"}},
+               "cellar-rats": {"kind": "side", "chapter": "P"},
+               "pellas-knight": {"kind": "side", "chapter": "P"}},   # a keepsake's quest (KEEPSAKES.md, 29 Nov)
     # the defeat steps of a quest (the old build's "defeat" steps): the object A starts the fight on, where it stands, its picture
     "defeats": {"cellar-rats": {1: {"id": "ham-thief", "at": "kettle-cellar#rat", "sprite": "foes:giant-rat", "backdrop": "cellar"}}},
     # quests whose last talk pays the old build's reward gold as well as its XP
@@ -78,6 +79,8 @@ STAGING = {"P": {
     "places": [
         {"who": "orwyn", "when": ["storm-night", "not:morning"], "at": None},
         {"who": "orwyn", "at": "brindlemere#pond-bench", "facing": "down"},
+        # the author, 28 Nov (prologue review): Maren inside her cottage in the morning, by her desk (story/drafts/MAREN-COTTAGE.md)
+        {"who": "elder-maren", "when": "morning", "at": "maren-cottage#maren-desk", "facing": "down"},
         {"who": "elder-maren", "at": "brindlemere#maren-door", "facing": "down"},
         {"who": "pella-thrushcombe", "at": "brass-kettle#bar", "facing": "down"},
         {"who": "mabel-fenn", "at": "fenn-store#counter", "facing": "down"},
@@ -97,7 +100,8 @@ STAGING = {"P": {
         "night": {"scene": "p6-night"},
         "wear-line": {"trigger": {"id": "p4-fits", "on": "wear", "items": ["rapier", "leather-armor", "shield"],
                                   "once": True}},
-        "encounters": {"map": "brindlemere", "foes": ["rat"], "backdrop": "town"},
+        # CK-126, approved 28 Nov (prologue review): rats common, a fox (SRD Jackal) and a stray dog (SRD Mastiff) now and then
+        "encounters": {"map": "brindlemere", "foes": ["rat", "rat", "rat", "fox", "stray-dog"], "backdrop": "town"},
         "cover": {"cover": "ch1"},
     },
     "scenes": {
@@ -154,6 +158,9 @@ STAGING = {"P": {
     # the keepsakes (CK-165; wired 28 Nov at the author's "wire everything now", to review): the table of the drafts file, one thing
     # per row at its spot (A picks it up once: its desc as the page, the item given; the item itself is in data/items.json)
     "keepsakes": {"file": "story/drafts/KEEPSAKES.md", "map": "brindlemere"},
+    # Rowan's tips (the author, 28 Nov: "some of his own reflections as tips"; approved 28 Nov): his thoughts only, once each, on a
+    # trigger; what to press is a separate (i) help popup ("- help:", not wired until the popup is designed)
+    "tips": {"file": "story/drafts/TIPS.md"},
     # Orwyn's house, the library (the author, 28 Nov): its things' words and its two shelves of books (story/BOOKS.md 4-7); new
     # text, wired, to review
     "library": {"file": "story/drafts/ORWYN-HOUSE.md",
@@ -162,7 +169,9 @@ STAGING = {"P": {
                        "orwyn-side-shelf": "orwyn-house#side-shelf", "orwyn-stack": "orwyn-house#stack",
                        "orwyn-stove": "orwyn-house#stove"},
                 "shelves": {"orwyn-shelf-west": ["orwyn-house#shelf-west", ["book-night-watch", "book-herbs-greenway"]],
-                            "orwyn-shelf-east": ["orwyn-house#shelf-east", ["book-wreckers-charts", "book-dwarven-grammar"]]}},
+                            "orwyn-shelf-east": ["orwyn-house#shelf-east", ["book-wreckers-charts", "book-dwarven-grammar"]],
+                            # Maren's one book (approved outline, prologue review 28 Nov; story/BOOKS.md 8)
+                            "maren-shelf": ["maren-cottage#bookshelf", ["book-brindlemere-rolls"]]}},
     "looks": {"file": "story/drafts/MAREN-COTTAGE.md",
               "at": {"maren-painting": "maren-cottage#painting", "maren-hearth": "maren-cottage#hearth",
                      "maren-ledger": "maren-cottage#desk"}},
@@ -414,6 +423,8 @@ class Emitter:
         lengths = b.quest_lengths()
         quests_meta = {}
         quest_ids = list(c.model["quests"])
+        self.keepsake_rows()
+        quest_ids += [q for q in (getattr(self, "_ks_quests", None) or {}) if q not in quest_ids]
         for sc in self.sh["scenes"]:
             for qid in (sc.get("gives_quest") or {}):
                 if qid not in quest_ids:
@@ -426,6 +437,9 @@ class Emitter:
                 g = (sc.get("gives_quest") or {}).get(qid)
                 if g and g.get("giver"):
                     meta["giver"] = g["giver"]
+            if not meta["name"] and qid in (getattr(self, "_ks_quests", None) or {}):
+                kq = self._ks_quests[qid]
+                meta.update(name=kq.get("name"), giver=kq.get("giver"))
             if meta["name"]:
                 self.kept.append((f"quests.{qid}.name", meta["name"]))
             quests_meta[qid] = meta
@@ -563,6 +577,13 @@ class Emitter:
                     self.became(sc["scene"], f"{qid} turned on in scenes.p6-night; {g['giver']} hands it over at stage 0")
 
         journal = self.journal(lengths)
+        # a keepsake's quest (29 Nov, Pella's Knight): its journal lines, newest first ahead of the rest
+        self.keepsake_rows()
+        for qid, kq in (getattr(self, "_ks_quests", None) or {}).items():
+            if kq.get("done"):
+                journal.append({"when": f"done:{qid}", "quest": qid, "text": kq["done"]})
+            if kq.get("journal"):
+                journal.append({"when": f"stage:{qid}:1", "quest": qid, "text": kq["journal"]})
 
         # gates, locks
         gates, staged = [], set()
@@ -607,6 +628,7 @@ class Emitter:
         self.deeper(talks)
         self.observations(talks, things)
         start = self.thoughts(talks, things, scenes, st["start"])
+        self.tips(triggers, things)
 
         self.repeats(talks, things)
 
@@ -862,7 +884,7 @@ class Emitter:
                 cur = None
             if not cur:
                 continue
-            m = re.match(r"^- (in|ask|when|sets|rowan|gets|leave|after):\s*(.+)$", ln)
+            m = re.match(r"^- (in|ask|when|sets|rowan|gets|leave|after|takes|gives|quest):\s*(.+)$", ln)
             if m:
                 cur[m.group(1)] = m.group(2).strip()
             elif ln.startswith("> "):
@@ -963,6 +985,18 @@ class Emitter:
                         else:
                             self.errors.append(f"{P}.gets: unknown \"{part}\"")
                     do.append(g)
+                # 29 Nov (Pella's Knight): an answer may take items, give items (with its gets on the same give) and move a quest
+                if sec.get("takes"):
+                    do.insert(0, {"take": sec["takes"].split()})
+                if sec.get("gives"):
+                    g = next((x for x in do if "give" in x), None)
+                    if g is None:
+                        g = {"give": []}
+                        do.append(g)
+                    g["give"] = g["give"] + sec["gives"].split()
+                if sec.get("quest"):
+                    qid, _, to = sec["quest"].partition(" ")
+                    do.append({"quest": qid, "to": to.strip() or "done"})
                 do.append({"set-flag": sec.get("sets") or f"asked-{sec['id']}"})
                 r["do"] = do
             for i, x in enumerate(sec["pages"]):
@@ -975,7 +1009,7 @@ class Emitter:
 
     def voice(self):
         """STAGING "voice": {intro: [pages], before: {find id: line}, reword: [(person, when, [pages])]} from the drafts file."""
-        v = {"intro": [], "before": {}, "reword": []}
+        v = {"intro": [], "tutorial": [], "before": {}, "reword": []}
         vf = self.st.get("voice")
         if not vf:
             return v
@@ -997,6 +1031,8 @@ class Emitter:
             t = ln[2:].strip()
             if cur[0] == "intro":
                 v["intro"].append(t)
+            elif cur[0] == "tutorial":
+                v["tutorial"].append(t)
             elif cur[0] == "before":
                 v["before"][cur[1]] = t
             elif cur[0] == "reword":
@@ -1072,9 +1108,14 @@ class Emitter:
                 self.errors.append(f"{P}: \"{o['talk']}\" has no talks in the pack")
                 continue
             looked, got = "looked-" + oid, "got-" + oid
+            # the first look is Rowan's thought alone, not the plain description and then his thought on the same thing (the author's
+            # playthrough, 28 Nov: "the well with and without his face"); the description is what later looks show
+            first = {"when": "not:" + looked, "do": [{"say": [o["thinks"]], "who": th["who"], "mood": th["mood"]}, {"set-flag": looked}]}
             entry = thing["says"][0]
-            entry["do"] = list(entry.get("do") or []) + [{"say": [o["thinks"]], "who": th["who"], "mood": th["mood"]},
-                                                          {"set-flag": looked}]
+            if entry.get("pages") and not entry.get("when") and not entry.get("do") and not entry.get("choice"):
+                thing["says"].insert(0, first)
+            else:
+                entry["do"] = list(entry.get("do") or []) + first["do"]
             self.new.append((f"things.{o['look']}.thinks", o["thinks"]))
             do = []
             if o.get("then"):
@@ -1115,8 +1156,13 @@ class Emitter:
         th = self.st.get("thoughts")
         if not th:
             return [dict(x) for x in start]
-        mine = set(th["lines"]) | set(self.voice()["before"].values())
+        # 29 Nov (the author: "minimize the world narrator. Anything that we can move to be self-reflections is better"): every line
+        # with no speaker is Rowan's, except a game message, which marks its highlighted words with [brackets] (the dark box)
         txt = lambda pg: pg if isinstance(pg, str) else (pg.get("text") if isinstance(pg, dict) and set(pg) == {"text"} else None)
+        class _Mine:
+            def __contains__(self, t):
+                return isinstance(t, str) and "[" not in t
+        mine = _Mine()
         def walk(o):
             if isinstance(o, dict):
                 if "say" in o and isinstance(o["say"], list) and "who" not in o and o["say"] and all(txt(p) in mine for p in o["say"]):
@@ -1130,9 +1176,28 @@ class Emitter:
         for t in things:
             for e in t.get("says") or []:
                 pg = e.get("pages") or []
-                if pg and all(txt(p) in mine for p in pg) and not e.get("choice") and not e.get("ask"):
+                if pg and all(txt(p) is not None for p in pg) and not e.get("choice") and not e.get("ask"):
+                    # runs of his lines and of game messages ([bracketed] words), in order: Father's chest is his two thoughts,
+                    # then the how-to
+                    steps = []
+                    for p in pg:
+                        t, his = txt(p), txt(p) in mine
+                        if steps and ("who" in steps[-1]) == his:
+                            steps[-1]["say"].append(t)
+                        else:
+                            steps.append({"say": [t], "who": th["who"], "mood": th["mood"]} if his else {"say": [t]})
                     del e["pages"]
-                    e["do"] = [{"say": [txt(p) for p in pg], "who": th["who"], "mood": th["mood"]}] + list(e.get("do") or [])
+                    e["do"] = steps + list(e.get("do") or [])
+                elif e.get("choice") and all(txt(p) in mine for p in pg) and (e.get("ask") is None or e["ask"] in mine):
+                    # a thing's question (the bed's "Sleep now?") is Rowan's too: his pages, then the choice asked by him
+                    lines = [txt(p) for p in pg]
+                    ask = e.pop("ask", None)
+                    if ask is None and lines:
+                        ask = lines.pop()
+                    do = [{"say": lines, "who": th["who"], "mood": th["mood"]}] if lines else []
+                    do.append({"choice": e.pop("choice"), "ask": ask, "who": th["who"], "mood": th["mood"]})
+                    e.pop("pages", None)
+                    e["do"] = do
         walk(things); walk(scenes); walk(talks)
         out = [dict(x) for x in start]
         intro = self.voice()["intro"]
@@ -1140,6 +1205,11 @@ class Emitter:
             out.append({"say": list(intro), "who": th["who"], "mood": th["mood"]})
             for i, t in enumerate(intro):
                 self.new.append((f"start.intro[{i}]", t))
+        tut = self.voice()["tutorial"]
+        if tut:
+            out.append({"say": list(tut)})   # no speaker: the game-message box
+            for i, t in enumerate(tut):
+                self.new.append((f"start.tutorial[{i}]", t))
         return out
 
     def keepsake_rows(self):
@@ -1152,6 +1222,7 @@ class Emitter:
             return self._ks_rows
         path = os.path.join(self.root, ks["file"])
         rows = []
+        self._ks_look, self._ks_more, self._ks_quests, self._ks_teach = {}, {}, {}, None
         try:
             with open(path, encoding="utf-8") as f:
                 lines = f.read().splitlines()
@@ -1164,6 +1235,33 @@ class Emitter:
                 continue
             slug = re.sub(r"[^a-z0-9]+", "-", cells[1].lower().replace("'", "")).strip("-")
             rows.append((slug, cells[1], cells[3], cells[4]))
+            # the 7th column (29 Nov): what Rowan thinks as he picks it up; the card keeps `desc` in the world's voice
+            self._ks_look[slug] = cells[6] if len(cells) >= 7 and cells[6] else cells[3]
+            # 8th-10th (29 Nov, KEEPSAKES-V2): the container it is found in, its XP, the quest it starts
+            self._ks_more[slug] = {"container": cells[7] if len(cells) >= 8 else "",
+                                   "xp": int(cells[8]) if len(cells) >= 9 and cells[8].isdigit() else 0,
+                                   "quest": cells[9] if len(cells) >= 10 else ""}
+        # `## quest <id>` sections: a quest a keepsake starts ({name, giver, journal, done}); `## teach <flag>`: the one how-to
+        # for containers, a game message after the first search, once (its `> ` line; KEEPSAKES-V2, approved 29 Nov)
+        self._ks_quests, q, teach = {}, None, None
+        for ln in lines:
+            m = re.match(r"^## teach ([a-z0-9-]+)\s*$", ln)
+            if m:
+                teach = m.group(1)
+                continue
+            if teach and ln.startswith("> "):
+                self._ks_teach = {"flag": teach, "line": ln[2:].strip()}
+                teach = None
+                continue
+            m = re.match(r"^## quest ([a-z0-9-]+)\s*$", ln)
+            if m:
+                q = self._ks_quests.setdefault(m.group(1), {})
+                continue
+            if ln.startswith("#"):
+                q = None
+            m = re.match(r"^- (name|giver|journal|done):\s*(.+)$", ln)
+            if q is not None and m:
+                q[m.group(1)] = m.group(2).strip()
         self._ks_rows = rows
         return rows
 
@@ -1177,6 +1275,57 @@ class Emitter:
             out.append({"id": slug, "name": name, "kind": "keepsake", "icon": "keepsakes:" + slug, "desc": desc, "use_note": note})
         return out
 
+    def tips(self, triggers, things):
+        """STAGING "tips": story/drafts/TIPS.md, one `## <id>` per tip: `- on:` enter <map> [from <map>] | wear <item> | win | level |
+        hurt | pickup keepsake; `- when:` conditions; `- mood:`; `> ` Rowan's lines. A trigger {id: tip-<id>, once, do: [say ...]};
+        pickup keepsake: an `if not:used:tip-<id>` step at the end of every keepsake's pick-up (then marked by a flag tip-<id>)."""
+        tp = self.st.get("tips")
+        if not tp:
+            return
+        with open(os.path.join(self.root, tp["file"]), encoding="utf-8") as f:
+            text = f.read()
+        for block in re.split(r"^## ", text, flags=re.M)[1:]:
+            head, _, body = block.partition("\n")
+            tid, f, lines = "tip-" + head.strip(), {}, []
+            for ln in body.split("\n"):
+                m = re.match(r"^- (\w+): (.*)$", ln)
+                if m:
+                    f[m.group(1)] = m.group(2).strip()
+                elif ln.startswith("> "):
+                    lines.append(ln[2:].strip())
+            if not lines or "on" not in f:
+                self.errors.append(f"tips.{head.strip()}: a tip needs `- on:` and at least one `> ` line")
+                continue
+            if f.get("help"):
+                self.gaps.append(f"tips.{head.strip()}: its (i) help \"{f['help']}\" waits for the help popup (not wired)")
+            for i, x in enumerate(lines):
+                self.new.append((f"tips.{tid}[{i}]", x))
+            say = {"say": lines, "who": "rowan", "mood": f.get("mood", "calm")}
+            when = f.get("when", "").split()
+            on = f["on"].split()
+            if on[0] == "pickup":
+                flag = tid
+                step = {"if": ["not:" + flag], "do": [say, {"set-flag": flag}]}
+                n = 0
+                for t in things:
+                    if t["id"].startswith("ks-"):
+                        t["says"][0]["do"].append(json.loads(json.dumps(step)))
+                        n += 1
+                self.became(0, f"the tip {tid} after the first keepsake picked up ({n} keepsakes)")
+                continue
+            trig = {"id": tid, "on": on[0]}
+            if on[0] == "enter":
+                trig["map"] = on[1]
+                if len(on) > 3 and on[2] == "from":
+                    trig["from"] = on[3]
+            elif on[0] == "wear":
+                trig["items"] = on[1:]
+            # its own flag as well as once: a test set-up can say every tip at once through the hook (actions.setFlag)
+            trig["when"] = when + ["not:" + tid]
+            trig.update({"once": True, "do": [say, {"set-flag": tid}]})
+            triggers.append(trig)
+            self.became(0, f"the tip {tid} on {f['on']}")
+
     def keepsakes(self):
         """STAGING "keepsakes": one thing per row of the table at its spot <map>#ks-<slug>: {id: ks-<slug>, sprite: keepsakes:<slug>,
         show: [not:used:ks-<slug>], says: [{once, pages: [desc], do: [{give: [<slug>]}]}]}; a spot not yet on the map is a gap."""
@@ -1187,10 +1336,32 @@ class Emitter:
             if spot not in self.maps.get(ks["map"], {}).get("spots", set()):
                 self.gaps.append(f"keepsakes.{slug}: the map {ks['map']} has no spot \"{spot}\" yet: not placed")
                 continue
-            self.new.append((f"things.{tid}.says[0].pages[0]", desc))
+            look = self._ks_look.get(slug, desc)
+            more = self._ks_more.get(slug, {})
+            self.new.append((f"things.{tid}.says[0].pages[0]", look))
+            if more.get("container"):
+                # 29 Nov (KEEPSAKES-V2): found in a barrel, crate or box, which stays (solid, its opened picture once searched)
+                c = more["container"]
+                g = {"give": [slug], "line": f"Rowan found [the {name}]."}
+                if more.get("xp"):
+                    g["xp"] = more["xp"]
+                do = [g]
+                self.new.append((f"things.{tid}.give.line", g["line"]))
+                if more.get("quest"):
+                    do += [{"quest": more["quest"], "to": "on"}, {"quest": more["quest"], "to": "advance"}]
+                tch = self._ks_teach
+                if tch:
+                    do.append({"if": ["not:" + tch["flag"]], "do": [{"say": [tch["line"]]}, {"set-flag": tch["flag"]}]})
+                    self.new.append((f"things.{tid}.teach", tch["line"]))
+                th = {"id": tid, "at": self.at(f"{ks['map']}#{spot}", f"keepsakes.{slug}.at"), "sprite": f"containers:{c}",
+                      "sprite_used": f"containers:{c}-open", "says": [{"once": True, "pages": [{"text": look}], "do": do}]}
+                if c == "painted":   # a container already drawn on the map (the barrel by Rowan's house): no picture of its own
+                    del th["sprite"], th["sprite_used"]
+                out.append(th)
+                continue
             out.append({"id": tid, "at": self.at(f"{ks['map']}#{spot}", f"keepsakes.{slug}.at"), "sprite": "keepsakes:" + slug,
                         "show": ["not:used:" + tid],
-                        "says": [{"once": True, "pages": [{"text": desc}], "do": [{"give": [slug]}]}]})
+                        "says": [{"once": True, "pages": [{"text": look}], "do": [{"give": [slug]}]}]})
         return out
 
     def shelves(self):
@@ -1646,7 +1817,7 @@ def quote_check(pack, items, script, new_texts, kept_texts, books=None):
 # --- the A4 check -----------------------------------------------------------------------------------------------------
 
 CMD_FIELDS = {
-    "say": ({"say"}, {"who", "mood"}), "choice": ({"choice"}, {"ask"}), "hint": ({"hint"}, {"ms"}),
+    "say": ({"say"}, {"who", "mood"}), "choice": ({"choice"}, {"ask", "who", "mood"}), "hint": ({"hint"}, {"ms"}),
     "set-flag": ({"set-flag"}, set()), "quest": ({"quest", "to"}, set()), "note": ({"note", "quest"}, set()),
     "give": ({"give"}, {"gold", "xp", "line"}), "take": ({"take"}, {"gold"}), "heal": ({"heal"}, set()),
     "if": ({"if", "do"}, {"else"}), "fade": ({"fade"}, {"ms"}), "wait": ({"wait"}, set()),
@@ -1907,8 +2078,8 @@ def validate(pack, ctx, items=None):
     ids = set()
     for i, th in enumerate(pack["things"]):
         P = f"things[{i}]"
-        if set(th) - {"id", "at", "sprite", "show", "solid", "says"} or not {"id", "at", "says"} <= set(th):
-            E.append(f"{P}: a thing is id, at, sprite, show, solid, says")
+        if set(th) - {"id", "at", "sprite", "sprite_used", "show", "solid", "says"} or not {"id", "at", "says"} <= set(th):
+            E.append(f"{P}: a thing is id, at, sprite, sprite_used (card V2CN: the opened container), show, solid, says")
         if th.get("id") in ids:
             E.append(f"{P}: id \"{th.get('id')}\" twice")
         ids.add(th.get("id"))
@@ -2059,6 +2230,9 @@ def context_for(build, maps, flags_registry, root=ROOT, books=None, new_people=(
     srd_items = [i["id"] for i in (load_json(os.path.join(srd, "items.json"), {}) or {}).get("items", [])]
     mons = load_json(os.path.join(srd, "monsters.json"), {}) or {}
     mons = [m["id"] for m in (mons.get("monsters") or mons.get("list") or [])] if isinstance(mons, dict) else []
+    # and the game's own (engine v2 adds creatures the old build lacks: the fox and the stray dog, 28 Nov)
+    v2 = load_json(os.path.join(root, "game-v2", "data", "srd", "monsters.json"), {}) or {}
+    mons += [m["id"] for m in v2.get("monsters") or [] if m["id"] not in mons]
     covers = [c["id"] for c in (load_json(os.path.join(build.folder, "data", "covers.json"), {}) or {}).get("covers", [])]
     people = [n["id"] for n in build.world["npcs"]] + list(new_people)    # the sheet's new people (Old Hollis)
     items = [i["id"] for i in build.world["quest_items"]] + srd_items

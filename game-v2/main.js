@@ -80,7 +80,8 @@ export function buildHandlers(engine) {
     },
     // choice: show a question with replies; runner runs the picked one's do.
     choice: async (step, shown) => {
-      return engine.talk.choose(step.ask ?? null, shown.map((r) => r.say));
+      // a choice may be asked by someone (a thing's question is Rowan's own since 29 Nov: the narrator is gone)
+      return engine.talk.choose(step.ask ?? null, shown.map((r) => r.say), step.who ?? null, step.mood ?? null);
     },
     // hint: a short line over the map.
     hint: async (step) => {

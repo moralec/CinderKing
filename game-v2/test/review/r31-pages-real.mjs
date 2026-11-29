@@ -71,11 +71,11 @@ try {
   const books = await g.ev(`const e = __main.engine, {paginate} = await import('/core/bookpages.js'); return Object.entries(e.content.pack.texts).filter(([, b]) => b && b.chapters).map(([id, b]) => [id, paginate(b, e.content.layouts.book).length])`);
   T.must(books.length >= 3, `the pack holds the three books (and Orwyn's since 28 Nov) (got ${books.map((b) => b[0])})`);
   const steps = [['shot', 'book-shelf']];
-  books.forEach(([id, n], bi) => { if (bi) steps.push('ArrowDown'); steps.push('Space', 400, ['shot', `book-${id}`]);
-    for (let i = 0; i < Math.ceil(n / 2) - 1; i++) { steps.push('ArrowRight', 350); if (i === 0) steps.push(['shot', `book-${id}-1`]); }
-    steps.push('Escape', 300); });
+  books.slice(0, 3).forEach(([id, n], bi) => { if (bi) steps.push('ArrowDown'); steps.push('Space', 400, ['shot', `book-${id}`]);
+    for (let i = 0; i < Math.ceil(n / 2) - 1; i++) { steps.push('ArrowRight', 450); if (i === 0) steps.push(['shot', `book-${id}-1`]); }
+    steps.push(800, 'Escape', 800); });   // book 2's 12 pictures (28 Nov): a key pressed while a picture loads was lost
   steps.push('Escape');
-  await run('books', `__P.openBook(__main.engine, {shelf: ${JSON.stringify(books.map((b) => b[0]))}})`, steps);
+  await run('books', `__P.openBook(__main.engine, {shelf: ${JSON.stringify(books.slice(0, 3).map((b) => b[0]))}})`, steps);   // Rowan's shelf of three (the others are on Orwyn's and Maren's)
   // the Prologue's cover and chronicle
   // since card V2CH the chronicle packs its sentences onto as few pages as fit (pages/reader.js): one A for the cover, one a page;
   // a press too many reached the map under it (A there started a script)

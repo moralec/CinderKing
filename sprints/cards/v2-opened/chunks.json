@@ -1,0 +1,1 @@
+[{"id": "chunk-875", "file": "chunk-875.md", "feature": "engine-v2", "integration": false, "title": "core/story.js: thingsOn draws sprite_used once the thing is used", "touches": ["core/story.js"], "test": "node plans/v2-opened/tests/step-875.mjs"}]

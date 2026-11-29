@@ -9,7 +9,7 @@ const game = {start: {at: 'rowan-house#bed', facing: 'down', gold: 0, hero: {nam
 const items = {...SRD, 'brass-key': {name: 'Brass Key', kind: 'key'}, 'fathers-note': {name: "Father's Note", kind: 'note'}};
 const content = {items, texts: {received: 'Rowan received {items}.', level_up: 'Rowan is now level {level}.'}, pack, srd: {rules: RULES}};
 const s = S.newState(game, RULES);
-const A7 = ['save', 'saved', 'playtime', 'at', 'hero', 'bag', 'gold', 'flags', 'quests', 'notes', 'used', 'asked', 'seen', 'rng'];   // asked: card V2RA (the replies asked once)
+const A7 = ['save', 'saved', 'playtime', 'at', 'hero', 'bag', 'gold', 'flags', 'quests', 'notes', 'used', 'asked', 'seen', 'chapter', 'rng'];   // asked: card V2RA (the replies asked once); chapter: card V2CU (29 Nov)
 T.must(JSON.stringify(Object.keys(s).sort()) === JSON.stringify([...A7].sort()), 'newState has exactly the A7 keys');
 const added = [];
 for (const step of pack.start) if (E.EFFECTS.includes(Object.keys(step)[0])) added.push(E.applyEffect(step, s, content).questAdded);

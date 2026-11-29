@@ -32,7 +32,10 @@ r = await page(null, (t) => t.say(['I should go.'], 'rowan'));
 must(r.shown[0] && r.shown[0].str === 'Rowan' && r.shown[0].ink === BROWN && r.shown[1] && r.shown[1].ink === INK, `Rowan's name in brown (got ${JSON.stringify(r.shown)})`);
 // 2. narration has no name: every row in the box's ink
 r = await page(null, (t) => t.say([{text: 'An old signpost on the Thornreach road.'}], null));
-must(r.shown.length >= 1 && r.shown[0].str === 'An old signpost on the Thornreach' && r.shown.every((x) => x.ink === INK), `narration: no name, its words in 0x203020 (got ${JSON.stringify(r.shown)})`);
+// since V2LK (29 Nov, the author: one look for game messages, white text): a page with no speaker is white (layouts talk.game.ink)
+const TL = JSON.parse(fs.readFileSync(path.resolve(process.cwd(), 'data/layouts.json'), 'utf8')).talk;
+const WHITE = parseInt((TL.game ? TL.game.ink : '#203020').slice(1), 16);
+must(r.shown.length >= 1 && r.shown[0].str === 'An old signpost on the Thornreach' && r.shown.every((x) => x.ink === WHITE), `narration: no name, its words in the game-message ink (got ${JSON.stringify(r.shown)})`);
 // a long line of a person: only the first row (the name) is brown
 r = await page(null, (t) => t.say(['I had a bad night of it. The wind took my things clean across the village: my old oak shield, a moonpetal draught, and a little brass key.'], 'orwyn'));
 must(r.shown[0] && r.shown[0].ink === BROWN && r.shown.slice(1).length >= 3 && r.shown.slice(1).every((s) => s.ink === INK), `a long line: the name brown, every row of words in the ink (got ${JSON.stringify(r.shown)})`);

@@ -60,12 +60,17 @@ export async function walkTo(t, D, x, y, { avoid = [], bumps = 10 } = {}) {
   const block = new Set(avoid.map((c) => c.x + ',' + c.y)); let steps = 0, bumped = 0;
   for (let guard = 0; guard < 400; guard++) {
     const p = await pos(t); if (p.map !== p0.map) return { ok: false, why: `walking on ${p0.map}, Rowan went to ${p.map} at ${p.x},${p.y}`, steps };
+    // Rowan's tips (story/drafts/TIPS.md, 28 Nov) open a thought of his own as he walks into a place: read it as a player would
+    // (A until the box closes) and walk on; any other box in the way stays an error below
+    for (let i = 0; i < 6 && (await t.ev('!!window.__game.dialogueOpen')) && /^Rowan\b/.test(await box(t)); i++) { await t.A(150); await idle(t, 3000); }
     if (p.x === x && p.y === y) return { ok: true, steps };
     const path = findPath(G, p, { x, y }, block);
     if (!path) return { ok: false, why: `no way on the ${G.from === 'hook' ? 'hook\'s blocked()' : 'map file\'s walk grid'} from ${p.x},${p.y} to ${x},${y} on ${p.map}`, steps };
     const d = path[0], [dx, dy] = DIRS[d];
     await t.arrow(d, 40); await idle(t, 3000);
     const q = await pos(t);
+    // a tip that opened on this press (its trigger is drained by the walk's next press): read it at the top of the loop
+    if (q.x === p.x && q.y === p.y && q.map === p.map && (await t.ev('!!window.__game.dialogueOpen')) && /^Rowan\b/.test(await box(t))) continue;
     if (q.x === p.x && q.y === p.y && q.map === p.map && (await t.ev('!!window.__game.dialogueOpen'))) return { ok: false, why: `the arrow ${d} at ${p.x},${p.y} did nothing: a box is open (${JSON.stringify((await box(t)).slice(0, 80))}, mode ${await t.ev('window.__game.mode')})`, steps };
     if (q.x === p.x && q.y === p.y && q.map === p.map) { block.add((p.x + dx) + ',' + (p.y + dy)); if (++bumped > bumps) return { ok: false, why: `the arrow ${d} at ${p.x},${p.y} on ${p.map} did not move Rowan ${bumped} times`, steps }; }
     else steps++;

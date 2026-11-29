@@ -1,7 +1,7 @@
 {
  "sheet": 2,
  "chapter": "P",
- "script": "story/PROLOGUE-SCRIPT.md",
+ "script": "tools/story/tests/data/PROLOGUE-SCRIPT-proof.md",
  "note": "The Prologue as data, from the approved script (story/PROLOGUE-SCRIPT.md). Scenes 0-3 (the proof, design D9a: compiled against the CK96A build it gives card CK-148's data, chunks 373-375). Scenes 4-7 come with the trial (D9b).",
  "scenes": [
   {

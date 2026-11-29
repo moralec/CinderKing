@@ -16,7 +16,16 @@ book prints. The note lines are not book text.
 
 ---
 
+- id: book-aldermoor
+- title: A Child's History of Aldermoor
+- note: A small schoolbook with a cracked spine.
+- status: approved 2026-11-27 (CK-164: "this mockup is approved"; the draft approved with its pictures)
+
+---
+
 ## 1. The Star That Fell
+
+![star-that-fell](../../game-v2/assets/books/star-that-fell.png)
 
 *APPROVED 26 Nov, unchanged. Draws on: TALES 1; LORE history "Before reckoning".*
 
@@ -27,6 +36,8 @@ The desert clans say tall people walked out of the glass, with eyes like the ins
 The scholars of Highmarrow say only that a star fell, and that its iron would melt in no forge. Whoever held it became a king.
 
 ## 2. The Spires in the Sand
+
+![spires-in-the-sand](../../game-v2/assets/books/spires-in-the-sand.png)
 
 *NEW. Draws on: TALES 1 (three nights, burning green; pale spires; tombs made before they died); LORE areas Sunspire Oasis and Sepulchre of Sand; COMPENDIUM Sunspire Oasis and myths table.*
 
@@ -48,13 +59,17 @@ Some say they are only waiting. Others say that is just a story for the end of a
 
 ## 3. The Barrow Kings
 
+![barrow-kings](../../game-v2/assets/books/barrow-kings.png)
+
 *APPROVED 26 Nov, unchanged. Draws on: TALES 1; LORE history "the barrow kings".*
 
 After the Star-Kings came the barrow kings of the green north. They were buried in the hills with their gold and their horses.
 
-The book says they sleep.
+They sleep.
 
 ## 4. The Dwarves of Karn Doruhl
+
+![dwarves-of-karn-doruhl](../../game-v2/assets/books/dwarves-of-karn-doruhl.png)
 
 *NEW. Draws on: LORE areas Karn Doruhl and Stonejaw Pass; LORE gods (Drevan); COMPENDIUM Karn Doruhl, the Great Forge, the gods' table (the first spark), Master Smith Brannoc; TALES 1 (grain for iron and good counsel); TALES outline 2 (the unpaid blade).*
 
@@ -72,19 +87,22 @@ For hundreds of years the dwarves traded with the men of the south. Men brought 
 
 The dwarves believe every debt is paid in the end. They write down every one, and they never cross one out until it is paid.
 
-Ask a dwarf about the old kings of men, and you may hear a grumble about a sword that was never paid for. It is best, the book says, not to ask twice.
+Ask a dwarf about the old kings of men, and you may hear a grumble about a sword that was never paid for. It is best not to ask twice.
 
 ## 5. Thornreach, the Kingdom of Roads
+
+![thornreach-kingdom-of-roads](../../game-v2/assets/books/thornreach-kingdom-of-roads.png)
 
 *APPROVED 26 Nov, unchanged. Draws on: TALES 1; LORE history "Thornreach rises".*
 
 Then came Thornreach: a ford, a fortress, and then a kingdom of roads. It paved the way from the sea to the mountains, and on every hill along the roads it built a stone beacon, so that a fire lit at the edge of the world could reach the capital before morning.
 
-For six hundred years, the book says, a traveller could walk from Saltmere to the ice and sleep safe every night.
+For six hundred years a traveller could walk from Saltmere to the ice and sleep safe every night.
 
-The last page has been torn out.
 
 ## 6. The Night of Ash
+
+![night-of-ash](../../game-v2/assets/books/night-of-ash.png)
 
 *NEW. Draws on: TALES 3 (the last night of summer, the gardens and lanterns, the music at Pinewatch, the beacons passed, the throne-room stair, the forty knights, the dragon's first wound, the champion carries the blade out, ash at sunrise); LORE history "0, the Night of Ash"; LORE areas Emberscar Badlands and Ashfall Reach. Leaves out the gate.*
 
@@ -96,7 +114,7 @@ A little after midnight, far in the north, a beacon was lit. Then the next one, 
 
 It was a dragon, red as a coal, and bigger than the king's hall.
 
-The dragon burned Thornreach in one night. The palace roof fell in before dawn. The king stood on the stair of his throne room with forty knights and a sword the dwarves had made him. The sword was called Winter's Tooth, and with it, the book says, the dragon was made to bleed for the first time.
+The dragon burned Thornreach in one night. The palace roof fell in before dawn. The king stood on the stair of his throne room with forty knights and a sword the dwarves had made him. The sword was called Winter's Tooth, and with it the dragon was made to bleed for the first time.
 
 The king did not live to see the morning. His champion carried the sword out of the burning city.
 
@@ -108,9 +126,11 @@ That is why we call it the Night of Ash.
 
 ## 7. The Champion and the Mountain
 
+![champion-and-mountain](../../game-v2/assets/books/champion-and-mountain.png)
+
 *NEW. Draws on: LORE history "1-12 AB"; TALES 5 (Hollis: the hunt up the Emberscar, the fight at Cindermaw, the blade broken in three, the Cindergate; died on the mountain or came home); COMPENDIUM people (the Champion); LORE area The Cindergate. Never names or describes the champion.*
 
-The dragon did not stay in the ruins. It flew north, to the fire mountain at the end of the world. The mountain is called Cindermaw. It is a long way from here, and that is a good thing, the grown-ups say.
+The dragon did not stay in the ruins. It flew north, to the fire mountain at the end of the world. The mountain is called Cindermaw. It is very far away.
 
 The champion followed it.
 
@@ -118,7 +138,7 @@ Every village tells this part its own way. Some say the hunt took seven years. O
 
 There, at the mouth of Cindermaw, the champion fought the dragon.
 
-The book says the champion drove Winter's Tooth deep into the dragon. The dragon roared, and the great sword broke in three pieces. Then the dragon crawled down into the mountain, hurt, and it has not come out since.
+The champion drove Winter's Tooth deep into the dragon. The dragon roared, and the great sword broke in three pieces. Then the dragon crawled down into the mountain, hurt, and it has not come out since.
 
 The lords who were left after the Burning built a wall of stone across the road below the mountain, to keep the dragon in. They called it the Cindergate. Soldiers kept watch on it for a long time.
 
@@ -126,9 +146,11 @@ On some nights, people say, Cindermaw smokes. The grown-ups say that is only the
 
 No one knows what happened to the champion after that. Some say the champion died on the mountain. Others say the champion came home and lived quietly to a great age.
 
-The book does not know. It says only that we should remember the champion, whoever it was, when we see the mountain smoke.
+Nobody knows. Remember the champion, whoever it was, when you see the mountain smoke.
 
 ## 8. The Years After the Burning
+
+![years-after-burning](../../game-v2/assets/books/years-after-burning.png)
 
 *NEW. Draws on: LORE history (years After the Burning; 1-12 AB Highmarrow raised; c. 200 AB the Lantern Society; c. 270 AB the Combine); LORE "Brindlemere and Thornwood in the past" (villages on the road fed the survivors; Thornreach's dead carried to Thornwood); LORE area Thornreach Ruins; COMPENDIUM Highmarrow, the Roofless Hall, the founders.*
 
@@ -147,6 +169,8 @@ About two hundred years after the Burning, three scholars of Highmarrow began to
 Not so long ago, the merchants of Saltmere bought out the old harbour guilds and became the Saltmere Combine.
 ## 9. The Gods and Their Days
 
+![gods-and-their-days](../../game-v2/assets/books/gods-and-their-days.png)
+
 *NEW. Draws on: LORE "The gods" and the author's answer 1 (the gods are distant); COMPENDIUM III (the gods' table and holy days), II (the chapel's dawn bell); LORE area Larkspur Fields (Aurelan's flower). Leaves out the Quiet Night and the Grey Cantor.*
 
 The gods are far away. No one has ever seen one, and they do not answer when you call them. But the grown-ups say they listen, and so we keep their days.
@@ -159,9 +183,11 @@ Drevan Underhill is the Forge-Father of the dwarves. He keeps craft and stone. S
 
 Ysolde of the Tides is the Moon on the water. She keeps sailors, and secrets. The people of Saltmere and the fen-folk keep her day at every full moon.
 
-A promise made to a god should be kept. A secret told to Ysolde should be kept too, the book says, even from your best friend.
+A promise made to a god should be kept. A secret told to Ysolde should be kept too, even from your best friend.
 
 ## 10. The Cold North
+
+![cold-north](../../game-v2/assets/books/cold-north.png)
 
 *NEW. Draws on: LORE areas Frostfang Shore, Rimewater Glacier, Stonejaw Pass, Pinewatch, Hollowhorn Hills, Greywether Moor, Mount Cindermaw; COMPENDIUM V (the white wyrm) and VI (the moor lights: unknown).*
 
@@ -183,6 +209,8 @@ Children who live near the moor are told never to follow the lights, whatever th
 
 ## 11. The Heartland and the Sea
 
+![heartland-and-sea](../../game-v2/assets/books/heartland-and-sea.png)
+
 *NEW. Draws on: LORE areas Gullcry Cliffs, Wrecker's Coast, Saltmere, Larkspur Fields, Highmarrow, Gallows Heath, Brindlemere, Mistral Downs; COMPENDIUM Saltmere, Highmarrow, Brindlemere; COMPENDIUM V (the sea hag, the Redcaps).*
 
 In the middle of the map is the heartland, where most people live.
@@ -202,6 +230,8 @@ In the south-west, on the old road, are small villages with a pond and a chapel.
 Past the villages, the caravan road runs across the Mistral Downs toward the desert.
 
 ## 12. The Fens and the Far South
+
+![fens-and-far-south](../../game-v2/assets/books/fens-and-far-south.png)
 
 *NEW. Draws on: LORE areas Blackmire, Willowfen, Autumn Hollow, Oldking Barrows, Redrock Canyon, Scorpion Flats, Glasswind Dunes, Mangrove Maze, Emerald Deep, Serpent's Rest, Bonewhite Wastes; COMPENDIUM VI (the barrow kings do not always sleep). Leaves out the Drowned Shrine and the Fallen Star Crater.*
 

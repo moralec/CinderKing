@@ -1,7 +1,7 @@
 {
  "texts": 1,
- "received": "Rowan received {items}.",
- "quest_added": "Quest added: {name}",
+ "received": "Rowan received [{items}].",
+ "quest_added": "Quest added: [{name}]",
  "level_up": "Rowan is now level {level}.",
  "saved": "Game saved.",
  "menu": {
@@ -19,7 +19,8 @@
    "A tale",
    "of",
    "Aldermoor"
-  ]
+  ],
+  "controls": "Controls"
  },
  "credits": [
   "The Cinder King",
@@ -236,5 +237,19 @@
   "found": "You find {items}.",
   "level": "Lv {level}",
   "ac": "AC {ac}"
- }
+ },
+ "controls": [
+  "Controls",
+  "",
+  "          Keyboard     Game pad",
+  "",
+  "Move      Arrow keys   D-pad",
+  "A         Z or Space   A",
+  "B         X or Esc     B",
+  "START     Enter        Start",
+  "",
+  "A      talk, look, pick up, choose",
+  "B      back, close",
+  "START  the menu"
+ ]
 }

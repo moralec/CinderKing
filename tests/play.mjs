@@ -195,7 +195,8 @@ export default function (suite, ctx) {
       const s = await S(), tk = talkOf(D, 'old-hollis', s); need(tk && tk.replies, `Old Hollis has no talk with replies now (${JSON.stringify(tk && tk.when)})`);
       const sit = tk.replies.find((r) => r.say === 'Sit down'); need(sit, 'Old Hollis offers no "Sit down"');
       await faceAt(placeOf(D, 'old-hollis', s)); await t.A(120);
-      const pages = await readTalk(t, { stop: (txt) => tk.replies.every((r) => squash(txt).includes(squash(r.say))) });
+      // only the replies shown now: the penny answer waits for the penny (29 Nov)
+      const pages = await readTalk(t, { stop: (txt) => repliesNow(tk, s, model.asked).every((r) => squash(txt).includes(squash(r.say))) });
       const miss = missing(pages, tk.greet || []); need(!miss.length, `Old Hollis did not say ${JSON.stringify(miss[0])}`);
       await cursorTo('Sit down'); await t.A(120);
       const tale = await readTalk(t, { max: 40 }); const m = missing(tale, sit.pages || []);
@@ -204,7 +205,7 @@ export default function (suite, ctx) {
       return `${tale.length} pages`; });
     await step('Orwyn\'s replies while the search is on', async () => { await talk('orwyn', { replies: 'all' }); });
     await step('Pella\'s replies while the search is on', async () => { await talk('pella-thrushcombe', { replies: 'all' }); });
-    const finds = (P.things || []).filter((x) => (x.says || []).some((e) => e.once && JSON.stringify(e.do || []).includes('"advance"')));
+    const finds = (P.things || []).filter((x) => (x.says || []).some((e) => e.once && (e.do || []).some((d) => d.quest === 'lost-things' && d.to === 'advance')));
     for (const th of finds) await step(`the find: ${th.id}`, async () => { const s0 = await S(), st0 = (s0.quests['lost-things'] || {}).stage;
       const { pages } = await useThing(th.id); const s1 = await S();
       need((s1.quests['lost-things'] || {}).stage === st0 + 1, `${th.id}: lost-things went from stage ${st0} to ${(s1.quests['lost-things'] || {}).stage}`);

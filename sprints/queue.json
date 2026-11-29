@@ -1029,5 +1029,188 @@
   "retries": 0,
   "stop_on_fail": true,
   "start_dir": "/home/moralec/Work/CinderKing/game-v2"
+ },
+ {
+  "round": "V2BP",
+  "folder": "v2-book-pics",
+  "theme": "engine v2: a book opened from the shelf loads its own pictures",
+  "steps": [
+   862
+  ],
+  "needs": [],
+  "check": "for t in plans/v2-book-pics/tests/step-*.mjs; do node $t || exit 1; done",
+  "cap": 60,
+  "retries": 0,
+  "stop_on_fail": true,
+  "start_dir": "/home/moralec/Work/CinderKing/game-v2"
+ },
+ {
+  "round": "V2HT",
+  "folder": "v2-help-tab",
+  "theme": "engine v2: the (i) help tab above Rowan's thought (option B)",
+  "steps": [
+   863
+  ],
+  "needs": [],
+  "check": "for t in plans/v2-help-tab/tests/step-*.mjs; do node $t || exit 1; done",
+  "cap": 60,
+  "retries": 0,
+  "stop_on_fail": true,
+  "start_dir": "/home/moralec/Work/CinderKing/game-v2"
+ },
+ {
+  "round": "V2HU",
+  "folder": "v2-hud-back",
+  "theme": "engine v2: the HUD comes back with the walk",
+  "steps": [
+   866
+  ],
+  "needs": [],
+  "check": "for t in plans/v2-hud-back/tests/step-*.mjs; do node $t || exit 1; done",
+  "cap": 60,
+  "retries": 0,
+  "stop_on_fail": true,
+  "start_dir": "/home/moralec/Work/CinderKing/game-v2"
+ },
+ {
+  "round": "V2AR",
+  "folder": "v2-arrow-near",
+  "theme": "engine v2: the arrow for anything beside Rowan, doors into rooms",
+  "steps": [
+   864,
+   865
+  ],
+  "needs": [],
+  "check": "for t in plans/v2-arrow-near/tests/step-*.mjs; do node $t || exit 1; done",
+  "cap": 60,
+  "retries": 0,
+  "stop_on_fail": true,
+  "start_dir": "/home/moralec/Work/CinderKing/game-v2"
+ },
+ {
+  "round": "V2PK",
+  "folder": "v2-packs",
+  "theme": "engine v2: every chapter's pack merged into one (piece 4)",
+  "steps": [
+   868
+  ],
+  "needs": [],
+  "check": "for t in plans/v2-packs/tests/step-*.mjs; do node $t || exit 1; done",
+  "cap": 60,
+  "retries": 0,
+  "stop_on_fail": true,
+  "start_dir": "/home/moralec/Work/CinderKing/game-v2"
+ },
+ {
+  "round": "V2CU",
+  "folder": "v2-chapter",
+  "theme": "engine v2: the current chapter, chapter:<id> (piece 4)",
+  "steps": [
+   869
+  ],
+  "needs": [],
+  "check": "for t in plans/v2-chapter/tests/step-*.mjs; do node $t || exit 1; done",
+  "cap": 60,
+  "retries": 0,
+  "stop_on_fail": true,
+  "start_dir": "/home/moralec/Work/CinderKing/game-v2"
+ },
+ {
+  "round": "V2SN",
+  "folder": "v2-seen",
+  "theme": "engine v2: a book chapter read and a fight ended recorded (piece 5a)",
+  "steps": [
+   870
+  ],
+  "needs": [],
+  "check": "for t in plans/v2-seen/tests/step-*.mjs; do node $t || exit 1; done",
+  "cap": 60,
+  "retries": 0,
+  "stop_on_fail": true,
+  "start_dir": "/home/moralec/Work/CinderKing/game-v2"
+ },
+ {
+  "round": "V2TX",
+  "folder": "v2-textblock",
+  "theme": "engine v2: the text block part (piece 6)",
+  "steps": [
+   871
+  ],
+  "needs": [],
+  "check": "for t in plans/v2-textblock/tests/step-*.mjs; do node $t || exit 1; done",
+  "cap": 60,
+  "retries": 0,
+  "stop_on_fail": true,
+  "start_dir": "/home/moralec/Work/CinderKing/game-v2"
+ },
+ {
+  "round": "V2LK",
+  "folder": "v2-looks",
+  "theme": "engine v2: two message looks (Rowan's face on the right; the game-message box)",
+  "steps": [
+   872
+  ],
+  "needs": [],
+  "check": "for t in plans/v2-looks/tests/step-*.mjs; do node $t || exit 1; done",
+  "cap": 60,
+  "retries": 0,
+  "stop_on_fail": true,
+  "start_dir": "/home/moralec/Work/CinderKing/game-v2"
+ },
+ {
+  "round": "V2CT",
+  "folder": "v2-controls",
+  "theme": "engine v2: the Controls page on the title",
+  "steps": [
+   873
+  ],
+  "needs": [],
+  "check": "for t in plans/v2-controls/tests/step-*.mjs; do node $t || exit 1; done",
+  "cap": 60,
+  "retries": 0,
+  "stop_on_fail": true,
+  "start_dir": "/home/moralec/Work/CinderKing/game-v2"
+ },
+ {
+  "round": "V2LF",
+  "folder": "v2-looks-fix",
+  "theme": "engine v2: old layouts still draw a no-speaker page",
+  "steps": [
+   874
+  ],
+  "needs": [],
+  "check": "for t in plans/v2-looks-fix/tests/step-*.mjs; do node $t || exit 1; done",
+  "cap": 60,
+  "retries": 0,
+  "stop_on_fail": true,
+  "start_dir": "/home/moralec/Work/CinderKing/game-v2"
+ },
+ {
+  "round": "V2CN",
+  "folder": "v2-opened",
+  "theme": "engine v2: a searched container shows its opened picture",
+  "steps": [
+   875
+  ],
+  "needs": [],
+  "check": "for t in plans/v2-opened/tests/step-*.mjs; do node $t || exit 1; done",
+  "cap": 60,
+  "retries": 0,
+  "stop_on_fail": true,
+  "start_dir": "/home/moralec/Work/CinderKing/game-v2"
+ },
+ {
+  "round": "V2LF2",
+  "folder": "v2-looks-fix",
+  "theme": "engine v2: old layouts still draw a no-speaker page (again: its step test now stands alone)",
+  "steps": [
+   874
+  ],
+  "needs": [],
+  "check": "for t in plans/v2-looks-fix/tests/step-*.mjs; do node $t || exit 1; done",
+  "cap": 60,
+  "retries": 0,
+  "stop_on_fail": true,
+  "start_dir": "/home/moralec/Work/CinderKing/game-v2"
  }
 ]

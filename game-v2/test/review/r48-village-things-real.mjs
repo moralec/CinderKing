@@ -1,7 +1,7 @@
 // r48: the village's things to look at (the author, 28 Nov: "map secondary elements in the map (the well, the fields, etc) and have an
 // option to interact with them. Same exactly as the signposts"; wired 28 Nov, to review). From New game, for each thing of
 // story/drafts/SCENERY.md: Rowan put on the cell he faces it from, facing it; A draws its first page (from the pack); A to the end
-// closes the box. Real game, headless Chromium. Run from game-v2/: node test/review/r48-village-things-real.mjs
+// closes the box (the first look is Rowan's thought alone, a `do` say, since 28 Nov). Real game, headless Chromium. Run from game-v2/: node test/review/r48-village-things-real.mjs
 import { harness } from './_lib.mjs';
 import { openReal } from './_game.mjs';
 const T = harness('review-r48-village-things-real');
@@ -16,7 +16,7 @@ try {
   for (const [id, x, y, facing] of AT) {
     await g.ev(`await __main.engine.walk.enter({ map: 'brindlemere', x: ${x}, y: ${y}, facing: '${facing}' }, null); return true;`);
     await g.idle(5000);
-    const want = await g.ev(`const t = __main.engine.content.pack.things.find((x) => x.id === '${id}'); const pg = t && t.says[0].pages[0]; return pg && (pg.text || pg);`);
+    const want = await g.ev(`const t = __main.engine.content.pack.things.find((x) => x.id === '${id}'); const e = t && t.says[0]; const said = e && (e.pages || ((e.do || []).find((d) => d.say) || {}).say); const pg = said && said[0]; return pg && (pg.text || pg);`);
     T.must(!!want, `the pack has the thing ${id} with words`);
     await g.press('Space'); await g.wait(500);
     const box = await g.ev(`return __main.engine.text.drawn().filter((t) => t.layer === 'box').map((t) => t.text).join(' ');`);

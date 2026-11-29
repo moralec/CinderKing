@@ -25,7 +25,10 @@ let top = walkMode, busy = false, rowan = { x: 10, y: 10, facing: 'up' };
 const occupants = {};   // "x,y" -> {kind, id}
 const mapData = { id: 'town', counters: [{ x: 3, y: 4 }] };
 const engine = {
-  config: { TILE: 16 }, content: { layouts: { hint: L } }, draw,
+  config: { TILE: 16 }, content: { layouts: { hint: L }, game: { maps: [] },   // game.maps: the rooms a door can lead into (V2AR, 28 Nov); none here
+    // a thing shows the arrow only when it has something to say now (V2AR): the well and the box each have a line
+    pack: { things: [{ id: 'well', says: [{ pages: ['The village well.'] }] }, { id: 'box', says: [{ pages: ['A box.'] }] }], quests: {} } },
+  state: { used: [], flags: {} }, draw,
   clock: { now: () => now },
   input: { top: () => top },
   walk: { mode: walkMode, busy: () => busy },
@@ -74,13 +77,20 @@ must(same(pixels(), expect(11 * 16 + 8 - cam.x, 10 * 16 + 16 + L.person_dy - cam
 // 7. the four facings: down and left
 occupants['10,11'] = { kind: 'thing', id: 'box', solid: true }; rowan = { x: 10, y: 10, facing: 'down' }; h.update();
 must(same(pixels(), expect(10 * 16 + 8 - cam.x, 11 * 16 + L.thing_dy - cam.y)), 'facing down at a thing: over that thing');
-rowan = { x: 10, y: 10, facing: 'left' }; h.update(); must(shown().length === 0, 'facing left at nothing: hidden');
+// since V2AR (28 Nov, the author: arrows "once you step on any square adjacent"): facing away, the box beside him still has its arrow
+rowan = { x: 10, y: 10, facing: 'left' }; h.update();
+// the well (up), Pella (right) and the box (down) are all beside him: the first in the order up, right, down, left wins: the well
+must(same(pixels(), expect(10 * 16 + 8 - cam.x, 9 * 16 + L.thing_dy - cam.y)), 'facing left, things beside him: the arrow over the first of them, up first (V2AR)');
+delete occupants['10,9']; h.update();
+must(same(pixels(), expect(11 * 16 + 8 - cam.x, 10 * 16 + 16 + L.person_dy - cam.y)), 'without the well: over Pella, on his right (V2AR)');
+delete occupants['11,10']; delete occupants['10,11']; h.update(); must(shown().length === 0, 'facing left at nothing, nothing beside him: hidden');
 // 8. a counter cell (nobody on it): the arrow over the counter
 rowan = { x: 3, y: 5, facing: 'up' }; h.update();
 must(same(pixels(), expect(3 * 16 + 8 - cam.x, 4 * 16 + L.thing_dy - cam.y)), `facing a counter cell: the arrow over it (got ${show(pixels())})`);
 // 9. Rowan himself is never a target (a stand-in that reports him on the faced cell)
 occupants['3,4'] = { kind: 'person', id: 'rowan', solid: true }; h.update();
-must(shown().length > 0 && same(pixels(), expect(3 * 16 + 8 - cam.x, 4 * 16 + L.thing_dy - cam.y)), 'a cell reported as Rowan\'s own is not a person to point at (the counter still is)');
+// (V2AR: a counter counts only with nobody on it, so this stand-in hides the counter's arrow; Rowan is still never pointed at as a person)
+must(!same(pixels(), expect(3 * 16 + 8 - cam.x, 4 * 16 + 16 + L.person_dy - cam.y)), 'a cell reported as Rowan\'s own is not a person to point at');
 delete occupants['3,4']; mapData.counters = []; h.update(); must(shown().length === 0, 'no counter, nobody: hidden');
 // 10. no walk mode yet (before New game): hidden, no throw
 const h2 = createHint({ ...engine, walk: undefined }); let threw = null; try { h2.update(); } catch (e) { threw = e; }

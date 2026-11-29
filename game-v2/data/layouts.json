@@ -125,6 +125,29 @@
       "back": "#101810",
       "alpha": 0.8
     },
+    "help": {
+      "note": "The (i) help tab (author, 28 Nov, option B of board/designs/help-popup/): what to press, on a dark tab above the talk box while a say that carries `help` is shown; the same A closes both. x, w: the tab; gap: between its bottom and the box's 2 px edge; pad: above and below its rows; rows `row` apart, at most `cols` letters, at text_x inside the tab; the badge: a gold disc `size` across at badge.x, its letter centred",
+      "x": 40,
+      "w": 240,
+      "gap": 4,
+      "pad": 4,
+      "row": 11,
+      "cols": 26,
+      "text_x": 23,
+      "fill": "#203020",
+      "alpha": 0.9,
+      "edge": "#587058",
+      "radius": 3,
+      "ink": "#f8f8e8",
+      "badge": {
+        "x": 6,
+        "size": 12,
+        "fill": "#f8e070",
+        "edge": "#8a4a1c",
+        "ink": "#203020",
+        "text": "i"
+      }
+    },
     "measure": {
       "cols_beside": 28,
       "cols_wide": 37,
@@ -140,6 +163,18 @@
       "min_height": 44,
       "bottom": 236,
       "top_min": 4
+    },
+    "game": {
+      "note": "every message with no speaker (how to play, received, quest added, XP, level up): one dark box, white text, words in [brackets] yellow (the author, 29 Nov: \"one consistent look for the system messages ... the yellows as highlights and white text as normal text\"; board/designs/message-looks/)",
+      "fill": "#101810",
+      "edge": "#587058",
+      "alpha": 0.92,
+      "ink": "#f8f8f8",
+      "mark": "#f8d850"
+    },
+    "hero_face": {
+      "note": "Rowan's face is on the right of the same box (the author, 29 Nov: \"the only difference between the two will be the position of the picture\"); his rows start at wide_x",
+      "x": 247
     }
   },
   "menu": {
@@ -608,6 +643,10 @@
       "book-dwarven-grammar": [
         "#5a5048",
         "#38302a"
+      ],
+      "book-brindlemere-rolls": [
+        "#7a3b2a",
+        "#4a2218"
       ]
     },
     "shelf": {

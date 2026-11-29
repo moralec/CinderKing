@@ -21,7 +21,7 @@ try {
   let p = await where();
   T.must(p.map === 'maren-cottage' && p.x === 7 && p.y === 9, `the arrow ${dir} into Brindlemere's maren door leads into maren-cottage at 7,9 (at ${JSON.stringify(p)})`);
   if (p.map === 'maren-cottage') {
-    const firstPage = (id) => g.ev(`const t = __main.engine.content.pack.things.find((x) => x.id === '${id}'); const pg = t && t.says[0].pages[0]; return pg && (pg.text || pg);`);
+    const firstPage = (id) => g.ev(`const t = __main.engine.content.pack.things.find((x) => x.id === '${id}'); const pg = t && (t.says[0].pages ? t.says[0].pages[0] : t.says[0].do.find((d) => d.say).say[0]); return pg && (pg.text || pg);`);
     for (const [id, steps, at] of [
       ['maren-painting', [['up', 6], ['left', 2], ['up', 1]], { x: 5, y: 2 }],
       ['maren-hearth', [['down', 1], ['right', 5]], { x: 10, y: 3 }],

@@ -22,7 +22,7 @@ TOP = {"sheet", "chapter", "script", "scenes", "note", "quotable", "books"}
 # "chapters": [{"title", "text"}]}]}, every string a quote (of a quotable text) like the rest of the sheet. A chapter may give
 # "paras" (its paragraphs, a list) in place of "text", and "pic": the slug of its picture (game-v2/dev/book-pics/<slug>.png; card V2BR).
 BOOKS = {"ask", "back", "mark", "list"}
-BOOK = {"id", "title", "note", "chapters"}
+BOOK = {"id", "title", "note", "chapters", "draft"}
 CHAPTER = {"title", "text", "paras", "pic"}
 SCENE = {"scene", "title", "people", "quests", "gives_quest", "things", "items", "journal", "gates", "locks", "events",
          "defer", "omit", "generated", "note"}
@@ -108,6 +108,11 @@ def validate(sh):
             if not isinstance(b.get("id"), str) or not b["id"] or b["id"] in ids:
                 errs.append(f"{PB}: \"id\" missing or twice")
             ids.add(b.get("id"))
+            if "draft" in b:
+                # design systems-before-ch1, piece 1: the book lives in its draft (tools/story/bookdraft.py reads it)
+                if set(b) != {"id", "draft"} or not isinstance(b["draft"], str) or not b["draft"].startswith("story/drafts/BOOK-"):
+                    errs.append(f"{PB}: a book with a draft has only \"id\" and \"draft\" (story/drafts/BOOK-<n>-<name>.md)")
+                continue
             for k in ("title", "note"):
                 if k in b:
                     string_value(b[k], f"{PB}.{k}")
