@@ -110,7 +110,7 @@ export function createTalk(engine) {
     // For game messages, always at wide_x.
     const nameInk = name != null && layout.name_ink ? hex(layout.name_ink) : ink;
     const isHero = who === cast.hero.id;
-    if (isGame) {
+    if (isGame && G) {
       // Game message: process all rows together so brackets spanning rows work correctly.
       const ink = hex(G.ink);
       const mark = hex(G.mark);
