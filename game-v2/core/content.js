@@ -49,29 +49,40 @@ async function loadContent(getJson) {
   for (const k of FILES) pathOf(f[k], 'files.' + k);
   for (const k of SRD) pathOf(f.srd && f.srd[k], 'files.srd.' + k);
   if (!Array.isArray(game.packs) || !game.packs[0]) throw ContentError(`${GAME}: packs is missing`, GAME, 'packs');
-  const packPath = pathOf(game.packs[0].file, 'packs.0.file');
+  for (let i = 0; i < game.packs.length; i++) {
+    pathOf(game.packs[i].file, `packs.${i}.file`);
+  }
   if (!Array.isArray(game.maps)) throw ContentError(`${GAME}: maps is missing`, GAME, 'maps');
   const at = game.start && game.start.at;
   if (typeof at !== 'string' || !at.includes('#')) throw ContentError(`${GAME}: start.at is ${JSON.stringify(at)}, not "map#place"`, GAME, 'start.at');
 
-  // 3. Read the files, the SRD's three and the first pack
+  // 3. Read the files, the SRD's three, and every pack
   const got = {};
   for (const k of FILES) got[k] = await _load(getJson, f[k]);
   const srd = {};
   for (const k of SRD) srd[k] = await _load(getJson, f.srd[k]);
-  const pack = await _load(getJson, packPath);
+  const packs = [];
+  for (let i = 0; i < game.packs.length; i++) {
+    packs.push(await _load(getJson, game.packs[i].file));
+  }
 
   // 4. Version checks on files that have versions
   for (const k of VERSIONED) _checkVersion(got[k], f[k], k);
-  _checkVersion(pack, packPath, 'pack');
+  for (let i = 0; i < packs.length; i++) {
+    _checkVersion(packs[i], game.packs[i].file, 'pack');
+  }
 
-  // 5. The start map must be one of the maps
+  // 5. Merge every pack into one
+  const pack = _mergePacks(packs, game.packs);
+  const chapters = game.packs.map((p) => p.chapter);
+
+  // 6. The start map must be one of the maps
   const startMap = at.split('#')[0];
   if (!game.maps.includes(startMap)) {
     throw ContentError(`${GAME}: start.at names the map "${startMap}", which is not in maps`, GAME, 'start.at');
   }
 
-  // 6. Items as one table by id (A5): SRD items, then story items, story replaces SRD on the same id
+  // 7. Items as one table by id (A5): SRD items, then story items, story replaces SRD on the same id
   const items = {};
   _addItems(items, srd.items && srd.items.items, f.srd.items, 'items');
   _addItems(items, got.items.list, f.items, 'list');
@@ -91,8 +102,98 @@ async function loadContent(getJson) {
     defeat: got.defeat,
     srd,
     pack,
+    chapters,
     maps: {},
   };
+}
+
+/**
+ * Merge every pack into one. Start with a copy of the first pack, then each later pack in order.
+ * Scalar keys (start, pack, chapter, title, ...): first pack wins.
+ * Lists: concatenate. For flags, skip duplicates. For other lists with id, error on duplicate.
+ * Plain objects (talks, quests, texts, ...): merge by key. For talks, join the lists. For others, error on duplicate key.
+ * Keys only in later packs: take as-is.
+ * @param {Array<Object>} packs
+ * @param {Array<Object>} packMeta
+ * @returns {Object}
+ */
+function _mergePacks(packs, packMeta) {
+  // Start with a deep copy of the first pack
+  const merged = JSON.parse(JSON.stringify(packs[0]));
+
+  for (let i = 1; i < packs.length; i++) {
+    const later = packs[i];
+    const laterPath = packMeta[i].file;
+
+    for (const key of Object.keys(later)) {
+      const laterVal = later[key];
+
+      // Scalar keys or start: first pack wins
+      if (key === 'start' || !Array.isArray(laterVal) && typeof laterVal !== 'object' || laterVal === null) {
+        if (!merged.hasOwnProperty(key)) {
+          merged[key] = laterVal;
+        }
+        continue;
+      }
+
+      // Lists
+      if (Array.isArray(laterVal)) {
+        if (!merged.hasOwnProperty(key)) {
+          merged[key] = JSON.parse(JSON.stringify(laterVal));
+          continue;
+        }
+        // flags: skip duplicates
+        if (key === 'flags') {
+          for (const item of laterVal) {
+            if (!merged[key].includes(item)) {
+              merged[key].push(item);
+            }
+          }
+          continue;
+        }
+        // Other lists: join, but check for duplicate ids
+        for (const item of laterVal) {
+          if (item && typeof item === 'object' && item.id !== undefined) {
+            const found = merged[key].find((m) => m && m.id === item.id);
+            if (found) {
+              throw ContentError(`${laterPath}: ${key} has the id "${item.id}", already in an earlier pack`, laterPath, key);
+            }
+          }
+          merged[key].push(JSON.parse(JSON.stringify(item)));
+        }
+        continue;
+      }
+
+      // Plain objects (talks, quests, texts, scenes, doors, ...
+      if (typeof laterVal === 'object' && laterVal !== null) {
+        if (!merged.hasOwnProperty(key)) {
+          merged[key] = JSON.parse(JSON.stringify(laterVal));
+          continue;
+        }
+        // talks: join the lists
+        if (key === 'talks') {
+          for (const person of Object.keys(laterVal)) {
+            if (!merged[key].hasOwnProperty(person)) {
+              merged[key][person] = JSON.parse(JSON.stringify(laterVal[person]));
+            } else {
+              merged[key][person] = merged[key][person].concat(JSON.parse(JSON.stringify(laterVal[person])));
+            }
+          }
+          continue;
+        }
+        // Other objects: merge by key, error on duplicate
+        for (const id of Object.keys(laterVal)) {
+          if (merged[key].hasOwnProperty(id)) {
+            throw ContentError(`${laterPath}: ${key} has the id "${id}", already in an earlier pack`, laterPath, key);
+          }
+          merged[key][id] = JSON.parse(JSON.stringify(laterVal[id]));
+        }
+        continue;
+      }
+    }
+  }
+
+  return merged;
 }
 
 // Put a file's list of item records into the table; a record without an id cannot be found again, so it is an error.
