@@ -1297,5 +1297,21 @@
   "retries": 0,
   "stop_on_fail": true,
   "start_dir": "/home/moralec/Work/CinderKing/game-v2"
+ },
+ {
+  "round": "V2OP",
+  "folder": "v2-item-openers",
+  "theme": "engine v2: the item screen opened as My bag, buy, sell and a container (pages/bag.js, trade.js, loot.js)",
+  "steps": [
+   885,
+   886,
+   887
+  ],
+  "needs": [],
+  "check": "for t in plans/v2-item-openers/tests/step-*.mjs; do node $t || exit 1; done",
+  "cap": 90,
+  "retries": 0,
+  "stop_on_fail": true,
+  "start_dir": "/home/moralec/Work/CinderKing/game-v2"
  }
 ]

@@ -9,7 +9,8 @@
   "gear": "Gear",
   "sheet": "Party",
   "journal": "Quest",
-  "save": "Save"
+  "save": "Save",
+  "bag": "Items"
  },
  "title": {
   "new": "New game",
@@ -70,7 +71,8 @@
   "gear": "What you wear.",
   "items": "What you carry.",
   "journal": "Where you are in your quests.",
-  "save": "Save the game."
+  "save": "Save the game.",
+  "bag": "What you carry."
  },
  "journal": {
   "title": "Quest",
@@ -265,5 +267,57 @@
   "keys_gap": "   ",
   "back": "back",
   "yes_no": "A yes   B no"
+ },
+ "bag": {
+  "note": "My bag (pages/bag.js, step 885): what he carries and is not wearing",
+  "title": "MY BAG",
+  "gold": "{gold} gp",
+  "count": "{n} things",
+  "one": "1 thing",
+  "many": "{name} x{n}",
+  "drank": "HP {hp}/{max}.",
+  "verbs": {
+   "drink": "drink",
+   "read": "read",
+   "wear": "wear",
+   "wield": "wear"
+  }
+ },
+ "trade": {
+  "note": "buying and selling (pages/trade.js, step 886): one talk reply each",
+  "titles": {
+   "fenn-store": "FENN'S STORE"
+  },
+  "buy_title": "ON SALE",
+  "sell_title": "MY BAG",
+  "leave": "leave",
+  "gold": "{gold} gp",
+  "price": "{price} gp",
+  "pack": "{name} x{n}",
+  "many": "{name} x{n}",
+  "buy": "buy",
+  "sell": "sell",
+  "ask_buy": "Buy the {name} for {price} gp?",
+  "ask_sell": "Sell the {name} to {keeper} for {price} gp?",
+  "poor": "Not enough gold.",
+  "bought": "Bought the {name}.",
+  "sold": "Sold the {name} for {gold} gp.",
+  "cant_sell": "You cannot sell that.",
+  "pays": "{keeper} pays {price} gp.",
+  "dmg": "Dmg {now}, was {was}.",
+  "ac": "AC {now}, was {was}."
+ },
+ "loot": {
+  "note": "a barrel, crate, sack or chest (pages/loot.js, step 887)",
+  "close": "close",
+  "take": "take",
+  "take_all": "TAKE ALL",
+  "take_all_verb": "take all",
+  "in_bag": "In my bag",
+  "count": "{n} things",
+  "one": "1 thing",
+  "many": "{name} x{n}",
+  "all": "Take all {n} things",
+  "all_one": "Take the last thing"
  }
 }
