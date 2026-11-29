@@ -47,11 +47,13 @@ At the Brass Kettle, Pella has a new reply while Rowan carries it: **"I found so
 
 > **Pella:** Is that... my knight! I lost her behind the barn when I was seven. I cried for a week.
 > **Pella:** Gran carved her. She said a lady knight slept at the old waystation once, on her way south, the year after the fire.
-> **Pella:** Old Hollis tells it with a Sir Cador. Gran always said Hollis never could get a story straight.
+> **Pella:** Gran always carved her with a braid down her back. 'So nobody forgets she was a woman,' she said.
 > **Pella:** She's going on the shelf behind the bar. Here. For bringing her home.
 
 Then: the knight goes to Pella, `Rowan received [a healing draught].` with 25 XP, the quest is done. Journal: *I gave Pella her
 knight back. Her gran said the knight who stayed here was a woman.*
+
+(29 Nov, the author: "keep them separate": Pella's third line no longer names Hollis; chosen: the braid.)
 
 ## The penny and Old Hollis
 

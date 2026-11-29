@@ -235,7 +235,7 @@
 - talks.pella-thrushcombe.knight.say: "I found something of yours"
 - talks.pella-thrushcombe.knight[0]: "Is that... my knight! I lost her behind the barn when I was seven. I cried for a week."
 - talks.pella-thrushcombe.knight[1]: "Gran carved her. She said a lady knight slept at the old waystation once, on her way south, the year after the fire."
-- talks.pella-thrushcombe.knight[2]: "Old Hollis tells it with a Sir Cador. Gran always said Hollis never could get a story straight."
+- talks.pella-thrushcombe.knight[2]: "Gran always carved her with a braid down her back. 'So nobody forgets she was a woman,' she said."
 - talks.pella-thrushcombe.knight[3]: "She's going on the shelf behind the bar. Here. For bringing her home."
 - things.fenn-barrow.thinks: "Those apples look delicious."
 - observations.apples.then: "Crisp and sweet. I eat it right there on the step."

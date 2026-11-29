@@ -192,6 +192,6 @@ The story compiler reads this file (STAGING "talks" in tools/story/emit_engine.p
 - quest: pellas-knight done
 > Is that... my knight! I lost her behind the barn when I was seven. I cried for a week.
 > Gran carved her. She said a lady knight slept at the old waystation once, on her way south, the year after the fire.
-> Old Hollis tells it with a Sir Cador. Gran always said Hollis never could get a story straight.
+> Gran always carved her with a braid down her back. 'So nobody forgets she was a woman,' she said.
 > She's going on the shelf behind the bar. Here. For bringing her home.
 
