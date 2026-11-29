@@ -28,12 +28,13 @@ export function createTalk(engine) {
   // One box at a time: a second say/choose would draw over the first and steal its keys.
   function claim() {
     if (openFlag) throw new Error('the talk box is already open');
-    if (!sticks() || engine.clock.now() - closedAt > measure.stick_ms) stickTop = null;
+    if (!sticks()) stickTop = null;
+    else if (engine.clock.now() - closedAt > measure.stick_ms) stickTop = null;
   }
 
-  /** Mark the box closed (the start of the stick_ms window). */
+  /** Mark the box closed (the start of the stick_ms time). No clock is read without stick_ms. */
   function closed() {
-    closedAt = engine.clock.now();
+    if (sticks()) closedAt = engine.clock.now();
   }
 
   /** The speaker's name and whether a face is drawn, for a page said by `who`. */
