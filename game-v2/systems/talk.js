@@ -71,16 +71,35 @@ export function createTalk(engine) {
 
     const top = fit.top;
     const h = fit.height;
-    const style = { fill: hex(layout.box.fill), edge: hex(layout.box.edge), radius: layout.box.radius };
 
-    // Two boxes, one inside the other, make the picture's 2 px edge (draw.box gives 1 px).
-    handles.push(engine.draw.box('box', layout.box.x - 1, top - 1, layout.box.w + 2, h + 2, style));
-    handles.push(engine.draw.box('box', layout.box.x, top, layout.box.w, h, style));
+    // Determine if this is a game-message page (no speaker).
+    const isGame = !speaker;
+    const G = isGame ? layout.game : null;
+
+    // Draw the box (and the game-message box if applicable).
+    if (isGame && G) {
+      const styleG = { fill: hex(G.fill), edge: hex(G.edge), alpha: G.alpha, radius: layout.box.radius };
+      handles.push(engine.draw.box('box', layout.box.x - 1, top - 1, layout.box.w + 2, h + 2, styleG));
+      handles.push(engine.draw.box('box', layout.box.x, top, layout.box.w, h, styleG));
+    } else {
+      const style = { fill: hex(layout.box.fill), edge: hex(layout.box.edge), radius: layout.box.radius };
+      handles.push(engine.draw.box('box', layout.box.x - 1, top - 1, layout.box.w + 2, h + 2, style));
+      handles.push(engine.draw.box('box', layout.box.x, top, layout.box.w, h, style));
+    }
 
     if (help) drawHelp(help, top);
 
-    if (fit.face) {
-      const fx = layout.face.x;
+    // Row x position helpers.
+    const faceX = isGame ? null : (hasFace && who === cast.hero.id && layout.hero_face ? layout.hero_face.x : layout.face.x);
+    const faceW = faceX != null ? measure.face : 0;
+    const rowXForIndex = (i) => {
+      if (isGame) return layout.wide_x;
+      if (faceX != null && i < measure.rows_beside) return layout.wide_x;
+      return layout.wide_x;
+    };
+
+    if (fit.face && !isGame) {
+      const fx = faceX;
       const fy = top + layout.face.y;
       handles.push(engine.draw.rect('box', fx - 1, fy - 1, measure.face + 2, measure.face + 2, ink));
       handles.push(engine.draw.rect('box', fx, fy, measure.face, measure.face, hex(layout.face.back)));
@@ -88,23 +107,86 @@ export function createTalk(engine) {
     }
 
     // Rows beside the face start at text_x; the rest, or all of them with no face, at wide_x.
+    // For game messages, always at wide_x.
     const nameInk = name != null && layout.name_ink ? hex(layout.name_ink) : ink;
-    fit.rows.forEach((row, i) => {
-      const x = (fit.face && i < measure.rows_beside ? layout.text_x : layout.wide_x) + (row.indent ? layout.indent : 0);
-      handles.push(engine.text.write('box', x, top + layout.text_y + i * measure.row, row.text, { ink: i === 0 && name != null ? nameInk : ink }));
-    });
+    const isHero = who === cast.hero.id;
+    if (isGame) {
+      // Game message: process all rows together so brackets spanning rows work correctly.
+      const ink = hex(G.ink);
+      const mark = hex(G.mark);
+      // Build the full text and figure out which chars belong to which row.
+      let offset = 0;
+      let inBracket = false;
+      fit.rows.forEach((row, i) => {
+        const x = rowXForIndex(i) + (row.indent ? layout.indent : 0);
+        const y = top + layout.text_y + i * measure.row;
+        const rowText = row.text;
+        // Determine bracket state at start of this row.
+        // Walk the full text up to this row's start to find bracket state.
+        let bracketState = false;
+        let pos = 0;
+        for (let r = 0; r < i; r++) {
+          const prevText = fit.rows[r].text;
+          for (let c = 0; c < prevText.length; c++) {
+            const ch = prevText[c];
+            if (ch === '[') bracketState = true;
+            else if (ch === ']') bracketState = false;
+          }
+          pos += prevText.length;
+        }
+        bracketState = inBracket;
+        // Now process this row's text.
+        let cx = x;
+        let seg = '';
+        let segType = bracketState ? 'mark' : 'normal';
+        for (let c = 0; c < rowText.length; c++) {
+          const ch = rowText[c];
+          if (ch === '[') {
+            if (seg) {
+              handles.push(engine.text.write('box', cx, y, seg, { ink: segType === 'mark' ? mark : ink }));
+              cx += seg.length * 8;
+            }
+            seg = '';
+            segType = 'mark';
+            inBracket = true;
+          } else if (ch === ']') {
+            if (seg) {
+              handles.push(engine.text.write('box', cx, y, seg, { ink: segType === 'mark' ? mark : ink }));
+              cx += seg.length * 8;
+            }
+            seg = '';
+            segType = 'normal';
+            inBracket = false;
+          } else {
+            seg += ch;
+          }
+        }
+        if (seg) {
+          handles.push(engine.text.write('box', cx, y, seg, { ink: segType === 'mark' ? mark : ink }));
+          cx += seg.length * 8;
+        }
+      });
+    } else {
+      fit.rows.forEach((row, i) => {
+        // For hero (Rowan) with face, rows beside face start at wide_x; others at text_x.
+        const x = (fit.face && i < measure.rows_beside && !isHero ? layout.text_x : layout.wide_x) + (row.indent ? layout.indent : 0);
+        handles.push(engine.text.write('box', x, top + layout.text_y + i * measure.row, row.text, { ink: i === 0 && name != null ? nameInk : ink }));
+      });
+    }
 
     if (replies.length === 0) return null;
 
     // The head is whichever is taller, the face or the rows; the rule and replies sit under it.
     const head = Math.max(fit.face ? measure.face : 0, fit.rows.length * measure.row);
     const base = top + measure.pad_top + head;
-    handles.push(engine.draw.rect('box', layout.rule.x, base + layout.rule.gap, layout.rule.w, 1, hex(layout.rule.ink)));
+    const replyInk = isGame && G ? hex(G.ink) : hex(layout.rule.ink);
+    handles.push(engine.draw.rect('box', layout.rule.x, base + layout.rule.gap, layout.rule.w, 1, isGame && G ? hex(G.ink) : hex(layout.rule.ink)));
     const replyY = (i) => base + measure.pad_bottom + i * measure.reply;
     replies.forEach((r, i) => {
-      handles.push(engine.text.write('box', layout.reply_x, replyY(i), r, { ink }));
+      handles.push(engine.text.write('box', layout.reply_x, replyY(i), r, { ink: isGame && G ? hex(G.ink) : ink }));
     });
-    const cursor = engine.text.write('box', layout.cursor.x, replyY(0), layout.cursor.text, { ink });
+    const cursorInk = isGame && G ? hex(G.ink) : ink;
+    const cursor = engine.text.write('box', layout.cursor.x, replyY(0), layout.cursor.text, { ink: cursorInk });
     handles.push(cursor);
     return { cursor, replyY };
   }
