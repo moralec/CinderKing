@@ -6,6 +6,9 @@ again. Insted either it dissapear or a follow-up appears (e.g. Cmon, tell me som
 one, change its lines below and run the story compiler (`python3 tools/story/compile.py P --emit engine --out <dir>`): it reads this
 file (STAGING "follow-ups" in tools/story/emit_engine.py) and the words go into the pack as new text.
 
+**Since 29 Nov** (the author: "Is better that we do not have a continuation for everything"): `once` is the default; a
+follow-up only where it repeats something the player needs (a hint) or the author asked for it (the father).
+
 How it plays: a reply Rowan has picked once is either gone from the list (`once`) or replaced, in the same talk and every talk after,
 by its follow-up: a new reply in his words with its own answer, which he may ask as often as he likes. The game remembers which
 replies were asked (the save's `asked`). A reply that ends the talk ("See you, Pella", "I'm going", "I'll keep looking") is never
@@ -28,17 +31,18 @@ Mabel). Nothing new about the father, his chest or the crypt: Orwyn knows no mor
 
 Morning and after the key. The rats become her mission in Scene 7 (Rats in the Kettle); until then she will deal with it.
 
-then: Still those rats?
-mood: worried
-> Still at it. Scratching all night long.
-> I said I'll deal with it, Rowan, and I will. Stay out of my cellar.
+once
+
+(29 Nov, the author: "Lets remove still those rats and any more of that cheese. Is better that we do not have a continuation for
+everything." Was: "Still those rats?" / "Still at it. Scratching all night long." ...)
 
 ## pella-thrushcombe: Anything to eat?
 
 "On the house... this once." The second time she holds her to it.
 
-then: Any more of that cheese?
-> This once, I said. Mabel sells rations, if you've the coin.
+once
+
+(29 Nov, removed with the rats one. Was: "Any more of that cheese?" / "This once, I said. Mabel sells rations, if you've the coin.")
 
 ## pella-thrushcombe: Seen anything of Orwyn's? (stage:lost-things:1-3)
 

@@ -687,14 +687,7 @@
        "Rats. Big ones, by the sound of it. Don't you go down there; I'll deal with it."
       ],
       "id": "pella-thrushcombe.whats-that-noise-downstairs",
-      "then": {
-       "say": "Still those rats?",
-       "mood": "worried",
-       "pages": [
-        "Still at it. Scratching all night long.",
-        "I said I'll deal with it, Rowan, and I will. Stay out of my cellar."
-       ]
-      }
+      "once": true
      },
      {
       "say": "Anything to eat?",
@@ -703,12 +696,7 @@
        "Bread and a heel of cheese. On the house... this once."
       ],
       "id": "pella-thrushcombe.anything-to-eat",
-      "then": {
-       "say": "Any more of that cheese?",
-       "pages": [
-        "This once, I said. Mabel sells rations, if you've the coin."
-       ]
-      }
+      "once": true
      },
      {
       "say": "Need a hand behind the bar?",
@@ -804,14 +792,7 @@
        "Rats. Big ones, by the sound of it. Don't you go down there; I'll deal with it."
       ],
       "id": "pella-thrushcombe.whats-that-noise-downstairs",
-      "then": {
-       "say": "Still those rats?",
-       "mood": "worried",
-       "pages": [
-        "Still at it. Scratching all night long.",
-        "I said I'll deal with it, Rowan, and I will. Stay out of my cellar."
-       ]
-      }
+      "once": true
      },
      {
       "say": "Anything to eat?",
@@ -820,12 +801,7 @@
        "Bread and a heel of cheese. On the house... this once."
       ],
       "id": "pella-thrushcombe.anything-to-eat",
-      "then": {
-       "say": "Any more of that cheese?",
-       "pages": [
-        "This once, I said. Mabel sells rations, if you've the coin."
-       ]
-      }
+      "once": true
      },
      {
       "say": "Seen anything of Orwyn's?",
