@@ -244,8 +244,7 @@
          "when": "hollis-tale",
          "wide": "the approved script's label (31 letters) and CK-148's data; it runs past the box edge once hollis-tale is set (CK-68): the author to shorten or keep",
          "pages": [
-          "Hollis and his dragon. Every child in Brindlemere's had that one.",
-          "I'll tell you a thing he gets wrong, though. Sir Cador? My grandmother always said the champion was a woman. And that she came through here once, on her way south.",
+          "Hollis and his dragon. Every child in Brindlemere's had that one. I'll tell you a thing he gets wrong, though. Sir Cador? My grandmother always said the champion was a woman. And that she came through here once, on her way south.",
           "Don't tell Hollis I said so. He'd never forgive me."
          ]
         },
@@ -481,8 +480,7 @@
         {
          "say": "Tell me about my father",
          "pages": [
-          "He was the best tracker the Greenway had. Quiet man. Stubborn. Like you.",
-          "He'll be back. You'll see.",
+          "He was the best tracker the Greenway had. Quiet man. Stubborn. Like you. He'll be back. You'll see.",
           "He packed that chest the night before he left. Wouldn't tell me what was in it."
          ]
         },
@@ -675,10 +673,8 @@
      "who": "orwyn",
      "place": "at the gate, two tiles below Rowan's door, facing him",
      "pages": [
-      "There you are. Look at you: your father to the life.",
-      "Feel that wind? A big storm is coming, lad.",
-      "I'd get some rest if I were you. We can go fishing in the morning.",
-      "Go on. Inside with you."
+      "There you are. Look at you: your father to the life. Feel that wind? A big storm is coming, lad.",
+      "I'd get some rest if I were you. We can go fishing in the morning. Go on. Inside with you."
      ],
      "after": "Rowan turns and walks back in by himself; the door shuts"
     },
@@ -819,10 +815,7 @@
        "text": "A bell. Far off, towards Thornwood."
       },
       {
-       "text": "The rain's stopped. The bell's stopped."
-      },
-      {
-       "text": "I lie awake a long time. Then I sleep."
+       "text": "The rain's stopped. The bell's stopped. I lie awake a long time. Then I sleep."
       }
      ],
      "does": "fade to black; rain (sound); black a moment; the bell tolls three times (sound); fade up on Rowan's room at night, dark blue, Rowan sitting up in bed; the lines; fade to black, then up on the room in the morning light, birdsong (sound)",

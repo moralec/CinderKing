@@ -240,7 +240,7 @@ class Pack(unittest.TestCase):
                          ("enter", "brindlemere", "rowan-house", ["chest-opened", "not:storm-night"], "p5-storm"))
         s = self.pack["scenes"]["p5-storm"]
         say = next(c for c in s if "say" in c)
-        self.assertEqual((say["who"], len(say["say"]), say["say"][-1]), ("orwyn", 4, "Go on. Inside with you."))
+        self.assertEqual((say["who"], len(say["say"]), say["say"][-1]), ("orwyn", 2, "I'd get some rest if I were you. We can go fishing in the morning. Go on. Inside with you."))  # two screens at most (29 Nov)
         self.assertIn({"set-flag": "storm-night"}, s)
         self.assertEqual(s[-1], {"travel": "rowan-house#door"})
         night = ["storm-night", "not:morning"]
@@ -258,9 +258,8 @@ class Pack(unittest.TestCase):
         self.assertIn({"place": "rowan", "at": "rowan-house#bed", "pose": "sit"}, s)
         self.assertIn({"set-flag": "morning"}, s)
         lines = [p for c in s if "say" in c and c.get("who") == "rowan" for p in c["say"]]
-        self.assertEqual(lines[:4], ["Rain on the roof. I'm asleep before I know it.", "A bell. Far off, towards Thornwood.",
-                                     "The rain's stopped. The bell's stopped.",
-                                     "I lie awake a long time. Then I sleep."])
+        self.assertEqual(lines[:3], ["Rain on the roof. I'm asleep before I know it.", "A bell. Far off, towards Thornwood.",
+                                     "The rain's stopped. The bell's stopped. I lie awake a long time. Then I sleep."])  # 29 Nov
 
     def test_scene7_the_morning(self):
         s = self.pack["scenes"]["p6-night"]

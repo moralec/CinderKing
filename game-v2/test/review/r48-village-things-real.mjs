@@ -8,9 +8,10 @@ const T = harness('review-r48-village-things-real');
 const dog = setTimeout(() => { console.log('FAIL review-r48-village-things-real: no answer in 170 s'); process.exit(1); }, 170000);
 const g = await openReal();
 const squash = (s) => String(s).toLowerCase().replace(/[^a-z0-9]/g, '');
-// [thing, the cell Rowan stands on, facing]
+// [thing, the cell Rowan stands on, facing]. The honey jar is left out since 29 Nov: it holds the candle (a container, story/drafts/
+// KEEPSAKES-V2.md), so its first A finds that; r52 checks it.
 const AT = [['well', 37, 27, 'up'], ['wheat-north', 44, 10, 'up'], ['wheat-west', 21, 5, 'left'], ['hay', 6, 9, 'left'],
-  ['honey-jars', 21, 14, 'left'], ['kettle-cart', 36, 21, 'up'], ['fenn-barrow', 50, 21, 'up'], ['garden-bed', 47, 28, 'right'],
+  ['kettle-cart', 36, 21, 'up'], ['fenn-barrow', 50, 21, 'up'], ['garden-bed', 47, 28, 'right'],
   ['pond', 14, 25, 'down'], ['mill-wheel', 25, 41, 'up'], ['waystation-ruin', 54, 41, 'up'], ['woodpile', 4, 32, 'down']];
 try {
   for (const [id, x, y, facing] of AT) {

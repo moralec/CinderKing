@@ -2221,6 +2221,37 @@ def fit_check(pack, build, k):
     return out
 
 
+# The page limit (the author, 29 Nov: "Things like posts should have only a single screen ... 2 should be the max"): a sign or
+# notice is one screen, any other line two at most. The one exception the author kept long: Old Hollis's tale ("Keep it long").
+SIGN_WORDS = ("sign", "notice", "post")
+LONG_OK = ("Three hundred years ago",)
+
+
+def page_limit_check(pack):
+    """Every list of screens over its limit: [message]. Signs (a thing whose id names a sign, notice or post) 1, the rest 2."""
+    out = []
+    things = pack.get("things") or []
+
+    def check(pages, limit, path):
+        pages = [p["text"] if isinstance(p, dict) else p for p in pages or []]
+        if len(pages) > limit and not (pages and pages[0].startswith(LONG_OK)):
+            out.append(f"{path}: {len(pages)} screens, the limit is {limit} (story/drafts/PAGE-LIMIT.md): \"{pages[0][:60]}...\"")
+
+    for i, th in enumerate(things):
+        lim = 1 if any(w in th["id"] for w in SIGN_WORDS) else 2
+        for j, e in enumerate(th.get("says") or []):
+            check(e.get("pages"), lim, f"things[{i}].says[{j}].pages")
+    for pid, lst in (pack.get("talks") or {}).items():
+        for i, t in enumerate(lst):
+            for j, r in enumerate(t.get("replies") or []):
+                check((r.get("then") or {}).get("pages"), 2, f"talks.{pid}[{i}].replies[{j}].then.pages")
+    for path, sc in _scripts(pack):
+        lim = 1 if path.startswith("things[") and any(w in things[int(path[7:path.index("]")])]["id"] for w in SIGN_WORDS) else 2
+        for q, cmd in _walk_commands(sc, path):
+            check(cmd.get("say"), lim, f"{q}.say")
+    return out
+
+
 def dumps(obj):
     return json.dumps(obj, indent=1, ensure_ascii=False) + "\n"
 
@@ -2252,7 +2283,7 @@ def emit(c, sh, chapter, build, maps, flags_registry, script, root=ROOT):
     q_err = quote_check(pack, items, script, [t for _, t in em.new], [v for _, v in em.kept if isinstance(v, str)], books)
     fits = fit_check(pack, build, c.k)
     return pack, items, {
-        "errors": em.errors + v_err + q_err + [m for lvl, m in fits if lvl == "error"],
+        "errors": em.errors + v_err + q_err + [m for lvl, m in fits if lvl == "error"] + page_limit_check(pack),
         "warnings": em.warnings + v_warn + [m for lvl, m in fits if lvl == "warning"],
         "gaps": em.gaps, "became": em.scenes_done, "new": em.new, "kept": em.kept,
         "strings": len(player_strings(pack, items, books)), "maps": maps, "books": books}

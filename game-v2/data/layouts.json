@@ -162,7 +162,8 @@
       "pad_replies": 2,
       "min_height": 44,
       "bottom": 236,
-      "top_min": 4
+      "top_min": 4,
+      "stick_ms": 400
     },
     "game": {
       "note": "every message with no speaker (how to play, received, quest added, XP, level up): one dark box, white text, words in [brackets] yellow (the author, 29 Nov: \"one consistent look for the system messages ... the yellows as highlights and white text as normal text\"; board/designs/message-looks/)",
@@ -1145,7 +1146,7 @@
     }
   },
   "hint": {
-    "note": "The arrow over what A would use (author 28 Nov, mockup B, board/designs/interact-hint/): when Rowan stands still on the walking map facing a person, a thing or a counter, a small gold arrow points down at it. rows: one per pixel row from the top, [dx from the cell's middle, width, 1 = a gold middle inside the dark edge]. thing_dy: the arrow's top from the faced cell's top; person_dy: from the person's feet (the bottom of their cell), above the head. It bobs bob px every bob_ms.",
+    "note": "The arrow over what A would use (author 28 Nov, mockup B, board/designs/interact-hint/): when Rowan stands still on the walking map facing a person, a thing or a counter, a small gold arrow points down at it. rows: one per pixel row from the top, [dx from the cell's middle, width, 1 = a gold middle inside the dark edge]. thing_dy: the arrow's top from the faced cell's top; person_dy: from the person's feet (the bottom of their cell), above the head. It bobs bob px every bob_ms. near: how many steps from Rowan it looks for something (the author, 29 Nov: \"as you walk close to something\"; card V2AF).",
     "layer": "hud",
     "ink": "#203020",
     "fill": "#f8e070",
@@ -1184,6 +1185,81 @@
     "thing_dy": -10,
     "person_dy": -50,
     "bob": 1,
-    "bob_ms": 400
+    "bob_ms": 400,
+    "near": 2
+  },
+  "itemscreen": {
+    "note": "the one item screen (pages/itemscreen.js, step 881): My bag, On sale, Sell, a barrel or crate; board/designs/item-grid (the author, 29 Nov: \"exactly the same screen 3 times with different titles\"); the 320x240 screen",
+    "ground": "#d0d8c0",
+    "panel": [
+      4,
+      4,
+      312,
+      170
+    ],
+    "strip": [
+      4,
+      178,
+      312,
+      58
+    ],
+    "title": [
+      12,
+      12
+    ],
+    "grid": [
+      16,
+      32
+    ],
+    "cols": 6,
+    "rows": 2,
+    "slot": 26,
+    "pitch": 32,
+    "icon_d": 5,
+    "ring": 2,
+    "more_up": [
+      206,
+      32
+    ],
+    "more_down": [
+      206,
+      82
+    ],
+    "button_gap": 8,
+    "button_h": 20,
+    "button_dy": 6,
+    "side": [
+      216,
+      32
+    ],
+    "gap": 14,
+    "lines": [
+      [
+        12,
+        186
+      ],
+      [
+        12,
+        200
+      ],
+      [
+        12,
+        218
+      ]
+    ],
+    "menu": [
+      196,
+      174,
+      118
+    ],
+    "menu_row": 14,
+    "menu_pad": 4,
+    "menu_indent": 12,
+    "menu_dy": 3,
+    "cursor_ink": "#e0b030",
+    "slot_fill": "#f0f0dc",
+    "slot_edge": "#203020",
+    "empty_fill": "#e4ead8",
+    "empty_edge": "#789070"
   }
 }

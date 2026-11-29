@@ -473,8 +473,7 @@
      {
       "say": "Need a hand behind the bar?",
       "pages": [
-       "You? Behind my bar? You'd drink the profits.",
-       "Look at you, though. When did you get so tall? You'll be a proper man one of these days, Rowan.",
+       "You? Behind my bar? You'd drink the profits. Look at you, though. When did you get so tall? You'll be a proper man one of these days, Rowan.",
        "Don't look so pleased with yourself. It wasn't a compliment. It was a warning to my barrels."
       ],
       "once": true,
@@ -495,8 +494,7 @@
      {
       "say": "Remember when we were small?",
       "pages": [
-       "You followed me everywhere. Like a duckling.",
-       "You fell in the pond trying to catch me a frog, and Orwyn fished you out by the collar.",
+       "You followed me everywhere. Like a duckling. You fell in the pond trying to catch me a frog, and Orwyn fished you out by the collar.",
        "You did catch it, though. I kept it a whole week. Don't you dare tell anyone."
       ],
       "when": "asked-bar",
@@ -554,10 +552,8 @@
      {
       "say": "I found something of yours",
       "pages": [
-       "Is that... my knight! I lost her behind the barn when I was seven. I cried for a week.",
-       "Gran carved her. She said a lady knight slept at the old waystation once, on her way south, the year after the fire.",
-       "Gran always carved her with a braid down her back. 'So nobody forgets she was a woman,' she said.",
-       "She's going on the shelf behind the bar. Here. For bringing her home."
+       "Is that... my knight! I lost her behind the barn when I was seven. I cried for a week. Gran carved her. She said a lady knight slept at the old waystation once, on her way south, the year after the fire.",
+       "Gran always carved her with a braid down her back. \"So nobody forgets she was a woman,\" she said. She's going on the shelf behind the bar. Here. For bringing her home."
       ],
       "when": "has:carved-knight",
       "once": true,
@@ -631,8 +627,7 @@
      {
       "say": "Need a hand behind the bar?",
       "pages": [
-       "You? Behind my bar? You'd drink the profits.",
-       "Look at you, though. When did you get so tall? You'll be a proper man one of these days, Rowan.",
+       "You? Behind my bar? You'd drink the profits. Look at you, though. When did you get so tall? You'll be a proper man one of these days, Rowan.",
        "Don't look so pleased with yourself. It wasn't a compliment. It was a warning to my barrels."
       ],
       "once": true,
@@ -653,8 +648,7 @@
      {
       "say": "Remember when we were small?",
       "pages": [
-       "You followed me everywhere. Like a duckling.",
-       "You fell in the pond trying to catch me a frog, and Orwyn fished you out by the collar.",
+       "You followed me everywhere. Like a duckling. You fell in the pond trying to catch me a frog, and Orwyn fished you out by the collar.",
        "You did catch it, though. I kept it a whole week. Don't you dare tell anyone."
       ],
       "when": "asked-bar",
@@ -676,10 +670,8 @@
      {
       "say": "I found something of yours",
       "pages": [
-       "Is that... my knight! I lost her behind the barn when I was seven. I cried for a week.",
-       "Gran carved her. She said a lady knight slept at the old waystation once, on her way south, the year after the fire.",
-       "Gran always carved her with a braid down her back. 'So nobody forgets she was a woman,' she said.",
-       "She's going on the shelf behind the bar. Here. For bringing her home."
+       "Is that... my knight! I lost her behind the barn when I was seven. I cried for a week. Gran carved her. She said a lady knight slept at the old waystation once, on her way south, the year after the fire.",
+       "Gran always carved her with a braid down her back. \"So nobody forgets she was a woman,\" she said. She's going on the shelf behind the bar. Here. For bringing her home."
       ],
       "when": "has:carved-knight",
       "once": true,
@@ -775,10 +767,8 @@
      {
       "say": "I found something of yours",
       "pages": [
-       "Is that... my knight! I lost her behind the barn when I was seven. I cried for a week.",
-       "Gran carved her. She said a lady knight slept at the old waystation once, on her way south, the year after the fire.",
-       "Gran always carved her with a braid down her back. 'So nobody forgets she was a woman,' she said.",
-       "She's going on the shelf behind the bar. Here. For bringing her home."
+       "Is that... my knight! I lost her behind the barn when I was seven. I cried for a week. Gran carved her. She said a lady knight slept at the old waystation once, on her way south, the year after the fire.",
+       "Gran always carved her with a braid down her back. \"So nobody forgets she was a woman,\" she said. She's going on the shelf behind the bar. Here. For bringing her home."
       ],
       "when": "has:carved-knight",
       "once": true,
@@ -850,10 +840,8 @@
      {
       "say": "Whose face is on this?",
       "pages": [
-       "Give it here. Ha! A Thornreach penny. See the three towers on the back? That's the old capital.",
-       "Burned the night the sky went black, three hundred years gone. The ones who got out came down this road.",
-       "Paid for their bread with pennies like this one. Some of that bread was never paid for at all, mind.",
-       "Keep it. Mabel will give you a couple of coins for it, the old magpie."
+       "Give it here. Ha! A Thornreach penny. See the three towers on the back? That's the old capital. Burned the night the sky went black, three hundred years gone. The ones who got out came down this road.",
+       "Paid for their bread with pennies like this one. Some of that bread was never paid for at all, mind. Keep it. Mabel will give you a couple of coins for it, the old magpie."
       ],
       "when": "has:thornreach-penny",
       "once": true,
@@ -918,10 +906,8 @@
      {
       "say": "Whose face is on this?",
       "pages": [
-       "Give it here. Ha! A Thornreach penny. See the three towers on the back? That's the old capital.",
-       "Burned the night the sky went black, three hundred years gone. The ones who got out came down this road.",
-       "Paid for their bread with pennies like this one. Some of that bread was never paid for at all, mind.",
-       "Keep it. Mabel will give you a couple of coins for it, the old magpie."
+       "Give it here. Ha! A Thornreach penny. See the three towers on the back? That's the old capital. Burned the night the sky went black, three hundred years gone. The ones who got out came down this road.",
+       "Paid for their bread with pennies like this one. Some of that bread was never paid for at all, mind. Keep it. Mabel will give you a couple of coins for it, the old magpie."
       ],
       "when": "has:thornreach-penny",
       "once": true,
@@ -984,10 +970,8 @@
      {
       "say": "Whose face is on this?",
       "pages": [
-       "Give it here. Ha! A Thornreach penny. See the three towers on the back? That's the old capital.",
-       "Burned the night the sky went black, three hundred years gone. The ones who got out came down this road.",
-       "Paid for their bread with pennies like this one. Some of that bread was never paid for at all, mind.",
-       "Keep it. Mabel will give you a couple of coins for it, the old magpie."
+       "Give it here. Ha! A Thornreach penny. See the three towers on the back? That's the old capital. Burned the night the sky went black, three hundred years gone. The ones who got out came down this road.",
+       "Paid for their bread with pennies like this one. Some of that bread was never paid for at all, mind. Keep it. Mabel will give you a couple of coins for it, the old magpie."
       ],
       "when": "has:thornreach-penny",
       "once": true,
@@ -1146,8 +1130,7 @@
      {
       "say": "Tell me about my father",
       "pages": [
-       "He was the best tracker the Greenway had. Quiet man. Stubborn. Like you.",
-       "He'll be back. You'll see.",
+       "He was the best tracker the Greenway had. Quiet man. Stubborn. Like you. He'll be back. You'll see.",
        "He packed that chest the night before he left. Wouldn't tell me what was in it."
       ],
       "id": "orwyn.tell-me-about-my-father.done-lost-things",
@@ -1166,8 +1149,7 @@
      {
       "say": "I'm curious about the Wardens",
       "pages": [
-       "The Wardens of the Greenway? A handful of rangers, lad. No more than that.",
-       "They keep the forest roads open between the towns. No banners, no castles. A green cloak, a good bow and a long walk.",
+       "The Wardens of the Greenway? A handful of rangers, lad. No more than that. They keep the forest roads open between the towns. No banners, no castles. A green cloak, a good bow and a long walk.",
        "Villages love them. Cities have never heard of them. Your father liked it that way."
       ],
       "when": "asked-father",
@@ -1182,9 +1164,8 @@
      {
       "say": "And the Hollowhorn Hills?",
       "pages": [
-       "Goblins came down off the high moor two winters back and took the sheep farms one by one.",
-       "Sergeant Brakenridge holds what's left, with too few men. The Wardens asked for your father by name. Nobody reads a trail like Daveth.",
-       "His letters came every month. Then, in the spring, they stopped."
+       "Goblins came down off the high moor two winters back and took the sheep farms one by one. Sergeant Brakenridge holds what's left, with too few men.",
+       "The Wardens asked for your father by name. Nobody reads a trail like Daveth. His letters came every month. Then, in the spring, they stopped."
       ],
       "when": "asked-wardens",
       "once": true,
@@ -1205,8 +1186,7 @@
      {
       "say": "Were you really in the watch?",
       "pages": [
-       "Twenty years in the Highmarrow watch. That oak shield and I kept the library gate, nights.",
-       "A quiet post. Too quiet for most. I spent it reading by the lamp, every book they'd let me borrow.",
+       "Twenty years in the Highmarrow watch. That oak shield and I kept the library gate, nights. A quiet post. Too quiet for most. I spent it reading by the lamp, every book they'd let me borrow.",
        "When my knee gave out I came home with a cart full of them. Taught you your letters out of them, didn't I?"
       ],
       "when": "asked-hills",
@@ -1221,8 +1201,7 @@
      {
       "say": "All those books of yours?",
       "pages": [
-       "My house is more shelf than house. Histories, herbals, sea charts, a dwarf's grammar I still can't read.",
-       "The Loremistress of Highmarrow still writes to me, now and then. She says I have the best library south of the hills. She's being kind.",
+       "My house is more shelf than house. Histories, herbals, sea charts, a dwarf's grammar I still can't read. The Loremistress of Highmarrow still writes to me, now and then. She says I have the best library south of the hills. She's being kind.",
        "Come and read whenever you like. A man who reads is never only where he stands."
       ],
       "when": "asked-orwyn-past",
@@ -1278,8 +1257,7 @@
       "then": {
        "say": "C'mon, tell me something new.",
        "pages": [
-        "Something new? Hm.",
-        "He couldn't carry a tune in a bucket. Sang anyway, every time we took the boat out. Scared off more fish than he ever caught.",
+        "Something new? Hm. He couldn't carry a tune in a bucket. Sang anyway, every time we took the boat out. Scared off more fish than he ever caught.",
         "That's all you'll get out of me today, lad."
        ]
       },
@@ -1293,8 +1271,7 @@
       "say": "Hollis told me about the dragon",
       "when": "hollis-tale",
       "pages": [
-       "Hollis and his dragon. Every child in Brindlemere's had that one.",
-       "I'll tell you a thing he gets wrong, though. Sir Cador? My grandmother always said the champion was a woman. And that she came through here once, on her way south.",
+       "Hollis and his dragon. Every child in Brindlemere's had that one. I'll tell you a thing he gets wrong, though. Sir Cador? My grandmother always said the champion was a woman. And that she came through here once, on her way south.",
        "Don't tell Hollis I said so. He'd never forgive me."
       ],
       "id": "orwyn.hollis-told-me-about-the-dragon",
@@ -2605,9 +2582,7 @@
      "do": [
       {
        "say": [
-        "The old signpost on the Thornreach road, its paint long gone grey.",
-        "North: Larkspur Fields. East: Thornwood. South: Willowfen. West: Wrecker's Coast.",
-        "Under WEST somebody's scratched: \"and mind the hag's lights.\""
+        "The old signpost, its paint long gone grey. North: Larkspur Fields. East: Thornwood. South: Willowfen. West: Wrecker's Coast. Under WEST someone's scratched: \"and mind the hag's lights.\""
        ],
        "who": "rowan",
        "mood": "calm"
@@ -2624,10 +2599,7 @@
      "do": [
       {
        "say": [
-        "Notices, pinned three deep. The ink's run in the rain.",
-        "HARVEST HOME at the chapel of Aurelan, the first dawn after the wheat is in. Bring a dish. Bring a bench.",
-        "LOST: a brown goose that answers to Duchess. Last seen chasing the ducks off the pond. Ask at the Kettle.",
-        "HONEY at the beekeeper's door. Knock gently. The bees do not like surprises."
+        "Notices, pinned three deep. HARVEST HOME at the chapel, first dawn after the wheat is in: bring a dish, bring a bench. LOST: a brown goose called Duchess; ask at the Kettle. HONEY at the beekeeper's door. Knock gently."
        ],
        "who": "rowan",
        "mood": "calm"
@@ -2655,10 +2627,8 @@
    },
    {
     "say": [
-     "There you are. Look at you: your father to the life.",
-     "Feel that wind? A big storm is coming, lad.",
-     "I'd get some rest if I were you. We can go fishing in the morning.",
-     "Go on. Inside with you."
+     "There you are. Look at you: your father to the life. Feel that wind? A big storm is coming, lad.",
+     "I'd get some rest if I were you. We can go fishing in the morning. Go on. Inside with you."
     ],
     "who": "orwyn"
    },
@@ -2731,8 +2701,7 @@
    {
     "say": [
      "A bell. Far off, towards Thornwood.",
-     "The rain's stopped. The bell's stopped.",
-     "I lie awake a long time. Then I sleep."
+     "The rain's stopped. The bell's stopped. I lie awake a long time. Then I sleep."
     ],
     "who": "rowan",
     "mood": "calm"

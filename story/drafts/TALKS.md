@@ -34,8 +34,7 @@ The story compiler reads this file (STAGING "talks" in tools/story/emit_engine.p
 - in: when done:lost-things
 - ask: I'm curious about the Wardens
 - when: asked-father
-> The Wardens of the Greenway? A handful of rangers, lad. No more than that.
-> They keep the forest roads open between the towns. No banners, no castles. A green cloak, a good bow and a long walk.
+> The Wardens of the Greenway? A handful of rangers, lad. No more than that. They keep the forest roads open between the towns. No banners, no castles. A green cloak, a good bow and a long walk.
 > Villages love them. Cities have never heard of them. Your father liked it that way.
 
 ## reply orwyn hills
@@ -44,9 +43,8 @@ The story compiler reads this file (STAGING "talks" in tools/story/emit_engine.p
 - ask: And the Hollowhorn Hills?
 - when: asked-wardens
 - rowan: worried | Stopped. Not ended. Stopped.
-> Goblins came down off the high moor two winters back and took the sheep farms one by one.
-> Sergeant Brakenridge holds what's left, with too few men. The Wardens asked for your father by name. Nobody reads a trail like Daveth.
-> His letters came every month. Then, in the spring, they stopped.
+> Goblins came down off the high moor two winters back and took the sheep farms one by one. Sergeant Brakenridge holds what's left, with too few men.
+> The Wardens asked for your father by name. Nobody reads a trail like Daveth. His letters came every month. Then, in the spring, they stopped.
 
 ## reply orwyn watch
 
@@ -54,8 +52,7 @@ The story compiler reads this file (STAGING "talks" in tools/story/emit_engine.p
 - ask: Were you really in the watch?
 - when: asked-hills
 - sets: asked-orwyn-past
-> Twenty years in the Highmarrow watch. That oak shield and I kept the library gate, nights.
-> A quiet post. Too quiet for most. I spent it reading by the lamp, every book they'd let me borrow.
+> Twenty years in the Highmarrow watch. That oak shield and I kept the library gate, nights. A quiet post. Too quiet for most. I spent it reading by the lamp, every book they'd let me borrow.
 > When my knee gave out I came home with a cart full of them. Taught you your letters out of them, didn't I?
 
 ## reply orwyn books
@@ -64,8 +61,7 @@ The story compiler reads this file (STAGING "talks" in tools/story/emit_engine.p
 - ask: All those books of yours?
 - when: asked-orwyn-past
 - rowan: happy | Orwyn's house always did smell of old paper.
-> My house is more shelf than house. Histories, herbals, sea charts, a dwarf's grammar I still can't read.
-> The Loremistress of Highmarrow still writes to me, now and then. She says I have the best library south of the hills. She's being kind.
+> My house is more shelf than house. Histories, herbals, sea charts, a dwarf's grammar I still can't read. The Loremistress of Highmarrow still writes to me, now and then. She says I have the best library south of the hills. She's being kind.
 > Come and read whenever you like. A man who reads is never only where he stands.
 
 ## reply pella bar
@@ -73,8 +69,7 @@ The story compiler reads this file (STAGING "talks" in tools/story/emit_engine.p
 - in: when done:lost-things ; when done:cellar-rats
 - ask: Need a hand behind the bar?
 - rowan: happy | A proper man. She said a proper man.
-> You? Behind my bar? You'd drink the profits.
-> Look at you, though. When did you get so tall? You'll be a proper man one of these days, Rowan.
+> You? Behind my bar? You'd drink the profits. Look at you, though. When did you get so tall? You'll be a proper man one of these days, Rowan.
 > Don't look so pleased with yourself. It wasn't a compliment. It was a warning to my barrels.
 
 ## reply pella small
@@ -83,8 +78,7 @@ The story compiler reads this file (STAGING "talks" in tools/story/emit_engine.p
 - ask: Remember when we were small?
 - when: asked-bar
 - rowan: worried | She remembers the frog. Of course she remembers the frog.
-> You followed me everywhere. Like a duckling.
-> You fell in the pond trying to catch me a frog, and Orwyn fished you out by the collar.
+> You followed me everywhere. Like a duckling. You fell in the pond trying to catch me a frog, and Orwyn fished you out by the collar.
 > You did catch it, though. I kept it a whole week. Don't you dare tell anyone.
 
 ## reply pella crate
@@ -176,10 +170,8 @@ The story compiler reads this file (STAGING "talks" in tools/story/emit_engine.p
 - ask: Whose face is on this?
 - when: has:thornreach-penny
 - gets: xp 10
-> Give it here. Ha! A Thornreach penny. See the three towers on the back? That's the old capital.
-> Burned the night the sky went black, three hundred years gone. The ones who got out came down this road.
-> Paid for their bread with pennies like this one. Some of that bread was never paid for at all, mind.
-> Keep it. Mabel will give you a couple of coins for it, the old magpie.
+> Give it here. Ha! A Thornreach penny. See the three towers on the back? That's the old capital. Burned the night the sky went black, three hundred years gone. The ones who got out came down this road.
+> Paid for their bread with pennies like this one. Some of that bread was never paid for at all, mind. Keep it. Mabel will give you a couple of coins for it, the old magpie.
 
 ## reply pella knight
 
@@ -190,8 +182,6 @@ The story compiler reads this file (STAGING "talks" in tools/story/emit_engine.p
 - gives: healing-draught
 - gets: xp 25
 - quest: pellas-knight done
-> Is that... my knight! I lost her behind the barn when I was seven. I cried for a week.
-> Gran carved her. She said a lady knight slept at the old waystation once, on her way south, the year after the fire.
-> Gran always carved her with a braid down her back. 'So nobody forgets she was a woman,' she said.
-> She's going on the shelf behind the bar. Here. For bringing her home.
+> Is that... my knight! I lost her behind the barn when I was seven. I cried for a week. Gran carved her. She said a lady knight slept at the old waystation once, on her way south, the year after the fire.
+> Gran always carved her with a braid down her back. "So nobody forgets she was a woman," she said. She's going on the shelf behind the bar. Here. For bringing her home.
 

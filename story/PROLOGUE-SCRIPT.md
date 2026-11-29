@@ -73,9 +73,9 @@ Choice: **[Any idea where they went?]** **[Tell me about my father]** **[I'll ke
 **[Hollis told me about the dragon]**.
 - where: **Orwyn:** If I knew that, I'd have fetched them myself. The wind went every which way last night. Try the edges of the village,
   where things fetch up.
-- father: **Orwyn:** He was the best tracker the Greenway had. Quiet man. Stubborn. Like you. **Orwyn:** He'll be back. You'll see.
+- father: **Orwyn:** He was the best tracker the Greenway had. Quiet man. Stubborn. Like you. He'll be back. You'll see.
 - keep looking: **Orwyn:** Good lad.
-- the dragon (after the tale): **Orwyn:** Hollis and his dragon. Every child in Brindlemere's had that one. **Orwyn:** I'll tell you a
+- the dragon (after the tale): **Orwyn:** Hollis and his dragon. Every child in Brindlemere's had that one. I'll tell you a
   thing he gets wrong, though. Sir Cador? My grandmother always said the champion was a woman. And that she came through here once, on
   her way south. **Orwyn:** Don't tell Hollis I said so. He'd never forgive me.
 
@@ -153,10 +153,8 @@ fights (rarer than today: about one in 8-10 steps, card P5); the village streets
 [SCENE] The first time Rowan steps out of his house after opening the chest: the map darkens to storm light, rain sweeps across the screen,
 thunder (sound), a white flash every few seconds. Orwyn waits at the gate, two tiles below the door, facing him; Rowan steps out and stops.
 
-**Orwyn:** There you are. Look at you: your father to the life.
-**Orwyn:** Feel that wind? A big storm is coming, lad.
-**Orwyn:** I'd get some rest if I were you. We can go fishing in the morning.
-**Orwyn:** Go on. Inside with you.
+**Orwyn:** There you are. Look at you: your father to the life. Feel that wind? A big storm is coming, lad.
+**Orwyn:** I'd get some rest if I were you. We can go fishing in the morning. Go on. Inside with you.
 
 Rowan turns and walks back in by himself; the door shuts. Until the morning he stays in the house (author, 26 Nov: "an opportunity to
 make the game more than missions").
@@ -184,8 +182,7 @@ make the game more than missions").
 - Black, a moment. Then the bell: one toll, a pause, a second, a third (sound). The screen fades up on Rowan's room at night, dark blue,
   Rowan sitting up in bed.
 - *A bell. Far off, towards Thornwood.*
-- *The rain's stopped. The bell's stopped.*
-- *I lie awake a long time. Then I sleep.*
+- *The rain's stopped. The bell's stopped. I lie awake a long time. Then I sleep.*
 - Fade to black, then up: Rowan's room in the morning light; birdsong (sound).
 
 ---

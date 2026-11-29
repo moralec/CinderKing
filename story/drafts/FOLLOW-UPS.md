@@ -66,8 +66,7 @@ then: Nothing else to go on?
 The author's own example. A small thing about the man, nothing about where he went.
 
 then: C'mon, tell me something new.
-> Something new? Hm.
-> He couldn't carry a tune in a bucket. Sang anyway, every time we took the boat out. Scared off more fish than he ever caught.
+> Something new? Hm. He couldn't carry a tune in a bucket. Sang anyway, every time we took the boat out. Scared off more fish than he ever caught.
 > That's all you'll get out of me today, lad.
 
 ## orwyn: Hollis told me about the dragon
