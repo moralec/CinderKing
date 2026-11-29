@@ -576,18 +576,6 @@ class Emitter:
                 for qid, g in (sc.get("gives_quest") or {}).items():
                     self.became(sc["scene"], f"{qid} turned on in scenes.p6-night; {g['giver']} hands it over at stage 0")
 
-        # finds picked up before the hand-over (29 Nov): the giver's stage-0 talk advances once more for each, with its journal note
-        for qid, early in (getattr(self, "_early", None) or {}).items():
-            giver = (self.st["quests"].get(qid) or {}).get("giver") or next((g["giver"] for sc in self.sh["scenes"]
-                                                                              for q, g in (sc.get("gives_quest") or {}).items() if q == qid), None)
-            tl = next((t for pid, lst in talks.items() for t in lst if t.get("when") == f"stage:{qid}:0"
-                       and (giver is None or pid == giver)), None)
-            if tl is None:
-                self.errors.append(f"quests.{qid}: finds can be picked up early, but no stage-0 hand-over talk counts them")
-                continue
-            for flag, note in early:
-                tl.setdefault("do", []).append({"if": flag, "do": [{"quest": qid, "to": "advance"}] + ([{"note": note, "quest": qid}] if note else [])})
-
         journal = self.journal(lengths)
         # a keepsake's quest (29 Nov, Pella's Knight): its journal lines, newest first ahead of the rest
         self.keepsake_rows()
@@ -717,8 +705,6 @@ class Emitter:
 
     def finds(self, qid, fetch, steps, setf, lengths):
         """The things of a fetch group: one object per find, any order, a count line after each (A4.3)."""
-        if not hasattr(self, "_early"):
-            self._early = {}
         a, z = fetch[0], fetch[-1]
         st = self.st["finds"].get(qid, {})
         gen = [g for sc in self.sh["scenes"] for g in sc.get("generated") or []]
@@ -742,17 +728,9 @@ class Emitter:
                 do.append({"if": f"stage:{qid}:{stage}", "do": [{"say": [page]}]})
             says = [{"when": f"stage:{qid}:{a}-{z}", "once": True,
                      "pages": [{"text": p} if isinstance(p, str) else p for p in fields.get("pages") or []], "do": do}]
-            before = self.voice()["before"].get(f["id"]) or setf.get("before")
-            if before:
-                # picked up before the mission is given (the author, 29 Nov: "Any item around, including the lost items should be
-                # allowed to be picked up anyway"): Rowan keeps it; the giver's hand-over counts it (finds_on_handover)
-                says.append({"when": f"stage:{qid}:{a - 1}", "once": True, "pages": [{"text": before}],
-                             "do": [{"set-flag": f"found-{f['id']}"}]})
-                self._early.setdefault(qid, []).append((f"found-{f['id']}", fields.get("journal")))
-                if before != setf.get("before"):
-                    self.new.append((f"things.{f['id']}.before", before))
+            # the author, 29 Nov: "The things should appear only after you talk to Orwyn" (not before the mission is given)
             out.append({"id": f["id"], "at": f["at"], "sprite": f["sprite"],
-                        "show": [f"stage:{qid}:{a - 1}-{z}", f"not:used:{f['id']}"], "says": says})
+                        "show": [f"stage:{qid}:{a}-{z}", f"not:used:{f['id']}"], "says": says})
             self.became(_scene_of_step(self.sh, qid, n), f"the object {f['id']} at {f['at']} (advance, note, count line)")
         return out
 
@@ -1275,7 +1253,7 @@ class Emitter:
             # the 7th column (29 Nov): what Rowan thinks as he picks it up; the card keeps `desc` in the world's voice
             self._ks_look[slug] = cells[6] if len(cells) >= 7 and cells[6] else cells[3]
             # 8th-10th (29 Nov, KEEPSAKES-V2): the container it is found in, its XP, the quest it starts
-            self._ks_more[slug] = {"container": cells[7] if len(cells) >= 8 else "",
+            self._ks_more[slug] = {"container": cells[7] if len(cells) >= 8 else "", "where": cells[2],
                                    "xp": int(cells[8]) if len(cells) >= 9 and cells[8].isdigit() else 0,
                                    "quest": cells[9] if len(cells) >= 10 else ""}
         # `## quest <id>` sections: a quest a keepsake starts ({name, giver, journal, done}); `## teach <flag>`: the one how-to
@@ -1346,7 +1324,10 @@ class Emitter:
                 n = 0
                 for t in things:
                     if t["id"].startswith("ks-"):
-                        t["says"][0]["do"].append(json.loads(json.dumps(step)))
+                        # a container's: on the visit that empties it (its `if used:<id>`), else after the pick-up
+                        d0 = t["says"][0]["do"]
+                        tgt = next((x["do"] for x in d0 if isinstance(x.get("if"), list) and x["if"] == ["used:" + t["id"]]), d0)
+                        tgt.append(json.loads(json.dumps(step)))
                         n += 1
                 self.became(0, f"the tip {tid} after the first keepsake picked up ({n} keepsakes)")
                 continue
@@ -1377,21 +1358,29 @@ class Emitter:
             more = self._ks_more.get(slug, {})
             self.new.append((f"things.{tid}.says[0].pages[0]", look))
             if more.get("container"):
-                # 29 Nov (KEEPSAKES-V2): found in a barrel, crate or box, which stays (solid, its opened picture once searched)
+                # 29 Nov (KEEPSAKES-V2): found in a barrel, crate or box, which stays (solid, its opened picture once searched).
+                # Since card V2OP it opens on the loot screen (the author: "we need the loot screen to take things from a barrel or
+                # crate"): no once, so B loses nothing; pages/loot.js marks the thing used when it is emptied, which ends the entry.
                 c = more["container"]
-                g = {"give": [slug], "line": f"Rowan found [the {name}]."}
-                if more.get("xp"):
-                    g["xp"] = more["xp"]
-                do = [g]
-                self.new.append((f"things.{tid}.give.line", g["line"]))
+                # its title: the table's Where, its first words ("a feed sack by the barn door" -> THE FEED SACK)
+                noun = re.split(r" by | near | in | at | \(", re.sub(r"^(the|a|an) ", "", more.get("where", "").lower()))[0].strip()
+                title = ("THE " + noun.upper()) if noun else "THE BARREL"
+                self.new.append((f"things.{tid}.loot.title", title))
+                seen = f"searched-{tid}"
+                found = [{"give": [], "xp": more["xp"]}] if more.get("xp") else []
                 if more.get("quest"):
-                    do += [{"quest": more["quest"], "to": "on"}, {"quest": more["quest"], "to": "advance"}]
+                    found += [{"quest": more["quest"], "to": "on"}, {"quest": more["quest"], "to": "advance"}]
                 tch = self._ks_teach
                 if tch:
-                    do.append({"if": ["not:" + tch["flag"]], "do": [{"say": [tch["line"]]}, {"set-flag": tch["flag"]}]})
+                    found.append({"if": ["not:" + tch["flag"]], "do": [{"say": [tch["line"]]}, {"set-flag": tch["flag"]}]})
                     self.new.append((f"things.{tid}.teach", tch["line"]))
+                do = [{"if": ["not:" + seen], "do": [{"say": [look], "who": "rowan", "mood": "calm"}, {"set-flag": seen}]},
+                      {"open": "loot", "with": {"id": tid, "title": title, "items": [slug]}}]
+                if found:
+                    do.append({"if": ["used:" + tid], "do": found})
+                self._ks_flags = getattr(self, "_ks_flags", []) + [seen]
                 th = {"id": tid, "at": self.at(f"{ks['map']}#{spot}", f"keepsakes.{slug}.at"), "sprite": f"containers:{c}",
-                      "sprite_used": f"containers:{c}-open", "says": [{"once": True, "pages": [{"text": look}], "do": do}]}
+                      "sprite_used": f"containers:{c}-open", "says": [{"when": ["not:used:" + tid], "do": do}]}
                 if c == "painted":   # a container already drawn on the map (the barrel by Rowan's house): no picture of its own
                     del th["sprite"], th["sprite_used"]
                 out.append(th)
@@ -1903,6 +1892,8 @@ def validate(pack, ctx, items=None):
         quests.setdefault(q, 99)
     once_ids = {t["id"] for t in pack["things"] if any(e.get("once") for e in t.get("says") or [])}
     once_ids |= {t["id"] for t in pack["triggers"] if t.get("once")}
+    # a container that opens the loot screen is marked used when emptied (pages/loot.js, card V2OP)
+    once_ids |= {c["with"]["id"] for c in _all_commands({"things": pack["things"]}) if c.get("open") == "loot" and isinstance(c.get("with"), dict)}
     forms = set(ctx.vocab["conditions"])
 
     def cond(w, path):

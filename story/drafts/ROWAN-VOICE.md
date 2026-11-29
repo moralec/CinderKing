@@ -22,6 +22,8 @@ The one how-to-play page, right after the intro, in the game-message box (dark, 
 
 ## before oak-shield
 
+(Not shown since 29 Nov, the author: "The things should appear only after you talk to Orwyn". Kept for the record.)
+
 A on the shield before Orwyn's mission (the script's one shared line, "Someone's things. Orwyn will know whose.", is now three).
 
 > Somebody's shield, half in the reeds. Orwyn will know whose.

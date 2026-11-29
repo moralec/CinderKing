@@ -184,9 +184,7 @@ class Pack(unittest.TestCase):
     def test_scene1_orwyn_by_the_pond(self):
         t = self.talk("orwyn", "stage:lost-things:0")
         self.assertEqual(t["greet"][0], "Rowan, lad. Good, you're up.")
-        self.assertEqual(t["do"][0], {"quest": "lost-things", "to": "advance"})
-        # finds picked up before the hand-over count at it (29 Nov): one more advance and its note for each
-        self.assertEqual([x["if"] for x in t["do"][1:]], ["found-oak-shield", "found-moonpetal-bottle", "found-brass-key-nest"])
+        self.assertEqual(t["do"], [{"quest": "lost-things", "to": "advance"}])
         on = self.talk("orwyn", "active:lost-things")
         self.assertEqual([r.get("when") for r in on["replies"]], [None, None, "hollis-tale",
                                                                    ["has:carved-knight", "stage:pellas-knight:1"], None])  # the knight (29 Nov)
@@ -206,11 +204,9 @@ class Pack(unittest.TestCase):
             steps = [d for d in found["do"] if "say" not in d]
             self.assertEqual(steps[0], {"quest": "lost-things", "to": "advance"})
             self.assertEqual(steps[1]["quest"], "lost-things")
-            # Rowan's own thought, said as him with his face (STAGING "thoughts", 28 Nov)
-            self.assertEqual({k: v for k, v in th["says"][1]["do"][0].items() if k != "say"}, {"who": "rowan", "mood": "calm"})
-        # each find its own line before the mission, never the same twice (STAGING "before_each", the author 28 Nov)
-        befores = [t["says"][1]["do"][0]["say"][0] for t in self.pack["things"] if t["id"] in ("oak-shield", "moonpetal-bottle", "brass-key-nest")]
-        self.assertEqual(len(set(befores)), 3, befores)
+            # not there before Orwyn asks (the author, 29 Nov: "The things should appear only after you talk to Orwyn")
+            self.assertIn("stage:lost-things:1-3", th["show"])
+            self.assertEqual(len(th["says"]), 1)
 
     def test_scene3_the_key(self):
         t = self.talk("orwyn", "stage:lost-things:4")
@@ -326,16 +322,15 @@ class Pack(unittest.TestCase):
         r.run(self.pack["start"])
         self.assertEqual(r.covers, ["prologue"])
         self.assertIsNone(r.journal_now())                      # the journal stays empty (Scene 0)
-        self.assertEqual(r.press_thing("oak-shield"), ["Somebody's shield, half in the reeds. Orwyn will know whose."])
+        self.assertEqual(r.press_thing("oak-shield"), [])          # not there before Orwyn asks (29 Nov)
         self.assertEqual(r.gate("east"), self.pack["gates"][0]["line"])
-        r.talk("orwyn")                                          # the hand-over: the shield, picked up before it, counts
-        self.assertEqual(r.state["quests"]["lost-things"]["stage"], 2)
-        self.assertEqual(r.state["notes"]["lost-things"], ["I found the shield."])
+        r.talk("orwyn")                                          # the hand-over
+        self.assertEqual(r.state["quests"]["lost-things"]["stage"], 1)
         said = []
-        for tid in ("brass-key-nest", "moonpetal-bottle"):
+        for tid in ("brass-key-nest", "oak-shield", "moonpetal-bottle"):
             said.append(r.press_thing(tid)[-1])
-        self.assertEqual(said, ["One more to find.", "That is all three."])
-        self.assertEqual(r.state["notes"]["lost-things"], ["I found the shield.", "I found the key.", "I found the draught."])
+        self.assertEqual(said, ["Two more to find.", "One more to find.", "That is all three."])
+        self.assertEqual(r.state["notes"]["lost-things"], ["I found the key.", "I found the shield.", "I found the draught."])
         self.assertEqual(r.press_thing("oak-shield"), [])        # used: never answers again
         self.assertEqual(r.journal_now(), "I have all three of Orwyn's things. He is waiting by the pond.")
         r.talk("orwyn")

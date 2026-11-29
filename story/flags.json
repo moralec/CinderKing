@@ -289,23 +289,29 @@
    },
    "what": "the how-to for barrels, crates and chests has been shown"
   },
-  "found-oak-shield": {
+  "searched-ks-old-horseshoe": {
    "set_by": {
-    "compiler": "tools/story/emit_engine.py finds: A on the find before Orwyn's mission"
+    "compiler": "tools/story/emit_engine.py keepsakes: the first A on its container"
    },
-   "what": "Rowan picked up oak-shield before Orwyn asked (it counts at the hand-over)"
+   "what": "Rowan has looked in the container of the old-horseshoe once (his line is said once)"
   },
-  "found-moonpetal-bottle": {
+  "searched-ks-thornreach-penny": {
    "set_by": {
-    "compiler": "tools/story/emit_engine.py finds: A on the find before Orwyn's mission"
+    "compiler": "tools/story/emit_engine.py keepsakes: the first A on its container"
    },
-   "what": "Rowan picked up moonpetal-bottle before Orwyn asked (it counts at the hand-over)"
+   "what": "Rowan has looked in the container of the thornreach-penny once (his line is said once)"
   },
-  "found-brass-key-nest": {
+  "searched-ks-carved-knight": {
    "set_by": {
-    "compiler": "tools/story/emit_engine.py finds: A on the find before Orwyn's mission"
+    "compiler": "tools/story/emit_engine.py keepsakes: the first A on its container"
    },
-   "what": "Rowan picked up brass-key-nest before Orwyn asked (it counts at the hand-over)"
+   "what": "Rowan has looked in the container of the carved-knight once (his line is said once)"
+  },
+  "searched-ks-candle-stub": {
+   "set_by": {
+    "compiler": "tools/story/emit_engine.py keepsakes: the first A on its container"
+   },
+   "what": "Rowan has looked in the container of the candle-stub once (his line is said once)"
   }
  }
 }

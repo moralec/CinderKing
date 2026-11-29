@@ -52,9 +52,10 @@
   "tip-level",
   "tip-hurt",
   "containers-taught",
-  "found-oak-shield",
-  "found-moonpetal-bottle",
-  "found-brass-key-nest"
+  "searched-ks-old-horseshoe",
+  "searched-ks-thornreach-penny",
+  "searched-ks-carved-knight",
+  "searched-ks-candle-stub"
  ],
  "start": [
   {
@@ -1259,45 +1260,6 @@
      {
       "quest": "lost-things",
       "to": "advance"
-     },
-     {
-      "if": "found-oak-shield",
-      "do": [
-       {
-        "quest": "lost-things",
-        "to": "advance"
-       },
-       {
-        "note": "I found the shield.",
-        "quest": "lost-things"
-       }
-      ]
-     },
-     {
-      "if": "found-moonpetal-bottle",
-      "do": [
-       {
-        "quest": "lost-things",
-        "to": "advance"
-       },
-       {
-        "note": "I found the draught.",
-        "quest": "lost-things"
-       }
-      ]
-     },
-     {
-      "if": "found-brass-key-nest",
-      "do": [
-       {
-        "quest": "lost-things",
-        "to": "advance"
-       },
-       {
-        "note": "I found the key.",
-        "quest": "lost-things"
-       }
-      ]
      }
     ]
    },
@@ -1523,7 +1485,7 @@
    "at": "brindlemere#reeds",
    "sprite": "ui:shield",
    "show": [
-    "stage:lost-things:0-3",
+    "stage:lost-things:1-3",
     "not:used:oak-shield"
    ],
    "says": [
@@ -1583,22 +1545,6 @@
        ]
       }
      ]
-    },
-    {
-     "when": "stage:lost-things:0",
-     "once": true,
-     "do": [
-      {
-       "say": [
-        "Somebody's shield, half in the reeds. Orwyn will know whose."
-       ],
-       "who": "rowan",
-       "mood": "calm"
-      },
-      {
-       "set-flag": "found-oak-shield"
-      }
-     ]
     }
    ]
   },
@@ -1607,7 +1553,7 @@
    "at": "brindlemere#north-grass",
    "sprite": "ui:bottle",
    "show": [
-    "stage:lost-things:0-3",
+    "stage:lost-things:1-3",
     "not:used:moonpetal-bottle"
    ],
    "says": [
@@ -1667,22 +1613,6 @@
        ]
       }
      ]
-    },
-    {
-     "when": "stage:lost-things:0",
-     "once": true,
-     "do": [
-      {
-       "say": [
-        "A little bottle in the grass. Someone will be missing this."
-       ],
-       "who": "rowan",
-       "mood": "calm"
-      },
-      {
-       "set-flag": "found-moonpetal-bottle"
-      }
-     ]
     }
    ]
   },
@@ -1691,7 +1621,7 @@
    "at": "brindlemere#magpie-nest",
    "sprite": "ui:key",
    "show": [
-    "stage:lost-things:0-3",
+    "stage:lost-things:1-3",
     "not:used:brass-key-nest"
    ],
    "says": [
@@ -1749,22 +1679,6 @@
          "mood": "calm"
         }
        ]
-      }
-     ]
-    },
-    {
-     "when": "stage:lost-things:0",
-     "once": true,
-     "do": [
-      {
-       "say": [
-        "A brass key in a magpie's nest. Somebody will want this back."
-       ],
-       "who": "rowan",
-       "mood": "calm"
-      },
-      {
-       "set-flag": "found-brass-key-nest"
       }
      ]
     }
@@ -1998,51 +1912,77 @@
    "at": "brindlemere#ks-old-horseshoe",
    "says": [
     {
-     "once": true,
+     "when": [
+      "not:used:ks-old-horseshoe"
+     ],
      "do": [
       {
-       "say": [
-        "A rusty horseshoe, three nails still in it. That's luck, isn't it?"
-       ],
-       "who": "rowan",
-       "mood": "calm"
-      },
-      {
-       "give": [
-        "old-horseshoe"
-       ],
-       "line": "Rowan found [the Old Horseshoe].",
-       "xp": 5
-      },
-      {
        "if": [
-        "not:containers-taught"
+        "not:searched-ks-old-horseshoe"
        ],
        "do": [
         {
          "say": [
-          "Barrels, crates and chests often hold things. Search them with [A]."
-         ]
-        },
-        {
-         "set-flag": "containers-taught"
-        }
-       ]
-      },
-      {
-       "if": [
-        "not:tip-keepsake"
-       ],
-       "do": [
-        {
-         "say": [
-          "I'll keep this. Somebody in the village might know what it is."
+          "A rusty horseshoe, three nails still in it. That's luck, isn't it?"
          ],
          "who": "rowan",
          "mood": "calm"
         },
         {
-         "set-flag": "tip-keepsake"
+         "set-flag": "searched-ks-old-horseshoe"
+        }
+       ]
+      },
+      {
+       "open": "loot",
+       "with": {
+        "id": "ks-old-horseshoe",
+        "title": "THE BARREL",
+        "items": [
+         "old-horseshoe"
+        ]
+       }
+      },
+      {
+       "if": [
+        "used:ks-old-horseshoe"
+       ],
+       "do": [
+        {
+         "give": [],
+         "xp": 5
+        },
+        {
+         "if": [
+          "not:containers-taught"
+         ],
+         "do": [
+          {
+           "say": [
+            "Barrels, crates and chests often hold things. Search them with [A]."
+           ]
+          },
+          {
+           "set-flag": "containers-taught"
+          }
+         ]
+        },
+        {
+         "if": [
+          "not:tip-keepsake"
+         ],
+         "do": [
+          {
+           "say": [
+            "I'll keep this. Somebody in the village might know what it is."
+           ],
+           "who": "rowan",
+           "mood": "calm"
+          },
+          {
+           "set-flag": "tip-keepsake"
+          }
+         ]
         }
        ]
       }
@@ -2055,51 +1995,77 @@
    "at": "brindlemere#ks-thornreach-penny",
    "says": [
     {
-     "once": true,
+     "when": [
+      "not:used:ks-thornreach-penny"
+     ],
      "do": [
       {
-       "say": [
-        "A blackened copper penny. The city stamped on it burned long before I was born."
-       ],
-       "who": "rowan",
-       "mood": "calm"
-      },
-      {
-       "give": [
-        "thornreach-penny"
-       ],
-       "line": "Rowan found [the Thornreach Penny].",
-       "xp": 5
-      },
-      {
        "if": [
-        "not:containers-taught"
+        "not:searched-ks-thornreach-penny"
        ],
        "do": [
         {
          "say": [
-          "Barrels, crates and chests often hold things. Search them with [A]."
-         ]
-        },
-        {
-         "set-flag": "containers-taught"
-        }
-       ]
-      },
-      {
-       "if": [
-        "not:tip-keepsake"
-       ],
-       "do": [
-        {
-         "say": [
-          "I'll keep this. Somebody in the village might know what it is."
+          "A blackened copper penny. The city stamped on it burned long before I was born."
          ],
          "who": "rowan",
          "mood": "calm"
         },
         {
-         "set-flag": "tip-keepsake"
+         "set-flag": "searched-ks-thornreach-penny"
+        }
+       ]
+      },
+      {
+       "open": "loot",
+       "with": {
+        "id": "ks-thornreach-penny",
+        "title": "THE BARREL",
+        "items": [
+         "thornreach-penny"
+        ]
+       }
+      },
+      {
+       "if": [
+        "used:ks-thornreach-penny"
+       ],
+       "do": [
+        {
+         "give": [],
+         "xp": 5
+        },
+        {
+         "if": [
+          "not:containers-taught"
+         ],
+         "do": [
+          {
+           "say": [
+            "Barrels, crates and chests often hold things. Search them with [A]."
+           ]
+          },
+          {
+           "set-flag": "containers-taught"
+          }
+         ]
+        },
+        {
+         "if": [
+          "not:tip-keepsake"
+         ],
+         "do": [
+          {
+           "say": [
+            "I'll keep this. Somebody in the village might know what it is."
+           ],
+           "who": "rowan",
+           "mood": "calm"
+          },
+          {
+           "set-flag": "tip-keepsake"
+          }
+         ]
         }
        ]
       }
@@ -2112,59 +2078,85 @@
    "at": "brindlemere#ks-carved-knight",
    "says": [
     {
-     "once": true,
+     "when": [
+      "not:used:ks-carved-knight"
+     ],
      "do": [
       {
-       "say": [
-        "A wooden knight the size of my thumb. Her sword's snapped off. Somebody loved this once."
-       ],
-       "who": "rowan",
-       "mood": "calm"
-      },
-      {
-       "give": [
-        "carved-knight"
-       ],
-       "line": "Rowan found [the Carved Knight].",
-       "xp": 5
-      },
-      {
-       "quest": "pellas-knight",
-       "to": "on"
-      },
-      {
-       "quest": "pellas-knight",
-       "to": "advance"
-      },
-      {
        "if": [
-        "not:containers-taught"
+        "not:searched-ks-carved-knight"
        ],
        "do": [
         {
          "say": [
-          "Barrels, crates and chests often hold things. Search them with [A]."
-         ]
-        },
-        {
-         "set-flag": "containers-taught"
-        }
-       ]
-      },
-      {
-       "if": [
-        "not:tip-keepsake"
-       ],
-       "do": [
-        {
-         "say": [
-          "I'll keep this. Somebody in the village might know what it is."
+          "A wooden knight the size of my thumb. Her sword's snapped off. Somebody loved this once."
          ],
          "who": "rowan",
          "mood": "calm"
         },
         {
-         "set-flag": "tip-keepsake"
+         "set-flag": "searched-ks-carved-knight"
+        }
+       ]
+      },
+      {
+       "open": "loot",
+       "with": {
+        "id": "ks-carved-knight",
+        "title": "THE FEED SACK",
+        "items": [
+         "carved-knight"
+        ]
+       }
+      },
+      {
+       "if": [
+        "used:ks-carved-knight"
+       ],
+       "do": [
+        {
+         "give": [],
+         "xp": 5
+        },
+        {
+         "quest": "pellas-knight",
+         "to": "on"
+        },
+        {
+         "quest": "pellas-knight",
+         "to": "advance"
+        },
+        {
+         "if": [
+          "not:containers-taught"
+         ],
+         "do": [
+          {
+           "say": [
+            "Barrels, crates and chests often hold things. Search them with [A]."
+           ]
+          },
+          {
+           "set-flag": "containers-taught"
+          }
+         ]
+        },
+        {
+         "if": [
+          "not:tip-keepsake"
+         ],
+         "do": [
+          {
+           "say": [
+            "I'll keep this. Somebody in the village might know what it is."
+           ],
+           "who": "rowan",
+           "mood": "calm"
+          },
+          {
+           "set-flag": "tip-keepsake"
+          }
+         ]
         }
        ]
       }
@@ -2177,51 +2169,77 @@
    "at": "brindlemere#ks-candle-stub",
    "says": [
     {
-     "once": true,
+     "when": [
+      "not:used:ks-candle-stub"
+     ],
      "do": [
       {
-       "say": [
-        "The stub of a beeswax dawn candle. It still smells of the chapel."
-       ],
-       "who": "rowan",
-       "mood": "calm"
-      },
-      {
-       "give": [
-        "candle-stub"
-       ],
-       "line": "Rowan found [the Candle Stub].",
-       "xp": 5
-      },
-      {
        "if": [
-        "not:containers-taught"
+        "not:searched-ks-candle-stub"
        ],
        "do": [
         {
          "say": [
-          "Barrels, crates and chests often hold things. Search them with [A]."
-         ]
-        },
-        {
-         "set-flag": "containers-taught"
-        }
-       ]
-      },
-      {
-       "if": [
-        "not:tip-keepsake"
-       ],
-       "do": [
-        {
-         "say": [
-          "I'll keep this. Somebody in the village might know what it is."
+          "The stub of a beeswax dawn candle. It still smells of the chapel."
          ],
          "who": "rowan",
          "mood": "calm"
         },
         {
-         "set-flag": "tip-keepsake"
+         "set-flag": "searched-ks-candle-stub"
+        }
+       ]
+      },
+      {
+       "open": "loot",
+       "with": {
+        "id": "ks-candle-stub",
+        "title": "THE HONEY JAR",
+        "items": [
+         "candle-stub"
+        ]
+       }
+      },
+      {
+       "if": [
+        "used:ks-candle-stub"
+       ],
+       "do": [
+        {
+         "give": [],
+         "xp": 5
+        },
+        {
+         "if": [
+          "not:containers-taught"
+         ],
+         "do": [
+          {
+           "say": [
+            "Barrels, crates and chests often hold things. Search them with [A]."
+           ]
+          },
+          {
+           "set-flag": "containers-taught"
+          }
+         ]
+        },
+        {
+         "if": [
+          "not:tip-keepsake"
+         ],
+         "do": [
+          {
+           "say": [
+            "I'll keep this. Somebody in the village might know what it is."
+           ],
+           "who": "rowan",
+           "mood": "calm"
+          },
+          {
+           "set-flag": "tip-keepsake"
+          }
+         ]
         }
        ]
       }
