@@ -1313,5 +1313,21 @@
   "retries": 0,
   "stop_on_fail": true,
   "start_dir": "/home/moralec/Work/CinderKing/game-v2"
+ },
+ {
+  "round": "V2RC",
+  "folder": "v2-reach",
+  "theme": "engine v2: A acts on what the arrow points at; A on a door enters; doors from the cells beside (systems/reach.js, hint.js, walk.js)",
+  "steps": [
+   890,
+   891,
+   892
+  ],
+  "needs": [],
+  "check": "for t in plans/v2-reach/tests/step-89*.mjs; do node $t || exit 1; done",
+  "cap": 90,
+  "retries": 0,
+  "stop_on_fail": true,
+  "start_dir": "/home/moralec/Work/CinderKing/game-v2"
  }
 ]
