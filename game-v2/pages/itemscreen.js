@@ -1,0 +1,194 @@
+// pages/itemscreen.js — the one item screen (step 881): My bag, On sale, Sell, a barrel or crate. The same screen with a different
+// title and different things in it.
+// The author, 29 Nov: "all screens that have items you highlight behave the same. Look with options to go to the full screen",
+// "share as much as possible" and "exactly the same screen 3 times with different titles: My bag, On sale, Barrel etc."
+// This part owns the whole screen: the title, one grid (layouts.itemscreen), side lines, the strip, the options box (the spec's actions,
+// then Look closer, then Cancel), Look closer (the item card, look-only: step 880), an optional button under the grid (TAKE ALL), B,
+// keeping the cursor where it was and redrawing after an action. A screen is only a spec.
+// Named exports only. Draws only through the engine object. Pure engine code.
+import { group, panel, label, icon } from './parts.js';
+import { openItemCard } from './itemcard.js';
+
+const hex = (s) => parseInt(s.slice(1), 16);
+const call = (v, ...args) => (typeof v === 'function' ? v(...args) : v) || [];
+
+/**
+ * openItemScreen(engine, spec) — open the item screen; resolves when it closes.
+ * spec: {mode?, title, things: () => [{id, icon?, count?}], side?: () => (string|{text, soft})[],
+ *        strip: (thing) => [line1, line2], actions: (thing) => [{label, run(ui), off?}],
+ *        button?: {label, strip: () => [line1, line2], actions: () => [{label, run(ui), off?}]}}
+ * An action's run(ui) may return 'close' (or a promise of it): the screen closes. ui: {close(), redraw()}.
+ */
+export async function openItemScreen(engine, spec) {
+  const L = engine.content.layouts.itemscreen;
+  const T = engine.content.texts.itemscreen;
+  const P = engine.content.layouts.parts;
+  const mode = { name: spec.mode || 'page:itemscreen', press() {} };
+  engine.input.push(mode);
+  if (engine.hud) engine.hud.show(false);
+
+  const g = group();
+  g.add(engine.draw.rect('page', 0, 0, engine.config.SCREEN.W, engine.config.SCREEN.H, hex(L.ground), 1));
+  g.add(panel(engine, L.panel, { style: P.card }));
+  g.add(panel(engine, L.strip, { style: P.card }));
+  g.add(label(engine, L.title, spec.title, { ink: P.title_ink }));
+  const lines = L.lines.map((at, k) => g.add(label(engine, at, '', k === 2 ? { ink: P.soft } : undefined)));
+  let dyn = group();
+  let pics = group();
+  g.add(dyn); g.add(pics);
+
+  const cols = L.cols, rows = L.rows, per = cols * rows;
+  let things = [];
+  let cur = 0;           // the thing under the cursor; -1 on the button; null when there is nowhere to stand
+  let memo = 0;          // where the cursor was in the grid, for up from the button
+  let top = 0;           // the first row shown, when there are more things than places
+  let boxAt = -1, opts = [];
+  let busy = false, shut = false, drawId = 0, done;
+
+  const cellAt = (k) => [L.grid[0] + (k % cols) * L.pitch, L.grid[1] + Math.floor(k / cols) * L.pitch];
+  const buttonRect = () => [L.grid[0], L.grid[1] + rows * L.pitch - (L.pitch - L.slot) + L.button_gap, cols * L.pitch - (L.pitch - L.slot), L.button_h];
+
+  function ring(x, y, w, h) {
+    const k = hex(L.cursor_ink), t = L.ring;
+    for (const r of [[x - t - 1, y - t - 1, w + 2 * t + 2, t], [x - t - 1, y + h + 1, w + 2 * t + 2, t], [x - t - 1, y - 1, t, h + 2], [x + w + 1, y - 1, t, h + 2]]) {
+      dyn.add(engine.draw.rect('page', r[0], r[1], r[2], r[3], k, 1));
+    }
+  }
+
+  function load() {
+    things = call(spec.things);
+    if (cur === -1 && !spec.button) cur = 0;
+    if (cur !== -1) {
+      if (things.length) cur = Math.min(cur === null ? 0 : cur, things.length - 1);
+      else cur = spec.button ? -1 : null;
+    }
+    if (cur !== null && cur >= 0) {
+      const row = Math.floor(cur / cols);
+      if (row < top) top = row;
+      if (row >= top + rows) top = row - rows + 1;
+    }
+    const maxTop = Math.max(0, Math.ceil(things.length / cols) - rows);
+    if (top > maxTop) top = maxTop;
+  }
+
+  function draw() {
+    dyn.destroy(); dyn = group(); g.add(dyn);
+    pics.destroy(); pics = group(); g.add(pics);
+    const id = ++drawId;
+    call(spec.side).forEach((s, k) => {
+      const o = typeof s === 'string' ? { text: s } : s;
+      dyn.add(label(engine, [L.side[0], L.side[1] + k * L.gap], o.text, o.soft ? { ink: P.soft } : undefined));
+    });
+    for (let k = 0; k < per; k++) {
+      const n = top * cols + k;
+      const t = things[n];
+      const [x, y] = cellAt(k);
+      dyn.add(engine.draw.box('page', x, y, L.slot, L.slot, { fill: hex(t ? L.slot_fill : L.empty_fill), edge: hex(t ? L.slot_edge : L.empty_edge), alpha: 1, radius: 0 }));
+      if (!t) continue;
+      if (t.count > 1) dyn.add(label(engine, [x + L.slot - 1, y + L.slot - 9], String(t.count), { right: true }));
+      if (t.icon) icon(engine, [x + L.icon_d, y + L.icon_d], t.icon).then((h) => { if (id === drawId && !busy && !shut) pics.add(h); else h.destroy(); }).catch(() => {});
+      if (n === cur) ring(x, y, L.slot, L.slot);
+    }
+    if (top > 0) dyn.add(label(engine, L.more_up, P.more_up));
+    if ((top + rows) * cols < things.length) dyn.add(label(engine, L.more_down, P.more_down));
+    if (spec.button) {
+      const [x, y, w, h] = buttonRect();
+      dyn.add(engine.draw.box('page', x, y, w, h, { fill: hex(L.slot_fill), edge: hex(L.slot_edge), alpha: 1, radius: 0 }));
+      dyn.add(label(engine, [x + Math.floor((w - engine.text.width(spec.button.label)) / 2), y + L.button_dy], spec.button.label));
+      if (cur === -1) ring(x, y, w, h);
+    }
+    // the strip
+    let s;
+    if (cur === null) s = [T.nothing, ''];
+    else if (cur === -1) s = call(spec.button.strip);
+    else s = call(spec.strip, things[cur]);
+    s = s.concat(['', '']).slice(0, 2);
+    s.push(boxAt >= 0 ? T.keys_box : T.keys);
+    lines.forEach((l, k) => l.set(s[k]));
+    // the options box, over the strip's right end
+    if (boxAt >= 0) {
+      const [x, y, w] = L.menu;
+      const h = opts.length * L.menu_row + 2 * L.menu_pad;
+      const bt = y - h;
+      dyn.add(panel(engine, [x, bt, w, h], { style: P.card }));
+      opts.forEach((o, k) => {
+        const ty = bt + L.menu_pad + k * L.menu_row + L.menu_dy;
+        if (k === boxAt) dyn.add(label(engine, [x + L.menu_pad, ty], P.cursor));
+        dyn.add(label(engine, [x + L.menu_pad + L.menu_indent, ty], o.label, o.off ? { ink: P.soft } : undefined));
+      });
+    }
+  }
+
+  function finish() {
+    if (shut) return;
+    shut = true;
+    drawId++;
+    g.destroy();
+    engine.input.pop(mode);
+    if (engine.input.top() && engine.input.top().name === 'walk' && engine.hud) engine.hud.show(true);
+    done();
+  }
+
+  const ui = { close() { finish(); }, redraw() { if (!shut) { load(); draw(); } } };
+
+  async function run(o) {
+    busy = true;
+    let r;
+    try { r = await o.run(ui); } finally { busy = false; }
+    if (r === 'close') { finish(); return; }
+    if (!shut) { load(); draw(); }
+  }
+
+  async function look(t) {
+    busy = true;
+    pics.destroy();
+    try { await openItemCard(engine, { id: t.id, ctx: 'look' }); } catch (e) { /* a card that cannot open leaves the screen as it was */ }
+    busy = false;
+    if (!shut) draw();
+  }
+
+  function move(action) {
+    if (cur === null) return;
+    if (cur === -1) {
+      if (action === 'up' && things.length) cur = Math.min(memo, things.length - 1);
+    } else if (action === 'left') cur = Math.max(0, cur - 1);
+    else if (action === 'right') cur = Math.min(things.length - 1, cur + 1);
+    else if (action === 'up') { if (cur - cols >= 0) cur -= cols; }
+    else if (action === 'down') {
+      if (cur + cols < things.length) cur += cols;
+      else if (Math.floor(cur / cols) < Math.floor((things.length - 1) / cols)) cur = things.length - 1;
+      else if (spec.button) { memo = cur; cur = -1; }
+    }
+    load();
+  }
+
+  function press(action) {
+    if (busy || shut) return;
+    if (boxAt >= 0) {
+      if (action === 'up' || action === 'down') { boxAt = (boxAt + (action === 'down' ? 1 : -1) + opts.length) % opts.length; draw(); return; }
+      if (action === 'b') { boxAt = -1; draw(); return; }
+      if (action === 'a') {
+        const o = opts[boxAt];
+        if (o.off) return;
+        boxAt = -1;
+        if (o.cancel) { draw(); return; }
+        if (o.look) { look(things[cur]); return; }
+        run(o);
+      }
+      return;
+    }
+    if (action === 'b') { finish(); return; }
+    if (['up', 'down', 'left', 'right'].includes(action)) { move(action); draw(); return; }
+    if (action === 'a' && cur !== null) {
+      opts = (cur === -1 ? call(spec.button.actions) : call(spec.actions, things[cur])).slice();
+      if (cur !== -1) opts.push({ label: T.look, look: true });
+      opts.push({ label: T.cancel, cancel: true });
+      boxAt = 0;
+      draw();
+    }
+  }
+
+  load();
+  draw();
+  return new Promise((resolve) => { done = resolve; mode.press = press; });
+}
