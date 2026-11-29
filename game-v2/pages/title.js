@@ -2,14 +2,14 @@ import { group, label, icon } from './parts.js';
 import { hasSave } from '../core/store.js';
 
 /**
- * openCredits(engine) — the credits page.
- * Pushes mode 'page:credits', shows scrollable credits, resolves when closed.
+ * openCredits(engine, key) — the credits/controls page.
+ * Pushes mode 'page:' + key, shows scrollable rows from texts[key], resolves when closed.
  */
-export async function openCredits(engine) {
+export async function openCredits(engine, key = 'credits') {
   const SCREEN = engine.config.SCREEN;
   const layouts = engine.content.layouts;
   const credits = layouts.credits;
-  const rows = engine.content.texts.credits;
+  const rows = engine.content.texts[key];
 
   // Validate: no row longer than credits.cols
   for (let i = 0; i < rows.length; i++) {
@@ -20,7 +20,7 @@ export async function openCredits(engine) {
 
   // 1. Push mode and hide HUD
   const mode = {
-    name: 'page:credits',
+    name: 'page:' + key,
     press(action) {
       if (action === 'down') {
         top = Math.min(top + 1, Math.max(0, rows.length - credits.visible));
@@ -163,8 +163,8 @@ export async function openTitle(engine) {
 
   // 6. Draw the entries
   const entries = hasSave(engine.storage)
-    ? ['continue', 'new', 'credits']
-    : ['new', 'credits'];
+    ? ['continue', 'new', 'controls', 'credits']
+    : ['new', 'controls', 'credits'];
   let cursor = 0;
   let entryHandles = [];
 
@@ -231,7 +231,14 @@ export async function openTitle(engine) {
     const word = entries[cursor];
     if (word === 'credits') {
       active = false;
-      engine.pages.openCredits(engine).then(() => {
+      engine.pages.openCredits(engine, 'credits').then(() => {
+        active = true;
+        running = true;
+        drawEntries();
+      });
+    } else if (word === 'controls') {
+      active = false;
+      engine.pages.openCredits(engine, 'controls').then(() => {
         active = true;
         running = true;
         drawEntries();
