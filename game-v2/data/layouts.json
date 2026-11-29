@@ -163,7 +163,8 @@
       "min_height": 44,
       "bottom": 236,
       "top_min": 4,
-      "stick_ms": 400
+      "stick_ms": 400,
+      "gap": 5
     },
     "game": {
       "note": "every message with no speaker (how to play, received, quest added, XP, level up): one dark box, white text, words in [brackets] yellow (the author, 29 Nov: \"one consistent look for the system messages ... the yellows as highlights and white text as normal text\"; board/designs/message-looks/)",
