@@ -312,6 +312,66 @@
     "compiler": "tools/story/emit_engine.py keepsakes: the first A on its container"
    },
    "what": "Rowan has looked in the container of the candle-stub once (his line is said once)"
+  },
+  "beaten-cellar-rat-a": {
+   "set_by": {
+    "compiler": "tools/story/emit_engine.py cellar: winning the fight with the rat on the cellar floor (story/drafts/KETTLE-CELLAR.md)"
+   },
+   "what": "the rat at kettle-cellar#rat-a is beaten (it is gone)"
+  },
+  "beaten-cellar-rat-b": {
+   "set_by": {
+    "compiler": "tools/story/emit_engine.py cellar: winning the fight with the rat on the cellar floor (story/drafts/KETTLE-CELLAR.md)"
+   },
+   "what": "the rat at kettle-cellar#rat-b is beaten (it is gone)"
+  },
+  "beaten-cellar-rat-c": {
+   "set_by": {
+    "compiler": "tools/story/emit_engine.py cellar: winning the fight with the rat on the cellar floor (story/drafts/KETTLE-CELLAR.md)"
+   },
+   "what": "the rat at kettle-cellar#rat-c is beaten (it is gone)"
+  },
+  "beaten-cellar-sacks": {
+   "set_by": {
+    "compiler": "tools/story/emit_engine.py cellar: winning the fight with the giant rat hidden in the sacks"
+   },
+   "what": "the giant rat in the sacks in the Kettle's cellar is beaten"
+  },
+  "searched-cellar-sacks": {
+   "set_by": {
+    "compiler": "tools/story/emit_engine.py cellar: the first search of the sacks"
+   },
+   "what": "Rowan has searched the sacks once (his line is said once)"
+  },
+  "beaten-cellar-kegs": {
+   "set_by": {
+    "compiler": "tools/story/emit_engine.py cellar: winning the fight with the giant rat hidden behind the kegs"
+   },
+   "what": "the giant rat behind the kegs in the Kettle's cellar is beaten"
+  },
+  "searched-cellar-kegs": {
+   "set_by": {
+    "compiler": "tools/story/emit_engine.py cellar: the first search of the kegs"
+   },
+   "what": "Rowan has searched the kegs once (his line is said once)"
+  },
+  "searched-cellar-rack": {
+   "set_by": {
+    "compiler": "tools/story/emit_engine.py cellar: the first A on the barrel rack"
+   },
+   "what": "Rowan has looked at the cellar's barrel rack once (his line is said once)"
+  },
+  "searched-cellar-shelf": {
+   "set_by": {
+    "compiler": "tools/story/emit_engine.py cellar: the first A on the shelf"
+   },
+   "what": "Rowan has looked at the cellar's shelf once (his line is said once)"
+  },
+  "searched-ham-thief": {
+   "set_by": {
+    "compiler": "tools/story/emit_engine.py defeat (search): the first search of the corner crate stack"
+   },
+   "what": "Rowan has searched the crate stamped with ash once (his line is said once)"
   }
  }
 }

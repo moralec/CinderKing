@@ -235,9 +235,12 @@ class Pack(unittest.TestCase):
 
     def test_scene5_the_storm_and_the_night_at_home(self):
         tr = next(t for t in self.pack["triggers"] if t["id"] == "p5-storm")
+        # three stages (29 Nov): the storm on leaving the Brass Kettle with Rats in the Kettle done, Orwyn at the Kettle's door
         self.assertEqual((tr["on"], tr["map"], tr["from"], tr["when"], tr["run"]),
-                         ("enter", "brindlemere", "rowan-house", ["chest-opened", "not:storm-night"], "p5-storm"))
+                         ("enter", "brindlemere", "brass-kettle", ["done:cellar-rats", "not:storm-night"], "p5-storm"))
         s = self.pack["scenes"]["p5-storm"]
+        self.assertIn({"place": "orwyn", "at": "brindlemere#kettle-step", "facing": "up"}, s)
+        self.assertEqual(s[-3:-1], [{"fade": "out"}, {"set-flag": "storm-night"}])      # a fade, and Rowan is home
         say = next(c for c in s if "say" in c)
         self.assertEqual((say["who"], len(say["say"]), say["say"][-1]), ("orwyn", 2, "I'd get some rest if I were you. We can go fishing in the morning. Go on. Inside with you."))  # two screens at most (29 Nov)
         self.assertIn({"set-flag": "storm-night"}, s)
@@ -256,6 +259,7 @@ class Pack(unittest.TestCase):
         self.assertEqual(sum(1 for c in s if c.get("sound") == "bell"), 3)
         self.assertIn({"place": "rowan", "at": "rowan-house#bed", "pose": "sit"}, s)
         self.assertIn({"set-flag": "morning"}, s)
+        self.assertNotIn({"quest": "cellar-rats", "to": "on"}, s)        # the night no longer starts Rats (three stages, 29 Nov)
         lines = [p for c in s if "say" in c and c.get("who") == "rowan" for p in c["say"]]
         self.assertEqual(lines[:3], ["Rain on the roof. I'm asleep before I know it.", "A bell. Far off, towards Thornwood.",
                                      "The rain's stopped. The bell's stopped. I lie awake a long time. Then I sleep."])  # 29 Nov
@@ -272,6 +276,51 @@ class Pack(unittest.TestCase):
         east = next(g for g in self.pack["gates"] if g["exit"] == "east")
         self.assertEqual((east["until"], east["block"]), ("chapter-1", "east-gate"))
         self.assertEqual(self.pack["journal"][0]["when"], "stage:the-restless-crypt:1")
+
+    def test_the_cellar_three_stages(self):
+        """story/drafts/PROLOGUE-THREE-STAGES.md and KETTLE-CELLAR.md (29 Nov): three rats in plain sight, two giant rats and the
+        Ham Thief hidden in what is painted, a draught in the barrel rack; a fled fight stays, a won one is done; Pella's hints."""
+        r = Runner(self.pack)
+        r.state["quests"]["cellar-rats"] = {"stage": 1, "done": False}
+        rat = self.thing("cellar-rat-a")
+        self.assertEqual((rat["at"], rat["sprite"], rat["show"]), ("kettle-cellar#rat-a", "foes:rat", ["stage:cellar-rats:1", "not:beaten-cellar-rat-a"]))
+        self.assertNotIn("sprite", self.thing("cellar-sacks"))                     # painted: no picture of its own
+        self.assertNotIn("sprite", self.thing("ham-thief"))
+        self.assertEqual(self.thing("ham-thief")["at"], "kettle-cellar#crates")
+        hint = lambda: r.talk("pella-thrushcombe")[0]
+        self.assertEqual(hint(), "It is still down there. I can hear it chewing.")
+        r.flee = True                                                              # Run: the rat stays
+        r.press_thing("cellar-rat-a")
+        self.assertNotIn("beaten-cellar-rat-a", r.state["flags"])
+        r.flee = False
+        for tid in ("cellar-rat-a", "cellar-rat-b", "cellar-rat-c"):
+            r.press_thing(tid)
+        self.assertEqual(r.press_thing("cellar-rat-a"), [])                        # beaten: gone
+        self.assertEqual(hint(), "Did you look in the sacks? Behind the kegs? That's where the scratching always comes from.")
+        r.flee = True
+        self.assertEqual(r.press_thing("cellar-sacks"), ["The sacks are moving."])
+        self.assertEqual(r.press_thing("cellar-sacks"), [])                        # fled: the look is not said twice, the fight again
+        r.flee = False
+        r.press_thing("cellar-sacks")
+        r.press_thing("cellar-kegs")
+        self.assertEqual(r.fights, ["rat", "rat", "rat", "rat", "giant-rat", "giant-rat", "giant-rat", "giant-rat"])
+        self.assertEqual(hint(), "The far corner. Where that carter's crate is. I hear it there at night.")
+        self.assertEqual(r.press_thing("ham-thief"), ["A crate stamped with a ring of ash. Something inside it is eating."])
+        self.assertEqual((r.fights[-1], r.state["quests"]["cellar-rats"]["stage"]), ("ham-thief", 2))
+        self.assertEqual(r.press_thing("ham-thief"), [])                           # done
+        self.assertEqual(r.press_thing("cellar-rack"), ["Pella's barrel rack. Something is tucked behind the end barrel."])
+        self.assertEqual(r.state["bag"].get("healing-draught"), 1)
+        self.assertEqual(r.press_thing("cellar-rack"), [])
+        self.assertEqual(r.press_thing("cellar-shelf"), ["Jars and rounds, all sealed tight. Nothing has got at these yet."])
+        self.assertEqual(r.press_thing("cellar-shelf"), [])
+        # Pella's "Anything to eat?" heals to full (the plan: "today it only shows its line")
+        for t in self.pack["talks"]["pella-thrushcombe"]:
+            for x in t.get("replies") or []:
+                if x["say"] == "Anything to eat?":
+                    self.assertEqual(x["do"], [{"heal": "full"}])
+        # the Ham Thief: Run works (not a boss); the named variant
+        fight = self.thing("ham-thief")["says"][0]["do"][-1]
+        self.assertEqual((fight["battle"], fight.get("as"), fight.get("boss")), ("ham-thief", "the Ham Thief", None))
 
     def test_old_hollis_on_his_bench(self):
         # the script, Scenes 0, 1 and 7 (card V2PP): his bench, his tale (B leaves at any page; hollis-tale after the last page)
@@ -345,7 +394,27 @@ class Pack(unittest.TestCase):
         self.assertEqual(r.wear("rapier"), ["It fits. Almost.", "Armed at last. The rats in the north wheat had better watch out."])
         self.assertEqual(r.wear("shield"), [])                   # once
         self.assertTrue(conds.evaluate(self.pack["encounters"][0]["when"], r.state))
-        r.enter("brindlemere", "rowan-house")                    # the storm
+        # stage 2 (three stages, 29 Nov): out of the house, Pella waits by the well with her mission; no storm yet
+        r.enter("brindlemere", "rowan-house")
+        self.assertNotIn("storm-night", r.state["flags"])
+        self.assertEqual(r.state["quests"]["cellar-rats"], {"stage": 0, "done": False})
+        self.assertEqual(next(p for p in self.pack["places"] if p["who"] == "pella-thrushcombe" and r.ok(p.get("when")))["at"],
+                         "brindlemere#pella-well")
+        self.assertEqual(r.talk("pella-thrushcombe")[-1], "I know what I said. I said I'd deal with it. ...I'm asking. Will you?")
+        self.assertEqual(r.state["quests"]["cellar-rats"]["stage"], 1)
+        self.assertEqual(r.journal_now(), "Pella's cellar is full of rats, and the one that ate her ham is the size of a dog. "
+                                          "She asked me to clear it.")
+        self.assertEqual(r.enter("kettle-cellar", "brass-kettle"), ["Something scrabbles in the dark. More than one something."])
+        self.assertEqual(r.enter("kettle-cellar", "brass-kettle"), [])                 # once
+        for tid in ("cellar-rat-a", "cellar-rat-b", "cellar-rat-c", "cellar-sacks", "cellar-kegs", "ham-thief"):
+            r.press_thing(tid)
+        self.assertEqual(r.fights, ["rat", "rat", "rat", "giant-rat", "giant-rat", "ham-thief"])
+        self.assertEqual(r.state["quests"]["cellar-rats"]["stage"], 2)
+        r.enter("brindlemere", "brass-kettle")
+        self.assertNotIn("storm-night", r.state["flags"])                              # not before Pella is told
+        self.assertEqual(r.talk("pella-thrushcombe")[0], "Bless you.")
+        self.assertTrue(r.state["quests"]["cellar-rats"]["done"])
+        r.enter("brindlemere", "brass-kettle")                   # stage 3: the storm, Orwyn at the Kettle's door
         self.assertIn("storm-night", r.state["flags"])
         self.assertEqual(r.door("rowan-house#door"), self.pack["locks"][0]["line"])
         self.assertEqual(r.press_thing("hearth", "Eat"), ["Yesterday's stew, still warm in the pot.",
@@ -360,6 +429,7 @@ class Pack(unittest.TestCase):
         self.assertIsNone(r.gate("east"))                        # chapter-1: the east road opens
         self.assertIsNotNone(r.gate("north"))
         self.assertTrue(r.journal_now().startswith("The Thornwood bell rang last night."))
+        self.assertEqual(r.talk("pella-thrushcombe")[0], "Back behind my own bar, thanks to you. That ham is avenged.")   # her done talk
         self.assertIsNone(r.door("brindlemere#kettle"))           # the Kettle's room is exported: the door opens
         self.assertEqual(r.door("brindlemere#barn"), "Nobody home.")
 
@@ -528,7 +598,7 @@ class Runner:
     def __init__(self, pack):
         self.p = pack
         self.state = {"flags": [], "quests": {}, "used": [], "gold": 15, "bag": {}, "hero": {"worn": {}}, "notes": {}}
-        self.covers, self.said = [], []
+        self.covers, self.said, self.fights = [], [], []
 
     def ok(self, when):
         return conds.evaluate(when, self.state, self.p["quests"])
@@ -564,6 +634,14 @@ class Runner:
                 self.covers.append(cmd["cover"])
             elif w == "run":
                 self.run(self.p["scenes"][cmd["run"]])
+            elif w == "battle":                      # a fight: won unless the test says Rowan runs (self.flee); fled, nothing
+                self.fights.append(cmd["battle"])
+                if not getattr(self, "flee", False):
+                    self.run(cmd.get("win", []))
+            elif w == "open" and cmd["open"] == "loot":   # the loot screen: TAKE ALL, so the container is emptied (pages/loot.js)
+                for i in cmd["with"]["items"]:
+                    self.state["bag"][i] = self.state["bag"].get(i, 0) + 1
+                self.state["used"].append(cmd["with"]["id"])
             elif w == "choice":                      # a choice step (Rowan's own question since 29 Nov): its ask, then the pick
                 if cmd.get("ask"):
                     self.said.append(cmd["ask"])

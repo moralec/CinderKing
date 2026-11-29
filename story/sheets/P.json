@@ -69,7 +69,10 @@
          "mood": "happy",
          "pages": [
           "Bread and a heel of cheese. On the house... this once."
-         ]
+         ],
+         "effect": {
+          "heal": "full"
+         }
         },
         {
          "say": "See you, Pella",
@@ -523,7 +526,10 @@
          "mood": "happy",
          "pages": [
           "Bread and a heel of cheese. On the house... this once."
-         ]
+         ],
+         "effect": {
+          "heal": "full"
+         }
         },
         {
          "say": "See you, Pella",
@@ -663,7 +669,7 @@
    "events": [
     {
      "event": "storm",
-     "when": "the first time Rowan steps out of his house after opening the chest",
+     "when": "the first time Rowan steps out of the Brass Kettle with Rats in the Kettle done (PROLOGUE-THREE-STAGES.md, stage 3)",
      "does": "the map darkens to storm light, rain sweeps across the screen, thunder, a white flash every few seconds (an overlay on the map as it is)",
      "set-flag": "storm-night"
     },
@@ -671,12 +677,12 @@
      "event": "scene",
      "when": "storm-night",
      "who": "orwyn",
-     "place": "at the gate, two tiles below Rowan's door, facing him",
+     "place": "at the Brass Kettle's door, two tiles below it, facing Rowan as he comes out",
      "pages": [
       "There you are. Look at you: your father to the life. Feel that wind? A big storm is coming, lad.",
       "I'd get some rest if I were you. We can go fishing in the morning. Go on. Inside with you."
      ],
-     "after": "Rowan turns and walks back in by himself; the door shuts"
+     "after": "a fade; Rowan is inside his house for the storm night"
     },
     {
      "event": "journal",
@@ -886,9 +892,91 @@
     "pella-thrushcombe": {
      "talks": [
       {
+       "when": [
+        "stage:cellar-rats:1",
+        "beaten-cellar-sacks",
+        "beaten-cellar-kegs"
+       ],
+       "greet": [
+        {
+         "new": "The far corner. Where that carter's crate is. I hear it there at night."
+        }
+       ],
+       "replies": [
+        {
+         "say": "Anything to eat?",
+         "mood": "happy",
+         "pages": [
+          "Bread and a heel of cheese. On the house... this once."
+         ],
+         "effect": {
+          "heal": "full"
+         }
+        },
+        {
+         "say": {
+          "new": "Back to the cellar"
+         },
+         "leave": true,
+         "pages": []
+        }
+       ]
+      },
+      {
+       "when": [
+        "stage:cellar-rats:1",
+        "beaten-cellar-rat-a",
+        "beaten-cellar-rat-b",
+        "beaten-cellar-rat-c"
+       ],
+       "greet": [
+        {
+         "new": "Did you look in the sacks? Behind the kegs? That's where the scratching always comes from."
+        }
+       ],
+       "replies": [
+        {
+         "say": "Anything to eat?",
+         "mood": "happy",
+         "pages": [
+          "Bread and a heel of cheese. On the house... this once."
+         ],
+         "effect": {
+          "heal": "full"
+         }
+        },
+        {
+         "say": {
+          "new": "Back to the cellar"
+         },
+         "leave": true,
+         "pages": []
+        }
+       ]
+      },
+      {
        "when": "stage:cellar-rats:1",
        "greet": [
         "It is still down there. I can hear it chewing."
+       ],
+       "replies": [
+        {
+         "say": "Anything to eat?",
+         "mood": "happy",
+         "pages": [
+          "Bread and a heel of cheese. On the house... this once."
+         ],
+         "effect": {
+          "heal": "full"
+         }
+        },
+        {
+         "say": {
+          "new": "Back to the cellar"
+         },
+         "leave": true,
+         "pages": []
+        }
        ]
       },
       {
@@ -938,7 +1026,13 @@
       "0": {
        "pages": [
         {
-         "kept": true
+         "new": "Rowan! I went down for a cask and something went for my ankles."
+        },
+        {
+         "new": "Not one rat. Lots of them. And the big one, the ham thief, sitting on my crates like it owns them."
+        },
+        {
+         "new": "I know what I said. I said I'd deal with it. ...I'm asking. Will you?"
         }
        ]
       },
@@ -966,7 +1060,7 @@
       "kept": true
      },
      "1": {
-      "kept": true
+      "new": "Pella's cellar is full of rats, and the one that ate her ham is the size of a dog. She asked me to clear it."
      },
      "2": {
       "kept": true

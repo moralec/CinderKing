@@ -73,7 +73,15 @@ STAGING = {"P": {
                "cellar-rats": {"kind": "side", "chapter": "P"},
                "pellas-knight": {"kind": "side", "chapter": "P"}},   # a keepsake's quest (KEEPSAKES.md, 29 Nov)
     # the defeat steps of a quest (the old build's "defeat" steps): the object A starts the fight on, where it stands, its picture
-    "defeats": {"cellar-rats": {1: {"id": "ham-thief", "at": "kettle-cellar#rat", "sprite": "foes:giant-rat", "backdrop": "cellar"}}},
+    # three stages (story/drafts/PROLOGUE-THREE-STAGES.md, the author 29 Nov: "change the order so the storm happens AFTER beating the
+    # ham eater"): the Ham Thief hides in the corner crate stack, a fight the moment Rowan searches it (no picture: the crates are
+    # painted); its look line is the cellar file's section `search`; "monster": the named variant ham-thief (12 HP, 50 XP)
+    "defeats": {"cellar-rats": {1: {"id": "ham-thief", "at": "kettle-cellar#crates", "monster": "ham-thief", "backdrop": "cellar",
+                                    "search": "crates"}}},
+    # the rest of the cellar (same plan): the drafts file's sections, one thing per section at kettle-cellar#<section>, while the
+    # mission is open (`while`), each fight's win setting beaten-cellar-<section>; its `enter` section is Rowan's thought on the first
+    # step down
+    "cellar": {"file": "story/drafts/KETTLE-CELLAR.md", "map": "kettle-cellar", "while": "stage:cellar-rats:1", "backdrop": "cellar"},
     # quests whose last talk pays the old build's reward gold as well as its XP
     "pays_gold": ("cellar-rats",),
     "places": [
@@ -82,6 +90,9 @@ STAGING = {"P": {
         # the author, 28 Nov (prologue review): Maren inside her cottage in the morning, by her desk (story/drafts/MAREN-COTTAGE.md)
         {"who": "elder-maren", "when": "morning", "at": "maren-cottage#maren-desk", "facing": "down"},
         {"who": "elder-maren", "at": "brindlemere#maren-door", "facing": "down"},
+        # stage 2 (PROLOGUE-THREE-STAGES.md): after the chest Pella waits by the well until Rowan takes her mission, then goes back
+        # behind her bar
+        {"who": "pella-thrushcombe", "when": "stage:cellar-rats:0", "at": "brindlemere#pella-well", "facing": "left"},
         {"who": "pella-thrushcombe", "at": "brass-kettle#bar", "facing": "down"},
         {"who": "mabel-fenn", "at": "fenn-store#counter", "facing": "down"},
         # Old Hollis "on the bench by his hut" (Scenes 0 and 7): the bench under his window, 4..5,31 (a solid cell of the hut,
@@ -95,8 +106,9 @@ STAGING = {"P": {
     # "the storm night": a flag that holds until another is set; Scene 5's objects and lock use the span
     "spans": {"storm-night": "morning"},
     "events": {
-        "storm": {"trigger": {"id": "p5-storm", "on": "enter", "map": "brindlemere", "from": "rowan-house",
-                              "when": ["chest-opened", "not:storm-night"], "once": True, "run": "p5-storm"}},
+        # stage 3 (PROLOGUE-THREE-STAGES.md): the storm on leaving the Brass Kettle with Rats in the Kettle done
+        "storm": {"trigger": {"id": "p5-storm", "on": "enter", "map": "brindlemere", "from": "brass-kettle",
+                              "when": ["done:cellar-rats", "not:storm-night"], "once": True, "run": "p5-storm"}},
         "night": {"scene": "p6-night"},
         "wear-line": {"trigger": {"id": "p4-fits", "on": "wear", "items": ["rapier", "leather-armor", "shield"],
                                   "once": True}},
@@ -104,13 +116,18 @@ STAGING = {"P": {
         "encounters": {"map": "brindlemere", "foes": ["rat", "rat", "rat", "fox", "stray-dog"], "backdrop": "town"},
         "cover": {"cover": "ch1"},
     },
+    # stage 2 starts as Rowan steps out with his father's gear (PROLOGUE-THREE-STAGES.md): the mission switched on, unseen (stage 0:
+    # "Quest added" shows when Pella hands it over at the well, its first advance)
+    "triggers": [{"id": "p4-rats", "on": "enter", "map": "brindlemere", "from": "rowan-house",
+                  "when": ["chest-opened", "not:active:cellar-rats", "not:done:cellar-rats"], "once": True,
+                  "do": [{"quest": "cellar-rats", "to": "on"}]}],
     "scenes": {
+        # Orwyn at the Kettle's door, two cells below it, facing Rowan as he comes out; after his lines a fade, and Rowan is home
         "p5-storm": [
-            {"overlay": "storm"}, {"place": "orwyn", "at": "brindlemere#rowan-gate", "facing": "up"},
+            {"overlay": "storm"}, {"place": "orwyn", "at": "brindlemere#kettle-step", "facing": "up"},
             {"fade": "in"}, {"sound": "thunder"},
             {"say": Ref(5, "scene"), "who": Ref(5, "scene", "who")},
-            {"face": "rowan", "dir": "up"}, {"move": "rowan", "path": ["up"]}, {"sound": "door"},
-            {"set-flag": Ref(5, "storm", "set-flag")}, {"travel": "rowan-house#door"}],
+            {"fade": "out"}, {"set-flag": Ref(5, "storm", "set-flag")}, {"travel": "rowan-house#door"}],
         "p6-night": [
             {"fade": "out"}, {"loop": "rain"}, {"say": Ref(6, "night", lo=0, hi=1)},
             {"loop": None}, {"wait": 1200}, {"sound": "bell"}, {"wait": 1800}, {"sound": "bell"}, {"wait": 1800},
@@ -118,7 +135,6 @@ STAGING = {"P": {
             {"overlay": "night"}, {"place": "rowan", "at": "rowan-house#bed", "pose": "sit"}, {"fade": "in"},
             {"say": Ref(6, "night", lo=1, hi=4)},
             {"fade": "out"}, {"set-flag": Ref(6, "night", "set-flag")}, {"quest": QuestOn(7), "to": "on"},
-            {"quest": "cellar-rats", "to": "on"},
             {"overlay": "morning"}, {"place": "rowan", "at": "rowan-house#bedside", "facing": "down"}, {"fade": "in"},
             {"loop": "birdsong"},
             {"say": Ref(7, "scene")}]},
@@ -182,12 +198,13 @@ STAGING = {"P": {
         "the chest's give has no `line`, so the engine's standard received line (data/texts.json) follows the chest's "
         "pages; the script gives no received line here",
         "after Maren's hand-over, Maren falls back to her Scene 3 line (done:lost-things): the script gives her no later words",
-        "Rats in the Kettle (Scene 7, \"kept as today\") is the old game's quest cellar-rats, its words quoted from the old "
-        "build's data (CK148C data/world.json and journal.json, the sheet's quotable sources): on in the night with the crypt (since "
-        "commit 6692705 the journal lists a quest only from its first advance, so its stage-0 page \"Pella at the Brass Kettle "
-        "looks worried about something.\" is never shown); Pella hands it over at stage 0; the Ham Thief (giant-rat) waits in the cellar; Pella pays the old reward (50 XP, 10 gp, "
-        "a healing draught; potion-of-healing is the healing draught here). Her last page is cut to \"Bless you.\": \"Supper is "
-        "on the house\" must go (author, 24 Nov)",
+        "Rats in the Kettle is the old game's quest cellar-rats, since 29 Nov the Prologue's stage 2 (story/drafts/PROLOGUE-THREE-STAGES.md): "
+        "on, unseen, as Rowan steps out with his father's gear (trigger p4-rats; its stage-0 page \"Pella at the Brass Kettle looks "
+        "worried about something.\" is never shown, the journal listing a quest from its first advance); Pella hands it over at the "
+        "well (new words); the cellar's rats, giant rats and the Ham Thief (story/drafts/KETTLE-CELLAR.md; ham-thief, a named giant "
+        "rat of 12 HP, 50 XP, must be in data/srd/monsters.json and data/battle.json); Pella pays the old reward (50 XP, 10 gp, a "
+        "healing draught). Her last page is cut to \"Bless you.\": \"Supper is on the house\" must go (author, 24 Nov). The storm "
+        "comes after it, on leaving the Kettle (stage 3)",
         "the four Prologue rooms are the painted rooms the author approved on 27 Nov (board/designs/painted-rooms/; the "
         "Kettle's cellar is art/machine/out/kettle-cellar/p01, no longer a placeholder); the Ham Thief's picture is the old "
         "build's giant-rat portrait shrunk to 16 px (assets/foes/giant-rat.png)",
@@ -231,8 +248,8 @@ ASSUMED = [
     "gates: the east road leads to thornwood#west (no such map yet) and its drawn gate is the block east-gate; the other "
     "roads have no `to` (closed until chapter-2)",
     "the storm night is [storm-night, not:morning]: used for the hearth, the bed, the house door's lock and the lights",
-    "p5-storm and p6-night: the command lists of DESIGN 4.3 (Orwyn at brindlemere#rowan-gate facing up; Rowan walks up "
-    "and travels to rowan-house#door; the bell three times with waits of 1800 ms; Rowan sits up at rowan-house#bed; "
+    "p5-storm and p6-night: the command lists of DESIGN 4.3 (since 29 Nov, three stages: Orwyn at brindlemere#kettle-step facing "
+    "up, below the Kettle's door; after his lines a fade and Rowan travels to rowan-house#door; the bell three times with waits of 1800 ms; Rowan sits up at rowan-house#bed; "
     "the morning at rowan-house#bedside); the quest the-restless-crypt is turned on in the night (APPENDIX-C C2)",
     "the wear trigger p4-fits fires on the rapier, leather-armor or shield, once",
     "encounters: the wheat zone (the places file's fields) of brindlemere, rate from the sheet's \"about one in 8-10 "
@@ -245,8 +262,10 @@ ASSUMED = [
     "\"ask\", \"back\", \"mark\", \"list\": [{id, title, blurb, chapters}]}): the reader reads the pack's; the file "
     "keeps them game-wide for later chapters",
     "items: fathers-note kind note, icon ui:note; moonpetal-draught kind potion, icon ui:bottle",
-    "cellar-rats (Rats in the Kettle): side, chapter P, turned on in p6-night after the crypt; its defeat step is the object "
-    "ham-thief at kettle-cellar#rat (sprite foes:giant-rat, shown at stage 1); the last talk gives the old reward's gold too",
+    "cellar-rats (Rats in the Kettle): side, chapter P, turned on by the trigger p4-rats (out of the house after the chest; three "
+    "stages, 29 Nov); its defeat step is the painted crate stack kettle-cellar#crates, searched (the Ham Thief, monster ham-thief); "
+    "Pella waits at brindlemere#pella-well while it is at stage 0; the last talk gives the old reward's gold too; the storm "
+    "(p5-storm) on entering brindlemere from brass-kettle once it is done, Orwyn at brindlemere#kettle-step",
     "the signs: crossroads-sign at brindlemere#crossroads-sign (the signpost by the road, directions) and notice-sign at "
     "brindlemere#notice-sign (the board by Fenn's, village notices), their words from story/drafts/SIGNS.md (new text, wired "
     "27 Nov, to review); no sprite (painted on the map), solid as the map cell already is",
@@ -445,6 +464,7 @@ class Emitter:
             quests_meta[qid] = meta
 
         talks, things, journal = {}, [], []
+        triggers_early = []
         step_talks = {}
         # quest steps: talks for talk steps, objects for fetch steps
         for qid, qm in c.model["quests"].items():
@@ -518,10 +538,13 @@ class Emitter:
             for tid, th in (sc.get("things") or {}).items():
                 things.append(self.thing(sc["scene"], tid, th))
         # the signs (STAGING "signs": their words from the drafts file)
-        things += self.keepsakes() + self.shelves() + self.signs("library") + self.signs("looks") + self.signs("scenery") + self.signs()      # the signs stay last (card V2SG step 811)
+        things += self.cellar(triggers_early) + self.keepsakes() + self.shelves() + self.signs("library") + self.signs("looks") + self.signs("scenery") + self.signs()      # the signs stay last (card V2SG step 811)
 
-        # events: triggers, scenes, journal lines, encounters
-        triggers, scenes, encounters = [], {}, []
+        # events: triggers, scenes, journal lines, encounters (the staged triggers first, then the cellar's)
+        triggers, scenes, encounters = [json.loads(json.dumps(t)) for t in st.get("triggers", [])], {}, []
+        for t in st.get("triggers", []):
+            self.became(0, f"the trigger {t['id']} ({t['on']} {t.get('map')} from {t.get('from')}, when {t.get('when')})")
+        triggers += triggers_early
         for name, tmpl in st["scenes"].items():
             scenes[name] = self.resolve(tmpl, f"scenes.{name}")
         for sc in self.sh["scenes"]:
@@ -686,7 +709,7 @@ class Emitter:
         if f is None:
             self.errors.append(f"quests.{qid}.steps.{n}: no staging for this defeat (id, spot, sprite)")
             return None
-        fight = {"battle": bstep.get("monster")}
+        fight = {"battle": f.get("monster") or bstep.get("monster")}
         if bstep.get("as"):
             fight["as"] = bstep["as"]
             self.kept.append((f"quests.{qid}.steps.{n}.as", bstep["as"]))
@@ -699,9 +722,109 @@ class Emitter:
             e["pages"] = pages
         e["do"] = [fight]
         sn = _scene_of_step(self.sh, qid, n) or next((sc["scene"] for sc in self.sh["scenes"] if qid in (sc.get("quests") or {})), None)
+        if f.get("search"):
+            # hidden in a painted container (three stages, 29 Nov): searching it is the fight, Rowan's look said the first time only;
+            # no picture and no `show` (the container stays drawn); a fled fight leaves it to search again, a won one ends the stage
+            sec = self.cellar_sections().get(f["search"])
+            if not sec or not sec["lines"]:
+                self.errors.append(f"defeats.{qid}.{n}: the cellar file has no section \"{f['search']}\" with Rowan's look line")
+                return None
+            seen = f"searched-{f['id']}"
+            self.new += [(f"things.{f['id']}.look[{i}]", x) for i, x in enumerate(sec["lines"])]
+            e["do"] = [{"if": ["not:" + seen], "do": [{"say": list(sec["lines"]), "who": "rowan", "mood": sec.get("mood", "worried")},
+                                                     {"set-flag": seen}]}, fight]
+            self.became(sn, f"the object {f['id']} at {f['at']} (painted): searching it starts the fight with {fight['battle']} "
+                            f"({bstep.get('as')}); winning advances {qid}")
+            return {"id": f["id"], "at": self.at(f["at"], f"defeats.{qid}.{n}.at"), "says": [e]}
         self.became(sn, f"the object {f['id']} at {f['at']}: A starts the fight with "
-                                                      f"{bstep.get('monster')} ({bstep.get('as')}); winning advances {qid}")
+                                                      f"{fight['battle']} ({bstep.get('as')}); winning advances {qid}")
         return {"id": f["id"], "at": f["at"], "sprite": f["sprite"], "show": f"stage:{qid}:{n}", "says": [e]}
+
+    def cellar_sections(self):
+        """STAGING "cellar": the drafts file's `## <name>` sections as {name: {key: value, "lines": [...]}} (`- key: value`
+        fields, `> ` lines); {} with no staging. Read once."""
+        cs = self.st.get("cellar")
+        if not cs:
+            return {}
+        if getattr(self, "_cellar", None) is not None:
+            return self._cellar
+        try:
+            with open(os.path.join(self.root, cs["file"]), encoding="utf-8") as fh:
+                text = fh.read()
+        except FileNotFoundError:
+            self.errors.append(f"cellar: {cs['file']} does not exist")
+            text = ""
+        out = {}
+        for block in re.split(r"^## ", text, flags=re.M)[1:]:
+            head, _, body = block.partition("\n")
+            sec = {"lines": []}
+            for ln in body.split("\n"):
+                m = re.match(r"^- ([a-z]+): (.*)$", ln)
+                if m:
+                    sec[m.group(1)] = m.group(2).strip()
+                elif ln.startswith("> "):
+                    sec["lines"].append(ln[2:].strip())
+            out[head.strip()] = sec
+        self._cellar = out
+        return out
+
+    def cellar(self, triggers):
+        """STAGING "cellar" (three stages, 29 Nov): one thing per section of the drafts file at <map>#<section>, id cellar-<section>,
+        all but the Ham Thief's (a defeat step's `search`) and `enter`:
+          - foe: <monster>, sprite: <folder:name>  a foe in plain sight, shown while the mission is open and it is not beaten; A is
+            the fight; winning sets beaten-<id> (a fled one stays where it was)
+          - foe: <monster>, no sprite  hidden in a painted container: searching it (while the mission is open) is the fight, its
+            `> ` line Rowan's look the first time only; won, it is done (beaten-<id>)
+          - title: <TITLE> [items: <item> ...]  a painted container on the loot screen (no once; emptied, it is used): Rowan's look
+            the first time; with no items his look is all there is (the loot screen marks it used at once)
+        `enter`: Rowan's thought on the first step down while the mission is open, once (`- on: enter <map> from <map>`)."""
+        cs = self.st.get("cellar")
+        if not cs:
+            return []
+        secs = self.cellar_sections()
+        taken = {f.get("search") for d in self.st.get("defeats", {}).values() for f in d.values()}
+        out = []
+        for name, sec in secs.items():
+            P = f"cellar.{name}"
+            if name == "enter":
+                on = sec.get("on", "").split()
+                if len(on) != 4 or on[0] != "enter" or on[2] != "from" or not sec["lines"]:
+                    self.errors.append(f"{P}: needs `- on: enter <map> from <map>` and a `> ` line")
+                    continue
+                tid = "cellar-enter"
+                self.new += [(f"triggers.{tid}[{i}]", x) for i, x in enumerate(sec["lines"])]
+                triggers.append({"id": tid, "on": "enter", "map": on[1], "from": on[3], "when": [cs["while"]], "once": True,
+                                 "do": [{"say": list(sec["lines"]), "who": "rowan", "mood": sec.get("mood", "worried")}]})
+                self.became(0, f"the trigger {tid}: Rowan's thought on entering {on[1]} from {on[3]} while {cs['while']}")
+                continue
+            if name in taken:
+                continue
+            tid, at = "cellar-" + name, self.at(f"{cs['map']}#{name}", P + ".at")
+            seen, beaten = "searched-" + tid, "beaten-" + tid
+            look = list(sec["lines"])
+            self.new += [(f"things.{tid}.look[{i}]", x) for i, x in enumerate(look)]
+            say = [{"if": ["not:" + seen], "do": [{"say": look, "who": "rowan", "mood": sec.get("mood", "calm")},
+                                                  {"set-flag": seen}]}] if look else []
+            if sec.get("foe"):
+                fight = {"battle": sec["foe"], "backdrop": cs["backdrop"], "win": [{"set-flag": beaten}]}
+                th = {"id": tid, "at": at}
+                if sec.get("sprite"):
+                    th.update(sprite=sec["sprite"], show=[cs["while"], "not:" + beaten])
+                th["says"] = [{"when": [cs["while"], "not:" + beaten], "do": say + [fight]}]
+                self.became(0, f"the object {tid} at {at}: {'in plain sight' if sec.get('sprite') else 'searched'}, the fight "
+                               f"with {sec['foe']}; won, {beaten}")
+            elif sec.get("title"):
+                items = sec.get("items", "").split()
+                self.new.append((f"things.{tid}.loot.title", sec["title"]))
+                th = {"id": tid, "at": at, "says": [{"when": ["not:used:" + tid],
+                                                     "do": say + [{"open": "loot", "with": {"id": tid, "title": sec["title"],
+                                                                                           "items": items}}]}]}
+                self.became(0, f"the object {tid} at {at}: the loot screen {sec['title']} ({', '.join(items) or 'empty'})")
+            else:
+                self.errors.append(f"{P}: a section needs `- foe:` or `- title:`")
+                continue
+            out.append(th)
+        return out
 
     def finds(self, qid, fetch, steps, setf, lengths):
         """The things of a fetch group: one object per find, any order, a count line after each (A4.3)."""

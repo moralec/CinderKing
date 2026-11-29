@@ -1,6 +1,6 @@
 {
  "places": 1,
- "note": "The painted room (out/kettle-cellar/p01, art/machine/paint_room.py + mark_room.py, 27 Nov): a whole painted picture, marked afterwards. Marked from p01 (27 Nov): the stone wall rows 0-2; the wooden stairs up 5..6 x 0..3, their foot (5,3 and 6,3) the door cells, entered with up from row 4; the barrel rack 1..2 x 3, sacks 9..10 x 3, kegs 1,7..8, crates 10,6..8; the straw is floor. Open floor 2..9 x 4..8 for the rat fight; the rat waits at 6,6. No over layer. Approved by the author 27 Nov and exported (board/designs/painted-rooms/).",
+ "note": "The painted room (out/kettle-cellar/p01, art/machine/paint_room.py + mark_room.py, 27 Nov): a whole painted picture, marked afterwards. Marked from p01 (27 Nov): the stone wall rows 0-2; the wooden stairs up 5..6 x 0..3, their foot (5,3 and 6,3) the door cells, entered with up from row 4; the barrel rack 1..2 x 3, sacks 9..10 x 3, kegs 1,7..8, crates 10,6..8; the straw is floor. Open floor 2..9 x 4..8 for the rat fight; the rat waits at 6,6. No over layer. Three stages (story/drafts/PROLOGUE-THREE-STAGES.md, 29 Nov): three rats on the floor (rat-a 4,6, rat-b 7,5, rat-c 5,8, clear of every way to a search); the painted things searched, each at the cell Rowan faces it on: rack 2,3 (the barrel rack by the stairs), shelf 8,2 (the cheese and jar shelf, from 8,3), sacks 9,3, kegs 1,7 (from 2,7 or 1,6), crates 10,7 (the corner stack, one thing: the author, 29 Nov, \"if they are together they count as one\"). The old rat spot 6,6 is no longer used. Approved by the author 27 Nov and exported (board/designs/painted-rooms/).",
  "id": "kettle-cellar",
  "name": "The Kettle's Cellar",
  "to": {
@@ -35,6 +35,38 @@
   "rat": [
    6,
    6
+  ],
+  "rat-a": [
+   4,
+   6
+  ],
+  "rat-b": [
+   7,
+   5
+  ],
+  "rat-c": [
+   5,
+   8
+  ],
+  "rack": [
+   2,
+   3
+  ],
+  "shelf": [
+   8,
+   2
+  ],
+  "sacks": [
+   9,
+   3
+  ],
+  "kegs": [
+   1,
+   7
+  ],
+  "crates": [
+   10,
+   7
   ]
  }
 }

@@ -10,6 +10,9 @@ words (story/drafts/SCENERY.md), then Rowan's thought with his face (`thinks`). 
 person says `says` (pages split by ` | `), then `then` (narration, if any), and Rowan gets `gets` (any of: `heal <dice>`, `xp <n>`,
 `item <id>`, `gold <n>`), once. Their usual talk comes back after.
 
+Since 29 Nov (story/drafts/PROLOGUE-THREE-STAGES.md, the author's "three stages"): each gives 5 XP (it was 5 to 15), so talk is no
+longer most of the Prologue's XP; the cellar fights carry it.
+
 ## apples
 
 - look: fenn-barrow
@@ -17,7 +20,7 @@ person says `says` (pages split by ` | `), then `then` (narration, if any), and 
 - talk: mabel-fenn
 - says: You've been eyeing my apples, dear. I saw you. | Go on, take one. Greta would never forgive me for letting a boy go hungry.
 - then: Crisp and sweet. I eat it right there on the step.
-- gets: heal 3, xp 10
+- gets: heal 3, xp 5
 
 ## pond
 
@@ -25,7 +28,7 @@ person says `says` (pages split by ` | `), then `then` (narration, if any), and 
 - thinks: Something big lives in that pond. Everyone says so.
 - talk: orwyn
 - says: You've been staring at the pond. Old Pike, is it? | He was old when I was your age. Took a duck clean off the water the summer you were born. | Leave him be, lad. Some things here are older than the rest of us.
-- gets: xp 10
+- gets: xp 5
 
 ## waystation
 
@@ -33,7 +36,7 @@ person says `says` (pages split by ` | `), then `then` (narration, if any), and 
 - thinks: A house that fed travellers. Old Hollis would know whose.
 - talk: old-hollis
 - says: The old stone house? That was the waystation, when the road was busy. | Every cart from Thornreach to the sea stopped there for bread and a bed. | My grandmother poured the soup there, after the Night of Ash. For the ones who came walking out of the smoke.
-- gets: xp 15
+- gets: xp 5
 
 ## honey
 
@@ -57,7 +60,7 @@ The talk map's proposal (approved 28 Nov): Maren tells the well's story from the
 - thinks: The old well. The stones at the bottom look older than the ones at the top.
 - talk: elder-maren
 - says: Admiring my well? The rolls say it was dug the year the survivors came, after the Night of Ash. | Three hundred and forty fed at this village's doors, and forty-one buried by the road. | The village has forgotten. The rolls have not.
-- gets: xp 10
+- gets: xp 5
 
 ## wheat
 

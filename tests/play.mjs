@@ -60,10 +60,19 @@ export default function (suite, ctx) {
       }
       need((await pos(t)).map === map, `could not reach ${map}`);
     }
+    /** go to a map by the shortest run of doors (the Kettle's cellar is two doors from the village, Rowan's house three from it) */
+    async function goRoute(map) {
+      const from = (await pos(t)).map; if (from === map) return;
+      const prev = { [from]: null }, q = [from];
+      while (q.length && !(map in prev)) { const m = q.shift(); for (const d of (D.maps[m] || { doors: [] }).doors) { const to = d.to && d.to.split('#')[0];
+        if (to && D.maps[to] && !(to in prev)) { prev[to] = m; q.push(to); } } }
+      need(map in prev, `no run of doors from ${from} to ${map}`);
+      const hops = []; for (let m = map; m !== from; m = prev[m]) hops.unshift(m);
+      for (const m of hops) await goMap(m); }
     /** walk to a place's cell and face it: a person or a thing at 'map#name' */
     async function faceAt(ref) {
       const at = typeof ref === 'string' ? resolve(D, ref) : ref; need(at, `the place ${JSON.stringify(ref)} is not a spot or door of an installed map`);
-      await goMap(at.map); const f = await faceTo(t, D, at.x, at.y); need(f.ok, `to ${at.map} ${at.x},${at.y}: ${f.why}`);
+      await goRoute(at.map); const f = await faceTo(t, D, at.x, at.y); need(f.ok, `to ${at.map} ${at.x},${at.y}: ${f.why}`);
     }
     const closed = () => t.ev('T.until(() => !window.__game.dialogueOpen && window.__game.idle, 4000)');
     /** talk to a person as the pack says they answer now; replies: 'all' (each shown reply, then the leaving one) or 'leave' */
@@ -113,6 +122,23 @@ export default function (suite, ctx) {
         if (marked.some((m) => /^(item|run)\b/i.test(m))) { for (let k = 0; k < 3 && !(await t.ev('T.marked().some((m) => /^attack/i.test(m))')); k++) await t.arrow('up', 120); }
         await t.A(150); }
       return !(await t.ev('window.__game.mode === "battle"')); }
+    const hp = () => t.ev('(({ hp, maxHp }) => ({ hp, maxHp }))((window.__game.party || [{}])[0])');
+    /** home to the hearth's stew (a full heal, any time but the storm night) when Rowan has less than `want` of his HP */
+    async function topUp(want) { const h = await hp(); if (h.hp >= Math.min(want, h.maxHp)) return;
+      await useThing('hearth', { pick: 'Eat' }); const a = await hp(); need(a.hp === a.maxHp, `the stew left Rowan at ${a.hp} of ${a.maxHp} HP`); }
+    /** A on a thing that is a fight (a rat in plain sight, or a search hiding one: Rowan's look first), fought out; a lost fight is
+     *  fought again after the stew (a fled or lost foe stays where it was); won() says when it is beaten */
+    async function fightThing(id, won, want = 0) {
+      const th = (P.things || []).find((x) => x.id === id); need(th, `the pack has no thing ${id}`);
+      for (let tries = 0; tries < 4; tries++) {
+        await topUp(want); await faceAt(th.at); await t.A(150);
+        for (let i = 0; i < 8 && !(await t.ev('window.__game.mode === "battle"')); i++) { if (await t.ev('!!window.__game.dialogueOpen')) await t.A(150); else await sleep(150); }
+        need(await t.ev('T.until(() => window.__game.mode === "battle", 4000)'), `A on ${id} at ${th.at} started no fight (mode ${await t.ev('window.__game.mode')})`);
+        need(await fightOut(), `the fight at ${id} did not end`);
+        for (let i = 0; i < 8 && (await t.ev('!!window.__game.dialogueOpen')); i++) await t.A(150); await idle(t, 4000);
+        if (won(await S())) return tries ? `won at the ${tries + 1}th try` : null;
+        want = 99; }
+      fail(`${id}: four fights lost in a row`); }
     /** A on a thing: its first true entry (pages, a choice) */
     async function useThing(id, { pick = null } = {}) {
       const th = (P.things || []).find((x) => x.id === id); need(th, `the pack has no thing ${id}`);
@@ -223,8 +249,44 @@ export default function (suite, ctx) {
       for (let i = 0; i < 4; i++) await t.B(150); model.armed = true;
       const t0 = Date.now(); let seen = ''; while (Date.now() - t0 < 3000 && !/fits/i.test(seen)) { seen = await allText(t); await sleep(80); }
       need(/it fits/i.test(seen), 'wearing the gear did not show the hint "It fits. Almost."'); });
-    await step('the storm scene', async () => { await goMap('rowan-house'); await goMap('brindlemere');
-      const s = await readScene('p5-storm'); need((await S()).flags.includes('storm-night'), 'the storm scene did not set storm-night'); return `${s.length} pages`; });
+    // stage 2 (story/drafts/PROLOGUE-THREE-STAGES.md, the author 29 Nov: "the storm happens AFTER beating the ham eater"): out of the
+    // house with the gear, Pella waits by the well with her mission; no storm yet
+    await step('Pella at the well gives Rats in the Kettle', async () => { await goMap('rowan-house'); await goMap('brindlemere');
+      need(!(await S()).flags.includes('storm-night'), 'the storm came on leaving the house (it comes after Rats in the Kettle)');
+      const pages = await talk('pella-thrushcombe', { expectWhen: 'stage:cellar-rats:0' });
+      const qn = (P.quests['cellar-rats'] || {}).name || 'Rats in the Kettle';
+      need(squash(pages.join(' ')).includes(squash(qn)), `Pella's hand-over drew no page naming ${JSON.stringify(qn)} ("Quest added"); pages: ${JSON.stringify(pages.slice(-2))}`);
+      const s = await S(); need(s.quests['cellar-rats'] && s.quests['cellar-rats'].stage === 1, `after Pella's hand-over cellar-rats is ${JSON.stringify(s.quests['cellar-rats'])}, not stage 1`); });
+    // the script (Scene 4): fights in the wheat once he holds a weapon (before the cellar now: the storm night no longer comes first)
+    await step('one fight in the wheat', async () => {
+      const enc = (P.encounters || [])[0]; need(enc, 'the pack has no encounters'); await goRoute(enc.map);
+      const z = D.maps[enc.map].zones.filter((q) => q.name === enc.zone).flatMap((q) => q.cells); need(z.length, `no zone ${enc.zone} on ${enc.map}`);
+      let fought = false;
+      for (let i = 0; i < 120 && !fought; i++) { const c = z[(i * 7) % z.length]; await walkTo(t, D, c[0], c[1]); fought = await t.ev('window.__game.mode === "battle"'); }
+      need(fought, 'no fight started in 120 walks across the wheat');
+      need(await fightOut(), 'the fight did not end'); for (let i = 0; i < 8 && (await t.ev('!!window.__game.dialogueOpen')); i++) await t.A(150); await idle(t, 4000); });
+    const cellarIn = (P.triggers || []).find((x) => x.on === 'enter' && x.map === 'kettle-cellar');
+    if (cellarIn) await step('the first step into the cellar', async () => { await goRoute('kettle-cellar'); const got = [];
+      for (let i = 0; i < 20; i++) { const b = await box(t); if (b) { got.push(b); await t.A(120); continue; } if (await t.ev('window.__game.idle && window.__game.mode === "walk"')) break; await sleep(120); }
+      const m = missing(got, sayPages(cellarIn.do)); need(!m.length, `going down to the cellar did not draw ${JSON.stringify(m[0])}`); });
+    const beaten = (id) => (s) => s.flags.includes('beaten-' + id);
+    const rats = (P.things || []).filter((x) => /^cellar-rat-/.test(x.id));
+    for (const r of rats) await step(`the rat ${r.id}`, () => fightThing(r.id, beaten(r.id), 4));
+    const hints = ((P.talks || {})['pella-thrushcombe'] || []).filter((x) => Array.isArray(x.when) && x.when[0] === 'stage:cellar-rats:1');
+    if (rats.length && hints.length) await step('Pella\'s hint upstairs', async () => {
+      await talk('pella-thrushcombe', { expectWhen: ['stage:cellar-rats:1', ...rats.map((r) => 'beaten-' + r.id)], replies: 'all' }); });
+    for (const id of ['cellar-sacks', 'cellar-kegs'].filter((x) => (P.things || []).some((y) => y.id === x)))
+      await step(`the giant rat: ${id}`, () => fightThing(id, beaten(id), 8));
+    await step('the Ham Thief in the cellar', async () => {
+      const th = (P.things || []).find((x) => (x.says || []).some((e) => (e.do || []).some((c) => c.battle && (c.win || []).some((w) => w.quest === 'cellar-rats'))));
+      need(th, 'the pack has no fight that advances cellar-rats');
+      return fightThing(th.id, (s) => !!s.quests['cellar-rats'] && s.quests['cellar-rats'].stage === 2, 99); });
+    await step('Pella\'s reward', async () => { await paying('cellar-rats', 'pella-thrushcombe', () => talk('pella-thrushcombe', { expectWhen: 'stage:cellar-rats:2' }));
+      const s = await S(); need(s.quests['cellar-rats'] && s.quests['cellar-rats'].done, `after Pella's last talk cellar-rats is ${JSON.stringify(s.quests['cellar-rats'])}, not done`); });
+    // stage 3: out of the Kettle, Orwyn at its door, the storm; a fade, and Rowan is home for the night
+    await step('the storm scene', async () => { await goRoute('brindlemere');
+      const s = await readScene('p5-storm'); need((await S()).flags.includes('storm-night'), 'the storm scene did not set storm-night');
+      await idle(t, 4000); need((await pos(t)).map === 'rowan-house', `after the storm Rowan is on ${(await pos(t)).map}, not at home`); return `${s.length} pages`; });
     await step('save in the storm night, reload, Continue', async () => {
       const before = await pos(t); await t.menu('Save'); await t.A(300); for (let i = 0; i < 4; i++) await t.B(150);
       await t.open({ clear: false }); need(await t.ev('T.onTitle() && T.sees(/continue/i)'), 'after a reload the title offers no Continue');
@@ -242,30 +304,7 @@ export default function (suite, ctx) {
     await step('Orwyn in the morning', async () => { await talk('orwyn', { expectWhen: 'morning' }); });
     await step('Mabel in the morning', async () => { await talk('mabel-fenn', { expectWhen: 'morning' }); });
     if (HOLLIS) await step('Old Hollis in the morning', async () => { await talk('old-hollis', { expectWhen: 'morning' }); });
-    // the script (Scene 4): fights in the wheat once he holds a weapon; but the first step out of the house after the chest is the storm
-    // (Scene 5), and the night keeps him in, so the first field fight can only come in the morning (Scene 7), before Maren's hand-over
-    // ends the Prologue
-    await step('one fight in the wheat', async () => {
-      const enc = (P.encounters || [])[0]; need(enc, 'the pack has no encounters'); await goMap(enc.map);
-      const z = D.maps[enc.map].zones.filter((q) => q.name === enc.zone).flatMap((q) => q.cells); need(z.length, `no zone ${enc.zone} on ${enc.map}`);
-      let fought = false;
-      for (let i = 0; i < 120 && !fought; i++) { const c = z[(i * 7) % z.length]; await walkTo(t, D, c[0], c[1]); fought = await t.ev('window.__game.mode === "battle"'); }
-      need(fought, 'no fight started in 120 walks across the wheat');
-      need(await fightOut(), 'the fight did not end'); });
-    // Rats in the Kettle (Scene 7: Pella gives it in the morning, "kept as today"): her hand-over, the Ham Thief in the cellar, her reward
-    await step('Pella gives Rats in the Kettle', async () => { const pages = await talk('pella-thrushcombe', { expectWhen: 'stage:cellar-rats:0' });
-      const qn = (P.quests['cellar-rats'] || {}).name || 'Rats in the Kettle';
-      need(squash(pages.join(' ')).includes(squash(qn)), `Pella's hand-over drew no page naming ${JSON.stringify(qn)} ("Quest added"); pages: ${JSON.stringify(pages.slice(-2))}`);
-      const s = await S(); need(s.quests['cellar-rats'] && s.quests['cellar-rats'].stage === 1, `after Pella's hand-over cellar-rats is ${JSON.stringify(s.quests['cellar-rats'])}, not stage 1`); });
-    await step('the Ham Thief in the cellar', async () => {
-      const th = (P.things || []).find((x) => JSON.stringify(x.says || []).includes('"battle"')); need(th, 'the pack has no thing that starts a fight');
-      await faceAt(th.at); await t.A(150);
-      need(await t.ev('T.until(() => window.__game.mode === "battle", 4000)'), `A on ${th.id} at ${th.at} started no fight (mode ${await t.ev('window.__game.mode')})`);
-      need(await fightOut(), 'the fight with the Ham Thief did not end');
-      for (let i = 0; i < 6 && (await t.ev('!!window.__game.dialogueOpen')); i++) await t.A(150); await idle(t, 4000);
-      const s = await S(); need(s.quests['cellar-rats'] && s.quests['cellar-rats'].stage === 2, `after the fight cellar-rats is ${JSON.stringify(s.quests['cellar-rats'])}, not stage 2 (lost the fight? mode ${await t.ev('window.__game.mode')}, at ${JSON.stringify(await pos(t))})`); });
-    await step('Pella\'s reward', async () => { await paying('cellar-rats', 'pella-thrushcombe', () => talk('pella-thrushcombe', { expectWhen: 'stage:cellar-rats:2' }));
-      const s = await S(); need(s.quests['cellar-rats'] && s.quests['cellar-rats'].done, `after Pella's last talk cellar-rats is ${JSON.stringify(s.quests['cellar-rats'])}, not done`); });
+    await step('Pella in the morning', async () => { await talk('pella-thrushcombe', { expectWhen: 'done:cellar-rats' }); });
     await step('Maren\'s hand-over', async () => { await t.ev('true'); const tk = talkOf(D, 'elder-maren', await S()); need(tk && /restless-crypt/.test(JSON.stringify(tk.when)), `Maren's talk now is ${JSON.stringify(tk && tk.when)}, not the hand-over`);
       const s = await S(), at = placeOf(D, 'elder-maren', s); await faceAt(at); await t.A(120); const pages = await readTalk(t, { stop: () => false, max: 8 });
       const m = missing(pages, tk.greet); need(!m.length, `Maren did not say ${JSON.stringify(m[0])}`); });
