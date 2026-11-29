@@ -11,10 +11,8 @@ reflects it clearly and accurately, and any mistakes are FROM the game not from 
 - a moment *needs* the positive parts of its condition (flags, quest steps, items carried, a scene being run);
 - a moment *gives* what its steps do (set-flag, give, quest on/advance/done, run a scene); a need is linked to every moment that
   gives it; a need nothing in the pack gives is shown as "set by the game" (the engine sets it: opening the chest, wearing a weapon);
-- columns are the story's turning points (a main-path moment that begins or ends a quest, moves the main quest, sets a
-  flag or plays a scene), in order; each column holds what that turning point opens: the talks, things, thoughts, fights
-  and side missions that need it (and nothing later); see Tree.cards;
-- the main path is every moment the main quest's own steps need, back to the start (drawn; other links show on hover).
+- the page reads top to bottom in story order: each mission as Start, Middle (its journal steps) and End; the story's own
+  moments between missions; then everything that belongs to no mission (see Tree.rows).
 
 A self-check runs every time: every line of the pack (say, pages, greet, ask, line, hint, text) must land on exactly one card.
 """
@@ -71,6 +69,8 @@ class Tree:
         if a.startswith("active:"):
             q = self.Q.get(a[7:], a[7:])
             return (f"{q} not on" if neg else f"while {q} is on")
+        if a.startswith("scene:"):
+            return "when the scene " + a[6:] + " plays"
         if a.startswith("gold:"):
             return ("less than " if neg else "at least ") + a[5:] + " gp"
         return ("not yet: " if neg else "") + a.replace("-", " ")
@@ -312,119 +312,119 @@ class Tree:
         for m in M:
             m["main"] = m["id"] in main
 
-    # ---- turning points ----------------------------------------------------------------------------------------------
-    SECTIONS = ["What happens", "Missions", "Talk", "Explore", "Thoughts and scenes", "Fights"]
+    # ---- missions: start, middle, end ---------------------------------------------------------------------------------
+    def rows(self):
+        """the page, top to bottom, in story order (the author, 29 Nov: "every mission should have a start, a middle and an end"):
+        - a mission row for each quest: Start (what begins it), Middle (its steps, from the quest's own journal lines, and
+          what moves them), End (what finishes it, and what opens after);
+        - a story row for each journal line that belongs to no quest (the chest, the storm), with what makes it happen;
+        - "around the village": every moment that belongs to neither, by person or place.
+        A moment that runs a scene stands where the scene stands. Every moment is somewhere (the self-check counts lines)."""
+        M, P = self.moments, self.P
+        Q = P.get("quests", {})
+        rank = lambda q: (0 if Q.get(q, {}).get("kind") == "main" else 1)
+        name = lambda i: M[i]["title"].title() if M[i]["owner"].startswith("map:") else M[i]["title"]
+        place = {m["id"]: [] for m in M}
+        rows = {}
 
-    def turning(self, m):
-        """a turning point: a main-path moment that moves the story on (a quest begins or ends, the main quest moves, a flag is
-        set, a scene is played); a side quest's next step (a lost thing found) is not one."""
-        if not m["main"]:
-            return False
-        e, kinds = m["eff"], {k: v.get("kind") for k, v in self.P.get("quests", {}).items()}
-        return bool(e["flags"] or e["runs"] or any(to in ("on", "done") or kinds.get(q) == "main" for q, to in e["quests"]))
-
-    def event(self, m, quiet=False):
-        """what a turning point does, in words; quiet leaves out a scene being played (the scene's own events say it)."""
-        e, out = m["eff"], []
-        if m["owner"] == "start":
-            out.append("The game starts")
-        for q, to in e["quests"]:
-            if to in ("on", "done"):
-                out.append(f"{self.Q.get(q, q)} {'begins' if to == 'on' else 'done'}")
-            elif self.P.get("quests", {}).get(q, {}).get("kind") == "main":
-                out.append(f"{self.Q.get(q, q)} moves on")
-        out += [f.replace("-", " ").capitalize() for f in sorted(e["flags"])]
-        if not out and e["runs"] and not quiet:
-            out.append(m["title"])
-        return out
-
-    def section(self, m):
-        if m["eff"]["quests"]:
-            return "Missions"
-        if m["kind"] == "fight":
-            return "Fights"
-        if m["owner"] == "trigger" or m["owner"].startswith("scene:"):
-            return "Thoughts and scenes"
-        if m["kind"] == "person":
-            return "Talk"
-        return "Explore"
-
-    def cards(self):
-        """columns are the turning points, in story order; a moment stands in the column of the latest turning point it needs
-        (through whatever it needs, back to the start): what that moment opens. Turning points that open nothing of their own
-        share a column with the next one."""
-        M = self.moments
-        tps = sorted([m for m in M if self.turning(m)], key=lambda m: m["depth"])
-        idx = {m["id"]: k for k, m in enumerate(tps)}
-        col, busy = {}, set()
-        def c(i):
-            if i in col:
-                return col[i]
-            if i in idx:
-                col[i] = idx[i]
-                return col[i]
-            if i in busy:
-                return 0
-            busy.add(i)
-            v = max([c(g) for _, gs in self.needs[i] for g in gs] or [0])
-            busy.discard(i)
-            col[i] = v
-            return v
+        def box(q, b):
+            r = rows.setdefault(("q", q), {"type": "mission", "id": q, "title": self.Q.get(q, q), "kind": Q.get(q, {}).get("kind", "side"),
+                                           "start": [], "middle": [], "while": [], "end": [], "after": []})
+            return r[b]
+        for q in Q:
+            box(q, "start")
+        story_flags = {j["when"]: j["text"] for j in P.get("journal", [])
+                       if not j.get("quest") and isinstance(j.get("when"), str) and ":" not in j["when"]}
         for m in M:
-            c(m["id"])
-        # merge: a turning point whose column holds nothing else joins the next one
-        opens = {k: [m for m in M if col[m["id"]] == k and m["id"] not in idx] for k in range(len(tps))}
-        merged, group = [], []
-        for k in range(len(tps)):
-            group.append(k)
-            if opens[k] or k == len(tps) - 1:
-                merged.append(group)
-                group = []
-        where = {k: n for n, g in enumerate(merged) for k in g}
-        columns, cards, of = [], [], {}
-        for n, g in enumerate(merged):
-            evs = [e for k in g for e in self.event(tps[k], quiet=True)] or [e for k in g for e in self.event(tps[k])]
-            columns.append({"id": f"t{n}", "title": " · ".join(evs) or "?", "kind": "the start" if n == 0 else f"then", "sections": []})
-        for n, g in enumerate(merged):
-            ms = [tps[k] for k in g] + [m for k in g for m in opens[k]]
-            for sec in self.SECTIONS:
-                here = [m for m in ms if (sec == "What happens") == (m["id"] in idx) and (sec == "What happens" or self.section(m) == sec)]
-                if not here:
+            ops = m["eff"]["quests"]
+            for q, to in ops:
+                b = {"on": "start", "done": "end"}.get(to, "middle")
+                if m["id"] not in box(q, b):
+                    box(q, b).append(m["id"])
+                    place[m["id"]].append(("q", q))
+            if ops:
+                continue
+            pos = [a for a in m["when"] if not a.startswith("not:")]
+            on = sorted({a.split(":")[1] for a in pos if a.startswith(("stage:", "active:")) and a.split(":")[1] in Q}, key=rank)
+            if on:
+                box(on[0], "while").append(m["id"])
+                place[m["id"]].append(("q", on[0]))
+                continue
+            fl = sorted(f for f in m["eff"]["flags"] if f in story_flags)
+            if fl:
+                r = rows.setdefault(("s", fl[0]), {"type": "story", "id": fl[0], "text": story_flags[fl[0]], "moments": []})
+                r["moments"].append(m["id"])
+                place[m["id"]].append(("s", fl[0]))
+        scene_of = {m["owner"][6:]: m["id"] for m in M if m["owner"].startswith("scene:")}
+        for m in M:
+            if place[m["id"]] or not m["eff"]["runs"]:
+                continue
+            for sc in sorted(m["eff"]["runs"]):
+                where = place.get(scene_of.get(sc), [])
+                if not where:
                     continue
-                groups = {}
-                for m in here:
-                    key = m["id"] if sec in ("What happens", "Missions") else m["owner"]
-                    groups.setdefault(key, []).append(m)
-                ids = []
-                for key, gm in sorted(groups.items(), key=lambda kv: (min(x["depth"] for x in kv[1]), str(kv[0]))):
-                    cid = f"c{len(cards)}"
-                    for m in gm:
-                        of[m["id"]] = cid
-                    owner = gm[0]["owner"]
-                    if owner.startswith("map:") and len({m["title"] for m in gm}) > 1:
-                        title = "Things in " + owner[4:].replace("-", " ").title()
-                    elif owner == "trigger" and len(gm) > 1:
-                        title = f"Rowan's thoughts ({len(gm)})"
-                    else:
-                        title = gm[0]["title"].title() if owner.startswith("map:") else gm[0]["title"]
-                    if sec in ("What happens", "Missions"):
-                        sub = " · ".join(self.event(gm[0])) or "; ".join(f"{self.Q.get(q, q)} {to}" for q, to in gm[0]["eff"]["quests"])
-                    else:
-                        sub = self.phrase(gm[0]["when"]) if len(gm) == 1 else f"{len(gm)} moments"
-                    cards.append({"id": cid, "col": n, "owner": owner, "title": title, "sub": sub or "from the start",
-                                  "kind": "fight" if gm[0]["kind"] == "fight" else gm[0]["kind"], "icon": next((m["icon"] for m in gm if m["icon"]), None),
-                                  "main": any(m["main"] for m in gm), "moments": [m["id"] for m in gm]})
-                    ids.append(cid)
-                columns[n]["sections"].append({"title": sec, "cards": ids})
-        edges, engine = set(), {}
+                k = where[0]
+                r = rows[k]
+                if k[0] == "q":
+                    tgt = r["start"] if scene_of[sc] in r["start"] else r["end"] if scene_of[sc] in r["end"] else r["middle"]
+                else:
+                    tgt = r["moments"]
+                tgt.insert(0, m["id"])
+                place[m["id"]].append(k)
+                break
         for m in M:
-            for a, gs in self.needs[m["id"]]:
-                if not gs:
-                    engine.setdefault(m["id"], []).append(a)
-                for g in gs:
-                    if of[g] != of[m["id"]]:
-                        edges.add((of[g], of[m["id"]], bool(M[g]["main"] and m["main"])))
-        return cards, sorted(edges), engine, columns
+            if place[m["id"]]:
+                continue
+            after = [a[5:] for a in m["when"] if a.startswith("done:") and a[5:] in Q]
+            if after:
+                box(after[-1], "after").append(m["id"])
+                place[m["id"]].append(("q", after[-1]))
+        for (t, q), r in rows.items():
+            if t != "q":
+                continue
+            steps = []
+            for jl in P.get("journal", []):
+                if jl.get("quest") != q:
+                    continue
+                w = jl.get("when", "")
+                mm = re.match(r"^stage:" + re.escape(q) + r":(\d+)", w)
+                if w == f"done:{q}":
+                    r["end_text"] = jl["text"]
+                elif mm and int(mm.group(1)) == 0:
+                    r["start_text"] = jl["text"]
+                elif mm:
+                    steps.append((int(mm.group(1)), jl["text"]))
+            r["steps"] = [x for _, x in sorted(steps)]
+            first = [M[i] for i in r["start"] if not M[i]["owner"].startswith("scene:")] or [M[i] for i in r["start"]]
+            r["avail"] = self.phrase([a for m in first[:1] for a in m["when"] if not a.startswith("not:")]) or ("from the start" if first else "")
+            r["starts_with"] = ", ".join(dict.fromkeys(name(i) for i in r["start"]))
+            r["ends_with"] = ", ".join(dict.fromkeys(name(i) for i in r["end"]))
+            r["rewards"] = [l["text"] for i in r["end"] for l in M[i]["lines"] if l["who"] == "Reward"]
+            r["moves"] = list(dict.fromkeys(name(i) for i in r["middle"]))
+            r["key"] = (min([M[i]["depth"] for i in r["start"]] or [99]), rank(q))
+            r["main"] = Q.get(q, {}).get("kind") == "main" or any(M[i]["main"] for i in r["start"] + r["end"])
+        for (t, f), r in rows.items():
+            if t == "s":
+                r["key"] = (min(M[i]["depth"] for i in r["moments"]), -1)
+                r["title"] = " then ".join(dict.fromkeys(name(i) for i in r["moments"]))
+                r["main"] = any(M[i]["main"] for i in r["moments"])
+        ordered = sorted(rows.values(), key=lambda r: r["key"])
+        for r in ordered:
+            del r["key"]
+        groups = {}
+        for m in M:
+            if place[m["id"]]:
+                continue
+            o = m["owner"]
+            kind = "Fights" if m["kind"] == "fight" else "People" if m["kind"] == "person" else "Rowan's thoughts" if o == "trigger" else "Places and things"
+            groups.setdefault((kind, o), []).append(m["id"])
+        order = ["People", "Places and things", "Rowan's thoughts", "Fights"]
+        village = []
+        for (kind, o), ids in sorted(groups.items(), key=lambda kv: (order.index(kv[0][0]), kv[0][1])):
+            title = (o[4:].replace("-", " ").title() if o.startswith("map:") else "Roads and doors" if o == "roads"
+                     else "Rowan's thoughts" if o == "trigger" else M[ids[0]]["title"])
+            village.append({"kind": kind, "title": title, "icon": next((M[i]["icon"] for i in ids if M[i]["icon"]), None), "moments": ids})
+        return ordered, village
 
     def check(self):
         """every line of the pack lands on exactly one card (counted by text)."""
@@ -473,7 +473,8 @@ def main():
     T = Tree(pack, items, names)
     T.build()
     T.link()
-    cards, edges, engine, columns = T.cards()
+    rows, village = T.rows()
+    engine = {m["id"]: [x for x, gs in T.needs[m["id"]] if not gs] for m in T.moments}
     missing, total = T.check()
     # pictures: "folder:name" -> assets/folder/name.png, embedded
     pics = {}
@@ -485,8 +486,10 @@ def main():
         if os.path.exists(p):
             with open(p, "rb") as fh:
                 pics[key] = "data:image/png;base64," + base64.b64encode(fh.read()).decode()
-    for c in cards:
-        pic(c["icon"])
+    for v in village:
+        pic(v["icon"])
+    for m in T.moments:
+        pic(m["icon"])
     faces = {}
     for m in T.moments:
         for l in m["lines"]:
@@ -497,16 +500,15 @@ def main():
                     pic(faces[l["who"]])
     for k in ("covers:prologue", "ui:pin"):
         pic(k)
-    moments = [{"id": m["id"], "owner": m["owner"], "title": m["title"].title() if m["owner"].startswith("map:") else m["title"], "when": T.phrase(m["when"]) or "from the start", "lines": m["lines"], "main": m["main"],
+    moments = [{"id": m["id"], "owner": m["owner"], "title": m["title"].title() if m["owner"].startswith("map:") else m["title"], "icon": m["icon"], "when": T.phrase(m["when"]) or "from the start", "lines": m["lines"], "main": m["main"],
                 "engine": [T.phrase1(x) for x in engine.get(m["id"], [])]} for m in T.moments]
-    data = {"chapter": pack.get("chapter"), "title": pack.get("title"), "cards": cards, "edges": edges, "moments": moments, "pics": pics, "faces": faces,
-            "columns": columns, "check": {"lines": total, "missing": missing}}
+    data = {"chapter": pack.get("chapter"), "title": pack.get("title"), "rows": rows, "village": village, "moments": moments, "pics": pics, "faces": faces, "check": {"lines": total, "missing": missing}}
     with open(os.path.join(HERE, "storytree.html"), encoding="utf-8") as f:
         page = f.read()
     page = page.replace("__DATA__", json.dumps(data, ensure_ascii=False).replace("<", "\\u003c"))
     with open(a.out, "w", encoding="utf-8") as f:
         f.write(page)
-    print(f"story tree: {len(cards)} cards, {len(T.moments)} moments, {len(edges)} links; lines {total - len(missing)}/{total} on the page"
+    print(f"story tree: {sum(r['type'] == 'mission' for r in rows)} missions, {sum(r['type'] == 'story' for r in rows)} story moments, {len(village)} village cards, {len(T.moments)} moments; lines {total - len(missing)}/{total} on the page"
           + (f"; MISSING: {missing[:3]}" if missing else ""))
     return 1 if missing else 0
 

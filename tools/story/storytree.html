@@ -2,7 +2,7 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;700&family=Press+Start+2P&family=Inter:wght@400;500;600&display=swap">
 <style>
-/* Layout: a technology-tree board. Stages are columns read left to right; the main path runs along the middle row; side content branches off the moment that unlocks it. A card opens a pop-up with every line it holds. */
+/* Layout: the story top to bottom. Each mission is one row of three boxes (start, middle, end); the story's own moments sit between missions; what belongs to no mission comes last. A box opens a pop-up with every line it holds. */
 :root{
   --bg:#e9eee4; --board:#f5f8f0; --panel:#fbfcf7; --ink:#1d2a1d; --muted:#5d6b5c; --line:#c7d2c0; --edge:#9aab95;
   --era-a:#e3eadc; --era-b:#dce5d4;
@@ -99,88 +99,103 @@ dialog::backdrop{background:rgba(10,16,10,.55)}
 .edges path.side{opacity:0}
 .edges path.side.lit{opacity:1}
 .check.bad{color:var(--fight);font-weight:600}
+
+.wrap{max-width:1100px}
+.story{display:grid;gap:14px;margin-top:6px}
+.mrow{background:var(--board);border:1px solid var(--line);border-left:6px solid var(--muted);border-radius:10px;padding:12px 14px 14px}
+.mrow.main{border-left-color:var(--accent)}
+.mrow .hd{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;margin-bottom:10px}
+.mrow .hd h2{font-family:var(--display);font-size:1.25rem;margin:0}
+.mrow .hd .k{font-size:.68rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+.mrow .hd .av{font-size:.8rem;color:var(--muted)}
+.three{display:grid;grid-template-columns:1fr 1.4fr 1fr;gap:10px;align-items:stretch}
+@media (max-width:760px){.three{grid-template-columns:1fr}}
+.bx{all:unset;box-sizing:border-box;display:flex;flex-direction:column;gap:6px;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:10px 12px;cursor:pointer;position:relative;min-width:0}
+.bx:hover{border-color:var(--accent)} .bx:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.bx.none{cursor:default;opacity:.65;border-style:dashed}
+.bx .lb{font-size:.66rem;text-transform:uppercase;letter-spacing:.09em;color:var(--muted);display:flex;align-items:center;gap:8px}
+.bx .lb img{width:28px;height:28px;image-rendering:pixelated;border-radius:4px;background:var(--cream)}
+.bx .who{font-weight:600;font-size:.88rem}
+.bx .jr{font-size:.82rem;font-style:italic;color:var(--ink)}
+.bx ol{margin:0;padding-left:1.2em;font-size:.82rem;display:grid;gap:4px}
+.bx .sm{font-size:.74rem;color:var(--muted)}
+.bx .rw{display:flex;flex-wrap:wrap;gap:4px}
+.arrow{display:none}
+.srow{all:unset;box-sizing:border-box;cursor:pointer;display:flex;gap:12px;align-items:center;padding:10px 14px;margin-left:22px;border-left:3px dotted var(--scene);background:transparent}
+.srow:hover .tx b{text-decoration:underline} .srow:focus-visible{outline:2px solid var(--scene)}
+.srow img{width:32px;height:32px;image-rendering:pixelated}
+.srow .k{font-size:.66rem;text-transform:uppercase;letter-spacing:.09em;color:var(--scene);display:block}
+.srow .tx{font-size:.85rem} .srow .tx i{display:block;color:var(--ink)}
+.village{margin-top:30px}
+.village h2{font-family:var(--display);font-size:1.25rem;margin:0 0 4px}
+.vgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px;margin-top:10px}
+.vk{grid-column:1/-1;font-size:.68rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-top:8px}
+.vc{all:unset;box-sizing:border-box;cursor:pointer;display:flex;gap:9px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:7px;padding:6px 9px 6px 6px}
+.vc:hover{border-color:var(--accent)} .vc:focus-visible{outline:2px solid var(--accent)}
+.vc img{width:40px;height:40px;image-rendering:pixelated;border-radius:5px;background:var(--cream)}
+.vc .t{font-weight:600;font-size:.86rem;display:block} .vc .m{font-size:.72rem;color:var(--muted)}
+.hit{box-shadow:0 0 0 3px var(--mark)}
+.sec{font-family:var(--display);font-size:1rem;margin:16px 0 4px;border-bottom:1px solid var(--line);padding-bottom:3px}
+.ifnote{font-size:.75rem;font-style:italic;color:var(--muted);margin:6px 0 2px}
+.engine{font-size:.72rem;color:var(--plan)}
+.check{font-size:.8rem} .check.bad{color:var(--fight);font-weight:600}
 </style>
 <div class="wrap">
   <h1 id="h1">Story Tree</h1>
-  <p class="lede">Made by tools/story/storytree.py from the game's compiled story, nothing typed by hand. Read it left to right like the game: each column is a moment that moves the story on, and under it everything that moment opens (people with new things to say, things to look at, side missions, fights). Something stays open once it opens. The thick line is the main path; point at a card to see what it needs and what it opens. Click a card for every line in it, in the game's boxes.</p>
-  <div class="bar">
-    <input id="q" type="search" placeholder="Find a word anywhere in the story" aria-label="Search the story">
-    <label><input id="mainonly" type="checkbox"> Main path only</label>
-    <span class="count" id="count"></span>
-  </div>
-  <div class="scroller" id="scroller"><div class="board" id="board"></div></div>
-  <div class="legend" style="margin-top:10px">
-    <span><i style="background:var(--accent)"></i>person</span><span><i style="background:var(--find)"></i>thing or place</span><span><i style="background:var(--scene)"></i>scene or thought</span>
-    <span><i style="background:var(--fight)"></i>fight</span><span>drag or scroll sideways</span>
-  </div>
+  <p class="lede">The story top to bottom, as you play it. Each mission has a start, a middle and an end; the middle's steps are the mission's own journal lines. Between missions, the story's own moments. Last, everything that belongs to no mission. Click any box for every line in it, in the game's boxes. Made by tools/story/storytree.py from the game's compiled story; nothing is typed by hand.</p>
+  <div class="bar"><input id="q" type="search" placeholder="Find a word anywhere in the story" aria-label="Search the story"><span class="count" id="count"></span></div>
+  <div class="story" id="story"></div>
+  <section class="village"><h2>Around the village</h2><p class="lede" style="margin:0">Not part of any mission: what people say and what Rowan finds, any time or once something has happened.</p><div class="vgrid" id="village"></div></section>
   <p class="foot check" id="check"></p>
 </div>
-
 <dialog id="dlg" aria-labelledby="dt">
   <div class="mh"><div class="ic"><img id="di" alt=""></div><div><div class="kind" id="dk"></div><h3 id="dt"></h3></div><button class="x" id="dx" aria-label="Close">×</button></div>
   <div class="mb" id="db"></div>
 </dialog>
-
 <script>
 const DATA = __DATA__;
-const C = DATA.cards, M = DATA.moments, PIC = DATA.pics, FACE = DATA.faces, byId = Object.fromEntries(C.map((c) => [c.id, c]));
-const KIND = {person: "Person", find: "Thing or place", scene: "Scene or thought", fight: "Fight"};
-const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const M = DATA.moments, PIC = DATA.pics, FACE = DATA.faces, fallback = PIC["ui:pin"] || "";
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const marks = (s) => esc(s).replace(/\[([^\]]+)\]/g, "<mark>$1</mark>");
-const fallback = PIC["ui:pin"] || "";
+const pic = (k) => PIC[k] || fallback;
 document.getElementById("h1").textContent = "Story Tree: " + (DATA.title || DATA.chapter || "");
 const ck = document.getElementById("check");
-ck.textContent = DATA.check.missing.length ? `Self-check: ${DATA.check.missing.length} of ${DATA.check.lines} lines of the story are on no card (a bug in the tool).` : `Self-check: all ${DATA.check.lines} lines of the story are on the page.`;
+ck.textContent = DATA.check.missing.length ? `Self-check: ${DATA.check.missing.length} of ${DATA.check.lines} lines of the story are on no box (a bug in the tool).` : `Self-check: all ${DATA.check.lines} lines of the story are on the page.`;
 if (DATA.check.missing.length) ck.classList.add("bad");
-const board = document.getElementById("board"), scroller = document.getElementById("scroller");
-const CW = 216, NW = 184, NH = 62, GAP = 12, PADX = 16, HEAD = 84, SEC = 30;
-const pos = {}; let H = 0;
-DATA.columns.forEach((col, ci) => {
-  const x = ci * CW + PADX;
-  const band = document.createElement("div"); band.className = "col"; band.style.left = (ci * CW) + "px"; band.style.width = CW + "px"; board.appendChild(band);
-  const h = document.createElement("div"); h.className = "colhead"; h.style.left = x + "px"; h.style.width = NW + "px";
-  h.innerHTML = `${esc(col.kind)}<b>${esc(col.title)}</b>`; board.appendChild(h);
-  let y = HEAD;
-  for (const sec of col.sections) {
-    const t = document.createElement("div"); t.className = "sechead"; t.style.left = x + "px"; t.style.top = (y + 8) + "px"; t.style.width = NW + "px"; t.textContent = sec.title; board.appendChild(t);
-    y += SEC;
-    for (const id of sec.cards) { pos[id] = {x, y}; y += NH + GAP; }
-    y += 6;
+const boxes = [];   // {el, groups}
+function opener(el, title, kind, icon, groups) { boxes.push({el, groups}); el.addEventListener("click", () => openBox(title, kind, icon, groups)); }
+const story = document.getElementById("story");
+for (const r of DATA.rows) {
+  if (r.type === "story") {
+    const b = document.createElement("button"); b.className = "srow";
+    const icon = M[r.moments[0]].icon;
+    b.innerHTML = `<img src="${pic(icon)}" alt=""><span class="tx"><span class="k">Story</span><b>${esc(r.title)}</b><i>“${esc(r.text)}”</i></span>`;
+    story.appendChild(b); opener(b, r.title, "Story", icon, [{title: "", ids: r.moments}]); continue;
   }
-  H = Math.max(H, y + 10);
-});
-const W = DATA.columns.length * CW + PADX;
-board.style.width = W + "px"; board.style.height = H + "px";
-const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg"); svg.setAttribute("class", "edges"); svg.setAttribute("width", W); svg.setAttribute("height", H); board.appendChild(svg);
-const edges = [];
-for (const [f, t, main] of DATA.edges) { const a = pos[f], b = pos[t];
-  let d;
-  if (Math.abs(a.x - b.x) < 2) { const x = a.x + NW, k = 26; d = `M${x} ${a.y + NH / 2} C${x + k} ${a.y + NH / 2}, ${x + k} ${b.y + NH / 2}, ${x} ${b.y + NH / 2}`; }
-  else { const fwd = b.x > a.x, x1 = fwd ? a.x + NW : a.x, x2 = fwd ? b.x : b.x + NW, y1 = a.y + NH / 2, y2 = b.y + NH / 2, k = Math.max(30, Math.abs(x2 - x1) / 2) * (fwd ? 1 : -1);
-    d = `M${x1} ${y1} C${x1 + k} ${y1}, ${x2 - k} ${y2}, ${x2} ${y2}`; }
-  const p = document.createElementNS("http://www.w3.org/2000/svg", "path"); p.setAttribute("d", d);
-  p.setAttribute("class", main ? "main" : "side"); svg.appendChild(p); edges.push({p, from: f, to: t, main}); }
-const els = {};
-for (const c of C) { const b = document.createElement("button"); const p = pos[c.id]; b.className = `node ${c.kind}${c.main ? " main" : ""}`; b.style.left = p.x + "px"; b.style.top = p.y + "px";
-  const n = c.moments.reduce((s, i) => s + M[i].lines.length, 0);
-  b.innerHTML = `<span class="ic"><img src="${PIC[c.icon] || fallback}" alt=""></span><span class="tx"><span class="t">${esc(c.title)}</span><span class="m">${esc(c.sub)} · ${n} ${n === 1 ? "line" : "lines"}</span></span>`;
-  b.title = c.sub;
-  b.addEventListener("click", () => { if (!moved) openCard(c.id); }); b.addEventListener("mouseenter", () => light(c.id)); b.addEventListener("mouseleave", () => light(null)); board.appendChild(b); els[c.id] = b; }
-function light(id) { for (const e of edges) e.p.classList.toggle("lit", !!id && (e.from === id || e.to === id)); }
-let down = null, moved = false;
-scroller.addEventListener("pointerdown", (e) => { if (e.pointerType !== "mouse") return; down = {x: e.clientX, y: e.clientY, s: scroller.scrollLeft}; moved = false; });
-window.addEventListener("pointermove", (e) => { if (!down) return; const dx = e.clientX - down.x; if (Math.abs(dx) > 4) { moved = true; scroller.classList.add("drag"); } scroller.scrollLeft = down.s - dx; });
-window.addEventListener("pointerup", () => { down = null; scroller.classList.remove("drag"); setTimeout(() => moved = false, 0); });
-const q = document.getElementById("q"), mainonly = document.getElementById("mainonly"), count = document.getElementById("count");
+  const row = document.createElement("article"); row.className = "mrow" + (r.main ? " main" : "");
+  row.innerHTML = `<div class="hd"><span class="k">${esc(r.kind)} mission</span><h2>${esc(r.title)}</h2><span class="av">${r.avail ? "Can begin: " + esc(r.avail) : ""}</span></div><div class="three"></div>`;
+  const three = row.querySelector(".three");
+  const sIcon = r.start.length ? M[r.start[0]].icon : null, eIcon = r.end.length ? M[r.end[0]].icon : null;
+  const mk = (cls, html, ok) => { const b = document.createElement(ok ? "button" : "div"); b.className = "bx" + (ok ? "" : " none") + cls; b.innerHTML = html; three.appendChild(b); return b; };
+  const s = mk("", `<span class="lb">${sIcon ? `<img src="${pic(sIcon)}" alt="">` : ""}Start</span>${r.start.length ? `<span class="who">${esc(r.starts_with)}</span>` : '<span class="sm">The game data has no start for it.</span>'}${r.start_text ? `<span class="jr">“${esc(r.start_text)}”</span>` : ""}`, r.start.length);
+  if (r.start.length) opener(s, r.title + ": start", "Start", sIcon, [{title: "How it starts", ids: r.start}]);
+  const mids = r.middle.length + r.while.length;
+  const m = mk("", `<span class="lb">Middle</span>${r.steps.length ? `<ol>${r.steps.map((x) => `<li>${esc(x)}</li>`).join("")}</ol>` : '<span class="sm">No journal steps.</span>'}${r.moves.length ? `<span class="sm">Moved on by: ${esc(r.moves.join(", "))}</span>` : ""}${r.while.length ? `<span class="sm">${r.while.length} more thing${r.while.length === 1 ? "" : "s"} to say or find while it is on</span>` : ""}`, mids);
+  if (mids) opener(m, r.title + ": middle", "Middle", null, [{title: "Steps", ids: r.middle}, {title: "While it is on", ids: r.while}]);
+  const ends = r.end.length + r.after.length;
+  const e = mk("", `<span class="lb">${eIcon ? `<img src="${pic(eIcon)}" alt="">` : ""}End</span>${r.end.length ? `<span class="who">${esc(r.ends_with)}</span>` : '<span class="sm">Not in this chapter: the game data has no end for it yet.</span>'}${r.end_text ? `<span class="jr">“${esc(r.end_text)}”</span>` : ""}${r.rewards.length ? `<span class="rw">${r.rewards.map((x) => `<span class="tag reward">${esc(x)}</span>`).join("")}</span>` : ""}${r.after.length ? `<span class="sm">Opens ${r.after.length} new thing${r.after.length === 1 ? "" : "s"} to say or find</span>` : ""}`, ends);
+  if (ends) opener(e, r.title + ": end", "End", eIcon, [{title: "How it ends", ids: r.end}, {title: "After it is done", ids: r.after}]);
+  story.appendChild(row);
+}
+const vg = document.getElementById("village"); let lastK = "";
+for (const v of DATA.village) {
+  if (v.kind !== lastK) { const k = document.createElement("div"); k.className = "vk"; k.textContent = v.kind; vg.appendChild(k); lastK = v.kind; }
+  const n = v.moments.reduce((s, i) => s + M[i].lines.length, 0);
+  const b = document.createElement("button"); b.className = "vc";
+  b.innerHTML = `<img src="${pic(v.icon)}" alt=""><span><span class="t">${esc(v.title)}</span><span class="m">${v.moments.length} moment${v.moments.length === 1 ? "" : "s"} · ${n} line${n === 1 ? "" : "s"}</span></span>`;
+  vg.appendChild(b); opener(b, v.title, v.kind, v.icon, [{title: "", ids: v.moments}]);
+}
 let term = "";
-const hitsIn = (c) => term ? c.moments.reduce((s, i) => s + M[i].lines.filter((l) => l.text.toLowerCase().includes(term)).length, 0) : 0;
-function refresh() { term = q.value.trim().toLowerCase(); if (term.length < 2) term = ""; let cards = 0, lines = 0, first = null;
-  for (const c of C) { const h = hitsIn(c); if (h) { cards++; lines += h; first = first || c; } els[c.id].classList.toggle("hit", !!h); els[c.id].classList.toggle("dim", (!!term && !h) || (mainonly.checked && !c.main)); }
-  for (const e of edges) e.p.classList.toggle("dim", !!term || (mainonly.checked && !e.main));
-  count.textContent = term ? `${lines} line${lines === 1 ? "" : "s"} on ${cards} card${cards === 1 ? "" : "s"}` : "";
-  if (first) els[first.id].scrollIntoView({inline: "center", block: "nearest", behavior: "smooth"}); }
-q.addEventListener("input", refresh); mainonly.addEventListener("change", refresh);
-const dlg = document.getElementById("dlg");
 function lines(ls) { let out = "", tags = [];
   const flush = () => { if (tags.length) { out += `<div class="tags">${tags.join("")}</div>`; tags = []; } };
   for (const l of ls) { const hl = term && l.text.toLowerCase().includes(term) ? " hl" : "";
@@ -192,12 +207,16 @@ function lines(ls) { let out = "", tags = [];
     else if (l.who === "Book") out += `<div class="gb book${hl}">${esc(l.text)}</div>`;
     else out += `<div class="gb dark${hl}"><div class="body">${marks(l.text)}</div></div>`; }
   flush(); return out; }
-function openCard(id) { const c = byId[id];
-  document.getElementById("di").src = PIC[c.icon] || fallback; document.getElementById("dk").textContent = KIND[c.kind] + (c.main ? " · main path" : ""); document.getElementById("dt").textContent = c.title;
-  document.getElementById("db").innerHTML = c.moments.map((i) => { const m = M[i];
-    const many = new Set(c.moments.map((j) => M[j].title)).size > 1;
-    return `<div class="grp"><div class="when">${many ? `<b>${esc(m.title)}</b>` : ""}${esc(m.when)}${m.engine.length ? ` <span class="engine">(set by the game: ${esc(m.engine.join(", "))})</span>` : ""}</div>${lines(m.lines) || '<p class="note">nothing said</p>'}</div>`; }).join("");
+const dlg = document.getElementById("dlg");
+function openBox(title, kind, icon, groups) {
+  document.getElementById("di").src = pic(icon); document.getElementById("dk").textContent = kind; document.getElementById("dt").textContent = title;
+  document.getElementById("db").innerHTML = groups.filter((g) => g.ids.length).map((g) => (g.title ? `<h4 class="sec">${esc(g.title)}</h4>` : "") + g.ids.map((i) => { const m = M[i];
+    return `<div class="grp"><div class="when"><b>${esc(m.title)}</b> ${esc(m.when)}${m.engine.length ? ` <span class="engine">(set by the game: ${esc(m.engine.join(", "))})</span>` : ""}</div>${lines(m.lines) || '<p class="note">nothing said</p>'}</div>`; }).join("")).join("");
   if (!dlg.open) dlg.showModal(); dlg.scrollTop = 0; const h = dlg.querySelector(".hl"); if (h) h.scrollIntoView({block: "center"}); }
 document.getElementById("dx").onclick = () => dlg.close();
 dlg.addEventListener("click", (e) => { if (e.target === dlg) dlg.close(); });
+const q = document.getElementById("q"), count = document.getElementById("count");
+q.addEventListener("input", () => { term = q.value.trim().toLowerCase(); if (term.length < 2) term = ""; let n = 0, first = null;
+  for (const b of boxes) { const h = !!term && b.groups.some((g) => g.ids.some((i) => M[i].lines.some((l) => l.text.toLowerCase().includes(term)))); b.el.classList.toggle("hit", h); if (h) { n++; first = first || b.el; } }
+  count.textContent = term ? `${n} box${n === 1 ? "" : "es"}` : ""; if (first) first.scrollIntoView({block: "center", behavior: "smooth"}); });
 </script>
