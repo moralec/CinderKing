@@ -306,6 +306,41 @@
     "when": "morning",
     "greet": [
      "Did you hear it? The bell? Half the village was up."
+    ],
+    "replies": [
+     {
+      "say": "I'd like to buy",
+      "do": [
+       {
+        "open": "shop",
+        "with": {
+         "shop": "fenn-store",
+         "mode": "buy"
+        }
+       }
+      ],
+      "leave": true
+     },
+     {
+      "say": "I'd like to sell",
+      "do": [
+       {
+        "open": "shop",
+        "with": {
+         "shop": "fenn-store",
+         "mode": "sell"
+        }
+       }
+      ],
+      "leave": true
+     },
+     {
+      "say": "Bye, Mabel",
+      "pages": [
+       "Mind how you go, dear."
+      ],
+      "leave": true
+     }
     ]
    },
    {
@@ -348,6 +383,32 @@
         "set-flag": "asked-greta"
        }
       ]
+     },
+     {
+      "say": "I'd like to buy",
+      "do": [
+       {
+        "open": "shop",
+        "with": {
+         "shop": "fenn-store",
+         "mode": "buy"
+        }
+       }
+      ],
+      "leave": true
+     },
+     {
+      "say": "I'd like to sell",
+      "do": [
+       {
+        "open": "shop",
+        "with": {
+         "shop": "fenn-store",
+         "mode": "sell"
+        }
+       }
+      ],
+      "leave": true
      },
      {
       "say": "Whose knight is this?",

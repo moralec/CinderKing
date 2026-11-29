@@ -32,54 +32,26 @@ try {
   await g.ev(`const s = __main.engine.state; s.hero.worn = {weapon: 'rapier'}; s.hero.hp = 4; s.gold = 15.37;
     s.bag = {dagger: 1, 'potion-of-healing': 2, 'brass-key': 1, shield: 1};`);
   const base = await count();
-  // Items from the menu: Enter, two down (Party, Gear, Items), Space
+  // My bag from the menu (card V2OP, 29 Nov: it replaces the Items list; what A does on each thing is step-885's): Enter, two
+  // down (Party, Gear, Bag), Space; nothing worn in it (the author: "The bag should not show anything equipped"); B, B: the menu, walk
   await keys('Enter'); await g.wait(300); await keys('ArrowDown', 'ArrowDown', 'Space'); await g.wait(400);
-  T.must(await top() === 'page:items', `Enter, Down, Down, Space opens Items (top ${await top()})`);
-  T.must((await texts()).includes(await g.ev('return __main.engine.content.texts.items.look')), 'the box says "A: look  B: back"');
-  // the dagger: its card, Escape back, nothing changed
-  T.must(await goto('Dagger'), 'the cursor reaches the Dagger');
-  await keys('Space'); await g.wait(300);
-  let tx = await texts();
-  T.must(await top() === 'page:card' && tx.includes('Dagger') && tx.includes('E Rapier → Dagger') && tx.includes('A wield  B back'),
-    `Space opens the dagger's card: "E Rapier → Dagger", "A wield  B back" (top ${await top()}, ${JSON.stringify(tx.slice(0, 6))})`);
-  await onScreen('the dagger card'); await shot('dagger');
-  await keys('Escape');
-  T.must(await top() === 'page:items' && (await st()).worn.weapon === 'rapier', 'Escape on the card goes back to the list, the rapier still worn');
-  T.must(!(await texts()).includes('A wield  B back'), 'and the card is gone');
-  // Space, Space: wield it
-  await keys('Space'); await g.wait(300); await keys('Space'); await g.wait(300);
-  let s = await st();
-  T.must(s.worn.weapon === 'dagger' && s.bag.rapier === 1 && !s.bag.dagger, `Space on the card wields the dagger (worn ${JSON.stringify(s.worn)}, bag ${JSON.stringify(s.bag)})`);
-  T.must(await top() === 'page:items', 'and goes back to the list');
-  // the potion while hurt: the card shows HP now and after, Space drinks
-  T.must(await goto('Potion of Healing'), 'the cursor reaches the Potion of Healing');
-  await keys('Space'); await g.wait(300); tx = await texts();
-  T.must(tx.includes('A drink  B back') && tx.some((t) => /^4\/\d+$/.test(t)), `the potion's card: HP 4 now, "A drink  B back" (${JSON.stringify(tx.slice(5, 12))})`);
-  await onScreen('the potion card'); await shot('potion');
-  await keys('Space'); await g.wait(300); s = await st();
-  T.must(s.bag['potion-of-healing'] === 1 && s.hp > 4, `Space drinks one (bag ${s.bag['potion-of-healing']}, hp ${s.hp})`);
-  T.must((await texts()).some((t) => /^You drink it\. HP \d+\/\d+\.$/.test(t)), 'the box says "You drink it. HP n/max."');
-  // the brass key: a quest thing; its card says what it is for in Rowan's words, and Space does nothing
-  T.must(await goto('Brass Key'), 'the cursor reaches the Brass Key');
-  await keys('Space'); await g.wait(300); tx = await texts();
-  const note = await g.ev(`return __main.engine.content.items['brass-key'].use_note`);
-  T.must(tx.join(' ').includes(note.split(' ').slice(0, 4).join(' ')) && tx.includes(C.not_sale) && tx.includes(C.keys_back),
-    `the key's card: Rowan's note, "${C.not_sale}", "${C.keys_back}" (${JSON.stringify(tx)})`);
-  await onScreen('the brass key card'); await shot('brass-key');
-  await keys('Space'); T.must(await top() === 'page:card' && (await st()).bag['brass-key'] === 1, 'Space on it does nothing');
-  await keys('Escape', 'Escape'); await g.wait(300);
-  T.must(await top() === 'page:menu', `Escape, Escape: the card, then Items close, back on the menu (top ${await top()})`);
+  T.must(await top() === 'page:bag', `Enter, Down, Down, Space opens My bag (top ${await top()})`);
+  let tx = await texts(), s = await st();
+  T.must(tx.includes('MY BAG'), `its title is MY BAG (${JSON.stringify(tx.slice(0, 4))})`);
+  T.must(s.worn.weapon === 'rapier' && !tx.includes('Rapier'), `the worn rapier is not in it (${JSON.stringify(tx)})`);
+  await keys('Escape'); await g.wait(300);
+  T.must(await top() === 'page:menu', `Escape: back on the menu (top ${await top()})`);
   await keys('Escape'); await g.wait(300);
   T.must(await top() === 'walk', `Escape closes the menu (top ${await top()})`);
-  // Gear: only what can be worn; the worn dagger's card takes it off
+  // Gear: only what can be worn; the worn rapier's card takes it off (since card V2OP the bag wields nothing first)
   await keys('Enter'); await g.wait(300); await keys('ArrowDown', 'Space'); await g.wait(400);
   tx = await texts();
   T.must(await top() === 'page:gear' && !tx.some((t) => /Potion|Brass Key/.test(t)) && tx.some((t) => /Shield/.test(t)), `Gear lists the gear only (${JSON.stringify(tx)})`);
-  T.must(await goto('Dagger'), 'the cursor reaches the worn Dagger');
+  T.must(await goto('Rapier'), 'the cursor reaches the worn Rapier');
   await keys('Space'); await g.wait(300);
   T.must((await texts()).includes(C.keys_do.replace('{act}', C.acts.off)), `its card offers "${C.keys_do.replace('{act}', C.acts.off)}"`);
   await keys('Space'); await g.wait(300); s = await st();
-  T.must(!s.worn.weapon && s.bag.dagger === 1, `Space takes it off into the bag (worn ${JSON.stringify(s.worn)})`);
+  T.must(!s.worn.weapon && s.bag.rapier === 1, `Space takes it off into the bag (worn ${JSON.stringify(s.worn)})`);
   await keys('Escape', 'Escape'); await g.wait(300);
   T.must(await top() === 'walk', `and Escape, Escape close the Gear page and the menu (top ${await top()})`);
   let after = await count();

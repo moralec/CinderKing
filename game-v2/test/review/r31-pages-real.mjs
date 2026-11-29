@@ -48,15 +48,16 @@ try {
   const pick = await run('title', '__P.openTitle(__main.engine)',
     [['shot', 'title'], 'ArrowDown', 'Space', ['shot', 'credits'], 'ArrowDown', 'ArrowDown', 'Escape', 'ArrowUp', 'Space']);
   T.must(pick === 'new', `the title resolves to 'new' (got ${pick})`);
-  // the menu, and every entry from it: sheet (Party), gear, items, journal, save
+  // the menu, and every entry from it: sheet (Party), gear, bag (My bag since card V2OP, 29 Nov), journal, save
   const entries = await g.ev('return __main.engine.content.layouts.menu.entries');
-  T.must(JSON.stringify(entries) === '["sheet","gear","items","journal","save"]', `the menu's entries in ref-menu.png's order (got ${entries})`);
+  T.must(JSON.stringify(entries) === '["sheet","gear","bag","journal","save"]', `the menu's entries in ref-menu.png's order (got ${entries})`);
   await run('menu and every entry', '__P.openMenu(__main.engine)', [
     ['shot', 'menu'],
     'Space', ['shot', 'menu-sheet'], 'Escape',
     // since card V2IC A on a row opens the item card, and A on the card does the thing (Escape on the card goes back)
     'ArrowDown', 'Space', ['shot', 'menu-gear'], 'ArrowDown', 'Space', ['shot', 'menu-gear-card'], 'Space', ['shot', 'menu-gear-worn'], 'Escape',
-    'ArrowDown', 'Space', ['shot', 'menu-items'], 'Space', ['shot', 'menu-items-card'], 'Escape', 'Escape',
+    // My bag (card V2OP): A would use the thing, so only its picture, then B back to the menu
+    'ArrowDown', 'Space', ['shot', 'menu-bag'], 'Escape',
     'ArrowDown', 'Space', ['shot', 'menu-journal'], 'Escape',
     'ArrowDown', 'Space', ['shot', 'menu-save'], 'Space',
     'Escape']);

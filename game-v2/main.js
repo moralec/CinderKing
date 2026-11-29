@@ -29,6 +29,9 @@ import { openMenu, openJournal, openSave } from './pages/menu.js';
 import { openItems, openGear } from './pages/items.js';
 import { openSheet } from './pages/sheet.js';
 import { openShop } from './pages/shop.js';
+import { openBag } from './pages/bag.js';
+import { openBuy, openSell } from './pages/trade.js';
+import { openLoot } from './pages/loot.js';
 import { openCover, openBook } from './pages/reader.js';
 import { createHint } from './systems/hint.js';
 import { createAnimals } from './systems/animals.js';
@@ -169,8 +172,16 @@ export function buildHandlers(engine) {
       await engine.pages.openCover(engine, { id: step.cover });
     },
     open: async (step) => {
-      if (step.open === 'shop') {
+      // a shop with a mode (card V2OP: one talk reply to buy, one to sell) opens the item screen; without one, the old shop page
+      if (step.open === 'shop' && step.with && step.with.mode === 'buy') {
+        await engine.pages.openBuy(engine, step.with);
+      } else if (step.open === 'shop' && step.with && step.with.mode === 'sell') {
+        await engine.pages.openSell(engine, step.with);
+      } else if (step.open === 'shop') {
         await engine.pages.openShop(engine, step.with);
+      } else if (step.open === 'loot') {
+        // a barrel, crate, sack or chest painted on the map (card V2OP): {id, title, items}
+        await engine.pages.openLoot(engine, step.with);
       } else if (step.open === 'book') {
         await engine.pages.openBook(engine, step.with);
       } else {
@@ -223,7 +234,7 @@ export async function start() {
     config, content, state, clock, rng: makeRng(state.rng), screen, text, draw, fx, input,
     storage: globalThis.localStorage, ready: false,
     pages: { parts, openTitle, openCredits, openMenu, openJournal, openSave, openItems, openGear,
-      openSheet, openShop, openCover, openBook },
+      openSheet, openShop, openCover, openBook, openBag, openBuy, openSell, openLoot },
   };
 
   // 8. Create the systems in order: audio, map, actors, talk, runner, triggers, walk, battle, defeat, hud.

@@ -486,100 +486,36 @@
    "file": "pages/title.js"
   },
   "ui.items.list": {
-   "status": "re-pointed",
-   "source": "the bag from data/srd/items.json and data/items.json as one table; the Prologue's gear (rapier, leather-armor, shield from the chest) instead of meta.start.tutorial",
-   "until": "pages",
-   "card": "v2-pages-b (sheet, items, shop, reader)",
-   "needs": [
-    "menu",
-    "items",
-    "party"
-   ],
-   "file": "pages/items.js"
+   "status": "retired",
+   "why": "the Items list is replaced by My bag (card V2OP, pages/bag.js; the author 29 Nov: one item screen for the bag, on sale, sell and containers); its grid and cursor are step 880/884's tests"
   },
   "ui.items.drink": {
-   "status": "re-pointed",
-   "source": "the bag from data/srd/items.json and data/items.json as one table; the Prologue's gear (rapier, leather-armor, shield from the chest) instead of meta.start.tutorial",
-   "until": "pages",
-   "card": "v2-pages-b (sheet, items, shop, reader)",
-   "needs": [
-    "menu",
-    "items",
-    "party"
-   ],
-   "file": "pages/items.js"
+   "status": "retired",
+   "why": "My bag (card V2OP): A drinks a potion; step-885 checks it on the real data"
   },
   "ui.items.equip": {
-   "status": "re-pointed",
-   "source": "the bag from data/srd/items.json and data/items.json as one table; the Prologue's gear (rapier, leather-armor, shield from the chest) instead of meta.start.tutorial",
-   "until": "pages",
-   "card": "v2-pages-b (sheet, items, shop, reader)",
-   "needs": [
-    "menu",
-    "items",
-    "party"
-   ],
-   "file": "pages/items.js"
+   "status": "retired",
+   "why": "My bag (card V2OP): A wears or wields; step-885 checks it. Wearing moves to the gear screen when it is rebuilt on the shared parts"
   },
   "ui.items.unequip": {
-   "status": "re-pointed",
-   "source": "the bag from data/srd/items.json and data/items.json as one table; the Prologue's gear (rapier, leather-armor, shield from the chest) instead of meta.start.tutorial",
-   "until": "pages",
-   "card": "v2-pages-b (sheet, items, shop, reader)",
-   "needs": [
-    "menu",
-    "items",
-    "party"
-   ],
-   "file": "pages/items.js"
+   "status": "retired",
+   "why": "the author, 29 Nov: \"The bag should not show anything equipped\"; taking off belongs to the gear screen (to be rebuilt on the shared parts)"
   },
   "ui.items.worn": {
-   "status": "re-pointed",
-   "source": "the bag from data/srd/items.json and data/items.json as one table; the Prologue's gear (rapier, leather-armor, shield from the chest) instead of meta.start.tutorial",
-   "until": "pages",
-   "card": "v2-pages-b (sheet, items, shop, reader)",
-   "needs": [
-    "menu",
-    "items",
-    "party"
-   ],
-   "file": "pages/items.js"
+   "status": "retired",
+   "why": "the author, 29 Nov: \"The bag should not show anything equipped\"; worn gear is the gear screen's (to be rebuilt)"
   },
   "ui.items.sections": {
-   "status": "re-pointed",
-   "source": "the bag from data/srd/items.json and data/items.json as one table; the Prologue's gear (rapier, leather-armor, shield from the chest) instead of meta.start.tutorial",
-   "until": "pages",
-   "card": "v2-pages-b (sheet, items, shop, reader)",
-   "needs": [
-    "menu",
-    "items",
-    "party"
-   ],
-   "file": "pages/items.js"
+   "status": "retired",
+   "why": "the author, 29 Nov: \"The bag should not show anything equipped\": My bag has no worn group (keepsakes last, step-885)"
   },
   "ui.items.hint": {
-   "status": "re-pointed",
-   "source": "the bag from data/srd/items.json and data/items.json as one table; the Prologue's gear (rapier, leather-armor, shield from the chest) instead of meta.start.tutorial",
-   "until": "pages",
-   "card": "v2-pages-b (sheet, items, shop, reader)",
-   "needs": [
-    "menu",
-    "items",
-    "party"
-   ],
-   "file": "pages/items.js"
+   "status": "retired",
+   "why": "My bag's strip names what A does (Drink, Read, Wear) in the keys line (cards V2IN, V2OP; steps 884, 885)"
   },
   "ui.items.compare": {
-   "status": "re-pointed",
-   "source": "the bag from data/srd/items.json and data/items.json as one table; the Prologue's gear (rapier, leather-armor, shield from the chest) instead of meta.start.tutorial",
-   "until": "pages",
-   "card": "v2-pages-b (sheet, items, shop, reader)",
-   "needs": [
-    "menu",
-    "items",
-    "party"
-   ],
-   "file": "pages/items.js"
+   "status": "retired",
+   "why": "the item screen's strip shows what wearing it changes (card V2OP, step-886 on the store; the bag's in step-885)"
   },
   "ui.shop.buy": {
    "status": "re-pointed",

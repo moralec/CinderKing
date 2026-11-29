@@ -40,7 +40,7 @@ VOCAB_DEFAULT = {
                  "overlay", "place", "move", "face", "travel", "sound", "loop", "cover", "open", "battle", "run"],
     "triggers": ["enter", "wear", "win", "level", "hurt"],
     "objects": ["door", "exit", "block", "zone", "spot"],
-    "pages": ["shop", "book"]}
+    "pages": ["shop", "book", "loot"]}
 
 # APPENDIX-A A8 (the ids the small files will hold), used until game-v2/data/ has them.
 AUDIO = {"sounds": {"thunder", "bell", "door"}, "loops": {"rain", "birdsong"}}
@@ -907,7 +907,7 @@ class Emitter:
                 cur = None
             if not cur:
                 continue
-            m = re.match(r"^- (in|ask|when|sets|rowan|gets|leave|after|takes|gives|quest):\s*(.+)$", ln)
+            m = re.match(r"^- (in|ask|when|sets|rowan|gets|leave|after|takes|gives|quest|opens):\s*(.+)$", ln)
             if m:
                 cur[m.group(1)] = m.group(2).strip()
             elif ln.startswith("> "):
@@ -975,7 +975,11 @@ class Emitter:
                 continue
             hosts = []
             for w1 in [x.strip() for x in where.split(";")]:
-                if w1 == "replies":
+                if w1 == "all":
+                    # every talk the person has (29 Nov: Mabel's store answers, whatever the story's stage)
+                    # (not plain lines, which take no answers, nor a one-off remark or quest step, which has its own do)
+                    hosts += [t for t in talks[pid] if t.get("greet") and not t.get("turn") and not t.get("do")]
+                elif w1 == "replies":
                     hosts += [t for t in talks[pid] if t.get("replies") and t not in made.values()]
                 elif w1.startswith("talk "):
                     hosts += [made[(pid, w1[5:].strip())]] if (pid, w1[5:].strip()) in made else []
@@ -990,7 +994,16 @@ class Emitter:
             self.new.append((f"talks.{pid}.{sec['id']}.say", sec["ask"]))
             if sec.get("when"):
                 r["when"] = conds(sec["when"])
-            if sec.get("leave") == "yes":
+            if sec.get("opens"):
+                # a reply that opens a screen (29 Nov: "I'd like to buy" / "I'd like to sell"): asked any number of times; the talk ends
+                kind, *rest = sec["opens"].split()
+                if kind == "shop" and len(rest) == 2:
+                    r["do"], r["leave"] = [{"open": "shop", "with": {"shop": rest[0], "mode": rest[1]}}], True
+                    if not r["pages"]:
+                        del r["pages"]
+                else:
+                    self.errors.append(f"{P}.opens: want \"shop <shop id> buy|sell\", got \"{sec['opens']}\"")
+            elif sec.get("leave") == "yes":
                 r["leave"] = True
             else:
                 r["once"], r["id"] = True, f"{pid}.{sec['id']}"
@@ -1026,7 +1039,8 @@ class Emitter:
                 self.new.append((f"talks.{pid}.{sec['id']}[{i}]", x))
             for t in hosts:
                 reps = t.setdefault("replies", [])
-                at = next((i for i, x in enumerate(reps) if x.get("leave")), len(reps))
+                # before the goodbye; the store's answers stay together, in the file's order, ahead of it
+                at = next((i for i, x in enumerate(reps) if x.get("leave") and not (x.get("do") and "open" in x["do"][0])), len(reps))
                 reps.insert(at, copy.deepcopy(r))
             self.became(0, f"{pid}: the answer [{sec['ask']}]" + (f" (when {sec['when']})" if sec.get("when") else ""))
 
@@ -1860,6 +1874,7 @@ class Context:
         self.backdrops = None if backdrops is None else set(backdrops)   # data/backdrops.json biomes (None: not checked)
         self.people, self.items, self.covers, self.monsters = set(people), set(items), set(covers), set(monsters)
         self.maps, self.flags_registry, self.quest_lengths, self.vocab = maps, set(flags_registry), dict(quest_lengths), vocab
+        self.shops = None                           # the ids of game-v2's data/shops.json (None: not checked)
 
 
 def validate(pack, ctx, items=None):
@@ -2016,6 +2031,12 @@ def validate(pack, ctx, items=None):
             elif word == "open":
                 if cmd["open"] not in ctx.vocab["pages"]:
                     E.append(f"{P}: \"{cmd['open']}\" is not a page")
+                elif cmd["open"] == "shop":
+                    # the item screen (cards V2IS, V2IN, V2OP): a shop opens to buy or to sell, never the old list page
+                    if cmd["with"].get("mode") not in ("buy", "sell"):
+                        E.append(f"{P}: a shop opens with mode buy or sell (got {cmd['with'].get('mode')!r})")
+                    if ctx.shops is not None and cmd["with"].get("shop") not in ctx.shops:
+                        E.append(f"{P}: no shop \"{cmd['with'].get('shop')}\" (data/shops.json)")
                 elif cmd["open"] == "book":
                     for bid in cmd["with"].get("shelf") or [cmd["with"].get("text")]:
                         if bid not in set(pack["texts"]) | ctx.books:
@@ -2292,8 +2313,11 @@ def context_for(build, maps, flags_registry, root=ROOT, books=None, new_people=(
     items = [i["id"] for i in build.world["quest_items"]] + srd_items
     vocab, _ = load_vocab(root)
     backdrops = (load_json(os.path.join(root, "game-v2", "data", "backdrops.json"), {}) or {}).get("biomes")
-    return Context(people, items, covers, mons, maps, flags_registry, build.quest_lengths(), vocab,
+    ctx = Context(people, items, covers, mons, maps, flags_registry, build.quest_lengths(), vocab,
                    [b["id"] for b in (books or {}).get("list", [])], backdrops)
+    shops = load_json(os.path.join(root, "game-v2", "data", "shops.json"), {}) or {}
+    ctx.shops = {k for k, v in shops.items() if isinstance(v, dict)} if shops else None   # {"shops": 1, "<id>": {...}}
+    return ctx
 
 
 def emit(c, sh, chapter, build, maps, flags_registry, script, root=ROOT):

@@ -12,9 +12,9 @@ KEEPSAKES.md, MAREN-COTTAGE.md (the rolls: fed 340, buried 41). Since 29 Nov (KE
 The story compiler reads this file (STAGING "talks" in tools/story/emit_engine.py). Sections:
 
 - `## reply <person> <topic>`: a new answer. `- in:` where it goes: `replies` (every talk of theirs that has answers), or
-  `talk <id>` (a talk of this file), or `when <conditions>` (their existing talk with exactly those conditions); several, split by ` ; `. An answer's label is at most 29 letters (the box). `- ask:` the choice. `- when:` conditions, space-separated (optional). `- sets:` the flag it
+  `all` (every talk of theirs), `talk <id>` (a talk of this file), or `when <conditions>` (their existing talk with exactly those conditions); several, split by ` ; `. An answer's label is at most 29 letters (the box). `- ask:` the choice. `- when:` conditions, space-separated (optional). `- sets:` the flag it
   sets (default `asked-<topic>`). `- rowan: <mood> | <text>` Rowan's thought after it, with his face (optional). `- gets:` xp/gold.
-  `- leave: yes` for the goodbye. Each `> ` line is a page the person says. Every new answer is asked once (no line twice); the
+  `- leave: yes` for the goodbye. `- opens: shop <shop> buy|sell` opens the store (asked any number of times). Each `> ` line is a page the person says. Every new answer is asked once (no line twice); the
   chain's next answer opens on the flag the last one set.
 - `## talk <person> <id>`: a new talk with answers. `- when:` its conditions; `- after:` the existing talk it comes after (its
   conditions, as written in the pack); `> ` its greeting.
@@ -133,9 +133,26 @@ The story compiler reads this file (STAGING "talks" in tools/story/emit_engine.p
 - gets: xp 5
 > Is that a horseshoe, dear? Points up, always points up, or the luck runs out of it. Nail it over your door.
 
+## reply mabel-fenn buy
+
+The store (the author, 29 Nov: "for the buy and sell we can have different entries in the conversation to buy or sell"): on every
+talk of Mabel's, any number of times; it opens the item screen (card V2OP).
+
+- in: all
+- ask: I'd like to buy
+- opens: shop fenn-store buy
+
+## reply mabel-fenn sell
+
+- in: all
+- ask: I'd like to sell
+- opens: shop fenn-store sell
+
 ## reply mabel-fenn bye
 
-- in: talk after-key
+On every talk with answers (29 Nov: the morning talk has the store now, and B takes the last answer, so it must be the goodbye).
+
+- in: all
 - ask: Bye, Mabel
 - leave: yes
 > Mind how you go, dear.
