@@ -288,6 +288,24 @@
     "drafts": "story/drafts/KEEPSAKES.md: the first container searched (STAGING keepsakes teach)"
    },
    "what": "the how-to for barrels, crates and chests has been shown"
+  },
+  "found-oak-shield": {
+   "set_by": {
+    "compiler": "tools/story/emit_engine.py finds: A on the find before Orwyn's mission"
+   },
+   "what": "Rowan picked up oak-shield before Orwyn asked (it counts at the hand-over)"
+  },
+  "found-moonpetal-bottle": {
+   "set_by": {
+    "compiler": "tools/story/emit_engine.py finds: A on the find before Orwyn's mission"
+   },
+   "what": "Rowan picked up moonpetal-bottle before Orwyn asked (it counts at the hand-over)"
+  },
+  "found-brass-key-nest": {
+   "set_by": {
+    "compiler": "tools/story/emit_engine.py finds: A on the find before Orwyn's mission"
+   },
+   "what": "Rowan picked up brass-key-nest before Orwyn asked (it counts at the hand-over)"
   }
  }
 }

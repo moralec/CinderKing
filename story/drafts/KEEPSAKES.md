@@ -21,7 +21,7 @@ two small winks at the lore (the penny, the knight) that only pay off later.
 |---|---|---|---|---|---|---|---|---|---|
 | 1 | Old Horseshoe | the barrel by Rowan's house (painted on the map) | A rusty horseshoe, three nails still in it. | Hung points-up, it keeps the luck in. Everyone knows that. | Mabel, 1 gp | A rusty horseshoe, three nails still in it. That's luck, isn't it? | painted | 5 |  |
 | 2 | Thornreach Penny | a barrel by the Brass Kettle's door (painted on the map) | A blackened copper coin. The city on it burned long ago. | Old Hollis would know whose face this is. | Mabel, 2 gp | A blackened copper penny. The city stamped on it burned long before I was born. | painted | 5 |  |
-| 3 | Carved Knight | a feed sack by the barn door (painted on the map) | A wooden knight the size of my thumb, her sword snapped off. | Someone carved her armour with care. A lady knight, then. | no | A wooden knight the size of my thumb. Her sword's snapped off. Pella had one just like this when we were small. | painted | 5 | pellas-knight |
+| 3 | Carved Knight | a feed sack by the barn door (painted on the map) | A wooden knight the size of my thumb, her sword snapped off. | Someone carved her armour with care. A lady knight, then. | no | A wooden knight the size of my thumb. Her sword's snapped off. Somebody loved this once. | painted | 5 | pellas-knight |
 | 4 | Candle Stub | a honey jar by the beekeeper's hives (painted on the map) | The stub of a beeswax dawn candle. | Smells of honey. Dawn candles are lit for travellers. | no | The stub of a beeswax dawn candle. It still smells of the chapel. | painted | 5 |  |
 
 ## teach containers-taught
@@ -34,6 +34,7 @@ After the first container Rowan searches, once, in the game-message box (dark, [
 
 - name: Pella's Knight
 - giver: pella-thrushcombe
-- journal: I found a little wooden knight in a feed sack by the barn. I think it was Pella's.
+- journal: I found a little wooden knight in a feed sack by the barn. Somebody lost it, a long time ago.
+- asked: The knight might be Pella's. Her gran carved things like it.
 - done: I gave Pella her knight back. Her gran said the knight who stayed here was a woman.
 

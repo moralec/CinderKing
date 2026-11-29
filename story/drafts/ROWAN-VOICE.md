@@ -32,7 +32,7 @@ A on the shield before Orwyn's mission (the script's one shared line, "Someone's
 
 ## before brass-key-nest
 
-> A brass key in a magpie's nest. I'll leave it be until I know whose it is.
+> A brass key in a magpie's nest. Somebody will want this back.
 
 ## reword old-hollis stage:lost-things:1-3 hollis-tale
 

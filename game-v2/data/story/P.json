@@ -51,7 +51,10 @@
   "tip-first-win",
   "tip-level",
   "tip-hurt",
-  "containers-taught"
+  "containers-taught",
+  "found-oak-shield",
+  "found-moonpetal-bottle",
+  "found-brass-key-nest"
  ],
  "start": [
   {
@@ -343,6 +346,27 @@
       "do": [
        {
         "set-flag": "asked-greta"
+       }
+      ]
+     },
+     {
+      "say": "Whose knight is this?",
+      "pages": [
+       "Not one of mine, dear. Toys don't sell. That's old carving, though. Pella's gran did work like that."
+      ],
+      "when": [
+       "has:carved-knight",
+       "stage:pellas-knight:1"
+      ],
+      "once": true,
+      "id": "mabel-fenn.knight",
+      "do": [
+       {
+        "quest": "pellas-knight",
+        "to": "advance"
+       },
+       {
+        "set-flag": "asked-knight"
        }
       ]
      },
@@ -857,6 +881,27 @@
       ]
      },
      {
+      "say": "Know who carved this?",
+      "pages": [
+       "Let's see. A lady knight, braid and all. Only one woman in this village carved like that, and she's gone now. Ask her granddaughter at the Kettle."
+      ],
+      "when": [
+       "has:carved-knight",
+       "stage:pellas-knight:1"
+      ],
+      "once": true,
+      "id": "old-hollis.knight",
+      "do": [
+       {
+        "quest": "pellas-knight",
+        "to": "advance"
+       },
+       {
+        "set-flag": "asked-knight"
+       }
+      ]
+     },
+     {
       "say": "Sit down",
       "pages": [
        "Three hundred years ago, give or take a winter, there was a kingdom called Thornreach, and a dragon called the Cinder King, and the dragon ate the kingdom in a night. You know that bit. Everyone knows that bit.",
@@ -923,6 +968,27 @@
       ]
      },
      {
+      "say": "Know who carved this?",
+      "pages": [
+       "Let's see. A lady knight, braid and all. Only one woman in this village carved like that, and she's gone now. Ask her granddaughter at the Kettle."
+      ],
+      "when": [
+       "has:carved-knight",
+       "stage:pellas-knight:1"
+      ],
+      "once": true,
+      "id": "old-hollis.knight",
+      "do": [
+       {
+        "quest": "pellas-knight",
+        "to": "advance"
+       },
+       {
+        "set-flag": "asked-knight"
+       }
+      ]
+     },
+     {
       "say": "Sit down",
       "pages": [
        "Three hundred years ago, give or take a winter, there was a kingdom called Thornreach, and a dragon called the Cinder King, and the dragon ate the kingdom in a night. You know that bit. Everyone knows that bit.",
@@ -983,6 +1049,27 @@
        },
        {
         "set-flag": "asked-penny"
+       }
+      ]
+     },
+     {
+      "say": "Know who carved this?",
+      "pages": [
+       "Let's see. A lady knight, braid and all. Only one woman in this village carved like that, and she's gone now. Ask her granddaughter at the Kettle."
+      ],
+      "when": [
+       "has:carved-knight",
+       "stage:pellas-knight:1"
+      ],
+      "once": true,
+      "id": "old-hollis.knight",
+      "do": [
+       {
+        "quest": "pellas-knight",
+        "to": "advance"
+       },
+       {
+        "set-flag": "asked-knight"
        }
       ]
      },
@@ -1111,6 +1198,45 @@
      {
       "quest": "lost-things",
       "to": "advance"
+     },
+     {
+      "if": "found-oak-shield",
+      "do": [
+       {
+        "quest": "lost-things",
+        "to": "advance"
+       },
+       {
+        "note": "I found the shield.",
+        "quest": "lost-things"
+       }
+      ]
+     },
+     {
+      "if": "found-moonpetal-bottle",
+      "do": [
+       {
+        "quest": "lost-things",
+        "to": "advance"
+       },
+       {
+        "note": "I found the draught.",
+        "quest": "lost-things"
+       }
+      ]
+     },
+     {
+      "if": "found-brass-key-nest",
+      "do": [
+       {
+        "quest": "lost-things",
+        "to": "advance"
+       },
+       {
+        "note": "I found the key.",
+        "quest": "lost-things"
+       }
+      ]
      }
     ]
    },
@@ -1221,6 +1347,27 @@
       ]
      },
      {
+      "say": "Ever seen this knight?",
+      "pages": [
+       "That's her gran's work, Pella's. I'd know those little faces anywhere. Try the Kettle."
+      ],
+      "when": [
+       "has:carved-knight",
+       "stage:pellas-knight:1"
+      ],
+      "once": true,
+      "id": "orwyn.knight",
+      "do": [
+       {
+        "quest": "pellas-knight",
+        "to": "advance"
+       },
+       {
+        "set-flag": "asked-knight"
+       }
+      ]
+     },
+     {
       "say": "I'm going",
       "leave": true
      }
@@ -1276,6 +1423,27 @@
       ],
       "id": "orwyn.hollis-told-me-about-the-dragon",
       "once": true
+     },
+     {
+      "say": "Ever seen this knight?",
+      "pages": [
+       "That's her gran's work, Pella's. I'd know those little faces anywhere. Try the Kettle."
+      ],
+      "when": [
+       "has:carved-knight",
+       "stage:pellas-knight:1"
+      ],
+      "once": true,
+      "id": "orwyn.knight",
+      "do": [
+       {
+        "quest": "pellas-knight",
+        "to": "advance"
+       },
+       {
+        "set-flag": "asked-knight"
+       }
+      ]
      },
      {
       "say": "I'll keep looking",
@@ -1357,6 +1525,7 @@
     },
     {
      "when": "stage:lost-things:0",
+     "once": true,
      "do": [
       {
        "say": [
@@ -1364,6 +1533,9 @@
        ],
        "who": "rowan",
        "mood": "calm"
+      },
+      {
+       "set-flag": "found-oak-shield"
       }
      ]
     }
@@ -1437,6 +1609,7 @@
     },
     {
      "when": "stage:lost-things:0",
+     "once": true,
      "do": [
       {
        "say": [
@@ -1444,6 +1617,9 @@
        ],
        "who": "rowan",
        "mood": "calm"
+      },
+      {
+       "set-flag": "found-moonpetal-bottle"
       }
      ]
     }
@@ -1517,13 +1693,17 @@
     },
     {
      "when": "stage:lost-things:0",
+     "once": true,
      "do": [
       {
        "say": [
-        "A brass key in a magpie's nest. I'll leave it be until I know whose it is."
+        "A brass key in a magpie's nest. Somebody will want this back."
        ],
        "who": "rowan",
        "mood": "calm"
+      },
+      {
+       "set-flag": "found-brass-key-nest"
       }
      ]
     }
@@ -1875,7 +2055,7 @@
      "do": [
       {
        "say": [
-        "A wooden knight the size of my thumb. Her sword's snapped off. Pella had one just like this when we were small."
+        "A wooden knight the size of my thumb. Her sword's snapped off. Somebody loved this once."
        ],
        "who": "rowan",
        "mood": "calm"
@@ -3012,7 +3192,12 @@
   {
    "when": "stage:pellas-knight:1",
    "quest": "pellas-knight",
-   "text": "I found a little wooden knight in a feed sack by the barn. I think it was Pella's."
+   "text": "I found a little wooden knight in a feed sack by the barn. Somebody lost it, a long time ago."
+  },
+  {
+   "when": "stage:pellas-knight:2",
+   "quest": "pellas-knight",
+   "text": "The knight might be Pella's. Her gran carved things like it."
   }
  ],
  "gates": [

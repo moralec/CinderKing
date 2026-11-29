@@ -173,6 +173,32 @@ The story compiler reads this file (STAGING "talks" in tools/story/emit_engine.p
 > Give it here. Ha! A Thornreach penny. See the three towers on the back? That's the old capital. Burned the night the sky went black, three hundred years gone. The ones who got out came down this road.
 > Paid for their bread with pennies like this one. Some of that bread was never paid for at all, mind. Keep it. Mabel will give you a couple of coins for it, the old magpie.
 
+## reply mabel-fenn knight
+
+Asking around (the author, 29 Nov: "he finds it random ... and then asking around"): the first to answer points to Pella (stage 2).
+
+- in: talk after-key
+- ask: Whose knight is this?
+- when: has:carved-knight stage:pellas-knight:1
+- quest: pellas-knight advance
+> Not one of mine, dear. Toys don't sell. That's old carving, though. Pella's gran did work like that.
+
+## reply old-hollis knight
+
+- in: replies
+- ask: Know who carved this?
+- when: has:carved-knight stage:pellas-knight:1
+- quest: pellas-knight advance
+> Let's see. A lady knight, braid and all. Only one woman in this village carved like that, and she's gone now. Ask her granddaughter at the Kettle.
+
+## reply orwyn knight
+
+- in: replies
+- ask: Ever seen this knight?
+- when: has:carved-knight stage:pellas-knight:1
+- quest: pellas-knight advance
+> That's her gran's work, Pella's. I'd know those little faces anywhere. Try the Kettle.
+
 ## reply pella knight
 
 - in: replies

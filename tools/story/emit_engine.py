@@ -576,6 +576,18 @@ class Emitter:
                 for qid, g in (sc.get("gives_quest") or {}).items():
                     self.became(sc["scene"], f"{qid} turned on in scenes.p6-night; {g['giver']} hands it over at stage 0")
 
+        # finds picked up before the hand-over (29 Nov): the giver's stage-0 talk advances once more for each, with its journal note
+        for qid, early in (getattr(self, "_early", None) or {}).items():
+            giver = (self.st["quests"].get(qid) or {}).get("giver") or next((g["giver"] for sc in self.sh["scenes"]
+                                                                              for q, g in (sc.get("gives_quest") or {}).items() if q == qid), None)
+            tl = next((t for pid, lst in talks.items() for t in lst if t.get("when") == f"stage:{qid}:0"
+                       and (giver is None or pid == giver)), None)
+            if tl is None:
+                self.errors.append(f"quests.{qid}: finds can be picked up early, but no stage-0 hand-over talk counts them")
+                continue
+            for flag, note in early:
+                tl.setdefault("do", []).append({"if": flag, "do": [{"quest": qid, "to": "advance"}] + ([{"note": note, "quest": qid}] if note else [])})
+
         journal = self.journal(lengths)
         # a keepsake's quest (29 Nov, Pella's Knight): its journal lines, newest first ahead of the rest
         self.keepsake_rows()
@@ -584,6 +596,11 @@ class Emitter:
                 journal.append({"when": f"done:{qid}", "quest": qid, "text": kq["done"]})
             if kq.get("journal"):
                 journal.append({"when": f"stage:{qid}:1", "quest": qid, "text": kq["journal"]})
+                self.new.append((f"journal.{qid}.1", kq["journal"]))
+            # asking around (29 Nov, Pella's Knight): someone points to the owner, stage 2
+            if kq.get("asked"):
+                journal.append({"when": f"stage:{qid}:2", "quest": qid, "text": kq["asked"]})
+                self.new.append((f"journal.{qid}.2", kq["asked"]))
 
         # gates, locks
         gates, staged = [], set()
@@ -700,6 +717,8 @@ class Emitter:
 
     def finds(self, qid, fetch, steps, setf, lengths):
         """The things of a fetch group: one object per find, any order, a count line after each (A4.3)."""
+        if not hasattr(self, "_early"):
+            self._early = {}
         a, z = fetch[0], fetch[-1]
         st = self.st["finds"].get(qid, {})
         gen = [g for sc in self.sh["scenes"] for g in sc.get("generated") or []]
@@ -725,7 +744,11 @@ class Emitter:
                      "pages": [{"text": p} if isinstance(p, str) else p for p in fields.get("pages") or []], "do": do}]
             before = self.voice()["before"].get(f["id"]) or setf.get("before")
             if before:
-                says.append({"when": f"stage:{qid}:{a - 1}", "pages": [{"text": before}]})
+                # picked up before the mission is given (the author, 29 Nov: "Any item around, including the lost items should be
+                # allowed to be picked up anyway"): Rowan keeps it; the giver's hand-over counts it (finds_on_handover)
+                says.append({"when": f"stage:{qid}:{a - 1}", "once": True, "pages": [{"text": before}],
+                             "do": [{"set-flag": f"found-{f['id']}"}]})
+                self._early.setdefault(qid, []).append((f"found-{f['id']}", fields.get("journal")))
                 if before != setf.get("before"):
                     self.new.append((f"things.{f['id']}.before", before))
             out.append({"id": f["id"], "at": f["at"], "sprite": f["sprite"],
@@ -1259,7 +1282,7 @@ class Emitter:
                 continue
             if ln.startswith("#"):
                 q = None
-            m = re.match(r"^- (name|giver|journal|done):\s*(.+)$", ln)
+            m = re.match(r"^- (name|giver|journal|asked|done):\s*(.+)$", ln)
             if q is not None and m:
                 q[m.group(1)] = m.group(2).strip()
         self._ks_rows = rows
