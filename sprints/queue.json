@@ -1343,5 +1343,20 @@
   "retries": 0,
   "stop_on_fail": true,
   "start_dir": "/home/moralec/Work/CinderKing/game-v2"
+ },
+ {
+  "round": "V2IP",
+  "folder": "v2-inline-pages",
+  "theme": "engine v2: the character sheet and the bookshelf inline (panel + strip, no keys lines) (pages/sheet.js, pages/reader.js)",
+  "steps": [
+   895,
+   896
+  ],
+  "needs": [],
+  "check": "for t in plans/v2-inline-pages/tests/step-89*.mjs; do node $t || exit 1; done",
+  "cap": 90,
+  "retries": 0,
+  "stop_on_fail": true,
+  "start_dir": "/home/moralec/Work/CinderKing/game-v2"
  }
 ]

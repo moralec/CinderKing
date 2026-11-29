@@ -1,0 +1,164 @@
+--- a/pages/sheet.js
++++ b/pages/sheet.js
+@@ -1,7 +1,7 @@
+-// pages/sheet.js — the character sheet (step 650 of 3).
++// pages/sheet.js — the character sheet (step 650 of 3; inline since card V2IP, step 895).
+ // Named exports only. Draws only through the engine object it receives.
+ 
+-import { group, panel, label, icon, portrait } from './parts.js';
++import { group, panel, label, portrait } from './parts.js';
+ import { derive, mod } from '../core/hero.js';
+ 
+ /** Substitute {key} placeholders in a template string. */
+@@ -14,7 +14,7 @@
+  * Returns a promise resolved when the page closes (on 'b').
+  */
+ export async function openSheet(engine) {
+-  const L = engine.content.layouts.sheet;
++  const L = engine.content.layouts.character;
+   const T = engine.content.texts.sheet;
+   const hero = engine.state.hero;
+   const W = engine.config.SCREEN.W;
+@@ -44,22 +44,21 @@
+   if (engine.hud) engine.hud.show(false);
+ 
+   const g = group();
++  const P = engine.content.layouts.parts;
++  const hex = (c) => parseInt(c.slice(1), 16);
+ 
+-  // 1. Dark green background over the whole screen.
+-  g.add(engine.draw.rect('page', 0, 0, W, H, parseInt(L.back.slice(1), 16), 1));
++  // 1. The inline frame (card V2IP, board/designs/inline-all "Character"): the item screen's ground, panel and strip.
++  g.add(engine.draw.rect('page', 0, 0, W, H, hex(L.ground), 1));
++  g.add(panel(engine, L.panel, { style: P.card }));
++  g.add(panel(engine, L.strip, { style: P.card }));
+ 
+-  // 2. Cream panel.
+-  g.add(panel(engine, L.panel, { style: engine.content.layouts.parts.card }));
++  // 2. The title in capitals, as every inline screen's ("ROWAN, RANGER").
++  g.add(label(engine, L.title, tpl(T.title, { name: hero.name, cls: hero.cls }).toUpperCase(), { ink: P.title_ink }));
+ 
+-  // 3. Portrait square with frame.
++  // 3. Portrait square with frame, then Rowan's portrait (64x64, over the square).
+   g.add(engine.draw.box('page', L.portrait[0] - 1, L.portrait[1] - 1, 66, 66, {
+-    fill: parseInt(L.portrait_back.slice(1), 16),
+-    edge: parseInt(L.frame.slice(1), 16),
+-    alpha: 1,
+-    radius: 0,
++    fill: hex(L.portrait_back), edge: hex(L.frame), alpha: 1, radius: 0,
+   }));
+-
+-  // 4. Rowan's portrait (64x64, over the square).
+   // A picture that fails must not leave the sheet's mode on the stack (B is ignored until drawn, so nothing would pop it).
+   const undo = (e) => {
+     g.destroy();
+@@ -69,84 +68,53 @@
+   };
+   g.add(await portrait(engine, L.portrait, engine.content.cast.hero.id, 'calm').catch(undo));
+ 
+-  // 5. Name and level.
+-  g.add(label(engine, L.name, tpl(T.title, { name: hero.name, cls: hero.cls }), { ink: engine.content.layouts.parts.title_ink }));
++  // 4. Level.
+   g.add(label(engine, L.level, tpl(T.level, { level: hero.level })));
+ 
+-  // 6. Gold (rounded down) and coin icon.
+-  const gold = String(Math.floor(engine.state.gold));
+-  const goldX = W - L.gold.right;
+-  g.add(label(engine, [goldX, L.gold.y], gold, { right: true }));
+-  const coinX = W - L.gold.right - engine.text.width(gold) - L.gold.coin_dx;
+-  g.add(await icon(engine, [coinX, L.gold.coin_y], 'ui:coin').catch(undo));
+-
+-  // 7. XP and HP bars, labels, values, and rule lines.
++  // 5. HP and XP bars, labels and values.
+   const d = derive(hero, engine.content.items, engine.content.srd.rules);
+-
+-  // Draw a bar: frame box + filled rect.
+   function drawBar(B, part, ink) {
+     const [x, y, w, h] = B.bar;
+-    g.add(engine.draw.box('page', x - 1, y - 1, w + 2, h + 2, {
+-      fill: parseInt(L.bar_back.slice(1), 16),
+-      edge: parseInt(L.bar_edge.slice(1), 16),
+-      alpha: 1, radius: 0,
+-    }));
++    g.add(engine.draw.box('page', x - 1, y - 1, w + 2, h + 2, { fill: hex(L.bar_back), edge: hex(L.bar_edge), alpha: 1, radius: 0 }));
+     const fw = Math.round(w * part);
+-    if (fw > 0) {
+-      g.add(engine.draw.rect('page', x, y, fw, h, ink, 1));
+-    }
++    if (fw > 0) g.add(engine.draw.rect('page', x, y, fw, h, ink, 1));
+   }
++  const hp = hero.hp ?? d.maxHp;
++  const hpPart = hp / d.maxHp;
++  g.add(label(engine, L.hp.label, T.hp));
++  drawBar(L.hp, Math.max(0, Math.min(1, hpPart)), hex(hpPart <= L.hp.low ? L.hp.low_ink : L.hp.ink));
++  g.add(label(engine, L.hp.value, hp + '/' + d.maxHp));
+ 
+-  // XP bar.
+   const rules = engine.content.srd.rules;
+   const start = rules.level_xp[hero.level - 1];
+   const next = d.xpNext;
+   const xpPart = next === null ? 1 : (hero.xp - start) / (next - start);
+   g.add(label(engine, L.xp.label, T.xp));
+-  drawBar(L.xp, Math.max(0, Math.min(1, xpPart)), parseInt(L.xp.ink.slice(1), 16));
++  drawBar(L.xp, Math.max(0, Math.min(1, xpPart)), hex(L.xp.ink));
+   g.add(label(engine, L.xp.value, next === null ? String(hero.xp) : hero.xp + '/' + next));
+ 
+-  // HP bar.
+-  const hp = hero.hp ?? d.maxHp;
+-  const hpPart = hp / d.maxHp;
+-  const hpInk = hpPart <= L.hp.low ? parseInt(L.hp.low_ink.slice(1), 16) : parseInt(L.hp.ink.slice(1), 16);
+-  g.add(label(engine, L.hp.label, T.hp));
+-  drawBar(L.hp, Math.max(0, Math.min(1, hpPart)), hpInk);
+-  g.add(label(engine, L.hp.value, hp + '/' + d.maxHp));
+-
+-  // Rule lines.
+-  const inkNum = parseInt(engine.content.layouts.parts.ink.slice(1), 16);
+-  for (const y of L.rules.ys) {
+-    g.add(engine.draw.rect('page', L.rules.x, y, L.rules.w, 1, inkNum, 1));
+-  }
+-
+-  // 8. Headings: ABILITY SCORES, ATTACK, DEFENSE.
+-  const soft = engine.content.layouts.parts.soft;
+-  g.add(label(engine, L.heads.abilities, T.abilities, { ink: soft }));
+-  g.add(label(engine, L.heads.attack, T.attack, { ink: soft }));
+-  g.add(label(engine, L.heads.defense, T.defense, { ink: soft }));
+-
+-  // 9. Ability scores.
+-  const order = L.abilities.order;
+-  order.forEach((k, j) => {
++  // 6. The six ability scores.
++  L.abilities.order.forEach((k, j) => {
+     const score = hero.stats[k];
+     const m = mod(score);
+-    const sign = m >= 0 ? '+' : '';
+-    const scoreStr = String(score).padStart(2, ' ');
+     g.add(label(engine, [L.abilities.x, L.abilities.y + j * L.abilities.gap],
+-      `${T.stats[k]} ${scoreStr} ${sign}${m}`));
++      `${T.stats[k]} ${String(score).padStart(2, ' ')} ${m >= 0 ? '+' : ''}${m}`));
+   });
+ 
+-  // 10. Right column: Attack, Damage, AC, Speed.
+-  // The words are texts.sheet's rows (card 652; D0: no words in code); the attack signed as the modifiers are ("+5", "-1", never "+-1").
++  // 7. The four numbers: a soft label, its value in a column (the words are texts.sheet.labels; D0: no words in code).
+   const signed = (n) => (n >= 0 ? '+' : '') + n;
+-  g.add(label(engine, [L.right.x, L.right.attack], tpl(T.attack_row, { attack: signed(d.attack) })));
+-  g.add(label(engine, [L.right.x, L.right.damage], tpl(T.damage_row, { damage: d.damage })));
+-  g.add(label(engine, [L.right.x, L.right.ac], tpl(T.ac_row, { ac: d.ac })));
+-  g.add(label(engine, [L.right.x, L.right.speed], tpl(T.speed_row, { speed: engine.content.game.start.hero.speed })));
++  const values = { attack: signed(d.attack), damage: String(d.damage), ac: String(d.ac),
++    speed: tpl(T.speed_value, { speed: engine.content.game.start.hero.speed }) };
++  L.right.order.forEach((k, j) => {
++    const y = L.right.y + j * L.right.gap;
++    g.add(label(engine, [L.right.x, y], T.labels[k], { ink: P.soft }));
++    g.add(label(engine, [L.right.value_x, y], values[k]));
++  });
+ 
+-  // 11. Foot.
+-  g.add(label(engine, L.foot, T.foot, { ink: soft }));
++  // 8. The strip: how far the next level is (no keys line: A and B are the same everywhere).
++  const strip = next === null ? tpl(T.strip_max, { level: hero.level })
++    : tpl(T.strip, { level: hero.level, left: next - hero.xp, next: hero.level + 1 });
++  g.add(label(engine, L.lines[0], strip));
+ 
+   drawn = true;
+   return closed;

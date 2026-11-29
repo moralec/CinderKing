@@ -1,0 +1,50 @@
+--- a/pages/reader.js
++++ b/pages/reader.js
+@@ -18,7 +18,7 @@
+   const L = engine.content.layouts.book;
+   const T = engine.content.texts.book;
+   const K = L.colours;
+-  const H = L.shelf;
++  const H = L.bookshelf;   // the inline shelf (card V2IP)
+   const P = L.pic;
+ 
+   // Handles: one list for all handles; a redraw destroys them all and draws the view again.
+@@ -38,13 +38,15 @@
+   }
+ 
+   // ---- the shelf view ----
++  // Inline since card V2IP (step 896, board/designs/inline-all "The bookshelf"): the item screen's ground, panel and strip, the
++  // capitals title, one row a book; the chosen book's line in the strip; no keys line (A and B are the same everywhere).
+   function drawShelf() {
+     destroyAll();
+-    drawRect(0, 0, 320, 240, K.table);
+-    drawRect(...H.frame, K.brown);
+-    drawRect(...H.paper, K.paper);
+-    drawRect(...H.rule, K.edge);
+-    drawText(...H.title, T.shelf, { ink: K.brown });
++    const PT = engine.content.layouts.parts;
++    drawRect(0, 0, 320, 240, H.ground);
++    handles.push(panel(engine, H.panel, { style: PT.card }));
++    handles.push(panel(engine, H.strip, { style: PT.card }));
++    drawText(...H.title, T.shelf, { ink: PT.title_ink });
+ 
+     for (let i = 0; i < shelf.length; i++) {
+       const id = shelf[i];
+@@ -66,13 +68,12 @@
+       drawText(H.name_x, y, pack[id].title, { ink: K.ink });
+     }
+ 
++    // the chosen book's line, in the strip, as many rows as the strip has
+     const chosen = pack[shelf[cursor]];
+-    const blurbRows = centred(chosen.blurb, H.about_cols);
+-    for (let n = 0; n < blurbRows.length; n++) {
+-      drawText(H.about[0], H.about[1] + n * L.gap, blurbRows[n], { ink: K.foot });
++    const about = rows(chosen.blurb || '', H.about_cols, H.about_cols, 0);
++    for (let n = 0; n < about.length && n < H.lines.length; n++) {
++      drawText(...H.lines[n], about[n].text, { ink: K.ink });
+     }
+-
+-    drawText(...H.hint, T.open, { ink: K.grey });
+   }
+ 
+   // ---- the open book view ----
