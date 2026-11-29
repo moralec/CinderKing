@@ -75,8 +75,8 @@ function showIsTrue(show, state, quests) {
  * For every thing of *pack.things* whose `at` is on map *mapId*,
  * return `{id, spot, sprite, solid}` in pack order.
  * `spot` is the part after `#` in `at`.
- * `sprite` is the thing's `sprite` when it has one and show is true,
- * else `null`.
+ * `sprite` is the thing's `sprite` (or `sprite_used` when the thing's id
+ * is in `state.used`) when it has one and show is true, else `null`.
  * `solid` is the thing's `solid`, default `true`; `false` while its show is false.
  */
 export function thingsOn(pack, mapId, state) {
@@ -89,7 +89,7 @@ export function thingsOn(pack, mapId, state) {
     if (!at || !at.startsWith(mapId + '#')) continue;
     const spot = at.slice(mapId.length + 1);
     const shown = showIsTrue(t.show, state, quests);
-    const sprite = (t.sprite && shown) ? t.sprite : null;
+    const sprite = (shown && t.sprite) ? (isUsed(state, t.id) && t.sprite_used ? t.sprite_used : t.sprite) : null;
     // A thing whose show is false is not there (a find already picked up): it must not stand in Rowan's way as an invisible wall.
     // It stays in the list so A on its spot can still answer ("Just mud now.").
     const solid = shown ? (t.solid !== undefined ? t.solid : true) : false;
