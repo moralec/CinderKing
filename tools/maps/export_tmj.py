@@ -25,7 +25,8 @@ What the places file adds (tools/maps/places/<id>.json): the map's id and name, 
 with no room gets no `to`), the block's name, the fields' zone name, and the story's spots {name: [x, y]}. A room may also name
 doors the run does not know: `doors` {name: {"at": [x, y], "out": [x, y], "dir": "up"}} (a second cell of a wide doorway, the
 cellar stairs; `dir` is the one arrow key that enters it, A2), and `solid` [[x, y], ...]: floor cells of the run made solid
-(the top row of the stairs, so Rowan never walks onto them from the side). `counters` [[x, y], ...]: the solid cells of a bar or
+(the top row of the stairs, so Rowan never walks onto them from the side); `walk` [[x, y], ...]: solid cells made walkable
+(a bench, the top rows of a roof copied onto over.png so Rowan walks behind it; the author, 29 Nov). `counters` [[x, y], ...]: the solid cells of a bar or
 counter, written as `counter` objects (one per row run of cells, all named "counters"): A facing one talks to the person on its
 far side (A2, amendment of 27 Nov).
 
@@ -159,6 +160,10 @@ def main():
             if spec['dir'] not in DIRS:
                 die(f'{a.places}: door "{name}": dir "{spec["dir"]}" is not one of {DIRS}')
             dirs[name] = spec['dir']
+    for x, y in places.get('walk', []):     # cells of the run made walkable: benches, the top rows of a roof drawn on over.png
+        if at(x, y) != 2:
+            die(f'{a.places}: walk {x},{y} is not a solid cell of the run')
+        walk[y * w + x] = 1
     for x, y in places.get('solid', []):
         if at(x, y) != 1:
             die(f'{a.places}: solid {x},{y} is not a floor cell of the run')
