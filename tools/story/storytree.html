@@ -1,0 +1,187 @@
+<title>Story Tree</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;700&family=Press+Start+2P&family=Inter:wght@400;500;600&display=swap">
+<style>
+/* Layout: a technology-tree board. Stages are columns read left to right; the main path runs along the middle row; side content branches off the moment that unlocks it. A card opens a pop-up with every line it holds. */
+:root{
+  --bg:#e9eee4; --board:#f5f8f0; --panel:#fbfcf7; --ink:#1d2a1d; --muted:#5d6b5c; --line:#c7d2c0; --edge:#9aab95;
+  --era-a:#e3eadc; --era-b:#dce5d4;
+  --cream:#f8f8e8; --cream-edge:#203020; --dark:#101810; --dark-edge:#587058; --mark-on-dark:#f8d850; --mark:#b8860b;
+  --accent:#8a4a1c; --find:#4f7f3f; --scene:#3f6488; --fight:#a63a2a; --plan:#7a5fa8;
+  --display:"Pixelify Sans", ui-monospace, monospace; --game:"Press Start 2P", ui-monospace, monospace; --body:Inter, system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#101510;--board:#151c15;--panel:#1c241c;--ink:#e3eadf;--muted:#9aa897;--line:#2e392d;--edge:#55664f;--era-a:#182018;--era-b:#1b241b;--mark:#f8d850;--accent:#d9965e;--find:#86bd6f;--scene:#7fa8d4;--fight:#e2725f;--plan:#b49be0;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#101510;--board:#151c15;--panel:#1c241c;--ink:#e3eadf;--muted:#9aa897;--line:#2e392d;--edge:#55664f;--era-a:#182018;--era-b:#1b241b;--mark:#f8d850;--accent:#d9965e;--find:#86bd6f;--scene:#7fa8d4;--fight:#e2725f;--plan:#b49be0;color-scheme:dark}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);line-height:1.5}
+.wrap{max-width:1400px;margin:0 auto;padding-block:24px 48px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--display);font-weight:700;letter-spacing:.02em;margin:0;text-wrap:balance}
+h1{font-size:1.9rem}
+.lede{color:var(--muted);max-width:72ch;margin:6px 0 14px;font-size:.92rem}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:10px}
+.bar input[type=search]{font:inherit;padding:7px 10px;border:1px solid var(--line);border-radius:6px;background:var(--panel);color:var(--ink);flex:1 1 220px;min-width:0}
+.bar label{font-size:.85rem;display:flex;gap:6px;align-items:center;cursor:pointer}
+.bar .count{font-size:.8rem;color:var(--muted)}
+.legend{display:flex;flex-wrap:wrap;gap:12px;font-size:.75rem;color:var(--muted)}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+.scroller{overflow-x:auto;overflow-y:hidden;border:1px solid var(--line);border-radius:10px;background:var(--board);cursor:grab;-webkit-overflow-scrolling:touch}
+.scroller.drag{cursor:grabbing;user-select:none}
+.board{position:relative}
+.era{position:absolute;top:0;bottom:0}
+.era:nth-child(odd){background:var(--era-a)} .era:nth-child(even){background:var(--era-b)}
+.era h2{font-size:.78rem;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);padding:10px 14px 0}
+.era h2 b{display:block;font-size:1rem;color:var(--ink);text-transform:none;letter-spacing:.02em}
+svg.edges{position:absolute;inset:0;pointer-events:none;overflow:visible}
+svg.edges path{fill:none;stroke:var(--edge);stroke-width:1.5}
+svg.edges path.main{stroke:var(--accent);stroke-width:3}
+svg.edges path.plan{stroke-dasharray:5 4}
+svg.edges path.dim{opacity:.15}
+svg.edges path.lit{stroke:var(--ink);stroke-width:3;opacity:1}
+.node{all:unset;box-sizing:border-box;position:absolute;width:172px;height:64px;display:flex;gap:9px;align-items:center;padding:6px 9px 6px 6px;background:var(--panel);border:1px solid var(--line);border-left:5px solid var(--muted);border-radius:7px;cursor:pointer}
+.node:hover{border-color:var(--ink)}
+.node:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.node.main{box-shadow:0 1px 0 var(--line),0 0 0 1px var(--accent) inset}
+.node.person{border-left-color:var(--accent)} .node.find{border-left-color:var(--find)} .node.scene{border-left-color:var(--scene)} .node.fight{border-left-color:var(--fight)}
+.node.planned{border-left-color:var(--plan);border-style:dashed;border-left-style:solid}
+.node .ic{flex:0 0 44px;height:44px;border-radius:5px;background:var(--cream);border:1px solid var(--line);display:grid;place-items:center;overflow:hidden}
+.node .ic img{width:40px;height:40px;object-fit:contain;image-rendering:pixelated}
+.node .tx{min-width:0}
+.node .t{display:block;font-weight:600;font-size:.8rem;line-height:1.2;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.node .m{display:block;font-size:.68rem;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.node .tx{overflow:hidden}
+.node.dim{opacity:.28}
+.node.hit{box-shadow:0 0 0 3px var(--mark)}
+dialog{border:none;border-radius:12px;padding:0;width:min(720px,calc(100vw - 32px));max-height:calc(100vh - 48px);background:var(--panel);color:var(--ink);box-shadow:0 20px 60px rgba(0,0,0,.35)}
+dialog::backdrop{background:rgba(10,16,10,.55)}
+.mh{display:flex;gap:14px;align-items:center;padding:16px 18px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--panel);z-index:1}
+.mh .ic{flex:0 0 72px;height:72px;border-radius:8px;background:var(--cream);border:1px solid var(--line);display:grid;place-items:center;overflow:hidden}
+.mh .ic img{width:64px;height:64px;object-fit:contain;image-rendering:pixelated}
+.mh .kind{font-size:.7rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+.mh h3{font-size:1.3rem}
+.mh .x{all:unset;cursor:pointer;margin-left:auto;align-self:flex-start;font-size:1.4rem;line-height:1;padding:4px 8px;border-radius:6px;color:var(--muted)}
+.mh .x:hover,.mh .x:focus-visible{background:var(--line);color:var(--ink)}
+.mb{padding:4px 18px 20px}
+.mb .note{margin:12px 0 4px;font-size:.9rem}
+.links{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:8px 0;font-size:.78rem;color:var(--muted)}
+.chip{all:unset;cursor:pointer;font-size:.78rem;padding:2px 9px;border-radius:99px;border:1px solid var(--line);color:var(--ink)}
+.chip:hover,.chip:focus-visible{border-color:var(--ink)}
+.grp{margin:18px 0 0}
+.when{font-size:.72rem;flex-wrap:wrap;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-bottom:8px;display:flex;gap:8px;align-items:center}
+.when b{color:var(--ink);text-transform:none;letter-spacing:0;font-size:.8rem}
+.when.plan{color:var(--plan)}
+.gb{font-family:var(--game);font-size:10px;line-height:1.9;border-radius:6px;padding:10px 12px;margin:8px 0;display:flex;gap:10px;align-items:flex-start}
+.gb .face{flex:0 0 48px;height:48px;image-rendering:pixelated;border-radius:3px}
+.gb .body{min-width:0;flex:1}
+.gb .nm{display:block;margin-bottom:2px}
+.gb.cream{background:#f8f8e8;color:#203020;border:2px solid #203020}
+.gb.cream .nm{color:#8a4a1c}
+.gb.cream.rowan{flex-direction:row-reverse}
+.gb.cream.rowan .nm{color:#2f5a8a}
+.gb.dark{background:#101810;color:#f8f8f8;border:2px solid #587058}
+.gb.dark mark{background:none;color:#f8d850}
+.gb.choice{background:#f8f8e8;color:#203020;border:2px solid #203020;display:block;margin-left:auto;width:max-content;max-width:85%}
+.gb.choice::before{content:"▶ ";color:#203020}
+.gb .cond{display:block;font-family:var(--body);font-size:.7rem;color:#5d6b5c;line-height:1.3;margin-top:4px}
+.gb.book{background:#efe2c0;color:#3a2a14;border:2px solid #8a6a3a;font-family:Georgia,serif;font-size:.9rem;line-height:1.5;display:block}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 8px}
+.tag{font-size:.72rem;font-weight:600;padding:2px 8px;border-radius:99px;background:var(--line);color:var(--ink)}
+.tag.fight{background:var(--fight);color:#fff} .tag.quest{background:var(--scene);color:#fff} .tag.reward{background:#b8860b;color:#fff}
+.hl{outline:3px solid var(--mark);outline-offset:2px}
+.foot{font-size:.8rem;color:var(--muted);margin-top:14px;max-width:80ch}
+@media (prefers-reduced-motion:no-preference){.node{transition:opacity .15s,border-color .12s}}
+.colhead{position:absolute;top:8px;font-size:.68rem;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);line-height:1.3}
+.colhead b{display:block;color:var(--ink);text-transform:none;letter-spacing:0;font-size:.78rem;font-family:var(--display)}
+.col{position:absolute;top:0;bottom:0}
+.col:nth-child(odd){background:var(--era-a)}
+.ifnote{font-size:.75rem;font-style:italic;color:var(--muted);margin:6px 0 2px}
+.engine{font-size:.72rem;color:var(--plan)}
+.check{font-size:.8rem}
+.check.bad{color:var(--fight);font-weight:600}
+</style>
+<div class="wrap">
+  <h1 id="h1">Story Tree</h1>
+  <p class="lede">Made by tools/story/storytree.py from the game's compiled story, nothing typed by hand. A line between two cards means the right one needs something the left one does: a flag it sets, an item it gives, a quest step it moves, a scene it plays. Columns count those steps from the start; the thick line is what the main quest needs. Click a card for every line in it, in the game's boxes.</p>
+  <div class="bar">
+    <input id="q" type="search" placeholder="Find a word anywhere in the story" aria-label="Search the story">
+    <label><input id="mainonly" type="checkbox"> Main path only</label>
+    <span class="count" id="count"></span>
+  </div>
+  <div class="scroller" id="scroller"><div class="board" id="board"></div></div>
+  <div class="legend" style="margin-top:10px">
+    <span><i style="background:var(--accent)"></i>person</span><span><i style="background:var(--find)"></i>thing or place</span><span><i style="background:var(--scene)"></i>scene or thought</span>
+    <span><i style="background:var(--fight)"></i>fight</span><span>drag or scroll sideways</span>
+  </div>
+  <p class="foot check" id="check"></p>
+</div>
+
+<dialog id="dlg" aria-labelledby="dt">
+  <div class="mh"><div class="ic"><img id="di" alt=""></div><div><div class="kind" id="dk"></div><h3 id="dt"></h3></div><button class="x" id="dx" aria-label="Close">×</button></div>
+  <div class="mb" id="db"></div>
+</dialog>
+
+<script>
+const DATA = __DATA__;
+const C = DATA.cards, M = DATA.moments, PIC = DATA.pics, FACE = DATA.faces, byId = Object.fromEntries(C.map((c) => [c.id, c]));
+const CW = 200, RH = 84, TOP = 70, NW = 172, NH = 62, PADX = 14;
+const KIND = {person: "Person", find: "Thing or place", scene: "Scene or thought", fight: "Fight"};
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const marks = (s) => esc(s).replace(/\[([^\]]+)\]/g, "<mark>$1</mark>");
+const fallback = PIC["ui:pin"] || "";
+document.getElementById("h1").textContent = "Story Tree: " + (DATA.title || DATA.chapter || "");
+const ck = document.getElementById("check");
+ck.textContent = DATA.check.missing.length ? `Self-check: ${DATA.check.missing.length} of ${DATA.check.lines} lines of the story are on no card (a bug in the tool).` : `Self-check: all ${DATA.check.lines} lines of the story are on the page.`;
+if (DATA.check.missing.length) ck.classList.add("bad");
+const board = document.getElementById("board"), scroller = document.getElementById("scroller");
+const cols = Math.max(...C.map((c) => c.col)) + 1, rows = Math.max(...C.map((c) => c.row)) + 1;
+const W = cols * CW + PADX, H = TOP + rows * RH + 10;
+board.style.width = W + "px"; board.style.height = H + "px";
+for (let i = 0; i < cols; i++) { const d = document.createElement("div"); d.className = "col"; d.style.left = (i * CW) + "px"; d.style.width = CW + "px"; board.appendChild(d);
+  const h = document.createElement("div"); h.className = "colhead"; h.style.left = (i * CW + PADX) + "px"; h.style.width = (CW - 20) + "px";
+  const ev = (DATA.heads[String(i)] || []).slice(0, 2); h.innerHTML = `Step ${i}${ev.map((e) => `<b>${esc(e)}</b>`).join("")}`; board.appendChild(h); }
+const pos = (c) => ({x: c.col * CW + PADX, y: TOP + c.row * RH});
+const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg"); svg.setAttribute("class", "edges"); svg.setAttribute("width", W); svg.setAttribute("height", H); board.appendChild(svg);
+const edges = [];
+for (const [f, t, main] of DATA.edges) { const a = pos(byId[f]), b = pos(byId[t]);
+  const x1 = a.x + NW, y1 = a.y + NH / 2, x2 = b.x, y2 = b.y + NH / 2, k = Math.max(24, Math.abs(x2 - x1) / 2);
+  const p = document.createElementNS("http://www.w3.org/2000/svg", "path"); p.setAttribute("d", `M${x1} ${y1} C${x1 + k} ${y1}, ${x2 - k} ${y2}, ${x2} ${y2}`);
+  if (main) p.setAttribute("class", "main"); svg.appendChild(p); edges.push({p, from: f, to: t, main}); }
+const els = {};
+for (const c of C) { const b = document.createElement("button"); const p = pos(c); b.className = `node ${c.kind}${c.main ? " main" : ""}`; b.style.left = p.x + "px"; b.style.top = p.y + "px";
+  const n = c.moments.reduce((s, i) => s + M[i].lines.length, 0);
+  b.innerHTML = `<span class="ic"><img src="${PIC[c.icon] || fallback}" alt=""></span><span class="tx"><span class="t">${esc(c.title)}</span><span class="m">${esc(c.sub)} · ${n} ${n === 1 ? "line" : "lines"}</span></span>`;
+  b.title = c.sub;
+  b.addEventListener("click", () => { if (!moved) openCard(c.id); }); b.addEventListener("mouseenter", () => light(c.id)); b.addEventListener("mouseleave", () => light(null)); board.appendChild(b); els[c.id] = b; }
+function light(id) { for (const e of edges) e.p.classList.toggle("lit", !!id && (e.from === id || e.to === id)); }
+let down = null, moved = false;
+scroller.addEventListener("pointerdown", (e) => { if (e.pointerType !== "mouse") return; down = {x: e.clientX, y: e.clientY, s: scroller.scrollLeft}; moved = false; });
+window.addEventListener("pointermove", (e) => { if (!down) return; const dx = e.clientX - down.x; if (Math.abs(dx) > 4) { moved = true; scroller.classList.add("drag"); } scroller.scrollLeft = down.s - dx; });
+window.addEventListener("pointerup", () => { down = null; scroller.classList.remove("drag"); setTimeout(() => moved = false, 0); });
+const q = document.getElementById("q"), mainonly = document.getElementById("mainonly"), count = document.getElementById("count");
+let term = "";
+const hitsIn = (c) => term ? c.moments.reduce((s, i) => s + M[i].lines.filter((l) => l.text.toLowerCase().includes(term)).length, 0) : 0;
+function refresh() { term = q.value.trim().toLowerCase(); if (term.length < 2) term = ""; let cards = 0, lines = 0, first = null;
+  for (const c of C) { const h = hitsIn(c); if (h) { cards++; lines += h; first = first || c; } els[c.id].classList.toggle("hit", !!h); els[c.id].classList.toggle("dim", (!!term && !h) || (mainonly.checked && !c.main)); }
+  for (const e of edges) e.p.classList.toggle("dim", !!term || (mainonly.checked && !e.main));
+  count.textContent = term ? `${lines} line${lines === 1 ? "" : "s"} on ${cards} card${cards === 1 ? "" : "s"}` : "";
+  if (first) els[first.id].scrollIntoView({inline: "center", block: "nearest", behavior: "smooth"}); }
+q.addEventListener("input", refresh); mainonly.addEventListener("change", refresh);
+const dlg = document.getElementById("dlg");
+function lines(ls) { let out = "", tags = [];
+  const flush = () => { if (tags.length) { out += `<div class="tags">${tags.join("")}</div>`; tags = []; } };
+  for (const l of ls) { const hl = term && l.text.toLowerCase().includes(term) ? " hl" : "";
+    if (["Reward", "Quest", "Fight", "Journal", "Scene"].includes(l.who)) { tags.push(`<span class="tag ${l.who.toLowerCase()}${hl}">${l.who === "Journal" ? "Journal: " : ""}${esc(l.text)}</span>`); continue; }
+    flush();
+    if (l.who === "If") out += `<div class="ifnote">${esc(l.text)}</div>`;
+    else if (l.choice) out += `<div class="gb choice${hl}">${esc(l.text)}</div>`;
+    else if (FACE[l.who]) out += `<div class="gb cream${l.who === "Rowan" ? " rowan" : ""}${hl}"><img class="face" src="${PIC[FACE[l.who]]}" alt=""><div class="body"><span class="nm">${esc(l.who)}</span>${esc(l.text)}</div></div>`;
+    else if (l.who === "Book") out += `<div class="gb book${hl}">${esc(l.text)}</div>`;
+    else out += `<div class="gb dark${hl}"><div class="body">${marks(l.text)}</div></div>`; }
+  flush(); return out; }
+function openCard(id) { const c = byId[id];
+  document.getElementById("di").src = PIC[c.icon] || fallback; document.getElementById("dk").textContent = KIND[c.kind] + (c.main ? " · main path" : ""); document.getElementById("dt").textContent = c.title;
+  document.getElementById("db").innerHTML = c.moments.map((i) => { const m = M[i];
+    const many = new Set(c.moments.map((j) => M[j].title)).size > 1;
+    return `<div class="grp"><div class="when">${many ? `<b>${esc(m.title)}</b>` : ""}${esc(m.when)}${m.engine.length ? ` <span class="engine">(set by the game: ${esc(m.engine.join(", "))})</span>` : ""}</div>${lines(m.lines) || '<p class="note">nothing said</p>'}</div>`; }).join("");
+  if (!dlg.open) dlg.showModal(); dlg.scrollTop = 0; const h = dlg.querySelector(".hl"); if (h) h.scrollIntoView({block: "center"}); }
+document.getElementById("dx").onclick = () => dlg.close();
+dlg.addEventListener("click", (e) => { if (e.target === dlg) dlg.close(); });
+</script>

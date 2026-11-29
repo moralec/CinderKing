@@ -784,6 +784,14 @@ def write_engine(c, sh, script, flags, build, a):
         with open(os.path.join(a.out, f"items.{a.chapter}.json"), "w", encoding="utf-8") as f:
             f.write(emit_engine.dumps(items))
         # no data/books.json any more (29 Nov, design systems-before-ch1 piece 1): the game reads the books from the pack's texts
+        # the story tree, read from the pack just written (tools/story/storytree.py; the author, 29 Nov: "always reflect it");
+        # it never fails the compile, it says so
+        import subprocess
+        tree = os.path.join(a.out, f"story-tree-{a.chapter}.html")
+        r = subprocess.run([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), "storytree.py"),
+                            os.path.join(a.out, f"{a.chapter}.json"), "--out", tree], capture_output=True, text=True)
+        print((r.stdout or r.stderr).strip().splitlines()[-1] if (r.stdout or r.stderr).strip() else "story tree: no output",
+              f"({tree})" if r.returncode == 0 else "(the story tree failed)")
     with open(rpath, "w", encoding="utf-8") as f:
         f.write(emit_engine.report(a.chapter, pack, items, res, c, vocab_src, a.build, a.root))
     for e in res["errors"]:
