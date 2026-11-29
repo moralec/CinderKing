@@ -1,7 +1,7 @@
 // r52: keepsakes in barrels, crates and boxes, and Pella's Knight (story/drafts/KEEPSAKES-V2.md, approved 29 Nov: "most of the things
 // will be found in crates... barrels and boxes or chests should be the standard thing"). From New game: A on the crate by Rowan's
 // door gives the horseshoe and 5 XP, shows the one how-to (dark box, [A] yellow) once, and the crate stays, solid and opened; the
-// knight's crate behind the barn starts Pella's Knight; Pella's answer takes the knight, gives a draught and ends the quest.
+// knight's feed sack at the barn door starts Pella's Knight; Pella's answer takes the knight, gives a draught and ends the quest.
 // Real game, headless Chromium. Run from game-v2/: node test/review/r52-containers-real.mjs
 import { harness } from './_lib.mjs';
 import { openReal } from './_game.mjs';
@@ -16,7 +16,7 @@ const toEnd = async (seen) => { for (let i = 0; i < 14 && (await g.ev('return !!
 try {
   const pack = await g.ev(`return __main.engine.content.pack.things.filter((t) => t.id.startsWith('ks-')).map((t) => [t.id, t.sprite, t.sprite_used]);`);
   T.must(J(pack.map((t) => t[0])) === J(['ks-old-horseshoe', 'ks-thornreach-penny', 'ks-carved-knight', 'ks-candle-stub']), `four keepsakes (got ${J(pack.map((t) => t[0]))})`);
-  T.must(pack[0][1] == null && pack.slice(1).every((t) => /^containers:(barrel|crate|box)$/.test(t[1]) && t[2] === t[1] + '-open'), `the horseshoe is in the barrel painted on the map (no picture); the others are containers with an opened picture (${J(pack)})`);
+  T.must(pack.every((t) => t[1] == null && t[2] == null), `all four are in containers painted on the map, no pictures of their own (the author, 29 Nov: "use the barrels that appear in the painting") (${J(pack)})`);
   // the barrel painted by Rowan's house (46,32): from below it, facing up
   let s0 = await st();
   await g.ev(`await __main.engine.walk.enter({ map: 'brindlemere', x: 46, y: 33, facing: 'up' }, null); return true;`); await g.idle(5000);
@@ -31,8 +31,8 @@ try {
   T.must(await g.ev(`return __main.engine.map.solid(46, 32) || !!(__main.engine.actors.at(46, 32) || {}).solid;`), 'the barrel still blocks the way');
   await g.press('Space'); await g.wait(500);
   T.must(!(await g.ev('return !!window.__game.dialogueOpen;')), 'A on the searched barrel says nothing more');
-  // the knight's crate behind the barn: Pella's Knight starts; the how-to is not shown again
-  await g.ev(`await __main.engine.walk.enter({ map: 'brindlemere', x: 11, y: 5, facing: 'up' }, null); return true;`); await g.idle(5000);
+  // the knight in the feed sack painted at the barn door (9,8): from below it, facing up; Pella's Knight starts; the how-to is not shown again
+  await g.ev(`await __main.engine.walk.enter({ map: 'brindlemere', x: 9, y: 9, facing: 'up' }, null); return true;`); await g.idle(5000);
   await g.press('Space'); await g.wait(500);
   const seen2 = []; await toEnd(seen2);
   s1 = await st();
@@ -40,7 +40,7 @@ try {
   T.must(s1.quests['pellas-knight'] && s1.quests['pellas-knight'].stage === 1, `Pella's Knight is on, stage 1 (${J(s1.quests['pellas-knight'])})`);
   T.must(seen2.some((b) => b.includes("Quest added: Pella's Knight")), `"Quest added: Pella's Knight" is shown (${J(seen2)})`);
   T.must(!seen2.some((b) => b.includes('Search them with A.')), 'the how-to is shown once only');
-  T.must((await g.ev(`return __main.engine.draw.drawn().filter((d) => d.id === 'containers:crate-open').length;`)) >= 1, 'the searched crate is drawn opened (containers:crate-open)');
+  T.must(await g.ev(`return __main.engine.map.solid(9, 8) || !!(__main.engine.actors.at(9, 8) || {}).solid;`), 'the sack still blocks the way');
   // Pella's answer, run as the talk runs it
   const rep = await g.ev(`for (const t of __main.engine.content.pack.talks['pella-thrushcombe']) for (const r of t.replies || []) if (r.id === 'pella-thrushcombe.knight') return r; return null;`);
   T.must(rep && rep.when === 'has:carved-knight' && rep.say === 'I found something of yours', `Pella has the answer "I found something of yours" while Rowan has the knight (${J(rep && rep.say)})`);

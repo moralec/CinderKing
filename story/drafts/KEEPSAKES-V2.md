@@ -13,9 +13,9 @@ message, dark box, [yellow] words); no line twice; item cards keep the world's v
 | Keepsake | Where (container) | XP on finding | Its use |
 |---|---|---|---|
 | Old Horseshoe | **a crate by Rowan's own door** (the first container: it teaches) | 5 | Mabel buys it, 1 gp |
-| Thornreach Penny | a barrel on the Brass Kettle's cart | 5 | show it to Old Hollis: a short tale; Mabel still buys it, 2 gp |
-| Carved Knight | a crate behind the barn | 5 | **Pella's Knight**, the one side quest (below) |
-| Candle Stub | a box by the chapel's back wall | 5 | kept for Chapter 1: it lights the crypt's dark stair |
+| Thornreach Penny | a barrel by the Brass Kettle's door | 5 | show it to Old Hollis: a short tale; Mabel still buys it, 2 gp |
+| Carved Knight | a feed sack by the barn door | 5 | **Pella's Knight**, the one side quest (below) |
+| Candle Stub | a honey jar by the beekeeper's hives | 5 | kept for Chapter 1: it lights the crypt's dark stair |
 
 Cut: Smooth Stone, Jay's Feather, Corn Dolly, Waystation Token (their pictures stay in assets/ in case).
 
@@ -40,7 +40,7 @@ Picking it up (Rowan, replacing the knight's current line):
 
 > A wooden knight the size of my thumb. Her sword's snapped off. Pella had one just like this when we were small.
 
-Then the quest is added: `Quest added: [Pella's Knight]`. Its journal line: *I found a little wooden knight behind the barn. I think
+Then the quest is added: `Quest added: [Pella's Knight]`. Its journal line: *I found a little wooden knight in a feed sack by the barn. I think
 it was Pella's.*
 
 At the Brass Kettle, Pella has a new reply while Rowan carries it: **"I found something of yours"**
@@ -80,3 +80,6 @@ are new answer fields). Found while wiring, and settled by the approved plan: Ol
 towers") and on the knight ("Sir Cador", carved by his father): the penny's is replaced by the approved answer, the knight's removed
 (the knight is Pella's now); the remarks on the four cut keepsakes are removed. Mabel's on the horseshoe and Maren's on the candle stay.
 Prices: the horseshoe and the penny get `cost_gp` 2 and 4 (Mabel pays half: 1 and 2 gp); the knight and the candle cannot be sold.
+
+
+**29 Nov, later:** every container is now one painted on the map (the author: "use the barrels that appear in the painting, not add new ones (just like we do with the doors)"): the penny in the Kettle's barrel (42,20), the knight in the feed sack at the barn door (9,8), the candle in a honey jar by the beekeeper's hives (20,14); the journal line says "in a feed sack by the barn". Pella's "I lost her behind the barn" stays (she lost it long ago).

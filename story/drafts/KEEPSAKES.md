@@ -1,7 +1,7 @@
 # Keepsakes of Brindlemere (approved 28 Nov; cut to four and put in containers 29 Nov, story/drafts/KEEPSAKES-V2.md, approved "Ok")
 
 **Since 29 Nov** (the author: "they have to have some use... most of the things will be found in crates"): four keepsakes, each in a
-barrel, crate or box (its picture `containers:<container>`, `containers:<container>-open` once searched; `painted`: a barrel already drawn on the map, no picture of its own, the author 29 Nov: "reuse the barrel that is already there"), each worth its XP when
+barrel, crate or box (its picture `containers:<container>`, `containers:<container>-open` once searched; `painted`: a barrel, sack or jar already drawn on the map, no picture of its own, the author 29 Nov: "reuse the barrel that is already there" and "use the barrels that appear in the painting, not add new ones (just like we do with the doors)"; all four are painted since 29 Nov), each worth its XP when
 found; the Carved Knight starts Pella's Knight. Cut: Smooth Stone, Jay's Feather, Corn Dolly, Waystation Token. The story compiler
 reads the table and the `## quest` sections below (STAGING "keepsakes" in tools/story/emit_engine.py).
 
@@ -20,9 +20,9 @@ two small winks at the lore (the penny, the knight) that only pay off later.
 | # | Name | Where (container) | Card line (`desc`) | Rowan on Use (`use_note`) | Sells | Rowan picks it up | Container | XP | Quest |
 |---|---|---|---|---|---|---|---|---|---|
 | 1 | Old Horseshoe | the barrel by Rowan's house (painted on the map) | A rusty horseshoe, three nails still in it. | Hung points-up, it keeps the luck in. Everyone knows that. | Mabel, 1 gp | A rusty horseshoe, three nails still in it. That's luck, isn't it? | painted | 5 |  |
-| 2 | Thornreach Penny | a barrel on the Brass Kettle's cart | A blackened copper coin. The city on it burned long ago. | Old Hollis would know whose face this is. | Mabel, 2 gp | A blackened copper penny. The city stamped on it burned long before I was born. | barrel | 5 |  |
-| 3 | Carved Knight | a crate behind the barn | A wooden knight the size of my thumb, her sword snapped off. | Someone carved her armour with care. A lady knight, then. | no | A wooden knight the size of my thumb. Her sword's snapped off. Pella had one just like this when we were small. | crate | 5 | pellas-knight |
-| 4 | Candle Stub | a box by the chapel's back wall | The stub of a beeswax dawn candle. | Smells of honey. Dawn candles are lit for travellers. | no | The stub of a beeswax dawn candle. It still smells of the chapel. | box | 5 |  |
+| 2 | Thornreach Penny | a barrel by the Brass Kettle's door (painted on the map) | A blackened copper coin. The city on it burned long ago. | Old Hollis would know whose face this is. | Mabel, 2 gp | A blackened copper penny. The city stamped on it burned long before I was born. | painted | 5 |  |
+| 3 | Carved Knight | a feed sack by the barn door (painted on the map) | A wooden knight the size of my thumb, her sword snapped off. | Someone carved her armour with care. A lady knight, then. | no | A wooden knight the size of my thumb. Her sword's snapped off. Pella had one just like this when we were small. | painted | 5 | pellas-knight |
+| 4 | Candle Stub | a honey jar by the beekeeper's hives (painted on the map) | The stub of a beeswax dawn candle. | Smells of honey. Dawn candles are lit for travellers. | no | The stub of a beeswax dawn candle. It still smells of the chapel. | painted | 5 |  |
 
 ## teach containers-taught
 
@@ -34,6 +34,6 @@ After the first container Rowan searches, once, in the game-message box (dark, [
 
 - name: Pella's Knight
 - giver: pella-thrushcombe
-- journal: I found a little wooden knight behind the barn. I think it was Pella's.
+- journal: I found a little wooden knight in a feed sack by the barn. I think it was Pella's.
 - done: I gave Pella her knight back. Her gran said the knight who stayed here was a woman.
 

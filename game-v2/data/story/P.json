@@ -1835,8 +1835,6 @@
   {
    "id": "ks-thornreach-penny",
    "at": "brindlemere#ks-thornreach-penny",
-   "sprite": "containers:barrel",
-   "sprite_used": "containers:barrel-open",
    "says": [
     {
      "once": true,
@@ -1894,8 +1892,6 @@
   {
    "id": "ks-carved-knight",
    "at": "brindlemere#ks-carved-knight",
-   "sprite": "containers:crate",
-   "sprite_used": "containers:crate-open",
    "says": [
     {
      "once": true,
@@ -1961,8 +1957,6 @@
   {
    "id": "ks-candle-stub",
    "at": "brindlemere#ks-candle-stub",
-   "sprite": "containers:box",
-   "sprite_used": "containers:box-open",
    "says": [
     {
      "once": true,
@@ -3049,7 +3043,7 @@
   {
    "when": "stage:pellas-knight:1",
    "quest": "pellas-knight",
-   "text": "I found a little wooden knight behind the barn. I think it was Pella's."
+   "text": "I found a little wooden knight in a feed sack by the barn. I think it was Pella's."
   }
  ],
  "gates": [
