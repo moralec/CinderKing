@@ -1,0 +1,1 @@
+[{"id": "chunk-877", "file": "chunk-877.md", "feature": "engine-v2", "integration": false, "title": "systems/talk.js: the face holds still through a conversation (measure.stick_ms)", "touches": ["systems/talk.js"], "test": "node plans/v2-face-still/tests/step-877.mjs"}]

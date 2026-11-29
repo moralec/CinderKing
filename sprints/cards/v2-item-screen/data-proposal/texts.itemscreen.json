@@ -1,0 +1,8 @@
+{
+ "note": "the one item screen's own words (pages/itemscreen.js, step 881); each screen's spec brings its title and actions",
+ "keys": "A choose   B back",
+ "keys_box": "A choose   B close",
+ "look": "Look closer",
+ "cancel": "Cancel",
+ "nothing": "Nothing here."
+}

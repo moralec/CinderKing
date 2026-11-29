@@ -1,0 +1,16 @@
+{
+ "note": "the one item screen (pages/itemscreen.js, step 881): My bag, On sale, Sell, a barrel or crate; board/designs/item-grid (the author, 29 Nov: \"exactly the same screen 3 times with different titles\"); the 320x240 screen",
+ "ground": "#d0d8c0",
+ "panel": [4, 4, 312, 170],
+ "strip": [4, 178, 312, 58],
+ "title": [12, 12],
+ "grid": [16, 32], "cols": 6, "rows": 2,
+ "slot": 26, "pitch": 32, "icon_d": 5, "ring": 2,
+ "more_up": [206, 32], "more_down": [206, 82],
+ "button_gap": 8, "button_h": 20, "button_dy": 6,
+ "side": [216, 32], "gap": 14,
+ "lines": [[12, 186], [12, 200], [12, 218]],
+ "menu": [196, 174, 118], "menu_row": 14, "menu_pad": 4, "menu_indent": 12, "menu_dy": 3,
+ "cursor_ink": "#e0b030",
+ "slot_fill": "#f0f0dc", "slot_edge": "#203020", "empty_fill": "#e4ead8", "empty_edge": "#789070"
+}

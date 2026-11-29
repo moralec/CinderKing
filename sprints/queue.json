@@ -1212,5 +1212,62 @@
   "retries": 0,
   "stop_on_fail": true,
   "start_dir": "/home/moralec/Work/CinderKing/game-v2"
+ },
+ {
+  "round": "V2AF",
+  "folder": "v2-arrow-far",
+  "theme": "engine v2: the arrow for anything near Rowan (out to layouts.hint.near)",
+  "steps": [
+   876
+  ],
+  "needs": [],
+  "check": "for t in plans/v2-arrow-far/tests/step-*.mjs; do node $t || exit 1; done",
+  "cap": 60,
+  "retries": 0,
+  "stop_on_fail": true,
+  "start_dir": "/home/moralec/Work/CinderKing/game-v2"
+ },
+ {
+  "round": "V2FS",
+  "folder": "v2-face-still",
+  "theme": "engine v2: the face holds still through a conversation (talk.measure.stick_ms)",
+  "steps": [
+   877
+  ],
+  "needs": [],
+  "check": "for t in plans/v2-face-still/tests/step-*.mjs; do node $t || exit 1; done",
+  "cap": 60,
+  "retries": 0,
+  "stop_on_fail": true,
+  "start_dir": "/home/moralec/Work/CinderKing/game-v2"
+ },
+ {
+  "round": "V2FF",
+  "folder": "v2-face-fix",
+  "theme": "engine v2: the face fix reads no clock unless stick_ms is set",
+  "steps": [
+   882
+  ],
+  "needs": [],
+  "check": "for t in plans/v2-face-fix/tests/step-*.mjs; do node $t || exit 1; done",
+  "cap": 60,
+  "retries": 0,
+  "stop_on_fail": true,
+  "start_dir": "/home/moralec/Work/CinderKing/game-v2"
+ },
+ {
+  "round": "V2IS",
+  "folder": "v2-item-screen",
+  "theme": "engine v2: one item screen for bag, seller and containers (pages/itemscreen.js), the card look-only",
+  "steps": [
+   880,
+   881
+  ],
+  "needs": [],
+  "check": "for t in plans/v2-item-screen/tests/step-*.mjs; do node $t || exit 1; done",
+  "cap": 60,
+  "retries": 0,
+  "stop_on_fail": true,
+  "start_dir": "/home/moralec/Work/CinderKing/game-v2"
  }
 ]

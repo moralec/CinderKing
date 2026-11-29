@@ -1,0 +1,2 @@
+[{"id": "chunk-880", "file": "chunk-880.md", "feature": "engine-v2", "integration": false, "title": "pages/itemcard.js: a look-only card (ctx 'look') for the item screen's Look closer", "touches": ["pages/itemcard.js"], "test": "node plans/v2-item-screen/tests/step-880.mjs"},
+ {"id": "chunk-881", "file": "chunk-881.md", "feature": "engine-v2", "integration": false, "title": "pages/itemscreen.js: the one item screen (My bag, On sale, Sell, a barrel or crate)", "touches": ["pages/itemscreen.js"], "test": "node plans/v2-item-screen/tests/step-881.mjs"}]
