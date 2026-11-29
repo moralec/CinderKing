@@ -86,7 +86,8 @@ class Tree:
                 continue
             if not isinstance(d, dict):
                 continue
-            who = self.name(d.get("who")) if "who" in d else speaker
+            # a say or an ask with no "who" is a game message (the dark box, card V2LK), wherever it is: never the speaker's
+            who = self.name(d.get("who"))
             if isinstance(d.get("say"), list):
                 for t in d["say"]:
                     out.append({"who": who or "Game", "text": t if isinstance(t, str) else t.get("text", "")})
