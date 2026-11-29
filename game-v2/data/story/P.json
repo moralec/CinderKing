@@ -618,10 +618,7 @@
       "say": "Anything to eat?",
       "mood": "happy",
       "pages": [
-       "Bread and a heel of cheese. On the house... this once.",
-       {
-        "text": "You eat at the bar. It's good."
-       }
+       "Bread and a heel of cheese. On the house... this once."
       ],
       "id": "pella-thrushcombe.anything-to-eat",
       "then": {
@@ -742,10 +739,7 @@
       "say": "Anything to eat?",
       "mood": "happy",
       "pages": [
-       "Bread and a heel of cheese. On the house... this once.",
-       {
-        "text": "You eat at the bar. It's good."
-       }
+       "Bread and a heel of cheese. On the house... this once."
       ],
       "id": "pella-thrushcombe.anything-to-eat",
       "then": {

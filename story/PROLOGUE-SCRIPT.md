@@ -32,7 +32,7 @@ Fade in: Rowan outside his front door, morning, late summer.
 - **Pella** (behind the Brass Kettle's bar): **Pella:** Morning, Rowan. Up early, for once.
   Choice: **[What's that noise downstairs?]** **[Anything to eat?]** **[See you, Pella]**
   - noise: **Pella:** Rats. Big ones, by the sound of it. Don't you go down there; I'll deal with it.
-  - food: **Pella:** Bread and a heel of cheese. On the house... this once. *You eat at the bar. It's good.*
+  - food: **Pella:** Bread and a heel of cheese. On the house... this once. (author 29 Nov: the narrated "You eat at the bar" line removed)
   - leave: **Pella:** Orwyn was in early, grumbling about the wind. He'll want you.
 - **Old Hollis** (new: on the bench by his hut): **Old Hollis:** Sit, sit. You've the look of a boy who's been told this one wrong.
   Everybody tells it wrong. I tell it right. *Sit and listen?* **[Sit down]** **[Another time]**
