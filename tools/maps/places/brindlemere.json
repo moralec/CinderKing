@@ -128,6 +128,8 @@
   "ks-waystation-token": [
    60,
    37
-  ]
+  ],
+  "crates-fenn-wall": [53, 18],
+  "sacks-mill": [22, 41]
  }
 }

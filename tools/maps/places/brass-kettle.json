@@ -51,7 +51,10 @@
   "hearth": [
    2,
    3
-  ]
+  ],
+  "barrels-bar": [11, 2],
+  "barrels-wall": [16, 7],
+  "crates-door": [1, 12]
  },
  "counters": [
   [
