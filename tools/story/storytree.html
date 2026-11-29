@@ -95,11 +95,14 @@ dialog::backdrop{background:rgba(10,16,10,.55)}
 .ifnote{font-size:.75rem;font-style:italic;color:var(--muted);margin:6px 0 2px}
 .engine{font-size:.72rem;color:var(--plan)}
 .check{font-size:.8rem}
+.sechead{position:absolute;font-size:.66rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:3px}
+.edges path.side{opacity:0}
+.edges path.side.lit{opacity:1}
 .check.bad{color:var(--fight);font-weight:600}
 </style>
 <div class="wrap">
   <h1 id="h1">Story Tree</h1>
-  <p class="lede">Made by tools/story/storytree.py from the game's compiled story, nothing typed by hand. A line between two cards means the right one needs something the left one does: a flag it sets, an item it gives, a quest step it moves, a scene it plays. Columns count those steps from the start; the thick line is what the main quest needs. Click a card for every line in it, in the game's boxes.</p>
+  <p class="lede">Made by tools/story/storytree.py from the game's compiled story, nothing typed by hand. One column per mission, in the order they begin, after what belongs to no mission; inside each, what leads in, how it starts, what happens during, how it ends and what comes after. The thick line is what the main quest needs; point at a card to see what it needs and what it opens. Click a card for every line in it, in the game's boxes.</p>
   <div class="bar">
     <input id="q" type="search" placeholder="Find a word anywhere in the story" aria-label="Search the story">
     <label><input id="mainonly" type="checkbox"> Main path only</label>
@@ -121,7 +124,6 @@ dialog::backdrop{background:rgba(10,16,10,.55)}
 <script>
 const DATA = __DATA__;
 const C = DATA.cards, M = DATA.moments, PIC = DATA.pics, FACE = DATA.faces, byId = Object.fromEntries(C.map((c) => [c.id, c]));
-const CW = 200, RH = 84, TOP = 70, NW = 172, NH = 62, PADX = 14;
 const KIND = {person: "Person", find: "Thing or place", scene: "Scene or thought", fight: "Fight"};
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const marks = (s) => esc(s).replace(/\[([^\]]+)\]/g, "<mark>$1</mark>");
@@ -131,21 +133,35 @@ const ck = document.getElementById("check");
 ck.textContent = DATA.check.missing.length ? `Self-check: ${DATA.check.missing.length} of ${DATA.check.lines} lines of the story are on no card (a bug in the tool).` : `Self-check: all ${DATA.check.lines} lines of the story are on the page.`;
 if (DATA.check.missing.length) ck.classList.add("bad");
 const board = document.getElementById("board"), scroller = document.getElementById("scroller");
-const cols = Math.max(...C.map((c) => c.col)) + 1, rows = Math.max(...C.map((c) => c.row)) + 1;
-const W = cols * CW + PADX, H = TOP + rows * RH + 10;
+const CW = 216, NW = 184, NH = 62, GAP = 12, PADX = 16, HEAD = 64, SEC = 30;
+const pos = {}; let H = 0;
+DATA.columns.forEach((col, ci) => {
+  const x = ci * CW + PADX;
+  const band = document.createElement("div"); band.className = "col"; band.style.left = (ci * CW) + "px"; band.style.width = CW + "px"; board.appendChild(band);
+  const h = document.createElement("div"); h.className = "colhead"; h.style.left = x + "px"; h.style.width = NW + "px";
+  h.innerHTML = `${esc(col.kind || "no mission")}<b>${esc(col.title)}</b>`; board.appendChild(h);
+  let y = HEAD;
+  for (const sec of col.sections) {
+    const t = document.createElement("div"); t.className = "sechead"; t.style.left = x + "px"; t.style.top = (y + 8) + "px"; t.style.width = NW + "px"; t.textContent = sec.title; board.appendChild(t);
+    y += SEC;
+    for (const id of sec.cards) { pos[id] = {x, y}; y += NH + GAP; }
+    y += 6;
+  }
+  H = Math.max(H, y + 10);
+});
+const W = DATA.columns.length * CW + PADX;
 board.style.width = W + "px"; board.style.height = H + "px";
-for (let i = 0; i < cols; i++) { const d = document.createElement("div"); d.className = "col"; d.style.left = (i * CW) + "px"; d.style.width = CW + "px"; board.appendChild(d);
-  const h = document.createElement("div"); h.className = "colhead"; h.style.left = (i * CW + PADX) + "px"; h.style.width = (CW - 20) + "px";
-  const ev = (DATA.heads[String(i)] || []).slice(0, 2); h.innerHTML = `Step ${i}${ev.map((e) => `<b>${esc(e)}</b>`).join("")}`; board.appendChild(h); }
-const pos = (c) => ({x: c.col * CW + PADX, y: TOP + c.row * RH});
 const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg"); svg.setAttribute("class", "edges"); svg.setAttribute("width", W); svg.setAttribute("height", H); board.appendChild(svg);
 const edges = [];
-for (const [f, t, main] of DATA.edges) { const a = pos(byId[f]), b = pos(byId[t]);
-  const x1 = a.x + NW, y1 = a.y + NH / 2, x2 = b.x, y2 = b.y + NH / 2, k = Math.max(24, Math.abs(x2 - x1) / 2);
-  const p = document.createElementNS("http://www.w3.org/2000/svg", "path"); p.setAttribute("d", `M${x1} ${y1} C${x1 + k} ${y1}, ${x2 - k} ${y2}, ${x2} ${y2}`);
-  if (main) p.setAttribute("class", "main"); svg.appendChild(p); edges.push({p, from: f, to: t, main}); }
+for (const [f, t, main] of DATA.edges) { const a = pos[f], b = pos[t];
+  let d;
+  if (Math.abs(a.x - b.x) < 2) { const x = a.x + NW, k = 26; d = `M${x} ${a.y + NH / 2} C${x + k} ${a.y + NH / 2}, ${x + k} ${b.y + NH / 2}, ${x} ${b.y + NH / 2}`; }
+  else { const fwd = b.x > a.x, x1 = fwd ? a.x + NW : a.x, x2 = fwd ? b.x : b.x + NW, y1 = a.y + NH / 2, y2 = b.y + NH / 2, k = Math.max(30, Math.abs(x2 - x1) / 2) * (fwd ? 1 : -1);
+    d = `M${x1} ${y1} C${x1 + k} ${y1}, ${x2 - k} ${y2}, ${x2} ${y2}`; }
+  const p = document.createElementNS("http://www.w3.org/2000/svg", "path"); p.setAttribute("d", d);
+  p.setAttribute("class", main ? "main" : "side"); svg.appendChild(p); edges.push({p, from: f, to: t, main}); }
 const els = {};
-for (const c of C) { const b = document.createElement("button"); const p = pos(c); b.className = `node ${c.kind}${c.main ? " main" : ""}`; b.style.left = p.x + "px"; b.style.top = p.y + "px";
+for (const c of C) { const b = document.createElement("button"); const p = pos[c.id]; b.className = `node ${c.kind}${c.main ? " main" : ""}`; b.style.left = p.x + "px"; b.style.top = p.y + "px";
   const n = c.moments.reduce((s, i) => s + M[i].lines.length, 0);
   b.innerHTML = `<span class="ic"><img src="${PIC[c.icon] || fallback}" alt=""></span><span class="tx"><span class="t">${esc(c.title)}</span><span class="m">${esc(c.sub)} · ${n} ${n === 1 ? "line" : "lines"}</span></span>`;
   b.title = c.sub;

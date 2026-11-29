@@ -11,8 +11,10 @@ reflects it clearly and accurately, and any mistakes are FROM the game not from 
 - a moment *needs* the positive parts of its condition (flags, quest steps, items carried, a scene being run);
 - a moment *gives* what its steps do (set-flag, give, quest on/advance/done, run a scene); a need is linked to every moment that
   gives it; a need nothing in the pack gives is shown as "set by the game" (the engine sets it: opening the chest, wearing a weapon);
-- a moment's column is the longest chain of needs before it; the moments of one speaker or one map in one column share a card;
-- the main path is every moment the main quest's own steps need, back to the start.
+- columns are missions (and "around the village" first), in the order they begin; inside a column the moments stand in
+  sections (leads in, starts, during, ends, afterwards); see Tree.missions for how a moment's mission is read;
+- the moments of one speaker or one map in one section share a card;
+- the main path is every moment the main quest's own steps need, back to the start (drawn; other links show on hover).
 
 A self-check runs every time: every line of the pack (say, pages, greet, ask, line, hint, text) must land on exactly one card.
 """
@@ -310,60 +312,126 @@ class Tree:
         for m in M:
             m["main"] = m["id"] in main
 
-    # ---- cards -------------------------------------------------------------------------------------------------------
-    def cards(self):
-        groups = {}
-        for m in self.moments:
-            groups.setdefault((m["owner"], m["depth"]), []).append(m)
-        cards, of = [], {}
-        for (owner, dep), ms in sorted(groups.items(), key=lambda kv: (kv[0][1], kv[0][0])):
-            cid = f"c{len(cards)}"
-            for m in ms:
-                of[m["id"]] = cid
-            kinds = {m["kind"] for m in ms}
-            kind = "fight" if "fight" in kinds else ms[0]["kind"]
-            if owner.startswith("map:"):
-                title = ("Things in " if len(ms) > 1 else "") + (owner[4:].replace("-", " ").title() if len(ms) > 1 else ms[0]["title"].title())
-            elif owner == "trigger":
-                title = ms[0]["title"] if len(ms) == 1 else f"Rowan's thoughts ({len(ms)})"
-            elif owner.startswith("scene:"):
-                title = ms[0]["title"]
+    # ---- missions ----------------------------------------------------------------------------------------------------
+    SECTIONS = ["Leads in", "Starts", "During", "Ends", "Afterwards"]
+    GENERAL = ["Any time", "Once unlocked"]
+
+    def missions(self):
+        """each moment's mission and its place in it, read from the pack (the author, 29 Nov: "grouped by mission and general"):
+        1. what the moment does to a quest (begins: Starts, next step: During, done: Ends; a main quest wins over a side one);
+        2. else the quest its condition names (a quest step or "while on": During; only "after": Afterwards);
+        3. else the mission it leads into (the nearest moment it unlocks that begins a quest): Leads in;
+        4. else the mission of what unlocked it (During, or Afterwards after an end);
+        5. else around the village: Any time, or Once unlocked (it needs something no mission gives)."""
+        M, kinds = self.moments, {k: v.get("kind") for k, v in self.P.get("quests", {}).items()}
+        rank = lambda q: (0 if kinds.get(q) == "main" else 1)
+        kids = {m["id"]: [] for m in M}
+        for m in M:
+            for _, gs in self.needs[m["id"]]:
+                for g in gs:
+                    kids[g].append(m["id"])
+        for m in M:
+            ops = m["eff"]["quests"]
+            if ops:
+                q = sorted({qq for qq, _ in ops}, key=rank)[0]
+                tos = [to for qq, to in ops if qq == q]
+                m["mission"], m["section"] = q, ("Ends" if "done" in tos else "Starts" if "on" in tos else "During")
+                continue
+            pos = [a for a in m["when"] if not a.startswith("not:")]
+            during = [a.split(":")[1] for a in pos if a.startswith(("stage:", "active:"))]
+            after = [a.split(":")[1] for a in pos if a.startswith("done:")]
+            if during:
+                m["mission"], m["section"] = sorted(during, key=rank)[0], "During"
+            elif after:
+                m["mission"], m["section"] = after[-1], "Afterwards"
             else:
-                title = ms[0]["title"]
-            sub = self.phrase(ms[0]["when"]) if len(ms) == 1 else f"{len(ms)} moments"
-            icon = next((m["icon"] for m in ms if m["icon"]), None)
-            cards.append({"id": cid, "col": dep, "owner": owner, "title": title, "sub": sub or "from the start", "kind": kind,
-                          "icon": icon, "main": any(m["main"] for m in ms), "moments": [m["id"] for m in ms]})
-        # rows: main cards first in each column, then the rest
-        for c in cards:
-            c["_k"] = (0 if c["main"] else 1, c["owner"])
-        cols = {}
-        for c in sorted(cards, key=lambda c: (c["col"], c["_k"])):
-            cols.setdefault(c["col"], []).append(c)
-        for col, cs in cols.items():
-            for r, c in enumerate(cs):
-                c["row"] = r
-            for c in cs:
-                del c["_k"]
-        edges = set()
-        engine = {}
-        for m in self.moments:
+                m["mission"] = None
+        for m in M:
+            if m["mission"]:
+                continue
+            seen, frontier, found = {m["id"]}, list(kids[m["id"]]), None
+            while frontier and not found:
+                nxt = []
+                for k in frontier:
+                    if k in seen:
+                        continue
+                    seen.add(k)
+                    ons = [q for q, to in M[k]["eff"]["quests"] if to == "on"]
+                    if ons:
+                        found = sorted(ons, key=rank)[0]
+                        break
+                    nxt.extend(kids[k])
+                frontier = nxt
+            if found:
+                m["mission"], m["section"] = found, "Leads in"
+        for m in sorted(M, key=lambda m: m["depth"]):
+            if m["mission"]:
+                continue
+            for _, gs in self.needs[m["id"]]:
+                g = next((M[x] for x in gs if M[x]["mission"]), None)
+                if g:
+                    m["mission"], m["section"] = g["mission"], ("Afterwards" if g["section"] in ("Ends", "Afterwards") else "During")
+                    break
+            if not m["mission"]:
+                m["mission"], m["section"] = "", ("Once unlocked" if any(not a.startswith("not:") for a in m["when"]) else "Any time")
+
+    def cards(self):
+        self.missions()
+        M = self.moments
+        kinds = {k: v.get("kind") for k, v in self.P.get("quests", {}).items()}
+        rank = lambda q: (0 if kinds.get(q) == "main" else 1)
+        first = {}
+        for m in M:
+            for q, to in m["eff"]["quests"]:
+                if to == "on":
+                    first[q] = min(first.get(q, 10 ** 6), m["depth"] * 2 + (0 if m["main"] else 1))
+        order = [""] + sorted({m["mission"] for m in M if m["mission"]}, key=lambda q: (first.get(q, 10 ** 5), rank(q), self.Q.get(q, q)))
+        qs = self.P.get("quests", {})
+        columns = []
+        for q in order:
+            secs = self.GENERAL if q == "" else self.SECTIONS
+            col = {"id": q or "general", "title": "Around the village" if q == "" else self.Q.get(q, q),
+                   "kind": "" if q == "" else ("main mission" if qs.get(q, {}).get("kind") == "main" else "side mission"), "sections": []}
+            for sec in secs:
+                ms = [m for m in M if m["mission"] == q and m["section"] == sec]
+                if not ms:
+                    continue
+                groups = {}
+                for m in ms:
+                    groups.setdefault(m["owner"], []).append(m)
+                col["sections"].append({"title": sec, "groups": sorted(groups.items(), key=lambda kv: (not any(x["main"] for x in kv[1]), min(x["depth"] for x in kv[1]), kv[0]))})
+            columns.append(col)
+        cards, of = [], {}
+        for ci, col in enumerate(columns):
+            for sec in col["sections"]:
+                ids = []
+                for owner, ms in sec["groups"]:
+                    cid = f"c{len(cards)}"
+                    for m in ms:
+                        of[m["id"]] = cid
+                    kinds_ = {m["kind"] for m in ms}
+                    if owner.startswith("map:"):
+                        title = ("Things in " + owner[4:].replace("-", " ").title()) if len({m["title"] for m in ms}) > 1 else ms[0]["title"].title()
+                    elif owner == "trigger":
+                        title = ms[0]["title"] if len(ms) == 1 else f"Rowan's thoughts ({len(ms)})"
+                    else:
+                        title = ms[0]["title"]
+                    sub = self.phrase(ms[0]["when"]) if len(ms) == 1 else f"{len(ms)} moments"
+                    cards.append({"id": cid, "col": ci, "owner": owner, "title": title, "sub": sub or "from the start",
+                                  "kind": "fight" if "fight" in kinds_ else ms[0]["kind"], "icon": next((m["icon"] for m in ms if m["icon"]), None),
+                                  "main": any(m["main"] for m in ms), "moments": [m["id"] for m in ms]})
+                    ids.append(cid)
+                sec["cards"] = ids
+                del sec["groups"]
+        edges, engine = set(), {}
+        for m in M:
             for a, gs in self.needs[m["id"]]:
                 if not gs:
                     engine.setdefault(m["id"], []).append(a)
                 for g in gs:
                     if of[g] != of[m["id"]]:
-                        edges.add((of[g], of[m["id"]], bool(self.moments[g]["main"] and m["main"])))
-        # each column's quest events, for its header
-        heads = {}
-        for m in self.moments:
-            for q, to in m["eff"]["quests"]:
-                if to in ("on", "done"):
-                    heads.setdefault(m["depth"], [])
-                    t = f"{self.Q.get(q, q)} {'begins' if to == 'on' else 'done'}"
-                    if t not in heads[m["depth"]]:
-                        heads[m["depth"]].append(t)
-        return cards, sorted(edges), engine, heads
+                        edges.add((of[g], of[m["id"]], bool(M[g]["main"] and m["main"])))
+        return cards, sorted(edges), engine, columns
 
     def check(self):
         """every line of the pack lands on exactly one card (counted by text)."""
@@ -412,7 +480,7 @@ def main():
     T = Tree(pack, items, names)
     T.build()
     T.link()
-    cards, edges, engine, heads = T.cards()
+    cards, edges, engine, columns = T.cards()
     missing, total = T.check()
     # pictures: "folder:name" -> assets/folder/name.png, embedded
     pics = {}
@@ -439,7 +507,7 @@ def main():
     moments = [{"id": m["id"], "owner": m["owner"], "title": m["title"].title() if m["owner"].startswith("map:") else m["title"], "when": T.phrase(m["when"]) or "from the start", "lines": m["lines"], "main": m["main"],
                 "engine": [T.phrase1(x) for x in engine.get(m["id"], [])]} for m in T.moments]
     data = {"chapter": pack.get("chapter"), "title": pack.get("title"), "cards": cards, "edges": edges, "moments": moments, "pics": pics, "faces": faces,
-            "heads": {str(k): v for k, v in heads.items()}, "check": {"lines": total, "missing": missing}}
+            "columns": columns, "check": {"lines": total, "missing": missing}}
     with open(os.path.join(HERE, "storytree.html"), encoding="utf-8") as f:
         page = f.read()
     page = page.replace("__DATA__", json.dumps(data, ensure_ascii=False).replace("<", "\\u003c"))
