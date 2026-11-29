@@ -15,6 +15,10 @@ export function parse(text) {
     return { form: 'not', inner };
   }
 
+  // ── chapter:<id> ────────────────────────────────────────────
+  const mChapterC = /^chapter:(.+)$/.exec(text);
+  if (mChapterC) return { form: 'in-chapter', id: mChapterC[1] };
+
   // ── chapter-<N> ─────────────────────────────────────────────
   const mChapter = /^chapter-(\d+)$/.exec(text);
   if (mChapter) return { form: 'chapter', a: Number(mChapter[1]) };
@@ -95,6 +99,10 @@ function evaluate(p, state, quests) {
       if (!q || q.done) return false;
       return p.a <= q.stage && q.stage <= p.b;
     }
+
+    // ── chapter:<id> ──────────────────────────────────────────
+    case 'in-chapter':
+      return (state.chapter ?? 'P') === p.id;
 
     // ── chapter-N ─────────────────────────────────────────────
     case 'chapter': {

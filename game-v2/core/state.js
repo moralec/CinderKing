@@ -25,6 +25,7 @@ export function newState(game, rules) {
     used: [],
     asked: [],
     seen: { covers: [], lines: {} },
+    chapter: (game.packs && game.packs[0] && game.packs[0].chapter) || 'P',
     rng: 1,
   };
 }
