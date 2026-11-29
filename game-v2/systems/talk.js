@@ -14,6 +14,11 @@ export function createTalk(engine) {
   const ink = hex(layout.ink);
   let openFlag = false;
   let handles = [];
+  // The face holds still through a conversation (step 877; the author, 29 Nov): with measure.stick_ms set, the box keeps its top
+  // (null: none yet) while each new say or choose opens within stick_ms of the last box closing; it may grow taller, never shorter.
+  let stickTop = null;
+  let closedAt = -Infinity;
+  const sticks = () => measure.stick_ms != null;
 
   function destroyAll() {
     for (const h of handles) h.destroy();
@@ -23,6 +28,28 @@ export function createTalk(engine) {
   // One box at a time: a second say/choose would draw over the first and steal its keys.
   function claim() {
     if (openFlag) throw new Error('the talk box is already open');
+    if (!sticks() || engine.clock.now() - closedAt > measure.stick_ms) stickTop = null;
+  }
+
+  /** Mark the box closed (the start of the stick_ms window). */
+  function closed() {
+    closedAt = engine.clock.now();
+  }
+
+  /** The speaker's name and whether a face is drawn, for a page said by `who`. */
+  function speakerOf(page, who) {
+    const isNarration = page !== null && typeof page === 'object';
+    if (isNarration || !who) return { name: null, hasFace: false };
+    const speaker = who === cast.hero.id ? cast.hero : cast.people[who];
+    if (!speaker) throw new Error('unknown person: "' + who + '"');
+    return { name: speaker.short || speaker.name, hasFace: Boolean(speaker.portrait) };
+  }
+
+  /** The top a page's box needs (as drawPage would draw it alone). */
+  function topOf(page, who, replies = []) {
+    const { name, hasFace } = speakerOf(page, who);
+    const text = page !== null && typeof page === 'object' ? page.text : (page || '');
+    return fitPage({ name, text, replies, face: hasFace }, measure).top;
   }
 
   /** The (i) help tab above the box (layouts talk.help): a dark tab, a gold disc with its letter, the rows. */
@@ -69,8 +96,13 @@ export function createTalk(engine) {
       await engine.screen.loadImage(faceKey, speaker.portrait + '-' + moodVal + '.png');
     }
 
-    const top = fit.top;
-    const h = fit.height;
+    // With stick_ms, the box keeps the conversation's top (or grows taller): its bottom stays at measure.bottom.
+    let top = fit.top;
+    if (sticks()) {
+      if (stickTop != null) top = Math.min(top, stickTop);
+      stickTop = top;
+    }
+    const h = sticks() ? measure.bottom - top : fit.height;
 
     // Determine if this is a game-message page (no speaker).
     const isGame = !speaker;
@@ -229,6 +261,8 @@ export function createTalk(engine) {
     };
     engine.input.push(mode);
     openFlag = true;
+    // Every page of this say at the tallest one's top, so the face holds still from page to page.
+    if (sticks()) for (const page of pages) stickTop = Math.min(stickTop ?? Infinity, topOf(page, who));
 
     let threw = false;
     try {
@@ -247,6 +281,7 @@ export function createTalk(engine) {
       destroyAll();
       engine.input.pop(mode);
       openFlag = false;
+      closed();
     }
     return picked;
   }
@@ -297,6 +332,7 @@ export function createTalk(engine) {
       destroyAll();
       engine.input.pop(mode);
       openFlag = false;
+      closed();
     }
   }
 
