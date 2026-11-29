@@ -102,7 +102,7 @@ dialog::backdrop{background:rgba(10,16,10,.55)}
 </style>
 <div class="wrap">
   <h1 id="h1">Story Tree</h1>
-  <p class="lede">Made by tools/story/storytree.py from the game's compiled story, nothing typed by hand. One column per mission, in the order they begin, after what belongs to no mission; inside each, what leads in, how it starts, what happens during, how it ends and what comes after. The thick line is what the main quest needs; point at a card to see what it needs and what it opens. Click a card for every line in it, in the game's boxes.</p>
+  <p class="lede">Made by tools/story/storytree.py from the game's compiled story, nothing typed by hand. Read it left to right like the game: each column is a moment that moves the story on, and under it everything that moment opens (people with new things to say, things to look at, side missions, fights). Something stays open once it opens. The thick line is the main path; point at a card to see what it needs and what it opens. Click a card for every line in it, in the game's boxes.</p>
   <div class="bar">
     <input id="q" type="search" placeholder="Find a word anywhere in the story" aria-label="Search the story">
     <label><input id="mainonly" type="checkbox"> Main path only</label>
@@ -133,13 +133,13 @@ const ck = document.getElementById("check");
 ck.textContent = DATA.check.missing.length ? `Self-check: ${DATA.check.missing.length} of ${DATA.check.lines} lines of the story are on no card (a bug in the tool).` : `Self-check: all ${DATA.check.lines} lines of the story are on the page.`;
 if (DATA.check.missing.length) ck.classList.add("bad");
 const board = document.getElementById("board"), scroller = document.getElementById("scroller");
-const CW = 216, NW = 184, NH = 62, GAP = 12, PADX = 16, HEAD = 64, SEC = 30;
+const CW = 216, NW = 184, NH = 62, GAP = 12, PADX = 16, HEAD = 84, SEC = 30;
 const pos = {}; let H = 0;
 DATA.columns.forEach((col, ci) => {
   const x = ci * CW + PADX;
   const band = document.createElement("div"); band.className = "col"; band.style.left = (ci * CW) + "px"; band.style.width = CW + "px"; board.appendChild(band);
   const h = document.createElement("div"); h.className = "colhead"; h.style.left = x + "px"; h.style.width = NW + "px";
-  h.innerHTML = `${esc(col.kind || "no mission")}<b>${esc(col.title)}</b>`; board.appendChild(h);
+  h.innerHTML = `${esc(col.kind)}<b>${esc(col.title)}</b>`; board.appendChild(h);
   let y = HEAD;
   for (const sec of col.sections) {
     const t = document.createElement("div"); t.className = "sechead"; t.style.left = x + "px"; t.style.top = (y + 8) + "px"; t.style.width = NW + "px"; t.textContent = sec.title; board.appendChild(t);
