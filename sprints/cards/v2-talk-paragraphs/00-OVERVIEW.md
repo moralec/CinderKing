@@ -1,4 +1,4 @@
-# Card V2TP: a talk page is at most two flush paragraphs, with a gap (one step: core/textfit.js, systems/talk.js)
+# Card V2PG: a talk page is at most two flush paragraphs, with a gap (one step: core/textfit.js, systems/talk.js)
 
 The author, 29 Nov, choosing option D of the mock (https://claude.ai/artifact/1occhiYmGakXEPDVo5FYoW): "lets move to Flush with a
 gap, but keep all conversations maximum two paragraphs. for longer ones e.g mabel fenn, we join so its 2x Flowing".

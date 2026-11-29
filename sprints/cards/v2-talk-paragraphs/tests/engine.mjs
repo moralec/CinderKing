@@ -1,4 +1,4 @@
-// engine.mjs - an Engine (D0) for the Node step tests of this card (V2TP), on the BUILD FOLDER's own data (data/ as main.js part 2 reads
+// engine.mjs - an Engine (D0) for the Node step tests of this card (V2PG), on the BUILD FOLDER's own data (data/ as main.js part 2 reads
 // it: every file of game.json, the first pack, `items` as one table id -> item), a fresh State from core/state.js, real dice
 // (core/rng.js), and stand-ins that record what they are asked: screen, draw, text (6 px a letter), input, hud, talk,
 // actors.setOutfit, triggers.fire. Used by the step tests; never by game code.

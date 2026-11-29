@@ -1315,6 +1315,20 @@
   "start_dir": "/home/moralec/Work/CinderKing/game-v2"
  },
  {
+  "round": "V2PG",
+  "folder": "v2-talk-paragraphs",
+  "theme": "engine v2: the talk box in at most two flush paragraphs with a gap (core/textfit.js paragraphRows, systems/talk.js)",
+  "steps": [
+   888
+  ],
+  "needs": [],
+  "check": "node plans/v2-talk-paragraphs/tests/step-888.mjs",
+  "cap": 90,
+  "retries": 0,
+  "stop_on_fail": true,
+  "start_dir": "/home/moralec/Work/CinderKing/game-v2"
+ },
+ {
   "round": "V2RC",
   "folder": "v2-reach",
   "theme": "engine v2: A acts on what the arrow points at; A on a door enters; doors from the cells beside (systems/reach.js, hint.js, walk.js)",

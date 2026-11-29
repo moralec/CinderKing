@@ -95,7 +95,7 @@ Reference:
      // With the face, the name (when there is one) takes one of the rows beside it; a nameless page keeps them all.
      const besideRows = withFace ? measure.rows_beside - (name ? 1 : 0) : 0;
 -    const textRows = rows(text, cols, colsWide, besideRows, true);
-+    // At most two flush paragraphs, `measure.gap` pixels between them (card V2TP)
++    // At most two flush paragraphs, `measure.gap` pixels between them (card V2PG)
 +    const textRows = paragraphRows(text, cols, colsWide, besideRows);
  
      // Build result rows: name first, then text rows
@@ -116,7 +116,7 @@ Reference:
      // For game messages, always at wide_x.
      const nameInk = name != null && layout.name_ink ? hex(layout.name_ink) : ink;
      const isHero = who === cast.hero.id;
-+    // Each row's y: rows `row` apart, plus `measure.gap` above the second paragraph (card V2TP: at most two flush paragraphs)
++    // Each row's y: rows `row` apart, plus `measure.gap` above the second paragraph (card V2PG: at most two flush paragraphs)
 +    const gapPx = measure.gap || 0;
 +    const rowY = [];
 +    fit.rows.reduce((y, row, i) => { const at = y + (row.gap ? gapPx : 0); rowY[i] = at; return at + measure.row; }, top + layout.text_y);

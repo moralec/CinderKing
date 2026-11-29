@@ -1,4 +1,4 @@
-# Card V2TP's data (run from the build folder, BEFORE the card is queued):  python3 <card>/data-proposal/install.py
+# Card V2PG's data (run from the build folder, BEFORE the card is queued):  python3 <card>/data-proposal/install.py
 # Adds layouts.talk.measure.gap = 5: the pixels between a talk page's two paragraphs (about half a row of 11; the author, 29 Nov,
 # option D "Flush, with a gap"). An existing gap is left as it is. Keeps the file's indent. Harmless before the card lands: today's
 # engine never reads it.
