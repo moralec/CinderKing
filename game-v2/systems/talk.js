@@ -144,6 +144,10 @@ export function createTalk(engine) {
     // For game messages, always at wide_x.
     const nameInk = name != null && layout.name_ink ? hex(layout.name_ink) : ink;
     const isHero = who === cast.hero.id;
+    // Each row's y: rows `row` apart, plus `measure.gap` above the second paragraph (card V2PG: at most two flush paragraphs)
+    const gapPx = measure.gap || 0;
+    const rowY = [];
+    fit.rows.reduce((y, row, i) => { const at = y + (row.gap ? gapPx : 0); rowY[i] = at; return at + measure.row; }, top + layout.text_y);
     if (isGame && G) {
       // Game message: process all rows together so brackets spanning rows work correctly.
       const ink = hex(G.ink);
@@ -152,8 +156,8 @@ export function createTalk(engine) {
       let offset = 0;
       let inBracket = false;
       fit.rows.forEach((row, i) => {
-        const x = rowXForIndex(i) + (row.indent ? layout.indent : 0);
-        const y = top + layout.text_y + i * measure.row;
+        const x = rowXForIndex(i);
+        const y = rowY[i];
         const rowText = row.text;
         // Determine bracket state at start of this row.
         // Walk the full text up to this row's start to find bracket state.
@@ -203,15 +207,15 @@ export function createTalk(engine) {
     } else {
       fit.rows.forEach((row, i) => {
         // For hero (Rowan) with face, rows beside face start at wide_x; others at text_x.
-        const x = (fit.face && i < measure.rows_beside && !isHero ? layout.text_x : layout.wide_x) + (row.indent ? layout.indent : 0);
-        handles.push(engine.text.write('box', x, top + layout.text_y + i * measure.row, row.text, { ink: i === 0 && name != null ? nameInk : ink }));
+        const x = fit.face && i < measure.rows_beside && !isHero ? layout.text_x : layout.wide_x;
+        handles.push(engine.text.write('box', x, rowY[i], row.text, { ink: i === 0 && name != null ? nameInk : ink }));
       });
     }
 
     if (replies.length === 0) return null;
 
     // The head is whichever is taller, the face or the rows; the rule and replies sit under it.
-    const head = Math.max(fit.face ? measure.face : 0, fit.rows.length * measure.row);
+    const head = Math.max(fit.face ? measure.face : 0, fit.rows.length * measure.row + fit.rows.filter((r) => r.gap).length * gapPx);
     const base = top + measure.pad_top + head;
     const replyInk = isGame && G ? hex(G.ink) : hex(layout.rule.ink);
     handles.push(engine.draw.rect('box', layout.rule.x, base + layout.rule.gap, layout.rule.w, 1, isGame && G ? hex(G.ink) : hex(layout.rule.ink)));

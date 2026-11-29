@@ -85,10 +85,62 @@ export function rows(text, cols, colsWide, besideRows, hang = false) {
 }
 
 /**
+ * Lay a talk page out as at most two flush paragraphs (the author, 29 Nov: "Flush with a gap, but keep all conversations maximum
+ * two paragraphs. for longer ones ... we join so its 2x Flowing"). Sentences split as rows() splits them; one sentence is one
+ * paragraph, two are one each, three or more are joined into two at the sentence boundary that makes the two closest in letters
+ * (the earlier boundary on a tie). Each paragraph flows: words wrap where the row ends, no indent.
+ * @param {string} text
+ * @param {number} cols      letters in a row beside the face
+ * @param {number} colsWide  letters in a row under the face (or with no face)
+ * @param {number} besideRows rows that sit beside the face
+ * @returns {{text: string, indent: boolean, gap: boolean}[]}  gap: true on the first row of the second paragraph
+ */
+export function paragraphRows(text, cols, colsWide, besideRows) {
+  if (!text || text.trim() === '') return [];
+  const pieces = (text.match(/[^.!?]+[.!?]+["')]*|[^.!?]+$/g) || [text]).map((p) => p.trim()).filter((p) => p.length > 0);
+  if (pieces.length === 0) return [];
+  const sentences = [];
+  for (const piece of pieces) {
+    if (piece[0] >= 'a' && piece[0] <= 'z' && sentences.length > 0) sentences[sentences.length - 1] += ' ' + piece;
+    else sentences.push(piece);
+  }
+  let paragraphs;
+  if (sentences.length <= 2) {
+    paragraphs = sentences;
+  } else {
+    const len = (list) => list.join(' ').length;
+    let best = 1;
+    for (let k = 2; k < sentences.length; k++) {
+      const d = Math.abs(len(sentences.slice(0, k)) - len(sentences.slice(k)));
+      const b = Math.abs(len(sentences.slice(0, best)) - len(sentences.slice(best)));
+      if (d < b) best = k;
+    }
+    paragraphs = [sentences.slice(0, best).join(' '), sentences.slice(best).join(' ')];
+  }
+  const result = [];
+  paragraphs.forEach((para, p) => {
+    let line = '';
+    let first = true;
+    const limit = () => (result.length < besideRows ? cols : colsWide);
+    for (const word of para.split(/\s+/).filter((w) => w.length > 0)) {
+      if (line === '') line = word;
+      else if (line.length + 1 + word.length <= limit()) line += ' ' + word;
+      else {
+        result.push({ text: line, indent: false, gap: p > 0 && first });
+        first = false;
+        line = word;
+      }
+    }
+    if (line !== '') result.push({ text: line, indent: false, gap: p > 0 && first });
+  });
+  return result;
+}
+
+/**
  * Does a conversation page fit inside the talk box?
  * @param {{name: string|null, text: string, replies?: string[], face: boolean}} page
- * @param {{cols_beside: number, cols_wide: number, rows_beside: number, row: number, reply: number, face: number, pad_top: number, pad_bottom: number, pad_replies: number, min_height: number, bottom: number, top_min: number}} measure
- * @returns {{rows: {text: string, indent: boolean}[], face: boolean, height: number, top: number, fits: boolean}}
+ * @param {{cols_beside: number, cols_wide: number, rows_beside: number, row: number, reply: number, face: number, pad_top: number, pad_bottom: number, pad_replies: number, min_height: number, bottom: number, top_min: number, gap?: number}} measure
+ * @returns {{rows: {text: string, indent: boolean, gap?: boolean}[], face: boolean, height: number, top: number, fits: boolean}}
  */
 export function fitPage(page, measure) {
   const { name, text, replies, face: pageFace } = page;
@@ -101,7 +153,8 @@ export function fitPage(page, measure) {
     const colsWide = measure.cols_wide;
     // With the face, the name (when there is one) takes one of the rows beside it; a nameless page keeps them all.
     const besideRows = withFace ? measure.rows_beside - (name ? 1 : 0) : 0;
-    const textRows = rows(text, cols, colsWide, besideRows, true);
+    // At most two flush paragraphs, `measure.gap` pixels between them (card V2PG)
+    const textRows = paragraphRows(text, cols, colsWide, besideRows);
 
     // Build result rows: name first, then text rows
     const resultRows = [];
@@ -112,9 +165,10 @@ export function fitPage(page, measure) {
       resultRows.push(tr);
     }
 
-    // head = max(face height when drawn, total result rows × row)
+    // head = max(face height when drawn, total result rows × row + gaps)
     const totalRows = resultRows.length;
-    const head = Math.max(withFace ? measure.face : 0, totalRows * measure.row);
+    const gaps = resultRows.filter((r) => r.gap).length * (measure.gap || 0);
+    const head = Math.max(withFace ? measure.face : 0, totalRows * measure.row + gaps);
 
     // height
     let height;
