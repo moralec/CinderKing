@@ -258,6 +258,12 @@
   "keys_box": "A choose   B close",
   "look": "Look closer",
   "cancel": "Cancel",
-  "nothing": "Nothing here."
+  "nothing": "Nothing here.",
+  "keys_a": "A {verb}",
+  "keys_look": "START look closer",
+  "keys_b": "B {back}",
+  "keys_gap": "   ",
+  "back": "back",
+  "yes_no": "A yes   B no"
  }
 }

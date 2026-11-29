@@ -1260,6 +1260,7 @@
     "slot_fill": "#f0f0dc",
     "slot_edge": "#203020",
     "empty_fill": "#e4ead8",
-    "empty_edge": "#789070"
+    "empty_edge": "#789070",
+    "ask_cols": 37
   }
 }

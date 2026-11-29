@@ -1,0 +1,1 @@
+[{"id": "chunk-884", "file": "chunk-884.md", "feature": "engine-v2", "integration": false, "title": "pages/itemscreen.js: all inline (no options box: A acts, ask in the strip, START looks closer)", "touches": ["pages/itemscreen.js"], "test": "node plans/v2-item-inline/tests/step-884.mjs"}]

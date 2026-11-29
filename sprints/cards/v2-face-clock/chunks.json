@@ -1,0 +1,1 @@
+[{"id": "chunk-883", "file": "chunk-883.md", "feature": "engine-v2", "integration": false, "title": "systems/talk.js: the face sticks only with stick_ms and a clock", "touches": ["systems/talk.js"], "test": "node plans/v2-face-clock/tests/step-883.mjs"}]

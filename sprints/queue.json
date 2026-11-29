@@ -1269,5 +1269,33 @@
   "retries": 0,
   "stop_on_fail": true,
   "start_dir": "/home/moralec/Work/CinderKing/game-v2"
+ },
+ {
+  "round": "V2FC",
+  "folder": "v2-face-clock",
+  "theme": "engine v2: the face sticks only with stick_ms and a clock",
+  "steps": [
+   883
+  ],
+  "needs": [],
+  "check": "for t in plans/v2-face-clock/tests/step-*.mjs; do node $t || exit 1; done",
+  "cap": 60,
+  "retries": 0,
+  "stop_on_fail": true,
+  "start_dir": "/home/moralec/Work/CinderKing/game-v2"
+ },
+ {
+  "round": "V2IN",
+  "folder": "v2-item-inline",
+  "theme": "engine v2: the item screen inline (no options box; A acts, START looks closer, asks in the strip)",
+  "steps": [
+   884
+  ],
+  "needs": [],
+  "check": "for t in plans/v2-item-inline/tests/step-*.mjs; do node $t || exit 1; done",
+  "cap": 60,
+  "retries": 0,
+  "stop_on_fail": true,
+  "start_dir": "/home/moralec/Work/CinderKing/game-v2"
  }
 ]
