@@ -283,6 +283,146 @@ export function list(engine, rect, rows, opts) {
   };
 }
 
+/**
+ * textBlock(engine, rect, heading, text, opts) — heading with rule, wrapped text.
+ * rect is [x, y, w, h]; opts has {layer, gap, char, style}.
+ * Returns {rows, cut, destroy()}.
+ */
+export function textBlock(engine, rect, heading, text, opts) {
+  const [x, y, w, h] = rect;
+  const layer = opts && opts.layer ? opts.layer : 'page';
+  const layouts = engine.content.layouts;
+
+  const gap = opts && opts.gap !== undefined ? opts.gap : layouts.parts.row;
+  const char = opts && opts.char !== undefined ? opts.char : 8;
+
+  // Resolve style colours: missing ones default to layouts.parts.ink
+  let style = opts && opts.style ? opts.style : {};
+  const styleHeading = style.heading ? style.heading : layouts.parts.ink;
+  const styleRule = style.rule ? style.rule : layouts.parts.ink;
+  const styleInk = style.ink ? style.ink : layouts.parts.ink;
+
+  const handles = [];
+
+  // 1. Write heading
+  const headingHandle = engine.text.write(layer, x, y, heading, {ink: styleHeading, right: false});
+  handles.push(headingHandle);
+
+  // 2. Write rule under heading
+  const ruleHandle = engine.draw.rect(layer, x, y + gap - 2, w, 1, hexToNum(styleRule), 1);
+  handles.push(ruleHandle);
+
+  // Handle missing or empty text
+  if (!text || text.length === 0) {
+    return {
+      rows: 0,
+      cut: false,
+      destroy() {
+        for (const h of handles) { if (h.destroy) h.destroy(); }
+        handles.length = 0;
+      },
+    };
+  }
+
+  // Compute cols (letters per row) and max visible rows
+  const cols = Math.floor(w / char);
+  const max = Math.floor((h - gap - 2) / gap);
+
+  // Split text into lines by \n and build rows
+  const lines = text.split('\n');
+  const allRows = [];
+
+  for (let li = 0; li < lines.length; li++) {
+    const line = lines[li];
+
+    // Empty line from \n\n: creates an empty row
+    if (line === '') {
+      allRows.push('');
+      continue;
+    }
+
+    // Split line into words
+    const words = line.split(' ');
+    let currentRow = '';
+
+    for (let wi = 0; wi < words.length; wi++) {
+      const word = words[wi];
+
+      // Single word longer than cols: cut into pieces
+      if (word.length > cols) {
+        // Flush current row first
+        if (currentRow !== '') {
+          allRows.push(currentRow);
+          currentRow = '';
+        }
+        // Cut word into pieces
+        let remaining = word;
+        while (remaining.length > 0) {
+          const piece = remaining.slice(0, cols);
+          allRows.push(piece);
+          remaining = remaining.slice(piece.length);
+        }
+      } else {
+        // Try to fit word on current row
+        const testRow = currentRow === '' ? word : currentRow + ' ' + word;
+        if (testRow.length <= cols) {
+          currentRow = testRow;
+        } else {
+          // Start new row
+          if (currentRow !== '') {
+            allRows.push(currentRow);
+          }
+          currentRow = word;
+        }
+      }
+    }
+
+    // Flush remaining
+    if (currentRow !== '') {
+      allRows.push(currentRow);
+    }
+  }
+
+  let cut = false;
+  const rows = [];
+
+  for (let ri = 0; ri < allRows.length; ri++) {
+    if (ri < max) {
+      rows.push(allRows[ri]);
+    } else {
+      cut = true;
+      break;
+    }
+  }
+
+  if (cut && rows.length > 0) {
+    // Truncate last row text: cut to cols-3 chars, remove trailing spaces, add "..."
+    const lastRow = rows[rows.length - 1];
+    const truncated = lastRow.slice(0, cols - 3);
+    const trimmed = truncated.replace(/\s+$/, '');
+    rows[rows.length - 1] = trimmed + '...';
+  }
+
+  // Write text rows
+  const firstRowY = y + gap + 2;
+  for (let ri = 0; ri < rows.length; ri++) {
+    const rowText = rows[ri];
+    if (rowText === '') continue; // empty rows: counted but nothing written
+    const rowY = firstRowY + ri * gap;
+    const handle = engine.text.write(layer, x, rowY, rowText, {ink: styleInk, right: false});
+    handles.push(handle);
+  }
+
+  return {
+    rows: rows.length,
+    cut: cut,
+    destroy() {
+      for (const h of handles) { if (h.destroy) h.destroy(); }
+      handles.length = 0;
+    },
+  };
+}
+
 // Convert a colour '#rrggbb' (as layouts.json writes them) to a number 0xRRGGBB. Anything else throws naming it (D0): 'red' was
 // read as 0xed and a missing colour as black, with no word.
 function hexToNum(s) {
