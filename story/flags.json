@@ -396,6 +396,12 @@
     "staging": "talks: pella's notice [Pella's last cider] (story/drafts/TALKS.md)"
    },
    "what": "Pella has given Rowan cider 3 of 3 while he was hurt in Rats in the Kettle (heals in full)"
+  },
+  "left-for-thornwood": {
+   "set_by": {
+    "staging": "events.cover.at: the gate on brindlemere's east road (card V2GD)"
+   },
+   "what": "Rowan has left Brindlemere by the east road after Maren's mission: the Chapter 1 cover was shown, the Prologue is over"
   }
  }
 }

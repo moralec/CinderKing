@@ -114,7 +114,11 @@ STAGING = {"P": {
                                   "once": True}},
         # CK-126, approved 28 Nov (prologue review): rats common, a fox (SRD Jackal) and a stray dog (SRD Mastiff) now and then
         "encounters": {"map": "brindlemere", "foes": ["rat", "rat", "rat", "fox", "stray-dog"], "backdrop": "town"},
-        "cover": {"cover": "ch1"},
+        # the Chapter 1 cover is the milestone of leaving Brindlemere by the east road once Maren has sent Rowan (the author,
+        # 30 Nov: "it should wait until he leaves the area to the graveyard area. That is the milestone"); a gate that runs commands
+        # (card V2GD) between the closed road and its honest end
+        "cover": {"cover": "ch1", "at": {"map": "brindlemere", "exit": "east", "after": "stage:the-restless-crypt:1-5",
+                                         "flag": "left-for-thornwood"}},
     },
     # stage 2 starts as Rowan steps out with his father's gear (PROLOGUE-THREE-STAGES.md): the mission switched on, unseen (stage 0:
     # "Quest added" shows when Pella hands it over at the well, its first advance)
@@ -598,7 +602,7 @@ class Emitter:
                     tl = next((t for t in talks.get(g["giver"], []) if t.get("when") == f"stage:{qid}:0"), None)
                     if tl is None:
                         self.errors.append(f"scenes[{sc['scene']}].gives_quest.{qid}: {g['giver']} has no stage-0 talk to end with the cover")
-                    else:
+                    elif not st["events"]["cover"].get("at"):
                         tl["do"].append({"cover": st["events"]["cover"]["cover"]})
                 for qid, g in (sc.get("gives_quest") or {}).items():
                     self.became(sc["scene"], f"{qid} turned on in scenes.p6-night; {g['giver']} hands it over at stage 0")
@@ -640,6 +644,16 @@ class Emitter:
                 if first and th.get("roads"):
                     e["who"], e["mood"] = th["who"], th["mood"]
                 gates.append(e)
+        cat = (st["events"].get("cover") or {}).get("at")
+        if cat:
+            idx = [i for i, g in enumerate(gates) if g["map"] == cat["map"] and g["exit"] == cat["exit"]]
+            if not idx:
+                self.errors.append(f"cover.at: no gate on {cat['map']}#{cat['exit']}")
+            else:
+                gates[idx[0]]["until"] = cat["after"]
+                gates.insert(idx[0] + 1, {"map": cat["map"], "exit": cat["exit"], "until": cat["flag"],
+                                          "do": [{"cover": st["events"]["cover"]["cover"]}, {"set-flag": cat["flag"]}]})
+                self.became(0, f"the cover \"{st['events']['cover']['cover']}\" on leaving {cat['map']} by the {cat['exit']} road, after {cat['after']}")
         if gates:
             self.became(0, f"gates: {', '.join(g['exit'] + ' until ' + g['until'] for g in gates)}")
         locks = []
@@ -1982,7 +1996,8 @@ def player_strings(pack, items=None, books=None):
         out.append((f"journal[{i}].text", e["text"]))
     for key in ("gates", "locks"):
         for i, e in enumerate(pack.get(key) or []):
-            out.append((f"{key}[{i}].line", e["line"]))
+            if e.get("line"):       # a gate that runs commands has none (card V2GD)
+                out.append((f"{key}[{i}].line", e["line"]))
     for k, d in (pack.get("doors") or {}).items():
         line = d.get("line")
         out.append((f"doors.{k}.line", line["new"] if isinstance(line, dict) else line))
@@ -2341,8 +2356,9 @@ def validate(pack, ctx, items=None):
         cond(e.get("when"), f"journal[{i}].when")
     for i, g in enumerate(pack["gates"]):
         P = f"gates[{i}]"
-        if set(g) - {"map", "exit", "to", "block", "until", "line", "who", "mood"} or not {"map", "exit", "until", "line"} <= set(g):
-            E.append(f"{P}: map, exit, to, block, until, line")
+        if set(g) - {"map", "exit", "to", "block", "until", "line", "who", "mood", "do"} or not {"map", "exit", "until"} <= set(g) \
+                or not (g.get("line") or g.get("do")):
+            E.append(f"{P}: map, exit, to, block, until, and a line or do")
         m = ctx.maps.get(g.get("map"))
         if m and m.get("tmj") and g.get("exit") not in m["exits"]:
             E.append(f"{P}: no exit \"{g.get('exit')}\" on {g.get('map')}")

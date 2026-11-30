@@ -173,11 +173,13 @@ class Pack(unittest.TestCase):
                          ["What's that noise downstairs?", "Anything to eat?", "See you, Pella"])
         maren = self.pack["talks"]["elder-maren"][-1]
         self.assertTrue(maren["turn"] and "when" not in maren)
-        self.assertEqual(sorted(g["exit"] for g in self.pack["gates"]), ["east", "east", "north", "south", "west"])
+        self.assertEqual(sorted(g["exit"] for g in self.pack["gates"]), ["east", "east", "east", "north", "south", "west"])
         # the east road: the first gate (Scene 0, until chapter-1) owns the road's end and the drawn gate; the second (Scene 7,
         # until chapter-2) is the Prologue's honest end, a line only
         east = [g for g in self.pack["gates"] if g["exit"] == "east"]
-        self.assertEqual([(g["until"], "to" in g, "block" in g) for g in east], [("chapter-1", True, True), ("chapter-2", False, False)])
+        self.assertEqual([(g["until"], "to" in g, "block" in g) for g in east], [("stage:the-restless-crypt:1-5", True, True), ("left-for-thornwood", False, False), ("chapter-2", False, False)])
+        # the author, 30 Nov: the cover is the milestone of leaving by the east road, not the end of Maren's talk (card V2GD)
+        self.assertEqual(east[1]["do"], [{"cover": "ch1"}, {"set-flag": "left-for-thornwood"}])
         self.assertEqual(self.pack["doors"]["*"]["line"], {"new": "Nobody home."})
         self.assertEqual(self.pack["encounters"][0]["when"], "armed")
 
@@ -269,12 +271,12 @@ class Pack(unittest.TestCase):
         self.assertEqual(s[-1], {"say": ["Morning. The storm's gone. Everything smells of wet grass."], "who": "rowan", "mood": "calm"})
         self.assertIn({"quest": "the-restless-crypt", "to": "on"}, s)
         m = self.talk("elder-maren", "stage:the-restless-crypt:0")
-        self.assertEqual(m["do"][-1], {"cover": "ch1"})
+        self.assertNotIn({"cover": "ch1"}, m["do"])            # the cover waits for the east road (the author, 30 Nov)
         self.assertEqual(m["do"][0]["give"], ["healing-draught"])
         self.assertEqual(self.talk("mabel-fenn", "morning")["greet"], ["Did you hear it? The bell? Half the village was up."])
         self.assertEqual(self.talk("orwyn", "morning")["greet"][0], "Morning, lad. You heard it too, then.")
         east = next(g for g in self.pack["gates"] if g["exit"] == "east")
-        self.assertEqual((east["until"], east["block"]), ("chapter-1", "east-gate"))
+        self.assertEqual((east["until"], east["block"]), ("stage:the-restless-crypt:1-5", "east-gate"))
         self.assertEqual(self.pack["journal"][0]["when"], "stage:the-restless-crypt:1")
 
     def test_the_cellar_three_stages(self):
@@ -426,8 +428,10 @@ class Pack(unittest.TestCase):
         self.assertEqual(r.journal_now(), "I heard a bell in the night, from Thornwood. Orwyn said we would go fishing this morning.")
         self.assertEqual(r.gate("east"), self.pack["gates"][0]["line"])
         r.talk("elder-maren")                                    # the hand-over of The Restless Crypt
+        self.assertEqual(r.covers, ["prologue"])                 # the mission alone does not end the Prologue
+        self.assertEqual(r.gate("east"), "ran")                  # leaving by the east road: the Chapter 1 cover
         self.assertEqual(r.covers, ["prologue", "ch1"])
-        self.assertIsNone(r.gate("east"))                        # chapter-1: the east road opens
+        self.assertEqual(r.gate("east"), [g for g in self.pack["gates"] if g["exit"] == "east"][2]["line"])   # then the road's honest end
         self.assertIsNotNone(r.gate("north"))
         self.assertTrue(r.journal_now().startswith("The Thornwood bell rang last night."))
         self.assertEqual(r.talk("pella-thrushcombe")[0], "Back behind my own bar, thanks to you. That ham is avenged.")   # her done talk
@@ -690,8 +694,14 @@ class Runner:
         return self.trigger("enter", lambda t: t["map"] == mid and t.get("from") in (None, frm))
 
     def gate(self, exit_):
-        g = next(g for g in self.p["gates"] if g["exit"] == exit_)
-        return None if self.ok(g["until"]) else g["line"]
+        """The first closed gate of the exit answers: its line, or it runs its commands ("ran"; card V2GD); None if all open."""
+        for g in self.p["gates"]:
+            if g["exit"] == exit_ and not self.ok(g["until"]):
+                if g.get("do"):
+                    self.run(g["do"])
+                    return "ran"
+                return g["line"]
+        return None
 
     def door(self, ref):
         for lk in self.p["locks"]:
