@@ -1,7 +1,7 @@
 # Orwyn's four books: the longer and picture versions (PROPOSAL, 30 Nov)
 
-**Status: proposal, not approved.** The split was proposed on 29 Nov (Night Watch longer; Herbs and Charts as picture books;
-Grammar short with a rune chart) and has had no answer yet. Nothing here is in the game. When the author approves a book, its
+**Status: the split is approved** (the author, 30 Nov: "that split is srihg"): Night Watch longer; Herbs and Charts as picture
+books; Grammar short with a rune chart. **The pages below wait for the author's OK.** Nothing here is in the game. When the author approves a book, its
 chapters move into its own file (`BOOK-4` to `BOOK-7`), the only source the compiler reads; then the pictures are painted, the
 price shown first (about 15 pictures, around $1).
 

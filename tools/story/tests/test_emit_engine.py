@@ -256,6 +256,13 @@ class Pack(unittest.TestCase):
         bed = self.thing("bed")["says"][0]
         self.assertEqual((bed["when"], bed["do"][-1]["ask"], bed["do"][-1]["choice"][0]["do"]), (night, "Sleep now?", [{"run": "p6-night"}]))
 
+    def test_patches_the_east_gate_open(self):
+        # card V2MP (the author, 30 Nov: "This is approved"): the open gate shows while the east gate's own until holds
+        gate = next(g for g in self.pack["gates"] if g.get("block") == "east-gate")
+        self.assertEqual(self.pack["patches"], [{"map": "brindlemere", "id": "east-gate-open",
+                                                 "image": "assets/patches/brindlemere-east-gate-open.png", "at": [910, 158],
+                                                 "when": gate["until"]}])
+
     def test_scene6_the_night_and_the_bell(self):
         s = self.pack["scenes"]["p6-night"]
         # the three bells ring inside the storm-night vista now (card V2VS, data/vistas.json), with the rain and flashes over it

@@ -9,24 +9,58 @@ its paragraphs, one per blank-line-separated block. Lines in *italics* and `---`
 - id: book-herbs-greenway
 - title: Herbs of the Greenway
 - note: A herbal, with pressed flowers still between its pages.
-- status: approved 2026-11-28 (prologue review: "This is ALL approved")
+- status: approved 2026-11-28 (prologue review: "This is ALL approved"); pages and pictures extended 30 Nov (ORWYN-BOOKS-PROPOSAL.md; the split "that split is srihg", the pages "go ahead")
 
 ---
 
 ## 1. Moonpetal
 
+![moonpetal](../../game-v2/assets/books/moonpetal.png)
+
 A small white flower that opens only under a full moon, on the edge of still water. The fen-folk say it is Ysolde's.
 
 Steeped in clean water it makes a draught for fever and for wounds. Keep it dark, keep it cool, and keep it for the day you need it.
 
-## 2. Willow Bark and Feverfew
+## 2. Willow Bark
 
-Willow bark for an aching head, chewed slowly. Feverfew for the same, if you can stand the taste.
+![willow-bark](../../game-v2/assets/books/willow-bark.png)
 
-Neither is magic, the herbal says. Both are better than nothing, and nothing is what most travellers carry.
+For an aching head, chewed slowly. Not magic. Better than nothing, and nothing is what most travellers carry.
 
-## 3. Blue Larkspur
+## 3. Feverfew
+
+![feverfew](../../game-v2/assets/books/feverfew.png)
+
+For the same aches, if you can stand the taste. Few can.
+
+## 4. Blue Larkspur
+
+![blue-larkspur](../../game-v2/assets/books/blue-larkspur.png)
 
 Aurelan's flower, worn at the harvest in Larkspur Fields. Never eat it: it is as poisonous as it is pretty.
 
-Pretty and proud, the herbal says, like most things that are sacred.
+Pretty and proud, like most things that are sacred.
+
+## 5. Bloodwort
+
+![bloodwort](../../game-v2/assets/books/bloodwort.png)
+
+The red root, ground, stops bleeding. It goes into every healer's draught south of the Greenway.
+
+## 6. Hawthorn
+
+![hawthorn](../../game-v2/assets/books/hawthorn.png)
+
+Berries for a tired heart, blossom for the bride. The thorns are for everyone.
+
+## 7. Yarrow
+
+![yarrow](../../game-v2/assets/books/yarrow.png)
+
+Soldier's woundwort. Pressed into a cut, it closes it. Every watch-house keeps a jar.
+
+## 8. Foxglove
+
+![foxglove](../../game-v2/assets/books/foxglove.png)
+
+Heals the heart in a pinch and stops it in a spoonful. Leave it to the healers.

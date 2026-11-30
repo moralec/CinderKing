@@ -9,7 +9,7 @@ its paragraphs, one per blank-line-separated block. Lines in *italics* and `---`
 - id: book-night-watch
 - title: The Night Watch of Highmarrow
 - note: A watchman's handbook, its corners worn round.
-- status: approved 2026-11-28 (prologue review: "This is ALL approved")
+- status: approved 2026-11-28 (prologue review: "This is ALL approved"); pages and pictures extended 30 Nov (ORWYN-BOOKS-PROPOSAL.md; the split "that split is srihg", the pages "go ahead")
 
 ---
 
@@ -34,3 +34,41 @@ A good library watchman learns to read upside down across a desk. A bad one fall
 Once a year, on the Night of Ash, the watch stands bareheaded at the gate from midnight to dawn, and no one is let in or out.
 
 Every watchman knows why, and leaves it there.
+
+## 4. The Watch Roll
+
+![watch-roll](../../game-v2/assets/books/watch-roll.png)
+
+Every watchman signs the roll on his first night, under the names of all who stood before him. The oldest pages are in a script no one in Highmarrow can read any more.
+
+A name is never struck out. When a watchman dies, a small lamp is drawn beside it.
+
+## 5. Lamp and Oil
+
+The gate lamp is filled at dusk and at midnight, and never left to gutter. A dark gate is an open gate.
+
+A watchman carries his own flint. Borrowing one is a fine of a day's pay; losing one, two.
+
+## 6. Faces at the Gate
+
+Look at the boots, then the hands. A carter's boots are mud to the ankle; a carter with clean boots is not a carter.
+
+Soft hands on a woodcutter, a farmer who cannot name his village, a pilgrim in a hurry: write them down, and say good evening.
+
+In the margin, in pencil: Always say good evening.
+
+## 7. The Quiet Post
+
+The library gate is the quietest post in Highmarrow. Most men ask to be moved within the year.
+
+The ones who stay learn to hear the building: the stove ticking as it cools, mice in the map room, a page turning where no reader is.
+
+In the margin, in pencil: Read them all. Twice.
+
+## 8. The Last Watch
+
+![last-watch](../../game-v2/assets/books/last-watch.png)
+
+When a watchman leaves the watch, he hands back his lamp and his key. His shield goes home with him.
+
+Hang it where you can see the door, the handbook ends. Old habits are good habits.

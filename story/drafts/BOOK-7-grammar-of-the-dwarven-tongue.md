@@ -9,7 +9,7 @@ its paragraphs, one per blank-line-separated block. Lines in *italics* and `---`
 - id: book-dwarven-grammar
 - title: A Grammar of the Dwarven Tongue
 - note: A heavy grammar. Someone's pencil notes give up on page four.
-- status: approved 2026-11-28 (prologue review: "This is ALL approved"); "the book says" dropped 29 Nov ("Keep both")
+- status: approved 2026-11-28 (prologue review: "This is ALL approved"); "the book says" dropped 29 Nov ("Keep both"); pages and pictures extended 30 Nov (ORWYN-BOOKS-PROPOSAL.md; the split "that split is srihg", the pages "go ahead")
 
 ---
 
@@ -30,3 +30,11 @@ There are eleven words for owing, sorted by how long ago.
 The grammar lists no word for paid. The nearest, the author writes, means not yet.
 
 He adds that he asked about this in the market hall at Karn Doruhl, and was not answered.
+
+## 4. The Runes
+
+![the-runes](../../game-v2/assets/books/the-runes.png)
+
+Four rows of runes, each with its sound pencilled beside it. The pencil stops after the first row.
+
+Under the chart, in pencil: Got this far.

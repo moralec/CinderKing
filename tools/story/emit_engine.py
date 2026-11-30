@@ -30,7 +30,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
 
 PACK_KEYS = ["pack", "chapter", "title", "from", "flags", "start", "places", "talks", "things", "scenes", "triggers",
-             "quests", "journal", "gates", "locks", "doors", "lights", "encounters", "texts"]
+             "quests", "journal", "gates", "locks", "doors", "lights", "patches", "encounters", "texts"]
 
 # APPENDIX-A A9, used when game-v2/src/core/vocab.json does not exist yet (job T-00 writes it).
 VOCAB_DEFAULT = {
@@ -145,6 +145,10 @@ STAGING = {"P": {
             {"overlay": "morning"}, {"place": "rowan", "at": "rowan-house#bedside", "facing": "down"}, {"fade": "in"},
             {"loop": "birdsong"},
             {"say": Ref(7, "scene")}]},
+    # map patches (card V2MP): a picture over the map's ground while its gate is open. The east gate open, hidden behind the stone
+    # (the author, 30 Nov: "This is approved"); `gate` names the gate's block, and the patch shows while that gate's until holds
+    "patches": [{"map": "brindlemere", "id": "east-gate-open", "image": "assets/patches/brindlemere-east-gate-open.png",
+                 "at": [910, 158], "gate": "east-gate"}],
     "lights": [
         {"map": "brindlemere", "when": ["storm-night", "not:morning"], "overlay": "storm"},
         {"map": "rowan-house", "when": ["storm-night", "not:morning"], "overlay": "storm-indoor"},
@@ -724,6 +728,7 @@ class Emitter:
             "locks": locks,
             "doors": json.loads(json.dumps(st["doors"])),
             "lights": [dict(x) for x in st["lights"]],
+            "patches": self.patches(st, gates),
             "encounters": encounters,
             "texts": self.reader_books(),
         }
@@ -1873,6 +1878,18 @@ class Emitter:
         with open(f, "rb") as fh:
             head = fh.read(24)
         return {"src": f"assets/books/{slug}.png", "w": int.from_bytes(head[16:20], "big"), "h": int.from_bytes(head[20:24], "big")}
+
+    def patches(self, st, gates):
+        """The map patches (card V2MP): each STAGING patch with `when` = the until of the gate whose block it names."""
+        out = []
+        for p in st.get("patches") or []:
+            g = next((g for g in gates if g["map"] == p["map"] and g.get("block") == p["gate"]), None)
+            if not g:
+                self.errors.append(f"patches.{p['id']}: no gate with block {p['gate']} on {p['map']}")
+                continue
+            out.append({"map": p["map"], "id": p["id"], "image": p["image"], "at": list(p["at"]), "when": g["until"]})
+            self.became(0, f"the patch {p['id']} on {p['map']} shows while {g['until']}")
+        return out
 
     def reader_books(self):
         """The sheet's books in the reader's shape (card V2BR, pages/reader.js and core/bookpages.js): {id: {title, blurb,
