@@ -2,8 +2,10 @@
 
 *   **Author:** Claude, for the author (Carlos)
 *   **Date:** 2026-11-30
-*   **Status:** Brainstorm, step 1 of the Elephant & Goldfish flow. Revised 30 Nov after the author answered the eight questions
-    (see "Decisions" below). The design draft is [design.md](./design.md). No code or data was changed.
+*   **Status:** Brainstorm, step 1 of the Elephant & Goldfish flow. **Superseded in part, 30 Nov:** after the design's
+    review the author chose the smaller option, Alternative F ("lets take the smaller version now"). Section 3's
+    recommendation (entities, kinds and parts) and section 5's phases are no longer the plan; they are kept as the record.
+    The plan is [design.md](./design.md). Sections 1 and 2 (the evidence and the four shapes) still hold.
 *   **The ask:** the author, 30 Nov: "Next session: Start wiring the game in an engine style like Unreal?" (`docs/BACKLOG.md` §1)
 
 **How this brief was made.** The brainstorm skill is a conversation: it asks the author questions, then sends the idea to six
