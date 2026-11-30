@@ -5406,6 +5406,13 @@
      "kind": "ask",
      "text": "Approve the narration style as written: rules text in the SRD's own words (Armor Class, hit points, ability scores), world text the way a Dungeon Master narrates (second person, plain), never explaining the game, and the Start menu lines listed on the card?",
      "by": "claude"
+    },
+    {
+     "date": "2026-11-28 17:30",
+     "kind": "approve",
+     "text": "THis is ALL approved. Only one wask, not tips that tell the character how to do things. Those should be separate poputs.",
+     "by": "author",
+     "about": "prologue-review"
     }
    ]
   },
@@ -6044,6 +6051,13 @@
      "kind": "doing",
      "text": "Back to Under design (25 Nov): the behaviour is approved and stays; three elements need redoing for Brindlemere V2.0: (1) the animals redrawn in the library's crisp Retro Diffusion style (the painted sprites clash with V2.0); (2) their areas on the new map (no sheep field in V2.0: ducks on the pond, hens by the cottages, sheep by the north road?); (3) the smoother walk uses the new sheets' 4 walk frames, so it lands together with the 36 px people (CK-119) and Rowan redesign (CK-123).",
      "by": "migration"
+    },
+    {
+     "date": "2026-11-28 17:30",
+     "kind": "approve",
+     "text": "THis is ALL approved. Only one wask, not tips that tell the character how to do things. Those should be separate poputs.",
+     "by": "author",
+     "about": "prologue-review"
     }
    ]
   },
@@ -7254,6 +7268,12 @@
      "kind": "done",
      "text": "The box says what to do with it in Rowan's voice, from the item's data (e.g. the Brass Key: 'It should open Father's old chest by my bed.'), and what it did once used; 'Quest things stay in the bag.' goes. A version of CK-42 (built). Being written (plans/ck121-quest-item-note).",
      "by": "migration"
+    },
+    {
+     "date": "2026-11-28 20:24",
+     "kind": "approve",
+     "text": "Item card v3 (board/designs/item-card-v2/): Story (world's voice, longer; letters carry their words), Characteristics (D&D numbers incl. weight), Special features; no Rowan line, no cost (shop only); ochre parchment ground #e3cf9f with the item books' reds; painted icons for all. Author: '4 ocre parchment it is'",
+     "by": "author"
     }
    ]
   },
@@ -7461,6 +7481,19 @@
      "kind": "doing",
      "text": "Review with the author: a village at level 1 should give small, believable vermin: rats, a stray dog, a fox, a wasp swarm? Pick 3-4, weighted (common, uncommon).",
      "by": "migration"
+    },
+    {
+     "date": "2026-11-28 17:30",
+     "kind": "approve",
+     "text": "THis is ALL approved. Only one wask, not tips that tell the character how to do things. Those should be separate poputs.",
+     "by": "author",
+     "about": "prologue-review"
+    },
+    {
+     "date": "2026-11-28 17:30",
+     "kind": "note",
+     "text": "Wired 28 Nov: the wheat's foes are rat, rat, rat, fox (SRD Jackal, renamed; DCSS jackal tile warmed to fox orange, CC0), stray dog (SRD Mastiff, renamed; the hound portrait). Stats unchanged from the SRD.",
+     "by": "claude"
     }
    ]
   },
@@ -7610,6 +7643,12 @@
      "kind": "ask",
      "text": "To look at (25 Nov): all 36 areas painted (first picture: the atlas, each in its world position), each from the area's data (description, features, terrain, danger), its world-map cell and its chapter's cover as references, roads only at the middle of the sides with a neighbour (none towards Highmarrow), humble homes and grand landmarks. $2.26 for 33.",
      "by": "migration"
+    },
+    {
+     "date": "2026-11-28 18:45",
+     "kind": "approve",
+     "text": "THe inspiration pictures are approved but we will refine as we go place by place. But overall it looks good",
+     "by": "author"
     }
    ]
   },
@@ -8476,6 +8515,19 @@
      "kind": "ask",
      "text": "Open question: sounds (thunder, rain on the roof, the bell, birdsong). The game has no sound system yet (only battle effects); the Game Boy music round is planned for later. Either a small sound card now for these four, or the scenes ship silent and get sound in that round.",
      "by": "migration"
+    },
+    {
+     "date": "2026-11-28 17:30",
+     "kind": "approve",
+     "text": "THis is ALL approved. Only one wask, not tips that tell the character how to do things. Those should be separate poputs.",
+     "by": "author",
+     "about": "prologue-review"
+    },
+    {
+     "date": "2026-11-28 18:30",
+     "kind": "note",
+     "text": "28 Nov: the (i) help popup, option B approved by the author (\"B. A tab on top of the thought box\" / \"This is the option that is approved\"): a dark tab above Rowan's box with the (i) and what to press; one A closes both. Mockup board/designs/help-popup/.",
+     "by": "claude"
     }
    ]
   },
@@ -8839,7 +8891,14 @@
     "P"
    ],
    "slot": "T11",
-   "events": []
+   "events": [
+    {
+     "date": "2026-11-28 18:38",
+     "kind": "answer",
+     "text": "The morning after the storm, lets keep it simple. We can have differnet sound and thats it.  Maybe one or two simple additions.",
+     "by": "author"
+    }
+   ]
   },
   {
    "id": "CK-154",
@@ -8991,6 +9050,13 @@
      "kind": "ask",
      "text": "Rowan v3 (Retro Diffusion, approved in CK-142) is now in the new engine instead of the Gemini sheet that slipped in. Does he blend in with Maren and Orwyn now, or do you want a fresh Retro Diffusion pass with his grey wool tunic (row 4 shows a teal tunic and a dark cloak)?",
      "by": "claude"
+    },
+    {
+     "date": "2026-11-28 17:30",
+     "kind": "approve",
+     "text": "THis is ALL approved. Only one wask, not tips that tell the character how to do things. Those should be separate poputs.",
+     "by": "author",
+     "about": "prologue-review"
     }
    ],
    "now": [
@@ -9702,6 +9768,13 @@
      "kind": "note",
      "text": "28 Nov: wired, to review: the east road's honest end after Maren's mission (\"The road to Thornwood: Chapter 1. It is still being written, so for now the Prologue ends here.\"; card V2GT), the father's note Use line, battle shadows and a cellar backdrop for the Ham Thief (V2BL; board/designs/battle-v2/cellar-backdrop.png), five synthesized sounds (not listened to).",
      "by": "claude"
+    },
+    {
+     "date": "2026-11-28 17:30",
+     "kind": "approve",
+     "text": "THis is ALL approved. Only one wask, not tips that tell the character how to do things. Those should be separate poputs.",
+     "by": "author",
+     "about": "prologue-review"
     }
    ]
   },
@@ -9802,6 +9875,19 @@
      "kind": "doing",
      "text": "Book 1 with its 12 pictures is in the game (V2BR); the shelf page's redraw fix is on the GPU (V2BR2). Book 2's full draft waits for the author.",
      "by": "claude"
+    },
+    {
+     "date": "2026-11-28 17:30",
+     "kind": "approve",
+     "text": "THis is ALL approved. Only one wask, not tips that tell the character how to do things. Those should be separate poputs.",
+     "by": "author",
+     "about": "prologue-review"
+    },
+    {
+     "date": "2026-11-28 17:30",
+     "kind": "note",
+     "text": "Wired 28 Nov: book 2 with its 12 chapters and pictures; Maren's book 8, The Brindlemere Rolls (3 chapters, 3 woodcut pictures).",
+     "by": "claude"
     }
    ]
   },
@@ -9859,6 +9945,13 @@
      "kind": "note",
      "text": "28 Nov: wired, to review: Maren's cottage (painted room, her door leads in, the painting, the hearth and the ledger answer A; story/drafts/MAREN-COTTAGE.md, board/designs/maren-cottage/). Drafted, not wired: the eight keepsakes (story/drafts/KEEPSAKES.md), Maren inside in the morning, her book The Brindlemere Rolls (outline).",
      "by": "claude"
+    },
+    {
+     "date": "2026-11-28 17:30",
+     "kind": "approve",
+     "text": "THis is ALL approved. Only one wask, not tips that tell the character how to do things. Those should be separate poputs.",
+     "by": "author",
+     "about": "prologue-review"
     }
    ]
   }

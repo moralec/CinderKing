@@ -1,0 +1,1882 @@
+{
+ "about": "Board v3 (author approved the mock 27 Nov: \"Yes let's do it\"). Sections and their pieces (stable ids \"<section>/<piece>\"), each piece's own append-only events and the files it shows, and every card's piece. Labels are derived by build.py; never type one. Edit with card.py (move, piece events); board/RULES.md.",
+ "sections": [
+  {
+   "id": "game-systems",
+   "title": "Game systems",
+   "kind": "game",
+   "blurb": "The rules and screens every chapter uses.",
+   "pieces": [
+    {
+     "id": "game-systems/engine",
+     "title": "Engine v2 (our own lean engine)",
+     "files": [
+      "docs/design-records/engine-v2.md",
+      "docs/designs/engine-v2/DESIGN.md",
+      "docs/designs/engine-v2/APPENDIX-D-FILES.md"
+     ],
+     "events": [
+      {
+       "date": "2026-11-27 13:37",
+       "kind": "approve",
+       "text": "approved yes",
+       "by": "author"
+      },
+      {
+       "date": "2026-11-27 13:37",
+       "kind": "doing",
+       "text": "M0 starting: the suite moved to read v2 (T-01), the one-day spike, the 8 base files (DeepSeek + Claude); then the local model writes 31 files from Fable's specs, DeepSeek reviews",
+       "by": "claude"
+      },
+      {
+       "date": "2026-11-27 16:51",
+       "kind": "note",
+       "text": "27 Nov evening: core (11 files), base (8), walking (7) and gold committed and Opus-reviewed (3 reviews, walk review running); the suite plays v2 in headless Chrome (T-01: 2 pass, 103 waiting); full game data + a temporary walking page served for the author (dev/walk.html). On the GPU: talk A; queued talk B, pages A/B, battle, M4 wiring (one try per step, Opus writes a failed step).",
+       "by": "claude"
+      }
+     ]
+    },
+    {
+     "id": "game-systems/hud",
+     "title": "Screen & HUD",
+     "desc": "The play screen, the status bar, how maps and people are drawn (the engine).",
+     "events": []
+    },
+    {
+     "id": "game-systems/controls",
+     "title": "Controls",
+     "desc": "Keys, buttons, and the lines that tell you which to press.",
+     "events": []
+    },
+    {
+     "id": "game-systems/conversations",
+     "title": "Conversations",
+     "desc": "Dialogue boxes, choices, finds and the wording of every line.",
+     "events": []
+    },
+    {
+     "id": "game-systems/menus",
+     "title": "Menus",
+     "desc": "Start, party, gear, items, journal, save and map screens; the shop.",
+     "events": []
+    },
+    {
+     "id": "game-systems/battle",
+     "title": "Battle",
+     "desc": "The fight screen, its menu, narration and boss fights.",
+     "events": []
+    },
+    {
+     "id": "game-systems/gear",
+     "title": "Items & gear rules",
+     "desc": "What items do, what Rowan can wear, his numbers.",
+     "events": []
+    },
+    {
+     "id": "game-systems/quests",
+     "title": "Quests & journal",
+     "desc": "How quests are given, tracked and closed.",
+     "events": []
+    },
+    {
+     "id": "game-systems/world",
+     "title": "World rules",
+     "desc": "The general gate mechanism, rest, defeat, danger and who stands where. Each chapter's own roadblocks are in its Gates piece.",
+     "note": "Only the general mechanism lives here; each chapter's own gates and roadblocks are in that chapter's Gates piece.",
+     "events": []
+    },
+    {
+     "id": "game-systems/economy",
+     "title": "Economy",
+     "desc": "Gold, prices and rewards.",
+     "events": []
+    },
+    {
+     "id": "game-systems/sound",
+     "title": "Sound engine",
+     "desc": "Music and sound effects, Game Boy style.",
+     "events": []
+    },
+    {
+     "id": "game-systems/title",
+     "title": "Title, opening & ending",
+     "desc": "The title screen, New game / Continue, the end card and credits, back to the title.",
+     "events": []
+    }
+   ]
+  },
+  {
+   "id": "look-and-world",
+   "title": "Look & world",
+   "kind": "game",
+   "blurb": "One look for every map, person, animal and tree.",
+   "pieces": [
+    {
+     "id": "look-and-world/style",
+     "title": "Style guide & size rule",
+     "desc": "The art style, outlines, and the world sized to Rowan.",
+     "events": []
+    },
+    {
+     "id": "look-and-world/rowan",
+     "title": "Rowan",
+     "desc": "The hero: walk sheets, outfits, battle sprite, idles.",
+     "events": []
+    },
+    {
+     "id": "look-and-world/characters",
+     "title": "Characters & portraits",
+     "desc": "The people, foes and their menu faces.",
+     "events": []
+    },
+    {
+     "id": "look-and-world/buildings",
+     "title": "Buildings",
+     "desc": "Houses and landmarks, per region.",
+     "events": []
+    },
+    {
+     "id": "look-and-world/animals",
+     "title": "Animals & props",
+     "desc": "Creatures and objects, per region.",
+     "events": []
+    },
+    {
+     "id": "look-and-world/trees",
+     "title": "Trees & ground",
+     "desc": "Trees, water, shorelines, ground tiles.",
+     "events": []
+    },
+    {
+     "id": "look-and-world/covers",
+     "title": "Covers",
+     "desc": "Chapter covers and title cards.",
+     "events": []
+    },
+    {
+     "id": "look-and-world/art-library",
+     "title": "Art library",
+     "desc": "Every art piece made, with its prompt, size, cost and licence (art/library/).",
+     "events": []
+    },
+    {
+     "id": "look-and-world/world-map",
+     "title": "World map & area paintings",
+     "desc": "The world map and the painting behind each of the 36 areas.",
+     "events": []
+    }
+   ]
+  },
+  {
+   "id": "story-bible",
+   "title": "Story bible",
+   "kind": "game",
+   "blurb": "What the world is, written down once.",
+   "pieces": [
+    {
+     "id": "story-bible/lore",
+     "title": "Lore",
+     "desc": "History, gods, factions; a reason for every place.",
+     "files": [
+      "story/LORE.md"
+     ],
+     "events": []
+    },
+    {
+     "id": "story-bible/chapter-plan",
+     "title": "Chapter plan",
+     "desc": "The whole story, chapter by chapter.",
+     "files": [
+      "story/CHAPTERS.md"
+     ],
+     "events": []
+    },
+    {
+     "id": "story-bible/books",
+     "title": "Books",
+     "desc": "The books on Rowan's shelf.",
+     "files": [
+      "story/BOOKS.md"
+     ],
+     "events": [
+      {
+       "date": "2026-11-26 16:50",
+       "kind": "approve",
+       "text": "yes that works",
+       "by": "author",
+       "about": "the last open point of the three books (session transcript 26 Nov): taking Orwyn's inscription and the margin winks out of Book 1, after Book 1 \"this is awesome\" (16:44), Book 2's margin notes removed and Book 3's \"very firm\" line cut at his word"
+      },
+      {
+       "date": "2026-11-26 16:50",
+       "kind": "done",
+       "text": "story/BOOKS.md, the three books, approved 26 Nov with the Prologue script (logs/2026-11-26.md: \"Books 2 and 3 approved, plain\"; CK-145: \"Books approved (plain, no notes; story/BOOKS.md)\"); the file last changed 26 Nov 16:50, the minute of the author's last word",
+       "by": "claude"
+      }
+     ]
+    },
+    {
+     "id": "story-bible/tales",
+     "title": "Tales",
+     "desc": "The world's history told by voices inside it.",
+     "files": [
+      "story/TALES.md"
+     ],
+     "events": [
+      {
+       "date": "2026-11-27 12:54",
+       "kind": "note",
+       "text": "Looked for the author's approval of story/TALES.md (board v3, 27 Nov): none found in board.json, logs/ or MEMORY.md. His words while the tales were drafted, 25 Nov (session transcript): \"This is super.\" (21:19, after piece 1 and the compendium) and \"Super with the story. This is adding a lot of depth\" (21:24). Those are reactions to drafts, not an approval of the file, so the piece stays Not started until he approves it.",
+       "by": "claude"
+      }
+     ]
+    },
+    {
+     "id": "story-bible/compendium",
+     "title": "Compendium",
+     "desc": "Places, temples, people, creatures: the encyclopedia.",
+     "files": [
+      "story/COMPENDIUM.md"
+     ],
+     "events": []
+    }
+   ]
+  },
+  {
+   "id": "tools",
+   "title": "Tools",
+   "kind": "game",
+   "blurb": "Machines that turn an approved reference into a working piece.",
+   "pieces": [
+    {
+     "id": "tools/script-compiler",
+     "title": "Script compiler",
+     "desc": "An approved scene becomes game data.",
+     "events": []
+    },
+    {
+     "id": "tools/map-machine",
+     "title": "Map machine",
+     "desc": "A painting and a size rule become an area map.",
+     "events": []
+    },
+    {
+     "id": "tools/card-machine",
+     "title": "Card machine",
+     "desc": "Cards, step pages and tests from a short brief.",
+     "events": []
+    },
+    {
+     "id": "tools/character-machine",
+     "title": "Character machine",
+     "desc": "A reference becomes a walk sheet and a face.",
+     "events": []
+    },
+    {
+     "id": "tools/item-machine",
+     "title": "Item & monster machine",
+     "desc": "Items and monsters with pictures and numbers.",
+     "events": []
+    },
+    {
+     "id": "tools/board",
+     "title": "The board itself",
+     "desc": "This page and the rules that keep it up to date.",
+     "files": [
+      "board/RULES.md"
+     ],
+     "events": []
+    }
+   ]
+  },
+  {
+   "id": "ship-it",
+   "title": "Ship it",
+   "kind": "game",
+   "blurb": "From a browser page to a game you can hold.",
+   "pieces": [
+    {
+     "id": "ship-it/320x240",
+     "title": "320x240",
+     "desc": "The game at 320x240, scaled in whole steps.",
+     "events": []
+    },
+    {
+     "id": "ship-it/handheld",
+     "title": "The handheld (Powerboat)",
+     "desc": "The ANBERNIC RG40XXV, through Powerboat.",
+     "events": []
+    },
+    {
+     "id": "ship-it/pc",
+     "title": "PC build",
+     "desc": "A PC executable.",
+     "events": []
+    },
+    {
+     "id": "ship-it/release",
+     "title": "Release",
+     "desc": "Credits, licences, the release itself.",
+     "events": []
+    }
+   ]
+  },
+  {
+   "id": "prologue",
+   "title": "Prologue",
+   "kind": "story",
+   "blurb": "A Small Place",
+   "pieces": [
+    {
+     "id": "prologue/plan",
+     "title": "Plan",
+     "slot": "T0",
+     "desc": "Done when: the sequence approved in words.",
+     "events": []
+    },
+    {
+     "id": "prologue/script",
+     "title": "Script",
+     "slot": "T1",
+     "desc": "Done when: each scene approved.",
+     "files": [
+      "story/PROLOGUE-SCRIPT.md"
+     ],
+     "events": []
+    },
+    {
+     "id": "prologue/cover",
+     "title": "Cover & chronicle",
+     "slot": "T2",
+     "desc": "Done when: cover picture and chronicle lines approved.",
+     "events": []
+    },
+    {
+     "id": "prologue/gates",
+     "title": "Gates",
+     "slot": "T3",
+     "desc": "Done when: which roads open and close, and why.",
+     "events": []
+    },
+    {
+     "id": "prologue/maps",
+     "title": "Maps",
+     "slot": "T4",
+     "desc": "One map per area. Done when: layout mock approved, on the size rule.",
+     "events": [
+      {
+       "date": "2026-11-27 19:44",
+       "kind": "note",
+       "text": "27 Nov night: author's playtest fixes in the four Prologue maps: purple fringes and shadows gone (one careful keyer), props that were enlarged 2x now native, the oak shield moved out from under the reeds (28,30), section-by-section visual inspection tool; before/after crops in board/designs/map-fixes/ (README.md). Left: Kettle stairs, a dim clay pot, woodpile over the road, Fenn's doorstep, Orwyn's nets (may read as hanging cloth).",
+       "by": "claude"
+      }
+     ]
+    },
+    {
+     "id": "prologue/interiors",
+     "title": "Interiors",
+     "slot": "T5",
+     "desc": "Done when: room mocks approved.",
+     "events": []
+    },
+    {
+     "id": "prologue/characters",
+     "title": "Characters",
+     "slot": "T6",
+     "desc": "Done when: sheets and faces approved.",
+     "events": []
+    },
+    {
+     "id": "prologue/animals",
+     "title": "Animals & props",
+     "slot": "T7",
+     "desc": "Done when: sprites and behaviour approved.",
+     "events": []
+    },
+    {
+     "id": "prologue/encounters",
+     "title": "Encounters",
+     "slot": "T8",
+     "desc": "Done when: monster list and rates approved.",
+     "events": []
+    },
+    {
+     "id": "prologue/main-quest",
+     "title": "Main quest",
+     "slot": "T9",
+     "desc": "Done when: built from the script; a mock only for new UI.",
+     "events": []
+    },
+    {
+     "id": "prologue/side-quests",
+     "title": "Side quests",
+     "slot": "T10",
+     "desc": "Done when: hook and giver approved.",
+     "events": []
+    },
+    {
+     "id": "prologue/scenes",
+     "title": "Scene builds",
+     "slot": "T11",
+     "desc": "Done when: a mock only where a scene shows something new.",
+     "events": []
+    },
+    {
+     "id": "prologue/items",
+     "title": "Items & balance",
+     "slot": "T12",
+     "desc": "Done when: numbers OK after play.",
+     "events": []
+    },
+    {
+     "id": "prologue/music",
+     "title": "Music & sound",
+     "slot": "T13",
+     "desc": "Done when: later round.",
+     "events": []
+    },
+    {
+     "id": "prologue/playtest",
+     "title": "Playtest",
+     "slot": "T14",
+     "desc": "Done when: you play it end to end: done.",
+     "events": []
+    }
+   ]
+  },
+  {
+   "id": "chapter-1",
+   "title": "Chapter 1",
+   "kind": "story",
+   "blurb": "The Restless Crypt",
+   "pieces": [
+    {
+     "id": "chapter-1/plan",
+     "title": "Plan",
+     "slot": "T0",
+     "desc": "Done when: the sequence approved in words.",
+     "events": []
+    },
+    {
+     "id": "chapter-1/script",
+     "title": "Script",
+     "slot": "T1",
+     "desc": "Done when: each scene approved.",
+     "events": []
+    },
+    {
+     "id": "chapter-1/cover",
+     "title": "Cover & chronicle",
+     "slot": "T2",
+     "desc": "Done when: cover picture and chronicle lines approved.",
+     "events": []
+    },
+    {
+     "id": "chapter-1/gates",
+     "title": "Gates",
+     "slot": "T3",
+     "desc": "Done when: which roads open and close, and why.",
+     "note": "CK-130 holds the roadblocks for every chapter for now; it splits into each chapter's Gates when that chapter's turn comes.",
+     "events": []
+    },
+    {
+     "id": "chapter-1/maps",
+     "title": "Maps",
+     "slot": "T4",
+     "desc": "One map per area. Done when: layout mock approved, on the size rule.",
+     "events": []
+    },
+    {
+     "id": "chapter-1/interiors",
+     "title": "Interiors",
+     "slot": "T5",
+     "desc": "Done when: room mocks approved.",
+     "events": []
+    },
+    {
+     "id": "chapter-1/characters",
+     "title": "Characters",
+     "slot": "T6",
+     "desc": "Done when: sheets and faces approved.",
+     "events": []
+    },
+    {
+     "id": "chapter-1/animals",
+     "title": "Animals & props",
+     "slot": "T7",
+     "desc": "Done when: sprites and behaviour approved.",
+     "events": []
+    },
+    {
+     "id": "chapter-1/encounters",
+     "title": "Encounters",
+     "slot": "T8",
+     "desc": "Done when: monster list and rates approved.",
+     "events": []
+    },
+    {
+     "id": "chapter-1/main-quest",
+     "title": "Main quest",
+     "slot": "T9",
+     "desc": "Done when: built from the script; a mock only for new UI.",
+     "events": []
+    },
+    {
+     "id": "chapter-1/side-quests",
+     "title": "Side quests",
+     "slot": "T10",
+     "desc": "Done when: hook and giver approved.",
+     "note": "The eleven side quests CK-106 to CK-116 name no chapter yet (each names only the place its giver lives). They wait here until the roadblocks (CK-130) set their chapters; then `card.py move` puts each in its chapter.",
+     "events": []
+    },
+    {
+     "id": "chapter-1/scenes",
+     "title": "Scene builds",
+     "slot": "T11",
+     "desc": "Done when: a mock only where a scene shows something new.",
+     "events": []
+    },
+    {
+     "id": "chapter-1/items",
+     "title": "Items & balance",
+     "slot": "T12",
+     "desc": "Done when: numbers OK after play.",
+     "events": []
+    },
+    {
+     "id": "chapter-1/music",
+     "title": "Music & sound",
+     "slot": "T13",
+     "desc": "Done when: later round.",
+     "events": []
+    },
+    {
+     "id": "chapter-1/playtest",
+     "title": "Playtest",
+     "slot": "T14",
+     "desc": "Done when: you play it end to end: done.",
+     "events": []
+    }
+   ]
+  },
+  {
+   "id": "chapter-2",
+   "title": "Chapter 2",
+   "kind": "story",
+   "blurb": "The Bell's Maker",
+   "pieces": [
+    {
+     "id": "chapter-2/plan",
+     "title": "Plan",
+     "slot": "T0",
+     "desc": "Done when: the sequence approved in words.",
+     "events": []
+    },
+    {
+     "id": "chapter-2/script",
+     "title": "Script",
+     "slot": "T1",
+     "desc": "Done when: each scene approved.",
+     "events": []
+    },
+    {
+     "id": "chapter-2/cover",
+     "title": "Cover & chronicle",
+     "slot": "T2",
+     "desc": "Done when: cover picture and chronicle lines approved.",
+     "events": []
+    },
+    {
+     "id": "chapter-2/gates",
+     "title": "Gates",
+     "slot": "T3",
+     "desc": "Done when: which roads open and close, and why.",
+     "events": []
+    },
+    {
+     "id": "chapter-2/maps",
+     "title": "Maps",
+     "slot": "T4",
+     "desc": "One map per area. Done when: layout mock approved, on the size rule.",
+     "events": []
+    },
+    {
+     "id": "chapter-2/interiors",
+     "title": "Interiors",
+     "slot": "T5",
+     "desc": "Done when: room mocks approved.",
+     "events": []
+    },
+    {
+     "id": "chapter-2/characters",
+     "title": "Characters",
+     "slot": "T6",
+     "desc": "Done when: sheets and faces approved.",
+     "events": []
+    },
+    {
+     "id": "chapter-2/animals",
+     "title": "Animals & props",
+     "slot": "T7",
+     "desc": "Done when: sprites and behaviour approved.",
+     "events": []
+    },
+    {
+     "id": "chapter-2/encounters",
+     "title": "Encounters",
+     "slot": "T8",
+     "desc": "Done when: monster list and rates approved.",
+     "events": []
+    },
+    {
+     "id": "chapter-2/main-quest",
+     "title": "Main quest",
+     "slot": "T9",
+     "desc": "Done when: built from the script; a mock only for new UI.",
+     "events": []
+    },
+    {
+     "id": "chapter-2/side-quests",
+     "title": "Side quests",
+     "slot": "T10",
+     "desc": "Done when: hook and giver approved.",
+     "events": []
+    },
+    {
+     "id": "chapter-2/scenes",
+     "title": "Scene builds",
+     "slot": "T11",
+     "desc": "Done when: a mock only where a scene shows something new.",
+     "events": []
+    },
+    {
+     "id": "chapter-2/items",
+     "title": "Items & balance",
+     "slot": "T12",
+     "desc": "Done when: numbers OK after play.",
+     "events": []
+    },
+    {
+     "id": "chapter-2/music",
+     "title": "Music & sound",
+     "slot": "T13",
+     "desc": "Done when: later round.",
+     "events": []
+    },
+    {
+     "id": "chapter-2/playtest",
+     "title": "Playtest",
+     "slot": "T14",
+     "desc": "Done when: you play it end to end: done.",
+     "events": []
+    }
+   ]
+  },
+  {
+   "id": "chapter-3",
+   "title": "Chapter 3",
+   "kind": "story",
+   "blurb": "Salt and Shadow",
+   "pieces": [
+    {
+     "id": "chapter-3/plan",
+     "title": "Plan",
+     "slot": "T0",
+     "desc": "Done when: the sequence approved in words.",
+     "events": []
+    },
+    {
+     "id": "chapter-3/script",
+     "title": "Script",
+     "slot": "T1",
+     "desc": "Done when: each scene approved.",
+     "events": []
+    },
+    {
+     "id": "chapter-3/cover",
+     "title": "Cover & chronicle",
+     "slot": "T2",
+     "desc": "Done when: cover picture and chronicle lines approved.",
+     "events": []
+    },
+    {
+     "id": "chapter-3/gates",
+     "title": "Gates",
+     "slot": "T3",
+     "desc": "Done when: which roads open and close, and why.",
+     "events": []
+    },
+    {
+     "id": "chapter-3/maps",
+     "title": "Maps",
+     "slot": "T4",
+     "desc": "One map per area. Done when: layout mock approved, on the size rule.",
+     "events": []
+    },
+    {
+     "id": "chapter-3/interiors",
+     "title": "Interiors",
+     "slot": "T5",
+     "desc": "Done when: room mocks approved.",
+     "events": []
+    },
+    {
+     "id": "chapter-3/characters",
+     "title": "Characters",
+     "slot": "T6",
+     "desc": "Done when: sheets and faces approved.",
+     "events": []
+    },
+    {
+     "id": "chapter-3/animals",
+     "title": "Animals & props",
+     "slot": "T7",
+     "desc": "Done when: sprites and behaviour approved.",
+     "events": []
+    },
+    {
+     "id": "chapter-3/encounters",
+     "title": "Encounters",
+     "slot": "T8",
+     "desc": "Done when: monster list and rates approved.",
+     "events": []
+    },
+    {
+     "id": "chapter-3/main-quest",
+     "title": "Main quest",
+     "slot": "T9",
+     "desc": "Done when: built from the script; a mock only for new UI.",
+     "events": []
+    },
+    {
+     "id": "chapter-3/side-quests",
+     "title": "Side quests",
+     "slot": "T10",
+     "desc": "Done when: hook and giver approved.",
+     "events": []
+    },
+    {
+     "id": "chapter-3/scenes",
+     "title": "Scene builds",
+     "slot": "T11",
+     "desc": "Done when: a mock only where a scene shows something new.",
+     "events": []
+    },
+    {
+     "id": "chapter-3/items",
+     "title": "Items & balance",
+     "slot": "T12",
+     "desc": "Done when: numbers OK after play.",
+     "events": []
+    },
+    {
+     "id": "chapter-3/music",
+     "title": "Music & sound",
+     "slot": "T13",
+     "desc": "Done when: later round.",
+     "events": []
+    },
+    {
+     "id": "chapter-3/playtest",
+     "title": "Playtest",
+     "slot": "T14",
+     "desc": "Done when: you play it end to end: done.",
+     "events": []
+    }
+   ]
+  },
+  {
+   "id": "chapter-4",
+   "title": "Chapter 4",
+   "kind": "story",
+   "blurb": "The Drowned Shrine",
+   "pieces": [
+    {
+     "id": "chapter-4/plan",
+     "title": "Plan",
+     "slot": "T0",
+     "desc": "Done when: the sequence approved in words.",
+     "events": []
+    },
+    {
+     "id": "chapter-4/script",
+     "title": "Script",
+     "slot": "T1",
+     "desc": "Done when: each scene approved.",
+     "events": []
+    },
+    {
+     "id": "chapter-4/cover",
+     "title": "Cover & chronicle",
+     "slot": "T2",
+     "desc": "Done when: cover picture and chronicle lines approved.",
+     "events": []
+    },
+    {
+     "id": "chapter-4/gates",
+     "title": "Gates",
+     "slot": "T3",
+     "desc": "Done when: which roads open and close, and why.",
+     "events": []
+    },
+    {
+     "id": "chapter-4/maps",
+     "title": "Maps",
+     "slot": "T4",
+     "desc": "One map per area. Done when: layout mock approved, on the size rule.",
+     "events": []
+    },
+    {
+     "id": "chapter-4/interiors",
+     "title": "Interiors",
+     "slot": "T5",
+     "desc": "Done when: room mocks approved.",
+     "events": []
+    },
+    {
+     "id": "chapter-4/characters",
+     "title": "Characters",
+     "slot": "T6",
+     "desc": "Done when: sheets and faces approved.",
+     "events": []
+    },
+    {
+     "id": "chapter-4/animals",
+     "title": "Animals & props",
+     "slot": "T7",
+     "desc": "Done when: sprites and behaviour approved.",
+     "events": []
+    },
+    {
+     "id": "chapter-4/encounters",
+     "title": "Encounters",
+     "slot": "T8",
+     "desc": "Done when: monster list and rates approved.",
+     "events": []
+    },
+    {
+     "id": "chapter-4/main-quest",
+     "title": "Main quest",
+     "slot": "T9",
+     "desc": "Done when: built from the script; a mock only for new UI.",
+     "events": []
+    },
+    {
+     "id": "chapter-4/side-quests",
+     "title": "Side quests",
+     "slot": "T10",
+     "desc": "Done when: hook and giver approved.",
+     "events": []
+    },
+    {
+     "id": "chapter-4/scenes",
+     "title": "Scene builds",
+     "slot": "T11",
+     "desc": "Done when: a mock only where a scene shows something new.",
+     "events": []
+    },
+    {
+     "id": "chapter-4/items",
+     "title": "Items & balance",
+     "slot": "T12",
+     "desc": "Done when: numbers OK after play.",
+     "events": []
+    },
+    {
+     "id": "chapter-4/music",
+     "title": "Music & sound",
+     "slot": "T13",
+     "desc": "Done when: later round.",
+     "events": []
+    },
+    {
+     "id": "chapter-4/playtest",
+     "title": "Playtest",
+     "slot": "T14",
+     "desc": "Done when: you play it end to end: done.",
+     "events": []
+    }
+   ]
+  },
+  {
+   "id": "chapter-5",
+   "title": "Chapter 5",
+   "kind": "story",
+   "blurb": "The Dwarven Road",
+   "pieces": [
+    {
+     "id": "chapter-5/plan",
+     "title": "Plan",
+     "slot": "T0",
+     "desc": "Done when: the sequence approved in words.",
+     "events": []
+    },
+    {
+     "id": "chapter-5/script",
+     "title": "Script",
+     "slot": "T1",
+     "desc": "Done when: each scene approved.",
+     "events": []
+    },
+    {
+     "id": "chapter-5/cover",
+     "title": "Cover & chronicle",
+     "slot": "T2",
+     "desc": "Done when: cover picture and chronicle lines approved.",
+     "events": []
+    },
+    {
+     "id": "chapter-5/gates",
+     "title": "Gates",
+     "slot": "T3",
+     "desc": "Done when: which roads open and close, and why.",
+     "events": []
+    },
+    {
+     "id": "chapter-5/maps",
+     "title": "Maps",
+     "slot": "T4",
+     "desc": "One map per area. Done when: layout mock approved, on the size rule.",
+     "events": []
+    },
+    {
+     "id": "chapter-5/interiors",
+     "title": "Interiors",
+     "slot": "T5",
+     "desc": "Done when: room mocks approved.",
+     "events": []
+    },
+    {
+     "id": "chapter-5/characters",
+     "title": "Characters",
+     "slot": "T6",
+     "desc": "Done when: sheets and faces approved.",
+     "events": []
+    },
+    {
+     "id": "chapter-5/animals",
+     "title": "Animals & props",
+     "slot": "T7",
+     "desc": "Done when: sprites and behaviour approved.",
+     "events": []
+    },
+    {
+     "id": "chapter-5/encounters",
+     "title": "Encounters",
+     "slot": "T8",
+     "desc": "Done when: monster list and rates approved.",
+     "events": []
+    },
+    {
+     "id": "chapter-5/main-quest",
+     "title": "Main quest",
+     "slot": "T9",
+     "desc": "Done when: built from the script; a mock only for new UI.",
+     "events": []
+    },
+    {
+     "id": "chapter-5/side-quests",
+     "title": "Side quests",
+     "slot": "T10",
+     "desc": "Done when: hook and giver approved.",
+     "events": []
+    },
+    {
+     "id": "chapter-5/scenes",
+     "title": "Scene builds",
+     "slot": "T11",
+     "desc": "Done when: a mock only where a scene shows something new.",
+     "events": []
+    },
+    {
+     "id": "chapter-5/items",
+     "title": "Items & balance",
+     "slot": "T12",
+     "desc": "Done when: numbers OK after play.",
+     "events": []
+    },
+    {
+     "id": "chapter-5/music",
+     "title": "Music & sound",
+     "slot": "T13",
+     "desc": "Done when: later round.",
+     "events": []
+    },
+    {
+     "id": "chapter-5/playtest",
+     "title": "Playtest",
+     "slot": "T14",
+     "desc": "Done when: you play it end to end: done.",
+     "events": []
+    }
+   ]
+  },
+  {
+   "id": "chapter-6",
+   "title": "Chapter 6",
+   "kind": "story",
+   "blurb": "Winter's Tooth",
+   "pieces": [
+    {
+     "id": "chapter-6/plan",
+     "title": "Plan",
+     "slot": "T0",
+     "desc": "Done when: the sequence approved in words.",
+     "events": []
+    },
+    {
+     "id": "chapter-6/script",
+     "title": "Script",
+     "slot": "T1",
+     "desc": "Done when: each scene approved.",
+     "events": []
+    },
+    {
+     "id": "chapter-6/cover",
+     "title": "Cover & chronicle",
+     "slot": "T2",
+     "desc": "Done when: cover picture and chronicle lines approved.",
+     "events": []
+    },
+    {
+     "id": "chapter-6/gates",
+     "title": "Gates",
+     "slot": "T3",
+     "desc": "Done when: which roads open and close, and why.",
+     "events": []
+    },
+    {
+     "id": "chapter-6/maps",
+     "title": "Maps",
+     "slot": "T4",
+     "desc": "One map per area. Done when: layout mock approved, on the size rule.",
+     "events": []
+    },
+    {
+     "id": "chapter-6/interiors",
+     "title": "Interiors",
+     "slot": "T5",
+     "desc": "Done when: room mocks approved.",
+     "events": []
+    },
+    {
+     "id": "chapter-6/characters",
+     "title": "Characters",
+     "slot": "T6",
+     "desc": "Done when: sheets and faces approved.",
+     "events": []
+    },
+    {
+     "id": "chapter-6/animals",
+     "title": "Animals & props",
+     "slot": "T7",
+     "desc": "Done when: sprites and behaviour approved.",
+     "events": []
+    },
+    {
+     "id": "chapter-6/encounters",
+     "title": "Encounters",
+     "slot": "T8",
+     "desc": "Done when: monster list and rates approved.",
+     "events": []
+    },
+    {
+     "id": "chapter-6/main-quest",
+     "title": "Main quest",
+     "slot": "T9",
+     "desc": "Done when: built from the script; a mock only for new UI.",
+     "events": []
+    },
+    {
+     "id": "chapter-6/side-quests",
+     "title": "Side quests",
+     "slot": "T10",
+     "desc": "Done when: hook and giver approved.",
+     "events": []
+    },
+    {
+     "id": "chapter-6/scenes",
+     "title": "Scene builds",
+     "slot": "T11",
+     "desc": "Done when: a mock only where a scene shows something new.",
+     "events": []
+    },
+    {
+     "id": "chapter-6/items",
+     "title": "Items & balance",
+     "slot": "T12",
+     "desc": "Done when: numbers OK after play.",
+     "events": []
+    },
+    {
+     "id": "chapter-6/music",
+     "title": "Music & sound",
+     "slot": "T13",
+     "desc": "Done when: later round.",
+     "events": []
+    },
+    {
+     "id": "chapter-6/playtest",
+     "title": "Playtest",
+     "slot": "T14",
+     "desc": "Done when: you play it end to end: done.",
+     "events": []
+    }
+   ]
+  },
+  {
+   "id": "chapter-7",
+   "title": "Chapter 7",
+   "kind": "story",
+   "blurb": "The Ashen Choir",
+   "pieces": [
+    {
+     "id": "chapter-7/plan",
+     "title": "Plan",
+     "slot": "T0",
+     "desc": "Done when: the sequence approved in words.",
+     "events": []
+    },
+    {
+     "id": "chapter-7/script",
+     "title": "Script",
+     "slot": "T1",
+     "desc": "Done when: each scene approved.",
+     "events": []
+    },
+    {
+     "id": "chapter-7/cover",
+     "title": "Cover & chronicle",
+     "slot": "T2",
+     "desc": "Done when: cover picture and chronicle lines approved.",
+     "events": []
+    },
+    {
+     "id": "chapter-7/gates",
+     "title": "Gates",
+     "slot": "T3",
+     "desc": "Done when: which roads open and close, and why.",
+     "events": []
+    },
+    {
+     "id": "chapter-7/maps",
+     "title": "Maps",
+     "slot": "T4",
+     "desc": "One map per area. Done when: layout mock approved, on the size rule.",
+     "events": []
+    },
+    {
+     "id": "chapter-7/interiors",
+     "title": "Interiors",
+     "slot": "T5",
+     "desc": "Done when: room mocks approved.",
+     "events": []
+    },
+    {
+     "id": "chapter-7/characters",
+     "title": "Characters",
+     "slot": "T6",
+     "desc": "Done when: sheets and faces approved.",
+     "events": []
+    },
+    {
+     "id": "chapter-7/animals",
+     "title": "Animals & props",
+     "slot": "T7",
+     "desc": "Done when: sprites and behaviour approved.",
+     "events": []
+    },
+    {
+     "id": "chapter-7/encounters",
+     "title": "Encounters",
+     "slot": "T8",
+     "desc": "Done when: monster list and rates approved.",
+     "events": []
+    },
+    {
+     "id": "chapter-7/main-quest",
+     "title": "Main quest",
+     "slot": "T9",
+     "desc": "Done when: built from the script; a mock only for new UI.",
+     "events": []
+    },
+    {
+     "id": "chapter-7/side-quests",
+     "title": "Side quests",
+     "slot": "T10",
+     "desc": "Done when: hook and giver approved.",
+     "events": []
+    },
+    {
+     "id": "chapter-7/scenes",
+     "title": "Scene builds",
+     "slot": "T11",
+     "desc": "Done when: a mock only where a scene shows something new.",
+     "events": []
+    },
+    {
+     "id": "chapter-7/items",
+     "title": "Items & balance",
+     "slot": "T12",
+     "desc": "Done when: numbers OK after play.",
+     "events": []
+    },
+    {
+     "id": "chapter-7/music",
+     "title": "Music & sound",
+     "slot": "T13",
+     "desc": "Done when: later round.",
+     "events": []
+    },
+    {
+     "id": "chapter-7/playtest",
+     "title": "Playtest",
+     "slot": "T14",
+     "desc": "Done when: you play it end to end: done.",
+     "events": []
+    }
+   ]
+  },
+  {
+   "id": "chapter-8",
+   "title": "Chapter 8",
+   "kind": "story",
+   "blurb": "The Cinder King",
+   "pieces": [
+    {
+     "id": "chapter-8/plan",
+     "title": "Plan",
+     "slot": "T0",
+     "desc": "Done when: the sequence approved in words.",
+     "events": []
+    },
+    {
+     "id": "chapter-8/script",
+     "title": "Script",
+     "slot": "T1",
+     "desc": "Done when: each scene approved.",
+     "events": []
+    },
+    {
+     "id": "chapter-8/cover",
+     "title": "Cover & chronicle",
+     "slot": "T2",
+     "desc": "Done when: cover picture and chronicle lines approved.",
+     "events": []
+    },
+    {
+     "id": "chapter-8/gates",
+     "title": "Gates",
+     "slot": "T3",
+     "desc": "Done when: which roads open and close, and why.",
+     "events": []
+    },
+    {
+     "id": "chapter-8/maps",
+     "title": "Maps",
+     "slot": "T4",
+     "desc": "One map per area. Done when: layout mock approved, on the size rule.",
+     "events": []
+    },
+    {
+     "id": "chapter-8/interiors",
+     "title": "Interiors",
+     "slot": "T5",
+     "desc": "Done when: room mocks approved.",
+     "events": []
+    },
+    {
+     "id": "chapter-8/characters",
+     "title": "Characters",
+     "slot": "T6",
+     "desc": "Done when: sheets and faces approved.",
+     "events": []
+    },
+    {
+     "id": "chapter-8/animals",
+     "title": "Animals & props",
+     "slot": "T7",
+     "desc": "Done when: sprites and behaviour approved.",
+     "events": []
+    },
+    {
+     "id": "chapter-8/encounters",
+     "title": "Encounters",
+     "slot": "T8",
+     "desc": "Done when: monster list and rates approved.",
+     "events": []
+    },
+    {
+     "id": "chapter-8/main-quest",
+     "title": "Main quest",
+     "slot": "T9",
+     "desc": "Done when: built from the script; a mock only for new UI.",
+     "events": []
+    },
+    {
+     "id": "chapter-8/side-quests",
+     "title": "Side quests",
+     "slot": "T10",
+     "desc": "Done when: hook and giver approved.",
+     "events": []
+    },
+    {
+     "id": "chapter-8/scenes",
+     "title": "Scene builds",
+     "slot": "T11",
+     "desc": "Done when: a mock only where a scene shows something new.",
+     "events": []
+    },
+    {
+     "id": "chapter-8/items",
+     "title": "Items & balance",
+     "slot": "T12",
+     "desc": "Done when: numbers OK after play.",
+     "events": []
+    },
+    {
+     "id": "chapter-8/music",
+     "title": "Music & sound",
+     "slot": "T13",
+     "desc": "Done when: later round.",
+     "events": []
+    },
+    {
+     "id": "chapter-8/playtest",
+     "title": "Playtest",
+     "slot": "T14",
+     "desc": "Done when: you play it end to end: done.",
+     "events": []
+    }
+   ]
+  }
+ ],
+ "cards": {
+  "CK-01": {
+   "piece": "game-systems/title",
+   "note": "the title screen (decision 1: a new Title, opening & ending piece)"
+  },
+  "CK-02": {
+   "piece": "prologue/cover",
+   "note": "the story intro is the Prologue's opening (was a system card)"
+  },
+  "CK-03": {
+   "piece": "game-systems/title",
+   "note": "the end card and credits, back to the title (decision 1)"
+  },
+  "CK-04": {
+   "piece": "game-systems/battle"
+  },
+  "CK-05": {
+   "piece": "game-systems/battle"
+  },
+  "CK-06": {
+   "piece": "game-systems/battle"
+  },
+  "CK-07": {
+   "piece": "game-systems/battle"
+  },
+  "CK-08": {
+   "piece": "game-systems/battle"
+  },
+  "CK-09": {
+   "piece": "look-and-world/characters",
+   "note": "quest foes' own pictures on the map"
+  },
+  "CK-10": {
+   "piece": "look-and-world/trees"
+  },
+  "CK-11": {
+   "piece": "game-systems/world"
+  },
+  "CK-12": {
+   "piece": "game-systems/world"
+  },
+  "CK-13": {
+   "piece": "prologue/characters"
+  },
+  "CK-14": {
+   "piece": "look-and-world/buildings",
+   "note": "places that look like their names (closed, merged into CK-129)"
+  },
+  "CK-15": {
+   "piece": "game-systems/menus",
+   "note": "the map page of the Start menu"
+  },
+  "CK-36": {
+   "piece": "game-systems/world"
+  },
+  "CK-37": {
+   "piece": "game-systems/world"
+  },
+  "CK-16": {
+   "piece": "game-systems/menus"
+  },
+  "CK-17": {
+   "piece": "game-systems/menus"
+  },
+  "CK-18": {
+   "piece": "game-systems/menus"
+  },
+  "CK-19": {
+   "piece": "game-systems/gear"
+  },
+  "CK-20": {
+   "piece": "game-systems/menus",
+   "note": "the shop is a menu screen (no Shop piece)"
+  },
+  "CK-21": {
+   "piece": "game-systems/quests"
+  },
+  "CK-22": {
+   "piece": "game-systems/conversations"
+  },
+  "CK-23": {
+   "piece": "game-systems/quests",
+   "note": "quest kinds, a rule for all quests"
+  },
+  "CK-24": {
+   "piece": "story-bible/chapter-plan",
+   "note": "the whole story, chapter by chapter"
+  },
+  "CK-35": {
+   "piece": "story-bible/compendium",
+   "note": "people's back stories, like the Compendium's entries"
+  },
+  "CK-25": {
+   "piece": "game-systems/battle",
+   "note": "boss balance is a battle rule, not a chapter number"
+  },
+  "CK-26": {
+   "piece": "game-systems/economy"
+  },
+  "CK-27": {
+   "piece": "game-systems/gear",
+   "note": "Rowan's numbers (stats, HP by the rules); no hero-rules piece"
+  },
+  "CK-28": {
+   "piece": "game-systems/economy"
+  },
+  "CK-29": {
+   "piece": "game-systems/world",
+   "note": "rest"
+  },
+  "CK-30": {
+   "piece": "game-systems/hud"
+  },
+  "CK-31": {
+   "piece": "game-systems/conversations"
+  },
+  "CK-32": {
+   "piece": "game-systems/conversations"
+  },
+  "CK-33": {
+   "piece": "game-systems/conversations"
+  },
+  "CK-34": {
+   "piece": "game-systems/conversations",
+   "note": "the \"You found / You bought\" boxes are conversation pages"
+  },
+  "CK-38": {
+   "piece": "game-systems/sound"
+  },
+  "CK-39": {
+   "piece": "prologue/main-quest"
+  },
+  "CK-40": {
+   "piece": "game-systems/world"
+  },
+  "CK-41": {
+   "piece": "game-systems/gear"
+  },
+  "CK-42": {
+   "piece": "game-systems/menus"
+  },
+  "CK-43": {
+   "piece": "game-systems/controls"
+  },
+  "CK-44": {
+   "piece": "game-systems/gear"
+  },
+  "CK-45": {
+   "piece": "look-and-world/style"
+  },
+  "CK-46": {
+   "piece": "look-and-world/style",
+   "note": "the old 48 x 32 size rule, replaced by CK-162"
+  },
+  "CK-49": {
+   "piece": "game-systems/world"
+  },
+  "CK-52": {
+   "piece": "game-systems/gear"
+  },
+  "CK-53": {
+   "piece": "game-systems/gear"
+  },
+  "CK-54": {
+   "piece": "game-systems/menus"
+  },
+  "CK-55": {
+   "piece": "game-systems/menus"
+  },
+  "CK-56": {
+   "piece": "game-systems/menus",
+   "note": "the shop is a menu screen (no Shop piece)"
+  },
+  "CK-57": {
+   "piece": "game-systems/menus"
+  },
+  "CK-58": {
+   "piece": "game-systems/menus",
+   "note": "the find page with its item card"
+  },
+  "CK-59": {
+   "piece": "game-systems/menus"
+  },
+  "CK-60": {
+   "piece": "game-systems/battle"
+  },
+  "CK-61": {
+   "piece": "look-and-world/rowan"
+  },
+  "CK-62": {
+   "piece": "look-and-world/rowan"
+  },
+  "CK-63": {
+   "piece": "game-systems/controls",
+   "note": "how the game tells you which keys to press"
+  },
+  "CK-64": {
+   "piece": "game-systems/gear"
+  },
+  "CK-65": {
+   "piece": "game-systems/world"
+  },
+  "CK-66": {
+   "piece": "prologue/maps",
+   "area": "Brindlemere"
+  },
+  "CK-67": {
+   "piece": "prologue/cover",
+   "note": "the story intro is the Prologue's opening (was a system card)"
+  },
+  "CK-68": {
+   "piece": "prologue/characters"
+  },
+  "CK-69": {
+   "piece": "game-systems/hud",
+   "note": "a test start (jump to a later chapter with its rewards): game code the local model writes, so a game system, not a tool; placed with the play screen"
+  },
+  "CK-70": {
+   "piece": "prologue/main-quest"
+  },
+  "CK-71": {
+   "piece": "prologue/gates",
+   "note": "the Prologue's gates: Brindlemere's roads closed in Rowan's voice (runs CK71A, CK71B); decision 3"
+  },
+  "CK-73": {
+   "piece": "chapter-1/maps",
+   "area": "Thornwood"
+  },
+  "CK-74": {
+   "piece": "chapter-1/maps",
+   "area": "Hollow Crypt"
+  },
+  "CK-75": {
+   "piece": "chapter-2/maps",
+   "area": "Highmarrow"
+  },
+  "CK-132": {
+   "piece": "chapter-2/maps",
+   "area": "Highmarrow"
+  },
+  "CK-76": {
+   "piece": "game-systems/menus"
+  },
+  "CK-77": {
+   "piece": "game-systems/menus"
+  },
+  "CK-80": {
+   "piece": "game-systems/quests"
+  },
+  "CK-81": {
+   "piece": "game-systems/menus"
+  },
+  "CK-83": {
+   "piece": "game-systems/conversations",
+   "note": "how every line is worded (SRD rules text, a DM voice); no voice/style piece for text"
+  },
+  "CK-84": {
+   "piece": "look-and-world/covers",
+   "note": "chapter title cards"
+  },
+  "CK-86": {
+   "piece": "prologue/cover",
+   "note": "the opening: the flash, the chronicle and the first errand"
+  },
+  "CK-87": {
+   "piece": "prologue/cover"
+  },
+  "CK-88": {
+   "piece": "game-systems/hud",
+   "note": "the renderer (painted maps under taller people); there is no Engine piece"
+  },
+  "CK-89": {
+   "piece": "prologue/maps",
+   "area": "Brindlemere"
+  },
+  "CK-90": {
+   "piece": "prologue/animals"
+  },
+  "CK-91": {
+   "piece": "prologue/interiors"
+  },
+  "CK-92": {
+   "piece": "look-and-world/art-library",
+   "note": "the Pixel Art Library (decision 1: its own piece)"
+  },
+  "CK-93": {
+   "piece": "chapter-1/characters"
+  },
+  "CK-94": {
+   "piece": "chapter-1/animals"
+  },
+  "CK-95": {
+   "piece": "look-and-world/rowan"
+  },
+  "CK-96": {
+   "piece": "game-systems/conversations"
+  },
+  "CK-97": {
+   "piece": "chapter-1/main-quest"
+  },
+  "CK-98": {
+   "piece": "chapter-2/main-quest"
+  },
+  "CK-99": {
+   "piece": "chapter-3/main-quest"
+  },
+  "CK-100": {
+   "piece": "chapter-4/main-quest"
+  },
+  "CK-101": {
+   "piece": "chapter-5/main-quest"
+  },
+  "CK-102": {
+   "piece": "chapter-6/main-quest"
+  },
+  "CK-103": {
+   "piece": "chapter-7/main-quest"
+  },
+  "CK-104": {
+   "piece": "chapter-8/main-quest"
+  },
+  "CK-105": {
+   "piece": "prologue/side-quests"
+  },
+  "CK-106": {
+   "piece": "chapter-1/side-quests",
+   "note": "no chapter named in its text (the giver lives in Larkspur Fields; \"Chapter: set when the world's opening is decided\"): parked under Chapter 1 until the roadblocks (CK-130) set it; move it with card.py move"
+  },
+  "CK-107": {
+   "piece": "chapter-1/side-quests",
+   "note": "no chapter named in its text (the giver lives in Pinewatch; \"Chapter: set when the world's opening is decided\"): parked under Chapter 1 until the roadblocks (CK-130) set it; move it with card.py move"
+  },
+  "CK-108": {
+   "piece": "chapter-1/side-quests",
+   "note": "no chapter named in its text (the giver lives in Gullcry Cliffs; \"Chapter: set when the world's opening is decided\"): parked under Chapter 1 until the roadblocks (CK-130) set it; move it with card.py move"
+  },
+  "CK-109": {
+   "piece": "chapter-1/side-quests",
+   "note": "no chapter named in its text (the giver lives in Highmarrow; \"Chapter: set when the world's opening is decided\"): parked under Chapter 1 until the roadblocks (CK-130) set it; move it with card.py move"
+  },
+  "CK-110": {
+   "piece": "chapter-1/side-quests",
+   "note": "no chapter named in its text (the giver lives in Oldking Barrows; \"Chapter: set when the world's opening is decided\"): parked under Chapter 1 until the roadblocks (CK-130) set it; move it with card.py move"
+  },
+  "CK-111": {
+   "piece": "chapter-1/side-quests",
+   "note": "no chapter named in its text (the giver lives in Sunspire Oasis; \"Chapter: set when the world's opening is decided\"): parked under Chapter 1 until the roadblocks (CK-130) set it; move it with card.py move"
+  },
+  "CK-112": {
+   "piece": "chapter-1/side-quests",
+   "note": "no chapter named in its text (the giver lives in Emerald Deep; \"Chapter: set when the world's opening is decided\"): parked under Chapter 1 until the roadblocks (CK-130) set it; move it with card.py move"
+  },
+  "CK-113": {
+   "piece": "chapter-1/side-quests",
+   "note": "no chapter named in its text (the giver lives in Mangrove Maze; \"Chapter: set when the world's opening is decided\"): parked under Chapter 1 until the roadblocks (CK-130) set it; move it with card.py move"
+  },
+  "CK-114": {
+   "piece": "chapter-1/side-quests",
+   "note": "no chapter named in its text (the giver lives in Bonewhite Wastes; \"Chapter: set when the world's opening is decided\"): parked under Chapter 1 until the roadblocks (CK-130) set it; move it with card.py move"
+  },
+  "CK-115": {
+   "piece": "chapter-1/side-quests",
+   "note": "no chapter named in its text (the giver lives in Karn Doruhl; \"Chapter: set when the world's opening is decided\"): parked under Chapter 1 until the roadblocks (CK-130) set it; move it with card.py move"
+  },
+  "CK-116": {
+   "piece": "chapter-1/side-quests",
+   "note": "no chapter named in its text (the giver lives in Thornreach Ruins; \"Chapter: set when the world's opening is decided\"): parked under Chapter 1 until the roadblocks (CK-130) set it; move it with card.py move"
+  },
+  "CK-117": {
+   "piece": "prologue/maps",
+   "area": "Brindlemere"
+  },
+  "CK-118": {
+   "piece": "chapter-1/maps",
+   "area": "Thornwood"
+  },
+  "CK-119": {
+   "piece": "prologue/characters"
+  },
+  "CK-120": {
+   "piece": "prologue/cover"
+  },
+  "CK-121": {
+   "piece": "game-systems/menus"
+  },
+  "CK-122": {
+   "piece": "prologue/maps",
+   "area": "Brindlemere"
+  },
+  "CK-123": {
+   "piece": "look-and-world/rowan"
+  },
+  "CK-124": {
+   "piece": "prologue/characters"
+  },
+  "CK-125": {
+   "piece": "game-systems/world",
+   "note": "danger tiers (dungeons dangerous everywhere)"
+  },
+  "CK-126": {
+   "piece": "prologue/encounters"
+  },
+  "CK-127": {
+   "piece": "chapter-1/encounters"
+  },
+  "CK-128": {
+   "piece": "chapter-1/maps",
+   "area": "Hollow Crypt"
+  },
+  "CK-129": {
+   "piece": "look-and-world/world-map",
+   "note": "the area paintings behind all 36 maps (decision 1: World map & area paintings)"
+  },
+  "CK-130": {
+   "piece": "chapter-1/gates",
+   "note": "the roadblocks, chapter by chapter, from Chapter 1 on (decision 3); one card for all chapters for now, to split into each chapter's Gates when its turn comes"
+  },
+  "CK-131": {
+   "piece": "story-bible/lore"
+  },
+  "CK-133": {
+   "piece": "chapter-2/maps",
+   "area": "Highmarrow"
+  },
+  "CK-134": {
+   "piece": "chapter-2/maps",
+   "area": "Highmarrow"
+  },
+  "CK-135": {
+   "piece": "chapter-2/maps",
+   "area": "Highmarrow"
+  },
+  "CK-136": {
+   "piece": "look-and-world/rowan"
+  },
+  "CK-137": {
+   "piece": "look-and-world/rowan"
+  },
+  "CK-138": {
+   "piece": "look-and-world/rowan"
+  },
+  "CK-139": {
+   "piece": "chapter-2/maps",
+   "note": "the inner castle is part of Highmarrow",
+   "area": "Highmarrow"
+  },
+  "CK-140": {
+   "piece": "look-and-world/style"
+  },
+  "CK-141": {
+   "piece": "game-systems/menus"
+  },
+  "CK-142": {
+   "piece": "look-and-world/rowan"
+  },
+  "CK-144": {
+   "piece": "prologue/plan"
+  },
+  "CK-145": {
+   "piece": "prologue/script"
+  },
+  "CK-146": {
+   "piece": "tools/board"
+  },
+  "CK-147": {
+   "piece": "prologue/maps",
+   "area": "Brindlemere"
+  },
+  "CK-148": {
+   "piece": "prologue/main-quest"
+  },
+  "CK-149": {
+   "piece": "prologue/scenes"
+  },
+  "CK-150": {
+   "piece": "prologue/scenes"
+  },
+  "CK-151": {
+   "piece": "prologue/scenes"
+  },
+  "CK-152": {
+   "piece": "prologue/scenes"
+  },
+  "CK-153": {
+   "piece": "prologue/scenes"
+  },
+  "CK-154": {
+   "piece": "prologue/items"
+  },
+  "CK-155": {
+   "piece": "prologue/music"
+  },
+  "CK-156": {
+   "piece": "prologue/playtest"
+  },
+  "CK-157": {
+   "piece": "look-and-world/rowan"
+  },
+  "CK-158": {
+   "piece": "tools/card-machine",
+   "note": "the umbrella \"game machines\" card; its next machine is the card machine"
+  },
+  "CK-159": {
+   "piece": "tools/script-compiler"
+  },
+  "CK-160": {
+   "piece": "ship-it/handheld",
+   "note": "one card for both the handheld and the PC build"
+  },
+  "CK-161": {
+   "piece": "ship-it/320x240"
+  },
+  "CK-162": {
+   "piece": "look-and-world/style",
+   "note": "the size rule: the world sized to Rowan"
+  },
+  "CK-163": {
+   "piece": "prologue/maps",
+   "note": "the author's round of small fixes from the first playtest of the new engine"
+  },
+  "CK-164": {
+   "piece": "story-bible/books",
+   "note": "the author's deep-lore books"
+  },
+  "CK-165": {
+   "piece": "prologue/characters",
+   "note": "the author's living world"
+  }
+ }
+}
