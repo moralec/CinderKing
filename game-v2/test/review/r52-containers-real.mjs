@@ -36,8 +36,13 @@ try {
   T.must(!s1.bag['old-horseshoe'] && !s1.used.includes('ks-old-horseshoe') && s1.xp === s0.xp, `B leaves it in the barrel (bag ${J(s1.bag)}, xp ${s1.xp})`);
   const again = []; await toLoot(again);
   T.must(await top() === 'page:loot' && again.length === 0, `A again opens the screen with no line before it (boxes ${J(again)})`);
-  // A takes it: the barrel is empty, the screen closes, then the find's XP and the how-to
-  await g.press('Space'); await g.wait(500);
+  // card V2CX: A opens the choice box, its cursor on Look (the author, 29 Nov: Look first); down, A takes it: the barrel is empty,
+  // the screen closes, then the find's XP and the how-to
+  await g.press('Space'); await g.wait(400);
+  const box = await texts(), lookWord = await g.ev('return __main.engine.content.texts.itemscreen.look_choice;');
+  const choices = box.map((t) => t.replace(/^[>▶ ]+/, '').trim()), at = box.findIndex((t) => /^[>▶]/.test(t) && t.includes(lookWord));
+  T.must(at >= 0 && choices.indexOf(lookWord) < choices.indexOf('Take') && !(await st()).bag['old-horseshoe'], `A opens the choice box with "${lookWord}" first, nothing taken yet (${J(box.slice(-4))})`);
+  await g.press('ArrowDown'); await g.wait(200); await g.press('Space'); await g.wait(500);
   const seen = []; await toEnd(seen);
   s1 = await st();
   T.must(s1.bag['old-horseshoe'] === 1, `A takes the horseshoe (bag ${J(s1.bag)})`);
@@ -51,7 +56,7 @@ try {
   await g.ev(`await __main.engine.walk.enter({ map: 'brindlemere', x: 9, y: 9, facing: 'up' }, null); return true;`); await g.idle(5000);
   const look2 = []; await toLoot(look2);
   T.must(await top() === 'page:loot' && (await texts()).includes('THE FEED SACK'), `the sack's loot screen, "THE FEED SACK" (${J((await texts()).slice(0, 4))})`);
-  await g.press('Space'); await g.wait(500);
+  await g.press('Space'); await g.wait(400); await g.press('ArrowDown'); await g.wait(200); await g.press('Space'); await g.wait(500);   // A, down (Take), A
   const seen2 = []; await toEnd(seen2);
   s1 = await st();
   T.must(s1.bag['carved-knight'] === 1, `the knight is in the bag (${J(s1.bag)})`);

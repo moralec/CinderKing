@@ -33,7 +33,8 @@ e.state.bag = {'moonpetal-draught': 1}; e.state.hero.hp = 3;
 let p = I.openItems(e); await settle();
 await press(e, 'a');
 const C = e.content.texts.card;
-T.must(top(e) === 'page:card' && shown(e).includes(C.keys_back) && !shown(e).some((s) => /drink/.test(s)), `the Moonpetal Draught's card says "${C.keys_back}" and no drink (got ${JSON.stringify(shown(e).slice(-3))})`);
+// card V2CX (the author, 29 Nov: no keys line anywhere, A selects, B back): the card shows no key hint, and no drink
+T.must(top(e) === 'page:card' && !shown(e).some((s) => /\bB:? ?(back|close)\b|\bA: |\bA (choose|look|drink)\b|drink/.test(s)), `the Moonpetal Draught's card shows no key hint and no drink (got ${JSON.stringify(shown(e).slice(-3))})`);
 let threw = null; try { e.input.press('a'); } catch (x) { threw = x.message; } await settle();
 T.must(threw === null && top(e) === 'page:card', `A on its card does not throw and does nothing (got ${threw}, top ${top(e)})`);
 await press(e, 'b');

@@ -33,13 +33,17 @@ try {
   await g.idle();
   await g.press('Space'); await g.wait(400);
   const t = await g.texts();
-  T.must(t.includes('The bookshelf') && await g.ev(`return __game.mode;`) === 'page:book', `A on the bookshelf opens the shelf page (texts ${JSON.stringify(t)})`);
+  // card V2IP: the shelf inline, its title THE BOOKSHELF (texts.book.shelf); an open book shows its pages, no shelf title, no keys line
+  const SHELF = await g.ev(`return __main.engine.content.texts.book.shelf;`);
+  T.must(t.includes(SHELF) && await g.ev(`return __game.mode;`) === 'page:book', `A on the bookshelf opens the shelf page (texts ${JSON.stringify(t)})`);
   await g.press('Space'); await g.wait(500);
-  T.must((await g.texts()).includes('B: close   </>: turn'), 'A on the shelf opens the first book');
+  const bk = await g.texts();
+  const CUR = await g.ev(`return __main.engine.content.texts.book.cursor;`);
+  T.must(!bk.includes(SHELF) && !bk.includes(CUR) && bk.some((x) => /Child's History/.test(x)) && !bk.some((x) => /B: close|B back/.test(x)), `A on the shelf opens the first book (texts ${JSON.stringify(bk.slice(0, 6))})`);
   // since card v2-m4-a (step 699) `open` is the real page: the book opens, and B closes it back to the map
   T.must(await g.ev(`return __game.mode;`) === 'page:book' && !g.errors.some((x) => /unknown command/.test(x)), `picking a book opens it, no "unknown command: open" (mode ${await g.ev(`return __game.mode;`)}, errors ${JSON.stringify(g.errors)})`);
   await g.press('Escape'); await g.wait(500);
-  T.must((await g.texts()).includes('The bookshelf'), 'B closes the book back to the shelf');
+  T.must((await g.texts()).includes(SHELF), 'B closes the book back to the shelf');
   await g.press('Escape'); await g.wait(500);
   T.must(await g.ev(`return __game.mode;`) === 'walk', `B on the shelf closes it, back on the map (mode ${await g.ev(`return __game.mode;`)})`);
   // the shield picked up: its cell is free

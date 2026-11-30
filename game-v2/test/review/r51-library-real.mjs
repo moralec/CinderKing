@@ -30,7 +30,8 @@ try {
     T.must(await g.ev('return __game.mode;') === 'page:book' && t.includes('The Night Watch of Highmarrow') && t.includes('Herbs of the Greenway'),
       `A on the west shelf opens the shelf page with its two books (mode ${await g.ev('return __game.mode;')}, texts ${JSON.stringify(t.slice(0, 200))})`);
     await g.press('Space'); await g.wait(500);
-    T.must((await g.texts()).includes('B: close   </>: turn'), 'A opens the first book');
+    { const bk = await g.texts(); const SHELF = await g.ev('return __main.engine.content.texts.book.shelf;');   // card V2IP: no keys line
+      T.must(!bk.includes(SHELF) && bk.some((x) => /Night Watch/.test(x)) && !bk.some((x) => /B: close/.test(x)), `A opens the first book (texts ${JSON.stringify(bk.slice(0, 4))})`); }
     if (process.env.SHOT) await g.D.screenshot(g.page, `${process.env.SHOT}-book.png`);
     await g.press('Escape'); await g.wait(500); await g.press('Escape'); await g.wait(500); await g.idle(4000);
     await g.waitFor(`window.__game.mode === 'walk' && window.__game.idle`, 4000);

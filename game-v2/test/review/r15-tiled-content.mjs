@@ -34,10 +34,10 @@ T.must(/out/.test(badOut) && /door/.test(badOut), `a door whose out is "7" throw
 
 // --- the four real maps: walk grid, doors, exits, spots ---
 const expect = {
-  brindlemere: {w: 64, h: 44, doors: 11, exits: 4, spots: 25, blocks: 1},   // 29 Nov: - four keepsakes (KEEPSAKES-V2); V2SG: + crossroads-sign, notice-sign; V2PP: + hollis-bench; 28 Nov: + the twelve village things (SCENERY.md), the eight keepsakes (KEEPSAKES.md)
-  'rowan-house': {w: 14, h: 11, doors: 1, exits: 0, spots: 5, blocks: 0},
-  'brass-kettle': {w: 18, h: 14, doors: 4, exits: 0, spots: 2, blocks: 0},   // the painted room p04 (27 Nov): two doorway cells, two stairs
-  'fenn-store': {w: 16, h: 12, doors: 2, exits: 0, spots: 3, blocks: 0},
+  brindlemere: {w: 64, h: 44, doors: 11, exits: 4, spots: 29, blocks: 1},   // 30 Nov: + crates-fenn-wall, sacks-mill (CONTAINERS.md), pella-well, kettle-step (three stages); 29 Nov: - four keepsakes (KEEPSAKES-V2); V2SG: + crossroads-sign, notice-sign; V2PP: + hollis-bench; 28 Nov: + the twelve village things (SCENERY.md), the eight keepsakes (KEEPSAKES.md)
+  'rowan-house': {w: 14, h: 11, doors: 1, exits: 0, spots: 6, blocks: 0},   // 30 Nov: + barrel (CONTAINERS.md)
+  'brass-kettle': {w: 18, h: 14, doors: 4, exits: 0, spots: 4, blocks: 0},   // 30 Nov: + barrels-wall, crates-door (CONTAINERS.md; the bar barrels have none, out of reach); the painted room p04 (27 Nov): two doorway cells, two stairs
+  'fenn-store': {w: 16, h: 12, doors: 2, exits: 0, spots: 6, blocks: 0},   // 30 Nov: + sacks, veg-crates, barrels-east (CONTAINERS.md)
 };
 const away = {'0,1': 'down', '0,-1': 'up', '1,0': 'right', '-1,0': 'left'};
 for (const [id, x] of Object.entries(expect)) {

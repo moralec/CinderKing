@@ -17,6 +17,9 @@ try {
     const c = __stage.engine.content, la = await j('layouts.json'), tx = await j('texts.json');
     for (const k of ['menu', 'journal', 'title', 'credits']) c.layouts[k] = la[k];
     for (const k of ['menu_help', 'journal', 'save', 'saved', 'title', 'credits']) c.texts[k] = tx[k];
+    // the sheet inline (card V2IP) reads layouts.character and texts.sheet, which the stage predates: the build's own data
+    const bl = await (await fetch('/data/layouts.json')).json(), bt = await (await fetch('/data/texts.json')).json();
+    c.layouts.character = bl.character; c.texts.sheet = bt.sheet;
     // the item card's (card V2IC, step 770) and the journal's (card V2JF, step 778) words and numbers, which the stage predates
     const d770 = await (await fetch('/plans/v2-items-card/assets/data-770.json')).json(), d778 = await (await fetch('/plans/v2-journal-faces/assets/data-778.json')).json();
     c.texts.card = d770['texts.card']; c.layouts.card = d770['layouts.card'];

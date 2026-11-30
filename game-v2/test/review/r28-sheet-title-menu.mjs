@@ -12,8 +12,12 @@ const settle = async () => { for (let i = 0; i < 6; i++) await F.flush(); };
 const gate = (screen) => { const waits = []; const orig = screen.loadImage.bind(screen);
   screen.loadImage = (k, u) => new Promise((r) => waits.push(() => orig(k, u).then(r))); return () => { while (waits.length) waits.shift()(); }; };
 
+// card V2IP: the sheet inline reads layouts.character and texts.sheet (labels, speed_value, strip), which the card's stand-in game
+// predates: they come from the build's own data
+const REAL = {L: JSON.parse(fs.readFileSync('data/layouts.json', 'utf8')).character, T: JSON.parse(fs.readFileSync('data/texts.json', 'utf8')).sheet};
+const realSheet = (e) => { e.content.layouts.character = REAL.L; e.content.texts.sheet = JSON.parse(JSON.stringify(REAL.T)); return e; };
 // --- sheet: B while the portrait loads
-let e = await E.mkEngine(); let open = gate(e.screen);
+let e = realSheet(await E.mkEngine()); let open = gate(e.screen);
 let closed = false; const p = Sh.openSheet(e).then(() => { closed = true; });
 await settle(); let threw = null; try { e.input.press('b'); } catch (x) { threw = x.message; }
 open(); await settle(); open(); await settle();
@@ -23,17 +27,17 @@ e.input.press('b'); await p;
 T.must(e.text.live().length === 0 && e.draw.live().length === 0, `and nothing of the sheet is left on the screen after it closes (left ${e.text.live().length} texts, ${e.draw.live().length} drawings: ${JSON.stringify(e.text.live().map((h) => h.str).slice(0, 4))})`);
 
 // --- sheet: the right column from texts.sheet; a negative attack
-e = await E.mkEngine();
-Object.assign(e.content.texts.sheet, {attack_row: 'Hit {attack}', damage_row: 'Dmg {damage}', ac_row: 'AC {ac}', speed_row: 'Move {speed}'});
+e = realSheet(await E.mkEngine());
+e.content.texts.sheet.labels = {attack: 'Hit', damage: 'Dmg', ac: 'AC', speed: 'Move'};   // card V2IP: each row a label and its value
 e.state.hero.stats = {...e.state.hero.stats, str: 3, dex: 3};      // -4 + 2 = -2
 const p2 = Sh.openSheet(e); await settle();
 const words = E.texts(e).map((t) => t.str);
-T.must(words.includes('Hit -2'), `the attack row is texts.sheet.attack_row, signed: "Hit -2" (got ${JSON.stringify(words.filter((w) => /Attack|Hit/.test(w)))})`);
-T.must(words.some((w) => /^Dmg /.test(w)) && words.some((w) => /^AC \d+$/.test(w)) && words.some((w) => /^Move /.test(w)), `damage, AC and speed rows come from texts.sheet (got ${JSON.stringify(words.slice(-6))})`);
+T.must(words.includes('Hit') && words.includes('-2'), `the attack row is texts.sheet.labels.attack and the attack, signed: "Hit" "-2" (got ${JSON.stringify(words.slice(-10))})`);
+T.must(words.includes('Dmg') && words.includes('AC') && words.includes('Move') && words.some((w) => /^\d+ ft$/.test(w)), `damage, AC and speed labels come from texts.sheet (got ${JSON.stringify(words.slice(-10))})`);
 e.input.press('b'); await p2;
 
 // --- sheet and title: a picture that fails to load rejects and leaves no mode behind (it took every key for good)
-e = await E.mkEngine(); e.screen.loadImage = () => Promise.reject(new Error('404'));
+e = realSheet(await E.mkEngine()); e.screen.loadImage = () => Promise.reject(new Error('404'));
 let why = null; await Sh.openSheet(e).catch((x) => { why = x.message; });
 T.must(why && e.input.top().name === 'walk' && e.text.live().length === 0 && e.draw.live().length === 0, `a sheet whose portrait fails rejects, pops its mode and frees what it drew (got ${why}, top ${e.input.top().name})`);
 

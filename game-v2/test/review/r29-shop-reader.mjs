@@ -47,10 +47,11 @@ for (let i = 0; i < 3 && e.input.top().name === 'page:shop'; i++) { e.input.pres
 await p;
 
 // --- book (card V2BR): B in the second book goes back to the shelf with the cursor on that book; B again closes
-e = await E.mkEngine(); const ids = Object.keys(e.content.pack.texts).filter((k) => e.content.pack.texts[k].chapters); const H = e.content.layouts.book.shelf;
+e = await E.mkEngine(); const ids = Object.keys(e.content.pack.texts).filter((k) => e.content.pack.texts[k].chapters); const H = e.content.layouts.book.bookshelf || e.content.layouts.book.shelf;   // card V2IP: the shelf inline
 p = R.openBook(e, {shelf: ids}); await settle();
 e.input.press('down'); await settle(); e.input.press('a'); await settle();
-T.must(E.texts(e).some((t) => t.str === e.content.texts.book.hint), 'A on the shelf opens the second book');
+// card V2IP: no keys line in the book; an open book is the shelf's title gone, its pages drawn
+T.must(!E.texts(e).some((t) => t.str === e.content.texts.book.shelf || t.str === e.content.texts.book.cursor) && E.texts(e).length > 0, 'A on the shelf opens the second book');
 e.input.press('b'); await settle();
 const cur = E.texts(e).find((t) => t.str === e.content.texts.book.cursor);
 T.must(cur && cur.y === H.top + H.row, `B goes back to the shelf with the cursor on the book just read (got ${JSON.stringify(cur)})`);

@@ -62,8 +62,8 @@ try {
   await g.ev(`window.__shop = 'open'; __main.engine.pages.openShop(__main.engine, {shop: 'fenn-store'}).then(() => { window.__shop = 'closed'; }, (x) => { window.__shop = 'threw ' + x.message; }); return 1;`);
   await g.wait(400);
   await keys(...Array(7).fill('ArrowDown'), 'Space'); await g.wait(300); tx = await texts();
-  T.must(await top() === 'page:card' && tx.includes('Torch (x10)') && tx.includes('Gear · 1 gp') && tx.includes('A buy 1 gp  B back') && tx.includes('Gold 15 → 14'),
-    `the torches' card: "Torch (x10)", "Gear · 1 gp", "Gold 15 → 14", "A buy 1 gp  B back" (${JSON.stringify(tx.slice(0, 8))})`);
+  T.must(await top() === 'page:card' && tx.includes('Torch (x10)') && tx.includes('Gear · 1 gp') && tx.includes('A buy 1 gp') && tx.includes('15 gp → 14 gp') && !tx.some((t) => /B back/.test(t)),
+    `the torches' card: "Torch (x10)", "Gear · 1 gp", "15 gp → 14 gp", "A buy 1 gp", no "B back" (card V2CX; gp, 29 Nov) (${JSON.stringify(tx.slice(-8))})`);
   await onScreen('the torches card'); await shot('torch-buy');
   await keys('Space'); await g.wait(300); s = await st();
   T.must(s.bag.torch === 10 && Math.abs(s.gold - 14.37) < 1e-9, `Space buys the pack: ten torches, 1 gp (bag ${JSON.stringify(s.bag)}, gold ${s.gold})`);
@@ -84,7 +84,7 @@ try {
   for (let i = 0; i < 8 && !(await shopCursor()).startsWith('Dagger '); i++) await keys('ArrowDown');
   T.must((await shopCursor()).startsWith('Dagger '), `the cursor reaches the Dagger on the Sell list (on "${await shopCursor()}")`);
   await keys('Space'); await g.wait(300); tx = await texts();
-  T.must(tx.includes('A sell for 1 gp  B back'), `the dagger's Sell card: "A sell for 1 gp  B back" (${JSON.stringify(tx.slice(-3))})`);
+  T.must(tx.includes('A sell for 1 gp') && !tx.some((t) => /B back/.test(t)), `the dagger's Sell card: "A sell for 1 gp", no "B back" (card V2CX) (${JSON.stringify(tx.slice(-3))})`);
   await shot('dagger-sell');
   await keys('Space'); await g.wait(300); s = await st();
   T.must(!s.bag.dagger && Math.abs(s.gold - 15.37) < 1e-9, `Space sells it (bag ${JSON.stringify(s.bag)}, gold ${s.gold})`);

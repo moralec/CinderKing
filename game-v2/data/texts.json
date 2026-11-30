@@ -129,7 +129,7 @@
   "ac": "AC",
   "atk": "Attack",
   "same": "No change.",
-  "look": "A: look  B: back",
+  "look": "",
   "worn_mark": "E",
   "count_mark": "x{n}",
   "keepsakes": "Keepsakes {n}/{all}"
