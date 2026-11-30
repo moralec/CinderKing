@@ -19,10 +19,10 @@ two small winks at the lore (the penny, the knight) that only pay off later.
 
 | # | Name | Where (container) | Card line (`desc`) | Rowan on Use (`use_note`) | Sells | Rowan picks it up | Container | XP | Quest |
 |---|---|---|---|---|---|---|---|---|---|
-| 1 | Old Horseshoe | the barrel by Rowan's house (painted on the map) | A rusty horseshoe, three nails still in it. | Hung points-up, it keeps the luck in. Everyone knows that. | Mabel, 1 gp | A rusty horseshoe, three nails still in it. That's luck, isn't it? | painted | 5 |  |
-| 2 | Thornreach Penny | a barrel by the Brass Kettle's door (painted on the map) | A blackened copper coin. The city on it burned long ago. | Old Hollis would know whose face this is. | Mabel, 2 gp | A blackened copper penny. The city stamped on it burned long before I was born. | painted | 5 |  |
-| 3 | Carved Knight | a feed sack by the barn door (painted on the map) | A wooden knight the size of my thumb, her sword snapped off. | Someone carved her armour with care. A lady knight, then. | no | A wooden knight the size of my thumb. Her sword's snapped off. Somebody loved this once. | painted | 5 | pellas-knight |
-| 4 | Candle Stub | a honey jar by the beekeeper's hives (painted on the map) | The stub of a beeswax dawn candle. | Smells of honey. Dawn candles are lit for travellers. | no | The stub of a beeswax dawn candle. It still smells of the chapel. | painted | 5 |  |
+| 1 | Old Horseshoe | the barrel by Rowan's house (painted on the map) | A rusty horseshoe, three nails still in it. | Hung points-up, it keeps the luck in. Or Mabel would give me a coin for the iron. | Mabel, 1 gp | A rusty horseshoe, three nails still in it. Mabel at the store buys old iron; she'd give me a coin for it. | painted | 5 |  |
+| 2 | Thornreach Penny | a barrel by the Brass Kettle's door (painted on the map) | A blackened copper coin. The city on it burned long ago. | Old Hollis would know whose face this is. | Mabel, 2 gp | A blackened copper penny. The city stamped on it burned long before I was born. Old Hollis would know whose face this is. | painted | 5 |  |
+| 3 | Carved Knight | a feed sack by the barn door (painted on the map) | A wooden knight the size of my thumb, her sword snapped off. | Someone carved her armour with care. A lady knight, then. Somebody in Brindlemere lost her. | no | A wooden knight the size of my thumb. Her sword's snapped off. Somebody loved this once: I'll ask around who lost her. | painted | 5 | pellas-knight |
+| 4 | Candle Stub | a honey jar by the beekeeper's hives (painted on the map) | The stub of a beeswax dawn candle. | Smells of honey. A dawn candle belongs in the chapel, lit for a traveller. | no | The stub of a beeswax dawn candle. Its place is the chapel's candle rack, lit for someone on the road. | painted | 5 |  |
 
 ## teach containers-taught
 

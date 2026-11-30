@@ -30,11 +30,7 @@ board/designs/help-popup/; not wired until the author picks one).
 - message: Foes hide in [tall grass] and in wild places off the road. Beating them earns [experience], and experience makes you stronger.
 > Armed at last. The rats in the north wheat had better watch out.
 
-## keepsake
-
-- on: pickup keepsake
-- mood: calm
-> I'll keep this. Somebody in the village might know what it is.
+<!-- keepsake tip removed 30 Nov (the author: each find should say what to do with it; KEEPSAKES.md's find lines now do) -->
 
 ## shop
 

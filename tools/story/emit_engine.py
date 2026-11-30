@@ -138,7 +138,8 @@ STAGING = {"P": {
             {"sound": "bell"},
             {"overlay": "night"}, {"place": "rowan", "at": "rowan-house#bed", "pose": "sit"}, {"fade": "in"},
             {"say": Ref(6, "night", lo=1, hi=4)},
-            {"fade": "out"}, {"set-flag": Ref(6, "night", "set-flag")}, {"quest": QuestOn(7), "to": "on"},
+            # a night's sleep heals (the author, 30 Nov: "I did not heal back after the night")
+            {"fade": "out"}, {"set-flag": Ref(6, "night", "set-flag")}, {"heal": "full"}, {"quest": QuestOn(7), "to": "on"},
             {"overlay": "morning"}, {"place": "rowan", "at": "rowan-house#bedside", "facing": "down"}, {"fade": "in"},
             {"loop": "birdsong"},
             {"say": Ref(7, "scene")}]},
