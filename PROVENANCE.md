@@ -150,3 +150,12 @@ bigger GPU.) Rows marked *code* must all be Local.
 | game-v2/assets/foes/rat.png (a rat on the cellar floor, 16x16; to install) | ImageMagick: frame 2 of assets/foes/portraits.png (Dungeon Crawl Stone Soup, CC0) trimmed and box-filtered to 11 px on a 16 px canvas, so it reads smaller than the giant rat | **Cloud** (cut) | 2026-11-29 | - |
 | game-v2/data/srd/monsters.json "ham-thief" and data/battle.json portrait ham-thief (frame 5, the giant rat's; to install) | Claude: a named Giant Rat (SRD 5.1, CC-BY-4.0) at 12 HP (the most its 2d6 rolls), counted challenge 1/4, 50 XP; marked "ours", not SRD | SRD 5.1 (CC-BY-4.0) for the base stats | 2026-11-29 | story/drafts/PROLOGUE-THREE-STAGES.md |
 | story/drafts/TALKS.md (Orwyn: "Father left a note" and his two lines); story/sheets/P.json (Pella: "...And a big one that ate a whole ham, bone and all."); story/drafts/TIPS.md (the game message after the armed tip: tall grass, experience); tools/story/emit_engine.py (tips `- message:`; enter triggers fade in before their first line) | Claude (a session agent) | the author, 30 Nov play-test: the note and Orwyn, the ham ("this is enough"), the black screen in the cellar, "a system comment that says it is good to fight enemies to gain experience" | 2026-11-30 | - |
+
+## Licence notes
+
+- **Qwen-Image-2.1 (local image model, localAI's image service on the Mac Pro), 30 Nov.** The operator picked it on 29 Nov for
+  local game art ("Qwen-2.1 · 8 steps · 2 MP"; localAI inbox message 20261130T074823Z-5d360baf). It is under the **Qwen Research
+  licence, non-commercial**; the game's content is public under CC BY 4.0, and art/REPORT.md (26 Nov) had excluded it for that
+  reason. No Qwen picture is in the game. Before one ships, the author decides whether Qwen pictures may go into the public game,
+  and every row for a Qwen piece names the model and this licence. FLUX 3 Klein (the other model tried for the pilot scene) needs
+  the same check of its licence before use.
