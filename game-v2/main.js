@@ -24,6 +24,7 @@ import { createDefeat } from './systems/defeat.js';
 import { createRunner } from './systems/runner.js';
 import { createHud } from './pages/hud.js';
 import { createGains } from './systems/gains.js';
+import { createVista } from './systems/vista.js';
 import * as parts from './pages/parts.js';
 import { openTitle, openCredits } from './pages/title.js';
 import { openMenu, openJournal, openSave } from './pages/menu.js';
@@ -172,6 +173,7 @@ export function buildHandlers(engine) {
     },
     // cover, open: a page pushes its own mode and resolves when it is closed; the script waits for it (every command waits for the
     // one before, D20), so the walk does not come back under a shop or a book, and New game enters the map only after the cover.
+    vista: async (step) => { if (engine.vista) await engine.vista.play(step.vista); },
     cover: async (step) => {
       await engine.pages.openCover(engine, { id: step.cover });
     },
@@ -274,6 +276,9 @@ export async function start() {
     engine.hint = createHint(engine);
     everyFrame.push(() => engine.hint.update());
   }
+  // the vistas (card V2VS; the author, 30 Nov: "This is awesome and approved"): wordless full-screen pictures at key moments
+  const vistaFile = ((engine.content.game || {}).files || {}).vistas;   // game.json files.vistas
+  if (vistaFile) { engine.content.vistas = await screen.getJson(vistaFile); engine.vista = createVista(engine); }
   // the animals of the maps (CK-90; card V2AN): their data, their sheets, then every frame
   const animalFile = ((engine.content.game || {}).files || {}).animals;   // game.json files.animals
   const animalData = animalFile ? await screen.getJson(animalFile) : null;

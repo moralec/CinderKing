@@ -60,6 +60,8 @@ try {
   const res = await g.ev('return window.__res');
   T.must(res === 'won', `the rat is beaten (got ${res})`);
   await g.wait(500);
+  // the win's pop-ups (card V2GP) float over Rowan for a moment: wait until they have gone
+  for (let i = 0; i < 40 && await g.ev('return __main.engine.gains ? __main.engine.gains.count() : 0'); i++) await g.wait(100);
   const after = await count();
   T.must(after.top === 'walk' && after.drawn === base.drawn, `back to walking, nothing of the battle left (top ${after.top}, drawn ${base.drawn} -> ${after.drawn})`);
   T.must(after.hud > 0, `the HUD is back (hud parts ${after.hud})`);

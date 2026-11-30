@@ -38,7 +38,8 @@
    "items": "data/srd/items.json",
    "monsters": "data/srd/monsters.json"
   },
-  "animals": "data/animals.json"
+  "animals": "data/animals.json",
+  "vistas": "data/vistas.json"
  },
  "maps": [
   "brindlemere",

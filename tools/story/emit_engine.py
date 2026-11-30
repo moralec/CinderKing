@@ -37,14 +37,15 @@ VOCAB_DEFAULT = {
     "vocab": 1,
     "conditions": ["flag", "done", "active", "stage", "chapter", "not", "has", "used", "armed", "gold", "hurt"],
     "commands": ["say", "choice", "hint", "set-flag", "quest", "note", "give", "take", "heal", "if", "fade", "wait",
-                 "overlay", "place", "move", "face", "travel", "sound", "loop", "cover", "open", "battle", "run"],
+                 "overlay", "place", "move", "face", "travel", "sound", "loop", "cover", "open", "battle", "run", "vista"],
     "triggers": ["enter", "wear", "win", "level", "hurt"],
     "objects": ["door", "exit", "block", "zone", "spot"],
     "pages": ["shop", "book", "loot"]}
 
 # APPENDIX-A A8 (the ids the small files will hold), used until game-v2/data/ has them.
 AUDIO = {"sounds": {"thunder", "bell", "door"}, "loops": {"rain", "birdsong"}}
-OVERLAYS = {"storm", "storm-indoor", "night", "morning"}   # morning: the script's "morning light" (Scenes 6-7), data/overlays.json
+OVERLAYS = {"storm", "storm-indoor", "storm-vista", "night", "morning"}   # storm-vista: rain and flashes, no tint (over a vista)
+#   # morning: the script's "morning light" (Scenes 6-7), data/overlays.json
 
 
 class Ref:
@@ -134,8 +135,9 @@ STAGING = {"P": {
             {"fade": "out"}, {"set-flag": Ref(5, "storm", "set-flag")}, {"travel": "rowan-house#door"}],
         "p6-night": [
             {"fade": "out"}, {"loop": "rain"}, {"say": Ref(6, "night", lo=0, hi=1)},
-            {"loop": None}, {"wait": 1200}, {"sound": "bell"}, {"wait": 1800}, {"sound": "bell"}, {"wait": 1800},
-            {"sound": "bell"},
+            # the storm-night vista (card V2VS; the author, 30 Nov: "This is awesome and approved"): no words, the crypt in the
+            # distance as the storm breaks, its own three bells; the rain and the flashes fall over it, without the room's tint
+            {"overlay": "storm-vista"}, {"vista": "storm-crypt"}, {"loop": None},
             {"overlay": "night"}, {"place": "rowan", "at": "rowan-house#bed", "pose": "sit"}, {"fade": "in"},
             {"say": Ref(6, "night", lo=1, hi=4)},
             # a night's sleep heals (the author, 30 Nov: "I did not heal back after the night")
@@ -2113,7 +2115,7 @@ CMD_FIELDS = {
     "if": ({"if", "do"}, {"else"}), "fade": ({"fade"}, {"ms"}), "wait": ({"wait"}, set()),
     "overlay": ({"overlay"}, set()), "place": ({"place", "at"}, {"facing", "pose"}),
     "move": ({"move"}, {"to", "path"}), "face": ({"face", "dir"}, set()), "travel": ({"travel"}, {"facing"}),
-    "sound": ({"sound"}, set()), "loop": ({"loop"}, set()), "cover": ({"cover"}, set()),
+    "sound": ({"sound"}, set()), "loop": ({"loop"}, set()), "cover": ({"cover"}, set()), "vista": ({"vista"}, set()),
     "open": ({"open", "with"}, set()), "battle": ({"battle"}, {"as", "boss", "backdrop", "win", "lose"}), "run": ({"run"}, set()),
 }
 DIRS = {"up", "down", "left", "right"}
@@ -2128,6 +2130,7 @@ class Context:
         self.people, self.items, self.covers, self.monsters = set(people), set(items), set(covers), set(monsters)
         self.maps, self.flags_registry, self.quest_lengths, self.vocab = maps, set(flags_registry), dict(quest_lengths), vocab
         self.shops = None                           # the ids of game-v2's data/shops.json (None: not checked)
+        self.vistas = None                          # the ids of game-v2's data/vistas.json (None: not checked; card V2VS)
 
 
 def validate(pack, ctx, items=None):
@@ -2283,6 +2286,8 @@ def validate(pack, ctx, items=None):
                 E.append(f"{P}: no loop \"{cmd['loop']}\" (A8)")
             elif word == "cover" and cmd["cover"] not in ctx.covers:
                 E.append(f"{P}: no cover \"{cmd['cover']}\"")
+            elif word == "vista" and ctx.vistas is not None and cmd["vista"] not in ctx.vistas:
+                E.append(f"{P}: no vista \"{cmd['vista']}\" (data/vistas.json)")
             elif word == "open":
                 if cmd["open"] not in ctx.vocab["pages"]:
                     E.append(f"{P}: \"{cmd['open']}\" is not a page")
@@ -2572,7 +2577,9 @@ def context_for(build, maps, flags_registry, root=ROOT, books=None, new_people=(
     ctx = Context(people, items, covers, mons, maps, flags_registry, build.quest_lengths(), vocab,
                    [b["id"] for b in (books or {}).get("list", [])], backdrops)
     shops = load_json(os.path.join(root, "game-v2", "data", "shops.json"), {}) or {}
-    ctx.shops = {k for k, v in shops.items() if isinstance(v, dict)} if shops else None   # {"shops": 1, "<id>": {...}}
+    ctx.shops = {k for k, v in shops.items() if isinstance(v, dict)} if shops else None
+    vistas = load_json(os.path.join(root, "game-v2", "data", "vistas.json"), {}) or {}   # card V2VS, 30 Nov
+    ctx.vistas = set((vistas.get("vistas") or {}).keys()) if vistas else None   # {"shops": 1, "<id>": {...}}
     return ctx
 
 

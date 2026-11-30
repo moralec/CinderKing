@@ -258,7 +258,10 @@ class Pack(unittest.TestCase):
 
     def test_scene6_the_night_and_the_bell(self):
         s = self.pack["scenes"]["p6-night"]
-        self.assertEqual(sum(1 for c in s if c.get("sound") == "bell"), 3)
+        # the three bells ring inside the storm-night vista now (card V2VS, data/vistas.json), with the rain and flashes over it
+        self.assertEqual(sum(1 for c in s if c.get("sound") == "bell"), 0)
+        self.assertIn({"vista": "storm-crypt"}, s)
+        self.assertLess(s.index({"overlay": "storm-vista"}), s.index({"vista": "storm-crypt"}))
         self.assertIn({"place": "rowan", "at": "rowan-house#bed", "pose": "sit"}, s)
         self.assertIn({"set-flag": "morning"}, s)
         self.assertNotIn({"quest": "cellar-rats", "to": "on"}, s)        # the night no longer starts Rats (three stages, 29 Nov)

@@ -45,5 +45,20 @@
  "morning": {
   "tint": "#ffe0a0",
   "alpha": 0.14
+ },
+ "storm-vista": {
+  "rain": {
+   "drops": 60,
+   "angle": 20
+  },
+  "flash": {
+   "every": [
+    1500,
+    3000
+   ],
+   "ms": 90,
+   "sound": "thunder"
+  },
+  "note": "the storm over the storm-night vista (card V2VS): rain and flashes, no tint, so the painting keeps its colours"
  }
 }

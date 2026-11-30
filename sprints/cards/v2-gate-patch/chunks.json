@@ -1,0 +1,25 @@
+[
+ {
+  "id": "chunk-913",
+  "file": "chunk-913.md",
+  "feature": "engine-v2",
+  "integration": false,
+  "title": "core/story.js patchesOn and systems/map.js setPatches: map patches",
+  "touches": [
+   "core/story.js",
+   "systems/map.js"
+  ],
+  "test": "node plans/v2-gate-patch/tests/step-913.mjs"
+ },
+ {
+  "id": "chunk-914",
+  "file": "chunk-914.md",
+  "feature": "engine-v2",
+  "integration": false,
+  "title": "systems/walk.js: the map shows its patches",
+  "touches": [
+   "systems/walk.js"
+  ],
+  "test": "node plans/v2-gate-patch/tests/step-914.mjs"
+ }
+]

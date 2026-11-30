@@ -3665,25 +3665,13 @@
     "mood": "calm"
    },
    {
+    "overlay": "storm-vista"
+   },
+   {
+    "vista": "storm-crypt"
+   },
+   {
     "loop": null
-   },
-   {
-    "wait": 1200
-   },
-   {
-    "sound": "bell"
-   },
-   {
-    "wait": 1800
-   },
-   {
-    "sound": "bell"
-   },
-   {
-    "wait": 1800
-   },
-   {
-    "sound": "bell"
    },
    {
     "overlay": "night"

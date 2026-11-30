@@ -249,20 +249,6 @@
   "level": "Lv {level}",
   "ac": "AC {ac}"
  },
- "controls": [
-  "Controls",
-  "",
-  "          Keyboard     Game pad",
-  "",
-  "Move      Arrow keys   D-pad",
-  "A         Z or Space   A",
-  "B         X or Esc     B",
-  "START     Enter        Start",
-  "",
-  "A      talk, look, pick up, choose",
-  "B      back, close",
-  "START  the menu"
- ],
  "itemscreen": {
   "note": "the one item screen's own words (pages/itemscreen.js, step 881); each screen's spec brings its title and actions",
   "keys": "",
@@ -366,5 +352,63 @@
   "wield": "Wield"
  },
  "card3": {"note": "item card v3 (card V2C3): the three headings; `reads` puts a letter's written words into its story until it has its own; a quest item with no special line of its own", "story": "Story", "chars": "Characteristics", "special": "Special features", "quest_special": "Quest item: it cannot be sold.", "reads": "It reads: \"{text}\""},
- "gains": {"note": "the gain pop-ups' numbers (card V2GP)", "hp": "+{n}", "xp": "+{n} XP", "gold": "+{n}"}
+ "gains": {"note": "the gain pop-ups' numbers (card V2GP)", "hp": "+{n}", "xp": "+{n} XP", "gold": "+{n}"},
+ "controls_page": {
+  "note": "the Controls page's words (card V2CT); a row's sign is a disc (one letter), a pill (a word) or the cross (the d-pad)",
+  "heading": "Controls",
+  "keys": "Keys",
+  "pad": "Pad",
+  "back": "Back",
+  "back_mark": "B",
+  "rows": [
+   {
+    "sign": "disc",
+    "mark": "A",
+    "what": "Talk, look, pick up, choose",
+    "keys": [
+     "Z",
+     "Space"
+    ],
+    "pad": [
+     "A"
+    ]
+   },
+   {
+    "sign": "disc",
+    "mark": "B",
+    "what": "Back, close",
+    "keys": [
+     "X",
+     "Esc"
+    ],
+    "pad": [
+     "B"
+    ]
+   },
+   {
+    "sign": "pill",
+    "mark": "START",
+    "what": "Open the menu",
+    "keys": [
+     "Enter"
+    ],
+    "pad": [
+     "Start"
+    ]
+   },
+   {
+    "sign": "cross",
+    "what": "Walk",
+    "keys": [
+     "←",
+     "↑",
+     "↓",
+     "→"
+    ],
+    "pad": [
+     "D-pad"
+    ]
+   }
+  ]
+ }
 }

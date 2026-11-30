@@ -1516,5 +1516,20 @@
   "retries": 0,
   "stop_on_fail": true,
   "start_dir": "/home/moralec/Work/CinderKing/game-v2"
+ },
+ {
+  "round": "V2MP",
+  "folder": "v2-gate-patch",
+  "theme": "engine-v2",
+  "steps": [
+   913,
+   914
+  ],
+  "needs": [],
+  "check": "node plans/v2-gate-patch/tests/step-914.mjs",
+  "cap": 90,
+  "retries": 0,
+  "stop_on_fail": true,
+  "start_dir": "/home/moralec/Work/CinderKing/game-v2"
  }
 ]

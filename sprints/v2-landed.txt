@@ -62,3 +62,5 @@ v2-hurt-cond
 v2-gate-do
 v2-window-flash
 v2-gains
+v2-controls-page
+v2-vista

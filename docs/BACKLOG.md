@@ -17,7 +17,7 @@ author's approvals are quoted in the card overviews and PROVENANCE.md.
 |---|---|---|
 | 2.1 | Open east gate (approved 30 Nov: "This is approved") | Picture done: art/maps/patches/brindlemere-east-gate-open.png (38x34, at map pixel 910,158). Needs a small Qwen card: map patches, a picture drawn over a map's ground when a condition holds (`pack.patches: [{map, image, at, when}]`, core/story.js `patchesOn`, systems/map.js `setPatches`, walk.js refresh). The gate's `when` = its gate's `until` (`stage:the-restless-crypt:1-5`) |
 | 2.2 | XP for first interactions (the author: "experience after every fight, interaction") | Content: a small `give xp` on first looks and talks, written in the packs; shows as the +XP pop-up |
-| 2.3 | Orwyn's books (approved split): Night Watch to 8 chapters; Herbs 8 plates and Charts 6 charts made visual; Grammar short with a rune chart | Claude writes the texts for the author's OK; then pictures, price shown first |
+| 2.3 | Orwyn's books (split PROPOSED 29 Nov, no answer yet; proposal in story/drafts/ORWYN-BOOKS-PROPOSAL.md): Night Watch to 8 chapters; Herbs 8 plates and Charts 6 charts made visual; Grammar short with a rune chart | Claude writes the texts for the author's OK; then pictures, price shown first |
 
 ## 3. Proposed, waiting on the author
 
