@@ -64,7 +64,8 @@ export function createWalk(engine) {
     // 1. Set the solid blocks from closed gates.
     engine.map.setBlocks(closedBlocks(pack, map.id, state));
     // 1b. The map patches showing now (step 914: the east gate open once the road is)
-    await engine.map.setPatches(patchesOn(pack, map.id, state));
+    // (step 916) only where the map has patches: a test's stand-in map without setPatches walks on as before
+    if (typeof engine.map.setPatches === 'function') await engine.map.setPatches(patchesOn(pack, map.id, state));
 
     // 2. Place people from the story.
     const places = placesOn(pack, map.id, state);
@@ -101,7 +102,25 @@ export function createWalk(engine) {
   // (the map a script travelled to) run now; places, things, blocks and light are worked out again; the HUD shows what a give or a
   // take changed (a talk can hand over gold or XP as well as a thing); and a script that travelled leaves the screen black (enter
   // does not fade in while a script runs), so it fades in here when it ends, as DESIGN 4.3 says ("or ends").
+  // step 915: the first time Rowan talks to a person or looks at a thing he gains a little XP, once each (game.json xp_first:
+  // {person, thing}; none: no XP). The talk or look names it; afterScript gives it, so the pop-up comes after the words.
+  let firstPending = null;
+  const firstXp = async () => {
+    const f = firstPending;
+    firstPending = null;
+    if (!f) return;
+    const per = ((engine.content.game || {}).xp_first || {})[f.kind];
+    if (!(per > 0)) return;
+    const seen = engine.state.seen || (engine.state.seen = { covers: [], lines: {} });
+    const firsts = seen.firsts || (seen.firsts = []);
+    const key = f.kind + ':' + f.id;
+    if (firsts.includes(key)) return;
+    firsts.push(key);
+    await engine.runner.run([{ give: [], xp: per }]);
+  };
+
   const afterScript = async () => {
+    await firstXp();
     if (engine.triggers && !engine.runner.running() && engine.triggers.waiting() > 0) {
       await engine.triggers.drain();
     }
@@ -261,6 +280,7 @@ export function createWalk(engine) {
           // 2. Their first true talk
           const t = talkFor(pack, who, state);
           if (!t) return;
+          firstPending = { kind: 'person', id: who };
           // 3. Plain lines (turn: true): one page per press
           if (t.turn) {
             const { page, mood, next } = lineFor(t, turn(state, who));
@@ -331,6 +351,7 @@ export function createWalk(engine) {
         if (!thing) return;
         const e = entryFor(thing, engine.state, engine.content.pack.quests);
         if (!e) return;
+        firstPending = { kind: 'thing', id: thing.id };
         // Build one script from the entry.
         const script = [];
         if (e.choice) {
