@@ -329,5 +329,40 @@
   "many": "{name} x{n}",
   "all": "Take all {n} things",
   "all_one": "Take the last thing"
+ },
+ "gear": {
+  "note": "the Gear page (pages/gear.js, card V2GR): no keys line (A selects, B goes back)",
+  "title": "GEAR",
+  "places": {
+   "head": "Head",
+   "armor": "Armour",
+   "gloves": "Gloves",
+   "neck": "Neck",
+   "left_hand": "Left hand",
+   "right_hand": "Right hand",
+   "ring1": "Ring",
+   "ring2": "Ring",
+   "cloak": "Cloak",
+   "bracers": "Bracers",
+   "boots": "Boots",
+   "belt": "Belt"
+  },
+  "place": "{place}  {name}",
+  "fit_none": "Nothing in the bag fits it.",
+  "fit_one": "1 thing in the bag fits it.",
+  "fit_many": "{n} things in the bag fit it.",
+  "fits": "Fits the {place}",
+  "stats": [
+   "AC {ac}  Hit {hit}",
+   "Dmg {dmg}"
+  ],
+  "for_worn": "{name} (for the {was})",
+  "dmg": "Dmg {now}, was {was}.",
+  "ac": "AC {now}, was {was}.",
+  "look": "Look",
+  "change": "Change",
+  "off": "Take off",
+  "wear": "Wear",
+  "wield": "Wield"
  }
 }

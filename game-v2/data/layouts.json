@@ -1417,5 +1417,215 @@
         200
       ]
     ]
+  },
+  "gear": {
+    "note": "the Gear page (pages/gear.js, card V2GR; board/designs/gear-v2, board/designs/inline-all 'Gear', approved 29 Nov): the inline frame, Rowan at 2x in the middle of twelve places (Exiled Kingdoms' 4 x 4 frame, at = [column, row]), what in the bag fits the place under the cursor on the right, his AC / Hit / Dmg under it; the strip names the place and what is in it. `worn` is the key in state.hero.worn (the items' own slot names), `fits` the slot an item must have",
+    "ground": "#d0d8c0",
+    "panel": [
+      4,
+      4,
+      312,
+      170
+    ],
+    "strip": [
+      4,
+      178,
+      312,
+      58
+    ],
+    "title": [
+      12,
+      12
+    ],
+    "doll": [
+      12,
+      24,
+      134,
+      140
+    ],
+    "doll_fill": "#ece6d0",
+    "cols": [
+      16,
+      49,
+      82,
+      115
+    ],
+    "rows": [
+      28,
+      62,
+      96,
+      130
+    ],
+    "slot": 26,
+    "icon_d": 5,
+    "ring": 2,
+    "rowan": [
+      34,
+      44
+    ],
+    "rowan_scale": 2,
+    "places": [
+      {
+        "id": "head",
+        "worn": "head",
+        "fits": "head",
+        "at": [
+          0,
+          0
+        ]
+      },
+      {
+        "id": "armor",
+        "worn": "armor",
+        "fits": "armor",
+        "at": [
+          1,
+          0
+        ]
+      },
+      {
+        "id": "gloves",
+        "worn": "hands",
+        "fits": "hands",
+        "at": [
+          2,
+          0
+        ]
+      },
+      {
+        "id": "neck",
+        "worn": "neck",
+        "fits": "neck",
+        "at": [
+          3,
+          0
+        ]
+      },
+      {
+        "id": "left_hand",
+        "worn": "shield",
+        "fits": "shield",
+        "at": [
+          0,
+          1
+        ]
+      },
+      {
+        "id": "right_hand",
+        "worn": "weapon",
+        "fits": "weapon",
+        "at": [
+          3,
+          1
+        ]
+      },
+      {
+        "id": "ring1",
+        "worn": "ring",
+        "fits": "ring",
+        "at": [
+          0,
+          2
+        ]
+      },
+      {
+        "id": "ring2",
+        "worn": "ring2",
+        "fits": "ring",
+        "at": [
+          3,
+          2
+        ]
+      },
+      {
+        "id": "cloak",
+        "worn": "cloak",
+        "fits": "cloak",
+        "at": [
+          0,
+          3
+        ]
+      },
+      {
+        "id": "bracers",
+        "worn": "wrists",
+        "fits": "wrists",
+        "at": [
+          1,
+          3
+        ]
+      },
+      {
+        "id": "boots",
+        "worn": "feet",
+        "fits": "feet",
+        "at": [
+          2,
+          3
+        ]
+      },
+      {
+        "id": "belt",
+        "worn": "waist",
+        "fits": "waist",
+        "at": [
+          3,
+          3
+        ]
+      }
+    ],
+    "fits_title": [
+      158,
+      30
+    ],
+    "grid": [
+      158,
+      44
+    ],
+    "grid_cols": 4,
+    "grid_rows": 2,
+    "pitch": 32,
+    "more_up": [
+      290,
+      44
+    ],
+    "more_down": [
+      290,
+      76
+    ],
+    "stats": [
+      [
+        158,
+        120
+      ],
+      [
+        158,
+        134
+      ]
+    ],
+    "lines": [
+      [
+        12,
+        186
+      ],
+      [
+        12,
+        200
+      ]
+    ],
+    "cursor_ink": "#e0b030",
+    "slot_fill": "#f0f0dc",
+    "slot_edge": "#203020",
+    "empty_fill": "#e4ead8",
+    "empty_edge": "#789070",
+    "choices": {
+      "note": "the box of choices, as the item screen's (layouts.itemscreen.choices): anchored at its bottom right corner",
+      "right": 306,
+      "bottom": 166,
+      "pad_x": 6,
+      "pad_top": 6,
+      "pad_bottom": 4,
+      "row": 14
+    }
   }
 }
