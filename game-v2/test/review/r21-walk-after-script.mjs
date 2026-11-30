@@ -26,7 +26,8 @@ await walk.refresh();
 await e.actors.put('rowan', 11, 26, 'left');
 log.length = 0;
 await walk.mode.press('a');
-const said = log.findIndex((l) => l.startsWith('say ') && /received/.test(l));
+// 30 Nov (card V2GP): gold shows as a pop-up, not a received line: the HUD is refreshed after the talk's line and its do
+const said = log.findIndex((l) => l.startsWith('say ') && /Here\./.test(l));
 T.must(said >= 0 && log.indexOf('hud', said) > said, `after a talk's do changed the gold, the HUD is refreshed (log: ${JSON.stringify(log.filter((l) => l === 'hud' || l.startsWith('say ')))})`);
 // 3. no drain under a fade
 let release = null; const fade0 = e.fx.fade;

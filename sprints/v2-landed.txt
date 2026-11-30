@@ -55,3 +55,10 @@ v2-talk-paragraphs
 v2-reach
 v2-inline-pages
 v2-choice-box
+v2-battle-end
+v2-gear
+v2-item-card-v3
+v2-hurt-cond
+v2-gate-do
+v2-window-flash
+v2-gains

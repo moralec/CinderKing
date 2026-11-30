@@ -365,5 +365,6 @@
   "wear": "Wear",
   "wield": "Wield"
  },
- "card3": {"note": "item card v3 (card V2C3): the three headings; `reads` puts a letter's written words into its story until it has its own; a quest item with no special line of its own", "story": "Story", "chars": "Characteristics", "special": "Special features", "quest_special": "Quest item: it cannot be sold.", "reads": "It reads: \"{text}\""}
+ "card3": {"note": "item card v3 (card V2C3): the three headings; `reads` puts a letter's written words into its story until it has its own; a quest item with no special line of its own", "story": "Story", "chars": "Characteristics", "special": "Special features", "quest_special": "Quest item: it cannot be sold.", "reads": "It reads: \"{text}\""},
+ "gains": {"note": "the gain pop-ups' numbers (card V2GP)", "hp": "+{n}", "xp": "+{n} XP", "gold": "+{n}"}
 }

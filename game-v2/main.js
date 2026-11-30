@@ -23,6 +23,7 @@ import { createBattle } from './systems/battle.js';
 import { createDefeat } from './systems/defeat.js';
 import { createRunner } from './systems/runner.js';
 import { createHud } from './pages/hud.js';
+import { createGains } from './systems/gains.js';
 import * as parts from './pages/parts.js';
 import { openTitle, openCredits } from './pages/title.js';
 import { openMenu, openJournal, openSave } from './pages/menu.js';
@@ -64,10 +65,12 @@ export function buildHandlers(engine) {
     if (r.questAdded) {
       lines.push(engine.content.texts.quest_added.replace('{name}', r.questAdded));
     }
+    // what Rowan gains shows as pop-ups by him (card V2GP; the author, 30 Nov: "way too many text"), with the HUD moving at once
+    if (engine.hud) await engine.hud.refresh();
+    if (engine.gains && Array.isArray(r.gains) && r.gains.length) engine.gains.show(r.gains);
     for (const line of lines) {
       await engine.talk.say([{ text: line }], null, null);
     }
-    if (engine.hud) await engine.hud.refresh();
   };
   // Rowan placed, walked or turned by a script (the night scene's bed and bedside) is where the game is: the state (a save, the
   // hook's player) must say so too, not the cell he stood on before the script. Other people are not in the state.
@@ -260,6 +263,11 @@ export async function start() {
   engine.battle = createBattle(engine);
   engine.defeat = createDefeat(engine);
   engine.hud = createHud(engine);
+  // the gain pop-ups (card V2GP, approved 30 Nov): numbers and icons by Rowan, every frame
+  if (engine.content.layouts && engine.content.layouts.gains) {
+    engine.gains = createGains(engine);
+    everyFrame.push(() => engine.gains.update());
+  }
   // the gold arrow over what A would use (author 28 Nov, mockup B; card V2HA)
   // (a build without the hint's look or without animals, e.g. an older test stage, simply has none)
   if (engine.content.layouts && engine.content.layouts.hint) {

@@ -8,6 +8,8 @@
           "on": "walk", "speed": 16, "step_ms": 140, "rest": [1500, 4000], "eat": 0.3, "flee": 2, "flee_speed": 60},
   "duck": {"sheet": "assets/animals/duck.png", "w": 9, "h": 9, "feet": 7, "frames": {"right": {"idle": 0, "step": 0, "eat": 3}, "left": {"idle": 4, "step": 4, "eat": 7}},
           "on": "water", "speed": 9, "step_ms": 400, "rest": [1500, 5000], "eat": 0.4},
+  "mouse": {"sheet": "assets/animals/mouse.png", "w": 10, "h": 8, "feet": 6, "frames": {"right": {"idle": 0, "step": 1, "eat": 3}, "left": {"idle": 4, "step": 5, "eat": 7}},
+          "on": "walk", "speed": 40, "step_ms": 70, "rest": [600, 2500], "eat": 0.4, "flee": 3, "flee_speed": 90},
   "sheep": {"sheet": "assets/animals/sheep.png", "w": 19, "h": 18, "feet": 17, "frames": {"right": {"idle": 0, "step": 1, "eat": 3}, "left": {"idle": 4, "step": 5, "eat": 7}},
           "on": "walk", "speed": 7, "step_ms": 250, "rest": [3000, 8000], "eat": 0.8}
  },
@@ -15,6 +17,7 @@
   {"map": "brindlemere", "kind": "duck", "count": 3, "area": [11, 25, 27, 33], "seed": 11},
   {"map": "brindlemere", "kind": "hen", "count": 3, "area": [31, 33, 44, 36], "seed": 12},
   {"map": "brindlemere", "kind": "rooster", "count": 1, "area": [31, 33, 44, 36], "seed": 13},
-  {"map": "brindlemere", "kind": "sheep", "count": 2, "area": [54, 2, 61, 8], "seed": 14}
+  {"map": "brindlemere", "kind": "sheep", "count": 2, "area": [54, 2, 61, 8], "seed": 14},
+  {"map": "kettle-cellar", "kind": "mouse", "count": 2, "area": [1, 4, 10, 8], "seed": 21}
  ]
 }

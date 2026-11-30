@@ -1647,7 +1647,7 @@ class Emitter:
                 self.new.append((f"things.chapel-candles.{k}[{i}]", t))
         return [{"id": "chapel-candles", "at": self.at(c["at"], "chapel.candles.at"), "says": [
             {"when": c["flag"], "do": [say("after")]},
-            {"when": "has:" + c["item"], "do": [*says("light"), {"take": [c["item"]]}, {"heal": "full"},
+            {"when": "has:" + c["item"], "do": [*says("light"), {"take": [c["item"]]}, {"heal": "full", "magic": True},
                                                {"give": [], "xp": c["xp"]}, {"set-flag": c["flag"]}]},
             {"do": [say("before")]}]}]
 
@@ -2109,7 +2109,7 @@ def quote_check(pack, items, script, new_texts, kept_texts, books=None):
 CMD_FIELDS = {
     "say": ({"say"}, {"who", "mood"}), "choice": ({"choice"}, {"ask", "who", "mood"}), "hint": ({"hint"}, {"ms"}),
     "set-flag": ({"set-flag"}, set()), "quest": ({"quest", "to"}, set()), "note": ({"note", "quest"}, set()),
-    "give": ({"give"}, {"gold", "xp", "line"}), "take": ({"take"}, {"gold"}), "heal": ({"heal"}, set()),
+    "give": ({"give"}, {"gold", "xp", "line"}), "take": ({"take"}, {"gold"}), "heal": ({"heal"}, {"magic"}),
     "if": ({"if", "do"}, {"else"}), "fade": ({"fade"}, {"ms"}), "wait": ({"wait"}, set()),
     "overlay": ({"overlay"}, set()), "place": ({"place", "at"}, {"facing", "pose"}),
     "move": ({"move"}, {"to", "path"}), "face": ({"face", "dir"}, set()), "travel": ({"travel"}, {"facing"}),

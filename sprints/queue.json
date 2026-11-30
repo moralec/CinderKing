@@ -1373,5 +1373,148 @@
   "retries": 0,
   "stop_on_fail": true,
   "start_dir": "/home/moralec/Work/CinderKing/game-v2"
+ },
+ {
+  "round": "V2BE",
+  "folder": "v2-battle-end",
+  "theme": "engine-v2",
+  "steps": [
+   897
+  ],
+  "needs": [],
+  "check": "node plans/v2-battle-end/tests/step-897.mjs",
+  "cap": 90,
+  "retries": 0,
+  "stop_on_fail": true,
+  "start_dir": "/home/moralec/Work/CinderKing/game-v2"
+ },
+ {
+  "round": "V2GR",
+  "folder": "v2-gear",
+  "theme": "engine-v2",
+  "steps": [
+   898
+  ],
+  "needs": [],
+  "check": "node plans/v2-gear/tests/step-898.mjs",
+  "cap": 120,
+  "retries": 0,
+  "stop_on_fail": true,
+  "start_dir": "/home/moralec/Work/CinderKing/game-v2"
+ },
+ {
+  "round": "V2C3",
+  "folder": "v2-item-card-v3",
+  "theme": "engine-v2",
+  "steps": [
+   899
+  ],
+  "needs": [],
+  "check": "node plans/v2-item-card-v3/tests/step-899.mjs",
+  "cap": 120,
+  "retries": 0,
+  "stop_on_fail": true,
+  "start_dir": "/home/moralec/Work/CinderKing/game-v2"
+ },
+ {
+  "round": "V2HC",
+  "folder": "v2-hurt-cond",
+  "theme": "engine-v2",
+  "steps": [
+   905
+  ],
+  "needs": [],
+  "check": "node plans/v2-hurt-cond/tests/step-905.mjs",
+  "cap": 90,
+  "retries": 0,
+  "stop_on_fail": true,
+  "start_dir": "/home/moralec/Work/CinderKing/game-v2"
+ },
+ {
+  "round": "V2GD",
+  "folder": "v2-gate-do",
+  "theme": "engine-v2",
+  "steps": [
+   906
+  ],
+  "needs": [],
+  "check": "node plans/v2-gate-do/tests/step-906.mjs",
+  "cap": 90,
+  "retries": 0,
+  "stop_on_fail": true,
+  "start_dir": "/home/moralec/Work/CinderKing/game-v2"
+ },
+ {
+  "round": "V2WF",
+  "folder": "v2-window-flash",
+  "theme": "engine-v2",
+  "steps": [
+   907
+  ],
+  "needs": [],
+  "check": "node plans/v2-window-flash/tests/step-907.mjs",
+  "cap": 90,
+  "retries": 0,
+  "stop_on_fail": true,
+  "start_dir": "/home/moralec/Work/CinderKing/game-v2"
+ },
+ {
+  "round": "V2GP",
+  "folder": "v2-gains",
+  "theme": "engine-v2",
+  "steps": [
+   908,
+   909
+  ],
+  "needs": [
+   "V2WF"
+  ],
+  "check": "node plans/v2-gains/tests/step-908.mjs && node plans/v2-gains/tests/step-909.mjs",
+  "cap": 90,
+  "retries": 0,
+  "stop_on_fail": true,
+  "start_dir": "/home/moralec/Work/CinderKing/game-v2"
+ },
+ {
+  "round": "V2CP",
+  "folder": "v2-controls-page",
+  "theme": "engine-v2",
+  "steps": [
+   910
+  ],
+  "needs": [],
+  "check": "node plans/v2-controls-page/tests/step-910.mjs",
+  "cap": 90,
+  "retries": 0,
+  "stop_on_fail": true,
+  "start_dir": "/home/moralec/Work/CinderKing/game-v2"
+ },
+ {
+  "round": "V2VS",
+  "folder": "v2-vista",
+  "theme": "engine-v2",
+  "steps": [
+   911
+  ],
+  "needs": [],
+  "check": "node plans/v2-vista/tests/step-911.mjs",
+  "cap": 90,
+  "retries": 0,
+  "stop_on_fail": true,
+  "start_dir": "/home/moralec/Work/CinderKing/game-v2"
+ },
+ {
+  "round": "V2GS",
+  "folder": "v2-gains-stack",
+  "theme": "engine-v2",
+  "steps": [
+   912
+  ],
+  "needs": [],
+  "check": "node plans/v2-gains-stack/tests/step-912.mjs",
+  "cap": 90,
+  "retries": 0,
+  "stop_on_fail": true,
+  "start_dir": "/home/moralec/Work/CinderKing/game-v2"
  }
 ]

@@ -1,0 +1,1 @@
+[{"id": "chunk-912", "file": "chunk-912.md", "feature": "engine-v2", "integration": false, "title": "systems/gains.js: a second gain stands above the first", "touches": ["systems/gains.js"], "test": "node plans/v2-gains-stack/tests/step-912.mjs"}]
