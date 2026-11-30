@@ -67,6 +67,7 @@ export function createBattle(engine) {
   let logLabels = null;
   let groupHandle = null;
   let menuList = null;
+  let menuPanel = null;  // the command menu's panel: taken down with menuList when the fight is over
   let listOpen = false;
   let listHandle = null;
   let potions = [];
@@ -195,7 +196,7 @@ export function createBattle(engine) {
     groupHandle.add(heroHPLabel);
 
     // --- The command menu ---
-    groupHandle.add(engine.pages.parts.panel(engine, menuLayout.panel, { style: layouts.parts.card }));
+    menuPanel = groupHandle.add(engine.pages.parts.panel(engine, menuLayout.panel, { style: layouts.parts.card }));
     menuList = engine.pages.parts.list(
       engine,
       menuLayout.list,
@@ -282,6 +283,10 @@ export function createBattle(engine) {
       if (f.over) {
         resultValue = f.over;
         lines.push(...resultLines());
+        // The fight is over: the command menu (panel and Attack / Item / Run) is taken down while the end lines show; only A,
+        // which closes the screen, is left. close() destroys the group after, which is safe on handles already destroyed.
+        menuList.destroy();
+        menuPanel.destroy();
       }
       // Every line goes to view().log; the rows show the last of this turn's.
       toldLines.push(...lines);
