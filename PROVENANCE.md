@@ -165,3 +165,5 @@ bigger GPU.) Rows marked *code* must all be Local.
   its model card; the full LICENSE.md is behind a Hugging Face sign-in, not yet read): non-commercial use, plus commercial output
   generation under US$5M revenue; credit "FLUX 3 Image Klein by Black Forest Labs". Usable for the game's art once the full text
   is read.
+- **Decision, 30 Nov (the author):** "Lets continue using what we have ... create the missing images in the way we have so far."
+  The local image models are not used for game art; the content licence stays CC BY 4.0.
