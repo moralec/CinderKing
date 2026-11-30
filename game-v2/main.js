@@ -11,8 +11,8 @@ import { loadContent, resolve } from './core/content.js';
 import { newState, setAt } from './core/state.js';
 import { makeRng } from './core/rng.js';
 import { readSave } from './core/store.js';
-import { cond } from './core/cond.js';
-import { outfit } from './core/hero.js';
+import { cond, setHeroMax } from './core/cond.js';
+import { outfit, derive } from './core/hero.js';
 import { createAudio } from './audio.js';
 import { createMap } from './systems/map.js';
 import { createActors } from './systems/actors.js';
@@ -237,6 +237,9 @@ export async function start() {
     pages: { parts, openTitle, openCredits, openMenu, openJournal, openSave, openItems, openGear,
       openSheet, openShop, openCover, openBook, openBag, openBuy, openSell, openLoot },
   };
+
+  // the `hurt` condition's max HP (card V2HC): asked with the state cond is given, so a loaded save is read as it is
+  setHeroMax((s) => derive(s.hero, engine.content.items, engine.content.srd.rules).maxHp);
 
   // 8. Create the systems in order: audio, map, actors, talk, runner, triggers, walk, battle, defeat, hud.
   engine.audio = createAudio(screen, content.audio);

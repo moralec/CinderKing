@@ -205,7 +205,7 @@
    {
     "when": "done:lost-things",
     "greet": [
-     "Your father's key? Well. Well, well."
+     "So your father's things have come to you. Well. Well, well."
     ],
     "replies": [
      {
@@ -933,7 +933,7 @@
    {
     "when": "done:lost-things",
     "greet": [
-     "A key? To what? ...Go on, then, don't keep a girl guessing."
+     "Your father's old things? ...Go on, then, don't keep a girl guessing."
     ],
     "replies": [
      {
@@ -1515,7 +1515,7 @@
    {
     "when": "done:lost-things",
     "greet": [
-     "Go on, lad. The chest won't open itself."
+     "Your father's chest, lad. Whatever is in it, he meant it for you."
     ],
     "replies": [
      {
@@ -1528,7 +1528,7 @@
       "then": {
        "say": "Anything more about him?",
        "pages": [
-        "Open the chest, lad. Whatever he left you, it's in there, not in me."
+        "Whatever he wanted you to have, lad, he put in that chest. Not in me."
        ]
       },
       "do": [
