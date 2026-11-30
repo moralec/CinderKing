@@ -9,6 +9,9 @@ export function parse(text) {
   // ── armed (no arguments) ────────────────────────────────────
   if (text === 'armed') return { form: 'armed' };
 
+  // ── hurt (no arguments): the hero's HP is below their max HP ──
+  if (text === 'hurt') return { form: 'hurt' };
+
   // ── not:<condition> (recursive) ─────────────────────────────
   if (text.startsWith('not:')) {
     const inner = parse(text.slice(4));
@@ -57,6 +60,15 @@ export function parse(text) {
 
 /** Evaluate a condition (string, list, null/undefined/[]) against state. */
 import { has, armed } from './bag.js';
+
+// The hero's max HP comes from the rules (core/hero.js derive), which cond() is not given; main.js sets this once the content is
+// loaded: setHeroMax((state) => <max HP>). Until it is set, `hurt` is false.
+let heroMax = null;
+
+/** Set (or clear, with null) the function that gives the hero's max HP for a state. */
+export function setHeroMax(fn) {
+  heroMax = typeof fn === 'function' ? fn : null;
+}
 
 export function cond(when, state, quests) {
   // null, undefined, or [] → true
@@ -133,6 +145,15 @@ function evaluate(p, state, quests) {
     // ── armed ─────────────────────────────────────────────────
     case 'armed':
       return armed(state);
+
+    // ── hurt ──────────────────────────────────────────────────
+    // hp null means full (never hurt yet); no max HP known means not hurt
+    case 'hurt': {
+      const hp = state.hero ? state.hero.hp : null;
+      if (hp == null || !heroMax) return false;
+      const max = heroMax(state);
+      return Number.isFinite(max) && hp < max;
+    }
 
     // ── gold:<n> ──────────────────────────────────────────────
     case 'gold':
