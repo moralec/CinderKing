@@ -46,12 +46,15 @@ try {
   // Gear: only what can be worn; the worn rapier's card takes it off (since card V2OP the bag wields nothing first)
   await keys('Enter'); await g.wait(300); await keys('ArrowDown', 'Space'); await g.wait(400);
   tx = await texts();
-  T.must(await top() === 'page:gear' && !tx.some((t) => /Potion|Brass Key/.test(t)) && tx.some((t) => /Shield/.test(t)), `Gear lists the gear only (${JSON.stringify(tx)})`);
-  T.must(await goto('Rapier'), 'the cursor reaches the worn Rapier');
-  await keys('Space'); await g.wait(300);
-  T.must((await texts()).includes(C.keys_do.replace('{act}', C.acts.off)), `its card offers "${C.keys_do.replace('{act}', C.acts.off)}"`);
-  await keys('Space'); await g.wait(300); s = await st();
-  T.must(!s.worn.weapon && s.bag.rapier === 1, `Space takes it off into the bag (worn ${JSON.stringify(s.worn)})`);
+  // the Gear page (card V2GR): twelve places round Rowan; the cursor starts on Head; the right hand is right x3, down
+  T.must(await top() === 'page:gear' && !tx.some((t) => /Potion|Brass Key/.test(t)), `the Gear page shows no bag-only things (${JSON.stringify(tx)})`);
+  await keys('ArrowRight', 'ArrowRight', 'ArrowRight', 'ArrowDown'); await g.wait(300); tx = await texts();
+  T.must(tx.some((t) => /Rapier/.test(t)), `the right hand names the worn Rapier (${JSON.stringify(tx.slice(-6))})`);
+  // A opens the choice box, Look first; Take off is the last choice; no keys line
+  await keys('Space'); await g.wait(300); tx = await texts();
+  T.must(tx.some((t) => /^\W?Look$/.test(t.trim())) && tx.some((t) => /Take off/.test(t)) && !tx.some((t) => /B back|^A /.test(t)), `the box offers Look ... Take off, no keys line (${JSON.stringify(tx.slice(-6))})`);
+  await keys('ArrowDown', 'ArrowDown', 'Space'); await g.wait(300); s = await st();
+  T.must(!s.worn.weapon && s.bag.rapier === 1, `Take off puts it in the bag (worn ${JSON.stringify(s.worn)})`);
   await keys('Escape', 'Escape'); await g.wait(300);
   T.must(await top() === 'walk', `and Escape, Escape close the Gear page and the menu (top ${await top()})`);
   let after = await count();

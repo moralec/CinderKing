@@ -244,8 +244,11 @@ export default function (suite, ctx) {
       await useThing(ch.id); need((await S()).flags.includes('chest-opened'), 'the chest did not set chest-opened'); });
     await step('wearing the gear', async () => {
       need(await t.ev('"menuOpen" in window.__game'), 'no Start menu in the hook (pages/menu.js, card v2-pages-a)');
-      await t.menu('Gear'); await t.A(200);
-      for (const id of ['rapier', 'leather-armor', 'shield']) { const nm = (D.item[id] || {}).name || id; if (await t.cursorTo(new RegExp(nm.slice(0, 10), 'i'), { max: 12 })) { await t.A(250); await t.A(250); } } // V2IC: A opens the item card, A again wears it
+      await t.menu('Gear'); await t.A(400);
+      const wearHere = async () => { await t.A(250); await t.A(250); await t.arrow('down', 150); await t.A(300); };
+      await t.arrow('right', 150); await t.arrow('right', 150); await t.arrow('right', 150); await t.arrow('down', 150); await wearHere();   // right hand: the rapier
+      await t.arrow('up', 150); await t.arrow('left', 150); await t.arrow('left', 150); await wearHere();                                   // armour: the leather
+      await t.arrow('left', 150); await t.arrow('down', 150); await wearHere();                                                            // left hand: the shield
       for (let i = 0; i < 4; i++) await t.B(150); model.armed = true;
       const t0 = Date.now(); let seen = ''; while (Date.now() - t0 < 3000 && !/fits/i.test(seen)) { seen = await allText(t); await sleep(80); }
       need(/it fits/i.test(seen), 'wearing the gear did not show the hint "It fits. Almost."');
