@@ -376,6 +376,7 @@ export function createBattle(engine) {
     };
 
     /** The ending lines for the fight's result; on 'won' the spoils are given here, once. */
+    let spoilGains = null;   // set by resultLines on a win, shown by close (step 909)
     function resultLines() {
       const lines = [];
       if (resultValue === 'won') {
@@ -386,15 +387,8 @@ export function createBattle(engine) {
           add(engine.state, id, 1);
         }
         lines.push(fill(content.texts.battle.won, foeNames));
-        lines.push(
-          content.texts.battle.spoils
-            .replace('{xp}', String(sp.xp))
-            .replace('{gold}', String(Math.floor(sp.gold)))
-        );
-        if (sp.items && sp.items.length > 0) {
-          const names = sp.items.map((id) => content.items[id].name).join(', ');
-          lines.push(content.texts.battle.found.replace('{items}', names));
-        }
+        // the spoils as pop-ups next to Rowan once the fight's screen is closed (step 909), not as lines
+        spoilGains = [{kind: 'xp', n: sp.xp}, {kind: 'gold', n: Math.floor(sp.gold)}, ...sp.items.map((id) => ({kind: 'item', id}))];
         if (levels > 0) {
           lines.push(content.texts.level_up.replace('{level}', String(hero.level)));
         }
@@ -424,6 +418,8 @@ export function createBattle(engine) {
       }
       activeFlag = false;
       winNow = null;
+      if (spoilGains && engine.gains) engine.gains.show(spoilGains);
+      spoilGains = null;
       if (resultValue === 'lost') {
         return engine.defeat.fall().then(() => {
           fight._resolve(resultValue);

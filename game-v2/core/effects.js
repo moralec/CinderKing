@@ -24,7 +24,7 @@ export function applyEffect(step, state, content) {
 
   if (word === 'set-flag') {
     setFlag(state, step['set-flag']);
-    return {lines: [], questAdded: null, levels: 0};
+    return {lines: [], questAdded: null, levels: 0, gains: []};
   }
 
   if (word === 'quest') {
@@ -39,7 +39,7 @@ export function applyEffect(step, state, content) {
     if (first) {
       return {lines: [], questAdded: content.pack.quests[id].name, levels: 0};
     }
-    return {lines: [], questAdded: null, levels: 0};
+    return {lines: [], questAdded: null, levels: 0, gains: []};
   }
 
   if (word === 'note') {
@@ -48,7 +48,7 @@ export function applyEffect(step, state, content) {
       throw new Error(`unknown quest: "${step.quest}"`);
     }
     addNote(state, step.quest, step.note);
-    return {lines: [], questAdded: null, levels: 0};
+    return {lines: [], questAdded: null, levels: 0, gains: []};
   }
 
   if (word === 'give') {
@@ -70,20 +70,14 @@ export function applyEffect(step, state, content) {
     if (gold > 0) {
       addGold(state, gold);
     }
-    // Build lines: `line` replaces only the received line; xp below is still granted.
-    const parts = [];
-    for (const id of ids) {
-      parts.push(content.items[id].name);
-    }
-    if (gold > 0) {
-      parts.push(gold + ' gp');
-    }
+    // The gains (step 909): what was given shows as pop-ups next to the hero (systems/gains.js), not as a received line; a step's
+    // own `line` is still said.
+    const gains = ids.map((id) => ({kind: 'item', id}));
+    if (gold > 0) gains.push({kind: 'gold', n: gold});
+    if (xp > 0) gains.push({kind: 'xp', n: xp});
     let lines = [];
     if (customLine !== undefined) {
       lines.push(customLine);
-    } else if (parts.length > 0) {
-      const itemsStr = joinList(parts);
-      lines.push(content.texts.received.replace('{items}', itemsStr));
     }
     // Grant XP and add level-up lines
     if (xp > 0) {
@@ -92,9 +86,9 @@ export function applyEffect(step, state, content) {
       for (let lvl = oldLevel + 1; lvl <= state.hero.level; lvl++) {
         lines.push(content.texts.level_up.replace('{level}', lvl));
       }
-      return {lines, questAdded: null, levels};
+      return {lines, questAdded: null, levels, gains};
     }
-    return {lines, questAdded: null, levels: 0};
+    return {lines, questAdded: null, levels: 0, gains};
   }
 
   if (word === 'take') {
@@ -120,14 +114,20 @@ export function applyEffect(step, state, content) {
     }
     // Remove gold
     addGold(state, -gold);
-    return {lines: [], questAdded: null, levels: 0};
+    return {lines: [], questAdded: null, levels: 0, gains: []};
   }
 
   if (word === 'heal') {
     const amount = step.heal;
     const maxHp = derive(state.hero, content.items, content.srd.rules).maxHp;
+    const before = typeof state.hero.hp === 'number' ? state.hero.hp : maxHp;
     healHero(state.hero, amount, maxHp);
-    return {lines: [], questAdded: null, levels: 0};
+    const after = typeof state.hero.hp === 'number' ? state.hero.hp : maxHp;
+    // the HP gained as a pop-up (step 909); `magic: true` adds the magic specks (a blessing)
+    const gains = [];
+    if (step.magic === true) gains.push({kind: 'magic'});
+    if (after > before) gains.push({kind: 'hp', n: after - before});
+    return {lines: [], questAdded: null, levels: 0, gains};
   }
 
   throw new Error(`not implemented: "${word}"`);
