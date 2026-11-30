@@ -4,6 +4,7 @@ import { placesOn, thingsOn, gateFor, lockFor, closedBlocks, lightFor, entryFor,
 import { derive } from '../core/hero.js';
 import { doorAt, exitAt, zonesAt, counterAt } from '../core/tiled.js';
 import { resolve } from '../core/content.js';
+import { reachTarget, facingToward } from './reach.js';
 import { setAt, markUsed, turn, setTurn, markAsked } from '../core/state.js';
 
 /**
@@ -28,6 +29,21 @@ export function createWalk(engine) {
     const t = isRun ? engine.config.WALK_MS / 2 : undefined;
     stepping = true;
     try { await engine.actors.step('rowan', dir, t); return true; } finally { stepping = false; }
+  };
+
+  // Through a door (steps 891, 892): its lock line, or, when it leads somewhere, a step onto it (`stepDir`, when he stands next to it
+  // in a straight line) and in. Walking into a door, A on a door and walking into the wall beside one all come here.
+  const throughDoor = async (m, doorName, stepDir) => {
+    const d = m.doors[doorName];
+    const line = lockFor(engine.content.pack, m.id + '#' + doorName, engine.state, !d.to);
+    if (line) {
+      await engine.runner.run([{ say: [line] }]);
+      return;
+    }
+    if (d.to) {
+      if (stepDir) await stepRowan(stepDir);
+      await enter(d.to, m.id);
+    }
   };
 
   // Refresh function defined outside the return object so `enter` can call it.
@@ -172,21 +188,36 @@ export function createWalk(engine) {
       return;
     }
 
-    // A on a thing: run its first true entry (step 601).
+    // A on what the yellow arrow points at (step 890: systems/reach.js): a person, a thing with something to say (its first true entry,
+    // step 601), a counter's keeper, or a door into a room (step 891).
     if (action === 'a') {
       _busy = true;
       try {
         const rowan = engine.actors.where('rowan');
         if (!rowan) return;
-        const dx = { left: -1, right: 1, up: 0, down: 0 }[rowan.facing];
-        const dy = { up: -1, down: 1, left: 0, right: 0 }[rowan.facing];
+        const target = reachTarget(engine);
+        if (!target) return;
+        // A door: through it as walking into it would (its lock line, else in); a door next to him in a straight line is stepped onto
+        if (target.kind === 'door') {
+          const way = facingToward(rowan, target.x, target.y);
+          const m = engine.map.current();
+          const next = Math.abs(target.x - rowan.x) + Math.abs(target.y - rowan.y) === 1;
+          engine.actors.face('rowan', way);
+          await throughDoor(m, target.name, next ? way : null);
+          return;
+        }
+        // He turns toward it (two cells off or on a diagonal: the larger axis)
+        const way = facingToward(rowan, target.x, target.y);
+        if (way !== rowan.facing) engine.actors.face('rowan', way);
+        const dx = { left: -1, right: 1, up: 0, down: 0 }[way];
+        const dy = { up: -1, down: 1, left: 0, right: 0 }[way];
         const tx = rowan.x + dx;
         const ty = rowan.y + dy;
-        let o = engine.actors.at(tx, ty);
+        let o = target.kind === 'counter' ? null : engine.actors.at(target.x, target.y);
         // Nothing on a counter cell: the person behind that counter anywhere along it is talked to (A2, 27 Nov: "anywhere standing
         // next to the bar"). The counter is the connected run of counter cells holding the faced cell; the keeper stands on a cell next
         // to the run on its far side (a run cell + Rowan's facing, not itself a counter cell); of several, the nearest to the faced cell.
-        if (!o && counterAt(engine.map.current(), tx, ty)) {
+        if (target.kind === 'counter') {
           const m = engine.map.current();
           const run = new Set([`${tx},${ty}`]);
           const todo = [[tx, ty]];
@@ -206,20 +237,6 @@ export function createWalk(engine) {
             if (p && p.kind === 'person' && p.id !== 'rowan' && d < bestD) { best = p; bestD = d; }
           }
           if (best) o = best;
-        }
-        // Nothing faced: a person or a thing with something to say beside him; he turns to it (step 865)
-        if (!o && !counterAt(engine.map.current(), tx, ty)) {
-          for (const [d, [ax, ay]] of [['up', [0, -1]], ['right', [1, 0]], ['down', [0, 1]], ['left', [-1, 0]]]) {
-            const n = engine.actors.at(rowan.x + ax, rowan.y + ay);
-            if (!n || n.id === 'rowan') continue;
-            if (n.kind === 'thing') {
-              const t = engine.content.pack.things.find((k) => k.id === n.id);
-              if (!t || !entryFor(t, engine.state, engine.content.pack.quests)) continue;
-            } else if (n.kind !== 'person') continue;
-            engine.actors.face('rowan', d);
-            o = n;
-            break;
-          }
         }
         if (!o) return;
         if (o.kind === 'person') {
@@ -416,6 +433,17 @@ export function createWalk(engine) {
 
       // 4. Solid cell? Block gates answer.
       if (engine.map.solid(tx, ty)) {
+        // Beside a door (step 892, the author 29 Nov: "you can enter if you are at n, n-1 or n+1"): the wall in front of Rowan has a
+        // door one cell to its side, and that door opens this way (its dir, or none): as if he stood in front of it (in, or its lock line).
+        const side = dx === 0 ? [[tx - 1, ty], [tx + 1, ty]] : [[tx, ty - 1], [tx, ty + 1]];
+        for (const [sx, sy] of side) {
+          const name = doorAt(m, sx, sy);
+          if (!name) continue;
+          const d = m.doors[name];
+          if (d.dir && d.dir !== dir) continue;
+          await throughDoor(m, name, null);
+          return;
+        }
         // Check if the cell is inside a block whose gate is closed.
         for (const bname of Object.keys(m.blocks)) {
           const cells = m.blocks[bname].cells;
@@ -485,7 +513,7 @@ export function createWalk(engine) {
 
   return {
     /** Input stack entry: arrow keys / actions. */
-    mode: { name: 'walk', press: press, busy: () => _busy },
+    mode: { name: 'walk', press: press, busy: () => _busy, resumed: () => { if (engine.hud) engine.hud.show(true); } },
 
     /** Re-evaluate what the story says for the current map. */
     refresh: refresh,
