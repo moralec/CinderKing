@@ -65,7 +65,7 @@ e.state.bag = {'ring-of-protection': 1, 'potion-of-healing': 1};
 p = I.openGear(e); await settle();
 T.must(cursorRow(e) === 'Ring of Protection' && !shown(e).some((s) => /Potion/.test(s)), `the Gear page lists the ring and not the potion (got ${JSON.stringify(shown(e))})`);
 await press(e, 'a');
-T.must(!shown(e).some((s) => /undefined/.test(s)) && shown(e).includes(C.keys_do.replace('{act}', C.acts.wear)), `the ring's card offers "${C.keys_do.replace('{act}', C.acts.wear)}" (got ${JSON.stringify(shown(e).slice(-3))})`);
+T.must(!shown(e).some((s) => /undefined/.test(s)) && !shown(e).some((t) => /^A |B back/.test(t)), `the ring's card shows no keys line (got ${JSON.stringify(shown(e).slice(-3))})`);
 await press(e, 'a');
 T.must(e.state.hero.worn.ring === 'ring-of-protection' && !e.state.bag['ring-of-protection'], `A wears the ring in the ring slot (worn ${JSON.stringify(e.state.hero.worn)})`);
 T.must(cursorRow(e) === 'Ring of Protection', `the worn ring stays on the Gear page (got ${JSON.stringify(shown(e))})`);
