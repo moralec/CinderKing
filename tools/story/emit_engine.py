@@ -1805,6 +1805,8 @@ class Emitter:
         if not hasattr(self, "_istories"):
             import item_stories
             self._istories = item_stories.stories(self.root) if os.path.exists(os.path.join(self.root, item_stories.DRAFT)) else {}
+            for k, n in item_stories.too_long(self._istories):
+                self.errors.append(f"items.{k}.story: {n} rows on the item card, at most {item_stories.MAX_ROWS} (36 letters a row)")
         return self._istories
 
     def book_pic(self, slug, P):

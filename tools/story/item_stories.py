@@ -16,6 +16,33 @@ ROOT = os.path.dirname(os.path.dirname(HERE))
 DRAFT = os.path.join("story", "drafts", "ITEM-STORIES.md")
 
 
+MAX_ROWS, COLS = 6, 36    # the author, 30 Nov: "keep the description to just what fits" (item card v3's story box, layouts.card3)
+
+
+def rows(text, cols=COLS):
+    """The rows the item card (pages/itemcard.js wrap) draws for a story."""
+    out = []
+    for para in text.split("\n"):
+        row = ""
+        for w in [x for x in para.split(" ") if x]:
+            if row == "":
+                row = w
+            elif len(row) + 1 + len(w) <= cols:
+                row += " " + w
+            else:
+                out.append(row)
+                row = w
+        out.append(row)
+    while out and out[-1] == "":
+        out.pop()
+    return out
+
+
+def too_long(st):
+    """[(id, rows)] of the stories over MAX_ROWS."""
+    return [(k, len(rows(v))) for k, v in st.items() if len(rows(v)) > MAX_ROWS]
+
+
 def stories(root=ROOT):
     out, cur, paras = {}, None, []
 
