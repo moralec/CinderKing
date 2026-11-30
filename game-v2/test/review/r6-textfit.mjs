@@ -20,5 +20,7 @@ T.must(eq(texts(a), ['Brindlemere has stood', 'by its pond for three', 'hundred 
 const b = X.fitPage({name: 'Orwyn', text: t, replies: [], face: true}, K);
 T.must(eq(texts(b), ['Orwyn', 'Brindlemere has stood', 'by its pond for three', 'hundred years.']), 'named page with a face unchanged');
 const c = X.fitPage({name: null, text: t, replies: [], face: false}, K);
-T.must(eq(texts(c), ['Brindlemere has stood by its', 'pond for three hundred', 'years.']) && c.height === 47, 'no face: 29 letters a row');
+// card V2PG (the author, 29 Nov: "Flush with a gap ... 2x Flowing"): a page's sentences flow in one paragraph, no hanging rows
+T.must(eq(texts(c), ['Brindlemere has stood by its', 'pond for three hundred years.']) && c.height === 44,
+  `no face: 29 letters a row, flowing (got ${JSON.stringify(texts(c))}, height ${c.height})`);
 T.end();
