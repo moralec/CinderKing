@@ -1,0 +1,53 @@
+// systems/vista.js — the vistas (step 911; approved 30 Nov): a full-screen picture with no words that marks an important moment. It is
+// wider (or taller) than the screen and pans slowly from `from` to `to`, eased in and out, while its sounds play at their times; the
+// scene's overlay (the storm's rain and flashes, on the 'light' layer) falls over it, as it is drawn on 'over'. It fades in from black,
+// fades out to black at its end, and A skips straight to that fade. The HUD is hidden while it shows. Data: content.vistas.vistas.
+
+const ease = (k) => (k < 0.5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2);
+
+/**
+ * createVista(engine) -> {play(id): Promise<void>, active(): boolean}
+ * play(id) throws on an unknown id; it resolves when the picture is gone (the screen is then black).
+ */
+export function createVista(engine) {
+  let showing = false;
+
+  async function play(id) {
+    const V = engine.content.vistas && engine.content.vistas.vistas && engine.content.vistas.vistas[id];
+    if (!V) throw new Error('vista "' + id + '" not found');
+    const key = 'vista:' + id;
+    await engine.screen.loadImage(key, V.image);
+    const [fx, fy] = V.from, [tx, ty] = V.to;
+    const img = engine.draw.image('over', key, -fx, -fy);
+    showing = true;
+    let skip = false;
+    const mode = { name: 'vista', press(action) { if (action === 'a') skip = true; } };
+    engine.input.push(mode);
+    const hudWasShown = !!engine.hud;
+    if (engine.hud) engine.hud.show(false);
+
+    const t0 = engine.clock.now();
+    const played = new Set();
+    const fadeIn = engine.fx.fade('in', V.fade_in);
+    while (!skip) {
+      const t = engine.clock.now() - t0;
+      if (t >= V.len - V.fade_out) break;
+      const k = ease(Math.min(1, t / V.pan));
+      img.move(-Math.round(fx + (tx - fx) * k), -Math.round(fy + (ty - fy) * k));
+      for (let i = 0; i < (V.sounds || []).length; i++) {
+        const s = V.sounds[i];
+        if (t >= s.at && !played.has(i)) { played.add(i); engine.audio.sound(s.id); }
+      }
+      await engine.clock.after(16);
+    }
+    await fadeIn;
+    await engine.fx.fade('out', V.fade_out);
+    img.destroy();
+    engine.screen.free(key);
+    engine.input.pop(mode);
+    if (hudWasShown && engine.input.top() && engine.input.top().name === 'walk') engine.hud.show(true);
+    showing = false;
+  }
+
+  return { play, active: () => showing };
+}

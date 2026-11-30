@@ -1,0 +1,7 @@
+{
+ "note": "the vistas (card V2VS, approved 30 Nov: \"This is awesome and approved\"; mock-up https://claude.ai/artifact/XpdrZmgk47tz3dME1fnCzq): a full-screen picture wider than the screen, panned slowly from `from` to `to` (its top-left corner, in picture pixels) over `pan` ms, no words; sounds at their times; the scene's overlay (rain, flashes) falls over it; A skips; it fades in from black and out to black",
+ "vistas": {
+  "storm-crypt": {"image": "assets/vistas/storm-crypt.png", "w": 427, "h": 240, "from": [0, 0], "to": [107, 0], "pan": 6000, "len": 7000,
+                  "fade_in": 600, "fade_out": 700, "sounds": [{"at": 4400, "id": "bell"}, {"at": 5300, "id": "bell"}, {"at": 6200, "id": "bell"}]}
+ }
+}
