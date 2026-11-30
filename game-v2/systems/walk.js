@@ -1,11 +1,19 @@
 /** systems/walk.js – the walking mode (step 540: enter, refresh, busy, mode). */
 
-import { placesOn, thingsOn, gateFor, lockFor, closedBlocks, lightFor, entryFor, talkFor, lineFor, repliesFor, encounterFor } from '../core/story.js';
+import { placesOn, thingsOn, gateAt, lockFor, closedBlocks, lightFor, entryFor, talkFor, lineFor, repliesFor, encounterFor } from '../core/story.js';
 import { derive } from '../core/hero.js';
 import { doorAt, exitAt, zonesAt, counterAt } from '../core/tiled.js';
 import { resolve } from '../core/content.js';
 import { reachTarget, facingToward } from './reach.js';
 import { setAt, markUsed, turn, setTurn, markAsked } from '../core/state.js';
+
+// What a closed gate does when Rowan steps at it (card V2GD, the author 30 Nov: the chapter's cover waits until Rowan leaves for the
+// graveyard): its `do` (script commands) when it has some, else its line, said by its `who` when it names one. A closed gate with
+// neither answers nothing (as before: the exit is then travelled).
+const gateDoes = (g) => !!g && ((Array.isArray(g.do) && g.do.length > 0) || !!g.line);
+const gateSteps = (g) => (Array.isArray(g.do) && g.do.length > 0)
+  ? g.do
+  : [g.who ? { say: [g.line], who: g.who, mood: g.mood ?? null } : { say: [g.line] }];
 
 /**
  * Create the walking mode object.
@@ -415,10 +423,11 @@ export function createWalk(engine) {
       // 3. Exit on the next cell?
       const exitName = exitAt(m, tx, ty);
       if (exitName) {
-        const line = gateFor(pack, m.id, exitName, state);
-        if (line) {
-          const g = (pack.gates || []).find((x) => x.map === m.id && x.exit === exitName && x.line === line);
-          await engine.runner.run([g && g.who ? { say: [line], who: g.who, mood: g.mood ?? null } : { say: [line] }]);
+        const closed = gateAt(pack, m.id, exitName, state);
+        if (gateDoes(closed)) {
+          await engine.runner.run(gateSteps(closed));
+          // a gate's `do` may set flags that open or close gates: work the blocks and people out again
+          if (Array.isArray(closed.do) && closed.do.length > 0) await refresh();
           return;
         }
         // Look up the gate to find the to target.
@@ -448,10 +457,10 @@ export function createWalk(engine) {
         for (const bname of Object.keys(m.blocks)) {
           const cells = m.blocks[bname].cells;
           if (cells.some((c) => c.x === tx && c.y === ty)) {
-            const line = gateFor(pack, m.id, bname, state);
-            if (line) {
-              const g = (pack.gates || []).find((x) => x.map === m.id && x.block === bname && x.line === line);
-              await engine.runner.run([g && g.who ? { say: [line], who: g.who, mood: g.mood ?? null } : { say: [line] }]);
+            const closed = gateAt(pack, m.id, bname, state);
+            if (gateDoes(closed)) {
+              await engine.runner.run(gateSteps(closed));
+              if (Array.isArray(closed.do) && closed.do.length > 0) await refresh();
             }
             return;
           }

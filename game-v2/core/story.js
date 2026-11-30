@@ -150,23 +150,33 @@ export function entryFor(thing, state, quests) {
 }
 
 /**
- * Return the line of the first gate on *mapId* matching *exitOrBlock*
- * (by `exit` or `block`) that is closed now.
- * A gate is closed while its `until` condition is false.
- * Returns `null` when there is no such gate, or when it is open.
+ * Return the first gate on *mapId* matching *exitOrBlock* (by `exit` or
+ * `block`) that is closed now, or `null`. A gate is closed while its
+ * `until` condition is false; an open gate lets the next gate of the same
+ * exit answer. A closed gate answers with its `do` (a list of script
+ * commands, e.g. a chapter's cover) when it has one, else with its `line`.
  */
-export function gateFor(pack, mapId, exitOrBlock, state) {
+export function gateAt(pack, mapId, exitOrBlock, state) {
   const gates = pack.gates;
   if (!gates) return null;
   for (const g of gates) {
     if (g.map !== mapId) continue;
     if (g.exit !== exitOrBlock && g.block !== exitOrBlock) continue;
-    // Gate found – check if it is closed (until condition is false)
-    if (!cond(g.until, state, pack.quests)) return g.line;
-    // An open gate lets the next gate of the same exit answer
-    continue;
+    if (!cond(g.until, state, pack.quests)) return g;
   }
   return null;
+}
+
+/**
+ * Return the line of the first gate on *mapId* matching *exitOrBlock*
+ * (by `exit` or `block`) that is closed now.
+ * A gate is closed while its `until` condition is false.
+ * Returns `null` when there is no such gate, when it is open, or when it
+ * has no line (a gate with only `do`).
+ */
+export function gateFor(pack, mapId, exitOrBlock, state) {
+  const g = gateAt(pack, mapId, exitOrBlock, state);
+  return g ? (g.line ?? null) : null;
 }
 
 /**
