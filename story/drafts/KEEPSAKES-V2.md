@@ -40,7 +40,7 @@ Picking it up (Rowan, replacing the knight's current line):
 
 > A wooden knight the size of my thumb. Her sword's snapped off. Pella had one just like this when we were small.
 
-Then the quest is added: `Quest added: [Pella's Knight]`. Its journal line: *I found a little wooden knight in a feed sack by the barn. I think
+Then the quest is added: `Quest added: [The Wooden Knight]`. Its journal line: *I found a little wooden knight in a feed sack by the barn. I think
 it was Pella's.*
 
 At the Brass Kettle, Pella has a new reply while Rowan carries it: **"I found something of yours"**

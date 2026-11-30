@@ -32,7 +32,7 @@ After the first container Rowan searches, once, in the game-message box (dark, [
 
 ## quest pellas-knight
 
-- name: Pella's Knight
+- name: The Wooden Knight
 - giver: pella-thrushcombe
 - journal: I found a little wooden knight in a feed sack by the barn. Somebody lost it, a long time ago.
 - asked: The knight might be Pella's. Her gran carved things like it.
