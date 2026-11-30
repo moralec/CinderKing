@@ -43,7 +43,6 @@
   "got-barrels",
   "looked-mill",
   "got-mill",
-  "tip-keepsake",
   "tip-gear",
   "tip-armed",
   "tip-shop",
@@ -2438,7 +2437,7 @@
        "do": [
         {
          "say": [
-          "A rusty horseshoe, three nails still in it. That's luck, isn't it?"
+          "A rusty horseshoe, three nails still in it. Mabel at the store buys old iron; she'd give me a coin for it."
          ],
          "who": "rowan",
          "mood": "calm"
@@ -2481,23 +2480,6 @@
            "set-flag": "containers-taught"
           }
          ]
-        },
-        {
-         "if": [
-          "not:tip-keepsake"
-         ],
-         "do": [
-          {
-           "say": [
-            "I'll keep this. Somebody in the village might know what it is."
-           ],
-           "who": "rowan",
-           "mood": "calm"
-          },
-          {
-           "set-flag": "tip-keepsake"
-          }
-         ]
         }
        ]
       }
@@ -2521,7 +2503,7 @@
        "do": [
         {
          "say": [
-          "A blackened copper penny. The city stamped on it burned long before I was born."
+          "A blackened copper penny. The city stamped on it burned long before I was born. Old Hollis would know whose face this is."
          ],
          "who": "rowan",
          "mood": "calm"
@@ -2564,23 +2546,6 @@
            "set-flag": "containers-taught"
           }
          ]
-        },
-        {
-         "if": [
-          "not:tip-keepsake"
-         ],
-         "do": [
-          {
-           "say": [
-            "I'll keep this. Somebody in the village might know what it is."
-           ],
-           "who": "rowan",
-           "mood": "calm"
-          },
-          {
-           "set-flag": "tip-keepsake"
-          }
-         ]
         }
        ]
       }
@@ -2604,7 +2569,7 @@
        "do": [
         {
          "say": [
-          "A wooden knight the size of my thumb. Her sword's snapped off. Somebody loved this once."
+          "A wooden knight the size of my thumb. Her sword's snapped off. Somebody loved this once: I'll ask around who lost her."
          ],
          "who": "rowan",
          "mood": "calm"
@@ -2655,23 +2620,6 @@
            "set-flag": "containers-taught"
           }
          ]
-        },
-        {
-         "if": [
-          "not:tip-keepsake"
-         ],
-         "do": [
-          {
-           "say": [
-            "I'll keep this. Somebody in the village might know what it is."
-           ],
-           "who": "rowan",
-           "mood": "calm"
-          },
-          {
-           "set-flag": "tip-keepsake"
-          }
-         ]
         }
        ]
       }
@@ -2695,7 +2643,7 @@
        "do": [
         {
          "say": [
-          "The stub of a beeswax dawn candle. It still smells of the chapel."
+          "The stub of a beeswax dawn candle. Its place is the chapel's candle rack, lit for someone on the road."
          ],
          "who": "rowan",
          "mood": "calm"
@@ -2736,23 +2684,6 @@
           },
           {
            "set-flag": "containers-taught"
-          }
-         ]
-        },
-        {
-         "if": [
-          "not:tip-keepsake"
-         ],
-         "do": [
-          {
-           "say": [
-            "I'll keep this. Somebody in the village might know what it is."
-           ],
-           "who": "rowan",
-           "mood": "calm"
-          },
-          {
-           "set-flag": "tip-keepsake"
           }
          ]
         }
@@ -3777,6 +3708,9 @@
    },
    {
     "set-flag": "morning"
+   },
+   {
+    "heal": "full"
    },
    {
     "quest": "the-restless-crypt",

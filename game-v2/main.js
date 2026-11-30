@@ -224,7 +224,15 @@ export async function start() {
   let engine;
 
   // 5. Create effects subsystem with extras that read engine at call time.
-  fx = createFx(screen, draw, clock, { random: () => engine.rng.next(), sound: (id) => engine.audio.sound(id) });
+  fx = createFx(screen, draw, clock, { random: () => engine.rng.next(), sound: (id) => engine.audio.sound(id),
+    // a flash `at` a spot lights only that spot's box on the screen (step 907; the author, 30 Nov: the storm flashes at the window)
+    flashAreas: (f) => {
+      const m = engine.map.current(), s = m && m.spots && m.spots[f.at];
+      if (!s) return [];
+      const T = engine.config.TILE, [bx, by, bw, bh] = f.box || [0, 0, T, T];
+      const p = engine.map.toScreen(s.x * T + bx, s.y * T + by);
+      return [[p.x, p.y, bw, bh]];
+    } });
 
   // 6. Load content, create state, create RNG.
   content = await loadContent((p) => screen.getJson(p));

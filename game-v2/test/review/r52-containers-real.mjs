@@ -61,7 +61,7 @@ try {
   s1 = await st();
   T.must(s1.bag['carved-knight'] === 1, `the knight is in the bag (${J(s1.bag)})`);
   T.must(s1.quests['pellas-knight'] && s1.quests['pellas-knight'].stage === 1, `Pella's Knight is on, stage 1 (${J(s1.quests['pellas-knight'])})`);
-  T.must(seen2.some((b) => b.includes("Quest added: Pella's Knight")), `"Quest added: Pella's Knight" is shown (${J(seen2)})`);
+  T.must(seen2.some((b) => b.includes("Quest added: The Wooden Knight")), `"Quest added: The Wooden Knight" is shown (${J(seen2)})`);
   T.must(!seen2.some((b) => b.includes('Search them with A.')), 'the how-to is shown once only');
   T.must(await g.ev(`return __main.engine.map.solid(9, 8) || !!(__main.engine.actors.at(9, 8) || {}).solid;`), 'the sack still blocks the way');
   // Pella's answer, run as the talk runs it

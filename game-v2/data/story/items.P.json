@@ -28,7 +28,7 @@
    "kind": "keepsake",
    "icon": "keepsakes:old-horseshoe",
    "desc": "A rusty horseshoe, three nails still in it.",
-   "use_note": "Hung points-up, it keeps the luck in. Everyone knows that.",
+   "use_note": "Hung points-up, it keeps the luck in. Or Mabel would give me a coin for the iron.",
    "story": "Black iron rusted to the colour of oak bark, three nails still bent through it. Hung points-up over a door, a horseshoe keeps the luck in."
   },
   {
@@ -46,7 +46,7 @@
    "kind": "keepsake",
    "icon": "keepsakes:carved-knight",
    "desc": "A wooden knight the size of my thumb, her sword snapped off.",
-   "use_note": "Someone carved her armour with care. A lady knight, then.",
+   "use_note": "Someone carved her armour with care. A lady knight, then. Somebody in Brindlemere lost her.",
    "story": "A knight carved from pale boxwood, no taller than a thumb. Her armour is cut in careful little scales, her face calm, her sword snapped off at the hilt. Whoever made her made her for a child, and made her to last."
   },
   {
@@ -55,7 +55,7 @@
    "kind": "keepsake",
    "icon": "keepsakes:candle-stub",
    "desc": "The stub of a beeswax dawn candle.",
-   "use_note": "Smells of honey. Dawn candles are lit for travellers.",
+   "use_note": "Smells of honey. A dawn candle belongs in the chapel, lit for a traveller.",
    "story": "The last inch of a beeswax candle, still smelling of honey. Brindlemere lights dawn candles when someone sets out, and lets them burn until they come home."
   }
  ]

@@ -25,9 +25,18 @@
     8000
    ],
    "ms": 90,
-   "sound": "thunder"
+   "sound": "thunder",
+   "at": "window",
+   "box": [
+    9,
+    1,
+    15,
+    12
+   ],
+   "alpha": 0.9
   },
-  "loop": "rain"
+  "loop": "rain",
+  "flash_note": "the flash lights only the room's window spot: box = [dx, dy, w, h] in pixels from the spot cell's corner; a room with no window spot only hears the thunder (the author, 30 Nov: flashes at the window only)"
  },
  "night": {
   "tint": "#101a40",
