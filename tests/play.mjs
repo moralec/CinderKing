@@ -248,7 +248,11 @@ export default function (suite, ctx) {
       for (const id of ['rapier', 'leather-armor', 'shield']) { const nm = (D.item[id] || {}).name || id; if (await t.cursorTo(new RegExp(nm.slice(0, 10), 'i'), { max: 12 })) { await t.A(250); await t.A(250); } } // V2IC: A opens the item card, A again wears it
       for (let i = 0; i < 4; i++) await t.B(150); model.armed = true;
       const t0 = Date.now(); let seen = ''; while (Date.now() - t0 < 3000 && !/fits/i.test(seen)) { seen = await allText(t); await sleep(80); }
-      need(/it fits/i.test(seen), 'wearing the gear did not show the hint "It fits. Almost."'); });
+      need(/it fits/i.test(seen), 'wearing the gear did not show the hint "It fits. Almost."');
+      // the armed tip: Rowan's thought, then the game message on experience (the author, 30 Nov); A through both
+      let all = seen; const t1 = Date.now(); while (Date.now() - t1 < 3000 && !await t.ev('!!window.__game.dialogueOpen')) await sleep(80);
+      for (let i = 0; i < 10 && await t.ev('!!window.__game.dialogueOpen'); i++) { await sleep(700); all += ' ' + squash(await allText(t)); await t.A(250); }
+      await closed(); need(/experience/i.test(all), 'the game message on experience did not show after the armed tip'); });
     // stage 2 (story/drafts/PROLOGUE-THREE-STAGES.md, the author 29 Nov: "the storm happens AFTER beating the ham eater"): out of the
     // house with the gear, Pella waits by the well with her mission; no storm yet
     await step('Pella at the well gives Rats in the Kettle', async () => { await goMap('rowan-house'); await goMap('brindlemere');
