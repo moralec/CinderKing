@@ -1,0 +1,2 @@
+[{"id": "chunk-908", "file": "chunk-908.md", "feature": "engine-v2", "integration": false, "title": "systems/gains.js: the gain pop-ups", "touches": ["systems/gains.js"], "test": "node plans/v2-gains/tests/step-908.mjs"},
+ {"id": "chunk-909", "file": "chunk-909.md", "feature": "engine-v2", "integration": false, "title": "core/effects.js, systems/battle.js: gains as pop-ups, not lines", "touches": ["core/effects.js", "systems/battle.js"], "test": "node plans/v2-gains/tests/step-909.mjs"}]
