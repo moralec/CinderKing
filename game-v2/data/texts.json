@@ -60,7 +60,7 @@
   "gold": "{gold} gp",
   "sold": "Sold {name} for {gold} gp.",
   "cant_sell": "You cannot sell that.",
-  "keys": "Right: sell  Left: buy"
+  "keys": ""
  },
  "nobody_home": "Nobody home.",
  "save": {
@@ -207,10 +207,10 @@
   "gold_to": "{gold} gp → {after} gp",
   "short": "{n} gp short.",
   "worn_sell": "Worn: take it off to sell it.",
-  "keys_do": "A {act}",
-  "keys_buy": "A buy {price} gp",
+  "keys_do": "",
+  "keys_buy": "",
   "keys_poor": "Not enough gold.",
-  "keys_sell": "A sell for {price} gp",
+  "keys_sell": "",
   "keys_back": "",
   "acts": {
    "drink": "drink",
@@ -265,8 +265,8 @@
  ],
  "itemscreen": {
   "note": "the one item screen's own words (pages/itemscreen.js, step 881); each screen's spec brings its title and actions",
-  "keys": "A choose   B back",
-  "keys_box": "A choose   B close",
+  "keys": "",
+  "keys_box": "",
   "look": "Look closer",
   "cancel": "Cancel",
   "nothing": "Nothing here.",
@@ -275,7 +275,7 @@
   "keys_b": "B {back}",
   "keys_gap": "   ",
   "back": "back",
-  "yes_no": "A yes   B no",
+  "yes_no": "",
   "look_choice": "Look"
  },
  "bag": {

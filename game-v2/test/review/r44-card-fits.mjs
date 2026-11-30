@@ -56,7 +56,7 @@ T.must(!threw && k3.facts[0] === 'Heals 1d4 HP: 1 to 4.', `a "1d4" heal reads "H
 // the shop's card: a pack is named as the Buy list names it, and the line under the name says the shop's price, as the keys do
 s.bag = {}; s.gold = 10;
 const k4 = IF.card('torch', s, c, 'buy', 1, 10);
-T.must(k4.name === 'Torch (x10)' && k4.line === 'Gear · 1 gp' && k4.keys === 'A buy 1 gp  B back', `the torches' Buy card: "Torch (x10)", "Gear · 1 gp" (got "${k4.name}", "${k4.line}", "${k4.keys}")`);
+T.must(k4.name === 'Torch (x10)' && k4.line === 'Gear · 1 gp' && !k4.keys, `the torches' Buy card: "Torch (x10)", "Gear · 1 gp", no keys line (the author 29 Nov: A selects, B back, no key hints) (got "${k4.name}", "${k4.line}", "${k4.keys}")`);
 const k5 = IF.card('club', s, c, 'buy', 1);
 T.must(k5.name === 'Club' && k5.line === 'Simple weapon · 1 gp', `a club's Buy card says 1 gp, the shop's price (got "${k5.name}", "${k5.line}")`);
 const k6 = IF.card('club', s, c, 'bag');

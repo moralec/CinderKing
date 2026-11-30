@@ -52,7 +52,7 @@ T.must(cursorRow(e) !== '', `after wearing, the cursor is on a row (got "${curso
 T.must(lineAt(e, 0) === e.content.texts.items.look, `and the box says the keys again (got "${lineAt(e, 0)}")`);
 for (let i = 0; i < 4 && cursorRow(e) !== 'Leather Armor'; i++) await press(e, 'up');
 await press(e, 'a');
-T.must(shown(e).includes(C.keys_do.replace('{act}', C.acts.off)), `the worn armour's card offers "${C.keys_do.replace('{act}', C.acts.off)}"`);
+T.must(!shown(e).some((t) => /^A |B back/.test(t)), `the worn armour's card shows no keys line (the author 29 Nov: no key hints; Remove is a choice in the box)`);
 await press(e, 'a');
 T.must(!e.state.hero.worn.armor && e.state.bag['leather-armor'] === 1, 'A on its card takes it off into the bag');
 await press(e, 'b'); await p;
