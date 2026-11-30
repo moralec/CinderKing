@@ -675,7 +675,7 @@ export default function (suite, { data: D }) {
 
   suite.test('ui.layout.quest', 'layout: the Quest page is drawn clean at every step of the story and with every side quest begun', async (t) => {
     await t.play(); await setup(t, 'a.setEncounters(false)'); const bad = [];
-    const look = async (when) => { await t.menu('Quest'); bad.push(...(await layout(t, `Quest page ${when}`))); await t.B(150); await setup(t, 'T.shut()'); };
+    const look = async (when) => { await t.menu('Journal'); bad.push(...(await layout(t, `Journal page ${when}`))); await t.B(150); await setup(t, 'T.shut()'); };
     for (let j = 0; j < W.quests.side.length; j++) await t.ev(`T.hookPlay('side', ${j}, 1)`, 60000);
     await look('with every side quest begun');
     for (let i = 0; i < W.quests.main.length; i++) for (let k = 1; k <= W.quests.main[i].steps.length; k++) { await t.ev(`T.hookPlay('main', ${i}, ${k})`, 60000); await look(`chapter ${i + 1} step ${k}`); if (bad.length > 3) break; }

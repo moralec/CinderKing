@@ -413,16 +413,8 @@
    "file": "core/effects.js (data: the bed)"
   },
   "ui.rest.inn": {
-   "status": "re-pointed",
-   "source": "an innkeeper's reply with {\"if\": \"gold:N\", \"do\": [take gold, heal full]} in the pack (A5) instead of a `rest` field",
-   "until": "m4",
-   "card": "T-40 (the inn's paid bed as pack data: the Prologue pack has none yet)",
-   "needs": [
-    "talk",
-    "party",
-    "inn_data"
-   ],
-   "file": "core/effects.js (data: the inn)"
+   "status": "retired",
+   "why": "the Prologue has no paid inn: Pella's \"Anything to eat?\" heals to full for free (the author's three-stage plan, 29 Nov); a paid inn comes back as a test with the chapter that has one (docs/CHAPTER-PROCESS.md)"
   },
   "ui.menu.pages": {
    "status": "kept",

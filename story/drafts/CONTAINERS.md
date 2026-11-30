@@ -4,7 +4,7 @@ The author, 29 Nov: "All barrels and crates should have a yellow arrow. If they 
 put things on all of them, some can be empty. Or some can be locked." Each section `## <id>` is one painted group: one thing at its
 spot (the cell given; `at:` names the map and the spot of tools/maps/places/<map>.json), its `> ` line said once by Rowan, then the
 arrow goes away (the thing is used). `kind:` is `empty` or `locked` (the same once look; the word is for the author). The four
-keepsake containers are in KEEPSAKES.md; the Kettle cellar's crates are in PROLOGUE-THREE-STAGES.md.
+keepsake containers are in KEEPSAKES.md; the barrels behind Pella's bar have no arrow (Rowan cannot reach behind the bar, 30 Nov); the Kettle cellar's crates are in PROLOGUE-THREE-STAGES.md.
 
 ---
 
@@ -25,15 +25,6 @@ at: brindlemere#sacks-mill
 kind: empty
 
 > Flour, and more flour. Nothing I need.
-
-## barrels-kettle-bar
-
-The two barrels behind Pella's bar (cells 10-11, 2; reached from 13, 3).
-
-at: brass-kettle#barrels-bar
-kind: locked
-
-> Pella's ale. She'd have my hide.
 
 ## barrels-kettle-wall
 
@@ -64,7 +55,7 @@ kind: locked
 
 ## crates-fenn-veg
 
-The barrel and the cabbage crates in the store's south-west corner (cells 1, 8-10; from 2, 9, facing left).
+The barrel and the cabbage crates in the store's south-west corner (cells 1-2, 8-10; the spot 2, 9, from 3, 9, facing left).
 
 at: fenn-store#veg-crates
 kind: locked
@@ -73,7 +64,7 @@ kind: locked
 
 ## barrels-fenn-east
 
-The barrels and the candle box in the store's south-east corner (cells 13-14, 8-10; from 12, 9, facing right). Approved 30 Nov ("This sounds great"); was new, for the
+The barrels and the candle box in the store's south-east corner (cells 13-14, 8-10; the spot 13, 9, from 12, 9, facing right). Approved 30 Nov ("This sounds great"); was new, for the
 author's OK: the approved list had one line for the store's barrels and crates; the east corner is a second group.
 
 at: fenn-store#barrels-east

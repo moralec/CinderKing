@@ -3308,27 +3308,6 @@
    ]
   },
   {
-   "id": "barrels-kettle-bar",
-   "at": "brass-kettle#barrels-bar",
-   "show": [
-    "not:used:barrels-kettle-bar"
-   ],
-   "says": [
-    {
-     "once": true,
-     "do": [
-      {
-       "say": [
-        "Pella's ale. She'd have my hide."
-       ],
-       "who": "rowan",
-       "mood": "calm"
-      }
-     ]
-    }
-   ]
-  },
-  {
    "id": "barrels-kettle-wall",
    "at": "brass-kettle#barrels-wall",
    "show": [

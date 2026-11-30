@@ -180,17 +180,17 @@
     }
   },
   "menu": {
-    "note": "read off board/designs/screen-320/ref-menu.png: the entries panel top right, rows 14 apart, cursor at x 245; the help line in a box along the bottom",
+    "note": "read off board/designs/screen-320/ref-menu.png: the entries panel top right, rows 14 apart, cursor at x 245 (since 30 Nov 16 px further left, for the entry Character); the help line in a box along the bottom",
     "panel": [
-      236,
+      220,
       3,
-      81,
+      97,
       84
     ],
     "list": [
-      245,
+      229,
       11,
-      64,
+      80,
       70
     ],
     "gap": 14,
