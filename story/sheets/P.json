@@ -503,7 +503,9 @@
       {
        "when": "done:lost-things",
        "lines": [
-        "Your father's key? Well. Well, well."
+        {
+         "new": "So your father's things have come to you. Well. Well, well."
+        }
        ]
       }
      ]
@@ -513,7 +515,9 @@
       {
        "when": "done:lost-things",
        "greet": [
-        "A key? To what? ...Go on, then, don't keep a girl guessing."
+        {
+         "new": "Your father's old things? ...Go on, then, don't keep a girl guessing."
+        }
        ],
        "replies": [
         {
@@ -584,6 +588,14 @@
     {
      "quote": "Go on, lad. The chest won't open itself",
      "why": "the author, 30 Nov: it went on after the chest was emptied; a greeting true before and after replaces it"
+    },
+    {
+     "quote": "Your father's key? Well. Well, well",
+     "why": "the author, 30 Nov: it went on after the chest was opened; a line true before and after replaces it"
+    },
+    {
+     "quote": "A key? To what? ...Go on, then, don't keep a girl guessing",
+     "why": "the author, 30 Nov: it went on after the chest was opened; a line true before and after replaces it"
     }
    ]
   },
