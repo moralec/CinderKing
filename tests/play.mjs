@@ -17,8 +17,24 @@ import { pos, idle, grid, walkTo, faceTo, box, allText, readTalk, missing, pageT
 
 class StepFail extends Error {}
 
+// The kept saves (design engine-rework, "Guards"): with `--save-at <folder>` the run saves through the hook after each of these steps
+// and writes the stored text of the game's save, as it is, to the file. tests/lift.mjs checks the eight files of tests/saves/.
+// A step name that ends in ':' is a prefix: the first step whose name starts with it (the first find).
+export const KEPT = [
+  ['Rowan outside his door', 'P-1-start.json'],
+  ['the find:', 'P-2-search.json'],
+  ['the chest', 'P-3-chest.json'],
+  ['the Ham Thief in the cellar', 'P-4-ham-thief.json'],
+  ['the storm scene', 'P-5-storm.json'],
+  ['the bed, the night and the morning line', 'P-6-morning.json'],
+  ['Maren\'s hand-over', 'P-7-road-open.json'],
+  ['the Chapter 1 cover', 'P-8-end.json'],
+];
+const keptFor = (name) => KEPT.find(([at]) => (at.endsWith(':') ? name.startsWith(at) : name === at));
+
 export default function (suite, ctx) {
   const D = ctx.data, OUT = path.join(ctx.here, 'out', 'v2'), P = D.pack;
+  const SAVE_AT = typeof ctx.args['save-at'] === 'string' ? path.resolve(ctx.args['save-at']) : null;
 
   suite.test('story.play.P', 'the Prologue with keys only, New game to the Chapter 1 cover (APPENDIX-C C4); stops at the first step that does not happen', async (t) => {
     if (!D.game) suite.wait('no data/game.json in the build (the data agent fills game-v2/data)');
@@ -38,10 +54,17 @@ export default function (suite, ctx) {
     let n = 0;
     const step = async (name, fn) => {
       n++; let note;
-      try { note = await fn(); } catch (e) { const why = e instanceof StepFail ? e.message : 'error: ' + String(e && e.message || e).split('\n')[0];
+      try { note = await fn(); await keep(name); } catch (e) { const why = e instanceof StepFail ? e.message : 'error: ' + String(e && e.message || e).split('\n')[0];
         await snap(`${String(n).padStart(2, '0')}-FAILED-${name}`);
         throw new Error(`step ${n} "${name}" did not happen: ${why}. Played before it: ${done.length ? done.join(', ') : 'nothing'}`); }
       done.push(name); await snap(`${String(n).padStart(2, '0')}-${name}`); if (note) t.note(`${name}: ${note}`); };
+    // --save-at: after a kept step, save through the hook and write the stored text of the save as it is (each file once per run)
+    const kept = new Set();
+    const keep = async (name) => { const k = SAVE_AT && keptFor(name); if (!k || kept.has(k[1])) return; kept.add(k[1]);
+      const key = D.game.save_key; need(typeof key === 'string' && key, 'data/game.json has no save_key: the kept saves need the save\'s name');
+      need(await t.ev('window.__game.actions.save()'), `the hook did not save after "${name}"`);
+      const text = await t.ev(`localStorage.getItem(${JSON.stringify(key)})`); need(typeof text === 'string' && text, `no ${key} in the store after "${name}"`);
+      fs.mkdirSync(SAVE_AT, { recursive: true }); fs.writeFileSync(path.join(SAVE_AT, k[1]), text); t.note(`kept save ${k[1]}`); };
     const snap = async (name) => { try { fs.mkdirSync(OUT, { recursive: true }); await t.shot(path.join(OUT, 'play-' + name.replace(/[^a-z0-9-]+/gi, '-') + '.png')); } catch { /* no picture */ } };
 
     // ---- moving between maps: through the door that leads there (walk to its out cell, the arrow into it)

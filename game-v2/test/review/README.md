@@ -1,0 +1,64 @@
+# The review tests
+
+The 52 files `r*.mjs` are the review tests: the card pipeline (`sprints/v2pipe.sh`) runs all of them after every card. This list marks
+each as **engine** (it runs on stand-ins, or on the engine's own files) or **game** (it reads CinderKing's data in `game-v2/data/`, or runs
+the real game on it). Design docs/designs/engine-rework/design.md, "Tests during the rework": none moves, CinderKing's data stays in
+place; a review test a card breaks is edited, never retired. Counts: 23 engine, 29 game.
+
+| Test | Mark | What it reads | What it checks (its first line) |
+|---|---|---|---|
+| `r1-bag.mjs` | engine | stand-ins or the engine's own files | Review fixes F1, F6, F7 (core/bag.js). |
+| `r2-effects.mjs` | engine | stand-ins or the engine's own files | Review fixes F2, F3, F9 (core/effects.js) and F4 (state.js moveQuest). |
+| `r3-cond-story-hero.mjs` | engine | stand-ins or the engine's own files | Review fixes F5, F8 (cond.js, story.js) and F10 (hero.js). |
+| `r4-flow.mjs` | engine | a stand-in pack, plans/v2-core-e/assets | Integration: the files together on the Prologue's chest and quest path (newState -> effects ... |
+| `r5-rng.mjs` | engine | stand-ins or the engine's own files | Review 2 fixes F1, F6 (core/rng.js). Run from the build folder: node review-tests/r5-rng.mjs |
+| `r6-textfit.mjs` | engine | stand-ins or the engine's own files | Review 2 fixes F2, F3 (core/textfit.js). Expected values are tools/story/fit.py's (the game's measure); D6 ... |
+| `r7-battle.mjs` | engine | stand-ins or the engine's own files | Review 2 fixes F4, F5, F7 (core/battle-rules.js) and F8 (core/hero.js, the damage string battle-rules ... |
+| `r8-shop.mjs` | engine | reads the old build's SRD items, ../game/data/srd | shop-rules.js with bag.js on the real SRD items (no fix needed; guards the fit). ... |
+| `r9-draw.mjs` | engine | stand-ins or the engine's own files | gfx/draw.js. The alpha given to rect() is applied once; a box's 1 px edge ... |
+| `r10-fx.mjs` | engine | stand-ins or the engine's own files | gfx/fx.js. isBlack() turns false when the next fade starts (step 488); a fade time ... |
+| `r11-screen-dpr.mjs` | engine | stand-ins or the engine's own files | gfx/screen.js. Whole steps are counted in the display's real pixels: at devicePixelRatio 1.25 (a ... |
+| `r12-input.mjs` | engine | stand-ins or the engine's own files | input.js. A held arrow stops when the window loses focus (no keyup ever comes ... |
+| `r13-ship.mjs` | engine | stand-ins or the engine's own files | the shipped folder. Powerboat opens the game folder's index.html and cannot load modules, but ... |
+| `r14-text-ink.mjs` | engine | stand-ins or the engine's own files | gfx/text.js. An ink must colour the text under the Canvas renderer too (DESIGN 7.1's ... |
+| `r15-tiled-content.mjs` | game | the real maps in data/ | core/tiled.js and core/content.js against D12/D13, cards 520-523, and the four real maps in data/. |
+| `r16-actors-camera.mjs` | game | reads data/game.json and the cast | systems/actors.js with the real systems/map.js camera (D15, D16, card 527). While Rowan walks the ... |
+| `r17-walk-feel.mjs` | game | reads data/game.json and the cast | systems/walk.js with the real map.js, actors.js, story.js and state.js (stand-ins only for the drawing ... |
+| `r18-hud-parts.mjs` | game | reads data/game.json and the cast | pages/hud.js and pages/parts.js (D23, D24, cards 542-546) with the card's stand-ins. |
+| `r19-walk-browser.mjs` | engine | stand-ins or the engine's own files | in headless Chromium on the card's test stage (real config, screen, draw, text, input; ... |
+| `r20-triggers-runner.mjs` | engine | stand-ins or the engine's own files | a trigger script that throws must not lock the trigger queue (systems/triggers.js), and `run` ... |
+| `r21-walk-after-script.mjs` | engine | stand-ins or the engine's own files | what the walk does after every script (systems/walk.js). A thing whose script travels leaves ... |
+| `r22-main-handlers.mjs` | game | the real game on game-v2's data | main.js's handler table in the real game (headless Chromium, game-v2's own data): Rowan placed, ... |
+| `r23-talk-busy.mjs` | engine | stand-ins or the engine's own files | the talk box is busy until its page is drawn (a portrait loading), so ... |
+| `r24-hidden-thing.mjs` | game | data/story/P.json | a thing whose show is false (a find already picked up) is not solid: ... |
+| `r25-subpath.mjs` | game | the real index.html on game-v2's data | the real index.html starts when the game is served from a folder that is ... |
+| `r26-store.mjs` | engine | stand-ins or the engine's own files | core/store.js. Broken saves are refused cleanly (null, never a throw, and hasSave agrees), a ... |
+| `r27-items.mjs` | engine | stand-ins or the engine's own files | pages/items.js on the card's engine (Node stand-ins, real core files). Gear with nothing to ... |
+| `r28-sheet-title-menu.mjs` | game | the real layouts and texts | pages/sheet.js, pages/title.js, pages/menu.js on Node stand-ins (the cards' fakes, real core files). |
+| `r29-shop-reader.mjs` | engine | stand-ins or the engine's own files | pages/shop.js and pages/reader.js on the card's engine (Node stand-ins, real core files). |
+| `r30-pages-browser.mjs` | game | the real layouts, texts and pack | every page on the real drawing layer in headless Chromium (the card's stage of ... |
+| `r31-pages-real.mjs` | game | the real game on game-v2's data | Every page and the battle on the REAL data: the real game (main.js start() ... |
+| `r32-draw-scale.mjs` | engine | stand-ins or the engine's own files | gfx/draw.js honours opts.scale on sprite() and image() (D33; the battle draws Rowan and the ... |
+| `r33-battle-potions.mjs` | game | the battle stand-ins on the real data | Item in battle on the real data. The Moonpetal Draught (a quest thing of ... |
+| `r34-battle-twice.mjs` | game | the battle stand-ins on the real data | two fights in a row on one battle controller (the game makes one, main.js ... |
+| `r35-battle-telling.mjs` | game | the battle stand-ins on the real data | the telling. (1) A Run against a boss is told whole: "no running", then ... |
+| `r36-defeat-robbed.mjs` | game | the battle stand-ins on the real data | the 'robbed' outcome takes one thing from the bag, but never a quest thing ... |
+| `r37-battle-real.mjs` | game | the real game on game-v2's data | Review 7 (battle) in the REAL game (main.js on game-v2's data, headless Chromium): the ... |
+| `r38-hud-on-enter.mjs` | game | the real game on game-v2's data | The author (27 Nov): "Location titles do not update immediately when entering a new ... |
+| `r39-journal-stage0.mjs` | game | data/story/P.json | The author (27 Nov): "Quest lost things is appearing before you get any quests". ... |
+| `r40-audio-missing.mjs` | game | data/audio.json in the real game | A missing sound file never holds a script (27 Nov: data/audio.json names assets/sfx/*.ogg, and ... |
+| `r41-counter-talk.mjs` | engine | stand-ins or the engine's own files | talking across a counter (author, 27 Nov, on the painted rooms: "we need to ... |
+| `r42-counter-talk-real.mjs` | game | the real game on game-v2's data | talking across a counter in the real game (author, 27 Nov: "we need to ... |
+| `r43-paths-walkable.mjs` | game | Brindlemere's map | Review r43: every painted path of Brindlemere is walkable (author 27 Nov, with a ... |
+| `r44-card-fits.mjs` | game | the build folder's data | Review 9 (card V2IC, the item card): core/itemfacts.js on the build folder's own data. ... |
+| `r45-item-card-real.mjs` | game | the real game on game-v2's data | Review 9 (card V2IC, the item card): the real game (main.js on game-v2's own ... |
+| `r46-journal-faces-real.mjs` | game | the real game on game-v2's data | Review 9 (card V2JF, the journal with faces): the real game (main.js on game-v2's ... |
+| `r47-maren-cottage-real.mjs` | game | the real game on game-v2's data | Maren's cottage, the pilot house (CK-165, wired 28 Nov at the author's "wire everything ... |
+| `r48-village-things-real.mjs` | game | the real game on game-v2's data | the village's things to look at (the author, 28 Nov: "map secondary elements in ... |
+| `r49-hint-arrow-real.mjs` | game | the real game on game-v2's data | the gold arrow over what A would use (author 28 Nov, mockup B; card ... |
+| `r50-animals-real.mjs` | game | the real game on game-v2's data | the animals of Brindlemere move (CK-90; card V2AN). Real game from New game: on ... |
+| `r51-library-real.mjs` | game | the real game on game-v2's data | Orwyn's house, the library, and the deeper talks (the author, 28 Nov: "Big library ... |
+| `r52-containers-real.mjs` | game | the real game on game-v2's data | keepsakes in barrels, crates and boxes, and Pella's Knight (story/drafts/KEEPSAKES-V2.md, approved 29 Nov: "most ... |
+
+The helpers `_lib.mjs`, `_browser.mjs` (the cards' own test page), `_game.mjs` (the real game on game-v2's data) and `_battle.mjs`
+(the battle stand-ins on the real data) are not tests.

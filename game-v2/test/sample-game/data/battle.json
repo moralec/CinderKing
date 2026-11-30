@@ -1,0 +1,284 @@
+{
+ "note": "The telling of a battle: for each kind of moment a list of wordings, one is drawn. {hero} = the hero's name, {foe} / {Foe} = the foe's battle name (Foe: with a capital), {dmg} = the damage, {hp} / {max} = the hero's HP. A full line of the telling box holds 29 letters; a longer line is wrapped. Every kind has a wording that fits one row with the longest battle name (15 letters) and three-digit numbers.",
+ "lines": {
+  "start": [
+   "{Foe} attacks!",
+   "{Foe} bars your way!",
+   "{Foe} comes at you!"
+  ],
+  "hero_hit": [
+   "{hero} strikes true for {dmg}.",
+   "{hero}'s blade bites for {dmg}.",
+   "You drive the blow home: {dmg}.",
+   "{hero} cuts {foe} for {dmg}.",
+   "Your steel finds a gap: {dmg}."
+  ],
+  "hero_crit": [
+   "A natural 20! {dmg} damage!",
+   "Your blow lands hard: {dmg}!"
+  ],
+  "hero_miss": [
+   "{hero} swings wide.",
+   "Your blade meets only air.",
+   "{hero}'s blow glances off.",
+   "You strike. {Foe} slips aside."
+  ],
+  "foe_hit": [
+   "{Foe} hits you for {dmg}.",
+   "{Foe} strikes: {dmg} damage.",
+   "{Foe} tears into you for {dmg}.",
+   "A blow from {foe}: {dmg} damage.",
+   "{Foe} hits: {dmg}."
+  ],
+  "foe_crit": [
+   "{Foe} lands a cruel blow: {dmg}!",
+   "A cruel blow: {dmg}!"
+  ],
+  "foe_miss": [
+   "{Foe} misses you.",
+   "{Foe} lunges. You step aside.",
+   "{Foe} strikes at empty air.",
+   "You turn the blow of {foe}."
+  ],
+  "flee_fail": [
+   "{hero} cannot get away!",
+   "{Foe} cuts off your escape!",
+   "{Foe} blocks the way!"
+  ],
+  "boss_flee": [
+   "No running from this fight!",
+   "{Foe} will not let you go!"
+  ],
+  "drink": [
+   "{hero} drinks. HP {hp}/{max}.",
+   "You drink it down. HP {hp}/{max}."
+  ]
+ },
+ "portraits": {
+  "note": "the current build's data/portraits.json (monster id -> frame of a sheet of 32 x 32 frames, 10 a row; Dungeon Crawl Stone Soup tiles, CC0), drawn at 2x",
+  "sheet": "assets/foes/portraits.png",
+  "size": 32,
+  "scale": 2,
+  "monsters": {
+   "bat": {
+    "frame": 0
+   },
+   "crab": {
+    "frame": 1
+   },
+   "rat": {
+    "frame": 2
+   },
+   "bandit": {
+    "frame": 3
+   },
+   "cultist": {
+    "frame": 4
+   },
+   "giant-rat": {
+    "frame": 5
+   },
+   "ham-thief": {
+    "frame": 5
+   },
+   "kobold": {
+    "frame": 6
+   },
+   "stirge": {
+    "frame": 7
+   },
+   "giant-frog": {
+    "frame": 8
+   },
+   "giant-wolf-spider": {
+    "frame": 9
+   },
+   "goblin": {
+    "frame": 10
+   },
+   "skeleton": {
+    "frame": 11
+   },
+   "wolf": {
+    "frame": 12
+   },
+   "crocodile": {
+    "frame": 13
+   },
+   "gnoll": {
+    "frame": 14
+   },
+   "gray-ooze": {
+    "frame": 15
+   },
+   "hobgoblin": {
+    "frame": 16
+   },
+   "orc": {
+    "frame": 17
+   },
+   "shadow": {
+    "frame": 18
+   },
+   "worg": {
+    "frame": 19
+   },
+   "death-dog": {
+    "frame": 20
+   },
+   "dire-wolf": {
+    "frame": 21
+   },
+   "ghoul": {
+    "frame": 22
+   },
+   "giant-spider": {
+    "frame": 23
+   },
+   "harpy": {
+    "frame": 24
+   },
+   "specter": {
+    "frame": 25
+   },
+   "ankheg": {
+    "frame": 26
+   },
+   "bandit-captain": {
+    "frame": 27
+   },
+   "black-dragon-wyrmling": {
+    "frame": 28
+   },
+   "cult-fanatic": {
+    "frame": 29
+   },
+   "gargoyle": {
+    "frame": 30
+   },
+   "ghast": {
+    "frame": 31
+   },
+   "griffon": {
+    "frame": 32
+   },
+   "ogre": {
+    "frame": 33
+   },
+   "polar-bear": {
+    "frame": 34
+   },
+   "will-o-wisp": {
+    "frame": 35
+   },
+   "basilisk": {
+    "frame": 36
+   },
+   "giant-scorpion": {
+    "frame": 37
+   },
+   "hell-hound": {
+    "frame": 38
+   },
+   "manticore": {
+    "frame": 39
+   },
+   "minotaur": {
+    "frame": 40
+   },
+   "mummy": {
+    "frame": 41
+   },
+   "wight": {
+    "frame": 42
+   },
+   "winter-wolf": {
+    "frame": 43
+   },
+   "ettin": {
+    "frame": 44
+   },
+   "ghost": {
+    "frame": 45
+   },
+   "lamia": {
+    "frame": 46
+   },
+   "red-dragon-wyrmling": {
+    "frame": 47
+   },
+   "earth-elemental": {
+    "frame": 48
+   },
+   "fire-elemental": {
+    "frame": 49
+   },
+   "hill-giant": {
+    "frame": 50
+   },
+   "salamander": {
+    "frame": 51
+   },
+   "troll": {
+    "frame": 52
+   },
+   "vampire-spawn": {
+    "frame": 53
+   },
+   "wraith": {
+    "frame": 54
+   },
+   "mage": {
+    "frame": 55
+   },
+   "wyvern": {
+    "frame": 56
+   },
+   "young-white-dragon": {
+    "frame": 57
+   },
+   "stone-giant": {
+    "frame": 58
+   },
+   "young-black-dragon": {
+    "frame": 59
+   },
+   "frost-giant": {
+    "frame": 60
+   },
+   "hydra": {
+    "frame": 61
+   },
+   "fire-giant": {
+    "frame": 62
+   },
+   "stone-golem": {
+    "frame": 63
+   },
+   "young-red-dragon": {
+    "frame": 64
+   },
+   "efreeti": {
+    "frame": 65
+   },
+   "vampire": {
+    "frame": 66
+   },
+   "mummy-lord": {
+    "frame": 67
+   },
+   "iron-golem": {
+    "frame": 68
+   },
+   "adult-red-dragon": {
+    "frame": 69
+   },
+   "fox": {
+    "frame": 70
+   },
+   "stray-dog": {
+    "frame": 20
+   }
+  }
+ }
+}

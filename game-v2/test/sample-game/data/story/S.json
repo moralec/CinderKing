@@ -1,0 +1,197 @@
+{
+ "pack": 1,
+ "chapter": "S",
+ "title": "The Sample Road",
+ "from": {
+  "sheet": null,
+  "script": null,
+  "vocab": 1
+ },
+ "flags": [
+  "searched-sample-chest"
+ ],
+ "start": [
+  {
+   "say": [
+    "The keeper sent for me. She will be at her desk."
+   ],
+   "who": "tamsin",
+   "mood": "calm"
+  }
+ ],
+ "places": [
+  {
+   "who": "keeper-wren",
+   "at": "sample-hall#keeper",
+   "facing": "down"
+  }
+ ],
+ "talks": {
+  "keeper-wren": [
+   {
+    "when": "done:sample-errand",
+    "greet": [
+     "The hall is quiet again. Thank you, Tamsin."
+    ]
+   },
+   {
+    "when": "stage:sample-errand:2",
+    "greet": [
+     "My parcel! Give it here, and mind the wax.",
+     "That is all I needed. Go well."
+    ],
+    "do": [
+     {
+      "take": [
+       "wren-parcel"
+      ]
+     },
+     {
+      "give": [],
+      "gold": 5,
+      "xp": 20
+     },
+     {
+      "quest": "sample-errand",
+      "to": "done"
+     }
+    ]
+   },
+   {
+    "when": "stage:sample-errand:1",
+    "greet": [
+     "The chest is out in the yard, through the door behind you."
+    ]
+   },
+   {
+    "when": "not:active:sample-errand",
+    "greet": [
+     "Tamsin. A parcel came for me and they left it in the yard chest.",
+     "Fetch it for me? The rats are bold out there."
+    ],
+    "do": [
+     {
+      "quest": "sample-errand",
+      "to": "on"
+     },
+     {
+      "quest": "sample-errand",
+      "to": "advance"
+     }
+    ]
+   }
+  ]
+ },
+ "things": [
+  {
+   "id": "sample-chest",
+   "at": "sample-yard#chest",
+   "sprite": "containers:box",
+   "solid": true,
+   "says": [
+    {
+     "when": [
+      "not:used:sample-chest"
+     ],
+     "do": [
+      {
+       "if": [
+        "not:searched-sample-chest"
+       ],
+       "do": [
+        {
+         "say": [
+          "The yard chest. The keeper's parcel is inside."
+         ],
+         "who": "tamsin",
+         "mood": "calm"
+        },
+        {
+         "set-flag": "searched-sample-chest"
+        }
+       ]
+      },
+      {
+       "open": "loot",
+       "with": {
+        "id": "sample-chest",
+        "title": "THE CHEST",
+        "items": [
+         "wren-parcel"
+        ]
+       }
+      },
+      {
+       "if": [
+        "used:sample-chest",
+        "stage:sample-errand:1"
+       ],
+       "do": [
+        {
+         "quest": "sample-errand",
+         "to": "advance"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "when": null,
+     "do": [
+      {
+       "say": [
+        "Empty now."
+       ],
+       "who": "tamsin",
+       "mood": "calm"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "scenes": {},
+ "triggers": [],
+ "quests": {
+  "sample-errand": {
+   "name": "The Keeper's Errand",
+   "kind": "side",
+   "chapter": "S",
+   "giver": "keeper-wren"
+  }
+ },
+ "journal": [
+  {
+   "when": "done:sample-errand",
+   "quest": "sample-errand",
+   "text": "Keeper Wren has her parcel."
+  },
+  {
+   "when": "stage:sample-errand:2",
+   "quest": "sample-errand",
+   "text": "I have the parcel. Keeper Wren is in the hall."
+  },
+  {
+   "when": "stage:sample-errand:1",
+   "quest": "sample-errand",
+   "text": "Keeper Wren's parcel is in the chest in the yard."
+  }
+ ],
+ "gates": [],
+ "locks": [],
+ "doors": {},
+ "lights": [],
+ "patches": [],
+ "encounters": [
+  {
+   "map": "sample-yard",
+   "zone": "rug",
+   "rate": 0.2,
+   "foes": [
+    "rat"
+   ],
+   "backdrop": "town"
+  }
+ ],
+ "texts": {}
+}

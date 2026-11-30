@@ -2,6 +2,7 @@
  "game": 1,
  "title": "The Cinder King",
  "save": 2,
+ "save_key": "cinderking.save",
  "start": {
   "at": "brindlemere#rowan",
   "facing": "down",

@@ -6,7 +6,7 @@
   "re-pointed": 38,
   "kept": 18,
   "waiting": 40,
-  "new": 8
+  "new": 20
  },
  "capabilities": {
   "player": {
@@ -1254,6 +1254,78 @@
    "status": "new",
    "what": "the Prologue with keys only, New game to the Chapter 1 cover",
    "until": "M4 (every card through v2-m4-a)",
+   "needs": []
+  },
+  "lift.boundary": {
+   "status": "new",
+   "what": "no game name in the engine (design engine-rework, 'The boundary check')",
+   "until": "Phase 1.2 (tools/build.mjs); it says WAIT itself until then",
+   "needs": []
+  },
+  "lift.saves.P-1-start": {
+   "status": "new",
+   "what": "kept save P-1-start.json: readSave drops nothing, the state is the file's",
+   "until": "Phase 1.0 (passes from now)",
+   "needs": []
+  },
+  "lift.saves.P-2-search": {
+   "status": "new",
+   "what": "kept save P-2-search.json: readSave drops nothing, the state is the file's",
+   "until": "Phase 1.0 (passes from now)",
+   "needs": []
+  },
+  "lift.saves.P-3-chest": {
+   "status": "new",
+   "what": "kept save P-3-chest.json: readSave drops nothing, the state is the file's",
+   "until": "Phase 1.0 (passes from now)",
+   "needs": []
+  },
+  "lift.saves.P-4-ham-thief": {
+   "status": "new",
+   "what": "kept save P-4-ham-thief.json: readSave drops nothing, the state is the file's",
+   "until": "Phase 1.0 (passes from now)",
+   "needs": []
+  },
+  "lift.saves.P-5-storm": {
+   "status": "new",
+   "what": "kept save P-5-storm.json: readSave drops nothing, the state is the file's",
+   "until": "Phase 1.0 (passes from now)",
+   "needs": []
+  },
+  "lift.saves.P-6-morning": {
+   "status": "new",
+   "what": "kept save P-6-morning.json: readSave drops nothing, the state is the file's",
+   "until": "Phase 1.0 (passes from now)",
+   "needs": []
+  },
+  "lift.saves.P-7-road-open": {
+   "status": "new",
+   "what": "kept save P-7-road-open.json: readSave drops nothing, the state is the file's",
+   "until": "Phase 1.0 (passes from now)",
+   "needs": []
+  },
+  "lift.saves.P-8-end": {
+   "status": "new",
+   "what": "kept save P-8-end.json: readSave drops nothing, the state is the file's",
+   "until": "Phase 1.0 (passes from now)",
+   "needs": []
+  },
+  "lift.saves.load": {
+   "status": "new",
+   "what": "each kept save loads through the hook at the file's map and cell",
+   "until": "Phase 1.0 (passes from now)",
+   "needs": []
+  },
+  "lift.sample.data": {
+   "status": "new",
+   "what": "the data checker on the sample game, and one broken row at a time",
+   "until": "Phase 1.0 (passes from now)",
+   "needs": []
+  },
+  "lift.sample.play": {
+   "status": "new",
+   "what": "the sample game built and played by keys, seven steps",
+   "until": "Phase 1.2 (tools/build.mjs); it says WAIT itself until then",
    "needs": []
   }
  }

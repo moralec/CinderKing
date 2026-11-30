@@ -18,6 +18,11 @@ export const pageText = (p) => (typeof p === 'string' ? p : p && p.text ? p.text
 const DIRS = { up: [0, -1], down: [0, 1], left: [-1, 0], right: [1, 0] };
 export const dirTo = (from, to) => { const dx = to.x - from.x, dy = to.y - from.y; return dx === 1 && !dy ? 'right' : dx === -1 && !dy ? 'left' : dy === 1 && !dx ? 'down' : dy === -1 && !dx ? 'up' : null; };
 
+/** a box that is the hero's own thought starts with his name (the speaker's name on the box): the name read from the game's data */
+const escapeRe = (s) => String(s).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+export const heroName = (D) => (D && D.game && D.game.start && D.game.start.hero && D.game.start.hero.name) || null;
+const heroSays = (D, text) => { const n = heroName(D); return !!n && new RegExp('^' + escapeRe(n) + '\\b').test(text); };
+
 export const pos = (t) => t.ev('window.__game.player ? { ...window.__game.player } : null');
 export async function idle(t, ms = 4000) { return t.ev(`T.idle(${ms})`); }
 
@@ -59,10 +64,10 @@ export async function walkTo(t, D, x, y, { avoid = [], bumps = 10 } = {}) {
   const G = await grid(t, D, p0.map); if (!G) return { ok: false, why: `no map file for ${p0.map} in the game's data` };
   const block = new Set(avoid.map((c) => c.x + ',' + c.y)); let steps = 0, bumped = 0;
   for (let guard = 0; guard < 400; guard++) {
-    const p = await pos(t); if (p.map !== p0.map) return { ok: false, why: `walking on ${p0.map}, Rowan went to ${p.map} at ${p.x},${p.y}`, steps };
-    // Rowan's tips (story/drafts/TIPS.md, 28 Nov) open a thought of his own as he walks into a place: read it as a player would
+    const p = await pos(t); if (p.map !== p0.map) return { ok: false, why: `walking on ${p0.map}, the hero went to ${p.map} at ${p.x},${p.y}`, steps };
+    // the hero's tips (story/drafts/TIPS.md, 28 Nov) open a thought of his own as he walks into a place: read it as a player would
     // (A until the box closes) and walk on; any other box in the way stays an error below
-    for (let i = 0; i < 6 && (await t.ev('!!window.__game.dialogueOpen')) && /^Rowan\b/.test(await box(t)); i++) { await t.A(150); await idle(t, 3000); }
+    for (let i = 0; i < 6 && (await t.ev('!!window.__game.dialogueOpen')) && heroSays(D, await box(t)); i++) { await t.A(150); await idle(t, 3000); }
     if (p.x === x && p.y === y) return { ok: true, steps };
     const path = findPath(G, p, { x, y }, block);
     if (!path) return { ok: false, why: `no way on the ${G.from === 'hook' ? 'hook\'s blocked()' : 'map file\'s walk grid'} from ${p.x},${p.y} to ${x},${y} on ${p.map}`, steps };
@@ -70,9 +75,9 @@ export async function walkTo(t, D, x, y, { avoid = [], bumps = 10 } = {}) {
     await t.arrow(d, 40); await idle(t, 3000);
     const q = await pos(t);
     // a tip that opened on this press (its trigger is drained by the walk's next press): read it at the top of the loop
-    if (q.x === p.x && q.y === p.y && q.map === p.map && (await t.ev('!!window.__game.dialogueOpen')) && /^Rowan\b/.test(await box(t))) continue;
+    if (q.x === p.x && q.y === p.y && q.map === p.map && (await t.ev('!!window.__game.dialogueOpen')) && heroSays(D, await box(t))) continue;
     if (q.x === p.x && q.y === p.y && q.map === p.map && (await t.ev('!!window.__game.dialogueOpen'))) return { ok: false, why: `the arrow ${d} at ${p.x},${p.y} did nothing: a box is open (${JSON.stringify((await box(t)).slice(0, 80))}, mode ${await t.ev('window.__game.mode')})`, steps };
-    if (q.x === p.x && q.y === p.y && q.map === p.map) { block.add((p.x + dx) + ',' + (p.y + dy)); if (++bumped > bumps) return { ok: false, why: `the arrow ${d} at ${p.x},${p.y} on ${p.map} did not move Rowan ${bumped} times`, steps }; }
+    if (q.x === p.x && q.y === p.y && q.map === p.map) { block.add((p.x + dx) + ',' + (p.y + dy)); if (++bumped > bumps) return { ok: false, why: `the arrow ${d} at ${p.x},${p.y} on ${p.map} did not move the hero ${bumped} times`, steps }; }
     else steps++;
   }
   return { ok: false, why: 'gave up after 400 key presses', steps };
@@ -98,8 +103,8 @@ export async function faceTo(t, D, x, y) {
   let last = 'no free cell beside it';
   for (const c of near) { const r = await walkTo(t, D, c.x, c.y, { avoid: [{ x, y }] }); if (!r.ok) { last = r.why; continue; }
     await t.arrow(c.dir, 60); await idle(t, 2000);
-    const q = await pos(t); if (q.facing !== c.dir) return { ok: false, why: `beside ${x},${y} the arrow ${c.dir} did not turn Rowan (facing ${q.facing})` };
-    if (q.x !== c.x || q.y !== c.y) return { ok: false, why: `the arrow ${c.dir} towards ${x},${y} moved Rowan to ${q.x},${q.y}: the cell is not solid (is anyone there?)` };
+    const q = await pos(t); if (q.facing !== c.dir) return { ok: false, why: `beside ${x},${y} the arrow ${c.dir} did not turn the hero (facing ${q.facing})` };
+    if (q.x !== c.x || q.y !== c.y) return { ok: false, why: `the arrow ${c.dir} towards ${x},${y} moved the hero to ${q.x},${q.y}: the cell is not solid (is anyone there?)` };
     return { ok: true, dir: c.dir, across: !!c.across }; }
   return { ok: false, why: `cannot stand beside ${x},${y}: ${last}` };
 }

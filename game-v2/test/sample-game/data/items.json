@@ -1,0 +1,16 @@
+{
+ "items": 1,
+ "list": [
+  {
+   "id": "wren-parcel",
+   "name": "Wren's Parcel",
+   "kind": "note",
+   "icon": "ui:note",
+   "desc": "A small parcel tied with string, for Keeper Wren.",
+   "read": "For the keeper of the hall.",
+   "quest": true,
+   "use_note": "Wren's parcel. She is waiting for it in the hall.",
+   "story": "Brown paper, tied twice with string, the knot sealed with a drop of wax."
+  }
+ ]
+}

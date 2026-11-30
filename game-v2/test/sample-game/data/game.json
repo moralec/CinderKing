@@ -1,0 +1,53 @@
+{
+ "game": 1,
+ "title": "The Sample Road",
+ "save": 2,
+ "save_key": "sample.save",
+ "start": {
+  "at": "sample-hall#start",
+  "facing": "up",
+  "home": "sample-hall#start",
+  "gold": 0,
+  "hero": {
+   "name": "Tamsin",
+   "cls": "Ranger",
+   "stats": {
+    "str": 16,
+    "dex": 14,
+    "con": 15,
+    "int": 10,
+    "wis": 12,
+    "cha": 11
+   },
+   "speed": 30
+  }
+ },
+ "files": {
+  "cast": "data/cast.json",
+  "items": "data/items.json",
+  "shops": "data/shops.json",
+  "texts": "data/texts.json",
+  "layouts": "data/layouts.json",
+  "audio": "data/audio.json",
+  "overlays": "data/overlays.json",
+  "covers": "data/covers.json",
+  "backdrops": "data/backdrops.json",
+  "battle": "data/battle.json",
+  "defeat": "data/defeat.json",
+  "srd": {
+   "rules": "data/srd/rules.json",
+   "items": "data/srd/items.json",
+   "monsters": "data/srd/monsters.json"
+  }
+ },
+ "maps": [
+  "sample-hall",
+  "sample-yard"
+ ],
+ "packs": [
+  {
+   "chapter": "S",
+   "file": "data/story/S.json"
+  }
+ ]
+}

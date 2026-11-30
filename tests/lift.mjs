@@ -1,0 +1,261 @@
+// lift.mjs - the `lift` part (design docs/designs/engine-rework/design.md, "Guards" and "Tests during the rework"). Loaded only by
+// `node tests/run.mjs --v2`. Its ids:
+//
+//   lift.boundary         no game's name in the engine: CinderKing's words and the sample game's, as whole words, in the engine's
+//                         files with their comments blanked (strings, names and regular expressions are searched). It first checks
+//                         itself on planted text. Waits while tools/build.mjs does not exist (due from Phase 1.2).
+//   lift.saves.<name>     a kept save (tests/saves/, made by `--save-at` on the frozen code) read back in Node by core/store.js
+//                         readSave: nothing dropped, and the state equal to the file's but for the time stamp
+//   lift.saves.load       each kept save loaded in the browser through the hook: the map and the hero's cell are the file's
+//   lift.sample.data      the data checker passes on the sample game, and fails, naming the row, on a copy with one row broken
+//   lift.sample.play      the sample game built into a temporary folder and played by keys in its own browser session, seven steps.
+//                         Waits while tools/build.mjs does not exist (due from Phase 1.2).
+//
+// The allow-list of the boundary check, tests/boundary-allow.txt: one line each, `word, file, reason` (file from the repository root);
+// empty lines and lines starting with # are skipped. A line that matches nothing fails the check.
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { execFileSync, spawnSync } from 'node:child_process';
+import { pathToFileURL } from 'node:url';
+import { KEPT } from './play.mjs';
+import { Session, sleep } from './lib/harness.mjs';
+import { loadV2, resolve } from './lib/v2data.mjs';
+import { pos, idle, walkTo, faceTo, readTalk } from './lib/v2play.mjs';
+
+/** the kept saves' test names: P-1-start.json -> lift.saves.P-1-start */
+const savesName = (file) => file.replace(/\.json$/, '');
+// a word of these kinds counts only when it is this long or longer (short ids such as a five-letter map id are left out)
+const LONG_WORD = 6;
+// the old bundle name, looked for with every game's words
+const OLD_BUNDLE = 'CinderKing';
+const TRIES = 4;            // fights or Takes tried before a step of the sample play gives up
+const ZONE_WALKS = 120;     // walks across the zone before no fight counts as a failure (as story.play.P does)
+
+/** a source file with only its comments blanked (lengths and lines kept): one pass finds comments and strings together, so that
+ *  `//` inside a string is not taken for a comment (the pattern of game-v2/test/data-check.mjs, with template strings added) */
+export function blankComments(src, kind = 'js') {
+  if (kind === 'json') return src;
+  if (kind === 'html') return src.replace(/<!--[\s\S]*?-->/g, (c) => c.replace(/[^\n]/g, ' '));
+  return src.replace(/\/\/[^\n]*|\/\*[\s\S]*?\*\/|'(?:[^'\\\n]|\\.)*'|"(?:[^"\\\n]|\\.)*"|`(?:[^`\\]|\\.)*`/g,
+    (c) => (c[0] === '/' ? c.replace(/[^\n]/g, ' ') : c));
+}
+const kindOf = (file) => (file.endsWith('.html') ? 'html' : file.endsWith('.json') ? 'json' : 'js');
+const reEscape = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+/** the whole word, in any case; the spaces of a title match any run of spaces */
+const wordRe = (w) => new RegExp('\\b' + reEscape(w).replace(/ +/g, '\\s+') + '\\b', 'gi');
+
+/** the words of a game folder that must not be in the engine */
+export function gameWords(dir) {
+  const j = (rel) => JSON.parse(fs.readFileSync(path.join(dir, rel), 'utf8'));
+  const g = j('data/game.json'), F = g.files || {}, cast = j(F.cast), words = new Set([OLD_BUNDLE]);
+  for (const w of [cast.hero.id, cast.hero.name, g.start && g.start.hero && g.start.hero.name, g.title, g.save_key, ...Object.keys(cast.people || {})])
+    if (w) words.add(w);
+  const long = [...(g.maps || [])];
+  for (const p of g.packs || []) long.push(...Object.keys(j(p.file).quests || {}));
+  long.push(...Object.keys(j(F.shops)).filter((k) => k !== 'shops'));
+  long.push(...(j(F.items).list || []).map((x) => x.id));
+  for (const w of long) if (w.length >= LONG_WORD) words.add(w);
+  return [...words];
+}
+
+/** every match of the words in the texts: [{ word, file, line }] */
+export function findWords(files, words) {
+  const out = [];
+  for (const [file, src] of Object.entries(files)) {
+    const text = blankComments(src, kindOf(file));
+    for (const w of words) for (const m of text.matchAll(wordRe(w))) out.push({ word: w, file, line: text.slice(0, m.index).split('\n').length });
+  }
+  return out;
+}
+
+/** the allow-list's lines, and which matches they leave; a line that matches nothing is stale */
+export function applyAllow(hits, lines) {
+  const allow = lines.map((l) => l.trim()).filter((l) => l && !l.startsWith('#')).map((l) => { const [word, file, ...why] = l.split(',').map((x) => x.trim()); return { word, file, why: why.join(', '), used: false }; });
+  const left = hits.filter((h) => { const a = allow.find((x) => x.word.toLowerCase() === h.word.toLowerCase() && x.file === h.file); if (a) a.used = true; return !a; });
+  return { left, stale: allow.filter((a) => !a.used), bad: allow.filter((a) => !a.word || !a.file || !a.why) };
+}
+
+/** the engine's files the boundary check reads (design "The boundary check", "Files read"), from the repository root */
+function engineFiles(root) {
+  const E = path.join(root, 'game-v2'), out = {};
+  const add = (abs) => { if (fs.existsSync(abs)) out[path.relative(root, abs)] = fs.readFileSync(abs, 'utf8'); };
+  const jsIn = (dir, deep) => { if (!fs.existsSync(dir)) return; for (const f of fs.readdirSync(dir, { withFileTypes: true })) {
+    const abs = path.join(dir, f.name); if (f.isDirectory()) { if (deep) jsIn(abs, deep); } else if (f.name.endsWith('.js')) add(abs); } };
+  jsIn(E, false); for (const d of ['core', 'systems', 'pages', 'gfx']) jsIn(path.join(E, d), true);
+  for (const f of ['index.html', 'index-bundle.html', 'package.json', 'test/data-check.mjs']) add(path.join(E, f));
+  for (const f of fs.readdirSync(path.join(root, 'tests', 'lib'))) if (f.endsWith('.mjs')) add(path.join(root, 'tests', 'lib', f));
+  add(path.join(root, 'tools', 'build.mjs'));
+  return out;
+}
+
+/** the boundary check's own cases (design, "Named test cases"), on planted text */
+function selfCheck() {
+  const words = ['rowan', 'Rowan', 'chapel'];   // a hero's id and name, and a six-letter map id
+  const say = (src, file = 'x.js') => findWords({ [file]: src }, words).map((h) => h.word);
+  const must = (c, m) => { if (!c) throw new Error('the boundary check checking itself: ' + m); };
+  must(say("const a = 'rowan';").length, "a planted 'rowan' string is not reported");
+  must(say('let rowan = 1;').length, 'a variable named rowan is not reported');
+  must(say('const r = /^Rowan\\b/;').length, 'the regular expression /^Rowan\\b/ is not reported');
+  must(!say('const a = 1; // rowan walks').length, 'rowan in a // comment is reported');
+  must(!say('/* rowan\n walks */ const a = 1;').length, 'rowan in a /* */ comment is reported');
+  must(!say('<!-- rowan --><p>x</p>', 'x.html').length, 'rowan in an HTML comment is reported');
+  must(say("const u = 'http://x/rowan';").length, "a // inside a string was taken for a comment");
+  must(!findWords({ 'x.js': "const m = 'crypt';" }, gameWordsFrom({ maps: ['crypt'] })).length, 'a five-letter map id is reported');
+  const hits = findWords({ 'a.js': "const a = 'rowan';" }, ['rowan']);
+  must(!applyAllow(hits, ['rowan, a.js, planted for the check']).left.length, 'a word on the allow-list for that file is reported');
+  must(applyAllow([], ['rowan, a.js, planted for the check']).stale.length, 'an allow-list line that matches nothing is not reported as stale');
+}
+/** the long-word rule alone, for the self-check */
+const gameWordsFrom = ({ maps }) => maps.filter((w) => w.length >= LONG_WORD);
+
+// ---- the kept saves ----------------------------------------------------------------------------------------------------------
+const canon = (x) => (Array.isArray(x) ? x.map(canon) : x && typeof x === 'object' ? Object.fromEntries(Object.keys(x).sort().map((k) => [k, canon(x[k])])) : x);
+const withoutStamp = (s) => { const o = { ...s }; delete o.saved; return JSON.stringify(canon(o)); };
+async function engineOf(dir) {
+  const imp = (rel) => import(pathToFileURL(path.join(dir, rel)).href);
+  const [{ loadContent }, store] = await Promise.all([imp('core/content.js'), imp('core/store.js')]);
+  const content = await loadContent(async (p) => JSON.parse(fs.readFileSync(path.join(dir, p), 'utf8')));
+  return { content, readSave: store.readSave };
+}
+/** a store that holds one text under the game's own save name */
+const storeWith = (key, text) => ({ getItem: (k) => (k === key ? text : null), setItem() {} });
+
+export default function (suite, ctx) {
+  const ROOT = path.resolve(ctx.here, '..'), SAVES = path.join(ctx.here, 'saves'), ALLOW = path.join(ctx.here, 'boundary-allow.txt');
+  const SAMPLE = path.join(ROOT, 'game-v2', 'test', 'sample-game'), CHECKER = path.join(ROOT, 'game-v2', 'test', 'data-check.mjs');
+  const BUILD = path.join(ROOT, 'tools', 'build.mjs');
+
+  suite.test('lift.boundary', 'no game name in the engine: CinderKing\'s and the sample game\'s words, outside comments (design "The boundary check")', async () => {
+    selfCheck();
+    const files = engineFiles(ROOT);
+    const hits = [ctx.dir, SAMPLE].flatMap((g) => findWords(files, gameWords(g)));
+    const seen = new Set(), uniq = hits.filter((h) => { const k = `${h.word}|${h.file}|${h.line}`.toLowerCase(); if (seen.has(k)) return false; seen.add(k); return true; });
+    const { left, stale, bad } = applyAllow(uniq, fs.existsSync(ALLOW) ? fs.readFileSync(ALLOW, 'utf8').split('\n') : []);
+    const list = (xs) => xs.slice(0, 12).map((h) => `${h.word} at ${h.file}:${h.line}`).join('; ') + (xs.length > 12 ? `; and ${xs.length - 12} more` : '');
+    if (!fs.existsSync(BUILD)) suite.wait(`until Phase 1.2 (tools/build.mjs does not exist); the check checks itself: good; today it finds ${left.length} game word(s) in ${Object.keys(files).length} files${left.length ? ': ' + list(left) : ''}`);
+    if (bad.length) throw new Error(`tests/boundary-allow.txt: a line needs word, file and reason: ${bad.map((a) => a.word || '(empty)').join(', ')}`);
+    if (stale.length) throw new Error(`tests/boundary-allow.txt: a line matches nothing: ${stale.map((a) => `${a.word}, ${a.file}`).join('; ')}`);
+    if (left.length) throw new Error(`${left.length} game word(s) in the engine: ${list(left)}`);
+    return `${Object.keys(files).length} files, no game word`;
+  }, { browser: false });
+
+  for (const [, file] of KEPT) suite.test(`lift.saves.${savesName(file)}`, `kept save ${file}: readSave drops nothing and gives the file's state (design "Kept saves")`, async () => {
+    const f = path.join(SAVES, file);
+    if (!fs.existsSync(f)) throw new Error(`tests/saves/${file} is missing (made by \`node tests/run.mjs --v2 --only story.play.P --save-at tests/saves\` on the frozen code)`);
+    const text = fs.readFileSync(f, 'utf8'), { content, readSave } = await engineOf(ctx.dir);
+    const r = readSave(storeWith(content.game.save_key, text), content);
+    if (!r) throw new Error(`readSave gave null for ${file}: the save does not read`);
+    if (r.dropped.length) throw new Error(`readSave dropped ${r.dropped.join(', ')} from ${file}`);
+    if (withoutStamp(r.state) !== withoutStamp(JSON.parse(text))) throw new Error(`the state readSave gives for ${file} is not the file's (time stamp left out)`);
+    // and a copy of save 3 with an unknown item: that item is dropped (design, "Named test cases")
+    if (file === 'P-3-chest.json') {
+      const odd = 'no-such-item-for-the-check', copy = JSON.parse(text); copy.bag[odd] = 1;
+      const r2 = readSave(storeWith(content.game.save_key, JSON.stringify(copy)), content);
+      if (!r2 || !r2.dropped.includes(`item:${odd}`)) throw new Error(`a copy of ${file} with the unknown item "${odd}" did not drop it (dropped: ${JSON.stringify(r2 && r2.dropped)})`);
+    }
+    return `nothing dropped`;
+  }, { browser: false });
+
+  suite.test('lift.saves.load', 'each kept save loads through the hook: the map and the hero\'s cell are the file\'s (design "Kept saves")', async (t) => {
+    const key = ctx.data.game && ctx.data.game.save_key;
+    if (!key) throw new Error('data/game.json has no save_key');
+    await t.play();
+    const done = [];
+    for (const [, file] of KEPT) {
+      const f = path.join(SAVES, file); if (!fs.existsSync(f)) throw new Error(`tests/saves/${file} is missing`);
+      const text = fs.readFileSync(f, 'utf8'), at = JSON.parse(text).at;
+      await t.ev(`localStorage.setItem(${JSON.stringify(key)}, ${JSON.stringify(text)})`);
+      t.must(await t.ev('window.__game.actions.load()'), `the hook did not load ${file}`);
+      await t.ev('T.idle(3000)');
+      const p = await pos(t);
+      t.must(p.map === at.map && p.x === at.x && p.y === at.y, `after loading ${file} the hero is at ${p.map} ${p.x},${p.y}, the file says ${at.map} ${at.x},${at.y}`);
+      done.push(savesName(file));
+    }
+    return `${done.length} saves loaded`;
+  });
+
+  suite.test('lift.sample.data', 'the data checker passes on the sample game and names the row on a copy with one row broken (design "Named test cases")', async () => {
+    const run = (dir) => spawnSync(process.execPath, [CHECKER, '--content', dir], { encoding: 'utf8' });
+    const ok = run(SAMPLE);
+    if (ok.status !== 0) throw new Error(`the data checker fails on the sample game: ${(ok.stdout + ok.stderr).split('\n').filter((l) => /FAIL|Error/.test(l)).slice(0, 4).join(' | ')}`);
+    for (const ic of ['heart', 'star', 'pin', 'coin']) if (fs.existsSync(path.join(SAMPLE, 'assets', 'ui', ic + '.png'))) throw new Error(`the sample game ships assets/ui/${ic}.png: it must pass on the engine's own picture`);
+    const json = (dir, rel, fn) => { const f = path.join(dir, rel), o = JSON.parse(fs.readFileSync(f, 'utf8')); fn(o); fs.writeFileSync(f, JSON.stringify(o)); };
+    const cases = [
+      ['data/game.json', (d) => json(d, 'data/game.json', (o) => { delete o.save_key; })],
+      ['The files game.json lists', (d) => json(d, 'data/game.json', (o) => { delete o.files.audio; })],
+      ['data/srd/', (d) => fs.rmSync(path.join(d, 'data/srd/monsters.json'))],
+      ['data/maps/<id>.tmj', (d) => json(d, 'data/maps/sample-yard.tmj', (o) => { o.properties.find((p) => p.name === 'id').value = 'another-map'; })],
+      ['Each pack', (d) => json(d, 'data/story/S.json', (o) => { delete o.journal; })],
+      ['data/cast.json', (d) => json(d, 'data/cast.json', (o) => { delete o.hero.outfits.shield; })],
+      ['Pictures', (d) => fs.rmSync(path.join(d, 'assets/containers/box.png'))],
+      ['data/texts.json, data/layouts.json', (d) => json(d, 'data/layouts.json', (o) => { delete o.title.back; })],
+    ];
+    for (const [row, breakIt] of cases) {
+      const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'ck-sample-row-')); fs.cpSync(SAMPLE, tmp, { recursive: true });
+      try { breakIt(tmp); const r = run(tmp), out = r.stdout + r.stderr;
+        if (r.status === 0) throw new Error(`with the row "${row}" broken the data checker passes`);
+        if (!out.includes(`[${row}]`)) throw new Error(`with the row "${row}" broken the data checker fails without naming it: ${out.split('\n').filter((l) => /FAIL/.test(l)).slice(0, 3).join(' | ')}`);
+      } finally { fs.rmSync(tmp, { recursive: true, force: true }); }
+    }
+    return `passes; ${cases.length} broken rows each named; the engine's own pictures come from the engine`;
+  }, { browser: false, timeout: 300000 });
+
+  suite.test('lift.sample.play', 'the sample game built and played by keys in its own session, seven steps (design "The sample play-through")', async () => {
+    if (!fs.existsSync(BUILD)) suite.wait('until Phase 1.2 (tools/build.mjs does not exist)');
+    const out = fs.mkdtempSync(path.join(os.tmpdir(), 'ck-sample-'));
+    execFileSync(process.execPath, [BUILD, '--content', SAMPLE, '--out', out], { stdio: 'inherit' });
+    const D = loadV2(out), heroId = D.cast.hero.id, heroName = D.game.start.hero.name, KEY = D.game.save_key;
+    const otherKey = JSON.parse(fs.readFileSync(path.join(ctx.dir, 'data', 'game.json'), 'utf8')).save_key;
+    const place = (who) => { const p = D.pack.places.find((x) => x.who === who); return p && resolve(D, p.at); };
+    const errand = Object.keys(D.pack.quests)[0], keeper = Object.keys(D.cast.people)[0], chest = D.pack.things[0];
+    const s = await Session.start(out, { v2: true, page: 'index-bundle.html', data: D });
+    const notes = [];
+    try {
+      const t = s.t, need = (c, m) => { if (!c) throw new Error(m); };
+      const step = async (n, what, fn) => { try { await fn(); notes.push(n); } catch (e) { throw new Error(`step ${n} (${what}): ${e.message}`); } };
+      const quest = () => t.ev(`(window.__game.quests || {})[${JSON.stringify(errand)}] || null`);
+      const xp = () => t.ev('(window.__game.party || [{}])[0].xp');
+      const bag = () => t.ev('(window.__game.inventory || []).map((r) => r.id || (r.item && r.item.id))');
+      const throughDoor = async () => { const p = await pos(t), d = D.maps[p.map].doors[0]; const r = await walkTo(t, D, d.out.x, d.out.y); need(r.ok, r.why);
+        const dir = d.y > d.out.y ? 'down' : d.y < d.out.y ? 'up' : d.x > d.out.x ? 'right' : 'left'; await t.arrow(dir, 60);
+        await t.ev(`T.until(() => window.__game.player.map !== ${JSON.stringify(p.map)} && window.__game.idle, 5000)`); await idle(t, 4000); };
+      const fightOut = async () => { for (let i = 0; i < 300 && (await t.ev('window.__game.mode === "battle"')); i++) await t.A(150);
+        for (let i = 0; i < 8 && (await t.ev('!!window.__game.dialogueOpen')); i++) await t.A(150); await idle(t, 4000); };
+
+      await t.open();
+      await step(1, 'boot; New game', async () => {
+        need(await t.ev('T.onTitle()'), 'no title page'); await t.START(400); need(!(await t.ev('T.onTitle()')), 'START on New game did not leave the title');
+        await readTalk(t, { max: 8 }); need(await t.ev('T.until(() => !!window.__game.player && window.__game.idle, 6000)'), 'the game never became idle');
+        need((await t.ev('window.__game.party[0].name')) === heroName, `the hook's party[0].name is not ${heroName}`);
+        need(await t.ev(`window.__game.drawn().some((x) => x.id && x.id.startsWith(${JSON.stringify('sheet:' + heroId + '-')}))`), `no sheet of ${heroId} is drawn`); });
+      await step(2, `A on ${keeper}`, async () => { const at = place(keeper); const f = await faceTo(t, D, at.x, at.y); need(f.ok, f.why); await t.A(120);
+        const pages = await readTalk(t); need(pages.length, 'no talk played'); const q = await quest(); need(q && !q.done && q.stage >= 1, `${errand} is ${JSON.stringify(q)}, not on`); });
+      await step(3, 'through the door', async () => { await throughDoor(); need((await pos(t)).map === D.game.maps[1], `the map is ${(await pos(t)).map}`); });
+      await step(4, 'a fight in the zone, won', async () => { const enc = D.pack.encounters[0], z = D.maps[enc.map].zones.filter((q) => q.name === enc.zone).flatMap((q) => q.cells);
+        const xp0 = await xp(); let won = false;
+        for (let tries = 0; tries < TRIES && !won; tries++) { if ((await pos(t)).map !== enc.map) await throughDoor(); let fought = false;
+          for (let i = 0; i < ZONE_WALKS && !fought; i++) { const c = z[(i * 7) % z.length]; await walkTo(t, D, c[0], c[1]); fought = await t.ev('window.__game.mode === "battle"'); }
+          need(fought, `no fight started in ${ZONE_WALKS} walks across the zone`); await fightOut(); won = (await xp()) > xp0; }
+        need(won, `XP is still ${xp0} after ${TRIES} fights`); });
+      await step(5, 'A on the chest; the loot screen; take the item', async () => { const at = resolve(D, chest.at); const f = await faceTo(t, D, at.x, at.y); need(f.ok, f.why); await t.A(120);
+        for (let i = 0; i < TRIES * 2 && !(await t.ev('window.__game.mode === "page:loot"')); i++) { if (await t.ev('!!window.__game.dialogueOpen')) await t.A(150); else await sleep(150); }
+        need(await t.ev('window.__game.mode === "page:loot"'), `the loot screen did not open (mode ${await t.ev('window.__game.mode')})`);
+        const item = chest.says[0].do.find((c) => c.open === 'loot').with.items[0];
+        // A on the item opens its choices, Look first: the cursor down to Take, then A
+        for (let i = 0; i < TRIES && !(await bag()).includes(item); i++) { await t.A(250); await t.cursorTo('/^\\s*take\\b/i', { max: 4 }); await t.A(250); }
+        need((await bag()).includes(item), `the bag does not hold ${item}`); for (let i = 0; i < TRIES && (await t.ev('window.__game.mode === "page:loot"')); i++) await t.B(150); await idle(t, 3000); });
+      await step(6, `back through the door; A on ${keeper}`, async () => { await throughDoor(); const at = place(keeper); const f = await faceTo(t, D, at.x, at.y); need(f.ok, f.why); await t.A(120);
+        await readTalk(t); const q = await quest(); need(q && q.done, `${errand} is ${JSON.stringify(q)}, not done`);
+        const item = chest.says[0].do.find((c) => c.open === 'loot').with.items[0]; need(!(await bag()).includes(item), `the bag still holds ${item}`); });
+      await step(7, 'save, reload, Continue', async () => { const before = await pos(t); await t.menu('Save'); await t.A(300); for (let i = 0; i < TRIES; i++) await t.B(150);
+        await t.open({ clear: false }); need(await t.ev('T.onTitle() && T.sees(/continue/i)'), 'after a reload the title offers no Continue');
+        await t.START(500); await t.ev('T.until(() => window.__game.player && window.__game.idle, 6000)'); const p = await pos(t);
+        need(p.map === before.map && p.x === before.x && p.y === before.y, `Continue put the hero at ${p.map} ${p.x},${p.y}, saved at ${before.map} ${before.x},${before.y}`);
+        need(await t.ev(`localStorage.getItem(${JSON.stringify(KEY)}) !== null`), `the store holds no ${KEY}`);
+        need(await t.ev(`localStorage.getItem(${JSON.stringify(otherKey)}) === null`), `the store holds ${otherKey}`); });
+      const errs = s.newErrors(); if (errs.length) throw new Error('console errors on the page: ' + errs.slice(0, 3).join(' | '));
+    } finally { await s.close(); fs.rmSync(out, { recursive: true, force: true }); }
+    return `${notes.length} steps`;
+  }, { browser: false, timeout: 900000 });
+}

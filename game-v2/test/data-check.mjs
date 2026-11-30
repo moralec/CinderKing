@@ -1,43 +1,173 @@
-// test/data-check.mjs - checks the real data tree (data/, assets/) with the engine's own loader, in Node.
-// Run from game-v2/: node test/data-check.mjs
-// Every file of game.json loads (core/content.js loadContent), every map loads (loadMap), every picture the cast,
-// the maps, the covers and the HUD name exists, and every place the pack names resolves (resolve).
+// test/data-check.mjs - checks a game folder (data/, assets/) with the engine's own loader, in Node.
+//
+//   node game-v2/test/data-check.mjs [--content <game folder>]
+//
+// ENGINE is the folder above this script (game-v2/): the code it reads (pages/*.js, systems/battle.js, systems/defeat.js, the
+// loader) comes from there. CONTENT is the game folder, by default the same as ENGINE: the data and the pictures come from there
+// (design engine-rework, "The data checker"). A picture passes when it is in CONTENT, or when it is one of the engine's own pictures
+// (the font and the four HUD icons, which the build supplies) and is in ENGINE.
+// It checks each row of "What a game folder must hold" (design engine-rework); a failure names its row in brackets. Then: every
+// file of game.json loads (core/content.js loadContent), every map loads (loadMap), every picture the data names exists, and every
+// place the pack names resolves (resolve).
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { loadContent, loadMap, resolve } from '../core/content.js';
+import { SAVE_VERSION } from '../core/store.js';
 
-const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const getJson = async (p) => JSON.parse(fs.readFileSync(path.join(ROOT, p), 'utf8'));
-const exists = (p) => fs.existsSync(path.join(ROOT, p));
+const ENGINE = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const argv = process.argv.slice(2);
+const ci = argv.indexOf('--content');
+if (ci >= 0 && !argv[ci + 1]) { console.error('usage: node game-v2/test/data-check.mjs [--content <game folder>]'); process.exit(2); }
+const CONTENT = ci >= 0 ? path.resolve(argv[ci + 1]) : ENGINE;
+if (!fs.existsSync(path.join(CONTENT, 'data', 'game.json'))) { console.error(`no data/game.json in ${CONTENT}`); process.exit(2); }
+console.log(`data-check: content ${CONTENT}, engine ${ENGINE}`);
+
+// The rows of "What a game folder must hold" (design engine-rework), as each failure names them.
+const ROW = {
+  game: 'data/game.json', files: 'The files game.json lists', srd: 'data/srd/', maps: 'data/maps/<id>.tmj', pack: 'Each pack',
+  cast: 'data/cast.json', pictures: 'Pictures', words: 'data/texts.json, data/layouts.json', engine: 'The engine\'s own pictures',
+};
+// The files game.json must list and the version key each of the first seven carries (core/content.js:25-26), the optional ones,
+// and the SRD's three.
+const FILES = ['cast', 'items', 'shops', 'texts', 'layouts', 'audio', 'overlays', 'covers', 'backdrops', 'battle', 'defeat'];
+const VERSIONED = ['cast', 'items', 'shops', 'texts', 'layouts', 'audio', 'overlays'];
+const OPTIONAL_FILES = ['animals', 'vistas'];
+const SRD = ['rules', 'items', 'monsters'];
+// The keys of a pack, as the compiler writes them (tools/story/emit_engine.py:32-33, PACK_KEYS).
+const PACK_KEYS = ['pack', 'chapter', 'title', 'from', 'flags', 'start', 'places', 'talks', 'things', 'scenes', 'triggers',
+  'quests', 'journal', 'gates', 'locks', 'doors', 'lights', 'patches', 'encounters', 'texts'];
+const ABILITIES = ['str', 'dex', 'con', 'int', 'wis', 'cha'];
+const FACINGS = ['up', 'down', 'left', 'right'];
+const MAP_OBJECTS = ['door', 'exit', 'block', 'zone', 'spot', 'counter'];
+// The engine's own pictures (config.js, pages/hud.js): not needed in a game folder.
+const ENGINE_PICS = (p) => p.startsWith('assets/fonts/') || ['heart', 'star', 'pin', 'coin'].some((ic) => p === `assets/ui/${ic}.png`);
+
+const getJson = async (p) => JSON.parse(fs.readFileSync(path.join(CONTENT, p), 'utf8'));
+const inContent = (p) => fs.existsSync(path.join(CONTENT, p));
+const exists = (p) => inContent(p) || (ENGINE_PICS(p) && fs.existsSync(path.join(ENGINE, p)));
 const fails = [], notes = [];
-const check = (ok, msg) => { if (!ok) fails.push(msg); };
+const check = (ok, msg, row = null) => { if (!ok) fails.push(row ? `[${row}] ${msg}` : msg); return !!ok; };
+const finish = () => {
+  for (const n of notes) console.log('  gap: ' + n);
+  if (fails.length) { for (const f of fails) console.log('FAIL ' + f); process.exit(1); }
+  console.log('data-check: all good'); process.exit(0);
+};
+const isObj = (x) => typeof x === 'object' && x !== null && !Array.isArray(x);
+const isNum = (x) => typeof x === 'number' && Number.isFinite(x);
+const isStr = (x) => typeof x === 'string' && x.length > 0;
+const isRef = (x) => isStr(x) && /^[^#]+#[^#]+$/.test(x);
+const readRaw = (p) => { try { return JSON.parse(fs.readFileSync(path.join(CONTENT, p), 'utf8')); } catch { return undefined; } };
 
-const content = await loadContent(getJson);
+// ---- the rows of "What a game folder must hold", read from the files as they are -----------------------------------------
+const G = readRaw('data/game.json');
+if (!check(isObj(G), 'data/game.json does not read as an object', ROW.game)) finish();
+{ const r = ROW.game, st = G.start || {}, h = st.hero || {};
+  check(G.game === 1, `game is ${JSON.stringify(G.game)}, must be 1`, r);
+  check(isStr(G.title), 'title is missing', r);
+  check(G.save === SAVE_VERSION, `save is ${JSON.stringify(G.save)}, must be ${SAVE_VERSION}`, r);
+  check(isStr(G.save_key), 'save_key is missing or empty', r);
+  check(isRef(st.at), `start.at is ${JSON.stringify(st.at)}, not "map#place"`, r);
+  check(FACINGS.includes(st.facing), `start.facing is ${JSON.stringify(st.facing)}, not ${FACINGS.join(', ')}`, r);
+  check(isRef(st.home), `start.home is ${JSON.stringify(st.home)}, not "map#place"`, r);
+  check(isNum(st.gold) && st.gold >= 0, `start.gold is ${JSON.stringify(st.gold)}, not a number`, r);
+  check(isStr(h.name), 'start.hero.name is missing', r);
+  check(isStr(h.cls), 'start.hero.cls is missing', r);
+  check(isObj(h.stats) && ABILITIES.every((k) => isNum(h.stats[k])), `start.hero.stats must hold ${ABILITIES.join(', ')}`, r);
+  check(isNum(h.speed), 'start.hero.speed is missing (the sheet writes "Speed  ft")', r);
+  check(isObj(G.files), 'files is missing', r);
+  check(Array.isArray(G.maps) && G.maps.length > 0 && G.maps.every(isStr), 'maps must be a list of map ids', r);
+  check(Array.isArray(G.packs) && G.packs.length > 0 && G.packs.every((p) => isObj(p) && isStr(p.chapter) && isStr(p.file)), 'packs must be a list of { chapter, file }', r);
+  if (G.xp_first !== undefined) check(isObj(G.xp_first) && Object.values(G.xp_first).every(isNum), 'xp_first must map kinds to numbers', r);
+}
+const F = isObj(G.files) ? G.files : {};
+for (const k of FILES) {
+  if (!check(isStr(F[k]) && inContent(F[k]), `files.${k} ${isStr(F[k]) ? F[k] + ' is not in the folder' : 'is not listed'}`, ROW.files)) continue;
+  const d = readRaw(F[k]);
+  if (!check(d !== undefined, `${F[k]} does not read as JSON`, ROW.files)) continue;
+  if (VERSIONED.includes(k)) check(isObj(d) && d[k] === 1, `${F[k]}: ${k} is ${JSON.stringify(isObj(d) ? d[k] : d)}, must be 1`, ROW.files);
+}
+for (const k of OPTIONAL_FILES) if (F[k] !== undefined) check(isStr(F[k]) && inContent(F[k]), `files.${k} ${F[k]} is not in the folder`, ROW.files);
+for (const k of SRD) {
+  const p = F.srd && F.srd[k];
+  check(isStr(p) && p.startsWith('data/srd/') && inContent(p) && readRaw(p) !== undefined, `files.srd.${k} ${JSON.stringify(p)} is not a readable file in data/srd/`, ROW.srd);
+}
+for (const id of Array.isArray(G.maps) ? G.maps : []) {
+  const f = `data/maps/${id}.tmj`, m = readRaw(f), r = ROW.maps;
+  if (!check(isObj(m), `${f} is missing or not JSON`, r)) continue;
+  const mp = Object.fromEntries((m.properties || []).map((q) => [q.name, q.value]));
+  check(mp.id === id, `${f}: the map property id is ${JSON.stringify(mp.id)}, not "${id}"`, r);
+  const layers = m.layers || [];
+  check(layers.some((l) => l.type === 'imagelayer' && l.name === 'ground'), `${f}: no ground picture layer`, r);
+  check(layers.some((l) => l.type === 'tilelayer' && l.name === 'walk'), `${f}: no walk tile layer`, r);
+  for (const l of layers) if (l.type === 'objectgroup') for (const o of l.objects || []) {
+    check(MAP_OBJECTS.includes(o.type), `${f}: object "${o.name}" has the type "${o.type}", not ${MAP_OBJECTS.join(', ')}`, r);
+    if (o.type === 'door') { const out = ((o.properties || []).find((q) => q.name === 'out') || {}).value;
+      check(/^\s*\d+\s*,\s*\d+\s*$/.test(String(out)), `${f}: door "${o.name}" has out ${JSON.stringify(out)}, not two whole numbers "x,y"`, r); }
+  }
+}
+for (const [i, p] of (Array.isArray(G.packs) ? G.packs : []).entries()) {
+  const d = isObj(p) && isStr(p.file) ? readRaw(p.file) : undefined, r = ROW.pack;
+  if (!check(isObj(d), `packs.${i}: ${p && p.file} is missing or not JSON`, r)) continue;
+  check(d.pack === 1, `${p.file}: pack is ${JSON.stringify(d.pack)}, must be 1`, r);
+  const lost = PACK_KEYS.filter((k) => !(k in d));
+  check(!lost.length, `${p.file}: no ${lost.join(', ')}`, r);
+}
+const CAST = isStr(F.cast) ? readRaw(F.cast) : undefined;
+if (isObj(CAST)) { const r = ROW.cast, fr = CAST.frame || {}, h = CAST.hero || {};
+  check(CAST.cast === 1, `cast is ${JSON.stringify(CAST.cast)}, must be 1`, r);
+  check(['w', 'h', 'count', 'feet'].every((k) => isNum(fr[k])) && isObj(fr.stand) && FACINGS.every((d) => isNum(fr.stand[d])) &&
+    isObj(fr.walk) && Object.values(fr.walk).every((a) => Array.isArray(a) && a.every(isNum)), 'frame must hold w, h, count, feet, stand (a frame a facing) and walk (frames a facing)', r);
+  check(isStr(h.id) && isStr(h.name) && isStr(h.portrait) && Array.isArray(h.moods) && h.moods.length > 0, 'the hero needs id, name, portrait and moods', r);
+  check(!isObj(G.start) || !isObj(G.start.hero) || h.name === G.start.hero.name, `the hero's name is "${h.name}" here and "${G.start && G.start.hero && G.start.hero.name}" in data/game.json`, r);
+  const out = h.outfits || {}, armor = out.armor || {};
+  const sheets = isObj(h.sheets) ? Object.keys(h.sheets) : [];
+  check(sheets.length > 0 && sheets.every((k) => new RegExp('^' + h.id + '-\\d+$').test(k)), `the hero's sheets must be keyed "${h.id}-<n>"`, r);
+  check(isNum(armor.none) && sheets.includes(`${h.id}-${armor.none}`), `outfits.armor.none must be a number with its sheet "${h.id}-${armor.none}"`, r);
+  const srdItems = (readRaw(F.srd && F.srd.items) || {}).items || [];
+  for (const w of new Set(srdItems.filter((it) => it.kind === 'armor').map((it) => it.category)))
+    check(isNum(armor[w]), `outfits.armor has no number for the armour weight "${w}"`, r);
+  check(isNum(out.shield), 'outfits.shield must be a number', r);
+  check(isObj(h.battle) && isNum(h.battle.scale), 'the hero\'s battle.scale is missing', r);
+  for (const [id, who] of Object.entries(CAST.people || {}))
+    check(isObj(who) && isStr(who.name) && isStr(who.sheet) && isStr(who.portrait) && Array.isArray(who.moods), `${id} needs name, sheet, portrait and moods`, r);
+}
+
+const content = await loadContent(getJson).catch((e) => {
+  const f = e.file || '', row = f === 'data/game.json' ? (String(e.field || '').startsWith('files') ? ROW.files : ROW.game)
+    : f.startsWith('data/srd/') ? ROW.srd : (G.packs || []).some((p) => p && p.file === f) ? ROW.pack : ROW.files;
+  check(false, `loadContent: ${e.message}`, row); return null; });
+if (!content) finish();
 console.log('loadContent: ok (' + Object.keys(content.items).length + ' items, pack ' + content.pack.chapter + ')');
+const HERO = content.cast.hero.id;
 
 // pictures
 const cast = content.cast;
-for (const [k, p] of Object.entries(cast.hero.sheets)) check(exists(p), `hero sheet ${k}: ${p} missing`);
-for (const m of cast.hero.moods || ['calm']) check(exists(cast.hero.portrait + '-' + m + '.png'), `rowan portrait ${m} missing`);
+const P = ROW.pictures;
+for (const [k, p] of Object.entries(cast.hero.sheets)) check(exists(p), `hero sheet ${k}: ${p} missing`, P);
+for (const m of cast.hero.moods || ['calm']) check(exists(cast.hero.portrait + '-' + m + '.png'), `hero portrait ${m} missing`, P);
 for (const [id, who] of Object.entries(cast.people)) {
-  check(exists(who.sheet), `${id} sheet ${who.sheet} missing`);
-  for (const m of who.moods) check(exists(who.portrait + '-' + m + '.png'), `${id} portrait ${m} missing`);
+  check(exists(who.sheet), `${id} sheet ${who.sheet} missing`, P);
+  for (const m of who.moods) check(exists(who.portrait + '-' + m + '.png'), `${id} portrait ${m} missing`, P);
 }
-for (const c of content.covers.covers) check(exists(c.image), `cover ${c.id}: ${c.image} missing`);
-for (const ic of ['heart', 'star', 'pin', 'coin']) check(exists('assets/ui/' + ic + '.png'), `HUD icon ${ic} missing`);
+for (const c of content.covers.covers) check(exists(c.image), `cover ${c.id}: ${c.image} missing`, P);
+for (const ic of ['heart', 'star', 'pin', 'coin']) check(exists('assets/ui/' + ic + '.png'), `HUD icon ${ic} missing from the game folder and the engine`, ROW.engine);
+check(fs.existsSync(path.join(ENGINE, 'assets', 'fonts')), 'the engine has no assets/fonts/', ROW.engine);
 
 // maps
 for (const id of content.game.maps) {
-  const m = await loadMap(content, id, getJson);
-  check(exists(m.ground), `${id} ground ${m.ground} missing`);
-  if (m.over) check(exists(m.over), `${id} over ${m.over} missing`);
+  let m;
+  try { m = await loadMap(content, id, getJson); } catch (e) { check(false, `loadMap: ${e.message}`, ROW.maps); continue; }
+  check(exists(m.ground), `${id} ground ${m.ground} missing`, P);
+  if (m.over) check(exists(m.over), `${id} over ${m.over} missing`, P);
   for (const [name, d] of Object.entries(m.doors)) if (d.to) {
     const map = d.to.split('#')[0];
-    if (content.game.maps.includes(map)) await loadMap(content, map, getJson);
+    if (content.game.maps.includes(map)) await loadMap(content, map, getJson).catch((e) => check(false, `loadMap: ${e.message}`, ROW.maps));
   }
 }
-console.log('loadMap: ' + content.game.maps.join(', ') + ': ok');
+console.log('loadMap: ' + content.game.maps.join(', ') + ': done');
+if (mapsMissing()) finish();   // the places below need every map
+function mapsMissing() { return content.game.maps.some((id) => !content.maps[id]); }
 
 // places: start, home, every door's `to`, every map#name in the pack
 const refs = new Set([content.game.start.at, content.game.start.home]);
@@ -55,12 +185,12 @@ const named = new Set();
 for (const p of content.pack.places) named.add(p.who);
 for (const who of Object.keys(content.pack.talks)) named.add(who);
 JSON.stringify(content.pack.scenes).replace(/"(?:who|place|move|face)":"([a-z-]+)"/g, (_, w) => { named.add(w); return _; });
-for (const w of named) if (w !== 'rowan') check(!!cast.people[w], `pack names "${w}", not in the cast`);
+for (const w of named) if (w !== HERO) check(!!cast.people[w], `pack names "${w}", not in the cast`);
 
 // gaps the Prologue still has (reported, not failed)
 const s = JSON.stringify(content.pack);
 for (const m of new Set([...s.matchAll(/"sprite":"([a-z]+):([a-z-]+)"/g)].map((x) => x[1] + '/' + x[2])))
-  if (!exists('assets/' + m + '.png')) notes.push(`thing sprite assets/${m}.png not made yet`);
+  check(exists('assets/' + m + '.png'), `thing sprite assets/${m}.png missing (a picture named folder:name is assets/folder/name.png)`, P);
 for (const id of new Set([...s.matchAll(/"(?:sound|loop)":"([a-z-]+)"/g)].map((x) => x[1])))
   if (!content.audio.sounds[id] && !content.audio.loops[id]) notes.push(`sound "${id}" has no file in audio.json`);
 for (const id of new Set([...s.matchAll(/"pose":"([a-z-]+)"/g)].map((x) => x[1])))
@@ -69,20 +199,24 @@ for (const id of new Set([...s.matchAll(/"cover":"([a-z0-9-]+)"/g)].map((x) => x
   check(content.covers.covers.some((c) => c.id === id), `cover "${id}" not in covers.json`);
 for (const id of new Set([...s.matchAll(/"(?:give|take)":\[([^\]]*)\]/g)].flatMap((x) => x[1].match(/[a-z-]+/g) || [])))
   check(!!content.items[id], `item "${id}" not in items`);
-for (const w of content.shops['fenn-store'].wares) { const id = typeof w === 'string' ? w : w.id; check(!!content.items[id], `shop ware "${id}" not in items`); }
+// every shop: its keeper is in the cast, its wares are items
+for (const [id, shop] of Object.entries(content.shops)) if (isObj(shop)) {
+  if (shop.keeper !== undefined) check(!!cast.people[shop.keeper], `shop ${id}: the keeper "${shop.keeper}" is not in the cast`);
+  for (const w of shop.wares || []) { const wid = typeof w === 'string' ? w : w.id; check(!!content.items[wid], `shop ${id}: ware "${wid}" not in items`); }
+}
 
 // --- what the pages and the battle read (pages/*.js, systems/battle.js, systems/defeat.js) ----------------------------
 // Every `layouts.<a>.<b>` / `texts.<a>.<b>` the code reads must exist, also through the code's own short names
 // (`const L = engine.content.layouts.sheet;` then `L.portrait`). A name bound twice in a file (reader.js's `L` is the book's,
 // then the cover's) takes the nearest binding above the read; a read above every binding (items.js's buildEntries gets `T`
 // as an argument) takes the first. A computed key (`T.stats[k]`) checks the object it indexes.
-const CODE = [...fs.readdirSync(path.join(ROOT, 'pages')).map((f) => 'pages/' + f), 'systems/battle.js', 'systems/defeat.js'];
+const CODE = [...fs.readdirSync(path.join(ENGINE, 'pages')).map((f) => 'pages/' + f), 'systems/battle.js', 'systems/defeat.js'];
 const data = { layouts: content.layouts, texts: content.texts };
 const at = (root, keys) => keys.reduce((o, k) => (o != null && typeof o === 'object' ? o[k] : undefined), data[root]);
 let reads = 0;
 for (const file of CODE) {
   // comments and string literals blanked (`'./parts.js'` is not a read of `parts`), lengths kept
-  const src = fs.readFileSync(path.join(ROOT, file), 'utf8')
+  const src = fs.readFileSync(path.join(ENGINE, file), 'utf8')
     .replace(/\/\/[^\n]*|\/\*[\s\S]*?\*\/|'(?:[^'\\\n]|\\.)*'|"(?:[^"\\\n]|\\.)*"/g, (c) => c[0] === '/' ? c.replace(/[^\n]/g, ' ') : c[0] + ' '.repeat(c.length - 2) + c[0]);
   // bindings: name -> [{pos, root, keys}]: rooted at layouts/texts, or at another bound name
   const binds = {};
@@ -121,8 +255,8 @@ for (const file of CODE) {
     reads++;
     const v = at(r.root, r.keys);
     const line = src.slice(0, m.index).split('\n').length;
-    check(v !== undefined, `${file}:${line} reads ${r.root}.${r.keys.join('.')}: missing`);
-    if (r.computed) check(v && typeof v === 'object', `${file}:${line} indexes ${r.root}.${r.keys.join('.')}: not an object`);
+    check(v !== undefined, `${file}:${line} reads ${r.root}.${r.keys.join('.')}: missing`, ROW.words);
+    if (r.computed) check(v && typeof v === 'object', `${file}:${line} indexes ${r.root}.${r.keys.join('.')}: not an object`, ROW.words);
   }
 }
 console.log('page reads checked: ' + reads + ' (layouts.* and texts.* in ' + CODE.length + ' files)');
@@ -130,14 +264,13 @@ console.log('page reads checked: ' + reads + ' (layouts.* and texts.* in ' + COD
 // A section that meets a missing object fails with its name instead of stopping the check.
 const section = async (name, fn) => { try { await fn(); } catch (e) { fails.push(`${name}: ${e.message}`); } };
 const L = content.layouts, TX = content.texts;
-check(Number.isFinite(content.game.start.hero.speed), 'game.json start.hero.speed missing (the sheet writes "Speed  ft")');
 // the keys a page reads through a computed key, one by one
 await section('the computed keys', async () => {
   for (const e of L.menu.entries) {
     check(!!TX.menu[e], `menu entry "${e}": no texts.menu word`);
     check(!!TX.menu_help[e], `menu entry "${e}": no texts.menu_help line`);
     const fn = 'open' + e[0].toUpperCase() + e.slice(1);
-    check(CODE.some((f) => fs.readFileSync(path.join(ROOT, f), 'utf8').includes('export async function ' + fn + '(')),
+    check(CODE.some((f) => fs.readFileSync(path.join(ENGINE, f), 'utf8').includes('export async function ' + fn + '(')),
       `menu entry "${e}": no page exports ${fn}`);
   }
   for (const k of L.sheet.abilities.order) check(!!TX.sheet.stats[k], `sheet ability "${k}": no texts.sheet.stats word`);
@@ -191,7 +324,7 @@ await section('the books', async () => {
     bk.chapters.forEach((ch, ci) => {
       const ok = typeof ch.title === 'string' && Array.isArray(ch.paras) && ch.paras.length > 0 && ch.paras.every((x) => typeof x === 'string' && x);
       check(ok, `book ${id} chapter ${ci}: needs a title and paragraphs`); good = good && ok;
-      if (ch.pic) { const f = path.join(ROOT, ch.pic.src);
+      if (ch.pic) { const f = path.join(CONTENT, ch.pic.src);
         if (!fs.existsSync(f)) { check(false, `book ${id} "${ch.title}": ${ch.pic.src} missing`); return; }
         const [w, h] = pngSize(f);
         check(w === ch.pic.w && h === ch.pic.h, `book ${id} "${ch.title}": ${ch.pic.src} is ${w} x ${h}, the data says ${ch.pic.w} x ${ch.pic.h}`);
@@ -204,7 +337,7 @@ await section('the books', async () => {
     for (const id of o.shelf || [o.text]) check(!!(content.pack.texts[id] && content.pack.texts[id].chapters), `the pack opens book "${id}": not in the pack's texts`);
     return _; });
   // data/books.json is gone (29 Nov, design systems-before-ch1 piece 1): the books live in their drafts, the pack's texts are the game's
-  check(!fs.existsSync(path.join(ROOT, 'data/books.json')), 'data/books.json is back: the books live only in the pack\'s texts now');
+  check(!fs.existsSync(path.join(CONTENT, 'data/books.json')), 'data/books.json is back: the books live only in the pack\'s texts now');
   // every book has its cover colours (data/layouts.json book.covers): pages/reader.js draws the shelf and the cover from them, and a
   // book without them stops the shelf page (28 Nov, Orwyn's library)
   const covers = (content.layouts.book || {}).covers || {};
@@ -221,11 +354,9 @@ await section('the pictures', async () => {
   const walkPics = (o) => { if (typeof o === 'string') { if (/^ui:[a-z0-9-]+$/.test(o)) pics.add('assets/ui/' + o.slice(3) + '.png');
     else if (/^assets\/.+\.png$/.test(o)) pics.add(o); } else if (o && typeof o === 'object') Object.values(o).forEach(walkPics); };
   walkPics([content.layouts, content.texts, content.items, content.battle, content.covers, content.cast, content.pack]);
-  for (const f of CODE) for (const m of fs.readFileSync(path.join(ROOT, f), 'utf8').matchAll(/'ui:([a-z0-9-]+)'/g)) pics.add('assets/ui/' + m[1] + '.png');
-  for (const p of [...pics].sort()) check(exists(p), `picture ${p} missing`);
+  for (const f of CODE) for (const m of fs.readFileSync(path.join(ENGINE, f), 'utf8').matchAll(/'ui:([a-z0-9-]+)'/g)) pics.add('assets/ui/' + m[1] + '.png');
+  for (const p of [...pics].sort()) check(exists(p), `picture ${p} missing`, P);
   console.log('pictures checked: ' + pics.size);
 });
 
-for (const n of notes) console.log('  gap: ' + n);
-if (fails.length) { for (const f of fails) console.log('FAIL ' + f); process.exit(1); }
-console.log('data-check: all good');
+finish();

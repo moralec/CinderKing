@@ -24,6 +24,8 @@
 //               engine part or data has not landed is WAIT (not FAIL); a retired one RETIRED. Screenshots go to tests/out/v2/.
 //   --game      the build folder (same as the positional game dir)
 //   --bundle    open index-bundle.html (dist/game.js; built by `npm run bundle`, or here into a temp folder when esbuild is found)
+//   --save-at   a folder: story.play.P writes the kept saves there (tests/saves/, design engine-rework "Guards"): after each of its
+//               eight steps it saves through the hook and writes the stored text of the game's save, as it is, to P-<n>-<name>.json
 //
 // Lines: PASS / FAIL / XFAIL (fails, and expected-failures.json says why) / XPASS (listed there, but passes: remove it) / SKIP.
 // Exit 0 = no FAIL (with --strict: no XFAIL either). The last line is `SUMMARY {json}`.
@@ -38,7 +40,7 @@ import { Session, loadData } from './lib/harness.mjs';
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const PARTS = ['data', 'credits', 'ui', 'story', 'balance', 'engine'];
 const argv = process.argv.slice(2);
-const VAL = new Set(['--only', '--skip', '--must', '--fights', '--json', '--shots', '--checker', '--game']);
+const VAL = new Set(['--only', '--skip', '--must', '--fights', '--json', '--shots', '--checker', '--game', '--save-at']);
 const opt = {}, rest = [];
 for (let i = 0; i < argv.length; i++) { const a = argv[i]; if (VAL.has(a)) opt[a.slice(2)] = argv[++i]; else if (a.startsWith('--')) opt[a.slice(2)] = true; else rest.push(a); }
 const csv = (s) => (typeof s === 'string' ? s.split(',').map((x) => x.trim()).filter(Boolean) : []);
@@ -73,7 +75,7 @@ const suite = {
 const ctx = { dir: GAME, data: V2 ? loadData(GAME, { v2: true }) : loadData(GAME), args: opt, here: HERE, shared: {}, skip: suite.skip, wait: suite.wait, v2: V2, fights: Math.max(20, parseInt(opt.fights || '400', 10)) };
 const unregistered = {};   // v2: a part file that cannot register on the v2 data (its ids are then reported from v2-status.json)
 if (!V2) for (const p of PARTS) { part = p; (await import(`./${p}.mjs`)).default(suite, ctx); }
-else for (const [p, file] of [...PARTS.flatMap((x) => (x === 'story' ? [['story', 'play'], [x, x]] : [[x, x]])), ['v2', 'v2']]) { part = p; const n0 = tests.length;   // story.play.P before the story checks it feeds
+else for (const [p, file] of [...PARTS.flatMap((x) => (x === 'story' ? [['story', 'play'], [x, x]] : [[x, x]])), ['v2', 'v2'], ['lift', 'lift']]) { part = p; const n0 = tests.length;   // story.play.P before the story checks it feeds
   try { (await import(`./${file}.mjs`)).default(suite, ctx); } catch (e) { tests.length = n0; unregistered[file] = String(e && e.message || e).split('\n')[0]; } }
 
 // ---- v2: the status of every test id (v2-status.json); a run is refused while an id is missing from it

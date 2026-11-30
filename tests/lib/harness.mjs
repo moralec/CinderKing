@@ -111,7 +111,7 @@ const HELPERS = `window.T = {
     while (todo.length) { const [cx, cy] = todo.pop(); for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { const nx = cx + dx, ny = cy + dy, k = nx + ',' + ny;
       if (nx < 0 || ny < 0 || nx >= m.width || ny >= m.height || seen.has(k) || g.blocked(nx, ny)) continue; seen.add(k); todo.push([nx, ny]); } }
     return seen; },
-  // close whatever is open, through the hook; a battle is ended with winBattle (set-up only); Rowan's replies (card CK-96) are left with B
+  // close whatever is open, through the hook; a battle is ended with winBattle (set-up only); the hero's replies (card CK-96) are left with B
   shut() { const g = window.__game, a = g.actions;
     for (let i = 0; i < 400; i++) { if (g.dialogueOpen) { if (typeof Talk === "object" && Talk.choosing && Talk.choosing()) a.pressB(); else a.pressA(); } else if (g.shop) a.pressB(); else if (g.battle && g.battle.active) { if (!a.winBattle()) a.pressA(); }
       else if (g.menuOpen) a.pressB(); else return true; } return false; },
@@ -159,7 +159,7 @@ const HELPERS_V2 = `Object.assign(window.T, {
       else if (g.shop || g.menuOpen) a.pressB(); else return true; } return false; },
   // the words of a layer as drawn, top to bottom (the conversation box is the layer 'box')
   layerText(layer) { return T.texts().filter(t => t.layer === layer).sort((a, b) => a.y - b.y || a.x - b.x).map(t => t.text).join('\\n'); },
-  // a cell Rowan cannot step on: the hook's blocked(x, y) on the current map when it has one; else the map file's walk grid (solid,
+  // a cell the hero cannot step on: the hook's blocked(x, y) on the current map when it has one; else the map file's walk grid (solid,
   // water, doors) and the people the hook says stand there (places)
   cellBlocked(map, x, y) { const g = window.__game, d = T.v2data && T.v2data.grids[map];
     if (typeof g.blocked === 'function' && g.player && g.player.map === map) return !!g.blocked(x, y);
@@ -180,7 +180,7 @@ const HELPERS_V2 = `Object.assign(window.T, {
       menu: !!g.menuOpen, shop: g.shop ? g.shop.npc || true : null, battle: !!(b && b.active), result: b ? b.result : null,
       foe: b && b.enemy ? { id: b.enemy.id, name: b.enemy.name, hp: b.enemy.hp, maxHp: b.enemy.maxHp } : null, log: b && b.log ? b.log.length : 0,
       hp: h.hp ?? null, maxHp: h.maxHp ?? null, level: h.level ?? null, xp: h.xp ?? null, ac: h.ac ?? null, gold: g.gold ?? null, won: !!g.won, idle: TA.idle() }; },
-  // set-up: Rowan to a map (its first door's out cell, from the data) or to a cell of it: actions.travel takes a 'map#name' or a
+  // set-up: the hero to a map (its first door's out cell, from the data) or to a cell of it: actions.travel takes a 'map#name' or a
   // saved place {map, x, y, facing} (hook.js part 4 -> walk.enter, systems/walk.js part 3c)
   async go(map, x, y) { const a = window.__game.actions || {}; if (typeof a.travel !== 'function') throw new Error('set-up: the hook has no actions.travel (engine v2 gap: hook.js part 4, card v2-m4-a step 704)');
     const e = (T.v2data && T.v2data.entries[map]) || null; if (x == null && !e) throw new Error('set-up: no place to enter the map ' + map + ' by (no door with an out cell in its file)');

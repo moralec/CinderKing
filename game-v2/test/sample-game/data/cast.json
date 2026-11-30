@@ -1,0 +1,68 @@
+{
+ "cast": 1,
+ "note": "The sample game's cast (design engine-rework, \"The sample game\"). Frames as CinderKing's. Pictures are copies of the game's own: PROVENANCE.md.",
+ "frame": {
+  "w": 48,
+  "h": 48,
+  "count": 10,
+  "feet": 44,
+  "stand": {
+   "down": 0,
+   "left": 3,
+   "right": 5,
+   "up": 7
+  },
+  "walk": {
+   "down": [
+    1,
+    2
+   ],
+   "left": [
+    4
+   ],
+   "right": [
+    6
+   ],
+   "up": [
+    8,
+    9
+   ]
+  }
+ },
+ "hero": {
+  "id": "tamsin",
+  "name": "Tamsin",
+  "portrait": "assets/portraits/tamsin",
+  "moods": [
+   "calm",
+   "happy",
+   "worried"
+  ],
+  "sheets": {
+   "tamsin-0": "assets/people/tamsin-0.png"
+  },
+  "outfits": {
+   "armor": {
+    "none": 0,
+    "light": 1,
+    "medium": 2,
+    "heavy": 3
+   },
+   "shield": 4
+  },
+  "battle": {
+   "sheet": "tamsin",
+   "scale": 2
+  }
+ },
+ "people": {
+  "keeper-wren": {
+   "name": "Keeper Wren",
+   "sheet": "assets/people/keeper-wren.png",
+   "portrait": "assets/portraits/keeper-wren",
+   "moods": [
+    "calm"
+   ]
+  }
+ }
+}

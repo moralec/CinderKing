@@ -15,11 +15,15 @@ node tests/run.mjs <game dir> --only ui.items --must ui.items     # the gate of 
 node tests/run.mjs <game dir> --strict   # the gate of a finished round: nothing may fail, expected or not
 node tests/run.mjs --list                # every test, with the ones expected to fail today
 node tests/run.mjs --v2                  # engine v2 (game-v2/) in headless Chrome, through window.__game only: V2-T01.md
+node tests/run.mjs --v2 --only story,lift              # the Prologue played by keys, and the engine rework's guards
+node tests/run.mjs --v2 --only story.play.P --save-at tests/saves   # remake the eight kept saves (only on the frozen code)
 ```
 
 It needs Node 22 or newer and Chromium (`/usr/bin/chromium`, or the env `Q1_CHROMIUM`). Nothing else: the runner serves the folder
 itself on a free local port and closes the browser when it ends. Other options: `--skip id,id`, `--fights N` (default 400),
-`--json FILE` (every result, with the balance table), `--shots DIR` (a screenshot when a test fails), `--checker DIR`.
+`--json FILE` (every result, with the balance table), `--shots DIR` (a screenshot when a test fails), `--checker DIR`, `--save-at DIR`
+(v2: `story.play.P` saves through the hook after eight of its steps and writes each stored save, as it is, to DIR: the kept saves of
+`saves/`, made once on the frozen code; the steps and file names are `KEPT` in `play.mjs`).
 On a machine that suspends when idle, hold a sleep inhibitor for a full run (`systemd-inhibit --what=idle:sleep node tests/run.mjs ...`):
 a suspend in the middle closes the browser and fails the test that was running.
 
@@ -37,6 +41,7 @@ there but it passes now: remove the entry) or `SKIP`. The exit code is 0 when no
 | `data.mjs` | Is `data/` whole: ids resolve, every quest step has what it needs, rewards, no orphans, a picture for every creature and item, everything placed and reachable on foot? | Reads the files; walks the maps in the game. |
 | `credits.mjs` | Do the on-screen credits carry what the licences ask? | Opens the Credits page and reads it. |
 | `engine.mjs` | Does the engine still do what earlier rounds built? | The rounds 1-3 replay; the R4 checker on a copy with the kit's data. |
+| `lift.mjs` (v2 only) | Is the engine apart from the game (design docs/designs/engine-rework/design.md, "Guards")? No game's name in the engine; the eight kept saves still load; the sample game's data is whole; the sample game plays | `lift.boundary`: CinderKing's and the sample game's words as whole words in the engine's files, comments blanked; allow-list `boundary-allow.txt` (`word, file, reason` a line; a line that matches nothing fails). `lift.saves.<name>`: each file of `saves/` read by `core/store.js` readSave in Node, nothing dropped, the state the file's. `lift.saves.load`: each loaded through the hook, at the file's map and cell. `lift.sample.data`: `game-v2/test/data-check.mjs --content game-v2/test/sample-game`, and a copy with one row of "What a game folder must hold" broken at a time. `lift.sample.play`: the sample game built by `tools/build.mjs` into a temporary folder, played by keys in its own browser. `lift.boundary` and `lift.sample.play` say WAIT until `tools/build.mjs` exists (Phase 1.2) |
 
 `lib/` holds what they share: `harness.mjs` (server, browser, keys, the in-page helpers), `driver.mjs` (the Chrome DevTools
 driver), `adapter.mjs`, `gate.mjs` and `replay-rpg.mjs` (the build kit's rounds 1-3 replay), `review-v0.5.json` (calibration).
