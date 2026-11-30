@@ -208,6 +208,17 @@ Asking around (the author, 29 Nov: "he finds it random ... and then asking aroun
 - quest: pellas-knight advance
 > Let's see. A lady knight, braid and all. Only one woman in this village carved like that, and she's gone now. Ask her granddaughter at the Kettle.
 
+## reply orwyn note
+
+The author, 30 Nov: "after getting the note it says I need to show Orwyn but there is not an interaction there" (the journal at
+chest-opened says "I should show Orwyn"; since the storm moved after the cellar he no longer meets Rowan at the door).
+
+- in: when done:lost-things
+- ask: Father left a note
+- when: chest-opened
+> "For the road, when it calls you." That's him, all right. Never one for long letters, your father.
+> Keep it close, lad. And keep that gear oiled. He'd want it looked after.
+
 ## reply orwyn knight
 
 - in: replies

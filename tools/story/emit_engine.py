@@ -664,6 +664,13 @@ class Emitter:
 
         self.repeats(talks, things)
 
+        # an enter trigger runs before the screen fades in (systems/walk.js), so a line it says first would sit on a black screen
+        # (the author, 30 Nov: "There is a black screen after going in the cellar and requires an A to dismiss"): fade in first
+        for t in triggers:
+            d = t.get("do")
+            if t.get("on") == "enter" and d and "say" in d[0]:
+                t["do"] = [{"fade": "in"}] + d
+
         flags_used = set()
         pack_tmp = {"places": st["places"], "talks": talks, "things": things, "scenes": scenes, "triggers": triggers,
                     "journal": journal, "gates": gates, "locks": locks, "lights": st["lights"], "encounters": encounters,
@@ -1419,7 +1426,7 @@ class Emitter:
 
     def tips(self, triggers, things):
         """STAGING "tips": story/drafts/TIPS.md, one `## <id>` per tip: `- on:` enter <map> [from <map>] | wear <item> | win | level |
-        hurt | pickup keepsake; `- when:` conditions; `- mood:`; `> ` Rowan's lines. A trigger {id: tip-<id>, once, do: [say ...]};
+        hurt | pickup keepsake; `- when:` conditions; `- mood:`; `> ` Rowan's lines; `- message:` a game message after them. A trigger {id: tip-<id>, once, do: [say ...]};
         pickup keepsake: an `if not:used:tip-<id>` step at the end of every keepsake's pick-up (then marked by a flag tip-<id>)."""
         tp = self.st.get("tips")
         if not tp:
@@ -1467,7 +1474,11 @@ class Emitter:
                 trig["items"] = on[1:]
             # its own flag as well as once: a test set-up can say every tip at once through the hook (actions.setFlag)
             trig["when"] = when + ["not:" + tid]
-            trig.update({"once": True, "do": [say, {"set-flag": tid}]})
+            do = [say]
+            if f.get("message"):     # a game message after his thought (dark box, [yellow] words; the author, 30 Nov)
+                self.new.append((f"tips.{tid}.message", f["message"]))
+                do.append({"say": [f["message"]]})
+            trig.update({"once": True, "do": do + [{"set-flag": tid}]})
             triggers.append(trig)
             self.became(0, f"the tip {tid} on {f['on']}")
 

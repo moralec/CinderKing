@@ -65,7 +65,8 @@
   "searched-cellar-kegs",
   "searched-cellar-rack",
   "searched-cellar-shelf",
-  "searched-ham-thief"
+  "searched-ham-thief",
+  "asked-note"
  ],
  "start": [
   {
@@ -551,7 +552,7 @@
     "when": "stage:cellar-rats:0",
     "greet": [
      "Rowan! I went down for a cask and something went for my ankles.",
-     "Not one rat. Lots of them. And the big one, the ham thief, sitting on my crates like it owns them.",
+     "Not one rat. Lots of them. And a big one that ate a whole ham, bone and all.",
      "I know what I said. I said I'd deal with it. ...I'm asking. Will you?"
     ],
     "do": [
@@ -1541,6 +1542,21 @@
        },
        {
         "set-flag": "asked-books"
+       }
+      ]
+     },
+     {
+      "say": "Father left a note",
+      "pages": [
+       "\"For the road, when it calls you.\" That's him, all right. Never one for long letters, your father.",
+       "Keep it close, lad. And keep that gear oiled. He'd want it looked after."
+      ],
+      "when": "chest-opened",
+      "once": true,
+      "id": "orwyn.note",
+      "do": [
+       {
+        "set-flag": "asked-note"
        }
       ]
      },
@@ -3618,6 +3634,9 @@
    "once": true,
    "do": [
     {
+     "fade": "in"
+    },
+    {
      "say": [
       "Something scrabbles in the dark. More than one something."
      ],
@@ -3667,6 +3686,9 @@
    "once": true,
    "do": [
     {
+     "fade": "in"
+    },
+    {
      "say": [
       "Father's rapier, and I'm carrying it like a loaf of bread. I should wear it properly."
      ],
@@ -3697,6 +3719,11 @@
      "mood": "happy"
     },
     {
+     "say": [
+      "Foes hide in [tall grass] and in wild places off the road. Beating them earns [experience], and experience makes you stronger."
+     ]
+    },
+    {
      "set-flag": "tip-armed"
     }
    ]
@@ -3711,6 +3738,9 @@
    ],
    "once": true,
    "do": [
+    {
+     "fade": "in"
+    },
     {
      "say": [
       "Coin in my pocket, for once. I'd better spend it on something I need."
@@ -3734,6 +3764,9 @@
    ],
    "once": true,
    "do": [
+    {
+     "fade": "in"
+    },
     {
      "say": [
       "Everyone's out of doors. The bell, the storm... Elder Maren will want to see me."

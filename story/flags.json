@@ -372,6 +372,12 @@
     "compiler": "tools/story/emit_engine.py defeat (search): the first search of the corner crate stack"
    },
    "what": "Rowan has searched the crate stamped with ash once (his line is said once)"
+  },
+  "asked-note": {
+   "set_by": {
+    "staging": "talks: orwyn's answer [Father left a note] (story/drafts/TALKS.md)"
+   },
+   "what": "Rowan has told orwyn of the note in the chest (asked once)"
   }
  }
 }

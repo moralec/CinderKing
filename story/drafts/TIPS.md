@@ -7,7 +7,9 @@ holds rats once he is armed: the pack's encounters).
 
 The story compiler reads the sections below (STAGING "tips" in tools/story/emit_engine.py): `## <id>` a tip; `- on:` the moment
 (`enter <map>`, `enter <map> from <map>`, `wear <item>`, `pickup keepsake`, and with card V2TP: `win`, `level`, `hurt`); `- when:`
-conditions (optional); `- mood:` his face (calm, happy, worried); `> ` the lines. Each tip fires once.
+conditions (optional); `- mood:` his face (calm, happy, worried); `> ` the lines; `- message:` a game message after them (the
+dark box, [yellow] words; the author, 30 Nov: "a system comment that says it is good to fight enemies to gain experience ... tall
+grass and unexplored areas"). Each tip fires once.
 
 The author, 28 Nov (all approved, one change): "not tips that tell the character how to do things. Those should be separate popups."
 Rowan's lines are his thoughts only; what to press goes in `- help:`, a separate popup marked (i) after the thought (mockup:
@@ -25,6 +27,7 @@ board/designs/help-popup/; not wired until the author picks one).
 
 - on: wear rapier
 - mood: happy
+- message: Foes hide in [tall grass] and in wild places off the road. Beating them earns [experience], and experience makes you stronger.
 > Armed at last. The rats in the north wheat had better watch out.
 
 ## keepsake

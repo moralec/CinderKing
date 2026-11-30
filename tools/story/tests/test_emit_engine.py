@@ -391,7 +391,8 @@ class Pack(unittest.TestCase):
         self.assertEqual(r.press_thing("fathers-chest"), ["Empty now. It still smells of cedar and old leather. Of him."])
         r.state["hero"]["worn"]["weapon"] = "rapier"
         # the hint, then Rowan's tip (story/drafts/TIPS.md "armed", approved 28 Nov)
-        self.assertEqual(r.wear("rapier"), ["It fits. Almost.", "Armed at last. The rats in the north wheat had better watch out."])
+        self.assertEqual(r.wear("rapier"), ["It fits. Almost.", "Armed at last. The rats in the north wheat had better watch out.",
+                                            "Foes hide in [tall grass] and in wild places off the road. Beating them earns [experience], and experience makes you stronger."])
         self.assertEqual(r.wear("shield"), [])                   # once
         self.assertTrue(conds.evaluate(self.pack["encounters"][0]["when"], r.state))
         # stage 2 (three stages, 29 Nov): out of the house, Pella waits by the well with her mission; no storm yet
