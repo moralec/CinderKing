@@ -1,42 +1,50 @@
-# CinderKing backlog (written 30 Nov, end of session)
+# CinderKing backlog (rewritten 30 Nov, end of session)
 
 What happens next, in order. Each line says who does it and what it waits on. Standing rules are in CLAUDE.md and memory; the
 author's approvals are quoted in the card overviews and PROVENANCE.md.
 
-## 1. In flight when this was written
+## 1. Next session starts here: the engine-style rework
 
-| # | Item | State | Next action (who) |
-|---|---|---|---|
-| 1.1 | Pop-ups wired (main.js `engine.gains`, layouts.gains, texts.gains), candle heal `magic: true` (emit_engine.py), mice in the cellar (animals.json + assets/animals/mouse.png), r15/r21 updated, step-448/601/698 superseded | **Installed, NOT committed.** Full suite was running (`/tmp/claude-1000/v2suite-gpwire.txt`); `ui.layout.battle` failed (likely expects the removed spoils line) | Claude: read the failure; fix or supersede; commit with PROVENANCE rows (mouse sheet: hand-drawn by Claude; gains data) |
-| 1.2 | Card V2CP, the Controls page (sprints/cards/v2-controls-page, step 910) | Qwen started 15:22:59 | Claude: land with `v2pipe-af.sh V2CP v2-controls-page`; then move `layouts.controls` / `texts.controls_page` from assets/controls.json into data/, delete the old `texts.controls` table |
-| 1.3 | Card V2VS, the storm-night vista (sprints/cards/v2-vista, step 911) | Queued after V2CP | Claude: land; main.js `engine.vista = createVista(engine)` + scene step `{"vista": id}` (add "vista" to the emitter's commands/CMD_FIELDS); data/vistas.json + assets/vistas/storm-crypt.png (from art/library/vistas/storm-crypt-game.png); play it in p5-storm/p6-night after Orwyn sends Rowan home, the storm overlay without its tint while it shows; PROVENANCE row |
+The author, 30 Nov: "Next session: Start wiring the game in an engine style like Unreal?" Not designed yet. Start with a design
+(design-first skill): what "engine style" means here (a scene/level editor? components on actors? a data-driven world file per
+map?), what it replaces, and how Qwen's cards carry it. Ask the author before deciding the shape; the Prologue must keep playing.
 
-## 2. Approved, not yet carded
+## 2. Done this session (30 Nov), for the record
+
+- Cards landed: V2CP (Controls page), V2VS (storm-night vista), V2GS (pop-ups stack per column), V2MP (map patches: the east
+  gate drawn open while the road is), V2FX (XP for the first talk with each person and first look at each thing; step 916, a
+  guard for maps without patches). `game.json` `xp_first` = person 5, thing 2.
+- Orwyn's four books: Night Watch 8 chapters, Herbs 8 plates, Charts 6 charts, Grammar a rune page; 17 woodcut pictures
+  ($1.145, Gemini) in assets/books and dev/book-pics.
+- The handheld (ANBERNIC RG40XXV, Knulli): the v2 bundle runs in Powerboat at 60 fps. Port in
+  `~/Work/powerboat-test/portmaster-v2/`; deploy notes in memory (rg40xxv-device). Fixed: doubled presses (gptokeyb now maps
+  buttons to unused F-keys and stays only for Select + Start), the FPS counter is off, Quit on the Start menu (handheld only:
+  main.js, `texts.quit`), the Ports list entry with name, cover, screenshot and description.
+
+## 3. Waiting on the author
 
 | # | Item | Notes |
 |---|---|---|
-| 2.1 | Open east gate (approved 30 Nov: "This is approved") | Picture done: art/maps/patches/brindlemere-east-gate-open.png (38x34, at map pixel 910,158). Needs a small Qwen card: map patches, a picture drawn over a map's ground when a condition holds (`pack.patches: [{map, image, at, when}]`, core/story.js `patchesOn`, systems/map.js `setPatches`, walk.js refresh). The gate's `when` = its gate's `until` (`stage:the-restless-crypt:1-5`) |
-| 2.2 | XP for first interactions (the author: "experience after every fight, interaction") | Content: a small `give xp` on first looks and talks, written in the packs; shows as the +XP pop-up |
-| 2.3 | Orwyn's books (split APPROVED 30 Nov: "that split is srihg"; the pages wait, story/drafts/ORWYN-BOOKS-PROPOSAL.md): Night Watch to 8 chapters; Herbs 8 plates and Charts 6 charts made visual; Grammar short with a rune chart | Claude writes the texts for the author's OK; then pictures, price shown first |
+| 3.1 | The handheld test | one row per press; A and B the right way round (`POWERBOAT_PAD_DEBUG=1` writes the pad in cinderking/log.txt; turn it off after); Start → Quit; the cover in Ports (may need Update gamelists) |
+| 3.2 | The play-through of the finished Prologue | served at http://100.118.247.99:9988/ (no-cache server in the scratchpad), or on the handheld |
+| 3.3 | Push engine-v2 to the public repo | **only with the author's go**, after the Prologue is done |
+| 3.4 | More vistas | if the storm night plays well ("if we are happy we do more"); at most 2-3 per chapter |
+| 3.5 | Rowan sitting / lying for the night | `pose "sit"` has no picture (data-check gap) |
 
-## 3. Proposed, waiting on the author
+## 4. Small things for Claude or Qwen
 
-- More vistas, if the storm-night one plays well ("if we are happy we do more"); at most 2-3 per chapter.
-- The night's own sprites: Rowan sitting / lying (`pose "sit"` has no picture: data-check gap).
+- core/cond.js:75 `when === []` is always false (esbuild warns): a one-step Qwen card.
+- Powerboat launcher: remove `POWERBOAT_PAD_DEBUG=1` once A/B is confirmed.
 
-## 4. Closing the Prologue
+## 5. Before Chapter 1
 
-1. The author's play-through of the finished Prologue (served at http://100.118.247.99:9988/, no-cache server in the scratchpad).
-2. Fix what it finds.
-3. Push engine-v2 to the public repo, **only with the author's go**.
-4. The pack refactor (one pack per chapter) before Chapter 1.
-5. Chapter 1, layer by layer, beat sheet first, in a new session.
+1. The pack refactor (one pack per chapter).
+2. Chapter 1, layer by layer, beat sheet first, in a new session.
 
-## 5. Housekeeping
+## 6. Housekeeping
 
-- localAI's answers on calling the GPU door and the sprint runner are in INBOX.md (20261130T133312Z-6e21d819); the author will have a
-  skill written from them. Until then: read `GET http://100.118.247.99:9980/gpu-queue/status`; never `gpu-lease <word>`; start the
-  runner only when it is inactive and bench/q1/runs/CODING-R4F4-STOP is absent, with CUTOVER.md (e)'s line; never touch DONE markers.
-- Card round names and folders must be new: check `bench/q1/runs/CODING-<R>-DONE` and `sprints/cards/<folder>` before using one
-  (V2CT and v2-controls were taken on 30 Nov).
+- localAI's answers on calling the GPU door and the sprint runner are in INBOX.md (20261130T133312Z-6e21d819). Until a skill exists:
+  read `GET http://100.118.247.99:9980/gpu-queue/status`; never `gpu-lease <word>`; start the runner only when it is inactive and
+  bench/q1/runs/CODING-R4F4-STOP is absent; never touch DONE markers.
+- Card round names and folders must be new: check `bench/q1/runs/CODING-<R>-DONE` and `sprints/cards/<folder>` first.
 - The updates page for the author: https://claude.ai/artifact/WZRCyou9nXuRrqXnkreEiK (scratchpad/updates/index.html).

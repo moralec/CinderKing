@@ -56,5 +56,9 @@
    "chapter": "P",
    "file": "data/story/P.json"
   }
- ]
+ ],
+ "xp_first": {
+  "person": 5,
+  "thing": 2
+ }
 }

@@ -185,3 +185,4 @@ bigger GPU.) Rows marked *code* must all be Local.
 | game-v2/assets/patches/brindlemere-east-gate-open.png (installed 30 Nov) and the pack's `patches` | Claude (a session agent): the hand-made picture of art/maps/patches/ (row above), unchanged; shown by card V2MP while the gate's own until holds |
 | game-v2/assets/books/ and game-v2/dev/book-pics/: the 17 pictures of Orwyn's four books (installed 30 Nov) | the reduced pictures of art/machine/out/book-4-7-pictures (row above), unchanged |
 | game-v2/data/texts.json `quit`, `menu.quit`, `menu_help.quit` and main.js's Quit (the handheld's Start menu, 30 Nov) | Claude (a session agent): the author, 30 Nov: "Most games have an exit and we do not have that" |
+| game-v2/data/game.json `xp_first` {person 5, thing 2} (30 Nov) | Claude (a session agent): the author, "experience after every fight, interaction"; read by card V2FX |

@@ -104,6 +104,8 @@ try {
     // a lost fight: the defeat's talk pages
     if ((await count()).top === 'talk') await keys('Space');
   }
+  // the win's pop-ups (card V2GS: XP and gold float over Rowan for a moment) go by themselves: wait them out before counting
+  for (let i = 0; i < 40 && (await g.ev('return __main.engine.gains ? __main.engine.gains.count() : 0')); i++) await g.wait(150);
   const res = await g.ev('return window.__res'), after = await count();
   T.must(['won', 'lost', 'fled'].includes(res), `the battle ends (got ${res}; done ${await g.ev('return window.__done')})`);
   T.must(after.top === 'walk' && after.drawn === base.drawn, `the battle closes back to walking, nothing left (top ${after.top}, drawn ${base.drawn} -> ${after.drawn})`);

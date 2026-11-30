@@ -467,7 +467,7 @@ class Pack(unittest.TestCase):
 
     # --- the books (each read from its draft, story/drafts/BOOK-*.md, since 29 Nov) ----------------------------------
 
-    def test_the_books_are_three_with_three_chapters_each(self):
+    def test_the_books_rowans_three_then_orwyns_four(self):
         bk = self.res["books"]
         self.assertEqual(list(bk), ["books", "list"])     # ask/back/mark went with data/books.json (the old menu shelf's words)
         # Rowan's three first, then Orwyn's four (his library, 28 Nov)
@@ -499,12 +499,16 @@ class Pack(unittest.TestCase):
             for ch in b["chapters"]:
                 self.assertEqual(list(ch), ["title", "paras"])
                 self.assertEqual(len(ch["paras"]), 1)
-        # Orwyn's books 4-7 (28 Nov): three chapters each, a few paragraphs, no pictures; Maren's book 8: the same with a picture each
+        # Orwyn's books 4-7 (the split approved 30 Nov: "that split is srihg"): Night Watch 8 chapters, Herbs 8 plates, Charts 6
+        # charts, Grammar 4 (the rune page); 17 pictures among them. Maren's book 8: three chapters, a picture each
+        want = {"book-night-watch": (8, 2), "book-herbs-greenway": (8, 8), "book-wreckers-charts": (6, 6),
+                "book-dwarven-grammar": (4, 1), "book-brindlemere-rolls": (3, 3)}
         for b in bk["list"][3:]:
-            self.assertEqual(len(b["chapters"]), 3, b["id"])
+            n, pics = want[b["id"]]
+            self.assertEqual(len(b["chapters"]), n, b["id"])
+            self.assertEqual(sum(1 for ch in b["chapters"] if ch.get("pic")), pics, b["id"])
             for ch in b["chapters"]:
-                self.assertEqual(list(ch), ["title", "paras", "pic"] if b["id"] == "book-brindlemere-rolls" else ["title", "paras"])
-                self.assertTrue(2 <= len(ch["paras"]) <= 3, (b["id"], ch["title"]))
+                self.assertTrue(1 <= len(ch["paras"]) <= 3, (b["id"], ch["title"]))
         self.assertEqual(bk["list"][2]["chapters"][2]["title"], "The Bell of Thornwood")
 
     def test_the_pack_holds_the_books_as_the_reader_reads_them(self):
