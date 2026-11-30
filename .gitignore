@@ -54,3 +54,6 @@ board/designs/**/*.webm
 board/designs/**/*.wav
 board/designs/**/*.mp3
 board/designs/**/*.zip
+# trials: candidates and test renders, never committed (docs/WHERE.md)
+trials/
+tests/out/
