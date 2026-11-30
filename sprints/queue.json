@@ -1358,5 +1358,20 @@
   "retries": 0,
   "stop_on_fail": true,
   "start_dir": "/home/moralec/Work/CinderKing/game-v2"
+ },
+ {
+  "round": "V2CX",
+  "folder": "v2-choice-box",
+  "theme": "engine v2: A selects, B back; a thing with several choices opens a small box at the panel bottom right, Look first (pages/itemscreen.js, pages/trade.js)",
+  "steps": [
+   893,
+   894
+  ],
+  "needs": [],
+  "check": "for t in plans/v2-choice-box/tests/step-89*.mjs; do node $t || exit 1; done",
+  "cap": 90,
+  "retries": 0,
+  "stop_on_fail": true,
+  "start_dir": "/home/moralec/Work/CinderKing/game-v2"
  }
 ]
