@@ -1,6 +1,6 @@
 /** systems/walk.js – the walking mode (step 540: enter, refresh, busy, mode). */
 
-import { placesOn, thingsOn, gateAt, lockFor, closedBlocks, lightFor, entryFor, talkFor, lineFor, repliesFor, encounterFor } from '../core/story.js';
+import { placesOn, thingsOn, gateAt, lockFor, closedBlocks, patchesOn, lightFor, entryFor, talkFor, lineFor, repliesFor, encounterFor } from '../core/story.js';
 import { derive } from '../core/hero.js';
 import { doorAt, exitAt, zonesAt, counterAt } from '../core/tiled.js';
 import { resolve } from '../core/content.js';
@@ -63,6 +63,8 @@ export function createWalk(engine) {
 
     // 1. Set the solid blocks from closed gates.
     engine.map.setBlocks(closedBlocks(pack, map.id, state));
+    // 1b. The map patches showing now (step 914: the east gate open once the road is)
+    await engine.map.setPatches(patchesOn(pack, map.id, state));
 
     // 2. Place people from the story.
     const places = placesOn(pack, map.id, state);

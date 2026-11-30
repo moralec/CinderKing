@@ -6,12 +6,13 @@ import { kindAt } from '../core/tiled.js';
 /**
  * Create a map controller.
  * @param {{screen:{loadImage:function,loadSheet:function,free:function,getJson:function},draw:{image:function,sprite:function,box:function,rect:function},config:Object}} engine
- * @returns {{load:function, current:function, setBlocks:function, solid:function}}
+ * @returns {{load:function, current:function, setBlocks:function, setPatches:function, solid:function}}
  */
 export function createMap(engine) {
   let current = null;
   let handles = {}; // { ground, over } – current map's draw handles
   let closed = new Set(); // names of closed blocks
+  let patches = []; // the patches drawn now: {id, key, at, handle} (step 913)
   let cameraX = 0;
   let cameraY = 0;
 
@@ -36,6 +37,8 @@ export function createMap(engine) {
       }
       handles = {};
       closed = new Set();
+      for (const p of patches) { p.handle.destroy(); engine.screen.free(p.key); }
+      patches = [];
 
       // Load and draw the ground picture
       await engine.screen.loadImage('map:' + id, map.ground);
@@ -85,6 +88,7 @@ export function createMap(engine) {
       cameraY = cy;
       if (handles.ground) handles.ground.move(-cx, -cy);
       if (handles.over) handles.over.move(-cx, -cy);
+      for (const p of patches) p.handle.move(p.at[0] - cx, p.at[1] - cy);
     },
 
     /**
@@ -117,6 +121,30 @@ export function createMap(engine) {
         }
       }
       closed = new Set(names);
+    },
+
+    /**
+     * Show exactly these patches (step 913): pictures over the ground at map pixels, e.g. the east gate open. A patch already shown
+     * stays; one not in the list is taken away; a new one is loaded and drawn on 'ground', over the map's picture.
+     * @param {{id:string, image:string, at:number[]}[]} list
+     * @returns {Promise<void>}
+     */
+    async setPatches(list) {
+      if (!current) throw new Error('no map loaded');
+      const want = new Map(list.map((p) => [p.id, p]));
+      patches = patches.filter((p) => {
+        if (want.has(p.id)) return true;
+        p.handle.destroy();
+        engine.screen.free(p.key);
+        return false;
+      });
+      for (const p of list) {
+        if (patches.some((q) => q.id === p.id)) continue;
+        const key = 'patch:' + current.id + ':' + p.id;
+        await engine.screen.loadImage(key, p.image);
+        const handle = engine.draw.image('ground', key, p.at[0] - cameraX, p.at[1] - cameraY);
+        patches.push({ id: p.id, key, at: p.at, handle });
+      }
     },
 
     /**

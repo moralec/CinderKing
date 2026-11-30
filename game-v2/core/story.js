@@ -254,6 +254,21 @@ export function lightFor(pack, mapId, state) {
 }
 
 /**
+ * The map patches showing now on *mapId* (step 913; the open east gate, approved 30 Nov): each patch of `pack.patches` on that map
+ * whose `when` is true, as {id, image, at}, in the pack's order. A patch is a small picture drawn over the map's ground at map pixel
+ * `at` ([x, y]): the gate gone once the road is open. `id` is the patch's own id, or its image when it has none.
+ */
+export function patchesOn(pack, mapId, state) {
+  const patches = pack.patches;
+  if (!patches) return [];
+  const out = [];
+  for (const p of patches) {
+    if (p.map === mapId && cond(p.when, state, pack.quests)) out.push({ id: p.id || p.image, image: p.image, at: p.at });
+  }
+  return out;
+}
+
+/**
  * Return {now, quests} for the current state.
  * now: the text of the first journal entry whose when is true
  *   (entries with or without quest), or null.
