@@ -1785,11 +1785,27 @@ class Emitter:
             for k in ("use_note", "used_note"):
                 if f.get(k):
                     it[k] = f[k]
+            # the item's Story (story/drafts/ITEM-STORIES.md, approved 30 Nov; card V2C3 draws it)
+            if iid in self._item_stories():
+                it["story"] = self._item_stories()[iid]
             for k in f:
                 if k not in ("name", "desc", "read", "use_note", "used_note"):
                     self.gaps.append(f"items.{iid}.{k}: \"{f[k]}\" has no field in A5's item shape: not written")
             out.append({k: v for k, v in it.items() if v is not None})
-        return {"items": 1, "list": out + self.keepsake_items()}
+        ks = self.keepsake_items()
+        for it in ks:
+            if it["id"] in self._item_stories():
+                it["story"] = self._item_stories()[it["id"]]
+        for it in out + ks:
+            if it.get("story"):
+                self.new.append((f"items.{it['id']}.story", it["story"]))
+        return {"items": 1, "list": out + ks}
+
+    def _item_stories(self):
+        if not hasattr(self, "_istories"):
+            import item_stories
+            self._istories = item_stories.stories(self.root) if os.path.exists(os.path.join(self.root, item_stories.DRAFT)) else {}
+        return self._istories
 
     def book_pic(self, slug, P):
         """A chapter's picture: game-v2/dev/book-pics/<slug>.png as the game's assets/books/<slug>.png with its size, or None (the

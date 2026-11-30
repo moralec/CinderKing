@@ -5,7 +5,8 @@ world's voice; it also carries how the thing looks and what it is made of; a let
 "No ROWAN. The world lives outside of him": no first person, no hero, no price, nothing about how it changes his numbers (the
 Characteristics box shows those). The author, 30 Nov: "yes go ahead".
 
-Format: `## <item id>` then the story as `> ` lines (one paragraph per line; at most two paragraphs). Every item the Prologue can
+Approved 30 Nov (the author: "approved"). Format: `## <item id>` then the story as `> ` lines; lines that follow each other make
+one paragraph, a lone `>` starts the next (at most two). The compiler writes it as the item's `story` (card V2C3 draws it). Every item the Prologue can
 put in the bag has one. The weapons, armour and gear are shared items (the shop sells the same shield and jerkin as the chest
 holds), so their stories are about the kind of thing, not about one owner; Father's note, the key, the draughts and the keepsakes
 are one of a kind and can be particular.
@@ -16,6 +17,7 @@ are one of a kind and can be particular.
 
 > A slim blade of blued steel, longer than a man's arm, with a swept guard of wire and a grip wound in shagreen. Rapiers came up
 > from the southern cities, where duels are fought for a word said wrongly at supper.
+>
 > In the north they are a rarity, carried by Wardens and by people who mean to be quick rather than strong.
 
 ## dagger
@@ -88,6 +90,7 @@ are one of a kind and can be particular.
 ## fathers-note
 
 > A square of good paper, folded twice, the creases soft with handling. The hand is quick and slanting, the ink brown with age.
+>
 > "For the road, when it calls you. - D."
 
 ## brass-key
