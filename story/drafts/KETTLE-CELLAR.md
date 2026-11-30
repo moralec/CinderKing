@@ -1,4 +1,4 @@
-# The Kettle's cellar (stage 2 of the Prologue: Rats in the Kettle; new text, to review)
+# The Kettle's cellar (stage 2 of the Prologue: Rats in the Kettle; approved 30 Nov: "This sounds great")
 
 The plan: story/drafts/PROLOGUE-THREE-STAGES.md ("The cellar fights"), approved by the author on 29 Nov ("change the order so the
 storm happens AFTER beating the ham eater"). Three rats in plain sight; the painted things searched with A; two of them hide a giant

@@ -73,7 +73,7 @@ kind: locked
 
 ## barrels-fenn-east
 
-The barrels and the candle box in the store's south-east corner (cells 13-14, 8-10; from 12, 9, facing right). NEW, for the
+The barrels and the candle box in the store's south-east corner (cells 13-14, 8-10; from 12, 9, facing right). Approved 30 Nov ("This sounds great"); was new, for the
 author's OK: the approved list had one line for the store's barrels and crates; the east corner is a second group.
 
 at: fenn-store#barrels-east
