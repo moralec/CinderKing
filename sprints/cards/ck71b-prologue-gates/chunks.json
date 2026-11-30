@@ -1,0 +1,6 @@
+[
+ {"id": "chunk-361", "file": "chunk-361.md", "feature": "world", "integration": false, "title": "data/world.json: the Prologue's gates: the roads say Rowan's thoughts (east until chapter-1, the others until chapter-2), Maren's and Pella's missions wait for Orwyn's (\"until\"), Maren's Scene 0 lines, Brakenridge Warden of the Greenway", "touches": ["data/world.json"], "test": "node plans/ck71b-prologue-gates/tests/chunk-361.mjs"},
+ {"id": "chunk-362", "file": "chunk-362.md", "feature": "world", "integration": false, "title": "js/closed.js: Closed.reached(\"done:<quest>\") is true once that quest is done", "touches": ["js/closed.js"], "test": "node plans/ck71b-prologue-gates/tests/chunk-362.mjs"},
+ {"id": "chunk-363", "file": "chunk-363.md", "feature": "world", "integration": false, "title": "js/closed.js: Closed.waits(q): a mission that waits cannot start (Tales.current is null): in the Prologue Pella says her own lines", "touches": ["js/closed.js"], "test": "node plans/ck71b-prologue-gates/tests/chunk-363.mjs", "provides": ["Closed.waits"]},
+ {"id": "chunk-364", "file": "chunk-364.md", "feature": "world", "integration": false, "title": "js/elder.js: in the Prologue Elder Maren says her two lines and gives no mission; after Orwyn's she gives Chapter 1", "touches": ["js/elder.js"], "test": "node plans/ck71b-prologue-gates/tests/chunk-364.mjs"}
+]

@@ -1,0 +1,5 @@
+[
+ {"id": "chunk-415", "file": "chunk-415.md", "feature": "engine-v2", "integration": false, "title": "core/state.js: a quest switched on starts at stage 0 (fix)", "touches": ["core/state.js"], "test": "node plans/v2-core-b/tests/step-415.mjs"},
+ {"id": "chunk-416", "file": "chunk-416.md", "feature": "engine-v2", "integration": false, "title": "core/cond.js part 1: parse a condition", "touches": ["core/cond.js"], "test": "node plans/v2-core-b/tests/step-416.mjs"},
+ {"id": "chunk-417", "file": "chunk-417.md", "feature": "engine-v2", "integration": false, "title": "core/cond.js part 2: answer a condition (cond)", "touches": ["core/cond.js"], "test": "node plans/v2-core-b/tests/step-417.mjs"}
+]

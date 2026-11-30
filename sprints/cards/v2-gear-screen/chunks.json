@@ -1,0 +1,2 @@
+[{"id": "chunk-878", "file": "chunk-878.md", "feature": "engine-v2", "integration": false, "title": "core/bag.js: fits(item), and wear in a chosen place (the Gear screen's twelve places)", "touches": ["core/bag.js"], "test": "node plans/v2-gear-screen/tests/step-878.mjs"},
+ {"id": "chunk-879", "file": "chunk-879.md", "feature": "engine-v2", "integration": false, "title": "pages/gear.js: the Gear screen (Rowan in a frame of twelve places, what fits on the right)", "touches": ["pages/gear.js"], "test": "node plans/v2-gear-screen/tests/step-879.mjs"}]

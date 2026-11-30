@@ -1,0 +1,55 @@
+// step 542 (pages/parts.js): node plans/v2-walk-b/tests/step-542.mjs   (in the build folder; exit 0 = pass)
+import path from 'node:path'; import fs from 'node:fs'; import {pathToFileURL} from 'node:url';
+const load = async (rel) => { const f = path.resolve(process.cwd(), rel); if (!fs.existsSync(f)) { console.log(`FAIL step-542: ${rel} is missing`); process.exit(1); } return import(pathToFileURL(f).href + '?t=' + Date.now()); };
+let failed = 0; const must = (ok, msg) => { if (!ok) { failed++; console.log(`FAIL step-542: ${msg}`); } };
+const asset = (rel) => path.resolve(process.cwd(), 'plans/v2-walk-b/assets', rel);
+const tmj = (id) => JSON.parse(fs.readFileSync(asset(`game/data/maps/${id}.tmj`), 'utf8'));
+const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+const throws = (f, re) => { try { f(); } catch (e) { return re.test(e && e.message); } return false; };
+const rejects = async (p, re) => { try { await p; } catch (e) { return re.test(e && e.message); } return false; };
+try {
+const F = await import(pathToFileURL(asset("../tests/fakes.mjs")).href);
+const json = (rel) => JSON.parse(fs.readFileSync(asset("game/" + rel), "utf8"));
+const mkEngine = () => ({config: {SCREEN: {W: 320, H: 240}, TILE: 16}, content: {layouts: json("data/layouts.json"), cast: json("data/cast.json")}, screen: F.fakeScreen(asset("game")), draw: F.fakeDraw(), text: F.fakeText()});
+const P = await load('pages/parts.js');
+for (const f of ['group', 'panel', 'label', 'bar']) must(typeof P[f] === 'function', `pages/parts.js must export ${f}`);
+const e = mkEngine();
+const pn = P.panel(e, [4, 4, 112, 34]);
+let b = e.draw.live().find((h) => h.kind === 'box');
+must(b && b.layer === 'page' && b.x === 4 && b.y === 4 && b.w === 112 && b.h === 34, `panel draws one box with draw.box on the layer "page" at the rect (got ${b && [b.layer, b.x, b.y, b.w, b.h]})`);
+must(b && same(b.style, {fill: 0x203020, alpha: 0.85, edge: 0x587058, radius: 3}), `the box's style is layouts.parts.panel with the colours as numbers: {fill: 0x203020, alpha: 0.85, edge: 0x587058, radius: 3} (got ${JSON.stringify(b && b.style)})`);
+must(typeof pn.destroy === 'function', 'panel returns {destroy()}'); pn.destroy(); must(b.destroyed, 'destroy() destroys the box');
+P.panel(e, [0, 0, 10, 10], {layer: 'hud', style: {fill: '#000000', alpha: 1, edge: null, radius: 0}});
+b = e.draw.live().find((h) => h.kind === 'box');
+must(b.layer === 'hud' && same(b.style, {fill: 0, alpha: 1, edge: null, radius: 0}), `opts.layer and opts.style replace the defaults (got ${b.layer} ${JSON.stringify(b.style)})`);
+const lb = P.label(e, [20, 22], 'Hello');
+let t = e.text.live().find((h) => h.str === 'Hello');
+must(t && t.layer === 'page' && t.x === 20 && t.y === 22 && t.opts.ink === '#f8f8e8' && !t.opts.right, `label writes the text with text.write on "page" at the point, ink layouts.parts.ink (got ${t && JSON.stringify([t.layer, t.x, t.y, t.opts])})`);
+lb.set('Bye'); must(t.str === 'Bye', 'label set(text) changes it');
+lb.destroy(); must(t.destroyed, 'label destroy() removes it');
+P.label(e, [316, 8], 'Right', {ink: '#f8e070', right: true, layer: 'hud'});
+t = e.text.live().find((h) => h.str === 'Right');
+must(t.opts.ink === '#f8e070' && t.opts.right === true && t.layer === 'hud', 'label opts: ink, right, layer are passed on');
+const rects = () => e.draw.live().filter((h) => h.kind === 'rect');
+const br = P.bar(e, [20, 10, 90, 6], 5, 10, '#58a048');
+let r = rects();
+must(r.length === 2 && r[0].x === 20 && r[0].y === 10 && r[0].w === 90 && r[0].h === 6 && r[0].colour === 0x101810 && r[0].layer === 'page', `bar draws its back first: the whole rect in layouts.parts.back as a number (0x101810) (got ${JSON.stringify(r.map((h) => [h.x, h.y, h.w, h.h, h.colour]))})`);
+must(r[1] && r[1].x === 20 && r[1].w === 45 && r[1].h === 6 && r[1].colour === 0x58a048, `then the filled part: value / max of the width, rounded (5 of 10 -> 45 px) in the ink (got ${JSON.stringify(r[1] && [r[1].x, r[1].w, r[1].colour])})`);
+br.set(10, 10); r = rects(); must(r.length === 2 && r[1].w === 90, `set(value, max) redraws the filled part (full: 90 px; got ${r.map((h) => h.w)})`);
+br.set(15, 10); r = rects(); must(r[1].w === 90, 'more than max is full');
+br.set(0, 10); r = rects(); must(r.length === 1, 'at 0 there is no filled part');
+br.set(-3, 10); r = rects(); must(r.length === 1, 'below 0 there is no filled part');
+br.set(1, 3); r = rects(); must(r[1].w === 30, `1 of 3 of 90 -> 30 px (got ${r[1] && r[1].w})`);
+br.set(5, 0); r = rects(); must(r[1].w === 90, 'max 0 (or null) is full');
+br.destroy(); must(rects().length === 0, 'bar destroy() removes both rects');
+const b2 = P.bar(e, [26, 25, 84, 4], 0, 300, '#58a0d8', {min: 1, layer: 'hud'}); r = rects();
+must(r.length === 2 && r[1].w === 1 && r[1].layer === 'hud', `opts.min: the filled part is at least min px, even at 0 (got ${r.map((h) => [h.w, h.layer])})`);
+b2.destroy();
+const g = P.group(), a1 = P.label(e, [0, 0], 'one'), a2 = P.panel(e, [1, 1, 5, 5]);
+must(g.add(a1) === a1, 'group add(handle) returns the handle'); g.add(a2);
+g.destroy(); must(!e.text.live().some((h) => h.str === 'one') && e.draw.live().filter((h) => h.kind === 'box').length === 1, 'group destroy() destroys everything added (the hud panel from before stays)');
+g.destroy(); must(true, 'destroying a group twice does not throw');
+} catch (e) { failed++; console.log(`FAIL step-542: ${e && e.message}`); }
+const src = fs.readFileSync(path.resolve(process.cwd(), 'pages/parts.js'), 'utf8');
+if (/\bPhaser\b|\bwindow\.|\bdocument\.|export default/.test(src)) { failed++; console.log('FAIL step-542: pages/parts.js must not use Phaser, window, document or a default export (engine rule D0)'); }
+console.log(failed ? 'FAIL step-542' : 'PASS step-542'); process.exit(failed ? 1 : 0);

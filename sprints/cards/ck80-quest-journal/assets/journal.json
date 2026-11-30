@@ -1,0 +1,220 @@
+{
+ "note": "The journal (card CK-80, approved by the author 24 Nov: variant B, written like Exiled Kingdoms: no list of tasks, a short summary of where Rowan is, in his own words). quests[id][n] is the page of the quest after n of its steps are done (the last is the quest done). chapters: the chapter covers of data/covers.json and the quest each one tells (CK-84: the chapter in the journal). Text: Claude (PROVENANCE.md).",
+ "chapters": [
+  {
+   "cover": "prologue",
+   "quest": "lost-things"
+  },
+  {
+   "cover": "ch1",
+   "quest": "the-restless-crypt"
+  },
+  {
+   "cover": "ch2",
+   "quest": "the-bells-maker"
+  },
+  {
+   "cover": "ch3",
+   "quest": "salt-and-shadow"
+  },
+  {
+   "cover": "ch4",
+   "quest": "the-drowned-shrine"
+  },
+  {
+   "cover": "ch5",
+   "quest": "the-dwarven-road"
+  },
+  {
+   "cover": "ch6",
+   "quest": "winters-tooth"
+  },
+  {
+   "cover": "ch7",
+   "quest": "the-ashen-choir"
+  },
+  {
+   "cover": "ch8",
+   "quest": "the-cinder-king"
+  }
+ ],
+ "quests": {
+  "the-restless-crypt": [
+   "Elder Maren has sent for me. In Brindlemere, when the Elder sends for you, you go.",
+   "A bell tolls under Thornwood every night, and nobody rings it. Elder Maren asked me to find out why. Brother Tobin, who keeps the cemetery east through the gate, may know more.",
+   "Brother Tobin saw a hooded man, the Gravecaller, go down into the crypt, and locked the gate behind him. The key is in a chest in the north glade of Thornwood.",
+   "I have the Crypt Key from the chest in the north glade. The crypt gate is by the cemetery in Thornwood.",
+   "The crypt gate is open, and the old key has crumbled to rust. The Gravecaller is somewhere below, with his bell.",
+   "The Gravecaller is dead, and his bell is mine. Elder Maren should see it with her own eyes.",
+   "I brought the Gravecaller's bell back to Elder Maren. The dead under Thornwood rest again."
+  ],
+  "the-bells-maker": [
+   "Elder Maren wants to talk to me about the bell.",
+   "Under the bell's rim is a founder's mark: a ring of ash. Elder Maren has never seen it. Loremistress Ilsabet Quill in Highmarrow, up the road to the north-east, will know it.",
+   "The mark is the Ashen Choir's, a cult Ilsabet Quill hoped was only a story. She wants Garrick Redcap's ledger. Gibbet Jack, who left his bandits on Gallows Heath, knows where it is.",
+   "Gibbet Jack says Garrick keeps the ledger in his coat and camps by the old gallows tree on Gallows Heath. Mind his left hand.",
+   "Garrick Redcap is beaten and his ledger is in my pack. Ilsabet Quill in Highmarrow is waiting for it.",
+   "The ledger shows the Choir's payments, its cargo by sea, and coins of pale silver from the Thornreach mint, struck by nobody for three hundred years."
+  ],
+  "salt-and-shadow": [
+   "Ilsabet Quill has read the ledger. She wants to see me.",
+   "The Choir's cargo landed at Saltmere, on the west coast. Harbourmaster Dunmore Pell keeps the harbour book there. Ilsabet wants to know what they dug up.",
+   "A black sloop with a hooded crew was wrecked south of Saltmere, on Wrecker's Coast, the night the Gullcry lamp went dark. Tilly Wrack combs that shore.",
+   "Tilly Wrack saw the sloop's crates go into Old Mother Brine's cave on Wrecker's Coast. A hag. Tilly does not argue with her. I may have to.",
+   "Old Mother Brine is dead. The Choir's crate is still somewhere in her cave.",
+   "Under wet straw in the crate lay a seal of black glass, the Ashen Sigil. Ilsabet Quill must see it.",
+   "The Ashen Sigil bears a moon, scratched out. Ilsabet says it was pried from the Moon Shrine in the southern mire."
+  ],
+  "the-drowned-shrine": [
+   "Ilsabet Quill has more to tell me about the Moon Shrine.",
+   "The Moon Shrine lies drowned in the far south-west, tended by the marsh folk of Willowfen. I am to find their Speaker, Sszath, and be polite. They remember rudeness.",
+   "The Choir left a black wyrmling, Mirefang, in the shrine's well. Speaker Sszath says Acolyte Miren, who still keeps the shrine, heard what the hooded ones asked.",
+   "The Choir asked the Moon Stone where the Cinder King sleeps. Then another came alone and asked a second question, with no breath between the words. Mirefang guards the well.",
+   "Mirefang is dead. The Moon Stone in the Drowned Shrine is free to speak.",
+   "The stone says he sleeps under Cindermaw, and the song will wake him. A second voice asked when the sky will go dark. I have a rubbing for Ilsabet Quill.",
+   "The Choir means to wake Vharaxis, the Cinder King. Fire cannot hurt him. Only Winter's Tooth ever did, and it broke doing it."
+  ],
+  "the-dwarven-road": [
+   "Ilsabet Quill wants to talk about Winter's Tooth.",
+   "The dwarves of Karn Doruhl forged Winter's Tooth, far to the north. Forgemaster Brakka Ironvein keeps the shards. Without Ilsabet's letter she will not even open the gate.",
+   "Brakka can forge the blade again, but not from common iron. A star fell in Stonejaw Pass, east of Karn Doruhl. She wants its star-iron. An ettin stands in the way.",
+   "The ettin Grum-and-Gorl is down. The fallen star lies somewhere in Stonejaw Pass.",
+   "I dug a Star-iron Ingot out of the fallen star. Brakka Ironvein is waiting at her forge.",
+   "Brakka has her star-iron. Her forge burns red without coal these days. She says something under the mountain is breathing."
+  ],
+  "winters-tooth": [
+   "Brakka Ironvein has news of the blade.",
+   "The blade is forged, but it is only steel until it is quenched in true cold. A white wyrm lairs in the glacier to the west. Sigrun Frostmane hunts on Frostfang Shore beyond it.",
+   "Sigrun says the wyrm Hoarfang lairs in the heart of the Rimewater Glacier. In his nest lies ice that never melts: the quench for the blade.",
+   "Hoarfang is dead, and the Heart of Rime is in my pack. Brakka Ironvein can finish the blade.",
+   "Brakka quenched the blade in the Heart of Rime. Winter's Tooth bites again, and it is mine to carry."
+  ],
+  "the-ashen-choir": [
+   "Ilsabet Quill should hear that the blade is whole.",
+   "We strike first. The Choir sings in the Sepulchre of Sand, far to the east. Ilsabet's agent, Zafira, waits for me at Sunspire Oasis.",
+   "Zafira says the High Cantor, Sereth Vane, wears the Cinder Key on a chain. Old Seti guided scholars to the Sepulchre once. He may know what waits below.",
+   "Old Seti says the Cantor leads the endless singing from the altar hall. But the Choir bows to someone else, someone who never comes by day.",
+   "Sereth Vane fell, still singing, and there was no key on his chain. The Choir's altar is the next place to look.",
+   "A note lay under a black candle: 'Bring it to me, Sereth. You are late. - V.' The hand is old and fine. Ser Aldric Thorne of the Thornreach Ruins might know it.",
+   "V is Velda Mournshade, who opened Thornreach's gates to the fire three hundred years ago. Ser Aldric says she waits in the Fallen Star Crater, south-east.",
+   "The Countess broke into ash, and the Cinder Key rang on the stone. Zafira must have it.",
+   "Zafira has the Cinder Key. But the song was sung too long. Ash is falling in the north."
+  ],
+  "the-cinder-king": [
+   "Zafira knows the way to the mountain.",
+   "North, through the badlands, stands the Cindergate, and beyond it Mount Cindermaw. A warden still stands at the gate. Zafira says I must hear him.",
+   "The Last Warden says the song has cracked the gate, and it will fail within days. If I open it, I must finish the Cinder King. Bring winter, he said.",
+   "The Cinder Key burned white and the Cindergate ground open on a road of ash. Vharaxis waits on Mount Cindermaw.",
+   "Vharaxis is dead and the fire in the mountain is out. The Countess burned away in the blue sky. Elder Maren in Brindlemere should hear it from me.",
+   "The ash has stopped. Tobin hung the old bell in the chapel, and tonight it rings for the living. I am home."
+  ],
+  "cellar-rats": [
+   "Pella at the Brass Kettle looks worried about something.",
+   "Something the size of a dog lives in the cellar of the Brass Kettle. It ate a whole ham. Pella says the stairs are inside the inn.",
+   "The Ham Thief is dead: a giant rat. Pella will want to know her cellar is safe.",
+   "Pella's cellar is safe. The rat had nested in a crate that is not hers, stamped with a ring of ash."
+  ],
+  "the-missing-shepherd": [
+   "Tam Oatley in Larkspur Fields has lost someone.",
+   "Tam Oatley's shepherd went to the east field and never came back. The field is full of burrows. Something lives under it.",
+   "The thing under the east field was an ankheg. It is dead. Tam Oatley should hear.",
+   "Tam knows now what took his shepherd. He gave me his old bow."
+  ],
+  "greymaw": [
+   "Greta Fenn in Pinewatch needs a hunter.",
+   "Greymaw leads his wolves to the farms around Pinewatch, and Greta Fenn cannot take him alone. The pack came south in a hurry, as wolves do when the north smells of smoke.",
+   "Greymaw is dead. Greta Fenn in Pinewatch will want to know.",
+   "Without Greymaw the pack will scatter. Greta gave me something she stitched in better days."
+  ],
+  "the-dark-lighthouse": [
+   "Old Corwin on Gullcry Cliffs has trouble.",
+   "Harpies took Old Corwin's lens for their nest, and ships die on the rocks for it. The lamp went dark the night a black sloop came up the coast.",
+   "The harpy is dead. Its nest, and the lens, are still on the cliff.",
+   "I took the Lighthouse Lens from the harpies' nest, among the bones. Old Corwin is waiting.",
+   "The Gullcry lamp shines again. No hooded ship lands unseen on this coast."
+  ],
+  "goblin-toll": [
+   "Bram Tolliver in Highmarrow has a problem on the road.",
+   "Chief Krug, a bugbear, holds the hill road north of Highmarrow. Bram Tolliver wants him to let go of it.",
+   "Chief Krug is beaten in the Hollowhorn Hills. Bram Tolliver will want the news.",
+   "The hill road is open. Krug's purse was full of pale silver. Someone paid a bugbear to shut the dwarves' road."
+  ],
+  "the-barrow-king": [
+   "Sister Averil keeps watch at the Oldking Barrows.",
+   "The seventh king of the Oldking Barrows walks. He rose the night the bell first rang under Thornwood. Sister Averil wants him laid down, and his circlet brought to her.",
+   "The Barrow King lies still. His circlet is still in his mound.",
+   "I have the Oldking's Circlet, cold iron from cold earth. Sister Averil is waiting to bless it.",
+   "Sister Averil can pray over all seven kings now. She gave me a mace made for work like mine."
+  ],
+  "scorpion-venom": [
+   "Hakim Nour at Sunspire Oasis needs something.",
+   "Hakim Nour wants fresh venom from a giant scorpion of the salt flats, south-east of Sunspire Oasis.",
+   "I have a giant scorpion's venom sac. Hakim Nour is waiting at Sunspire Oasis.",
+   "Hakim's venom will make twenty cures. Choir pilgrims buy them and walk east. They never come back."
+  ],
+  "the-stone-garden": [
+   "Professor Brock in the Emerald Deep looks lost.",
+   "Professor Brock's whole expedition stands in the temple to the east, turned to stone. He asked me to avenge them.",
+   "The medusa of Serpent's Rest is dead. Professor Brock should know.",
+   "The professor gave me his thinking-band. He means to take a long holiday from thinking."
+  ],
+  "troll-bridge": [
+   "Ferryman Odd in the Mangrove Maze has a rival.",
+   "A troll took the bridge in the Mangrove Maze and charges more than Ferryman Odd does. He wants it burnt out.",
+   "The troll at the bridge is dead. Ferryman Odd will be glad.",
+   "The bridge is free. The troll dropped something as it burned, too big for Odd, so now it is mine."
+  ],
+  "the-sun-king": [
+   "Nessa Quickfingers in the Bonewhite Wastes is in trouble.",
+   "Nessa Quickfingers opened a pyramid in the Bonewhite Wastes, and something inside opened its eyes. She will split the take with me.",
+   "I took a canopic jar from the pyramid. It is warm, and something inside it beats. Its owner will come for it.",
+   "Sun-King Tahemet is dead. Nessa Quickfingers is waiting for her share.",
+   "I keep the sword. Nessa is keeping her distance from pyramids."
+  ],
+  "giants-ransom": [
+   "Durgan Kettlehelm in Karn Doruhl looks grim.",
+   "Jarl Skaldi holds the patrol of Durgan Kettlehelm's brother on the glacier, west of Karn Doruhl. The dwarves do not pay giants. A white wyrm drove the giants off the high ice.",
+   "Jarl Skaldi is beaten on Rimewater Glacier, and the patrol is free. Durgan Kettlehelm will want to know.",
+   "The patrol is home. Durgan gave me his brother's half plate, forged in the hold."
+  ],
+  "the-pale-lady": [
+   "Ser Aldric Thorne keeps watch in the Thornreach Ruins.",
+   "The last oath-chest of Ser Aldric's order lies in the throne room of Thornreach, kept by a dead guard who swore to the Countess. Ser Aldric wants the Faithless Guard laid down.",
+   "The Faithless Guard is down. The oath-chest is still in the throne room.",
+   "In the oath-chest lay a knight's belt and a sealed flask. The oaths are dust. Ser Aldric should know.",
+   "Ser Aldric gave me his order's last treasures. Thornreach fell to a smile and an open gate. I will remember that."
+  ],
+  "a-letter-for-mabel": [
+   "Greta Fenn in Pinewatch wants to talk about her sister.",
+   "Greta Fenn has owed her sister Mabel a letter for nine years. She asked me to tell Mabel, at her store in Brindlemere, that she is well.",
+   "Mabel had a letter of her own for Greta, written last winter, on both sides. I am to bring it to Greta in Pinewatch.",
+   "Greta read Mabel's two pages, both sides. She gave me something, from a hunter who owes me now."
+  ],
+  "one-came-back": [
+   "Corin Ashwalker in Ashfall Reach has something on his mind.",
+   "Corin Ashwalker owes Hakim Nour for a cure, and he has no coin. He asked me to tell Hakim, at Sunspire Oasis, that one pilgrim came back.",
+   "Hakim Nour tore Corin's tally in two. I am to bring it back to Corin in Ashfall Reach, and tell him to eat something.",
+   "Corin has his torn tally. He gave me what he had kept for the road home."
+  ],
+  "edmunds-knife": [
+   "Sister Averil found something on the barrow path.",
+   "Sister Averil found a peat knife on the barrow path, with an E cut in the haft. Peat is cut on Greywether Moor, far to the north. I am to find whose it is.",
+   "The knife was Edmund's. Widow Harrow gave me her lamp for Sister Averil at the Oldking Barrows, to burn there.",
+   "Widow Harrow's lamp burns in the chapel, and Sister Averil prays for Edmund. She gave me her blessing, and more."
+  ],
+  "word-from-the-ice": [
+   "Nan Saltwhistle in the Net Loft at Saltmere is worried.",
+   "Nan Saltwhistle's husband Jory came home from the ice shore white-haired, and will not say why. Old Yrsa on Frostfang Shore, in the north, knows the ice.",
+   "Old Yrsa pulled Jory off the ice when the glacier sang. She gave me a bone gull for him, so the ice will let him sleep. Nan is in Saltmere.",
+   "Jory always said a white bird pulled him off the ice. Tonight he will sleep, and so will Nan."
+  ],
+  "lost-things": [
+   "Old Orwyn by the pond looked as if he wanted a word with me. He has kept an eye on me since my father went away.",
+   "Orwyn has lost three things: his oak shield, south-east of the pond; a moonpetal potion, north of the road; a little brass key, west by the trees. I will take them back to him.",
+   "Orwyn has lost three things: his oak shield, south-east of the pond; a moonpetal potion, north of the road; a little brass key, west by the trees. I will take them back to him.",
+   "Orwyn has lost three things: his oak shield, south-east of the pond; a moonpetal potion, north of the road; a little brass key, west by the trees. I will take them back to him.",
+   "I have found all three of Orwyn's things: the shield, the moonpetal and the little key. He is waiting for them by the pond.",
+   "Orwyn kept his shield and his moonpetal. The little brass key was my father's. He left it with Orwyn for the day I was ready. It opens the old chest by my bed."
+  ]
+ }
+}

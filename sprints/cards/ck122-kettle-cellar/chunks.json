@@ -1,0 +1,5 @@
+[
+ {"id": "chunk-310", "file": "chunk-310.md", "feature": "kettle", "integration": false, "title": "data/world.json: Pella stands behind the bar of the Brass Kettle from the start (at: brass-kettle bar); the quest log says so", "touches": ["data/world.json"], "test": "node plans/ck122-kettle-cellar/tests/chunk-310.mjs"},
+ {"id": "chunk-311", "file": "chunk-311.md", "feature": "kettle", "integration": false, "title": "data/brindlemere.json rooms + js/brindlemere.js reads it: stairs in the Brass Kettle (14,7) lead down to the cellar", "touches": ["data/brindlemere.json", "js/brindlemere.js"], "test": "node plans/ck122-kettle-cellar/tests/chunk-311.mjs", "provides": ["Brindle.data.rooms"]},
+ {"id": "chunk-312", "file": "chunk-312.md", "feature": "kettle", "integration": false, "title": "data/brindlemere.json move [x, y, map] + js/brindlemere.js: no cellar door in the town; the cellar's way out leads up the stairs into the Kettle (14,6)", "touches": ["data/brindlemere.json", "js/brindlemere.js"], "test": "node plans/ck122-kettle-cellar/tests/chunk-312.mjs"}
+]

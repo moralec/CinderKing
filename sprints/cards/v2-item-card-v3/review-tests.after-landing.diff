@@ -1,0 +1,22 @@
+--- a/game-v2/test/review/r45-item-card-real.mjs	2026-11-30 11:24:21.498604409 +0100
++++ b/game-v2/test/review/r45-item-card-real.mjs	2026-11-30 11:42:07.585997135 +0100
+@@ -72,7 +72,7 @@
+   T.must(s.bag.torch === 10 && Math.abs(s.gold - 14.37) < 1e-9, `Space buys the pack: ten torches, 1 gp (bag ${JSON.stringify(s.bag)}, gold ${s.gold})`);
+   // the Shortbow at 25 gp: too little gold, in red; Space does nothing; Escape goes back
+   await keys('ArrowUp', 'ArrowUp', 'ArrowUp', 'ArrowUp', 'Space'); await g.wait(300); tx = await texts();
+-  T.must(tx.includes('Shortbow') && tx.includes(C.keys_poor) && tx.some((t) => /short\.$/.test(t)), `the shortbow's card says "${C.keys_poor}" (${JSON.stringify(tx.slice(-3))})`);
++  T.must(tx.includes('Shortbow') && tx.some((t) => /short\.$/.test(t)) && !tx.includes(C.keys_poor), `the shortbow's card says how many gp short, and no keys line (item card v3, card V2C3) (${JSON.stringify(tx.slice(-3))})`);
+   await shot('shortbow-poor');
+   await keys('Space'); s = await st();
+   T.must(await top() === 'page:card' && !s.bag.shortbow && Math.abs(s.gold - 14.37) < 1e-9, 'Space does nothing with too little gold');
+--- a/game-v2/test/review/r29-shop-reader.mjs	2026-11-30 09:49:26.055207212 +0100
++++ b/game-v2/test/review/r29-shop-reader.mjs	2026-11-30 11:42:07.586117629 +0100
+@@ -31,7 +31,7 @@
+ // then 0.25 gp is not enough: the card says so in red, A does nothing, B goes back with nothing changed
+ e.input.press('a'); await settle();
+ const poor = E.texts(e).find((t) => /short\.$/.test(t.str));
+-T.must(poor && poor.ink === e.content.layouts.card.down && E.texts(e).some((t) => t.str === e.content.texts.card.keys_poor), `with 0.25 gp the card says it in red (got ${JSON.stringify(poor)})`);
++T.must(poor && poor.ink === e.content.layouts.card3.short_ink, `with 0.25 gp the card says it in red, on its money line (item card v3, card V2C3) (got ${JSON.stringify(poor)})`);
+ e.input.press('a'); await settle(); e.input.press('a'); await settle();
+ T.must(e.input.top().name === 'page:card' && e.state.gold === 0.25 && e.state.bag.club === 1, `and A does nothing (gold ${e.state.gold}, top ${e.input.top().name})`);
+ e.input.press('b'); await settle();

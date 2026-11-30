@@ -1,0 +1,11 @@
+[
+ {"id": "chunk-486", "file": "chunk-486.md", "feature": "engine-v2", "integration": false, "title": "gfx/draw.js part 1: rectangles, boxes, handles, drawn()", "touches": ["gfx/draw.js"], "test": "node plans/v2-base-b/tests/step-486.mjs"},
+ {"id": "chunk-487", "file": "chunk-487.md", "feature": "engine-v2", "integration": false, "title": "gfx/draw.js part 2: pictures and sprites, frames, crops", "touches": ["gfx/draw.js"], "test": "node plans/v2-base-b/tests/step-487.mjs"},
+ {"id": "chunk-488", "file": "chunk-488.md", "feature": "engine-v2", "integration": false, "title": "gfx/fx.js part 1: fades by the clock", "touches": ["gfx/fx.js"], "test": "node plans/v2-base-b/tests/step-488.mjs"},
+ {"id": "chunk-489", "file": "chunk-489.md", "feature": "engine-v2", "integration": false, "title": "input.js part 1: the stack of modes", "touches": ["input.js"], "test": "node plans/v2-base-b/tests/step-489.mjs"},
+ {"id": "chunk-490", "file": "chunk-490.md", "feature": "engine-v2", "integration": false, "title": "input.js part 2: keys, and a held arrow repeats", "touches": ["input.js"], "test": "node plans/v2-base-b/tests/step-490.mjs"},
+ {"id": "chunk-491", "file": "chunk-491.md", "feature": "engine-v2", "integration": false, "title": "input.js part 3: game pads", "touches": ["input.js"], "test": "node plans/v2-base-b/tests/step-491.mjs"},
+ {"id": "chunk-492", "file": "chunk-492.md", "feature": "engine-v2", "integration": false, "title": "hook.js part 1: window.__game (ready, idle, mode, screen, drawn)", "touches": ["hook.js"], "test": "node plans/v2-base-b/tests/step-492.mjs"},
+ {"id": "chunk-493", "file": "chunk-493.md", "feature": "engine-v2", "integration": false, "title": "main.js part 1 and index.html: boot to an empty walking mode", "touches": ["main.js", "index.html"], "test": "node plans/v2-base-b/tests/step-493.mjs"},
+ {"id": "chunk-494", "file": "chunk-494.md", "feature": "engine-v2", "integration": false, "title": "The bundle: package.json, index-bundle.html, dist/game.js", "touches": ["package.json", "index-bundle.html", ".gitignore"], "test": "node plans/v2-base-b/tests/step-494.mjs"}
+]

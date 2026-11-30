@@ -1,0 +1,1 @@
+[{"id": "chunk-906", "file": "chunk-906.md", "feature": "engine-v2", "integration": false, "title": "core/story.js gateAt; systems/walk.js: a closed gate runs its do", "touches": ["core/story.js", "systems/walk.js"], "test": "node plans/v2-gate-do/tests/step-906.mjs"}]

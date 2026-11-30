@@ -1,0 +1,10 @@
+[
+ {"id": "chunk-600", "file": "chunk-600.md", "feature": "engine-v2", "integration": false, "title": "systems/triggers.js: scripts with no key press (createTriggers, fire, drain, waiting)", "touches": ["systems/triggers.js"], "test": "node plans/v2-talk-b/tests/step-600.mjs"},
+ {"id": "chunk-601", "file": "chunk-601.md", "feature": "engine-v2", "integration": false, "title": "systems/walk.js part 2a: A on a thing runs its entry", "touches": ["systems/walk.js"], "test": "node plans/v2-talk-b/tests/step-601.mjs"},
+ {"id": "chunk-602", "file": "chunk-602.md", "feature": "engine-v2", "integration": false, "title": "systems/walk.js part 2b: A on a person runs their talk", "touches": ["systems/walk.js"], "test": "node plans/v2-talk-b/tests/step-602.mjs"},
+ {"id": "chunk-603", "file": "chunk-603.md", "feature": "engine-v2", "integration": false, "title": "systems/walk.js part 2c: triggers on entering a map, and after every script", "touches": ["systems/walk.js"], "test": "node plans/v2-talk-b/tests/step-603.mjs"},
+ {"id": "chunk-604", "file": "chunk-604.md", "feature": "engine-v2", "integration": false, "title": "gfx/fx.js part 2: the light over the map (overlay)", "touches": ["gfx/fx.js"], "test": "node plans/v2-talk-b/tests/step-604.mjs"},
+ {"id": "chunk-605", "file": "chunk-605.md", "feature": "engine-v2", "integration": false, "title": "main.js part 2a: content, state and every system at boot; Rowan on the start place", "touches": ["main.js"], "test": "node plans/v2-talk-b/tests/step-605.mjs"},
+ {"id": "chunk-606", "file": "chunk-606.md", "feature": "engine-v2", "integration": false, "title": "main.js part 2b: the runner's table of handlers; the pack's start script", "touches": ["main.js"], "test": "node plans/v2-talk-b/tests/step-606.mjs"},
+ {"id": "chunk-607", "file": "chunk-607.md", "feature": "engine-v2", "integration": false, "title": "hook.js part 2: player, dialogueOpen, flags, quests, start, actions.setFlag, actions.setQuest", "touches": ["hook.js"], "test": "node plans/v2-talk-b/tests/step-607.mjs"}
+]

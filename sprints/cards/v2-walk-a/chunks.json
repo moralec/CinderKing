@@ -1,0 +1,11 @@
+[
+ {"id": "chunk-520", "file": "chunk-520.md", "feature": "engine-v2", "integration": false, "title": "core/tiled.js part 1: read a Tiled map (parseMap)", "touches": ["core/tiled.js"], "test": "node plans/v2-walk-a/tests/step-520.mjs"},
+ {"id": "chunk-521", "file": "chunk-521.md", "feature": "engine-v2", "integration": false, "title": "core/tiled.js part 2: ask the map (kindAt, doorAt, exitAt, zonesAt, placeOf)", "touches": ["core/tiled.js"], "test": "node plans/v2-walk-a/tests/step-521.mjs"},
+ {"id": "chunk-522", "file": "chunk-522.md", "feature": "engine-v2", "integration": false, "title": "core/content.js part 1: load the game's files (ContentError, loadContent)", "touches": ["core/content.js"], "test": "node plans/v2-walk-a/tests/step-522.mjs"},
+ {"id": "chunk-523", "file": "chunk-523.md", "feature": "engine-v2", "integration": false, "title": "core/content.js part 2: load a map, resolve a place (loadMap, resolve)", "touches": ["core/content.js"], "test": "node plans/v2-walk-a/tests/step-523.mjs"},
+ {"id": "chunk-524", "file": "chunk-524.md", "feature": "engine-v2", "integration": false, "title": "systems/map.js part 1: load and draw a map; what is solid", "touches": ["systems/map.js"], "test": "node plans/v2-walk-a/tests/step-524.mjs"},
+ {"id": "chunk-525", "file": "chunk-525.md", "feature": "engine-v2", "integration": false, "title": "systems/map.js part 2: the camera (lookAt, toScreen)", "touches": ["systems/map.js"], "test": "node plans/v2-walk-a/tests/step-525.mjs"},
+ {"id": "chunk-526", "file": "chunk-526.md", "feature": "engine-v2", "integration": false, "title": "systems/actors.js part 1: people, Rowan and things on the map", "touches": ["systems/actors.js"], "test": "node plans/v2-walk-a/tests/step-526.mjs"},
+ {"id": "chunk-527", "file": "chunk-527.md", "feature": "engine-v2", "integration": false, "title": "systems/actors.js part 2: one step, by the clock (step)", "touches": ["systems/actors.js"], "test": "node plans/v2-walk-a/tests/step-527.mjs"},
+ {"id": "chunk-528", "file": "chunk-528.md", "feature": "engine-v2", "integration": false, "title": "systems/actors.js part 3: walk to a cell by the shortest way (walkTo)", "touches": ["systems/actors.js"], "test": "node plans/v2-walk-a/tests/step-528.mjs"}
+]

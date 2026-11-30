@@ -1,0 +1,9 @@
+[
+ {"id": "chunk-640", "file": "chunk-640.md", "feature": "engine-v2", "integration": false, "title": "core/store.js part 1: the save key and version; is there a save; write one", "touches": ["core/store.js"], "test": "node plans/v2-pages-a/tests/step-640.mjs"},
+ {"id": "chunk-641", "file": "chunk-641.md", "feature": "engine-v2", "integration": false, "title": "core/store.js part 2: read a save back, upgraded and cleaned (readSave, UPGRADES)", "touches": ["core/store.js"], "test": "node plans/v2-pages-a/tests/step-641.mjs"},
+ {"id": "chunk-642", "file": "chunk-642.md", "feature": "engine-v2", "integration": false, "title": "pages/title.js part 1: the title page (openTitle)", "touches": ["pages/title.js"], "test": "node plans/v2-pages-a/tests/step-642.mjs"},
+ {"id": "chunk-643", "file": "chunk-643.md", "feature": "engine-v2", "integration": false, "title": "pages/title.js part 2: the credits (openCredits)", "touches": ["pages/title.js"], "test": "node plans/v2-pages-a/tests/step-643.mjs"},
+ {"id": "chunk-644", "file": "chunk-644.md", "feature": "engine-v2", "integration": false, "title": "pages/menu.js part 1: the Start menu (openMenu)", "touches": ["pages/menu.js"], "test": "node plans/v2-pages-a/tests/step-644.mjs"},
+ {"id": "chunk-645", "file": "chunk-645.md", "feature": "engine-v2", "integration": false, "title": "pages/menu.js part 2: the Journal page (openJournal)", "touches": ["pages/menu.js"], "test": "node plans/v2-pages-a/tests/step-645.mjs"},
+ {"id": "chunk-646", "file": "chunk-646.md", "feature": "engine-v2", "integration": false, "title": "pages/menu.js part 3: the Save page (openSave)", "touches": ["pages/menu.js"], "test": "node plans/v2-pages-a/tests/step-646.mjs"}
+]

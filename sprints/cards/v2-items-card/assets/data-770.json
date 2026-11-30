@@ -1,0 +1,215 @@
+{
+ "texts.card": {
+  "now": "NOW",
+  "with": "WITH IT",
+  "without": "WITHOUT",
+  "after": "AFTER",
+  "quest": "Quest item",
+  "kind": {
+   "weapon": "{cat} weapon",
+   "armor": "{cat} armour",
+   "shield": "Shield",
+   "potion": "Potion",
+   "other": "Gear"
+  },
+  "line": "{kind} · {price} gp",
+  "damage": "{dice} {type} damage.",
+  "thrown": "thrown {near}/{far}",
+  "range": "range {near}/{far}",
+  "weighs": "Weighs {lb} lb.",
+  "count": "{n} in the bag.",
+  "numbers": [
+   "No",
+   "One",
+   "Two",
+   "Three",
+   "Four",
+   "Five",
+   "Six",
+   "Seven",
+   "Eight",
+   "Nine"
+  ],
+  "ac_flat": "AC {base}.",
+  "ac_dex": "AC {base}, plus DEX.",
+  "ac_dex_max": "AC {base}, plus DEX up to +{max}.",
+  "quiet": "Quiet: no stealth penalty.",
+  "noisy": "Noisy: stealth penalty.",
+  "str": "Needs STR {n}.",
+  "no_str": "No STR needed.",
+  "shield": "+{n} AC while you carry it.",
+  "hand": "Held in the other hand.",
+  "heals": "Heals {dice} HP: {lo} to {hi}.",
+  "used_up": "Used up when drunk.",
+  "keep": "I should keep this safe.",
+  "no_use": "No use from the bag.",
+  "nothing": "Nothing to wear or drink.",
+  "swap": "{from} → {to}",
+  "worn": "E {name}",
+  "empty": "empty",
+  "bare": "bare hands",
+  "attack": "Attack",
+  "dmg": "Damage",
+  "ac": "AC",
+  "hp": "HP",
+  "up": "↑",
+  "down": "↓",
+  "full": "HP is full: it is kept.",
+  "kept": "At full HP it is kept.",
+  "fight": "In a fight: Item, then A.",
+  "more": "A hit does {n} more on average.",
+  "less": "A hit does {n} less on average.",
+  "same_hit": "Hits do the same on average.",
+  "w_same": "Without it, hits do the same.",
+  "w_less": "Without it, {n} less a hit.",
+  "ac_more": "Foes need {n} more to hit you.",
+  "ac_less": "Foes need {n} less to hit you.",
+  "ac_same": "Your AC stays the same.",
+  "w_ac": "Without it, AC {ac}.",
+  "worth": "Worth {price} gp; sells for {sell}.",
+  "not_sale": "Not for sale: a quest item.",
+  "no_price": "No price: it cannot be sold.",
+  "gold_to": "Gold {gold} → {after}",
+  "short": "Gold {gold}: {n} short.",
+  "worn_sell": "Worn: take it off to sell it.",
+  "keys_do": "A {act}  B back",
+  "keys_buy": "A buy {price} gp  B back",
+  "keys_poor": "Not enough gold.  B back",
+  "keys_sell": "A sell for {price} gp  B back",
+  "keys_back": "B back",
+  "acts": {
+   "drink": "drink",
+   "wield": "wield",
+   "wear": "wear",
+   "off": "take off",
+   "read": "read"
+  }
+ },
+ "texts.items+": {
+  "look": "A: look  B: back",
+  "worn_mark": "E",
+  "count_mark": "x{n}"
+ },
+ "layouts.card": {
+  "note": "the item card the author approved (CK-42, CK-55, CK-121; docs/designs/item-views/C-flow-v2/08-dagger-card.png, the 256x192 screen at 4x): every number of the old card x1.25 for the 320x240 screen",
+  "ground": "#b8d890",
+  "panels": [
+   [
+    5,
+    5,
+    310,
+    48
+   ],
+   [
+    5,
+    58,
+    310,
+    50
+   ],
+   [
+    5,
+    113,
+    310,
+    62
+   ],
+   [
+    5,
+    180,
+    310,
+    55
+   ]
+  ],
+  "icon": [
+   17,
+   13
+  ],
+  "icon_scale": 2,
+  "name": [
+   62,
+   14
+  ],
+  "line": [
+   62,
+   31
+  ],
+  "facts": [
+   15,
+   65
+  ],
+  "gap": 12,
+  "cols": 36,
+  "head_y": 120,
+  "cols_x": [
+   15,
+   95,
+   195
+  ],
+  "rows_y": [
+   133,
+   145,
+   157
+  ],
+  "mark_x": 295,
+  "foot": [
+   [
+    15,
+    188
+   ],
+   [
+    15,
+    203
+   ],
+   [
+    15,
+    218
+   ]
+  ],
+  "up": "#308030",
+  "down": "#c03828"
+ },
+ "layouts.items+": {
+  "gap": 16,
+  "row_cols": 34,
+  "icon_dx": 8,
+  "icon_dy": -4,
+  "icons": {
+   "potion": "ui:potion",
+   "shield": "ui:shield"
+  }
+ },
+ "items.json use notes": {
+  "brass-key": {
+   "use_note": "It should open Father's old chest by my bed.",
+   "used_note": "It opened Father's chest. His gear is mine now."
+  },
+  "moonpetal-draught": {
+   "use_note": "Orwyn's moonpetal draught. He says I'll need it more than he will."
+  }
+ },
+ "srd ranges": {
+  "dagger": [
+   20,
+   60
+  ],
+  "handaxe": [
+   20,
+   60
+  ],
+  "light-hammer": [
+   20,
+   60
+  ],
+  "spear": [
+   20,
+   60
+  ],
+  "trident": [
+   20,
+   60
+  ],
+  "javelin": [
+   30,
+   120
+  ]
+ }
+}

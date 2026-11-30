@@ -1,0 +1,23 @@
+{"pack": 1, "chapter": "P", "title": "A Small Place",
+ "note": "A test pack for the walking cards (v2-walk-a, v2-walk-b): the Prologue's people, gates, locks and door lines on the exported maps. Not the compiled pack: the east gate opens on a flag here (road-open) and leads into Rowan's house, so a test can travel through an exit without a third map.",
+ "flags": ["storm-night", "morning", "road-open"],
+ "places": [
+  {"who": "elder-maren", "when": ["storm-night", "not:morning"], "at": null},
+  {"who": "elder-maren", "at": "brindlemere#maren-door", "facing": "down"},
+  {"who": "pella-thrushcombe", "at": "brindlemere#pond-bench", "facing": "left"}],
+ "talks": {},
+ "things": [
+  {"id": "lost-coin", "at": "brindlemere#reeds", "sprite": "ui:coin", "solid": false, "show": "not:morning", "says": []},
+  {"id": "old-chest", "at": "rowan-house#chest", "says": []}],
+ "scenes": {}, "triggers": [], "quests": {}, "journal": [],
+ "gates": [
+  {"map": "brindlemere", "exit": "east", "to": "rowan-house#door", "block": "east-gate", "until": "road-open",
+   "line": "Hmm... the Thornwood road. Brother Tobin's graveyard is in there, and the old crypt. Not a place to wander on my own."},
+  {"map": "brindlemere", "exit": "north", "until": "chapter-2", "line": "The north road. Father took this way, two winters ago. Days of walking, and I've nothing packed."},
+  {"map": "brindlemere", "exit": "south", "until": "chapter-2", "line": "Willowfen. Reeds, mud and midges... and worse, people say. No thank you."},
+  {"map": "brindlemere", "exit": "west", "until": "chapter-2", "line": "The coast road. Wreckers out that way, Pella says. And I'd never be back before dark."}],
+ "locks": [{"door": "rowan-house#door", "when": ["storm-night", "not:morning"], "line": "Listen to it out there. Orwyn's right: no one's going anywhere tonight."}],
+ "doors": {"*": {"line": {"new": "Nobody home."}}, "brindlemere#barn": {"line": {"new": "The barn is barred from inside."}}},
+ "lights": [{"map": "brindlemere", "when": ["storm-night", "not:morning"], "overlay": "storm"},
+            {"map": "rowan-house", "when": ["storm-night", "not:morning"], "overlay": "storm-indoor"}],
+ "encounters": [], "texts": {}}

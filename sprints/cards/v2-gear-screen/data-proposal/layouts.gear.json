@@ -1,0 +1,199 @@
+{
+  "gear": {
+    "note": "The Gear screen (card V2GS; board/designs/gear-v2, approved 29 Nov): Rowan in a 4 x 4 frame of the twelve places, Exiled Kingdoms' layout; on the right what in the bag fits the place under the cursor. slots[].at is [col, row] in cols/rows (px of each slot's top-left).",
+    "ground": "#101810",
+    "panel": [
+      4,
+      4,
+      312,
+      170
+    ],
+    "title": [
+      12,
+      12
+    ],
+    "frame": [
+      12,
+      24,
+      132,
+      136
+    ],
+    "frame_style": {
+      "fill": "#ece6d0",
+      "edge": "#a8b0a0",
+      "alpha": 1,
+      "radius": 2
+    },
+    "cols": [
+      16,
+      49,
+      82,
+      115
+    ],
+    "rows": [
+      28,
+      62,
+      96,
+      130
+    ],
+    "slot": 26,
+    "slot_empty": {
+      "fill": "#ece6d0",
+      "edge": "#a8b0a0",
+      "alpha": 1,
+      "radius": 2
+    },
+    "slot_full": {
+      "fill": "#f8f8e8",
+      "edge": "#587058",
+      "alpha": 1,
+      "radius": 2
+    },
+    "cursor": "#d8a020",
+    "cursor_pad": 2,
+    "icon_pad": 5,
+    "icons": {
+      "shield": "ui:shield"
+    },
+    "rowan": [
+      31,
+      40
+    ],
+    "rowan_scale": 2,
+    "start": [
+      3,
+      1
+    ],
+    "slots": [
+      {
+        "id": "head",
+        "at": [
+          0,
+          0
+        ]
+      },
+      {
+        "id": "armor",
+        "at": [
+          1,
+          0
+        ]
+      },
+      {
+        "id": "gloves",
+        "at": [
+          2,
+          0
+        ]
+      },
+      {
+        "id": "neck",
+        "at": [
+          3,
+          0
+        ]
+      },
+      {
+        "id": "shield",
+        "at": [
+          0,
+          1
+        ]
+      },
+      {
+        "id": "weapon",
+        "at": [
+          3,
+          1
+        ]
+      },
+      {
+        "id": "ring1",
+        "at": [
+          0,
+          2
+        ]
+      },
+      {
+        "id": "ring2",
+        "at": [
+          3,
+          2
+        ]
+      },
+      {
+        "id": "cloak",
+        "at": [
+          0,
+          3
+        ]
+      },
+      {
+        "id": "bracers",
+        "at": [
+          1,
+          3
+        ]
+      },
+      {
+        "id": "boots",
+        "at": [
+          2,
+          3
+        ]
+      },
+      {
+        "id": "belt",
+        "at": [
+          3,
+          3
+        ]
+      }
+    ],
+    "fits_at": [
+      156,
+      30
+    ],
+    "grid_cols": [
+      156,
+      188,
+      220,
+      252
+    ],
+    "grid_rows": [
+      44,
+      76
+    ],
+    "stats": [
+      [
+        156,
+        132
+      ],
+      [
+        156,
+        146
+      ]
+    ],
+    "strip": [
+      4,
+      178,
+      312,
+      58
+    ],
+    "lines": [
+      [
+        12,
+        186
+      ],
+      [
+        12,
+        200
+      ],
+      [
+        12,
+        218
+      ]
+    ],
+    "worn_mark": 5
+  }
+}

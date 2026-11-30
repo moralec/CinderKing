@@ -1,0 +1,5 @@
+[
+ {"id": "chunk-761", "file": "chunk-761.md", "feature": "engine-v2", "integration": false, "title": "core/shop-rules.js: whole-gp prices and packs (packPrice; wares and buy with a pack)", "touches": ["core/shop-rules.js"], "test": "node plans/v2-shop-packs/tests/step-761.mjs"},
+ {"id": "chunk-762", "file": "chunk-762.md", "feature": "engine-v2", "integration": false, "title": "pages/shop.js: a pack's row says \"Name (xN)\"; buying gives the whole pack", "touches": ["pages/shop.js"], "test": "node plans/v2-shop-packs/tests/step-762.mjs"},
+ {"id": "chunk-763", "file": "chunk-763.md", "feature": "engine-v2", "integration": false, "title": "data/shops.json: Mabel's torches and rations in packs (and the data check reads a pack)", "touches": ["data/shops.json", "test/data-check.mjs"], "test": "node plans/v2-shop-packs/tests/step-763.mjs"}
+]

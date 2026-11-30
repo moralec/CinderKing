@@ -1,0 +1,7 @@
+{"layouts": 1,
+ "parts": {"panel": {"fill": "#203020", "alpha": 0.85, "edge": "#587058", "radius": 3},
+           "back": "#101810", "ink": "#f8f8e8", "row": 12, "cursor": "> ", "blank": "  ", "more_up": "^", "more_down": "v"},
+ "hud": {"left": {"panel": [4, 4, 112, 34], "heart": [9, 9], "hp": [20, 10, 90, 6], "star": [9, 23], "level": [20, 22],
+                  "xp": {"y": 25, "h": 4, "gap": 5, "right": 110}},
+         "right": {"right": 4, "y": 4, "h": 34, "pad": 22, "pin": [5, 9], "coin": [5, 23], "name": [16, 8], "gold": [16, 22]},
+         "inks": {"hp": "#58a048", "hp_low": "#c84830", "low": 0.3, "xp": "#58a0d8", "text": "#f8f8e8", "gold": "#f8e070"}}}

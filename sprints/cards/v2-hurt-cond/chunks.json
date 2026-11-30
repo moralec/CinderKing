@@ -1,0 +1,1 @@
+[{"id": "chunk-905", "file": "chunk-905.md", "feature": "engine-v2", "integration": false, "title": "core/cond.js: the condition word hurt (HP below max HP)", "touches": ["core/cond.js"], "test": "node plans/v2-hurt-cond/tests/step-905.mjs"}]

@@ -1,0 +1,3 @@
+[
+ {"id": "chunk-355", "file": "chunk-355.md", "feature": "paint", "integration": false, "title": "assets/paint/highmarrow.png + highmarrow-over.png (copies, replaced): Highmarrow's rows of houses in twelve designs", "touches": ["assets/paint/highmarrow.png", "assets/paint/highmarrow-over.png"], "test": "node plans/ck133-highmarrow-variety/tests/chunk-355.mjs"}
+]

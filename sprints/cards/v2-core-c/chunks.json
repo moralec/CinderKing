@@ -1,0 +1,10 @@
+[
+ {"id": "chunk-420", "file": "chunk-420.md", "feature": "engine-v2", "integration": false, "title": "core/textfit.js part 1: lay words out as rows (rows)", "touches": ["core/textfit.js"], "test": "node plans/v2-core-c/tests/step-420.mjs"},
+ {"id": "chunk-421", "file": "chunk-421.md", "feature": "engine-v2", "integration": false, "title": "core/textfit.js part 2: does a page fit the box (fitPage)", "touches": ["core/textfit.js"], "test": "node plans/v2-core-c/tests/step-421.mjs"},
+ {"id": "chunk-422", "file": "chunk-422.md", "feature": "engine-v2", "integration": false, "title": "core/shop-rules.js part 1: the wares and the selling price", "touches": ["core/shop-rules.js"], "test": "node plans/v2-core-c/tests/step-422.mjs"},
+ {"id": "chunk-423", "file": "chunk-423.md", "feature": "engine-v2", "integration": false, "title": "core/shop-rules.js part 2: buy and sell", "touches": ["core/shop-rules.js"], "test": "node plans/v2-core-c/tests/step-423.mjs"},
+ {"id": "chunk-424", "file": "chunk-424.md", "feature": "engine-v2", "integration": false, "title": "core/rng.js: every number equally likely (fix)", "touches": ["core/rng.js"], "test": "node plans/v2-core-c/tests/step-424.mjs"},
+ {"id": "chunk-425", "file": "chunk-425.md", "feature": "engine-v2", "integration": false, "title": "core/battle-rules.js part 1: a new fight and an attack (newFight, act)", "touches": ["core/battle-rules.js"], "test": "node plans/v2-core-c/tests/step-425.mjs"},
+ {"id": "chunk-426", "file": "chunk-426.md", "feature": "engine-v2", "integration": false, "title": "core/battle-rules.js part 2: a drink and running away", "touches": ["core/battle-rules.js"], "test": "node plans/v2-core-c/tests/step-426.mjs"},
+ {"id": "chunk-427", "file": "chunk-427.md", "feature": "engine-v2", "integration": false, "title": "core/battle-rules.js part 3: the spoils and the balance check (spoils, simulate)", "touches": ["core/battle-rules.js"], "test": "node plans/v2-core-c/tests/step-427.mjs"}
+]

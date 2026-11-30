@@ -1,0 +1,5 @@
+[
+ {"id": "chunk-357", "file": "chunk-357.md", "feature": "items", "integration": false, "title": "js/packpage.js: A on Items with an empty bag says \"The bag is empty.\" instead of blanking the screen", "touches": ["js/packpage.js"], "test": "node plans/ck141-bag-fixes/tests/chunk-357.mjs"},
+ {"id": "chunk-358", "file": "chunk-358.md", "feature": "items", "integration": false, "title": "js/itemslist.js: the Items list keeps its cream panel (the glyphs get their own layer)", "touches": ["js/itemslist.js"], "test": "node plans/ck141-bag-fixes/tests/chunk-358.mjs"},
+ {"id": "chunk-359", "file": "chunk-359.md", "feature": "items", "integration": false, "title": "js/gearpage.js: the Gear page shows Rowan as he looks now (his outfit sheet), not the old dungeon figure", "touches": ["js/gearpage.js"], "test": "node plans/ck141-bag-fixes/tests/chunk-359.mjs"}
+]

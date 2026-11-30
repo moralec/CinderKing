@@ -1,0 +1,86 @@
+{
+ "note": "The Hollow Crypt, floor 1 (CK-74 Hollow Crypt Redesign V2.0, author 25 Nov: 'could be wired in right away; the layout will stay as is'). The 24 x 16 grid of the map machine's picture art/machine/out/crypt-f1/r02 ('.' floor, 'G' rubble where the dead attack, 'T' solid: walls, coffins, the throne, pillars); legend: the tiles the letters stand for; warps: the stair up (11,2 and 12,2) back to Thornwood; arrive: where every way into the crypt lands; move: every crypt position the game used on the old 17 x 12 room -> its place on the new floor (the Gravecaller in front of his throne, the vial in the chest of the east alcove, the old way out -> the stair up); closed: the stairs down (floor 2 is not built yet), a line instead of a warp.",
+ "rows": [
+  "TTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTT..TTTTTTTTTTT",
+  "T..TTTTTT..........T.TTT",
+  "T..TT..TT..........T...T",
+  "TT.TT.TTTTT..TTTTTTTT.TT",
+  "T........T....TGGGGGGGGT",
+  "T..TT.TT.......GGGGGGGGT",
+  "T.TTT.TT.......GGGGGGGGT",
+  "T..TT.TT.T....TGGGGGGGGT",
+  "TTTTTTTTTTT..TTTTTTT.TTT",
+  "TT.....................T",
+  "T..................TTT.T",
+  "T..................T.T.T",
+  "T....................T.T",
+  "TTTTTTTTTTTTTTTTTTTTTTTT"
+ ],
+ "legend": {
+  "T": {
+   "g": 109,
+   "d": 40,
+   "solid": 1
+  },
+  "G": {
+   "g": 109,
+   "d": 24,
+   "grass": 1
+  }
+ },
+ "warps": [
+  {
+   "x": 11,
+   "y": 2,
+   "to": "forest",
+   "tx": 27,
+   "ty": 14,
+   "facing": "down"
+  },
+  {
+   "x": 12,
+   "y": 2,
+   "to": "forest",
+   "tx": 27,
+   "ty": 14,
+   "facing": "down"
+  }
+ ],
+ "arrive": {
+  "x": 11,
+  "y": 3,
+  "facing": "down"
+ },
+ "move": {
+  "8,3": [
+   5,
+   4
+  ],
+  "14,7": [
+   21,
+   3
+  ],
+  "8,11": [
+   11,
+   2
+  ]
+ },
+ "closed": [
+  {
+   "x": 20,
+   "y": 13,
+   "pages": [
+    "The stairs go down into the dark. Not yet."
+   ]
+  },
+  {
+   "x": 20,
+   "y": 14,
+   "pages": [
+    "The stairs go down into the dark. Not yet."
+   ]
+  }
+ ]
+}

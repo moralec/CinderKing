@@ -1,0 +1,17 @@
+{
+ "font": "Press Start 2P (SIL Open Font License 1.1), as a bitmap",
+ "width": 8,
+ "height": 8,
+ "chars": " !\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~…—–‘’“”•▶→←↑↓éèàçêëïôöüñáíóú·×♥★",
+ "charsPerRow": 16,
+ "spacing": {
+  "x": 0,
+  "y": 0
+ },
+ "offset": {
+  "x": 0,
+  "y": 0
+ },
+ "lineSpacing": 2,
+ "lineHeight": 10
+}

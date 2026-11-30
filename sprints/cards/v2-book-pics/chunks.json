@@ -1,0 +1,1 @@
+[{"id": "chunk-862", "file": "chunk-862.md", "feature": "engine-v2", "integration": false, "title": "pages/reader.js: a book opened from the shelf loads its own pictures", "touches": ["pages/reader.js"], "test": "node plans/v2-book-pics/tests/step-862.mjs"}]

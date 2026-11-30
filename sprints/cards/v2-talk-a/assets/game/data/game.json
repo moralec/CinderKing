@@ -1,0 +1,6 @@
+{"game": 1, "title": "The Cinder King", "save": 2,
+ "start": {"at": "brindlemere#rowan", "facing": "down", "home": "rowan-house#bedside", "gold": 15,
+           "hero": {"name": "Rowan", "cls": "Ranger", "stats": {"str": 16, "dex": 14, "con": 15, "int": 9, "wis": 13, "cha": 11}}},
+ "files": {"cast": "data/cast.json", "layouts": "data/layouts.json"},
+ "maps": ["brindlemere"],
+ "packs": []}

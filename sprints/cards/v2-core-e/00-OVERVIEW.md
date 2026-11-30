@@ -1,0 +1,3 @@
+# Engine v2, card E: the story core, what is true now (steps 460-467)
+
+Eight steps write `core/story.js` (APPENDIX-D page D5): from a chapter pack (APPENDIX-A section A4) it picks the talk, replies, plain line, things, people, gates, locks, light, journal, encounter and triggers that are true for the current state, with one rule (the first true entry wins). It never changes the state. It uses `cond` from `core/cond.js` and `isUsed`, `questStatus` from `core/state.js`. The tests use a small hand-made Prologue pack (plans/v2-core-e/assets/prologue-pack.json, from APPENDIX-C and story/sheets/P.json) and the Prologue's story states (prologue-states.json). Write only the file each step names.

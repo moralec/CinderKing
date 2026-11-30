@@ -1,0 +1,1 @@
+[{"id": "chunk-899", "file": "chunk-899.md", "feature": "engine-v2", "integration": false, "title": "pages/itemcard.js: the item card v3 look (ochre parchment, header, Story that scrolls, Characteristics, Special features; money line only in a shop; no keys line)", "touches": ["pages/itemcard.js"], "test": "node plans/v2-item-card-v3/tests/step-899.mjs"}]

@@ -1,0 +1,3 @@
+[
+ {"id": "chunk-360", "file": "chunk-360.md", "feature": "people", "integration": false, "title": "assets/people/rowan.png + rowan-0..7.png (copies, replaced): Rowan v3 drawn by Retro Diffusion like the other characters, one look in all nine sheets", "touches": ["assets/people/rowan.png", "assets/people/rowan-0.png", "assets/people/rowan-1.png", "assets/people/rowan-2.png", "assets/people/rowan-3.png", "assets/people/rowan-4.png", "assets/people/rowan-5.png", "assets/people/rowan-6.png", "assets/people/rowan-7.png"], "test": "node plans/ck143-rowan-face/tests/chunk-360.mjs"}
+]

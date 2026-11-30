@@ -1,0 +1,166 @@
+{
+ "note": "Highmarrow V2.0 (card CK-75, author 25 Nov: \"Yes let's go with this\"): the 64 x 48 hill town of the map machine run highmarrow/r13. rows: '.' open, 'T' solid, 'D' a door. move: 'x,y' on the old 24 x 16 zone -> [x, y] here. closed: the three roads that no longer reach Highmarrow (author: one road up, from the south).",
+ "rows": [
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTT.............TTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTT...TTTTTTTTTTTTTTTTTTT...TTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTT..TTTTTTTTTTTTTTTTTTTTTTTTTTTTT..TTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTT..TTTTTTTT...................TTTTTTTT..TTTTTTTTTTTTT",
+  "TTTTTTTTTT.TTTTTT.............................TTTTTT.TTTTTTTTTTT",
+  "TTTTTTTTTTTTTT...................................TTTTT.TTTTTTTTT",
+  "TTTTTTTTTTT............TTTTTTTTTTTTTTTTTTTTTTTT.....TTT.TTTTTTTT",
+  "TTTTTTTTT....TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT.......TTTTTTTTTT",
+  "TTTTTTTT.....TTTDTTTTTT....TTTTTTTTTT.......TTTTTTT....TTTTTTTTT",
+  "TTTTT.T....................TTTTTTTTTT.......TTTTTTT......TTTTTTT",
+  "TTTTTTT................................TTTT.TTTTTTT.......TTTTTT",
+  "TTTTTT..........TTTTTTTTTT.............TTDT.TTTTTTT.TTTT...TTTTT",
+  "TTTTT.TTTTTTTTTTTTTTTTTTTTTTTTTTTTTT................TTTT...TTTTT",
+  "TTTTT.TTTTTTTTTT..........TTTDTTTDTT.......................TTTTT",
+  "TTTTT...................................TT.....TT.........TTTTTT",
+  "TTTTTT....................................................TTTTTT",
+  "TTTTTTT.TTTTTT....TTTTTTTTTT........................TTTT.TTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTT........................TTTTTTTTTTTT",
+  "TTTTTTTTT.....TTTT.....................................TTTTTTTTT",
+  "TTTTTTTTTTT...........................................TTTTTTTTTT",
+  "TTTTTTTTTTTTT.......................................TTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTT....TTTTTTTTTT...................TTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTT...............TTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTT..TTT..TT....TTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT..TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT..TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT..TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT..TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT....TTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT........T..TTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT......TTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT..TTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT..TTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT..TTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT..TTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT..TTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT..TTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT..TTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT..TTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT......TTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT.........TTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT...TTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT..TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT..TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT"
+ ],
+ "legend": {
+  ".": {
+   "g": 0
+  },
+  "T": {
+   "g": 0,
+   "solid": 1
+  },
+  "D": {
+   "g": 0
+  }
+ },
+ "exits": {
+  "north": null,
+  "east": null,
+  "south": {
+   "x": 31,
+   "y": 47
+  },
+  "west": null
+ },
+ "south": [
+  {
+   "x": 31,
+   "y": 47
+  },
+  {
+   "x": 32,
+   "y": 47
+  }
+ ],
+ "arrive": {
+  "x": 31,
+  "y": 46,
+  "facing": "up"
+ },
+ "spawn": {
+  "x": 31,
+  "y": 24
+ },
+ "move": {
+  "10,6": [
+   16,
+   12
+  ],
+  "6,6": [
+   33,
+   17
+  ],
+  "17,6": [
+   29,
+   17
+  ],
+  "20,6": [
+   41,
+   15
+  ],
+  "10,7": [
+   16,
+   13
+  ],
+  "6,7": [
+   33,
+   18
+  ],
+  "17,7": [
+   29,
+   18
+  ],
+  "20,7": [
+   41,
+   16
+  ],
+  "18,7": [
+   38,
+   19
+  ],
+  "12,8": [
+   31,
+   24
+  ],
+  "9,11": [
+   30,
+   22
+  ],
+  "15,5": [
+   34,
+   22
+  ]
+ },
+ "closed": [
+  {
+   "zone": "hollowhorn-hills",
+   "exits": {
+    "south": "Highmarrow's cliffs drop away below. The only road up is from the south, through Thornwood."
+   },
+   "until": "never"
+  },
+  {
+   "zone": "larkspur-fields",
+   "exits": {
+    "east": "The rock of Highmarrow rises sheer out of the fields. No way up from here: the road climbs from the south."
+   },
+   "until": "never"
+  },
+  {
+   "zone": "gallows-heath",
+   "exits": {
+    "west": "Sheer rock, and Highmarrow on top of it, out of reach. The road up starts in the south, by Thornwood."
+   },
+   "until": "never"
+  }
+ ]
+}

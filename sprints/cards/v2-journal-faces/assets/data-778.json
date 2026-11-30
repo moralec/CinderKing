@@ -1,0 +1,16 @@
+{
+ "texts.journal+": {"back": "B: back", "now": "Where I am"},
+ "layouts.journal": {
+  "note": "the journal the author approved (CK-80, docs/designs/menus/quest-suggested-v3.png: the old 256x192 screen at 3x) x1.25 for the 320x240 screen; titles and headings in the approved brown (author, 27 Nov: \"brown is approved\"); the frame round the chosen face in the mock-up's red",
+  "back": "#203020",
+  "panel": [5, 5, 310, 230],
+  "title": [15, 14],
+  "back_key": {"right": 304, "y": 14},
+  "faces": {"x": 14, "y": 34, "step": 38, "size": 32, "scale": 0.5, "pad": 2, "max": 7, "faded": 0.4},
+  "frame_ink": "#a03028",
+  "rule": [15, 75, 290, 1],
+  "heading": {"square": [15, 87, 6, 6], "at": [28, 86]},
+  "title_ink": "#8a4a1c",
+  "x": 15, "y": 106, "row": 12, "cols": 36, "visible": 10, "indent": 8
+ }
+}

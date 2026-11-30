@@ -1,0 +1,5 @@
+[
+ {"id": "chunk-778", "file": "chunk-778.md", "feature": "engine-v2", "integration": false, "title": "data: the journal's words and numbers (faces, the rule, the heading, the summary)", "touches": ["data/texts.json", "data/layouts.json"], "test": "node plans/v2-journal-faces/tests/step-778.mjs"},
+ {"id": "chunk-779", "file": "chunk-779.md", "feature": "engine-v2", "integration": false, "title": "pages/menu.js: the journal as a book: a row of faces, Left and Right, the quest page (openJournal part 1 of 2)", "touches": ["pages/menu.js"], "test": "node plans/v2-journal-faces/tests/step-779.mjs"},
+ {"id": "chunk-780", "file": "chunk-780.md", "feature": "engine-v2", "integration": false, "title": "pages/menu.js: Rowan's own page (\"Where I am\"), the journal opens on the quest in hand, Up and Down scroll (openJournal part 2 of 2)", "touches": ["pages/menu.js"], "test": "node plans/v2-journal-faces/tests/step-780.mjs"}
+]

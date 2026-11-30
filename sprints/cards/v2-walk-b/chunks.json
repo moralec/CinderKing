@@ -1,0 +1,9 @@
+[
+ {"id": "chunk-540", "file": "chunk-540.md", "feature": "engine-v2", "integration": false, "title": "systems/walk.js part 1a: entering a map (enter, refresh, busy, mode)", "touches": ["systems/walk.js"], "test": "node plans/v2-walk-b/tests/step-540.mjs"},
+ {"id": "chunk-541", "file": "chunk-541.md", "feature": "engine-v2", "integration": false, "title": "systems/walk.js part 1b: the arrow keys: steps, doors, roads and gates", "touches": ["systems/walk.js"], "test": "node plans/v2-walk-b/tests/step-541.mjs"},
+ {"id": "chunk-542", "file": "chunk-542.md", "feature": "engine-v2", "integration": false, "title": "pages/parts.js part 1: group, panel, label, bar", "touches": ["pages/parts.js"], "test": "node plans/v2-walk-b/tests/step-542.mjs"},
+ {"id": "chunk-543", "file": "chunk-543.md", "feature": "engine-v2", "integration": false, "title": "pages/parts.js part 2: pictures (icon, portrait, sprite)", "touches": ["pages/parts.js"], "test": "node plans/v2-walk-b/tests/step-543.mjs"},
+ {"id": "chunk-544", "file": "chunk-544.md", "feature": "engine-v2", "integration": false, "title": "pages/parts.js part 3: a list with a cursor", "touches": ["pages/parts.js"], "test": "node plans/v2-walk-b/tests/step-544.mjs"},
+ {"id": "chunk-545", "file": "chunk-545.md", "feature": "engine-v2", "integration": false, "title": "pages/hud.js part 1: the HUD's left panel (createHud)", "touches": ["pages/hud.js"], "test": "node plans/v2-walk-b/tests/step-545.mjs"},
+ {"id": "chunk-546", "file": "chunk-546.md", "feature": "engine-v2", "integration": false, "title": "pages/hud.js part 2: the HUD's right panel", "touches": ["pages/hud.js"], "test": "node plans/v2-walk-b/tests/step-546.mjs"}
+]

@@ -1,0 +1,8 @@
+[
+ {"id": "chunk-401", "file": "chunk-401.md", "feature": "screen", "integration": false, "title": "js/hud.js: the HUD's first panel: HP as a bar, the level with an XP bar (top left)", "touches": ["index.html", "js/hud.js"], "test": "node plans/ck161b-hud/tests/chunk-401.mjs"},
+ {"id": "chunk-402", "file": "chunk-402.md", "feature": "screen", "integration": false, "title": "js/hud.js: the top right panel: a pin and the place's name, and under it a coin and the gold", "touches": ["js/hud.js"], "test": "node plans/ck161b-hud/tests/chunk-402.mjs"},
+ {"id": "chunk-403", "file": "chunk-403.md", "feature": "screen", "integration": false, "title": "js/screen.js, js/hud.js: the map fills the screen; the old status strip goes", "touches": ["js/hud.js", "js/screen.js"], "test": "node plans/ck161b-hud/tests/chunk-403.mjs"},
+ {"id": "chunk-404", "file": "chunk-404.md", "feature": "screen", "integration": false, "title": "js/talkbox.js: the whole portrait in the conversation box (64 x 64)", "touches": ["js/talkbox.js"], "test": "node plans/ck161b-hud/tests/chunk-404.mjs"},
+ {"id": "chunk-405", "file": "chunk-405.md", "feature": "screen", "integration": false, "title": "js/partysheet.js: the character sheet with Rowan's portrait, even margins, the coin", "touches": ["js/partysheet.js"], "test": "node plans/ck161b-hud/tests/chunk-405.mjs"},
+ {"id": "chunk-406", "file": "chunk-406.md", "feature": "screen", "integration": false, "title": "js/outfit.js: Rowan in battle is drawn from his own sheet, facing the foe", "touches": ["js/outfit.js"], "test": "node plans/ck161b-hud/tests/chunk-406.mjs"}
+]

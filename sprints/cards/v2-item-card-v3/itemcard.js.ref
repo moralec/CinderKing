@@ -1,0 +1,158 @@
+// pages/itemcard.js — the item card page (step 774; v3 look, step 899: board/designs/item-card-v2, approved 28 Nov)
+// Named exports only. Draws only through the engine object. Pure engine code.
+// The v3 card: white boxes floating on ochre parchment, the item books' reds for the name and the headings. A header (picture, name,
+// kind) and three boxes only: Story (the item's own words, in the world's voice; up/down scroll it when it is longer than its box),
+// Characteristics (the D&D numbers), Special features (only when the item has one). No keys line (A selects, B goes back); the money
+// line only in a shop (buy, sell).
+import { group, panel, label } from './parts.js';
+import { card, facts } from '../core/itemfacts.js';
+
+/** Replace {k} placeholders in s with String(v). */
+function fill(s, v) {
+  return s.replace(/\{(\w+)\}/g, (_, k) => String(v[k]));
+}
+
+/** Words into rows of at most `cols` letters; a word longer than a row is cut. '\n' starts a new row. */
+function wrap(text, cols) {
+  const out = [];
+  for (const para of String(text).split('\n')) {
+    let row = '';
+    for (const word of para.split(' ').filter((w) => w.length > 0)) {
+      let w = word;
+      while (w.length > cols) { if (row) { out.push(row); row = ''; } out.push(w.slice(0, cols)); w = w.slice(cols); }
+      if (!w) continue;
+      if (row === '') row = w;
+      else if (row.length + 1 + w.length <= cols) row += ' ' + w;
+      else { out.push(row); row = w; }
+    }
+    out.push(row);
+  }
+  while (out.length && out[out.length - 1] === '') out.pop();
+  return out;
+}
+
+/**
+ * Open the item card page.
+ * @param {any} engine
+ * @param {{id:string, ctx?:string, price?:number, pack?:number}} args
+ * ctx 'look' (step 880): the card only shows the thing (as from the bag); A and B both close it, resolving false.
+ * ctx 'bag': A does the thing (wear, drink ...) when it can, resolving true. ctx 'buy' / 'sell': A buys / sells when it can.
+ * @returns {Promise<boolean>} true when A did the thing, false when B went back
+ */
+export async function openItemCard(engine, { id, ctx = 'bag', price, pack = 1 }) {
+  // Compute what to draw — rejects before anything is pushed/drawn. `pack`: a shop's pack ("Torch (x10)"), named so on the card.
+  const lookOnly = ctx === 'look';
+  const C = engine.content;
+  const c = card(id, engine.state, C, lookOnly ? 'bag' : ctx, price, pack);
+  if (lookOnly) c.can = false;
+  const item = C.items[id];
+  const shop = ctx === 'buy' || ctx === 'sell';
+
+  const L = C.layouts.card3;
+  const T = C.texts.card3;
+  const TC = C.texts.card;
+  const W = engine.config.SCREEN.W;
+  const H = engine.config.SCREEN.H;
+
+  // The line under the name: in a shop the card's own line (kind and price); elsewhere the kind only (no price outside a shop)
+  let kindLine = c.line;
+  if (!shop) {
+    const noPrice = { ...C, items: { ...C.items, [id]: { ...item, cost_gp: undefined } } };
+    kindLine = facts(id, engine.state, noPrice).line;
+  }
+
+  // Story: the item's own `story`; before one is written, its description and, for a letter, its written words
+  let story = item.story;
+  if (typeof story !== 'string' || story === '') {
+    story = [item.desc, typeof item.read === 'string' && item.read !== '' ? fill(T.reads, { text: item.read }) : null].filter(Boolean).join(' ');
+  }
+  // Characteristics: the D&D numbers of a weapon, armour, shield or potion; for anything else its weight when it has one
+  const numbered = ['weapon', 'armor', 'shield'].includes(item.kind) || (item.kind === 'potion' && item.effect && item.effect.heal);
+  let chars = numbered ? c.facts.slice() : [];
+  if (!numbered && typeof item.weight === 'number' && item.weight > 0) chars = [fill(TC.weighs, { lb: item.weight })];
+  // Special features: the item's `special` (one line or a list); a quest item says so when it has none of its own
+  let special = item.special;
+  if (typeof special === 'string') special = [special];
+  if (!Array.isArray(special) || special.length === 0) special = item.quest ? [T.quest_special] : [];
+
+  // Page contract: push mode, hide HUD
+  const mode = { name: 'page:card', press() {} };
+  engine.input.push(mode);
+  if (engine.hud) engine.hud.show(false);
+
+  const g = group();
+  const style = L.box;
+
+  // 1. The parchment ground and the header: picture, name (red), kind
+  g.add(engine.draw.rect('page', 0, 0, W, H, parseInt(L.ground.slice(1), 16), 1));
+  g.add(panel(engine, L.header, { style }));
+  if (c.icon !== null) {
+    const colon = c.icon.indexOf(':');
+    const url = 'assets/' + c.icon.slice(0, colon) + '/' + c.icon.slice(colon + 1) + '.png';
+    // A picture that fails to load leaves the card without it (the mode is pushed already: a rejection would leave it stuck).
+    let loaded = true;
+    try { await engine.screen.loadImage(c.icon, url); } catch (e) { loaded = false; }
+    if (loaded) g.add(engine.draw.image('page', c.icon, L.icon[0], L.icon[1], { scale: L.icon_scale }));
+  }
+  g.add(label(engine, L.name, c.name, { ink: L.name_ink }));
+  g.add(label(engine, L.line, kindLine, { ink: L.soft }));
+
+  // 2. The boxes, from the bottom up: Special features, Characteristics; Story takes what is left above them
+  const boxH = (n) => L.box_pad + n * L.row;   // the mockup's 26 + 11 a row
+  const heading = (x, y, w, h, word) => {
+    g.add(panel(engine, [x, y, w, h], { style }));
+    g.add(label(engine, [x + L.pad_x, y + L.head_y], word, { ink: L.head_ink }));
+    g.add(engine.draw.rect('page', x + L.pad_x, y + L.rule_y, w - 2 * L.pad_x, 1, parseInt(L.rule_ink.slice(1), 16), 1));
+  };
+  const writeRows = (x, y, list) => list.forEach((r, i) => { if (r !== '') g.add(label(engine, [x + L.pad_x, y + L.first_row + i * L.row], r, { ink: L.ink })); });
+  let bottom = L.bottom;
+  const specialRows = special.flatMap((s) => wrap(s, L.cols));
+  if (specialRows.length) {
+    const h = boxH(specialRows.length), y = bottom - h;
+    heading(L.x, y, L.w, h, T.special); writeRows(L.x, y, specialRows); bottom = y - L.between;
+  }
+  const charRows = chars.flatMap((s) => wrap(s, L.cols));
+  if (charRows.length) {
+    const h = boxH(charRows.length), y = bottom - h;
+    heading(L.x, y, L.w, h, T.chars); writeRows(L.x, y, charRows); bottom = y - L.between;
+  }
+  const sy = L.story_y, sh = bottom - sy;
+  heading(L.x, sy, L.w, sh, T.story);
+  const storyRows = wrap(story, L.cols);
+  const fit = Math.max(1, Math.floor((sh - L.first_row - L.foot_pad) / L.row) + 1);
+  let top = 0;
+  const sg = group();     // the story's rows and marks, drawn again when it scrolls
+  function drawStory() {
+    sg.destroy();
+    storyRows.slice(top, top + fit).forEach((r, i) => { if (r !== '') sg.add(label(engine, [L.x + L.pad_x, sy + L.first_row + i * L.row], r, { ink: L.ink })); });
+    if (top > 0) sg.add(label(engine, [L.more_x, sy + L.first_row], C.layouts.parts.more_up, { ink: L.soft }));
+    if (top + fit < storyRows.length) sg.add(label(engine, [L.more_x, sy + L.first_row + (fit - 1) * L.row], C.layouts.parts.more_down, { ink: L.soft }));
+  }
+  drawStory();
+
+  // 3. In a shop only: the money line ("15 gp → 14 gp"; red when short)
+  if (shop && c.money) g.add(label(engine, L.money, c.money, { ink: c.red ? L.short_ink : L.ink }));
+
+  function close() {
+    sg.destroy();
+    g.destroy();
+    engine.input.pop(mode);
+    if (engine.input.top() && engine.input.top().name === 'walk' && engine.hud) engine.hud.show(true);
+  }
+
+  return new Promise((resolve) => {
+    mode.press = function (action) {
+      if (action === 'up' || action === 'down') {
+        const next = Math.max(0, Math.min(storyRows.length - fit, top + (action === 'down' ? 1 : -1)));
+        if (next !== top) { top = next; drawStory(); }
+        return;
+      }
+      if (action === 'a') {
+        if (lookOnly) { close(); resolve(false); return; }
+        if (c.can) { close(); resolve(true); }
+        return;
+      }
+      if (action === 'b') { close(); resolve(false); }
+    };
+  });
+}

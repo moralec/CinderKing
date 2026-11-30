@@ -1,0 +1,324 @@
+{
+ "note": "Shared cases for the condition checker (engine v2 DESIGN 5.1): run by game-v2/core/cond.js (Node) and tools/story/conds.py (Python) so they cannot drift. states: named states; quests: the pack's quests; cases: a state name, a when (string, list or null) and the answer; bad: strings that must throw.",
+ "states": {
+  "base": {
+   "flags": [
+    "storm-night",
+    "chest-opened"
+   ],
+   "quests": {
+    "lost-things": {
+     "stage": 2,
+     "done": false
+    },
+    "cellar-rats": {
+     "stage": 0,
+     "done": false
+    },
+    "old-errand": {
+     "stage": 3,
+     "done": true
+    },
+    "the-restless-crypt": {
+     "stage": 1,
+     "done": false
+    }
+   },
+   "used": [
+    "oak-shield"
+   ],
+   "gold": 15,
+   "bag": {
+    "brass-key": 1
+   },
+   "hero": {
+    "worn": {
+     "weapon": "rapier"
+    }
+   }
+  },
+  "empty": {
+   "flags": [],
+   "quests": {},
+   "used": [],
+   "gold": 0,
+   "bag": {},
+   "hero": {
+    "worn": {}
+   }
+  }
+ },
+ "quests": {
+  "lost-things": {
+   "kind": "side",
+   "chapter": 0
+  },
+  "cellar-rats": {
+   "kind": "side",
+   "chapter": 0
+  },
+  "old-errand": {
+   "kind": "side",
+   "chapter": 0
+  },
+  "the-restless-crypt": {
+   "kind": "main",
+   "chapter": 1
+  },
+  "bells-maker": {
+   "kind": "main",
+   "chapter": 2
+  }
+ },
+ "cases": [
+  {
+   "state": "base",
+   "when": "storm-night",
+   "want": true,
+   "note": ""
+  },
+  {
+   "state": "base",
+   "when": "morning",
+   "want": false,
+   "note": ""
+  },
+  {
+   "state": "base",
+   "when": "done:old-errand",
+   "want": true,
+   "note": ""
+  },
+  {
+   "state": "base",
+   "when": "done:lost-things",
+   "want": false,
+   "note": ""
+  },
+  {
+   "state": "base",
+   "when": "active:lost-things",
+   "want": true,
+   "note": ""
+  },
+  {
+   "state": "base",
+   "when": "active:old-errand",
+   "want": false,
+   "note": ""
+  },
+  {
+   "state": "base",
+   "when": "active:cellar-rats",
+   "want": true,
+   "note": ""
+  },
+  {
+   "state": "base",
+   "when": "active:nope",
+   "want": false,
+   "note": ""
+  },
+  {
+   "state": "base",
+   "when": "stage:lost-things:2",
+   "want": true,
+   "note": ""
+  },
+  {
+   "state": "base",
+   "when": "stage:lost-things:1-3",
+   "want": true,
+   "note": ""
+  },
+  {
+   "state": "base",
+   "when": "stage:lost-things:3",
+   "want": false,
+   "note": ""
+  },
+  {
+   "state": "base",
+   "when": "stage:lost-things:3-4",
+   "want": false,
+   "note": ""
+  },
+  {
+   "state": "base",
+   "when": "stage:old-errand:3",
+   "want": false,
+   "note": ""
+  },
+  {
+   "state": "base",
+   "when": "stage:cellar-rats:0",
+   "want": true,
+   "note": ""
+  },
+  {
+   "state": "base",
+   "when": "chapter-1",
+   "want": true,
+   "note": ""
+  },
+  {
+   "state": "base",
+   "when": "chapter-2",
+   "want": false,
+   "note": ""
+  },
+  {
+   "state": "base",
+   "when": "not:morning",
+   "want": true,
+   "note": ""
+  },
+  {
+   "state": "base",
+   "when": "not:storm-night",
+   "want": false,
+   "note": ""
+  },
+  {
+   "state": "base",
+   "when": "not:not:storm-night",
+   "want": true,
+   "note": ""
+  },
+  {
+   "state": "base",
+   "when": "has:brass-key",
+   "want": true,
+   "note": ""
+  },
+  {
+   "state": "base",
+   "when": "has:rapier",
+   "want": true,
+   "note": ""
+  },
+  {
+   "state": "base",
+   "when": "has:shield",
+   "want": false,
+   "note": ""
+  },
+  {
+   "state": "base",
+   "when": "used:oak-shield",
+   "want": true,
+   "note": ""
+  },
+  {
+   "state": "base",
+   "when": "used:moonpetal-bottle",
+   "want": false,
+   "note": ""
+  },
+  {
+   "state": "base",
+   "when": "armed",
+   "want": true,
+   "note": ""
+  },
+  {
+   "state": "base",
+   "when": "gold:15",
+   "want": true,
+   "note": ""
+  },
+  {
+   "state": "base",
+   "when": "gold:16",
+   "want": false,
+   "note": ""
+  },
+  {
+   "state": "base",
+   "when": "gold:0",
+   "want": true,
+   "note": ""
+  },
+  {
+   "state": "base",
+   "when": null,
+   "want": true,
+   "note": "no condition is true"
+  },
+  {
+   "state": "base",
+   "when": [],
+   "want": true,
+   "note": "an empty list is true"
+  },
+  {
+   "state": "base",
+   "when": [
+    "storm-night",
+    "chest-opened"
+   ],
+   "want": true,
+   "note": "a list: all must be true"
+  },
+  {
+   "state": "base",
+   "when": [
+    "storm-night",
+    "morning"
+   ],
+   "want": false,
+   "note": "a list: one false makes it false"
+  },
+  {
+   "state": "empty",
+   "when": "armed",
+   "want": false,
+   "note": ""
+  },
+  {
+   "state": "empty",
+   "when": "has:brass-key",
+   "want": false,
+   "note": ""
+  },
+  {
+   "state": "empty",
+   "when": "gold:1",
+   "want": false,
+   "note": ""
+  },
+  {
+   "state": "empty",
+   "when": "not:chest-opened",
+   "want": true,
+   "note": ""
+  },
+  {
+   "state": "empty",
+   "when": "chapter-1",
+   "want": false,
+   "note": ""
+  },
+  {
+   "state": "empty",
+   "when": "active:lost-things",
+   "want": false,
+   "note": ""
+  },
+  {
+   "state": "empty",
+   "when": "stage:lost-things:0",
+   "want": false,
+   "note": ""
+  }
+ ],
+ "bad": [
+  "stag:lost-things:1",
+  "done:",
+  "stage:lost-things",
+  "gold:lots",
+  "not:",
+  "has:",
+  "Storm Night"
+ ]
+}

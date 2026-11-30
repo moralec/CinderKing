@@ -1,0 +1,3 @@
+[
+ {"id": "chunk-356", "file": "chunk-356.md", "feature": "people", "integration": false, "title": "assets/people/rowan.png + rowan-0..7.png (copies, replaced): Rowan v2, golden hair and blue-grey tunic, in his 8 looks (tunic, leather, chain mail, half-plate, each with and without a shield)", "touches": ["assets/people/rowan.png", "assets/people/rowan-0.png", "assets/people/rowan-1.png", "assets/people/rowan-2.png", "assets/people/rowan-3.png", "assets/people/rowan-4.png", "assets/people/rowan-5.png", "assets/people/rowan-6.png", "assets/people/rowan-7.png"], "test": "node plans/ck136-rowan-v2/tests/chunk-356.mjs"}
+]

@@ -1,0 +1,1 @@
+[{"id": "chunk-870", "file": "chunk-870.md", "feature": "engine-v2", "integration": false, "title": "pages/reader.js, systems/battle.js: a chapter read and a fight ended go in state.seen.ids", "touches": ["pages/reader.js", "systems/battle.js"], "test": "node plans/v2-seen/tests/step-870.mjs"}]

@@ -1,0 +1,26 @@
+--- a/game-v2/test/review/r1-bag.mjs
++++ b/game-v2/test/review/r1-bag.mjs
+@@ -9,7 +9,7 @@
+ T.must(s.hero.worn.armor === 'leather-armor' && s.hero.worn.shield === 'shield', 'armour and shield go to their kind slots');
+ T.must(B.armed(s), 'armed after wearing the real rapier');
+ B.add(s, 'ring-of-protection'); B.wear(s, 'ring-of-protection', SRD['ring-of-protection']);
+-T.must(s.hero.worn.ring === 'ring-of-protection', 'an item with an explicit slot still uses it');
++T.must(s.hero.worn.ring1 === 'ring-of-protection', 'an item with an explicit slot uses the first place it fits (a ring: ring1, card V2GS)');
+ T.must(T.throws(() => B.wear(s, 'healing-draught', SRD['healing-draught']), /cannot wear: "healing-draught"/), 'a potion still cannot be worn');
+ // F6: counts never negative or NaN.
+ s = fresh();
+--- a/game-v2/test/review/r27-items.mjs
++++ b/game-v2/test/review/r27-items.mjs
+@@ -66,10 +66,10 @@
+ await press(e, 'a');
+ T.must(!shown(e).some((s) => /undefined/.test(s)) && shown(e).includes(C.keys_do.replace('{act}', C.acts.wear)), `the ring's card offers "${C.keys_do.replace('{act}', C.acts.wear)}" (got ${JSON.stringify(shown(e).slice(-3))})`);
+ await press(e, 'a');
+-T.must(e.state.hero.worn.ring === 'ring-of-protection' && !e.state.bag['ring-of-protection'], `A wears the ring in the ring slot (worn ${JSON.stringify(e.state.hero.worn)})`);
++T.must(e.state.hero.worn.ring1 === 'ring-of-protection' && !e.state.bag['ring-of-protection'], `A wears the ring in the first ring place, ring1 (card V2GS) (worn ${JSON.stringify(e.state.hero.worn)})`);
+ T.must(cursorRow(e) === 'Ring of Protection', `the worn ring stays on the Gear page (got ${JSON.stringify(shown(e))})`);
+ await press(e, 'a'); await press(e, 'a');
+-T.must(!e.state.hero.worn.ring && e.state.bag['ring-of-protection'] === 1, `taking it off empties its own slot (worn ${JSON.stringify(e.state.hero.worn)}, bag ${JSON.stringify(e.state.bag)})`);
++T.must(!e.state.hero.worn.ring1 && e.state.bag['ring-of-protection'] === 1, `taking it off empties its own slot (worn ${JSON.stringify(e.state.hero.worn)}, bag ${JSON.stringify(e.state.bag)})`);
+ await press(e, 'b'); await p;
+ 
+ // 5. Drinking the last potion empties the page: it says so, as an empty page does at opening.

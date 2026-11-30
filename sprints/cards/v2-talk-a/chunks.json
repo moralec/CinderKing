@@ -1,0 +1,8 @@
+[
+ {"id": "chunk-580", "file": "chunk-580.md", "feature": "engine-v2", "integration": false, "title": "systems/runner.js part 1: run a script, one command after another (createRunner, run, running)", "touches": ["systems/runner.js"], "test": "node plans/v2-talk-a/tests/step-580.mjs"},
+ {"id": "chunk-581", "file": "chunk-581.md", "feature": "engine-v2", "integration": false, "title": "systems/runner.js part 2: if, run and choice", "touches": ["systems/runner.js"], "test": "node plans/v2-talk-a/tests/step-581.mjs"},
+ {"id": "chunk-582", "file": "chunk-582.md", "feature": "engine-v2", "integration": false, "title": "systems/runner.js part 3: a queue of scripts, and the script mode on the input stack", "touches": ["systems/runner.js"], "test": "node plans/v2-talk-a/tests/step-582.mjs"},
+ {"id": "chunk-583", "file": "chunk-583.md", "feature": "engine-v2", "integration": false, "title": "systems/talk.js part 1: the conversation box, page by page (createTalk, say, open)", "touches": ["systems/talk.js"], "test": "node plans/v2-talk-a/tests/step-583.mjs"},
+ {"id": "chunk-584", "file": "chunk-584.md", "feature": "engine-v2", "integration": false, "title": "systems/talk.js part 2: Rowan's replies with a cursor (choose)", "touches": ["systems/talk.js"], "test": "node plans/v2-talk-a/tests/step-584.mjs"},
+ {"id": "chunk-585", "file": "chunk-585.md", "feature": "engine-v2", "integration": false, "title": "systems/talk.js part 3: a hint over the map (hint)", "touches": ["systems/talk.js"], "test": "node plans/v2-talk-a/tests/step-585.mjs"}
+]

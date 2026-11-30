@@ -1,0 +1,126 @@
+[
+ {
+  "text": "Rats. Big ones, by the sound of it. Don't you go down there; I'll deal with it.",
+  "cols": 22,
+  "colsWide": 29,
+  "besideRows": 4,
+  "rows": [
+   {
+    "text": "Rats.",
+    "indent": false
+   },
+   {
+    "text": "Big ones, by the sound",
+    "indent": false
+   },
+   {
+    "text": "of it.",
+    "indent": true
+   },
+   {
+    "text": "Don't you go down",
+    "indent": false
+   },
+   {
+    "text": "there; I'll deal with it.",
+    "indent": true
+   }
+  ]
+ },
+ {
+  "text": "Bread and a heel of cheese. On the house... this once.",
+  "cols": 22,
+  "colsWide": 29,
+  "besideRows": 4,
+  "rows": [
+   {
+    "text": "Bread and a heel of",
+    "indent": false
+   },
+   {
+    "text": "cheese.",
+    "indent": true
+   },
+   {
+    "text": "On the house... this",
+    "indent": false
+   },
+   {
+    "text": "once.",
+    "indent": true
+   }
+  ]
+ },
+ {
+  "text": "If I knew that, I'd have fetched them myself. The wind went every which way last night. Try the edges of the village, where things fetch up.",
+  "cols": 22,
+  "colsWide": 29,
+  "besideRows": 4,
+  "rows": [
+   {
+    "text": "If I knew that, I'd",
+    "indent": false
+   },
+   {
+    "text": "have fetched them",
+    "indent": true
+   },
+   {
+    "text": "myself.",
+    "indent": true
+   },
+   {
+    "text": "The wind went every",
+    "indent": false
+   },
+   {
+    "text": "which way last night.",
+    "indent": true
+   },
+   {
+    "text": "Try the edges of the village,",
+    "indent": false
+   },
+   {
+    "text": "where things fetch up.",
+    "indent": true
+   }
+  ]
+ },
+ {
+  "text": "You eat at the bar. It's good.",
+  "cols": 29,
+  "colsWide": 29,
+  "besideRows": 99,
+  "rows": [
+   {
+    "text": "You eat at the bar.",
+    "indent": false
+   },
+   {
+    "text": "It's good.",
+    "indent": false
+   }
+  ]
+ },
+ {
+  "text": "Brindlemere has stood by its pond for three hundred years.",
+  "cols": 22,
+  "colsWide": 29,
+  "besideRows": 5,
+  "rows": [
+   {
+    "text": "Brindlemere has stood",
+    "indent": false
+   },
+   {
+    "text": "by its pond for three",
+    "indent": true
+   },
+   {
+    "text": "hundred years.",
+    "indent": true
+   }
+  ]
+ }
+]

@@ -1,0 +1,39 @@
+{
+  "gear": {
+    "title": "GEAR",
+    "slots": {
+      "head": "Head",
+      "armor": "Armour",
+      "gloves": "Gloves",
+      "neck": "Neck",
+      "shield": "Left hand",
+      "weapon": "Right hand",
+      "ring1": "Ring",
+      "ring2": "Ring",
+      "cloak": "Cloak",
+      "bracers": "Bracers",
+      "boots": "Boots",
+      "belt": "Belt"
+    },
+    "fits": "Fits the {slot}",
+    "stats": "AC {ac}  Hit {hit}",
+    "dmg": "Dmg {dmg}",
+    "worn": "{slot}  {name}",
+    "empty": "{slot}  (empty)",
+    "fit_n": "{n} in the bag fit here.",
+    "fit_none": "Nothing in the bag fits here.",
+    "for": "{name}  (for the {was})",
+    "change": {
+      "ac": "AC {now}, was {then}",
+      "hit": "Hit {now}, was {then}",
+      "dmg": "Dmg {now}, was {then}"
+    },
+    "join": ". ",
+    "same": "No change.",
+    "keys_empty": "B back",
+    "keys_bag": "A wear  B back",
+    "worn_item": "{name}  (worn)",
+    "keys_frame": "A choose  B back",
+    "keys_worn_item": "A look  B back"
+  }
+}

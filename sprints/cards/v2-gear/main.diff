@@ -1,0 +1,5 @@
+29c29,30
+< import { openItems, openGear } from './pages/items.js';
+---
+> import { openItems } from './pages/items.js';
+> import { openGear } from './pages/gear.js';

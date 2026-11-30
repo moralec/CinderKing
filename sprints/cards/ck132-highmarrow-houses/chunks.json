@@ -1,0 +1,3 @@
+[
+ {"id": "chunk-354", "file": "chunk-354.md", "feature": "paint", "integration": false, "title": "assets/paint/highmarrow.png + highmarrow-over.png (copies, replaced): Highmarrow's houses repainted to match the wall and the keep", "touches": ["assets/paint/highmarrow.png", "assets/paint/highmarrow-over.png"], "test": "node plans/ck132-highmarrow-houses/tests/chunk-354.mjs"}
+]

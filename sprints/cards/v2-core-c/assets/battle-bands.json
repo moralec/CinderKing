@@ -1,0 +1,87 @@
+{
+ "note": "Win rates of the current build's battle rules (js/swing.js, js/battlerules.js: d20 + bonus against AC, a natural 20 hits and rolls the damage dice twice, a natural 1 misses, a hit does at least 1), attack only, hero first, 200000 fights each, measured by Claude on 27 Nov 2026 with a Python copy of those rules and the SRD monsters of build CK148C. The test runs simulate(hero, foe, 4000, seed) and wants win/4000 within win +- 0.04 and rounds within rounds +- 0.15.",
+ "heroes": {
+  "rowan-geared": {
+   "hp": 12,
+   "maxHp": 12,
+   "ac": 15,
+   "attack": 5,
+   "damage": "1d8+3"
+  },
+  "rowan-dagger": {
+   "hp": 12,
+   "maxHp": 12,
+   "ac": 12,
+   "attack": 5,
+   "damage": "1d4+3"
+  }
+ },
+ "cases": [
+  {
+   "hero": "rowan-geared",
+   "foe": "rat",
+   "win": 1.0,
+   "rounds": 1.25
+  },
+  {
+   "hero": "rowan-geared",
+   "foe": "bat",
+   "win": 1.0,
+   "rounds": 1.43
+  },
+  {
+   "hero": "rowan-geared",
+   "foe": "giant-rat",
+   "win": 0.97,
+   "rounds": 1.88
+  },
+  {
+   "hero": "rowan-geared",
+   "foe": "goblin",
+   "win": 0.876,
+   "rounds": 2.19
+  },
+  {
+   "hero": "rowan-geared",
+   "foe": "wolf",
+   "win": 0.756,
+   "rounds": 2.47
+  },
+  {
+   "hero": "rowan-geared",
+   "foe": "skeleton",
+   "win": 0.79,
+   "rounds": 2.92
+  },
+  {
+   "hero": "rowan-geared",
+   "foe": "orc",
+   "win": 0.461,
+   "rounds": 2.38
+  },
+  {
+   "hero": "rowan-dagger",
+   "foe": "giant-rat",
+   "win": 0.918,
+   "rounds": 2.31
+  },
+  {
+   "hero": "rowan-dagger",
+   "foe": "wolf",
+   "win": 0.54,
+   "rounds": 2.59
+  },
+  {
+   "hero": "rowan-dagger",
+   "foe": "orc",
+   "win": 0.174,
+   "rounds": 2.29
+  },
+  {
+   "hero": "rowan-dagger",
+   "foe": "worg",
+   "win": 0.018,
+   "rounds": 2.39
+  }
+ ]
+}

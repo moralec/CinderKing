@@ -1,0 +1,10 @@
+[
+ {"id": "chunk-460", "file": "chunk-460.md", "feature": "engine-v2", "integration": false, "title": "core/story.js part 1: the talk that is true now (talkFor, repliesFor)", "touches": ["core/story.js"], "test": "node plans/v2-core-e/tests/step-460.mjs"},
+ {"id": "chunk-461", "file": "chunk-461.md", "feature": "engine-v2", "integration": false, "title": "core/story.js part 2: plain lines in turn (lineFor)", "touches": ["core/story.js"], "test": "node plans/v2-core-e/tests/step-461.mjs"},
+ {"id": "chunk-462", "file": "chunk-462.md", "feature": "engine-v2", "integration": false, "title": "core/story.js part 3: things on a map (thingsOn, entryFor)", "touches": ["core/story.js"], "test": "node plans/v2-core-e/tests/step-462.mjs"},
+ {"id": "chunk-463", "file": "chunk-463.md", "feature": "engine-v2", "integration": false, "title": "core/story.js part 4: who stands where (placesOn)", "touches": ["core/story.js"], "test": "node plans/v2-core-e/tests/step-463.mjs"},
+ {"id": "chunk-464", "file": "chunk-464.md", "feature": "engine-v2", "integration": false, "title": "core/story.js part 5: closed roads (gateFor, closedBlocks)", "touches": ["core/story.js"], "test": "node plans/v2-core-e/tests/step-464.mjs"},
+ {"id": "chunk-465", "file": "chunk-465.md", "feature": "engine-v2", "integration": false, "title": "core/story.js part 6: locked doors and the light (lockFor, lightFor)", "touches": ["core/story.js"], "test": "node plans/v2-core-e/tests/step-465.mjs"},
+ {"id": "chunk-466", "file": "chunk-466.md", "feature": "engine-v2", "integration": false, "title": "core/story.js part 7: the journal (journal)", "touches": ["core/story.js"], "test": "node plans/v2-core-e/tests/step-466.mjs"},
+ {"id": "chunk-467", "file": "chunk-467.md", "feature": "engine-v2", "integration": false, "title": "core/story.js part 8: fights and triggers (encounterFor, triggersFor)", "touches": ["core/story.js"], "test": "node plans/v2-core-e/tests/step-467.mjs"}
+]

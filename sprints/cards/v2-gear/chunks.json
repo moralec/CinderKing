@@ -1,0 +1,1 @@
+[{"id": "chunk-898", "file": "chunk-898.md", "feature": "engine-v2", "integration": false, "title": "pages/gear.js (new): the Gear page on the shared parts (Rowan at 2x among twelve places, what fits on the right, the strip, the box of choices; no keys line)", "touches": ["pages/gear.js"], "test": "node plans/v2-gear/tests/step-898.mjs"}]

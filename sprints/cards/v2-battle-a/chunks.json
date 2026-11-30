@@ -1,0 +1,8 @@
+[
+ {"id": "chunk-670", "file": "chunk-670.md", "feature": "engine-v2", "integration": false, "title": "systems/battle.js part 1: the battle screen (createBattle: fight draws, active, view)", "touches": ["systems/battle.js"], "test": "node plans/v2-battle-a/tests/step-670.mjs"},
+ {"id": "chunk-671", "file": "chunk-671.md", "feature": "engine-v2", "integration": false, "title": "systems/battle.js part 2: Attack, a round told in the log", "touches": ["systems/battle.js"], "test": "node plans/v2-battle-a/tests/step-671.mjs"},
+ {"id": "chunk-672", "file": "chunk-672.md", "feature": "engine-v2", "integration": false, "title": "systems/battle.js part 3: Item (drink a potion) and Run", "touches": ["systems/battle.js"], "test": "node plans/v2-battle-a/tests/step-672.mjs"},
+ {"id": "chunk-673", "file": "chunk-673.md", "feature": "engine-v2", "integration": false, "title": "systems/battle.js part 4: the end of a fight (spoils, flight, defeat) and closing", "touches": ["systems/battle.js"], "test": "node plans/v2-battle-a/tests/step-673.mjs"},
+ {"id": "chunk-674", "file": "chunk-674.md", "feature": "engine-v2", "integration": false, "title": "systems/defeat.js part 1: the outcome and its price (createDefeat: fall, force)", "touches": ["systems/defeat.js"], "test": "node plans/v2-battle-a/tests/step-674.mjs"},
+ {"id": "chunk-675", "file": "chunk-675.md", "feature": "engine-v2", "integration": false, "title": "systems/defeat.js part 2: waking at home, the outcome told", "touches": ["systems/defeat.js"], "test": "node plans/v2-battle-a/tests/step-675.mjs"}
+]

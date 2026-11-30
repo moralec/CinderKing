@@ -420,11 +420,17 @@ checked as game text.
 ### Book draft
 
 ```
-# <title>                          the header: the author's words, then `Status: approved <date>`
-## <n>. <chapter title>
-<paragraph>                        a blank line between paragraphs
-![<picture id>](<path>)            optional, on its own line
+# <anything>                       the file's title line and the author's notes: never book text
+- id: <book id>                    the fields, before the first chapter
+- title: <the title the game shows>
+- note: <the line under the title> optional
+- status: approved <date> (<where>)  a book that is not approved does not build
+## <n>. <chapter title>            chapters run 1, 2, 3 ...
+![<picture id>](<path>)            optional, before the chapter's first paragraph (game-v2/assets/books/<id>.png)
+<paragraph>                        one per block of lines between blank lines
 ```
+
+Lines in *italics*, `---` and any other heading are notes, never book text (as built, 29 Nov: `tools/story/bookdraft.py`).
 
 ### Sheet 3 (`staging` in `story/sheets/<ch>.json`)
 

@@ -1,0 +1,3 @@
+# Engine v2, card D: the hero's numbers and the effects (steps 440-448)
+
+Steps 440-445 write `core/hero.js` (spec D7): the hero's numbers by the SRD 5.1 rules (max HP, next level, proficiency, armour class, attack, damage), what wearing an item would change, gaining XP and healing, and which of Rowan's eight sheets to draw. Its numbers are checked against golden numbers taken from the current build (plans/v2-core-d/assets/hero-golden.json, with how each was derived; the SRD rules in plans/v2-core-d/assets/srd-rules.json). Steps 446-448 write `core/effects.js` (spec D4): the six commands that change the state (`set-flag`, `quest`, `note`, `give`, `take`, `heal`). Write only the file each step names.

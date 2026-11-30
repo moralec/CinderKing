@@ -1,0 +1,4 @@
+[
+ {"id": "chunk-270", "file": "chunk-270.md", "feature": "save", "integration": false, "title": "js/playtime.js: G.played counts the seconds of play (not on the title); the save keeps it as played, Continue brings it back", "touches": ["js/playtime.js", "index.html"], "test": "node plans/ck81-save-page/tests/chunk-270.mjs", "provides": ["G.played"]},
+ {"id": "chunk-271", "file": "chunk-271.md", "feature": "save", "integration": false, "title": "js/savepage.js: the Save page: place, ROWAN Level, CHAPTER, QUESTS done, PLAYED in a box over the map; 'Record your journey here?' A yes B no; 'Your journey is recorded.'", "touches": ["js/savepage.js", "index.html"], "test": "node plans/ck81-save-page/tests/chunk-271.mjs"}
+]

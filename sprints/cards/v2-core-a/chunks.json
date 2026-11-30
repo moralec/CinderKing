@@ -1,0 +1,8 @@
+[
+ {"id": "chunk-409", "file": "chunk-409.md", "feature": "engine-v2", "integration": false, "title": "core/rng.js: seeded random numbers (makeRng)", "touches": ["core/rng.js"], "test": "node plans/v2-core-a/tests/step-409.mjs"},
+ {"id": "chunk-410", "file": "chunk-410.md", "feature": "engine-v2", "integration": false, "title": "core/clock.js: a clock the screen ticks (makeClock)", "touches": ["core/clock.js"], "test": "node plans/v2-core-a/tests/step-410.mjs"},
+ {"id": "chunk-411", "file": "chunk-411.md", "feature": "engine-v2", "integration": false, "title": "core/state.js part 1: a new game state, flags and quests", "touches": ["core/state.js"], "test": "node plans/v2-core-a/tests/step-411.mjs"},
+ {"id": "chunk-412", "file": "chunk-412.md", "feature": "engine-v2", "integration": false, "title": "core/state.js part 2: used things, notes, where Rowan is, whose line comes next", "touches": ["core/state.js"], "test": "node plans/v2-core-a/tests/step-412.mjs"},
+ {"id": "chunk-413", "file": "chunk-413.md", "feature": "engine-v2", "integration": false, "title": "core/bag.js part 1: counting, adding and removing things; gold", "touches": ["core/bag.js"], "test": "node plans/v2-core-a/tests/step-413.mjs"},
+ {"id": "chunk-414", "file": "chunk-414.md", "feature": "engine-v2", "integration": false, "title": "core/bag.js part 2: wearing, taking off, armed, the Items list", "touches": ["core/bag.js"], "test": "node plans/v2-core-a/tests/step-414.mjs"}
+]

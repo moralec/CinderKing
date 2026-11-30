@@ -1,0 +1,3 @@
+# Card CK-161B: the map fills the screen, the new HUD, the portraits, Rowan in battle (steps 401-406)
+
+After card CK-161A the game is 320 x 240 with the old status strip under the map. The author chose (27 Nov) a map that fills the screen with a small HUD: two rows in two corners with small icons: a heart and the HP bar, a star with the level and the XP bar (top left); a pin and the place's name, a coin and the gold (top right); the whole 64 x 64 portrait in conversations; the character sheet with Rowan's portrait; Rowan's own sprite in battle. Every step gives the exact code. Change only what the step says.

@@ -1,0 +1,79 @@
+{
+ "layouts": {
+  "shop": {
+   "panel": [
+    8,
+    8,
+    304,
+    176
+   ],
+   "title": [
+    20,
+    16
+   ],
+   "gold": {
+    "right": 300,
+    "y": 16
+   },
+   "list": [
+    20,
+    32,
+    280,
+    144
+   ],
+   "cols": 34,
+   "box": [
+    4,
+    190,
+    312,
+    46
+   ],
+   "lines": [
+    [
+     14,
+     197
+    ],
+    [
+     14,
+     209
+    ],
+    [
+     14,
+     221
+    ]
+   ]
+  }
+ },
+ "texts": {
+  "shop": {
+   "buy": "Buy",
+   "sell": "Sell",
+   "gold": "{gold} gp",
+   "ask": "Buy {name} for {price} gp?",
+   "poor": "Not enough gold.",
+   "bought": "Bought {name}.",
+   "sold": "Sold {name} for {gold} gp.",
+   "cant_sell": "You cannot sell that.",
+   "keys": "Right: sell  Left: buy  B: leave"
+  },
+  "items": {
+   "worn": "Worn",
+   "bag": "Bag",
+   "empty": "Nothing here.",
+   "do": {
+    "potion": "A: drink",
+    "weapon": "A: wield",
+    "armor": "A: wear",
+    "shield": "A: wear",
+    "off": "A: take off",
+    "note": "A: read",
+    "none": "Nothing to do with it."
+   },
+   "drank": "You drink it. HP {hp}/{max}.",
+   "compare": "{what} {now} -> {then}",
+   "ac": "AC",
+   "atk": "Attack",
+   "same": "No change."
+  }
+ }
+}

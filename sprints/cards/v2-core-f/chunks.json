@@ -1,0 +1,3 @@
+[
+ {"id": "chunk-571", "file": "chunk-571.md", "feature": "engine-v2", "integration": false, "title": "core/bag.js: gold kept exactly to the hundredth", "touches": ["core/bag.js"], "test": "node plans/v2-core-f/tests/step-571.mjs"}
+]

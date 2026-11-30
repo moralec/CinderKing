@@ -1,0 +1,1 @@
+[{"id": "chunk-869", "file": "chunk-869.md", "feature": "engine-v2", "integration": false, "title": "core/cond.js, core/state.js, core/store.js: the current chapter", "touches": ["core/cond.js", "core/state.js", "core/store.js"], "test": "node plans/v2-chapter/tests/step-869.mjs"}]

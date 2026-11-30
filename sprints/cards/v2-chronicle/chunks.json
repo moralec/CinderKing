@@ -1,0 +1,5 @@
+[
+ {"id": "chunk-781", "file": "chunk-781.md", "feature": "engine-v2", "integration": false, "title": "data: the chronicle page's numbers, its heading per cover, \"Continue...\"", "touches": ["data/covers.json", "data/texts.json", "data/layouts.json"], "test": "node plans/v2-chronicle/tests/step-781.mjs"},
+ {"id": "chunk-782", "file": "chunk-782.md", "feature": "engine-v2", "integration": false, "title": "pages/reader.js: the chronicle as approved: the dark panel over the map, the red ribbon, the rule, paragraphs, \"(A) Continue...\"", "touches": ["pages/reader.js"], "test": "node plans/v2-chronicle/tests/step-782.mjs"},
+ {"id": "chunk-783", "file": "chunk-783.md", "feature": "engine-v2", "integration": false, "title": "main.js: New game enters Brindlemere first, so the Prologue's chronicle lies over the map (newGame)", "touches": ["main.js"], "test": "node plans/v2-chronicle/tests/step-783.mjs"}
+]

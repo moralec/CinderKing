@@ -1,0 +1,61 @@
+// step 526 (systems/actors.js): node plans/v2-walk-a/tests/step-526.mjs   (in the build folder; exit 0 = pass)
+import path from 'node:path'; import fs from 'node:fs'; import {pathToFileURL} from 'node:url';
+const load = async (rel) => { const f = path.resolve(process.cwd(), rel); if (!fs.existsSync(f)) { console.log(`FAIL step-526: ${rel} is missing`); process.exit(1); } return import(pathToFileURL(f).href + '?t=' + Date.now()); };
+let failed = 0; const must = (ok, msg) => { if (!ok) { failed++; console.log(`FAIL step-526: ${msg}`); } };
+const asset = (rel) => path.resolve(process.cwd(), 'plans/v2-walk-a/assets', rel);
+const tmj = (id) => JSON.parse(fs.readFileSync(asset(`game/data/maps/${id}.tmj`), 'utf8'));
+const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+const throws = (f, re) => { try { f(); } catch (e) { return re.test(e && e.message); } return false; };
+const rejects = async (p, re) => { try { await p; } catch (e) { return re.test(e && e.message); } return false; };
+try {
+const F = await import(pathToFileURL(asset("../tests/fakes.mjs")).href);
+const cast = JSON.parse(fs.readFileSync(asset("game/data/cast.json"), "utf8"));
+// a fake map: the camera centres the point it is told (no edges), solid where the test says
+const cam = {x: 0, y: 0, looks: []}, walls = new Set();
+const fakeMap = {lookAt(px, py) { cam.looks.push([px, py]); cam.x = px - 160; cam.y = py - 120; }, toScreen: (px, py) => ({x: px - cam.x, y: py - cam.y}), solid: (x, y) => walls.has(x + "," + y) || x < 0 || y < 0 || x > 30 || y > 30};
+const mkEngine = (extra) => Object.assign({config: {SCREEN: {W: 320, H: 240}, TILE: 16, WALK_MS: 200}, content: {cast}, screen: F.fakeScreen(asset("game")), draw: F.fakeDraw(), map: fakeMap}, extra);
+const sp = (engine, key) => engine.draw.live().filter((h) => h.key === key);
+const A = await load('systems/actors.js');
+must(typeof A.createActors === 'function', 'systems/actors.js must export createActors');
+const engine = mkEngine(), actors = A.createActors(engine);
+for (const f of ['setPlaces', 'setThings', 'put', 'face', 'at', 'where', 'setOutfit']) must(typeof actors[f] === 'function', `createActors(engine) returns ${f}()`);
+const p0 = actors.setPlaces([{who: 'elder-maren', x: 2, y: 3, facing: 'up', pose: null}]);
+must(p0 && typeof p0.then === 'function', 'setPlaces returns a promise (the sheets load first)');
+await p0;
+must(engine.screen.calls.some((c) => c.kind === 'sheet' && c.key === 'sheet:elder-maren' && c.url === 'assets/people/elder-maren.png' && c.fw === 48 && c.fh === 48), `a person's sheet is loaded with screen.loadSheet("sheet:<who>", cast.people[who].sheet, frame w, frame h) (asked ${JSON.stringify(engine.screen.calls)})`);
+let m = sp(engine, 'sheet:elder-maren');
+must(m.length === 1 && m[0].kind === 'sprite' && m[0].layer === 'actors' && m[0].fr === 7, `she is one sprite on the layer "actors" with the standing frame for up (7) (got ${JSON.stringify(m.map((h) => [h.kind, h.layer, h.fr]))})`);
+must(m[0].x === 16 && m[0].y === 20 && m[0].dp === 64, `drawn with its feet on the tile: top-left = toScreen(x*16+8, y*16+16) minus (24, 44), depth = the feet's y in map pixels (got ${m[0].x},${m[0].y} depth ${m[0].dp})`);
+must(same(actors.where('elder-maren'), {x: 2, y: 3, facing: 'up'}) && same(actors.at(2, 3), {kind: 'person', id: 'elder-maren', solid: true}) && actors.at(4, 4) === null, 'where() and at() know her cell');
+await actors.put('rowan', 5, 6, 'down');
+const r = sp(engine, 'sheet:rowan-0');
+must(engine.screen.calls.some((c) => c.kind === 'sheet' && c.key === 'sheet:rowan-0' && c.url === 'assets/people/rowan-0.png'), "Rowan's sheet is the first of cast.hero.sheets, key sheet:rowan-0");
+must(same(cam.looks[cam.looks.length - 1], [88, 104]), `putting Rowan makes the map look at his tile's centre (88, 104) (got ${JSON.stringify(cam.looks[cam.looks.length - 1])})`);
+must(r.length === 1 && r[0].x === 136 && r[0].y === 84 && r[0].fr === 0 && r[0].dp === 112, `Rowan is drawn at the screen's centre, standing down (136,84 frame 0 depth 112; got ${r[0] && [r[0].x, r[0].y, r[0].fr, r[0].dp]})`);
+m = sp(engine, 'sheet:elder-maren');
+must(m[0].x === 88 && m[0].y === 36, `when the camera moves every sprite is moved to its new screen point (Elder Maren now at 88,36; got ${m[0].x},${m[0].y})`);
+must(same(actors.at(5, 6), {kind: 'person', id: 'rowan', solid: true}) && same(actors.where('rowan'), {x: 5, y: 6, facing: 'down'}), 'Rowan is a person at his cell');
+actors.face('rowan', 'left'); must(r[0].fr === 3 && actors.where('rowan').facing === 'left', 'face left: frame 3');
+actors.face('rowan', 'right'); must(r[0].fr === 5, 'face right: frame 5');
+actors.face('rowan', 'up'); must(r[0].fr === 7, 'face up: frame 7');
+await actors.setPlaces([{who: 'pella-thrushcombe', x: 9, y: 9, facing: 'down', pose: null}]);
+must(m[0].destroyed && actors.where('elder-maren') === null && actors.at(2, 3) === null, 'people not in the new list leave the map (sprite destroyed, where() null)');
+must(sp(engine, 'sheet:pella-thrushcombe').length === 1 && sp(engine, 'sheet:rowan-0').length === 1, 'the new person is drawn; Rowan stays');
+must(await rejects(actors.setPlaces([{who: 'nobody', x: 1, y: 1, facing: 'down'}]), /nobody/), 'setPlaces with someone not in the cast rejects naming them');
+await actors.put('pella-thrushcombe', null);
+must(actors.where('pella-thrushcombe') === null && sp(engine, 'sheet:pella-thrushcombe').length === 0, 'put(who, null) takes a person off the map');
+await actors.setThings([{id: 'lost-coin', x: 4, y: 4, sprite: 'ui:coin', solid: false}, {id: 'old-chest', x: 6, y: 6, sprite: null, solid: true}]);
+must(engine.screen.calls.some((c) => c.kind === 'image' && c.key === 'ui:coin' && c.url === 'assets/ui/coin.png'), `a thing's sprite "folder:name" is the picture assets/folder/name.png, loaded as key "folder:name" (asked ${JSON.stringify(engine.screen.calls.filter((c) => c.kind === 'image'))})`);
+const coin = sp(engine, 'ui:coin');
+must(coin.length === 1 && coin[0].kind === 'image' && coin[0].layer === 'actors' && coin[0].x === 136 && coin[0].y === 80 && coin[0].dp === 80, `a thing is drawn whole on its cell: top-left = toScreen(x*16, y*16) (got ${coin[0] && [coin[0].kind, coin[0].layer, coin[0].x, coin[0].y, coin[0].dp]})`);
+must(same(actors.at(4, 4), {kind: 'thing', id: 'lost-coin', solid: false}) && same(actors.at(6, 6), {kind: 'thing', id: 'old-chest', solid: true}), 'at() gives things with their solid flag; a thing with no sprite is still there');
+await actors.setThings([]);
+must(coin[0].destroyed && actors.at(4, 4) === null, 'setThings replaces the things: the old ones are destroyed');
+await actors.setOutfit('rowan-4');
+const r4 = sp(engine, 'sheet:rowan-4');
+must(r4.length === 1 && r4[0].x === 136 && r4[0].fr === 7 && r[0].destroyed, `setOutfit(key) draws Rowan from cast.hero.sheets[key] (sheet:rowan-4), same place and facing (got ${JSON.stringify(r4.map((h) => [h.x, h.fr]))})`);
+must(await rejects(actors.setOutfit('rowan-9'), /rowan-9/), 'setOutfit with a key the cast lacks rejects naming it');
+} catch (e) { failed++; console.log(`FAIL step-526: ${e && e.message}`); }
+const src = fs.readFileSync(path.resolve(process.cwd(), 'systems/actors.js'), 'utf8');
+if (/\bPhaser\b|\bwindow\.|\bdocument\.|export default/.test(src)) { failed++; console.log('FAIL step-526: systems/actors.js must not use Phaser, window, document or a default export (engine rule D0)'); }
+console.log(failed ? 'FAIL step-526' : 'PASS step-526'); process.exit(failed ? 1 : 0);

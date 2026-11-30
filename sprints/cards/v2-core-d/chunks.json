@@ -1,0 +1,12 @@
+[
+ {"id": "chunk-449", "file": "chunk-449.md", "feature": "engine-v2", "integration": false, "title": "core/state.js: the new state keeps the hero's name and class", "touches": ["core/state.js"], "test": "node plans/v2-core-d/tests/step-449.mjs"},
+ {"id": "chunk-440", "file": "chunk-440.md", "feature": "engine-v2", "integration": false, "title": "core/hero.js part 1: mod, and derive's level numbers (max HP, next level, proficiency)", "touches": ["core/hero.js"], "test": "node plans/v2-core-d/tests/step-440.mjs"},
+ {"id": "chunk-441", "file": "chunk-441.md", "feature": "engine-v2", "integration": false, "title": "core/hero.js part 2: derive's armour class (ac)", "touches": ["core/hero.js"], "test": "node plans/v2-core-d/tests/step-441.mjs"},
+ {"id": "chunk-442", "file": "chunk-442.md", "feature": "engine-v2", "integration": false, "title": "core/hero.js part 3: derive's attack and damage", "touches": ["core/hero.js"], "test": "node plans/v2-core-d/tests/step-442.mjs"},
+ {"id": "chunk-443", "file": "chunk-443.md", "feature": "engine-v2", "integration": false, "title": "core/hero.js part 4: whatIf (what wearing an item would change)", "touches": ["core/hero.js"], "test": "node plans/v2-core-d/tests/step-443.mjs"},
+ {"id": "chunk-444", "file": "chunk-444.md", "feature": "engine-v2", "integration": false, "title": "core/hero.js part 5: grantXp and healHero", "touches": ["core/hero.js"], "test": "node plans/v2-core-d/tests/step-444.mjs"},
+ {"id": "chunk-445", "file": "chunk-445.md", "feature": "engine-v2", "integration": false, "title": "core/hero.js part 6: outfit (which of Rowan's sheets to draw)", "touches": ["core/hero.js"], "test": "node plans/v2-core-d/tests/step-445.mjs"},
+ {"id": "chunk-446", "file": "chunk-446.md", "feature": "engine-v2", "integration": false, "title": "core/effects.js part 1: EFFECTS; set-flag, quest and note", "touches": ["core/effects.js"], "test": "node plans/v2-core-d/tests/step-446.mjs"},
+ {"id": "chunk-447", "file": "chunk-447.md", "feature": "engine-v2", "integration": false, "title": "core/effects.js part 2: give and take", "touches": ["core/effects.js"], "test": "node plans/v2-core-d/tests/step-447.mjs"},
+ {"id": "chunk-448", "file": "chunk-448.md", "feature": "engine-v2", "integration": false, "title": "core/effects.js part 3: give xp (levels) and heal", "touches": ["core/effects.js"], "test": "node plans/v2-core-d/tests/step-448.mjs"}
+]

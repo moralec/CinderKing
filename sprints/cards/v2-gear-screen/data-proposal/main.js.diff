@@ -1,0 +1,6 @@
+--- a/game-v2/main.js
++++ b/game-v2/main.js
+@@ -29 +29,2 @@
+-import { openItems, openGear } from './pages/items.js';
++import { openItems } from './pages/items.js';
++import { openGear } from './pages/gear.js';

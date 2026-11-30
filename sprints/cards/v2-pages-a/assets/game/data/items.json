@@ -1,0 +1,4 @@
+{"items": 1, "list": [
+ {"id": "fathers-note", "name": "Father's Note", "kind": "note", "icon": "ui:note", "desc": "A folded note in my father's hand.", "read": "For the road. Come home when you can. - D."},
+ {"id": "brass-key", "name": "Brass Key", "kind": "key", "icon": "ui:key", "desc": "A little brass key. It was my father's."},
+ {"id": "moonpetal-draught", "name": "Moonpetal Draught", "kind": "potion", "icon": "ui:potion", "effect": {"heal": "1d4+1"}, "desc": "Orwyn's draught, pale as moonlight."}]}
