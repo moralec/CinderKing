@@ -477,7 +477,9 @@
       {
        "when": "done:lost-things",
        "greet": [
-        "Go on, lad. The chest won't open itself."
+        {
+         "new": "Your father's chest, lad. Whatever is in it, he meant it for you."
+        }
        ],
        "replies": [
         {
@@ -577,7 +579,13 @@
     "lost-things": {
      "5": "The brass key opens my father's chest, the one by my bed. Orwyn says it is time."
     }
-   }
+   },
+   "omit": [
+    {
+     "quote": "Go on, lad. The chest won't open itself",
+     "why": "the author, 30 Nov: it went on after the chest was emptied; a greeting true before and after replaces it"
+    }
+   ]
   },
   {
    "scene": 4,

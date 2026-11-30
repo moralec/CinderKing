@@ -84,4 +84,4 @@ once
 After the key: the Scene 1 lines and the chest. The second time he sends Rowan to the chest.
 
 then: Anything more about him?
-> Open the chest, lad. Whatever he left you, it's in there, not in me.
+> Whatever he wanted you to have, lad, he put in that chest. Not in me.
