@@ -1,4 +1,4 @@
-// step 910 (pages/controls.js, pages/title.js: the Controls page): node plans/v2-controls/tests/step-910.mjs (build folder; exit 0 = pass)
+// step 910 (pages/controls.js, pages/title.js: the Controls page): node plans/v2-controls-page/tests/step-910.mjs (build folder; exit 0 = pass)
 // The author, 30 Nov: "we need to make that controls page nicer"; "lets use the circular A and B buttons like in the prologue" (the
 // cover's cream disc by "Continue..."); on the mock-up (https://claude.ai/artifact/7Y4ucEkz2GfYDabpvyM4jm): "The design of the
 // control panel is good". The title's Controls opens it; one row per button: its sign, what it does, its keys as caps; B closes it.
@@ -7,7 +7,7 @@ import { openReal } from '../../../test/review/_game.mjs';
 let failed = 0; const must = (ok, msg) => { if (!ok) { failed++; console.log(`FAIL step-910: ${msg}`); } };
 const dog = setTimeout(() => { console.log('FAIL step-910: no answer in 120 s'); process.exit(1); }, 120000);
 if (!fs.existsSync(path.resolve(process.cwd(), 'pages/controls.js'))) { console.log('FAIL step-910: pages/controls.js is missing'); process.exit(1); }
-const data = JSON.parse(fs.readFileSync(path.resolve(process.cwd(), 'plans/v2-controls/assets/controls.json'), 'utf8'));
+const data = JSON.parse(fs.readFileSync(path.resolve(process.cwd(), 'plans/v2-controls-page/assets/controls.json'), 'utf8'));
 const L = data.layouts.controls, T = data.texts.controls_page;
 const g = await openReal({ newGame: false });
 const J = (x) => JSON.stringify(x);

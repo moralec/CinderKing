@@ -1,0 +1,1 @@
+[{"id": "chunk-910", "file": "chunk-910.md", "feature": "engine-v2", "integration": false, "title": "pages/controls.js: the Controls page in the cover look", "touches": ["pages/controls.js", "pages/title.js"], "test": "node plans/v2-controls-page/tests/step-910.mjs"}]

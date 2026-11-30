@@ -5,7 +5,7 @@ Make the new file `pages/controls.js` and change `pages/title.js`. Change nothin
 **Why:** the author, 30 Nov: the Controls page should look like the Prologue cover, with its round A and B buttons (approved mock-up).
 
 **What to make:** a named export `openControls(engine)` (a Promise that resolves when the page closes).
-- Words from `engine.content.texts.controls_page`, places from `engine.content.layouts.controls` (shape: `plans/v2-controls/assets/controls.json`).
+- Words from `engine.content.texts.controls_page`, places from `engine.content.layouts.controls` (shape: `plans/v2-controls-page/assets/controls.json`).
 - Push the mode `{name: 'page:controls', press}`; A or B closes. Hide the HUD; on close show it again only when the mode below is 'walk'.
 - Draw on the 'page' layer, all in one `group()` from pages/parts.js (destroyed on close):
   1. The cover's frame: a full-screen rect in `veil`; the `ribbon` rect in `ribbon_ink`; each `notch` rect in `veil`; the `heading`
@@ -26,7 +26,7 @@ Make the new file `pages/controls.js` and change `pages/title.js`. Change nothin
 - `pages/title.js`: import `openControls` from './controls.js'; the title's Controls entry calls `openControls(engine)` instead of
   `engine.pages.openCredits(engine, 'controls')` (the rest of that branch stays).
 
-Test: `node plans/v2-controls/tests/step-910.mjs`
+Test: `node plans/v2-controls-page/tests/step-910.mjs`
 
 Reference, the new file:
 
