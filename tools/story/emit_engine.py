@@ -161,6 +161,10 @@ STAGING = {"P": {
     # looking unlocks talking (the author, 28 Nov: "look at the apples, think 'those look delicious' and then ask the lady and get one
     # for free"): the drafts file's sections; new text, wired at "wire everything now", to review there
     "observations": {"file": "story/drafts/OBSERVATIONS.md"},
+    # barrels, crates and sacks (the author, 29 Nov: "All barrels and crates should have a yellow arrow. If they are together they
+    # count as one ... some can be empty. Or some can be locked"; the list approved: "The barrels are all approved"): a section per
+    # painted group, its spot `at:`, its `> ` line said once by Rowan, then used (the arrow goes)
+    "containers": {"file": "story/drafts/CONTAINERS.md"},
     # Rowan's own lines show his face (the author, 28 Nov: "every time certain self reflection appears it should include his face"): the
     # pack's narration pages that are his thoughts, said as Rowan; and his reflection when the game starts, after the cover (new text)
     # Rowan's own words and the lines that replace repeats (the author, 28 Nov): story/drafts/ROWAN-VOICE.md, sections intro,
@@ -538,7 +542,7 @@ class Emitter:
             for tid, th in (sc.get("things") or {}).items():
                 things.append(self.thing(sc["scene"], tid, th))
         # the signs (STAGING "signs": their words from the drafts file)
-        things += self.cellar(triggers_early) + self.keepsakes() + self.shelves() + self.signs("library") + self.signs("looks") + self.signs("scenery") + self.signs()      # the signs stay last (card V2SG step 811)
+        things += self.cellar(triggers_early) + self.keepsakes() + self.shelves() + self.signs("library") + self.signs("looks") + self.signs("scenery") + self.containers() + self.signs()      # the signs stay last (card V2SG step 811)
 
         # events: triggers, scenes, journal lines, encounters (the staged triggers first, then the cellar's)
         triggers, scenes, encounters = [json.loads(json.dumps(t)) for t in st.get("triggers", [])], {}, []
@@ -1511,6 +1515,43 @@ class Emitter:
             out.append({"id": tid, "at": self.at(f"{ks['map']}#{spot}", f"keepsakes.{slug}.at"), "sprite": "keepsakes:" + slug,
                         "show": ["not:used:" + tid],
                         "says": [{"once": True, "pages": [{"text": look}], "do": [{"give": [slug]}]}]})
+        return out
+
+    def containers(self):
+        """STAGING "containers": one thing per `## <id>` of the drafts file at its `at:` spot, {id, at, show: [not:used:<id>],
+        says: [{once, do: [{say: [line], who: rowan, mood: calm}]}]}: Rowan says the line once, then the thing is used (no arrow)."""
+        cs = self.st.get("containers")
+        if not cs:
+            return []
+        try:
+            with open(os.path.join(self.root, cs["file"]), encoding="utf-8") as f:
+                lines = f.read().splitlines()
+        except FileNotFoundError:
+            self.errors.append(f"containers: {cs['file']} does not exist")
+            return []
+        groups, cur = {}, None
+        for ln in lines:
+            m = re.match(r"^##\s+([a-z0-9-]+)\s*$", ln)
+            if m:
+                cur = groups.setdefault(m.group(1), {"at": None, "lines": []})
+            elif ln.startswith("#"):
+                cur = None
+            elif cur is not None and ln.startswith("at:"):
+                cur["at"] = ln[3:].strip()
+            elif cur is not None and ln.startswith("> ") and ln[2:].strip():
+                cur["lines"].append(ln[2:].strip())
+        out = []
+        for tid, g in groups.items():
+            if not g["at"] or len(g["lines"]) != 1:
+                self.errors.append(f"containers.{tid}: needs an `at:` and exactly one `> ` line")
+                continue
+            mid, spot = g["at"].split("#")
+            if spot not in self.maps.get(mid, {}).get("spots", set()):
+                self.gaps.append(f"containers.{tid}: the map {mid} has no spot \"{spot}\" yet: not placed")
+                continue
+            self.new.append((f"things.{tid}.says[0].do[0]", g["lines"][0]))
+            out.append({"id": tid, "at": self.at(g["at"], f"containers.{tid}.at"), "show": ["not:used:" + tid],
+                        "says": [{"once": True, "do": [{"say": [g["lines"][0]], "who": "rowan", "mood": "calm"}]}]})
         return out
 
     def shelves(self):
