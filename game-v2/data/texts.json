@@ -5,12 +5,12 @@
  "level_up": "Rowan is now level {level}.",
  "saved": "Game saved.",
  "menu": {
-  "items": "Items",
+  "items": "Bag",
   "gear": "Gear",
-  "sheet": "Party",
-  "journal": "Quest",
+  "sheet": "Character",
+  "journal": "Journal",
   "save": "Save",
-  "bag": "Items"
+  "bag": "Bag"
  },
  "title": {
   "new": "New game",
@@ -195,8 +195,8 @@
   "worth": "Worth {price} gp; sells for {sell}.",
   "not_sale": "Not for sale: a quest item.",
   "no_price": "No price: it cannot be sold.",
-  "gold_to": "Gold {gold} → {after}",
-  "short": "Gold {gold}: {n} short.",
+  "gold_to": "{gold} gp → {after} gp",
+  "short": "{n} gp short.",
   "worn_sell": "Worn: take it off to sell it.",
   "keys_do": "A {act}  B back",
   "keys_buy": "A buy {price} gp  B back",

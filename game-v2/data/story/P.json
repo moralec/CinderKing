@@ -55,7 +55,17 @@
   "searched-ks-old-horseshoe",
   "searched-ks-thornreach-penny",
   "searched-ks-carved-knight",
-  "searched-ks-candle-stub"
+  "searched-ks-candle-stub",
+  "beaten-cellar-rat-a",
+  "beaten-cellar-rat-b",
+  "beaten-cellar-rat-c",
+  "beaten-cellar-sacks",
+  "searched-cellar-sacks",
+  "beaten-cellar-kegs",
+  "searched-cellar-kegs",
+  "searched-cellar-rack",
+  "searched-cellar-shelf",
+  "searched-ham-thief"
  ],
  "start": [
   {
@@ -105,6 +115,12 @@
   },
   {
    "who": "pella-thrushcombe",
+   "when": "stage:cellar-rats:0",
+   "at": "brindlemere#pella-well",
+   "facing": "left"
+  },
+  {
+   "who": "pella-thrushcombe",
    "at": "brass-kettle#bar",
    "facing": "down"
   },
@@ -135,7 +151,7 @@
     "do": [
      {
       "give": [],
-      "xp": 10
+      "xp": 5
      },
      {
       "set-flag": "got-well"
@@ -278,7 +294,7 @@
      },
      {
       "give": [],
-      "xp": 10
+      "xp": 5
      },
      {
       "set-flag": "got-apples"
@@ -534,7 +550,9 @@
    {
     "when": "stage:cellar-rats:0",
     "greet": [
-     "Something the size of a dog is in my cellar. It ate a ham. A whole ham!"
+     "Rowan! I went down for a cask and something went for my ankles.",
+     "Not one rat. Lots of them. And the big one, the ham thief, sitting on my crates like it owns them.",
+     "I know what I said. I said I'd deal with it. ...I'm asking. Will you?"
     ],
     "do": [
      {
@@ -544,9 +562,180 @@
     ]
    },
    {
+    "when": [
+     "stage:cellar-rats:1",
+     "beaten-cellar-sacks",
+     "beaten-cellar-kegs"
+    ],
+    "greet": [
+     "The far corner. Where that carter's crate is. I hear it there at night."
+    ],
+    "replies": [
+     {
+      "say": "Anything to eat?",
+      "mood": "happy",
+      "pages": [
+       "Bread and a heel of cheese. On the house... this once."
+      ],
+      "do": [
+       {
+        "heal": "full"
+       }
+      ],
+      "id": "pella-thrushcombe.anything-to-eat",
+      "once": true
+     },
+     {
+      "say": "I found something of yours",
+      "pages": [
+       "Is that... my knight! I lost her behind the barn when I was seven. I cried for a week. Gran carved her. She said a lady knight slept at the old waystation once, on her way south, the year after the fire.",
+       "Gran always carved her with a braid down her back. \"So nobody forgets she was a woman,\" she said. She's going on the shelf behind the bar. Here. For bringing her home."
+      ],
+      "when": "has:carved-knight",
+      "once": true,
+      "id": "pella-thrushcombe.knight",
+      "do": [
+       {
+        "take": [
+         "carved-knight"
+        ]
+       },
+       {
+        "give": [
+         "healing-draught"
+        ],
+        "xp": 25
+       },
+       {
+        "quest": "pellas-knight",
+        "to": "done"
+       },
+       {
+        "set-flag": "asked-knight"
+       }
+      ]
+     },
+     {
+      "say": "Back to the cellar",
+      "leave": true
+     }
+    ]
+   },
+   {
+    "when": [
+     "stage:cellar-rats:1",
+     "beaten-cellar-rat-a",
+     "beaten-cellar-rat-b",
+     "beaten-cellar-rat-c"
+    ],
+    "greet": [
+     "Did you look in the sacks? Behind the kegs? That's where the scratching always comes from."
+    ],
+    "replies": [
+     {
+      "say": "Anything to eat?",
+      "mood": "happy",
+      "pages": [
+       "Bread and a heel of cheese. On the house... this once."
+      ],
+      "do": [
+       {
+        "heal": "full"
+       }
+      ],
+      "id": "pella-thrushcombe.anything-to-eat",
+      "once": true
+     },
+     {
+      "say": "I found something of yours",
+      "pages": [
+       "Is that... my knight! I lost her behind the barn when I was seven. I cried for a week. Gran carved her. She said a lady knight slept at the old waystation once, on her way south, the year after the fire.",
+       "Gran always carved her with a braid down her back. \"So nobody forgets she was a woman,\" she said. She's going on the shelf behind the bar. Here. For bringing her home."
+      ],
+      "when": "has:carved-knight",
+      "once": true,
+      "id": "pella-thrushcombe.knight",
+      "do": [
+       {
+        "take": [
+         "carved-knight"
+        ]
+       },
+       {
+        "give": [
+         "healing-draught"
+        ],
+        "xp": 25
+       },
+       {
+        "quest": "pellas-knight",
+        "to": "done"
+       },
+       {
+        "set-flag": "asked-knight"
+       }
+      ]
+     },
+     {
+      "say": "Back to the cellar",
+      "leave": true
+     }
+    ]
+   },
+   {
     "when": "stage:cellar-rats:1",
     "greet": [
      "It is still down there. I can hear it chewing."
+    ],
+    "replies": [
+     {
+      "say": "Anything to eat?",
+      "mood": "happy",
+      "pages": [
+       "Bread and a heel of cheese. On the house... this once."
+      ],
+      "do": [
+       {
+        "heal": "full"
+       }
+      ],
+      "id": "pella-thrushcombe.anything-to-eat",
+      "once": true
+     },
+     {
+      "say": "I found something of yours",
+      "pages": [
+       "Is that... my knight! I lost her behind the barn when I was seven. I cried for a week. Gran carved her. She said a lady knight slept at the old waystation once, on her way south, the year after the fire.",
+       "Gran always carved her with a braid down her back. \"So nobody forgets she was a woman,\" she said. She's going on the shelf behind the bar. Here. For bringing her home."
+      ],
+      "when": "has:carved-knight",
+      "once": true,
+      "id": "pella-thrushcombe.knight",
+      "do": [
+       {
+        "take": [
+         "carved-knight"
+        ]
+       },
+       {
+        "give": [
+         "healing-draught"
+        ],
+        "xp": 25
+       },
+       {
+        "quest": "pellas-knight",
+        "to": "done"
+       },
+       {
+        "set-flag": "asked-knight"
+       }
+      ]
+     },
+     {
+      "say": "Back to the cellar",
+      "leave": true
+     }
     ]
    },
    {
@@ -695,6 +884,11 @@
       "pages": [
        "Bread and a heel of cheese. On the house... this once."
       ],
+      "do": [
+       {
+        "heal": "full"
+       }
+      ],
       "id": "pella-thrushcombe.anything-to-eat",
       "once": true
      },
@@ -800,6 +994,11 @@
       "pages": [
        "Bread and a heel of cheese. On the house... this once."
       ],
+      "do": [
+       {
+        "heal": "full"
+       }
+      ],
       "id": "pella-thrushcombe.anything-to-eat",
       "once": true
      },
@@ -880,7 +1079,7 @@
     "do": [
      {
       "give": [],
-      "xp": 15
+      "xp": 5
      },
      {
       "set-flag": "got-waystation"
@@ -1194,7 +1393,7 @@
     "do": [
      {
       "give": [],
-      "xp": 10
+      "xp": 5
      },
      {
       "set-flag": "got-pond"
@@ -1662,15 +1861,30 @@
   },
   {
    "id": "ham-thief",
-   "at": "kettle-cellar#rat",
-   "sprite": "foes:giant-rat",
-   "show": "stage:cellar-rats:1",
+   "at": "kettle-cellar#crates",
    "says": [
     {
      "when": "stage:cellar-rats:1",
      "do": [
       {
-       "battle": "giant-rat",
+       "if": [
+        "not:searched-ham-thief"
+       ],
+       "do": [
+        {
+         "say": [
+          "A crate stamped with a ring of ash. Something inside it is eating."
+         ],
+         "who": "rowan",
+         "mood": "worried"
+        },
+        {
+         "set-flag": "searched-ham-thief"
+        }
+       ]
+      },
+      {
+       "battle": "ham-thief",
        "as": "the Ham Thief",
        "backdrop": "cellar",
        "win": [
@@ -1878,6 +2092,248 @@
        ],
        "who": "rowan",
        "mood": "calm"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cellar-rat-a",
+   "at": "kettle-cellar#rat-a",
+   "sprite": "foes:rat",
+   "show": [
+    "stage:cellar-rats:1",
+    "not:beaten-cellar-rat-a"
+   ],
+   "says": [
+    {
+     "when": [
+      "stage:cellar-rats:1",
+      "not:beaten-cellar-rat-a"
+     ],
+     "do": [
+      {
+       "battle": "rat",
+       "backdrop": "cellar",
+       "win": [
+        {
+         "set-flag": "beaten-cellar-rat-a"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cellar-rat-b",
+   "at": "kettle-cellar#rat-b",
+   "sprite": "foes:rat",
+   "show": [
+    "stage:cellar-rats:1",
+    "not:beaten-cellar-rat-b"
+   ],
+   "says": [
+    {
+     "when": [
+      "stage:cellar-rats:1",
+      "not:beaten-cellar-rat-b"
+     ],
+     "do": [
+      {
+       "battle": "rat",
+       "backdrop": "cellar",
+       "win": [
+        {
+         "set-flag": "beaten-cellar-rat-b"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cellar-rat-c",
+   "at": "kettle-cellar#rat-c",
+   "sprite": "foes:rat",
+   "show": [
+    "stage:cellar-rats:1",
+    "not:beaten-cellar-rat-c"
+   ],
+   "says": [
+    {
+     "when": [
+      "stage:cellar-rats:1",
+      "not:beaten-cellar-rat-c"
+     ],
+     "do": [
+      {
+       "battle": "rat",
+       "backdrop": "cellar",
+       "win": [
+        {
+         "set-flag": "beaten-cellar-rat-c"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cellar-sacks",
+   "at": "kettle-cellar#sacks",
+   "says": [
+    {
+     "when": [
+      "stage:cellar-rats:1",
+      "not:beaten-cellar-sacks"
+     ],
+     "do": [
+      {
+       "if": [
+        "not:searched-cellar-sacks"
+       ],
+       "do": [
+        {
+         "say": [
+          "The sacks are moving."
+         ],
+         "who": "rowan",
+         "mood": "worried"
+        },
+        {
+         "set-flag": "searched-cellar-sacks"
+        }
+       ]
+      },
+      {
+       "battle": "giant-rat",
+       "backdrop": "cellar",
+       "win": [
+        {
+         "set-flag": "beaten-cellar-sacks"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cellar-kegs",
+   "at": "kettle-cellar#kegs",
+   "says": [
+    {
+     "when": [
+      "stage:cellar-rats:1",
+      "not:beaten-cellar-kegs"
+     ],
+     "do": [
+      {
+       "if": [
+        "not:searched-cellar-kegs"
+       ],
+       "do": [
+        {
+         "say": [
+          "Something hisses behind the kegs. Something big."
+         ],
+         "who": "rowan",
+         "mood": "worried"
+        },
+        {
+         "set-flag": "searched-cellar-kegs"
+        }
+       ]
+      },
+      {
+       "battle": "giant-rat",
+       "backdrop": "cellar",
+       "win": [
+        {
+         "set-flag": "beaten-cellar-kegs"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cellar-rack",
+   "at": "kettle-cellar#rack",
+   "says": [
+    {
+     "when": [
+      "not:used:cellar-rack"
+     ],
+     "do": [
+      {
+       "if": [
+        "not:searched-cellar-rack"
+       ],
+       "do": [
+        {
+         "say": [
+          "Pella's barrel rack. Something is tucked behind the end barrel."
+         ],
+         "who": "rowan",
+         "mood": "calm"
+        },
+        {
+         "set-flag": "searched-cellar-rack"
+        }
+       ]
+      },
+      {
+       "open": "loot",
+       "with": {
+        "id": "cellar-rack",
+        "title": "THE BARREL RACK",
+        "items": [
+         "healing-draught"
+        ]
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cellar-shelf",
+   "at": "kettle-cellar#shelf",
+   "says": [
+    {
+     "when": [
+      "not:used:cellar-shelf"
+     ],
+     "do": [
+      {
+       "if": [
+        "not:searched-cellar-shelf"
+       ],
+       "do": [
+        {
+         "say": [
+          "Jars and rounds, all sealed tight. Nothing has got at these yet."
+         ],
+         "who": "rowan",
+         "mood": "calm"
+        },
+        {
+         "set-flag": "searched-cellar-shelf"
+        }
+       ]
+      },
+      {
+       "open": "loot",
+       "with": {
+        "id": "cellar-shelf",
+        "title": "THE SHELF",
+        "items": []
+       }
       }
      ]
     }
@@ -2810,6 +3266,195 @@
    ]
   },
   {
+   "id": "crates-fenn-wall",
+   "at": "brindlemere#crates-fenn-wall",
+   "show": [
+    "not:used:crates-fenn-wall"
+   ],
+   "says": [
+    {
+     "once": true,
+     "do": [
+      {
+       "say": [
+        "Mabel's stock. Nailed shut, and she'd know."
+       ],
+       "who": "rowan",
+       "mood": "calm"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sacks-mill",
+   "at": "brindlemere#sacks-mill",
+   "show": [
+    "not:used:sacks-mill"
+   ],
+   "says": [
+    {
+     "once": true,
+     "do": [
+      {
+       "say": [
+        "Flour, and more flour. Nothing I need."
+       ],
+       "who": "rowan",
+       "mood": "calm"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "barrels-kettle-bar",
+   "at": "brass-kettle#barrels-bar",
+   "show": [
+    "not:used:barrels-kettle-bar"
+   ],
+   "says": [
+    {
+     "once": true,
+     "do": [
+      {
+       "say": [
+        "Pella's ale. She'd have my hide."
+       ],
+       "who": "rowan",
+       "mood": "calm"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "barrels-kettle-wall",
+   "at": "brass-kettle#barrels-wall",
+   "show": [
+    "not:used:barrels-kettle-wall"
+   ],
+   "says": [
+    {
+     "once": true,
+     "do": [
+      {
+       "say": [
+        "Empty. They smell of last year's cider."
+       ],
+       "who": "rowan",
+       "mood": "calm"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "crates-kettle-door",
+   "at": "brass-kettle#crates-door",
+   "show": [
+    "not:used:crates-kettle-door"
+   ],
+   "says": [
+    {
+     "once": true,
+     "do": [
+      {
+       "say": [
+        "Spare tankards, packed in straw."
+       ],
+       "who": "rowan",
+       "mood": "calm"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sacks-fenn",
+   "at": "fenn-store#sacks",
+   "show": [
+    "not:used:sacks-fenn"
+   ],
+   "says": [
+    {
+     "once": true,
+     "do": [
+      {
+       "say": [
+        "Oats and flour. Mabel's, not mine."
+       ],
+       "who": "rowan",
+       "mood": "calm"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "crates-fenn-veg",
+   "at": "fenn-store#veg-crates",
+   "show": [
+    "not:used:crates-fenn-veg"
+   ],
+   "says": [
+    {
+     "once": true,
+     "do": [
+      {
+       "say": [
+        "Salt fish and cabbages, all for sale."
+       ],
+       "who": "rowan",
+       "mood": "calm"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "barrels-fenn-east",
+   "at": "fenn-store#barrels-east",
+   "show": [
+    "not:used:barrels-fenn-east"
+   ],
+   "says": [
+    {
+     "once": true,
+     "do": [
+      {
+       "say": [
+        "Candles and lamp oil. Mabel counts them every night."
+       ],
+       "who": "rowan",
+       "mood": "calm"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "barrel-rowan",
+   "at": "rowan-house#barrel",
+   "show": [
+    "not:used:barrel-rowan"
+   ],
+   "says": [
+    {
+     "once": true,
+     "do": [
+      {
+       "say": [
+        "Rainwater, and the last of the winter potatoes."
+       ],
+       "who": "rowan",
+       "mood": "calm"
+      }
+     ]
+    }
+   ]
+  },
+  {
    "id": "crossroads-sign",
    "at": "brindlemere#crossroads-sign",
    "says": [
@@ -2851,7 +3496,7 @@
    },
    {
     "place": "orwyn",
-    "at": "brindlemere#rowan-gate",
+    "at": "brindlemere#kettle-step",
     "facing": "up"
    },
    {
@@ -2868,17 +3513,7 @@
     "who": "orwyn"
    },
    {
-    "face": "rowan",
-    "dir": "up"
-   },
-   {
-    "move": "rowan",
-    "path": [
-     "up"
-    ]
-   },
-   {
-    "sound": "door"
+    "fade": "out"
    },
    {
     "set-flag": "storm-night"
@@ -2952,10 +3587,6 @@
     "to": "on"
    },
    {
-    "quest": "cellar-rats",
-    "to": "on"
-   },
-   {
     "overlay": "morning"
    },
    {
@@ -2980,6 +3611,43 @@
  },
  "triggers": [
   {
+   "id": "p4-rats",
+   "on": "enter",
+   "map": "brindlemere",
+   "from": "rowan-house",
+   "when": [
+    "chest-opened",
+    "not:active:cellar-rats",
+    "not:done:cellar-rats"
+   ],
+   "once": true,
+   "do": [
+    {
+     "quest": "cellar-rats",
+     "to": "on"
+    }
+   ]
+  },
+  {
+   "id": "cellar-enter",
+   "on": "enter",
+   "map": "kettle-cellar",
+   "from": "brass-kettle",
+   "when": [
+    "stage:cellar-rats:1"
+   ],
+   "once": true,
+   "do": [
+    {
+     "say": [
+      "Something scrabbles in the dark. More than one something."
+     ],
+     "who": "rowan",
+     "mood": "worried"
+    }
+   ]
+  },
+  {
    "id": "p4-fits",
    "on": "wear",
    "items": [
@@ -2998,9 +3666,9 @@
    "id": "p5-storm",
    "on": "enter",
    "map": "brindlemere",
-   "from": "rowan-house",
+   "from": "brass-kettle",
    "when": [
-    "chest-opened",
+    "done:cellar-rats",
     "not:storm-night"
    ],
    "once": true,
@@ -3209,7 +3877,7 @@
   {
    "when": "stage:cellar-rats:1",
    "quest": "cellar-rats",
-   "text": "Something the size of a dog lives in the cellar of the Brass Kettle. It ate a whole ham. Pella says the stairs are inside the inn."
+   "text": "Pella's cellar is full of rats, and the one that ate her ham is the size of a dog. She asked me to clear it."
   },
   {
    "when": "stage:cellar-rats:0",

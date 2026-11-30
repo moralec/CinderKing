@@ -471,7 +471,9 @@
     "icon_dy": -4,
     "icons": {
       "potion": "ui:potion",
-      "shield": "ui:shield"
+      "shield": "ui:shield",
+      "weapon": "ui:weapon",
+      "armor": "ui:armor"
     }
   },
   "card": {

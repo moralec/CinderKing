@@ -22,6 +22,7 @@
    "bandit": {"frame": 3},
    "cultist": {"frame": 4},
    "giant-rat": {"frame": 5},
+   "ham-thief": {"frame": 5},
    "kobold": {"frame": 6},
    "stirge": {"frame": 7},
    "giant-frog": {"frame": 8},
