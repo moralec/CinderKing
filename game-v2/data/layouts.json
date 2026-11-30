@@ -832,7 +832,47 @@
       51,
       51,
       103
-    ]
+    ],
+    "bookshelf": {
+      "note": "the bookshelf inline (card V2IP, board/designs/inline-all 'The bookshelf'): the item screen's panel and strip, the capitals title, one row a book (cursor, its little cover, its title); the chosen book's line in the strip, up to three rows; no keys line",
+      "ground": "#d0d8c0",
+      "panel": [
+        4,
+        4,
+        312,
+        170
+      ],
+      "strip": [
+        4,
+        178,
+        312,
+        58
+      ],
+      "title": [
+        12,
+        12
+      ],
+      "cursor_x": 12,
+      "icon_x": 24,
+      "name_x": 38,
+      "top": 34,
+      "row": 16,
+      "lines": [
+        [
+          12,
+          186
+        ],
+        [
+          12,
+          198
+        ],
+        [
+          12,
+          210
+        ]
+      ],
+      "about_cols": 37
+    }
   },
   "cover": {
     "chronicle": {
@@ -1264,6 +1304,118 @@
     "slot_edge": "#203020",
     "empty_fill": "#e4ead8",
     "empty_edge": "#789070",
-    "ask_cols": 37
+    "ask_cols": 37,
+    "choices": {
+      "note": "the box of choices (step 893): anchored at its bottom right corner (right, bottom), whatever thing it is for; rows `row` apart, as the battle menu (layouts.battle.menu)",
+      "right": 306,
+      "bottom": 166,
+      "pad_x": 6,
+      "pad_top": 6,
+      "pad_bottom": 4,
+      "row": 14
+    }
+  },
+  "character": {
+    "note": "the character sheet inline (card V2IP, board/designs/inline-all 'Character', approved 29 Nov): the item screen's panel and strip (layouts.itemscreen), the capitals title, Rowan's face, level, HP and XP bars, the six scores and the four numbers; the strip says how far the next level is. No keys line (the author: B is universal)",
+    "ground": "#d0d8c0",
+    "panel": [
+      4,
+      4,
+      312,
+      170
+    ],
+    "strip": [
+      4,
+      178,
+      312,
+      58
+    ],
+    "title": [
+      12,
+      12
+    ],
+    "portrait": [
+      14,
+      26
+    ],
+    "portrait_back": "#3a3430",
+    "frame": "#203020",
+    "level": [
+      92,
+      28
+    ],
+    "bar_back": "#d0d4c4",
+    "bar_edge": "#203020",
+    "hp": {
+      "label": [
+        92,
+        44
+      ],
+      "bar": [
+        116,
+        45,
+        90,
+        6
+      ],
+      "value": [
+        214,
+        44
+      ],
+      "ink": "#58a048",
+      "low_ink": "#c84830",
+      "low": 0.3
+    },
+    "xp": {
+      "label": [
+        92,
+        58
+      ],
+      "bar": [
+        116,
+        59,
+        90,
+        6
+      ],
+      "value": [
+        214,
+        58
+      ],
+      "ink": "#e0b030"
+    },
+    "abilities": {
+      "x": 14,
+      "y": 100,
+      "gap": 11,
+      "order": [
+        "str",
+        "dex",
+        "con",
+        "int",
+        "wis",
+        "cha"
+      ]
+    },
+    "right": {
+      "x": 150,
+      "value_x": 246,
+      "y": 100,
+      "gap": 11,
+      "order": [
+        "attack",
+        "damage",
+        "ac",
+        "speed"
+      ]
+    },
+    "lines": [
+      [
+        12,
+        186
+      ],
+      [
+        12,
+        200
+      ]
+    ]
   }
 }

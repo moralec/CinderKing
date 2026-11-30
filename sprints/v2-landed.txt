@@ -44,3 +44,14 @@ v2-looks
 v2-controls
 v2-opened
 v2-looks-fix
+v2-arrow-far
+v2-face-still
+v2-face-fix
+v2-item-screen
+v2-face-clock
+v2-item-inline
+v2-item-openers
+v2-talk-paragraphs
+v2-reach
+v2-inline-pages
+v2-choice-box

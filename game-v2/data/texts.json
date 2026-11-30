@@ -60,7 +60,7 @@
   "gold": "{gold} gp",
   "sold": "Sold {name} for {gold} gp.",
   "cant_sell": "You cannot sell that.",
-  "keys": "Right: sell  Left: buy  B: leave"
+  "keys": "Right: sell  Left: buy"
  },
  "nobody_home": "Nobody home.",
  "save": {
@@ -77,7 +77,7 @@
  "journal": {
   "title": "Quest",
   "none": "Nothing to note yet.",
-  "back": "B: back",
+  "back": "",
   "now": "Where I am"
  },
  "sheet": {
@@ -100,7 +100,16 @@
   "damage_row": "Damage {damage}",
   "ac_row": "Armor Class {ac}",
   "speed_row": "Speed {speed} ft",
-  "foot": "B: back"
+  "foot": "",
+  "labels": {
+   "attack": "Attack",
+   "damage": "Damage",
+   "ac": "Armor Class",
+   "speed": "Speed"
+  },
+  "speed_value": "{speed} ft",
+  "strip": "Level {level}. {left} XP to level {next}.",
+  "strip_max": "Level {level}."
  },
  "items": {
   "worn": "Worn",
@@ -198,11 +207,11 @@
   "gold_to": "{gold} gp → {after} gp",
   "short": "{n} gp short.",
   "worn_sell": "Worn: take it off to sell it.",
-  "keys_do": "A {act}  B back",
-  "keys_buy": "A buy {price} gp  B back",
-  "keys_poor": "Not enough gold.  B back",
-  "keys_sell": "A sell for {price} gp  B back",
-  "keys_back": "B back",
+  "keys_do": "A {act}",
+  "keys_buy": "A buy {price} gp",
+  "keys_poor": "Not enough gold.",
+  "keys_sell": "A sell for {price} gp",
+  "keys_back": "",
   "acts": {
    "drink": "drink",
    "wield": "wield",
@@ -212,10 +221,10 @@
   }
  },
  "book": {
-  "shelf": "The bookshelf",
-  "open": "A: open",
+  "shelf": "THE BOOKSHELF",
+  "open": "",
   "cursor": "▶",
-  "hint": "B: close   </>: turn",
+  "hint": "",
   "count": "{n} / {total}",
   "pic_none": [
    "",
@@ -266,7 +275,8 @@
   "keys_b": "B {back}",
   "keys_gap": "   ",
   "back": "back",
-  "yes_no": "A yes   B no"
+  "yes_no": "A yes   B no",
+  "look_choice": "Look"
  },
  "bag": {
   "note": "My bag (pages/bag.js, step 885): what he carries and is not wearing",
