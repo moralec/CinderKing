@@ -52,7 +52,7 @@ T.must(cursorRow(e) !== '', `after wearing, the cursor is on a row (got "${curso
 T.must(lineAt(e, 0) === e.content.texts.items.look, `and the box says the keys again (got "${lineAt(e, 0)}")`);
 for (let i = 0; i < 4 && cursorRow(e) !== 'Leather Armor'; i++) await press(e, 'up');
 await press(e, 'a');
-T.must(!shown(e).some((t) => /^A |B back/.test(t)), `the worn armour's card shows no keys line (the author 29 Nov: no key hints; Remove is a choice in the box)`);
+T.must(!shown(e).some((t) => /^A (wear|wield|remove|take off|drink|use|buy|sell|read)\b|B back/i.test(t)), `the worn armour's card shows no keys line (the author 29 Nov: no key hints; Remove is a choice in the box)`);
 await press(e, 'a');
 T.must(!e.state.hero.worn.armor && e.state.bag['leather-armor'] === 1, 'A on its card takes it off into the bag');
 await press(e, 'b'); await p;
@@ -65,7 +65,7 @@ e.state.bag = {'ring-of-protection': 1, 'potion-of-healing': 1};
 p = I.openGear(e); await settle();
 T.must(cursorRow(e) === 'Ring of Protection' && !shown(e).some((s) => /Potion/.test(s)), `the Gear page lists the ring and not the potion (got ${JSON.stringify(shown(e))})`);
 await press(e, 'a');
-T.must(!shown(e).some((s) => /undefined/.test(s)) && !shown(e).some((t) => /^A |B back/.test(t)), `the ring's card shows no keys line (got ${JSON.stringify(shown(e).slice(-3))})`);
+T.must(!shown(e).some((s) => /undefined/.test(s)) && !shown(e).some((t) => /^A (wear|wield|remove|take off|drink|use|buy|sell|read)\b|B back/i.test(t)), `the ring's card shows no keys line (got ${JSON.stringify(shown(e).slice(-3))})`);
 await press(e, 'a');
 T.must(e.state.hero.worn.ring === 'ring-of-protection' && !e.state.bag['ring-of-protection'], `A wears the ring in the ring slot (worn ${JSON.stringify(e.state.hero.worn)})`);
 T.must(cursorRow(e) === 'Ring of Protection', `the worn ring stays on the Gear page (got ${JSON.stringify(shown(e))})`);

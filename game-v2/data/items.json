@@ -8,7 +8,8 @@
    "icon": "ui:bottle",
    "desc": "A little bottle of Orwyn's moonpetal draught.",
    "quest": true,
-   "use_note": "Orwyn's moonpetal draught. He says I'll need it more than he will."
+   "use_note": "Orwyn's moonpetal draught. He says I'll need it more than he will.",
+   "story": "A little bottle of blue glass, the cork tied down with thread. Inside, a pale liquid with white petals drifting in it. Moonpetal grows in still water and opens only at night, and it must be picked under the moon with the root left behind. The draught eases pain and helps a wound close, and every village tries to keep a bottle for the bad days."
   },
   {
    "id": "fathers-note",
@@ -18,7 +19,8 @@
    "desc": "A folded note in my father's hand.",
    "read": "For the road, when it calls you. - D.",
    "quest": true,
-   "use_note": "Father's words. I'll keep them with me, for the road."
+   "use_note": "Father's words. I'll keep them with me, for the road.",
+   "story": "A square of good paper, folded twice, the creases soft with handling. The hand is quick and slanting, the ink brown with age.\n\n\"For the road, when it calls you. - D.\""
   },
   {
    "id": "brass-key",
@@ -28,7 +30,8 @@
    "desc": "A little brass key. It was my father's.",
    "quest": true,
    "use_note": "It should open Father's old chest by my bed.",
-   "used_note": "It opened Father's chest. His gear is mine now."
+   "used_note": "It opened Father's chest. His gear is mine now.",
+   "story": "A small key of yellow brass, its bow shaped like a leaf, its teeth worn bright. It was cut for a chest lock in the days when the Brindlemere smith still had a steady hand."
   },
   {
    "id": "healing-draught",
@@ -39,7 +42,8 @@
     "heal": "2d4+2"
    },
    "desc": "A red draught. It restores 2d4+2 HP.",
-   "use_note": "Elder Maren's draught. I'll drink it when I'm hurt."
+   "use_note": "Elder Maren's draught. I'll drink it when I'm hurt.",
+   "story": "A squat clay bottle sealed with beeswax and marked with Elder Maren's thumbprint. She brews a batch every autumn from bloodwort and hawthorn and gives them out to whoever is going further than the mill."
   },
   {
    "id": "thornreach-penny",
@@ -48,7 +52,8 @@
    "icon": "keepsakes:thornreach-penny",
    "desc": "A blackened copper coin. The city on it burned long ago.",
    "use_note": "Old Hollis would know whose face this is.",
-   "cost_gp": 4
+   "cost_gp": 4,
+   "story": "A copper penny gone black with age. One side shows a crowned head too worn to name; the other, a walled city on a hill, its towers drawn in tiny lines. Thornreach burned on the Night of Ash, and nobody has struck its coins since."
   },
   {
    "id": "old-horseshoe",
@@ -57,7 +62,8 @@
    "icon": "keepsakes:old-horseshoe",
    "desc": "A rusty horseshoe, three nails still in it.",
    "use_note": "Hung points-up, it keeps the luck in. Everyone knows that.",
-   "cost_gp": 2
+   "cost_gp": 2,
+   "story": "A horseshoe of black iron, rusted to the colour of oak bark, with three square nails still bent through it. Found in the reeds, where a horse threw it a long time ago. In the Greenway villages a horseshoe hung points-up over the door keeps the luck in."
   },
   {
    "id": "carved-knight",
@@ -65,7 +71,8 @@
    "kind": "keepsake",
    "icon": "keepsakes:carved-knight",
    "desc": "A wooden knight the size of my thumb, her sword snapped off.",
-   "use_note": "Someone carved her armour with care. A lady knight, then."
+   "use_note": "Someone carved her armour with care. A lady knight, then.",
+   "story": "A knight carved from pale boxwood, no taller than a thumb. Her armour is cut in careful little scales, her face calm, her sword snapped off at the hilt. Whoever made her made her for a child, and made her to last."
   },
   {
    "id": "candle-stub",
@@ -73,7 +80,8 @@
    "kind": "keepsake",
    "icon": "keepsakes:candle-stub",
    "desc": "The stub of a beeswax dawn candle.",
-   "use_note": "Smells of honey. Dawn candles are lit for travellers."
+   "use_note": "Smells of honey. Dawn candles are lit for travellers.",
+   "story": "The last inch of a beeswax candle, the wick black, the wax still smelling faintly of honey. Dawn candles are lit in Brindlemere windows when someone sets out on a journey, and left to burn down until they come home."
   }
  ]
 }

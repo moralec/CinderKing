@@ -167,3 +167,4 @@ bigger GPU.) Rows marked *code* must all be Local.
   is read.
 - **Decision, 30 Nov (the author):** "Lets continue using what we have ... create the missing images in the way we have so far."
   The local image models are not used for game art; the content licence stays CC BY 4.0.
+| Item stories, 19 items (story/drafts/ITEM-STORIES.md; the `story` field in srd/items.json, items.json, items.P.json) | Claude (a session agent) | **Cloud** | 30 Nov | the author: "approved"; drawn by item card v3 (card V2C3, local code) |

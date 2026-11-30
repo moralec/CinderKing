@@ -66,7 +66,11 @@
   "searched-cellar-rack",
   "searched-cellar-shelf",
   "searched-ham-thief",
-  "asked-note"
+  "asked-note",
+  "asked-cider-1",
+  "asked-cider-2",
+  "asked-cider-3",
+  "left-for-thornwood"
  ],
  "start": [
   {
@@ -195,9 +199,6 @@
      {
       "quest": "the-restless-crypt",
       "to": "advance"
-     },
-     {
-      "cover": "ch1"
      }
     ]
    },
@@ -525,6 +526,71 @@
      },
      {
       "set-flag": "got-honey"
+     }
+    ]
+   },
+   {
+    "when": [
+     "stage:cellar-rats:1",
+     "hurt",
+     "asked-cider-2",
+     "not:asked-cider-3",
+     "not:stage:cellar-rats:2",
+     "not:stage:cellar-rats:0"
+    ],
+    "greet": [
+     "Last of the cask, and it's yours. If that ham thief eats this too, I'm moving to Highmarrow.",
+     "You're doing better than you think, Rowan. Go finish it."
+    ],
+    "do": [
+     {
+      "heal": "full"
+     },
+     {
+      "set-flag": "asked-cider-3"
+     }
+    ]
+   },
+   {
+    "when": [
+     "stage:cellar-rats:1",
+     "hurt",
+     "asked-cider-1",
+     "not:asked-cider-2",
+     "not:stage:cellar-rats:2",
+     "not:stage:cellar-rats:0"
+    ],
+    "greet": [
+     "Bitten again? Here. Gran swore by cider for everything from toothache to heartbreak.",
+     "One more go. I'd come with you, but somebody has to mind the bar and be brave from a distance."
+    ],
+    "do": [
+     {
+      "heal": "full"
+     },
+     {
+      "set-flag": "asked-cider-2"
+     }
+    ]
+   },
+   {
+    "when": [
+     "stage:cellar-rats:1",
+     "hurt",
+     "not:asked-cider-1",
+     "not:stage:cellar-rats:2",
+     "not:stage:cellar-rats:0"
+    ],
+    "greet": [
+     "Look at you, all scratched up. Sit. Drink this, it's the good cider, not the stuff I give Hollis.",
+     "Go on, back down there. You've got them on the run, I can hear it."
+    ],
+    "do": [
+     {
+      "heal": "full"
+     },
+     {
+      "set-flag": "asked-cider-1"
      }
     ]
    },
@@ -3941,10 +4007,23 @@
    "exit": "east",
    "to": "thornwood#west",
    "block": "east-gate",
-   "until": "chapter-1",
+   "until": "stage:the-restless-crypt:1-5",
    "line": "Hmm... the Thornwood road. Brother Tobin's graveyard is in there, and the old crypt. Not a place to wander on my own.",
    "who": "rowan",
    "mood": "calm"
+  },
+  {
+   "map": "brindlemere",
+   "exit": "east",
+   "until": "left-for-thornwood",
+   "do": [
+    {
+     "cover": "ch1"
+    },
+    {
+     "set-flag": "left-for-thornwood"
+    }
+   ]
   },
   {
    "map": "brindlemere",

@@ -31,7 +31,7 @@ T.must(goldShown(e) === '0 gp', `the gold is shown rounded down: "0 gp" (got "${
 // then 0.25 gp is not enough: the card says so in red, A does nothing, B goes back with nothing changed
 e.input.press('a'); await settle();
 const poor = E.texts(e).find((t) => /short\.$/.test(t.str));
-T.must(poor && poor.ink === e.content.layouts.card.down && E.texts(e).some((t) => t.str === e.content.texts.card.keys_poor), `with 0.25 gp the card says it in red (got ${JSON.stringify(poor)})`);
+T.must(poor && poor.ink === e.content.layouts.card3.short_ink, `with 0.25 gp the card says it in red, on its money line (item card v3, card V2C3) (got ${JSON.stringify(poor)})`);
 e.input.press('a'); await settle(); e.input.press('a'); await settle();
 T.must(e.input.top().name === 'page:card' && e.state.gold === 0.25 && e.state.bag.club === 1, `and A does nothing (gold ${e.state.gold}, top ${e.input.top().name})`);
 e.input.press('b'); await settle();

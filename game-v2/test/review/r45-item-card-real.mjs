@@ -72,7 +72,7 @@ try {
   T.must(s.bag.torch === 10 && Math.abs(s.gold - 14.37) < 1e-9, `Space buys the pack: ten torches, 1 gp (bag ${JSON.stringify(s.bag)}, gold ${s.gold})`);
   // the Shortbow at 25 gp: too little gold, in red; Space does nothing; Escape goes back
   await keys('ArrowUp', 'ArrowUp', 'ArrowUp', 'ArrowUp', 'Space'); await g.wait(300); tx = await texts();
-  T.must(tx.includes('Shortbow') && tx.includes(C.keys_poor) && tx.some((t) => /short\.$/.test(t)), `the shortbow's card says "${C.keys_poor}" (${JSON.stringify(tx.slice(-3))})`);
+  T.must(tx.includes('Shortbow') && tx.some((t) => /short\.$/.test(t)) && !tx.includes(C.keys_poor), `the shortbow's card says how many gp short, and no keys line (item card v3, card V2C3) (${JSON.stringify(tx.slice(-3))})`);
   await shot('shortbow-poor');
   await keys('Space'); s = await st();
   T.must(await top() === 'page:card' && !s.bag.shortbow && Math.abs(s.gold - 14.37) < 1e-9, 'Space does nothing with too little gold');
