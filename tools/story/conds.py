@@ -31,6 +31,8 @@ def parse(cond):
     s = cond
     if s == "armed":
         return ("armed",)
+    if s == "hurt":         # below full HP (card V2HC; Pella's cider, the author 30 Nov)
+        return ("hurt",)
     if s.startswith("not:"):
         return ("not", parse(s[4:]))
     for kind, rx in _FORMS:
@@ -169,6 +171,8 @@ def words(cond, quest_names=None, flags=None):
         return f"Once {p[1]} has been used ({cond})"
     if p[0] == "armed":
         return "While Rowan wears a weapon (armed)"
+    if p[0] == "hurt":
+        return "While Rowan is below full HP (hurt)"
     if p[0] == "gold":
         return f"While Rowan has at least {p[1]} gold ({cond})"
     if p[0] == "chapter":
@@ -224,6 +228,8 @@ def _eval(p, state, quests):
         return p[1] in state["used"]
     if kind == "armed":
         return bool(state["hero"]["worn"].get("weapon"))
+    if kind == "hurt":
+        return bool(state["hero"].get("hurt"))     # the simulator's hero is at full HP unless a test says otherwise
     if kind == "gold":
         return state["gold"] >= p[1]
     raise ValueError(f"unknown condition form {kind}")

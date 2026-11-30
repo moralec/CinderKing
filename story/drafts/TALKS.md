@@ -125,6 +125,37 @@ The story compiler reads this file (STAGING "talks" in tools/story/emit_engine.p
 > Not a word since the thaw. Pinewatch is a long way, and Greta never could hold a pen.
 > If you're ever up that way, she hunts from the old beacon tower. Tell her to write to her sister.
 
+## reply pella cider-1
+
+The author, 30 Nov: "During the ham eater mission, the character may need to run and go upstairs. If he approaches Pella with
+< full HP she should offer a cider or something and then that heals him. Some encouragement." Three offers, each said once (no
+line twice), each heals in full; the condition `hurt` comes with card V2HC.
+
+- in: notice
+- ask: Pella's cider
+- when: stage:cellar-rats:1 hurt
+- gets: heal full
+> Look at you, all scratched up. Sit. Drink this, it's the good cider, not the stuff I give Hollis.
+> Go on, back down there. You've got them on the run, I can hear it.
+
+## reply pella cider-2
+
+- in: notice
+- ask: Pella's second cider
+- when: stage:cellar-rats:1 hurt asked-cider-1
+- gets: heal full
+> Bitten again? Here. Gran swore by cider for everything from toothache to heartbreak.
+> One more go. I'd come with you, but somebody has to mind the bar and be brave from a distance.
+
+## reply pella cider-3
+
+- in: notice
+- ask: Pella's last cider
+- when: stage:cellar-rats:1 hurt asked-cider-2
+- gets: heal full
+> Last of the cask, and it's yours. If that ham thief eats this too, I'm moving to Highmarrow.
+> You're doing better than you think, Rowan. Go finish it.
+
 ## reply mabel-fenn horseshoe
 
 - in: notice

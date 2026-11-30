@@ -378,6 +378,24 @@
     "staging": "talks: orwyn's answer [Father left a note] (story/drafts/TALKS.md)"
    },
    "what": "Rowan has told orwyn of the note in the chest (asked once)"
+  },
+  "asked-cider-1": {
+   "set_by": {
+    "staging": "talks: pella's notice [Pella's cider] (story/drafts/TALKS.md)"
+   },
+   "what": "Pella has given Rowan cider 1 of 3 while he was hurt in Rats in the Kettle (heals in full)"
+  },
+  "asked-cider-2": {
+   "set_by": {
+    "staging": "talks: pella's notice [Pella's second cider] (story/drafts/TALKS.md)"
+   },
+   "what": "Pella has given Rowan cider 2 of 3 while he was hurt in Rats in the Kettle (heals in full)"
+  },
+  "asked-cider-3": {
+   "set_by": {
+    "staging": "talks: pella's notice [Pella's last cider] (story/drafts/TALKS.md)"
+   },
+   "what": "Pella has given Rowan cider 3 of 3 while he was hurt in Rats in the Kettle (heals in full)"
   }
  }
 }

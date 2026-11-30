@@ -35,7 +35,7 @@ PACK_KEYS = ["pack", "chapter", "title", "from", "flags", "start", "places", "ta
 # APPENDIX-A A9, used when game-v2/src/core/vocab.json does not exist yet (job T-00 writes it).
 VOCAB_DEFAULT = {
     "vocab": 1,
-    "conditions": ["flag", "done", "active", "stage", "chapter", "not", "has", "used", "armed", "gold"],
+    "conditions": ["flag", "done", "active", "stage", "chapter", "not", "has", "used", "armed", "gold", "hurt"],
     "commands": ["say", "choice", "hint", "set-flag", "quest", "note", "give", "take", "heal", "if", "fade", "wait",
                  "overlay", "place", "move", "face", "travel", "sound", "loop", "cover", "open", "battle", "run"],
     "triggers": ["enter", "wear", "win", "level", "hurt"],
@@ -1077,8 +1077,12 @@ class Emitter:
                     g = {"give": []}
                     for part in [x.strip() for x in sec["gets"].split(",") if x.strip()]:
                         k, _, v = part.partition(" ")
-                        g[k] = int(v)
-                    do.append(g)
+                        if k == "heal":     # `heal full` or `heal <n>` (Pella's cider, the author 30 Nov)
+                            do.append({"heal": int(v) if v.isdigit() else v})
+                        else:
+                            g[k] = int(v)
+                    if len(g) > 1:
+                        do.append(g)
                 do.append({"set-flag": flag})
                 talks[pid].insert(0, {"when": w + ["not:" + flag] + busy, "greet": list(sec["pages"]), "do": do})
                 for i, x in enumerate(sec["pages"]):
