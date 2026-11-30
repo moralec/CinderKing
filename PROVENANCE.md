@@ -159,3 +159,9 @@ bigger GPU.) Rows marked *code* must all be Local.
   reason. No Qwen picture is in the game. Before one ships, the author decides whether Qwen pictures may go into the public game,
   and every row for a Qwen piece names the model and this licence. FLUX 3 Klein (the other model tried for the pilot scene) needs
   the same check of its licence before use.
+- **The two licences read, 30 Nov.** Qwen-Image-2.1 (https://huggingface.co/Qwen/Qwen-Image-2.1, LICENSE §1i): "'Non-Commercial'
+  shall mean for research or evaluation purposes only": art shipped in a free public game is neither, so **no Qwen picture goes in
+  the game** under any content licence without a separate licence from Qwen. FLUX 3 Image Klein (FLUX Kommunity License v1.0, from
+  its model card; the full LICENSE.md is behind a Hugging Face sign-in, not yet read): non-commercial use, plus commercial output
+  generation under US$5M revenue; credit "FLUX 3 Image Klein by Black Forest Labs". Usable for the game's art once the full text
+  is read.
