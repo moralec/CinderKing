@@ -42,3 +42,13 @@ new work that needs its own short plan before it starts.
 
 In the Chapter 1 process session: put the new Yes rows into the layer checklists (the cheap rules 4, 5, 7, 13, 22 first), and
 fold 6, 8, 9, 14 and 21 into the systems design's order before Chapter 1's beat sheet is built on them.
+
+## Order (the author, 30 Nov)
+
+"1. Finish prologue. 2. Refactor into packs. 3. Move to chapter 1 when we have all working in the new system."
+
+Packs by kind (proposed 30 Nov, the author: "I agree with you"): weapons and armour, gear and supplies, monsters, people, kinds
+(barrel, crate, sign, chest, bookshelf), sounds and music, scenes, screen; plus one pack per chapter (maps, who stands where, talks,
+quests, moments, books, encounters, shop stock, keepsakes). A chapter uses shared things by id only; each pack has its own version;
+new monsters and weapons always go in the shared packs; something that starts in one chapter moves to a shared pack once a second
+chapter needs it. The Prologue becomes the first chapter pack, and its play-through must pass unchanged before Chapter 1 starts.
