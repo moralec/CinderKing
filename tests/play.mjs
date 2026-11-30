@@ -153,7 +153,9 @@ export default function (suite, ctx) {
     /** the say pages of a script, in order, outside any if */
     const sayPages = (list) => (list || []).flatMap((c) => (c.say ? c.say.map(pageText) : c.run && P.scenes[c.run] ? sayPages(P.scenes[c.run]) : []));
     async function readScene(id, before = []) { const want = sayPages(P.scenes[id]), got = [...before];   // before: pages of it already read (a choice's readTalk reads on into the scene)
-      for (let i = 0; i < 60; i++) { const b = await box(t); if (b) { got.push(b); await t.A(120); continue; } if (await t.ev('window.__game.idle && window.__game.mode === "walk"')) break; await sleep(120); }
+      // a vista (card V2VS, about 7 s, no words) plays without counting against the pages' 60 tries: watched to its end, not skipped
+      for (let i = 0, v = 0; i < 60; i++) { if (v < 100 && (await t.ev('window.__game.mode === "vista"'))) { v++; i--; await sleep(150); continue; }
+        const b = await box(t); if (b) { got.push(b); await t.A(120); continue; } if (await t.ev('window.__game.idle && window.__game.mode === "walk"')) break; await sleep(120); }
       const m = missing(got, want); need(!m.length, `the scene ${id} did not draw ${JSON.stringify(m[0])} (${got.length} pages read)`); return got; }
     const coverUp = (id) => t.ev(`/^page:(cover|reader)/.test(String(window.__game.mode || ''))`);
     async function readCover(id) { const c = D.covers && (D.covers[id] || (D.covers.covers || {})[id]);

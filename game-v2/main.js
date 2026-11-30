@@ -259,6 +259,21 @@ export async function start() {
   engine.map = createMap(engine);
   engine.actors = createActors(engine);
   engine.talk = createTalk(engine);
+  // Quit (the author, 30 Nov: "Most games have an exit and we do not have that"): on the handheld (Powerboat, which gives the page
+  // window.close) the Start menu ends with Quit; it asks first (B is "Not now"), then closes the game back to the handheld's menu. A
+  // browser tab cannot close itself, so there the entry is not shown. Words: texts.quit, texts.menu.quit, texts.menu_help.quit.
+  if (globalThis.__powerboat && engine.content.texts.quit) {
+    const M = engine.content.layouts.menu, grow = M.gap;
+    if (!M.entries.includes('quit')) {
+      M.entries = [...M.entries, 'quit'];
+      M.panel = [M.panel[0], M.panel[1], M.panel[2], M.panel[3] + grow];
+      M.list = [M.list[0], M.list[1], M.list[2], M.list[3] + grow];
+    }
+    engine.pages.openQuit = async (e) => {
+      const q = e.content.texts.quit;
+      if ((await e.talk.choose(q.ask, [q.yes, q.no])) === 0) globalThis.close();
+    };
+  }
   engine.runner = createRunner(buildHandlers(engine), (when) => cond(when, engine.state, engine.content.pack.quests), input);
   engine.triggers = createTriggers(engine);
   engine.walk = createWalk(engine);

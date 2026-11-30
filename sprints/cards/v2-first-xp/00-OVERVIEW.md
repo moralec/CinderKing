@@ -6,6 +6,7 @@ https://claude.ai/artifact/VHjzzX8XWgs9VmxmaEQXuE): "a first look or a first tal
 | step | file | what |
 |---|---|---|
 | 915 | systems/walk.js | the first A on each person and each thing gives `game.json` `xp_first[person|thing]` XP, once, kept in `state.seen.firsts` |
+| 916 | systems/walk.js | patches only where the map has them (V2MP's reference broke ten older tests' stand-in maps) |
 
 Data (Claude, after landing): `game.json` `"xp_first": {"person": 5, "thing": 2}`, tuned with the author.
 

@@ -64,3 +64,5 @@ v2-window-flash
 v2-gains
 v2-controls-page
 v2-vista
+v2-gains-stack
+v2-gate-patch

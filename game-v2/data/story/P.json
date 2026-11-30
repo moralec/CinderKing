@@ -4165,6 +4165,18 @@
    "overlay": "morning"
   }
  ],
+ "patches": [
+  {
+   "map": "brindlemere",
+   "id": "east-gate-open",
+   "image": "assets/patches/brindlemere-east-gate-open.png",
+   "at": [
+    910,
+    158
+   ],
+   "when": "stage:the-restless-crypt:1-5"
+  }
+ ],
  "encounters": [
   {
    "map": "brindlemere",
@@ -4631,7 +4643,8 @@
       "Highmarrow sits on a sheer rock with one road up, and the town is built from the stones of Thornreach's last fortress.",
       "The gate shuts at dusk. A watchman's first duty is the lamp above it; his second is to know every face that passes under it.",
       "The town has a saying, and the book prints it on its first page: Highmarrow forgets nothing, and forgives less."
-     ]
+     ],
+     "pic": null
     },
     {
      "title": "The Library Gate",
@@ -4639,14 +4652,66 @@
       "The Lantern Society's library holds more books about the Burning than anywhere in Aldermoor. The watch keeps its door at night.",
       "No lamp burns inside but the reader's own, and no book leaves without the Loremistress's mark.",
       "A good library watchman learns to read upside down across a desk. A bad one falls asleep in the histories."
-     ]
+     ],
+     "pic": null
     },
     {
      "title": "The Night of Ash",
      "paras": [
       "Once a year, on the Night of Ash, the watch stands bareheaded at the gate from midnight to dawn, and no one is let in or out.",
       "Every watchman knows why, and leaves it there."
-     ]
+     ],
+     "pic": null
+    },
+    {
+     "title": "The Watch Roll",
+     "paras": [
+      "Every watchman signs the roll on his first night, under the names of all who stood before him. The oldest pages are in a script no one in Highmarrow can read any more.",
+      "A name is never struck out. When a watchman dies, a small lamp is drawn beside it."
+     ],
+     "pic": {
+      "src": "assets/books/watch-roll.png",
+      "w": 132,
+      "h": 180
+     }
+    },
+    {
+     "title": "Lamp and Oil",
+     "paras": [
+      "The gate lamp is filled at dusk and at midnight, and never left to gutter. A dark gate is an open gate.",
+      "A watchman carries his own flint. Borrowing one is a fine of a day's pay; losing one, two."
+     ],
+     "pic": null
+    },
+    {
+     "title": "Faces at the Gate",
+     "paras": [
+      "Look at the boots, then the hands. A carter's boots are mud to the ankle; a carter with clean boots is not a carter.",
+      "Soft hands on a woodcutter, a farmer who cannot name his village, a pilgrim in a hurry: write them down, and say good evening.",
+      "In the margin, in pencil: Always say good evening."
+     ],
+     "pic": null
+    },
+    {
+     "title": "The Quiet Post",
+     "paras": [
+      "The library gate is the quietest post in Highmarrow. Most men ask to be moved within the year.",
+      "The ones who stay learn to hear the building: the stove ticking as it cools, mice in the map room, a page turning where no reader is.",
+      "In the margin, in pencil: Read them all. Twice."
+     ],
+     "pic": null
+    },
+    {
+     "title": "The Last Watch",
+     "paras": [
+      "When a watchman leaves the watch, he hands back his lamp and his key. His shield goes home with him.",
+      "Hang it where you can see the door, the handbook ends. Old habits are good habits."
+     ],
+     "pic": {
+      "src": "assets/books/last-watch.png",
+      "w": 128,
+      "h": 180
+     }
     }
    ]
   },
@@ -4659,21 +4724,90 @@
      "paras": [
       "A small white flower that opens only under a full moon, on the edge of still water. The fen-folk say it is Ysolde's.",
       "Steeped in clean water it makes a draught for fever and for wounds. Keep it dark, keep it cool, and keep it for the day you need it."
-     ]
+     ],
+     "pic": {
+      "src": "assets/books/moonpetal.png",
+      "w": 134,
+      "h": 180
+     }
     },
     {
-     "title": "Willow Bark and Feverfew",
+     "title": "Willow Bark",
      "paras": [
-      "Willow bark for an aching head, chewed slowly. Feverfew for the same, if you can stand the taste.",
-      "Neither is magic, the herbal says. Both are better than nothing, and nothing is what most travellers carry."
-     ]
+      "For an aching head, chewed slowly. Not magic. Better than nothing, and nothing is what most travellers carry."
+     ],
+     "pic": {
+      "src": "assets/books/willow-bark.png",
+      "w": 131,
+      "h": 180
+     }
+    },
+    {
+     "title": "Feverfew",
+     "paras": [
+      "For the same aches, if you can stand the taste. Few can."
+     ],
+     "pic": {
+      "src": "assets/books/feverfew.png",
+      "w": 132,
+      "h": 180
+     }
     },
     {
      "title": "Blue Larkspur",
      "paras": [
       "Aurelan's flower, worn at the harvest in Larkspur Fields. Never eat it: it is as poisonous as it is pretty.",
-      "Pretty and proud, the herbal says, like most things that are sacred."
-     ]
+      "Pretty and proud, like most things that are sacred."
+     ],
+     "pic": {
+      "src": "assets/books/blue-larkspur.png",
+      "w": 129,
+      "h": 180
+     }
+    },
+    {
+     "title": "Bloodwort",
+     "paras": [
+      "The red root, ground, stops bleeding. It goes into every healer's draught south of the Greenway."
+     ],
+     "pic": {
+      "src": "assets/books/bloodwort.png",
+      "w": 126,
+      "h": 180
+     }
+    },
+    {
+     "title": "Hawthorn",
+     "paras": [
+      "Berries for a tired heart, blossom for the bride. The thorns are for everyone."
+     ],
+     "pic": {
+      "src": "assets/books/hawthorn.png",
+      "w": 130,
+      "h": 180
+     }
+    },
+    {
+     "title": "Yarrow",
+     "paras": [
+      "Soldier's woundwort. Pressed into a cut, it closes it. Every watch-house keeps a jar."
+     ],
+     "pic": {
+      "src": "assets/books/yarrow.png",
+      "w": 133,
+      "h": 180
+     }
+    },
+    {
+     "title": "Foxglove",
+     "paras": [
+      "Heals the heart in a pinch and stops it in a spoonful. Leave it to the healers."
+     ],
+     "pic": {
+      "src": "assets/books/foxglove.png",
+      "w": 115,
+      "h": 180
+     }
     }
    ]
   },
@@ -4685,22 +4819,70 @@
      "title": "Saltmere Harbour",
      "paras": [
       "Everything that comes by sea passes Saltmere's counting-house. The Combine counts every ship, every crate and every coin.",
-      "The chart marks the harbour mouth, the safe moorings, and a note in a careful hand: pay the harbour-master first."
-     ]
+      "A note in a careful hand: pay the harbour-master first."
+     ],
+     "pic": {
+      "src": "assets/books/saltmere-harbour.png",
+      "w": 126,
+      "h": 180
+     }
     },
     {
      "title": "Gullcry Light",
      "paras": [
       "Saltmere's merchants built the lighthouse on Gullcry Cliffs to keep their ships off the Wrecker's Coast.",
       "Its keepers trim the lamp from dusk to dawn. On the chart it is the only light drawn in gold."
-     ]
+     ],
+     "pic": {
+      "src": "assets/books/gullcry-light.png",
+      "w": 132,
+      "h": 180
+     }
+    },
+    {
+     "title": "The Teeth",
+     "paras": [
+      "Rocks at half tide, nothing at high. Twelve ships lie on them that the chart knows of."
+     ],
+     "pic": {
+      "src": "assets/books/the-teeth.png",
+      "w": 131,
+      "h": 180
+     }
     },
     {
      "title": "False Lights",
      "paras": [
       "South of Gullcry the chart is drawn with broken hulls. A warning is written across them in red:",
       "When the light at Gullcry is dark, and another burns lower down the shore, do not steer for it. Steer for the open sea."
-     ]
+     ],
+     "pic": {
+      "src": "assets/books/false-lights.png",
+      "w": 132,
+      "h": 180
+     }
+    },
+    {
+     "title": "Smugglers' Cove",
+     "paras": [
+      "Too shallow for a merchantman. Deep enough for a sloop, if her master knows the way in."
+     ],
+     "pic": {
+      "src": "assets/books/smugglers-cove.png",
+      "w": 133,
+      "h": 180
+     }
+    },
+    {
+     "title": "The Open Sea",
+     "paras": [
+      "Beyond this line the chart has nothing. A navigator's hand has added: so far."
+     ],
+     "pic": {
+      "src": "assets/books/the-open-sea.png",
+      "w": 126,
+      "h": 180
+     }
     }
    ]
   },
@@ -4713,21 +4895,36 @@
      "paras": [
       "The first words a traveller learns at Karn Doruhl are the greeting: May your forge stay hot.",
       "The answer is: And your debts be few. To answer anything else, the grammar warns, is to be remembered."
-     ]
+     ],
+     "pic": null
     },
     {
      "title": "Numbers",
      "paras": [
       "The dwarves count in twelves, on the joints of their fingers. A dwarf counts his debts before he counts his sheep.",
       "There are eleven words for owing, sorted by how long ago."
-     ]
+     ],
+     "pic": null
     },
     {
      "title": "The Word for Paid",
      "paras": [
       "The grammar lists no word for paid. The nearest, the author writes, means not yet.",
       "He adds that he asked about this in the market hall at Karn Doruhl, and was not answered."
-     ]
+     ],
+     "pic": null
+    },
+    {
+     "title": "The Runes",
+     "paras": [
+      "Four rows of runes, each with its sound pencilled beside it. The pencil stops after the first row.",
+      "Under the chart, in pencil: Got this far."
+     ],
+     "pic": {
+      "src": "assets/books/the-runes.png",
+      "w": 130,
+      "h": 180
+     }
     }
    ]
   },

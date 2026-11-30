@@ -4,7 +4,7 @@
  "quest_added": "Quest added: [{name}]",
  "level_up": "Rowan is now level {level}.",
  "saved": "Game saved.",
- "menu": {
+ "menu": {"quit": "Quit", 
   "items": "Bag",
   "gear": "Gear",
   "sheet": "Character",
@@ -66,7 +66,7 @@
  "save": {
   "failed": "The game could not be saved."
  },
- "menu_help": {
+ "menu_help": {"quit": "Back to the handheld's menu.", 
   "sheet": "Your character sheet.",
   "gear": "What you wear.",
   "items": "What you carry.",
@@ -410,5 +410,6 @@
     ]
    }
   ]
- }
+ },
+ "quit": {"note": "the Start menu's Quit, on the handheld only (main.js; the author, 30 Nov)", "ask": "Quit the game? Anything not saved is lost.", "yes": "Quit", "no": "Not now"}
 }
