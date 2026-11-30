@@ -8,7 +8,8 @@
   "kettle": "brass-kettle#door",
   "fenn": "fenn-store#door",
   "maren": "maren-cottage#door",
-  "orwyn": "orwyn-house#door"
+  "orwyn": "orwyn-house#door",
+  "chapel": "chapel#door"
  },
  "block": "east-gate",
  "fields": "wheat",

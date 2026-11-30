@@ -1,0 +1,193 @@
+{
+ "id": "chapel",
+ "name": "The chapel of Aurelan",
+ "size": [
+  12,
+  11
+ ],
+ "anchor": "machine:out/rowan-house/p03/result.png",
+ "anchor_what": "Rowan's house as the game paints it (the approved room style: the same village, the same hand)",
+ "room": "the inside of a small stone village chapel in a medieval English village of the 1300s, dedicated to a sun god of dawn, oaths and the road: whitewashed stone walls, a plain stone altar under a round east window glowing with morning light, a long iron rack of small candles, wooden pews in two rows with an aisle down the middle, a bell rope hanging from the tower, worn flagstone floor, quiet and warm",
+ "walls": {
+  "top": "#d8d0b8",
+  "face": "#b8b098",
+  "side": "#d8d0b8",
+  "floor": "#9a9080"
+ },
+ "door": {
+  "at": [
+   6,
+   10
+  ],
+  "out": [
+   6,
+   9
+  ]
+ },
+ "blocks": [
+  {
+   "id": "window",
+   "cells": [
+    5,
+    0,
+    7,
+    1
+   ],
+   "col": "#f0c860",
+   "solid": true,
+   "what": "a round window in the top wall, its glass glowing gold with dawn light, a simple sun painted in its centre"
+  },
+  {
+   "id": "altar",
+   "cells": [
+    5,
+    2,
+    7,
+    2
+   ],
+   "col": "#e8e0d0",
+   "solid": true,
+   "what": "a plain stone altar with a white cloth, a brass sun disc standing on it"
+  },
+  {
+   "id": "candles",
+   "cells": [
+    1,
+    2,
+    3,
+    2
+   ],
+   "col": "#f8e090",
+   "solid": true,
+   "what": "a long iron rack of small beeswax candles, most unlit, one burning low at the end"
+  },
+  {
+   "id": "bell-rope",
+   "cells": [
+    10,
+    1,
+    10,
+    2
+   ],
+   "col": "#a08050",
+   "solid": true,
+   "what": "a thick bell rope hanging down from a hole in the ceiling, its end looped on a hook"
+  },
+  {
+   "id": "pews-west",
+   "cells": [
+    1,
+    4,
+    4,
+    7
+   ],
+   "col": "#7a5030",
+   "solid": true,
+   "what": "two rows of plain wooden pews on the left of the aisle"
+  },
+  {
+   "id": "pews-east",
+   "cells": [
+    8,
+    4,
+    10,
+    7
+   ],
+   "col": "#7a5030",
+   "solid": true,
+   "what": "two rows of plain wooden pews on the right of the aisle"
+  },
+  {
+   "id": "board",
+   "cells": [
+    10,
+    8,
+    10,
+    9
+   ],
+   "col": "#806040",
+   "solid": true,
+   "what": "a wooden board on the right wall with names painted on it in a column"
+  }
+ ],
+ "spots": {
+  "candles": [
+   2,
+   3
+  ],
+  "window": [
+   5,
+   4
+  ],
+  "altar": [
+   6,
+   4
+  ],
+  "bell-rope": [
+   9,
+   3
+  ],
+  "board": [
+   10,
+   9
+  ]
+ },
+ "spot_notes": {
+  "candles": "the candle rack, faced from 2,4",
+  "window": "the round window above the altar, looked at from 5,5 (the altar's left end)",
+  "altar": "faced from 6,5",
+  "bell-rope": "the rope and its hook, faced from 9,4",
+  "board": "the board of names leaning by the crate on the east wall, faced from 9,9"
+ },
+ "marks": {
+  "run": "out/chapel/p01",
+  "rows": [
+   "TTTTTTTTTTTT",
+   "TTTTTTTTTTTT",
+   "TTTTTTTTTTTT",
+   "TTTTTTTTTTTT",
+   "T...TTTT...T",
+   "T..........T",
+   "TTTTT...TTTT",
+   "TTTTT...TTTT",
+   "TTTTT...TTTT",
+   "T.........TT",
+   "TTTTTT.TTTTT"
+  ],
+  "door": [
+   6,
+   10
+  ],
+  "arrival": [
+   6,
+   9
+  ],
+  "doors": {},
+  "counters": [],
+  "over": [],
+  "spots": {
+   "candles": [
+    2,
+    3
+   ],
+   "window": [
+    5,
+    4
+   ],
+   "altar": [
+    6,
+    4
+   ],
+   "bell-rope": [
+    9,
+    3
+   ],
+   "board": [
+    10,
+    9
+   ]
+  },
+  "note": "Marked from p01 (30 Nov), the painting looked at cell by cell (about 85 x 93 px a cell): the back wall and its face fill rows 0-3; the candle rack 1..3 x 2..3 (one candle burning at its east end), the altar and its step 4..7 x 3..4 under the round window, the bell rope and hook 9..10 x 0..3; the west pews 1..4 x 6..8, the east pews 8..10 x 6..8, a crate 10 x 8..9 with the board of names leaning beside it on the east wall. Door in the bottom wall at 6,10; the aisle 5..7 is clear to the altar.",
+  "status": "Wired 30 Nov at the author's approval (\"chapel and books are approved\")."
+ }
+}

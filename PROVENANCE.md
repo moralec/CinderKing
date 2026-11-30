@@ -168,3 +168,5 @@ bigger GPU.) Rows marked *code* must all be Local.
 - **Decision, 30 Nov (the author):** "Lets continue using what we have ... create the missing images in the way we have so far."
   The local image models are not used for game art; the content licence stays CC BY 4.0.
 | Item stories, 19 items (story/drafts/ITEM-STORIES.md; the `story` field in srd/items.json, items.json, items.P.json) | Claude (a session agent) | **Cloud** | 30 Nov | the author: "approved"; drawn by item card v3 (card V2C3, local code) |
+| game-v2/assets/maps/chapel.png = art/machine/out/chapel/p01/result.png (the chapel of Aurelan, 30 Nov, wired) | Claude (a session agent): art/machine/paint_room.py from rooms/chapel.json, Gemini 3.1 Flash Image via OpenRouter ($0.069), Rowan's house p03 as the style picture; marked by mark_room.py | **Cloud** | 30 Nov | the author: "chapel and books are approved" |
+| The chapel's words (story/drafts/CHAPEL.md: the candle rack in three states, the altar, window, bell rope, board of names) | Claude (a session agent) | **Cloud** | 30 Nov | the author: "chapel and books are approved"; the candle gives full HP and 50 XP |

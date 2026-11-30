@@ -197,6 +197,15 @@ export default function (suite, ctx) {
     // each road's line (a closed gate: the exit turns him back; a drawn gate stops him where it stands)
     // (a later gate of the same exit speaks only once the first is open: the east road's honest end, after the Chapter 1 cover)
     const firstGate = (g) => (P.gates || []).find((x) => x.map === g.map && x.exit === g.exit) === g;
+    // walk up to a road's exit (or its drawn gate) and step into it; road() then checks its line, the cover step its cover
+    const approach = async (g) => {
+      await goMap(g.map); const m = D.maps[g.map], ex = m.exits.find((e) => e.name === g.exit), bl = g.block && m.blocks.find((b) => b.name === g.block);
+      need(ex || bl, `the map ${g.map} has no exit ${g.exit}`);
+      const G = await grid(t, D, g.map), p = await pos(t); let target = null, dir = null;
+      for (const cellset of [ex && ex.cells, bl && bl.cells].filter(Boolean)) { for (const [x, y] of cellset) for (const [d, dx, dy] of [['up', 0, 1], ['down', 0, -1], ['left', 1, 0], ['right', -1, 0]]) {
+        if (target) break; if (G.kind(x + dx, y + dy) === 'free' && findPath(G, p, { x: x + dx, y: y + dy })) { target = { x: x + dx, y: y + dy }; dir = d; } } if (target) break; }
+      need(target, `no free cell from which to walk into the ${g.exit} road`);
+      const r = await walkTo(t, D, target.x, target.y); need(r.ok, r.why); await t.arrow(dir, 60); };
     const road = async (g) => {
       await goMap(g.map); const m = D.maps[g.map], ex = m.exits.find((e) => e.name === g.exit), bl = g.block && m.blocks.find((b) => b.name === g.block);
       need(ex || bl, `the map ${g.map} has no exit ${g.exit}`);
@@ -315,7 +324,11 @@ export default function (suite, ctx) {
     await step('Maren\'s hand-over', async () => { await t.ev('true'); const tk = talkOf(D, 'elder-maren', await S()); need(tk && /restless-crypt/.test(JSON.stringify(tk.when)), `Maren's talk now is ${JSON.stringify(tk && tk.when)}, not the hand-over`);
       const s = await S(), at = placeOf(D, 'elder-maren', s); await faceAt(at); await t.A(120); const pages = await readTalk(t, { stop: () => false, max: 8 });
       const m = missing(pages, tk.greet); need(!m.length, `Maren did not say ${JSON.stringify(m[0])}`); });
-    await step('the Chapter 1 cover', async () => `${await readCover('ch1')} pages`);
+    // the Chapter 1 cover waits for the east road (the author, 30 Nov: "it should wait until he leaves the area to the graveyard
+    // area. That is the milestone"): the gate with a `do` and no line (card V2GD) shows it as Rowan steps into the road
+    await step('the Chapter 1 cover', async () => { need(!(await t.ev('/^page:(cover|reader)/.test(String(window.__game.mode || ""))')), 'the Chapter 1 cover came up before the east road');
+      const g = (P.gates || []).find((x) => (x.do || []).some((d) => d.cover === 'ch1')); need(g, 'the pack has no gate whose do shows the ch1 cover');
+      await approach(g); return `${await readCover('ch1')} pages`; });
     // the Prologue's end: the road Maren opened is open (its drawn gate too), and its end says so honestly (card V2GT)
     for (const g of (P.gates || []).filter((x) => x.line && !firstGate(x))) await step(`the ${g.exit} road's end`, async () => { await idle(t, 4000); await road(g); });
     readTalk.onPage = null;

@@ -196,6 +196,12 @@ STAGING = {"P": {
                             "orwyn-shelf-east": ["orwyn-house#shelf-east", ["book-wreckers-charts", "book-dwarven-grammar"]],
                             # Maren's one book (approved outline, prologue review 28 Nov; story/BOOKS.md 8)
                             "maren-shelf": ["maren-cottage#bookshelf", ["book-brindlemere-rolls"]]}},
+    # the chapel of Aurelan (the author, 30 Nov: "the place to put the candle he got ... he gets healed and a boost of XP";
+    # approved 30 Nov): its things' words; the candle rack is chapel_candles() (three states from the same file)
+    "chapel": {"file": "story/drafts/CHAPEL.md",
+               "at": {"chapel-altar": "chapel#altar", "chapel-window": "chapel#window", "chapel-bell-rope": "chapel#bell-rope",
+                      "chapel-board": "chapel#board"},
+               "candles": {"at": "chapel#candles", "item": "candle-stub", "flag": "candle-lit", "xp": 50}},
     "looks": {"file": "story/drafts/MAREN-COTTAGE.md",
               "at": {"maren-painting": "maren-cottage#painting", "maren-hearth": "maren-cottage#hearth",
                      "maren-ledger": "maren-cottage#desk"}},
@@ -546,7 +552,7 @@ class Emitter:
             for tid, th in (sc.get("things") or {}).items():
                 things.append(self.thing(sc["scene"], tid, th))
         # the signs (STAGING "signs": their words from the drafts file)
-        things += self.cellar(triggers_early) + self.keepsakes() + self.shelves() + self.signs("library") + self.signs("looks") + self.signs("scenery") + self.containers() + self.signs()      # the signs stay last (card V2SG step 811)
+        things += self.cellar(triggers_early) + self.keepsakes() + self.shelves() + self.signs("library") + self.signs("chapel") + self.chapel_candles() + self.signs("looks") + self.signs("scenery") + self.containers() + self.signs()      # the signs stay last (card V2SG step 811)
 
         # events: triggers, scenes, journal lines, encounters (the staged triggers first, then the cellar's)
         triggers, scenes, encounters = [json.loads(json.dumps(t)) for t in st.get("triggers", [])], {}, []
@@ -1599,6 +1605,51 @@ class Emitter:
             self.became(0, f"the shelf {tid} at {at}: {', '.join(ids)}")
         return out
 
+    def chapel_candles(self):
+        """STAGING "chapel" candles: the candle rack in three states, its pages the `> ` lines under `## chapel-candles-before`,
+        `-light` and `-after` of the chapel's drafts file. With the candle stub Rowan lights it: the stub is taken, he is healed fully
+        and given the XP (the gain pop-ups show both; no message line), and the flag is set."""
+        sg = self.st.get("chapel") or {}
+        c = sg.get("candles")
+        if not c:
+            return []
+        try:
+            with open(os.path.join(self.root, sg["file"]), encoding="utf-8") as f:
+                lines = f.read().splitlines()
+        except FileNotFoundError:
+            self.errors.append(f"chapel: {sg['file']} does not exist")
+            return []
+        words, cur = {}, None
+        for ln in lines:
+            m = re.match(r"^##\s+(chapel-candles-(?:before|light|after))\s*$", ln)
+            if m:
+                cur = m.group(1)
+                words.setdefault(cur, [])
+            elif ln.startswith("#"):
+                cur = None
+            elif cur and ln.startswith("> ") and ln[2:].strip():
+                words[cur].append(ln[2:].strip())
+        for k in ("before", "light", "after"):
+            if not words.get("chapel-candles-" + k):
+                self.errors.append(f"chapel: {sg['file']} has no `## chapel-candles-{k}` with `> ` lines")
+                return []
+        mid, spot = c["at"].split("#")
+        if spot not in self.maps.get(mid, {}).get("spots", set()):
+            self.gaps.append(f"chapel.candles: the map {mid} has no spot \"{spot}\" yet: not placed")
+            return []
+        say = lambda k: {"say": words["chapel-candles-" + k], "who": "rowan", "mood": "calm"}
+        # a say is at most two screens (story/drafts/PAGE-LIMIT.md): longer words go in says of two pages each
+        says = lambda k: [{"say": words["chapel-candles-" + k][i:i + 2], "who": "rowan", "mood": "calm"}
+                          for i in range(0, len(words["chapel-candles-" + k]), 2)]
+        for k in ("before", "light", "after"):
+            for i, t in enumerate(words["chapel-candles-" + k]):
+                self.new.append((f"things.chapel-candles.{k}[{i}]", t))
+        return [{"id": "chapel-candles", "at": self.at(c["at"], "chapel.candles.at"), "says": [
+            {"when": c["flag"], "do": [say("after")]},
+            {"when": "has:" + c["item"], "do": [*says("light"), {"take": [c["item"]]}, {"heal": "full"},
+                                               {"give": [], "xp": c["xp"]}, {"set-flag": c["flag"]}]},
+            {"do": [say("before")]}]}]
+
     def signs(self, key="signs"):
         """STAGING "signs" (or "looks"): one thing per sign, {id, at, says: [{pages: [{text}]}]}, its pages the `> ` lines under
         `## <id>` of the drafts file (new text: listed for the author). Lines under any other heading belong to no thing."""
@@ -1637,7 +1688,7 @@ class Emitter:
                 self.new.append((f"things.{tid}.says[0].pages[{i}]", t))
             out.append({"id": tid, "at": self.at(at, f"{key}.{tid}.at"), "says": [{"pages": [{"text": t} for t in pages]}]})
         for tid in words:
-            if tid not in sg["at"]:
+            if tid not in sg["at"] and not (sg.get("candles") and tid.startswith("chapel-candles-")):
                 self.warnings.append(f"{key}: {sg['file']} has a sign `{tid}` the staging places nowhere: not written")
         return out
 

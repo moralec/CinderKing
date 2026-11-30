@@ -1,0 +1,31 @@
+{
+ "places": 1,
+ "note": "The painted room (out/chapel/p01, art/machine/paint_room.py + mark_room.py, 27 Nov): a whole painted picture, marked afterwards. Marked from p01 (30 Nov), the painting looked at cell by cell (about 85 x 93 px a cell): the back wall and its face fill rows 0-3; the candle rack 1..3 x 2..3 (one candle burning at its east end), the altar and its step 4..7 x 3..4 under the round window, the bell rope and hook 9..10 x 0..3; the west pews 1..4 x 6..8, the east pews 8..10 x 6..8, a crate 10 x 8..9 with the board of names leaning beside it on the east wall. Door in the bottom wall at 6,10; the aisle 5..7 is clear to the altar. Wired 30 Nov at the author's approval (\"chapel and books are approved\").",
+ "id": "chapel",
+ "name": "The chapel of Aurelan",
+ "to": {
+  "door": "brindlemere#chapel"
+ },
+ "spots": {
+  "candles": [
+   2,
+   3
+  ],
+  "window": [
+   5,
+   4
+  ],
+  "altar": [
+   6,
+   4
+  ],
+  "bell-rope": [
+   9,
+   3
+  ],
+  "board": [
+   10,
+   9
+  ]
+ }
+}

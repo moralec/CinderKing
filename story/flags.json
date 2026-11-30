@@ -402,6 +402,12 @@
     "staging": "events.cover.at: the gate on brindlemere's east road (card V2GD)"
    },
    "what": "Rowan has left Brindlemere by the east road after Maren's mission: the Chapter 1 cover was shown, the Prologue is over"
+  },
+  "candle-lit": {
+   "set_by": {
+    "staging": "chapel candles (story/drafts/CHAPEL.md)"
+   },
+   "what": "Rowan has lit his dawn candle in the chapel (Aurelan's blessing: full HP, 50 XP)"
   }
  }
 }

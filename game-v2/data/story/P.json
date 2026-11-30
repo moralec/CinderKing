@@ -70,7 +70,8 @@
   "asked-cider-1",
   "asked-cider-2",
   "asked-cider-3",
-  "left-for-thornwood"
+  "left-for-thornwood",
+  "candle-lit"
  ],
  "start": [
   {
@@ -2949,6 +2950,140 @@
       {
        "say": [
         "His little iron stove, still warm, and the copper kettle. He never lets it go cold."
+       ],
+       "who": "rowan",
+       "mood": "calm"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "chapel-altar",
+   "at": "chapel#altar",
+   "says": [
+    {
+     "do": [
+      {
+       "say": [
+        "A plain stone altar under the east window. A brass sun stands on it, polished by a hundred years of sleeves."
+       ],
+       "who": "rowan",
+       "mood": "calm"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "chapel-window",
+   "at": "chapel#window",
+   "says": [
+    {
+     "do": [
+      {
+       "say": [
+        "The round window catches the morning first. Aurelan's sun is painted in the middle, a little crooked."
+       ],
+       "who": "rowan",
+       "mood": "calm"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "chapel-bell-rope",
+   "at": "chapel#bell-rope",
+   "says": [
+    {
+     "do": [
+      {
+       "say": [
+        "The bell rope, looped on its hook. You ring it for weddings, for fires, and for nothing else, or Maren hears about it."
+       ],
+       "who": "rowan",
+       "mood": "calm"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "chapel-board",
+   "at": "chapel#board",
+   "says": [
+    {
+     "do": [
+      {
+       "say": [
+        "A board of names: everyone from Brindlemere the road never brought home.",
+        "The paint at the bottom is old. There's room under the last name. I don't look at it for long."
+       ],
+       "who": "rowan",
+       "mood": "calm"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "chapel-candles",
+   "at": "chapel#candles",
+   "says": [
+    {
+     "when": "candle-lit",
+     "do": [
+      {
+       "say": [
+        "Two candles at the end of the row now. His, and mine."
+       ],
+       "who": "rowan",
+       "mood": "calm"
+      }
+     ]
+    },
+    {
+     "when": "has:candle-stub",
+     "do": [
+      {
+       "say": [
+        "A rack of dawn candles. One burns at the end of the row, low and steady. Someone has kept it lit for two winters.",
+        "I set the stub beside it and light it from his flame."
+       ],
+       "who": "rowan",
+       "mood": "calm"
+      },
+      {
+       "say": [
+        "Warmth runs through me, like standing in the first sun after a long night. The aches and the bites are gone."
+       ],
+       "who": "rowan",
+       "mood": "calm"
+      },
+      {
+       "take": [
+        "candle-stub"
+       ]
+      },
+      {
+       "heal": "full"
+      },
+      {
+       "give": [],
+       "xp": 50
+      },
+      {
+       "set-flag": "candle-lit"
+      }
+     ]
+    },
+    {
+     "do": [
+      {
+       "say": [
+        "A rack of dawn candles, one for everyone from Brindlemere who is out on the road.",
+        "One burns at the end of the row, low and steady. Someone has kept it lit for two winters."
        ],
        "who": "rowan",
        "mood": "calm"
