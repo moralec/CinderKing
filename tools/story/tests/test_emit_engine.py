@@ -215,7 +215,7 @@ class Pack(unittest.TestCase):
         self.assertEqual(t["do"], [{"give": ["brass-key", "moonpetal-draught"], "xp": 25,
                                     "line": "Rowan received [the Brass Key and a Moonpetal Draught]."},
                                    {"quest": "lost-things", "to": "done"}])
-        self.assertEqual(self.talk("elder-maren", "done:lost-things")["greet"], ["Your father's key? Well. Well, well."])
+        self.assertEqual(self.talk("elder-maren", "done:lost-things")["greet"], ["So your father's things have come to you. Well. Well, well."])
         # the Prologue's own items, and the keepsakes (STAGING "keepsakes", 28 Nov)
         self.assertEqual({i["id"] for i in self.items["list"] if i.get("kind") != "keepsake"}, {"moonpetal-draught", "fathers-note"})
 
