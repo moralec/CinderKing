@@ -29,6 +29,16 @@ frozen version (the November review waits); N7 the mechanics list first; N8 no g
 (Alternative F) over the full entity model; two halves, each ending with a handheld test; time box 10 sessions (Half 1: 3, kill point
 end of session 4); Piece 2 (fixed ids) in, in Half 2; "engine done" = every goal's measure passes.
 
+## Amendments after approval
+
+- 30 Nov (author: "yes", to loosening N8 after the story review showed 8 chapters, 18 new main places and about 45 quest
+  steps): N8 becomes "no chapter wiring until the compiler is ready; story, maps and art go ahead now". Chapter 1's beat
+  sheet, words, maps, art and data may proceed during the rework; compiling a chapter into the game waits for Half 2's
+  phases 1-3 (fixed ids, no old build, new quests and any chapter).
+- 30 Nov, Phase 1.0 clarifications: a picture in a game folder passes when it is in the game folder or is one of the
+  engine's own pictures (fonts, four HUD icons); row 1.1.4 also removes `gear.rowan` from the sample game's layouts; the
+  sample play-through checks the hero by `party[0].name` and the drawn sheet id (the hook has no hero id).
+
 ## Review findings
 
 | # | Finding | Outcome | Note |
