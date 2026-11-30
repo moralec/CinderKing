@@ -1,5 +1,6 @@
 import { group, label, icon } from './parts.js';
 import { hasSave } from '../core/store.js';
+import { openControls } from './controls.js';
 
 /**
  * openCredits(engine, key) — the credits/controls page.
@@ -238,7 +239,7 @@ export async function openTitle(engine) {
       });
     } else if (word === 'controls') {
       active = false;
-      engine.pages.openCredits(engine, 'controls').then(() => {
+      openControls(engine).then(() => {
         active = true;
         running = true;
         drawEntries();
