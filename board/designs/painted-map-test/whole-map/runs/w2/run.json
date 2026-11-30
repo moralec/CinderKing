@@ -1,0 +1,14 @@
+{
+ "map": "brindlemere",
+ "pad_tiles_each_side": 1,
+ "model": "google/gemini-3.1-flash-image",
+ "image_size": "4K",
+ "aspect": "3:2",
+ "refs": [
+  "/home/moralec/Work/CinderKing/board/designs/painted-map-test/whole-map/runs/w2/plan-4x.png",
+  "/home/moralec/Work/CinderKing/board/designs/painted-map-test/runs/v3/painted.png",
+  "/home/moralec/Work/CinderKing/board/designs/painted-map-test/whole-map/runs/w2/anchor1-4x.png",
+  "/home/moralec/Work/CinderKing/board/designs/painted-map-test/whole-map/runs/w2/anchor2-4x.png",
+  "/home/moralec/Work/CinderKing/board/designs/painted-map-test/whole-map/runs/w2/cover-1024.png"
+ ]
+}

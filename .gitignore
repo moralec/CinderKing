@@ -37,3 +37,20 @@ art/characters/**/*.webp
 !art/characters/portraits/final/**
 # art/library: index and pieces in; the painted generation sources stay local
 art/library/characters/rowan-painted-src/*.png
+# board: design notes and scripts are committed; their pictures, the generated site, references and runtime files stay local
+# (the author, 30 Nov: notes only; 1.1 GB, public repo)
+board/site/
+board/refs/
+board/.board.lock
+board/.build.lock
+board/*.bak-*
+board/designs/**/*.png
+board/designs/**/*.jpg
+board/designs/**/*.jpeg
+board/designs/**/*.webp
+board/designs/**/*.gif
+board/designs/**/*.mp4
+board/designs/**/*.webm
+board/designs/**/*.wav
+board/designs/**/*.mp3
+board/designs/**/*.zip

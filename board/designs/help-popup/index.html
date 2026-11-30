@@ -1,0 +1,103 @@
+<title>CinderKing Help Popup</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;700&display=swap">
+<style>
+/* Layout: one column; the thought as the game shows it, then three ways the (i) help can follow it, each a real screen at 3x. */
+:root { --bg: #eef1ec; --surface: #fbfcfa; --ink: #1d2721; --muted: #5d6b62; --line: #d3dbd4; --accent: #2f6f62;
+  --display: "Pixelify Sans", "Courier New", monospace; --ui: system-ui, -apple-system, "Segoe UI", sans-serif }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg: #141a17; --surface: #1c2420; --ink: #e4ebe6; --muted: #9aa8a0; --line: #2f3a34; --accent: #6cc0ab; color-scheme: dark } }
+:root[data-theme="dark"] { --bg: #141a17; --surface: #1c2420; --ink: #e4ebe6; --muted: #9aa8a0; --line: #2f3a34; --accent: #6cc0ab; color-scheme: dark }
+* { box-sizing: border-box }
+body { background: var(--bg); color: var(--ink); font: 15px/1.5 var(--ui) }
+.wrap { max-width: 1000px; margin: 0 auto; padding-block: 28px 48px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); display: flex; flex-direction: column; gap: 28px }
+h1 { font-family: var(--display); font-size: 30px; margin: 0; text-wrap: balance }
+.lede { color: var(--muted); max-width: 66ch; margin: 6px 0 0 }
+figure { margin: 0; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 16px; display: flex; flex-direction: column; gap: 12px; min-width: 0 }
+figure h2 { font-family: var(--display); font-weight: 500; font-size: 20px; margin: 0 }
+.frames { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 12px }
+.frame { display: flex; flex-direction: column; gap: 6px; min-width: 0 }
+.frame span { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: .05em }
+canvas { width: 100%; height: auto; image-rendering: pixelated; border-radius: 4px; background: #101810 }
+figcaption { color: var(--ink); max-width: 70ch }
+figcaption b { color: var(--accent) }
+</style>
+
+<div class="wrap">
+  <header>
+    <h1>The (i) help popup</h1>
+    <p class="lede">Rowan's thought stays in his own words. What to press comes after it, in its own popup marked (i). Three ways to show it, drawn on real screens from the game. The thought text and the screen behind are from the game; the popups are drawn with its font and colours.</p>
+  </header>
+  <div id="figs"></div>
+</div>
+
+<script>
+const CHARS = " !\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~…—–‘’“”•▶→←↑↓éèàçêëïôöüñáíóú·×♥★";
+const S = 3; // the screenshots are the 320 x 240 game at 3x
+const HELP = ['Press START, then Gear,', 'and choose the rapier.'];
+const load = (src) => new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = rej; i.src = src; });
+const tinted = {};
+function fontIn(font, color) {
+  if (tinted[color]) return tinted[color];
+  const c = document.createElement('canvas'); c.width = font.width; c.height = font.height;
+  const x = c.getContext('2d'); x.drawImage(font, 0, 0); x.globalCompositeOperation = 'source-in'; x.fillStyle = color; x.fillRect(0, 0, c.width, c.height);
+  return (tinted[color] = c);
+}
+function text(ctx, font, s, x, y, color) { // x, y in game pixels
+  const f = fontIn(font, color);
+  [...s].forEach((ch, i) => { const k = CHARS.indexOf(ch); if (k < 0) return;
+    ctx.drawImage(f, (k % 16) * 8, Math.floor(k / 16) * 8, 8, 8, (x + i * 8) * S, y * S, 8 * S, 8 * S); });
+}
+function rect(ctx, x, y, w, h, fill, edge, ew = 1, alpha = 1) {
+  ctx.globalAlpha = alpha; ctx.fillStyle = fill; ctx.fillRect(x * S, y * S, w * S, h * S); ctx.globalAlpha = 1;
+  if (edge) { ctx.strokeStyle = edge; ctx.lineWidth = ew * S; ctx.strokeRect((x + ew / 2) * S, (y + ew / 2) * S, (w - ew) * S, (h - ew) * S); }
+}
+function badge(ctx, font, x, y) { // a 12 px gold disc with a dark "i"
+  ctx.fillStyle = '#f8e070'; ctx.beginPath(); ctx.arc((x + 6) * S, (y + 6) * S, 6 * S, 0, Math.PI * 2); ctx.fill();
+  ctx.strokeStyle = '#8a4a1c'; ctx.lineWidth = S; ctx.stroke();
+  text(ctx, font, 'i', x + 2, y + 2, '#203020');
+}
+function frame(base) { const c = document.createElement('canvas'); c.width = 960; c.height = 720; const x = c.getContext('2d'); x.imageSmoothingEnabled = false; x.drawImage(base, 0, 0); return [c, x]; }
+
+const OPTIONS = [
+  { id: 'A', title: 'A. A card of its own, after the thought',
+    text: '<b>Recommended.</b> Rowan\'s thought closes with A, then a small cream card comes up in the middle of the screen with the (i) and what to press. A closes it. Same paper and edge as the talk box, so it reads as the game speaking, not Rowan.',
+    draw(x, font) {
+      rect(x, 40, 92, 240, 52, '#f8f8e8', '#203020', 2);
+      badge(x, font, 50, 100);
+      text(x, font, 'How to', 68, 102, '#8a4a1c');
+      HELP.forEach((l, i) => text(x, font, l, 50, 117 + i * 11, '#203020'));
+      text(x, font, 'A: OK', 236, 132, '#587058');
+    }, base: 'walk' },
+  { id: 'B', title: 'B. A tab on top of the thought box',
+    text: 'The help sits on a dark tab above Rowan\'s box while he is still thinking. One A closes both. Quicker, but the two read as one message.',
+    draw(x, font) {
+      rect(x, 40, 120, 240, 34, '#203020', '#587058', 1, 0.9);
+      badge(x, font, 46, 131);
+      HELP.forEach((l, i) => text(x, font, l, 63, 126 + i * 11, '#f8f8e8'));
+    }, base: 'say' },
+  { id: 'C', title: 'C. A note in the corner, no press needed',
+    text: 'After the thought, a dark note slides in under the health panel and fades after a few seconds. It never stops play, so it is also easy to miss.',
+    draw(x, font) {
+      rect(x, 4, 42, 236, 30, '#203020', '#587058', 1, 0.88);
+      badge(x, font, 9, 51);
+      HELP.forEach((l, i) => text(x, font, l, 26, 47 + i * 11, '#f8f8e8'));
+    }, base: 'walk' }
+];
+
+(async () => {
+  const [say, walk, font] = await Promise.all([load('base-say.png'), load('base-walk.png'), load('font.png')]);
+  const figs = document.getElementById('figs');
+  figs.style.cssText = 'display:flex;flex-direction:column;gap:20px';
+  for (const o of OPTIONS) {
+    const fig = document.createElement('figure');
+    const h = document.createElement('h2'); h.textContent = o.title; fig.append(h);
+    const frames = document.createElement('div'); frames.className = 'frames';
+    const add = (label, c) => { const d = document.createElement('div'); d.className = 'frame'; const s = document.createElement('span'); s.textContent = label; d.append(s, c); frames.append(d); };
+    if (o.base === 'walk') { const [c1] = frame(say); add('1. Rowan thinks', c1); const [c2, x2] = frame(walk); o.draw(x2, font); add('2. Then the (i) help', c2); }
+    else { const [c, x] = frame(say); o.draw(x, font); add('Both at once', c); }
+    fig.append(frames);
+    const cap = document.createElement('figcaption'); cap.innerHTML = o.text; fig.append(cap);
+    figs.append(fig);
+  }
+})();
+</script>

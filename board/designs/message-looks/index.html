@@ -1,0 +1,212 @@
+<title>CinderKing Message Looks</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;700&display=swap">
+<style>
+/* Layout: one column; today's box, then the five-look set, then the three-look set; every frame is the real 320 x 240 village screen at 3x. */
+:root { --bg: #eef1ec; --surface: #fbfcfa; --ink: #1d2721; --muted: #5d6b62; --line: #d3dbd4; --accent: #2f6f62;
+  --display: "Pixelify Sans", "Courier New", monospace; --ui: system-ui, -apple-system, "Segoe UI", sans-serif }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg: #141a17; --surface: #1c2420; --ink: #e4ebe6; --muted: #9aa8a0; --line: #2f3a34; --accent: #6cc0ab; color-scheme: dark } }
+:root[data-theme="dark"] { --bg: #141a17; --surface: #1c2420; --ink: #e4ebe6; --muted: #9aa8a0; --line: #2f3a34; --accent: #6cc0ab; color-scheme: dark }
+* { box-sizing: border-box }
+body { background: var(--bg); color: var(--ink); font: 15px/1.5 var(--ui) }
+.wrap { max-width: 1100px; margin: 0 auto; padding-block: 28px 48px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); display: flex; flex-direction: column; gap: 28px }
+h1 { font-family: var(--display); font-size: 30px; margin: 0; text-wrap: balance }
+.lede { color: var(--muted); max-width: 70ch; margin: 6px 0 0 }
+section { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 16px; display: flex; flex-direction: column; gap: 14px; min-width: 0 }
+section h2 { font-family: var(--display); font-weight: 500; font-size: 22px; margin: 0 }
+section > p { margin: 0; max-width: 72ch }
+.frames { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 14px }
+.frame { display: flex; flex-direction: column; gap: 6px; min-width: 0 }
+.frame span { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: .05em }
+.frame p { margin: 0; font-size: 14px }
+canvas { width: 100%; height: auto; image-rendering: pixelated; border-radius: 4px; background: #101810 }
+b { color: var(--accent) }
+.tw { overflow-x: auto }
+table { border-collapse: collapse; width: 100%; font-size: 14px; min-width: 640px }
+th, td { text-align: left; vertical-align: top; padding: 6px 8px; border-top: 1px solid var(--line) }
+th { font-size: 12px; text-transform: uppercase; letter-spacing: .05em; color: var(--muted) }
+td:first-child { font-family: ui-monospace, monospace; font-size: 12px; color: var(--muted); white-space: nowrap }
+td.now { color: var(--muted) }
+td.k { font-size: 12px; text-transform: uppercase; letter-spacing: .05em; color: var(--accent) }
+</style>
+
+<div class="wrap">
+  <header>
+    <h1>Message looks</h1>
+    <p class="lede">Your choice, 29 Nov: two looks. People and Rowan share the solid box (his picture on the right); every game message is one dark box, white text with yellow highlights. The narrator is gone: everything the world says goes through Rowan. Below: the three looks, then every narrator line of the Prologue and what it becomes, to approve. The earlier options stay at the bottom for reference.</p>
+  </header>
+  <div id="sections"></div>
+  <section id="rewrites"><h2>The narrator lines, rewritten</h2>
+    <p>Every line the Prologue says with no speaker. <b>thought</b>: Rowan thinks it. <b>reads</b>: words written in the world, kept exactly, shown as his thought while he reads them. <b>notice</b>: the game-message box. Also in story/drafts/NARRATION-TO-THOUGHTS.md.</p>
+    <div class="tw"><table id="rt"><thead><tr><th>Thing</th><th>Now</th><th>Becomes</th><th>Kind</th></tr></thead><tbody></tbody></table></div>
+  </section>
+</div>
+
+<script>
+const CHARS = " !\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~…—–‘’“”•▶→←↑↓éèàçêëïôöüñáíóú·×♥★";
+const S = 3;
+const load = (src) => new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = rej; i.src = src; });
+const tinted = {};
+let FONT;
+function fontIn(color) {
+  if (tinted[color]) return tinted[color];
+  const c = document.createElement('canvas'); c.width = FONT.width; c.height = FONT.height;
+  const x = c.getContext('2d'); x.drawImage(FONT, 0, 0); x.globalCompositeOperation = 'source-in'; x.fillStyle = color; x.fillRect(0, 0, c.width, c.height);
+  return (tinted[color] = c);
+}
+function text(ctx, s, x, y, color) {
+  const f = fontIn(color);
+  [...s].forEach((ch, i) => { const k = CHARS.indexOf(ch); if (k < 0) return;
+    ctx.drawImage(f, (k % 16) * 8, Math.floor(k / 16) * 8, 8, 8, (x + i * 8) * S, y * S, 8 * S, 8 * S); });
+}
+function rect(ctx, x, y, w, h, fill, edge, ew = 1, alpha = 1, dash = null) {
+  ctx.globalAlpha = alpha; ctx.fillStyle = fill; ctx.fillRect(x * S, y * S, w * S, h * S); ctx.globalAlpha = 1;
+  if (edge) { ctx.strokeStyle = edge; ctx.lineWidth = ew * S; ctx.setLineDash(dash ? dash.map((d) => d * S) : []);
+    ctx.strokeRect((x + ew / 2) * S, (y + ew / 2) * S, (w - ew) * S, (h - ew) * S); ctx.setLineDash([]); }
+}
+function disc(ctx, x, y, r, fill, edge) { ctx.fillStyle = fill; ctx.beginPath(); ctx.arc(x * S, y * S, r * S, 0, Math.PI * 2); ctx.fill(); if (edge) { ctx.strokeStyle = edge; ctx.lineWidth = S; ctx.stroke(); } }
+function wrap(s, cols) { const out = []; let row = ''; for (const w of s.split(' ')) { if (!row) row = w; else if ((row + ' ' + w).length <= cols) row += ' ' + w; else { out.push(row); row = w; } } if (row) out.push(row); return out; }
+function face(ctx, img, x, y) { rect(ctx, x - 1, y - 1, 66, 66, '#3a3430', '#203020'); ctx.drawImage(img, x * S, y * S, 64 * S, 64 * S); }
+
+// the lines (real Prologue lines)
+const L = {
+  npc: ['Orwyn', 'Feel that wind? A big storm is coming, lad.'],
+  thought: 'Orwyn will be down at the pond already. He always is.',
+  narr: "A little brass key, tangled in a magpie's nest. It is warm from the sun.",
+  tip: 'Press START, then Gear, and choose the rapier.',
+  ach: ['Rowan received 1 gp.', 'Quest added: Lost Things'],
+};
+const TOP = 160, BOT = 236; // the box as the game draws it: x 4..316, bottom 236; a face box is 76 high
+
+// today's box, as data/layouts.json talk lays it out
+function todayBox(x, name, img, line) {
+  rect(x, 4, TOP, 312, BOT - TOP, '#f8f8e8', '#203020', 2);
+  let tx = 12, cols = 37;
+  if (img) { face(x, img, 9, TOP + 6); tx = 80; cols = 28; }
+  let y = TOP + 7;
+  if (name) { text(x, name, tx, y, '#8a4a1c'); y += 11; }
+  wrap(line, cols).forEach((r, i) => text(x, r, tx, y + i * 11, '#203020'));
+}
+// a row with [highlighted] words: white, the bracketed parts yellow
+function hl(ctx, s, x, y) { let i = 0; for (const part of s.split(/(\[[^\]]*\])/)) { if (!part) continue; const y2 = part.startsWith('['); const t = y2 ? part.slice(1, -1) : part; text(ctx, t, x + i * 8, y, y2 ? '#f8d850' : '#f8f8f8'); i += t.length; } }
+function wrapHl(s, cols) { const out = []; let row = '', n = 0; for (const w of s.split(' ')) { const len = w.replace(/[\[\]]/g, '').length; if (!row) { row = w; n = len; } else if (n + 1 + len <= cols) { row += ' ' + w; n += 1 + len; } else { out.push(row); row = w; n = len; } } if (row) out.push(row); return out; }
+// a [bracket] split over two words is re-opened on each row
+function fixRows(rows) { let open = false; return rows.map((r) => { let t = (open ? '[' : '') + r; const o = (t.match(/\[/g) || []).length, c = (t.match(/\]/g) || []).length; open = o > c; return open ? t + ']' : t; }); }
+const FINAL = {
+  rowan(x, P) {
+    rect(x, 4, TOP, 312, BOT - TOP, '#f8f8e8', '#203020', 2);
+    face(x, P.rowan, 247, TOP + 6);
+    text(x, 'Rowan', 12, TOP + 7, '#8a4a1c');
+    wrap(L.thought, 28).forEach((r, i) => text(x, r, 12, TOP + 18 + i * 11, '#203020'));
+  },
+  rowanSays(line) { return (x, P) => {
+    rect(x, 4, TOP, 312, BOT - TOP, '#f8f8e8', '#203020', 2);
+    face(x, P.rowan, 247, TOP + 6);
+    text(x, 'Rowan', 12, TOP + 7, '#8a4a1c');
+    wrap(line, 28).forEach((r, i) => text(x, r, 12, TOP + 18 + i * 11, '#203020'));
+  }; },
+  game(lines) { return (x) => {
+    const rows = fixRows(wrapHl(lines, 36)); const h = rows.length * 11 + 14;
+    rect(x, 4, BOT - h, 312, h, '#101810', '#587058', 1, 0.92);
+    rows.forEach((r, i) => hl(x, r, 12, BOT - h + 8 + i * 11));
+  }; },
+};
+// the looks
+const LOOK = {
+  npc(x, P) { todayBox(x, L.npc[0], P.orwyn, L.npc[1]); },
+  thought(x, P) {
+    rect(x, 4, TOP, 312, BOT - TOP, '#e4ebf2', '#5a6e84', 2, 1, [4, 2]);
+    face(x, P.rowan, 243, TOP + 6);
+    wrap(L.thought, 28).forEach((r, i) => text(x, r, 12, TOP + 10 + i * 11, '#34465a'));
+    disc(x, 262, TOP - 6, 3, '#e4ebf2', '#5a6e84'); disc(x, 270, TOP - 14, 2, '#e4ebf2', '#5a6e84');
+  },
+  narr(x) {
+    const rows = wrap(L.narr, 36); const h = rows.length * 11 + 14;
+    rect(x, 4, BOT - h, 312, h, '#101810', null, 1, 0.88);
+    rect(x, 4, BOT - h, 312, 1, '#c8a860'); rect(x, 4, BOT - 1, 312, 1, '#c8a860');
+    rows.forEach((r, i) => text(x, r, 160 - r.length * 4, BOT - h + 8 + i * 11, '#f0e8d0'));
+  },
+  tip(x) {
+    const rows = wrap(L.tip, 32); const h = rows.length * 11 + 26;
+    rect(x, 20, BOT - h, 280, h, '#203020', '#587058', 1, 0.94);
+    disc(x, 34, BOT - h + 12, 6, '#f8e070', '#8a4a1c'); text(x, 'i', 30, BOT - h + 8, '#203020');
+    text(x, 'How to', 46, BOT - h + 8, '#f8e070');
+    rows.forEach((r, i) => text(x, r, 30, BOT - h + 22 + i * 11, '#f8f8e8'));
+  },
+  ach(x) {
+    rect(x, 52, 8, 216, 34, '#f8e070', '#8a4a1c', 2);
+    text(x, '★', 60, 15, '#8a4a1c'); text(x, '★', 60, 27, '#8a4a1c');
+    text(x, L.ach[0], 74, 15, '#3a2410'); text(x, L.ach[1], 74, 27, '#3a2410');
+  },
+  // the three-look set: one dark band for everything that is not a character, with a small mark for what kind it is
+  worldNarr(x) { LOOK.narr(x); },
+  worldTip(x) {
+    const rows = wrap(L.tip, 34); const h = rows.length * 11 + 14;
+    rect(x, 4, BOT - h, 312, h, '#101810', null, 1, 0.88);
+    rect(x, 4, BOT - h, 312, 1, '#c8a860'); rect(x, 4, BOT - 1, 312, 1, '#c8a860');
+    disc(x, 18, BOT - h + 11, 6, '#f8e070', '#8a4a1c'); text(x, 'i', 14, BOT - h + 7, '#203020');
+    rows.forEach((r, i) => text(x, r, 30, BOT - h + 8 + i * 11, '#f0e8d0'));
+  },
+  worldAch(x) {
+    const h = 2 * 11 + 14;
+    rect(x, 4, BOT - h, 312, h, '#101810', null, 1, 0.88);
+    rect(x, 4, BOT - h, 312, 1, '#c8a860'); rect(x, 4, BOT - 1, 312, 1, '#c8a860');
+    text(x, '★', 12, BOT - h + 8, '#f8e070'); text(x, '★', 12, BOT - h + 19, '#f8e070');
+    text(x, L.ach[0], 26, BOT - h + 8, '#f8e070'); text(x, L.ach[1], 26, BOT - h + 19, '#f8e070');
+  },
+};
+
+const SECTIONS = [
+  { title: 'Chosen: two looks', text: 'People and Rowan share the solid box; only the side of the picture differs. Every game message, whatever it is, uses one dark box: white words, the important ones in yellow.', frames: [
+    ['A person', LOOK.npc, 'The solid box, the face on the left.'],
+    ['Rowan', FINAL.rowan, 'The same box, his face on the right.'],
+    ['Rowan: the opening', FINAL.rowanSays('Another morning in Brindlemere. Orwyn will be down at the pond already.'), 'The game opens with this one thought.'],
+    ['Game message: how to play (right after it)', FINAL.game('Walk with the [arrow keys], use [A] to interact, and press [START] for options.'), 'The one tutorial page. White text, the keys in yellow.'],
+    ['Game message: what you gained', FINAL.game('Rowan received [1 gp]. You gain [25 XP].'), 'The same box; the amounts in yellow.'],
+    ['Game message: quest', FINAL.game('Quest added: [Lost Things]'), 'The same box again.'] ] },
+  { title: 'For reference: today', text: 'One box for everything. Rowan looks like any villager; narration and the game\'s own notices are the same plain box.', frames: [
+    ['A person', (x, P) => todayBox(x, L.npc[0], P.orwyn, L.npc[1]), 'Name and face.'],
+    ['Rowan thinking', (x, P) => todayBox(x, 'Rowan', P.rowan, L.thought), 'The same box, with his name and face.'],
+    ['Narrator', (x) => todayBox(x, null, null, L.narr), 'No name, no face.'],
+    ['A reward', (x) => todayBox(x, null, null, L.ach[0] + ' ' + L.ach[1]), 'Exactly like the narrator.'] ] },
+  { title: 'For reference: five looks', text: 'Each kind recognisable before you read a word.', frames: [
+    ['1. A person', LOOK.npc, 'Unchanged: the cream box, name in brown, face on the left.'],
+    ['2. Rowan thinking', LOOK.thought, 'Pale blue paper with a dashed edge, his face on the right, no name, and two thought bubbles. His voice, inside his head.'],
+    ['3. Narrator', LOOK.narr, 'A dark band edged in gold, the words centred, no face. The world describing itself.'],
+    ['4. Tip', LOOK.tip, 'The dark card with the gold (i) you picked on 28 Nov. Only button presses and how-to.'],
+    ['5. Achievement', LOOK.ach, 'A gold banner at the top of the screen with a star. Rewards, quests, level ups. It fades on its own, so it never stops play.'] ] },
+  { title: 'For reference: three looks with a narrator', text: 'Person and Rowan as in the five-look set; one dark band for everything that is not a character, with a small mark in front saying what it is.', frames: [
+    ['1. A person', LOOK.npc, 'Unchanged.'],
+    ['2. Rowan thinking', LOOK.thought, 'As in the five-look set.'],
+    ['3a. The world: narrator', LOOK.worldNarr, 'The dark band, no mark.'],
+    ['3b. The world: tip', LOOK.worldTip, 'The same band with the gold (i) in front.'],
+    ['3c. The world: achievement', LOOK.worldAch, 'The same band, a gold star and gold words. Needs A, like the narrator.'] ] },
+];
+
+(async () => {
+  const [walk, font, rowan, orwyn] = await Promise.all(['base-walk.png', 'font.png', 'rowan-calm.png', 'orwyn-happy.png'].map(load));
+  FONT = font; const P = { rowan, orwyn };
+  const root = document.getElementById('sections');
+  root.style.cssText = 'display:flex;flex-direction:column;gap:20px';
+  for (const s of SECTIONS) {
+    const sec = document.createElement('section');
+    const h = document.createElement('h2'); h.textContent = s.title;
+    const p = document.createElement('p'); p.textContent = s.text;
+    const fr = document.createElement('div'); fr.className = 'frames';
+    for (const [label, draw, cap] of s.frames) {
+      const c = document.createElement('canvas'); c.width = 960; c.height = 720;
+      const x = c.getContext('2d'); x.imageSmoothingEnabled = false; x.drawImage(walk, 0, 0); draw(x, P);
+      const d = document.createElement('div'); d.className = 'frame';
+      const sp = document.createElement('span'); sp.textContent = label;
+      const cp = document.createElement('p'); cp.textContent = cap;
+      d.append(sp, c, cp); fr.append(d);
+    }
+    sec.append(h, p, fr); root.append(sec);
+  }
+  const rows = await (await fetch('rewrites.json')).json();
+  const tb = document.querySelector('#rt tbody');
+  for (const r of rows) { const tr = document.createElement('tr');
+    for (const [k, cls] of [['thing', ''], ['now', 'now'], ['becomes', ''], ['kind', 'k']]) { const td = document.createElement('td'); td.textContent = r[k]; if (cls) td.className = cls; tr.append(td); }
+    tb.append(tr); }
+})();
+</script>

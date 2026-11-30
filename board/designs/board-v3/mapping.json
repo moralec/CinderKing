@@ -1,0 +1,652 @@
+{
+ "about": "board v3 mock (author 27 Nov): every card of board/board.json -> {section, piece}. \"why\" where it is not obvious, \"unsure\" where the fit is a guess, \"area\" for map cards (one map per area), \"marked\" = Later/Closed at the time of mapping (the live state is derived).",
+ "cards": {
+  "CK-01": {
+   "section": "systems",
+   "piece": "menus",
+   "why": "the title screen is the first menu; a \"Title, opening and ending\" piece may be missing",
+   "unsure": true
+  },
+  "CK-02": {
+   "section": "P",
+   "piece": "T2",
+   "why": "the story intro is the Prologue's opening (was a system card)"
+  },
+  "CK-03": {
+   "section": "ship",
+   "piece": "release",
+   "why": "the end card and credits with the SRD licence lines; no \"ending\" piece",
+   "unsure": true
+  },
+  "CK-04": {
+   "section": "systems",
+   "piece": "battle"
+  },
+  "CK-05": {
+   "section": "systems",
+   "piece": "battle"
+  },
+  "CK-06": {
+   "section": "systems",
+   "piece": "battle"
+  },
+  "CK-07": {
+   "section": "systems",
+   "piece": "battle"
+  },
+  "CK-08": {
+   "section": "systems",
+   "piece": "battle"
+  },
+  "CK-09": {
+   "section": "look",
+   "piece": "chars",
+   "why": "quest foes' own pictures on the map"
+  },
+  "CK-10": {
+   "section": "look",
+   "piece": "trees"
+  },
+  "CK-11": {
+   "section": "systems",
+   "piece": "world"
+  },
+  "CK-12": {
+   "section": "systems",
+   "piece": "world"
+  },
+  "CK-13": {
+   "section": "P",
+   "piece": "T6"
+  },
+  "CK-14": {
+   "section": "look",
+   "piece": "buildings",
+   "why": "places that look like their names (closed, merged into CK-129)",
+   "marked": "Closed"
+  },
+  "CK-15": {
+   "section": "systems",
+   "piece": "menus",
+   "why": "the map page of the Start menu"
+  },
+  "CK-36": {
+   "section": "systems",
+   "piece": "world"
+  },
+  "CK-37": {
+   "section": "systems",
+   "piece": "world"
+  },
+  "CK-16": {
+   "section": "systems",
+   "piece": "menus"
+  },
+  "CK-17": {
+   "section": "systems",
+   "piece": "menus"
+  },
+  "CK-18": {
+   "section": "systems",
+   "piece": "menus"
+  },
+  "CK-19": {
+   "section": "systems",
+   "piece": "gear",
+   "marked": "Later"
+  },
+  "CK-20": {
+   "section": "systems",
+   "piece": "menus",
+   "why": "the shop is a menu screen (no Shop piece)"
+  },
+  "CK-21": {
+   "section": "systems",
+   "piece": "quests"
+  },
+  "CK-22": {
+   "section": "systems",
+   "piece": "talk"
+  },
+  "CK-23": {
+   "section": "systems",
+   "piece": "quests",
+   "why": "quest kinds, a rule for all quests",
+   "marked": "Later"
+  },
+  "CK-24": {
+   "section": "bible",
+   "piece": "plan",
+   "why": "the whole story, chapter by chapter"
+  },
+  "CK-35": {
+   "section": "bible",
+   "piece": "compendium",
+   "why": "people's back stories, like the Compendium's entries",
+   "unsure": true
+  },
+  "CK-25": {
+   "section": "systems",
+   "piece": "battle",
+   "why": "boss balance is a battle rule, not a chapter number"
+  },
+  "CK-26": {
+   "section": "systems",
+   "piece": "economy"
+  },
+  "CK-27": {
+   "section": "systems",
+   "piece": "gear",
+   "why": "Rowan's numbers (stats, HP by the rules); no hero-rules piece",
+   "unsure": true
+  },
+  "CK-28": {
+   "section": "systems",
+   "piece": "economy"
+  },
+  "CK-29": {
+   "section": "systems",
+   "piece": "world",
+   "why": "rest"
+  },
+  "CK-30": {
+   "section": "systems",
+   "piece": "hud"
+  },
+  "CK-31": {
+   "section": "systems",
+   "piece": "talk"
+  },
+  "CK-32": {
+   "section": "systems",
+   "piece": "talk"
+  },
+  "CK-33": {
+   "section": "systems",
+   "piece": "talk"
+  },
+  "CK-34": {
+   "section": "systems",
+   "piece": "talk",
+   "why": "the \"You found / You bought\" boxes are conversation pages"
+  },
+  "CK-38": {
+   "section": "systems",
+   "piece": "sound",
+   "marked": "Later"
+  },
+  "CK-39": {
+   "section": "P",
+   "piece": "T9"
+  },
+  "CK-40": {
+   "section": "systems",
+   "piece": "world",
+   "marked": "Later"
+  },
+  "CK-41": {
+   "section": "systems",
+   "piece": "gear"
+  },
+  "CK-42": {
+   "section": "systems",
+   "piece": "menus"
+  },
+  "CK-43": {
+   "section": "systems",
+   "piece": "controls"
+  },
+  "CK-44": {
+   "section": "systems",
+   "piece": "gear"
+  },
+  "CK-45": {
+   "section": "look",
+   "piece": "style"
+  },
+  "CK-46": {
+   "section": "look",
+   "piece": "style",
+   "why": "the old 48 x 32 size rule, replaced by CK-162",
+   "marked": "Closed"
+  },
+  "CK-49": {
+   "section": "systems",
+   "piece": "world"
+  },
+  "CK-52": {
+   "section": "systems",
+   "piece": "gear"
+  },
+  "CK-53": {
+   "section": "systems",
+   "piece": "gear"
+  },
+  "CK-54": {
+   "section": "systems",
+   "piece": "menus"
+  },
+  "CK-55": {
+   "section": "systems",
+   "piece": "menus"
+  },
+  "CK-56": {
+   "section": "systems",
+   "piece": "menus",
+   "why": "the shop is a menu screen (no Shop piece)"
+  },
+  "CK-57": {
+   "section": "systems",
+   "piece": "menus"
+  },
+  "CK-58": {
+   "section": "systems",
+   "piece": "menus",
+   "why": "the find page with its item card"
+  },
+  "CK-59": {
+   "section": "systems",
+   "piece": "menus"
+  },
+  "CK-60": {
+   "section": "systems",
+   "piece": "battle"
+  },
+  "CK-61": {
+   "section": "look",
+   "piece": "rowan"
+  },
+  "CK-62": {
+   "section": "look",
+   "piece": "rowan"
+  },
+  "CK-63": {
+   "section": "systems",
+   "piece": "controls",
+   "why": "how the game tells you which keys to press"
+  },
+  "CK-64": {
+   "section": "systems",
+   "piece": "gear",
+   "marked": "Later"
+  },
+  "CK-65": {
+   "section": "systems",
+   "piece": "world",
+   "marked": "Later"
+  },
+  "CK-66": {
+   "section": "P",
+   "piece": "T4",
+   "area": "Brindlemere"
+  },
+  "CK-67": {
+   "section": "P",
+   "piece": "T2",
+   "why": "the story intro is the Prologue's opening (was a system card)"
+  },
+  "CK-68": {
+   "section": "P",
+   "piece": "T6"
+  },
+  "CK-70": {
+   "section": "P",
+   "piece": "T9"
+  },
+  "CK-71": {
+   "section": "systems",
+   "piece": "world",
+   "why": "gates: the rule; each chapter's Gates piece holds its own roads",
+   "unsure": true
+  },
+  "CK-73": {
+   "section": "c1",
+   "piece": "T4",
+   "area": "Thornwood"
+  },
+  "CK-74": {
+   "section": "c1",
+   "piece": "T4",
+   "area": "Hollow Crypt"
+  },
+  "CK-75": {
+   "section": "c2",
+   "piece": "T4",
+   "area": "Highmarrow"
+  },
+  "CK-132": {
+   "section": "c2",
+   "piece": "T4",
+   "area": "Highmarrow"
+  },
+  "CK-76": {
+   "section": "systems",
+   "piece": "menus",
+   "marked": "Later"
+  },
+  "CK-77": {
+   "section": "systems",
+   "piece": "menus"
+  },
+  "CK-80": {
+   "section": "systems",
+   "piece": "quests"
+  },
+  "CK-81": {
+   "section": "systems",
+   "piece": "menus"
+  },
+  "CK-83": {
+   "section": "systems",
+   "piece": "talk",
+   "why": "how every line is worded (SRD rules text, a DM voice); no voice/style piece for text",
+   "unsure": true
+  },
+  "CK-84": {
+   "section": "look",
+   "piece": "covers",
+   "why": "chapter title cards"
+  },
+  "CK-86": {
+   "section": "P",
+   "piece": "T2",
+   "why": "the opening: the flash, the chronicle and the first errand"
+  },
+  "CK-87": {
+   "section": "P",
+   "piece": "T2"
+  },
+  "CK-88": {
+   "section": "systems",
+   "piece": "hud",
+   "why": "the renderer (painted maps under taller people); there is no Engine piece",
+   "unsure": true
+  },
+  "CK-89": {
+   "section": "P",
+   "piece": "T4",
+   "area": "Brindlemere"
+  },
+  "CK-90": {
+   "section": "P",
+   "piece": "T7"
+  },
+  "CK-91": {
+   "section": "P",
+   "piece": "T5"
+  },
+  "CK-92": {
+   "section": "look",
+   "piece": "style",
+   "why": "the Pixel Art Library; it could be its own piece",
+   "unsure": true
+  },
+  "CK-93": {
+   "section": "c1",
+   "piece": "T6"
+  },
+  "CK-94": {
+   "section": "c1",
+   "piece": "T7"
+  },
+  "CK-95": {
+   "section": "look",
+   "piece": "rowan"
+  },
+  "CK-96": {
+   "section": "systems",
+   "piece": "talk"
+  },
+  "CK-97": {
+   "section": "c1",
+   "piece": "T9"
+  },
+  "CK-98": {
+   "section": "c2",
+   "piece": "T9"
+  },
+  "CK-99": {
+   "section": "c3",
+   "piece": "T9"
+  },
+  "CK-100": {
+   "section": "c4",
+   "piece": "T9"
+  },
+  "CK-101": {
+   "section": "c5",
+   "piece": "T9"
+  },
+  "CK-102": {
+   "section": "c6",
+   "piece": "T9"
+  },
+  "CK-103": {
+   "section": "c7",
+   "piece": "T9"
+  },
+  "CK-104": {
+   "section": "c8",
+   "piece": "T9"
+  },
+  "CK-105": {
+   "section": "P",
+   "piece": "T10"
+  },
+  "CK-117": {
+   "section": "P",
+   "piece": "T4",
+   "area": "Brindlemere"
+  },
+  "CK-118": {
+   "section": "c1",
+   "piece": "T4",
+   "area": "Thornwood"
+  },
+  "CK-119": {
+   "section": "P",
+   "piece": "T6",
+   "marked": "Closed"
+  },
+  "CK-120": {
+   "section": "P",
+   "piece": "T2"
+  },
+  "CK-121": {
+   "section": "systems",
+   "piece": "menus"
+  },
+  "CK-122": {
+   "section": "P",
+   "piece": "T4",
+   "area": "Brindlemere"
+  },
+  "CK-123": {
+   "section": "look",
+   "piece": "rowan",
+   "marked": "Closed"
+  },
+  "CK-124": {
+   "section": "P",
+   "piece": "T6"
+  },
+  "CK-125": {
+   "section": "systems",
+   "piece": "world",
+   "why": "danger tiers (dungeons dangerous everywhere)"
+  },
+  "CK-126": {
+   "section": "P",
+   "piece": "T8"
+  },
+  "CK-127": {
+   "section": "c1",
+   "piece": "T8"
+  },
+  "CK-128": {
+   "section": "c1",
+   "piece": "T4",
+   "area": "Hollow Crypt"
+  },
+  "CK-129": {
+   "section": "look",
+   "piece": "style",
+   "why": "the area paintings behind all 36 maps; suggests a \"World map and area paintings\" piece",
+   "unsure": true
+  },
+  "CK-130": {
+   "section": "systems",
+   "piece": "world",
+   "why": "roadblocks for all chapters in one card; could later split into each chapter's Gates",
+   "unsure": true
+  },
+  "CK-131": {
+   "section": "bible",
+   "piece": "lore"
+  },
+  "CK-133": {
+   "section": "c2",
+   "piece": "T4",
+   "area": "Highmarrow"
+  },
+  "CK-134": {
+   "section": "c2",
+   "piece": "T4",
+   "area": "Highmarrow"
+  },
+  "CK-135": {
+   "section": "c2",
+   "piece": "T4",
+   "area": "Highmarrow"
+  },
+  "CK-136": {
+   "section": "look",
+   "piece": "rowan",
+   "marked": "Closed"
+  },
+  "CK-137": {
+   "section": "look",
+   "piece": "rowan",
+   "marked": "Later"
+  },
+  "CK-138": {
+   "section": "look",
+   "piece": "rowan",
+   "marked": "Closed"
+  },
+  "CK-139": {
+   "section": "c2",
+   "piece": "T4",
+   "why": "the inner castle is part of Highmarrow",
+   "area": "Highmarrow"
+  },
+  "CK-140": {
+   "section": "look",
+   "piece": "style"
+  },
+  "CK-141": {
+   "section": "systems",
+   "piece": "menus"
+  },
+  "CK-142": {
+   "section": "look",
+   "piece": "rowan"
+  },
+  "CK-144": {
+   "section": "P",
+   "piece": "T0"
+  },
+  "CK-145": {
+   "section": "P",
+   "piece": "T1"
+  },
+  "CK-146": {
+   "section": "tools",
+   "piece": "board"
+  },
+  "CK-147": {
+   "section": "P",
+   "piece": "T4",
+   "area": "Brindlemere"
+  },
+  "CK-148": {
+   "section": "P",
+   "piece": "T9"
+  },
+  "CK-149": {
+   "section": "P",
+   "piece": "T11"
+  },
+  "CK-150": {
+   "section": "P",
+   "piece": "T11"
+  },
+  "CK-151": {
+   "section": "P",
+   "piece": "T11"
+  },
+  "CK-152": {
+   "section": "P",
+   "piece": "T11"
+  },
+  "CK-153": {
+   "section": "P",
+   "piece": "T11"
+  },
+  "CK-154": {
+   "section": "P",
+   "piece": "T12"
+  },
+  "CK-155": {
+   "section": "P",
+   "piece": "T13"
+  },
+  "CK-156": {
+   "section": "P",
+   "piece": "T14"
+  },
+  "CK-157": {
+   "section": "look",
+   "piece": "rowan"
+  },
+  "CK-158": {
+   "section": "tools",
+   "piece": "cards",
+   "why": "the umbrella \"game machines\" card; its next machine is the card machine",
+   "unsure": true
+  },
+  "CK-159": {
+   "section": "tools",
+   "piece": "compiler"
+  },
+  "CK-160": {
+   "section": "ship",
+   "piece": "handheld",
+   "why": "one card for both the handheld and the PC build",
+   "unsure": true
+  },
+  "CK-161": {
+   "section": "ship",
+   "piece": "s320"
+  },
+  "CK-162": {
+   "section": "look",
+   "piece": "style",
+   "why": "the size rule: the world sized to Rowan"
+  }
+ },
+ "unplaced": {
+  "CK-69": "a test start (jump to chapter N): a developer tool with no piece; suggests \"Test start\" under Tools",
+  "CK-106": "side quest with no chapter yet (CK-71 was to set them); goes to that chapter's Side quests",
+  "CK-107": "side quest with no chapter yet (CK-71 was to set them); goes to that chapter's Side quests",
+  "CK-108": "side quest with no chapter yet (CK-71 was to set them); goes to that chapter's Side quests",
+  "CK-109": "side quest with no chapter yet (CK-71 was to set them); goes to that chapter's Side quests",
+  "CK-110": "side quest with no chapter yet (CK-71 was to set them); goes to that chapter's Side quests",
+  "CK-111": "side quest with no chapter yet (CK-71 was to set them); goes to that chapter's Side quests",
+  "CK-112": "side quest with no chapter yet (CK-71 was to set them); goes to that chapter's Side quests",
+  "CK-113": "side quest with no chapter yet (CK-71 was to set them); goes to that chapter's Side quests",
+  "CK-114": "side quest with no chapter yet (CK-71 was to set them); goes to that chapter's Side quests",
+  "CK-115": "side quest with no chapter yet (CK-71 was to set them); goes to that chapter's Side quests",
+  "CK-116": "side quest with no chapter yet (CK-71 was to set them); goes to that chapter's Side quests"
+ }
+}

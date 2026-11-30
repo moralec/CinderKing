@@ -1,0 +1,1531 @@
+{
+ "made": "2026-11-28",
+ "faces": {
+  "calm": "media/rowan-calm.png",
+  "happy": "media/rowan-happy.png",
+  "worried": "media/rowan-worried.png"
+ },
+ "items": [
+  {
+   "group": "tips",
+   "id": "tip-gear",
+   "title": "Not yet wearing the gear",
+   "lines": [
+    {
+     "who": "Rowan",
+     "mood": "calm",
+     "text": "Father's rapier, and I'm carrying it like a loaf of bread. I should wear it properly. START, then Gear."
+    }
+   ],
+   "note": "When: enter brindlemere from rowan-house  ·  morning has:rapier not:armed",
+   "choices": [
+    "Approve",
+    "Change"
+   ],
+   "source": "story/drafts/TIPS.md"
+  },
+  {
+   "group": "tips",
+   "id": "tip-armed",
+   "title": "First time he wears the rapier",
+   "lines": [
+    {
+     "who": "Rowan",
+     "mood": "happy",
+     "text": "Armed at last. The rats in the north wheat had better watch out."
+    }
+   ],
+   "note": "When: wear rapier",
+   "choices": [
+    "Approve",
+    "Change"
+   ],
+   "source": "story/drafts/TIPS.md"
+  },
+  {
+   "group": "tips",
+   "id": "tip-keepsake",
+   "title": "First keepsake picked up",
+   "lines": [
+    {
+     "who": "Rowan",
+     "mood": "calm",
+     "text": "I'll keep this. Somebody in the village might know what it is."
+    }
+   ],
+   "note": "When: pickup keepsake",
+   "choices": [
+    "Approve",
+    "Change"
+   ],
+   "source": "story/drafts/TIPS.md"
+  },
+  {
+   "group": "tips",
+   "id": "tip-shop",
+   "title": "Walks into the store with coin",
+   "lines": [
+    {
+     "who": "Rowan",
+     "mood": "calm",
+     "text": "Coin in my pocket, for once. I'd better spend it on something I need."
+    }
+   ],
+   "note": "When: enter fenn-store  ·  gold:5",
+   "choices": [
+    "Approve",
+    "Change"
+   ],
+   "source": "story/drafts/TIPS.md"
+  },
+  {
+   "group": "tips",
+   "id": "tip-morning",
+   "title": "Steps out on the morning after the storm",
+   "lines": [
+    {
+     "who": "Rowan",
+     "mood": "worried",
+     "text": "Everyone's out of doors. The bell, the storm... Elder Maren will want to see me."
+    }
+   ],
+   "note": "When: enter brindlemere from rowan-house  ·  morning",
+   "choices": [
+    "Approve",
+    "Change"
+   ],
+   "source": "story/drafts/TIPS.md"
+  },
+  {
+   "group": "tips",
+   "id": "tip-first-win",
+   "title": "First fight won",
+   "lines": [
+    {
+     "who": "Rowan",
+     "mood": "happy",
+     "text": "Ha! Not bad for a boy who's only ever fought the washing line."
+    }
+   ],
+   "note": "When: win",
+   "choices": [
+    "Approve",
+    "Change"
+   ],
+   "source": "story/drafts/TIPS.md"
+  },
+  {
+   "group": "tips",
+   "id": "tip-level",
+   "title": "First level gained",
+   "lines": [
+    {
+     "who": "Rowan",
+     "mood": "happy",
+     "text": "I'm getting better at this. Father would laugh to see it."
+    }
+   ],
+   "note": "When: level",
+   "choices": [
+    "Approve",
+    "Change"
+   ],
+   "source": "story/drafts/TIPS.md"
+  },
+  {
+   "group": "tips",
+   "id": "tip-hurt",
+   "title": "A fight ends at half HP or less",
+   "lines": [
+    {
+     "who": "Rowan",
+     "mood": "worried",
+     "text": "That hurt more than I'd like. There's a draught in my bag, if it comes to it."
+    }
+   ],
+   "note": "When: hurt",
+   "choices": [
+    "Approve",
+    "Change"
+   ],
+   "source": "story/drafts/TIPS.md"
+  },
+  {
+   "group": "voice",
+   "id": "voice-intro",
+   "title": "His first thought, after the Prologue cover",
+   "lines": [
+    {
+     "who": "Rowan",
+     "mood": "calm",
+     "text": "Another morning in Brindlemere. The same pond, the same chapel, the same faces I have known all my life."
+    },
+    {
+     "who": "Rowan",
+     "mood": "calm",
+     "text": "Two winters since the Wardens called Father away to the Hollowhorn Hills."
+    },
+    {
+     "who": "Rowan",
+     "mood": "calm",
+     "text": "Orwyn will be down at the pond already. He always is."
+    }
+   ],
+   "choices": [
+    "Approve",
+    "Change"
+   ],
+   "source": "story/drafts/ROWAN-VOICE.md"
+  },
+  {
+   "group": "voice",
+   "id": "voice-before-oak-shield",
+   "title": "The shield in the reeds, before Orwyn asks",
+   "lines": [
+    {
+     "who": "Rowan",
+     "mood": "calm",
+     "text": "Somebody's shield, half in the reeds. Orwyn will know whose."
+    }
+   ],
+   "choices": [
+    "Approve",
+    "Change"
+   ],
+   "source": "story/drafts/ROWAN-VOICE.md"
+  },
+  {
+   "group": "voice",
+   "id": "voice-before-moonpetal-bottle",
+   "title": "The bottle in the grass, before Orwyn asks",
+   "lines": [
+    {
+     "who": "Rowan",
+     "mood": "calm",
+     "text": "A little bottle in the grass. Someone will be missing this."
+    }
+   ],
+   "choices": [
+    "Approve",
+    "Change"
+   ],
+   "source": "story/drafts/ROWAN-VOICE.md"
+  },
+  {
+   "group": "voice",
+   "id": "voice-before-brass-key-nest",
+   "title": "The key in the magpie's nest, before Orwyn asks",
+   "lines": [
+    {
+     "who": "Rowan",
+     "mood": "calm",
+     "text": "A brass key in a magpie's nest. I'll leave it be until I know whose it is."
+    }
+   ],
+   "choices": [
+    "Approve",
+    "Change"
+   ],
+   "source": "story/drafts/ROWAN-VOICE.md"
+  },
+  {
+   "group": "voice",
+   "id": "voice-reword-old-hollis-stage-lost-things-1-3-hollis-tale",
+   "title": "Hollis, while the search is on",
+   "lines": [
+    {
+     "who": "Hollis",
+     "mood": "calm",
+     "text": "Still hunting Orwyn's things? Think like the wind, lad. Where would you drop a thing you'd stolen?"
+    }
+   ],
+   "choices": [
+    "Approve",
+    "Change"
+   ],
+   "source": "story/drafts/ROWAN-VOICE.md"
+  },
+  {
+   "group": "looks",
+   "id": "look-apples",
+   "title": "Apples",
+   "lines": [
+    {
+     "who": "Rowan",
+     "mood": "calm",
+     "text": "Those apples look delicious.",
+     "tag": "looks at the fenn barrow"
+    },
+    {
+     "who": "Mabel",
+     "text": "You've been eyeing my apples, dear. I saw you."
+    },
+    {
+     "who": "Mabel",
+     "text": "Go on, take one. Greta would never forgive me for letting a boy go hungry."
+    },
+    {
+     "who": null,
+     "text": "You eat it on the step. It is crisp and sweet."
+    }
+   ],
+   "note": "Rowan gets: heal 3, xp 10",
+   "choices": [
+    "Approve",
+    "Change"
+   ],
+   "source": "story/drafts/OBSERVATIONS.md"
+  },
+  {
+   "group": "looks",
+   "id": "look-pond",
+   "title": "Pond",
+   "lines": [
+    {
+     "who": "Rowan",
+     "mood": "calm",
+     "text": "Something big lives in that pond. Everyone says so.",
+     "tag": "looks at the pond"
+    },
+    {
+     "who": "Orwyn",
+     "text": "You've been staring at the pond. Old Pike, is it?"
+    },
+    {
+     "who": "Orwyn",
+     "text": "He was old when I was your age. Took a duck clean off the water the summer you were born."
+    },
+    {
+     "who": "Orwyn",
+     "text": "Leave him be, lad. Some things here are older than the rest of us."
+    }
+   ],
+   "note": "Rowan gets: xp 10",
+   "choices": [
+    "Approve",
+    "Change"
+   ],
+   "source": "story/drafts/OBSERVATIONS.md"
+  },
+  {
+   "group": "looks",
+   "id": "look-waystation",
+   "title": "Waystation",
+   "lines": [
+    {
+     "who": "Rowan",
+     "mood": "calm",
+     "text": "A house that fed travellers. Old Hollis would know whose.",
+     "tag": "looks at the waystation ruin"
+    },
+    {
+     "who": "Hollis",
+     "text": "The old stone house? That was the waystation, when the road was busy."
+    },
+    {
+     "who": "Hollis",
+     "text": "Every cart from Thornreach to the sea stopped there for bread and a bed."
+    },
+    {
+     "who": "Hollis",
+     "text": "My grandmother poured the soup there, after the Night of Ash. For the ones who came walking out of the smoke."
+    }
+   ],
+   "note": "Rowan gets: xp 15",
+   "choices": [
+    "Approve",
+    "Change"
+   ],
+   "source": "story/drafts/OBSERVATIONS.md"
+  },
+  {
+   "group": "looks",
+   "id": "look-honey",
+   "title": "Honey",
+   "lines": [
+    {
+     "who": "Rowan",
+     "mood": "calm",
+     "text": "I could eat a whole jar of that.",
+     "tag": "looks at the honey jars"
+    },
+    {
+     "who": "Pella",
+     "text": "You smell of the beekeeper's yard. Been at the honey jars?"
+    },
+    {
+     "who": "Pella",
+     "text": "Here. A spoonful on bread, on the house. Don't tell Mabel."
+    },
+    {
+     "who": null,
+     "text": "It is the best thing you have eaten all week."
+    }
+   ],
+   "note": "Rowan gets: heal 1, xp 5",
+   "choices": [
+    "Approve",
+    "Change"
+   ],
+   "source": "story/drafts/OBSERVATIONS.md"
+  },
+  {
+   "group": "looks",
+   "id": "look-well",
+   "title": "Well",
+   "lines": [
+    {
+     "who": "Rowan",
+     "mood": "calm",
+     "text": "The old well. The stones at the bottom look older than the ones at the top.",
+     "tag": "looks at the well"
+    },
+    {
+     "who": "Maren",
+     "text": "Admiring my well? The rolls say it was dug the year the survivors came, after the Night of Ash."
+    },
+    {
+     "who": "Maren",
+     "text": "Three hundred and forty fed at this village's doors, and forty-one buried by the road."
+    },
+    {
+     "who": "Maren",
+     "text": "The village has forgotten. The rolls have not."
+    }
+   ],
+   "note": "Rowan gets: xp 10",
+   "choices": [
+    "Approve",
+    "Change"
+   ],
+   "source": "story/drafts/OBSERVATIONS.md"
+  },
+  {
+   "group": "looks",
+   "id": "look-wheat",
+   "title": "Wheat",
+   "lines": [
+    {
+     "who": "Rowan",
+     "mood": "calm",
+     "text": "Good wheat this year. Somebody will be busy come harvest.",
+     "tag": "looks at the wheat north"
+    },
+    {
+     "who": "Mabel",
+     "text": "Been out by the north wheat? Greta and I gleaned those fields as girls."
+    },
+    {
+     "who": "Mabel",
+     "text": "She always found more than me, and let me carry it home so I'd look the clever one. That's sisters."
+    }
+   ],
+   "note": "Rowan gets: xp 5",
+   "choices": [
+    "Approve",
+    "Change"
+   ],
+   "source": "story/drafts/OBSERVATIONS.md"
+  },
+  {
+   "group": "looks",
+   "id": "look-barrels",
+   "title": "Barrels",
+   "lines": [
+    {
+     "who": "Rowan",
+     "mood": "calm",
+     "text": "Barrels for the Kettle. Pella must be expecting a thirsty week.",
+     "tag": "looks at the kettle cart"
+    },
+    {
+     "who": "Pella",
+     "text": "Counting my barrels, are you? Two of ale, one of cider."
+    },
+    {
+     "who": "Pella",
+     "text": "And one I never ordered, that came with a carter last month. I've not dared open it."
+    }
+   ],
+   "note": "Rowan gets: xp 5",
+   "choices": [
+    "Approve",
+    "Change"
+   ],
+   "source": "story/drafts/OBSERVATIONS.md"
+  },
+  {
+   "group": "looks",
+   "id": "look-mill",
+   "title": "Mill",
+   "lines": [
+    {
+     "who": "Rowan",
+     "mood": "calm",
+     "text": "The mill wheel. One paddle is newer than all the rest.",
+     "tag": "looks at the mill wheel"
+    },
+    {
+     "who": "Orwyn",
+     "text": "The mill wheel? Your father mended that paddle the summer before he left."
+    },
+    {
+     "who": "Orwyn",
+     "text": "Stood up to his waist in the race all afternoon, swearing at it. I never saw him happier."
+    }
+   ],
+   "note": "Rowan gets: xp 5",
+   "choices": [
+    "Approve",
+    "Change"
+   ],
+   "source": "story/drafts/OBSERVATIONS.md"
+  },
+  {
+   "group": "talks",
+   "id": "talk-orwyn",
+   "title": "Orwyn: father, then the Wardens, the hills, the watch, his books",
+   "lines": [
+    {
+     "who": "Rowan",
+     "ask": true,
+     "text": "I'm curious about the Wardens"
+    },
+    {
+     "who": "Orwyn",
+     "text": "The Wardens of the Greenway? A handful of rangers, lad. No more than that."
+    },
+    {
+     "who": "Orwyn",
+     "text": "They keep the forest roads open between the towns. No banners, no castles. A green cloak, a good bow and a long walk."
+    },
+    {
+     "who": "Orwyn",
+     "text": "Villages love them. Cities have never heard of them. Your father liked it that way."
+    },
+    {
+     "who": "Rowan",
+     "ask": true,
+     "text": "And the Hollowhorn Hills?"
+    },
+    {
+     "who": "Orwyn",
+     "text": "Goblins came down off the high moor two winters back and took the sheep farms one by one."
+    },
+    {
+     "who": "Orwyn",
+     "text": "Sergeant Brakenridge holds what's left, with too few men. The Wardens asked for your father by name. Nobody reads a trail like Daveth."
+    },
+    {
+     "who": "Orwyn",
+     "text": "His letters came every month. Then, in the spring, they stopped."
+    },
+    {
+     "who": "Rowan",
+     "mood": "worried",
+     "text": "Stopped. Not ended. Stopped."
+    },
+    {
+     "who": "Rowan",
+     "ask": true,
+     "text": "Were you really in the watch?"
+    },
+    {
+     "who": "Orwyn",
+     "text": "Twenty years in the Highmarrow watch. That oak shield and I kept the library gate, nights."
+    },
+    {
+     "who": "Orwyn",
+     "text": "A quiet post. Too quiet for most. I spent it reading by the lamp, every book they'd let me borrow."
+    },
+    {
+     "who": "Orwyn",
+     "text": "When my knee gave out I came home with a cart full of them. Taught you your letters out of them, didn't I?"
+    },
+    {
+     "who": "Rowan",
+     "ask": true,
+     "text": "All those books of yours?"
+    },
+    {
+     "who": "Orwyn",
+     "text": "My house is more shelf than house. Histories, herbals, sea charts, a dwarf's grammar I still can't read."
+    },
+    {
+     "who": "Orwyn",
+     "text": "The Loremistress of Highmarrow still writes to me, now and then. She says I have the best library south of the hills. She's being kind."
+    },
+    {
+     "who": "Orwyn",
+     "text": "Come and read whenever you like. A man who reads is never only where he stands."
+    },
+    {
+     "who": "Rowan",
+     "mood": "happy",
+     "text": "Orwyn's house always did smell of old paper."
+    }
+   ],
+   "note": "Opens after \"Tell me about my father\", once the lost things are found. Each answer opens the next.",
+   "choices": [
+    "Approve",
+    "Change"
+   ],
+   "source": "story/drafts/TALKS.md"
+  },
+  {
+   "group": "talks",
+   "id": "talk-pella",
+   "title": "Pella: the crush (teasing, almost platonic)",
+   "lines": [
+    {
+     "who": "Rowan",
+     "ask": true,
+     "text": "Need a hand behind the bar?"
+    },
+    {
+     "who": "Pella",
+     "text": "You? Behind my bar? You'd drink the profits."
+    },
+    {
+     "who": "Pella",
+     "text": "Look at you, though. When did you get so tall? You'll be a proper man one of these days, Rowan."
+    },
+    {
+     "who": "Pella",
+     "text": "Don't look so pleased with yourself. It wasn't a compliment. It was a warning to my barrels."
+    },
+    {
+     "who": "Rowan",
+     "mood": "happy",
+     "text": "A proper man. She said a proper man."
+    },
+    {
+     "who": "Rowan",
+     "ask": true,
+     "text": "Remember when we were small?"
+    },
+    {
+     "who": "Pella",
+     "text": "You followed me everywhere. Like a duckling."
+    },
+    {
+     "who": "Pella",
+     "text": "You fell in the pond trying to catch me a frog, and Orwyn fished you out by the collar."
+    },
+    {
+     "who": "Pella",
+     "text": "You did catch it, though. I kept it a whole week. Don't you dare tell anyone."
+    },
+    {
+     "who": "Rowan",
+     "mood": "worried",
+     "text": "She remembers the frog. Of course she remembers the frog."
+    },
+    {
+     "who": "Rowan",
+     "ask": true,
+     "text": "Who brought that crate in?"
+    },
+    {
+     "who": "Pella",
+     "text": "A carter, about a month back. One night, paid in Saltmere silver, gone before dawn."
+    },
+    {
+     "who": "Pella",
+     "text": "I remember his boots better than his face. Good boots. Too good for a carter."
+    },
+    {
+     "who": "Rowan",
+     "ask": true,
+     "text": "Anything for you, Pella"
+    },
+    {
+     "who": "Pella",
+     "text": "Careful. Say things like that, and the whole village will talk."
+    },
+    {
+     "who": "Pella",
+     "text": "...Thank you, Rowan. Truly."
+    },
+    {
+     "who": "Rowan",
+     "mood": "happy",
+     "text": "Why did I say that out loud?"
+    },
+    {
+     "who": "Rowan",
+     "ask": true,
+     "text": "Bye, Pella"
+    },
+    {
+     "who": "Pella",
+     "text": "Mind the step on your way out, hero of the cellar. And don't let it go to your head."
+    }
+   ],
+   "note": "Bar and childhood after the lost things or the cellar; the crate and \"anything\" after the cellar rats.",
+   "choices": [
+    "Approve",
+    "Change"
+   ],
+   "source": "story/drafts/TALKS.md"
+  },
+  {
+   "group": "talks",
+   "id": "talk-mabel",
+   "title": "Mabel: his mother, Elin, and her sister Greta",
+   "lines": [
+    {
+     "who": "Mabel",
+     "text": "Back again, dear? You've got your father's walk, you know.",
+     "tag": "greets him"
+    },
+    {
+     "who": "Rowan",
+     "ask": true,
+     "text": "Did you know my mother?"
+    },
+    {
+     "who": "Mabel",
+     "text": "Know her? Elin sat on that step and shelled peas with me every summer."
+    },
+    {
+     "who": "Mabel",
+     "text": "She had a laugh you could hear at the pond. You have it too, when you forget yourself."
+    },
+    {
+     "who": "Rowan",
+     "mood": "worried",
+     "text": "I don't remember her laugh. I wish I did."
+    },
+    {
+     "who": "Rowan",
+     "ask": true,
+     "text": "Heard from Greta?"
+    },
+    {
+     "who": "Mabel",
+     "text": "Not a word since the thaw. Pinewatch is a long way, and Greta never could hold a pen."
+    },
+    {
+     "who": "Mabel",
+     "text": "If you're ever up that way, she hunts from the old beacon tower. Tell her to write to her sister."
+    },
+    {
+     "who": "Rowan",
+     "ask": true,
+     "text": "Bye, Mabel"
+    },
+    {
+     "who": "Mabel",
+     "text": "Mind how you go, dear."
+    }
+   ],
+   "note": "New name to approve: Rowan's mother, Elin.",
+   "choices": [
+    "Approve",
+    "Change"
+   ],
+   "source": "story/drafts/TALKS.md"
+  },
+  {
+   "group": "talks",
+   "id": "talk-maren",
+   "title": "Maren: why Father had to go",
+   "lines": [
+    {
+     "who": "Rowan",
+     "ask": true,
+     "text": "Why did Father have to go?"
+    },
+    {
+     "who": "Maren",
+     "text": "The Wardens asked for him by name. The letter came to me, as elder, and I signed it."
+    },
+    {
+     "who": "Maren",
+     "text": "I think of that signature every day, Rowan. And I would sign it again. That is what being elder is."
+    },
+    {
+     "who": "Rowan",
+     "mood": "worried",
+     "text": "She signed it. Somebody had to."
+    },
+    {
+     "who": "Rowan",
+     "ask": true,
+     "text": "Goodbye, Elder"
+    },
+    {
+     "who": "Maren",
+     "text": "I'm in my cottage most evenings, if you want a cup of something."
+    }
+   ],
+   "choices": [
+    "Approve",
+    "Change"
+   ],
+   "source": "story/drafts/TALKS.md"
+  },
+  {
+   "group": "keepsakes",
+   "id": "keep-smooth-stone",
+   "title": "Smooth Stone",
+   "lines": [
+    {
+     "who": null,
+     "text": "A flat grey stone, worn smooth by the mill-race.",
+     "tag": "in the bag"
+    },
+    {
+     "who": "Orwyn",
+     "text": "What's that you're turning over in your fingers? Now that is a skimming stone. Your father could make one jump nine times across the pond."
+    },
+    {
+     "who": "Orwyn",
+     "text": "I never got past four. Don't tell him I told you."
+    }
+   ],
+   "choices": [
+    "Approve",
+    "Change"
+   ],
+   "pics": [
+    "media/smooth-stone.png"
+   ],
+   "source": "game-v2/data/items.json · story/drafts/TALKS.md"
+  },
+  {
+   "group": "keepsakes",
+   "id": "keep-jays-feather",
+   "title": "Jay's Feather",
+   "lines": [
+    {
+     "who": null,
+     "text": "A jay's wing feather, barred bright blue.",
+     "tag": "in the bag"
+    },
+    {
+     "who": "Pella",
+     "text": "Is that a jay's feather in your pocket? A blue feather! A letter's coming, then."
+    },
+    {
+     "who": "Pella",
+     "text": "...Maybe from your father. Wouldn't that be something."
+    }
+   ],
+   "choices": [
+    "Approve",
+    "Change"
+   ],
+   "pics": [
+    "media/jays-feather.png"
+   ],
+   "source": "game-v2/data/items.json · story/drafts/TALKS.md"
+  },
+  {
+   "group": "keepsakes",
+   "id": "keep-thornreach-penny",
+   "title": "Thornreach Penny",
+   "lines": [
+    {
+     "who": null,
+     "text": "A blackened copper coin. The city on it burned long ago.",
+     "tag": "in the bag"
+    },
+    {
+     "who": "Hollis",
+     "text": "Is that a penny, lad? Give it here. ...A Thornreach penny! Before the Burning, that is. Look, the city's towers, all six of them."
+    },
+    {
+     "who": "Hollis",
+     "text": "Three hundred years in the mud and still a better coin than anything Saltmere mints."
+    }
+   ],
+   "choices": [
+    "Approve",
+    "Change"
+   ],
+   "pics": [
+    "media/thornreach-penny.png"
+   ],
+   "source": "game-v2/data/items.json · story/drafts/TALKS.md"
+  },
+  {
+   "group": "keepsakes",
+   "id": "keep-old-horseshoe",
+   "title": "Old Horseshoe",
+   "lines": [
+    {
+     "who": null,
+     "text": "A rusty horseshoe, three nails still in it.",
+     "tag": "in the bag"
+    },
+    {
+     "who": "Mabel",
+     "text": "Is that a horseshoe, dear? Points up, always points up, or the luck runs out of it. Nail it over your door."
+    }
+   ],
+   "choices": [
+    "Approve",
+    "Change"
+   ],
+   "pics": [
+    "media/old-horseshoe.png"
+   ],
+   "source": "game-v2/data/items.json · story/drafts/TALKS.md"
+  },
+  {
+   "group": "keepsakes",
+   "id": "keep-corn-dolly",
+   "title": "Corn Dolly",
+   "lines": [
+    {
+     "who": null,
+     "text": "A little figure plaited from last year's straw.",
+     "tag": "in the bag"
+    },
+    {
+     "who": "Mabel",
+     "text": "Oh, a corn dolly! One of Pella's, from the Harvest Home. She plaits the best in the village. Keep it till spring, mind."
+    }
+   ],
+   "choices": [
+    "Approve",
+    "Change"
+   ],
+   "pics": [
+    "media/corn-dolly.png"
+   ],
+   "source": "game-v2/data/items.json · story/drafts/TALKS.md"
+  },
+  {
+   "group": "keepsakes",
+   "id": "keep-carved-knight",
+   "title": "Carved Knight",
+   "lines": [
+    {
+     "who": null,
+     "text": "A wooden knight the size of my thumb, her sword snapped off.",
+     "tag": "in the bag"
+    },
+    {
+     "who": "Hollis",
+     "text": "What's that in your hand, lad? Let's see. ...Ha! That's Sir Cador! My father carved a dozen of these for the village children."
+    },
+    {
+     "who": "Hollis",
+     "text": "Though whoever had this one gave him a lady's face. Children. No respect for history."
+    }
+   ],
+   "note": "The picture shows an armoured knight; the words say wood.",
+   "choices": [
+    "Approve",
+    "Change"
+   ],
+   "pics": [
+    "media/carved-knight.png"
+   ],
+   "source": "game-v2/data/items.json · story/drafts/TALKS.md"
+  },
+  {
+   "group": "keepsakes",
+   "id": "keep-candle-stub",
+   "title": "Candle Stub",
+   "lines": [
+    {
+     "who": null,
+     "text": "The stub of a beeswax dawn candle.",
+     "tag": "in the bag"
+    },
+    {
+     "who": "Maren",
+     "text": "Is that a dawn candle you're carrying? From the chapel. We light them for travellers, so the road brings them home."
+    },
+    {
+     "who": "Maren",
+     "text": "Keep it. Someone in this village should be lighting one for your father."
+    }
+   ],
+   "note": "The picture is very small at game size.",
+   "choices": [
+    "Approve",
+    "Change"
+   ],
+   "pics": [
+    "media/candle-stub.png"
+   ],
+   "source": "game-v2/data/items.json · story/drafts/TALKS.md"
+  },
+  {
+   "group": "keepsakes",
+   "id": "keep-waystation-token",
+   "title": "Waystation Token",
+   "lines": [
+    {
+     "who": null,
+     "text": "A wooden token stamped with a road and a star.",
+     "tag": "in the bag"
+    },
+    {
+     "who": "Maren",
+     "text": "Rowan, is that... a waystation token? The rolls say the travellers paid with these, a bed and a bowl apiece."
+    },
+    {
+     "who": "Maren",
+     "text": "I have never held one. May I? ...Thank you. Keep it safe."
+    }
+   ],
+   "choices": [
+    "Approve",
+    "Change"
+   ],
+   "pics": [
+    "media/waystation-token.png"
+   ],
+   "source": "game-v2/data/items.json · story/drafts/TALKS.md"
+  },
+  {
+   "group": "library",
+   "id": "orwyn-room",
+   "title": "Orwyn's house: the room and its 8 looks",
+   "lines": [
+    {
+     "who": null,
+     "text": "Orwyn's old oak shield, back on its hook. Highmarrow's watch mark is still on the rim, under the dents.",
+     "tag": "shield"
+    },
+    {
+     "who": null,
+     "text": "An open book on the desk, a page of notes in Orwyn's square hand beside it.",
+     "tag": "desk"
+    },
+    {
+     "who": null,
+     "text": "Two letters with red seals. One is stamped with a little lantern. You don't read other people's letters. Probably.",
+     "tag": "desk"
+    },
+    {
+     "who": null,
+     "text": "Sea charts weighed down with stones, a brass compass on top.",
+     "tag": "charts"
+    },
+    {
+     "who": null,
+     "text": "Somebody has drawn a careful circle round a stretch of coast south of Gullcry, and written one word beside it: \"Again?\"",
+     "tag": "charts"
+    },
+    {
+     "who": null,
+     "text": "A book left face down on the blanket: \"The Last Days of Thornreach\", read halfway.",
+     "tag": "bed book"
+    },
+    {
+     "who": null,
+     "text": "Orwyn has underlined one line twice: \"The gate was barred at dusk.\"",
+     "tag": "bed book"
+    },
+    {
+     "who": null,
+     "text": "Fishing rods, a net and a creel. The creel still smells of this morning's catch.",
+     "tag": "rods"
+    },
+    {
+     "who": null,
+     "text": "Jars of dried herbs, each labelled, and a brass spyglass.",
+     "tag": "side shelf"
+    },
+    {
+     "who": null,
+     "text": "Through the spyglass, the window shows the chapel's bell tower close enough to touch.",
+     "tag": "side shelf"
+    },
+    {
+     "who": null,
+     "text": "A stack of books as tall as you are. The top one is a dwarf's grammar with a pencil stuck in it at page four.",
+     "tag": "stack"
+    },
+    {
+     "who": null,
+     "text": "A small iron stove, still warm, and a copper kettle. Orwyn never lets it go cold.",
+     "tag": "stove"
+    }
+   ],
+   "note": "A new room. The village door \"orwyn\" leads in. His two big shelves open books 4 to 7.",
+   "choices": [
+    "Approve",
+    "Change"
+   ],
+   "pics": [
+    "media/orwyn-house.png"
+   ],
+   "source": "story/drafts/ORWYN-HOUSE.md"
+  },
+  {
+   "group": "library",
+   "id": "book-4",
+   "title": "Book 4: The Night Watch of Highmarrow",
+   "lines": [
+    {
+     "who": null,
+     "text": "A watchman's handbook, its corners worn round.",
+     "tag": "blurb"
+    },
+    {
+     "head": "One Road Up"
+    },
+    {
+     "who": null,
+     "text": "Highmarrow sits on a sheer rock with one road up, and the town is built from the stones of Thornreach's last fortress."
+    },
+    {
+     "who": null,
+     "text": "The gate shuts at dusk. A watchman's first duty is the lamp above it; his second is to know every face that passes under it."
+    },
+    {
+     "who": null,
+     "text": "The town has a saying, and the book prints it on its first page: Highmarrow forgets nothing, and forgives less."
+    },
+    {
+     "head": "The Library Gate"
+    },
+    {
+     "who": null,
+     "text": "The Lantern Society's library holds more books about the Burning than anywhere in Aldermoor. The watch keeps its door at night."
+    },
+    {
+     "who": null,
+     "text": "No lamp burns inside but the reader's own, and no book leaves without the Loremistress's mark."
+    },
+    {
+     "who": null,
+     "text": "A good library watchman, the book says, learns to read upside down across a desk. A bad one falls asleep in the histories."
+    },
+    {
+     "head": "The Night of Ash"
+    },
+    {
+     "who": null,
+     "text": "Once a year, on the Night of Ash, the watch stands bareheaded at the gate from midnight to dawn, and no one is let in or out."
+    },
+    {
+     "who": null,
+     "text": "The book does not say why. Every watchman knows, it says, and leaves it there."
+    }
+   ],
+   "choices": [
+    "Approve",
+    "Change"
+   ],
+   "source": "story/BOOKS.md"
+  },
+  {
+   "group": "library",
+   "id": "book-5",
+   "title": "Book 5: Herbs of the Greenway",
+   "lines": [
+    {
+     "who": null,
+     "text": "A herbal, with pressed flowers still between its pages.",
+     "tag": "blurb"
+    },
+    {
+     "head": "Moonpetal"
+    },
+    {
+     "who": null,
+     "text": "A small white flower that opens only under a full moon, on the edge of still water. The fen-folk say it is Ysolde's."
+    },
+    {
+     "who": null,
+     "text": "Steeped in clean water it makes a draught for fever and for wounds. Keep it dark, keep it cool, and keep it for the day you need it."
+    },
+    {
+     "head": "Willow Bark and Feverfew"
+    },
+    {
+     "who": null,
+     "text": "Willow bark for an aching head, chewed slowly. Feverfew for the same, if you can stand the taste."
+    },
+    {
+     "who": null,
+     "text": "Neither is magic, the herbal says. Both are better than nothing, and nothing is what most travellers carry."
+    },
+    {
+     "head": "Blue Larkspur"
+    },
+    {
+     "who": null,
+     "text": "Aurelan's flower, worn at the harvest in Larkspur Fields. Never eat it: it is as poisonous as it is pretty."
+    },
+    {
+     "who": null,
+     "text": "Pretty and proud, the herbal says, like most things that are sacred."
+    }
+   ],
+   "choices": [
+    "Approve",
+    "Change"
+   ],
+   "source": "story/BOOKS.md"
+  },
+  {
+   "group": "library",
+   "id": "book-6",
+   "title": "Book 6: Charts of the Wrecker's Coast",
+   "lines": [
+    {
+     "who": null,
+     "text": "Sea charts sewn into a canvas cover, stiff with salt.",
+     "tag": "blurb"
+    },
+    {
+     "head": "Saltmere Harbour"
+    },
+    {
+     "who": null,
+     "text": "Everything that comes by sea passes Saltmere's counting-house. The Combine counts every ship, every crate and every coin."
+    },
+    {
+     "who": null,
+     "text": "The chart marks the harbour mouth, the safe moorings, and a note in a careful hand: pay the harbour-master first."
+    },
+    {
+     "head": "Gullcry Light"
+    },
+    {
+     "who": null,
+     "text": "Saltmere's merchants built the lighthouse on Gullcry Cliffs to keep their ships off the Wrecker's Coast."
+    },
+    {
+     "who": null,
+     "text": "Its keepers trim the lamp from dusk to dawn. On the chart it is the only light drawn in gold."
+    },
+    {
+     "head": "False Lights"
+    },
+    {
+     "who": null,
+     "text": "South of Gullcry the chart is drawn with broken hulls. A warning is written across them in red:"
+    },
+    {
+     "who": null,
+     "text": "When the light at Gullcry is dark, and another burns lower down the shore, do not steer for it. Steer for the open sea."
+    }
+   ],
+   "choices": [
+    "Approve",
+    "Change"
+   ],
+   "source": "story/BOOKS.md"
+  },
+  {
+   "group": "library",
+   "id": "book-7",
+   "title": "Book 7: A Grammar of the Dwarven Tongue",
+   "lines": [
+    {
+     "who": null,
+     "text": "A heavy grammar. Someone's pencil notes give up on page four.",
+     "tag": "blurb"
+    },
+    {
+     "head": "Greetings"
+    },
+    {
+     "who": null,
+     "text": "The first words a traveller learns at Karn Doruhl are the greeting: May your forge stay hot."
+    },
+    {
+     "who": null,
+     "text": "The answer is: And your debts be few. To answer anything else, the grammar warns, is to be remembered."
+    },
+    {
+     "head": "Numbers"
+    },
+    {
+     "who": null,
+     "text": "The dwarves count in twelves, on the joints of their fingers. A dwarf, the book says, counts his debts before he counts his sheep."
+    },
+    {
+     "who": null,
+     "text": "There are eleven words for owing, sorted by how long ago."
+    },
+    {
+     "head": "The Word for Paid"
+    },
+    {
+     "who": null,
+     "text": "The grammar lists no word for paid. The nearest, the author writes, means not yet."
+    },
+    {
+     "who": null,
+     "text": "He adds that he asked about this in the market hall at Karn Doruhl, and was not answered."
+    }
+   ],
+   "choices": [
+    "Approve",
+    "Change"
+   ],
+   "source": "story/BOOKS.md"
+  },
+  {
+   "group": "maren",
+   "id": "maren-room",
+   "title": "Is the room fine as painted?",
+   "lines": [],
+   "note": "The door came out in the middle of the bottom wall, not the left. Fine either way.",
+   "choices": [
+    "Fine as painted",
+    "Repaint"
+   ],
+   "pics": [
+    "media/maren-cottage.png"
+   ]
+  },
+  {
+   "group": "maren",
+   "id": "maren-morning",
+   "title": "Is Maren inside in the morning, or always outside?",
+   "lines": [],
+   "choices": [
+    "Inside in the morning",
+    "Always outside"
+   ]
+  },
+  {
+   "group": "maren",
+   "id": "maren-ledger",
+   "title": "Her ledger after the storm",
+   "lines": [
+    {
+     "who": null,
+     "text": "The village ledger, open at this week: \"Thatch for the chapel roof. Pella's barrels in.\"",
+     "tag": "now"
+    },
+    {
+     "who": null,
+     "text": "\"Bell rang at the dead of night. From Thornwood? M.\"  /  \"Ask Tobin.\"",
+     "tag": "after the storm?"
+    }
+   ],
+   "choices": [
+    "Keep the one page",
+    "Change after the storm"
+   ]
+  },
+  {
+   "group": "maren",
+   "id": "maren-book",
+   "title": "Her book, The Brindlemere Rolls: the outline",
+   "lines": [
+    {
+     "who": null,
+     "text": "1. The Waystation - when Brindlemere was a stop on the Thornreach road: carters, a well, a stone house that fed travellers."
+    },
+    {
+     "who": null,
+     "text": "2. The Year of Ash - the old clerk's list: \"fed: 340; buried by the road: 41\"; a woman in armour who rested three days and paid in star-shaped coins (a wink at Hollis's tale, never named)."
+    },
+    {
+     "who": null,
+     "text": "3. Harvest Homes - a light chapter: the best honey, the duck that would not leave the chapel, the year the bell rang for a wedding twice."
+    }
+   ],
+   "note": "About 150 words a chapter, each with a picture. I draft them once you agree the outline.",
+   "choices": [
+    "Write these three",
+    "Change"
+   ]
+  },
+  {
+   "group": "decide",
+   "id": "book-2",
+   "title": "Book 2, The Warden's Book: put the 12 chapters in the game?",
+   "lines": [
+    {
+     "head": "Chapters"
+    },
+    {
+     "who": null,
+     "text": "1. The Greenway"
+    },
+    {
+     "who": null,
+     "text": "2. Reading a Trail"
+    },
+    {
+     "who": null,
+     "text": "3. Marks on the Road"
+    },
+    {
+     "who": null,
+     "text": "4. Reading the Sky"
+    },
+    {
+     "who": null,
+     "text": "5. The Beacons"
+    },
+    {
+     "who": null,
+     "text": "6. The Old Roads"
+    },
+    {
+     "who": null,
+     "text": "7. Making Camp"
+    },
+    {
+     "who": null,
+     "text": "8. Water, Food and Herbs"
+    },
+    {
+     "who": null,
+     "text": "9. Dangers of the Road"
+    },
+    {
+     "who": null,
+     "text": "10. The Dead on the Road"
+    },
+    {
+     "who": null,
+     "text": "11. The Warden's Oath"
+    },
+    {
+     "who": null,
+     "text": "12. What a Warden Owes"
+    },
+    {
+     "head": "New details it adds (each can go)"
+    },
+    {
+     "who": null,
+     "text": "Ch 1: the book's opening line (a found book goes to the nearest chapel); \"the Greenway is not one road\" but every long road through wild country that no lord's men ride; \"our only hall is the road\"; the two tellings of how old the order is (as old as the roads and kept the king's beacons, or begun after the Burning); the traveller's prayer Dawn before me, road beneath me, home behind me., said at the first waystone; the book is a copy of copies (\"no one hand wrote it\")."
+    },
+    {
+     "who": null,
+     "text": "Ch 3: the wardens' marks (notches on trees, three stones for water, a stick held down by a stone); the Thornreach waystones carry two numbers, leagues to the capital and to the next beacon; wreckers and bandits have learnt some of the marks."
+    },
+    {
+     "who": null,
+     "text": "Ch 4: the weather sayings; \"Ysolde has put on her shawl\" for a ring round the moon (the fen-folk's); facing the star that does not move puts the mountains ahead and the sea on the left (from the world map: mountains north, sea west). The storm line (\"the last thing a warden owes the road, and the first one a young warden forgets\") points at the approved ch. 12."
+    },
+    {
+     "who": null,
+     "text": "Ch 6: the road names (the King's Road north-east along the beacons to the Cindergate; the Thornreach road south-west past the heath and the villages into the fens, where it drowns as Blackmire; the caravan road over the downs; the coast road west to Saltmere); no warden walks the King's Road into the burnt country (the Emberscar, not named); the dwarves keep Stonejaw better than the wardens keep theirs; the waystations: a well in the middle and a road too straight past the chapel (Brindlemere fits; it is not named). The directions are read off the world map (game/data/world.json zones: the capital at column 5 row 3, the Cindergate north-east of it, Brindlemere and Blackmire to the south-west); check them against the map you have in mind."
+    },
+    {
+     "who": null,
+     "text": "Ch 7: the camp rules; \"not because of the stories, because of the people who told them\" (about barrows and standing stones); the warden's pack. It lists the gear Rowan finds in the chest (light blade, leather jerkin, small round shield, healing draught) without naming him. If that reads as a wink, the pack line can lose the jerkin and shield."
+    },
+    {
+     "who": null,
+     "text": "Ch 8: moonpetal: a small white flower of still water that opens only at night; pick it under the moon and leave the root; the draught eases pain and helps a wound close; villages keep a bottle for their wardens; the fen-folk say it opens because Ysolde looks at it. The game only names the draught; none of this is in the lore yet."
+    },
+    {
+     "who": null,
+     "text": "Ch 9: spiders \"as big as a dog\" (battle.json has a giant wolf spider); trolls take a toll and it is cheaper to pay; \"Some things on the road are not in this book.\""
+    },
+    {
+     "who": null,
+     "text": "Ch 10: the burial words Earth to hold you, hearth to warm you. Sleep now, and do not wander.; \"feet to the road, head to the dawn\"; a notch cut in the grave stone; \"some say the first wardens walked beside the carts\" to Thornwood (put as a maybe); \"If you ever hear that the dead are walking, do not go alone. Fetch the priests.\""
+    },
+    {
+     "who": null,
+     "text": "Ch 11: a warden asks and is not chosen; a year with an old warden; the oath at dawn at a waystone, in four lines that repeat the three things of ch. 12; a green cloak and a copy of the book; no pay and no rank; wardens are called from the near roads to trouble on far ones (LORE: the wardens were \"called\" to the Hollowhorn Hills; no place is named here); the oath ends at the last waystone."
+    },
+    {
+     "who": null,
+     "text": "Names kept out on purpose: Rowan, Daveth, Orwyn, Brakenridge, the Hollowhorn Hills, Brindlemere and Thornwood's bell (Thornwood is named once, as the graveyard of the Burning's dead, which book 1 already says); the dragon's name and \"the Cinder King\"; Mourn and her priests; the gate; the countess and the crater; the champion; the Choir and what camps at the Cindergate now; the quench; the Drowned Shrine."
+    }
+   ],
+   "note": "Chapters 2, 5 and 12 are the ones you approved, word for word. Full text: story/drafts/BOOK-2-wardens-book.md",
+   "choices": [
+    "Wire it",
+    "Change first",
+    "Later"
+   ]
+  },
+  {
+   "group": "decide",
+   "id": "ck-126",
+   "title": "Which small creatures fight Rowan in Brindlemere? (CK-126)",
+   "lines": [
+    {
+     "who": null,
+     "text": "Today the north wheat holds rats only, once he is armed."
+    }
+   ],
+   "note": "Pick 3 or 4 in the note, and which are common.",
+   "choices": [
+    "Rats, dog, fox",
+    "Rats, fox, wasps",
+    "Rats only"
+   ]
+  },
+  {
+   "group": "decide",
+   "id": "ck-83",
+   "title": "Narration style (CK-83)",
+   "lines": [
+    {
+     "who": null,
+     "text": "Rules text in the SRD's own words (Armor Class, hit points, ability scores). World text the way a Dungeon Master narrates: second person, plain. Never explaining the game."
+    }
+   ],
+   "choices": [
+    "Approve",
+    "Change"
+   ]
+  },
+  {
+   "group": "decide",
+   "id": "ck-157",
+   "title": "Rowan the same everywhere (CK-157)",
+   "lines": [
+    {
+     "who": null,
+     "text": "Rowan v3 is in the new engine. Does he blend in with Maren and Orwyn, or do you want a fresh pass with his grey wool tunic?"
+    }
+   ],
+   "choices": [
+    "He blends in",
+    "Fresh pass"
+   ],
+   "pics": [
+    "media/rowan-calm.png"
+   ]
+  },
+  {
+   "group": "decide",
+   "id": "sounds",
+   "title": "The five sounds: thunder, rain, the bell, birdsong, the door",
+   "lines": [],
+   "note": "Made by me with a synthesiser. Nobody has listened to them yet.",
+   "choices": [
+    "Fine",
+    "Redo some"
+   ],
+   "sounds": [
+    "media/thunder.ogg",
+    "media/rain.ogg",
+    "media/bell.ogg",
+    "media/birdsong.ogg",
+    "media/door.ogg"
+   ]
+  },
+  {
+   "group": "decide",
+   "id": "animals",
+   "title": "Where the animals live (CK-90)",
+   "lines": [
+    {
+     "who": null,
+     "text": "Ducks on the pond, hens by the cottages, sheep by the north road."
+    }
+   ],
+   "choices": [
+    "Approve",
+    "Change"
+   ]
+  }
+ ]
+}

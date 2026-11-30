@@ -1,0 +1,41 @@
+<!doctype html><meta charset="utf-8">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap">
+<style>
+/* Loot screen mockup (29 Nov): what is in a barrel, crate or sack; take one or take all. Same parts as the Gear screen (board/designs/gear-v2). 320x240 at 3x */
+body{margin:0;background:#888}
+.scr{position:relative;width:320px;height:240px;background:#d0d8c0;transform:scale(3);transform-origin:0 0;font-family:"Press Start 2P",monospace;font-size:8px;color:#203020;image-rendering:pixelated}
+.p{position:absolute;background:#f8f8e8;border:2px solid #203020;border-radius:4px;box-sizing:border-box}
+.t{position:absolute;white-space:nowrap;line-height:8px}
+.s{position:absolute;width:26px;height:26px;box-sizing:border-box;border:1px dotted #789070;background:#e4ead8}
+.s.f{border:1px solid #203020;background:#f0f0dc}
+.s img{position:absolute;left:4px;top:4px;width:16px;height:16px}
+.s b{position:absolute;right:1px;bottom:0;font-weight:normal;font-size:8px}
+.on{outline:2px solid #e0b030;outline-offset:1px}
+.btn{position:absolute;height:20px;box-sizing:border-box;border:1px solid #203020;background:#f0f0dc;text-align:center;line-height:19px}
+.soft{color:#788870}
+</style>
+<div class="scr">
+  <div class="p" style="left:4px;top:4px;width:312px;height:170px"></div>
+  <div class="t" style="left:12px;top:12px">THE KETTLE'S BARREL</div>
+  <div class="t soft" style="left:12px;top:24px">4 things inside</div>
+  <!-- what is inside: the same grid as the Gear screen's bag -->
+  <div class="s f" style="left:16px;top:40px" id="c0"><img src="i-coin.png"><b>3</b></div>
+  <div class="s f" style="left:48px;top:40px"><img src="i-note.png"></div>
+  <div class="s f" style="left:80px;top:40px"><img src="i-bottle.png"></div>
+  <div class="s f" style="left:112px;top:40px"><img src="i-potion.png"></div>
+  <div class="s" style="left:144px;top:40px"></div><div class="s" style="left:176px;top:40px"></div>
+  <div class="s" style="left:16px;top:72px"></div><div class="s" style="left:48px;top:72px"></div><div class="s" style="left:80px;top:72px"></div>
+  <div class="s" style="left:112px;top:72px"></div><div class="s" style="left:144px;top:72px"></div><div class="s" style="left:176px;top:72px"></div>
+  <!-- take all: below the grid, the cursor's last stop -->
+  <div class="btn on" id="all" style="left:16px;top:112px;width:186px">TAKE ALL</div>
+  <!-- right: what Rowan already carries -->
+  <div class="t soft" style="left:216px;top:40px">In my bag</div>
+  <div class="t" style="left:216px;top:54px">12 things</div>
+  <div class="t" style="left:216px;top:68px">7 silver</div>
+  
+  <!-- the strip -->
+  <div class="p" style="left:4px;top:178px;width:312px;height:58px"></div>
+  <div class="t" id="l1" style="left:12px;top:186px">Take all 4 things</div>
+  <div class="t" id="l2" style="left:12px;top:200px">3 pennies, a note, a bottle, a potion.</div>
+  <div class="t soft" id="l3" style="left:12px;top:218px">A take all   B close</div>
+</div>

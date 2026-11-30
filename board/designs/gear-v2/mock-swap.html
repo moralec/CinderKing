@@ -1,0 +1,54 @@
+<!doctype html><meta charset="utf-8">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap">
+<style>
+/* Gear screen v2 mockup (29 Nov): Exiled Kingdoms' paper doll (board/refs/CK-54, CK-78), Head above Rowan; the game's 320x240 screen at 3x */
+body{margin:0;background:#888}
+.scr{position:relative;width:320px;height:240px;background:#d0d8c0;transform:scale(3);transform-origin:0 0;font-family:"Press Start 2P",monospace;font-size:8px;color:#203020;image-rendering:pixelated}
+.p{position:absolute;background:#f8f8e8;border:2px solid #203020;border-radius:4px;box-sizing:border-box}
+.t{position:absolute;white-space:nowrap;line-height:8px}
+.s{position:absolute;width:26px;height:26px;box-sizing:border-box;border:1px dotted #789070;background:#e4ead8}
+.s.f{border:1px solid #203020;background:#f0f0dc}
+.s img{position:absolute;left:4px;top:4px;width:16px;height:16px}
+.s.on{outline:2px solid #e0b030;outline-offset:1px}
+.doll{position:absolute;left:12px;top:26px;width:132px;height:132px;background:#ece6d0;border:1px solid #a8b0a0}
+.bar{position:absolute;height:6px;border:1px solid #203020;background:#fff}
+.bar i{position:absolute;left:0;top:0;bottom:0}
+.soft{color:#788870}
+</style>
+<div class="scr">
+  <div class="p" style="left:4px;top:4px;width:312px;height:170px"></div>
+  <div class="t" style="left:12px;top:12px">GEAR</div>
+  <div class="doll" style="top:24px;height:136px"></div>
+  <!-- Rowan in the middle, at 2x -->
+  <img src="rowan2x.png" style="position:absolute;left:60px;top:56px;width:38px;height:74px">
+  <!-- the twelve places of D&D in Exiled Kingdoms' grid: top Head, Armour, Gloves, Neck; sides Left hand / Ring, Right hand / Ring; bottom Cloak, Bracers, Boots, Belt -->
+  <div class="s" style="left:16px;top:28px" title="Head"></div>
+  <div class="s f" style="left:49px;top:28px" title="Armour"><img src="i-jerkin.png"></div>
+  <div class="s" style="left:82px;top:28px" title="Gloves"></div>
+  <div class="s" style="left:115px;top:28px" title="Neck"></div>
+  <div class="s f" style="left:16px;top:62px" title="Left hand"><img src="i-shield.png"></div>
+  <div class="s f" style="left:115px;top:62px" title="Right hand"><img src="i-rapier.png"></div>
+  <div class="s" style="left:16px;top:96px" title="Ring"></div>
+  <div class="s" style="left:115px;top:96px" title="Ring"></div>
+  <div class="s" style="left:16px;top:130px" title="Cloak"></div>
+  <div class="s" style="left:49px;top:130px" title="Bracers"></div>
+  <div class="s" style="left:82px;top:130px" title="Boots"></div>
+  <div class="s" style="left:115px;top:130px" title="Belt"></div>
+  <!-- right: what in the bag fits the slot under the cursor (Exiled Kingdoms' backpack, filtered); the cursor moves across to it -->
+  <div class="t" style="left:156px;top:30px">Fits the right hand</div>
+  <div class="s f on" style="left:156px;top:44px"><img src="i-dagger.png"></div>
+  <div class="s f" style="left:188px;top:44px"><img src="i-handaxe.png"></div>
+  <div class="s f" style="left:220px;top:44px"><img src="i-sword2.png"></div>
+  <div class="s" style="left:252px;top:44px"></div>
+  <div class="s" style="left:156px;top:76px"></div>
+  <div class="s" style="left:188px;top:76px"></div>
+  <div class="s" style="left:220px;top:76px"></div>
+  <div class="s" style="left:252px;top:76px"></div>
+  <div class="t" style="left:156px;top:132px">AC 13  Hit +5</div>
+  <div class="t" style="left:156px;top:146px">Dmg 1d8+3</div>
+  <!-- the strip: the slot under the cursor -->
+  <div class="p" style="left:4px;top:178px;width:312px;height:58px"></div>
+  <div class="t" style="left:12px;top:186px">Dagger   (for the Rapier)</div>
+  <div class="t" style="left:12px;top:200px">Dmg 1d4+3, was 1d8+3. Light.</div>
+  <div class="t soft" style="left:12px;top:218px">A wear   B back</div>
+</div>
