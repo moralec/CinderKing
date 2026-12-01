@@ -9,12 +9,14 @@ author's approvals are quoted in the card overviews and PROVENANCE.md.
   The hero's name and the save name come from the game's data (cards V2NA, V2NW, V2NR, V2NS); `game-v2/build.mjs` builds the
   engine with any game folder; the sample game (Tamsin, `game-v2/test/sample-game/`) plays to its end on the RG40XXV. Design
   docs/designs/engine-rework/, record docs/design-records/engine-rework.md.
-- **Half 2 (the compiler for any game): building on branch `compiler-any-game`.** Approved 1 Dec, Draft 5 of
-  docs/designs/compiler-any-game/design.md; record docs/design-records/compiler-any-game.md. About 6.25 sessions; Chapter 1's
-  needs end after phase 4 (about 3.75). Ends with a handheld test and merge 2.
+- **Half 2 (the compiler for any game): done and merged into `main` on 1 Dec** (merge 2), after the author's handheld test of
+  both games. The compiler reads only the repository (no old build), keeps fixed ids, compiles any chapter (each later pack
+  starts with its `begins` flag; card V2LP makes later packs answer first), has no game names in it, reads one schema file
+  (`game-v2/core/schema.json`) and thing kinds. The sample game is compiled from its own sources, on its own coast maps
+  ($0.27). Record docs/design-records/compiler-any-game.md. Not done: the stretch (page fit), left optional.
 - **Then the second refactor**, its own design and branch (engine reads the schema, behaviours, the sample's second chapter,
   exit conditions, CinderKing's data in its own folder).
-- Chapter 1's story, maps and art may go ahead now; its wiring waits for Half 2's phase 4.
+- **Chapter 1 can now be written and wired**: new session, beat sheet first (chapter process).
 - Small: `core/cond.js:75` compares with `[]` (always false; esbuild warns): a one-line card.
 
 ## 2. Done this session (30 Nov), for the record
