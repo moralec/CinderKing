@@ -9,8 +9,10 @@ final result."
 
 - **Doubts go to the reference engines.** Every open question in a design is decided by what Solarus or Tuxemon does, and the
   record says which (memory: north-star-engines). If the two differ, the simpler one for a data-only game folder wins.
-- **Approval.** Each design record is closed with the author's words above as its approval quote, plus a line saying the
-  decisions were taken by the reference-engine rule. Nothing waits on him until the final test.
+- **Approval.** Each design record is closed only with the author's own words about that design (the design gate: an approval
+  quote is never written for him, and his hand-over above is not a design approval). Once the four designs are ready he
+  approves them in one line, or switches the gate off for the run (`gate off`). After that, nothing waits on him until the
+  final test. (Amended 1 Dec: closing the records with the hand-over quote was refused as forging the approval.)
 - **Who writes code.** Engine code goes through cards written by the local model on the GPU (the hybrid rule). Claude writes the
   step pages, reference diffs and tests, validated red then green before queueing. Claude writes content, the story compiler,
   tools and the suite. A step the local model fails twice is written by Claude, and the commit says so.

@@ -1,0 +1,53 @@
+---
+design: behaviour-pieces
+status: in-review
+review: docs/designs/behaviour-pieces/review-1.md
+approved-by: null
+approved-on: null
+approval-quote: null
+opened-on: 2026-12-01
+needs-design-because: 1. new modules (tools/story/pieces.py, game-v2/core/wander.js, systems/people.js, systems/converse.js) and 2. a changed data shape something else reads (a kind's `is` and `sprite_used`, the keepsakes table's `title`, a place's `face` and `walk`, cast.json `wander`; read by the story compiler, the engine and the data checker)
+---
+
+# R4a and R4b: behaviours as pieces (containers, then people)
+
+Steps R4a and R4b of the second refactor (docs/BACKLOG.md). Full draft (draft 2, after review 1):
+docs/designs/behaviour-pieces/DESIGN.md.
+
+- **R4a, no card:** a container becomes a named piece of the game's sources (`is: "container"` in a kind, plus its fields). The
+  story compiler expands it, in one function (`tools/story/pieces.py`), into exactly today's `says` script. This copies
+  Tuxemon's behaviours, expanded in the compiler as the study advised, and Solarus's chest field list. The engine is unchanged.
+  P, S and the golden output compile byte for byte.
+- **R4b, one engine card, after R2 and R3:** a place may say `face: hero|keep` (Solarus NPC `subtype`) and
+  `walk: {wander: <zone>}` (Tuxemon `char_wander`). A place is a spawn point, and a wanderer keeps its live cell (both engines).
+  The talk moves to `systems/converse.js`. No game gets a wanderer; wandering is proven on a scratch game folder.
+
+Draft 1's questions were settled by the author's reference-engine rule (1 Dec): every fork is decided by Solarus or Tuxemon,
+and the simpler of the two wins for a data-only game folder (DESIGN.md, last section).
+
+## Review findings
+
+Findings 1-17 are from review-1.md. R5-1 to R5-3 are from the R5 drafter (docs/designs/sample-chapter-2/DESIGN.md).
+
+| # | Finding | Outcome | Note |
+|---|---|---|---|
+| 1 | R4a: with `is` and no `says`, the compiler's `validate`, `mark()` (begins flags), the line list (no repeated lines, fit), `_scripts`/conditions and the once-ids lint stop seeing the container | fixed | By the reference-engine rule (Tuxemon: expand in the compiler): the compiler expands `is: container` into today's `says` (D1), so every check sees it unchanged; no engine container piece |
+| 2 | R4b: `walk.refresh` → `actors.setPlaces` sends a wanderer home after every script and talk | fixed | D7: a place is a spawn point (Solarus map load, Tuxemon `create_npc`); `people.apply` re-puts a wanderer only when new, changed or on entering; standing people as today |
+| 3 | R4b: the sample wanderer is in the wrong room (Wren is in the hall) and breaks `lift.sample`, the hook's `places` and `idle` | fixed | D10: no wanderer in any game; proof by Node tests and a suite test `lift.wander` on a scratch copy of the sample (Solarus testing quest); hook gains `where`, `idle` false mid-step |
+| 4 | The same-file statement is wrong (R3 does not change `story.js`; shared files are `walk.js`, `main.js`, `data-check.mjs`, `schema.json`) | fixed | Corrected list; card chain R2, R3, R4b (R4a has no card) |
+| 5 | `lift.sample` and `storytree.py` read `says` | fixed | `says` is unchanged byte for byte (D3), so neither needs a change |
+| 6 | The boundary check does not scan a new `game-v2/behaviours/` folder | fixed | No new folder: the pieces go in `core/` and `systems/`, which the scan reads (D8) |
+| 7 | Layering: `core/story.js` would pull in engine-facing pieces; lookup by name covers one piece; no load-time home for unknown names | fixed | No run-time lookup by name; `story.js` imports nothing new; `wander.js` is pure core; `face`/`walk` are fixed-value fields checked by compiler and data checker (D8, D9); `is` names are checked by `kinds.py` |
+| 8 | `talkTo(engine, who)` lacks `afterScript` and `firstPending` | fixed | `talkTo(engine, who, {afterScript, first})`; both in the recorded calls (D5, step 3) |
+| 9 | R2's load check will not see `container.emptied` or `look` | fixed | No engine container fields exist (D1); `face`/`walk` hold no scripts, so `schema-check.js` needs no step (D9) |
+| 10 | Two steps touch two files each | fixed | One file per step: R4b steps 6-9 split `main.js`, `hook.js`, `schema.json`, `data-check.mjs` |
+| 11 | The compiler refuses `face`/`walk` on places (`emit_engine.py:2502`) | fixed | D9 and the after-card work: the check accepts them, values and zone checked |
+| 12 | The wanderer can race the hero; `walk.busy()` misses hook scripts and New game; seed unnamed | fixed | D6: free check and step in one tick; waits on `walk.busy()`, `runner.running()` and the walk being the top mode; never onto the hero's next or faced cell; seed = FNV-1a of `<map id>#<who>` |
+| 13 | Line numbers of `placesOn` and `entryFor` | fixed | `story.js:110-133`; `entryFor` is no longer cited |
+| 14 | `mood` default `"calm"` (and `who`) in engine code | fixed | No engine container code; in `container_entry`, `who` and `mood` are needed arguments. The cellar reader's existing `calm` fallback is left as it is (moving it would change the sources) |
+| 15 | Leave out the `if not:searched` block for an empty `look` and the `if used` block for an empty `emptied` | fixed | Named in D1, tested in R4a step 1 |
+| 16 | `behaviours/talk.js` is confused with `systems/talk.js` | fixed | Named `systems/converse.js` |
+| 17 | The opened chest could be had by copying `sprite_used`; the handheld test is not proof of the piece | fixed | The sample's opened picture is dropped from R4. A kind may give `sprite_used` (D2), which R5's locker uses. Proof of R4a is the byte gate, not the screen |
+| R5-1 | R4a breaks `lift.sample.play`, which finds the chest by `open: loot` in `says` | fixed | `says` is unchanged byte for byte (D3) |
+| R5-2 | R4b does not say the compiler copies `face`/`walk` from `staging.places` | fixed | D9: the setup's places are copied as written (`emit_engine.py:569`); the check at `:2502` accepts the fields |
+| R5-3 | D9 has Wren wandering in the yard, but her only place is the hall | fixed | No one wanders in any game (D10). R5 gives Wren `face: keep` only |
