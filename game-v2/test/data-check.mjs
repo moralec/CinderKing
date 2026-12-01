@@ -39,7 +39,10 @@ const PACK_KEYS = ['pack', 'chapter', 'title', 'from', 'flags', 'start', 'places
   'quests', 'journal', 'gates', 'locks', 'doors', 'lights', 'patches', 'encounters', 'texts'];
 const ABILITIES = ['str', 'dex', 'con', 'int', 'wis', 'cha'];
 const FACINGS = ['up', 'down', 'left', 'right'];
-const MAP_OBJECTS = ['door', 'exit', 'block', 'zone', 'spot', 'counter'];
+// The map object kinds: the engine's schema file (core/schema.json, `objects`), which the story compiler reads too.
+const SCHEMA_FILE = path.join(ENGINE, 'core', 'schema.json');
+const SCHEMA_OBJECTS = (() => { try { const o = JSON.parse(fs.readFileSync(SCHEMA_FILE, 'utf8')).objects; return Array.isArray(o) && o.length ? o : null; } catch { return null; } })();
+if (!SCHEMA_OBJECTS) { console.log(`FAIL ${SCHEMA_FILE} is missing or has no "objects": it says which kinds of map object the engine knows`); process.exit(1); }
 // The engine's own pictures (config.js, pages/hud.js): not needed in a game folder.
 const ENGINE_PICS = (p) => p.startsWith('assets/fonts/') || ['heart', 'star', 'pin', 'coin'].some((ic) => p === `assets/ui/${ic}.png`);
 
@@ -101,7 +104,7 @@ for (const id of Array.isArray(G.maps) ? G.maps : []) {
   check(layers.some((l) => l.type === 'imagelayer' && l.name === 'ground'), `${f}: no ground picture layer`, r);
   check(layers.some((l) => l.type === 'tilelayer' && l.name === 'walk'), `${f}: no walk tile layer`, r);
   for (const l of layers) if (l.type === 'objectgroup') for (const o of l.objects || []) {
-    check(MAP_OBJECTS.includes(o.type), `${f}: object "${o.name}" has the type "${o.type}", not ${MAP_OBJECTS.join(', ')}`, r);
+    check(SCHEMA_OBJECTS.includes(o.type), `${f}: object "${o.name}" has the type "${o.type}", not ${SCHEMA_OBJECTS.join(', ')}`, r);
     if (o.type === 'door') { const out = ((o.properties || []).find((q) => q.name === 'out') || {}).value;
       check(/^\s*\d+\s*,\s*\d+\s*$/.test(String(out)), `${f}: door "${o.name}" has out ${JSON.stringify(out)}, not two whole numbers "x,y"`, r); }
   }

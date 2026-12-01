@@ -577,7 +577,7 @@ def write_engine(c, sh, script, flags, src, a):
     import emit_engine
     os.makedirs(a.out, exist_ok=True)
     rpath = os.path.join(a.out, "emit-engine-report.md")
-    vocab, vocab_src = emit_engine.load_vocab()
+    vocab, vocab_src = emit_engine.load_schema()
     if c.errors or c.holds:
         with open(rpath, "w", encoding="utf-8") as f:
             f.write(f"# Engine emit of chapter {a.chapter}\n\n**Result: FAILED at the compile.** No pack written.\n\n"
@@ -586,7 +586,7 @@ def write_engine(c, sh, script, flags, src, a):
             print(e, file=sys.stderr)
         print(f"FAILED: {len(c.errors)} error(s), {len(c.holds)} hold(s); see {rpath}")
         return 1
-    maps = emit_engine.load_maps(a.content, [os.path.abspath(m) for m in a.maps])
+    maps = emit_engine.load_maps(a.content, [os.path.abspath(m) for m in a.maps], vocab["objects"])
     pack, items, res = emit_engine.emit(c, sh, a.chapter, src, maps, list(flags), script, a.root)
     res["warnings"] = c.warnings + res["warnings"]
     res["fit"] = c.fit + res["fit"]

@@ -11,7 +11,7 @@
 //   lift.sample.play      the sample game built into a temporary folder and played by keys in its own browser session, seven steps.
 //                         Waits while tools/build.mjs does not exist (due from Phase 1.2).
 //   lift.boundary.compiler  the same check on the story compiler (tools/story/*.py; design compiler-any-game, G7): a # comment and a
-//                         docstring are blanked, every other string is searched
+//                         docstring are blanked, every other string is searched. And on the schema file, game-v2/core/schema.json
 //   lift.compiler.gate    the byte gate (design docs/designs/compiler-any-game/design.md, G5): the Prologue compiled into a scratch
 //                         folder is the committed pack and items file, byte for byte (tools/story/tests/test_gate.py), with no old
 //                         build of the game on the machine
@@ -131,10 +131,13 @@ function engineFiles(root) {
 }
 
 /** the story compiler's files the boundary check reads (design compiler-any-game, "The boundary check on the compiler"): tools/story/*.py,
- *  not its tests and not its outputs */
+ *  not its tests and not its outputs; and game-v2/core/schema.json */
 export function compilerFiles(root) {
   const dir = path.join(root, 'tools', 'story'), out = {};
   for (const f of fs.readdirSync(dir).sort()) if (f.endsWith('.py')) out[path.join('tools', 'story', f)] = fs.readFileSync(path.join(dir, f), 'utf8');
+  // and the engine's schema file, which the compiler reads: what the engine understands names no game either
+  const schema = path.join('game-v2', 'core', 'schema.json');
+  if (fs.existsSync(path.join(root, schema))) out[schema] = fs.readFileSync(path.join(root, schema), 'utf8');
   return out;
 }
 
@@ -213,7 +216,7 @@ export default function (suite, ctx) {
     const hits = findWords(files, words);
     const seen = new Set(), uniq = hits.filter((h) => { const k = `${h.word}|${h.file}|${h.line}`.toLowerCase(); if (seen.has(k)) return false; seen.add(k); return true; });
     // the allow-list is the engine check's file too: only its lines for the compiler's files count here
-    const mine = (fs.existsSync(ALLOW) ? fs.readFileSync(ALLOW, 'utf8').split('\n') : []).filter((l) => l.split(',')[1] && l.split(',')[1].trim().startsWith(path.join('tools', 'story') + path.sep));
+    const mine = (fs.existsSync(ALLOW) ? fs.readFileSync(ALLOW, 'utf8').split('\n') : []).filter((l) => l.split(',')[1] && l.split(',')[1].trim() in files);
     const { left, stale, bad } = applyAllow(uniq, mine);
     const list = (xs) => xs.slice(0, 14).map((h) => `${h.word} at ${h.file}:${h.line}`).join('; ') + (xs.length > 14 ? `; and ${xs.length - 14} more` : '');
     if (bad.length) throw new Error(`tests/boundary-allow.txt: a line needs word, file and reason: ${bad.map((a) => a.word || '(empty)').join(', ')}`);

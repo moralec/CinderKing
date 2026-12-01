@@ -5,7 +5,7 @@ the approved script, and writes the pack the engine loads. It takes any chapter 
 the game sources and the game folder. No folder outside them is opened.
 
 Designs: `docs/designs/script-compiler/DESIGN.md` (the sheet, quotes, coverage) and
-`docs/designs/compiler-any-game/design.md` (any game and chapter; phases 0 to 4a are built).
+`docs/designs/compiler-any-game/design.md` (any game and chapter; phases 0 to 6 are built).
 
 ## The command
 
@@ -51,6 +51,8 @@ It writes into `--out`: `<chapter>.json` (the pack), `items.<chapter>.json` (the
  <content>/data/maps/*.tmj            the maps: spots, doors, exits, blocks, zones
  <content>/<file of each other listed pack>               for the lost-id check
  <content>/dev/book-pics/*.png        a book's pictures, when the folder exists
+
+ game-v2/core/schema.json             the engine's schema file: what the engine understands (found from this tool's place)
 ```
 
 `sources.py` (the class `Sources`) is the one place that asks the game folder: is there such a person, item, monster or
@@ -150,6 +152,30 @@ made from the words. A missing or repeated id stops the compile.
 **The lost-id check.** Every id in a kept save's `asked`, `used` and `flags` must still be in the pack being written or in
 another pack the game lists. A miss stops the compile and names the save, the list and the id. An id may go only when the
 author says so; the kept save is then made again.
+
+## What the engine understands: the schema file
+
+`game-v2/core/schema.json`, the engine's, found from this tool's own place (one path; the compile stops when the file is
+missing). Five parts:
+
+| Part | Holds |
+|---|---|
+| `commands` | each verb of a script with its fields: `"give": { "needs": ["give"], "may": ["gold", "xp", "line"] }` |
+| `conditions` | the condition forms (`flag`, `done`, `active`, `stage`, `chapter`, `not`, `has`, `used`, `armed`, `gold`, `hurt`) |
+| `triggers` | the trigger kinds (`enter`, `wear`, `win`, `level`, `hurt`) |
+| `objects` | the map object kinds (`door`, `exit`, `block`, `zone`, `spot`, `counter`); the data checker reads this part too |
+| `pages` | the pages a script may open (`shop`, `book`, `loot`) |
+
+*   **Where a verb's fields are written:** here, and nowhere else in the compiler. A command with a field the file does not
+    list, or without a needed one, is an error that names the command and the field. A verb, a condition form, a trigger kind
+    or a page that is not in the file is an error that says "needs an engine change". A map object of a kind that is not in
+    `objects` is an error that names the map file.
+*   **What a new verb needs today:** one card, which teaches the engine the verb, and one line in the schema file, added by
+    hand. Nothing holds the engine to the file yet: the engine keeps its own lists (`core/effects.js`, the handlers of
+    `main.js`, `core/story.js`, `core/tiled.js`, `core/cond.js`). That the engine reads the file itself is the second refactor.
+*   **Not in it, because they are the game's:** sounds and loops (`data/audio.json`), overlays (`data/overlays.json`), moods
+    (`data/cast.json`).
+*   The pack's own `"vocab": 1` (in `from`) stays as it is written.
 
 ## How to add a chapter
 

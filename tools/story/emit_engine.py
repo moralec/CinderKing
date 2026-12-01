@@ -14,7 +14,7 @@ player words of its own (its pages are references into the sheet: {"ref": ...}),
 and a closed door's line (new text). A sheet with no `staging`, or with keys missing, gets the default of each (setup_of).
 The sheet's `notes` are listed in the report.
 
-After emitting, validate() checks the pack against A4 (keys, commands of the vocabulary, conditions, flags, spots of the
+After emitting, validate() checks the pack against A4 (keys, commands of the schema file, conditions, flags, spots of the
 map exports, people, items, scenes) and quote_check() checks every player-facing string in it once more.
 """
 import copy
@@ -33,15 +33,11 @@ ROOT = os.path.dirname(os.path.dirname(HERE))
 PACK_KEYS = ["pack", "chapter", "title", "from", "flags", "start", "places", "talks", "things", "scenes", "triggers",
              "quests", "journal", "gates", "locks", "doors", "lights", "patches", "encounters", "texts"]
 
-# APPENDIX-A A9: what the engine understands (the verbs, the condition forms, the trigger kinds, the map object kinds, the pages).
-VOCAB_DEFAULT = {
-    "vocab": 1,
-    "conditions": ["flag", "done", "active", "stage", "chapter", "not", "has", "used", "armed", "gold", "hurt"],
-    "commands": ["say", "choice", "hint", "set-flag", "quest", "note", "give", "take", "heal", "if", "fade", "wait",
-                 "overlay", "place", "move", "face", "travel", "sound", "loop", "cover", "open", "battle", "run", "vista"],
-    "triggers": ["enter", "wear", "win", "level", "hurt"],
-    "objects": ["door", "exit", "block", "zone", "spot"],
-    "pages": ["shop", "book", "loot"]}
+# What the engine understands (the verbs of a script and their fields, the condition forms, the trigger kinds, the map object
+# kinds, the pages) is written once, in the engine's schema file; load_schema() reads it. One path, found from this tool's place.
+SCHEMA = os.path.join(ROOT, "game-v2", "core", "schema.json")
+SCHEMA_PARTS = ("commands", "conditions", "triggers", "objects", "pages")
+
 
 class Ref:
     """A reference to words in the sheet: pages of an event of a scene (optionally a slice), or a flag it sets."""
@@ -99,15 +95,25 @@ def load_json(path, default=None):
         return default
 
 
-def load_vocab():
-    """The vocabulary and where it is written: (vocab, source)."""
-    return VOCAB_DEFAULT, "APPENDIX-A A9 (VOCAB_DEFAULT in tools/story/emit_engine.py)"
+def load_schema(path=None):
+    """The engine's schema file: (schema, where it is). The compile stops when the file is missing or a part of it is."""
+    path = path or SCHEMA
+    d = load_json(path)
+    if d is None:
+        raise SystemExit(f"emit_engine: the schema file {path} does not exist: it says what the engine understands (commands, "
+                         f"conditions, triggers, objects, pages), and the compiler reads it from this one path")
+    lost = [k for k in SCHEMA_PARTS if k not in d]
+    if d.get("schema") != 1 or lost or not isinstance(d.get("commands"), dict):
+        raise SystemExit(f"emit_engine: the schema file {path} wants \"schema\": 1 and the parts {', '.join(SCHEMA_PARTS)}"
+                         + (f" (missing: {', '.join(lost)})" if lost else ""))
+    return d, os.path.relpath(path, ROOT) if os.path.abspath(path).startswith(os.path.abspath(ROOT) + os.sep) else path
 
 
-def load_maps(content, extra_dirs=()):
+def load_maps(content, extra_dirs=(), kinds=None):
     """{map id: {"spots", "doors", "exits", "blocks", "zones", "cells", "source"}} from the map exports: any .tmj in the given
     folders (--maps), then the game folder's own, <content>/data/maps/ (the installed one wins). A name missing from an
-    installed map is an error; from any other export, a warning (a gap). "cells": {name: (x, y)}, the cell a thing at
+    installed map is an error; from any other export, a warning (a gap). "odd": the objects whose type is not one of *kinds*
+    (the schema file's `objects`; None: not checked), as (name, type). "cells": {name: (x, y)}, the cell a thing at
     map#name stands on: a spot's own cell (the object's x and y divided by the map's tile size, rounded down, the engine's
     rule in core/tiled.js), a door's `out` cell."""
     maps = {}
@@ -119,7 +125,7 @@ def load_maps(content, extra_dirs=()):
             mid = next((x["value"] for x in t.get("properties", []) if x["name"] == "id"), None)
             if not mid:
                 continue
-            m = {"spots": set(), "doors": set(), "exits": set(), "blocks": set(), "zones": set(), "cells": {},
+            m = {"spots": set(), "doors": set(), "exits": set(), "blocks": set(), "zones": set(), "cells": {}, "odd": [],
                  "source": os.path.relpath(p, content) if own else p, "tmj": True, "installed": own}
             tw, th = t.get("tilewidth") or 16, t.get("tileheight") or t.get("tilewidth") or 16
             for layer in t.get("layers", []):
@@ -127,6 +133,8 @@ def load_maps(content, extra_dirs=()):
                     key = {"spot": "spots", "door": "doors", "exit": "exits", "block": "blocks", "zone": "zones"}.get(o.get("type"))
                     if key:
                         m[key].add(o["name"])
+                    elif kinds is not None and o.get("type") not in kinds:
+                        m["odd"].append((o.get("name"), o.get("type")))
                     if key == "spots":
                         m["cells"][o["name"]] = (int(o.get("x", 0) // tw), int(o.get("y", 0) // th))
                     elif key == "doors":
@@ -2200,23 +2208,14 @@ def quote_check(pack, items, script, new_texts, books=None):
 
 # --- the A4 check -----------------------------------------------------------------------------------------------------
 
-CMD_FIELDS = {
-    "say": ({"say"}, {"who", "mood"}), "choice": ({"choice"}, {"ask", "who", "mood"}), "hint": ({"hint"}, {"ms"}),
-    "set-flag": ({"set-flag"}, set()), "quest": ({"quest", "to"}, set()), "note": ({"note", "quest"}, set()),
-    "give": ({"give"}, {"gold", "xp", "line"}), "take": ({"take"}, {"gold"}), "heal": ({"heal"}, {"magic"}),
-    "if": ({"if", "do"}, {"else"}), "fade": ({"fade"}, {"ms"}), "wait": ({"wait"}, set()),
-    "overlay": ({"overlay"}, set()), "place": ({"place", "at"}, {"facing", "pose"}),
-    "move": ({"move"}, {"to", "path"}), "face": ({"face", "dir"}, set()), "travel": ({"travel"}, {"facing"}),
-    "sound": ({"sound"}, set()), "loop": ({"loop"}, set()), "cover": ({"cover"}, set()), "vista": ({"vista"}, set()),
-    "open": ({"open", "with"}, set()), "battle": ({"battle"}, {"as", "boss", "backdrop", "win", "lose"}), "run": ({"run"}, set()),
-}
 DIRS = {"up", "down", "left", "right"}
 
 
 class Context:
     """What the pack may name: people, items, covers, monsters, maps, flags, quests (with their step counts)."""
-    def __init__(self, people, items, covers, monsters, maps, flags_registry, quest_lengths, vocab=VOCAB_DEFAULT,
+    def __init__(self, people, items, covers, monsters, maps, flags_registry, quest_lengths, vocab=None,
                  books=None, backdrops=None):
+        vocab = vocab if vocab is not None else load_schema()[0]      # the engine's schema file
         self.books = set(books or ())               # the ids of data/books.json
         self.backdrops = None if backdrops is None else set(backdrops)   # data/backdrops.json biomes (None: not checked)
         self.people, self.items, self.covers, self.monsters = set(people), set(items), set(covers), set(monsters)
@@ -2277,7 +2276,7 @@ def validate(pack, ctx, items=None):
             q = p
             while True:
                 if q[0] not in forms:
-                    E.append(f"{path}: \"{c}\" needs an engine change: the form {q[0]} is not in the vocabulary")
+                    E.append(f"{path}: \"{c}\" needs an engine change: the form {q[0]} is not in the schema file's conditions")
                 if q[0] != "not":
                     break
                 q = q[1]
@@ -2327,11 +2326,16 @@ def validate(pack, ctx, items=None):
                 continue
             word = next(iter(cmd))
             if word not in ctx.vocab["commands"]:
-                E.append(f"{P}: \"{word}\" needs an engine change: not a command of the vocabulary")
+                E.append(f"{P}: \"{word}\" needs an engine change: not a command of the schema file")
                 continue
-            need, opt = CMD_FIELDS[word]
-            if not need <= set(cmd) or set(cmd) - need - opt:
-                E.append(f"{P}: {word} takes {sorted(need)} and optionally {sorted(opt)}, has {sorted(cmd)}")
+            need, opt = set(ctx.vocab["commands"][word].get("needs") or []), set(ctx.vocab["commands"][word].get("may") or [])
+            for f in sorted(set(cmd) - need - opt):
+                E.append(f"{P}: the command {word} has the field \"{f}\", which the schema file does not list for it "
+                         f"(it takes {sorted(need)} and optionally {sorted(opt)})")
+            for f in sorted(need - set(cmd)):
+                E.append(f"{P}: the command {word} lacks its needed field \"{f}\" (it takes {sorted(need)} and optionally {sorted(opt)})")
+            if not need <= set(cmd):
+                continue
             if word == "say":
                 pages(cmd["say"], P + ".say")
                 if cmd.get("who"):
@@ -2424,6 +2428,11 @@ def validate(pack, ctx, items=None):
             if "do" in r:
                 script(r["do"], f"{path}[{j}].do")
 
+    # the map files: an object of a kind the engine does not know (the schema file's `objects`)
+    for mid, m in sorted(ctx.maps.items()):
+        for name, kind in m.get("odd") or []:
+            (E if m.get("installed") else W).append(f"{m['source']}: the object \"{name}\" has the type \"{kind}\", which is not a map "
+                                             f"object kind of the schema file ({', '.join(ctx.vocab['objects'])})")
     script(pack["start"], "start")
     for name, s in pack["scenes"].items():
         if not re.match(r'^[a-z0-9-]+$', name):
@@ -2677,7 +2686,7 @@ def context_for(src, maps, flags_registry, books=None, new_people=(), chapter=No
     """What a pack may name, from the game folder (sources.Sources) and the sheet's new people. chapter: the pack's chapter
     id, to know whether it is the game's first pack or a later one."""
     people = src.people() + [p for p in new_people if p not in src.people()]    # the sheet's new people
-    vocab, _ = load_vocab()
+    vocab, _ = load_schema()
     data = lambda name: load_json(os.path.join(src.content, "data", name), {}) or {}
     ctx = Context(people, src.item_ids(), src.covers(), src.monsters(), maps, flags_registry, src.quest_lengths(), vocab,
                   [b["id"] for b in (books or {}).get("list", [])], data("backdrops.json").get("biomes"))
@@ -2713,7 +2722,7 @@ def report(chapter, pack, items, res, compiler, vocab_src, root=ROOT):
          f"- Sheet: `story/sheets/{chapter}.json` (sheet {compiler.sh.get('sheet')}); script: `{compiler.sh['script']}`",
          f"- Game folder (the cast, items, monsters, covers; the packs listed): `{compiler.src.content}`; quests: "
          f"`story/quests.json` ({len(compiler.src.quests)} declared)",
-         f"- Vocabulary: {vocab_src}",
+         f"- Schema (what the engine understands): `{vocab_src}`",
          f"- Map exports: " + "; ".join(f"{k}: {v['source']}" for k, v in sorted(res["maps"].items())),
          f"- Outputs: `{chapter}.json` (the pack, A4), `items.{chapter}.json` (the chapter's new items, A5)"
          + (f", `{os.path.relpath(res['books_path'], root)}` (the books, {len(res['books']['list'])})"
