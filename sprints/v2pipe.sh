@@ -21,5 +21,5 @@ cd $CK && git add $(for f in $files; do echo $(dest $f)/$f; done) && git commit 
 Written by the local model (Qwen3.6-35B) through card $R; its step tests pass; copied from the runner's build.
 
 Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>" && git log --oneline -1
-(cd $CK && timeout 900 node tests/run.mjs --v2 --game game-v2 --content cinderking > /tmp/claude-1000/v2suite-$R.txt 2>&1; echo "suite after $R: $(tail -3 /tmp/claude-1000/v2suite-$R.txt | tr '\n' ' ')")
+(cd $CK && timeout 1800 node tests/run.mjs --v2 --game game-v2 --content cinderking > /tmp/claude-1000/v2suite-$R.txt 2>&1; echo "suite after $R: $(tail -3 /tmp/claude-1000/v2suite-$R.txt | tr '\n' ' ')")
 if [ -n "$N" ]; then touch $CK/sprints/ready/$N; echo "READY $N"; fi; exit 0

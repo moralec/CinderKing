@@ -72,3 +72,4 @@ v2-hero-walk
 v2-hero-rest
 v2-save-key
 v2-later-first
+v2-cond-empty
