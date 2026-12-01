@@ -71,8 +71,8 @@ export function setHeroMax(fn) {
 }
 
 export function cond(when, state, quests) {
-  // null, undefined, or [] → true
-  if (when == null || when === []) return true;
+  // null or undefined → true; an empty list is true too, through the list branch below (every condition of no conditions holds)
+  if (when == null) return true;
 
   // list of conditions → all must be true
   if (Array.isArray(when)) {
