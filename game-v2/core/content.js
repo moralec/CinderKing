@@ -323,6 +323,25 @@ export async function loadMap(content, id, getJson) {
     throw ContentError(`${path}: id is "${map.id}", not "${id}"`, path, 'id');
   }
 
+  // The map's ways (step 938, design door-conditions D5): every `shut` id is a line of data/texts.json `shut`, and an exit's own
+  // `to` agrees with the pack gate's `to` for that exit when both give one; so a broken way stops here, not at the first walk.
+  const shutLines = (content.texts && content.texts.shut) || {};
+  for (const [kind, key] of [['door', 'doors'], ['exit', 'exits'], ['block', 'blocks']]) {
+    for (const [name, obj] of Object.entries(map[key] || {})) {
+      if (obj.shut && typeof shutLines[obj.shut] !== 'string') {
+        throw ContentError(`${path}: ${kind} "${name}" has shut "${obj.shut}", not a line of data/texts.json shut`, path, 'shut');
+      }
+    }
+  }
+  const gates = (content.pack && content.pack.gates) || [];
+  for (const [name, exit] of Object.entries(map.exits || {})) {
+    if (!exit.to) continue;
+    const gate = gates.find((g) => g.map === id && g.exit === name);
+    if (gate && gate.to && gate.to !== exit.to) {
+      throw ContentError(`${path}: exit "${name}" has to "${exit.to}", but the story's gate sends it to "${gate.to}"`, path, 'to');
+    }
+  }
+
   // Resolve image paths relative to data/maps/
   if (map.ground) {
     map.ground = resolvePath(map.ground);

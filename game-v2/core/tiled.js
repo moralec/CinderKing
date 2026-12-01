@@ -1,9 +1,14 @@
 /** core/tiled.js – read a Tiled map file into the engine's map object. */
 
+import { parse as parseCond } from './cond.js';
+
 /**
  * Parse a Tiled JSON map into a GameMap.
  * @param {object} tmj – parsed .tmj JSON.
  * @returns {{id:string,name:string,w:number,h:number,tile:number,ground:string,over:string|null,walk:Uint8Array,doors:object,exits:object,blocks:object,zones:object,spots:object,counters:Array<{x:number,y:number}>}}
+ * A door, an exit or a block also gets `until` (a list of conditions) and `shut` (a line id), and an exit `to` (a place "map#name"),
+ * each only when the map gives it, so a map without them parses as before. Step 936, design door-conditions D1: the way is open while
+ * every condition of `until` holds.
  */
 export function parseMap(tmj) {
   // Every error names the map (card 520), so a broken export is found without opening the file.
@@ -51,6 +56,27 @@ export function parseMap(tmj) {
   const spots = {};
   const counters = []; // solid cells a person is talked to across (A2 amendment, 27 Nov)
 
+  // A way's own condition and line (step 936, design door-conditions D1, after Solarus's door `opening_condition` and
+  // `cannot_open_dialog`): `until` is open while true, conditions joined by commas must all hold; `shut` names a line of
+  // data/texts.json `shut`. Each condition is checked here, so a misspelt one stops the load naming the map and the object.
+  const way = (type, name, p) => {
+    const out = {};
+    if (p.until !== undefined) {
+      const until = String(p.until).split(',').map((c) => c.trim()).filter((c) => c !== '');
+      if (until.length === 0) fail(`${type} "${name}" has an empty until`);
+      for (const c of until) {
+        try { parseCond(c); } catch (e) { fail(`${type} "${name}" has until "${p.until}": unknown condition "${c}"`); }
+      }
+      out.until = until;
+    }
+    if (p.shut !== undefined) {
+      if (typeof p.shut !== 'string' || p.shut.trim() === '') fail(`${type} "${name}" has shut ${JSON.stringify(p.shut)}, not a line id`);
+      out.shut = p.shut.trim();
+    }
+    return out;
+  };
+  const propsOf = (obj) => Object.fromEntries((obj.properties || []).map((q) => [q.name, q.value]));
+
   for (const og of objectGroups) {
     for (const obj of og.objects) {
       const type = obj.type;
@@ -83,17 +109,18 @@ export function parseMap(tmj) {
           const dir = p.dir !== undefined ? p.dir : null;
           if (dir !== null && !DIRS.includes(dir)) fail(`door "${name}" has dir "${dir}", not up, down, left or right`);
           const to = p.to ?? null;
-          doors[name] = { x: cx, y: cy, out: { x: outX, y: outY }, to, dir };
+          doors[name] = { x: cx, y: cy, out: { x: outX, y: outY }, to, dir, ...way(type, name, p) };
           break;
         }
         case 'exit': {
           const cells = rectCells(cx, cy, obj.width, obj.height, tile);
-          exits[name] = { cells };
+          const p = propsOf(obj);
+          exits[name] = { cells, ...(p.to !== undefined ? { to: p.to } : {}), ...way(type, name, p) };
           break;
         }
         case 'block': {
           const cells = rectCells(cx, cy, obj.width, obj.height, tile);
-          blocks[name] = { cells };
+          blocks[name] = { cells, ...way(type, name, propsOf(obj)) };
           break;
         }
         case 'zone': {
