@@ -10,9 +10,10 @@ import { parse } from './cond.js';
 
 // The check's settings (design D3-D4; kept here, not in config.js, which card V2BA's step 480 holds to its first names):
 // SCHEMA_CHECK 'warn' lists what the packs hold that core/schema.json does not, on the console and the hook (hook.js, warnings);
-// 'error' stops the load with a ContentError. SCHEMA_WARN_SHOW: how many warnings the console prints; the hook holds all of them.
+// 'error' stops the load with a ContentError, from step 935 (D9, Solarus's rule: an entity that breaks the table does not load).
+// SCHEMA_WARN_SHOW: how many warnings the console prints; the hook holds all of them.
 export const SCHEMA_CONFIG = Object.freeze({
-  SCHEMA_CHECK: 'warn',
+  SCHEMA_CHECK: 'error',
   SCHEMA_WARN_SHOW: 10,
 });
 
