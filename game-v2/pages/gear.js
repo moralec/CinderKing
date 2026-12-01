@@ -76,12 +76,12 @@ export async function openGear(engine) {
     if (on) ring(x, y, L.slot, L.slot);
   }
 
-  // Rowan at 2x in the middle, in the sheet his clothes give (drawn again after a change)
+  // The hero at 2x in the middle, in the sheet his clothes give (drawn again after a change; step 922: layouts.gear.hero)
   function drawMan() {
     man.destroy(); man = group(); g.add(man);
     const id = ++manId;
     const sheet = C.cast.hero.sheets[outfit(S.hero, items, C.cast)];
-    sprite(engine, L.rowan, sheet, C.cast.frame.stand.down, L.rowan_scale)
+    sprite(engine, L.hero, sheet, C.cast.frame.stand.down, L.hero_scale)
       .then((h) => { if (id === manId && !shut) man.add(h); else h.destroy(); }).catch(() => {});
   }
 

@@ -21,9 +21,9 @@ export function createGains(engine) {
   let pops = [];     // {kind, handle, img?, t0, dx, dy, right, from}
   let specks = [];   // {handle, t0, life, ox, oy}
 
-  /** Rowan's cell's top middle on the screen, or null when he is not on a map. */
+  /** The hero's cell's top middle on the screen, or null when he is not on a map (step 920: the hero by the cast's id). */
   function anchor() {
-    const p = engine.actors && engine.actors.where('rowan');
+    const p = engine.actors && engine.actors.where(engine.content.cast.hero.id);
     if (!p) return null;
     return engine.map.toScreen(p.x * TILE + TILE / 2, p.y * TILE);
   }

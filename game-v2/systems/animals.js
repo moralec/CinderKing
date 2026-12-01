@@ -69,7 +69,7 @@ export function createAnimals(engine, data) {
     const dt = Math.min(100, now - last);
     last = now;
 
-    const p = engine.actors.where('rowan');
+    const p = engine.actors.where(engine.content.cast.hero.id);
     const hero = p ? { x: p.x * 16 + 8, y: p.y * 16 + 8 } : null;
 
     for (const herd of herds) {

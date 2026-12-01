@@ -19,11 +19,11 @@ export function createHint(engine) {
       return;
     }
 
-    // 2. Get Rowan
-    const p = engine.actors.where('rowan');
+    // 2. Get the hero (step 920: by the cast's id)
+    const p = engine.actors.where(engine.content.cast.hero.id);
     if (!p) { hide(); return; }
 
-    // 3. The target (steps 864, 876, 890): the one thing Rowan can reach (systems/reach.js), which A acts on too
+    // 3. The target (steps 864, 876, 890): the one thing the hero can reach (systems/reach.js), which A acts on too
     const target = reachTarget(engine);
     if (!target) { hide(); return; }
     const T = engine.config.TILE;

@@ -67,13 +67,13 @@ export function installHook(engine) {
     return result;
   };
 
-  // `party` — a list of one: Rowan, with combat stats from hero.derive.
+  // `party` — a list of one: the hero, with combat stats from hero.derive.
   Object.defineProperty(window.__game, 'party', {
     get: function () {
       var hero = engine.state.hero;
       var d = derive(hero, engine.content.items, engine.content.srd.rules);
       return [{
-        name: hero.name || 'Rowan',
+        name: hero.name,
         level: hero.level,
         xp: hero.xp,
         hp: hero.hp !== null ? hero.hp : d.maxHp,
@@ -231,12 +231,12 @@ export function installHook(engine) {
     configurable: true,
   });
 
-  // `blocked(x, y)` — true when Rowan cannot step onto that cell.
+  // `blocked(x, y)` — true when the hero cannot step onto that cell (step 921: the hero by the cast's id).
   window.__game.blocked = function (x, y) {
     if (engine.map && engine.map.solid(x, y)) return true;
     if (engine.actors) {
       var actor = engine.actors.at(x, y);
-      if (actor && actor.solid && actor.id !== 'rowan') return true;
+      if (actor && actor.solid && actor.id !== engine.content.cast.hero.id) return true;
     }
     return false;
   };
