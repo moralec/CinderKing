@@ -1,0 +1,13 @@
+[
+ {
+  "id": "chunk-927",
+  "file": "chunk-927.md",
+  "feature": "engine-v2",
+  "integration": false,
+  "title": "core/content.js: later packs first in the first-true lists",
+  "touches": [
+   "core/content.js"
+  ],
+  "test": "node plans/v2-later-first/tests/step-927.mjs"
+ }
+]

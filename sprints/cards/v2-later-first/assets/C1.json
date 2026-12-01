@@ -1,0 +1,140 @@
+{
+ "pack": 1,
+ "chapter": "C1",
+ "title": "The Road East",
+ "from": {
+  "C1": {
+   "sheet": "story/sheets/C1.json",
+   "script": "story/STUB-C1-SCRIPT.md",
+   "vocab": 1
+  }
+ },
+ "flags": [
+  "left-for-thornwood"
+ ],
+ "start": [],
+ "places": [
+  {
+   "when": "left-for-thornwood",
+   "who": "pella-thrushcombe",
+   "at": "brindlemere#pella-well",
+   "facing": "down"
+  }
+ ],
+ "talks": {
+  "pella-thrushcombe": [
+   {
+    "when": [
+     "left-for-thornwood",
+     "stage:stub-word:1"
+    ],
+    "greet": [
+     "There. That was all I wanted. Mind the cemetery gate."
+    ],
+    "do": [
+     {
+      "quest": "stub-word",
+      "to": "done"
+     }
+    ]
+   },
+   {
+    "when": [
+     "left-for-thornwood",
+     "stage:stub-word:0"
+    ],
+    "greet": [
+     "A word before you take the east road, Rowan. Come back in when you have a minute."
+    ],
+    "do": [
+     {
+      "quest": "stub-word",
+      "to": "advance"
+     }
+    ]
+   },
+   {
+    "when": "left-for-thornwood",
+    "greet": [
+     "You took the east road, then. The Kettle is quieter without you, Rowan."
+    ]
+   }
+  ]
+ },
+ "things": [
+  {
+   "id": "stub-notice",
+   "at": "brindlemere#rowan-gate",
+   "show": "left-for-thornwood",
+   "says": [
+    {
+     "when": "left-for-thornwood",
+     "pages": [
+      {
+       "text": "A fresh notice, nailed up crooked: THE EAST ROAD IS OPEN. Mind the cemetery after dark."
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "scenes": {},
+ "triggers": [
+  {
+   "id": "c1-word",
+   "on": "enter",
+   "map": "brass-kettle",
+   "when": [
+    "left-for-thornwood",
+    "not:active:stub-word",
+    "not:done:stub-word"
+   ],
+   "once": true,
+   "do": [
+    {
+     "quest": "stub-word",
+     "to": "on"
+    }
+   ]
+  }
+ ],
+ "quests": {
+  "stub-word": {
+   "name": "A Word at the Kettle",
+   "kind": "side",
+   "chapter": 1,
+   "giver": "pella-thrushcombe"
+  }
+ },
+ "journal": [
+  {
+   "when": [
+    "left-for-thornwood",
+    "stage:stub-word:0"
+   ],
+   "quest": "stub-word",
+   "text": "Pella wants a word at the Kettle before I go east."
+  },
+  {
+   "when": [
+    "left-for-thornwood",
+    "stage:the-restless-crypt:1"
+   ],
+   "quest": "the-restless-crypt",
+   "text": "Brother Tobin keeps the cemetery east of the gate. Pella says he never sleeps."
+  }
+ ],
+ "gates": [],
+ "locks": [],
+ "doors": {},
+ "lights": [
+  {
+   "when": "left-for-thornwood",
+   "map": "brindlemere",
+   "overlay": "night"
+  }
+ ],
+ "patches": [],
+ "encounters": [],
+ "texts": {}
+}
