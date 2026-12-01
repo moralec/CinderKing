@@ -24,6 +24,13 @@
 //   lift.chapters.play    the Prologue play-through (tests/play.mjs) in its own session, with the tree's data/game.json and
 //                         data/story/C1.json served over the game folder's own: the later chapter does not leak into the Prologue
 //   lift.chapters.data    the data checker passes on the tree, and names the row for each of four breaks of a pack's `begins`
+//   lift.schema.engine    the schema file and the engine agree (design docs/designs/schema-check/DESIGN.md, D10): every command is a
+//                         handler of main.js buildHandlers or the runner's own, every handler a command; each trigger kind, map object
+//                         kind, page and condition form the file lists is one the engine takes (probes). Node only.
+//   lift.schema.clean     the schema check at load (same design, D3): CinderKing (served over the engine) and the sample game (built)
+//                         boot with window.__game.warnings empty and no schema line on the console; a faulty pack served over
+//                         CinderKing's is reported ('warn') or stops the load ('error'), naming its file and path.
+//                         Both wait while the engine has no core/schema-check.js (card V2SC).
 //
 // The allow-list of the boundary check, tests/boundary-allow.txt: one line each, `word, file, reason` (file from the repository root);
 // empty lines and lines starting with # are skipped. A line that matches nothing fails the check.
@@ -448,4 +455,93 @@ export default function (suite, ctx) {
     } finally { await s.close(); fs.rmSync(out, { recursive: true, force: true }); }
     return `${notes.length} steps`;
   }, { browser: false, timeout: 900000 });
+  // ---- the schema check (design docs/designs/schema-check/DESIGN.md; cards V2SC, V2SX) ------------------------------------------
+  const SCHEMA_CHECK_JS = path.join(ctx.dir, 'core', 'schema-check.js');
+  const schemaWait = () => { if (!fs.existsSync(SCHEMA_CHECK_JS)) suite.wait(`until card V2SC lands: the engine (${path.relative(ROOT, ctx.dir) || '.'}) has no core/schema-check.js`); };
+
+  suite.test('lift.schema.engine', 'the schema file and the engine agree: every command is a handler or the runner\'s own, every handler a command; each trigger kind, object kind, page and condition form the file lists is one the engine takes (design schema-check, D10)', async () => {
+    schemaWait();
+    const ENGINE = ctx.dir;
+    const imp = (f) => import(pathToFileURL(path.join(ENGINE, f)).href);
+    const S = JSON.parse(fs.readFileSync(path.join(ENGINE, 'core', 'schema.json'), 'utf8'));
+    const { buildHandlers } = await imp('main.js');
+    const { triggersFor } = await imp('core/story.js');
+    const { parseMap } = await imp('core/tiled.js');
+    const { parse } = await imp('core/cond.js');
+    const bad = [];
+    // commands, both ways: the runner handles if, run and choice itself (systems/runner.js runInPlace); scene is the helper run calls
+    const RUNNER_OWN = ['if', 'run', 'choice'], NOT_COMMANDS = ['scene'];
+    const stubPages = {};
+    for (const k of ['openShop', 'openBuy', 'openSell', 'openLoot', 'openBook']) stubPages[k] = async () => {};
+    const H = buildHandlers({ pages: stubPages, content: {}, state: {}, config: {} });
+    const handlers = Object.keys(H);
+    for (const c of Object.keys(S.commands)) if (!handlers.includes(c) && !RUNNER_OWN.includes(c)) bad.push(`the schema's command ${c} has no handler and is not the runner's own`);
+    for (const h of handlers) if (!NOT_COMMANDS.includes(h) && !(h in S.commands)) bad.push(`the handler ${h} is not a command of the schema`);
+    // triggers: each kind accepted, an unlisted one refused (which proves the probe works)
+    for (const k of S.triggers) { try { triggersFor({ triggers: [] }, k, null, {}); } catch (e) { bad.push(`triggersFor refuses the schema's trigger kind ${k}: ${e.message}`); } }
+    { let threw = false; try { triggersFor({ triggers: [] }, 'no-such-kind', null, {}); } catch { threw = true; } if (!threw) bad.push('triggersFor accepts any kind: the probe proves nothing'); }
+    // objects: a 4 x 4 map with one object of the kind parses; an unlisted kind is refused
+    const map = (types) => ({ type: 'map', width: 4, height: 4, tilewidth: 16, tileheight: 16, properties: [{ name: 'id', type: 'string', value: 'probe' }],
+      layers: [{ type: 'imagelayer', name: 'ground', image: 'g.png' }, { type: 'tilelayer', name: 'walk', width: 4, height: 4, data: Array(16).fill(1) },
+        { type: 'objectgroup', name: 'things', objects: types.map((t, i) => ({ name: `o${i}`, type: t, x: 16, y: 16, width: 16, height: 16,
+          properties: t === 'door' ? [{ name: 'out', type: 'string', value: '1,1' }] : [] })) }] });
+    for (const t of S.objects) { try { parseMap(map([t])); } catch (e) { bad.push(`parseMap refuses the schema's object kind ${t}: ${e.message}`); } }
+    { let threw = false; try { parseMap(map(['no-such-kind'])); } catch { threw = true; } if (!threw) bad.push('parseMap accepts any kind: the probe proves nothing'); }
+    // pages: the open handler opens each; an unlisted one is refused
+    for (const p of S.pages) { try { await H.open({ open: p, with: {} }); } catch (e) { bad.push(`the open handler refuses the schema's page ${p}: ${e.message}`); } }
+    { let threw = false; try { await H.open({ open: 'no-such-page', with: {} }); } catch { threw = true; } if (!threw) bad.push('the open handler accepts any page: the probe proves nothing'); }
+    // conditions: one example text per form parses to a listed form, and every listed form has an example
+    const EXAMPLES = ['a-flag', 'done:q', 'active:q', 'stage:q:1', 'stage:q:1-2', 'chapter-2', 'chapter:c1', 'not:a-flag', 'has:i', 'used:t', 'armed', 'gold:5', 'hurt'];
+    const seen = new Set();
+    for (const t of EXAMPLES) { try { const f = parse(t).form; seen.add(f); if (!S.conditions.includes(f)) bad.push(`cond.js parses "${t}" to ${f}, which the schema does not list`); } catch (e) { bad.push(`cond.js refuses "${t}": ${e.message}`); } }
+    for (const f of S.conditions) if (!seen.has(f)) bad.push(`the schema lists the form ${f}, which no example gives (add one to EXAMPLES)`);
+    if (bad.length) throw new Error(bad.join('; '));
+    return `${Object.keys(S.commands).length} commands (${handlers.length} handlers; the runner's own: ${RUNNER_OWN.join(', ')}), ${S.triggers.length} trigger kinds, ${S.objects.length} object kinds, ${S.pages.length} pages, ${S.conditions.length} forms: no drift`;
+  }, { browser: false });
+
+  suite.test('lift.schema.clean', 'the schema check at load: both games boot with no warning, and a faulty pack is reported or stops the load, naming its file and path (design schema-check, D3, D9)', async () => {
+    schemaWait();
+    const { SCHEMA_CONFIG } = await import(pathToFileURL(SCHEMA_CHECK_JS).href);
+    const MODE = SCHEMA_CONFIG.SCHEMA_CHECK;
+    const schemaLines = (s) => ((s.page && s.page.warnings) || []).filter((l) => l.startsWith('schema check:'));
+    const clean = async (s, what) => {
+      await s.t.open();
+      const w = await s.t.ev('window.__game.warnings');
+      if (!Array.isArray(w) || w.length) throw new Error(`${what}: window.__game.warnings is ${JSON.stringify(w)}, not []`);
+      if (schemaLines(s).length) throw new Error(`${what}: the console says ${JSON.stringify(schemaLines(s))}`);
+      const errs = s.newErrors(); if (errs.length) throw new Error(`${what}: console errors: ${errs.slice(0, 3).join(' | ')}`);
+    };
+    // CinderKing, served over the engine (unbundled: the schema is a JSON module)
+    const D = loadV2(ctx.content);
+    { const s = await Session.start(ctx.dir, { v2: true, data: D, content: ctx.content });
+      try { await clean(s, 'the game folder'); } finally { await s.close(); } }
+    // the sample game, built with this engine (the bundle holds the schema: the handheld's path)
+    const out = fs.mkdtempSync(path.join(os.tmpdir(), 'ck-schema-sample-'));
+    try {
+      execFileSync(process.execPath, [path.join(ctx.dir, 'build.mjs'), '--content', SAMPLE, '--out', out], { stdio: 'pipe' });
+      const s = await Session.start(out, { v2: true, page: 'index-bundle.html', data: loadV2(out) });
+      try { await clean(s, 'the sample game, built'); } finally { await s.close(); }
+    } finally { fs.rmSync(out, { recursive: true, force: true }); }
+    // a faulty pack served over the game folder's own: an unknown verb first in `start`
+    const packFile = D.game.packs[0].file, tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'ck-schema-faulty-'));
+    const pack = JSON.parse(fs.readFileSync(path.join(ctx.content, packFile), 'utf8'));
+    pack.start = [{ dance: 'jig' }].concat(pack.start || []);
+    const faulty = path.join(tmp, 'pack.json'); fs.writeFileSync(faulty, JSON.stringify(pack));
+    const s = await Session.start(ctx.dir, { v2: true, data: D, content: ctx.content, overlay: { ['/' + packFile]: faulty } });
+    try {
+      if (MODE === 'warn') {
+        await s.t.open();
+        const w = await s.t.ev('window.__game.warnings');
+        if (!Array.isArray(w) || w.length !== 1 || w[0].file !== packFile || w[0].path !== 'start[0]') throw new Error(`the faulty pack gives window.__game.warnings ${JSON.stringify(w)}, not one warning on ${packFile} start[0]`);
+        const lines = schemaLines(s);
+        if (!lines.length || !/^schema check: 1 warning/.test(lines[0])) throw new Error(`the console's schema lines are ${JSON.stringify(lines)}, not a count line for 1 warning`);
+        return `both games boot with no warning; a faulty pack is reported ('warn'): ${lines[0]}`;
+      }
+      let ready = true; try { await s.t.open(); } catch { ready = false; }
+      if (ready) throw new Error(`the mode is '${MODE}', and the game booted with the faulty pack`);
+      const named = s.errors().filter((e) => e.includes(packFile) && e.includes('start[0]'));
+      if (!named.length) throw new Error(`the load stopped, but no page error names ${packFile} and start[0]: ${s.errors().slice(0, 3).join(' | ')}`);
+      return `both games boot with no warning; a faulty pack stops the load ('${MODE}'): ${named[0].slice(0, 160)}`;
+    } finally { await s.close(); fs.rmSync(tmp, { recursive: true, force: true }); }
+  }, { browser: false, timeout: 300000 });
 }

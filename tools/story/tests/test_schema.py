@@ -135,6 +135,15 @@ class ScratchTools(unittest.TestCase):
         self.assertIn('"vista" needs an engine change: not a command of the schema file', said)
         self.assertFalse(os.path.exists(os.path.join(self.out, "P.json")))
 
+    def test_a_gate_do(self):
+        """schema.gate-do (design schema-check, review 1.2): a gate's `do` is a script too. With `cover` taken out of a scratch copy,
+        the compile fails and names the east gate's `do` (the Prologue's one gate with a script)."""
+        self.change(lambda d: d["commands"].pop("cover"))
+        r, said = self.compile()
+        self.assertEqual(r.returncode, 1, said)
+        self.assertRegex(said, r'gates\[\d+\]\.do\[0\]: "cover" needs an engine change: not a command of the schema file')
+        self.assertFalse(os.path.exists(os.path.join(self.out, "P.json")))
+
     def test_a_condition_form_a_trigger_kind_and_a_page(self):
         for fn, want in ((lambda d: d["conditions"].remove("armed"), "the form armed is not in the schema file's conditions"),
                          (lambda d: d["triggers"].remove("wear"), "a trigger has an id and on:"),

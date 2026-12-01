@@ -2134,6 +2134,10 @@ def _scripts(pack):
     for i, t in enumerate(pack.get("triggers") or []):
         if t.get("do"):
             out.append((f"triggers[{i}].do", t["do"]))
+    # a gate's `do` runs when the hero walks into the closed exit (game-v2/systems/walk.js gateSteps; design schema-check, review 1.2)
+    for i, g in enumerate(pack.get("gates") or []):
+        if g.get("do"):
+            out.append((f"gates[{i}].do", g["do"]))
     return out
 
 
@@ -2624,6 +2628,8 @@ def validate(pack, ctx, items=None):
         if g.get("to"):
             place(g["to"], P + ".to")
         cond(g.get("until"), P + ".until")
+        if g.get("do"):
+            script(g["do"], P + ".do")
     for i, lk in enumerate(pack["locks"]):
         if set(lk) != {"door", "when", "line"}:
             E.append(f"locks[{i}]: door, when, line")

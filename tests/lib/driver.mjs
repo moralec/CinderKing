@@ -7,6 +7,7 @@
 //   const v = await D.evaluate(p, 'window.game.state');
 //   await D.screenshot(p, 'out.png');
 //   p.errors   -> console errors, uncaught exceptions, Log errors (strings)
+//   p.warnings -> console.warn lines (strings); not errors
 //   p.requests -> every URL the page requested (document included)
 //   await D.close(b);
 //
@@ -103,7 +104,7 @@ export async function openPage(browser, url, { preload = null, width = browser.w
   const { conn } = browser;
   const { targetId } = await conn.send('Target.createTarget', { url: 'about:blank', newWindow: true });
   const { sessionId } = await conn.send('Target.attachToTarget', { targetId, flatten: true });
-  const page = { browser, conn, sessionId, targetId, errors: [], requests: [], events: [], loaded: false };
+  const page = { browser, conn, sessionId, targetId, errors: [], warnings: [], requests: [], events: [], loaded: false };
   const send = (m, p) => conn.send(m, p, sessionId);
   page.send = send;
   let onLoad = null;
@@ -119,6 +120,8 @@ export async function openPage(browser, url, { preload = null, width = browser.w
       case 'Runtime.consoleAPICalled':
         if (p.type === 'error' || p.type === 'assert')
           page.errors.push('console.' + p.type + ': ' + (p.args || []).map((a) => a.value ?? a.description ?? '').join(' ').slice(0, 300));
+        // console.warn lines are kept apart (lift.schema.clean reads the schema check's lines); they are not errors
+        else if (p.type === 'warning') page.warnings.push((p.args || []).map((a) => a.value ?? a.description ?? '').join(' ').slice(0, 300));
         break;
       case 'Log.entryAdded':
         if (p.entry && p.entry.level === 'error') page.errors.push('log: ' + (p.entry.text || '').slice(0, 300) + (p.entry.url ? ' ' + p.entry.url : ''));
