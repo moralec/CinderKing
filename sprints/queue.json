@@ -1680,5 +1680,24 @@
   "retries": 0,
   "stop_on_fail": true,
   "start_dir": "/home/moralec/Work/CinderKing/game-v2"
+ },
+ {
+  "round": "V2DU",
+  "folder": "v2-door-until",
+  "steps": [
+   936,
+   937,
+   938,
+   939
+  ],
+  "needs": [
+   "V2SX"
+  ],
+  "check": "node plans/v2-door-until/tests/step-936.mjs && node plans/v2-door-until/tests/step-937.mjs && node plans/v2-door-until/tests/step-938.mjs && node plans/v2-door-until/tests/step-939.mjs",
+  "cap": 120,
+  "theme": "engine-v2",
+  "retries": 0,
+  "stop_on_fail": true,
+  "start_dir": "/home/moralec/Work/CinderKing/game-v2"
  }
 ]

@@ -1,0 +1,46 @@
+[
+ {
+  "id": "chunk-936",
+  "file": "chunk-936.md",
+  "feature": "engine-v2",
+  "integration": false,
+  "title": "core/tiled.js: a door's, an exit's and a block's until and shut, and an exit's to",
+  "touches": [
+   "core/tiled.js"
+  ],
+  "test": "node plans/v2-door-until/tests/step-936.mjs"
+ },
+ {
+  "id": "chunk-937",
+  "file": "chunk-937.md",
+  "feature": "engine-v2",
+  "integration": false,
+  "title": "core/passage.js (new): one answer from the story pack and the map for a door, an exit or a block",
+  "touches": [
+   "core/passage.js"
+  ],
+  "test": "node plans/v2-door-until/tests/step-936.mjs && node plans/v2-door-until/tests/step-937.mjs"
+ },
+ {
+  "id": "chunk-938",
+  "file": "chunk-938.md",
+  "feature": "engine-v2",
+  "integration": false,
+  "title": "core/content.js: loadMap checks the map's shut ids and an exit's to against its gate",
+  "touches": [
+   "core/content.js"
+  ],
+  "test": "node plans/v2-door-until/tests/step-936.mjs && node plans/v2-door-until/tests/step-937.mjs && node plans/v2-door-until/tests/step-938.mjs"
+ },
+ {
+  "id": "chunk-939",
+  "file": "chunk-939.md",
+  "feature": "engine-v2",
+  "integration": false,
+  "title": "systems/walk.js: doors, exits and blocks answer through core/passage.js",
+  "touches": [
+   "systems/walk.js"
+  ],
+  "test": "node plans/v2-door-until/tests/step-936.mjs && node plans/v2-door-until/tests/step-937.mjs && node plans/v2-door-until/tests/step-938.mjs && node plans/v2-door-until/tests/step-939.mjs"
+ }
+]
