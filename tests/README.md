@@ -17,6 +17,7 @@ node tests/run.mjs --list                # every test, with the ones expected to
 node tests/run.mjs --v2                  # engine v2 (game-v2/) in headless Chrome, through window.__game only: V2-T01.md
 node tests/run.mjs --v2 --only story,lift              # the Prologue played by keys, and the engine rework's guards
 node tests/run.mjs --v2 --only story.play.P --save-at tests/saves   # remake the eight kept saves (only on the frozen code)
+node tests/run.mjs --v2 --game <built dir> --bundle   # a folder built by tools/build.mjs (needs index-bundle.html and dist/game.js)
 ```
 
 It needs Node 22 or newer and Chromium (`/usr/bin/chromium`, or the env `Q1_CHROMIUM`). Nothing else: the runner serves the folder

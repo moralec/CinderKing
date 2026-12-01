@@ -30,10 +30,12 @@ try {
   await toLoot(look);
   T.must(look.some((b) => b.includes('A rusty horseshoe')), `Rowan's look first (boxes ${J(look)})`);
   T.must(await top() === 'page:loot' && (await texts()).includes('THE BARREL'), `then the loot screen, "THE BARREL" (top ${await top()}, ${J((await texts()).slice(0, 4))})`);
+  // the first look at a thing gives game.json's xp_first.thing XP once (card V2FX); it lands when the screen closes
+  const XPF = await g.ev(`return ((__main.engine.content.game || {}).xp_first || {}).thing || 0;`);
   // B: nothing taken, nothing lost; A again: straight to the screen (his look is said once: no line twice)
   await g.press('Escape'); await g.wait(500); await g.idle(3000);
   let s1 = await st();
-  T.must(!s1.bag['old-horseshoe'] && !s1.used.includes('ks-old-horseshoe') && s1.xp === s0.xp, `B leaves it in the barrel (bag ${J(s1.bag)}, xp ${s1.xp})`);
+  T.must(!s1.bag['old-horseshoe'] && !s1.used.includes('ks-old-horseshoe') && s1.xp === s0.xp + XPF, `B leaves it in the barrel (bag ${J(s1.bag)}, xp ${s1.xp})`);
   const again = []; await toLoot(again);
   T.must(await top() === 'page:loot' && again.length === 0, `A again opens the screen with no line before it (boxes ${J(again)})`);
   // card V2CX: A opens the choice box, its cursor on Look (the author, 29 Nov: Look first); down, A takes it: the barrel is empty,
@@ -46,7 +48,7 @@ try {
   const seen = []; await toEnd(seen);
   s1 = await st();
   T.must(s1.bag['old-horseshoe'] === 1, `A takes the horseshoe (bag ${J(s1.bag)})`);
-  T.must(s1.xp === s0.xp + 5, `and 5 XP (${s0.xp} -> ${s1.xp})`);
+  T.must(s1.xp === s0.xp + XPF + 5, `and 5 XP (${s0.xp} + ${XPF} for the first look -> ${s1.xp})`);
   T.must(seen.some((b) => b.includes('Search them with A.')), `the how-to is shown after the first search (${J(seen)})`);
   T.must(s1.flags.includes('containers-taught') && s1.used.includes('ks-old-horseshoe'), 'the how-to is marked shown and the barrel searched');
   T.must(await g.ev(`return __main.engine.map.solid(46, 32) || !!(__main.engine.actors.at(46, 32) || {}).solid;`), 'the barrel still blocks the way');

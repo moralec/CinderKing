@@ -86,6 +86,7 @@ function engineFiles(root) {
   for (const f of ['index.html', 'index-bundle.html', 'package.json', 'test/data-check.mjs']) add(path.join(E, f));
   for (const f of fs.readdirSync(path.join(root, 'tests', 'lib'))) if (f.endsWith('.mjs')) add(path.join(root, 'tests', 'lib', f));
   add(path.join(root, 'tools', 'build.mjs'));
+  add(path.join(root, 'game-v2', 'build.mjs'));
   return out;
 }
 
@@ -112,8 +113,10 @@ const gameWordsFrom = ({ maps }) => maps.filter((w) => w.length >= LONG_WORD);
 // ---- the kept saves ----------------------------------------------------------------------------------------------------------
 const canon = (x) => (Array.isArray(x) ? x.map(canon) : x && typeof x === 'object' ? Object.fromEntries(Object.keys(x).sort().map((k) => [k, canon(x[k])])) : x);
 const withoutStamp = (s) => { const o = { ...s }; delete o.saved; return JSON.stringify(canon(o)); };
+// the engine's code from the engine folder (a built folder holds only the bundle), the game's data from `dir`
+const ENGINE_DIR = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..', 'game-v2');
 async function engineOf(dir) {
-  const imp = (rel) => import(pathToFileURL(path.join(dir, rel)).href);
+  const imp = (rel) => import(pathToFileURL(path.join(fs.existsSync(path.join(dir, 'core', 'store.js')) ? dir : ENGINE_DIR, rel)).href);
   const [{ loadContent }, store] = await Promise.all([imp('core/content.js'), imp('core/store.js')]);
   const content = await loadContent(async (p) => JSON.parse(fs.readFileSync(path.join(dir, p), 'utf8')));
   return { content, readSave: store.readSave };

@@ -11,7 +11,7 @@ T.must(pkg.scripts && pkg.scripts.ship, 'package.json has a ship script');
 if (pkg.scripts && pkg.scripts.ship) {
   try { execSync('npm run ship --silent', {stdio: 'pipe', timeout: 30000}); } catch (e) { T.must(false, 'npm run ship failed: ' + String(e.stderr || e.message).slice(-300)); }
   const html = fs.existsSync('ship/index.html') ? fs.readFileSync('ship/index.html', 'utf8') : '';
-  T.must(html && !/type=["']module["']/.test(html) && /CinderKing\.start\(\)/.test(html), 'ship/index.html is the bundle page (no module script)');
+  T.must(html && !/type=["']module["']/.test(html) && /Game\.start\(\)/.test(html), 'ship/index.html is the bundle page (no module script)');
   for (const f of ['ship/vendor/phaser.min.js', 'ship/dist/game.js', 'ship/assets/fonts/press-start-8.png', 'ship/assets/fonts/press-start-8.json'])
     T.must(fs.existsSync(f), `${f} is in the shipped folder`);
   T.must(!fs.existsSync('ship/main.js') && !fs.existsSync('ship/plans') && !fs.existsSync('ship/node_modules'), 'no source, plans or node_modules shipped');

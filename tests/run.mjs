@@ -57,7 +57,7 @@ if (V2 && opt.bundle && !fs.existsSync(path.join(GAME, 'dist', 'game.js'))) {
   const esb = [process.env.ESBUILD, path.join(GAME, 'node_modules', '.bin', 'esbuild')].find((f) => f && fs.existsSync(f));
   if (!esb) { console.error(`no dist/game.js in ${GAME}: run \`npm run bundle\` there first (or set ESBUILD to an esbuild binary)`); process.exit(2); }
   const out = path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'ck-bundle-')), 'game.js');
-  execFileSync(esb, [path.join(GAME, 'main.js'), '--bundle', '--format=iife', '--global-name=CinderKing', `--outfile=${out}`, '--log-level=warning'], { stdio: 'inherit' });
+  execFileSync(esb, [path.join(GAME, 'main.js'), '--bundle', '--format=iife', '--global-name=Game', `--outfile=${out}`, '--log-level=warning'], { stdio: 'inherit' });
   OVERLAY['/dist/game.js'] = out;
 }
 

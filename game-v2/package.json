@@ -1,11 +1,11 @@
 {
-  "name": "cinder-king",
+  "name": "engine-v2",
   "version": "0.0.0",
   "private": true,
   "type": "module",
   "scripts": {
-    "bundle": "esbuild main.js --bundle --format=iife --global-name=CinderKing --outfile=dist/game.js",
-    "ship": "npm run bundle && rm -rf ship && mkdir -p ship/dist && cp index-bundle.html ship/index.html && cp -r vendor assets data ship/ && cp dist/game.js ship/dist/"
+    "bundle": "node build.mjs --content . --bundle-only",
+    "ship": "node build.mjs --content . --out ship"
   },
   "devDependencies": {
     "esbuild": "0.28.2"

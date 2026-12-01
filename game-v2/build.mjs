@@ -1,0 +1,95 @@
+#!/usr/bin/env node
+// build.mjs - the engine's build: the engine with one game folder (design docs/designs/engine-rework/design.md, "How a game is built").
+//
+//   node game-v2/build.mjs --content <game folder> --out <dir>   (or tools/build.mjs, the same)  a folder that runs from any static server:
+//        <dir>/index.html, <dir>/index-bundle.html (the bundle page, titled from the game's data/game.json),
+//        <dir>/dist/game.js (the engine, one IIFE, global name "Game"), <dir>/vendor/, <dir>/assets/, <dir>/data/
+//   node game-v2/build.mjs --content <game folder> --bundle-only [--out <dir>]
+//        writes only <dir>/dist/game.js (<dir> defaults to the game folder)
+//
+// The engine is the folder this file is in (so a copy of the engine folder builds itself). Its own pictures (the fonts and four HUD icons) are copied first, then the game
+// folder's assets/ over them, so a game may replace one by shipping the same path. esbuild is found as tests/run.mjs finds it:
+// $ESBUILD, else game-v2/node_modules/.bin/esbuild.
+import fs from 'node:fs';
+import path from 'node:path';
+import { execFileSync } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
+
+const ENGINE = path.dirname(fileURLToPath(import.meta.url));
+// the engine's own pictures (config.js fonts; pages/hud.js icons): not needed in a game folder
+const ENGINE_ASSETS = ['assets/fonts', 'assets/ui/pin.png', 'assets/ui/coin.png', 'assets/ui/heart.png', 'assets/ui/star.png'];
+const GLOBAL = 'Game';
+
+function fail(msg) { console.error(`build: ${msg}`); process.exit(1); }
+
+function args(argv) {
+  const o = {};
+  for (let i = 0; i < argv.length; i++) {
+    const a = argv[i];
+    if (a === '--content' || a === '--out') o[a.slice(2)] = argv[++i];
+    else if (a === '--bundle-only') o.bundleOnly = true;
+    else if (a === '--help' || a === '-h') o.help = true;
+    else fail(`unknown argument ${a} (use --content <game folder> --out <dir>, or --bundle-only)`);
+  }
+  return o;
+}
+
+function esbuild() {
+  const f = [process.env.ESBUILD, path.join(ENGINE, 'node_modules', '.bin', 'esbuild')].find((x) => x && fs.existsSync(x));
+  if (!f) fail(`no esbuild: run \`npm install\` in ${ENGINE}, or set ESBUILD to an esbuild binary`);
+  return f;
+}
+
+function bundle(outFile) {
+  fs.mkdirSync(path.dirname(outFile), { recursive: true });
+  execFileSync(esbuild(), [path.join(ENGINE, 'main.js'), '--bundle', '--format=iife', `--global-name=${GLOBAL}`,
+    `--outfile=${outFile}`, '--log-level=warning'], { stdio: 'inherit' });
+}
+
+const escapeHtml = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+
+function main() {
+  const o = args(process.argv.slice(2));
+  if (o.help || !o.content) {
+    console.log('usage: node build.mjs --content <game folder> --out <dir>\n       node build.mjs --content <game folder> --bundle-only [--out <dir>]');
+    process.exit(o.help ? 0 : 2);
+  }
+  const content = path.resolve(o.content);
+  const gameFile = path.join(content, 'data', 'game.json');
+  if (!fs.existsSync(gameFile)) fail(`${gameFile} does not exist: ${content} is not a game folder`);
+  let game;
+  try { game = JSON.parse(fs.readFileSync(gameFile, 'utf8')); } catch (e) { fail(`${gameFile}: ${e.message}`); }
+
+  if (o.bundleOnly) {
+    const file = path.join(path.resolve(o.out || content), 'dist', 'game.js');
+    bundle(file);
+    console.log(`build: ${path.relative(process.cwd(), file) || file}`);
+    return;
+  }
+  if (!o.out) fail('--out <dir> is needed (or --bundle-only)');
+  const out = path.resolve(o.out);
+  // never wipe a folder that holds the sources
+  const holds = (a, b) => a === b || b.startsWith(a + path.sep);
+  for (const src of [content, ENGINE, path.dirname(ENGINE)]) if (holds(out, src)) fail(`--out ${out} would hold ${src}; choose another folder`);
+
+  fs.rmSync(out, { recursive: true, force: true });
+  fs.mkdirSync(out, { recursive: true });
+  bundle(path.join(out, 'dist', 'game.js'));
+  fs.cpSync(path.join(ENGINE, 'vendor'), path.join(out, 'vendor'), { recursive: true });
+  for (const rel of ENGINE_ASSETS) {
+    const from = path.join(ENGINE, rel);
+    if (!fs.existsSync(from)) fail(`the engine's own picture ${rel} is missing in ${ENGINE}`);
+    fs.cpSync(from, path.join(out, rel), { recursive: true });
+  }
+  if (fs.existsSync(path.join(content, 'assets'))) fs.cpSync(path.join(content, 'assets'), path.join(out, 'assets'), { recursive: true });
+  fs.cpSync(path.join(content, 'data'), path.join(out, 'data'), { recursive: true });
+
+  const page = fs.readFileSync(path.join(ENGINE, 'index-bundle.html'), 'utf8');
+  if (!/<title>[^<]*<\/title>/.test(page)) fail(`${ENGINE}/index-bundle.html has no <title>`);
+  const titled = page.replace(/<title>[^<]*<\/title>/, `<title>${escapeHtml(game.title || 'Game')}</title>`);
+  fs.writeFileSync(path.join(out, 'index.html'), titled);
+  fs.writeFileSync(path.join(out, 'index-bundle.html'), titled);
+  console.log(`build: ${game.title || 'game'} -> ${out}`);
+}
+
+main();

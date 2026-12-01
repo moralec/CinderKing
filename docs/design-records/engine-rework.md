@@ -45,6 +45,11 @@ end of session 4); Piece 2 (fixed ids) in, in Half 2; "engine done" = every goal
 - 1 Dec, Phase 1.1 card order: card 2 (actors, V2NA) runs before card 1 (walk/reach, V2NW), because card 1's sample-game
   tests need the hero in the cast; then card 3 (V2NR) and card 4 (V2NS). Card 4 also repairs step-641, 642, 646, 701 and
   r30 (row 1.1.10's general wording). Code comments may still say Rowan (the boundary check's rule).
+- 1 Dec, Phase 1.2: the build's code lives with the engine, `game-v2/build.mjs`; `tools/build.mjs` is a one-line entry that
+  imports it. Reason: a copy of the engine folder (the card pipeline's and the review tests' work copies) has no `../tools/`,
+  so `npm run ship` must find the build inside the folder (r13 failed otherwise). Same commands, same output; the boundary
+  check reads both files. Row 1.2.8 (the Powerboat port's launcher) needs no change: the launcher opens the shipped folder's
+  index.html, and the new bundle name lives only in that page; the port folder gets the new build in Phase 1.3.
 
 ## Review findings
 
