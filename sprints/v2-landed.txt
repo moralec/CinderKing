@@ -67,3 +67,5 @@ v2-vista
 v2-gains-stack
 v2-gate-patch
 v2-first-xp
+v2-hero-actors
+v2-hero-walk

@@ -32,7 +32,7 @@ async function talkTo(picks) {
       at: (cx, cy) => (cx === bench.x && cy === bench.y ? {kind: 'person', id: 'orwyn', solid: true} : null),
       async setPlaces() {}, async setThings() {}, async put() {}, async step() {}},
     fx: {overlay() {}, isBlack: () => false, async fade() {}},
-    content: {maps: {brindlemere: map}, overlays: rd('data/overlays.json'), pack},
+    content: {cast: {hero: {id: 'rowan'}}, maps: {brindlemere: map}, overlays: rd('data/overlays.json'), pack},
     state, runner: {running: () => false, async run(s) { ran.push(s); }},
     talk: {async say(pages) { said.push(...pages); },
       async choose(ask, says) { lists.push([...says]); asks.push(text(ask)); if (lists.length > 12) throw new Error('the talk never ends');

@@ -31,7 +31,7 @@ function engineFor(outcome) {
       async step(who, d) { rowan.x += {left: -1, right: 1}[d] || 0; rowan.y += {up: -1, down: 1}[d] || 0; }},
     fx: {overlay() {}, isBlack: () => false, async fade() {}},
     rng: {chance: () => true, int: () => 0, next: () => 0},
-    content: {maps: {brindlemere: map}, overlays: {}, items, srd: {rules}, pack: {places: [], things: [], talks: {}, quests: {}, gates: [], locks: [], triggers: [],
+    content: {cast: {hero: {id: 'rowan'}}, maps: {brindlemere: map}, overlays: {}, items, srd: {rules}, pack: {places: [], things: [], talks: {}, quests: {}, gates: [], locks: [], triggers: [],
       encounters: [{map: 'brindlemere', zone: 'wheat', rate: 1, foes: ['rat']}]}},
     state: {flags: [], quests: {}, notes: {}, used: [], bag: {}, gold: 0, hero, at: {map: 'brindlemere', ...from, facing: dir}, seen: {lines: {}}},
     battle: {async fight(foe) { outcome(hero); return outcome.result; }},

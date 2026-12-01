@@ -25,7 +25,7 @@ let top = walkMode, busy = false, rowan = { x: 10, y: 10, facing: 'up' };
 const occupants = {};   // "x,y" -> {kind, id}
 const mapData = { id: 'town', counters: [{ x: 3, y: 4 }] };
 const engine = {
-  config: { TILE: 16 }, content: { layouts: { hint: L }, game: { maps: [] },   // game.maps: the rooms a door can lead into (V2AR, 28 Nov); none here
+  config: { TILE: 16 }, content: { cast: { hero: { id: 'rowan' } }, layouts: { hint: L }, game: { maps: [] },   // game.maps: the rooms a door can lead into (V2AR, 28 Nov); none here
     // a thing shows the arrow only when it has something to say now (V2AR): the well and the box each have a line
     pack: { things: [{ id: 'well', says: [{ pages: ['The village well.'] }] }, { id: 'box', says: [{ pages: ['A box.'] }] }], quests: {} } },
   state: { used: [], flags: {} }, draw,

@@ -34,7 +34,7 @@ async function talkTo(who, picks, answers = []) {
       at: (cx, cy) => (cx === spot.x && cy === spot.y ? {kind: 'person', id: who, solid: true} : null),
       async setPlaces() {}, async setThings() {}, async put() {}, async step() {}},
     fx: {overlay() {}, isBlack: () => false, async fade() {}},
-    content: {maps: {brindlemere: map}, overlays: rd('data/overlays.json'), pack},
+    content: {cast: {hero: {id: 'rowan'}}, maps: {brindlemere: map}, overlays: rd('data/overlays.json'), pack},
     state, runner: {running: () => false, async run(s) { ran.push(s); for (const c of s) if (c['set-flag']) St.setFlag(state, c['set-flag']); }},
     talk: {async say(pages, w, mood, opts) { says.push({pages: pages.map(text), opts: opts === undefined ? null : opts}); return answers.length ? answers.shift() : undefined; },
       async choose(ask, list) { lists.push([...list]); asks.push(text(ask)); if (lists.length > 12) throw new Error('the talk never ends');

@@ -23,7 +23,7 @@ function engineFor(x, y, facing) {
       face(id, dir) { if (id === 'rowan') rowan.facing = dir; }, async setPlaces() {}, async setThings() {}, async put() {},
       async step(who, dir) { rowan.x += {left: -1, right: 1}[dir] || 0; rowan.y += {up: -1, down: 1}[dir] || 0; }},
     fx: {overlay() {}, isBlack: () => false, async fade() {}},
-    content: {maps: {brindlemere: map}, overlays: {}, pack: {places: [], things: [], talks: {}, quests, gates, encounters: [], locks: []}},
+    content: {cast: {hero: {id: 'rowan'}}, maps: {brindlemere: map}, overlays: {}, pack: {places: [], things: [], talks: {}, quests, gates, encounters: [], locks: []}},
     state: {flags: [], quests: {}, notes: {}, used: [], bag: {}, gold: 0, at: {map: 'brindlemere', x, y, facing}, seen: {lines: {}}},
     runner: {running: () => false, async run(s) { e.ran.push(s); }},
     pages: {async openMenu() {}}, input: {down: () => false}, rowan};

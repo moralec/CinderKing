@@ -38,6 +38,13 @@ end of session 4); Piece 2 (fixed ids) in, in Half 2; "engine done" = every goal
 - 30 Nov, Phase 1.0 clarifications: a picture in a game folder passes when it is in the game folder or is one of the
   engine's own pictures (fonts, four HUD icons); row 1.1.4 also removes `gear.rowan` from the sample game's layouts; the
   sample play-through checks the hero by `party[0].name` and the drawn sheet id (the hook has no hero id).
+- 1 Dec, North Star (author: "Solarus and Tuxemon should be our North Star"): studies in
+  docs/designs/engine-rework/north-star/ (solarus.md, tuxemon.md, revisit.md). The revisit found Half 1 matches their
+  engine/game split and keeps it unchanged; the save-name card copies Solarus's `write_dir`. Author's answers to the
+  revisit's seven questions: "1a. 2a. 3a. 4a. 5a. 6a. 7A." (all recommended; they shape Half 2, whose own design records them).
+- 1 Dec, Phase 1.1 card order: card 2 (actors, V2NA) runs before card 1 (walk/reach, V2NW), because card 1's sample-game
+  tests need the hero in the cast; then card 3 (V2NR) and card 4 (V2NS). Card 4 also repairs step-641, 642, 646, 701 and
+  r30 (row 1.1.10's general wording). Code comments may still say Rowan (the boundary check's rule).
 
 ## Review findings
 

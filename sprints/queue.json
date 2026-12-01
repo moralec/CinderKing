@@ -1546,5 +1546,73 @@
   "retries": 0,
   "stop_on_fail": true,
   "start_dir": "/home/moralec/Work/CinderKing/game-v2"
+ },
+ {
+  "round": "V2NA",
+  "folder": "v2-hero-actors",
+  "theme": "engine-v2",
+  "steps": [
+   917
+  ],
+  "needs": [],
+  "check": "node plans/v2-hero-actors/tests/step-917.mjs",
+  "cap": 90,
+  "retries": 0,
+  "stop_on_fail": true,
+  "start_dir": "/home/moralec/Work/CinderKing/game-v2"
+ },
+ {
+  "round": "V2NW",
+  "folder": "v2-hero-walk",
+  "theme": "engine-v2",
+  "steps": [
+   918,
+   919
+  ],
+  "needs": [
+   "V2NA"
+  ],
+  "check": "node plans/v2-hero-walk/tests/step-919.mjs",
+  "cap": 120,
+  "retries": 0,
+  "stop_on_fail": true,
+  "start_dir": "/home/moralec/Work/CinderKing/game-v2"
+ },
+ {
+  "round": "V2NR",
+  "folder": "v2-hero-rest",
+  "theme": "engine-v2",
+  "steps": [
+   920,
+   921,
+   922
+  ],
+  "needs": [
+   "V2NW"
+  ],
+  "check": "node plans/v2-hero-rest/tests/step-922.mjs",
+  "cap": 120,
+  "retries": 0,
+  "stop_on_fail": true,
+  "start_dir": "/home/moralec/Work/CinderKing/game-v2"
+ },
+ {
+  "round": "V2NS",
+  "folder": "v2-save-key",
+  "theme": "engine-v2",
+  "steps": [
+   923,
+   924,
+   925,
+   926
+  ],
+  "needs": [
+   "V2NR"
+  ],
+  "check": "node plans/v2-save-key/tests/step-926.mjs",
+  "cap": 120,
+  "retries": 0,
+  "stop_on_fail": true,
+  "start_dir": "/home/moralec/Work/CinderKing/game-v2"
  }
 ]

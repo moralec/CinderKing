@@ -44,7 +44,7 @@ function engineFor(map, actors) {
       async setPlaces() {}, async setThings() {}, async put() {}, async step() {},
     },
     fx: {overlay() {}, isBlack: () => false, async fade() {}},
-    content: {maps: {[map.id]: map}, overlays: {}, pack: {places: [], things: [{id: 'tankard', at: 'elsewhere#x', says: [{pages: ['A tankard, still wet.']}]}],
+    content: {cast: {hero: {id: 'rowan'}}, maps: {[map.id]: map}, overlays: {}, pack: {places: [], things: [{id: 'tankard', at: 'elsewhere#x', says: [{pages: ['A tankard, still wet.']}]}],
       talks: {pella: [{greet: ['Evening, love.']}], mabel: [{greet: ['Fenn\'s, what can I get you?']}], dorrin: [{greet: ['Not me, friend.']}]}, quests: {}}},
     state: {...fresh(), seen: {lines: {}}},
     runner: {running: () => false, async run(script) { for (const c of script) if (c.say) said.push({who: c.who || null, pages: c.say}); }},
