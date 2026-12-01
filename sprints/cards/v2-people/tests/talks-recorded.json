@@ -1,0 +1,884 @@
+{
+ "note": "Recorded 1 Dec through systems/walk.js (the talk inside its A handler, before card V2PE step 944) by tests/_record-talks.mjs: for each talk case (tests/_people.mjs talkCases), each press of A, what the stand-ins were asked.",
+ "cases": {
+  "talks-S.json keeper-wren #0 first": [
+   [
+    "face keeper-wren down",
+    "run [{\"say\":[\"My parcel! Give it here, and mind the wax.\",\"That is all I needed. Go well.\"],\"who\":\"keeper-wren\",\"mood\":null},{\"give\":[],\"gold\":5,\"xp\":20},{\"quest\":\"sample-errand\",\"to\":\"done\"}]",
+    "run [{\"give\":[],\"xp\":7}]",
+    "afterScript"
+   ]
+  ],
+  "talks-S.json keeper-wren #0 last": [
+   [
+    "face keeper-wren down",
+    "run [{\"say\":[\"My parcel! Give it here, and mind the wax.\",\"That is all I needed. Go well.\"],\"who\":\"keeper-wren\",\"mood\":null},{\"give\":[],\"gold\":5,\"xp\":20},{\"quest\":\"sample-errand\",\"to\":\"done\"}]",
+    "run [{\"give\":[],\"xp\":7}]",
+    "afterScript"
+   ]
+  ],
+  "talks-S.json keeper-wren #1 first": [
+   [
+    "face keeper-wren down",
+    "run [{\"say\":[\"Tamsin. A parcel came for me and they left it down on the shore.\",\"Fetch it for me? The rats are bold out there.\"],\"who\":\"keeper-wren\",\"mood\":null},{\"quest\":\"sample-errand\",\"to\":\"advance\"}]",
+    "run [{\"give\":[],\"xp\":7}]",
+    "afterScript"
+   ]
+  ],
+  "talks-S.json keeper-wren #1 last": [
+   [
+    "face keeper-wren down",
+    "run [{\"say\":[\"Tamsin. A parcel came for me and they left it down on the shore.\",\"Fetch it for me? The rats are bold out there.\"],\"who\":\"keeper-wren\",\"mood\":null},{\"quest\":\"sample-errand\",\"to\":\"advance\"}]",
+    "run [{\"give\":[],\"xp\":7}]",
+    "afterScript"
+   ]
+  ],
+  "talks-S.json keeper-wren #2 first": [
+   [
+    "face keeper-wren down",
+    "run [{\"say\":[\"The parcel is down on the shore, through the door behind you.\"],\"who\":\"keeper-wren\",\"mood\":null}]",
+    "run [{\"give\":[],\"xp\":7}]",
+    "afterScript"
+   ]
+  ],
+  "talks-S.json keeper-wren #2 last": [
+   [
+    "face keeper-wren down",
+    "run [{\"say\":[\"The parcel is down on the shore, through the door behind you.\"],\"who\":\"keeper-wren\",\"mood\":null}]",
+    "run [{\"give\":[],\"xp\":7}]",
+    "afterScript"
+   ]
+  ],
+  "talks-S.json keeper-wren #3 first": [
+   [
+    "face keeper-wren down",
+    "run [{\"say\":[\"The lighthouse is quiet again. Thank you, Tamsin.\"],\"who\":\"keeper-wren\",\"mood\":null}]",
+    "run [{\"give\":[],\"xp\":7}]",
+    "afterScript"
+   ]
+  ],
+  "talks-S.json keeper-wren #3 last": [
+   [
+    "face keeper-wren down",
+    "run [{\"say\":[\"The lighthouse is quiet again. Thank you, Tamsin.\"],\"who\":\"keeper-wren\",\"mood\":null}]",
+    "run [{\"give\":[],\"xp\":7}]",
+    "afterScript"
+   ]
+  ],
+  "talks-P.json elder-maren #0 first": [
+   [
+    "face elder-maren down",
+    "run [{\"say\":[\"Admiring my well? The rolls say it was dug the year the survivors came, after the Night of Ash.\",\"Three hundred and forty fed at this village's doors, and forty-one buried by the road.\",\"The village has forgotten. The rolls have not.\"],\"who\":\"elder-maren\",\"mood\":null},{\"give\":[],\"xp\":5},{\"set-flag\":\"got-well\"}]",
+    "run [{\"give\":[],\"xp\":7}]",
+    "afterScript"
+   ]
+  ],
+  "talks-P.json elder-maren #0 last": [
+   [
+    "face elder-maren down",
+    "run [{\"say\":[\"Admiring my well? The rolls say it was dug the year the survivors came, after the Night of Ash.\",\"Three hundred and forty fed at this village's doors, and forty-one buried by the road.\",\"The village has forgotten. The rolls have not.\"],\"who\":\"elder-maren\",\"mood\":null},{\"give\":[],\"xp\":5},{\"set-flag\":\"got-well\"}]",
+    "run [{\"give\":[],\"xp\":7}]",
+    "afterScript"
+   ]
+  ],
+  "talks-P.json elder-maren #1 first": [
+   [
+    "face elder-maren down",
+    "run [{\"say\":[\"Is that a dawn candle you're carrying? From the chapel. We light them for travellers, so the road brings them home.\",\"Keep it. Someone in this village should be lighting one for your father.\"],\"who\":\"elder-maren\",\"mood\":null},{\"give\":[],\"xp\":5},{\"set-flag\":\"asked-candle\"}]",
+    "run [{\"give\":[],\"xp\":7}]",
+    "afterScript"
+   ]
+  ],
+  "talks-P.json elder-maren #1 last": [
+   [
+    "face elder-maren down",
+    "run [{\"say\":[\"Is that a dawn candle you're carrying? From the chapel. We light them for travellers, so the road brings them home.\",\"Keep it. Someone in this village should be lighting one for your father.\"],\"who\":\"elder-maren\",\"mood\":null},{\"give\":[],\"xp\":5},{\"set-flag\":\"asked-candle\"}]",
+    "run [{\"give\":[],\"xp\":7}]",
+    "afterScript"
+   ]
+  ],
+  "talks-P.json elder-maren #2 first": [
+   [
+    "face elder-maren down",
+    "run [{\"say\":[\"The Thornwood bell rang last night, Rowan. You heard it.\",\"Brother Tobin keeps the graveyard there. Go east through the gate and ask him what happened. Take this.\"],\"who\":\"elder-maren\",\"mood\":null},{\"give\":[\"healing-draught\"],\"line\":\"Rowan received [a healing draught].\"},{\"quest\":\"the-restless-crypt\",\"to\":\"advance\"}]",
+    "run [{\"give\":[],\"xp\":7}]",
+    "afterScript"
+   ]
+  ],
+  "talks-P.json elder-maren #2 last": [
+   [
+    "face elder-maren down",
+    "run [{\"say\":[\"The Thornwood bell rang last night, Rowan. You heard it.\",\"Brother Tobin keeps the graveyard there. Go east through the gate and ask him what happened. Take this.\"],\"who\":\"elder-maren\",\"mood\":null},{\"give\":[\"healing-draught\"],\"line\":\"Rowan received [a healing draught].\"},{\"quest\":\"the-restless-crypt\",\"to\":\"advance\"}]",
+    "run [{\"give\":[],\"xp\":7}]",
+    "afterScript"
+   ]
+  ],
+  "talks-P.json elder-maren #3 first": [
+   [
+    "face elder-maren down",
+    "choose elder-maren/null: So your father's things have come to you. Well. Well, well. [Why did Father have to go? / Goodbye, Elder] -> 0",
+    "say elder-maren/null: The Wardens asked for him by name. The letter came to me, as elder, and I signed it. | I think of that signature every day, Rowan. And I would sign it again. That is what being elder is.",
+    "run [{\"say\":[\"She signed it. Somebody had to.\"],\"who\":\"rowan\",\"mood\":\"worried\"},{\"set-flag\":\"asked-father\"}]",
+    "run [{\"give\":[],\"xp\":7}]",
+    "afterScript",
+    "choose elder-maren/null: So your father's things have come to you. Well. Well, well. [Goodbye, Elder] -> 0",
+    "say elder-maren/null: I'm in my cottage most evenings, if you want a cup of something.",
+    "afterScript"
+   ]
+  ],
+  "talks-P.json elder-maren #3 last": [
+   [
+    "face elder-maren down",
+    "choose elder-maren/null: So your father's things have come to you. Well. Well, well. [Why did Father have to go? / Goodbye, Elder] -> 1",
+    "say elder-maren/null: I'm in my cottage most evenings, if you want a cup of something.",
+    "run [{\"give\":[],\"xp\":7}]",
+    "afterScript"
+   ]
+  ],
+  "talks-P.json elder-maren #4 first": [
+   [
+    "face elder-maren down",
+    "run [{\"say\":[\"Brindlemere has stood by its pond for three hundred years.\"],\"who\":\"elder-maren\",\"mood\":null}]",
+    "run [{\"give\":[],\"xp\":7}]",
+    "afterScript"
+   ],
+   [
+    "face elder-maren down",
+    "run [{\"say\":[\"Something big and round went rolling past my door in the night. Down towards the water, I think.\"],\"who\":\"elder-maren\",\"mood\":null}]",
+    "afterScript"
+   ],
+   [
+    "face elder-maren down",
+    "run [{\"say\":[\"Brindlemere has stood by its pond for three hundred years.\"],\"who\":\"elder-maren\",\"mood\":null}]",
+    "afterScript"
+   ]
+  ],
+  "talks-P.json elder-maren #4 last": [
+   [
+    "face elder-maren down",
+    "run [{\"say\":[\"Brindlemere has stood by its pond for three hundred years.\"],\"who\":\"elder-maren\",\"mood\":null}]",
+    "run [{\"give\":[],\"xp\":7}]",
+    "afterScript"
+   ],
+   [
+    "face elder-maren down",
+    "run [{\"say\":[\"Something big and round went rolling past my door in the night. Down towards the water, I think.\"],\"who\":\"elder-maren\",\"mood\":null}]",
+    "afterScript"
+   ],
+   [
+    "face elder-maren down",
+    "run [{\"say\":[\"Brindlemere has stood by its pond for three hundred years.\"],\"who\":\"elder-maren\",\"mood\":null}]",
+    "afterScript"
+   ]
+  ],
+  "talks-P.json elder-maren #5 first": [
+   [
+    "face elder-maren down",
+    "run [{\"say\":[\"Brindlemere has stood by its pond for three hundred years.\"],\"who\":\"elder-maren\",\"mood\":null}]",
+    "run [{\"give\":[],\"xp\":7}]",
+    "afterScript"
+   ],
+   [
+    "face elder-maren down",
+    "run [{\"say\":[\"Orwyn was looking for you, Rowan. Down by the water.\"],\"who\":\"elder-maren\",\"mood\":null}]",
+    "afterScript"
+   ],
+   [
+    "face elder-maren down",
+    "run [{\"say\":[\"Brindlemere has stood by its pond for three hundred years.\"],\"who\":\"elder-maren\",\"mood\":null}]",
+    "afterScript"
+   ]
+  ],
+  "talks-P.json elder-maren #5 last": [
+   [
+    "face elder-maren down",
+    "run [{\"say\":[\"Brindlemere has stood by its pond for three hundred years.\"],\"who\":\"elder-maren\",\"mood\":null}]",
+    "run [{\"give\":[],\"xp\":7}]",
+    "afterScript"
+   ],
+   [
+    "face elder-maren down",
+    "run [{\"say\":[\"Orwyn was looking for you, Rowan. Down by the water.\"],\"who\":\"elder-maren\",\"mood\":null}]",
+    "afterScript"
+   ],
+   [
+    "face elder-maren down",
+    "run [{\"say\":[\"Brindlemere has stood by its pond for three hundred years.\"],\"who\":\"elder-maren\",\"mood\":null}]",
+    "afterScript"
+   ]
+  ],
+  "talks-P.json mabel-fenn #0 first": [
+   [
+    "face mabel-fenn down",
+    "run [{\"say\":[\"Been out by the north wheat? Greta and I gleaned those fields as girls.\",\"She always found more than me, and let me carry it home so I'd look the clever one. That's sisters.\"],\"who\":\"mabel-fenn\",\"mood\":null},{\"give\":[],\"xp\":5},{\"set-flag\":\"got-wheat\"}]",
+    "run [{\"give\":[],\"xp\":7}]",
+    "afterScript"
+   ]
+  ],
+  "talks-P.json mabel-fenn #0 last": [
+   [
+    "face mabel-fenn down",
+    "run [{\"say\":[\"Been out by the north wheat? Greta and I gleaned those fields as girls.\",\"She always found more than me, and let me carry it home so I'd look the clever one. That's sisters.\"],\"who\":\"mabel-fenn\",\"mood\":null},{\"give\":[],\"xp\":5},{\"set-flag\":\"got-wheat\"}]",
+    "run [{\"give\":[],\"xp\":7}]",
+    "afterScript"
+   ]
+  ],
+  "talks-P.json mabel-fenn #1 first": [
+   [
+    "face mabel-fenn down",
+    "run [{\"say\":[\"You've been eyeing my apples, dear. I saw you.\",\"Go on, take one. Greta would never forgive me for letting a boy go hungry.\"],\"who\":\"mabel-fenn\",\"mood\":null},{\"say\":[\"Crisp and sweet. I eat it right there on the step.\"],\"who\":\"rowan\",\"mood\":\"calm\"},{\"heal\":3},{\"give\":[],\"xp\":5},{\"set-flag\":\"got-apples\"}]",
+    "run [{\"give\":[],\"xp\":7}]",
+    "afterScript"
+   ]
+  ],
+  "talks-P.json mabel-fenn #1 last": [
+   [
+    "face mabel-fenn down",
+    "run [{\"say\":[\"You've been eyeing my apples, dear. I saw you.\",\"Go on, take one. Greta would never forgive me for letting a boy go hungry.\"],\"who\":\"mabel-fenn\",\"mood\":null},{\"say\":[\"Crisp and sweet. I eat it right there on the step.\"],\"who\":\"rowan\",\"mood\":\"calm\"},{\"heal\":3},{\"give\":[],\"xp\":5},{\"set-flag\":\"got-apples\"}]",
+    "run [{\"give\":[],\"xp\":7}]",
+    "afterScript"
+   ]
+  ],
+  "talks-P.json mabel-fenn #2 first": [
+   [
+    "face mabel-fenn down",
+    "run [{\"say\":[\"Is that a horseshoe, dear? Points up, always points up, or the luck runs out of it. Nail it over your door.\"],\"who\":\"mabel-fenn\",\"mood\":null},{\"give\":[],\"xp\":5},{\"set-flag\":\"asked-horseshoe\"}]",
+    "run [{\"give\":[],\"xp\":7}]",
+    "afterScript"
+   ]
+  ],
+  "talks-P.json mabel-fenn #2 last": [
+   [
+    "face mabel-fenn down",
+    "run [{\"say\":[\"Is that a horseshoe, dear? Points up, always points up, or the luck runs out of it. Nail it over your door.\"],\"who\":\"mabel-fenn\",\"mood\":null},{\"give\":[],\"xp\":5},{\"set-flag\":\"asked-horseshoe\"}]",
+    "run [{\"give\":[],\"xp\":7}]",
+    "afterScript"
+   ]
+  ],
+  "talks-P.json mabel-fenn #3 first": [
+   [
+    "face mabel-fenn down",
+    "choose mabel-fenn/null: Did you hear it? The bell? Half the village was up. [I'd like to buy / I'd like to sell / Bye, Mabel] -> 0",
+    "run [{\"open\":\"shop\",\"with\":{\"shop\":\"fenn-store\",\"mode\":\"buy\"}}]",
+    "run [{\"give\":[],\"xp\":7}]",
+    "afterScript",
+    "afterScript"
+   ]
+  ],
+  "talks-P.json mabel-fenn #3 last": [
+   [
+    "face mabel-fenn down",
+    "choose mabel-fenn/null: Did you hear it? The bell? Half the village was up. [I'd like to buy / I'd like to sell / Bye, Mabel] -> 2",
+    "say mabel-fenn/null: Mind how you go, dear.",
+    "run [{\"give\":[],\"xp\":7}]",
+    "afterScript"
+   ]
+  ],
+  "talks-P.json mabel-fenn #4 first": [
+   [
+    "face mabel-fenn down",
+    "choose mabel-fenn/null: Back again, dear? You've got your father's walk, you know. [Did you know my mother? / Heard from Greta? / I'd like to buy / I'd like to sell / Bye, Mabel] -> 0",
+    "say mabel-fenn/null: Know her? Elin sat on that step and shelled peas with me every summer. | She had a laugh you could hear at the pond. You have it too, when you forget yourself.",
+    "run [{\"say\":[\"I don't remember her laugh. I wish I did.\"],\"who\":\"rowan\",\"mood\":\"worried\"},{\"set-flag\":\"asked-mother\"}]",
+    "run [{\"give\":[],\"xp\":7}]",
+    "afterScript",
+    "choose mabel-fenn/null: Back again, dear? You've got your father's walk, you know. [Heard from Greta? / I'd like to buy / I'd like to sell / Bye, Mabel] -> 0",
+    "say mabel-fenn/null: Not a word since the thaw. Pinewatch is a long way, and Greta never could hold a pen. | If you're ever up that way, she hunts from the old beacon tower. Tell her to write to her sister.",
+    "run [{\"set-flag\":\"asked-greta\"}]",
+    "afterScript",
+    "choose mabel-fenn/null: Back again, dear? You've got your father's walk, you know. [I'd like to buy / I'd like to sell / Bye, Mabel] -> 0",
+    "run [{\"open\":\"shop\",\"with\":{\"shop\":\"fenn-store\",\"mode\":\"buy\"}}]",
+    "afterScript",
+    "afterScript"
+   ]
+  ],
+  "talks-P.json mabel-fenn #4 last": [
+   [
+    "face mabel-fenn down",
+    "choose mabel-fenn/null: Back again, dear? You've got your father's walk, you know. [Did you know my mother? / Heard from Greta? / I'd like to buy / I'd like to sell / Bye, Mabel] -> 4",
+    "say mabel-fenn/null: Mind how you go, dear.",
+    "run [{\"give\":[],\"xp\":7}]",
+    "afterScript"
+   ]
+  ],
+  "talks-P.json mabel-fenn #5 first": [
+   [
+    "face mabel-fenn down",
+    "run [{\"say\":[\"Fenn's Store. Rope, rations, a blade if you must. Coin first, dear.\"],\"who\":\"mabel-fenn\",\"mood\":null}]",
+    "run [{\"give\":[],\"xp\":7}]",
+    "afterScript"
+   ],
+   [
+    "face mabel-fenn down",
+    "run [{\"say\":[\"A key, you say? Magpies love a key, dear. Try the trees on the west side.\"],\"who\":\"mabel-fenn\",\"mood\":null}]",
+    "afterScript"
+   ],
+   [
+    "face mabel-fenn down",
+    "run [{\"say\":[\"Fenn's Store. Rope, rations, a blade if you must. Coin first, dear.\"],\"who\":\"mabel-fenn\",\"mood\":null}]",
+    "afterScript"
+   ]
+  ],
+  "talks-P.json mabel-fenn #5 last": [
+   [
+    "face mabel-fenn down",
+    "run [{\"say\":[\"Fenn's Store. Rope, rations, a blade if you must. Coin first, dear.\"],\"who\":\"mabel-fenn\",\"mood\":null}]",
+    "run [{\"give\":[],\"xp\":7}]",
+    "afterScript"
+   ],
+   [
+    "face mabel-fenn down",
+    "run [{\"say\":[\"A key, you say? Magpies love a key, dear. Try the trees on the west side.\"],\"who\":\"mabel-fenn\",\"mood\":null}]",
+    "afterScript"
+   ],
+   [
+    "face mabel-fenn down",
+    "run [{\"say\":[\"Fenn's Store. Rope, rations, a blade if you must. Coin first, dear.\"],\"who\":\"mabel-fenn\",\"mood\":null}]",
+    "afterScript"
+   ]
+  ],
+  "talks-P.json mabel-fenn #6 first": [
+   [
+    "face mabel-fenn down",
+    "run [{\"say\":[\"Fenn's Store. Rope, rations, a blade if you must. Coin first, dear.\"],\"who\":\"mabel-fenn\",\"mood\":null}]",
+    "run [{\"give\":[],\"xp\":7}]",
+    "afterScript"
+   ],
+   [
+    "face mabel-fenn down",
+    "run [{\"say\":[\"My sister Greta hunts in Pinewatch. Tell her to write.\"],\"who\":\"mabel-fenn\",\"mood\":null}]",
+    "afterScript"
+   ],
+   [
+    "face mabel-fenn down",
+    "run [{\"say\":[\"I sell Pella at the Kettle more lamp oil than the rest of the village.\"],\"who\":\"mabel-fenn\",\"mood\":null}]",
+    "afterScript"
+   ]
+  ],
+  "talks-P.json mabel-fenn #6 last": [
+   [
+    "face mabel-fenn down",
+    "run [{\"say\":[\"Fenn's Store. Rope, rations, a blade if you must. Coin first, dear.\"],\"who\":\"mabel-fenn\",\"mood\":null}]",
+    "run [{\"give\":[],\"xp\":7}]",
+    "afterScript"
+   ],
+   [
+    "face mabel-fenn down",
+    "run [{\"say\":[\"My sister Greta hunts in Pinewatch. Tell her to write.\"],\"who\":\"mabel-fenn\",\"mood\":null}]",
+    "afterScript"
+   ],
+   [
+    "face mabel-fenn down",
+    "run [{\"say\":[\"I sell Pella at the Kettle more lamp oil than the rest of the village.\"],\"who\":\"mabel-fenn\",\"mood\":null}]",
+    "afterScript"
+   ]
+  ],
+  "talks-P.json pella-thrushcombe #0 first": [
+   [
+    "face pella-thrushcombe down",
+    "run [{\"say\":[\"Counting my barrels, are you? Two of ale, one of cider.\",\"And one I never ordered, that came with a carter last month. I've not dared open it.\"],\"who\":\"pella-thrushcombe\",\"mood\":null},{\"give\":[],\"xp\":5},{\"set-flag\":\"got-barrels\"}]",
+    "run [{\"give\":[],\"xp\":7}]",
+    "afterScript"
+   ]
+  ],
+  "talks-P.json pella-thrushcombe #0 last": [
+   [
+    "face pella-thrushcombe down",
+    "run [{\"say\":[\"Counting my barrels, are you? Two of ale, one of cider.\",\"And one I never ordered, that came with a carter last month. I've not dared open it.\"],\"who\":\"pella-thrushcombe\",\"mood\":null},{\"give\":[],\"xp\":5},{\"set-flag\":\"got-barrels\"}]",
+    "run [{\"give\":[],\"xp\":7}]",
+    "afterScript"
+   ]
+  ],
+  "talks-P.json pella-thrushcombe #1 first": [
+   [
+    "face pella-thrushcombe down",
+    "run [{\"say\":[\"You smell of the beekeeper's yard. Been at the honey jars?\",\"Here. A spoonful on bread, on the house. Don't tell Mabel.\"],\"who\":\"pella-thrushcombe\",\"mood\":null},{\"say\":[\"Best thing I've eaten all week.\"],\"who\":\"rowan\",\"mood\":\"calm\"},{\"heal\":1},{\"give\":[],\"xp\":5},{\"set-flag\":\"got-honey\"}]",
+    "run [{\"give\":[],\"xp\":7}]",
+    "afterScript"
+   ]
+  ],
+  "talks-P.json pella-thrushcombe #1 last": [
+   [
+    "face pella-thrushcombe down",
+    "run [{\"say\":[\"You smell of the beekeeper's yard. Been at the honey jars?\",\"Here. A spoonful on bread, on the house. Don't tell Mabel.\"],\"who\":\"pella-thrushcombe\",\"mood\":null},{\"say\":[\"Best thing I've eaten all week.\"],\"who\":\"rowan\",\"mood\":\"calm\"},{\"heal\":1},{\"give\":[],\"xp\":5},{\"set-flag\":\"got-honey\"}]",
+    "run [{\"give\":[],\"xp\":7}]",
+    "afterScript"
+   ]
+  ],
+  "talks-P.json pella-thrushcombe #2 first": [
+   [
+    "face pella-thrushcombe down",
+    "run [{\"say\":[\"Last of the cask, and it's yours. If that ham thief eats this too, I'm moving to Highmarrow.\",\"You're doing better than you think, Rowan. Go finish it.\"],\"who\":\"pella-thrushcombe\",\"mood\":null},{\"heal\":\"full\"},{\"set-flag\":\"asked-cider-3\"}]",
+    "run [{\"give\":[],\"xp\":7}]",
+    "afterScript"
+   ]
+  ],
+  "talks-P.json pella-thrushcombe #2 last": [
+   [
+    "face pella-thrushcombe down",
+    "run [{\"say\":[\"Last of the cask, and it's yours. If that ham thief eats this too, I'm moving to Highmarrow.\",\"You're doing better than you think, Rowan. Go finish it.\"],\"who\":\"pella-thrushcombe\",\"mood\":null},{\"heal\":\"full\"},{\"set-flag\":\"asked-cider-3\"}]",
+    "run [{\"give\":[],\"xp\":7}]",
+    "afterScript"
+   ]
+  ],
+  "talks-P.json pella-thrushcombe #3 first": [
+   [
+    "face pella-thrushcombe down",
+    "run [{\"say\":[\"Bitten again? Here. Gran swore by cider for everything from toothache to heartbreak.\",\"One more go. I'd come with you, but somebody has to mind the bar and be brave from a distance.\"],\"who\":\"pella-thrushcombe\",\"mood\":null},{\"heal\":\"full\"},{\"set-flag\":\"asked-cider-2\"}]",
+    "run [{\"give\":[],\"xp\":7}]",
+    "afterScript"
+   ]
+  ],
+  "talks-P.json pella-thrushcombe #3 last": [
+   [
+    "face pella-thrushcombe down",
+    "run [{\"say\":[\"Bitten again? Here. Gran swore by cider for everything from toothache to heartbreak.\",\"One more go. I'd come with you, but somebody has to mind the bar and be brave from a distance.\"],\"who\":\"pella-thrushcombe\",\"mood\":null},{\"heal\":\"full\"},{\"set-flag\":\"asked-cider-2\"}]",
+    "run [{\"give\":[],\"xp\":7}]",
+    "afterScript"
+   ]
+  ],
+  "talks-P.json pella-thrushcombe #4 first": [
+   [
+    "face pella-thrushcombe down",
+    "run [{\"say\":[\"Look at you, all scratched up. Sit. Drink this, it's the good cider, not the stuff I give Hollis.\",\"Go on, back down there. You've got them on the run, I can hear it.\"],\"who\":\"pella-thrushcombe\",\"mood\":null},{\"heal\":\"full\"},{\"set-flag\":\"asked-cider-1\"}]",
+    "run [{\"give\":[],\"xp\":7}]",
+    "afterScript"
+   ]
+  ],
+  "talks-P.json pella-thrushcombe #4 last": [
+   [
+    "face pella-thrushcombe down",
+    "run [{\"say\":[\"Look at you, all scratched up. Sit. Drink this, it's the good cider, not the stuff I give Hollis.\",\"Go on, back down there. You've got them on the run, I can hear it.\"],\"who\":\"pella-thrushcombe\",\"mood\":null},{\"heal\":\"full\"},{\"set-flag\":\"asked-cider-1\"}]",
+    "run [{\"give\":[],\"xp\":7}]",
+    "afterScript"
+   ]
+  ],
+  "talks-P.json pella-thrushcombe #5 first": [
+   [
+    "face pella-thrushcombe down",
+    "run [{\"say\":[\"Bless you.\",\"Odd thing: it nested in a crate that is not mine. Stamped with a ring of ash.\"],\"who\":\"pella-thrushcombe\",\"mood\":null},{\"give\":[\"healing-draught\"],\"gold\":10,\"xp\":50},{\"quest\":\"cellar-rats\",\"to\":\"done\"}]",
+    "run [{\"give\":[],\"xp\":7}]",
+    "afterScript"
+   ]
+  ],
+  "talks-P.json pella-thrushcombe #5 last": [
+   [
+    "face pella-thrushcombe down",
+    "run [{\"say\":[\"Bless you.\",\"Odd thing: it nested in a crate that is not mine. Stamped with a ring of ash.\"],\"who\":\"pella-thrushcombe\",\"mood\":null},{\"give\":[\"healing-draught\"],\"gold\":10,\"xp\":50},{\"quest\":\"cellar-rats\",\"to\":\"done\"}]",
+    "run [{\"give\":[],\"xp\":7}]",
+    "afterScript"
+   ]
+  ],
+  "talks-P.json pella-thrushcombe #6 first": [
+   [
+    "face pella-thrushcombe down",
+    "run [{\"say\":[\"Rowan! I went down for a cask and something went for my ankles.\",\"Not one rat. Lots of them. And a big one that ate a whole ham, bone and all.\",\"I know what I said. I said I'd deal with it. ...I'm asking. Will you?\"],\"who\":\"pella-thrushcombe\",\"mood\":null},{\"quest\":\"cellar-rats\",\"to\":\"advance\"}]",
+    "run [{\"give\":[],\"xp\":7}]",
+    "afterScript"
+   ]
+  ],
+  "talks-P.json pella-thrushcombe #6 last": [
+   [
+    "face pella-thrushcombe down",
+    "run [{\"say\":[\"Rowan! I went down for a cask and something went for my ankles.\",\"Not one rat. Lots of them. And a big one that ate a whole ham, bone and all.\",\"I know what I said. I said I'd deal with it. ...I'm asking. Will you?\"],\"who\":\"pella-thrushcombe\",\"mood\":null},{\"quest\":\"cellar-rats\",\"to\":\"advance\"}]",
+    "run [{\"give\":[],\"xp\":7}]",
+    "afterScript"
+   ]
+  ],
+  "talks-P.json pella-thrushcombe #7 first": [
+   [
+    "face pella-thrushcombe down",
+    "choose pella-thrushcombe/null: The far corner. Where that carter's crate is. I hear it there at night. [Anything to eat? / Back to the cellar] -> 0",
+    "say pella-thrushcombe/happy: Bread and a heel of cheese. On the house... this once.",
+    "run [{\"heal\":\"full\"}]",
+    "run [{\"give\":[],\"xp\":7}]",
+    "afterScript",
+    "choose pella-thrushcombe/null: The far corner. Where that carter's crate is. I hear it there at night. [Back to the cellar] -> 0",
+    "afterScript"
+   ]
+  ],
+  "talks-P.json pella-thrushcombe #7 last": [
+   [
+    "face pella-thrushcombe down",
+    "choose pella-thrushcombe/null: The far corner. Where that carter's crate is. I hear it there at night. [Anything to eat? / Back to the cellar] -> 1",
+    "run [{\"give\":[],\"xp\":7}]",
+    "afterScript"
+   ]
+  ],
+  "talks-P.json pella-thrushcombe #8 first": [
+   [
+    "face pella-thrushcombe down",
+    "choose pella-thrushcombe/null: Did you look in the sacks? Behind the kegs? That's where the scratching always comes from. [Anything to eat? / Back to the cellar] -> 0",
+    "say pella-thrushcombe/happy: Bread and a heel of cheese. On the house... this once.",
+    "run [{\"heal\":\"full\"}]",
+    "run [{\"give\":[],\"xp\":7}]",
+    "afterScript",
+    "choose pella-thrushcombe/null: Did you look in the sacks? Behind the kegs? That's where the scratching always comes from. [Back to the cellar] -> 0",
+    "afterScript"
+   ]
+  ],
+  "talks-P.json pella-thrushcombe #8 last": [
+   [
+    "face pella-thrushcombe down",
+    "choose pella-thrushcombe/null: Did you look in the sacks? Behind the kegs? That's where the scratching always comes from. [Anything to eat? / Back to the cellar] -> 1",
+    "run [{\"give\":[],\"xp\":7}]",
+    "afterScript"
+   ]
+  ],
+  "talks-P.json pella-thrushcombe #9 first": [
+   [
+    "face pella-thrushcombe down",
+    "choose pella-thrushcombe/null: It is still down there. I can hear it chewing. [Anything to eat? / Back to the cellar] -> 0",
+    "say pella-thrushcombe/happy: Bread and a heel of cheese. On the house... this once.",
+    "run [{\"heal\":\"full\"}]",
+    "run [{\"give\":[],\"xp\":7}]",
+    "afterScript",
+    "choose pella-thrushcombe/null: It is still down there. I can hear it chewing. [Back to the cellar] -> 0",
+    "afterScript"
+   ]
+  ],
+  "talks-P.json pella-thrushcombe #9 last": [
+   [
+    "face pella-thrushcombe down",
+    "choose pella-thrushcombe/null: It is still down there. I can hear it chewing. [Anything to eat? / Back to the cellar] -> 1",
+    "run [{\"give\":[],\"xp\":7}]",
+    "afterScript"
+   ]
+  ],
+  "talks-P.json pella-thrushcombe #10 first": [
+   [
+    "face pella-thrushcombe down",
+    "say pella-thrushcombe/null: Back behind my own bar, thanks to you. That ham is avenged.",
+    "choose pella-thrushcombe/null: I asked Mabel about the crate. She sells nothing stamped with ash. [Need a hand behind the bar? / Who brought that crate in? / Bye, Pella] -> 0",
+    "say pella-thrushcombe/null: You? Behind my bar? You'd drink the profits. Look at you, though. When did you get so tall? You'll be a proper man one of these days, Rowan. | Don't look so pleased with yourself. It wasn't a compliment. It was a warning to my barrels.",
+    "run [{\"say\":[\"A proper man. She said a proper man.\"],\"who\":\"rowan\",\"mood\":\"happy\"},{\"set-flag\":\"asked-bar\"}]",
+    "run [{\"give\":[],\"xp\":7}]",
+    "afterScript",
+    "choose pella-thrushcombe/null: I asked Mabel about the crate. She sells nothing stamped with ash. [Who brought that crate in? / Bye, Pella] -> 0",
+    "say pella-thrushcombe/null: A carter, about a month back. One night, paid in Saltmere silver, gone before dawn. | I remember his boots better than his face. Good boots. Too good for a carter.",
+    "run [{\"set-flag\":\"asked-crate\"}]",
+    "afterScript",
+    "choose pella-thrushcombe/null: I asked Mabel about the crate. She sells nothing stamped with ash. [Bye, Pella] -> 0",
+    "say pella-thrushcombe/null: Mind the step on your way out, hero of the cellar. And don't let it go to your head.",
+    "afterScript"
+   ]
+  ],
+  "talks-P.json pella-thrushcombe #10 last": [
+   [
+    "face pella-thrushcombe down",
+    "say pella-thrushcombe/null: Back behind my own bar, thanks to you. That ham is avenged.",
+    "choose pella-thrushcombe/null: I asked Mabel about the crate. She sells nothing stamped with ash. [Need a hand behind the bar? / Who brought that crate in? / Bye, Pella] -> 2",
+    "say pella-thrushcombe/null: Mind the step on your way out, hero of the cellar. And don't let it go to your head.",
+    "run [{\"give\":[],\"xp\":7}]",
+    "afterScript"
+   ]
+  ],
+  "talks-P.json pella-thrushcombe #11 first": [
+   [
+    "face pella-thrushcombe down",
+    "choose pella-thrushcombe/null: Your father's old things? ...Go on, then, don't keep a girl guessing. [What's that noise downstairs? / Anything to eat? / Need a hand behind the bar? / See you, Pella] -> 0",
+    "choose pella-thrushcombe/worried: Rats. Big ones, by the sound of it. Don't you go down there; I'll deal with it. [Anything to eat? / Need a hand behind the bar? / See you, Pella] -> 0",
+    "say pella-thrushcombe/happy: Bread and a heel of cheese. On the house... this once.",
+    "run [{\"heal\":\"full\"}]",
+    "run [{\"give\":[],\"xp\":7}]",
+    "afterScript",
+    "choose pella-thrushcombe/null: Your father's old things? ...Go on, then, don't keep a girl guessing. [Need a hand behind the bar? / See you, Pella] -> 0",
+    "say pella-thrushcombe/null: You? Behind my bar? You'd drink the profits. Look at you, though. When did you get so tall? You'll be a proper man one of these days, Rowan. | Don't look so pleased with yourself. It wasn't a compliment. It was a warning to my barrels.",
+    "run [{\"say\":[\"A proper man. She said a proper man.\"],\"who\":\"rowan\",\"mood\":\"happy\"},{\"set-flag\":\"asked-bar\"}]",
+    "afterScript",
+    "choose pella-thrushcombe/null: Your father's old things? ...Go on, then, don't keep a girl guessing. [See you, Pella] -> 0",
+    "say pella-thrushcombe/null: Orwyn was in early, grumbling about the wind. He'll want you.",
+    "afterScript"
+   ]
+  ],
+  "talks-P.json pella-thrushcombe #11 last": [
+   [
+    "face pella-thrushcombe down",
+    "choose pella-thrushcombe/null: Your father's old things? ...Go on, then, don't keep a girl guessing. [What's that noise downstairs? / Anything to eat? / Need a hand behind the bar? / See you, Pella] -> 3",
+    "say pella-thrushcombe/null: Orwyn was in early, grumbling about the wind. He'll want you.",
+    "run [{\"give\":[],\"xp\":7}]",
+    "afterScript"
+   ]
+  ],
+  "talks-P.json pella-thrushcombe #12 first": [
+   [
+    "face pella-thrushcombe down",
+    "choose pella-thrushcombe/null: Morning, Rowan. Up early, for once. [What's that noise downstairs? / Anything to eat? / See you, Pella] -> 0",
+    "choose pella-thrushcombe/worried: Rats. Big ones, by the sound of it. Don't you go down there; I'll deal with it. [Anything to eat? / See you, Pella] -> 0",
+    "say pella-thrushcombe/happy: Bread and a heel of cheese. On the house... this once.",
+    "run [{\"heal\":\"full\"}]",
+    "run [{\"give\":[],\"xp\":7}]",
+    "afterScript",
+    "choose pella-thrushcombe/null: Morning, Rowan. Up early, for once. [See you, Pella] -> 0",
+    "say pella-thrushcombe/null: Orwyn was in early, grumbling about the wind. He'll want you.",
+    "afterScript"
+   ]
+  ],
+  "talks-P.json pella-thrushcombe #12 last": [
+   [
+    "face pella-thrushcombe down",
+    "choose pella-thrushcombe/null: Morning, Rowan. Up early, for once. [What's that noise downstairs? / Anything to eat? / See you, Pella] -> 2",
+    "say pella-thrushcombe/null: Orwyn was in early, grumbling about the wind. He'll want you.",
+    "run [{\"give\":[],\"xp\":7}]",
+    "afterScript"
+   ]
+  ],
+  "talks-P.json old-hollis #0 first": [
+   [
+    "face old-hollis down",
+    "run [{\"say\":[\"The old stone house? That was the waystation, when the road was busy.\",\"Every cart from Thornreach to the sea stopped there for bread and a bed.\",\"My grandmother poured the soup there, after the Night of Ash. For the ones who came walking out of the smoke.\"],\"who\":\"old-hollis\",\"mood\":null},{\"give\":[],\"xp\":5},{\"set-flag\":\"got-waystation\"}]",
+    "run [{\"give\":[],\"xp\":7}]",
+    "afterScript"
+   ]
+  ],
+  "talks-P.json old-hollis #0 last": [
+   [
+    "face old-hollis down",
+    "run [{\"say\":[\"The old stone house? That was the waystation, when the road was busy.\",\"Every cart from Thornreach to the sea stopped there for bread and a bed.\",\"My grandmother poured the soup there, after the Night of Ash. For the ones who came walking out of the smoke.\"],\"who\":\"old-hollis\",\"mood\":null},{\"give\":[],\"xp\":5},{\"set-flag\":\"got-waystation\"}]",
+    "run [{\"give\":[],\"xp\":7}]",
+    "afterScript"
+   ]
+  ],
+  "talks-P.json old-hollis #1 first": [
+   [
+    "face old-hollis down",
+    "say old-hollis/null: Sit, sit. You've the look of a boy who's been told this one wrong. Everybody tells it wrong. I tell it right.",
+    "choose old-hollis/null: {\"text\":\"Sit and listen?\"} [Sit down / Another time] -> 0",
+    "say old-hollis/null {\"skip\":true}: Three hundred years ago, give or take a winter, there was a kingdom called Thornreach, and a dragon called the Cinder King, and the dragon ate the kingdom in a night. You know that bit. Everyone knows that bit. | What they don't know is Sir Cador. | Sir Cador was the king's own champion, the biggest man in Thornreach, with a beard you could hide a goose in. | When the city burned he took the king's sword, the one the dwarves made, Winter's Tooth, and he walked out through the fire with it. Not ran. | Walked. | My grandmother's grandmother saw him go past this very pond. That's why the ducks won't nest on the east bank, she said. Still won't. Go and look. | Seven years he hunted that dragon. Seven years! Up through the Emberscar where the ground still smokes, up to the mountain at the end of the world. | And there, at the mouth of Cindermaw, Sir Cador and the Cinder King had it out. | The dragon breathed, and Cador held up his shield, and the shield melted. The dragon bit, and Cador swung Winter's Tooth, and the blade went into the beast's chest a hand deep. | And the blade broke. Snapped clean in three. The dragon screamed so loud they heard it in Saltmere, and he crawled back down into the mountain to lick his hurt, and he hasn't come out since. | So the lords built a wall across the road, the Cindergate, to keep him in. And Sir Cador? | Some say he died on the mountain. Some say he came home and kept bees. I say he's up there still, standing guard, with three pieces of a sword in his pack. | Is it true? Of course it's true. The dragon part, anyway. The rest I might have improved. | Orwyn's things? Wind like that, lad, everything ends up where it shouldn't. Look where nobody looks.",
+    "run [{\"set-flag\":\"hollis-tale\"}]",
+    "run [{\"give\":[],\"xp\":7}]",
+    "afterScript",
+    "afterScript"
+   ]
+  ],
+  "talks-P.json old-hollis #1 last": [
+   [
+    "face old-hollis down",
+    "say old-hollis/null: Sit, sit. You've the look of a boy who's been told this one wrong. Everybody tells it wrong. I tell it right.",
+    "choose old-hollis/null: {\"text\":\"Sit and listen?\"} [Sit down / Another time] -> 1",
+    "say old-hollis/null: Orwyn's things? Wind like that, lad, everything ends up where it shouldn't. Look where nobody looks.",
+    "run [{\"give\":[],\"xp\":7}]",
+    "afterScript"
+   ]
+  ],
+  "talks-P.json old-hollis #2 first": [
+   [
+    "face old-hollis down",
+    "say old-hollis/null: Sit, sit. You've the look of a boy who's been told this one wrong. Everybody tells it wrong. I tell it right.",
+    "choose old-hollis/null: {\"text\":\"Sit and listen?\"} [Sit down / Another time] -> 0",
+    "say old-hollis/null {\"skip\":true}: Three hundred years ago, give or take a winter, there was a kingdom called Thornreach, and a dragon called the Cinder King, and the dragon ate the kingdom in a night. You know that bit. Everyone knows that bit. | What they don't know is Sir Cador. | Sir Cador was the king's own champion, the biggest man in Thornreach, with a beard you could hide a goose in. | When the city burned he took the king's sword, the one the dwarves made, Winter's Tooth, and he walked out through the fire with it. Not ran. | Walked. | My grandmother's grandmother saw him go past this very pond. That's why the ducks won't nest on the east bank, she said. Still won't. Go and look. | Seven years he hunted that dragon. Seven years! Up through the Emberscar where the ground still smokes, up to the mountain at the end of the world. | And there, at the mouth of Cindermaw, Sir Cador and the Cinder King had it out. | The dragon breathed, and Cador held up his shield, and the shield melted. The dragon bit, and Cador swung Winter's Tooth, and the blade went into the beast's chest a hand deep. | And the blade broke. Snapped clean in three. The dragon screamed so loud they heard it in Saltmere, and he crawled back down into the mountain to lick his hurt, and he hasn't come out since. | So the lords built a wall across the road, the Cindergate, to keep him in. And Sir Cador? | Some say he died on the mountain. Some say he came home and kept bees. I say he's up there still, standing guard, with three pieces of a sword in his pack. | Is it true? Of course it's true. The dragon part, anyway. The rest I might have improved. | Orwyn's been hollering for you, lad. Go on.",
+    "run [{\"set-flag\":\"hollis-tale\"}]",
+    "run [{\"give\":[],\"xp\":7}]",
+    "afterScript",
+    "afterScript"
+   ]
+  ],
+  "talks-P.json old-hollis #2 last": [
+   [
+    "face old-hollis down",
+    "say old-hollis/null: Sit, sit. You've the look of a boy who's been told this one wrong. Everybody tells it wrong. I tell it right.",
+    "choose old-hollis/null: {\"text\":\"Sit and listen?\"} [Sit down / Another time] -> 1",
+    "say old-hollis/null: Orwyn's been hollering for you, lad. Go on.",
+    "run [{\"give\":[],\"xp\":7}]",
+    "afterScript"
+   ]
+  ],
+  "talks-P.json old-hollis #3 first": [
+   [
+    "face old-hollis down",
+    "choose old-hollis/null: Back again? Most folk can't sit through it once. [Tell me the story again? / Another time] -> 0",
+    "say old-hollis/null {\"skip\":true}: Three hundred years ago, give or take a winter, there was a kingdom called Thornreach, and a dragon called the Cinder King, and the dragon ate the kingdom in a night. You know that bit. Everyone knows that bit. | What they don't know is Sir Cador. | Sir Cador was the king's own champion, the biggest man in Thornreach, with a beard you could hide a goose in. | When the city burned he took the king's sword, the one the dwarves made, Winter's Tooth, and he walked out through the fire with it. Not ran. | Walked. | My grandmother's grandmother saw him go past this very pond. That's why the ducks won't nest on the east bank, she said. Still won't. Go and look. | Seven years he hunted that dragon. Seven years! Up through the Emberscar where the ground still smokes, up to the mountain at the end of the world. | And there, at the mouth of Cindermaw, Sir Cador and the Cinder King had it out. | The dragon breathed, and Cador held up his shield, and the shield melted. The dragon bit, and Cador swung Winter's Tooth, and the blade went into the beast's chest a hand deep. | And the blade broke. Snapped clean in three. The dragon screamed so loud they heard it in Saltmere, and he crawled back down into the mountain to lick his hurt, and he hasn't come out since. | So the lords built a wall across the road, the Cindergate, to keep him in. And Sir Cador? | Some say he died on the mountain. Some say he came home and kept bees. I say he's up there still, standing guard, with three pieces of a sword in his pack. | Is it true? Of course it's true. The dragon part, anyway. The rest I might have improved. | Orwyn's been hollering for you, lad. Go on.",
+    "run [{\"give\":[],\"xp\":7}]",
+    "afterScript"
+   ]
+  ],
+  "talks-P.json old-hollis #3 last": [
+   [
+    "face old-hollis down",
+    "choose old-hollis/null: Back again? Most folk can't sit through it once. [Tell me the story again? / Another time] -> 1",
+    "say old-hollis/null: Orwyn's been hollering for you, lad. Go on.",
+    "run [{\"give\":[],\"xp\":7}]",
+    "afterScript"
+   ]
+  ],
+  "talks-P.json old-hollis #4 first": [
+   [
+    "face old-hollis down",
+    "run [{\"say\":[\"Bells don't ring themselves, lad. Not that one.\"],\"who\":\"old-hollis\",\"mood\":null}]",
+    "run [{\"give\":[],\"xp\":7}]",
+    "afterScript"
+   ]
+  ],
+  "talks-P.json old-hollis #4 last": [
+   [
+    "face old-hollis down",
+    "run [{\"say\":[\"Bells don't ring themselves, lad. Not that one.\"],\"who\":\"old-hollis\",\"mood\":null}]",
+    "run [{\"give\":[],\"xp\":7}]",
+    "afterScript"
+   ]
+  ],
+  "talks-P.json old-hollis #5 first": [
+   [
+    "face old-hollis down",
+    "run [{\"say\":[\"Still hunting Orwyn's things? Think like the wind, lad. Where would you drop a thing you'd stolen?\"],\"who\":\"old-hollis\",\"mood\":null}]",
+    "run [{\"give\":[],\"xp\":7}]",
+    "afterScript"
+   ]
+  ],
+  "talks-P.json old-hollis #5 last": [
+   [
+    "face old-hollis down",
+    "run [{\"say\":[\"Still hunting Orwyn's things? Think like the wind, lad. Where would you drop a thing you'd stolen?\"],\"who\":\"old-hollis\",\"mood\":null}]",
+    "run [{\"give\":[],\"xp\":7}]",
+    "afterScript"
+   ]
+  ],
+  "talks-P.json orwyn #0 first": [
+   [
+    "face orwyn down",
+    "run [{\"say\":[\"The mill wheel? Your father mended that paddle the summer before he left.\",\"Stood up to his waist in the race all afternoon, swearing at it. I never saw him happier.\"],\"who\":\"orwyn\",\"mood\":null},{\"give\":[],\"xp\":5},{\"set-flag\":\"got-mill\"}]",
+    "run [{\"give\":[],\"xp\":7}]",
+    "afterScript"
+   ]
+  ],
+  "talks-P.json orwyn #0 last": [
+   [
+    "face orwyn down",
+    "run [{\"say\":[\"The mill wheel? Your father mended that paddle the summer before he left.\",\"Stood up to his waist in the race all afternoon, swearing at it. I never saw him happier.\"],\"who\":\"orwyn\",\"mood\":null},{\"give\":[],\"xp\":5},{\"set-flag\":\"got-mill\"}]",
+    "run [{\"give\":[],\"xp\":7}]",
+    "afterScript"
+   ]
+  ],
+  "talks-P.json orwyn #1 first": [
+   [
+    "face orwyn down",
+    "run [{\"say\":[\"You've been staring at the pond. Old Pike, is it?\",\"He was old when I was your age. Took a duck clean off the water the summer you were born.\",\"Leave him be, lad. Some things here are older than the rest of us.\"],\"who\":\"orwyn\",\"mood\":null},{\"give\":[],\"xp\":5},{\"set-flag\":\"got-pond\"}]",
+    "run [{\"give\":[],\"xp\":7}]",
+    "afterScript"
+   ]
+  ],
+  "talks-P.json orwyn #1 last": [
+   [
+    "face orwyn down",
+    "run [{\"say\":[\"You've been staring at the pond. Old Pike, is it?\",\"He was old when I was your age. Took a duck clean off the water the summer you were born.\",\"Leave him be, lad. Some things here are older than the rest of us.\"],\"who\":\"orwyn\",\"mood\":null},{\"give\":[],\"xp\":5},{\"set-flag\":\"got-pond\"}]",
+    "run [{\"give\":[],\"xp\":7}]",
+    "afterScript"
+   ]
+  ],
+  "talks-P.json orwyn #2 first": [
+   [
+    "face orwyn down",
+    "run [{\"say\":[\"All three. You're quicker than your father was at your age.\",\"Keep the draught. You'll need it more than I will. The shield's mine; it's seen enough.\",\"And the key. Your father's chest, by your bed. He told me: \\\"When Rowan can find his way round the village without falling in the pond, give it to him.\\\"\",\"Go on. Open it.\"],\"who\":\"orwyn\",\"mood\":null},{\"give\":[\"brass-key\",\"moonpetal-draught\"],\"xp\":25,\"line\":\"Rowan received [the Brass Key and a Moonpetal Draught].\"},{\"quest\":\"lost-things\",\"to\":\"done\"}]",
+    "run [{\"give\":[],\"xp\":7}]",
+    "afterScript"
+   ]
+  ],
+  "talks-P.json orwyn #2 last": [
+   [
+    "face orwyn down",
+    "run [{\"say\":[\"All three. You're quicker than your father was at your age.\",\"Keep the draught. You'll need it more than I will. The shield's mine; it's seen enough.\",\"And the key. Your father's chest, by your bed. He told me: \\\"When Rowan can find his way round the village without falling in the pond, give it to him.\\\"\",\"Go on. Open it.\"],\"who\":\"orwyn\",\"mood\":null},{\"give\":[\"brass-key\",\"moonpetal-draught\"],\"xp\":25,\"line\":\"Rowan received [the Brass Key and a Moonpetal Draught].\"},{\"quest\":\"lost-things\",\"to\":\"done\"}]",
+    "run [{\"give\":[],\"xp\":7}]",
+    "afterScript"
+   ]
+  ],
+  "talks-P.json orwyn #3 first": [
+   [
+    "face orwyn down",
+    "run [{\"say\":[\"Rowan, lad. Good, you're up.\",\"I had a bad night of it. The wind took my things clean across the village: my old oak shield, a moonpetal draught, and a little brass key.\",\"The key matters most. It was your father's. He left it with me, for the day you were ready.\",\"Fetch me all three, and we'll see if that day is today.\"],\"who\":\"orwyn\",\"mood\":null},{\"quest\":\"lost-things\",\"to\":\"advance\"}]",
+    "run [{\"give\":[],\"xp\":7}]",
+    "afterScript"
+   ]
+  ],
+  "talks-P.json orwyn #3 last": [
+   [
+    "face orwyn down",
+    "run [{\"say\":[\"Rowan, lad. Good, you're up.\",\"I had a bad night of it. The wind took my things clean across the village: my old oak shield, a moonpetal draught, and a little brass key.\",\"The key matters most. It was your father's. He left it with me, for the day you were ready.\",\"Fetch me all three, and we'll see if that day is today.\"],\"who\":\"orwyn\",\"mood\":null},{\"quest\":\"lost-things\",\"to\":\"advance\"}]",
+    "run [{\"give\":[],\"xp\":7}]",
+    "afterScript"
+   ]
+  ],
+  "talks-P.json orwyn #4 first": [
+   [
+    "face orwyn down",
+    "run [{\"say\":[\"Morning, lad. You heard it too, then.\",\"The fish can wait. Elder Maren's been asking for you.\"],\"who\":\"orwyn\",\"mood\":null}]",
+    "run [{\"give\":[],\"xp\":7}]",
+    "afterScript"
+   ]
+  ],
+  "talks-P.json orwyn #4 last": [
+   [
+    "face orwyn down",
+    "run [{\"say\":[\"Morning, lad. You heard it too, then.\",\"The fish can wait. Elder Maren's been asking for you.\"],\"who\":\"orwyn\",\"mood\":null}]",
+    "run [{\"give\":[],\"xp\":7}]",
+    "afterScript"
+   ]
+  ],
+  "talks-P.json orwyn #5 first": [
+   [
+    "face orwyn down",
+    "choose orwyn/null: Your father's chest, lad. Whatever is in it, he meant it for you. [Tell me about my father / I'm going] -> 0",
+    "say orwyn/null: He was the best tracker the Greenway had. Quiet man. Stubborn. Like you. He'll be back. You'll see. | He packed that chest the night before he left. Wouldn't tell me what was in it.",
+    "run [{\"set-flag\":\"asked-father\"}]",
+    "run [{\"give\":[],\"xp\":7}]",
+    "afterScript",
+    "choose orwyn/null: Your father's chest, lad. Whatever is in it, he meant it for you. [Anything more about him? / I'm going] -> 0",
+    "choose orwyn/null: Whatever he wanted you to have, lad, he put in that chest. Not in me. [Anything more about him? / I'm going] -> 0",
+    "choose orwyn/null: Whatever he wanted you to have, lad, he put in that chest. Not in me. [Anything more about him? / I'm going] -> 0",
+    "choose orwyn/null: Whatever he wanted you to have, lad, he put in that chest. Not in me. [Anything more about him? / I'm going] -> 0",
+    "choose orwyn/null: Whatever he wanted you to have, lad, he put in that chest. Not in me. [Anything more about him? / I'm going] -> 0",
+    "choose orwyn/null: Whatever he wanted you to have, lad, he put in that chest. Not in me. [Anything more about him? / I'm going] -> 0",
+    "choose orwyn/null: Whatever he wanted you to have, lad, he put in that chest. Not in me. [Anything more about him? / I'm going] -> 0",
+    "choose orwyn/null: Whatever he wanted you to have, lad, he put in that chest. Not in me. [Anything more about him? / I'm going] -> 0",
+    "choose orwyn/null: Whatever he wanted you to have, lad, he put in that chest. Not in me. [Anything more about him? / I'm going] -> 0",
+    "choose orwyn/null: Whatever he wanted you to have, lad, he put in that chest. Not in me. [Anything more about him? / I'm going] -> 1",
+    "afterScript"
+   ]
+  ],
+  "talks-P.json orwyn #5 last": [
+   [
+    "face orwyn down",
+    "choose orwyn/null: Your father's chest, lad. Whatever is in it, he meant it for you. [Tell me about my father / I'm going] -> 1",
+    "run [{\"give\":[],\"xp\":7}]",
+    "afterScript"
+   ]
+  ],
+  "talks-P.json orwyn #6 first": [
+   [
+    "face orwyn down",
+    "choose orwyn/null: How are you getting on, lad? [Any idea where they went? / Tell me about my father / I'll keep looking] -> 0",
+    "say orwyn/null: If I knew that, I'd have fetched them myself.",
+    "choose orwyn/null: The wind went every which way last night. Try the edges of the village, where things fetch up. [Nothing else to go on? / Tell me about my father / I'll keep looking] -> 0",
+    "say orwyn/null: The edges, lad. Where the wind drops things.",
+    "choose orwyn/null: Look low, by the water. And look up, too. The wind doesn't only blow along the ground. [Nothing else to go on? / Tell me about my father / I'll keep looking] -> 0",
+    "say orwyn/null: The edges, lad. Where the wind drops things.",
+    "choose orwyn/null: Look low, by the water. And look up, too. The wind doesn't only blow along the ground. [Nothing else to go on? / Tell me about my father / I'll keep looking] -> 0",
+    "say orwyn/null: The edges, lad. Where the wind drops things.",
+    "choose orwyn/null: Look low, by the water. And look up, too. The wind doesn't only blow along the ground. [Nothing else to go on? / Tell me about my father / I'll keep looking] -> 0",
+    "say orwyn/null: The edges, lad. Where the wind drops things.",
+    "choose orwyn/null: Look low, by the water. And look up, too. The wind doesn't only blow along the ground. [Nothing else to go on? / Tell me about my father / I'll keep looking] -> 0",
+    "say orwyn/null: The edges, lad. Where the wind drops things.",
+    "choose orwyn/null: Look low, by the water. And look up, too. The wind doesn't only blow along the ground. [Nothing else to go on? / Tell me about my father / I'll keep looking] -> 0",
+    "say orwyn/null: The edges, lad. Where the wind drops things.",
+    "choose orwyn/null: Look low, by the water. And look up, too. The wind doesn't only blow along the ground. [Nothing else to go on? / Tell me about my father / I'll keep looking] -> 0",
+    "say orwyn/null: The edges, lad. Where the wind drops things.",
+    "choose orwyn/null: Look low, by the water. And look up, too. The wind doesn't only blow along the ground. [Nothing else to go on? / Tell me about my father / I'll keep looking] -> 0",
+    "say orwyn/null: The edges, lad. Where the wind drops things.",
+    "choose orwyn/null: Look low, by the water. And look up, too. The wind doesn't only blow along the ground. [Nothing else to go on? / Tell me about my father / I'll keep looking] -> 0",
+    "say orwyn/null: The edges, lad. Where the wind drops things.",
+    "choose orwyn/null: Look low, by the water. And look up, too. The wind doesn't only blow along the ground. [Nothing else to go on? / Tell me about my father / I'll keep looking] -> 2",
+    "say orwyn/null: Good lad.",
+    "run [{\"give\":[],\"xp\":7}]",
+    "afterScript"
+   ]
+  ],
+  "talks-P.json orwyn #6 last": [
+   [
+    "face orwyn down",
+    "choose orwyn/null: How are you getting on, lad? [Any idea where they went? / Tell me about my father / I'll keep looking] -> 2",
+    "say orwyn/null: Good lad.",
+    "run [{\"give\":[],\"xp\":7}]",
+    "afterScript"
+   ]
+  ]
+ }
+}

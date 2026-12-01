@@ -1,0 +1,58 @@
+{
+ "note": "Frozen 1 Dec for card V2PE step 942: the talks and quests of the sample game's pack (test/sample-game/data/story/S.json); the input of the recorded talks (talks-recorded.json).",
+ "talks": {
+  "keeper-wren": [
+   {
+    "when": "stage:sample-errand:2",
+    "greet": [
+     "My parcel! Give it here, and mind the wax.",
+     "That is all I needed. Go well."
+    ],
+    "do": [
+     {
+      "give": [],
+      "gold": 5,
+      "xp": 20
+     },
+     {
+      "quest": "sample-errand",
+      "to": "done"
+     }
+    ]
+   },
+   {
+    "when": "stage:sample-errand:0",
+    "greet": [
+     "Tamsin. A parcel came for me and they left it down on the shore.",
+     "Fetch it for me? The rats are bold out there."
+    ],
+    "do": [
+     {
+      "quest": "sample-errand",
+      "to": "advance"
+     }
+    ]
+   },
+   {
+    "when": "stage:sample-errand:1",
+    "greet": [
+     "The parcel is down on the shore, through the door behind you."
+    ]
+   },
+   {
+    "when": "done:sample-errand",
+    "greet": [
+     "The lighthouse is quiet again. Thank you, Tamsin."
+    ]
+   }
+  ]
+ },
+ "quests": {
+  "sample-errand": {
+   "name": "The Keeper's Errand",
+   "kind": "side",
+   "chapter": "S",
+   "giver": "keeper-wren"
+  }
+ }
+}

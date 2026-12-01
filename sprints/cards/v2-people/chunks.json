@@ -1,0 +1,101 @@
+[
+ {
+  "id": "chunk-940",
+  "file": "chunk-940.md",
+  "feature": "engine-v2",
+  "integration": false,
+  "title": "core/wander.js (new): where a wandering person may step next, and its own seed",
+  "touches": [
+   "core/wander.js"
+  ],
+  "test": "node plans/v2-people/tests/step-940.mjs"
+ },
+ {
+  "id": "chunk-941",
+  "file": "chunk-941.md",
+  "feature": "engine-v2",
+  "integration": false,
+  "title": "core/story.js: placesOn passes a place's face and walk, each only when the entry gives it",
+  "touches": [
+   "core/story.js"
+  ],
+  "test": "node plans/v2-people/tests/step-940.mjs && node plans/v2-people/tests/step-941.mjs"
+ },
+ {
+  "id": "chunk-942",
+  "file": "chunk-942.md",
+  "feature": "engine-v2",
+  "integration": false,
+  "title": "systems/converse.js (new): the talk with a person, moved out of the walk, and a place's face",
+  "touches": [
+   "systems/converse.js"
+  ],
+  "test": "node plans/v2-people/tests/step-940.mjs && node plans/v2-people/tests/step-941.mjs && node plans/v2-people/tests/step-942.mjs"
+ },
+ {
+  "id": "chunk-943",
+  "file": "chunk-943.md",
+  "feature": "engine-v2",
+  "integration": false,
+  "title": "systems/people.js (new): a place is a spawn point; the wanderers' loop, settle, moving",
+  "touches": [
+   "systems/people.js"
+  ],
+  "test": "node plans/v2-people/tests/step-940.mjs && node plans/v2-people/tests/step-941.mjs && node plans/v2-people/tests/step-942.mjs && node plans/v2-people/tests/step-943.mjs"
+ },
+ {
+  "id": "chunk-944",
+  "file": "chunk-944.md",
+  "feature": "engine-v2",
+  "integration": false,
+  "title": "systems/walk.js: the places through engine.people; A on a person settles, then talkTo",
+  "touches": [
+   "systems/walk.js"
+  ],
+  "test": "node plans/v2-people/tests/step-940.mjs && node plans/v2-people/tests/step-941.mjs && node plans/v2-people/tests/step-942.mjs && node plans/v2-people/tests/step-943.mjs && node plans/v2-people/tests/step-944.mjs"
+ },
+ {
+  "id": "chunk-945",
+  "file": "chunk-945.md",
+  "feature": "engine-v2",
+  "integration": false,
+  "title": "main.js: engine.people, made before the walk",
+  "touches": [
+   "main.js"
+  ],
+  "test": "node plans/v2-people/tests/step-940.mjs && node plans/v2-people/tests/step-941.mjs && node plans/v2-people/tests/step-942.mjs && node plans/v2-people/tests/step-943.mjs && node plans/v2-people/tests/step-944.mjs && node plans/v2-people/tests/step-945.mjs"
+ },
+ {
+  "id": "chunk-946",
+  "file": "chunk-946.md",
+  "feature": "engine-v2",
+  "integration": false,
+  "title": "hook.js: where(who), and idle false while a wanderer steps",
+  "touches": [
+   "hook.js"
+  ],
+  "test": "node plans/v2-people/tests/step-940.mjs && node plans/v2-people/tests/step-941.mjs && node plans/v2-people/tests/step-942.mjs && node plans/v2-people/tests/step-943.mjs && node plans/v2-people/tests/step-944.mjs && node plans/v2-people/tests/step-945.mjs && node plans/v2-people/tests/step-946.mjs"
+ },
+ {
+  "id": "chunk-947",
+  "file": "chunk-947.md",
+  "feature": "engine-v2",
+  "integration": false,
+  "title": "core/schema.json: a place's face and walk, the cast's wander",
+  "touches": [
+   "core/schema.json"
+  ],
+  "test": "node plans/v2-people/tests/step-940.mjs && node plans/v2-people/tests/step-941.mjs && node plans/v2-people/tests/step-942.mjs && node plans/v2-people/tests/step-943.mjs && node plans/v2-people/tests/step-944.mjs && node plans/v2-people/tests/step-945.mjs && node plans/v2-people/tests/step-946.mjs && node plans/v2-people/tests/step-947.mjs"
+ },
+ {
+  "id": "chunk-948",
+  "file": "chunk-948.md",
+  "feature": "engine-v2",
+  "integration": false,
+  "title": "test/data-check.mjs: a place's face and walk, the cast's wander, each fault naming the place",
+  "touches": [
+   "test/data-check.mjs"
+  ],
+  "test": "node plans/v2-people/tests/step-940.mjs && node plans/v2-people/tests/step-941.mjs && node plans/v2-people/tests/step-942.mjs && node plans/v2-people/tests/step-943.mjs && node plans/v2-people/tests/step-944.mjs && node plans/v2-people/tests/step-945.mjs && node plans/v2-people/tests/step-946.mjs && node plans/v2-people/tests/step-947.mjs && node plans/v2-people/tests/step-948.mjs"
+ }
+]

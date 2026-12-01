@@ -1699,5 +1699,29 @@
   "retries": 0,
   "stop_on_fail": true,
   "start_dir": "/home/moralec/Work/CinderKing/game-v2"
+ },
+ {
+  "round": "V2PE",
+  "folder": "v2-people",
+  "steps": [
+   940,
+   941,
+   942,
+   943,
+   944,
+   945,
+   946,
+   947,
+   948
+  ],
+  "needs": [
+   "V2DU"
+  ],
+  "check": "node plans/v2-people/tests/step-940.mjs && node plans/v2-people/tests/step-941.mjs && node plans/v2-people/tests/step-942.mjs && node plans/v2-people/tests/step-943.mjs && node plans/v2-people/tests/step-944.mjs && node plans/v2-people/tests/step-945.mjs && node plans/v2-people/tests/step-946.mjs && node plans/v2-people/tests/step-947.mjs && node plans/v2-people/tests/step-948.mjs",
+  "cap": 210,
+  "theme": "engine-v2",
+  "retries": 0,
+  "stop_on_fail": true,
+  "start_dir": "/home/moralec/Work/CinderKing/game-v2"
  }
 ]

@@ -1,0 +1,50 @@
+{
+ "note": "Frozen 1 Dec for card V2PE step 941: the places of CinderKing's Prologue pack (cinderking/data/story/P.json).",
+ "places": [
+  {
+   "who": "orwyn",
+   "when": [
+    "storm-night",
+    "not:morning"
+   ],
+   "at": null
+  },
+  {
+   "who": "orwyn",
+   "at": "brindlemere#pond-bench",
+   "facing": "down"
+  },
+  {
+   "who": "elder-maren",
+   "when": "morning",
+   "at": "maren-cottage#maren-desk",
+   "facing": "down"
+  },
+  {
+   "who": "elder-maren",
+   "at": "brindlemere#maren-door",
+   "facing": "down"
+  },
+  {
+   "who": "pella-thrushcombe",
+   "when": "stage:cellar-rats:0",
+   "at": "brindlemere#pella-well",
+   "facing": "left"
+  },
+  {
+   "who": "pella-thrushcombe",
+   "at": "brass-kettle#bar",
+   "facing": "down"
+  },
+  {
+   "who": "mabel-fenn",
+   "at": "fenn-store#counter",
+   "facing": "down"
+  },
+  {
+   "who": "old-hollis",
+   "at": "brindlemere#hollis-bench",
+   "facing": "down"
+  }
+ ]
+}

@@ -19,13 +19,18 @@ try {
   must(/loadContent\([^;]*contentOptions\([^;]*\)\s*\)/.test(src), 'start() does not pass contentOptions(...) to loadContent');
   must(/reportWarnings\(\s*content\.warnings\s*,[^;]*console\.warn[^;]*SCHEMA_CONFIG\.SCHEMA_WARN_SHOW\s*\)/.test(src), 'start() does not hand content.warnings to reportWarnings with console.warn and SCHEMA_CONFIG.SCHEMA_WARN_SHOW');
   must(!/fetch\([^)]*schema/.test(src), 'main.js fetches the schema (it must import it)');
-  // the bundle builds, with the schema inside
-  const out = fs.mkdtempSync(path.join(os.tmpdir(), 'step-932-'));
-  const r = spawnSync(process.execPath, ['build.mjs', '--content', 'test/sample-game', '--bundle-only', '--out', out], { encoding: 'utf8' });
-  must(r.status === 0, `build.mjs --bundle-only fails: ${(r.stderr || r.stdout || '').split('\n').slice(0, 3).join(' | ')}`);
-  const js = path.join(out, 'dist', 'game.js');
-  must(fs.existsSync(js) && /needs:\s*\[\s*"quest",\s*"to"\s*\]/.test(fs.readFileSync(js, 'utf8')), 'dist/game.js does not hold the schema');
-  fs.rmSync(out, { recursive: true, force: true });
+  // the bundle builds, with the schema inside; only where esbuild is found as build.mjs finds it ($ESBUILD, else node_modules):
+  // the runner's build folder has no node_modules, and the landing pipeline's laid-out run, which has it, checks the bundle
+  const esb = [process.env.ESBUILD, path.resolve('node_modules/.bin/esbuild')].find((f) => f && fs.existsSync(f));
+  if (!esb) console.log('step-932: no esbuild here; the bundle part is skipped (checked after landing)');
+  else {
+    const out = fs.mkdtempSync(path.join(os.tmpdir(), 'step-932-'));
+    const r = spawnSync(process.execPath, ['build.mjs', '--content', 'test/sample-game', '--bundle-only', '--out', out], { encoding: 'utf8' });
+    must(r.status === 0, `build.mjs --bundle-only fails: ${(r.stderr || r.stdout || '').split('\n').slice(0, 3).join(' | ')}`);
+    const js = path.join(out, 'dist', 'game.js');
+    must(fs.existsSync(js) && /needs:\s*\[\s*"quest",\s*"to"\s*\]/.test(fs.readFileSync(js, 'utf8')), 'dist/game.js does not hold the schema');
+    fs.rmSync(out, { recursive: true, force: true });
+  }
 } catch (e) { failed++; console.log(`FAIL step-932: threw ${e && e.stack ? e.stack.split('\n').slice(0, 2).join(' ') : e}`); }
 console.log(failed ? `step-932: ${failed} check(s) failed` : 'step-932: all checks pass');
 process.exit(failed ? 1 : 0);

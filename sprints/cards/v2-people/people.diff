@@ -1,0 +1,638 @@
+--- /dev/null
++++ b/core/wander.js
+@@ -0,0 +1,74 @@
++/** core/wander.js – where a wandering person may step next (step 940, design behaviour-pieces D6). */
++
++// After Tuxemon's `char_wander` (tuxemon.md:322): when it is time to move, one of the free cells next to the person is drawn at random;
++// with none free, the person stays. As in Tuxemon, the wander is held inside a box, here a zone of the map (Tiled zones). Pure: no
++// engine, no drawing; systems/people.js gives it the cells, the free test and the random numbers, and makes the step.
++// The seed of a wanderer's random numbers is its own (`seedFor`), never the game's, so the battle rolls do not change and a run repeats.
++
++// The four ways, in the order the candidates are counted (a fixed order: the same seed gives the same steps).
++const WAYS = Object.freeze([['up', 0, -1], ['down', 0, 1], ['left', -1, 0], ['right', 1, 0]]);
++
++/**
++ * The seed of one wanderer: the 32-bit FNV-1a hash of the text `<map id>#<who>` (its UTF-8 bytes).
++ * @param {string} mapId
++ * @param {string} who
++ * @returns {number} a whole number, 0 .. 2^32 - 1
++ */
++export function seedFor(mapId, who) {
++  const bytes = new TextEncoder().encode(String(mapId) + '#' + String(who));
++  let h = 0x811c9dc5;
++  for (const b of bytes) {
++    h ^= b;
++    h = Math.imul(h, 0x01000193) >>> 0;
++  }
++  return h >>> 0;
++}
++
++/**
++ * The cells of a zone of a parsed map (core/tiled.js: zones[name] is a list of rectangles), each once, row by row.
++ * Throws naming the map and the zone when the map has no such zone.
++ * @returns {Array<{x:number,y:number}>}
++ */
++export function zoneCells(map, name) {
++  const rects = (map.zones || {})[name];
++  if (!rects) throw new Error('map "' + map.id + '" has no zone "' + name + '"');
++  const seen = new Set();
++  const out = [];
++  for (const r of rects) {
++    for (let y = r.y0; y <= r.y1; y++) {
++      for (let x = r.x0; x <= r.x1; x++) {
++        const k = x + ',' + y;
++        if (!seen.has(k)) { seen.add(k); out.push({ x, y }); }
++      }
++    }
++  }
++  return out;
++}
++
++/**
++ * The way a wanderer steps now, or null when it stays.
++ * A step goes only to a cell of the zone that `isFree(x, y)` allows (the caller's test: walkable, nobody there, no door or exit),
++ * never onto the hero's cell and never onto the cell the hero faces; a wanderer on the cell the hero faces does not step out of it.
++ * @param {{x:number,y:number}} me – where the wanderer stands
++ * @param {Array<{x:number,y:number}>} zoneCells – the cells it may stand on
++ * @param {(x:number, y:number) => boolean} isFree
++ * @param {{x:number,y:number}|null} heroCell – the hero's cell (while he walks, the cell he is walking to)
++ * @param {{x:number,y:number}|null} facedCell – the cell the hero faces
++ * @param {{int:(n:number)=>number}} rng – the wanderer's own random numbers (core/rng.js)
++ * @returns {'up'|'down'|'left'|'right'|null}
++ */
++export function nextStep(me, zoneCells, isFree, heroCell, facedCell, rng) {
++  const same = (c, x, y) => !!c && c.x === x && c.y === y;
++  if (same(facedCell, me.x, me.y)) return null;
++  const inZone = new Set(zoneCells.map((c) => c.x + ',' + c.y));
++  const ways = [];
++  for (const [way, dx, dy] of WAYS) {
++    const x = me.x + dx, y = me.y + dy;
++    if (!inZone.has(x + ',' + y)) continue;
++    if (same(heroCell, x, y) || same(facedCell, x, y)) continue;
++    if (!isFree(x, y)) continue;
++    ways.push(way);
++  }
++  if (ways.length === 0) return null;
++  return ways[rng.int(ways.length)];
++}
+--- a/core/story.js
++++ b/core/story.js
+@@ -106,6 +106,9 @@
+  * `spot` is the part after `#` in `at`.
+  * `facing` defaults to `'down'`, `pose` defaults to `null`.
+  * A person whose first true entry has `at: null` is on no map.
++ * The entry's `face` (`'hero'` or `'keep'`: whether they turn to the hero when spoken to) and `walk` (`{wander: <zone>}`) are
++ * passed on as written, each only when the entry gives it (step 941, design behaviour-pieces D5, D6; systems/converse.js and
++ * systems/people.js read them, and take `'hero'` and no walk when they are not there).
+  */
+ export function placesOn(pack, mapId, state) {
+   const list = pack.places;
+@@ -126,7 +129,9 @@
+       who: p.who,
+       spot: at.slice(hash + 1),
+       facing: p.facing ?? 'down',
+-      pose: p.pose ?? null
++      pose: p.pose ?? null,
++      ...(p.face !== undefined ? { face: p.face } : {}),
++      ...(p.walk !== undefined ? { walk: p.walk } : {})
+     });
+   }
+   return out;
+--- /dev/null
++++ b/systems/converse.js
+@@ -0,0 +1,105 @@
++/** systems/converse.js – a talk with a person, after A on them (step 942, design behaviour-pieces D5). */
++
++// The talk flow of the walk's A handler, moved here unchanged (it was systems/walk.js's, steps 540-915), plus the person's `face`:
++// a place entry may say `face: "keep"`, and that person does not turn to the hero (Solarus's NPC subtype 0, solarus.md:258; `"hero"`,
++// the default when the entry says nothing, is subtype 1, who turns). Not systems/talk.js, which is the talk box.
++// talkTo(engine, who, {afterScript, first}): `afterScript` is the walk's own (run after each script and at the end, where the walk ran
++// it); `first(kind, id)` names the first talk to the walk, which gives its XP in afterScript (step 915).
++
++import { placesOn, talkFor, lineFor, repliesFor } from '../core/story.js';
++import { turn, setTurn, markAsked } from '../core/state.js';
++
++/**
++ * How the person stands when spoken to: their place entry's `face` on the current map, else `"hero"`.
++ * @returns {'hero'|'keep'}
++ */
++export function faceOf(engine, who) {
++  const map = engine.map && engine.map.current();
++  if (!map) return 'hero';
++  const entry = placesOn(engine.content.pack, map.id, engine.state).find((p) => p.who === who);
++  return entry && entry.face ? entry.face : 'hero';
++}
++
++/**
++ * Talk to a person: they turn to the hero (unless their place says `face: "keep"`), then their first true talk runs.
++ * @param {object} engine – content, state, actors, talk, runner, map
++ * @param {string} who – the person's id
++ * @param {{afterScript: () => Promise<void>, first: (kind: string, id: string) => void}} hooks
++ * @returns {Promise<void>}
++ */
++export async function talkTo(engine, who, { afterScript, first }) {
++  const heroId = engine.content.cast.hero.id;
++  const pack = engine.content.pack;
++  const state = engine.state;
++  // 1. Turn to face the hero (opposite of his facing), unless the place keeps their facing
++  const hero = engine.actors.where(heroId);
++  const opposite = { up: 'down', down: 'up', left: 'right', right: 'left' }[hero.facing];
++  if (faceOf(engine, who) !== 'keep') engine.actors.face(who, opposite);
++  // 2. Their first true talk
++  const t = talkFor(pack, who, state);
++  if (!t) return;
++  first('person', who);
++  // 3. Plain lines (turn: true): one page per press
++  if (t.turn) {
++    const { page, mood, next } = lineFor(t, turn(state, who));
++    setTurn(state, who, next);
++    await engine.runner.run([{ say: [page], who, mood }]);
++    await afterScript();
++    return;
++  }
++  // 4. No replies: greeting + do
++  if (!t.replies || t.replies.length === 0) {
++    const script = [{ say: t.greet, who, mood: t.mood ?? null }];
++    if (t.do) { script.push(...t.do); }
++    await engine.runner.run(script);
++    await afterScript();
++    return;
++  }
++  // 5. Replies: loop until leave or no shown replies
++  let pages = t.greet;
++  let mood = t.mood ?? null;
++  while (true) {
++    const shown = repliesFor(t, state, pack.quests);
++    if (shown.length === 0) {
++      await engine.talk.say(pages, who, mood);
++      break;
++    }
++    if (pages.length > 1) {
++      await engine.talk.say(pages.slice(0, -1), who, mood);
++    }
++    const ask = pages.length > 0 ? pages[pages.length - 1] : null;
++    const i = await engine.talk.choose(ask, shown.map((r) => r.say), who, mood);
++    const r = shown[i];
++    // Mark the reply asked if it has an id and once or then (step 823).
++    if (typeof r.id === 'string' && (r.once || r.then)) {
++      markAsked(state, r.id);
++    }
++    if (r.leave || r.do) {
++      let sayResult;
++      if (r.pages && r.pages.length > 0) {
++        sayResult = r.skip
++          ? await engine.talk.say(r.pages, who, r.mood ?? null, {skip: true})
++          : await engine.talk.say(r.pages, who, r.mood ?? null);
++      }
++      if (r.skip && sayResult === false) {
++        break;
++      }
++      if (r.do) {
++        await engine.runner.run(r.do);
++        await afterScript();
++      }
++      if (r.leave) break;
++      pages = [t.greet[t.greet.length - 1]];
++      mood = t.mood ?? null;
++    } else {
++      if (r.pages && r.pages.length > 0) {
++        pages = r.pages;
++        mood = r.mood ?? null;
++      } else {
++        pages = [t.greet[t.greet.length - 1]];
++        mood = t.mood ?? null;
++      }
++    }
++  }
++  await afterScript();
++}
+--- /dev/null
++++ b/systems/people.js
+@@ -0,0 +1,164 @@
++/** systems/people.js – the people of the map: put where their places say, and the wanderers' steps (step 943, design behaviour-pieces D6, D7). */
++
++// A place is a spawn point (Solarus: the map file makes an entity at its spot when the map loads, and after that its position is its
++// own; Tuxemon: `create_npc` at map load, `char_wander` moves the live NPC, the save holds no map objects). So:
++// - a standing person (no `walk`) is put where the place says on every apply, as actors.setPlaces always did (after a talk they turn
++//   back to the place's facing);
++// - a wanderer (`walk: {wander: <zone>}`, Tuxemon's `char_wander`) is put on the place's spot only when new on the map, when the place
++//   entry differs from the one last applied, or on entering the map; otherwise they keep their live cell and facing;
++// - a person with no true entry leaves, as before. Where a wanderer stands is not saved.
++// A wanderer waits a pause drawn from cast.json `wander.pause_ms: [min, max]`, then steps one cell (config.js WALK_MS) to a free cell of
++// its zone (core/wander.js), with its own random numbers (seed: core/wander.js seedFor), never the game's. It steps only while the hero
++// walks freely: not while the walk is busy, a script runs, or another mode (a page, a talk, a battle, the title) is on top.
++// Drawing stays systems/actors.js's: this file only asks it to put, step and say where people are.
++
++import { makeRng } from '../core/rng.js';
++import { seedFor, zoneCells, nextStep } from '../core/wander.js';
++import { doorAt, exitAt } from '../core/tiled.js';
++
++const AHEAD = { up: [0, -1], down: [0, 1], left: [-1, 0], right: [1, 0] };
++
++/**
++ * Create the people system.
++ * @param {object} engine – content (cast), config (WALK_MS), clock, map, actors; read when used: walk, runner, input.
++ * @returns {{apply: function, settle: function, moving: function, wanderers: function}}
++ */
++export function createPeople(engine) {
++  const applied = new Map();   // wanderer -> the place entry last applied (as text)
++  const loops = new Map();     // wanderer -> its loop's token {alive}
++  const steps = new Map();     // wanderer -> the promise of the step in progress
++  let lastMap = null;
++  let applying = false;
++
++  const heroId = () => engine.content.cast.hero.id;
++  const keyOf = (e) => JSON.stringify([e.x, e.y, e.facing ?? null, e.pose ?? null, e.walk]);
++
++  // The pause between two steps (cast.json `wander.pause_ms`); no number is written here (D6)
++  const pauseRange = () => {
++    const w = engine.content.cast.wander;
++    const p = w && w.pause_ms;
++    if (!Array.isArray(p) || p.length !== 2 || !p.every((n) => Number.isInteger(n) && n >= 0) || p[1] < p[0]) {
++      throw new Error('a person wanders, and cast.json has no wander.pause_ms [min, max] (whole ms, min <= max): ' + JSON.stringify(w));
++    }
++    return p;
++  };
++
++  // The hero walks freely: no step, enter or fade of the walk, no script, and the walk is the top mode (D6)
++  const mayStep = () => {
++    if (applying) return false;
++    if (!engine.walk || engine.walk.busy()) return false;
++    if (engine.runner && engine.runner.running()) return false;
++    const top = engine.input && engine.input.top ? engine.input.top() : null;
++    return !!top && top === engine.walk.mode;
++  };
++
++  // Where the wanderer steps now (core/wander.js), or null: a walkable cell of its zone with nobody and nothing on it, not a door or
++  // an exit, not the hero's cell (while he walks, actors.step has already moved him to his next cell) nor the one he faces
++  const decide = (who, walk, rng) => {
++    const map = engine.map.current();
++    const me = engine.actors.where(who);
++    if (!map || !me) return null;
++    const hero = engine.actors.where(heroId());
++    const ahead = hero ? AHEAD[hero.facing] : null;
++    const faced = ahead ? { x: hero.x + ahead[0], y: hero.y + ahead[1] } : null;
++    const isFree = (x, y) => !engine.map.solid(x, y) && !engine.actors.at(x, y) && !doorAt(map, x, y) && !exitAt(map, x, y);
++    return nextStep(me, zoneCells(map, walk.wander), isFree, hero ? { x: hero.x, y: hero.y } : null, faced, rng);
++  };
++
++  const stop = (who) => {
++    const t = loops.get(who);
++    if (t) t.alive = false;
++    loops.delete(who);
++  };
++
++  // One wanderer's loop: a pause, then (when it may) one step; until stopped (left the map, re-put, or no longer a wanderer)
++  const wander = async (who, walk, token, mapId) => {
++    const rng = makeRng(seedFor(mapId, who));
++    while (token.alive) {
++      const [lo, hi] = pauseRange();
++      await engine.clock.after(lo + rng.int(hi - lo + 1));
++      if (!token.alive || !mayStep()) continue;
++      const way = decide(who, walk, rng);
++      if (!way) continue;
++      // The free check above and the step are in this one tick, with no wait between them: actors.step moves the wanderer's cell at
++      // once, so that cell is taken before anything else looks (D6; the hero's press does the same)
++      const step = engine.actors.step(who, way, engine.config.WALK_MS);
++      steps.set(who, step);
++      try { await step; } finally { if (steps.get(who) === step) steps.delete(who); }
++    }
++  };
++
++  /** Resolves when `who`'s step in progress has ended (at once when they are not stepping). Never rejects. */
++  const settle = (who) => (steps.get(who) || Promise.resolve()).then(() => {}, () => {});
++
++  /**
++   * Put the people of the current map (D7). `list`: [{who, x, y, facing, pose, walk?}] (walk.refresh's places, cells resolved).
++   * `entering`: the map was just entered (every wanderer back on their spot). Returns actors.setPlaces' own promise when no one is
++   * mid-step, so a refresh takes exactly as long as it did with setPlaces (the HUD's refreshes after a page are timed against it).
++   */
++  function apply(list, entering = false) {
++    applying = true;
++    // no one is mid-step while people are put
++    if (steps.size > 0) return Promise.all([...steps.keys()].map(settle)).then(() => place(list, entering));
++    return place(list, entering);
++  }
++
++  /** apply's work once no one is mid-step: the puts worked out at once, then actors.setPlaces; the new loops start when it ends. */
++  function place(list, entering) {
++    let out, wanderers, mapId;
++    try {
++      const map = engine.map.current();
++      mapId = map ? map.id : null;
++      if (entering === true || mapId !== lastMap) {
++        for (const who of [...loops.keys()]) stop(who);
++        applied.clear();
++        lastMap = mapId;
++      }
++      out = []; wanderers = [];
++      for (const e of list) {
++        const put = { who: e.who, x: e.x, y: e.y, facing: e.facing, pose: e.pose };
++        if (!e.walk) {
++          stop(e.who);
++          applied.delete(e.who);
++          out.push(put);
++          continue;
++        }
++        const key = keyOf(e), live = engine.actors.where(e.who);
++        if (applied.get(e.who) === key && live) {
++          out.push({ ...put, x: live.x, y: live.y, facing: live.facing });
++        } else {
++          stop(e.who);
++          applied.set(e.who, key);
++          out.push(put);
++        }
++        wanderers.push(e);
++      }
++      const listed = new Set(list.map((e) => e.who));
++      for (const who of [...applied.keys()]) if (!listed.has(who)) { stop(who); applied.delete(who); }
++      if (wanderers.length) pauseRange();
++    } catch (err) {
++      applying = false;
++      return Promise.reject(err);
++    }
++    const done = Promise.resolve(engine.actors.setPlaces(out));
++    done.then(() => {
++      applying = false;
++      for (const e of wanderers) {
++        if (loops.has(e.who)) continue;
++        const token = { alive: true };
++        loops.set(e.who, token);
++        wander(e.who, e.walk, token, mapId).catch((err) => console.error(err));
++      }
++    }, () => { applying = false; });
++    return done;
++  }
++
++  return {
++    apply,
++    settle,
++    /** Whether a wanderer is mid-step. */
++    moving: () => steps.size > 0,
++    /** The wanderers walking on this map now, by id. */
++    wanderers: () => [...loops.keys()],
++  };
++}
+--- a/systems/walk.js
++++ b/systems/walk.js
+@@ -1,12 +1,13 @@
+ /** systems/walk.js – the walking mode (step 540: enter, refresh, busy, mode). */
+ 
+-import { placesOn, thingsOn, patchesOn, lightFor, entryFor, talkFor, lineFor, repliesFor, encounterFor } from '../core/story.js';
++import { placesOn, thingsOn, patchesOn, lightFor, entryFor, encounterFor } from '../core/story.js';
+ import { derive } from '../core/hero.js';
+ import { doorAt, exitAt, zonesAt, counterAt } from '../core/tiled.js';
+ import { resolve } from '../core/content.js';
+ import { shutBy, closedOn, exitTo } from '../core/passage.js';
+ import { reachTarget, facingToward } from './reach.js';
+-import { setAt, markUsed, turn, setTurn, markAsked } from '../core/state.js';
++import { talkTo } from './converse.js';
++import { setAt, markUsed } from '../core/state.js';
+ 
+ // Whether a door, an exit or a block lets the hero through, and what is said when it does not, is core/passage.js's (step 939, design
+ // door-conditions D3): the story's locks and gates first (a closed gate's `do`, else its line, said by its `who`), then the map
+@@ -54,8 +55,9 @@
+     }
+   };
+ 
+-  // Refresh function defined outside the return object so `enter` can call it.
+-  const refresh = async () => {
++  // Refresh function defined outside the return object so `enter` can call it. `entering` (step 944): the map was just entered, so
++  // engine.people puts every wanderer back on their spot (design behaviour-pieces D7).
++  const refresh = async (entering = false) => {
+     const pack = engine.content.pack;
+     const state = engine.state;
+     const map = engine.map.current();
+@@ -67,14 +69,19 @@
+     // (step 916) only where the map has patches: a test's stand-in map without setPatches walks on as before
+     if (typeof engine.map.setPatches === 'function') await engine.map.setPatches(patchesOn(pack, map.id, state));
+ 
+-    // 2. Place people from the story.
++    // 2. Place people from the story. With engine.people (step 944, design behaviour-pieces D7) a place is a spawn point: standing
++    // people are put as before, a wanderer keeps their live cell (systems/people.js). A test's stand-in engine without it puts
++    // everyone through actors.setPlaces, as before.
+     const places = placesOn(pack, map.id, state);
+-    await engine.actors.setPlaces(
+-      places.map(({ who, spot, facing, pose }) => {
+-        const cell = resolve(engine.content, map.id + '#' + spot);
+-        return { who, x: cell.x, y: cell.y, facing, pose };
+-      })
+-    );
++    const list = places.map(({ who, spot, facing, pose }) => {
++      const cell = resolve(engine.content, map.id + '#' + spot);
++      return { who, x: cell.x, y: cell.y, facing, pose };
++    });
++    if (engine.people) {
++      await engine.people.apply(places.map((p, i) => (p.walk ? { ...list[i], walk: p.walk } : list[i])), entering === true);
++    } else {
++      await engine.actors.setPlaces(list);
++    }
+ 
+     // 3. Place things from the story.
+     const things = thingsOn(pack, map.id, state);
+@@ -163,8 +170,8 @@
+         p = resolve(engine.content, ref);
+       }
+ 
+-      // Refresh: set blocks, places, things, light.
+-      await refresh();
++      // Refresh: set blocks, places, things, light (entering: wanderers back on their spots, step 944).
++      await refresh(true);
+ 
+       // Put the hero on the map.
+       await engine.actors.put(heroId(), p.x, p.y, p.facing);
+@@ -269,81 +276,11 @@
+         }
+         if (!o) return;
+         if (o.kind === 'person') {
+-          // A on a person: run their talk
+-          const who = o.id;
+-          const pack = engine.content.pack;
+-          const state = engine.state;
+-          // 1. Turn to face the hero (opposite of his facing)
+-          const hero = engine.actors.where(heroId());
+-          const opposite = { up: 'down', down: 'up', left: 'right', right: 'left' }[hero.facing];
+-          engine.actors.face(who, opposite);
+-          // 2. Their first true talk
+-          const t = talkFor(pack, who, state);
+-          if (!t) return;
+-          firstPending = { kind: 'person', id: who };
+-          // 3. Plain lines (turn: true): one page per press
+-          if (t.turn) {
+-            const { page, mood, next } = lineFor(t, turn(state, who));
+-            setTurn(state, who, next);
+-            await engine.runner.run([{ say: [page], who, mood }]);
+-            await afterScript();
+-            return;
+-          }
+-          // 4. No replies: greeting + do
+-          if (!t.replies || t.replies.length === 0) {
+-            const script = [{ say: t.greet, who, mood: t.mood ?? null }];
+-            if (t.do) { script.push(...t.do); }
+-            await engine.runner.run(script);
+-            await afterScript();
+-            return;
+-          }
+-          // 5. Replies: loop until leave or no shown replies
+-          let pages = t.greet;
+-          let mood = t.mood ?? null;
+-          while (true) {
+-            const shown = repliesFor(t, state, pack.quests);
+-            if (shown.length === 0) {
+-              await engine.talk.say(pages, who, mood);
+-              break;
+-            }
+-            if (pages.length > 1) {
+-              await engine.talk.say(pages.slice(0, -1), who, mood);
+-            }
+-            const ask = pages.length > 0 ? pages[pages.length - 1] : null;
+-            const i = await engine.talk.choose(ask, shown.map((r) => r.say), who, mood);
+-            const r = shown[i];
+-            // Mark the reply asked if it has an id and once or then (step 823).
+-            if (typeof r.id === 'string' && (r.once || r.then)) {
+-              markAsked(state, r.id);
+-            }
+-            if (r.leave || r.do) {
+-              let sayResult;
+-              if (r.pages && r.pages.length > 0) {
+-                sayResult = r.skip
+-                  ? await engine.talk.say(r.pages, who, r.mood ?? null, {skip: true})
+-                  : await engine.talk.say(r.pages, who, r.mood ?? null);
+-              }
+-              if (r.skip && sayResult === false) {
+-                break;
+-              }
+-              if (r.do) {
+-                await engine.runner.run(r.do);
+-                await afterScript();
+-              }
+-              if (r.leave) break;
+-              pages = [t.greet[t.greet.length - 1]];
+-              mood = t.mood ?? null;
+-            } else {
+-              if (r.pages && r.pages.length > 0) {
+-                pages = r.pages;
+-                mood = r.mood ?? null;
+-              } else {
+-                pages = [t.greet[t.greet.length - 1]];
+-                mood = t.mood ?? null;
+-              }
+-            }
+-          }
+-          await afterScript();
++          // A on a person (step 944): a wanderer first ends the step in progress (engine.people.settle), then the talk
++          // (systems/converse.js, design behaviour-pieces D5): they turn to the hero unless their place keeps their facing; the
++          // first talk is named here, and its XP given in afterScript (step 915).
++          if (engine.people) await engine.people.settle(o.id);
++          await talkTo(engine, o.id, { afterScript, first: (kind, id) => { firstPending = { kind, id }; } });
+           return;
+         }
+         // o.kind === 'thing'
+--- a/main.js
++++ b/main.js
+@@ -19,6 +19,7 @@
+ import { createTalk } from './systems/talk.js';
+ import { createTriggers } from './systems/triggers.js';
+ import { createWalk } from './systems/walk.js';
++import { createPeople } from './systems/people.js';
+ import { createBattle } from './systems/battle.js';
+ import { createDefeat } from './systems/defeat.js';
+ import { createRunner } from './systems/runner.js';
+@@ -269,7 +270,7 @@
+   // the `hurt` condition's max HP (card V2HC): asked with the state cond is given, so a loaded save is read as it is
+   setHeroMax((s) => derive(s.hero, engine.content.items, engine.content.srd.rules).maxHp);
+ 
+-  // 8. Create the systems in order: audio, map, actors, talk, runner, triggers, walk, battle, defeat, hud.
++  // 8. Create the systems in order: audio, map, actors, talk, runner, triggers, people, walk, battle, defeat, hud.
+   engine.audio = createAudio(screen, content.audio);
+   engine.map = createMap(engine);
+   engine.actors = createActors(engine);
+@@ -291,6 +292,8 @@
+   }
+   engine.runner = createRunner(buildHandlers(engine), (when) => cond(when, engine.state, engine.content.pack.quests), input);
+   engine.triggers = createTriggers(engine);
++  // the people of the map (step 945, design behaviour-pieces D7): made before the walk, whose refresh hands them the places
++  engine.people = createPeople(engine);
+   engine.walk = createWalk(engine);
+   engine.battle = createBattle(engine);
+   engine.defeat = createDefeat(engine);
+--- a/hook.js
++++ b/hook.js
+@@ -34,6 +34,8 @@
+       // HUD is drawn; the suite read that gap as idle and Rowan as still nowhere, at null,null).
+       if (!top) return false;
+       if (typeof top.busy === 'function' && top.busy()) return false;
++      // a wanderer mid-step is something moving (step 946, design behaviour-pieces D10)
++      if (engine.people && engine.people.moving()) return false;
+       return true;
+     },
+     configurable: true,
+@@ -233,6 +235,13 @@
+     configurable: true,
+   });
+ 
++  // `where(who)` (step 946, design behaviour-pieces D10) — the live cell and facing of a person on the map, {x, y, facing}, or null
++  // when they are not on it. `places` gives where the story puts people; a wanderer may stand elsewhere.
++  window.__game.where = function (who) {
++    var w = engine.actors && engine.actors.where(who);
++    return w ? { x: w.x, y: w.y, facing: w.facing } : null;
++  };
++
+   // `credits` — a copy of engine.content.texts.credits.
+   Object.defineProperty(window.__game, 'credits', {
+     get: function () {
+--- a/core/schema.json
++++ b/core/schema.json
+@@ -1,6 +1,6 @@
+ {
+  "schema": 1,
+- "note": "What the engine understands, written once (design docs/designs/compiler-any-game/design.md, \"The schema file\"): the commands of a script with their needed and optional fields, the condition forms (named as core/cond.js parse names them: `chapter:<id>` is in-chapter), the trigger kinds, the map object kinds and the pages a script may open. The story compiler (tools/story/emit_engine.py, load_schema), the data checker (test/data-check.mjs) and the engine's loader (core/content.js through core/schema-check.js, step 929-931, design docs/designs/schema-check/DESIGN.md) read it. The engine still keeps its own lists (core/effects.js, main.js, core/story.js, core/tiled.js, core/cond.js): a card that adds a verb adds its line here by hand.",
++ "note": "What the engine understands, written once (design docs/designs/compiler-any-game/design.md, \"The schema file\"): the commands of a script with their needed and optional fields, the condition forms (named as core/cond.js parse names them: `chapter:<id>` is in-chapter), the trigger kinds, the map object kinds, the pages a script may open, and (step 947, design docs/designs/behaviour-pieces/DESIGN.md D9) the fields a place entry may add, `face` with its values (the first is the default) and `walk` with its keys (`wander`: a zone of the place's map that no encounter reads), and the cast's `wander` with its keys (`pause_ms`: [min, max], the pause between a wanderer's steps). The story compiler (tools/story/emit_engine.py, load_schema), the data checker (test/data-check.mjs) and the engine's loader (core/content.js through core/schema-check.js, step 929-931, design docs/designs/schema-check/DESIGN.md) read it. The engine still keeps its own lists (core/effects.js, main.js, core/story.js, core/tiled.js, core/cond.js): a card that adds a verb adds its line here by hand.",
+  "commands": {
+   "say":       { "needs": ["say"], "may": ["who", "mood"] },
+   "choice":    { "needs": ["choice"], "may": ["ask", "who", "mood"] },
+@@ -30,5 +30,7 @@
+  "conditions": ["flag", "done", "active", "stage", "chapter", "in-chapter", "not", "has", "used", "armed", "gold", "hurt"],
+  "triggers": ["enter", "wear", "win", "level", "hurt"],
+  "objects": ["door", "exit", "block", "zone", "spot", "counter"],
+- "pages": ["shop", "book", "loot"]
++ "pages": ["shop", "book", "loot"],
++ "places": { "face": ["hero", "keep"], "walk": ["wander"] },
++ "cast": { "wander": ["pause_ms"] }
+ }
+--- a/test/data-check.mjs
++++ b/test/data-check.mjs
+@@ -213,6 +213,33 @@
+ JSON.stringify(content.pack.scenes).replace(/"(?:who|place|move|face)":"([a-z-]+)"/g, (_, w) => { named.add(w); return _; });
+ for (const w of named) if (w !== HERO) check(!!cast.people[w], `pack names "${w}", not in the cast`);
+ 
++// a place's `face` and `walk`, and the cast's `wander` (step 948, design behaviour-pieces D6, D9): the values and keys core/schema.json
++// lists (`places`, `cast`); a wanderer's zone is a zone of its place's map, and not one an encounter reads; cast.json `wander.pause_ms`
++// ([min, max], whole ms) when any place wanders. Each failure names the place.
++const PLACE_FIELDS = isObj(SCHEMA.places) ? SCHEMA.places : {}, CAST_FIELDS = isObj(SCHEMA.cast) ? SCHEMA.cast : {};
++const FACES = Array.isArray(PLACE_FIELDS.face) ? PLACE_FIELDS.face : [], WALK_KEYS = Array.isArray(PLACE_FIELDS.walk) ? PLACE_FIELDS.walk : [];
++const wanderers = [];
++(content.pack.places || []).forEach((p, i) => {
++  const name = `places.${i} (${p.who} at ${p.at})`;
++  if (p.face !== undefined) check(FACES.includes(p.face), `${name}: face ${JSON.stringify(p.face)} is not one of ${FACES.join(', ')} (core/schema.json places.face)`, ROW.pack);
++  if (p.walk === undefined) return;
++  wanderers.push(name);
++  if (!check(isObj(p.walk) && isStr(p.walk.wander) && Object.keys(p.walk).every((k) => WALK_KEYS.includes(k)),
++    `${name}: walk is ${JSON.stringify(p.walk)}, must be {"wander": "<zone>"} (core/schema.json places.walk: ${WALK_KEYS.join(', ')})`, ROW.pack)) return;
++  if (!isStr(p.at)) return;   // on no map while this entry holds: nowhere to wander
++  const map = p.at.split('#')[0], zone = p.walk.wander;
++  if (!content.maps[map]) { notes.push(`${name}: map "${map}" is not in game.json (a later chapter): its wander zone is not checked`); return; }
++  check(Array.isArray(content.maps[map].zones[zone]), `${name}: walk.wander "${zone}" is not a zone of the map ${map}`, ROW.pack);
++  check(!(content.pack.encounters || []).some((e) => e.map === map && e.zone === zone),
++    `${name}: walk.wander "${zone}" is a zone the encounters read on ${map}: a wanderer needs a zone of its own`, ROW.pack);
++});
++if (cast.wander !== undefined || wanderers.length > 0) {
++  const w = cast.wander, pm = isObj(w) ? w.pause_ms : undefined, keys = Array.isArray(CAST_FIELDS.wander) ? CAST_FIELDS.wander : [];
++  check(isObj(w) && Object.keys(w).every((k) => keys.includes(k)) && Array.isArray(pm) && pm.length === 2
++    && pm.every((n) => Number.isInteger(n) && n >= 0) && pm[0] <= pm[1],
++    `cast.json wander is ${JSON.stringify(w)}, must be {"pause_ms": [min, max]} (whole ms, min <= max)` + (wanderers.length ? `: ${wanderers.join(', ')} wander${wanderers.length > 1 ? '' : 's'}` : ''), ROW.cast);
++}
++
+ // gaps the Prologue still has (reported, not failed)
+ const s = JSON.stringify(content.pack);
+ for (const m of new Set([...s.matchAll(/"sprite":"([a-z]+):([a-z-]+)"/g)].map((x) => x[1] + '/' + x[2])))

@@ -1,0 +1,1625 @@
+{
+ "note": "Frozen 1 Dec for card V2PE step 942: the talks and quests of CinderKing's Prologue pack (cinderking/data/story/P.json); the input of the recorded talks (talks-recorded.json).",
+ "talks": {
+  "elder-maren": [
+   {
+    "when": [
+     "looked-well",
+     "not:got-well",
+     "not:stage:the-restless-crypt:0"
+    ],
+    "greet": [
+     "Admiring my well? The rolls say it was dug the year the survivors came, after the Night of Ash.",
+     "Three hundred and forty fed at this village's doors, and forty-one buried by the road.",
+     "The village has forgotten. The rolls have not."
+    ],
+    "do": [
+     {
+      "give": [],
+      "xp": 5
+     },
+     {
+      "set-flag": "got-well"
+     }
+    ]
+   },
+   {
+    "when": [
+     "has:candle-stub",
+     "not:asked-candle",
+     "not:stage:the-restless-crypt:0"
+    ],
+    "greet": [
+     "Is that a dawn candle you're carrying? From the chapel. We light them for travellers, so the road brings them home.",
+     "Keep it. Someone in this village should be lighting one for your father."
+    ],
+    "do": [
+     {
+      "give": [],
+      "xp": 5
+     },
+     {
+      "set-flag": "asked-candle"
+     }
+    ]
+   },
+   {
+    "when": "stage:the-restless-crypt:0",
+    "greet": [
+     "The Thornwood bell rang last night, Rowan. You heard it.",
+     "Brother Tobin keeps the graveyard there. Go east through the gate and ask him what happened. Take this."
+    ],
+    "do": [
+     {
+      "give": [
+       "healing-draught"
+      ],
+      "line": "Rowan received [a healing draught]."
+     },
+     {
+      "quest": "the-restless-crypt",
+      "to": "advance"
+     }
+    ]
+   },
+   {
+    "when": "done:lost-things",
+    "greet": [
+     "So your father's things have come to you. Well. Well, well."
+    ],
+    "replies": [
+     {
+      "say": "Why did Father have to go?",
+      "pages": [
+       "The Wardens asked for him by name. The letter came to me, as elder, and I signed it.",
+       "I think of that signature every day, Rowan. And I would sign it again. That is what being elder is."
+      ],
+      "once": true,
+      "id": "elder-maren.father",
+      "do": [
+       {
+        "say": [
+         "She signed it. Somebody had to."
+        ],
+        "who": "rowan",
+        "mood": "worried"
+       },
+       {
+        "set-flag": "asked-father"
+       }
+      ]
+     },
+     {
+      "say": "Goodbye, Elder",
+      "pages": [
+       "I'm in my cottage most evenings, if you want a cup of something."
+      ],
+      "leave": true
+     }
+    ]
+   },
+   {
+    "when": "stage:lost-things:1-3",
+    "turn": true,
+    "greet": [
+     "Brindlemere has stood by its pond for three hundred years.",
+     "Something big and round went rolling past my door in the night. Down towards the water, I think."
+    ]
+   },
+   {
+    "turn": true,
+    "greet": [
+     "Brindlemere has stood by its pond for three hundred years.",
+     "Orwyn was looking for you, Rowan. Down by the water."
+    ]
+   }
+  ],
+  "mabel-fenn": [
+   {
+    "when": [
+     "looked-wheat",
+     "not:got-wheat"
+    ],
+    "greet": [
+     "Been out by the north wheat? Greta and I gleaned those fields as girls.",
+     "She always found more than me, and let me carry it home so I'd look the clever one. That's sisters."
+    ],
+    "do": [
+     {
+      "give": [],
+      "xp": 5
+     },
+     {
+      "set-flag": "got-wheat"
+     }
+    ]
+   },
+   {
+    "when": [
+     "looked-apples",
+     "not:got-apples"
+    ],
+    "greet": [
+     "You've been eyeing my apples, dear. I saw you.",
+     "Go on, take one. Greta would never forgive me for letting a boy go hungry."
+    ],
+    "do": [
+     {
+      "say": [
+       "Crisp and sweet. I eat it right there on the step."
+      ],
+      "who": "rowan",
+      "mood": "calm"
+     },
+     {
+      "heal": 3
+     },
+     {
+      "give": [],
+      "xp": 5
+     },
+     {
+      "set-flag": "got-apples"
+     }
+    ]
+   },
+   {
+    "when": [
+     "has:old-horseshoe",
+     "not:asked-horseshoe"
+    ],
+    "greet": [
+     "Is that a horseshoe, dear? Points up, always points up, or the luck runs out of it. Nail it over your door."
+    ],
+    "do": [
+     {
+      "give": [],
+      "xp": 5
+     },
+     {
+      "set-flag": "asked-horseshoe"
+     }
+    ]
+   },
+   {
+    "when": "morning",
+    "greet": [
+     "Did you hear it? The bell? Half the village was up."
+    ],
+    "replies": [
+     {
+      "say": "I'd like to buy",
+      "do": [
+       {
+        "open": "shop",
+        "with": {
+         "shop": "fenn-store",
+         "mode": "buy"
+        }
+       }
+      ],
+      "leave": true
+     },
+     {
+      "say": "I'd like to sell",
+      "do": [
+       {
+        "open": "shop",
+        "with": {
+         "shop": "fenn-store",
+         "mode": "sell"
+        }
+       }
+      ],
+      "leave": true
+     },
+     {
+      "say": "Bye, Mabel",
+      "pages": [
+       "Mind how you go, dear."
+      ],
+      "leave": true
+     }
+    ]
+   },
+   {
+    "when": "done:lost-things",
+    "greet": [
+     "Back again, dear? You've got your father's walk, you know."
+    ],
+    "replies": [
+     {
+      "say": "Did you know my mother?",
+      "pages": [
+       "Know her? Elin sat on that step and shelled peas with me every summer.",
+       "She had a laugh you could hear at the pond. You have it too, when you forget yourself."
+      ],
+      "once": true,
+      "id": "mabel-fenn.mother",
+      "do": [
+       {
+        "say": [
+         "I don't remember her laugh. I wish I did."
+        ],
+        "who": "rowan",
+        "mood": "worried"
+       },
+       {
+        "set-flag": "asked-mother"
+       }
+      ]
+     },
+     {
+      "say": "Heard from Greta?",
+      "pages": [
+       "Not a word since the thaw. Pinewatch is a long way, and Greta never could hold a pen.",
+       "If you're ever up that way, she hunts from the old beacon tower. Tell her to write to her sister."
+      ],
+      "once": true,
+      "id": "mabel-fenn.greta",
+      "do": [
+       {
+        "set-flag": "asked-greta"
+       }
+      ]
+     },
+     {
+      "say": "I'd like to buy",
+      "do": [
+       {
+        "open": "shop",
+        "with": {
+         "shop": "fenn-store",
+         "mode": "buy"
+        }
+       }
+      ],
+      "leave": true
+     },
+     {
+      "say": "I'd like to sell",
+      "do": [
+       {
+        "open": "shop",
+        "with": {
+         "shop": "fenn-store",
+         "mode": "sell"
+        }
+       }
+      ],
+      "leave": true
+     },
+     {
+      "say": "Whose knight is this?",
+      "pages": [
+       "Not one of mine, dear. Toys don't sell. That's old carving, though. Pella's gran did work like that."
+      ],
+      "when": [
+       "has:carved-knight",
+       "stage:pellas-knight:1"
+      ],
+      "once": true,
+      "id": "mabel-fenn.knight",
+      "do": [
+       {
+        "quest": "pellas-knight",
+        "to": "advance"
+       },
+       {
+        "set-flag": "asked-knight"
+       }
+      ]
+     },
+     {
+      "say": "Bye, Mabel",
+      "pages": [
+       "Mind how you go, dear."
+      ],
+      "leave": true
+     }
+    ]
+   },
+   {
+    "when": "stage:lost-things:1-3",
+    "turn": true,
+    "greet": [
+     "Fenn's Store. Rope, rations, a blade if you must. Coin first, dear.",
+     "A key, you say? Magpies love a key, dear. Try the trees on the west side."
+    ]
+   },
+   {
+    "turn": true,
+    "greet": [
+     "Fenn's Store. Rope, rations, a blade if you must. Coin first, dear.",
+     "My sister Greta hunts in Pinewatch. Tell her to write.",
+     "I sell Pella at the Kettle more lamp oil than the rest of the village."
+    ]
+   }
+  ],
+  "pella-thrushcombe": [
+   {
+    "when": [
+     "looked-barrels",
+     "not:got-barrels",
+     "not:stage:cellar-rats:2",
+     "not:stage:cellar-rats:0"
+    ],
+    "greet": [
+     "Counting my barrels, are you? Two of ale, one of cider.",
+     "And one I never ordered, that came with a carter last month. I've not dared open it."
+    ],
+    "do": [
+     {
+      "give": [],
+      "xp": 5
+     },
+     {
+      "set-flag": "got-barrels"
+     }
+    ]
+   },
+   {
+    "when": [
+     "looked-honey",
+     "not:got-honey",
+     "not:stage:cellar-rats:2",
+     "not:stage:cellar-rats:0"
+    ],
+    "greet": [
+     "You smell of the beekeeper's yard. Been at the honey jars?",
+     "Here. A spoonful on bread, on the house. Don't tell Mabel."
+    ],
+    "do": [
+     {
+      "say": [
+       "Best thing I've eaten all week."
+      ],
+      "who": "rowan",
+      "mood": "calm"
+     },
+     {
+      "heal": 1
+     },
+     {
+      "give": [],
+      "xp": 5
+     },
+     {
+      "set-flag": "got-honey"
+     }
+    ]
+   },
+   {
+    "when": [
+     "stage:cellar-rats:1",
+     "hurt",
+     "asked-cider-2",
+     "not:asked-cider-3",
+     "not:stage:cellar-rats:2",
+     "not:stage:cellar-rats:0"
+    ],
+    "greet": [
+     "Last of the cask, and it's yours. If that ham thief eats this too, I'm moving to Highmarrow.",
+     "You're doing better than you think, Rowan. Go finish it."
+    ],
+    "do": [
+     {
+      "heal": "full"
+     },
+     {
+      "set-flag": "asked-cider-3"
+     }
+    ]
+   },
+   {
+    "when": [
+     "stage:cellar-rats:1",
+     "hurt",
+     "asked-cider-1",
+     "not:asked-cider-2",
+     "not:stage:cellar-rats:2",
+     "not:stage:cellar-rats:0"
+    ],
+    "greet": [
+     "Bitten again? Here. Gran swore by cider for everything from toothache to heartbreak.",
+     "One more go. I'd come with you, but somebody has to mind the bar and be brave from a distance."
+    ],
+    "do": [
+     {
+      "heal": "full"
+     },
+     {
+      "set-flag": "asked-cider-2"
+     }
+    ]
+   },
+   {
+    "when": [
+     "stage:cellar-rats:1",
+     "hurt",
+     "not:asked-cider-1",
+     "not:stage:cellar-rats:2",
+     "not:stage:cellar-rats:0"
+    ],
+    "greet": [
+     "Look at you, all scratched up. Sit. Drink this, it's the good cider, not the stuff I give Hollis.",
+     "Go on, back down there. You've got them on the run, I can hear it."
+    ],
+    "do": [
+     {
+      "heal": "full"
+     },
+     {
+      "set-flag": "asked-cider-1"
+     }
+    ]
+   },
+   {
+    "when": "stage:cellar-rats:2",
+    "greet": [
+     "Bless you.",
+     "Odd thing: it nested in a crate that is not mine. Stamped with a ring of ash."
+    ],
+    "do": [
+     {
+      "give": [
+       "healing-draught"
+      ],
+      "gold": 10,
+      "xp": 50
+     },
+     {
+      "quest": "cellar-rats",
+      "to": "done"
+     }
+    ]
+   },
+   {
+    "when": "stage:cellar-rats:0",
+    "greet": [
+     "Rowan! I went down for a cask and something went for my ankles.",
+     "Not one rat. Lots of them. And a big one that ate a whole ham, bone and all.",
+     "I know what I said. I said I'd deal with it. ...I'm asking. Will you?"
+    ],
+    "do": [
+     {
+      "quest": "cellar-rats",
+      "to": "advance"
+     }
+    ]
+   },
+   {
+    "when": [
+     "stage:cellar-rats:1",
+     "beaten-cellar-sacks",
+     "beaten-cellar-kegs"
+    ],
+    "greet": [
+     "The far corner. Where that carter's crate is. I hear it there at night."
+    ],
+    "replies": [
+     {
+      "say": "Anything to eat?",
+      "mood": "happy",
+      "pages": [
+       "Bread and a heel of cheese. On the house... this once."
+      ],
+      "do": [
+       {
+        "heal": "full"
+       }
+      ],
+      "id": "pella-thrushcombe.anything-to-eat",
+      "once": true
+     },
+     {
+      "say": "I found something of yours",
+      "pages": [
+       "Is that... my knight! I lost her behind the barn when I was seven. I cried for a week. Gran carved her. She said a lady knight slept at the old waystation once, on her way south, the year after the fire.",
+       "Gran always carved her with a braid down her back. \"So nobody forgets she was a woman,\" she said. She's going on the shelf behind the bar. Here. For bringing her home."
+      ],
+      "when": "has:carved-knight",
+      "once": true,
+      "id": "pella-thrushcombe.knight",
+      "do": [
+       {
+        "take": [
+         "carved-knight"
+        ]
+       },
+       {
+        "give": [
+         "healing-draught"
+        ],
+        "xp": 25
+       },
+       {
+        "quest": "pellas-knight",
+        "to": "done"
+       },
+       {
+        "set-flag": "asked-knight"
+       }
+      ]
+     },
+     {
+      "say": "Back to the cellar",
+      "leave": true
+     }
+    ]
+   },
+   {
+    "when": [
+     "stage:cellar-rats:1",
+     "beaten-cellar-rat-a",
+     "beaten-cellar-rat-b",
+     "beaten-cellar-rat-c"
+    ],
+    "greet": [
+     "Did you look in the sacks? Behind the kegs? That's where the scratching always comes from."
+    ],
+    "replies": [
+     {
+      "say": "Anything to eat?",
+      "mood": "happy",
+      "pages": [
+       "Bread and a heel of cheese. On the house... this once."
+      ],
+      "do": [
+       {
+        "heal": "full"
+       }
+      ],
+      "id": "pella-thrushcombe.anything-to-eat",
+      "once": true
+     },
+     {
+      "say": "I found something of yours",
+      "pages": [
+       "Is that... my knight! I lost her behind the barn when I was seven. I cried for a week. Gran carved her. She said a lady knight slept at the old waystation once, on her way south, the year after the fire.",
+       "Gran always carved her with a braid down her back. \"So nobody forgets she was a woman,\" she said. She's going on the shelf behind the bar. Here. For bringing her home."
+      ],
+      "when": "has:carved-knight",
+      "once": true,
+      "id": "pella-thrushcombe.knight",
+      "do": [
+       {
+        "take": [
+         "carved-knight"
+        ]
+       },
+       {
+        "give": [
+         "healing-draught"
+        ],
+        "xp": 25
+       },
+       {
+        "quest": "pellas-knight",
+        "to": "done"
+       },
+       {
+        "set-flag": "asked-knight"
+       }
+      ]
+     },
+     {
+      "say": "Back to the cellar",
+      "leave": true
+     }
+    ]
+   },
+   {
+    "when": "stage:cellar-rats:1",
+    "greet": [
+     "It is still down there. I can hear it chewing."
+    ],
+    "replies": [
+     {
+      "say": "Anything to eat?",
+      "mood": "happy",
+      "pages": [
+       "Bread and a heel of cheese. On the house... this once."
+      ],
+      "do": [
+       {
+        "heal": "full"
+       }
+      ],
+      "id": "pella-thrushcombe.anything-to-eat",
+      "once": true
+     },
+     {
+      "say": "I found something of yours",
+      "pages": [
+       "Is that... my knight! I lost her behind the barn when I was seven. I cried for a week. Gran carved her. She said a lady knight slept at the old waystation once, on her way south, the year after the fire.",
+       "Gran always carved her with a braid down her back. \"So nobody forgets she was a woman,\" she said. She's going on the shelf behind the bar. Here. For bringing her home."
+      ],
+      "when": "has:carved-knight",
+      "once": true,
+      "id": "pella-thrushcombe.knight",
+      "do": [
+       {
+        "take": [
+         "carved-knight"
+        ]
+       },
+       {
+        "give": [
+         "healing-draught"
+        ],
+        "xp": 25
+       },
+       {
+        "quest": "pellas-knight",
+        "to": "done"
+       },
+       {
+        "set-flag": "asked-knight"
+       }
+      ]
+     },
+     {
+      "say": "Back to the cellar",
+      "leave": true
+     }
+    ]
+   },
+   {
+    "when": "done:cellar-rats",
+    "greet": [
+     "Back behind my own bar, thanks to you. That ham is avenged.",
+     "I asked Mabel about the crate. She sells nothing stamped with ash."
+    ],
+    "replies": [
+     {
+      "say": "Need a hand behind the bar?",
+      "pages": [
+       "You? Behind my bar? You'd drink the profits. Look at you, though. When did you get so tall? You'll be a proper man one of these days, Rowan.",
+       "Don't look so pleased with yourself. It wasn't a compliment. It was a warning to my barrels."
+      ],
+      "once": true,
+      "id": "pella-thrushcombe.bar",
+      "do": [
+       {
+        "say": [
+         "A proper man. She said a proper man."
+        ],
+        "who": "rowan",
+        "mood": "happy"
+       },
+       {
+        "set-flag": "asked-bar"
+       }
+      ]
+     },
+     {
+      "say": "Remember when we were small?",
+      "pages": [
+       "You followed me everywhere. Like a duckling. You fell in the pond trying to catch me a frog, and Orwyn fished you out by the collar.",
+       "You did catch it, though. I kept it a whole week. Don't you dare tell anyone."
+      ],
+      "when": "asked-bar",
+      "once": true,
+      "id": "pella-thrushcombe.small",
+      "do": [
+       {
+        "say": [
+         "She remembers the frog. Of course she remembers the frog."
+        ],
+        "who": "rowan",
+        "mood": "worried"
+       },
+       {
+        "set-flag": "asked-small"
+       }
+      ]
+     },
+     {
+      "say": "Who brought that crate in?",
+      "pages": [
+       "A carter, about a month back. One night, paid in Saltmere silver, gone before dawn.",
+       "I remember his boots better than his face. Good boots. Too good for a carter."
+      ],
+      "once": true,
+      "id": "pella-thrushcombe.crate",
+      "do": [
+       {
+        "set-flag": "asked-crate"
+       }
+      ]
+     },
+     {
+      "say": "Anything for you, Pella",
+      "pages": [
+       "Careful. Say things like that, and the whole village will talk.",
+       "...Thank you, Rowan. Truly."
+      ],
+      "when": "asked-crate",
+      "once": true,
+      "id": "pella-thrushcombe.anything",
+      "do": [
+       {
+        "say": [
+         "Why did I say that out loud?"
+        ],
+        "who": "rowan",
+        "mood": "happy"
+       },
+       {
+        "set-flag": "asked-anything"
+       }
+      ]
+     },
+     {
+      "say": "I found something of yours",
+      "pages": [
+       "Is that... my knight! I lost her behind the barn when I was seven. I cried for a week. Gran carved her. She said a lady knight slept at the old waystation once, on her way south, the year after the fire.",
+       "Gran always carved her with a braid down her back. \"So nobody forgets she was a woman,\" she said. She's going on the shelf behind the bar. Here. For bringing her home."
+      ],
+      "when": "has:carved-knight",
+      "once": true,
+      "id": "pella-thrushcombe.knight",
+      "do": [
+       {
+        "take": [
+         "carved-knight"
+        ]
+       },
+       {
+        "give": [
+         "healing-draught"
+        ],
+        "xp": 25
+       },
+       {
+        "quest": "pellas-knight",
+        "to": "done"
+       },
+       {
+        "set-flag": "asked-knight"
+       }
+      ]
+     },
+     {
+      "say": "Bye, Pella",
+      "pages": [
+       "Mind the step on your way out, hero of the cellar. And don't let it go to your head."
+      ],
+      "leave": true
+     }
+    ]
+   },
+   {
+    "when": "done:lost-things",
+    "greet": [
+     "Your father's old things? ...Go on, then, don't keep a girl guessing."
+    ],
+    "replies": [
+     {
+      "say": "What's that noise downstairs?",
+      "mood": "worried",
+      "pages": [
+       "Rats. Big ones, by the sound of it. Don't you go down there; I'll deal with it."
+      ],
+      "id": "pella-thrushcombe.whats-that-noise-downstairs",
+      "once": true
+     },
+     {
+      "say": "Anything to eat?",
+      "mood": "happy",
+      "pages": [
+       "Bread and a heel of cheese. On the house... this once."
+      ],
+      "do": [
+       {
+        "heal": "full"
+       }
+      ],
+      "id": "pella-thrushcombe.anything-to-eat",
+      "once": true
+     },
+     {
+      "say": "Need a hand behind the bar?",
+      "pages": [
+       "You? Behind my bar? You'd drink the profits. Look at you, though. When did you get so tall? You'll be a proper man one of these days, Rowan.",
+       "Don't look so pleased with yourself. It wasn't a compliment. It was a warning to my barrels."
+      ],
+      "once": true,
+      "id": "pella-thrushcombe.bar",
+      "do": [
+       {
+        "say": [
+         "A proper man. She said a proper man."
+        ],
+        "who": "rowan",
+        "mood": "happy"
+       },
+       {
+        "set-flag": "asked-bar"
+       }
+      ]
+     },
+     {
+      "say": "Remember when we were small?",
+      "pages": [
+       "You followed me everywhere. Like a duckling. You fell in the pond trying to catch me a frog, and Orwyn fished you out by the collar.",
+       "You did catch it, though. I kept it a whole week. Don't you dare tell anyone."
+      ],
+      "when": "asked-bar",
+      "once": true,
+      "id": "pella-thrushcombe.small",
+      "do": [
+       {
+        "say": [
+         "She remembers the frog. Of course she remembers the frog."
+        ],
+        "who": "rowan",
+        "mood": "worried"
+       },
+       {
+        "set-flag": "asked-small"
+       }
+      ]
+     },
+     {
+      "say": "I found something of yours",
+      "pages": [
+       "Is that... my knight! I lost her behind the barn when I was seven. I cried for a week. Gran carved her. She said a lady knight slept at the old waystation once, on her way south, the year after the fire.",
+       "Gran always carved her with a braid down her back. \"So nobody forgets she was a woman,\" she said. She's going on the shelf behind the bar. Here. For bringing her home."
+      ],
+      "when": "has:carved-knight",
+      "once": true,
+      "id": "pella-thrushcombe.knight",
+      "do": [
+       {
+        "take": [
+         "carved-knight"
+        ]
+       },
+       {
+        "give": [
+         "healing-draught"
+        ],
+        "xp": 25
+       },
+       {
+        "quest": "pellas-knight",
+        "to": "done"
+       },
+       {
+        "set-flag": "asked-knight"
+       }
+      ]
+     },
+     {
+      "say": "See you, Pella",
+      "pages": [
+       "Orwyn was in early, grumbling about the wind. He'll want you."
+      ],
+      "leave": true
+     }
+    ]
+   },
+   {
+    "greet": [
+     "Morning, Rowan. Up early, for once."
+    ],
+    "replies": [
+     {
+      "say": "What's that noise downstairs?",
+      "mood": "worried",
+      "pages": [
+       "Rats. Big ones, by the sound of it. Don't you go down there; I'll deal with it."
+      ],
+      "id": "pella-thrushcombe.whats-that-noise-downstairs",
+      "once": true
+     },
+     {
+      "say": "Anything to eat?",
+      "mood": "happy",
+      "pages": [
+       "Bread and a heel of cheese. On the house... this once."
+      ],
+      "do": [
+       {
+        "heal": "full"
+       }
+      ],
+      "id": "pella-thrushcombe.anything-to-eat",
+      "once": true
+     },
+     {
+      "say": "Seen anything of Orwyn's?",
+      "when": "stage:lost-things:1-3",
+      "pages": [
+       "A little bottle? There was something glinting in the grass across the road this morning. North side."
+      ],
+      "id": "pella-thrushcombe.seen-anything-of-orwyns.stage-lost-things-1-3",
+      "then": {
+       "say": "Where was that glint again?",
+       "pages": [
+        "Across the road, north side. In the grass. Honestly, Rowan."
+       ]
+      }
+     },
+     {
+      "say": "Seen anything of Orwyn's?",
+      "when": "stage:lost-things:4",
+      "pages": [
+       "Found them all? Go on then, he's waiting."
+      ],
+      "id": "pella-thrushcombe.seen-anything-of-orwyns.stage-lost-things-4",
+      "once": true
+     },
+     {
+      "say": "I found something of yours",
+      "pages": [
+       "Is that... my knight! I lost her behind the barn when I was seven. I cried for a week. Gran carved her. She said a lady knight slept at the old waystation once, on her way south, the year after the fire.",
+       "Gran always carved her with a braid down her back. \"So nobody forgets she was a woman,\" she said. She's going on the shelf behind the bar. Here. For bringing her home."
+      ],
+      "when": "has:carved-knight",
+      "once": true,
+      "id": "pella-thrushcombe.knight",
+      "do": [
+       {
+        "take": [
+         "carved-knight"
+        ]
+       },
+       {
+        "give": [
+         "healing-draught"
+        ],
+        "xp": 25
+       },
+       {
+        "quest": "pellas-knight",
+        "to": "done"
+       },
+       {
+        "set-flag": "asked-knight"
+       }
+      ]
+     },
+     {
+      "say": "See you, Pella",
+      "pages": [
+       "Orwyn was in early, grumbling about the wind. He'll want you."
+      ],
+      "leave": true
+     }
+    ]
+   }
+  ],
+  "old-hollis": [
+   {
+    "when": [
+     "looked-waystation",
+     "not:got-waystation"
+    ],
+    "greet": [
+     "The old stone house? That was the waystation, when the road was busy.",
+     "Every cart from Thornreach to the sea stopped there for bread and a bed.",
+     "My grandmother poured the soup there, after the Night of Ash. For the ones who came walking out of the smoke."
+    ],
+    "do": [
+     {
+      "give": [],
+      "xp": 5
+     },
+     {
+      "set-flag": "got-waystation"
+     }
+    ]
+   },
+   {
+    "when": [
+     "stage:lost-things:1-3",
+     "not:hollis-tale"
+    ],
+    "greet": [
+     "Sit, sit. You've the look of a boy who's been told this one wrong. Everybody tells it wrong. I tell it right.",
+     {
+      "text": "Sit and listen?"
+     }
+    ],
+    "replies": [
+     {
+      "say": "Whose face is on this?",
+      "pages": [
+       "Give it here. Ha! A Thornreach penny. See the three towers on the back? That's the old capital. Burned the night the sky went black, three hundred years gone. The ones who got out came down this road.",
+       "Paid for their bread with pennies like this one. Some of that bread was never paid for at all, mind. Keep it. Mabel will give you a couple of coins for it, the old magpie."
+      ],
+      "when": "has:thornreach-penny",
+      "once": true,
+      "id": "old-hollis.penny",
+      "do": [
+       {
+        "give": [],
+        "xp": 10
+       },
+       {
+        "set-flag": "asked-penny"
+       }
+      ]
+     },
+     {
+      "say": "Know who carved this?",
+      "pages": [
+       "Let's see. A lady knight, braid and all. Only one woman in this village carved like that, and she's gone now. Ask her granddaughter at the Kettle."
+      ],
+      "when": [
+       "has:carved-knight",
+       "stage:pellas-knight:1"
+      ],
+      "once": true,
+      "id": "old-hollis.knight",
+      "do": [
+       {
+        "quest": "pellas-knight",
+        "to": "advance"
+       },
+       {
+        "set-flag": "asked-knight"
+       }
+      ]
+     },
+     {
+      "say": "Sit down",
+      "pages": [
+       "Three hundred years ago, give or take a winter, there was a kingdom called Thornreach, and a dragon called the Cinder King, and the dragon ate the kingdom in a night. You know that bit. Everyone knows that bit.",
+       "What they don't know is Sir Cador.",
+       "Sir Cador was the king's own champion, the biggest man in Thornreach, with a beard you could hide a goose in.",
+       "When the city burned he took the king's sword, the one the dwarves made, Winter's Tooth, and he walked out through the fire with it. Not ran.",
+       "Walked.",
+       "My grandmother's grandmother saw him go past this very pond. That's why the ducks won't nest on the east bank, she said. Still won't. Go and look.",
+       "Seven years he hunted that dragon. Seven years! Up through the Emberscar where the ground still smokes, up to the mountain at the end of the world.",
+       "And there, at the mouth of Cindermaw, Sir Cador and the Cinder King had it out.",
+       "The dragon breathed, and Cador held up his shield, and the shield melted. The dragon bit, and Cador swung Winter's Tooth, and the blade went into the beast's chest a hand deep.",
+       "And the blade broke. Snapped clean in three. The dragon screamed so loud they heard it in Saltmere, and he crawled back down into the mountain to lick his hurt, and he hasn't come out since.",
+       "So the lords built a wall across the road, the Cindergate, to keep him in. And Sir Cador?",
+       "Some say he died on the mountain. Some say he came home and kept bees. I say he's up there still, standing guard, with three pieces of a sword in his pack.",
+       "Is it true? Of course it's true. The dragon part, anyway. The rest I might have improved.",
+       "Orwyn's things? Wind like that, lad, everything ends up where it shouldn't. Look where nobody looks."
+      ],
+      "leave": true,
+      "skip": true,
+      "do": [
+       {
+        "set-flag": "hollis-tale"
+       }
+      ]
+     },
+     {
+      "say": "Another time",
+      "pages": [
+       "Orwyn's things? Wind like that, lad, everything ends up where it shouldn't. Look where nobody looks."
+      ],
+      "leave": true
+     }
+    ]
+   },
+   {
+    "when": [
+     "not:hollis-tale",
+     "not:morning"
+    ],
+    "greet": [
+     "Sit, sit. You've the look of a boy who's been told this one wrong. Everybody tells it wrong. I tell it right.",
+     {
+      "text": "Sit and listen?"
+     }
+    ],
+    "replies": [
+     {
+      "say": "Whose face is on this?",
+      "pages": [
+       "Give it here. Ha! A Thornreach penny. See the three towers on the back? That's the old capital. Burned the night the sky went black, three hundred years gone. The ones who got out came down this road.",
+       "Paid for their bread with pennies like this one. Some of that bread was never paid for at all, mind. Keep it. Mabel will give you a couple of coins for it, the old magpie."
+      ],
+      "when": "has:thornreach-penny",
+      "once": true,
+      "id": "old-hollis.penny",
+      "do": [
+       {
+        "give": [],
+        "xp": 10
+       },
+       {
+        "set-flag": "asked-penny"
+       }
+      ]
+     },
+     {
+      "say": "Know who carved this?",
+      "pages": [
+       "Let's see. A lady knight, braid and all. Only one woman in this village carved like that, and she's gone now. Ask her granddaughter at the Kettle."
+      ],
+      "when": [
+       "has:carved-knight",
+       "stage:pellas-knight:1"
+      ],
+      "once": true,
+      "id": "old-hollis.knight",
+      "do": [
+       {
+        "quest": "pellas-knight",
+        "to": "advance"
+       },
+       {
+        "set-flag": "asked-knight"
+       }
+      ]
+     },
+     {
+      "say": "Sit down",
+      "pages": [
+       "Three hundred years ago, give or take a winter, there was a kingdom called Thornreach, and a dragon called the Cinder King, and the dragon ate the kingdom in a night. You know that bit. Everyone knows that bit.",
+       "What they don't know is Sir Cador.",
+       "Sir Cador was the king's own champion, the biggest man in Thornreach, with a beard you could hide a goose in.",
+       "When the city burned he took the king's sword, the one the dwarves made, Winter's Tooth, and he walked out through the fire with it. Not ran.",
+       "Walked.",
+       "My grandmother's grandmother saw him go past this very pond. That's why the ducks won't nest on the east bank, she said. Still won't. Go and look.",
+       "Seven years he hunted that dragon. Seven years! Up through the Emberscar where the ground still smokes, up to the mountain at the end of the world.",
+       "And there, at the mouth of Cindermaw, Sir Cador and the Cinder King had it out.",
+       "The dragon breathed, and Cador held up his shield, and the shield melted. The dragon bit, and Cador swung Winter's Tooth, and the blade went into the beast's chest a hand deep.",
+       "And the blade broke. Snapped clean in three. The dragon screamed so loud they heard it in Saltmere, and he crawled back down into the mountain to lick his hurt, and he hasn't come out since.",
+       "So the lords built a wall across the road, the Cindergate, to keep him in. And Sir Cador?",
+       "Some say he died on the mountain. Some say he came home and kept bees. I say he's up there still, standing guard, with three pieces of a sword in his pack.",
+       "Is it true? Of course it's true. The dragon part, anyway. The rest I might have improved.",
+       "Orwyn's been hollering for you, lad. Go on."
+      ],
+      "leave": true,
+      "skip": true,
+      "do": [
+       {
+        "set-flag": "hollis-tale"
+       }
+      ]
+     },
+     {
+      "say": "Another time",
+      "pages": [
+       "Orwyn's been hollering for you, lad. Go on."
+      ],
+      "leave": true
+     }
+    ]
+   },
+   {
+    "when": [
+     "hollis-tale",
+     "not:morning",
+     "not:stage:lost-things:1-3"
+    ],
+    "greet": [
+     "Back again? Most folk can't sit through it once."
+    ],
+    "replies": [
+     {
+      "say": "Whose face is on this?",
+      "pages": [
+       "Give it here. Ha! A Thornreach penny. See the three towers on the back? That's the old capital. Burned the night the sky went black, three hundred years gone. The ones who got out came down this road.",
+       "Paid for their bread with pennies like this one. Some of that bread was never paid for at all, mind. Keep it. Mabel will give you a couple of coins for it, the old magpie."
+      ],
+      "when": "has:thornreach-penny",
+      "once": true,
+      "id": "old-hollis.penny",
+      "do": [
+       {
+        "give": [],
+        "xp": 10
+       },
+       {
+        "set-flag": "asked-penny"
+       }
+      ]
+     },
+     {
+      "say": "Know who carved this?",
+      "pages": [
+       "Let's see. A lady knight, braid and all. Only one woman in this village carved like that, and she's gone now. Ask her granddaughter at the Kettle."
+      ],
+      "when": [
+       "has:carved-knight",
+       "stage:pellas-knight:1"
+      ],
+      "once": true,
+      "id": "old-hollis.knight",
+      "do": [
+       {
+        "quest": "pellas-knight",
+        "to": "advance"
+       },
+       {
+        "set-flag": "asked-knight"
+       }
+      ]
+     },
+     {
+      "say": "Tell me the story again?",
+      "pages": [
+       "Three hundred years ago, give or take a winter, there was a kingdom called Thornreach, and a dragon called the Cinder King, and the dragon ate the kingdom in a night. You know that bit. Everyone knows that bit.",
+       "What they don't know is Sir Cador.",
+       "Sir Cador was the king's own champion, the biggest man in Thornreach, with a beard you could hide a goose in.",
+       "When the city burned he took the king's sword, the one the dwarves made, Winter's Tooth, and he walked out through the fire with it. Not ran.",
+       "Walked.",
+       "My grandmother's grandmother saw him go past this very pond. That's why the ducks won't nest on the east bank, she said. Still won't. Go and look.",
+       "Seven years he hunted that dragon. Seven years! Up through the Emberscar where the ground still smokes, up to the mountain at the end of the world.",
+       "And there, at the mouth of Cindermaw, Sir Cador and the Cinder King had it out.",
+       "The dragon breathed, and Cador held up his shield, and the shield melted. The dragon bit, and Cador swung Winter's Tooth, and the blade went into the beast's chest a hand deep.",
+       "And the blade broke. Snapped clean in three. The dragon screamed so loud they heard it in Saltmere, and he crawled back down into the mountain to lick his hurt, and he hasn't come out since.",
+       "So the lords built a wall across the road, the Cindergate, to keep him in. And Sir Cador?",
+       "Some say he died on the mountain. Some say he came home and kept bees. I say he's up there still, standing guard, with three pieces of a sword in his pack.",
+       "Is it true? Of course it's true. The dragon part, anyway. The rest I might have improved.",
+       "Orwyn's been hollering for you, lad. Go on."
+      ],
+      "leave": true,
+      "skip": true
+     },
+     {
+      "say": "Another time",
+      "pages": [
+       "Orwyn's been hollering for you, lad. Go on."
+      ],
+      "leave": true
+     }
+    ]
+   },
+   {
+    "when": "morning",
+    "greet": [
+     "Bells don't ring themselves, lad. Not that one."
+    ]
+   },
+   {
+    "when": [
+     "stage:lost-things:1-3",
+     "hollis-tale"
+    ],
+    "greet": [
+     "Still hunting Orwyn's things? Think like the wind, lad. Where would you drop a thing you'd stolen?"
+    ]
+   }
+  ],
+  "orwyn": [
+   {
+    "when": [
+     "looked-mill",
+     "not:got-mill",
+     "not:stage:lost-things:4",
+     "not:stage:lost-things:0"
+    ],
+    "greet": [
+     "The mill wheel? Your father mended that paddle the summer before he left.",
+     "Stood up to his waist in the race all afternoon, swearing at it. I never saw him happier."
+    ],
+    "do": [
+     {
+      "give": [],
+      "xp": 5
+     },
+     {
+      "set-flag": "got-mill"
+     }
+    ]
+   },
+   {
+    "when": [
+     "looked-pond",
+     "not:got-pond",
+     "not:stage:lost-things:4",
+     "not:stage:lost-things:0"
+    ],
+    "greet": [
+     "You've been staring at the pond. Old Pike, is it?",
+     "He was old when I was your age. Took a duck clean off the water the summer you were born.",
+     "Leave him be, lad. Some things here are older than the rest of us."
+    ],
+    "do": [
+     {
+      "give": [],
+      "xp": 5
+     },
+     {
+      "set-flag": "got-pond"
+     }
+    ]
+   },
+   {
+    "when": "stage:lost-things:4",
+    "greet": [
+     "All three. You're quicker than your father was at your age.",
+     "Keep the draught. You'll need it more than I will. The shield's mine; it's seen enough.",
+     "And the key. Your father's chest, by your bed. He told me: \"When Rowan can find his way round the village without falling in the pond, give it to him.\"",
+     "Go on. Open it."
+    ],
+    "do": [
+     {
+      "give": [
+       "brass-key",
+       "moonpetal-draught"
+      ],
+      "xp": 25,
+      "line": "Rowan received [the Brass Key and a Moonpetal Draught]."
+     },
+     {
+      "quest": "lost-things",
+      "to": "done"
+     }
+    ]
+   },
+   {
+    "when": "stage:lost-things:0",
+    "greet": [
+     "Rowan, lad. Good, you're up.",
+     "I had a bad night of it. The wind took my things clean across the village: my old oak shield, a moonpetal draught, and a little brass key.",
+     "The key matters most. It was your father's. He left it with me, for the day you were ready.",
+     "Fetch me all three, and we'll see if that day is today."
+    ],
+    "do": [
+     {
+      "quest": "lost-things",
+      "to": "advance"
+     }
+    ]
+   },
+   {
+    "when": "morning",
+    "greet": [
+     "Morning, lad. You heard it too, then.",
+     "The fish can wait. Elder Maren's been asking for you."
+    ]
+   },
+   {
+    "when": "done:lost-things",
+    "greet": [
+     "Your father's chest, lad. Whatever is in it, he meant it for you."
+    ],
+    "replies": [
+     {
+      "say": "Tell me about my father",
+      "pages": [
+       "He was the best tracker the Greenway had. Quiet man. Stubborn. Like you. He'll be back. You'll see.",
+       "He packed that chest the night before he left. Wouldn't tell me what was in it."
+      ],
+      "id": "orwyn.tell-me-about-my-father.done-lost-things",
+      "then": {
+       "say": "Anything more about him?",
+       "pages": [
+        "Whatever he wanted you to have, lad, he put in that chest. Not in me."
+       ]
+      },
+      "do": [
+       {
+        "set-flag": "asked-father"
+       }
+      ]
+     },
+     {
+      "say": "I'm curious about the Wardens",
+      "pages": [
+       "The Wardens of the Greenway? A handful of rangers, lad. No more than that. They keep the forest roads open between the towns. No banners, no castles. A green cloak, a good bow and a long walk.",
+       "Villages love them. Cities have never heard of them. Your father liked it that way."
+      ],
+      "when": "asked-father",
+      "once": true,
+      "id": "orwyn.wardens",
+      "do": [
+       {
+        "set-flag": "asked-wardens"
+       }
+      ]
+     },
+     {
+      "say": "And the Hollowhorn Hills?",
+      "pages": [
+       "Goblins came down off the high moor two winters back and took the sheep farms one by one. Sergeant Brakenridge holds what's left, with too few men.",
+       "The Wardens asked for your father by name. Nobody reads a trail like Daveth. His letters came every month. Then, in the spring, they stopped."
+      ],
+      "when": "asked-wardens",
+      "once": true,
+      "id": "orwyn.hills",
+      "do": [
+       {
+        "say": [
+         "Stopped. Not ended. Stopped."
+        ],
+        "who": "rowan",
+        "mood": "worried"
+       },
+       {
+        "set-flag": "asked-hills"
+       }
+      ]
+     },
+     {
+      "say": "Were you really in the watch?",
+      "pages": [
+       "Twenty years in the Highmarrow watch. That oak shield and I kept the library gate, nights. A quiet post. Too quiet for most. I spent it reading by the lamp, every book they'd let me borrow.",
+       "When my knee gave out I came home with a cart full of them. Taught you your letters out of them, didn't I?"
+      ],
+      "when": "asked-hills",
+      "once": true,
+      "id": "orwyn.watch",
+      "do": [
+       {
+        "set-flag": "asked-orwyn-past"
+       }
+      ]
+     },
+     {
+      "say": "All those books of yours?",
+      "pages": [
+       "My house is more shelf than house. Histories, herbals, sea charts, a dwarf's grammar I still can't read. The Loremistress of Highmarrow still writes to me, now and then. She says I have the best library south of the hills. She's being kind.",
+       "Come and read whenever you like. A man who reads is never only where he stands."
+      ],
+      "when": "asked-orwyn-past",
+      "once": true,
+      "id": "orwyn.books",
+      "do": [
+       {
+        "say": [
+         "Orwyn's house always did smell of old paper."
+        ],
+        "who": "rowan",
+        "mood": "happy"
+       },
+       {
+        "set-flag": "asked-books"
+       }
+      ]
+     },
+     {
+      "say": "Father left a note",
+      "pages": [
+       "\"For the road, when it calls you.\" That's him, all right. Never one for long letters, your father.",
+       "Keep it close, lad. And keep that gear oiled. He'd want it looked after."
+      ],
+      "when": "chest-opened",
+      "once": true,
+      "id": "orwyn.note",
+      "do": [
+       {
+        "set-flag": "asked-note"
+       }
+      ]
+     },
+     {
+      "say": "Ever seen this knight?",
+      "pages": [
+       "That's her gran's work, Pella's. I'd know those little faces anywhere. Try the Kettle."
+      ],
+      "when": [
+       "has:carved-knight",
+       "stage:pellas-knight:1"
+      ],
+      "once": true,
+      "id": "orwyn.knight",
+      "do": [
+       {
+        "quest": "pellas-knight",
+        "to": "advance"
+       },
+       {
+        "set-flag": "asked-knight"
+       }
+      ]
+     },
+     {
+      "say": "I'm going",
+      "leave": true
+     }
+    ]
+   },
+   {
+    "when": "active:lost-things",
+    "greet": [
+     "How are you getting on, lad?"
+    ],
+    "replies": [
+     {
+      "say": "Any idea where they went?",
+      "pages": [
+       "If I knew that, I'd have fetched them myself.",
+       "The wind went every which way last night. Try the edges of the village, where things fetch up."
+      ],
+      "id": "orwyn.any-idea-where-they-went",
+      "then": {
+       "say": "Nothing else to go on?",
+       "pages": [
+        "The edges, lad. Where the wind drops things.",
+        "Look low, by the water. And look up, too. The wind doesn't only blow along the ground."
+       ]
+      }
+     },
+     {
+      "say": "Tell me about my father",
+      "pages": [
+       "He was the best tracker the Greenway had. Quiet man. Stubborn. Like you.",
+       "He'll be back. You'll see."
+      ],
+      "id": "orwyn.tell-me-about-my-father.active-lost-things",
+      "then": {
+       "say": "C'mon, tell me something new.",
+       "pages": [
+        "Something new? Hm. He couldn't carry a tune in a bucket. Sang anyway, every time we took the boat out. Scared off more fish than he ever caught.",
+        "That's all you'll get out of me today, lad."
+       ]
+      },
+      "do": [
+       {
+        "set-flag": "asked-father"
+       }
+      ]
+     },
+     {
+      "say": "Hollis told me about the dragon",
+      "when": "hollis-tale",
+      "pages": [
+       "Hollis and his dragon. Every child in Brindlemere's had that one. I'll tell you a thing he gets wrong, though. Sir Cador? My grandmother always said the champion was a woman. And that she came through here once, on her way south.",
+       "Don't tell Hollis I said so. He'd never forgive me."
+      ],
+      "id": "orwyn.hollis-told-me-about-the-dragon",
+      "once": true
+     },
+     {
+      "say": "Ever seen this knight?",
+      "pages": [
+       "That's her gran's work, Pella's. I'd know those little faces anywhere. Try the Kettle."
+      ],
+      "when": [
+       "has:carved-knight",
+       "stage:pellas-knight:1"
+      ],
+      "once": true,
+      "id": "orwyn.knight",
+      "do": [
+       {
+        "quest": "pellas-knight",
+        "to": "advance"
+       },
+       {
+        "set-flag": "asked-knight"
+       }
+      ]
+     },
+     {
+      "say": "I'll keep looking",
+      "pages": [
+       "Good lad."
+      ],
+      "leave": true
+     }
+    ]
+   }
+  ]
+ },
+ "quests": {
+  "lost-things": {
+   "name": "Lost Things",
+   "kind": "side",
+   "chapter": "P",
+   "giver": "orwyn"
+  },
+  "the-restless-crypt": {
+   "name": "The Restless Crypt",
+   "kind": "main",
+   "chapter": 1,
+   "giver": "elder-maren"
+  },
+  "cellar-rats": {
+   "name": "Rats in the Kettle",
+   "kind": "side",
+   "chapter": "P",
+   "giver": "pella-thrushcombe"
+  },
+  "pellas-knight": {
+   "name": "The Wooden Knight",
+   "kind": "side",
+   "chapter": "P",
+   "giver": "pella-thrushcombe"
+  }
+ }
+}
