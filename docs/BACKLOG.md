@@ -21,6 +21,7 @@ author's approvals are quoted in the card overviews and PROVENANCE.md.
   | Step | What | Changes the screen? | Size |
   |---|---|---|---|
   | R1 | CinderKing's data, maps and art move into a game folder of their own, as the sample game's are (a move, no behaviour change); do it before Chapter 1 so its files land in the right place | no | ~0.5 session |
+  | R1b | Rename the engine folder (`game-v2/` → a name the author picks, `engine/` the plain choice) and lift the sample game beside CinderKing (`game-v2/test/sample-game/` → its own top-level folder): one engine, one folder per game. Touches outside the repo (the handheld port's build path, the sprint runner's `start_dir`), so it is a step of its own, right after R1 (the author, 1 Dec) | no | ~0.5 |
   | R2 | The engine checks a game's data against `game-v2/core/schema.json` when it loads (warnings first) | no | ~0.5 |
   | R3 | Doors and exits with conditions in the map data ("opens only after X"), no code | a little | ~0.5 |
   | R4a | Behaviours as pieces: containers (barrels, crates, chests) | yes | ~1 |
