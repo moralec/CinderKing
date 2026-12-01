@@ -1,0 +1,92 @@
+--- a/systems/hint.js
++++ b/systems/hint.js
+@@ -19,11 +19,11 @@
+       return;
+     }
+ 
+-    // 2. Get Rowan
+-    const p = engine.actors.where('rowan');
++    // 2. Get the hero (step 920: by the cast's id)
++    const p = engine.actors.where(engine.content.cast.hero.id);
+     if (!p) { hide(); return; }
+ 
+-    // 3. The target (steps 864, 876, 890): the one thing Rowan can reach (systems/reach.js), which A acts on too
++    // 3. The target (steps 864, 876, 890): the one thing the hero can reach (systems/reach.js), which A acts on too
+     const target = reachTarget(engine);
+     if (!target) { hide(); return; }
+     const T = engine.config.TILE;
+--- a/systems/gains.js
++++ b/systems/gains.js
+@@ -21,9 +21,9 @@
+   let pops = [];     // {kind, handle, img?, t0, dx, dy, right, from}
+   let specks = [];   // {handle, t0, life, ox, oy}
+ 
+-  /** Rowan's cell's top middle on the screen, or null when he is not on a map. */
++  /** The hero's cell's top middle on the screen, or null when he is not on a map (step 920: the hero by the cast's id). */
+   function anchor() {
+-    const p = engine.actors && engine.actors.where('rowan');
++    const p = engine.actors && engine.actors.where(engine.content.cast.hero.id);
+     if (!p) return null;
+     return engine.map.toScreen(p.x * TILE + TILE / 2, p.y * TILE);
+   }
+--- a/systems/animals.js
++++ b/systems/animals.js
+@@ -69,7 +69,7 @@
+     const dt = Math.min(100, now - last);
+     last = now;
+ 
+-    const p = engine.actors.where('rowan');
++    const p = engine.actors.where(engine.content.cast.hero.id);
+     const hero = p ? { x: p.x * 16 + 8, y: p.y * 16 + 8 } : null;
+ 
+     for (const herd of herds) {
+--- a/hook.js
++++ b/hook.js
+@@ -67,13 +67,13 @@
+     return result;
+   };
+ 
+-  // `party` — a list of one: Rowan, with combat stats from hero.derive.
++  // `party` — a list of one: the hero, with combat stats from hero.derive.
+   Object.defineProperty(window.__game, 'party', {
+     get: function () {
+       var hero = engine.state.hero;
+       var d = derive(hero, engine.content.items, engine.content.srd.rules);
+       return [{
+-        name: hero.name || 'Rowan',
++        name: hero.name,
+         level: hero.level,
+         xp: hero.xp,
+         hp: hero.hp !== null ? hero.hp : d.maxHp,
+@@ -231,12 +231,12 @@
+     configurable: true,
+   });
+ 
+-  // `blocked(x, y)` — true when Rowan cannot step onto that cell.
++  // `blocked(x, y)` — true when the hero cannot step onto that cell (step 921: the hero by the cast's id).
+   window.__game.blocked = function (x, y) {
+     if (engine.map && engine.map.solid(x, y)) return true;
+     if (engine.actors) {
+       var actor = engine.actors.at(x, y);
+-      if (actor && actor.solid && actor.id !== 'rowan') return true;
++      if (actor && actor.solid && actor.id !== engine.content.cast.hero.id) return true;
+     }
+     return false;
+   };
+--- a/pages/gear.js
++++ b/pages/gear.js
+@@ -76,12 +76,12 @@
+     if (on) ring(x, y, L.slot, L.slot);
+   }
+ 
+-  // Rowan at 2x in the middle, in the sheet his clothes give (drawn again after a change)
++  // The hero at 2x in the middle, in the sheet his clothes give (drawn again after a change; step 922: layouts.gear.hero)
+   function drawMan() {
+     man.destroy(); man = group(); g.add(man);
+     const id = ++manId;
+     const sheet = C.cast.hero.sheets[outfit(S.hero, items, C.cast)];
+-    sprite(engine, L.rowan, sheet, C.cast.frame.stand.down, L.rowan_scale)
++    sprite(engine, L.hero, sheet, C.cast.frame.stand.down, L.hero_scale)
+       .then((h) => { if (id === manId && !shut) man.add(h); else h.destroy(); }).catch(() => {});
+   }
+ 

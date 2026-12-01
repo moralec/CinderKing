@@ -1,0 +1,193 @@
+diff -ru a/game-v2/test/review/r15-tiled-content.mjs b/game-v2/test/review/r15-tiled-content.mjs
+--- a/game-v2/test/review/r15-tiled-content.mjs	2026-12-01 06:21:00.946523086 +0100
++++ b/game-v2/test/review/r15-tiled-content.mjs	2026-12-01 06:21:31.065959099 +0100
+@@ -65,7 +65,7 @@
+ 
+ // A2 and DESIGN 4.3 write the picture next to the map file ("image": "rowan-house.png"): relative to data/maps/
+ const files = {
+-  'data/game.json': {game: 1, start: {at: 'room#door'}, maps: ['room'], packs: [{file: 'data/story/P.json'}],
++  'data/game.json': {game: 1, save_key: 'room.save', start: {at: 'room#door'}, maps: ['room'], packs: [{file: 'data/story/P.json'}],
+     files: {cast: 'c.json', items: 'i.json', shops: 's.json', texts: 't.json', layouts: 'l.json', audio: 'a.json', overlays: 'o.json',
+       covers: 'cv.json', backdrops: 'b.json', battle: 'bt.json', defeat: 'd.json', srd: {rules: 'r.json', items: 'si.json', monsters: 'm.json'}}},
+   'c.json': {cast: 1}, 'i.json': {items: 1, list: []}, 's.json': {shops: 1}, 't.json': {texts: 1}, 'l.json': {layouts: 1},
+diff -ru a/game-v2/test/review/r26-store.mjs b/game-v2/test/review/r26-store.mjs
+--- a/game-v2/test/review/r26-store.mjs	2026-12-01 06:21:00.952811271 +0100
++++ b/game-v2/test/review/r26-store.mjs	2026-12-01 06:21:31.066316485 +0100
+@@ -26,11 +26,11 @@
+   ['a dice state that is not whole', {...full(), rng: 1.5}],
+   ['a version 1 save with no hero', {save: 1}],
+ ]) {
+-  const r = safe(() => S.readSave(store(bad), content)), h = safe(() => S.hasSave(store(bad)));
++  const r = safe(() => S.readSave(store(bad), content)), h = safe(() => S.hasSave(store(bad), content));
+   T.must(r === null, `${why}: readSave gives null (got ${typeof r === 'string' ? r : JSON.stringify(r && r.state).slice(0, 80)})`);
+   T.must(h === false, `${why}: hasSave is false, so the title offers no Continue that cannot load (got ${h})`);
+ }
+-T.must(S.hasSave(store(full())) === true && S.readSave(store(full()), content) !== null, 'a fresh state written whole is a save');
++T.must(S.hasSave(store(full()), content) === true && S.readSave(store(full()), content) !== null, 'a fresh state written whole is a save');
+ 
+ // 2. A quest only in notes is dropped and listed once.
+ const n = full(); n.notes['lost-cat'] = ['A cat.'];
+@@ -46,7 +46,7 @@
+ s.hero.xp = 25; s.hero.hp = 7; s.playtime = 1840;
+ for (let i = 0; i < 7; i++) rng.roll('1d20');
+ s.rng = rng.seed();
+-const st = F.fakeStorage(); T.must(S.writeSave(s, st, when) === true, 'writeSave says it saved');
++const st = F.fakeStorage(); T.must(S.writeSave(s, st, when, content) === true, 'writeSave says it saved');
+ r = S.readSave(st, content);
+ T.must(r && r.dropped.length === 0, `nothing dropped (got ${JSON.stringify(r && r.dropped)})`);
+ const back = r && r.state;
+diff -ru a/game-v2/test/review/r30-pages-browser.mjs b/game-v2/test/review/r30-pages-browser.mjs
+--- a/game-v2/test/review/r30-pages-browser.mjs	2026-12-01 06:34:28.847448526 +0100
++++ b/game-v2/test/review/r30-pages-browser.mjs	2026-12-01 06:34:28.862289196 +0100
+@@ -35,6 +35,8 @@
+     c.pack.journal = c.pack.journal || {}; c.pack.quests = c.pack.quests || {};
+     const P = {}; for (const f of ['sheet', 'items', 'shop', 'reader', 'menu', 'title']) Object.assign(P, await __stage.use('pages/' + f + '.js'));
+     Object.assign(__stage.engine.pages, P); window.__P = P; __stage.engine.storage = { m: {}, getItem(k) { return this.m[k] ?? null; }, setItem(k, v) { this.m[k] = String(v); } };
++    // the save's name (engine rework card V2NS): the stage's little game takes CinderKing's
++    __stage.engine.content.game.save_key = 'cinderking.save';
+     const s = __stage.engine.state; s.bag = {'potion-of-healing': 2, 'leather-armor': 1, dagger: 1, 'fathers-note': 1}; s.hero.hp = 4; s.gold = 15.37;`);
+   await st.wait(200);
+   const base = await count();
+diff -ru a/sprints/cards/v2-chapter/tests/step-869.mjs b/sprints/cards/v2-chapter/tests/step-869.mjs
+--- a/sprints/cards/v2-chapter/tests/step-869.mjs	2026-12-01 06:21:00.999435620 +0100
++++ b/sprints/cards/v2-chapter/tests/step-869.mjs	2026-12-01 06:21:31.067891008 +0100
+@@ -31,14 +31,14 @@
+   must(threw, '"chapter:" with no id is an unknown condition');
+   // 3. the save
+   const box = mem();
+-  must(St.writeSave(s, box, 'now') === true, 'writeSave');
++  must(St.writeSave(s, box, 'now', content) === true, 'writeSave');
+   const back = (St.readSave(box, content) || {}).state;
+   must(back && back.chapter === 'C1', `the chapter is saved and read back (got ${back && JSON.stringify(back.chapter)})`);
+-  const rec = JSON.parse(box.getItem(St.SAVE_KEY)); delete rec.chapter; box.setItem(St.SAVE_KEY, JSON.stringify(rec));
++  const rec = JSON.parse(box.getItem(content.game.save_key)); delete rec.chapter; box.setItem(content.game.save_key, JSON.stringify(rec));
+   const before = (St.readSave(box, content) || {}).state;
+-  must(St.hasSave(box) && before && before.chapter === 'P', `a save made before has no chapter: it loads, in the Prologue (got ${before && JSON.stringify(before.chapter)})`);
+-  rec.chapter = 7; box.setItem(St.SAVE_KEY, JSON.stringify(rec));
+-  must(!St.hasSave(box), 'a save whose chapter is not a text is broken: no Continue');
++  must(St.hasSave(box, content) && before && before.chapter === 'P', `a save made before has no chapter: it loads, in the Prologue (got ${before && JSON.stringify(before.chapter)})`);
++  rec.chapter = 7; box.setItem(content.game.save_key, JSON.stringify(rec));
++  must(!St.hasSave(box, content), 'a save whose chapter is not a text is broken: no Continue');
+   must(St.SAVE_VERSION === 2, 'SAVE_VERSION stays 2');
+ } catch (x) { failed++; console.log(`FAIL step-869: ${x && x.stack || x}`); }
+ console.log(failed ? 'FAIL step-869' : 'PASS step-869'); process.exit(failed ? 1 : 0);
+diff -ru a/sprints/cards/v2-m4-a/assets/game/data/game.json b/sprints/cards/v2-m4-a/assets/game/data/game.json
+--- a/sprints/cards/v2-m4-a/assets/game/data/game.json	2026-12-01 06:21:00.973967710 +0100
++++ b/sprints/cards/v2-m4-a/assets/game/data/game.json	2026-12-01 06:21:31.065653634 +0100
+@@ -2,6 +2,7 @@
+  "game": 1,
+  "title": "The Cinder King",
+  "save": 2,
++ "save_key": "cinderking.save",
+  "start": {
+   "at": "brindlemere#rowan",
+   "facing": "down",
+diff -ru a/sprints/cards/v2-m4-a/tests/step-704.mjs b/sprints/cards/v2-m4-a/tests/step-704.mjs
+--- a/sprints/cards/v2-m4-a/tests/step-704.mjs	2026-12-01 06:21:00.982089929 +0100
++++ b/sprints/cards/v2-m4-a/tests/step-704.mjs	2026-12-01 06:21:31.066944904 +0100
+@@ -32,7 +32,7 @@
+ e.state.gold = 77; e.state.flags.push('morning'); e.rng.next(); e.rng.next();
+ const seed = e.rng.seed();
+ must(a.save() === true, 'save() writes the save and returns true');
+-must(Sv.hasSave(e.storage), 'save() writes through core/store.js writeSave into engine.storage');
++must(Sv.hasSave(e.storage, e.content), 'save() writes through core/store.js writeSave into engine.storage');
+ const stored = Sv.readSave(e.storage, e.content);
+ must(stored && stored.state.gold === 77 && stored.state.rng === seed, `the save holds the state, with the dice's seed now (state.rng = engine.rng.seed()) (rng ${stored && stored.state.rng}, wanted ${seed})`);
+ must(typeof stored.state.saved === 'string' && !isNaN(Date.parse(stored.state.saved)), 'saved with the time now as an ISO date');
+@@ -42,7 +42,7 @@
+ must((await pl) === true && e.state !== old && e.state.gold === 77 && e.state.flags.includes('morning'), 'load() reads the save into engine.state and resolves true');
+ must(e.rng.seed() === seed, 'the dice go on from the saved seed');
+ must(e.log.some((l) => l.startsWith('enter {"map":"field"')), `and enters the saved place: engine.walk.enter(state.at, null) (log: ${JSON.stringify(e.log)})`);
+-e.storage.removeItem(Sv.SAVE_KEY);
++e.storage.removeItem(e.content.game.save_key);
+ must((await a.load()) === false, 'load() with no save resolves false');
+ } catch (e) { failed++; console.log(`FAIL step-704: ${e && e.stack}`); }
+ const src = fs.readFileSync(path.resolve(process.cwd(), 'hook.js'), 'utf8');
+diff -ru a/sprints/cards/v2-pages-a/assets/game/data/game.json b/sprints/cards/v2-pages-a/assets/game/data/game.json
+--- a/sprints/cards/v2-pages-a/assets/game/data/game.json	2026-12-01 06:21:00.966573193 +0100
++++ b/sprints/cards/v2-pages-a/assets/game/data/game.json	2026-12-01 06:21:14.233978964 +0100
+@@ -1,4 +1,4 @@
+-{"game": 1, "title": "The Cinder King", "save": 2,
++{"game": 1, "title": "The Cinder King", "save": 2, "save_key": "cinderking.save",
+  "start": {"at": "brindlemere#rowan", "facing": "down", "home": "rowan-house#bedside", "gold": 15,
+            "hero": {"name": "Rowan", "cls": "Ranger", "stats": {"str": 16, "dex": 14, "con": 15, "int": 9, "wis": 13, "cha": 11}}},
+  "files": {"cast": "data/cast.json", "items": "data/items.json", "texts": "data/texts.json", "layouts": "data/layouts.json",
+diff -ru a/sprints/cards/v2-pages-a/tests/step-641.mjs b/sprints/cards/v2-pages-a/tests/step-641.mjs
+--- a/sprints/cards/v2-pages-a/tests/step-641.mjs	2026-12-01 06:21:00.959771303 +0100
++++ b/sprints/cards/v2-pages-a/tests/step-641.mjs	2026-12-01 06:21:31.066691265 +0100
+@@ -15,7 +15,7 @@
+ const fresh = () => { const s = newState(content.game, {}); setAt(s, 'rowan-house', 5, 2, 'down'); s.gold = 15.37; s.bag = {'potion-of-healing': 2, 'fathers-note': 1};
+   s.hero.worn = {weapon: 'rapier'}; s.flags = ['chest-opened']; s.quests = {'lost-things': {stage: 4, done: true}}; s.notes = {'lost-things': ['I found the shield.']}; s.used = ['p4-fits']; s.rng = 99; return s; };
+ // save, then read: an equal state
+-let st = F.fakeStorage(); const a = fresh(); S.writeSave(a, st, '2026-12-03T19:20:11Z');
++let st = F.fakeStorage(); const a = fresh(); S.writeSave(a, st, '2026-12-03T19:20:11Z', content);
+ let r = S.readSave(st, content);
+ must(r && same(r.dropped, []), `a save of this game reads back with nothing dropped (got ${JSON.stringify(r && r.dropped)})`);
+ must(r && same(r.state, JSON.parse(st.getItem('cinderking.save'))), 'readSave gives the saved state, equal key by key');
+@@ -26,12 +26,12 @@
+ must(S.readSave(F.fakeStorage({'cinderking.save': '{"save": 3}'}), content) === null, 'a save of a newer version: null');
+ // unknown things are dropped and listed
+ const b = fresh(); b.bag['old-sword'] = 1; b.hero.worn.armor = 'mithral-coat'; b.quests['lost-cat'] = {stage: 1, done: false}; b.notes['lost-cat'] = ['A cat.'];
+-st = F.fakeStorage(); S.writeSave(b, st, '2026-12-03T19:20:11Z'); r = S.readSave(st, content);
++st = F.fakeStorage(); S.writeSave(b, st, '2026-12-03T19:20:11Z', content); r = S.readSave(st, content);
+ must(r && same(r.dropped, ['item:old-sword', 'item:mithral-coat', 'quest:lost-cat']), `unknown bag item, worn item and quest are dropped and listed in that order (got ${JSON.stringify(r && r.dropped)})`);
+ must(r && !('old-sword' in r.state.bag) && r.state.bag['potion-of-healing'] === 2, 'the unknown item leaves the bag; the known ones stay');
+ must(r && !('armor' in r.state.hero.worn) && r.state.hero.worn.weapon === 'rapier', 'the worn slot with an unknown item is emptied; the others stay');
+ must(r && !('lost-cat' in r.state.quests) && !('lost-cat' in r.state.notes) && 'lost-things' in r.state.quests, 'the unknown quest leaves quests and notes');
+-const c = fresh(); setAt(c, 'sunken-mill', 3, 3, 'up'); st = F.fakeStorage(); S.writeSave(c, st, '2026-12-03T19:20:11Z'); r = S.readSave(st, content);
++const c = fresh(); setAt(c, 'sunken-mill', 3, 3, 'up'); st = F.fakeStorage(); S.writeSave(c, st, '2026-12-03T19:20:11Z', content); r = S.readSave(st, content);
+ must(r && same(r.dropped, ['map:sunken-mill']), `an unknown map is listed as map:<id> (got ${JSON.stringify(r && r.dropped)})`);
+ must(r && same(r.state.at, {map: 'brindlemere', spot: 'rowan', x: null, y: null, facing: 'down'}), `and Rowan is put back at the start (got ${JSON.stringify(r && r.state.at)})`);
+ // a version 1 save is upgraded
+diff -ru a/sprints/cards/v2-replies-once/tests/step-821.mjs b/sprints/cards/v2-replies-once/tests/step-821.mjs
+--- a/sprints/cards/v2-replies-once/tests/step-821.mjs	2026-12-01 06:21:00.991147030 +0100
++++ b/sprints/cards/v2-replies-once/tests/step-821.mjs	2026-12-01 06:21:31.067422235 +0100
+@@ -21,8 +21,8 @@
+ const st = St.newState(game, content.srd.rules);
+ st.asked = ['orwyn.tell-me-about-my-father.active-lost-things', 'pella-thrushcombe.anything-to-eat']; st.used = ['oak-shield']; st.flags = ['storm-night'];
+ const box = storage();
+-must(S.writeSave(st, box, when) === true, 'writeSave returns true');
+-const rec = JSON.parse(box.getItem(S.SAVE_KEY) || '{}');
++must(S.writeSave(st, box, when, content) === true, 'writeSave returns true');
++const rec = JSON.parse(box.getItem(game.save_key) || '{}');
+ must(JSON.stringify(rec.asked) === JSON.stringify(st.asked), `the save record holds asked (got ${JSON.stringify(rec.asked)})`);
+ must(rec.save === 2 && JSON.stringify(rec.used) === '["oak-shield"]' && JSON.stringify(rec.flags) === '["storm-night"]', 'the other keys are still written');
+ let back = null; try { back = S.readSave(box, content); } catch (e) { must(false, `readSave throws: ${e.message}`); }
+@@ -30,20 +30,20 @@
+ must(back && JSON.stringify(back.state.used) === '["oak-shield"]', 'used comes back too');
+ // 2. a save written before this card (no asked) still loads, with asked []
+ delete rec.asked;
+-const oldBox = storage({[S.SAVE_KEY]: JSON.stringify(rec)});
+-must(S.hasSave(oldBox) === true, 'a save with no asked is still a save (hasSave true)');
++const oldBox = storage({[game.save_key]: JSON.stringify(rec)});
++must(S.hasSave(oldBox, content) === true, 'a save with no asked is still a save (hasSave true)');
+ let old = null; try { old = S.readSave(oldBox, content); } catch (e) { must(false, `readSave of a save with no asked throws: ${e.message}`); }
+ must(old && Array.isArray(old.state.asked) && old.state.asked.length === 0, `a save with no asked loads with asked: [] (got ${JSON.stringify(old && old.state.asked)})`);
+ // a version 1 save (no notes, seen, asked) is upgraded and gets asked [] too
+ const v1 = {...rec, save: 1}; delete v1.notes; delete v1.seen;
+-let up = null; try { up = S.readSave(storage({[S.SAVE_KEY]: JSON.stringify(v1)}), content); } catch (e) { must(false, `readSave of a version 1 save throws: ${e.message}`); }
++let up = null; try { up = S.readSave(storage({[game.save_key]: JSON.stringify(v1)}), content); } catch (e) { must(false, `readSave of a version 1 save throws: ${e.message}`); }
+ must(up && Array.isArray(up.state.asked) && up.state.asked.length === 0 && up.state.save === 2, `a version 1 save loads as version 2 with asked: [] (got ${JSON.stringify(up && {save: up.state.save, asked: up.state.asked})})`);
+ // 3. asked of the wrong kind: the save is broken (null, never a throw; hasSave agrees)
+ for (const bad of ['x', [1, 2], {a: true}, null]) {
+-  const b = storage({[S.SAVE_KEY]: JSON.stringify({...rec, asked: bad})});
++  const b = storage({[game.save_key]: JSON.stringify({...rec, asked: bad})});
+   let r = 'threw'; try { r = S.readSave(b, content); } catch (e) { r = 'threw: ' + e.message; }
+   must(r === null, `asked ${JSON.stringify(bad)}: readSave returns null (got ${typeof r === 'string' ? r : JSON.stringify(r && r.state && r.state.asked)})`);
+-  let h = 'threw'; try { h = S.hasSave(b); } catch (e) { h = 'threw'; }
++  let h = 'threw'; try { h = S.hasSave(b, content); } catch (e) { h = 'threw'; }
+   must(h === false, `asked ${JSON.stringify(bad)}: hasSave is false (got ${h})`);
+ }
+ } catch (e) { failed++; console.log(`FAIL step-821: ${e && e.stack}`); }
+diff -ru a/sprints/cards/v2-walk-a/tests/step-522.mjs b/sprints/cards/v2-walk-a/tests/step-522.mjs
+--- a/sprints/cards/v2-walk-a/tests/step-522.mjs	2026-12-01 06:21:00.940512123 +0100
++++ b/sprints/cards/v2-walk-a/tests/step-522.mjs	2026-12-01 06:21:31.065794136 +0100
+@@ -15,7 +15,7 @@
+ must(e1 instanceof Error && e1.file === 'f' && e1.field === null, 'ContentError works with new too');
+ // a fake game: every file the manifest lists, by path
+ const files = () => ({
+-  'data/game.json': {game: 1, title: 'T', save: 2, start: {at: 'brindlemere#rowan', facing: 'down', gold: 15},
++  'data/game.json': {game: 1, title: 'T', save: 2, save_key: 'cinderking.save', start: {at: 'brindlemere#rowan', facing: 'down', gold: 15},
+     files: {cast: 'data/cast.json', items: 'data/items.json', shops: 'data/shops.json', texts: 'data/texts.json', layouts: 'data/layouts.json',
+       audio: 'data/audio.json', overlays: 'data/overlays.json', covers: 'data/covers.json', backdrops: 'data/backdrops.json',
+       battle: 'data/battle.json', defeat: 'data/defeat.json', srd: {rules: 'data/srd/rules.json', items: 'data/srd/items.json', monsters: 'data/srd/monsters.json'}},

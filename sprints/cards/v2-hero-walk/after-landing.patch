@@ -1,0 +1,84 @@
+diff -ru a/game-v2/test/review/r41-counter-talk.mjs b/game-v2/test/review/r41-counter-talk.mjs
+--- a/game-v2/test/review/r41-counter-talk.mjs	2026-12-01 06:19:09.729774318 +0100
++++ b/game-v2/test/review/r41-counter-talk.mjs	2026-12-01 06:19:09.749148720 +0100
+@@ -44,7 +44,7 @@
+       async setPlaces() {}, async setThings() {}, async put() {}, async step() {},
+     },
+     fx: {overlay() {}, isBlack: () => false, async fade() {}},
+-    content: {maps: {[map.id]: map}, overlays: {}, pack: {places: [], things: [{id: 'tankard', at: 'elsewhere#x', says: [{pages: ['A tankard, still wet.']}]}],
++    content: {cast: {hero: {id: 'rowan'}}, maps: {[map.id]: map}, overlays: {}, pack: {places: [], things: [{id: 'tankard', at: 'elsewhere#x', says: [{pages: ['A tankard, still wet.']}]}],
+       talks: {pella: [{greet: ['Evening, love.']}], mabel: [{greet: ['Fenn\'s, what can I get you?']}], dorrin: [{greet: ['Not me, friend.']}]}, quests: {}}},
+     state: {...fresh(), seen: {lines: {}}},
+     runner: {running: () => false, async run(script) { for (const c of script) if (c.say) said.push({who: c.who || null, pages: c.say}); }},
+diff -ru a/sprints/cards/v2-hint-arrow/tests/step-840.mjs b/sprints/cards/v2-hint-arrow/tests/step-840.mjs
+--- a/sprints/cards/v2-hint-arrow/tests/step-840.mjs	2026-12-01 06:19:09.693441745 +0100
++++ b/sprints/cards/v2-hint-arrow/tests/step-840.mjs	2026-12-01 06:19:09.748500005 +0100
+@@ -25,7 +25,7 @@
+ const occupants = {};   // "x,y" -> {kind, id}
+ const mapData = { id: 'town', counters: [{ x: 3, y: 4 }] };
+ const engine = {
+-  config: { TILE: 16 }, content: { layouts: { hint: L }, game: { maps: [] },   // game.maps: the rooms a door can lead into (V2AR, 28 Nov); none here
++  config: { TILE: 16 }, content: { cast: { hero: { id: 'rowan' } }, layouts: { hint: L }, game: { maps: [] },   // game.maps: the rooms a door can lead into (V2AR, 28 Nov); none here
+     // a thing shows the arrow only when it has something to say now (V2AR): the well and the box each have a line
+     pack: { things: [{ id: 'well', says: [{ pages: ['The village well.'] }] }, { id: 'box', says: [{ pages: ['A box.'] }] }], quests: {} } },
+   state: { used: [], flags: {} }, draw,
+diff -ru a/sprints/cards/v2-prologue-pass/tests/step-831.mjs b/sprints/cards/v2-prologue-pass/tests/step-831.mjs
+--- a/sprints/cards/v2-prologue-pass/tests/step-831.mjs	2026-12-01 06:19:09.699317272 +0100
++++ b/sprints/cards/v2-prologue-pass/tests/step-831.mjs	2026-12-01 06:19:09.748632318 +0100
+@@ -34,7 +34,7 @@
+       at: (cx, cy) => (cx === spot.x && cy === spot.y ? {kind: 'person', id: who, solid: true} : null),
+       async setPlaces() {}, async setThings() {}, async put() {}, async step() {}},
+     fx: {overlay() {}, isBlack: () => false, async fade() {}},
+-    content: {maps: {brindlemere: map}, overlays: rd('data/overlays.json'), pack},
++    content: {cast: {hero: {id: 'rowan'}}, maps: {brindlemere: map}, overlays: rd('data/overlays.json'), pack},
+     state, runner: {running: () => false, async run(s) { ran.push(s); for (const c of s) if (c['set-flag']) St.setFlag(state, c['set-flag']); }},
+     talk: {async say(pages, w, mood, opts) { says.push({pages: pages.map(text), opts: opts === undefined ? null : opts}); return answers.length ? answers.shift() : undefined; },
+       async choose(ask, list) { lists.push([...list]); asks.push(text(ask)); if (lists.length > 12) throw new Error('the talk never ends');
+diff -ru a/sprints/cards/v2-replies-once/tests/step-823.mjs b/sprints/cards/v2-replies-once/tests/step-823.mjs
+--- a/sprints/cards/v2-replies-once/tests/step-823.mjs	2026-12-01 06:19:09.705565281 +0100
++++ b/sprints/cards/v2-replies-once/tests/step-823.mjs	2026-12-01 06:19:09.748744392 +0100
+@@ -32,7 +32,7 @@
+       at: (cx, cy) => (cx === bench.x && cy === bench.y ? {kind: 'person', id: 'orwyn', solid: true} : null),
+       async setPlaces() {}, async setThings() {}, async put() {}, async step() {}},
+     fx: {overlay() {}, isBlack: () => false, async fade() {}},
+-    content: {maps: {brindlemere: map}, overlays: rd('data/overlays.json'), pack},
++    content: {cast: {hero: {id: 'rowan'}}, maps: {brindlemere: map}, overlays: rd('data/overlays.json'), pack},
+     state, runner: {running: () => false, async run(s) { ran.push(s); }},
+     talk: {async say(pages) { said.push(...pages); },
+       async choose(ask, says) { lists.push([...says]); asks.push(text(ask)); if (lists.length > 12) throw new Error('the talk never ends');
+diff -ru a/sprints/cards/v2-road-voice/tests/step-855.mjs b/sprints/cards/v2-road-voice/tests/step-855.mjs
+--- a/sprints/cards/v2-road-voice/tests/step-855.mjs	2026-12-01 06:19:09.711279763 +0100
++++ b/sprints/cards/v2-road-voice/tests/step-855.mjs	2026-12-01 06:19:09.748859888 +0100
+@@ -23,7 +23,7 @@
+       face(id, dir) { if (id === 'rowan') rowan.facing = dir; }, async setPlaces() {}, async setThings() {}, async put() {},
+       async step(who, dir) { rowan.x += {left: -1, right: 1}[dir] || 0; rowan.y += {up: -1, down: 1}[dir] || 0; }},
+     fx: {overlay() {}, isBlack: () => false, async fade() {}},
+-    content: {maps: {brindlemere: map}, overlays: {}, pack: {places: [], things: [], talks: {}, quests, gates, encounters: [], locks: []}},
++    content: {cast: {hero: {id: 'rowan'}}, maps: {brindlemere: map}, overlays: {}, pack: {places: [], things: [], talks: {}, quests, gates, encounters: [], locks: []}},
+     state: {flags: [], quests: {}, notes: {}, used: [], bag: {}, gold: 0, at: {map: 'brindlemere', x, y, facing}, seen: {lines: {}}},
+     runner: {running: () => false, async run(s) { e.ran.push(s); }},
+     pages: {async openMenu() {}}, input: {down: () => false}, rowan};
+diff -ru a/sprints/cards/v2-small-fixes-a/tests/step-806.mjs b/sprints/cards/v2-small-fixes-a/tests/step-806.mjs
+--- a/sprints/cards/v2-small-fixes-a/tests/step-806.mjs	2026-12-01 06:19:09.717475572 +0100
++++ b/sprints/cards/v2-small-fixes-a/tests/step-806.mjs	2026-12-01 06:19:09.748958449 +0100
+@@ -20,7 +20,7 @@
+       face(id, dir) { if (id === 'rowan') rowan.facing = dir; }, async setPlaces() {}, async setThings() {}, async put() {},
+       async step(who, dir, ms) { e.steps.push([dir, ms]); rowan.x += {left: -1, right: 1}[dir] || 0; rowan.y += {up: -1, down: 1}[dir] || 0; await new Promise((r) => setImmediate(r)); onStep(e.steps.length, e); }},
+     fx: {overlay() {}, isBlack: () => false, async fade() {}},
+-    content: {maps: {brindlemere: map}, overlays: {}, pack: {places: [], things: [], talks: {}, quests: {}, gates: [], encounters: []}},
++    content: {cast: {hero: {id: 'rowan'}}, maps: {brindlemere: map}, overlays: {}, pack: {places: [], things: [], talks: {}, quests: {}, gates: [], encounters: []}},
+     state: {flags: [], quests: {}, notes: {}, used: [], bag: {}, gold: 0, at: {map: 'brindlemere', x: 20, y: 21, facing: 'down'}, seen: {lines: {}}},
+     runner: {running: () => false, async run(s) { e.ran.push(s); }},
+     pages: {async openMenu() { e.menus++; }},
+diff -ru a/sprints/cards/v2-tip-triggers/tests/step-861.mjs b/sprints/cards/v2-tip-triggers/tests/step-861.mjs
+--- a/sprints/cards/v2-tip-triggers/tests/step-861.mjs	2026-12-01 06:19:09.723881812 +0100
++++ b/sprints/cards/v2-tip-triggers/tests/step-861.mjs	2026-12-01 06:19:09.749044472 +0100
+@@ -31,7 +31,7 @@
+       async step(who, d) { rowan.x += {left: -1, right: 1}[d] || 0; rowan.y += {up: -1, down: 1}[d] || 0; }},
+     fx: {overlay() {}, isBlack: () => false, async fade() {}},
+     rng: {chance: () => true, int: () => 0, next: () => 0},
+-    content: {maps: {brindlemere: map}, overlays: {}, items, srd: {rules}, pack: {places: [], things: [], talks: {}, quests: {}, gates: [], locks: [], triggers: [],
++    content: {cast: {hero: {id: 'rowan'}}, maps: {brindlemere: map}, overlays: {}, items, srd: {rules}, pack: {places: [], things: [], talks: {}, quests: {}, gates: [], locks: [], triggers: [],
+       encounters: [{map: 'brindlemere', zone: 'wheat', rate: 1, foes: ['rat']}]}},
+     state: {flags: [], quests: {}, notes: {}, used: [], bag: {}, gold: 0, hero, at: {map: 'brindlemere', ...from, facing: dir}, seen: {lines: {}}},
+     battle: {async fight(foe) { outcome(hero); return outcome.result; }},

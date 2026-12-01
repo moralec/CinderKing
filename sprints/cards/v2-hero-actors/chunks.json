@@ -1,0 +1,13 @@
+[
+ {
+  "id": "chunk-917",
+  "file": "chunk-917.md",
+  "feature": "engine-v2",
+  "integration": false,
+  "title": "systems/actors.js: the hero's id from the cast",
+  "touches": [
+   "systems/actors.js"
+  ],
+  "test": "node plans/v2-hero-actors/tests/step-917.mjs"
+ }
+]

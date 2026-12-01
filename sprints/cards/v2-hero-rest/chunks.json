@@ -1,0 +1,37 @@
+[
+ {
+  "id": "chunk-920",
+  "file": "chunk-920.md",
+  "feature": "engine-v2",
+  "integration": false,
+  "title": "systems/hint.js, systems/gains.js: the hero by the cast's id",
+  "touches": [
+   "systems/hint.js",
+   "systems/gains.js"
+  ],
+  "test": "node plans/v2-hero-rest/tests/step-920.mjs"
+ },
+ {
+  "id": "chunk-921",
+  "file": "chunk-921.md",
+  "feature": "engine-v2",
+  "integration": false,
+  "title": "systems/animals.js, hook.js: the hero by the cast's id",
+  "touches": [
+   "systems/animals.js",
+   "hook.js"
+  ],
+  "test": "node plans/v2-hero-rest/tests/step-921.mjs"
+ },
+ {
+  "id": "chunk-922",
+  "file": "chunk-922.md",
+  "feature": "engine-v2",
+  "integration": false,
+  "title": "pages/gear.js: the hero at layouts.gear.hero",
+  "touches": [
+   "pages/gear.js"
+  ],
+  "test": "node plans/v2-hero-rest/tests/step-922.mjs"
+ }
+]

@@ -1,0 +1,24 @@
+[
+ {
+  "id": "chunk-918",
+  "file": "chunk-918.md",
+  "feature": "engine-v2",
+  "integration": false,
+  "title": "systems/walk.js: the hero's id from the cast",
+  "touches": [
+   "systems/walk.js"
+  ],
+  "test": "node plans/v2-hero-walk/tests/step-918.mjs"
+ },
+ {
+  "id": "chunk-919",
+  "file": "chunk-919.md",
+  "feature": "engine-v2",
+  "integration": false,
+  "title": "systems/reach.js: the hero's id from the cast",
+  "touches": [
+   "systems/reach.js"
+  ],
+  "test": "node plans/v2-hero-walk/tests/step-919.mjs"
+ }
+]

@@ -1,0 +1,47 @@
+[
+ {
+  "id": "chunk-923",
+  "file": "chunk-923.md",
+  "feature": "engine-v2",
+  "integration": false,
+  "title": "core/store.js: the save under the game's own name",
+  "touches": [
+   "core/store.js"
+  ],
+  "test": "node plans/v2-save-key/tests/step-923.mjs"
+ },
+ {
+  "id": "chunk-924",
+  "file": "chunk-924.md",
+  "feature": "engine-v2",
+  "integration": false,
+  "title": "core/content.js: save_key is required",
+  "touches": [
+   "core/content.js"
+  ],
+  "test": "node plans/v2-save-key/tests/step-924.mjs"
+ },
+ {
+  "id": "chunk-925",
+  "file": "chunk-925.md",
+  "feature": "engine-v2",
+  "integration": false,
+  "title": "pages/title.js, pages/menu.js: the save under the game's own name",
+  "touches": [
+   "pages/title.js",
+   "pages/menu.js"
+  ],
+  "test": "node plans/v2-save-key/tests/step-925.mjs"
+ },
+ {
+  "id": "chunk-926",
+  "file": "chunk-926.md",
+  "feature": "engine-v2",
+  "integration": false,
+  "title": "hook.js: the hook's save under the game's own name",
+  "touches": [
+   "hook.js"
+  ],
+  "test": "node plans/v2-save-key/tests/step-926.mjs"
+ }
+]
