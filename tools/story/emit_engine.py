@@ -1512,8 +1512,15 @@ class Emitter:
         return out
 
     def containers(self):
-        """the setup's "containers": one thing per `## <id>` of the drafts file at its `at:` spot, {id, at, show: [not:used:<id>],
-        says: [{once, do: [{say: [line], who: rowan, mood: calm}]}]}: Rowan says the line once, then the thing is used (no arrow)."""
+        """the setup's "containers": one thing per `## <id>` of the drafts file at its `at:` spot. The entry names its thing kind
+        (`kind:`; the game's story/kinds.json, kinds.py) and takes the kind's values; a value the entry writes itself (`mood:`,
+        `sprite:`, `solid:`, `who:`) wins. Two shapes:
+          - a kind with `once`: {id, at, show: [not:used:<id>], says: [{once, do: [{say: [line], who, mood}]}]}: the line is said
+            once, then the thing is used (no arrow)
+          - a kind with `loot`: the entry has `title:` and may have `items:`; {id, at, says: [{when: [not:used:<id>], do: [the look,
+            said once (flag searched-<id>), then {open: loot, with: {id, title, items}}]}]}: the loot screen marks it used when
+            it is emptied
+        An unknown kind stops the compile and names the file and the section."""
         cs = self.st.get("containers")
         if not cs:
             return []
@@ -1523,29 +1530,77 @@ class Emitter:
         except FileNotFoundError:
             self.errors.append(f"containers: {cs['file']} does not exist")
             return []
+        import kinds
+        try:
+            known = kinds.load(self.root)
+        except kinds.KindError as e:
+            self.errors += [f"containers: {x}" for x in str(e).split("\n")]
+            return []
         groups, cur = {}, None
         for ln in lines:
             m = re.match(r"^##\s+([a-z0-9-]+)\s*$", ln)
+            f = re.match(r"^(at|kind|title|items|who|mood|once|sprite|solid|loot):(.*)$", ln)
             if m:
-                cur = groups.setdefault(m.group(1), {"at": None, "lines": []})
+                cur = groups.setdefault(m.group(1), {"at": None, "lines": [], "own": {}})
             elif ln.startswith("#"):
                 cur = None
-            elif cur is not None and ln.startswith("at:"):
-                cur["at"] = ln[3:].strip()
+            elif cur is not None and f and f.group(1) in ("at", "kind", "title", "items"):
+                cur[f.group(1)] = f.group(2).strip()
+            elif cur is not None and f:
+                cur["own"][f.group(1)] = f.group(2)
             elif cur is not None and ln.startswith("> ") and ln[2:].strip():
                 cur["lines"].append(ln[2:].strip())
         out = []
         for tid, g in groups.items():
+            P, here = f"containers.{tid}", f"{cs['file']}, section \"{tid}\""
+            if not g.get("kind"):
+                self.errors.append(f"{P}: {here} has no `kind:` line (the game's kinds: {', '.join(known) or 'none: story/kinds.json'})")
+                continue
+            try:
+                own = {k: kinds.own_value(k, v) for k, v in g["own"].items()}
+                k = kinds.values(known, g["kind"], own, self.hero)
+            except ValueError as e:
+                self.errors.append(f"{P}: {here}: {e}")
+                continue
+            except KeyError:
+                self.errors.append(f"{P}: {here}: no kind \"{g['kind']}\" in story/kinds.json (the game's kinds: "
+                                   f"{', '.join(known) or 'none'})")
+                continue
+            if not (k.get("once") or k.get("loot")) or not k.get("who"):
+                self.errors.append(f"{P}: {here}: the kind \"{g['kind']}\" is neither `once` nor `loot`, or has no `who`: "
+                                   f"it says nothing a container can be written from")
+                continue
             if not g["at"] or len(g["lines"]) != 1:
-                self.errors.append(f"containers.{tid}: needs an `at:` and exactly one `> ` line")
+                self.errors.append(f"{P}: needs an `at:` and exactly one `> ` line")
+                continue
+            if k.get("loot") and not g.get("title"):
+                self.errors.append(f"{P}: {here}: a thing of the kind \"{g['kind']}\" opens the loot screen and needs a `title:` line")
                 continue
             mid, spot = g["at"].split("#")
             if spot not in self.maps.get(mid, {}).get("spots", set()):
-                self.gaps.append(f"containers.{tid}: the map {mid} has no spot \"{spot}\" yet: not placed")
+                self.gaps.append(f"{P}: the map {mid} has no spot \"{spot}\" yet: not placed")
                 continue
-            self.new.append((f"things.{tid}.says[0].do[0]", g["lines"][0]))
-            out.append({"id": tid, "at": self.at(g["at"], f"containers.{tid}.at"), "show": ["not:used:" + tid],
-                        "says": [{"once": True, "do": [{"say": [g["lines"][0]], "who": self.hero, "mood": "calm"}]}]})
+            line, th = g["lines"][0], {"id": tid, "at": self.at(g["at"], f"{P}.at")}
+            if k.get("sprite"):
+                th["sprite"] = k["sprite"]
+            if k.get("loot"):
+                # the shape of a painted container on the loot screen (cellar()): the look the first time only, then the screen
+                seen, items = "searched-" + tid, (g.get("items") or "").split()
+                if "solid" in k:
+                    th["solid"] = k["solid"]
+                self.new.append((f"things.{tid}.look[0]", line))
+                self.new.append((f"things.{tid}.loot.title", g["title"]))
+                th["says"] = [{"when": ["not:used:" + tid],
+                               "do": [{"if": ["not:" + seen], "do": [{"say": [line], "who": k["who"], "mood": k["mood"]}, {"set-flag": seen}]},
+                                      {"open": "loot", "with": {"id": tid, "title": g["title"], "items": items}}]}]
+                self.became(0, f"the object {tid} at {th['at']} (kind {g['kind']}): the loot screen {g['title']} ({', '.join(items) or 'empty'})")
+            else:
+                self.new.append((f"things.{tid}.says[0].do[0]", line))
+                th["show"] = ["not:used:" + tid]
+                if "solid" in k:
+                    th["solid"] = k["solid"]
+                th["says"] = [{"once": True, "do": [{"say": [line], "who": k["who"], "mood": k["mood"]}]}]
+            out.append(th)
         return out
 
     def shelves(self):

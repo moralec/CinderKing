@@ -1,0 +1,9 @@
+{
+ "kinds": 1,
+ "note": "The kinds of the golden containers test (tools/story/tests/test_kinds.py): two once kinds, one of them said by a person and with a picture, and a loot kind.",
+ "list": {
+  "empty": {"who": "$hero", "mood": "calm", "once": true},
+  "guarded": {"who": "keeper-wren", "mood": "worried", "once": true, "sprite": "containers:crate", "solid": false},
+  "chest": {"who": "$hero", "mood": "calm", "sprite": "containers:box", "solid": true, "loot": true}
+ }
+}

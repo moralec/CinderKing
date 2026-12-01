@@ -1,0 +1,8 @@
+{
+ "kinds": 1,
+ "note": "The game's thing kinds (design docs/designs/compiler-any-game/design.md, \"Kinds\"): a named set of values that a placed thing takes by naming the kind (the line `kind:` of an entry of a containers draft, story/drafts/CONTAINERS.md). An entry's own value wins over the kind's. `who`: \"$hero\" is the game's hero. `empty` and `locked` are the same once look; the word is for the author.",
+ "list": {
+  "empty": {"who": "$hero", "mood": "calm", "once": true},
+  "locked": {"who": "$hero", "mood": "calm", "once": true}
+ }
+}

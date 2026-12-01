@@ -143,6 +143,30 @@ fight on) or `open`.
     in a trigger, or a scene's `gives_quest`.
 *   A quest a scene names and nobody declares stops the compile.
 
+## Thing kinds
+
+One file per game, `<root>/story/kinds.json`: a named set of values that a placed thing takes by naming the kind.
+
+```json
+{ "kinds": 1, "list": {
+    "empty": { "who": "$hero", "mood": "calm", "once": true },
+    "chest": { "who": "$hero", "mood": "calm", "sprite": "containers:box", "solid": true, "loot": true } } }
+```
+
+| Field | Meaning |
+|---|---|
+| `who` | who says the entry's line: `"$hero"` (the game's hero id, filled in at compile time) or a person id. Needed with `once` or `loot` |
+| `mood` | default calm |
+| `once` | said once, then the thing is used |
+| `sprite`, `solid` | the thing's picture; whether it blocks the way |
+| `loot` | the thing opens the loot screen |
+
+A kind is named in a containers draft (the setup's `containers`), by the entry's `kind:` line. An entry's own value wins: a line
+`mood:`, `who:`, `sprite:` or `solid:` in the entry is used in place of the kind's. An unknown kind, or an entry with no `kind:`,
+stops the compile and names the file and the section. A `once` entry is one line said once. A `loot` entry needs `title:` and
+may have `items:` (item ids, split by spaces): its line is the look, said the first time only (flag `searched-<id>`, which must be
+in `story/flags.json`), then the loot screen opens.
+
 ## Ids a save holds
 
 A follow-up reply's id is one `- id:` line in its section of the follow-ups draft; a keepsake's id is the last column of the
