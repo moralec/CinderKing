@@ -34,3 +34,9 @@ departs from our Tuxemon study's handheld advice, and the design says so and giv
 | 8 | Question 3's alternative argued wrongly; prefer listing `in-chapter` | fixed | D8: `in-chapter` listed as the engine names it (Solarus names kinds as the engine does); `conds.py` still refuses `chapter:<id>` |
 | 9 | "(scratch walk, 1 Dec)" cannot be reproduced | fixed | Step 1 `clean` prints the counts; "What and why" cites it |
 | 10 | Paths should note R1b | fixed | Header line: after R1b read the engine folder's new name |
+
+## Deviations found while building
+
+| # | What | Why | Decided by |
+|---|---|---|---|
+| 1 | `SCHEMA_CHECK` and `SCHEMA_WARN_SHOW` (D3, D4) live in a frozen `SCHEMA_CONFIG` at the top of `game-v2/core/schema-check.js`, not in `config.js`. So card V2SC has six steps (929-934, no `config.js` step), and card V2SX (step 935) flips `SCHEMA_CONFIG.SCHEMA_CHECK` to `'error'` in that file | Card V2BA's landed step 480 lets `config.js` export only its first 11 names (and no word `window` in it); D4's two names broke it in the regression run (1 Dec). A finished card's test is not edited or superseded for this. The house rule puts a module's tunables in a named config at the top of its own file | the coordinator, 1 Dec |

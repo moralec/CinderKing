@@ -1,0 +1,354 @@
+--- /dev/null
++++ b/core/schema-check.js
+@@ -0,0 +1,154 @@
++/**
++ * Schema check (step 929, design docs/designs/schema-check/DESIGN.md, D1-D4): a story pack against the engine's schema file
++ * (core/schema.json), at load. It reports what the pack holds that the schema does not list: a command that is not one, a field a
++ * command does not take, a needed field that is missing, a page, a trigger kind, a condition form. It changes nothing.
++ *
++ * Copies Solarus's EntityData.cpp: the loader checks each entity against one table of kinds and their fields. And Tuxemon's db.py
++ * models with extra="forbid": a field the model does not name is reported. No DOM, no fetch: Node and the browser run the same code.
++ */
++import { parse } from './cond.js';
++
++// The check's settings (design D3-D4; kept here, not in config.js, which card V2BA's step 480 holds to its first names):
++// SCHEMA_CHECK 'warn' lists what the packs hold that core/schema.json does not, on the console and the hook (hook.js, warnings);
++// 'error' stops the load with a ContentError. SCHEMA_WARN_SHOW: how many warnings the console prints; the hook holds all of them.
++export const SCHEMA_CONFIG = Object.freeze({
++  SCHEMA_CHECK: 'warn',
++  SCHEMA_WARN_SHOW: 10,
++});
++
++// The command fields that hold a script of their own (`if` … `do`/`else`, `battle` … `win`/`lose`).
++const BRANCHES = ['do', 'else', 'win', 'lose'];
++// The pack lists whose entries carry a `when`.
++const WHEN_LISTS = ['places', 'journal', 'locks', 'lights', 'encounters', 'patches'];
++
++const each = (x, f) => { if (Array.isArray(x)) x.forEach(f); };
++const isObj = (x) => typeof x === 'object' && x !== null && !Array.isArray(x);
++
++/**
++ * Check one pack against the schema.
++ * @param {Object} pack - a story pack as the loader read it (not merged)
++ * @param {Object} schema - core/schema.json
++ * @param {string} file - the pack's file, named in every warning
++ * @param {Object} [counts] - when given, counts.commands and counts.conditions are set to how many were walked
++ * @returns {Array<{file:string, path:string, what:string}>} the warnings, [] when the pack is clean
++ */
++export function checkPack(pack, schema, file, counts) {
++  const out = [];
++  const warn = (path, what) => out.push({ file, path, what });
++  const commands = schema.commands || {}, forms = schema.conditions || [], kinds = schema.triggers || [], pages = schema.pages || [];
++  let nCommands = 0, nConditions = 0;
++
++  // a `when`, `show`, `until` or `if`: one condition text or a list of them; each must parse, and its form (through each `not:`)
++  // must be in the schema's conditions
++  const conditions = (w, path) => {
++    if (w == null) return;
++    const list = typeof w === 'string' ? [w] : w;
++    if (!Array.isArray(list)) { warn(path, 'a condition is a text or a list of texts'); return; }
++    list.forEach((c, i) => {
++      const p = Array.isArray(w) ? `${path}[${i}]` : path;
++      nConditions++;
++      if (typeof c !== 'string') { warn(p, 'a condition is a text'); return; }
++      let q;
++      try { q = parse(c); } catch (e) { warn(p, `"${c}" is not a condition the engine reads`); return; }
++      while (q) {
++        if (!forms.includes(q.form)) warn(p, `"${c}": the form ${q.form} is not in the schema's conditions`);
++        q = q.form === 'not' ? q.inner : null;
++      }
++    });
++  };
++
++  // a script: a list of commands, each an object whose first key is its verb
++  const script = (s, path) => {
++    if (s == null) return;
++    if (!Array.isArray(s)) { warn(path, 'a script is a list of commands'); return; }
++    s.forEach((cmd, i) => {
++      const p = `${path}[${i}]`;
++      nCommands++;
++      if (!isObj(cmd) || !Object.keys(cmd).length) { warn(p, 'a command is an object'); return; }
++      const word = Object.keys(cmd)[0], d = commands[word];
++      if (!d) { warn(p, `"${word}" is not a command of the schema`); return; }
++      const needs = d.needs || [], may = d.may || [];
++      for (const f of Object.keys(cmd)) {
++        if (!needs.includes(f) && !may.includes(f)) warn(p, `the command ${word} has the field "${f}", which the schema does not list for it`);
++      }
++      for (const f of needs) if (!(f in cmd)) warn(p, `the command ${word} lacks its needed field "${f}"`);
++      if (word === 'open' && !pages.includes(cmd.open)) warn(p, `the page "${cmd.open}" is not in the schema's pages`);
++      if ('if' in cmd) conditions(cmd.if, `${p}.if`);
++      for (const b of BRANCHES) if (Array.isArray(cmd[b])) script(cmd[b], `${p}.${b}`);
++      if (word === 'choice') {
++        each(cmd.choice, (r, j) => {
++          if (!isObj(r)) return;
++          conditions(r.when, `${p}.choice[${j}].when`);
++          script(r.do, `${p}.choice[${j}].do`);
++        });
++      }
++    });
++  };
++
++  // every place a pack holds a script or a condition (the compiler's _scripts and _all_conditions, and the gates' `do`)
++  script(pack.start, 'start');
++  if (isObj(pack.scenes)) for (const [id, s] of Object.entries(pack.scenes)) script(s, `scenes.${id}`);
++  if (isObj(pack.talks)) {
++    for (const [who, list] of Object.entries(pack.talks)) {
++      each(list, (t, i) => {
++        if (!isObj(t)) return;
++        const p = `talks.${who}[${i}]`;
++        conditions(t.when, `${p}.when`);
++        script(t.do, `${p}.do`);
++        each(t.replies, (r, j) => {
++          if (!isObj(r)) return;
++          const q = `${p}.replies[${j}]`;
++          conditions(r.when, `${q}.when`);
++          script(r.do, `${q}.do`);
++          if (isObj(r.then)) script(r.then.do, `${q}.then.do`);
++        });
++      });
++    }
++  }
++  each(pack.things, (th, i) => {
++    if (!isObj(th)) return;
++    const p = `things[${i}]`;
++    conditions(th.show, `${p}.show`);
++    each(th.says, (e, j) => {
++      if (!isObj(e)) return;
++      const q = `${p}.says[${j}]`;
++      conditions(e.when, `${q}.when`);
++      script(e.do, `${q}.do`);
++      each(e.choice, (r, k) => {
++        if (!isObj(r)) return;
++        conditions(r.when, `${q}.choice[${k}].when`);
++        script(r.do, `${q}.choice[${k}].do`);
++      });
++    });
++  });
++  each(pack.triggers, (t, i) => {
++    if (!isObj(t)) return;
++    const p = `triggers[${i}]`;
++    if (!kinds.includes(t.on)) warn(`${p}.on`, `the trigger kind "${t.on}" is not in the schema's triggers`);
++    conditions(t.when, `${p}.when`);
++    script(t.do, `${p}.do`);
++  });
++  each(pack.gates, (g, i) => {
++    if (!isObj(g)) return;
++    conditions(g.until, `gates[${i}].until`);
++    script(g.do, `gates[${i}].do`);
++  });
++  for (const key of WHEN_LISTS) each(pack[key], (e, i) => { if (isObj(e)) conditions(e.when, `${key}[${i}].when`); });
++
++  if (counts) { counts.commands = nCommands; counts.conditions = nConditions; }
++  return out;
++}
++
++/**
++ * Write the warnings through `log`: one count line, then at most `show` warnings, one a line. Nothing when there are none.
++ * @param {Array<{file:string, path:string, what:string}>} list
++ * @param {function(string)} log
++ * @param {number} show
++ */
++export function reportWarnings(list, log, show) {
++  if (!Array.isArray(list) || list.length === 0) return;
++  const shown = list.slice(0, show);
++  log(`schema check: ${list.length} warning(s) in the game's packs against core/schema.json` +
++    (shown.length < list.length ? `; the first ${shown.length} (all of them: window.__game.warnings):` : ':'));
++  for (const w of shown) log(`  ${w.file}: ${w.path}: ${w.what}`);
++}
+--- a/core/schema.json
++++ b/core/schema.json
+@@ -1,6 +1,6 @@
+ {
+  "schema": 1,
+- "note": "What the engine understands, written once (design docs/designs/compiler-any-game/design.md, \"The schema file\"): the commands of a script with their needed and optional fields, the condition forms, the trigger kinds, the map object kinds and the pages a script may open. The story compiler (tools/story/emit_engine.py, load_schema) and the data checker (test/data-check.mjs, `objects`) read it. The engine itself still keeps its own lists (core/effects.js, main.js, core/story.js, core/tiled.js, core/cond.js): a card that adds a verb adds its line here by hand.",
++ "note": "What the engine understands, written once (design docs/designs/compiler-any-game/design.md, \"The schema file\"): the commands of a script with their needed and optional fields, the condition forms (named as core/cond.js parse names them: `chapter:<id>` is in-chapter), the trigger kinds, the map object kinds and the pages a script may open. The story compiler (tools/story/emit_engine.py, load_schema), the data checker (test/data-check.mjs) and the engine's loader (core/content.js through core/schema-check.js, step 929-931, design docs/designs/schema-check/DESIGN.md) read it. The engine still keeps its own lists (core/effects.js, main.js, core/story.js, core/tiled.js, core/cond.js): a card that adds a verb adds its line here by hand.",
+  "commands": {
+   "say":       { "needs": ["say"], "may": ["who", "mood"] },
+   "choice":    { "needs": ["choice"], "may": ["ask", "who", "mood"] },
+@@ -27,7 +27,7 @@
+   "run":       { "needs": ["run"], "may": [] },
+   "vista":     { "needs": ["vista"], "may": [] }
+  },
+- "conditions": ["flag", "done", "active", "stage", "chapter", "not", "has", "used", "armed", "gold", "hurt"],
++ "conditions": ["flag", "done", "active", "stage", "chapter", "in-chapter", "not", "has", "used", "armed", "gold", "hurt"],
+  "triggers": ["enter", "wear", "win", "level", "hurt"],
+  "objects": ["door", "exit", "block", "zone", "spot", "counter"],
+  "pages": ["shop", "book", "loot"]
+--- a/core/content.js
++++ b/core/content.js
+@@ -30,10 +30,14 @@ const GAME = 'data/game.json';
+ /**
+  * Load the game's content. getJson(path) returns a promise of the parsed JSON.
+  * Every error is a ContentError whose message names the file and the field, so the author can find it.
++ * With opts.schema (step 931, design schema-check D1), each pack is checked against the schema file before the merge
++ * (core/schema-check.js): the warnings are content.warnings, and with opts.check 'error' the first one is thrown as a ContentError.
++ * Without opts nothing is checked and content has no `warnings` key.
+  * @param {function(string): Promise<*>} getJson
++ * @param {{schema: Object, check: ('warn'|'error')}} [opts]
+  * @returns {Promise<Object>}
+  */
+-async function loadContent(getJson) {
++async function loadContent(getJson, opts) {
+   // 1. Read the manifest
+   const game = await _load(getJson, GAME);
+   if (!game || game.game !== 1) {
+@@ -74,6 +78,17 @@ async function loadContent(getJson) {
+     _checkVersion(packs[i], game.packs[i].file, 'pack');
+   }
+ 
++  // 4b. The schema check (step 931): each pack before the merge, so a warning names its pack file
++  let warnings = null;
++  if (opts && opts.schema) {
++    warnings = [];
++    for (let i = 0; i < packs.length; i++) warnings.push(...checkPack(packs[i], opts.schema, game.packs[i].file));
++    if (opts.check === 'error' && warnings.length > 0) {
++      const w = warnings[0];
++      throw ContentError(`${w.file}: ${w.path}: ${w.what} (${warnings.length} problem(s) against core/schema.json)`, w.file, w.path);
++    }
++  }
++
+   // 5. Merge every pack into one
+   const pack = _mergePacks(packs, game.packs);
+   const chapters = game.packs.map((p) => p.chapter);
+@@ -89,7 +104,7 @@ async function loadContent(getJson) {
+   _addItems(items, srd.items && srd.items.items, f.srd.items, 'items');
+   _addItems(items, got.items.list, f.items, 'list');
+ 
+-  return {
++  const content = {
+     game,
+     cast: got.cast,
+     items,
+@@ -107,6 +122,8 @@ async function loadContent(getJson) {
+     chapters,
+     maps: {},
+   };
++  if (warnings) content.warnings = warnings;
++  return content;
+ }
+ 
+ // The lists the engine reads first-true (core/story.js takes the first entry whose condition holds). In these, and in a person's
+@@ -246,6 +263,7 @@ function _checkVersion(data, path, key) {
+ }
+ 
+ import { parseMap, placeOf } from './tiled.js';
++import { checkPack } from './schema-check.js';
+ 
+ /**
+  * Resolve a path relative to the map file's folder (data/maps/).
+--- a/main.js
++++ b/main.js
+@@ -39,6 +39,9 @@ import { openCover, openBook } from './pages/reader.js';
+ import { createHint } from './systems/hint.js';
+ import { createAnimals } from './systems/animals.js';
+ import { applyEffect, EFFECTS } from './core/effects.js';
++import { reportWarnings, SCHEMA_CONFIG } from './core/schema-check.js';
++// The engine's schema file (step 932, design schema-check D6): imported, so the bundle holds it and the game fetches nothing more.
++import schema from './core/schema.json' with { type: 'json' };
+ 
+ // onFrame: called every frame by the screen; ticks the clock and polls input.
+ function onFrame() {
+@@ -208,6 +211,16 @@ export function buildHandlers(engine) {
+   return handlers;
+ }
+ 
++/**
++ * What loadContent is given (step 932, design schema-check D1, D4): the schema file and the check mode of the settings given
++ * (by default core/schema-check.js SCHEMA_CONFIG).
++ * @param {{SCHEMA_CHECK: string}} [cfg]
++ * @returns {{schema: Object, check: string}}
++ */
++export function contentOptions(cfg = SCHEMA_CONFIG) {
++  return { schema, check: cfg.SCHEMA_CHECK };
++}
++
+ /**
+  * Start the engine: boot the screen, create subsystems, open the title,
+  * and return a ready engine object. Nothing runs when the file is imported —
+@@ -240,7 +253,9 @@ export async function start() {
+     } });
+ 
+   // 6. Load content, create state, create RNG.
+-  content = await loadContent((p) => screen.getJson(p));
++  content = await loadContent((p) => screen.getJson(p), contentOptions(SCHEMA_CONFIG));
++  // what the schema check found: on the console only, never on the screen (design schema-check D3)
++  reportWarnings(content.warnings, (m) => console.warn(m), SCHEMA_CONFIG.SCHEMA_WARN_SHOW);
+   state = newState(content.game, content.srd.rules);
+ 
+   // 7. Assemble the full engine (D0).
+--- a/hook.js
++++ b/hook.js
+@@ -57,6 +57,16 @@ export function installHook(engine) {
+     configurable: true,
+   });
+ 
++  // `warnings` (step 933, design schema-check D3) — a fresh copy of what the schema check found in the game's packs at load
++  // (content.warnings), each {file, path, what}; [] when there is none.
++  Object.defineProperty(window.__game, 'warnings', {
++    get: function () {
++      var list = (engine.content && engine.content.warnings) || [];
++      return list.map(function (w) { return { file: w.file, path: w.path, what: w.what }; });
++    },
++    configurable: true,
++  });
++
+   // `drawn()` — every text on screen, then every picture part.
+   window.__game.drawn = function () {
+     var texts = engine.text.drawn();
+--- a/test/data-check.mjs
++++ b/test/data-check.mjs
+@@ -1,6 +1,6 @@
+ // test/data-check.mjs - checks a game folder (data/, assets/) with the engine's own loader, in Node.
+ //
+-//   node game-v2/test/data-check.mjs [--content <game folder>]
++//   node game-v2/test/data-check.mjs [--content <game folder>] [--strict]
+ //
+ // ENGINE is the folder above this script (game-v2/): the code it reads (pages/*.js, systems/battle.js, systems/defeat.js, the
+ // loader) comes from there. CONTENT is the game folder, by default the same as ENGINE: the data and the pictures come from there
+@@ -8,7 +8,8 @@
+ // (the font and the four HUD icons, which the build supplies) and is in ENGINE.
+ // It checks each row of "What a game folder must hold" (design engine-rework); a failure names its row in brackets. Then: every
+ // file of game.json loads (core/content.js loadContent), every map loads (loadMap), every picture the data names exists, and every
+-// place the pack names resolves (resolve).
++// place the pack names resolves (resolve). The loader also checks each pack against the engine's schema file (step 934, design
++// schema-check): each warning is a `warn:` line, and with --strict a warning fails the check.
+ import fs from 'node:fs';
+ import path from 'node:path';
+ import { fileURLToPath } from 'node:url';
+@@ -18,7 +19,7 @@ import { SAVE_VERSION } from '../core/store.js';
+ const ENGINE = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+ const argv = process.argv.slice(2);
+ const ci = argv.indexOf('--content');
+-if (ci >= 0 && !argv[ci + 1]) { console.error('usage: node game-v2/test/data-check.mjs [--content <game folder>]'); process.exit(2); }
++if (ci >= 0 && !argv[ci + 1]) { console.error('usage: node game-v2/test/data-check.mjs [--content <game folder>] [--strict]'); process.exit(2); }
+ // the game folder: --content, else the engine folder itself when it is a laid-out copy (a game's data/ and assets/ copied over the
+ // engine, as a build or the card pipeline makes; Solarus runs the quest in the current folder when given none)
+ const CONTENT = ci >= 0 ? path.resolve(argv[ci + 1]) : ENGINE;
+@@ -45,6 +46,9 @@ const FACINGS = ['up', 'down', 'left', 'right'];
+ const SCHEMA_FILE = path.join(ENGINE, 'core', 'schema.json');
+ const SCHEMA_OBJECTS = (() => { try { const o = JSON.parse(fs.readFileSync(SCHEMA_FILE, 'utf8')).objects; return Array.isArray(o) && o.length ? o : null; } catch { return null; } })();
+ if (!SCHEMA_OBJECTS) { console.log(`FAIL ${SCHEMA_FILE} is missing or has no "objects": it says which kinds of map object the engine knows`); process.exit(1); }
++// the whole schema file, for the loader's check (core/schema-check.js); --strict: a warning of that check fails
++const SCHEMA = JSON.parse(fs.readFileSync(SCHEMA_FILE, 'utf8'));
++const STRICT = argv.includes('--strict');
+ // The engine's own pictures (config.js, pages/hud.js): not needed in a game folder.
+ const ENGINE_PICS = (p) => p.startsWith('assets/fonts/') || ['heart', 'star', 'pin', 'coin'].some((ic) => p === `assets/ui/${ic}.png`);
+ 
+@@ -151,12 +155,16 @@ if (isObj(CAST)) { const r = ROW.cast, fr = CAST.frame || {}, h = CAST.hero || {
+     check(isObj(who) && isStr(who.name) && isStr(who.sheet) && isStr(who.portrait) && Array.isArray(who.moods), `${id} needs name, sheet, portrait and moods`, r);
+ }
+ 
+-const content = await loadContent(getJson).catch((e) => {
++const content = await loadContent(getJson, { schema: SCHEMA, check: 'warn' }).catch((e) => {
+   const f = e.file || '', row = f === 'data/game.json' ? (String(e.field || '').startsWith('files') ? ROW.files : ROW.game)
+     : f.startsWith('data/srd/') ? ROW.srd : (G.packs || []).some((p) => p && p.file === f) ? ROW.pack : ROW.files;
+   check(false, `loadContent: ${e.message}`, row); return null; });
+ if (!content) finish();
+ console.log('loadContent: ok (' + Object.keys(content.items).length + ' items, pack ' + content.pack.chapter + ')');
++for (const w of content.warnings || []) {
++  console.log(`warn: ${w.file}: ${w.path}: ${w.what}`);
++  if (STRICT) check(false, `${w.file}: ${w.path}: ${w.what} (against core/schema.json; --strict)`, ROW.pack);
++}
+ const HERO = content.cast.hero.id;
+ 
+ // pictures

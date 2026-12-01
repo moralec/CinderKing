@@ -1,0 +1,13 @@
+[
+ {
+  "id": "chunk-935",
+  "file": "chunk-935.md",
+  "feature": "engine-v2",
+  "integration": false,
+  "title": "core/schema-check.js: the schema check stops the load ('error')",
+  "touches": [
+   "core/schema-check.js"
+  ],
+  "test": "node plans/v2-schema-strict/tests/step-935.mjs"
+ }
+]

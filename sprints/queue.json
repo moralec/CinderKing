@@ -1643,5 +1643,42 @@
   "retries": 0,
   "stop_on_fail": true,
   "start_dir": "/home/moralec/Work/CinderKing/game-v2"
+ },
+ {
+  "round": "V2SC",
+  "folder": "v2-schema-check",
+  "steps": [
+   929,
+   930,
+   931,
+   932,
+   933,
+   934
+  ],
+  "needs": [
+   "V2CW"
+  ],
+  "check": "node plans/v2-schema-check/tests/step-929.mjs && node plans/v2-schema-check/tests/step-930.mjs && node plans/v2-schema-check/tests/step-931.mjs && node plans/v2-schema-check/tests/step-932.mjs && node plans/v2-schema-check/tests/step-933.mjs && node plans/v2-schema-check/tests/step-934.mjs",
+  "cap": 150,
+  "theme": "engine-v2",
+  "retries": 0,
+  "stop_on_fail": true,
+  "start_dir": "/home/moralec/Work/CinderKing/game-v2"
+ },
+ {
+  "round": "V2SX",
+  "folder": "v2-schema-strict",
+  "steps": [
+   935
+  ],
+  "needs": [
+   "V2SC"
+  ],
+  "check": "node plans/v2-schema-strict/tests/step-935.mjs",
+  "cap": 60,
+  "theme": "engine-v2",
+  "retries": 0,
+  "stop_on_fail": true,
+  "start_dir": "/home/moralec/Work/CinderKing/game-v2"
  }
 ]

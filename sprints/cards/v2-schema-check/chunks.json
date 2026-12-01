@@ -1,0 +1,68 @@
+[
+ {
+  "id": "chunk-929",
+  "file": "chunk-929.md",
+  "feature": "engine-v2",
+  "integration": false,
+  "title": "core/schema-check.js (new): a story pack against the schema file, and the console lines",
+  "touches": [
+   "core/schema-check.js"
+  ],
+  "test": "node plans/v2-schema-check/tests/step-929.mjs"
+ },
+ {
+  "id": "chunk-930",
+  "file": "chunk-930.md",
+  "feature": "engine-v2",
+  "integration": false,
+  "title": "core/schema.json: the condition form in-chapter, and the note names the loader",
+  "touches": [
+   "core/schema.json"
+  ],
+  "test": "node plans/v2-schema-check/tests/step-929.mjs && node plans/v2-schema-check/tests/step-930.mjs"
+ },
+ {
+  "id": "chunk-931",
+  "file": "chunk-931.md",
+  "feature": "engine-v2",
+  "integration": false,
+  "title": "core/content.js: loadContent checks each pack against the schema when it is given one",
+  "touches": [
+   "core/content.js"
+  ],
+  "test": "node plans/v2-schema-check/tests/step-929.mjs && node plans/v2-schema-check/tests/step-930.mjs && node plans/v2-schema-check/tests/step-931.mjs"
+ },
+ {
+  "id": "chunk-932",
+  "file": "chunk-932.md",
+  "feature": "engine-v2",
+  "integration": false,
+  "title": "main.js: the schema goes to the loader, the warnings to the console",
+  "touches": [
+   "main.js"
+  ],
+  "test": "node plans/v2-schema-check/tests/step-929.mjs && node plans/v2-schema-check/tests/step-930.mjs && node plans/v2-schema-check/tests/step-931.mjs && node plans/v2-schema-check/tests/step-932.mjs"
+ },
+ {
+  "id": "chunk-933",
+  "file": "chunk-933.md",
+  "feature": "engine-v2",
+  "integration": false,
+  "title": "hook.js: window.__game.warnings",
+  "touches": [
+   "hook.js"
+  ],
+  "test": "node plans/v2-schema-check/tests/step-929.mjs && node plans/v2-schema-check/tests/step-930.mjs && node plans/v2-schema-check/tests/step-931.mjs && node plans/v2-schema-check/tests/step-932.mjs && node plans/v2-schema-check/tests/step-933.mjs"
+ },
+ {
+  "id": "chunk-934",
+  "file": "chunk-934.md",
+  "feature": "engine-v2",
+  "integration": false,
+  "title": "test/data-check.mjs: the schema check's warnings, and --strict",
+  "touches": [
+   "test/data-check.mjs"
+  ],
+  "test": "node plans/v2-schema-check/tests/step-929.mjs && node plans/v2-schema-check/tests/step-930.mjs && node plans/v2-schema-check/tests/step-931.mjs && node plans/v2-schema-check/tests/step-932.mjs && node plans/v2-schema-check/tests/step-933.mjs && node plans/v2-schema-check/tests/step-934.mjs"
+ }
+]
