@@ -55,6 +55,8 @@ async function loadContent(getJson) {
   if (!Array.isArray(game.maps)) throw ContentError(`${GAME}: maps is missing`, GAME, 'maps');
   const at = game.start && game.start.at;
   if (typeof at !== 'string' || !at.includes('#')) throw ContentError(`${GAME}: start.at is ${JSON.stringify(at)}, not "map#place"`, GAME, 'start.at');
+  // the name the save is stored under (step 924): each game its own, so two games never share a save
+  if (typeof game.save_key !== 'string' || !game.save_key) throw ContentError(`${GAME}: save_key is missing or empty (the name the save is stored under)`, GAME, 'save_key');
 
   // 3. Read the files, the SRD's three, and every pack
   const got = {};

@@ -163,7 +163,7 @@ export async function openTitle(engine) {
   }
 
   // 6. Draw the entries
-  const entries = hasSave(engine.storage)
+  const entries = hasSave(engine.storage, engine.content)
     ? ['continue', 'new', 'controls', 'credits']
     : ['new', 'controls', 'credits'];
   let cursor = 0;

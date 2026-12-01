@@ -316,7 +316,7 @@ export async function openSave(engine, args) {
 
   // 2. Write the save.
   const when = args && args.when ? args.when : new Date().toISOString();
-  const ok = writeSave(engine.state, engine.storage, when);
+  const ok = writeSave(engine.state, engine.storage, when, engine.content);
 
   // 3. Push the mode and hide the HUD.
   const mode = {

@@ -1,8 +1,5 @@
 /** core/store.js – the save store (part 1 of 2) */
 
-/** The storage key used for the game's save data. */
-export const SAVE_KEY = 'cinderking.save';
-
 /** The current save version number (matches data/game.json save). */
 export const SAVE_VERSION = 2;
 
@@ -12,9 +9,14 @@ const SAVE_KEYS = [
   'flags', 'quests', 'notes', 'used', 'asked', 'seen', 'chapter', 'rng',
 ];
 
-/** Returns true when storage has a save this game can read. */
-export function hasSave(storage) {
-  return parse(storage.getItem(SAVE_KEY)) !== null;
+/** The name the game's save is stored under (step 923): the game's own, data/game.json save_key (core/content.js requires it). */
+function keyOf(content) {
+  return content.game.save_key;
+}
+
+/** Returns true when storage has a save this game can read, under the game's save name. */
+export function hasSave(storage, content) {
+  return parse(storage.getItem(keyOf(content))) !== null;
 }
 
 // The save under the key as an object of SAVE_VERSION, or null when there is none this game can read: no text, broken JSON, not a
@@ -64,9 +66,10 @@ function broken(s) {
   return '';
 }
 
-/** Writes a save to storage. Returns true on success, false on failure. */
-export function writeSave(state, storage, when) {
+/** Writes a save to storage, under the game's save name. Returns true on success, false on failure. */
+export function writeSave(state, storage, when, content) {
   if (typeof when !== 'string') throw new Error(`when must be a string, got ${when}`);
+  const key = keyOf(content);
   state.saved = when;
   const record = {};
   for (const k of SAVE_KEYS) {
@@ -75,7 +78,7 @@ export function writeSave(state, storage, when) {
   record.save = SAVE_VERSION;
   record.saved = when;
   try {
-    storage.setItem(SAVE_KEY, JSON.stringify(record));
+    storage.setItem(key, JSON.stringify(record));
     return true;
   } catch {
     return false;
@@ -102,7 +105,7 @@ export function readSave(storage, content) {
   }
 
   // 2-3. Read the text, upgraded step by step and checked; no save this game can read -> null (exactly when hasSave is false).
-  const state = parse(storage.getItem(SAVE_KEY));
+  const state = parse(storage.getItem(keyOf(content)));
   if (state === null) return null;
 
   const dropped = [];

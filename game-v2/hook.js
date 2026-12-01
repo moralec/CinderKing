@@ -388,7 +388,7 @@ export function installHook(engine) {
     // Save the game.
     save: function () {
       engine.state.rng = engine.rng.seed();
-      return writeSave(engine.state, engine.storage, new Date().toISOString());
+      return writeSave(engine.state, engine.storage, new Date().toISOString(), engine.content);
     },
 
     // Load the game.
