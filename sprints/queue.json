@@ -1614,5 +1614,21 @@
   "retries": 0,
   "stop_on_fail": true,
   "start_dir": "/home/moralec/Work/CinderKing/game-v2"
+ },
+ {
+  "round": "V2LP",
+  "folder": "v2-later-first",
+  "theme": "engine-v2",
+  "steps": [
+   927
+  ],
+  "needs": [
+   "V2NS"
+  ],
+  "check": "node plans/v2-later-first/tests/step-927.mjs",
+  "cap": 90,
+  "retries": 0,
+  "stop_on_fail": true,
+  "start_dir": "/home/moralec/Work/CinderKing/game-v2"
  }
 ]
