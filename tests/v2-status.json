@@ -1381,6 +1381,12 @@
    "what": "both games boot with window.__game.warnings empty and no schema line on the console; a faulty pack is reported ('warn') or stops the load ('error'), naming its file and path (design schema-check, D3, D9)",
    "until": "card V2SC (R2, steps 929-934); it says WAIT itself until the engine has core/schema-check.js",
    "needs": []
+  },
+  "lift.wander": {
+   "status": "new",
+   "what": "a wanderer on a scratch copy of the sample game (a zone in the hall, walk on the keeper's place, cast.json wander): she moves within the zone, A on her talks, the talk does not send her home, and leaving and entering the hall puts her on her spot (design behaviour-pieces, D10)",
+   "until": "card V2PE (R4b, steps 940-948); it says WAIT itself until the engine has systems/people.js",
+   "needs": []
   }
  }
 }

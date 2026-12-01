@@ -24,7 +24,8 @@ class TheFile(unittest.TestCase):
     def test_the_five_parts(self):
         d = load(SCHEMA)
         self.assertEqual(d["schema"], 1)
-        self.assertEqual([k for k in d if k not in ("schema", "note")], ["commands", "conditions", "triggers", "objects", "pages"])
+        self.assertEqual([k for k in d if k not in ("schema", "note")], ["commands", "conditions", "triggers", "objects", "pages",
+                                                                          "places", "cast"])
         self.assertEqual(len(d["commands"]), 24)
         for verb, f in d["commands"].items():
             self.assertEqual(set(f), {"needs", "may"}, verb)
@@ -37,6 +38,9 @@ class TheFile(unittest.TestCase):
         self.assertEqual(d["pages"], ["shop", "book", "loot"])
         self.assertEqual(d["triggers"], ["enter", "wear", "win", "level", "hurt"])
         self.assertIn("hurt", d["conditions"])
+        # card V2PE step 947 (design behaviour-pieces D9): a place's face and walk, the cast's wander
+        self.assertEqual(d["places"], {"face": ["hero", "keep"], "walk": ["wander"]})
+        self.assertEqual(d["cast"], {"wander": ["pause_ms"]})
 
     def test_load_schema(self):
         d, where = EE.load_schema()

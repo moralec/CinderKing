@@ -2511,13 +2511,31 @@ def validate(pack, ctx, items=None):
         if not re.match(r'^[a-z0-9-]+$', name):
             E.append(f"scenes: \"{name}\" is not an id")
         script(s, f"scenes.{name}")
+    # a place's `face` and `walk` (design behaviour-pieces D5, D6, D9; card V2PE): the values and keys of the schema file's `places`
+    # (Solarus's NPC subtype, Tuxemon's char_wander); a wanderer's zone is a zone of its place's map, and not one an encounter reads
+    faces, walk_keys = (ctx.vocab.get("places") or {}).get("face") or [], (ctx.vocab.get("places") or {}).get("walk") or []
     for i, p in enumerate(pack["places"]):
         P = f"places[{i}]"
-        if set(p) - {"who", "when", "at", "facing", "pose"} or "who" not in p or "at" not in p:
-            E.append(f"{P}: a place is who, when, at, facing, pose")
+        if set(p) - {"who", "when", "at", "facing", "pose", "face", "walk"} or "who" not in p or "at" not in p:
+            E.append(f"{P}: a place is who, when, at, facing, pose, face, walk")
         who(p.get("who"), P + ".who", hero_ok=False)
         cond(p.get("when"), P + ".when")
         place(p.get("at"), P + ".at", null_ok=True)
+        if "face" in p and p["face"] not in faces:
+            E.append(f"{P}.face: \"{p['face']}\" is not one of the schema file's places.face ({', '.join(faces)})")
+        if "walk" in p:
+            w = p["walk"]
+            if not isinstance(w, dict) or set(w) - set(walk_keys) or not isinstance(w.get("wander"), str) or not w["wander"]:
+                E.append(f"{P}.walk: a walk is {{\"wander\": \"<zone>\"}} (the schema file's places.walk: {', '.join(walk_keys)})")
+            elif isinstance(p.get("at"), str) and "#" in p["at"]:
+                mid, zone = p["at"].split("#")[0], w["wander"]
+                m = ctx.maps.get(mid)
+                if m is None:
+                    W.append(f"{P}.walk: {p['at']}: the map {mid} is not exported yet (its zone \"{zone}\" is not checked)")
+                elif zone not in m["zones"]:
+                    (E if m.get("installed") else W).append(f"{P}.walk: no zone \"{zone}\" in {m['source']}")
+                if any(e.get("map") == mid and e.get("zone") == zone for e in pack["encounters"]):
+                    E.append(f"{P}.walk: the zone \"{zone}\" of {mid} is read by an encounter: a wanderer needs a zone of its own")
     for pid, lst in pack["talks"].items():
         who(pid, f"talks.{pid}", hero_ok=False)
         for i, t in enumerate(lst):

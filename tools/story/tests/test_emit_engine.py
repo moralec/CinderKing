@@ -127,6 +127,27 @@ class Pack(unittest.TestCase):
             errs, _ = EE.validate(p, ctx, self.items)
             self.assertTrue(any(want in e for e in errs), f"{want}: {errs}")
 
+    def test_a_place_face_and_walk(self):
+        """behaviour-pieces D9 (card V2PE): a place may say face (hero, keep) and walk {wander: <zone>}; the zone is one of its
+        map's, and not one an encounter reads (Brindlemere's wheat is the rats'); anything else is an error naming the place."""
+        ctx = self.ctx()
+        ctx.maps = copy.deepcopy(ctx.maps)
+        ctx.maps["brindlemere"]["zones"] = set(ctx.maps["brindlemere"]["zones"]) | {"green"}
+        i = next(k for k, p in enumerate(self.pack["places"]) if (p.get("at") or "").startswith("brindlemere#"))
+        for change, want in (({"face": "keep"}, None), ({"face": "hero", "walk": {"wander": "green"}}, None),
+                             ({"face": "sideways"}, f'places[{i}].face: "sideways" is not one of'),
+                             ({"walk": "green"}, f"places[{i}].walk: a walk is"),
+                             ({"walk": {"wander": "green", "speed": 2}}, f"places[{i}].walk: a walk is"),
+                             ({"walk": {"wander": "nowhere"}}, f'places[{i}].walk: no zone "nowhere"'),
+                             ({"walk": {"wander": "wheat"}}, f'places[{i}].walk: the zone "wheat" of brindlemere is read by an encounter')):
+            p = copy.deepcopy(self.pack)
+            p["places"][i].update(change)
+            errs, _ = EE.validate(p, ctx, self.items)
+            if want is None:
+                self.assertEqual(errs, [], change)
+            else:
+                self.assertTrue(any(want in e for e in errs), f"{change}: {errs}")
+
     def test_spots_come_from_the_map_exports(self):
         for th in self.pack["things"]:
             mid, spot = th["at"].split("#")

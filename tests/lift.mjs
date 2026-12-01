@@ -31,6 +31,10 @@
 //                         boot with window.__game.warnings empty and no schema line on the console; a faulty pack served over
 //                         CinderKing's is reported ('warn') or stops the load ('error'), naming its file and path.
 //                         Both wait while the engine has no core/schema-check.js (card V2SC).
+//   lift.wander           a wandering person (design docs/designs/behaviour-pieces/DESIGN.md D6, D7, D10; card V2PE): a scratch copy
+//                         of the sample game with a zone "nook" in the hall, `walk: {wander: nook}` on the keeper's place and cast.json
+//                         `wander`, built and played by keys: she moves within the zone; A on her talks; after the talk she is not sent
+//                         home; leaving the hall and coming back puts her on her spot. Waits while the engine has no systems/people.js.
 //
 // The allow-list of the boundary check, tests/boundary-allow.txt: one line each, `word, file, reason` (file from the repository root);
 // empty lines and lines starting with # are skipped. A line that matches nothing fails the check.
@@ -543,5 +547,70 @@ export default function (suite, ctx) {
       if (!named.length) throw new Error(`the load stopped, but no page error names ${packFile} and start[0]: ${s.errors().slice(0, 3).join(' | ')}`);
       return `both games boot with no warning; a faulty pack stops the load ('${MODE}'): ${named[0].slice(0, 160)}`;
     } finally { await s.close(); fs.rmSync(tmp, { recursive: true, force: true }); }
+  }, { browser: false, timeout: 300000 });
+
+  // ---- a wandering person (design docs/designs/behaviour-pieces/DESIGN.md D6, D7, D10; card V2PE) -----------------------------------
+  // Solarus's testing quest (solarus.md:496-505): the proof is a scratch game folder made here, not a change to the sample game.
+  suite.test('lift.wander', 'a wanderer on a scratch copy of the sample game: moves within its zone, talks on A, is not sent home by the talk, and is back on its spot when the map is entered again (design behaviour-pieces, D10)', async () => {
+    if (!fs.existsSync(path.join(ctx.dir, 'systems', 'people.js'))) suite.wait(`until card V2PE lands: the engine (${path.relative(ROOT, ctx.dir) || '.'}) has no systems/people.js`);
+    const NOOK = { x0: 1, y0: 5, x1: 5, y1: 6 }, PAUSE = [1200, 2000];   // the hall's floor west of the keeper's desk; a pause long enough to read her spot
+    const inNook = (c) => !!c && c.x >= NOOK.x0 && c.x <= NOOK.x1 && c.y >= NOOK.y0 && c.y <= NOOK.y1;
+    const src = fs.mkdtempSync(path.join(os.tmpdir(), 'ck-wander-src-')), out = fs.mkdtempSync(path.join(os.tmpdir(), 'ck-wander-'));
+    fs.cpSync(SAMPLE, src, { recursive: true });
+    const rd = (p) => JSON.parse(fs.readFileSync(path.join(src, p), 'utf8')), wr = (p, j) => fs.writeFileSync(path.join(src, p), JSON.stringify(j, null, 1));
+    const G0 = rd('data/game.json'), packFile = G0.packs[0].file, castFile = G0.files.cast, hallId = G0.start.at.split('#')[0];
+    const pack = rd(packFile), cast = rd(castFile), hall = rd(`data/maps/${hallId}.tmj`);
+    const keeper = pack.places[0].who, spotName = pack.places[0].at.split('#')[1];
+    pack.places[0].walk = { wander: 'nook' }; wr(packFile, pack);
+    cast.wander = { pause_ms: PAUSE }; wr(castFile, cast);
+    const layer = hall.layers.find((l) => l.type === 'objectgroup');
+    layer.objects.push({ id: 900, name: 'nook', type: 'zone', x: NOOK.x0 * 16, y: NOOK.y0 * 16, width: (NOOK.x1 - NOOK.x0 + 1) * 16, height: (NOOK.y1 - NOOK.y0 + 1) * 16, rotation: 0, visible: true });
+    wr(`data/maps/${hallId}.tmj`, hall);
+    const chk = spawnSync(process.execPath, [CHECKER, '--content', src], { encoding: 'utf8' });
+    if (chk.status !== 0) throw new Error('the scratch game does not pass the data checker: ' + (chk.stdout || '').split('\n').filter((l) => l.startsWith('FAIL')).join(' | '));
+    execFileSync(process.execPath, [BUILD, '--content', src, '--out', out], { stdio: 'pipe' });
+    const D = loadV2(out), spot = resolve(D, `${hallId}#${spotName}`);
+    const s = await Session.start(out, { v2: true, page: 'index-bundle.html', data: D });
+    try {
+      const t = s.t, need = (c, m) => { if (!c) throw new Error(m); };
+      const where = () => t.ev(`window.__game.where(${JSON.stringify(keeper)})`);
+      const facedCell = async () => { const p = await pos(t), f = { up: [0, -1], down: [0, 1], left: [-1, 0], right: [1, 0] }[p.facing]; return { x: p.x + f[0], y: p.y + f[1] }; };
+      await t.open();
+      need(await t.ev('T.onTitle()'), 'no title page'); await t.START(400);
+      await readTalk(t, { max: 8 }); need(await t.ev('T.until(() => !!window.__game.player && window.__game.idle, 6000)'), 'the game never became idle');
+      // 1. she moves within the zone
+      const seen = [];
+      for (let i = 0; i < 60 && new Set(seen.map((c) => c.x + ',' + c.y)).size < 3; i++) { seen.push(await where()); await sleep(250); }
+      const out1 = seen.filter((c) => !inNook(c));
+      need(!out1.length, `she left the zone: ${JSON.stringify(out1[0])}`);
+      need(new Set(seen.map((c) => c.x + ',' + c.y)).size >= 3, `she stood on fewer than 3 cells in 15 s: ${JSON.stringify(seen.slice(-3))}`);
+      // 2. A on her talks (she does not step out of the cell the hero faces), off her spot so that 3 means something
+      let talked = null;
+      for (let tries = 0; tries < 12 && !talked; tries++) {
+        const c = await where(); if (c.x === spot.x && c.y === spot.y) { await sleep(500); continue; }
+        const f = await faceTo(t, D, c.x, c.y); if (!f.ok) { await sleep(300); continue; }
+        const fc = await facedCell(), now = await where();
+        if (fc.x !== now.x || fc.y !== now.y || (now.x === spot.x && now.y === spot.y)) continue;
+        await t.A(120); const pages = await readTalk(t);
+        if (pages.length) talked = { at: now, pages };
+      }
+      need(talked, 'A on her never gave a talk in 12 tries');
+      // 3. after the talk she is not sent home
+      const after = await where();
+      need(after.x === talked.at.x && after.y === talked.at.y, `after the talk she is at ${after.x},${after.y}, not where she was talked to (${talked.at.x},${talked.at.y}; her spot is ${spot.x},${spot.y})`);
+      // 4. out through the door and back: she is on her spot
+      const door = D.maps[hallId].doors[0];
+      const w = await walkTo(t, D, door.out.x, door.out.y); need(w.ok, w.why);
+      await t.arrow(door.y > door.out.y ? 'down' : 'up', 60);
+      need(await t.ev(`T.until(() => window.__game.player.map !== ${JSON.stringify(hallId)} && window.__game.idle, 5000)`), 'the hall door did not lead out');
+      const yard = (await pos(t)).map, back = D.maps[yard].doors.find((d) => d.to && d.to.startsWith(hallId + '#'));
+      const p0 = await pos(t), dir = back.y < p0.y ? 'up' : back.y > p0.y ? 'down' : back.x < p0.x ? 'left' : 'right';
+      await t.arrow(dir, 60);
+      need(await t.ev(`T.until(() => window.__game.player.map === ${JSON.stringify(hallId)} && window.__game.idle, 5000)`), 'the yard door did not lead back to the hall');
+      const home = await where();
+      need(home && home.x === spot.x && home.y === spot.y, `back in the hall she is at ${JSON.stringify(home)}, not on her spot ${spot.x},${spot.y}`);
+      const errs = s.newErrors(); if (errs.length) throw new Error('console errors on the page: ' + errs.slice(0, 3).join(' | '));
+      return `she stood on ${new Set(seen.map((c) => c.x + ',' + c.y)).size} cells of the nook; talked to at ${talked.at.x},${talked.at.y} (${talked.pages.length} pages) and left there; back on ${spot.x},${spot.y} after the yard`;
+    } finally { await s.close(); fs.rmSync(out, { recursive: true, force: true }); fs.rmSync(src, { recursive: true, force: true }); }
   }, { browser: false, timeout: 300000 });
 }
