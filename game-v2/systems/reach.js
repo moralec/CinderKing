@@ -24,16 +24,18 @@ function ring(d) {
   return out;
 }
 
-/** The one thing Rowan can reach now, or null. */
+/** The one thing the hero can reach now, or null. */
 export function reachTarget(engine) {
-  const p = engine.actors.where('rowan');
+  // the hero's id (step 919): the cast's, never a game's name
+  const heroId = engine.content.cast.hero.id;
+  const p = engine.actors.where(heroId);
   const m = engine.map.current();
   if (!p || !m) return null;
   const C = engine.content;
   const pack = C.pack || {};
   const live = (x, y) => {
     const o = engine.actors.at(x, y);
-    if (o && o.kind === 'person' && o.id !== 'rowan') return { kind: 'person', id: o.id, x, y };
+    if (o && o.kind === 'person' && o.id !== heroId) return { kind: 'person', id: o.id, x, y };
     if (o && o.kind === 'thing') {
       const t = (pack.things || []).find((k) => k.id === o.id);
       if (t && entryFor(t, engine.state, pack.quests)) return { kind: 'thing', id: o.id, x, y };
