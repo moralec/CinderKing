@@ -28,7 +28,7 @@ try {
   must(same(c.chapters, ['P', 'C1']), `content.chapters is ["P","C1"] (got ${JSON.stringify(c.chapters)})`);
   must(k.things.length === P.things.length + 1 && same(k.things.slice(0, -1), P.things) && k.things.at(-1).id === 'c1-milestone', 'things: the Prologue\'s, then Chapter 1\'s');
   must(k.triggers.length === P.triggers.length + 1 && k.triggers.at(-1).id === 'c1-trigger', 'triggers: joined, the later pack\'s last');
-  must(same(k.talks[person], [...P.talks[person], P.talks[person][0]]), `talks: one person's talks in two chapters join (${person})`);
+  must(same(k.talks[person], [P.talks[person][0], ...P.talks[person]]), `talks: one person's talks in two chapters join, the later chapter's first (step 927: a person's talks are read first-true) (${person})`);
   must(same(Object.keys(k.talks), Object.keys(P.talks)), 'talks: no other person is added or lost');
   must(same(k.quests['c1-quest'], P.quests[quest]) && same(k.quests[quest], P.quests[quest]), 'quests: merged by id, both there');
   must(!!k.texts['c1-book'] && !!k.texts[book], 'texts: merged by id, both there');
