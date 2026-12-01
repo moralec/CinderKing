@@ -14,6 +14,9 @@ the quest in story/quests.json).
 
 The scenes a sheet covers are the "scene" numbers of its "scenes"; coverage checks only those.
 
+Sheet 3 adds two top-level keys: "staging", the setup (what the scenes' prose means for the engine; validate_staging holds it
+to the key table), and "notes", a list of strings for the report.
+
 The game's quest declarations, <root>/story/quests.json, are checked here too (validate_quests).
 """
 import re
@@ -22,7 +25,8 @@ import json
 SHEET_VERSIONS = (2, 3)
 DELETE = object()      # a sheet null: leave the field out. Compared by identity, so there is exactly this one object
 
-TOP = {"sheet", "chapter", "script", "scenes", "note", "quotable", "books"}
+TOP = {"sheet", "chapter", "script", "scenes", "note", "quotable", "books", "staging", "notes"}
+TOP_3 = {"staging", "notes"}       # sheet 3: the setup, and the notes the report lists
 # "quotable": further texts a quote may come from (story/BOOKS.md), searched after the script; never covered.
 # "books": the books the bookshelf opens (data/books.json): {"ask", "back", "mark", "list": [{"id", "title", "note",
 # "chapters": [{"title", "text"}]}]}, every string a quote (of a quotable text) like the rest of the sheet. A chapter may give
@@ -91,6 +95,13 @@ def validate(sh):
 
     if not keys(sh, TOP, "sheet"):
         return errs
+    for k in TOP_3:
+        if k in sh and sh.get("sheet") == 2:
+            errs.append(f"sheet: \"{k}\" is a key of sheet 3; this sheet says \"sheet\": 2")
+    if "staging" in sh:
+        errs += validate_staging(sh["staging"])
+    if "notes" in sh and not (isinstance(sh["notes"], list) and all(isinstance(x, str) and x for x in sh["notes"])):
+        errs.append("sheet.notes: expected a list of strings")
     if sh.get("sheet") not in SHEET_VERSIONS:
         errs.append(f"sheet: version {sh.get('sheet')!r}, this compiler reads \"sheet\": 2 or 3")
     for k in ("chapter", "script", "scenes"):
@@ -251,12 +262,98 @@ def scenes_of(sh):
     return [sc["scene"] for sc in sh.get("scenes") or []]
 
 
+# --- the setup (design compiler-any-game, "The setup (`staging`)") ---------------------------------------------------------
+
+# the key table: a key's type, or for a draft key the fields it may have beside "file"
+STAGING_KEYS = {
+    "title": "text", "start": list, "maps": dict, "places": list, "gates": dict, "spans": dict, "events": dict, "not_data": dict,
+    "triggers": list, "scenes": dict, "patches": list, "lights": list, "doors": dict, "items": dict,
+    "signs": {"at"}, "scenery": {"at"}, "looks": {"at"}, "library": {"at", "shelves"}, "chapel": {"at", "candles"},
+    "cellar": {"map", "while", "backdrop"},
+    "containers": set(), "follow-ups": set(), "observations": set(), "voice": set(), "talks": set(), "tips": set(),
+    "keepsakes": {"map"},
+    "thoughts": None,           # {"who", "mood", "roads", "lines"}: not a draft
+}
+THOUGHTS = {"who", "mood", "roads", "lines"}
+REF = ({"scene", "event"}, {"field", "lo", "hi", "who"})
+
+
+def validate_staging(st, path="staging"):
+    """Problems of a sheet's setup against the key table, one line each: an unknown key; a key of the wrong type; a draft key
+    without its "file"; a `ref` or a `quest-of` without the fields it has. A "//" string is a note and is allowed in any
+    object of the setup."""
+    errs = []
+    if not isinstance(st, dict):
+        return [f"{path}: expected an object"]
+    for k, v in st.items():
+        P = f"{path}.{k}"
+        if k == "//":
+            continue
+        if k not in STAGING_KEYS:
+            errs.append(f"{path}: unknown key \"{k}\" (the setup's keys: {', '.join(STAGING_KEYS)})")
+            continue
+        want = STAGING_KEYS[k]
+        if want == "text":
+            if not _text(v):
+                errs.append(f"{P}: expected a quote or {{\"new\": \"...\"}}")
+        elif want in (list, dict):
+            if not isinstance(v, want):
+                errs.append(f"{P}: expected {'a list' if want is list else 'an object'}")
+        elif want is None:
+            if not isinstance(v, dict) or set(v) - THOUGHTS - {"//"}:
+                errs.append(f"{P}: expected {{{', '.join(sorted(THOUGHTS))}}}")
+        else:
+            if not isinstance(v, dict) or not isinstance(v.get("file"), str) or not v["file"]:
+                errs.append(f"{P}: a draft key needs \"file\": the draft's path under the game sources")
+                continue
+            for x in v:
+                if x not in want | {"file", "//"}:
+                    errs.append(f"{P}: unknown key \"{x}\" (allowed: {', '.join(sorted(want | {'file'}))})")
+            if v["file"].startswith(("/", "~")) or ".." in v["file"].split("/"):
+                errs.append(f"{P}.file: \"{v['file']}\" is outside the game sources")
+            if "at" in want and "at" in v and not (isinstance(v["at"], dict) and all(isinstance(a, str) for a in v["at"].values())):
+                errs.append(f"{P}.at: expected {{<thing id>: \"map#spot\"}}")
+
+    def walk(v, P):
+        if isinstance(v, dict):
+            if "ref" in v or "quest-of" in v:
+                body = {k: x for k, x in v.items() if k != "//"}
+                if set(body) == {"ref"}:
+                    r, (need, opt) = body["ref"], REF
+                    ok = isinstance(r, dict) and need <= set(r) and not set(r) - need - opt
+                    ok = ok and isinstance(r["scene"], int) and isinstance(r["event"], str) and \
+                        all(isinstance(r[k], int) for k in ("lo", "hi") if k in r) and \
+                        all(isinstance(r[k], str) for k in ("field", "who") if k in r)
+                    if not ok:
+                        errs.append(f"{P}.ref: expected {{\"scene\": number, \"event\": name}} and optionally field, lo, hi, who")
+                    return
+                if set(body) == {"quest-of"}:
+                    if not isinstance(body["quest-of"], int) or isinstance(body["quest-of"], bool):
+                        errs.append(f"{P}.quest-of: expected a scene number")
+                    return
+                errs.append(f"{P}: a `ref` or a `quest-of` stands alone in its object")
+                return
+            for k, x in v.items():
+                if k != "//":
+                    walk(x, f"{P}.{k}")
+                elif not isinstance(x, str):
+                    errs.append(f"{P}: a \"//\" note is a string")
+        elif isinstance(v, list):
+            for i, x in enumerate(v):
+                walk(x, f"{P}[{i}]")
+    walk(st, path)
+    return errs
+
+
 # --- the quest declarations (design compiler-any-game, "The quest declarations") ---------------------------------------
 
 QUESTS_TOP = {"quests", "note", "list"}
-QUEST_DECL = {"name", "kind", "chapter", "pack", "giver", "reward", "from", "steps"}
-STEP_TYPES = {"talk": {"npc"}, "fetch": set(), "defeat": {"monster", "as"}, "open": set()}
+QUEST_DECL = {"name", "kind", "chapter", "pack", "giver", "reward", "pays_gold", "from", "steps"}
+STEP_TYPES = {"talk": {"npc"}, "fetch": {"find"}, "defeat": {"monster", "as", "fight"}, "open": set()}
 STEP_NEEDS = {"talk": ("npc",), "defeat": ("monster",)}
+# a fetch step's thing and a defeat step's thing: (needed, optional)
+FIND = ({"id", "at", "sprite"}, set())
+FIGHT = ({"id", "at"}, {"monster", "backdrop", "sprite", "search"})
 
 
 def _id(v):
@@ -315,6 +412,8 @@ def validate_quests(decl, packs, path="story/quests.json"):
         elif q["pack"] not in packs:
             errs.append(f"{P}.pack: \"{q['pack']}\" is not a chapter listed in `packs` of data/game.json "
                         f"(listed: {', '.join(packs) or 'none'})")
+        if "pays_gold" in q and not isinstance(q["pays_gold"], bool):
+            errs.append(f"{P}.pays_gold: true or false")
         if "reward" in q:
             r = q["reward"]
             if not isinstance(r, dict) or set(r) - {"xp", "gold"} or not all(isinstance(v, int) and not isinstance(v, bool) and v >= 0
@@ -337,4 +436,12 @@ def validate_quests(decl, packs, path="story/quests.json"):
                         errs.append(f"{PS}: a {st['type']} step needs \"{k}\" (an id)")
                 if "as" in st and not _text(st["as"]):
                     errs.append(f"{PS}.as: expected a quote or {{\"new\": \"...\"}}")
+                for k, (need, opt) in (("find", FIND), ("fight", FIGHT)):
+                    if k in st:
+                        f = st[k]
+                        if not isinstance(f, dict) or not need <= set(f) or set(f) - need - opt or not all(isinstance(v, str) and v for v in f.values()):
+                            errs.append(f"{PS}.{k}: expected {{{', '.join(sorted(need))}}}"
+                                        + (f" and optionally {', '.join(sorted(opt))}" if opt else "") + ", each a string")
+                        elif not re.fullmatch(r"[a-z0-9-]+#[a-z0-9-]+", f["at"]):
+                            errs.append(f"{PS}.{k}.at: \"{f['at']}\" is not a place map#spot")
     return errs

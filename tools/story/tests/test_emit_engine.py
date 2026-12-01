@@ -40,7 +40,7 @@ class Pack(unittest.TestCase):
         cls.script = C.load_script(helpers.ROOT, cls.sheet)        # the script, and story/BOOKS.md beside it
         cls.titles = [t["title"] for t in load(os.path.join(helpers.ROOT, "story", "titles.json"))["titles"]]
         cls.flags = load(os.path.join(helpers.ROOT, "story", "flags.json"))["flags"]
-        cls.maps = EE.load_maps(helpers.ROOT, [GAME_MAPS] if os.path.isdir(GAME_MAPS) else [])
+        cls.maps = EE.load_maps(helpers.GAME)
         cls.pack, cls.items, cls.res = cls.emit(cls.sheet)
 
     @classmethod
@@ -53,7 +53,7 @@ class Pack(unittest.TestCase):
 
     def ctx(self):
         new_people = [pid for sc in self.sheet["scenes"] for pid, p in (sc.get("people") or {}).items() if p.get("new")]   # Old Hollis
-        return EE.context_for(self.build, self.maps, list(self.flags), helpers.ROOT, self.res["books"], new_people)
+        return EE.context_for(self.build, self.maps, list(self.flags), self.res["books"], new_people)
 
     # --- the whole pack ------------------------------------------------------------------------------------------
 
@@ -86,9 +86,9 @@ class Pack(unittest.TestCase):
         c.run()
         self.assertTrue(any('"Go to bed?" is not in the script' in e for e in c.errors), c.errors)
 
-    def test_the_staging_carries_no_player_words(self):
-        """STAGING's words are only the title (a quote) and the closed-house line (declared new)."""
-        st = copy.deepcopy(EE.STAGING["P"])
+    def test_the_setup_carries_no_player_words(self):
+        """The setup's words are only the title (a quote) and the closed-house line (declared new)."""
+        st = copy.deepcopy(self.sheet["staging"])
         title, doors = st.pop("title"), st.pop("doors")
         self.assertEqual(self.script.find(title)[0], "quote")
         self.assertEqual(doors, {"*": {"line": {"new": "Nobody home."}}})
@@ -163,7 +163,7 @@ class Pack(unittest.TestCase):
 
     def test_scene0_opening(self):
         self.assertEqual(self.pack["start"][:2], [{"quest": "lost-things", "to": "on"}, {"cover": "prologue"}])
-        # then Rowan's reflection, with his face (STAGING "thoughts", the author 28 Nov)
+        # then Rowan's reflection, with his face (the setup's "thoughts", the author 28 Nov)
         self.assertEqual({k: v for k, v in self.pack["start"][2].items() if k != "say"}, {"who": "rowan", "mood": "calm"})
         pella = self.pack["talks"]["pella-thrushcombe"][-1]
         self.assertEqual(pella["greet"], ["Morning, Rowan. Up early, for once."])
@@ -214,7 +214,7 @@ class Pack(unittest.TestCase):
                                     "line": "Rowan received [the Brass Key and a Moonpetal Draught]."},
                                    {"quest": "lost-things", "to": "done"}])
         self.assertEqual(self.talk("elder-maren", "done:lost-things")["greet"], ["So your father's things have come to you. Well. Well, well."])
-        # the Prologue's own items, and the keepsakes (STAGING "keepsakes", 28 Nov)
+        # the Prologue's own items, and the keepsakes (the setup's "keepsakes", 28 Nov)
         self.assertEqual({i["id"] for i in self.items["list"] if i.get("kind") != "keepsake"}, {"moonpetal-draught", "fathers-note"})
 
     def test_scene4_the_chest(self):

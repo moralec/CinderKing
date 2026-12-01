@@ -20,13 +20,21 @@ GOLDEN = os.path.join(TESTS, "golden_pages.json")                 # page heights
 
 
 def scratch_root(tmp):
-    """A scratch copy of the game sources under *tmp*: story/ (without its art) copied, so that a test may change a draft or
-    the sheet; game-v2 and tools are links, because the compiler still looks for the game's maps under its --root."""
+    """A scratch copy of the game sources under *tmp*: story/ (without its art), so that a test may change a draft or the
+    sheet. The game folder stays the repository's (--content has its default) unless a test passes another."""
     root = os.path.join(tmp, "root")
     shutil.copytree(os.path.join(ROOT, "story"), os.path.join(root, "story"), ignore=shutil.ignore_patterns("art"))
-    for name in ("game-v2", "tools"):
-        os.symlink(os.path.join(ROOT, name), os.path.join(root, name))
     return root
+
+
+def scratch_content(tmp, game=None):
+    """A scratch copy of a game folder under *tmp*: its data/ copied, so that a test may change game.json or audio.json; its
+    assets/ a link (the compiler reads no picture but a book's, which a scratch folder may lack)."""
+    game = game or GAME
+    content = os.path.join(tmp, "content")
+    shutil.copytree(os.path.join(game, "data"), os.path.join(content, "data"))
+    os.symlink(os.path.join(game, "assets"), os.path.join(content, "assets"))
+    return content
 
 
 def no_old_build(tmp):

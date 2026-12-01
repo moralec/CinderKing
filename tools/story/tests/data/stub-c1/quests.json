@@ -1,0 +1,17 @@
+{
+ "quests": 1,
+ "note": "The stub Chapter 1's one new quest. tools/story/tests/stub.py merges this `list` into the scratch copy of story/quests.json.",
+ "list": {
+  "stub-word": {
+   "name": "A Word at the Kettle",
+   "kind": "side",
+   "chapter": 1,
+   "pack": "C1",
+   "giver": "pella-thrushcombe",
+   "steps": [
+    {"type": "talk", "npc": "pella-thrushcombe"},
+    {"type": "talk", "npc": "pella-thrushcombe"}
+   ]
+  }
+ }
+}

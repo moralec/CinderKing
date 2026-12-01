@@ -1,6 +1,6 @@
 {
  "quests": 1,
- "note": "The game's quest declarations (design docs/designs/compiler-any-game/design.md, \"The quest declarations\"; RD6): one row for each quest, in the shape the story compiler reads. `pack` is the chapter whose pack holds the quest's record; `chapter` is the label the record carries (the engine reads it only for chapter-N). `name` and a defeat step's `as` are player text: quotes of the pack's script or of a file its sheet lists under `quotable` (story/drafts/FROM-THE-OLD-GAME.md), or {\"new\": ...}. A quest with `from` takes its name and giver from that draft's `## quest <id>` section and writes neither here. The crypt quest's defeat step has no `as` yet: the old game's name for it is not approved text of the Prologue, and Chapter 1 will write it.",
+ "note": "The game's quest declarations (design docs/designs/compiler-any-game/design.md, \"The quest declarations\"; RD6): one row for each quest, in the shape the story compiler reads. `pack` is the chapter whose pack holds the quest's record; `chapter` is the label the record carries (the engine reads it only for chapter-N). `name` and a defeat step's `as` are player text: quotes of the pack's script or of a file its sheet lists under `quotable` (story/drafts/FROM-THE-OLD-GAME.md), or {\"new\": ...}. A quest with `from` takes its name and giver from that draft's `## quest <id>` section and writes neither here. A fetch step's `find` is the thing its find is (id, at, sprite); a defeat step's `fight` is the thing A starts the fight on (id, at, and optionally monster, backdrop, sprite, search: `search` names the section of the setup's cellar draft whose look line it takes, for a foe hidden in a painted container); `pays_gold`: the last talk pays the reward's gold as well as its XP. The crypt quest's defeat step has no `as` yet: the old game's name for it is not approved text of the Prologue, and Chapter 1 will write it.",
  "list": {
   "lost-things": {
    "name": "Lost Things",
@@ -11,9 +11,9 @@
    "reward": {"xp": 25, "gold": 0},
    "steps": [
     {"type": "talk", "npc": "orwyn"},
-    {"type": "fetch"},
-    {"type": "fetch"},
-    {"type": "fetch"},
+    {"type": "fetch", "find": {"id": "oak-shield", "at": "brindlemere#reeds", "sprite": "ui:shield"}},
+    {"type": "fetch", "find": {"id": "moonpetal-bottle", "at": "brindlemere#north-grass", "sprite": "ui:bottle"}},
+    {"type": "fetch", "find": {"id": "brass-key-nest", "at": "brindlemere#magpie-nest", "sprite": "ui:key"}},
     {"type": "talk", "npc": "orwyn"}
    ]
   },
@@ -40,9 +40,11 @@
    "pack": "P",
    "giver": "pella-thrushcombe",
    "reward": {"xp": 50, "gold": 10},
+   "pays_gold": true,
    "steps": [
     {"type": "talk", "npc": "pella-thrushcombe"},
-    {"type": "defeat", "monster": "giant-rat", "as": "the Ham Thief"},
+    {"type": "defeat", "monster": "giant-rat", "as": "the Ham Thief",
+     "fight": {"id": "ham-thief", "at": "kettle-cellar#crates", "monster": "ham-thief", "backdrop": "cellar", "search": "crates"}},
     {"type": "talk", "npc": "pella-thrushcombe"}
    ]
   },

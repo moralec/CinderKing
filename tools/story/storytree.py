@@ -454,17 +454,17 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("pack", help="a compiled chapter pack, e.g. game-v2/data/story/P.json")
     ap.add_argument("--out", required=True, help="the page to write (.html)")
-    ap.add_argument("--game", default=GAME, help="the game folder (pictures, items, cast)")
+    ap.add_argument("--content", default=GAME, help="the game folder (pictures, items, cast); default: game-v2 beside this tool")
     a = ap.parse_args()
     pack = load(a.pack)
     items = {}
     for f in ("data/items.json", os.path.join("data/story", "items." + pack.get("chapter", "P") + ".json")):
-        p = os.path.join(a.game, f)
+        p = os.path.join(a.content, f)
         if os.path.exists(p):
             for it in load(p).get("list", []):
                 items[it["id"]] = it.get("name", it["id"])
     names = {}
-    cp = os.path.join(a.game, "data/cast.json")
+    cp = os.path.join(a.content, "data/cast.json")
     if os.path.exists(cp):
         cast = load(cp)
         for k, v in (cast.get("people") or {}).items():
@@ -482,7 +482,7 @@ def main():
         if not key or key in pics:
             return
         f, _, n = key.partition(":")
-        p = os.path.join(a.game, "assets", f, n + ".png")
+        p = os.path.join(a.content, "assets", f, n + ".png")
         if os.path.exists(p):
             with open(p, "rb") as fh:
                 pics[key] = "data:image/png;base64," + base64.b64encode(fh.read()).decode()

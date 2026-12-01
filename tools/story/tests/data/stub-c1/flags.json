@@ -1,0 +1,4 @@
+{
+ "note": "The stub Chapter 1's own flags. tools/story/tests/stub.py merges these into the scratch copy of story/flags.json. None yet: the stub uses the Prologue's left-for-thornwood.",
+ "flags": {}
+}

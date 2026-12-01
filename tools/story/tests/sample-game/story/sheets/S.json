@@ -1,0 +1,48 @@
+{
+ "sheet": 3,
+ "chapter": "S",
+ "script": "story/SAMPLE-SCRIPT.md",
+ "note": "The sample game's one chapter (design compiler-any-game, \"The sample game's sources\"). One scene, and no `staging` part at all: every key of the setup takes its default.",
+ "scenes": [
+  {
+   "scene": 1,
+   "title": "The keeper's errand",
+   "people": {
+    "keeper-wren": {
+     "lines": [
+      {
+       "when": "stage:sample-errand:1",
+       "lines": [
+        "The chest is out in the yard, through the door behind you."
+       ]
+      },
+      {
+       "when": "done:sample-errand",
+       "lines": [
+        "The hall is quiet again. Thank you, Tamsin."
+       ]
+      }
+     ]
+    }
+   },
+   "quests": {
+    "sample-errand": {
+     "steps": {
+      "0": {
+       "pages": [
+        "Tamsin. A parcel came for me and they left it in the yard chest.",
+        "Fetch it for me? The rats are bold out there."
+       ]
+      },
+      "2": {
+       "pages": [
+        "My parcel! Give it here, and mind the wax.",
+        "That is all I needed. Go well."
+       ]
+      }
+     }
+    }
+   }
+  }
+ ]
+}

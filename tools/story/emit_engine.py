@@ -7,11 +7,12 @@ The compiler (compile.py) does every check on the sheet first: each string a quo
 the sheet's things, events, locks and gives_quest into the pack, in A4's key order, so two compiles of one sheet are the same
 bytes. What the game already has (the cast, the items, the monsters, the declared quests) is asked of sources.Sources.
 
-Sheet 2 still says some of the engine's data in prose ("the first time Rowan steps out of his house after opening the
-chest"). Until the sheet holds it (sheet 3's `staging`), STAGING below holds what the prose means for
-the engine: spots, which commands a scene runs, the conditions of the storm night. STAGING carries no player words of its
-own (its pages are references into the sheet), except the pack title (a quote, checked) and the closed-house line
-(new text, approved by the author 27 Nov). Every STAGING entry used is listed in the report as an assumption.
+A sheet's scenes say some of the engine's data in prose ("the first time the hero steps out of his house after opening the
+chest"). The sheet's `staging` (the setup; design compiler-any-game, "The setup") says what the prose means for the engine:
+spots, which commands a scene runs, the conditions a place holds under, the drafts a reader reads. The setup carries no
+player words of its own (its pages are references into the sheet: {"ref": ...}), except the pack title (a quote, checked)
+and a closed door's line (new text). A sheet with no `staging`, or with keys missing, gets the default of each (setup_of).
+The sheet's `notes` are listed in the report.
 
 After emitting, validate() checks the pack against A4 (keys, commands of the vocabulary, conditions, flags, spots of the
 map exports, people, items, scenes) and quote_check() checks every player-facing string in it once more.
@@ -32,7 +33,7 @@ ROOT = os.path.dirname(os.path.dirname(HERE))
 PACK_KEYS = ["pack", "chapter", "title", "from", "flags", "start", "places", "talks", "things", "scenes", "triggers",
              "quests", "journal", "gates", "locks", "doors", "lights", "patches", "encounters", "texts"]
 
-# APPENDIX-A A9, used when game-v2/src/core/vocab.json does not exist yet (job T-00 writes it).
+# APPENDIX-A A9: what the engine understands (the verbs, the condition forms, the trigger kinds, the map object kinds, the pages).
 VOCAB_DEFAULT = {
     "vocab": 1,
     "conditions": ["flag", "done", "active", "stage", "chapter", "not", "has", "used", "armed", "gold", "hurt"],
@@ -41,12 +42,6 @@ VOCAB_DEFAULT = {
     "triggers": ["enter", "wear", "win", "level", "hurt"],
     "objects": ["door", "exit", "block", "zone", "spot"],
     "pages": ["shop", "book", "loot"]}
-
-# APPENDIX-A A8 (the ids the small files will hold), used until game-v2/data/ has them.
-AUDIO = {"sounds": {"thunder", "bell", "door"}, "loops": {"rain", "birdsong"}}
-OVERLAYS = {"storm", "storm-indoor", "storm-vista", "night", "morning"}   # storm-vista: rain and flashes, no tint (over a vista)
-#   # morning: the script's "morning light" (Scenes 6-7), data/overlays.json
-
 
 class Ref:
     """A reference to words in the sheet: pages of an event of a scene (optionally a slice), or a flag it sets."""
@@ -63,240 +58,35 @@ class QuestOn:
         self.scene = scene
 
 
-# --- what the sheet's prose means for the engine, until sheet 3 -------------------------------------------------------
+# --- the setup: what the sheet's prose means for the engine (the sheet's `staging`) --------------------------------------
 
-STAGING = {"P": {
-    "title": "A Small Place",
-    "start": [{"quest": "lost-things", "to": "on"}, {"cover": "prologue"}],
-    "maps": {"rowan's house": "rowan-house", "brindlemere": "brindlemere"},
-    # the defeat steps of a quest (story/quests.json, a step of type defeat): the object A starts the fight on, where it stands, its picture
-    # three stages (story/drafts/PROLOGUE-THREE-STAGES.md, the author 29 Nov: "change the order so the storm happens AFTER beating the
-    # ham eater"): the Ham Thief hides in the corner crate stack, a fight the moment Rowan searches it (no picture: the crates are
-    # painted); its look line is the cellar file's section `search`; "monster": the named variant ham-thief (12 HP, 50 XP)
-    "defeats": {"cellar-rats": {1: {"id": "ham-thief", "at": "kettle-cellar#crates", "monster": "ham-thief", "backdrop": "cellar",
-                                    "search": "crates"}}},
-    # the rest of the cellar (same plan): the drafts file's sections, one thing per section at kettle-cellar#<section>, while the
-    # mission is open (`while`), each fight's win setting beaten-cellar-<section>; its `enter` section is Rowan's thought on the first
-    # step down
-    "cellar": {"file": "story/drafts/KETTLE-CELLAR.md", "map": "kettle-cellar", "while": "stage:cellar-rats:1", "backdrop": "cellar"},
-    # quests whose last talk pays the declared reward's gold as well as its XP
-    "pays_gold": ("cellar-rats",),
-    "places": [
-        {"who": "orwyn", "when": ["storm-night", "not:morning"], "at": None},
-        {"who": "orwyn", "at": "brindlemere#pond-bench", "facing": "down"},
-        # the author, 28 Nov (prologue review): Maren inside her cottage in the morning, by her desk (story/drafts/MAREN-COTTAGE.md)
-        {"who": "elder-maren", "when": "morning", "at": "maren-cottage#maren-desk", "facing": "down"},
-        {"who": "elder-maren", "at": "brindlemere#maren-door", "facing": "down"},
-        # stage 2 (PROLOGUE-THREE-STAGES.md): after the chest Pella waits by the well until Rowan takes her mission, then goes back
-        # behind her bar
-        {"who": "pella-thrushcombe", "when": "stage:cellar-rats:0", "at": "brindlemere#pella-well", "facing": "left"},
-        {"who": "pella-thrushcombe", "at": "brass-kettle#bar", "facing": "down"},
-        {"who": "mabel-fenn", "at": "fenn-store#counter", "facing": "down"},
-        # Old Hollis "on the bench by his hut" (Scenes 0 and 7): the bench under his window, 4..5,31 (a solid cell of the hut,
-        # like the signs: Rowan talks to him from the lane below, 5,32); no sitting picture yet, so he stands at it facing down
-        {"who": "old-hollis", "at": "brindlemere#hollis-bench", "facing": "down"}],
-    # the fetch steps of a quest: which object each step's find is, where it lies, its picture
-    "finds": {"lost-things": {1: {"id": "oak-shield", "at": "brindlemere#reeds", "sprite": "ui:shield"},
-                              2: {"id": "moonpetal-bottle", "at": "brindlemere#north-grass", "sprite": "ui:bottle"},
-                              3: {"id": "brass-key-nest", "at": "brindlemere#magpie-nest", "sprite": "ui:key"}}},
-    "gates": {"brindlemere": {"to": {"east": "thornwood#west"}, "block": {"east": "east-gate"}}},
-    # "the storm night": a flag that holds until another is set; Scene 5's objects and lock use the span
-    "spans": {"storm-night": "morning"},
-    "events": {
-        # stage 3 (PROLOGUE-THREE-STAGES.md): the storm on leaving the Brass Kettle with Rats in the Kettle done
-        "storm": {"trigger": {"id": "p5-storm", "on": "enter", "map": "brindlemere", "from": "brass-kettle",
-                              "when": ["done:cellar-rats", "not:storm-night"], "once": True, "run": "p5-storm"}},
-        "night": {"scene": "p6-night"},
-        "wear-line": {"trigger": {"id": "p4-fits", "on": "wear", "items": ["rapier", "leather-armor", "shield"],
-                                  "once": True}},
-        # CK-126, approved 28 Nov (prologue review): rats common, a fox (SRD Jackal) and a stray dog (SRD Mastiff) now and then
-        "encounters": {"map": "brindlemere", "foes": ["rat", "rat", "rat", "fox", "stray-dog"], "backdrop": "town"},
-        # the Chapter 1 cover is the milestone of leaving Brindlemere by the east road once Maren has sent Rowan (the author,
-        # 30 Nov: "it should wait until he leaves the area to the graveyard area. That is the milestone"); a gate that runs commands
-        # (card V2GD) between the closed road and its honest end
-        "cover": {"cover": "ch1", "at": {"map": "brindlemere", "exit": "east", "after": "stage:the-restless-crypt:1-5",
-                                         "flag": "left-for-thornwood"}},
-    },
-    # stage 2 starts as Rowan steps out with his father's gear (PROLOGUE-THREE-STAGES.md): the mission switched on, unseen (stage 0:
-    # "Quest added" shows when Pella hands it over at the well, its first advance)
-    "triggers": [{"id": "p4-rats", "on": "enter", "map": "brindlemere", "from": "rowan-house",
-                  "when": ["chest-opened", "not:active:cellar-rats", "not:done:cellar-rats"], "once": True,
-                  "do": [{"quest": "cellar-rats", "to": "on"}]}],
-    "scenes": {
-        # Orwyn at the Kettle's door, two cells below it, facing Rowan as he comes out; after his lines a fade, and Rowan is home
-        "p5-storm": [
-            {"overlay": "storm"}, {"place": "orwyn", "at": "brindlemere#kettle-step", "facing": "up"},
-            {"fade": "in"}, {"sound": "thunder"},
-            {"say": Ref(5, "scene"), "who": Ref(5, "scene", "who")},
-            {"fade": "out"}, {"set-flag": Ref(5, "storm", "set-flag")}, {"travel": "rowan-house#door"}],
-        "p6-night": [
-            {"fade": "out"}, {"loop": "rain"}, {"say": Ref(6, "night", lo=0, hi=1)},
-            # the storm-night vista (card V2VS; the author, 30 Nov: "This is awesome and approved"): no words, the crypt in the
-            # distance as the storm breaks, its own three bells; the rain and the flashes fall over it, without the room's tint
-            {"overlay": "storm-vista"}, {"vista": "storm-crypt"}, {"loop": None},
-            {"overlay": "night"}, {"place": "rowan", "at": "rowan-house#bed", "pose": "sit"}, {"fade": "in"},
-            {"say": Ref(6, "night", lo=1, hi=4)},
-            # a night's sleep heals (the author, 30 Nov: "I did not heal back after the night")
-            {"fade": "out"}, {"set-flag": Ref(6, "night", "set-flag")}, {"heal": "full"}, {"quest": QuestOn(7), "to": "on"},
-            {"overlay": "morning"}, {"place": "rowan", "at": "rowan-house#bedside", "facing": "down"}, {"fade": "in"},
-            {"loop": "birdsong"},
-            {"say": Ref(7, "scene")}]},
-    # map patches (card V2MP): a picture over the map's ground while its gate is open. The east gate open, hidden behind the stone
-    # (the author, 30 Nov: "This is approved"); `gate` names the gate's block, and the patch shows while that gate's until holds
-    "patches": [{"map": "brindlemere", "id": "east-gate-open", "image": "assets/patches/brindlemere-east-gate-open.png",
-                 "at": [910, 158], "gate": "east-gate"}],
-    "lights": [
-        {"map": "brindlemere", "when": ["storm-night", "not:morning"], "overlay": "storm"},
-        {"map": "rowan-house", "when": ["storm-night", "not:morning"], "overlay": "storm-indoor"},
-        {"map": "brindlemere", "when": ["morning", "stage:the-restless-crypt:0"], "overlay": "morning"},
-        {"map": "rowan-house", "when": ["morning", "stage:the-restless-crypt:0"], "overlay": "morning"}],
-    "doors": {"*": {"line": {"new": "Nobody home."}}},
-    # the signs Rowan reads with A (CK-163, card V2SG): a thing per sign at its spot, its pages the words of the drafts file
-    # (new text, wired 27 Nov at the author's "wire everything now", to review there), narration with no speaker
-    "signs": {"file": "story/drafts/SIGNS.md",
-              "at": {"crossroads-sign": "brindlemere#crossroads-sign", "notice-sign": "brindlemere#notice-sign"}},
-    # a reply asked once goes, or gives way to a follow-up (the author, 27 Nov; card V2RA): which, and the follow-ups' words, from the
-    # drafts file (new text, wired 28 Nov at the author's "wire everything now", to review there); a leave reply never
-    "follow-ups": {"file": "story/drafts/FOLLOW-UPS.md"},
-    # things to look at in the pilot house (CK-165, 28 Nov): read like the signs, from the house's drafts file (new text, wired at the
-    # author's "wire everything now", to review there)
-    # the village's things to look at (the author, 28 Nov: "the well, the fields, etc ... Same exactly as the signposts"): read like
-    # the signs, from the drafts file (new text, wired at "wire everything now", to review there)
-    "scenery": {"file": "story/drafts/SCENERY.md",
-                "at": {k: "brindlemere#" + k for k in ["well", "wheat-north", "wheat-west", "hay", "honey-jars", "kettle-cart",
-                                                         "fenn-barrow", "garden-bed", "pond", "mill-wheel", "waystation-ruin", "woodpile"]}},
-    # looking unlocks talking (the author, 28 Nov: "look at the apples, think 'those look delicious' and then ask the lady and get one
-    # for free"): the drafts file's sections; new text, wired at "wire everything now", to review there
-    "observations": {"file": "story/drafts/OBSERVATIONS.md"},
-    # barrels, crates and sacks (the author, 29 Nov: "All barrels and crates should have a yellow arrow. If they are together they
-    # count as one ... some can be empty. Or some can be locked"; the list approved: "The barrels are all approved"): a section per
-    # painted group, its spot `at:`, its `> ` line said once by Rowan, then used (the arrow goes)
-    "containers": {"file": "story/drafts/CONTAINERS.md"},
-    # Rowan's own lines show his face (the author, 28 Nov: "every time certain self reflection appears it should include his face"): the
-    # pack's narration pages that are his thoughts, said as Rowan; and his reflection when the game starts, after the cover (new text)
-    # Rowan's own words and the lines that replace repeats (the author, 28 Nov): story/drafts/ROWAN-VOICE.md, sections intro,
-    # before <find id>, reword <person> <when...>; new text, wired, to review
-    "voice": {"file": "story/drafts/ROWAN-VOICE.md"},
-    # deeper talks (the author, 28 Nov: "just like with a real person you can get them out more"): chained answers, new talks,
-    # the keepsakes shown to people; story/drafts/TALKS.md (its head says how to write it); new text, wired, to review
-    "talks": {"file": "story/drafts/TALKS.md"},
-    "thoughts": {"who": "rowan", "mood": "calm", "roads": True,
-                 "lines": ["Two more to find.", "One more to find.", "That is all three.", "Someone's things. Orwyn will know whose."]},
-    # the keepsakes (CK-165; wired 28 Nov at the author's "wire everything now", to review): the table of the drafts file, one thing
-    # per row at its spot (A picks it up once: its desc as the page, the item given; the item itself is in data/items.json)
-    "keepsakes": {"file": "story/drafts/KEEPSAKES.md", "map": "brindlemere"},
-    # Rowan's tips (the author, 28 Nov: "some of his own reflections as tips"; approved 28 Nov): his thoughts only, once each, on a
-    # trigger; what to press is a separate (i) help popup ("- help:", not wired until the popup is designed)
-    "tips": {"file": "story/drafts/TIPS.md"},
-    # Orwyn's house, the library (the author, 28 Nov): its things' words and its two shelves of books (story/BOOKS.md 4-7); new
-    # text, wired, to review
-    "library": {"file": "story/drafts/ORWYN-HOUSE.md",
-                "at": {"orwyn-shield": "orwyn-house#shield", "orwyn-desk": "orwyn-house#desk", "orwyn-charts": "orwyn-house#charts",
-                       "orwyn-bed-book": "orwyn-house#bed-book", "orwyn-rods": "orwyn-house#rods",
-                       "orwyn-side-shelf": "orwyn-house#side-shelf", "orwyn-stack": "orwyn-house#stack",
-                       "orwyn-stove": "orwyn-house#stove"},
-                "shelves": {"orwyn-shelf-west": ["orwyn-house#shelf-west", ["book-night-watch", "book-herbs-greenway"]],
-                            "orwyn-shelf-east": ["orwyn-house#shelf-east", ["book-wreckers-charts", "book-dwarven-grammar"]],
-                            # Maren's one book (approved outline, prologue review 28 Nov; story/BOOKS.md 8)
-                            "maren-shelf": ["maren-cottage#bookshelf", ["book-brindlemere-rolls"]]}},
-    # the chapel of Aurelan (the author, 30 Nov: "the place to put the candle he got ... he gets healed and a boost of XP";
-    # approved 30 Nov): its things' words; the candle rack is chapel_candles() (three states from the same file)
-    "chapel": {"file": "story/drafts/CHAPEL.md",
-               "at": {"chapel-altar": "chapel#altar", "chapel-window": "chapel#window", "chapel-bell-rope": "chapel#bell-rope",
-                      "chapel-board": "chapel#board"},
-               "candles": {"at": "chapel#candles", "item": "candle-stub", "flag": "candle-lit", "xp": 50}},
-    "looks": {"file": "story/drafts/MAREN-COTTAGE.md",
-              "at": {"maren-painting": "maren-cottage#painting", "maren-hearth": "maren-cottage#hearth",
-                     "maren-ledger": "maren-cottage#desk"}},
-    "items": {"fathers-note": {"kind": "note", "icon": "ui:note", "quest": True},
-              "moonpetal-draught": {"kind": "potion", "icon": "ui:bottle", "quest": True}},
-    # what the pack cannot carry yet: listed in the report as gaps
-    "known_gaps": [
-        "the chest's give has no `line`, so the engine's standard received line (data/texts.json) follows the chest's "
-        "pages; the script gives no received line here",
-        "after Maren's hand-over, Maren falls back to her Scene 3 line (done:lost-things): the script gives her no later words",
-        "Rats in the Kettle is the old game's quest cellar-rats, since 29 Nov the Prologue's stage 2 (story/drafts/PROLOGUE-THREE-STAGES.md): "
-        "on, unseen, as Rowan steps out with his father's gear (trigger p4-rats; its stage-0 page \"Pella at the Brass Kettle looks "
-        "worried about something.\" is never shown, the journal listing a quest from its first advance); Pella hands it over at the "
-        "well (new words); the cellar's rats, giant rats and the Ham Thief (story/drafts/KETTLE-CELLAR.md; ham-thief, a named giant "
-        "rat of 12 HP, 50 XP, must be in data/srd/monsters.json and data/battle.json); Pella pays the old reward (50 XP, 10 gp, a "
-        "healing draught). Her last page is cut to \"Bless you.\": \"Supper is on the house\" must go (author, 24 Nov). The storm "
-        "comes after it, on leaving the Kettle (stage 3)",
-        "the four Prologue rooms are the painted rooms the author approved on 27 Nov (board/designs/painted-rooms/; the "
-        "Kettle's cellar is art/machine/out/kettle-cellar/p01, no longer a placeholder); the Ham Thief's picture is the old "
-        "build's giant-rat portrait shrunk to 16 px (assets/foes/giant-rat.png)",
-        "The Restless Crypt is on (stage 0) from the night, so the journal's quest list shows it before Maren hands it "
-        "over, with no text (APPENDIX-C C2 turns it on in the night)",
-        "the morning light (Scenes 6-7) is a warm tint over the map, the overlay \"morning\" of data/overlays.json (new: A8 had "
-        "storm, storm-indoor and night): on in Rowan's room as the night ends (p6-night) and on brindlemere and rowan-house from "
-        "the morning until Maren's hand-over (stage:the-restless-crypt:0); the Kettle and Fenn's are indoors and keep their light; "
-        "the puddles and the fallen branch are art (set-dressing, below)",
-        "Old Hollis stands at brindlemere#hollis-bench (the bench under his hut's window, 5,31) facing down: the script has him "
-        "on the bench, but the cast has no sitting picture (a pose for later art); his walking sheet and portrait are stand-ins "
-        "cut from the sprite pilot's Hollis (PROVENANCE.md, marked STAND-IN)",
-        "Old Hollis's tale (story/TALES.md piece 5, word for word): 12 pages, cut at the sentences; the TALES paragraph's "
-        "\"He taps his nose.\" is left out, as the script's last line has it; B on any page of it ends the talk (reply `skip`, "
-        "card V2PP) and hollis-tale is then not set: the tale counts as heard only when its last page is turned",
-        "the find spots are Claude's placement (tools/maps/places/brindlemere.json): magpie-nest moved west (5,22, by the "
-        "trees, as the script and Mabel say); reeds (29,29, the pond's east bank) is still to check against \"south-east, "
-        "by the water\"",
-        "the Brass Kettle's cellar stairs (brass-kettle#stairs and #stairs-east, entered only with up) lead to "
-        "kettle-cellar#door, and its stairs back to brass-kettle#stairs (arriving below them)",
-        "Pella and Mabel stand behind the bar and the counter (brass-kettle#bar, fenn-store#counter): Rowan talks to them "
-        "across it (A facing a counter cell, APPENDIX-A A2 amendment of 27 Nov)",
-        "rowan-house#bookshelf is the painted bookshelf (4..5, 2); its three books are not singled out among the spines",
-        "the books' chapters are whole texts (data/books.json): the reader splits each into boxes; the box measure is not "
-        "run on them",
-        "the east gate's open and shut pictures, and the map thornwood, do not exist yet",
-    ],
-    # events that are not engine data (an art question): listed in the report as gaps
-    "not_data": {"set-dressing": "the morning's look (puddles, a fallen branch, two rods by the bench) is art: a second "
-                                 "picture of Brindlemere or sprites shown when: morning (APPENDIX-C, Scene 7)"},
-}}
+SETUP_LISTS = ("start", "places", "triggers", "patches", "lights")
+SETUP_OBJECTS = ("maps", "gates", "spans", "events", "not_data", "scenes", "doors", "items")
 
-ASSUMED = [
-    "the pack title \"A Small Place\" (story/titles.json; the sheet has no title)",
-    "start: lost-things on at stage 0, then the cover \"prologue\" (Scene 0: the only mission is Orwyn's; the cover)",
-    "places: Orwyn at brindlemere#pond-bench, off the map on the storm night; Maren at brindlemere#maren-door; Pella at "
-    "brass-kettle#bar and Mabel at fenn-store#counter (behind the bar and the counter), all facing down",
-    "finds: the shield at brindlemere#reeds, the draught at brindlemere#north-grass, the key at brindlemere#magpie-nest "
-    "(spots of tools/maps/places/brindlemere.json); ids oak-shield, moonpetal-bottle, brass-key-nest (A7); sprites "
-    "ui:shield, ui:bottle, ui:key",
-    "gates: the east road leads to thornwood#west (no such map yet) and its drawn gate is the block east-gate; the other "
-    "roads have no `to` (closed until chapter-2)",
-    "the storm night is [storm-night, not:morning]: used for the hearth, the bed, the house door's lock and the lights",
-    "p5-storm and p6-night: the command lists of DESIGN 4.3 (since 29 Nov, three stages: Orwyn at brindlemere#kettle-step facing "
-    "up, below the Kettle's door; after his lines a fade and Rowan travels to rowan-house#door; the bell three times with waits of 1800 ms; Rowan sits up at rowan-house#bed; "
-    "the morning at rowan-house#bedside); the quest the-restless-crypt is turned on in the night (APPENDIX-C C2)",
-    "the wear trigger p4-fits fires on the rapier, leather-armor or shield, once",
-    "encounters: the wheat zone (the places file's fields) of brindlemere, rate from the sheet's \"about one in 8-10 "
-    "steps\" (1/9), foes [\"rat\"] as a stand-in: the Prologue's foe list is not decided",
-    "Maren's hand-over ends with the cover \"ch1\" (the sheet's cover event, when Rowan takes Maren's mission)",
-    "the bookshelf opens the reader's shelf of the sheet's books in order (data/books.json; ids book-aldermoor, "
-    "book-wardens-greenway, book-hearth): {\"open\": \"book\", \"with\": {\"shelf\": [<id>...]}} (card V2BR)",
-    "the books are in the reader's shape (card V2BR, pages/reader.js) in the pack's `texts` ({id: {title, blurb, chapters: "
-    "[{title, paras, pic?}]}}, the sheet's note as the blurb; book 1's chapters with their pictures) and in data/books.json ({\"books\": 1, "
-    "\"ask\", \"back\", \"mark\", \"list\": [{id, title, blurb, chapters}]}): the reader reads the pack's; the file "
-    "keeps them game-wide for later chapters",
-    "items: fathers-note kind note, icon ui:note; moonpetal-draught kind potion, icon ui:bottle",
-    "cellar-rats (Rats in the Kettle): side, chapter P, turned on by the trigger p4-rats (out of the house after the chest; three "
-    "stages, 29 Nov); its defeat step is the painted crate stack kettle-cellar#crates, searched (the Ham Thief, monster ham-thief); "
-    "Pella waits at brindlemere#pella-well while it is at stage 0; the last talk gives the old reward's gold too; the storm "
-    "(p5-storm) on entering brindlemere from brass-kettle once it is done, Orwyn at brindlemere#kettle-step",
-    "the signs: crossroads-sign at brindlemere#crossroads-sign (the signpost by the road, directions) and notice-sign at "
-    "brindlemere#notice-sign (the board by Fenn's, village notices), their words from story/drafts/SIGNS.md (new text, wired "
-    "27 Nov, to review); no sprite (painted on the map), solid as the map cell already is",
-    "follow-ups: a reply Rowan has asked goes (`once`) or gives way to its follow-up (`then`), each with an `id` the save's `asked` "
-    "remembers; which, and the follow-ups' words, from story/drafts/FOLLOW-UPS.md (new text, wired 28 Nov, to review)",
-    "Old Hollis (new to the cast: old-hollis) at brindlemere#hollis-bench facing down, all the Prologue long; his Scene 1 talk "
-    "while lost-things is at 1-3 and the tale not heard, his hint as a line once it is ([stage:lost-things:1-3, hollis-tale]); "
-    "\"Sit down\" sets hollis-tale after the last page (`do`), B leaves at any page (`skip`)",
-    "the morning light: the overlay morning on brindlemere and rowan-house while [morning, stage:the-restless-crypt:0], and in "
-    "p6-night in place of no overlay when the room fades up in the morning",
-    "lost-things: 25 xp on Orwyn's last talk (the old build's reward; the script: \"25 XP as today\")",
-    "a person's entries: quest-step talks first (later stage first), then talks with a condition (later scene first), "
-    "then lines with a condition, then a talk with no condition, then plain lines",
-]
+
+def setup_of(sh):
+    """The sheet's setup with the default of every missing key filled in: [] for the lists, {} for the objects; a draft key
+    (signs, cellar, thoughts, ...) that is not there stays away, and its reader returns nothing; `title` is left to the
+    emitter, which warns. {"ref": {...}} and {"quest-of": n} are read into Ref and QuestOn, and a "//" string, a note beside
+    an entry, is skipped wherever it sits. A sheet with no `staging` gets all the defaults."""
+    def read(v):
+        if isinstance(v, dict):
+            v = {k: x for k, x in v.items() if k != "//"}
+            if set(v) == {"ref"} and isinstance(v["ref"], dict):
+                r = v["ref"]
+                return Ref(r.get("scene"), r.get("event"), r.get("field", "pages"), r.get("lo"), r.get("hi"), r.get("who"))
+            if set(v) == {"quest-of"}:
+                return QuestOn(v["quest-of"])
+            return {k: read(x) for k, x in v.items()}
+        if isinstance(v, list):
+            return [read(x) for x in v]
+        return v
+    st = read(sh.get("staging") or {})
+    for k in SETUP_LISTS:
+        st.setdefault(k, [])
+    for k in SETUP_OBJECTS:
+        st.setdefault(k, {})
+    return st
 
 
 # --- inputs -------------------------------------------------------------------------------------------------------------
@@ -309,36 +99,26 @@ def load_json(path, default=None):
         return default
 
 
-def load_vocab(root=ROOT):
-    v = load_json(os.path.join(root, "game-v2", "src", "core", "vocab.json"))
-    return (v, "game-v2/src/core/vocab.json") if v else (VOCAB_DEFAULT, "APPENDIX-A A9 (vocab.json not written yet)")
+def load_vocab():
+    """The vocabulary and where it is written: (vocab, source)."""
+    return VOCAB_DEFAULT, "APPENDIX-A A9 (VOCAB_DEFAULT in tools/story/emit_engine.py)"
 
 
-def load_maps(root=ROOT, extra_dirs=()):
-    """{map id: {"spots", "doors", "exits", "blocks", "zones", "source"}} from the map exports: the places files
-    (tools/maps/places/*.json) and any .tmj in the given folders or game-v2/data/maps/ (a .tmj wins; the installed
-    one last). A name missing from an installed map is an error; from any other export, a warning (a gap)."""
+def load_maps(content, extra_dirs=()):
+    """{map id: {"spots", "doors", "exits", "blocks", "zones", "source"}} from the map exports: any .tmj in the given folders
+    (--maps), then the game folder's own, <content>/data/maps/ (the installed one wins). A name missing from an installed map
+    is an error; from any other export, a warning (a gap)."""
     maps = {}
-    for p in sorted(glob.glob(os.path.join(root, "tools", "maps", "places", "*.json"))):
-        d = load_json(p)
-        m = maps.setdefault(d["id"], {"spots": set(), "doors": set(), "exits": set(), "blocks": set(), "zones": set(),
-                                      "source": os.path.relpath(p, root), "tmj": False})
-        m["spots"] |= set(d.get("spots", {}))
-        m["doors"] |= set(d.get("to", {}))
-        if d.get("block"):
-            m["blocks"].add(d["block"])
-        if d.get("fields"):
-            m["zones"].add(d["fields"])
-    installed = os.path.join(root, "game-v2", "data", "maps")
+    installed = os.path.join(content, "data", "maps")
     for folder in [*extra_dirs, installed]:
+        own = os.path.abspath(folder) == os.path.abspath(installed)
         for p in sorted(glob.glob(os.path.join(folder, "*.tmj"))):
             t = load_json(p)
             mid = next((x["value"] for x in t.get("properties", []) if x["name"] == "id"), None)
             if not mid:
                 continue
             m = {"spots": set(), "doors": set(), "exits": set(), "blocks": set(), "zones": set(),
-                 "source": os.path.relpath(p, root), "tmj": True,
-                 "installed": os.path.abspath(folder) == os.path.abspath(installed)}
+                 "source": os.path.relpath(p, content) if own else p, "tmj": True, "installed": own}
             for layer in t.get("layers", []):
                 for o in layer.get("objects", []) if layer.get("type") == "objectgroup" else []:
                     key = {"spot": "spots", "door": "doors", "exit": "exits", "block": "blocks", "zone": "zones"}.get(o.get("type"))
@@ -354,11 +134,23 @@ class Emitter:
     def __init__(self, c, sh, chapter, src, maps, flags_registry, root=ROOT):
         self.c, self.sh, self.chapter, self.b = c, sh, chapter, src       # b: sources.Sources
         self.maps, self.flags_registry, self.root = maps, flags_registry, root
-        self.st = STAGING.get(chapter)
-        if self.st is None:
-            raise SystemExit(f"emit_engine: no staging for chapter {chapter} (sheet 3 will make it unnecessary)")
+        self.st = setup_of(sh)
         self.errors, self.warnings, self.gaps = [], [], []
+        # the chapter's place in the game's `packs` (data/game.json): the first pack is written as ever; a later pack
+        # differs in two keys, `from` and `start` (design compiler-any-game, D21 and D23)
+        self.place = src.place_of(chapter)
+        self.later = bool(self.place)
+        if self.place is None:
+            self.errors.append(unlisted(chapter, src))
         self.new = [(p, t) for p, t, _ in c.new]          # new texts the compiler listed
+        if "title" not in self.st:
+            # no title in the setup: the chapter id stands in, and the report says so (it is no quote, so it is listed as new)
+            self.st["title"] = chapter
+            self.warnings.append(f"the setup has no title: the pack's title is the chapter id \"{chapter}\" (write `staging.title`)")
+            self.new.append(("title", chapter))
+        elif isinstance(self.st["title"], dict) and "new" in self.st["title"]:
+            self.st["title"] = self.st["title"]["new"]
+            self.new.append(("title", self.st["title"]))
         self.fit = []                                    # the old fit model's verdicts (warnings, RD4)
         self.scenes_done = {}                            # scene -> [what it became]
         self.used_events = set()
@@ -397,7 +189,7 @@ class Emitter:
     def scene_of(self, n):
         return next((s for s in self.sh["scenes"] if s["scene"] == n), None)
 
-    def event(self, scene, name, path="staging"):
+    def event(self, scene, name, path="the setup"):
         sc = self.scene_of(scene) or {}
         ev = next((e for e in sc.get("events") or [] if e.get("event") == name), None)
         if ev is None:
@@ -407,7 +199,7 @@ class Emitter:
         return ev
 
     def resolve(self, v, path):
-        """A staging value with its references into the sheet filled in."""
+        """A value of the setup with its references into the sheet filled in."""
         if isinstance(v, Ref):
             ev = self.event(v.scene, v.event, path) or {}
             if v.field == "pages":
@@ -434,7 +226,7 @@ class Emitter:
         m = re.match(r"^(.+?):\s*(?:the\s+)?(.+)$", str(prose))
         mid = self.st["maps"].get(m.group(1).strip().lower()) if m else None
         if not mid:
-            self.errors.append(f"{path}: \"{prose}\" names no map the staging knows")
+            self.errors.append(f"{path}: \"{prose}\" names no map the setup knows (`staging.maps`: a script's place name to a map id)")
             return None
         known = self.maps.get(mid, {})
         names = (known.get("spots", set()) | known.get("doors", set()))
@@ -443,7 +235,7 @@ class Emitter:
         if spot is None:
             spot = words[0]
             self.gaps.append(f"{path}: \"{prose}\" -> {mid}#{spot}, a spot the map export does not have yet "
-                             f"(add it to tools/maps/places/{mid}.json)")
+                             f"(add the spot to data/maps/{mid}.tmj)")
         return f"{mid}#{spot}"
 
     def span(self, when):
@@ -499,8 +291,8 @@ class Emitter:
             steps = dict(qm["steps"])
             setf = dict((k, v) for k, v in qm["set"] if not _is_delete(v))
             fetch = [n for n in sorted(steps) if n < len(bq["steps"]) and bq["steps"][n].get("type") == "fetch"]
-            # a defeat step needs no words in the sheet: its object is staged (STAGING "defeats")
-            fights = {i for i, x in enumerate(bq["steps"]) if x.get("type") == "defeat" and i in self.st.get("defeats", {}).get(qid, {})}
+            # a defeat step needs no words in the sheet: its object is declared with the step (story/quests.json, `fight`)
+            fights = {i for i, x in enumerate(bq["steps"]) if x.get("type") == "defeat" and x.get("fight")}
             for n in sorted(set(steps) | fights):
                 fields = dict((k, v) for k, v in steps.get(n, []) if not _is_delete(v))
                 bstep = bq["steps"][n] if n < len(bq["steps"]) else {}
@@ -511,7 +303,7 @@ class Emitter:
                     if fields.get("gives"):
                         g = {"give": list(fields["gives"])}
                         xp = (bq.get("reward") or {}).get("xp") if last else None
-                        gold = (bq.get("reward") or {}).get("gold") if last and qid in self.st.get("pays_gold", ()) else None
+                        gold = (bq.get("reward") or {}).get("gold") if last and bq.get("pays_gold") else None
                         if gold:
                             g["gold"] = gold
                         if xp:
@@ -533,7 +325,7 @@ class Emitter:
                     self.errors.append(f"quests.{qid}.steps.{n}: story/quests.json says type {bstep.get('type')!r} for this "
                                        f"step; a sheet gives words to talk, fetch and defeat steps")
             if fetch:
-                things += self.finds(qid, fetch, steps, setf, lengths)
+                things += self.finds(qid, fetch, steps, setf, lengths, bq["steps"])
             for n in sorted(steps):
                 for k, _ in steps[n]:
                     if k in ("name", "log"):
@@ -564,7 +356,7 @@ class Emitter:
         for sc in self.sh["scenes"]:
             for tid, th in (sc.get("things") or {}).items():
                 things.append(self.thing(sc["scene"], tid, th))
-        # the signs (STAGING "signs": their words from the drafts file)
+        # the setup's draft readers (the signs' words from their drafts file, and the rest)
         things += self.cellar(triggers_early) + self.keepsakes() + self.shelves() + self.signs("library") + self.signs("chapel") + self.chapel_candles() + self.signs("looks") + self.signs("scenery") + self.containers() + self.signs()      # the signs stay last (card V2SG step 811)
 
         # events: triggers, scenes, journal lines, encounters (the staged triggers first, then the cellar's)
@@ -581,6 +373,10 @@ class Emitter:
                 if kind == "journal":
                     continue
                 spec = st["events"].get(kind, {})
+                need = {"storm": "trigger", "night": "scene", "wear-line": "trigger", "encounters": "map", "cover": "cover"}.get(kind)
+                if need and need not in spec:
+                    self.errors.append(f"{P}: the setup has no `events.{kind}` (with `{need}`) for the sheet's event \"{kind}\"")
+                    continue
                 if kind == "storm":
                     triggers.append(dict(spec["trigger"]))
                     self.became(sn, f"the trigger {spec['trigger']['id']} (enter brindlemere from rowan-house) runs "
@@ -616,7 +412,7 @@ class Emitter:
 
         # the cover after a hand-over: the giver's step-0 talk of the quest a scene gives
         for sc in self.sh["scenes"]:
-            if any(e.get("event") == "cover" for e in sc.get("events") or []):
+            if any(e.get("event") == "cover" for e in sc.get("events") or []) and "cover" in (st["events"].get("cover") or {}):
                 for qid, g in (sc.get("gives_quest") or {}).items():
                     tl = next((t for t in talks.get(g["giver"], []) if t.get("when") == f"stage:{qid}:0"), None)
                     if tl is None:
@@ -657,13 +453,16 @@ class Emitter:
                     e["block"] = gst["block"][side]
                 e["until"] = g["until"]
                 e["line"] = line
-                # the roads' lines are Rowan's own thoughts: said as him, with his face (STAGING "thoughts" roads; card V2RV,
+                # the roads' lines are Rowan's own thoughts: said as him, with his face (the setup's "thoughts" roads; card V2RV,
                 # systems/walk.js passes a gate's who and mood); a later gate of the same exit (the honest end) stays narration
                 th = st.get("thoughts") or {}
                 if first and th.get("roads"):
                     e["who"], e["mood"] = th["who"], th["mood"]
                 gates.append(e)
         cat = (st["events"].get("cover") or {}).get("at")
+        if cat and "cover" not in st["events"]["cover"]:
+            self.errors.append("staging.events.cover: it has `at` and no `cover` (the cover's id)")
+            cat = None
         if cat:
             idx = [i for i, g in enumerate(gates) if g["map"] == cat["map"] and g["exit"] == cat["exit"]]
             if not idx:
@@ -693,6 +492,17 @@ class Emitter:
         self.deeper(talks)
         self.observations(talks, things)
         start = self.thoughts(talks, things, scenes, st["start"])
+        if self.later:
+            # the engine runs the first pack's start only: a later pack's is written empty, and what would fill it stops the compile
+            never = (f"chapter {self.chapter} is not the game's first pack, and the engine runs only the first pack's `start`: "
+                     f"these lines would never run. Use a trigger instead, or the gate that sets the chapter's flag")
+            if st["start"]:
+                self.errors.append(f"staging.start: {len(st['start'])} command(s), but {never}")
+            v = self.voice()
+            for sec in ("intro", "tutorial"):
+                if v[sec]:
+                    self.errors.append(f"voice: {self.st['voice']['file']} has `## {sec}`, which goes into `start`, but {never}")
+            start = []
         self.tips(triggers, things)
 
         self.repeats(talks, things)
@@ -720,7 +530,7 @@ class Emitter:
         self.places_note(st["places"])
         pack = {
             "pack": 1, "chapter": self.chapter, "title": st["title"],
-            "from": {"sheet": f"story/sheets/{self.chapter}.json", "script": self.sh["script"], "vocab": 1},
+            "from": self.from_of({"sheet": f"story/sheets/{self.chapter}.json", "script": self.sh["script"], "vocab": 1}),
             "flags": flags,
             "start": [dict(x) for x in start],
             "places": [dict(x) for x in st["places"]],
@@ -744,15 +554,19 @@ class Emitter:
                 self.new.append(("doors.*.line", d["line"]["new"]))
         items = self.items()
         self.gaps += [f"deferred by the sheet (Scene {sn}) to {card}: \"{q}\"" for sn, q, card in self.c.defers]
-        self.gaps += st.get("known_gaps", [])
         return pack, items
+
+    def from_of(self, src):
+        """A pack's `from`. The first pack's holds the three fields; a later pack's holds them one level down, under its own
+        chapter id (D21): the engine joins `from` by key, and the same three keys in two packs would stop the load."""
+        return {self.chapter: src} if self.later else src
 
     def defeat(self, qid, n, bstep, fields):
         """A defeat step (story/quests.json: {"type": "defeat", "monster", "as"}): an object at the staged spot, shown while the
         quest is at that stage; A on it starts the fight, and winning it advances the quest."""
-        f = self.st.get("defeats", {}).get(qid, {}).get(n)
+        f = bstep.get("fight")
         if f is None:
-            self.errors.append(f"quests.{qid}.steps.{n}: no staging for this defeat (id, spot, sprite)")
+            self.errors.append(f"quests.{qid}.steps.{n}: story/quests.json gives this defeat step no `fight` (id, at, sprite)")
             return None
         fight = {"battle": f.get("monster") or bstep.get("monster")}
         if bstep.get("as"):
@@ -786,7 +600,7 @@ class Emitter:
         return {"id": f["id"], "at": f["at"], "sprite": f["sprite"], "show": f"stage:{qid}:{n}", "says": [e]}
 
     def cellar_sections(self):
-        """STAGING "cellar": the drafts file's `## <name>` sections as {name: {key: value, "lines": [...]}} (`- key: value`
+        """the setup's "cellar": the drafts file's `## <name>` sections as {name: {key: value, "lines": [...]}} (`- key: value`
         fields, `> ` lines); {} with no staging. Read once."""
         cs = self.st.get("cellar")
         if not cs:
@@ -814,7 +628,7 @@ class Emitter:
         return out
 
     def cellar(self, triggers):
-        """STAGING "cellar" (three stages, 29 Nov): one thing per section of the drafts file at <map>#<section>, id cellar-<section>,
+        """the setup's "cellar" (three stages, 29 Nov): one thing per section of the drafts file at <map>#<section>, id cellar-<section>,
         all but the Ham Thief's (a defeat step's `search`) and `enter`:
           - foe: <monster>, sprite: <folder:name>  a foe in plain sight, shown while the mission is open and it is not beaten; A is
             the fight; winning sets beaten-<id> (a fled one stays where it was)
@@ -827,7 +641,7 @@ class Emitter:
         if not cs:
             return []
         secs = self.cellar_sections()
-        taken = {f.get("search") for d in self.st.get("defeats", {}).values() for f in d.values()}
+        taken = {st["fight"].get("search") for q in self.b.quests.values() for st in q.get("steps") or [] if st.get("fight")}
         out = []
         for name, sec in secs.items():
             P = f"cellar.{name}"
@@ -871,10 +685,10 @@ class Emitter:
             out.append(th)
         return out
 
-    def finds(self, qid, fetch, steps, setf, lengths):
-        """The things of a fetch group: one object per find, any order, a count line after each (A4.3)."""
+    def finds(self, qid, fetch, steps, setf, lengths, declared):
+        """The things of a fetch group: one object per find, any order, a count line after each (A4.3). declared: the quest's
+        declared steps (story/quests.json); a fetch step's `find` says which thing it is, where it lies and its picture."""
         a, z = fetch[0], fetch[-1]
-        st = self.st["finds"].get(qid, {})
         gen = [g for sc in self.sh["scenes"] for g in sc.get("generated") or []]
         counts = {}                                   # finds left -> page
         for i, g in enumerate(gen):
@@ -883,9 +697,9 @@ class Emitter:
             counts[0] = {"text": setf["found_all"]}
         out = []
         for n in fetch:
-            f = st.get(n)
+            f = declared[n].get("find")
             if f is None:
-                self.errors.append(f"quests.{qid}.steps.{n}: no staging for this find (id, spot, sprite)")
+                self.errors.append(f"quests.{qid}.steps.{n}: story/quests.json gives this fetch step no `find` (id, at, sprite)")
                 continue
             fields = dict((k, v) for k, v in steps[n] if not _is_delete(v))
             do = [{"quest": qid, "to": "advance"}]
@@ -930,7 +744,7 @@ class Emitter:
         return t
 
     def follow_ups(self):
-        """STAGING "follow-ups": the drafts file's sections, {(person, say, condition or None): {id, once} or {id, then}} (read
+        """the setup's "follow-ups": the drafts file's sections, {(person, say, condition or None): {id, once} or {id, then}} (read
         once). Each section writes its reply's id in one `- id:` line (fixed ids: an id is never made from the words); a section
         with none, with two, or with an id that does not start with its person, and an id two sections share, are errors."""
         if hasattr(self, "_fu"):
@@ -1055,7 +869,7 @@ class Emitter:
                 open_ = True
 
     def deeper(self, talks):
-        """STAGING "talks": the sections of story/drafts/TALKS.md (reply, talk, mark), applied to the pack's talks."""
+        """the setup's "talks": the sections of story/drafts/TALKS.md (reply, talk, mark), applied to the pack's talks."""
         tf = self.st.get("talks")
         if not tf:
             return
@@ -1243,7 +1057,7 @@ class Emitter:
                     r["do"] = list(r.get("do") or []) + [{"set-flag": sec["sets"]}]
 
     def voice(self):
-        """STAGING "voice": {intro: [pages], before: {find id: line}, reword: [(person, when, [pages])]} from the drafts file."""
+        """the setup's "voice": {intro: [pages], before: {find id: line}, reword: [(person, when, [pages])]} from the drafts file."""
         v = {"intro": [], "tutorial": [], "before": {}, "reword": []}
         vf = self.st.get("voice")
         if not vf:
@@ -1304,7 +1118,7 @@ class Emitter:
                 self.errors.append(f"repeats: \"{x}\" is said by {', '.join(sorted(who))} (the author: never the same line twice)")
 
     def observations(self, talks, things):
-        """STAGING "observations": per `## <id>` section of the drafts file (`- key: value` lines: look, thinks, talk, says, then,
+        """the setup's "observations": per `## <id>` section of the drafts file (`- key: value` lines: look, thinks, talk, says, then,
         gets), the thing `look` gets Rowan's thought (his face) and sets looked-<id>; the person `talk` gets a first talk, true once
         looked-<id> is set and got-<id> is not: `says` (pages split by " | "), then `then` as narration, the rewards, got-<id>."""
         ob = self.st.get("observations")
@@ -1385,7 +1199,7 @@ class Emitter:
             self.became(0, f"looking at {o['look']} then talking to {o['talk']}: {oid} (once)")
 
     def thoughts(self, talks, things, scenes, start):
-        """STAGING "thoughts": narration that is Rowan's own (`lines`) is said as him, with his face: a say step whose pages are all
+        """the setup's "thoughts": narration that is Rowan's own (`lines`) is said as him, with his face: a say step whose pages are all
         such lines gets `who`; a thing's entry whose pages are all such lines says them in its `do` instead. And `intro`, his
         reflection, is said after the start script's cover. Returns the start script."""
         th = self.st.get("thoughts")
@@ -1469,7 +1283,7 @@ class Emitter:
 
     def keepsake_rows(self):
         """The drafts file's keepsakes table (| # | Name | Where | desc | use_note | Sells | ... | id |) as [(id, name, desc,
-        use_note)]; [] with no STAGING "keepsakes" or no file (an error). The id is the table's 11th column (fixed ids: never
+        use_note)]; [] with no the setup's "keepsakes" or no file (an error). The id is the table's 11th column (fixed ids: never
         made from the name); a row with none, and an id two rows share, are errors."""
         ks = self.st.get("keepsakes")
         if not ks:
@@ -1539,7 +1353,7 @@ class Emitter:
         return out
 
     def tips(self, triggers, things):
-        """STAGING "tips": story/drafts/TIPS.md, one `## <id>` per tip: `- on:` enter <map> [from <map>] | wear <item> | win | level |
+        """the setup's "tips": story/drafts/TIPS.md, one `## <id>` per tip: `- on:` enter <map> [from <map>] | wear <item> | win | level |
         hurt | pickup keepsake; `- when:` conditions; `- mood:`; `> ` Rowan's lines; `- message:` a game message after them. A trigger {id: tip-<id>, once, do: [say ...]};
         pickup keepsake: an `if not:used:tip-<id>` step at the end of every keepsake's pick-up (then marked by a flag tip-<id>)."""
         tp = self.st.get("tips")
@@ -1597,7 +1411,7 @@ class Emitter:
             self.became(0, f"the tip {tid} on {f['on']}")
 
     def keepsakes(self):
-        """STAGING "keepsakes": one thing per row of the table at its spot <map>#ks-<slug>: {id: ks-<slug>, sprite: keepsakes:<slug>,
+        """the setup's "keepsakes": one thing per row of the table at its spot <map>#ks-<slug>: {id: ks-<slug>, sprite: keepsakes:<slug>,
         show: [not:used:ks-<slug>], says: [{once, pages: [desc], do: [{give: [<slug>]}]}]}; a spot not yet on the map is a gap."""
         ks = self.st.get("keepsakes")
         out = []
@@ -1643,7 +1457,7 @@ class Emitter:
         return out
 
     def containers(self):
-        """STAGING "containers": one thing per `## <id>` of the drafts file at its `at:` spot, {id, at, show: [not:used:<id>],
+        """the setup's "containers": one thing per `## <id>` of the drafts file at its `at:` spot, {id, at, show: [not:used:<id>],
         says: [{once, do: [{say: [line], who: rowan, mood: calm}]}]}: Rowan says the line once, then the thing is used (no arrow)."""
         cs = self.st.get("containers")
         if not cs:
@@ -1680,7 +1494,7 @@ class Emitter:
         return out
 
     def shelves(self):
-        """STAGING "library" shelves: a bookshelf thing per shelf, A opens the book page with its books (as Rowan's shelf)."""
+        """the setup's "library" shelves: a bookshelf thing per shelf, A opens the book page with its books (as Rowan's shelf)."""
         out = []
         for tid, (at, ids) in ((self.st.get("library") or {}).get("shelves") or {}).items():
             mid, spot = at.split("#")
@@ -1696,7 +1510,7 @@ class Emitter:
         return out
 
     def chapel_candles(self):
-        """STAGING "chapel" candles: the candle rack in three states, its pages the `> ` lines under `## chapel-candles-before`,
+        """the setup's "chapel" candles: the candle rack in three states, its pages the `> ` lines under `## chapel-candles-before`,
         `-light` and `-after` of the chapel's drafts file. With the candle stub Rowan lights it: the stub is taken, he is healed fully
         and given the XP (the gain pop-ups show both; no message line), and the flag is set."""
         sg = self.st.get("chapel") or {}
@@ -1741,7 +1555,7 @@ class Emitter:
             {"do": [say("before")]}]}]
 
     def signs(self, key="signs"):
-        """STAGING "signs" (or "looks"): one thing per sign, {id, at, says: [{pages: [{text}]}]}, its pages the `> ` lines under
+        """the setup's "signs" (or "looks"): one thing per sign, {id, at, says: [{pages: [{text}]}]}, its pages the `> ` lines under
         `## <id>` of the drafts file (new text: listed for the author). Lines under any other heading belong to no thing."""
         sg = self.st.get(key)
         if not sg:
@@ -1779,7 +1593,7 @@ class Emitter:
             out.append({"id": tid, "at": self.at(at, f"{key}.{tid}.at"), "says": [{"pages": [{"text": t} for t in pages]}]})
         for tid in words:
             if tid not in sg["at"] and not (sg.get("candles") and tid.startswith("chapel-candles-")):
-                self.warnings.append(f"{key}: {sg['file']} has a sign `{tid}` the staging places nowhere: not written")
+                self.warnings.append(f"{key}: {sg['file']} has a sign `{tid}` the setup places nowhere: not written")
         return out
 
     def thing(self, sn, tid, th):
@@ -1951,18 +1765,19 @@ class Emitter:
         return self._istories
 
     def book_pic(self, slug, P):
-        """A chapter's picture: game-v2/dev/book-pics/<slug>.png as the game's assets/books/<slug>.png with its size, or None (the
-        reader's framed placeholder) while it is not painted (card V2BR)."""
-        f = os.path.join(self.root, "game-v2", "dev", "book-pics", slug + ".png")
+        """A chapter's picture: the game folder's dev/book-pics/<slug>.png as the game's assets/books/<slug>.png with its size,
+        or None (the reader's framed placeholder) while it is not painted, or while the game folder has no such folder (card
+        V2BR)."""
+        f = os.path.join(self.b.content, "dev", "book-pics", slug + ".png")
         if not os.path.exists(f):
-            self.gaps.append(f"{P}: the picture {slug} is not painted yet (game-v2/dev/book-pics/{slug}.png): a placeholder")
+            self.gaps.append(f"{P}: the picture {slug} is not painted yet (dev/book-pics/{slug}.png in the game folder): a placeholder")
             return None
         with open(f, "rb") as fh:
             head = fh.read(24)
         return {"src": f"assets/books/{slug}.png", "w": int.from_bytes(head[16:20], "big"), "h": int.from_bytes(head[20:24], "big")}
 
     def patches(self, st, gates):
-        """The map patches (card V2MP): each STAGING patch with `when` = the until of the gate whose block it names."""
+        """The map patches (card V2MP): each patch of the setup with `when` = the until of the gate whose block it names."""
         out = []
         for p in st.get("patches") or []:
             g = next((g for g in gates if g["map"] == p["map"] and g.get("block") == p["gate"]), None)
@@ -2229,8 +2044,10 @@ class Context:
         self.people, self.items, self.covers, self.monsters = set(people), set(items), set(covers), set(monsters)
         self.maps, self.flags_registry, self.quest_lengths, self.vocab = maps, set(flags_registry), dict(quest_lengths), vocab
         self.quests = set(quest_lengths)            # every declared quest: a pack may name another pack's (story/quests.json)
-        self.shops = None                           # the ids of game-v2's data/shops.json (None: not checked)
-        self.vistas = None                          # the ids of game-v2's data/vistas.json (None: not checked; card V2VS)
+        self.shops = None                           # the ids of the game's data/shops.json (None: not checked)
+        self.vistas = None                          # the ids of the game's data/vistas.json (None: not checked; card V2VS)
+        self.sounds, self.loops, self.overlays = set(), set(), set()   # the game's data/audio.json and data/overlays.json
+        self.later = False                          # the pack is not the first of the game's `packs`: its `from` is under its chapter id
 
 
 def validate(pack, ctx, items=None):
@@ -2247,8 +2064,15 @@ def validate(pack, ctx, items=None):
         if not isinstance(pack.get(k), t):
             E.append(f"pack.{k}: expected {t.__name__}")
             return E, W
-    if set(pack["from"]) != {"sheet", "script", "vocab"}:
-        E.append("pack.from: wants sheet, script, vocab")
+    three = {"sheet", "script", "vocab"}
+    if not ctx.later:
+        if not isinstance(pack["from"], dict) or set(pack["from"]) != three:
+            E.append("pack.from: wants sheet, script, vocab")
+    elif not isinstance(pack["from"], dict) or set(pack["from"]) != {pack.get("chapter")} or \
+            not isinstance(pack["from"][pack.get("chapter")], dict) or set(pack["from"][pack.get("chapter")]) != three:
+        E.append(f"pack.from: a later pack's holds one key, its chapter id \"{pack.get('chapter')}\", with sheet, script, vocab under it")
+    if ctx.later and pack.get("start"):
+        E.append("pack.start: a later pack's start is empty (the engine runs the first pack's only)")
     flags = set(pack["flags"])
     for f in flags - ctx.flags_registry:
         E.append(f"flags: \"{f}\" is not in story/flags.json")
@@ -2332,7 +2156,7 @@ def validate(pack, ctx, items=None):
             if word == "say":
                 pages(cmd["say"], P + ".say")
                 if cmd.get("who"):
-                    # Rowan may say his own thoughts, with his face (the author, 28 Nov; STAGING "thoughts")
+                    # Rowan may say his own thoughts, with his face (the author, 28 Nov; the setup's "thoughts")
                     who(cmd["who"], P + ".who")
             elif word == "choice":
                 choice(cmd["choice"], P + ".choice")
@@ -2360,8 +2184,8 @@ def validate(pack, ctx, items=None):
                 E.append(f"{P}: fade is in or out")
             elif word == "wait" and not isinstance(cmd["wait"], int):
                 E.append(f"{P}: wait is milliseconds")
-            elif word == "overlay" and cmd["overlay"] is not None and cmd["overlay"] not in OVERLAYS:
-                E.append(f"{P}: no overlay \"{cmd['overlay']}\" (A8)")
+            elif word == "overlay" and cmd["overlay"] is not None and cmd["overlay"] not in ctx.overlays:
+                E.append(f"{P}: no overlay \"{cmd['overlay']}\" (the game's data/overlays.json)")
             elif word == "place":
                 who(cmd["place"], P + ".place")
                 place(cmd["at"], P + ".at", null_ok=cmd["place"] != "rowan")
@@ -2381,10 +2205,10 @@ def validate(pack, ctx, items=None):
                     E.append(f"{P}: dir {cmd['dir']}")
             elif word == "travel":
                 place(cmd["travel"], P + ".travel")
-            elif word == "sound" and cmd["sound"] not in AUDIO["sounds"]:
-                E.append(f"{P}: no sound \"{cmd['sound']}\" (A8)")
-            elif word == "loop" and cmd["loop"] is not None and cmd["loop"] not in AUDIO["loops"]:
-                E.append(f"{P}: no loop \"{cmd['loop']}\" (A8)")
+            elif word == "sound" and cmd["sound"] not in ctx.sounds:
+                E.append(f"{P}: no sound \"{cmd['sound']}\" (the game's data/audio.json)")
+            elif word == "loop" and cmd["loop"] is not None and cmd["loop"] not in ctx.loops:
+                E.append(f"{P}: no loop \"{cmd['loop']}\" (the game's data/audio.json)")
             elif word == "cover" and cmd["cover"] not in ctx.covers:
                 E.append(f"{P}: no cover \"{cmd['cover']}\"")
             elif word == "vista" and ctx.vistas is not None and cmd["vista"] not in ctx.vistas:
@@ -2555,8 +2379,8 @@ def validate(pack, ctx, items=None):
         if not (isinstance(line, str) or (isinstance(line, dict) and set(line) == {"new"})):
             E.append(f"doors.{k}: line is a text or {{\"new\": text}}")
     for i, l in enumerate(pack["lights"]):
-        if set(l) - {"map", "when", "overlay"} or l.get("overlay") not in OVERLAYS:
-            E.append(f"lights[{i}]: map, when, overlay (an overlay of A8)")
+        if set(l) - {"map", "when", "overlay"} or l.get("overlay") not in ctx.overlays:
+            E.append(f"lights[{i}]: map, when, overlay (an overlay of the game's data/overlays.json)")
         cond(l.get("when"), f"lights[{i}].when")
     for i, e in enumerate(pack["encounters"]):
         if set(e) - {"map", "zone", "when", "rate", "foes", "backdrop"} or not (0 < e.get("rate", 0) <= 1):
@@ -2662,21 +2486,29 @@ def dumps(obj):
     return json.dumps(obj, indent=1, ensure_ascii=False) + "\n"
 
 
-def context_for(src, maps, flags_registry, root=ROOT, books=None, new_people=()):
-    """What a pack may name, from the game folder (sources.Sources) and the sheet's new people."""
-    mons = src.monsters()
-    covers = src.covers()
+def unlisted(chapter, src):
+    """The stop for a chapter the game does not list (D12), with the line to add."""
+    line = f'{{ "chapter": "{chapter}", "file": "data/story/{chapter}.json"' + \
+           (', "begins": "<the flag that starts this chapter>" }' if src.packs else ' }')
+    return (f"the chapter \"{chapter}\" is not listed in {os.path.join(src.content, 'data', 'game.json')}, so its place among the "
+            f"game's packs is not known. Add this line to `packs` there, then compile again:\n    {line}")
+
+
+def context_for(src, maps, flags_registry, books=None, new_people=(), chapter=None):
+    """What a pack may name, from the game folder (sources.Sources) and the sheet's new people. chapter: the pack's chapter
+    id, to know whether it is the game's first pack or a later one."""
     people = src.people() + [p for p in new_people if p not in src.people()]    # the sheet's new people
-    items = src.item_ids()
-    vocab, _ = load_vocab(root)
-    backdrops = (load_json(os.path.join(root, "game-v2", "data", "backdrops.json"), {}) or {}).get("biomes")
-    ctx = Context(people, items, covers, mons, maps, flags_registry, src.quest_lengths(), vocab,
-                   [b["id"] for b in (books or {}).get("list", [])], backdrops)
-    shops = load_json(os.path.join(root, "game-v2", "data", "shops.json"), {}) or {}
+    vocab, _ = load_vocab()
+    data = lambda name: load_json(os.path.join(src.content, "data", name), {}) or {}
+    ctx = Context(people, src.item_ids(), src.covers(), src.monsters(), maps, flags_registry, src.quest_lengths(), vocab,
+                  [b["id"] for b in (books or {}).get("list", [])], data("backdrops.json").get("biomes"))
+    shops = data("shops.json")
     ctx.shops = {k for k, v in shops.items() if isinstance(v, dict)} if shops else None
-    vistas = load_json(os.path.join(root, "game-v2", "data", "vistas.json"), {}) or {}   # card V2VS, 30 Nov
-    ctx.vistas = set((vistas.get("vistas") or {}).keys()) if vistas else None   # {"shops": 1, "<id>": {...}}
+    vistas = data("vistas.json")                                             # card V2VS, 30 Nov
+    ctx.vistas = set((vistas.get("vistas") or {}).keys()) if vistas else None
     ctx.quests = set(src.quests)
+    ctx.sounds, ctx.loops, ctx.overlays = set(src.sounds), set(src.loops), set(src.overlays)
+    ctx.later = bool(src.place_of(chapter)) if chapter is not None else False
     return ctx
 
 
@@ -2685,7 +2517,7 @@ def emit(c, sh, chapter, src, maps, flags_registry, script, root=ROOT):
     em = Emitter(c, sh, chapter, src, maps, flags_registry, root)
     pack, items = em.emit()
     books = em.books_file()
-    ctx = context_for(src, maps, flags_registry, root, books, getattr(c, "new_people", {}))
+    ctx = context_for(src, maps, flags_registry, books, getattr(c, "new_people", {}), chapter)
     v_err, v_warn = validate(pack, ctx, items)
     q_err = quote_check(pack, items, script, [t for _, t in em.new], books)
     return pack, items, {
@@ -2721,7 +2553,8 @@ def report(chapter, pack, items, res, compiler, vocab_src, root=ROOT):
     section("Errors", [f"- {e}" for e in res["errors"]])
     section("What each scene became", [f"- **Scene {s}**: " + "; ".join(dict.fromkeys(w)) for s, w in
                                        sorted(res["became"].items(), key=lambda x: (x[0] is None, x[0] or 0))])
-    section("Assumed (staging until sheet 3; check each)", [f"- {a}" for a in ASSUMED])
+    section("Notes (the sheet's `notes`: what its setup assumes, and what the pack cannot carry yet)",
+            [f"- {a}" for a in compiler.sh.get("notes") or []])
     section("Kept saves (the lost-id check)", [f"- {x}" for x in res.get("saves") or []])
     section("Gaps", [f"- {g}" for g in res["gaps"]])
     section("Warnings", [f"- {w}" for w in res["warnings"]])

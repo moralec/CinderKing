@@ -63,7 +63,7 @@ class Compiler:
         self.unplaced = []
         self.declared = {}                       # the texts of this pack's declared quests: {quest: {"name", "as": {step: text}}}
         self.k = dict(fit.DEFAULTS)
-        self.moods = ["calm", "happy", "worried"]
+        self.moods = list(src.moods)             # every mood the cast has a face for (data/cast.json)
 
     # --- strings (D2) -------------------------------------------------------------------------------------------
 
@@ -554,6 +554,10 @@ def main(argv=None):
     sh = sheet.load(sheet_path)
     decl = load_json(os.path.join(a.root, "story", "quests.json"))
     src = sources.Sources(a.content, (decl or {}).get("list") if isinstance((decl or {}).get("list"), dict) else {})
+    if src.place_of(a.chapter) is None:
+        import emit_engine
+        print("compile: " + emit_engine.unlisted(a.chapter, src), file=sys.stderr)
+        return 1
     errs = sheet.validate(sh) + sheet.validate_quests(decl, [p["chapter"] for p in src.packs])
     if errs:
         for e in errs:
@@ -573,7 +577,7 @@ def write_engine(c, sh, script, flags, src, a):
     import emit_engine
     os.makedirs(a.out, exist_ok=True)
     rpath = os.path.join(a.out, "emit-engine-report.md")
-    vocab, vocab_src = emit_engine.load_vocab(a.root)
+    vocab, vocab_src = emit_engine.load_vocab()
     if c.errors or c.holds:
         with open(rpath, "w", encoding="utf-8") as f:
             f.write(f"# Engine emit of chapter {a.chapter}\n\n**Result: FAILED at the compile.** No pack written.\n\n"
@@ -582,7 +586,7 @@ def write_engine(c, sh, script, flags, src, a):
             print(e, file=sys.stderr)
         print(f"FAILED: {len(c.errors)} error(s), {len(c.holds)} hold(s); see {rpath}")
         return 1
-    maps = emit_engine.load_maps(a.root, [os.path.abspath(m) for m in a.maps])
+    maps = emit_engine.load_maps(a.content, [os.path.abspath(m) for m in a.maps])
     pack, items, res = emit_engine.emit(c, sh, a.chapter, src, maps, list(flags), script, a.root)
     res["warnings"] = c.warnings + res["warnings"]
     res["fit"] = c.fit + res["fit"]
@@ -604,7 +608,8 @@ def write_engine(c, sh, script, flags, src, a):
         import subprocess
         tree = os.path.join(a.out, f"story-tree-{a.chapter}.html")
         r = subprocess.run([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), "storytree.py"),
-                            os.path.join(a.out, f"{a.chapter}.json"), "--out", tree], capture_output=True, text=True)
+                            os.path.join(a.out, f"{a.chapter}.json"), "--out", tree, "--content", a.content],
+                           capture_output=True, text=True)
         print((r.stdout or r.stderr).strip().splitlines()[-1] if (r.stdout or r.stderr).strip() else "story tree: no output",
               f"({tree})" if r.returncode == 0 else "(the story tree failed)")
     with open(rpath, "w", encoding="utf-8") as f:
