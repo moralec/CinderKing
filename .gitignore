@@ -26,7 +26,7 @@ art/**/runs/
 art/**/check/
 art/**/variants/
 # art/characters: scripts, specs and the final sheets/portraits only
-# (the game's own copies live in game-v2/assets)
+# (the game's own copies live in cinderking/assets)
 art/characters/**/*.png
 art/characters/**/*.gif
 art/characters/**/*.jpg

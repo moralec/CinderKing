@@ -30,7 +30,7 @@ TOP_3 = {"staging", "notes"}       # sheet 3: the setup, and the notes the repor
 # "quotable": further texts a quote may come from (story/BOOKS.md), searched after the script; never covered.
 # "books": the books the bookshelf opens (data/books.json): {"ask", "back", "mark", "list": [{"id", "title", "note",
 # "chapters": [{"title", "text"}]}]}, every string a quote (of a quotable text) like the rest of the sheet. A chapter may give
-# "paras" (its paragraphs, a list) in place of "text", and "pic": the slug of its picture (game-v2/dev/book-pics/<slug>.png; card V2BR).
+# "paras" (its paragraphs, a list) in place of "text", and "pic": the slug of its picture (cinderking/dev/book-pics/<slug>.png; card V2BR).
 BOOKS = {"ask", "back", "mark", "list"}
 BOOK = {"id", "title", "note", "chapters", "draft"}
 CHAPTER = {"title", "text", "paras", "pic"}

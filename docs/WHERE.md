@@ -2,7 +2,8 @@
 
 | Folder | Holds | Never holds |
 |---|---|---|
-| `game-v2/` | only what the game loads (code, data, assets) and its own tests; the engine's build (`build.mjs`) and its sample game (`test/sample-game/`) | trials, mocks, sources |
+| `game-v2/` | the engine: its code, its own pictures (fonts, four HUD icons), its tests, its build (`build.mjs`) and its sample game (`test/sample-game/`) | any game's data or pictures; trials, mocks, sources |
+| `cinderking/` | CinderKing's game folder (step R1, 1 Dec): `data/` and `assets/` the game loads, `dev/book-pics/` (the books' picture sources the compiler reads), `package.json` (`npm run ship`) | engine code; trials, mocks |
 | `story/` | words: scripts, sheets, drafts (the compiler's input) | pictures other than chosen story art |
 | `art/library/` | approved pictures, one per piece (props, buildings, animals, foes, covers, characters) | candidates |
 | `art/characters/<who>/` | the chosen pictures of a character (`final`, `faces`, `portraits`, `game-sheets`, `looks`) | unchosen sets |
@@ -12,7 +13,7 @@
 | `tools/`, `tests/`, `docs/`, `review/` | tools, the test suite (`tests/out` is regenerated, not kept), designs and processes, critiques | - |
 
 **Trials** (candidates, test renders, mock pictures) go in the session's scratch folder or a git-ignored `trials/` folder, never in
-`art/` or `game-v2/`. When the author chooses, the winner moves into `art/` (and its game copy into `game-v2/assets`), with a
+`art/`, `game-v2/` or `cinderking/`. When the author chooses, the winner moves into `art/` (and its game copy into `cinderking/assets`), with a
 PROVENANCE.md row; the rest are deleted.
 
 On 30 Nov the trials already in the repo were deleted (about 1.9 GB: board design pictures, Highmarrow trial runs, Rowan's

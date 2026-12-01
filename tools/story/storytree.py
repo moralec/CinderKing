@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """The story tree: a page that shows a compiled chapter pack as a left-to-right tree, read only from the pack itself.
 
-    python3 tools/story/storytree.py game-v2/data/story/P.json --out <page.html>
+    python3 tools/story/storytree.py cinderking/data/story/P.json --out <page.html>
 
 Everything on the page comes from the pack (the author, 29 Nov: "do it in code using the story itself from the game, so it always
 reflects it clearly and accurately, and any mistakes are FROM the game not from the transcription"):
@@ -25,7 +25,6 @@ import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
-GAME = os.path.join(ROOT, "game-v2")
 
 
 def load(p):
@@ -457,9 +456,9 @@ class Tree:
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
-    ap.add_argument("pack", help="a compiled chapter pack, e.g. game-v2/data/story/P.json")
+    ap.add_argument("pack", help="a compiled chapter pack, e.g. <game folder>/data/story/P.json")
     ap.add_argument("--out", required=True, help="the page to write (.html)")
-    ap.add_argument("--content", default=GAME, help="the game folder (pictures, items, cast); default: game-v2 beside this tool")
+    ap.add_argument("--content", required=True, help="the game folder (pictures, items, cast)")
     a = ap.parse_args()
     pack = load(a.pack)
     items = {}

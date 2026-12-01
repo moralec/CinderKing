@@ -11,7 +11,7 @@ import helpers
 import sheet
 import sources
 
-INSTALLED = os.path.join(helpers.ROOT, "game-v2", "data", "story", "P.json")
+INSTALLED = os.path.join(helpers.CONTENT, "data", "story", "P.json")
 SAVES = os.path.join(helpers.ROOT, "tests", "saves")
 load = helpers.load
 

@@ -43,7 +43,8 @@ function esbuild() {
 function bundle(outFile) {
   fs.mkdirSync(path.dirname(outFile), { recursive: true });
   execFileSync(esbuild(), [path.join(ENGINE, 'main.js'), '--bundle', '--format=iife', `--global-name=${GLOBAL}`,
-    `--outfile=${outFile}`, '--log-level=warning'], { stdio: 'inherit' });
+    `--outfile=${outFile}`, '--log-level=warning'], { stdio: 'inherit', cwd: path.dirname(ENGINE) });   // a fixed folder: the bundle's path
+  // comments (// game-v2/main.js) are the same wherever the build is run from
 }
 
 const escapeHtml = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');

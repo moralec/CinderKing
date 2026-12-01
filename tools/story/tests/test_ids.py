@@ -12,7 +12,7 @@ import helpers
 import conds
 
 SAVES = os.path.join(helpers.ROOT, "tests", "saves")
-INSTALLED = os.path.join(helpers.ROOT, "game-v2", "data", "story", "P.json")
+INSTALLED = os.path.join(helpers.CONTENT, "data", "story", "P.json")
 FOLLOW_UPS = ("story", "drafts", "FOLLOW-UPS.md")
 TALKS = ("story", "drafts", "TALKS.md")
 KEEPSAKES = ("story", "drafts", "KEEPSAKES.md")
@@ -159,7 +159,7 @@ class Kept(Scratch):
         """ids.listed: an id that a save holds and only a second listed pack file has is found; with the entry taken out of
         `packs` the compile stops on it. A listed pack whose file is not there yet is left out, and the report says so."""
         content = os.path.join(self.tmp, "content")
-        shutil.copytree(os.path.join(helpers.ROOT, "game-v2", "data"), os.path.join(content, "data"))
+        shutil.copytree(os.path.join(helpers.CONTENT, "data"), os.path.join(content, "data"))
         saves = os.path.join(self.tmp, "saves")
         os.makedirs(saves)
         with open(os.path.join(saves, "X-1.json"), "w", encoding="utf-8") as f:

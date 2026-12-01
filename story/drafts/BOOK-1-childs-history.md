@@ -9,7 +9,7 @@ The book stands apart from the story: nothing about Rowan or his father. It keep
 Thornreach's gate, the Quiet Night and her priests, the countess at the crater and what the crater still holds, where the champion
 lies, the Choir and what it sings to, the quench of the blade, the drowned moon-shrine, and the dragon's name.
 
-Playable in the mock-up: game-v2/dev/book-mock.html, the first book on the shelf (marked DRAFT). Not in game-v2/data.
+Playable in the mock-up: game-v2/dev/book-mock.html, the first book on the shelf (marked DRAFT). Not in cinderking/data.
 
 Each chapter: its title, then a note (in italics) of what lore it draws on and whether it is approved or new, then the text the
 book prints. The note lines are not book text.
@@ -25,7 +25,7 @@ book prints. The note lines are not book text.
 
 ## 1. The Star That Fell
 
-![star-that-fell](../../game-v2/assets/books/star-that-fell.png)
+![star-that-fell](../../cinderking/assets/books/star-that-fell.png)
 
 *APPROVED 26 Nov, unchanged. Draws on: TALES 1; LORE history "Before reckoning".*
 
@@ -37,7 +37,7 @@ The scholars of Highmarrow say only that a star fell, and that its iron would me
 
 ## 2. The Spires in the Sand
 
-![spires-in-the-sand](../../game-v2/assets/books/spires-in-the-sand.png)
+![spires-in-the-sand](../../cinderking/assets/books/spires-in-the-sand.png)
 
 *NEW. Draws on: TALES 1 (three nights, burning green; pale spires; tombs made before they died); LORE areas Sunspire Oasis and Sepulchre of Sand; COMPENDIUM Sunspire Oasis and myths table.*
 
@@ -59,7 +59,7 @@ Some say they are only waiting. Others say that is just a story for the end of a
 
 ## 3. The Barrow Kings
 
-![barrow-kings](../../game-v2/assets/books/barrow-kings.png)
+![barrow-kings](../../cinderking/assets/books/barrow-kings.png)
 
 *APPROVED 26 Nov, unchanged. Draws on: TALES 1; LORE history "the barrow kings".*
 
@@ -69,7 +69,7 @@ They sleep.
 
 ## 4. The Dwarves of Karn Doruhl
 
-![dwarves-of-karn-doruhl](../../game-v2/assets/books/dwarves-of-karn-doruhl.png)
+![dwarves-of-karn-doruhl](../../cinderking/assets/books/dwarves-of-karn-doruhl.png)
 
 *NEW. Draws on: LORE areas Karn Doruhl and Stonejaw Pass; LORE gods (Drevan); COMPENDIUM Karn Doruhl, the Great Forge, the gods' table (the first spark), Master Smith Brannoc; TALES 1 (grain for iron and good counsel); TALES outline 2 (the unpaid blade).*
 
@@ -91,7 +91,7 @@ Ask a dwarf about the old kings of men, and you may hear a grumble about a sword
 
 ## 5. Thornreach, the Kingdom of Roads
 
-![thornreach-kingdom-of-roads](../../game-v2/assets/books/thornreach-kingdom-of-roads.png)
+![thornreach-kingdom-of-roads](../../cinderking/assets/books/thornreach-kingdom-of-roads.png)
 
 *APPROVED 26 Nov, unchanged. Draws on: TALES 1; LORE history "Thornreach rises".*
 
@@ -102,7 +102,7 @@ For six hundred years a traveller could walk from Saltmere to the ice and sleep 
 
 ## 6. The Night of Ash
 
-![night-of-ash](../../game-v2/assets/books/night-of-ash.png)
+![night-of-ash](../../cinderking/assets/books/night-of-ash.png)
 
 *NEW. Draws on: TALES 3 (the last night of summer, the gardens and lanterns, the music at Pinewatch, the beacons passed, the throne-room stair, the forty knights, the dragon's first wound, the champion carries the blade out, ash at sunrise); LORE history "0, the Night of Ash"; LORE areas Emberscar Badlands and Ashfall Reach. Leaves out the gate.*
 
@@ -126,7 +126,7 @@ That is why we call it the Night of Ash.
 
 ## 7. The Champion and the Mountain
 
-![champion-and-mountain](../../game-v2/assets/books/champion-and-mountain.png)
+![champion-and-mountain](../../cinderking/assets/books/champion-and-mountain.png)
 
 *NEW. Draws on: LORE history "1-12 AB"; TALES 5 (Hollis: the hunt up the Emberscar, the fight at Cindermaw, the blade broken in three, the Cindergate; died on the mountain or came home); COMPENDIUM people (the Champion); LORE area The Cindergate. Never names or describes the champion.*
 
@@ -150,7 +150,7 @@ Nobody knows. Remember the champion, whoever it was, when you see the mountain s
 
 ## 8. The Years After the Burning
 
-![years-after-burning](../../game-v2/assets/books/years-after-burning.png)
+![years-after-burning](../../cinderking/assets/books/years-after-burning.png)
 
 *NEW. Draws on: LORE history (years After the Burning; 1-12 AB Highmarrow raised; c. 200 AB the Lantern Society; c. 270 AB the Combine); LORE "Brindlemere and Thornwood in the past" (villages on the road fed the survivors; Thornreach's dead carried to Thornwood); LORE area Thornreach Ruins; COMPENDIUM Highmarrow, the Roofless Hall, the founders.*
 
@@ -169,7 +169,7 @@ About two hundred years after the Burning, three scholars of Highmarrow began to
 Not so long ago, the merchants of Saltmere bought out the old harbour guilds and became the Saltmere Combine.
 ## 9. The Gods and Their Days
 
-![gods-and-their-days](../../game-v2/assets/books/gods-and-their-days.png)
+![gods-and-their-days](../../cinderking/assets/books/gods-and-their-days.png)
 
 *NEW. Draws on: LORE "The gods" and the author's answer 1 (the gods are distant); COMPENDIUM III (the gods' table and holy days), II (the chapel's dawn bell); LORE area Larkspur Fields (Aurelan's flower). Leaves out the Quiet Night and the Grey Cantor.*
 
@@ -187,7 +187,7 @@ A promise made to a god should be kept. A secret told to Ysolde should be kept t
 
 ## 10. The Cold North
 
-![cold-north](../../game-v2/assets/books/cold-north.png)
+![cold-north](../../cinderking/assets/books/cold-north.png)
 
 *NEW. Draws on: LORE areas Frostfang Shore, Rimewater Glacier, Stonejaw Pass, Pinewatch, Hollowhorn Hills, Greywether Moor, Mount Cindermaw; COMPENDIUM V (the white wyrm) and VI (the moor lights: unknown).*
 
@@ -209,7 +209,7 @@ Children who live near the moor are told never to follow the lights, whatever th
 
 ## 11. The Heartland and the Sea
 
-![heartland-and-sea](../../game-v2/assets/books/heartland-and-sea.png)
+![heartland-and-sea](../../cinderking/assets/books/heartland-and-sea.png)
 
 *NEW. Draws on: LORE areas Gullcry Cliffs, Wrecker's Coast, Saltmere, Larkspur Fields, Highmarrow, Gallows Heath, Brindlemere, Mistral Downs; COMPENDIUM Saltmere, Highmarrow, Brindlemere; COMPENDIUM V (the sea hag, the Redcaps).*
 
@@ -231,7 +231,7 @@ Past the villages, the caravan road runs across the Mistral Downs toward the des
 
 ## 12. The Fens and the Far South
 
-![fens-and-far-south](../../game-v2/assets/books/fens-and-far-south.png)
+![fens-and-far-south](../../cinderking/assets/books/fens-and-far-south.png)
 
 *NEW. Draws on: LORE areas Blackmire, Willowfen, Autumn Hollow, Oldking Barrows, Redrock Canyon, Scorpion Flats, Glasswind Dunes, Mangrove Maze, Emerald Deep, Serpent's Rest, Bonewhite Wastes; COMPENDIUM VI (the barrow kings do not always sleep). Leaves out the Drowned Shrine and the Fallen Star Crater.*
 

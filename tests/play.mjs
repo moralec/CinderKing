@@ -39,7 +39,7 @@ export async function playPrologue(t, D, { wait, shared, args = {}, out }) {
   const OUT = out, P = D.pack, suite = { wait }, ctx = { shared };
   const SAVE_AT = typeof args['save-at'] === 'string' ? path.resolve(args['save-at']) : null;
   {
-    if (!D.game) suite.wait('no data/game.json in the build (the data agent fills game-v2/data)');
+    if (!D.game) suite.wait('no data/game.json in the build (the game folder, --content, has none)');
     if (!P) suite.wait('no story pack in data/game.json (data/story/P.json, from tools/story/emit_engine.py)');
     const model = { has: new Set(), used: new Set(), armed: false, turns: {}, asked: new Set() }, done = [];
     // what the play shows feeds the story part's general rules (story.pages.whole, story.pages.fit, story.quest.added, story.rewards)

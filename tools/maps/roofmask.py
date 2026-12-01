@@ -1,6 +1,6 @@
 """Walk behind buildings (the author, 29 Nov). Usage, from the repo root:
 
-    python3 tools/maps/roofmask.py game-v2/assets/maps/brindlemere.png <over in> <over out> tools/maps/roofs-brindlemere.txt
+    python3 tools/maps/roofmask.py cinderking/assets/maps/brindlemere.png <over in> <over out> tools/maps/roofs-brindlemere.txt
 
 Run it again after a re-export (export_tmj.py copies the run's over.png, without the roofs); the walk cells are in
 tools/maps/places/brindlemere.json "walk".

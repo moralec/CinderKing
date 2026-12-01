@@ -15,7 +15,7 @@ its paragraphs, one per blank-line-separated block. Lines in *italics* and `---`
 
 ## 1. The Waystation
 
-![the-waystation](../../game-v2/assets/books/the-waystation.png)
+![the-waystation](../../cinderking/assets/books/the-waystation.png)
 
 Before the Burning, the rolls begin, Brindlemere was a stop on the Thornreach road and little else. Carters watered their horses at the well and slept in the stone house by the green, which fed anyone who came with a coin or a story.
 
@@ -25,7 +25,7 @@ The stone house is a ruin now. The well still answers.
 
 ## 2. The Year of Ash
 
-![the-year-of-ash](../../game-v2/assets/books/the-year-of-ash.png)
+![the-year-of-ash](../../cinderking/assets/books/the-year-of-ash.png)
 
 The clerk's hand goes small and quick here. In the year the sky burnt, the road filled with people walking south out of the smoke, carrying what they could.
 
@@ -35,7 +35,7 @@ One line stands alone: a woman in armour rested three days, asked for nothing, a
 
 ## 3. Harvest Homes
 
-![harvest-homes](../../game-v2/assets/books/harvest-homes.png)
+![harvest-homes](../../cinderking/assets/books/harvest-homes.png)
 
 The later pages are lighter. The year the honey was so good that Mother Hesk sold it by the spoonful. The duck that walked into the chapel at midsummer and would not leave till the harvest was in.
 

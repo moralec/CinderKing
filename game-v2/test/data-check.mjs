@@ -19,6 +19,8 @@ const ENGINE = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const argv = process.argv.slice(2);
 const ci = argv.indexOf('--content');
 if (ci >= 0 && !argv[ci + 1]) { console.error('usage: node game-v2/test/data-check.mjs [--content <game folder>]'); process.exit(2); }
+// the game folder: --content, else the engine folder itself when it is a laid-out copy (a game's data/ and assets/ copied over the
+// engine, as a build or the card pipeline makes; Solarus runs the quest in the current folder when given none)
 const CONTENT = ci >= 0 ? path.resolve(argv[ci + 1]) : ENGINE;
 if (!fs.existsSync(path.join(CONTENT, 'data', 'game.json'))) { console.error(`no data/game.json in ${CONTENT}`); process.exit(2); }
 console.log(`data-check: content ${CONTENT}, engine ${ENGINE}`);

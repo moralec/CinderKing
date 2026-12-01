@@ -4,7 +4,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "bundle": "node build.mjs --content . --bundle-only",
+    "bundle": "node build.mjs --bundle-only --out .",
     "ship": "node build.mjs --content . --out ship"
   },
   "devDependencies": {

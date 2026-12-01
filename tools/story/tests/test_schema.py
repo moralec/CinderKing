@@ -16,7 +16,7 @@ import emit_engine as EE
 import test_gate
 
 load = helpers.load
-SCHEMA = os.path.join(helpers.GAME, "core", "schema.json")
+SCHEMA = os.path.join(helpers.ENGINE, "core", "schema.json")
 SAVES = os.path.join(helpers.ROOT, "tests", "saves")
 
 
@@ -52,18 +52,18 @@ class TheFile(unittest.TestCase):
                 text = f.read()
             for gone in ("VOCAB_DEFAULT", "CMD_FIELDS"):
                 self.assertNotIn(gone, text, path)
-        with open(os.path.join(helpers.GAME, "test", "data-check.mjs"), encoding="utf-8") as f:
+        with open(os.path.join(helpers.ENGINE, "test", "data-check.mjs"), encoding="utf-8") as f:
             self.assertNotIn("MAP_OBJECTS", f.read())
 
     def test_counter(self):
         """schema.counter: a map with a `counter` object passes the compile's map check; an object of a kind the file does not
         list does not."""
         kinds = load(SCHEMA)["objects"]
-        maps = EE.load_maps(helpers.GAME, kinds=kinds)
-        with open(os.path.join(helpers.GAME, "data", "maps", "brass-kettle.tmj"), encoding="utf-8") as f:
+        maps = EE.load_maps(helpers.CONTENT, kinds=kinds)
+        with open(os.path.join(helpers.CONTENT, "data", "maps", "brass-kettle.tmj"), encoding="utf-8") as f:
             self.assertIn('"type": "counter"', f.read().replace('"type":"counter"', '"type": "counter"'))
         self.assertEqual({m: v["odd"] for m, v in maps.items() if v["odd"]}, {})
-        without = EE.load_maps(helpers.GAME, kinds=[k for k in kinds if k != "counter"])
+        without = EE.load_maps(helpers.CONTENT, kinds=[k for k in kinds if k != "counter"])
         self.assertTrue(without["brass-kettle"]["odd"])
         self.assertTrue(all(kind == "counter" for _, kind in without["brass-kettle"]["odd"]))
 
@@ -85,7 +85,7 @@ class ScratchTools(unittest.TestCase):
         self.out = os.path.join(self.tmp, "out")
 
     def compile(self):
-        cmd = [sys.executable, os.path.join(self.tools, "compile.py"), "P", "--root", self.root, "--content", helpers.GAME,
+        cmd = [sys.executable, os.path.join(self.tools, "compile.py"), "P", "--root", self.root, "--content", helpers.CONTENT,
                "--saves", SAVES, "--out", self.out]
         r = subprocess.run(cmd, capture_output=True, text=True, timeout=120)
         return r, r.stdout + r.stderr

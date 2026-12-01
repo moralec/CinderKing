@@ -9,7 +9,7 @@ walk the long roads and come home.
 Sources: story/LORE.md (the factions: the Wardens of the Greenway; the author's answer 4; the gods; the 36 areas' reasons), story/BOOKS.md
 (the three approved chapters and the cover note), story/COMPENDIUM.md (the gods' table, creatures, myths), story/TALES.md (piece 1:
 the roads and beacons; piece 3: the beacons passed), story/CHAPTERS.md, story/PROLOGUE-SCRIPT.md (the roads out of Brindlemere, the
-moonpetal draught), story/drafts/BOOK-1-childs-history.md (what book 1 already says, so the two agree), game-v2/data/battle.json (the
+moonpetal draught), story/drafts/BOOK-1-childs-history.md (what book 1 already says, so the two agree), cinderking/data/battle.json (the
 road's beasts: wolves, bandits, goblins, spiders).
 
 The book stands apart from the story (author, 26 Nov: no margin notes, "not everything has to be about the character"): nothing about
@@ -17,7 +17,7 @@ Rowan, his father, the Hollowhorn Hills or Sergeant Brakenridge. Like book 1 it 
 Thornreach's gate, the Quiet Night and her priests, the countess and the crater, where the champion lies, the Choir and the Cindergate's
 camp, the quench, the drowned moon-shrine, and the dragon's name (and the title "the Cinder King").
 
-Not wired into the game or the mock-up: book 1 goes in first (author, 27 Nov: "One at the time"). Pictures: game-v2/dev/book-pics/
+Not wired into the game or the mock-up: book 1 goes in first (author, 27 Nov: "One at the time"). Pictures: cinderking/dev/book-pics/
 (the slugs below), sheet board/designs/book-reader/book-2-pictures.png.
 
 Each chapter: its title, then a note (in italics) of its picture, what lore it draws on and whether it is approved or new, then the
@@ -34,7 +34,7 @@ text the book prints. The note lines are not book text.
 
 ## 1. The Greenway
 
-![greenway](../../game-v2/assets/books/greenway.png)
+![greenway](../../cinderking/assets/books/greenway.png)
 
 *NEW. Picture: greenway.png. Draws on: LORE factions (a handful of rangers, humble; guard the forest roads between towns; respected in villages, unknown in cities); LORE answer 4; LORE gods (Aurelan: the sun, oaths, the road; the Greenway's rangers pray to him); BOOKS.md cover note.*
 
@@ -60,7 +60,7 @@ Read it slowly. Most of it was paid for.
 
 ## 2. Reading a Trail
 
-![reading-a-trail](../../game-v2/assets/books/reading-a-trail.png)
+![reading-a-trail](../../cinderking/assets/books/reading-a-trail.png)
 
 *APPROVED 26 Nov, unchanged. Picture: reading-a-trail.png. Draws on: BOOKS.md.*
 
@@ -68,7 +68,7 @@ A broken twig points the way its walker went. Bent grass stands up again in an h
 
 ## 3. Marks on the Road
 
-![marks-on-the-road](../../game-v2/assets/books/marks-on-the-road.png)
+![marks-on-the-road](../../cinderking/assets/books/marks-on-the-road.png)
 
 *NEW. Picture: marks-on-the-road.png. Draws on: LORE patterns table (Thornreach's roads, waystones and ruined towers run under every region); TALES 1 (a beacon on every hill); LORE area Wrecker's Coast (the false lights; smugglers). The marks themselves and the waystones' numbers are new.*
 
@@ -92,7 +92,7 @@ Last: never trust a mark you did not expect. Wreckers and bandits have learnt so
 
 ## 4. Reading the Sky
 
-![reading-the-sky](../../game-v2/assets/books/reading-the-sky.png)
+![reading-the-sky](../../cinderking/assets/books/reading-the-sky.png)
 
 *NEW. Picture: reading-the-sky.png. Draws on: BOOKS.md ch. 2 ("the ground before the sky"); LORE gods (Ysolde, the moon on the water; fen-folk worship her); the world map (the sea in the west, the mountains in the north). Larkspur Fields left unnamed: it lies next to the sea, so "far inland" did not fit. The weather sayings are new.*
 
@@ -118,7 +118,7 @@ A warden who does not read the sky comes home wet. A warden who does not read th
 
 ## 5. The Beacons
 
-![the-beacons](../../game-v2/assets/books/the-beacons.png)
+![the-beacons](../../cinderking/assets/books/the-beacons.png)
 
 *APPROVED 26 Nov, unchanged. Picture: the-beacons.png. Draws on: BOOKS.md.*
 
@@ -126,7 +126,7 @@ The old kingdom's beacons still stand on the hills along the roads, most of them
 
 ## 6. The Old Roads
 
-![the-old-roads](../../game-v2/assets/books/the-old-roads.png)
+![the-old-roads](../../cinderking/assets/books/the-old-roads.png)
 
 *NEW. Picture: the-old-roads.png. Draws on: TALES 1 (Thornreach paved the way from the sea to the mountains; six hundred years); LORE areas Brindlemere (once a waystation on the Thornreach road), the Cindergate and Emberscar (the beacon chain; the burnt road), Gallows Heath (the king's road; Redcaps), Blackmire (a drowned road of Thornreach), Stonejaw Pass (the only road north; the dwarf toll-fort), Mistral Downs (the caravan road), Saltmere; LORE "Brindlemere and Thornwood in the past" (the survivors came down the road). Kept off: the Cindergate's camp.*
 
@@ -154,7 +154,7 @@ When Thornreach burned, its people came down these roads with what they could ca
 
 ## 7. Making Camp
 
-![making-camp](../../game-v2/assets/books/making-camp.png)
+![making-camp](../../cinderking/assets/books/making-camp.png)
 
 *NEW. Picture: making-camp.png. Draws on: LORE area Oldking Barrows (not all the kings sleep; book 1 ch. 12); COMPENDIUM VI (the barrow kings do not always sleep: true). The camp rules and the pack are new; the pack matches what the game gives a warden (a light blade, a jerkin, a shield, a healing draught).*
 
@@ -180,7 +180,7 @@ Nothing that rattles.
 
 ## 8. Water, Food and Herbs
 
-![water-food-herbs](../../game-v2/assets/books/water-food-herbs.png)
+![water-food-herbs](../../cinderking/assets/books/water-food-herbs.png)
 
 *NEW. Picture: water-food-herbs.png. Draws on: PROLOGUE-SCRIPT (the moonpetal draught, Orwyn's); LORE area Willowfen (fen-folk); LORE gods (Ysolde). Moonpetal's flower and how the draught is made are new; the other herbs are the plain herbs of an English hedge.*
 
@@ -206,9 +206,9 @@ The fen-folk say the flower opens because Ysolde is looking at it. The wardens s
 
 ## 9. Dangers of the Road
 
-![dangers-of-the-road](../../game-v2/assets/books/dangers-of-the-road.png)
+![dangers-of-the-road](../../cinderking/assets/books/dangers-of-the-road.png)
 
-*NEW. Picture: dangers-of-the-road.png. Draws on: game-v2/data/battle.json (wolf, bandit, goblin, giant wolf spider); COMPENDIUM V (goblins, Redcaps, the sea hag, trolls, gnolls: the common dangers of the roads); LORE areas Gallows Heath, Wrecker's Coast, Greywether Moor, Mangrove Maze; book 1 (never follow the lights).*
+*NEW. Picture: dangers-of-the-road.png. Draws on: cinderking/data/battle.json (wolf, bandit, goblin, giant wolf spider); COMPENDIUM V (goblins, Redcaps, the sea hag, trolls, gnolls: the common dangers of the roads); LORE areas Gallows Heath, Wrecker's Coast, Greywether Moor, Mangrove Maze; book 1 (never follow the lights).*
 
 Most of what kills a warden is weather, water and a bad fall. After those come beasts. After beasts come people.
 
@@ -230,7 +230,7 @@ Some things on the road are not in this book. No warden who met them came back t
 
 ## 10. The Dead on the Road
 
-![the-dead-on-the-road](../../game-v2/assets/books/the-dead-on-the-road.png)
+![the-dead-on-the-road](../../cinderking/assets/books/the-dead-on-the-road.png)
 
 *NEW. Picture: the-dead-on-the-road.png. Draws on: LORE gods (Mother Hesk: the dead laid to rest); BOOKS.md book 3 (a body given to the earth with the right words sleeps; one left without them wanders; to wake the dead is the worst thing); book 1 ch. 8 (the priests of Hesk carried Thornreach's dead to Thornwood; the villages fed the survivors). The burial words and "head to the dawn" are new.*
 
@@ -252,7 +252,7 @@ A warden does not dig up the dead, does not rob them, and does not wake them. If
 
 ## 11. The Warden's Oath
 
-![the-wardens-oath](../../game-v2/assets/books/the-wardens-oath.png)
+![the-wardens-oath](../../cinderking/assets/books/the-wardens-oath.png)
 
 *NEW. Picture: the-wardens-oath.png. Draws on: LORE gods (Aurelan: sun, oaths, the road); book 1 ch. 9 (an oath sworn at dawn is the strongest); BOOKS.md ch. 12 (the three things a warden owes). The year with an old warden, the oath's words and the green cloak are new.*
 
@@ -277,7 +277,7 @@ But no one who has been a warden ever stops reading the ground.
 
 ## 12. What a Warden Owes
 
-![what-a-warden-owes](../../game-v2/assets/books/what-a-warden-owes.png)
+![what-a-warden-owes](../../cinderking/assets/books/what-a-warden-owes.png)
 
 *APPROVED 26 Nov, unchanged. Picture: what-a-warden-owes.png. Draws on: BOOKS.md.*
 

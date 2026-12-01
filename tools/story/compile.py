@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 """The story compiler: an approved script in, a chapter's story pack out.
 
-    python3 tools/story/compile.py <chapter> --out <dir>
-            [--root <game sources>] [--content <game folder>] [--maps <folder>]... [--saves <folder>] [--sheet <file>]
+    python3 tools/story/compile.py <chapter> --out <dir> --content <game folder>
+            [--root <game sources>] [--maps <folder>]... [--saves <folder>] [--sheet <file>]
 
-    python3 tools/story/compile.py P --out <dir>
+    python3 tools/story/compile.py P --content cinderking --out <dir>
 
 Reads <root>/story/sheets/<chapter>.json (the sheet, written from the approved script) and checks it: every string a quote
 of the script (or of a file the sheet lists under "quotable") or declared new (D2), every line of the scenes the sheet
@@ -540,8 +540,8 @@ def main(argv=None):
     ap.add_argument("--maps", action="append", default=[], help="a folder of exported .tmj maps (repeatable)")
     ap.add_argument("--out", required=True, help="where to write the outputs")
     ap.add_argument("--root", default=ROOT, help="the game sources: the folder that holds story/ (default: this repository)")
-    ap.add_argument("--content", default=os.path.join(ROOT, "game-v2"),
-                    help="the game folder: the one that holds data/ and assets/ (default: game-v2 beside this tool)")
+    ap.add_argument("--content", required=True,
+                    help="the game folder: the one that holds data/ and assets/")
     ap.add_argument("--saves", help="the kept saves the lost-id check reads; default: <root>/tests/saves when it exists")
     ap.add_argument("--sheet", help="default: <root>/story/sheets/<chapter>.json")
     a = ap.parse_args(argv)

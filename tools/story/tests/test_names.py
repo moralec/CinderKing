@@ -116,7 +116,7 @@ class Prologue(Tmp):
             f.write(text.replace("beaten-cellar-", "beaten-x-").replace("searched-cellar-", "searched-x-"))
         r, said = helpers.run_compile(self.out, root=self.root, more=("--saves", os.path.join(self.tmp, "none")), env=helpers.no_old_build(self.tmp)), None
         self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
-        new, old = load(os.path.join(self.out, "P.json")), load(os.path.join(helpers.GAME, "data", "story", "P.json"))
+        new, old = load(os.path.join(self.out, "P.json")), load(os.path.join(helpers.CONTENT, "data", "story", "P.json"))
         was = [t["id"] for t in old["things"] if t["id"].startswith("cellar-")]
         self.assertTrue(was)
         ids = {t["id"] for t in new["things"]}

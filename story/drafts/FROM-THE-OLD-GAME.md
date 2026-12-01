@@ -4,7 +4,7 @@ The fourteen strings the Prologue takes from the two old builds of the game, mov
 compiler opens no folder outside it (design docs/designs/compiler-any-game/design.md, Q6, approved by the author 30 Nov). The
 Prologue's sheet (story/sheets/P.json) lists this file under `quotable`, and quotes these strings like any other approved text. The
 quest names and the monster's name are quoted from here by story/quests.json. Nothing here is new writing: each string is in the
-game today, in game-v2/data/story/P.json.
+game today, in cinderking/data/story/P.json.
 
 How the compiler reads it: each string is one paragraph under a heading that says where it came from (CK96A: the build before
 CK-148; CK148C: the build with CK-148's data). To change one, change it here and in the sheet or in story/quests.json together.

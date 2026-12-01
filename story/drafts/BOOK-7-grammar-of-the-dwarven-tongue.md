@@ -33,7 +33,7 @@ He adds that he asked about this in the market hall at Karn Doruhl, and was not 
 
 ## 4. The Runes
 
-![the-runes](../../game-v2/assets/books/the-runes.png)
+![the-runes](../../cinderking/assets/books/the-runes.png)
 
 Four rows of runes, each with its sound pencilled beside it. The pencil stops after the first row.
 

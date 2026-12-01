@@ -12,10 +12,10 @@ The tree:
                         the stub's sheet, script and drafts copied in, its quests merged into the copy of quests.json and its
                         flags into the copy of flags.json
   <tmp>/root/tests/saves  a copy of the game's kept saves
-  <tmp>/content/data/   a copy of game-v2/data/ (the committed data/story/P.json in it); in its game.json `packs` gains
+  <tmp>/content/data/   a copy of cinderking/data/ (the committed data/story/P.json in it); in its game.json `packs` gains
                         { "chapter": "C1", "file": "data/story/C1.json", "begins": "left-for-thornwood" }
-  <tmp>/content/assets  a link to game-v2/assets
-game-v2/data/game.json itself is never changed.
+  <tmp>/content/assets  a link to cinderking/assets
+cinderking/data/game.json itself is never changed.
 """
 import json
 import os
@@ -26,8 +26,8 @@ import sys
 TESTS = os.path.dirname(os.path.abspath(__file__))
 STORY = os.path.dirname(TESTS)
 ROOT = os.path.dirname(os.path.dirname(STORY))
-GAME = os.path.join(ROOT, "game-v2")
-SAMPLE = os.path.join(GAME, "test", "sample-game")
+CONTENT = os.path.join(ROOT, "cinderking")
+SAMPLE = os.path.join(ROOT, "game-v2", "test", "sample-game")
 STUB = os.path.join(TESTS, "data", "stub-c1")
 CHAPTER = "C1"
 BEGINS = "left-for-thornwood"
@@ -74,8 +74,8 @@ def stub_tree(tmp, own_map=False):
     _dump(os.path.join(story, "flags.json"), flags)
     shutil.copytree(os.path.join(ROOT, "tests", "saves"), os.path.join(root, "tests", "saves"))
     # the game folder: the data copied, the pictures linked, the stub listed
-    shutil.copytree(os.path.join(GAME, "data"), os.path.join(content, "data"))
-    os.symlink(os.path.join(GAME, "assets"), os.path.join(content, "assets"))
+    shutil.copytree(os.path.join(CONTENT, "data"), os.path.join(content, "data"))
+    os.symlink(os.path.join(CONTENT, "assets"), os.path.join(content, "assets"))
     gj = os.path.join(content, "data", "game.json")
     game = _load(gj)
     game["packs"].append({"chapter": CHAPTER, "file": f"data/story/{CHAPTER}.json", "begins": BEGINS})

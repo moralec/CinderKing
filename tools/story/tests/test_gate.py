@@ -7,7 +7,7 @@ import unittest
 
 import helpers
 
-INSTALLED = os.path.join(helpers.ROOT, "game-v2", "data", "story")
+INSTALLED = os.path.join(helpers.CONTENT, "data", "story")
 FILES = ("P.json", "items.P.json")
 
 
@@ -32,7 +32,7 @@ class Gate(unittest.TestCase):
             out = os.path.join(tmp, "out")
             r = helpers.run_compile(out, env=helpers.no_old_build(tmp))
             self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
-            self.assertEqual(differing(out), [], "the compiled Prologue is not the committed one (game-v2/data/story/)")
+            self.assertEqual(differing(out), [], "the compiled Prologue is not the committed one (cinderking/data/story/)")
 
     def test_fails(self):
         """gate.fails: with one word changed in a scratch copy of a draft, the comparison fails and names the file."""

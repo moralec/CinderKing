@@ -15,7 +15,7 @@ import test_gate
 
 load = helpers.load
 FLAG = "left-for-thornwood"
-INSTALLED = os.path.join(helpers.GAME, "data", "story", "P.json")
+INSTALLED = os.path.join(helpers.CONTENT, "data", "story", "P.json")
 
 
 def has(w, flag=FLAG):

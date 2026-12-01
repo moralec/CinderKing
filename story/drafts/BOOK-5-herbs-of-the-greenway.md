@@ -15,7 +15,7 @@ its paragraphs, one per blank-line-separated block. Lines in *italics* and `---`
 
 ## 1. Moonpetal
 
-![moonpetal](../../game-v2/assets/books/moonpetal.png)
+![moonpetal](../../cinderking/assets/books/moonpetal.png)
 
 A small white flower that opens only under a full moon, on the edge of still water. The fen-folk say it is Ysolde's.
 
@@ -23,19 +23,19 @@ Steeped in clean water it makes a draught for fever and for wounds. Keep it dark
 
 ## 2. Willow Bark
 
-![willow-bark](../../game-v2/assets/books/willow-bark.png)
+![willow-bark](../../cinderking/assets/books/willow-bark.png)
 
 For an aching head, chewed slowly. Not magic. Better than nothing, and nothing is what most travellers carry.
 
 ## 3. Feverfew
 
-![feverfew](../../game-v2/assets/books/feverfew.png)
+![feverfew](../../cinderking/assets/books/feverfew.png)
 
 For the same aches, if you can stand the taste. Few can.
 
 ## 4. Blue Larkspur
 
-![blue-larkspur](../../game-v2/assets/books/blue-larkspur.png)
+![blue-larkspur](../../cinderking/assets/books/blue-larkspur.png)
 
 Aurelan's flower, worn at the harvest in Larkspur Fields. Never eat it: it is as poisonous as it is pretty.
 
@@ -43,24 +43,24 @@ Pretty and proud, like most things that are sacred.
 
 ## 5. Bloodwort
 
-![bloodwort](../../game-v2/assets/books/bloodwort.png)
+![bloodwort](../../cinderking/assets/books/bloodwort.png)
 
 The red root, ground, stops bleeding. It goes into every healer's draught south of the Greenway.
 
 ## 6. Hawthorn
 
-![hawthorn](../../game-v2/assets/books/hawthorn.png)
+![hawthorn](../../cinderking/assets/books/hawthorn.png)
 
 Berries for a tired heart, blossom for the bride. The thorns are for everyone.
 
 ## 7. Yarrow
 
-![yarrow](../../game-v2/assets/books/yarrow.png)
+![yarrow](../../cinderking/assets/books/yarrow.png)
 
 Soldier's woundwort. Pressed into a cut, it closes it. Every watch-house keeps a jar.
 
 ## 8. Foxglove
 
-![foxglove](../../game-v2/assets/books/foxglove.png)
+![foxglove](../../cinderking/assets/books/foxglove.png)
 
 Heals the heart in a pinch and stops it in a spoonful. Leave it to the healers.

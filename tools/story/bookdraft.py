@@ -9,7 +9,7 @@ The grammar:
     - note: <the line under the title>          optional
     - status: approved <date> (<where>)         a book that is not approved does not build
     ## <n>. <chapter title>       a chapter; chapters run 1, 2, 3 ...
-    ![<picture id>](<path>)      optional, the chapter's picture (game-v2/assets/books/<id>.png)
+    ![<picture id>](<path>)      optional, the chapter's picture (cinderking/assets/books/<id>.png)
     <paragraph>                  one per block of lines between blank lines; its lines are joined with a space
 Lines in *italics*, `---`, and any other heading are notes: never book text. A heading that is not `## <n>. ` ends the chapters.
 """

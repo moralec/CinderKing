@@ -37,7 +37,7 @@ Every watchman knows why, and leaves it there.
 
 ## 4. The Watch Roll
 
-![watch-roll](../../game-v2/assets/books/watch-roll.png)
+![watch-roll](../../cinderking/assets/books/watch-roll.png)
 
 Every watchman signs the roll on his first night, under the names of all who stood before him. The oldest pages are in a script no one in Highmarrow can read any more.
 
@@ -67,7 +67,7 @@ In the margin, in pencil: Read them all. Twice.
 
 ## 8. The Last Watch
 
-![last-watch](../../game-v2/assets/books/last-watch.png)
+![last-watch](../../cinderking/assets/books/last-watch.png)
 
 When a watchman leaves the watch, he hands back his lamp and his key. His shield goes home with him.
 

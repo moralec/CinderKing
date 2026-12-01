@@ -10,10 +10,10 @@ Designs: `docs/designs/script-compiler/DESIGN.md` (the sheet, quotes, coverage) 
 ## The command
 
 ```text
-python3 tools/story/compile.py <chapter> --out <dir>
-        [--root <game sources>] [--content <game folder>] [--maps <folder>]... [--saves <folder>] [--sheet <file>]
+python3 tools/story/compile.py <chapter> --out <dir> --content <game folder>
+        [--root <game sources>] [--maps <folder>]... [--saves <folder>] [--sheet <file>]
 
-python3 tools/story/compile.py P --out <dir>
+python3 tools/story/compile.py P --content cinderking --out <dir>
 python3 tools/story/compile.py S --root tools/story/tests/sample-game --content game-v2/test/sample-game --out <dir>
 ```
 
@@ -22,7 +22,7 @@ python3 tools/story/compile.py S --root tools/story/tests/sample-game --content 
 | `<chapter>` | the chapter id, as `packs` of the game's `data/game.json` lists it (`P`) | none |
 | `--out` | where the outputs go | none: it is needed |
 | `--root` | the **game sources**: the folder that holds `story/` | this repository |
-| `--content` | the **game folder**: the one that holds `data/` and `assets/` | `game-v2` beside this tool |
+| `--content` | the **game folder**: the one that holds `data/` and `assets/` (CinderKing's: `cinderking/`) | required (no game is named in the compiler) |
 | `--maps` | a folder of exported `.tmj` maps to read before the game folder's own; may be given several times | none |
 | `--saves` | the kept saves the lost-id check reads | `<root>/tests/saves`, when it exists |
 | `--sheet` | the sheet | `<root>/story/sheets/<chapter>.json` |
@@ -284,7 +284,7 @@ node tools/story/tests/load_packs.mjs game-v2 <scratch>/content   # both packs t
 *   **The mark and the stops** (`test_begins.py`): the mark function on a hand-made pack with entries of every list, and each
     stop on the stub. The suite adds `lift.chapters.saves`, `lift.chapters.play` and `lift.chapters.data`.
 *   **The byte gate** (`test_gate.py`): the Prologue compiled into a scratch folder is the committed
-    `game-v2/data/story/P.json` and `items.P.json`, byte for byte, with `HOME` set to an empty folder. The suite runs it as
+    `cinderking/data/story/P.json` and `items.P.json`, byte for byte, with `HOME` set to an empty folder. The suite runs it as
     `lift.compiler.gate`, and all the unit tests as `lift.compiler.unit`.
 *   **The sample game** (`tests/sample-game/story/`): the sources of the small game in `game-v2/test/sample-game`. Its sheet
     has no `staging`.

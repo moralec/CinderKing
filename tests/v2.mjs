@@ -23,7 +23,7 @@ export default function (suite, ctx) {
   const D = ctx.data, OUT = path.join(ctx.here, 'out', 'v2');
   const shot = async (t, name) => { try { fs.mkdirSync(OUT, { recursive: true }); await t.shot(path.join(OUT, name + '.png')); } catch { /* no picture */ } };
   const needPlayer = async (t) => { if (!(await t.ev('!!window.__game.player'))) suite.wait('the hook has no player yet (hook.js part 2, card v2-talk-b step 607; the map comes with main.js part 2, step 605)'); };
-  const needData = (what) => { if (!D.game) suite.wait('no data/game.json in the build (the data agent fills game-v2/data)'); if (what === 'pack' && !D.pack) suite.wait('no story pack listed in data/game.json (data/story/P.json)'); };
+  const needData = (what) => { if (!D.game) suite.wait('no data/game.json in the build (the game folder, --content, has none)'); if (what === 'pack' && !D.pack) suite.wait('no story pack listed in data/game.json (data/story/P.json)'); };
   const canvasBox = (t) => t.ev(`(() => { const c = document.querySelector('canvas'); if (!c) return null; const b = c.getBoundingClientRect(); return { x: b.left, y: b.top, w: b.width, h: b.height, cw: c.width, ch: c.height, iw: innerWidth, ih: innerHeight }; })()`);
 
   // ------------------------------------------------------------------------------------------------ boot, screen, text

@@ -17,7 +17,7 @@ import stub
 
 load = helpers.load
 LOAD_PACKS = os.path.join(helpers.TESTS, "load_packs.mjs")
-INSTALLED = os.path.join(helpers.GAME, "data", "story", "P.json")
+INSTALLED = os.path.join(helpers.CONTENT, "data", "story", "P.json")
 
 
 def dump(path, obj):
@@ -284,7 +284,7 @@ class Sample(Tmp):
     def test_chapter_content(self):
         """chapter.content: the sample's sheet naming pella-thrushcombe is refused, though she is in game-v2/data/cast.json:
         the lists come from --content."""
-        self.assertIn("pella-thrushcombe", load(os.path.join(helpers.GAME, "data", "cast.json"))["people"])
+        self.assertIn("pella-thrushcombe", load(os.path.join(helpers.CONTENT, "data", "cast.json"))["people"])
         root = self.scratch()
 
         def pella(d):
@@ -316,7 +316,7 @@ class Stub(Tmp):
     def loads(self):
         if not shutil.which("node"):
             self.skipTest("node is not here")
-        return subprocess.run(["node", LOAD_PACKS, helpers.GAME, self.tree["content"]], capture_output=True, text=True, timeout=60)
+        return subprocess.run(["node", LOAD_PACKS, helpers.ENGINE, self.tree["content"]], capture_output=True, text=True, timeout=60)
 
     def stops(self, *words):
         r = stub.compile_in(self.tree)
@@ -329,7 +329,7 @@ class Stub(Tmp):
 
     def test_the_tree(self):
         """The tree is scratch: the game's own game.json is not changed, and the tree lists C1 second with its `begins`."""
-        self.assertEqual([p["chapter"] for p in load(os.path.join(helpers.GAME, "data", "game.json"))["packs"]], ["P"])
+        self.assertEqual([p["chapter"] for p in load(os.path.join(helpers.CONTENT, "data", "game.json"))["packs"]], ["P"])
         self.assertEqual(load(self.game_json)["packs"][1], {"chapter": "C1", "file": "data/story/C1.json", "begins": "left-for-thornwood"})
         with open(os.path.join(self.tree["content"], "data", "story", "P.json"), "rb") as a, open(INSTALLED, "rb") as b:
             self.assertEqual(a.read(), b.read())

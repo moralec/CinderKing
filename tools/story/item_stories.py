@@ -3,8 +3,8 @@
 `## <id>` then `> ` lines: lines that follow each other join into one paragraph; a lone `>` starts the next. Paragraphs are joined
 with a blank line ("\\n\\n"), which the item card (card V2C3, pages/itemcard.js) draws as an empty row.
 
-Run as a script, it writes each story into the shared item files the story compiler does not emit (game-v2/data/srd/items.json,
-one item per line, and game-v2/data/items.json); the chapter's own items (items.P.json) get theirs from the compiler.
+Run as a script, it writes each story into the shared item files the story compiler does not emit (cinderking/data/srd/items.json,
+one item per line, and cinderking/data/items.json); the chapter's own items (items.P.json) get theirs from the compiler.
 """
 import json
 import os
@@ -68,10 +68,10 @@ def stories(root=ROOT):
     return out
 
 
-def write_shared(root=ROOT):
+def write_shared(content, root=ROOT):
     st, done = stories(root), set()
     # srd/items.json: one item per line, kept that way
-    p = os.path.join(root, "game-v2", "data", "srd", "items.json")
+    p = os.path.join(content, "data", "srd", "items.json")
     lines = open(p, encoding="utf-8").read().split("\n")
     for i, ln in enumerate(lines):
         m = re.match(r'^(\s*)(\{"id": "([a-z0-9-]+)".*\})(,?)\s*$', ln)
@@ -82,7 +82,7 @@ def write_shared(root=ROOT):
             done.add(m.group(3))
     open(p, "w", encoding="utf-8").write("\n".join(lines))
     # items.json: the kit's own items
-    p = os.path.join(root, "game-v2", "data", "items.json")
+    p = os.path.join(content, "data", "items.json")
     d = json.load(open(p, encoding="utf-8"))
     for it in d["list"]:
         if it["id"] in st:
@@ -93,6 +93,8 @@ def write_shared(root=ROOT):
 
 
 if __name__ == "__main__":
-    done, rest = write_shared()
+    if len(sys.argv) != 2:
+        sys.exit("usage: python3 tools/story/item_stories.py <game folder>")
+    done, rest = write_shared(os.path.abspath(sys.argv[1]))
     print(f"stories written: {len(done)}; left for the chapter's items (the compiler): {sorted(rest)}")
     sys.exit(0)

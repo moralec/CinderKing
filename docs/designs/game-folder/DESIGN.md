@@ -28,6 +28,21 @@ is `cinderking/`.
   - all of `game-v2/assets/` goes to `cinderking/assets/`, except the engine's own pictures in `build.mjs`'s `ENGINE_ASSETS`
     (`assets/fonts/`, `assets/ui/{pin,coin,heart,star}.png`).
 
+  **Found in step 2:**
+  - `game-v2/dev/book-pics/` (the books' picture sources) is CinderKing content too. The story compiler reads it from the game folder
+    (`emit_engine.py` `book_pic`), so it moved to `cinderking/dev/book-pics/`.
+  - The build ran esbuild from whatever folder it was started in, and the bundle's path comments followed that folder.
+    `build.mjs` now runs esbuild from the engine's parent folder, so `npm run ship` from `cinderking/` gives the same bytes.
+
+  - Frozen card tests (steps 763, 781, 798, 800, 810) run `node test/data-check.mjs` with no argument, and review test r13 runs
+    `npm run ship` in a laid-out copy. So the engine keeps "the game is the folder you run in" as its default, which is what
+    Solarus does with no quest path, and which names no game: `data-check.mjs` without `--content` checks the engine folder
+    itself, and `game-v2/package.json` `ship` is `--content .`. In the repo's engine folder, which holds no data, both say so.
+    CinderKing's own build is `npm run ship` in `cinderking/`.
+  - Card test `step-790` (V2BR, finished) runs `compile.py P` without `--content`. D3 makes `--content` required, so it is listed in
+    `sprints/v2-superseded.txt`. `lift.compiler.gate` (the Prologue compiles to the committed pack, byte for byte) and
+    `lift.compiler.unit` keep checking what it checked.
+
   Review 1 checked the list. Engine code names only those four `ui:` pictures; the other 15 in `assets/ui/` are named only in data.
 - **D3. No game name in the engine or the compiler: `--content` is required there (review 1, finding 1).** Today `lift.boundary`
   and `lift.boundary.compiler` fail on the word "cinderking" in `game-v2/` sources, `tests/lib/*.mjs`, `tools/build.mjs` and

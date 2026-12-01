@@ -20,7 +20,7 @@ import quote
 import sheet
 
 SHEET_P = os.path.join(helpers.ROOT, "story", "sheets", "P.json")
-GAME_MAPS = os.path.join(helpers.ROOT, "game-v2", "data", "maps")      # the exports the game and the cards share
+GAME_MAPS = os.path.join(helpers.CONTENT, "data", "maps")      # the exports the game and the cards share
 BOOK1_MD = os.path.join(helpers.ROOT, "story", "drafts", "BOOK-1-childs-history.md")
 BOOK2_MD = os.path.join(helpers.ROOT, "story", "drafts", "BOOK-2-wardens-book.md")   # approved 28 Nov: 12 chapters
 BOOKS_MD = os.path.join(helpers.ROOT, "story", "BOOKS.md")
@@ -40,7 +40,7 @@ class Pack(unittest.TestCase):
         cls.script = C.load_script(helpers.ROOT, cls.sheet)        # the script, and story/BOOKS.md beside it
         cls.titles = [t["title"] for t in load(os.path.join(helpers.ROOT, "story", "titles.json"))["titles"]]
         cls.flags = load(os.path.join(helpers.ROOT, "story", "flags.json"))["flags"]
-        cls.maps = EE.load_maps(helpers.GAME)
+        cls.maps = EE.load_maps(helpers.CONTENT)
         cls.pack, cls.items, cls.res = cls.emit(cls.sheet)
 
     @classmethod
@@ -140,7 +140,7 @@ class Pack(unittest.TestCase):
 
     def test_cli_writes_the_pack_items_and_report(self):
         with tempfile.TemporaryDirectory() as d:
-            args = ["P", "--emit", "engine", "--out", d]
+            args = ["P", "--emit", "engine", "--out", d, "--content", helpers.CONTENT]
             if os.path.isdir(GAME_MAPS):
                 args += ["--maps", GAME_MAPS]
             with contextlib.redirect_stdout(io.StringIO()):

@@ -6,17 +6,20 @@ W=$HOME/Work/localAI/bench/coding-semi/runs/$R/qwen3635ba3b/work
 until grep -q "END coding-$R-" $L; do sleep 20; done
 grep "END coding-$R-" $L | tail -1 | grep -q " landed" || { echo "$R did not land: stop"; exit 1; }
 cd $W && files=$(python3 -c "import json;print(' '.join(sorted({t for c in json.load(open('plans/$F/chunks.json')) for t in c['touches']})))")
-for f in $files; do mkdir -p $CK/game-v2/$(dirname $f); cp $W/$f $CK/game-v2/$f; done
-S=$(mktemp -d); cp -r $CK/game-v2/. $S/; mkdir -p $S/plans; for c in $CK/sprints/cards/v2-*; do cp -r $c $S/plans/; done
+# a card's data/ and assets/ files belong to the game folder (cinderking/), the rest to the engine (design game-folder, D5)
+dest() { case $1 in data/*|assets/*) echo cinderking;; *) echo game-v2;; esac; }
+for f in $files; do d=$(dest $f); mkdir -p $CK/$d/$(dirname $f); cp $W/$f $CK/$d/$f; done
+# the tests run in a laid-out copy: the engine with the game folder's data/ and assets/ over it (the layout build.mjs writes)
+S=$(mktemp -d); cp -r $CK/game-v2/. $S/; cp -r $CK/cinderking/data $CK/cinderking/assets $S/; mkdir -p $S/plans; for c in $CK/sprints/cards/v2-*; do cp -r $c $S/plans/; done
 echo "$F" >> $CK/sprints/v2-landed.txt
 cd $S; bad=0; for c in $(sort -u $CK/sprints/v2-landed.txt); do for t in plans/$c/tests/step-*.mjs; do grep -qx "$(basename $t .mjs)" $CK/sprints/v2-superseded.txt 2>/dev/null && continue; node $t > /dev/null 2>&1 || { echo "FAIL $t"; bad=1; }; done; done
 for t in test/review/r*.mjs; do timeout 180 node $t > /dev/null 2>&1 || { echo "FAIL $t (review test)"; bad=1; }; done
 # a later card may legitimately change an earlier behaviour (V2CB changes moveQuest): only this card's and later tests must pass
 [ $bad = 1 ] && { echo "some tests fail after $R: listed above (check whether they are superseded)"; }
-cd $CK && git add $(for f in $files; do echo game-v2/$f; done) && git commit -q -m "Engine v2: card $R ($files)
+cd $CK && git add $(for f in $files; do echo $(dest $f)/$f; done) && git commit -q -m "Engine v2: card $R ($files)
 
 Written by the local model (Qwen3.6-35B) through card $R; its step tests pass; copied from the runner's build.
 
 Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>" && git log --oneline -1
-(cd $CK && timeout 900 node tests/run.mjs --v2 --game game-v2 > /tmp/claude-1000/v2suite-$R.txt 2>&1; echo "suite after $R: $(tail -3 /tmp/claude-1000/v2suite-$R.txt | tr '\n' ' ')")
+(cd $CK && timeout 900 node tests/run.mjs --v2 --game game-v2 --content cinderking > /tmp/claude-1000/v2suite-$R.txt 2>&1; echo "suite after $R: $(tail -3 /tmp/claude-1000/v2suite-$R.txt | tr '\n' ' ')")
 if [ -n "$N" ]; then touch $CK/sprints/ready/$N; echo "READY $N"; fi; exit 0
