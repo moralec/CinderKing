@@ -20,6 +20,10 @@ Settled with the author, 1 Dec (questions in session):
 - CinderKing runs unbundled by serving both folders (the engine, with the game's data/ and assets/ over it), not by building first;
 - the review is a short design plus one fresh-context reviewer, not full EGM.
 
+Amended in step 1, after approval (1 Dec): the review tests and card step tests run in a laid-out copy (engine + game folder, the
+build's layout, as `v2pipe.sh` already makes) instead of reading `$CONTENT` through a helper. The cards' own frozen helpers serve
+their working folder, and finished cards are never edited (DESIGN.md D4, the amended bullet). Reported to the author with step 1.
+
 ## Review findings
 
 | # | Finding | Outcome | Note |

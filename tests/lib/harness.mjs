@@ -9,6 +9,7 @@
 import http from 'node:http';
 import fs from 'node:fs';
 import path from 'node:path';
+import { pathToFileURL } from 'node:url';
 import zlib from 'node:zlib';
 import * as D from './driver.mjs';
 import { ADAPTER, BOOTED, ADAPTER_V2, BOOTED_V2 } from './adapter.mjs';
@@ -23,12 +24,26 @@ export const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.json': 'application/json', '.png': 'image/png',
   '.md': 'text/plain', '.txt': 'text/plain', '.woff2': 'font/woff2', '.ttf': 'font/ttf', '.css': 'text/css', '.svg': 'image/svg+xml' };
 
-/** Serve a folder on a free local port. Returns { url, port, close() }. */
-export async function serve(dir, { page = 'index.html', overlay = {} } = {}) {
-  const root = path.resolve(dir);
+/** Serve a folder on a free local port. Returns { url, port, close() }.
+ *  opts.content: a game folder served over an engine folder (design game-folder, D4), the layout build.mjs writes, without a build:
+ *  a request is answered by (1) an overlay entry, (2) a path under /data/: the game folder only, (3) a path under /assets/: the game
+ *  folder, then the engine's own pictures (its engine-assets.mjs), (4) anything else: the engine folder (dir). */
+export async function serve(dir, { page = 'index.html', overlay = {}, content = null } = {}) {
+  const root = path.resolve(dir), game = content ? path.resolve(content) : null;
+  const engineOwn = game ? (await import(pathToFileURL(path.join(root, 'engine-assets.mjs')).href)).ENGINE_ASSETS : [];
+  const inside = (base, f) => f === base || f.startsWith(base + path.sep);
+  const locate = (rel) => {
+    if (overlay[rel]) return overlay[rel];
+    if (!game) { const f = path.join(root, rel); return inside(root, f) ? f : null; }
+    const under = (top) => rel.startsWith(top);
+    if (under('/data/')) { const f = path.join(game, rel); return inside(game, f) ? f : null; }
+    if (under('/assets/')) { const f = path.join(game, rel); if (inside(game, f) && fs.existsSync(f)) return f;
+      const r = rel.slice(1); return engineOwn.some((e) => r === e || r.startsWith(e + '/')) ? path.join(root, rel) : null; }
+    const f = path.join(root, rel); return inside(root, f) ? f : null;
+  };
   const server = http.createServer((req, res) => {
-    const rel = decodeURIComponent(req.url.split(/[?#]/)[0]), f = overlay[rel] || path.join(root, rel);   // overlay: a built file served from elsewhere (--bundle)
-    if ((!overlay[rel] && !f.startsWith(root)) || !fs.existsSync(f) || fs.statSync(f).isDirectory()) { res.writeHead(404); res.end(); return; }
+    const rel = decodeURIComponent(req.url.split(/[?#]/)[0]), f = locate(rel);
+    if (!f || !fs.existsSync(f) || fs.statSync(f).isDirectory()) { res.writeHead(404); res.end(); return; }
     res.writeHead(200, { 'Content-Type': TYPES[path.extname(f)] || 'application/octet-stream', 'Cache-Control': 'no-store' });
     fs.createReadStream(f).pipe(res);
   });
@@ -223,12 +238,13 @@ const short = (errs) => [...new Set(errs)].slice(0, 4).join(' | ').slice(0, 900)
 /** One browser with one page on a served game folder. `await Session.start(dir)`, then s.t is the test context. */
 export class Session {
   /** opts.v2: an engine-v2 build (read through window.__game only); opts.page: the page to open (index.html, or index-bundle.html for
-   *  --bundle); opts.overlay: { '/path': file } served instead of the folder's own file (a bundle built elsewhere) */
-  static async start(dir, { viewport = { width: 1024, height: 768 }, v2 = false, page = 'index.html', overlay = {}, data = null } = {}) {
+   *  --bundle); opts.overlay: { '/path': file } served instead of the folder's own file (a bundle built elsewhere); opts.content: the
+   *  game folder served over the engine folder (serve) */
+  static async start(dir, { viewport = { width: 1024, height: 768 }, v2 = false, page = 'index.html', overlay = {}, data = null, content = null } = {}) {
     const s = new Session();
-    s.dir = path.resolve(dir); s.v2 = !!v2; s.pageFile = page; s.v2data = v2 && data ? pageData(data) : { entries: {}, grids: {} };
+    s.dir = path.resolve(dir); s.content = content ? path.resolve(content) : null; s.v2 = !!v2; s.pageFile = page; s.v2data = v2 && data ? pageData(data) : { entries: {}, grids: {} };
     if (!fs.existsSync(path.join(s.dir, page))) throw new Error(`no ${page} in ${s.dir}`);
-    s.server = await serve(s.dir, { page, overlay });
+    s.server = await serve(s.dir, { page, overlay, content: s.content });
     s.browser = await D.launch(viewport);
     s.page = null; s.errMark = 0;
     s.t = s.context();

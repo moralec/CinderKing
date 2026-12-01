@@ -15,9 +15,9 @@ import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 
+import { ENGINE_ASSETS } from './engine-assets.mjs';
+
 const ENGINE = path.dirname(fileURLToPath(import.meta.url));
-// the engine's own pictures (config.js fonts; pages/hud.js icons): not needed in a game folder
-const ENGINE_ASSETS = ['assets/fonts', 'assets/ui/pin.png', 'assets/ui/coin.png', 'assets/ui/heart.png', 'assets/ui/star.png'];
 const GLOBAL = 'Game';
 
 function fail(msg) { console.error(`build: ${msg}`); process.exit(1); }

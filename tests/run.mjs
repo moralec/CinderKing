@@ -18,11 +18,13 @@
 //   --calibrate also run the simulation with the v0.5 review's levels and gear (README, "Calibration")
 //
 // Engine v2 (job T-01, V2-T01.md):
-//   node tests/run.mjs --v2 [--game game-v2] [--bundle] [--only <prefix>] [--shots DIR]
+//   node tests/run.mjs --v2 [--game game-v2] [--content cinderking] [--bundle] [--only <prefix>] [--shots DIR]
 //   --v2        the build is game-v2/ (default ../game-v2): read only through window.__game; every test id must be in v2-status.json
 //               (the run is refused otherwise); the v2 browser tests (v2.mjs) and story.play.P (play.mjs) are added. A test whose
 //               engine part or data has not landed is WAIT (not FAIL); a retired one RETIRED. Screenshots go to tests/out/v2/.
 //   --game      the build folder (same as the positional game dir)
+//   --content   the game folder (data/ and assets/) served over the engine folder and read as the data the suite checks (design
+//               game-folder, D4); default ../cinderking beside this folder
 //   --bundle    open index-bundle.html (dist/game.js; built by `npm run bundle`, or here into a temp folder when esbuild is found)
 //   --save-at   a folder: story.play.P writes the kept saves there (tests/saves/, design engine-rework "Guards"): after each of its
 //               eight steps it saves through the hook and writes the stored text of the game's save, as it is, to P-<n>-<name>.json
@@ -40,7 +42,7 @@ import { Session, loadData } from './lib/harness.mjs';
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const PARTS = ['data', 'credits', 'ui', 'story', 'balance', 'engine'];
 const argv = process.argv.slice(2);
-const VAL = new Set(['--only', '--skip', '--must', '--fights', '--json', '--shots', '--checker', '--game', '--save-at']);
+const VAL = new Set(['--only', '--skip', '--must', '--fights', '--json', '--shots', '--checker', '--game', '--content', '--save-at']);
 const opt = {}, rest = [];
 for (let i = 0; i < argv.length; i++) { const a = argv[i]; if (VAL.has(a)) opt[a.slice(2)] = argv[++i]; else if (a.startsWith('--')) opt[a.slice(2)] = true; else rest.push(a); }
 const csv = (s) => (typeof s === 'string' ? s.split(',').map((x) => x.trim()).filter(Boolean) : []);
@@ -48,6 +50,9 @@ const hits = (id, pats) => pats.some((p) => id === p || id.startsWith(p + '.') |
 const V2 = !!opt.v2;
 const GAME = path.resolve(opt.game || rest[0] || path.join(HERE, '..', V2 ? 'game-v2' : 'game'));
 const PAGE = V2 && opt.bundle ? 'index-bundle.html' : 'index.html';
+// the game folder (v2): its data/ and assets/ are served over the engine folder; the old build holds its own data
+const CONTENT = V2 ? path.resolve(opt.content || path.join(HERE, '..', 'cinderking')) : GAME;
+if (V2 && !fs.existsSync(path.join(CONTENT, 'data', 'game.json'))) { console.error(`no data/game.json in ${CONTENT}: give the game folder with --content`); process.exit(2); }
 const ONLY = csv(opt.only), SKIP = csv(opt.skip), MUST = csv(opt.must);
 if (opt.help || opt.h) { console.log(fs.readFileSync(fileURLToPath(import.meta.url), 'utf8').split('\n').filter((l) => l.startsWith('//')).map((l) => l.slice(3)).join('\n')); process.exit(0); }
 if (!fs.existsSync(path.join(GAME, PAGE))) { console.error(`no ${PAGE} in ${GAME}\nusage: node tests/run.mjs <game dir> [--only story,ui,...]`); process.exit(2); }
@@ -72,7 +77,7 @@ const suite = {
   skip(why) { throw new Skip(why); },
   wait(why) { throw new Wait(why); },
 };
-const ctx = { dir: GAME, data: V2 ? loadData(GAME, { v2: true }) : loadData(GAME), args: opt, here: HERE, shared: {}, skip: suite.skip, wait: suite.wait, v2: V2, fights: Math.max(20, parseInt(opt.fights || '400', 10)) };
+const ctx = { dir: GAME, content: CONTENT, data: V2 ? loadData(CONTENT, { v2: true }) : loadData(GAME), args: opt, here: HERE, shared: {}, skip: suite.skip, wait: suite.wait, v2: V2, fights: Math.max(20, parseInt(opt.fights || '400', 10)) };
 const unregistered = {};   // v2: a part file that cannot register on the v2 data (its ids are then reported from v2-status.json)
 if (!V2) for (const p of PARTS) { part = p; (await import(`./${p}.mjs`)).default(suite, ctx); }
 else for (const [p, file] of [...PARTS.flatMap((x) => (x === 'story' ? [['story', 'play'], [x, x]] : [[x, x]])), ['v2', 'v2'], ['lift', 'lift']]) { part = p; const n0 = tests.length;   // story.play.P before the story checks it feeds
@@ -100,13 +105,13 @@ chosen.sort((a, b) => tests.indexOf(a) - tests.indexOf(b));
 const results = [], status = {};
 let session = null;
 const lazy = { // a browser only when a test opens the page; a new one after a test that hung
-  async get() { if (!session) session = V2 ? await Session.start(GAME, { v2: true, page: PAGE, overlay: OVERLAY, data: ctx.data }) : await Session.start(GAME); return session; },
+  async get() { if (!session) session = V2 ? await Session.start(GAME, { v2: true, page: PAGE, overlay: OVERLAY, data: ctx.data, content: CONTENT }) : await Session.start(GAME); return session; },
   async drop() { if (session) { const s = session; session = null; await s.close().catch(() => {}); } },
 };
 const PLAIN = { page: null, newErrors: () => [], t: { notes: [], data: {}, must(c, m) { if (!c) throw new Error(m); }, note(s) { this.notes.push(String(s)); } } };   // for tests that read files only
 const first = (e) => String((e && e.message) || e).split('\n').slice(0, 3).join(' ').slice(0, 700);
 const t0 = Date.now();
-console.log(`The Cinder King test suite: ${GAME}${V2 ? ` (engine v2, ${PAGE})` : ''}\n${chosen.length} of ${tests.length} tests${opt.fast ? ' (fast)' : ''}${opt.strict ? ' (strict)' : ''}`);
+console.log(`The Cinder King test suite: ${GAME}${V2 ? ` (engine v2, ${PAGE}; game folder ${CONTENT})` : ''}\n${chosen.length} of ${tests.length} tests${opt.fast ? ' (fast)' : ''}${opt.strict ? ' (strict)' : ''}`);
 for (const [f, e] of Object.entries(unregistered)) console.log(`note: ${f}.mjs does not register on this build's data (${e}); its ids are reported from v2-status.json`);
 
 // ---- v2: what this build offers, probed once on a fresh page and once after New game (the capabilities of v2-status.json)

@@ -201,7 +201,7 @@ export default function (suite, ctx) {
   suite.test('lift.boundary', 'no game name in the engine: CinderKing\'s and the sample game\'s words, outside comments (design "The boundary check")', async () => {
     selfCheck();
     const files = engineFiles(ROOT);
-    const hits = [ctx.dir, SAMPLE].flatMap((g) => findWords(files, gameWords(g)));
+    const hits = [ctx.content, SAMPLE].flatMap((g) => findWords(files, gameWords(g)));
     const seen = new Set(), uniq = hits.filter((h) => { const k = `${h.word}|${h.file}|${h.line}`.toLowerCase(); if (seen.has(k)) return false; seen.add(k); return true; });
     const { left, stale, bad } = applyAllow(uniq, fs.existsSync(ALLOW) ? fs.readFileSync(ALLOW, 'utf8').split('\n') : []);
     const list = (xs) => xs.slice(0, 12).map((h) => `${h.word} at ${h.file}:${h.line}`).join('; ') + (xs.length > 12 ? `; and ${xs.length - 12} more` : '');
@@ -214,7 +214,7 @@ export default function (suite, ctx) {
 
   suite.test('lift.boundary.compiler', 'no game name in the story compiler: CinderKing\'s and the sample game\'s words in tools/story/*.py, outside # comments and docstrings (design compiler-any-game, G7)', async () => {
     selfCheck();
-    const files = compilerFiles(ROOT), words = [ctx.dir, SAMPLE].flatMap((g) => gameWords(g));
+    const files = compilerFiles(ROOT), words = [ctx.content, SAMPLE].flatMap((g) => gameWords(g));
     const hits = findWords(files, words);
     const seen = new Set(), uniq = hits.filter((h) => { const k = `${h.word}|${h.file}|${h.line}`.toLowerCase(); if (seen.has(k)) return false; seen.add(k); return true; });
     // the allow-list is the engine check's file too: only its lines for the compiler's files count here
@@ -236,7 +236,7 @@ export default function (suite, ctx) {
   for (const [, file] of KEPT) suite.test(`lift.saves.${savesName(file)}`, `kept save ${file}: readSave drops nothing and gives the file's state (design "Kept saves")`, async () => {
     const f = path.join(SAVES, file);
     if (!fs.existsSync(f)) throw new Error(`tests/saves/${file} is missing (made by \`node tests/run.mjs --v2 --only story.play.P --save-at tests/saves\` on the frozen code)`);
-    const text = fs.readFileSync(f, 'utf8'), { content, readSave } = await engineOf(ctx.dir);
+    const text = fs.readFileSync(f, 'utf8'), { content, readSave } = await engineOf(ctx.dir, ctx.content);
     const r = readSave(storeWith(content.game.save_key, text), content);
     if (!r) throw new Error(`readSave gave null for ${file}: the save does not read`);
     if (r.dropped.length) throw new Error(`readSave dropped ${r.dropped.join(', ')} from ${file}`);
@@ -331,7 +331,7 @@ export default function (suite, ctx) {
     const tree = stubTree();
     const overlay = { '/data/game.json': path.join(tree.content, 'data', 'game.json'), '/data/story/C1.json': tree.pack };
     const D2 = loadV2(tree.content);
-    const s = await Session.start(ctx.dir, { v2: true, overlay, data: D2 });
+    const s = await Session.start(ctx.dir, { v2: true, overlay, data: D2, content: ctx.content });
     try {
       const note = await playPrologue(s.t, D2, { wait: suite.wait, shared: {}, args: {}, out: path.join(ctx.here, 'out', 'v2-chapters') });
       // the page that was played is the one with both packs: it is served the tree's game.json and the stub's pack
@@ -389,7 +389,7 @@ export default function (suite, ctx) {
     const out = fs.mkdtempSync(path.join(os.tmpdir(), 'ck-sample-'));
     execFileSync(process.execPath, [BUILD, '--content', SAMPLE, '--out', out], { stdio: 'inherit' });
     const D = loadV2(out), heroId = D.cast.hero.id, heroName = D.game.start.hero.name, KEY = D.game.save_key;
-    const otherKey = JSON.parse(fs.readFileSync(path.join(ctx.dir, 'data', 'game.json'), 'utf8')).save_key;
+    const otherKey = JSON.parse(fs.readFileSync(path.join(ctx.content, 'data', 'game.json'), 'utf8')).save_key;
     const place = (who) => { const p = D.pack.places.find((x) => x.who === who); return p && resolve(D, p.at); };
     const errand = Object.keys(D.pack.quests)[0], keeper = Object.keys(D.cast.people)[0];
     // the chest is the thing that opens the loot screen; the parcel is the errand's fetch thing (the compiled pack, phase 7 of compiler-any-game)

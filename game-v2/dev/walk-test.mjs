@@ -1,5 +1,5 @@
 // dev/walk-test.mjs - TEMPORARY: plays dev/walk.html in headless Chromium with real arrow keys (tests/lib harness + driver).
-// Run from game-v2/: node dev/walk-test.mjs   Screenshots go to dev/shots/ (gitignored). Goes away with dev/ (card V2TB).
+// Run from game-v2/: CONTENT=<game folder> node dev/walk-test.mjs (the game's data/ and assets/ served over the engine)   Screenshots go to dev/shots/ (gitignored). Goes away with dev/ (card V2TB).
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
@@ -12,7 +12,7 @@ const H = await import(pathToFileURL(path.join(SUITE, 'harness.mjs')).href);
 const SHOTS = path.join(HERE, 'shots');
 fs.mkdirSync(SHOTS, { recursive: true });
 
-const server = await H.serve(GAME);
+const server = await H.serve(GAME, { content: process.env.CONTENT || null });
 const browser = await D.launch({ width: 640, height: 480 });
 const results = [];
 const ok = (cond, what) => { results.push([!!cond, what]); console.log((cond ? 'ok   ' : 'FAIL ') + what); };

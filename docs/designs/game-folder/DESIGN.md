@@ -56,6 +56,11 @@ is `cinderking/`.
   - The review tests (`game-v2/test/review/`): 29 of the 52 read the game's data, through relative reads, `../../data` (r22),
     `_battle.mjs`, `_game.mjs`, and r25's `/game-v2/data/`. They get one helper in a shared file, `content()`, that reads
     `process.env.CONTENT` (required: no default, by D3). Each test reads data through `content()` and serves through `serve(…, { content })`.
+  - **Amended in step 1 (1 Dec), replacing the `content()` helper above:** the review tests and the cards' step tests run in a
+    **laid-out copy**: the engine with the game folder's `data/` and `assets/` copied over it, which is the layout `build.mjs`
+    writes. `v2pipe.sh` already makes such a scratch copy. The reason is that the cards' own helpers serve and read their working
+    folder (`sprints/cards/v2-base-b/tests/browser.mjs:11` serves `process.cwd()`), and finished cards are records that are never
+    edited (D6). So the review tests need no change, and no `CONTENT` variable is read by them.
   - `game-v2/dev/walk` serves the same way. `book-mock` loads only engine fonts and needs nothing.
   - Every default path is resolved from the script's own folder, never the working folder.
 - **D5. Tools and the card pipeline follow the move.**
