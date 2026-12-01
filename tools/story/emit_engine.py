@@ -25,6 +25,7 @@ import re
 
 import conds
 import fit
+import pieces
 from sheet import DELETE
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -711,10 +712,11 @@ class Emitter:
             if name in taken:
                 continue
             tid, at = prefix + name, self.at(f"{cs['map']}#{name}", P + ".at")
-            seen, beaten = "searched-" + tid, "beaten-" + tid
+            seen, beaten = pieces.searched_flag(tid), "beaten-" + tid
             look = list(sec["lines"])
             self.new += [(f"things.{tid}.look[{i}]", x) for i, x in enumerate(look)]
-            say = [{"if": ["not:" + seen], "do": [{"say": look, "who": self.hero, "mood": sec.get("mood", "calm")},
+            mood = sec.get("mood", "calm")
+            say = [{"if": ["not:" + seen], "do": [{"say": look, "who": self.hero, "mood": mood},
                                                   {"set-flag": seen}]}] if look else []
             if sec.get("foe"):
                 fight = {"battle": sec["foe"], "backdrop": cs["backdrop"], "win": [{"set-flag": beaten}]}
@@ -727,9 +729,8 @@ class Emitter:
             elif sec.get("title"):
                 items = sec.get("items", "").split()
                 self.new.append((f"things.{tid}.loot.title", sec["title"]))
-                th = {"id": tid, "at": at, "says": [{"when": ["not:used:" + tid],
-                                                     "do": say + [{"open": "loot", "with": {"id": tid, "title": sec["title"],
-                                                                                           "items": items}}]}]}
+                # a container (behaviour-pieces D1): its look, then the loot screen
+                th = {"id": tid, "at": at, "says": [pieces.container_entry(tid, look, self.hero, mood, sec["title"], items, [])]}
                 self.became(0, f"the object {tid} at {at}: the loot screen {sec['title']} ({', '.join(items) or 'empty'})")
             else:
                 self.errors.append(f"{P}: a section needs `- foe:` or `- title:`")
@@ -1491,7 +1492,7 @@ class Emitter:
                 noun = re.split(r" by | near | in | at | \(", re.sub(r"^(the|a|an) ", "", more.get("where", "").lower()))[0].strip()
                 title = ("THE " + noun.upper()) if noun else "THE BARREL"
                 self.new.append((f"things.{tid}.loot.title", title))
-                seen = f"searched-{tid}"
+                seen = pieces.searched_flag(tid)
                 found = [{"give": [], "xp": more["xp"]}] if more.get("xp") else []
                 if more.get("quest"):
                     found += [{"quest": more["quest"], "to": "on"}, {"quest": more["quest"], "to": "advance"}]
@@ -1499,13 +1500,11 @@ class Emitter:
                 if tch:
                     found.append({"if": ["not:" + tch["flag"]], "do": [{"say": [tch["line"]]}, {"set-flag": tch["flag"]}]})
                     self.new.append((f"things.{tid}.teach", tch["line"]))
-                do = [{"if": ["not:" + seen], "do": [{"say": [look], "who": self.hero, "mood": "calm"}, {"set-flag": seen}]},
-                      {"open": "loot", "with": {"id": tid, "title": title, "items": [slug]}}]
-                if found:
-                    do.append({"if": ["used:" + tid], "do": found})
                 self._ks_flags = getattr(self, "_ks_flags", []) + [seen]
+                # a container (behaviour-pieces D1): the look, the loot screen, and what is found on the visit that empties it
+                entry = pieces.container_entry(tid, [look], self.hero, "calm", title, [slug], found)
                 th = {"id": tid, "at": self.at(f"{ks['map']}#{spot}", f"keepsakes.{slug}.at"), "sprite": f"containers:{c}",
-                      "sprite_used": f"containers:{c}-open", "says": [{"when": ["not:used:" + tid], "do": do}]}
+                      "sprite_used": f"containers:{c}-open", "says": [entry]}
                 if c == "painted":   # a container already drawn on the map (the barrel by Rowan's house): no picture of its own
                     del th["sprite"], th["sprite_used"]
                 out.append(th)
@@ -1588,15 +1587,13 @@ class Emitter:
             if k.get("sprite"):
                 th["sprite"] = k["sprite"]
             if k.get("loot"):
-                # the shape of a painted container on the loot screen (cellar()): the look the first time only, then the screen
-                seen, items = "searched-" + tid, (g.get("items") or "").split()
+                # a container (behaviour-pieces D1): the look the first time only, then the loot screen
+                items = (g.get("items") or "").split()
                 if "solid" in k:
                     th["solid"] = k["solid"]
                 self.new.append((f"things.{tid}.look[0]", line))
                 self.new.append((f"things.{tid}.loot.title", g["title"]))
-                th["says"] = [{"when": ["not:used:" + tid],
-                               "do": [{"if": ["not:" + seen], "do": [{"say": [line], "who": k["who"], "mood": k["mood"]}, {"set-flag": seen}]},
-                                      {"open": "loot", "with": {"id": tid, "title": g["title"], "items": items}}]}]
+                th["says"] = [pieces.container_entry(tid, [line], k["who"], k["mood"], g["title"], items, [])]
                 self.became(0, f"the object {tid} at {th['at']} (kind {g['kind']}): the loot screen {g['title']} ({', '.join(items) or 'empty'})")
             else:
                 self.new.append((f"things.{tid}.says[0].do[0]", line))
