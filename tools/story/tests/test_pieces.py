@@ -4,6 +4,7 @@ packs (6 in CinderKing's Prologue, 1 in the sample game) and the 2 of the golden
 compared byte for byte, key order included."""
 import json
 import os
+import tempfile
 import unittest
 
 import helpers
@@ -12,8 +13,10 @@ import test_kinds
 
 load = helpers.load
 ROOT = helpers.ROOT
+CONTENT = os.path.join(ROOT, "cinderking")          # CinderKing's game folder (data/, assets/)
+SAVES = os.path.join(ROOT, "tests", "saves")
 PACKS = {
-    "P": os.path.join(ROOT, "cinderking", "data", "story", "P.json"),
+    "P": os.path.join(CONTENT, "data", "story", "P.json"),
     "S": os.path.join(helpers.SAMPLE, "data", "story", "S.json"),
 }
 # the containers each pack holds today (review 1 counted them): the cellar's two loot sections, the four keepsakes, the chest
@@ -121,6 +124,42 @@ class Entry(unittest.TestCase):
         a["do"][0]["do"][0]["say"].append("More.")
         self.assertEqual((look, items, emptied), (["A box."], ["torch"], [{"xp": 1}]))
         self.assertEqual(self.entry(), pieces.container_entry("box", look, "hero", "calm", "THE BOX", items, emptied))
+
+
+class KeepsakeTitle(unittest.TestCase):
+    """The keepsakes table's Title column (D4): the loot screen's title comes from data, not from the Where column's English."""
+    def setUp(self):
+        self._tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self._tmp.cleanup)
+        self.tmp = self._tmp.name
+        self.root = helpers.scratch_root(self.tmp)
+        self.out = os.path.join(self.tmp, "out")
+        self.table = os.path.join(self.root, "story", "drafts", "KEEPSAKES.md")
+
+    def compile(self):
+        r = helpers.run_compile(self.out, root=self.root, more=("--saves", SAVES, "--content", CONTENT),
+                                env=helpers.no_old_build(self.tmp))
+        return r, r.stdout + r.stderr
+
+    def test_the_title_is_the_columns(self):
+        """pieces.title: a changed title in the table reaches the loot screen and nothing else changes."""
+        helpers.edit(self.table, "| candle-stub | THE HONEY JAR |", "| candle-stub | THE JAR |")
+        r, said = self.compile()
+        self.assertEqual(r.returncode, 0, said)
+        new, old = load(os.path.join(self.out, "P.json")), load(PACKS["P"])
+        th = next(t for t in new["things"] if t["id"] == "ks-candle-stub")
+        self.assertEqual(th["says"][0]["do"][1]["with"]["title"], "THE JAR")
+        th["says"][0]["do"][1]["with"]["title"] = "THE HONEY JAR"
+        self.assertEqual(json.dumps(new), json.dumps(old))
+
+    def test_no_title_stops_the_compile(self):
+        """pieces.no-title: a keepsake in a container with no title stops the compile, naming the file and the row."""
+        helpers.edit(self.table, "| candle-stub | THE HONEY JAR |", "| candle-stub |")
+        r, said = self.compile()
+        self.assertEqual(r.returncode, 1, said)
+        self.assertIn("keepsakes: story/drafts/KEEPSAKES.md, row 4 (Candle Stub): a keepsake found in a container needs the loot "
+                      "screen's title in the table's Title column", said)
+        self.assertFalse(os.path.exists(os.path.join(self.out, "P.json")))
 
 
 if __name__ == "__main__":

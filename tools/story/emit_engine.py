@@ -38,6 +38,8 @@ PACK_KEYS = ["pack", "chapter", "title", "from", "flags", "start", "places", "ta
 # kinds, the pages) is written once, in the engine's schema file; load_schema() reads it. One path, found from this tool's place.
 SCHEMA = os.path.join(ROOT, "game-v2", "core", "schema.json")
 SCHEMA_PARTS = ("commands", "conditions", "triggers", "objects", "pages")
+# the keepsakes table's Title column (counted from 0; the 12th, after the id): a container's loot screen title (behaviour-pieces D4)
+KS_TITLE = 11
 
 
 class Ref:
@@ -1342,9 +1344,10 @@ class Emitter:
         return out
 
     def keepsake_rows(self):
-        """The drafts file's keepsakes table (| # | Name | Where | desc | use_note | Sells | ... | id |) as [(id, name, desc,
+        """The drafts file's keepsakes table (| # | Name | Where | desc | use_note | Sells | ... | id | Title |) as [(id, name, desc,
         use_note)]; [] with no the setup's "keepsakes" or no file (an error). The id is the table's 11th column (fixed ids: never
-        made from the name); a row with none, and an id two rows share, are errors."""
+        made from the name); a row with none, and an id two rows share, are errors. The 12th, Title, is the loot screen's title of
+        a keepsake found in a container (needed for one)."""
         ks = self.st.get("keepsakes")
         if not ks:
             return []
@@ -1375,9 +1378,12 @@ class Emitter:
             # the 7th column (29 Nov): what Rowan thinks as he picks it up; the card keeps `desc` in the world's voice
             self._ks_look[slug] = cells[6] if len(cells) >= 7 and cells[6] else cells[3]
             # 8th-10th (29 Nov, KEEPSAKES-V2): the container it is found in, its XP, the quest it starts
-            self._ks_more[slug] = {"container": cells[7] if len(cells) >= 8 else "", "where": cells[2],
+            # the 12th, after the id (1 Dec, behaviour-pieces D4): the loot screen's title, text kept in data as both North Stars do
+            self._ks_more[slug] = {"container": cells[7] if len(cells) >= 8 else "",
                                    "xp": int(cells[8]) if len(cells) >= 9 and cells[8].isdigit() else 0,
-                                   "quest": cells[9] if len(cells) >= 10 else ""}
+                                   "quest": cells[9] if len(cells) >= 10 else "",
+                                   "title": cells[KS_TITLE] if len(cells) > KS_TITLE else "",
+                                   "row": f"row {cells[0]} ({cells[1]})"}
         # `## quest <id>` sections: a quest a keepsake starts ({name, giver, journal, done}); `## teach <flag>`: the one how-to
         # for containers, a game message after the first search, once (its `> ` line; KEEPSAKES-V2, approved 29 Nov)
         self._ks_quests, q, teach = {}, None, None
@@ -1488,9 +1494,12 @@ class Emitter:
                 # Since card V2OP it opens on the loot screen (the author: "we need the loot screen to take things from a barrel or
                 # crate"): no once, so B loses nothing; pages/loot.js marks the thing used when it is emptied, which ends the entry.
                 c = more["container"]
-                # its title: the table's Where, its first words ("a feed sack by the barn door" -> THE FEED SACK)
-                noun = re.split(r" by | near | in | at | \(", re.sub(r"^(the|a|an) ", "", more.get("where", "").lower()))[0].strip()
-                title = ("THE " + noun.upper()) if noun else "THE BARREL"
+                # its title: the table's Title column (behaviour-pieces D4; it was made from the Where column's English until 1 Dec)
+                title = more.get("title")
+                if not title:
+                    self.errors.append(f"keepsakes: {ks['file']}, {more.get('row', slug)}: a keepsake found in a container needs the "
+                                       f"loot screen's title in the table's Title column (column {KS_TITLE + 1}, after the id)")
+                    continue
                 self.new.append((f"things.{tid}.loot.title", title))
                 seen = pieces.searched_flag(tid)
                 found = [{"give": [], "xp": more["xp"]}] if more.get("xp") else []
