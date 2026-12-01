@@ -266,6 +266,19 @@ class Gone(Scratch):
         self.assertIn("The wind had it, lad", part)
         self.assertNotIn("too tall", rep.split("## Errors", 1)[1].split("\n## ", 1)[0])
 
+    def test_an_overlong_answer_label_warns(self):
+        """An answer of the talks draft over the old box's 29 letters is one of the old model's verdicts too (RD4; amendment of
+        1 Dec): a warning in the same part of the report, and the compile passes."""
+        old, new = "- ask: I'm curious about the Wardens", "- ask: I'm curious about the Wardens of the Greenway"
+        helpers.edit(self.path("story", "drafts", "TALKS.md"), old, new)
+        r, said = self.compile()
+        self.assertEqual(r.returncode, 0, said)
+        rep = self.report()
+        part = rep.split("## By the old game's box", 1)[1].split("\n## ", 1)[0]
+        self.assertIn('by the old game\'s box the answer "I\'m curious about the Wardens of the Greenway" is too long (%d letters, it holds 29)' % len("I'm curious about the Wardens of the Greenway"), part)
+        pack = helpers.load(os.path.join(self.out, "P.json"))
+        self.assertTrue(any(x["say"] == "I'm curious about the Wardens of the Greenway" for t in pack["talks"]["orwyn"] for x in t.get("replies") or []))
+
     def test_the_report_names_no_old_build(self):
         r, said = self.compile()
         self.assertEqual(r.returncode, 0, said)

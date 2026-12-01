@@ -14,6 +14,12 @@
 //                         folder is the committed pack and items file, byte for byte (tools/story/tests/test_gate.py), with no old
 //                         build of the game on the machine
 //   lift.compiler.unit    the story compiler's unit tests (`python3 -m unittest` in tools/story/tests)
+//   lift.chapters.saves   chapters hand over (design compiler-any-game, G11): with the stub Chapter 1 compiled and listed in a scratch
+//                         tree (tools/story/tests/stub.py), the two packs load through the engine's loader and the eight kept saves
+//                         read with nothing dropped
+//   lift.chapters.play    the Prologue play-through (tests/play.mjs) in its own session, with the tree's data/game.json and
+//                         data/story/C1.json served over the game folder's own: the later chapter does not leak into the Prologue
+//   lift.chapters.data    the data checker passes on the tree, and names the row for each of four breaks of a pack's `begins`
 //
 // The allow-list of the boundary check, tests/boundary-allow.txt: one line each, `word, file, reason` (file from the repository root);
 // empty lines and lines starting with # are skipped. A line that matches nothing fails the check.
@@ -22,7 +28,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { execFileSync, spawnSync } from 'node:child_process';
 import { pathToFileURL } from 'node:url';
-import { KEPT } from './play.mjs';
+import { KEPT, playPrologue } from './play.mjs';
 import { Session, sleep } from './lib/harness.mjs';
 import { loadV2, resolve } from './lib/v2data.mjs';
 import { pos, idle, walkTo, faceTo, readTalk } from './lib/v2play.mjs';
@@ -119,10 +125,11 @@ const canon = (x) => (Array.isArray(x) ? x.map(canon) : x && typeof x === 'objec
 const withoutStamp = (s) => { const o = { ...s }; delete o.saved; return JSON.stringify(canon(o)); };
 // the engine's code from the engine folder (a built folder holds only the bundle), the game's data from `dir`
 const ENGINE_DIR = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..', 'game-v2');
-async function engineOf(dir) {
-  const imp = (rel) => import(pathToFileURL(path.join(fs.existsSync(path.join(dir, 'core', 'store.js')) ? dir : ENGINE_DIR, rel)).href);
+// (engineDir: a folder with core/, else the engine folder; contentDir: the folder with data/, the same one unless given)
+async function engineOf(engineDir, contentDir = engineDir) {
+  const imp = (rel) => import(pathToFileURL(path.join(fs.existsSync(path.join(engineDir, 'core', 'store.js')) ? engineDir : ENGINE_DIR, rel)).href);
   const [{ loadContent }, store] = await Promise.all([imp('core/content.js'), imp('core/store.js')]);
-  const content = await loadContent(async (p) => JSON.parse(fs.readFileSync(path.join(dir, p), 'utf8')));
+  const content = await loadContent(async (p) => JSON.parse(fs.readFileSync(path.join(contentDir, p), 'utf8')));
   return { content, readSave: store.readSave };
 }
 /** a store that holds one text under the game's own save name */
@@ -223,6 +230,71 @@ export default function (suite, ctx) {
     const r = unittest();
     if (!r.ok) throw new Error(`the compiler's unit tests fail: ${r.tail || r.last}`);
     return `${r.ran}; ${r.last}`;
+  }, { browser: false, timeout: 300000 });
+
+  // ---- chapters hand over: the stub Chapter 1, compiled and listed in a scratch tree (python3 tools/story/tests/stub.py <tmp>)
+  const STUB = path.join(PYTESTS, 'stub.py');
+  const stubTree = () => { const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'ck-stub-'));
+    const r = spawnSync('python3', [STUB, tmp], { encoding: 'utf8', timeout: 120000 });
+    if (r.status !== 0) { fs.rmSync(tmp, { recursive: true, force: true }); throw new Error(`the stub Chapter 1 does not build: ${(r.stderr || r.stdout).trim().split('\n').slice(0, 3).join(' | ')}`); }
+    return { tmp, ...JSON.parse(r.stdout) }; };
+
+  suite.test('lift.chapters.saves', 'with the stub Chapter 1 listed, the two packs load and the eight kept saves read with nothing dropped (design compiler-any-game, G11)', async () => {
+    const tree = stubTree();
+    try {
+      const { content, readSave } = await engineOf(ctx.dir, tree.content);
+      if (content.chapters.length !== 2) throw new Error(`the tree lists ${content.chapters.join(', ')}, not two packs`);
+      for (const [, file] of KEPT) { const text = fs.readFileSync(path.join(SAVES, file), 'utf8');
+        const r = readSave(storeWith(content.game.save_key, text), content);
+        if (!r) throw new Error(`readSave gave null for ${file} with the stub listed`);
+        if (r.dropped.length) throw new Error(`with the stub listed readSave dropped ${r.dropped.join(', ')} from ${file}`);
+        if (withoutStamp(r.state) !== withoutStamp(JSON.parse(text))) throw new Error(`with the stub listed the state readSave gives for ${file} is not the file's`); }
+      return `${content.chapters.join(' + ')} load; ${KEPT.length} saves, nothing dropped`;
+    } finally { fs.rmSync(tree.tmp, { recursive: true, force: true }); }
+  }, { browser: false, timeout: 300000 });
+
+  suite.test('lift.chapters.play', 'with the stub Chapter 1 listed, the Prologue play-through passes: the later chapter does not leak into it (design compiler-any-game, G11)', async () => {
+    const tree = stubTree();
+    const overlay = { '/data/game.json': path.join(tree.content, 'data', 'game.json'), '/data/story/C1.json': tree.pack };
+    const D2 = loadV2(tree.content);
+    const s = await Session.start(ctx.dir, { v2: true, overlay, data: D2 });
+    try {
+      const note = await playPrologue(s.t, D2, { wait: suite.wait, shared: {}, args: {}, out: path.join(ctx.here, 'out', 'v2-chapters') });
+      // the page that was played is the one with both packs: it is served the tree's game.json and the stub's pack
+      const listed = await s.t.ev('fetch("data/game.json").then((r) => r.json()).then((g) => g.packs.map((p) => p.chapter).join(",")).catch((e) => "error: " + e)');
+      if (listed !== 'P,C1') throw new Error(`the page is served the packs ${listed}, not P,C1: the tree's game.json is not over the folder's own`);
+      const stub = await s.t.ev('fetch("data/story/C1.json").then((r) => r.json()).then((p) => p.chapter).catch((e) => "error: " + e)');
+      if (stub !== 'C1') throw new Error(`the page is not served the stub's pack (data/story/C1.json gives ${stub})`);
+      const errs = s.newErrors(); if (errs.length) throw new Error('console errors on the page: ' + errs.slice(0, 3).join(' | '));
+      return `P + C1 listed; ${String(note).split(':')[0]}`;
+    } finally { await s.close(); fs.rmSync(tree.tmp, { recursive: true, force: true }); }
+  }, { browser: false, timeout: 900000 });
+
+  suite.test('lift.chapters.data', 'the data checker passes on the stub\'s tree and names the row for each of four breaks of `begins` (design compiler-any-game, "The data checker\'s part")', async () => {
+    const tree = stubTree();
+    const run = (dir) => spawnSync(process.execPath, [CHECKER, '--content', dir], { encoding: 'utf8' });
+    const json = (dir, rel, fn) => { const f = path.join(dir, rel), o = JSON.parse(fs.readFileSync(f, 'utf8')); fn(o); fs.writeFileSync(f, JSON.stringify(o)); };
+    const strip = (v, flag) => { if (Array.isArray(v)) { for (let i = v.length - 1; i >= 0; i--) { if (v[i] && typeof v[i] === 'object' && v[i]['set-flag'] === flag) v.splice(i, 1); else strip(v[i], flag); } }
+      else if (v && typeof v === 'object') for (const x of Object.values(v)) strip(x, flag); };
+    try {
+      const ok = run(tree.content);
+      if (ok.status !== 0) throw new Error(`the data checker fails on the stub's tree: ${(ok.stdout + ok.stderr).split('\n').filter((l) => /FAIL|Error/.test(l)).slice(0, 4).join(' | ')}`);
+      const flag = JSON.parse(fs.readFileSync(path.join(tree.content, 'data', 'game.json'), 'utf8')).packs[1].begins;
+      const cases = [
+        ['data.begins.first', 'data/game.json', 'first pack', (d) => json(d, 'data/game.json', (o) => { o.packs[0].begins = flag; })],
+        ['data.begins.none', 'data/game.json', 'begins', (d) => json(d, 'data/game.json', (o) => { delete o.packs[1].begins; })],
+        ['data.begins.undeclared', 'Each pack', flag, (d) => json(d, 'data/story/P.json', (o) => { o.flags = o.flags.filter((f) => f !== flag); })],
+        ['data.begins.unset', 'Each pack', flag, (d) => json(d, 'data/story/P.json', (o) => { strip(o, flag); })],
+      ];
+      for (const [name, row, word, breakIt] of cases) {
+        const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'ck-begins-')); fs.cpSync(tree.content, tmp, { recursive: true, verbatimSymlinks: true });
+        try { breakIt(tmp); const r = run(tmp), out = r.stdout + r.stderr, lines = out.split('\n').filter((l) => l.includes(`[${row}]`));
+          if (r.status === 0) throw new Error(`${name}: with the break the data checker passes`);
+          if (!lines.some((l) => /begins/.test(l) && l.includes(word))) throw new Error(`${name}: the data checker fails without a line of the row "${row}" that says begins and "${word}": ${out.split('\n').filter((l) => /FAIL/.test(l)).slice(0, 3).join(' | ')}`);
+        } finally { fs.rmSync(tmp, { recursive: true, force: true }); }
+      }
+      return `passes on P + C1; ${cases.map((c) => c[0]).join(', ')} each named`;
+    } finally { fs.rmSync(tree.tmp, { recursive: true, force: true }); }
   }, { browser: false, timeout: 300000 });
 
   suite.test('lift.sample.play', 'the sample game built and played by keys in its own session, seven steps (design "The sample play-through")', async () => {

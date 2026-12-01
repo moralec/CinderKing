@@ -105,9 +105,11 @@ def load_vocab():
 
 
 def load_maps(content, extra_dirs=()):
-    """{map id: {"spots", "doors", "exits", "blocks", "zones", "source"}} from the map exports: any .tmj in the given folders
-    (--maps), then the game folder's own, <content>/data/maps/ (the installed one wins). A name missing from an installed map
-    is an error; from any other export, a warning (a gap)."""
+    """{map id: {"spots", "doors", "exits", "blocks", "zones", "cells", "source"}} from the map exports: any .tmj in the given
+    folders (--maps), then the game folder's own, <content>/data/maps/ (the installed one wins). A name missing from an
+    installed map is an error; from any other export, a warning (a gap). "cells": {name: (x, y)}, the cell a thing at
+    map#name stands on: a spot's own cell (the object's x and y divided by the map's tile size, rounded down, the engine's
+    rule in core/tiled.js), a door's `out` cell."""
     maps = {}
     installed = os.path.join(content, "data", "maps")
     for folder in [*extra_dirs, installed]:
@@ -117,13 +119,21 @@ def load_maps(content, extra_dirs=()):
             mid = next((x["value"] for x in t.get("properties", []) if x["name"] == "id"), None)
             if not mid:
                 continue
-            m = {"spots": set(), "doors": set(), "exits": set(), "blocks": set(), "zones": set(),
+            m = {"spots": set(), "doors": set(), "exits": set(), "blocks": set(), "zones": set(), "cells": {},
                  "source": os.path.relpath(p, content) if own else p, "tmj": True, "installed": own}
+            tw, th = t.get("tilewidth") or 16, t.get("tileheight") or t.get("tilewidth") or 16
             for layer in t.get("layers", []):
                 for o in layer.get("objects", []) if layer.get("type") == "objectgroup" else []:
                     key = {"spot": "spots", "door": "doors", "exit": "exits", "block": "blocks", "zone": "zones"}.get(o.get("type"))
                     if key:
                         m[key].add(o["name"])
+                    if key == "spots":
+                        m["cells"][o["name"]] = (int(o.get("x", 0) // tw), int(o.get("y", 0) // th))
+                    elif key == "doors":
+                        out = re.match(r"^\s*(\d+)\s*,\s*(\d+)\s*$", str(next((q.get("value") for q in o.get("properties") or []
+                                                                                   if q.get("name") == "out"), "")))
+                        if out:
+                            m["cells"].setdefault(o["name"], (int(out.group(1)), int(out.group(2))))
             maps[mid] = m
     return maps
 
@@ -515,9 +525,17 @@ class Emitter:
                 t["do"] = [{"fade": "in"}] + d
 
         flags_used = set()
+        patches = self.patches(st, gates)
         pack_tmp = {"places": st["places"], "talks": talks, "things": things, "scenes": scenes, "triggers": triggers,
                     "journal": journal, "gates": gates, "locks": locks, "lights": st["lights"], "encounters": encounters,
-                    "start": start}
+                    "start": start, "patches": patches}
+        if self.later:
+            # the mark: the chapter's `begins` flag on every entry the table of "The mark" names, when the lists are complete
+            # and before the used flags are collected. The first pack is never marked: its bytes cannot change
+            begins = self.begins()
+            if begins:
+                self.warnings += mark(pack_tmp, begins)
+                flags_used.add(begins)
         for when in _all_conditions(pack_tmp):
             p = conds.base(conds.parse(when)) if _parses(when) else None
             if p and p[0] == "flag":
@@ -544,7 +562,7 @@ class Emitter:
             "locks": locks,
             "doors": json.loads(json.dumps(st["doors"])),
             "lights": [dict(x) for x in st["lights"]],
-            "patches": self.patches(st, gates),
+            "patches": patches,
             "encounters": encounters,
             "texts": self.reader_books(),
         }
@@ -552,9 +570,27 @@ class Emitter:
         for d in st["doors"].values():
             if isinstance(d.get("line"), dict) and "new" in d["line"]:
                 self.new.append(("doors.*.line", d["line"]["new"]))
+        if self.later:
+            self.errors += later_stops(pack, self.b.earlier(self.chapter), self.maps, self.chapter)
         items = self.items()
         self.gaps += [f"deferred by the sheet (Scene {sn}) to {card}: \"{q}\"" for sn, q, card in self.c.defers]
         return pack, items
+
+    def begins(self):
+        """A later pack's `begins` flag, from the game's `packs`; None, with an error, when the entry has none or the flag is
+        not in story/flags.json."""
+        entry = self.b.packs[self.place]
+        flag = entry.get("begins")
+        gj = os.path.join(self.b.content, "data", "game.json")
+        if not isinstance(flag, str) or not flag:
+            self.errors.append(f"begins: chapter {self.chapter} is not the game's first pack and its entry in `packs` of {gj} has no "
+                               f"`begins`: name the flag that starts the chapter, as in {{ \"chapter\": \"{self.chapter}\", \"file\": "
+                               f"\"{entry.get('file')}\", \"begins\": \"<flag>\" }}. An earlier chapter's content sets it, with set-flag")
+            return None
+        if flag not in self.flags_registry:
+            self.errors.append(f"begins: the flag \"{flag}\" that begins chapter {self.chapter} ({gj}) is not in story/flags.json")
+            return None
+        return flag
 
     def from_of(self, src):
         """A pack's `from`. The first pack's holds the three fields; a later pack's holds them one level down, under its own
@@ -967,8 +1003,10 @@ class Emitter:
                     hosts += [made[(pid, w1[5:].strip())]] if (pid, w1[5:].strip()) in made else []
                 elif w1.startswith("when "):
                     hosts += [t for t in talks[pid] if key(t.get("when")) == w1[5:].strip()]
-            if len(sec.get("ask", "")) > 29:
-                self.errors.append(f"{P}: the answer \"{sec['ask']}\" is {len(sec['ask'])} letters, the box holds 29")
+            if not fit.reply_fits(sec.get("ask", ""), self.c.k):
+                # the old game's box, as every other reply: a warning in its own part of the report (RD4)
+                self.fit.append(f"{P}: by the old game's box the answer \"{sec['ask']}\" is too long ({len(sec['ask'])} letters, it "
+                                f"holds {(248 - fit.REPLY_X) // self.c.k['CW']})")
             if not hosts:
                 self.errors.append(f"{P}: no talk for \"in: {where}\"")
                 continue
@@ -1853,6 +1891,133 @@ def _scene_of_step(sh, qid, n):
     return None
 
 
+# --- chapters hand over: the mark, and the stops for a later pack (design compiler-any-game, "Chapters hand over") --------
+
+MARKED = ("places", "journal", "locks", "lights", "encounters", "triggers", "patches")   # lists whose entries take the flag in `when`
+
+
+def _marked(w, flag):
+    """(the condition with the flag, already there?, the flag is inside another form?)."""
+    lst = [] if w is None else [w] if isinstance(w, str) else list(w)
+    if flag in lst:
+        return w, True, False
+    odd = any(isinstance(c, str) and c != flag and re.search(r"(^|:)" + re.escape(flag) + r"$", c) for c in lst)
+    return (flag if not lst else [flag] + lst), False, odd
+
+
+def mark(pack, flag):
+    """Add a later pack's `begins` flag to every entry the table of "The mark" gives a place for it: each talk's `when`; the
+    `when` of each entry of places, journal, locks, lights, encounters, triggers and patches; a thing's `show` and the `when`
+    of each of its `says` entries. No condition becomes the flag; a string becomes [flag, string]; a list gets the flag first.
+    An entry that already has the flag (the condition is the flag, or a list with the flag as a member) is left as it is.
+    not:<flag>, or the flag inside another form, does not count: the entry still gets the mark, can then never be true, and
+    a warning says so. Replies, gates and the `if`s inside a script are not marked. The function does not know which lists
+    the engine reads first-true. Changes the pack's entries in place; returns the warnings."""
+    warns = []
+
+    def put(entry, key, path):
+        new, had, odd = _marked(entry.get(key), flag)
+        if had:
+            return
+        if odd:
+            warns.append(f"{path}.{key}: {json.dumps(entry.get(key))} names the chapter's own flag \"{flag}\" inside another "
+                         f"condition; with the mark it can never be true")
+        if key in entry:
+            entry[key] = new
+        else:
+            # the condition goes where `when` sits in a written entry: first
+            rest = dict(entry)
+            entry.clear()
+            entry[key] = new
+            entry.update(rest)
+    for pid, lst in (pack.get("talks") or {}).items():
+        for i, t in enumerate(lst):
+            put(t, "when", f"talks.{pid}[{i}]")
+    for key in MARKED:
+        for i, e in enumerate(pack.get(key) or []):
+            put(e, "when", f"{key}[{i}]")
+    for i, th in enumerate(pack.get("things") or []):
+        new, had, odd = _marked(th.get("show"), flag)
+        if not had:
+            if odd:
+                warns.append(f"things[{i}].show: {json.dumps(th.get('show'))} names the chapter's own flag \"{flag}\" inside "
+                             f"another condition; with the mark it can never be true")
+            if "show" in th:
+                th["show"] = new
+            else:
+                rest = dict(th)
+                th.clear()
+                for k, v in rest.items():
+                    if k == "says":
+                        th["show"] = new
+                    th[k] = v
+                th.setdefault("show", new)
+        for j, e in enumerate(th.get("says") or []):
+            put(e, "when", f"things[{i}].says[{j}]")
+    return warns
+
+
+def maps_used(pack):
+    """The maps a pack uses: named in a place, a thing, a trigger, a gate's `map`, a light, a lock, an encounter or a patch.
+    A gate's `to` does not count."""
+    out = set()
+    at = lambda ref: out.add(ref.split("#")[0]) if isinstance(ref, str) and "#" in ref else None
+    for p in pack.get("places") or []:
+        at(p.get("at"))
+    for t in pack.get("things") or []:
+        at(t.get("at"))
+    for lk in pack.get("locks") or []:
+        at(lk.get("door"))
+    for key in ("triggers", "gates", "lights", "encounters", "patches"):
+        out |= {e["map"] for e in pack.get(key) or [] if isinstance(e.get("map"), str)}
+    return out
+
+
+def later_stops(pack, earlier, maps, chapter):
+    """What a later pack may not have, because the engine would refuse the load or never reach the entry: [error].
+    earlier: the packs listed before it ([{"chapter", "file", "pack"}], sources.Sources.earlier); maps: load_maps()."""
+    E = []
+    cell = lambda ref: (ref.split("#")[0], (maps.get(ref.split("#")[0]) or {}).get("cells", {}).get(ref.split("#")[1])) \
+        if isinstance(ref, str) and "#" in ref else (None, None)
+    for e in earlier:
+        ep, where = e["pack"], f"{e['file']} (chapter {e['chapter']})"
+        # a gate cannot carry the mark (no "or" in a condition), and every gate of an exit must be open: D10
+        used = maps_used(ep)
+        for i, g in enumerate(pack.get("gates") or []):
+            if g.get("map") in used:
+                E.append(f"gates[{i}]: chapter {chapter} puts a gate on {g.get('map')}#{g.get('exit')}, a map {where} uses. A gate "
+                         f"cannot wait for its chapter: it would close the exit in the earlier chapter too. To close a way there, "
+                         f"use a blocking thing instead: a solid thing on the cell, with a `show`; the chapter's mark keeps it away "
+                         f"until the chapter begins (interim, RD7). A gate is allowed on a map no earlier pack uses")
+        # the first thing on a cell answers, and that is the earlier pack's: D11
+        taken = {}
+        for t in ep.get("things") or []:
+            m, c = cell(t.get("at"))
+            if c is not None:
+                taken.setdefault((m, c), t)
+        for i, t in enumerate(pack.get("things") or []):
+            m, c = cell(t.get("at"))
+            if c is not None and (m, c) in taken:
+                o = taken[(m, c)]
+                E.append(f"things[{i}]: \"{t.get('id')}\" at {t.get('at')} stands on the cell {c[0]},{c[1]} of {m}, where "
+                         f"\"{o.get('id')}\" of {where} stands (at {o.get('at')}). The first thing on a cell answers, so this one "
+                         f"never would: put it on a free cell")
+        # joined by key: a key an earlier pack has stops the load
+        for key in ("scenes", "quests", "texts", "doors"):
+            for k in pack.get(key) or {}:
+                if k in (ep.get(key) or {}):
+                    E.append(f"{key}: the key \"{k}\" is already in {where}: the engine joins `{key}` by key and stops the load on "
+                             f"a repeat. Use another key" + (" (a closed door's line for every door is the earlier chapter's)" if key == "doors" and k == "*" else ""))
+        # any list entry with an id: a repeated id stops the load
+        ids = {x["id"]: key for key, lst in ep.items() if isinstance(lst, list) for x in lst if isinstance(x, dict) and "id" in x}
+        for key, lst in pack.items():
+            for i, x in enumerate(lst if isinstance(lst, list) else []):
+                if isinstance(x, dict) and x.get("id") in ids:
+                    E.append(f"{key}[{i}]: the id \"{x['id']}\" is already an id of {where} (in `{ids[x['id']]}`): the engine stops the "
+                             f"load on a repeated id. Use another id")
+    return E
+
+
 # --- walking a pack ---------------------------------------------------------------------------------------------------
 
 def _scripts(pack):
@@ -1916,7 +2081,7 @@ def _all_conditions(pack):
             yield from norm(e.get("when"))
             for r in e.get("choice") or []:
                 yield from norm(r.get("when"))
-    for key in ("triggers", "journal", "locks", "lights", "encounters"):
+    for key in ("triggers", "journal", "locks", "lights", "encounters", "patches"):
         for e in pack.get(key) or []:
             yield from norm(e.get("when"))
     for g in pack.get("gates") or []:

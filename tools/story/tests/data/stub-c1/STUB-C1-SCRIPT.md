@@ -16,3 +16,14 @@ Pella has a small errand of her own, which only this chapter's pack holds.
 And one line for a quest the Prologue's pack holds, the crypt quest, at its second stage:
 
 *Brother Tobin keeps the cemetery east of the gate. Pella says he never sleeps.*
+
+And a line for the stub's own quest, while Pella waits:
+
+*Pella wants a word at the Kettle before I go east.*
+
+## Scene 2. After the road
+
+What the chapter gives a person the Prologue already has: a talk with no condition of its own, which only the chapter's
+mark keeps out of the Prologue.
+
+**Pella:** You took the east road, then. The Kettle is quieter without you, Rowan.

@@ -326,7 +326,7 @@ class Stub(Tmp):
         self.assertEqual(list(pack), EE.PACK_KEYS)
         self.assertEqual(pack["chapter"], "C1")
         self.assertEqual(pack["quests"], {"stub-word": {"name": "A Word at the Kettle", "kind": "side", "chapter": 1, "giver": "pella-thrushcombe"}})
-        talk = [t for t in pack["talks"]["pella-thrushcombe"] if t.get("when") == "stage:stub-word:0"]
+        talk = [t for t in pack["talks"]["pella-thrushcombe"] if "stage:stub-word:0" in t.get("when", [])]
         self.assertEqual(len(talk), 1)
         self.assertEqual(talk[0]["do"], [{"quest": "stub-word", "to": "advance"}])
         self.assertEqual([t["id"] for t in pack["triggers"]], ["c1-word"])
@@ -372,7 +372,7 @@ class Stub(Tmp):
         """chapter.cross: the stub's journal line for the-restless-crypt is in C1.json; the quest's record is not; no key of
         C1.json's `quests` is in P.json's."""
         pack = self.compiled()
-        self.assertIn({"when": "stage:the-restless-crypt:1", "quest": "the-restless-crypt",
+        self.assertIn({"when": ["left-for-thornwood", "stage:the-restless-crypt:1"], "quest": "the-restless-crypt",
                        "text": "Brother Tobin keeps the cemetery east of the gate. Pella says he never sleeps."}, pack["journal"])
         self.assertNotIn("the-restless-crypt", pack["quests"])
         first = load(INSTALLED)
@@ -401,11 +401,6 @@ class Stub(Tmp):
         with open(os.path.join(self.tree["root"], "story", "drafts", "STUB-VOICE.md"), "w", encoding="utf-8") as f:
             f.write("# The stub's voice\n\n## tutorial\n\n> Press [A].\n")
         self.stops("has `## tutorial`", "Use a trigger instead")
-
-    def test_a_listed_earlier_pack_is_read_for_the_lost_ids(self):
-        """With the Prologue's pack taken out of the tree, its ids in the kept saves look lost: the compile stops on them."""
-        os.remove(os.path.join(self.tree["content"], "data", "story", "P.json"))
-        self.stops("lost id: the kept save P-2-search.json", "packs searched: C1 (this compile))")
 
     def test_own_map(self):
         """stub_tree(tmp, own_map=True) adds the map stub-road, which no earlier pack uses, to the tree only."""

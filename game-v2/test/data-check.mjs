@@ -113,6 +113,19 @@ for (const [i, p] of (Array.isArray(G.packs) ? G.packs : []).entries()) {
   const lost = PACK_KEYS.filter((k) => !(k in d));
   check(!lost.length, `${p.file}: no ${lost.join(', ')}`, r);
 }
+// Chapters hand over (design docs/designs/compiler-any-game/design.md, "The data checker's part"): a later pack names the one flag
+// that begins it, and an earlier pack must both list that flag and set it somewhere. The first pack has no `begins`.
+{ const packs = Array.isArray(G.packs) ? G.packs : [], read = packs.map((p) => (isObj(p) && isStr(p.file) ? readRaw(p.file) : undefined));
+  // every set-flag of a pack, at any depth: each do, win, lose and else list, each choice branch, each scene, a gate's do
+  const sets = (v, out = new Set()) => { if (Array.isArray(v)) for (const x of v) sets(x, out);
+    else if (isObj(v)) { if (isStr(v['set-flag'])) out.add(v['set-flag']); for (const x of Object.values(v)) sets(x, out); } return out; };
+  for (const [i, p] of packs.entries()) { if (!isObj(p)) continue;
+    if (i === 0) { check(p.begins === undefined, `packs.0 (${p.chapter}) has "begins": the first pack begins the game and names no flag`, ROW.game); continue; }
+    if (!check(isStr(p.begins) && /^[a-z0-9][a-z0-9-]*$/.test(p.begins), `packs.${i} (${p.chapter}) has no "begins": a later pack names the one flag that begins it`, ROW.game)) continue;
+    const before = read.slice(0, i).filter(isObj);
+    check(before.some((d) => Array.isArray(d.flags) && d.flags.includes(p.begins)), `packs.${i} (${p.chapter}) begins on the flag "${p.begins}", which no earlier pack lists in its flags`, ROW.pack);
+    check(before.some((d) => sets(d).has(p.begins)), `packs.${i} (${p.chapter}) begins on the flag "${p.begins}", which no earlier pack sets (no set-flag with it): the chapter could never begin`, ROW.pack);
+  } }
 const CAST = isStr(F.cast) ? readRaw(F.cast) : undefined;
 if (isObj(CAST)) { const r = ROW.cast, fr = CAST.frame || {}, h = CAST.hero || {};
   check(CAST.cast === 1, `cast is ${JSON.stringify(CAST.cast)}, must be 1`, r);

@@ -5,7 +5,7 @@ the approved script, and writes the pack the engine loads. It takes any chapter 
 the game sources and the game folder. No folder outside them is opened.
 
 Designs: `docs/designs/script-compiler/DESIGN.md` (the sheet, quotes, coverage) and
-`docs/designs/compiler-any-game/design.md` (any game and chapter; phases 0 to 3 are built).
+`docs/designs/compiler-any-game/design.md` (any game and chapter; phases 0 to 4a are built).
 
 ## The command
 
@@ -165,8 +165,47 @@ because of how the engine joins packs:
 *   its `start` is `[]`: the engine runs the first pack's only. A setup `start`, or an `intro` or `tutorial` of its `voice`
     draft, stops the compile; use a trigger instead, or the gate that sets the chapter's flag.
 
-The mark that keeps a later chapter's entries out of the earlier one (the `begins` flag added to each entry) is phase 4a
-of the design and is not built yet.
+### What `begins` does
+
+A later chapter names one flag in its line of `packs`: `"begins": "left-for-thornwood"`. It is true from the moment that
+chapter starts, for ever (the engine has no verb to clear a flag). The first pack has none.
+
+*   **Nothing new sets it.** An earlier chapter's content does, with `set-flag` (the Prologue's east gate sets
+    `left-for-thornwood` after the Chapter 1 cover). The flag must be in `story/flags.json`. The data checker
+    (`game-v2/test/data-check.mjs`) refuses a `begins` on the first pack, a later pack without one, and a flag that no
+    earlier pack lists and sets.
+*   **The mark.** The compiler adds the flag to every entry of the later pack that has a condition to carry it, so that
+    nothing of the chapter shows before it begins:
+
+    | Part of the pack | The flag goes into |
+    |---|---|
+    | a person's `talks`; `places`, `journal`, `locks`, `lights`, `encounters`, `triggers`, `patches` | each entry's `when` |
+    | `things` | `show`, and the `when` of each `says` entry (before the flag the thing is not drawn, not solid, and A does nothing) |
+    | a talk's `replies`, the `if`s inside a script | nowhere: they are reached only through a marked entry |
+    | `gates` | nowhere: a gate cannot carry it (see the stops) |
+
+    No condition becomes the flag; a string becomes `[flag, string]`; a list gets the flag first. An entry that already has
+    the flag is left alone. An entry that names `not:<flag>` gets the mark too, can then never be true, and the report warns.
+*   **Which entry answers.** Where two chapters give the same person, door, map or quest something, the later chapter's
+    entry is meant to win when its condition holds, and the earlier one's to answer otherwise. That needs the engine to try
+    later packs first in six lists (`talks`, `places`, `journal`, `locks`, `lights`, `encounters`): the card V2LP
+    (`sprints/cards/v2-later-first/`). Until it has landed the earlier pack's entry still answers first.
+
+### The stops for a later pack, and what to do at each
+
+| The compile stops on | Why | What to do |
+|---|---|---|
+| a chapter not listed in `packs` | its place among the packs is not known | add the line the message prints |
+| no `begins`, or a flag not in `story/flags.json` | nothing would keep the chapter out of the earlier one | name the flag in `packs`; add it to `story/flags.json` |
+| a setup `start`, or an `intro` or `tutorial` of the `voice` draft | the engine runs the first pack's `start` only | use a trigger, or the gate that sets the flag |
+| a gate on a map an earlier pack uses | every gate of an exit must be open, and a gate cannot wait for its chapter: it would close the exit in the earlier chapter too | **the interim way to close a road** (RD7): a solid thing on the cell, with a `show`; the mark keeps it away until the chapter begins. It blocks one cell, not a whole exit. A gate is allowed on a map no earlier pack uses |
+| a thing on a cell where an earlier pack's thing stands (cells are compared, not spot names) | the first thing on a cell answers, and that is the earlier pack's | put it on a free cell. A later chapter cannot change what an earlier thing says |
+| a key of `scenes`, `quests`, `texts` or `doors` an earlier pack has (the door key `*` among them) | the engine joins these by key and stops the load on a repeat | use another key |
+| the `id` of a thing, trigger or patch an earlier pack has | the engine stops the load on a repeated id | use another id |
+| an earlier listed pack whose file is missing | the stops above read it | install the earlier chapter's pack first |
+
+Nothing checks a door added to an earlier chapter's map for a later chapter's room: it is open at once, and the room is
+empty until the flag is set. Do not add one before the chapter is wired.
 
 ## How to install a pack
 
@@ -187,6 +226,8 @@ python3 tools/story/tests/stub.py <scratch>             # the stub Chapter 1: bu
 node tools/story/tests/load_packs.mjs game-v2 <scratch>/content   # both packs through the engine's own loader
 ```
 
+*   **The mark and the stops** (`test_begins.py`): the mark function on a hand-made pack with entries of every list, and each
+    stop on the stub. The suite adds `lift.chapters.saves`, `lift.chapters.play` and `lift.chapters.data`.
 *   **The byte gate** (`test_gate.py`): the Prologue compiled into a scratch folder is the committed
     `game-v2/data/story/P.json` and `items.P.json`, byte for byte, with `HOME` set to an empty folder. The suite runs it as
     `lift.compiler.gate`, and all the unit tests as `lift.compiler.unit`.

@@ -47,7 +47,7 @@ def _dump(path, obj):
 
 def stub_tree(tmp, own_map=False):
     """Build the scratch tree under *tmp*: {"root", "content", "out"}. own_map: the tree also gets the map `stub-road` (a
-    copy of the sample game's yard), which no earlier pack uses."""
+    copy of the sample game's yard with an exit `east` added), which no earlier pack uses."""
     root, content, out = (os.path.join(tmp, x) for x in ("root", "content", "out"))
     story = os.path.join(root, "story")
     os.makedirs(story)
@@ -84,6 +84,10 @@ def stub_tree(tmp, own_map=False):
         for p in yard.get("properties", []):
             if p["name"] == "id":
                 p["value"] = OWN_MAP
+        # an exit of its own, so that a gate can be written on it (the compile reads only a map's object names and cells)
+        objects = next(l for l in yard["layers"] if l.get("type") == "objectgroup")["objects"]
+        objects.append({"id": max(o.get("id", 0) for o in objects) + 1, "name": "east", "type": "exit", "x": 0, "y": 0,
+                        "width": yard.get("tilewidth", 16), "height": yard.get("tileheight", 16), "rotation": 0, "visible": True})
         _dump(os.path.join(content, "data", "maps", OWN_MAP + ".tmj"), yard)
         game["maps"].append(OWN_MAP)
     _dump(gj, game)
