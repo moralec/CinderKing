@@ -24,6 +24,34 @@ def have_build(path):
     return os.path.exists(os.path.join(path, "data", "world.json")) and os.path.exists(os.path.join(path, "js", "talkbox.js"))
 
 
+def scratch_root(tmp):
+    """A scratch copy of the game sources under *tmp*: story/ (without its art) copied, so that a test may change a draft or
+    the sheet; game-v2 and tools are links, because the compiler still looks for the game's data under its --root."""
+    root = os.path.join(tmp, "root")
+    shutil.copytree(os.path.join(ROOT, "story"), os.path.join(root, "story"), ignore=shutil.ignore_patterns("art"))
+    for name in ("game-v2", "tools"):
+        os.symlink(os.path.join(ROOT, name), os.path.join(root, name))
+    return root
+
+
+def run_compile(out, chapter="P", root=None, more=(), env=None):
+    """The compiler as a subprocess, as a person runs it: the finished process (returncode, stdout, stderr)."""
+    cmd = [sys.executable, os.path.join(STORY, "compile.py"), chapter, "--emit", "engine", "--out", out]
+    if root:
+        cmd += ["--root", root]
+    return subprocess.run(cmd + list(more), capture_output=True, text=True, env=env, timeout=120)
+
+
+def edit(path, old, new, count=1):
+    """Replace *old* by *new* in a scratch file; the text must be there."""
+    with open(path, encoding="utf-8") as f:
+        text = f.read()
+    if old not in text:
+        raise AssertionError(f"{path}: no {old!r} to change")
+    with open(path, "w", encoding="utf-8") as f:
+        f.write(text.replace(old, new, count))
+
+
 # Runs the build's js/talkbox.js in node with stubs for Phaser, and calls Talk.draw on each page: the box height
 # (fillRoundedRect), whether the face was drawn (add.image) and the rows (add.text). The code measured is the game's own.
 _HARNESS = r"""

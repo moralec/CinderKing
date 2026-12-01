@@ -10,6 +10,10 @@
 //   lift.sample.data      the data checker passes on the sample game, and fails, naming the row, on a copy with one row broken
 //   lift.sample.play      the sample game built into a temporary folder and played by keys in its own browser session, seven steps.
 //                         Waits while tools/build.mjs does not exist (due from Phase 1.2).
+//   lift.compiler.gate    the byte gate (design docs/designs/compiler-any-game/design.md, G5): the Prologue compiled into a scratch
+//                         folder is the committed pack and items file, byte for byte (tools/story/tests/test_gate.py). Waits while
+//                         the old build is not on the machine.
+//   lift.compiler.unit    the story compiler's unit tests (`python3 -m unittest` in tools/story/tests)
 //
 // The allow-list of the boundary check, tests/boundary-allow.txt: one line each, `word, file, reason` (file from the repository root);
 // empty lines and lines starting with # are skipped. A line that matches nothing fails the check.
@@ -128,6 +132,11 @@ export default function (suite, ctx) {
   const ROOT = path.resolve(ctx.here, '..'), SAVES = path.join(ctx.here, 'saves'), ALLOW = path.join(ctx.here, 'boundary-allow.txt');
   const SAMPLE = path.join(ROOT, 'game-v2', 'test', 'sample-game'), CHECKER = path.join(ROOT, 'game-v2', 'test', 'data-check.mjs');
   const BUILD = path.join(ROOT, 'tools', 'build.mjs');
+  const PYTESTS = path.join(ROOT, 'tools', 'story', 'tests');
+  /** `python3 -m unittest [module]` in the compiler's tests folder: { ok, last, tail } (unittest writes its result to stderr) */
+  const unittest = (...mod) => { const r = spawnSync('python3', ['-m', 'unittest', ...mod], { cwd: PYTESTS, encoding: 'utf8', timeout: 280000 });
+    const lines = ((r.stderr || '') + (r.stdout || '')).trim().split('\n');
+    return { ok: r.status === 0, last: lines[lines.length - 1] || '', ran: lines.find((l) => /^Ran \d+ test/.test(l)) || '', tail: lines.filter((l) => /^(FAIL|ERROR):|Error\b/.test(l)).slice(0, 4).join(' | ') }; };
 
   suite.test('lift.boundary', 'no game name in the engine: CinderKing\'s and the sample game\'s words, outside comments (design "The boundary check")', async () => {
     selfCheck();
@@ -202,6 +211,19 @@ export default function (suite, ctx) {
       } finally { fs.rmSync(tmp, { recursive: true, force: true }); }
     }
     return `passes; ${cases.length} broken rows each named; the engine's own pictures come from the engine`;
+  }, { browser: false, timeout: 300000 });
+
+  suite.test('lift.compiler.gate', 'the byte gate: the Prologue compiles to the committed pack and items, byte for byte (design compiler-any-game, G5)', async () => {
+    const r = unittest('test_gate');
+    if (!r.ok) throw new Error(`the byte gate fails: ${r.tail || r.last}`);
+    if (/^OK \(skipped=\d+\)/.test(r.last)) suite.wait('until the old build is on this machine (the compile still reads it; phase 2 of compiler-any-game ends that)');
+    return `${r.ran}: P.json and items.P.json are the committed bytes`;
+  }, { browser: false, timeout: 300000 });
+
+  suite.test('lift.compiler.unit', 'the story compiler\'s unit tests pass (python3 -m unittest in tools/story/tests)', async () => {
+    const r = unittest();
+    if (!r.ok) throw new Error(`the compiler's unit tests fail: ${r.tail || r.last}`);
+    return `${r.ran}; ${r.last}`;
   }, { browser: false, timeout: 300000 });
 
   suite.test('lift.sample.play', 'the sample game built and played by keys in its own session, seven steps (design "The sample play-through")', async () => {
