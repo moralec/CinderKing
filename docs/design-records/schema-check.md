@@ -1,12 +1,12 @@
 ---
 design: schema-check
-status: in-review
+status: approved
 review: docs/designs/schema-check/review-1.md
-approved-by:
-approved-on:
-approval-quote:
 opened-on: 2026-12-01
 needs-design-because: 1. a new module (game-v2/core/schema-check.js), 2. a changed data shape something else reads (loadContent gains options and content.warnings; window.__game.warnings; schema.json gains the condition form in-chapter), 3. crosses the engine/game boundary for every later game (what the loader accepts)
+approved-by: operator
+approved-on: 2026-12-01
+approval-quote: "Approve and gate-off. I want you to work until the end unsupervised."
 ---
 
 # R2: the engine checks a game's data against the schema when it loads

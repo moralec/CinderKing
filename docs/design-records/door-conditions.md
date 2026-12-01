@@ -1,12 +1,12 @@
 ---
 design: door-conditions
-status: in-review
+status: approved
 review: docs/designs/door-conditions/review-1.md
-approved-by: null
-approved-on: null
-approval-quote: null
 opened-on: 2026-12-01
 needs-design-because: 2. a changed data shape something else reads (new properties on the map file's door, exit and block objects, read by the engine, the story compiler, the suite's map reader and data check, and the sample game's map writer)
+approved-by: operator
+approved-on: 2026-12-01
+approval-quote: "Approve and gate-off. I want you to work until the end unsupervised."
 ---
 
 # R3: doors, exits and blocks that open on a condition, written in the map

@@ -1,12 +1,12 @@
 ---
 design: behaviour-pieces
-status: in-review
+status: approved
 review: docs/designs/behaviour-pieces/review-1.md
-approved-by: null
-approved-on: null
-approval-quote: null
 opened-on: 2026-12-01
 needs-design-because: 1. new modules (tools/story/pieces.py, game-v2/core/wander.js, systems/people.js, systems/converse.js) and 2. a changed data shape something else reads (a kind's `is` and `sprite_used`, the keepsakes table's `title`, a place's `face` and `walk`, cast.json `wander`; read by the story compiler, the engine and the data checker)
+approved-by: operator
+approved-on: 2026-12-01
+approval-quote: "Approve and gate-off. I want you to work until the end unsupervised."
 ---
 
 # R4a and R4b: behaviours as pieces (containers, then people)
