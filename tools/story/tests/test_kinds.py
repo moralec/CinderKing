@@ -114,7 +114,7 @@ class Stops(unittest.TestCase):
         self.assertEqual(kinds.validate(good), [])
         self.assertEqual(kinds.load(os.path.join(self.root, "nowhere")), {})          # a game with no kinds file has no kinds
         for change, want in ((lambda L: L["chest"].update(once=True), "chest: a kind is `once`"),
-                             (lambda L: L["chest"].pop("who"), "chest: a kind with `once` or `loot` needs `who`"),
+                             (lambda L: L["chest"].pop("who"), "chest: a kind with `once` or `is` needs `who`"),
                              (lambda L: L["empty"].update(colour="red"), 'empty: unknown field "colour"'),
                              (lambda L: L["empty"].update(solid="yes"), "empty.solid: expected true or false")):
             d = json.loads(json.dumps(good))
@@ -124,6 +124,55 @@ class Stops(unittest.TestCase):
                 self.assertEqual(len(errs), 1, errs)
                 self.assertIn(want, errs[0])
         self.assertTrue(kinds.validate({"list": {}}))
+
+    def test_the_pieces(self):
+        """kinds.is (behaviour-pieces D2): `is` names a piece; an unknown name, the old `loot` and `is` with `once` are refused."""
+        good = load(os.path.join(GOLDEN, "story", "kinds.json"))
+        self.assertEqual(kinds.load(GOLDEN)["chest"]["is"], "container")
+        for change, want in ((lambda L: L["chest"].update({"is": "vault"}), 'chest.is: no piece "vault" (the pieces: container)'),
+                             (lambda L: L["chest"].update({"is": True}), "chest.is: expected a text"),
+                             (lambda L: (L["chest"].pop("is"), L["chest"].update(loot=True)),
+                              'chest: `loot` is now written "is": "container"'),
+                             (lambda L: L["empty"].update({"is": "container"}), "empty: a kind is `once` (said once, then used) or `is` a piece"),
+                             (lambda L: L["chest"].update(sprite_used=""), "chest.sprite_used: expected a text")):
+            d = json.loads(json.dumps(good))
+            change(d["list"])
+            errs = kinds.validate(d)
+            with self.subTest(want=want):
+                self.assertEqual(len(errs), 1, errs)
+                self.assertIn(want, errs[0])
+
+    def test_an_old_loot_kind_stops_the_compile(self):
+        """kinds.loot-refused: a kinds file with `"loot": true` stops the containers reader, naming the new form."""
+        helpers.edit(os.path.join(self.root, "story", "kinds.json"), '"is": "container"', '"loot": true')
+        things, errors, _, _ = containers(self.root)
+        self.assertEqual(things, [])
+        self.assertEqual(len(errors), 1, errors)
+        self.assertIn('containers: story/kinds.json: chest: `loot` is now written "is": "container"', errors[0])
+
+    def test_an_own_loot_line_is_refused(self):
+        """kinds.own-loot: an entry's own `loot:` line is refused with its new form; its own `is:` must name a piece."""
+        self.draft("kind: chest\ntitle: THE GOLDEN CHEST", "kind: chest\nloot: yes\ntitle: THE GOLDEN CHEST")
+        _, errors, _, _ = containers(self.root)
+        self.assertEqual(len(errors), 1, errors)
+        self.assertIn('section "golden-chest": `loot` is now written "is": "container"', errors[0])
+        self.draft("loot: yes", "is: vault")
+        _, errors, _, _ = containers(self.root)
+        self.assertEqual(len(errors), 1, errors)
+        self.assertIn('section "golden-chest": `is:` names no piece "vault"', errors[0])
+
+    def test_sprite_used(self):
+        """kinds.sprite-used: a kind's opened picture is copied onto the thing, after its sprite; the says do not change."""
+        helpers.edit(os.path.join(self.root, "story", "kinds.json"), '"sprite": "containers:box",',
+                     '"sprite": "containers:box", "sprite_used": "containers:box-open",')
+        things, errors, _, _ = containers(self.root)
+        self.assertEqual(errors, [])
+        by = {t["id"]: t for t in things}
+        self.assertEqual(list(by["golden-chest"])[:4], ["id", "at", "sprite", "sprite_used"])
+        self.assertEqual(by["golden-chest"]["sprite_used"], "containers:box-open")
+        want = {t["id"]: t for t in load(os.path.join(GOLDEN, "expected.json"))}
+        self.assertEqual(by["golden-chest"]["says"], want["golden-chest"]["says"])
+        self.assertNotIn("sprite_used", by["plain-barrel"])
 
 
 class Prologue(unittest.TestCase):

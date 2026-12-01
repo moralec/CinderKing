@@ -25,6 +25,7 @@ import re
 
 import conds
 import fit
+import pieces
 from sheet import DELETE
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -37,6 +38,8 @@ PACK_KEYS = ["pack", "chapter", "title", "from", "flags", "start", "places", "ta
 # kinds, the pages) is written once, in the engine's schema file; load_schema() reads it. One path, found from this tool's place.
 SCHEMA = os.path.join(ROOT, "game-v2", "core", "schema.json")
 SCHEMA_PARTS = ("commands", "conditions", "triggers", "objects", "pages")
+# the keepsakes table's Title column (counted from 0; the 12th, after the id): a container's loot screen title (behaviour-pieces D4)
+KS_TITLE = 11
 
 
 class Ref:
@@ -711,10 +714,11 @@ class Emitter:
             if name in taken:
                 continue
             tid, at = prefix + name, self.at(f"{cs['map']}#{name}", P + ".at")
-            seen, beaten = "searched-" + tid, "beaten-" + tid
+            seen, beaten = pieces.searched_flag(tid), "beaten-" + tid
             look = list(sec["lines"])
             self.new += [(f"things.{tid}.look[{i}]", x) for i, x in enumerate(look)]
-            say = [{"if": ["not:" + seen], "do": [{"say": look, "who": self.hero, "mood": sec.get("mood", "calm")},
+            mood = sec.get("mood", "calm")
+            say = [{"if": ["not:" + seen], "do": [{"say": look, "who": self.hero, "mood": mood},
                                                   {"set-flag": seen}]}] if look else []
             if sec.get("foe"):
                 fight = {"battle": sec["foe"], "backdrop": cs["backdrop"], "win": [{"set-flag": beaten}]}
@@ -727,9 +731,8 @@ class Emitter:
             elif sec.get("title"):
                 items = sec.get("items", "").split()
                 self.new.append((f"things.{tid}.loot.title", sec["title"]))
-                th = {"id": tid, "at": at, "says": [{"when": ["not:used:" + tid],
-                                                     "do": say + [{"open": "loot", "with": {"id": tid, "title": sec["title"],
-                                                                                           "items": items}}]}]}
+                # a container (behaviour-pieces D1): its look, then the loot screen
+                th = {"id": tid, "at": at, "says": [pieces.container_entry(tid, look, self.hero, mood, sec["title"], items, [])]}
                 self.became(0, f"the object {tid} at {at}: the loot screen {sec['title']} ({', '.join(items) or 'empty'})")
             else:
                 self.errors.append(f"{P}: a section needs `- foe:` or `- title:`")
@@ -1341,9 +1344,10 @@ class Emitter:
         return out
 
     def keepsake_rows(self):
-        """The drafts file's keepsakes table (| # | Name | Where | desc | use_note | Sells | ... | id |) as [(id, name, desc,
+        """The drafts file's keepsakes table (| # | Name | Where | desc | use_note | Sells | ... | id | Title |) as [(id, name, desc,
         use_note)]; [] with no the setup's "keepsakes" or no file (an error). The id is the table's 11th column (fixed ids: never
-        made from the name); a row with none, and an id two rows share, are errors."""
+        made from the name); a row with none, and an id two rows share, are errors. The 12th, Title, is the loot screen's title of
+        a keepsake found in a container (needed for one)."""
         ks = self.st.get("keepsakes")
         if not ks:
             return []
@@ -1374,9 +1378,12 @@ class Emitter:
             # the 7th column (29 Nov): what Rowan thinks as he picks it up; the card keeps `desc` in the world's voice
             self._ks_look[slug] = cells[6] if len(cells) >= 7 and cells[6] else cells[3]
             # 8th-10th (29 Nov, KEEPSAKES-V2): the container it is found in, its XP, the quest it starts
-            self._ks_more[slug] = {"container": cells[7] if len(cells) >= 8 else "", "where": cells[2],
+            # the 12th, after the id (1 Dec, behaviour-pieces D4): the loot screen's title, text kept in data as both North Stars do
+            self._ks_more[slug] = {"container": cells[7] if len(cells) >= 8 else "",
                                    "xp": int(cells[8]) if len(cells) >= 9 and cells[8].isdigit() else 0,
-                                   "quest": cells[9] if len(cells) >= 10 else ""}
+                                   "quest": cells[9] if len(cells) >= 10 else "",
+                                   "title": cells[KS_TITLE] if len(cells) > KS_TITLE else "",
+                                   "row": f"row {cells[0]} ({cells[1]})"}
         # `## quest <id>` sections: a quest a keepsake starts ({name, giver, journal, done}); `## teach <flag>`: the one how-to
         # for containers, a game message after the first search, once (its `> ` line; KEEPSAKES-V2, approved 29 Nov)
         self._ks_quests, q, teach = {}, None, None
@@ -1487,11 +1494,14 @@ class Emitter:
                 # Since card V2OP it opens on the loot screen (the author: "we need the loot screen to take things from a barrel or
                 # crate"): no once, so B loses nothing; pages/loot.js marks the thing used when it is emptied, which ends the entry.
                 c = more["container"]
-                # its title: the table's Where, its first words ("a feed sack by the barn door" -> THE FEED SACK)
-                noun = re.split(r" by | near | in | at | \(", re.sub(r"^(the|a|an) ", "", more.get("where", "").lower()))[0].strip()
-                title = ("THE " + noun.upper()) if noun else "THE BARREL"
+                # its title: the table's Title column (behaviour-pieces D4; it was made from the Where column's English until 1 Dec)
+                title = more.get("title")
+                if not title:
+                    self.errors.append(f"keepsakes: {ks['file']}, {more.get('row', slug)}: a keepsake found in a container needs the "
+                                       f"loot screen's title in the table's Title column (column {KS_TITLE + 1}, after the id)")
+                    continue
                 self.new.append((f"things.{tid}.loot.title", title))
-                seen = f"searched-{tid}"
+                seen = pieces.searched_flag(tid)
                 found = [{"give": [], "xp": more["xp"]}] if more.get("xp") else []
                 if more.get("quest"):
                     found += [{"quest": more["quest"], "to": "on"}, {"quest": more["quest"], "to": "advance"}]
@@ -1499,13 +1509,11 @@ class Emitter:
                 if tch:
                     found.append({"if": ["not:" + tch["flag"]], "do": [{"say": [tch["line"]]}, {"set-flag": tch["flag"]}]})
                     self.new.append((f"things.{tid}.teach", tch["line"]))
-                do = [{"if": ["not:" + seen], "do": [{"say": [look], "who": self.hero, "mood": "calm"}, {"set-flag": seen}]},
-                      {"open": "loot", "with": {"id": tid, "title": title, "items": [slug]}}]
-                if found:
-                    do.append({"if": ["used:" + tid], "do": found})
                 self._ks_flags = getattr(self, "_ks_flags", []) + [seen]
+                # a container (behaviour-pieces D1): the look, the loot screen, and what is found on the visit that empties it
+                entry = pieces.container_entry(tid, [look], self.hero, "calm", title, [slug], found)
                 th = {"id": tid, "at": self.at(f"{ks['map']}#{spot}", f"keepsakes.{slug}.at"), "sprite": f"containers:{c}",
-                      "sprite_used": f"containers:{c}-open", "says": [{"when": ["not:used:" + tid], "do": do}]}
+                      "sprite_used": f"containers:{c}-open", "says": [entry]}
                 if c == "painted":   # a container already drawn on the map (the barrel by Rowan's house): no picture of its own
                     del th["sprite"], th["sprite_used"]
                 out.append(th)
@@ -1521,9 +1529,10 @@ class Emitter:
         `sprite:`, `solid:`, `who:`) wins. Two shapes:
           - a kind with `once`: {id, at, show: [not:used:<id>], says: [{once, do: [{say: [line], who, mood}]}]}: the line is said
             once, then the thing is used (no arrow)
-          - a kind with `loot`: the entry has `title:` and may have `items:`; {id, at, says: [{when: [not:used:<id>], do: [the look,
-            said once (flag searched-<id>), then {open: loot, with: {id, title, items}}]}]}: the loot screen marks it used when
-            it is emptied
+          - a kind that `is` a "container" (behaviour-pieces D2): the entry has `title:` and may have `items:`; {id, at, says:
+            [pieces.container_entry: {when: [not:used:<id>], do: [the look, said once (flag searched-<id>), then {open: loot,
+            with: {id, title, items}}]}]}: the loot screen marks it used when it is emptied
+        A kind's `sprite_used` (the picture once used) is copied onto the thing after its `sprite`.
         An unknown kind stops the compile and names the file and the section."""
         cs = self.st.get("containers")
         if not cs:
@@ -1543,7 +1552,7 @@ class Emitter:
         groups, cur = {}, None
         for ln in lines:
             m = re.match(r"^##\s+([a-z0-9-]+)\s*$", ln)
-            f = re.match(r"^(at|kind|title|items|who|mood|once|sprite|solid|loot):(.*)$", ln)
+            f = re.match(r"^(at|kind|title|items|who|mood|once|sprite|sprite_used|solid|is|loot):(.*)$", ln)
             if m:
                 cur = groups.setdefault(m.group(1), {"at": None, "lines": [], "own": {}})
             elif ln.startswith("#"):
@@ -1570,14 +1579,15 @@ class Emitter:
                 self.errors.append(f"{P}: {here}: no kind \"{g['kind']}\" in story/kinds.json (the game's kinds: "
                                    f"{', '.join(known) or 'none'})")
                 continue
-            if not (k.get("once") or k.get("loot")) or not k.get("who"):
-                self.errors.append(f"{P}: {here}: the kind \"{g['kind']}\" is neither `once` nor `loot`, or has no `who`: "
-                                   f"it says nothing a container can be written from")
+            box = k.get("is") == kinds.CONTAINER
+            if not (k.get("once") or box) or not k.get("who"):
+                self.errors.append(f"{P}: {here}: the kind \"{g['kind']}\" is neither `once` nor `is: {kinds.CONTAINER}`, or has "
+                                   f"no `who`: it says nothing a container can be written from")
                 continue
             if not g["at"] or len(g["lines"]) != 1:
                 self.errors.append(f"{P}: needs an `at:` and exactly one `> ` line")
                 continue
-            if k.get("loot") and not g.get("title"):
+            if box and not g.get("title"):
                 self.errors.append(f"{P}: {here}: a thing of the kind \"{g['kind']}\" opens the loot screen and needs a `title:` line")
                 continue
             mid, spot = g["at"].split("#")
@@ -1587,16 +1597,16 @@ class Emitter:
             line, th = g["lines"][0], {"id": tid, "at": self.at(g["at"], f"{P}.at")}
             if k.get("sprite"):
                 th["sprite"] = k["sprite"]
-            if k.get("loot"):
-                # the shape of a painted container on the loot screen (cellar()): the look the first time only, then the screen
-                seen, items = "searched-" + tid, (g.get("items") or "").split()
+            if k.get("sprite_used"):
+                th["sprite_used"] = k["sprite_used"]
+            if box:
+                # a container (behaviour-pieces D1): the look the first time only, then the loot screen
+                items = (g.get("items") or "").split()
                 if "solid" in k:
                     th["solid"] = k["solid"]
                 self.new.append((f"things.{tid}.look[0]", line))
                 self.new.append((f"things.{tid}.loot.title", g["title"]))
-                th["says"] = [{"when": ["not:used:" + tid],
-                               "do": [{"if": ["not:" + seen], "do": [{"say": [line], "who": k["who"], "mood": k["mood"]}, {"set-flag": seen}]},
-                                      {"open": "loot", "with": {"id": tid, "title": g["title"], "items": items}}]}]
+                th["says"] = [pieces.container_entry(tid, [line], k["who"], k["mood"], g["title"], items, [])]
                 self.became(0, f"the object {tid} at {th['at']} (kind {g['kind']}): the loot screen {g['title']} ({', '.join(items) or 'empty'})")
             else:
                 self.new.append((f"things.{tid}.says[0].do[0]", line))
