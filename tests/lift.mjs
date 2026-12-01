@@ -8,8 +8,22 @@
 //                         readSave: nothing dropped, and the state equal to the file's but for the time stamp
 //   lift.saves.load       each kept save loaded in the browser through the hook: the map and the hero's cell are the file's
 //   lift.sample.data      the data checker passes on the sample game, and fails, naming the row, on a copy with one row broken
+//   lift.sample.compile   the sample game compiled from its sources (tools/story/tests/sample-game) is its committed pack
+//                         (game-v2/test/sample-game/data/story/S.json), byte for byte
 //   lift.sample.play      the sample game built into a temporary folder and played by keys in its own browser session, seven steps.
 //                         Waits while tools/build.mjs does not exist (due from Phase 1.2).
+//   lift.boundary.compiler  the same check on the story compiler (tools/story/*.py; design compiler-any-game, G7): a # comment and a
+//                         docstring are blanked, every other string is searched. And on the schema file, game-v2/core/schema.json
+//   lift.compiler.gate    the byte gate (design docs/designs/compiler-any-game/design.md, G5): the Prologue compiled into a scratch
+//                         folder is the committed pack and items file, byte for byte (tools/story/tests/test_gate.py), with no old
+//                         build of the game on the machine
+//   lift.compiler.unit    the story compiler's unit tests (`python3 -m unittest` in tools/story/tests)
+//   lift.chapters.saves   chapters hand over (design compiler-any-game, G11): with the stub Chapter 1 compiled and listed in a scratch
+//                         tree (tools/story/tests/stub.py), the two packs load through the engine's loader and the eight kept saves
+//                         read with nothing dropped
+//   lift.chapters.play    the Prologue play-through (tests/play.mjs) in its own session, with the tree's data/game.json and
+//                         data/story/C1.json served over the game folder's own: the later chapter does not leak into the Prologue
+//   lift.chapters.data    the data checker passes on the tree, and names the row for each of four breaks of a pack's `begins`
 //
 // The allow-list of the boundary check, tests/boundary-allow.txt: one line each, `word, file, reason` (file from the repository root);
 // empty lines and lines starting with # are skipped. A line that matches nothing fails the check.
@@ -18,7 +32,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { execFileSync, spawnSync } from 'node:child_process';
 import { pathToFileURL } from 'node:url';
-import { KEPT } from './play.mjs';
+import { KEPT, playPrologue } from './play.mjs';
 import { Session, sleep } from './lib/harness.mjs';
 import { loadV2, resolve } from './lib/v2data.mjs';
 import { pos, idle, walkTo, faceTo, readTalk } from './lib/v2play.mjs';
@@ -36,11 +50,39 @@ const ZONE_WALKS = 120;     // walks across the zone before no fight counts as a
  *  `//` inside a string is not taken for a comment (the pattern of game-v2/test/data-check.mjs, with template strings added) */
 export function blankComments(src, kind = 'js') {
   if (kind === 'json') return src;
+  if (kind === 'py') return blankPython(src);
   if (kind === 'html') return src.replace(/<!--[\s\S]*?-->/g, (c) => c.replace(/[^\n]/g, ' '));
   return src.replace(/\/\/[^\n]*|\/\*[\s\S]*?\*\/|'(?:[^'\\\n]|\\.)*'|"(?:[^"\\\n]|\\.)*"|`(?:[^`\\]|\\.)*`/g,
     (c) => (c[0] === '/' ? c.replace(/[^\n]/g, ' ') : c));
 }
-const kindOf = (file) => (file.endsWith('.html') ? 'html' : file.endsWith('.json') ? 'json' : 'js');
+/** Python: a `#` to the end of the line is blanked, and so is a docstring (a string that is the first statement of a module, a class
+ *  or a function). Both are found in the same single pass that finds strings, so a `#` inside a string is not taken for a comment.
+ *  Every other string is searched. */
+function blankPython(src) {
+  const blank = (c) => c.replace(/[^\n]/g, ' ');
+  const re = /#[^\n]*|[rRbBfFuU]{0,2}(?:"""[\s\S]*?"""|'''[\s\S]*?'''|"(?:[^"\\\n]|\\.)*"|'(?:[^'\\\n]|\\.)*')/g;
+  let out = '', last = 0;
+  for (const m of src.matchAll(re)) {
+    out += src.slice(last, m.index); last = m.index + m[0].length;
+    if (m[0][0] === '#') { out += blank(m[0]); continue; }
+    // a docstring: alone at the start of its line, and before it only the module's start, or the header of a def or a class
+    const lineStart = out.lastIndexOf('\n') + 1, alone = !out.slice(lineStart).trim();
+    const lines = out.slice(0, lineStart).split('\n').filter((l) => l.trim());
+    let doc = false;
+    if (alone && !lines.length) doc = true;
+    else if (alone && /:\s*$/.test(lines[lines.length - 1])) {
+      // walk back to the line that opens the header: every line after it must be inside its brackets
+      for (let i = lines.length - 1; i >= 0 && i >= lines.length - 12; i--) {
+        if (/^\s*(async\s+def|def|class)\b/.test(lines[i])) { const head = lines.slice(i).join('\n');
+          const depth = (t) => (t.match(/[([{]/g) || []).length - (t.match(/[)\]}]/g) || []).length;
+          doc = depth(head) === 0 && lines.slice(i, -1).every((_, k) => depth(lines.slice(i, i + k + 1).join('\n')) > 0); break; }
+      }
+    }
+    out += doc ? blank(m[0]) : m[0];
+  }
+  return out + src.slice(last);
+}
+const kindOf = (file) => (file.endsWith('.html') ? 'html' : file.endsWith('.json') ? 'json' : file.endsWith('.py') ? 'py' : 'js');
 const reEscape = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 /** the whole word, in any case; the spaces of a title match any run of spaces */
 const wordRe = (w) => new RegExp('\\b' + reEscape(w).replace(/ +/g, '\\s+') + '\\b', 'gi');
@@ -90,6 +132,17 @@ function engineFiles(root) {
   return out;
 }
 
+/** the story compiler's files the boundary check reads (design compiler-any-game, "The boundary check on the compiler"): tools/story/*.py,
+ *  not its tests and not its outputs; and game-v2/core/schema.json */
+export function compilerFiles(root) {
+  const dir = path.join(root, 'tools', 'story'), out = {};
+  for (const f of fs.readdirSync(dir).sort()) if (f.endsWith('.py')) out[path.join('tools', 'story', f)] = fs.readFileSync(path.join(dir, f), 'utf8');
+  // and the engine's schema file, which the compiler reads: what the engine understands names no game either
+  const schema = path.join('game-v2', 'core', 'schema.json');
+  if (fs.existsSync(path.join(root, schema))) out[schema] = fs.readFileSync(path.join(root, schema), 'utf8');
+  return out;
+}
+
 /** the boundary check's own cases (design, "Named test cases"), on planted text */
 function selfCheck() {
   const words = ['rowan', 'Rowan', 'chapel'];   // a hero's id and name, and a six-letter map id
@@ -103,6 +156,16 @@ function selfCheck() {
   must(!say('<!-- rowan --><p>x</p>', 'x.html').length, 'rowan in an HTML comment is reported');
   must(say("const u = 'http://x/rowan';").length, "a // inside a string was taken for a comment");
   must(!findWords({ 'x.js': "const m = 'crypt';" }, gameWordsFrom({ maps: ['crypt'] })).length, 'a five-letter map id is reported');
+  // Python (the story compiler's files): a # comment and a docstring are blanked; every other string is searched
+  must(say('x = "rowan"\n', 'x.py').length, "a planted \"rowan\" string in a Python file is not reported");
+  must(!say('x = 1  # rowan walks\n', 'x.py').length, 'rowan in a # comment is reported');
+  must(!say('"""The module: rowan."""\nimport os\n', 'x.py').length, 'rowan in a module docstring is reported');
+  must(!say('def f(a,\n      b):\n    """Rowan\n    walks."""\n    return 1\n', 'x.py').length, 'rowan in a function docstring is reported');
+  must(!say('class A:\n    \'\'\'rowan\'\'\'\n', 'x.py').length, 'rowan in a class docstring is reported');
+  must(say('x = "# rowan"\n', 'x.py').length, 'a # inside a Python string was taken for a comment');
+  must(say('def f():\n    x = 1\n    """rowan"""\n', 'x.py').length, 'a string that is not the first statement was taken for a docstring');
+  must(say('if a:\n    "rowan"\n', 'x.py').length, 'a string after an if was taken for a docstring');
+  must(say('def f():\n    """doc"""\n    return "chapel-candles-"\n', 'x.py').length, 'a game word at a - inside a Python string is not reported');
   const hits = findWords({ 'a.js': "const a = 'rowan';" }, ['rowan']);
   must(!applyAllow(hits, ['rowan, a.js, planted for the check']).left.length, 'a word on the allow-list for that file is reported');
   must(applyAllow([], ['rowan, a.js, planted for the check']).stale.length, 'an allow-list line that matches nothing is not reported as stale');
@@ -115,10 +178,11 @@ const canon = (x) => (Array.isArray(x) ? x.map(canon) : x && typeof x === 'objec
 const withoutStamp = (s) => { const o = { ...s }; delete o.saved; return JSON.stringify(canon(o)); };
 // the engine's code from the engine folder (a built folder holds only the bundle), the game's data from `dir`
 const ENGINE_DIR = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..', 'game-v2');
-async function engineOf(dir) {
-  const imp = (rel) => import(pathToFileURL(path.join(fs.existsSync(path.join(dir, 'core', 'store.js')) ? dir : ENGINE_DIR, rel)).href);
+// (engineDir: a folder with core/, else the engine folder; contentDir: the folder with data/, the same one unless given)
+async function engineOf(engineDir, contentDir = engineDir) {
+  const imp = (rel) => import(pathToFileURL(path.join(fs.existsSync(path.join(engineDir, 'core', 'store.js')) ? engineDir : ENGINE_DIR, rel)).href);
   const [{ loadContent }, store] = await Promise.all([imp('core/content.js'), imp('core/store.js')]);
-  const content = await loadContent(async (p) => JSON.parse(fs.readFileSync(path.join(dir, p), 'utf8')));
+  const content = await loadContent(async (p) => JSON.parse(fs.readFileSync(path.join(contentDir, p), 'utf8')));
   return { content, readSave: store.readSave };
 }
 /** a store that holds one text under the game's own save name */
@@ -128,6 +192,11 @@ export default function (suite, ctx) {
   const ROOT = path.resolve(ctx.here, '..'), SAVES = path.join(ctx.here, 'saves'), ALLOW = path.join(ctx.here, 'boundary-allow.txt');
   const SAMPLE = path.join(ROOT, 'game-v2', 'test', 'sample-game'), CHECKER = path.join(ROOT, 'game-v2', 'test', 'data-check.mjs');
   const BUILD = path.join(ROOT, 'tools', 'build.mjs');
+  const PYTESTS = path.join(ROOT, 'tools', 'story', 'tests');
+  /** `python3 -m unittest [module]` in the compiler's tests folder: { ok, last, tail } (unittest writes its result to stderr) */
+  const unittest = (...mod) => { const r = spawnSync('python3', ['-m', 'unittest', ...mod], { cwd: PYTESTS, encoding: 'utf8', timeout: 280000 });
+    const lines = ((r.stderr || '') + (r.stdout || '')).trim().split('\n');
+    return { ok: r.status === 0, last: lines[lines.length - 1] || '', ran: lines.find((l) => /^Ran \d+ test/.test(l)) || '', tail: lines.filter((l) => /^(FAIL|ERROR):|Error\b/.test(l)).slice(0, 4).join(' | ') }; };
 
   suite.test('lift.boundary', 'no game name in the engine: CinderKing\'s and the sample game\'s words, outside comments (design "The boundary check")', async () => {
     selfCheck();
@@ -141,6 +210,27 @@ export default function (suite, ctx) {
     if (stale.length) throw new Error(`tests/boundary-allow.txt: a line matches nothing: ${stale.map((a) => `${a.word}, ${a.file}`).join('; ')}`);
     if (left.length) throw new Error(`${left.length} game word(s) in the engine: ${list(left)}`);
     return `${Object.keys(files).length} files, no game word`;
+  }, { browser: false });
+
+  suite.test('lift.boundary.compiler', 'no game name in the story compiler: CinderKing\'s and the sample game\'s words in tools/story/*.py, outside # comments and docstrings (design compiler-any-game, G7)', async () => {
+    selfCheck();
+    const files = compilerFiles(ROOT), words = [ctx.dir, SAMPLE].flatMap((g) => gameWords(g));
+    const hits = findWords(files, words);
+    const seen = new Set(), uniq = hits.filter((h) => { const k = `${h.word}|${h.file}|${h.line}`.toLowerCase(); if (seen.has(k)) return false; seen.add(k); return true; });
+    // the allow-list is the engine check's file too: only its lines for the compiler's files count here
+    const mine = (fs.existsSync(ALLOW) ? fs.readFileSync(ALLOW, 'utf8').split('\n') : []).filter((l) => l.split(',')[1] && l.split(',')[1].trim() in files);
+    const { left, stale, bad } = applyAllow(uniq, mine);
+    const list = (xs) => xs.slice(0, 14).map((h) => `${h.word} at ${h.file}:${h.line}`).join('; ') + (xs.length > 14 ? `; and ${xs.length - 14} more` : '');
+    if (bad.length) throw new Error(`tests/boundary-allow.txt: a line needs word, file and reason: ${bad.map((a) => a.word || '(empty)').join(', ')}`);
+    if (stale.length) throw new Error(`tests/boundary-allow.txt: a line matches nothing: ${stale.map((a) => `${a.word}, ${a.file}`).join('; ')}`);
+    if (left.length) throw new Error(`${left.length} game word(s) in the story compiler: ${list(left)}`);
+    // a planted name in a scratch copy of the emitter is reported; in a comment or a docstring it is not
+    const E = path.join('tools', 'story', 'emit_engine.py'), src = files[E];
+    const planted = (text) => findWords({ [E]: src + text }, words).length;
+    if (!planted('\nPLANTED = "rowan"\n')) throw new Error('a planted "rowan" string in a copy of emit_engine.py is not reported');
+    if (planted('\n# rowan\n') || planted('\ndef planted():\n    """rowan"""\n')) throw new Error('rowan in a # comment or a docstring of a copy of emit_engine.py is reported');
+    if (!planted('\nPLANTED = "# rowan"\n')) throw new Error('"# rowan" inside a string of a copy of emit_engine.py is not reported');
+    return `${Object.keys(files).length} files, ${words.length} words of two games, no game word, no allow-list line`;
   }, { browser: false });
 
   for (const [, file] of KEPT) suite.test(`lift.saves.${savesName(file)}`, `kept save ${file}: readSave drops nothing and gives the file's state (design "Kept saves")`, async () => {
@@ -204,6 +294,96 @@ export default function (suite, ctx) {
     return `passes; ${cases.length} broken rows each named; the engine's own pictures come from the engine`;
   }, { browser: false, timeout: 300000 });
 
+  suite.test('lift.compiler.gate', 'the byte gate: the Prologue compiles to the committed pack and items, byte for byte (design compiler-any-game, G5)', async () => {
+    const r = unittest('test_gate');
+    if (!r.ok) throw new Error(`the byte gate fails: ${r.tail || r.last}`);
+    return `${r.ran}: P.json and items.P.json are the committed bytes`;
+  }, { browser: false, timeout: 300000 });
+
+  suite.test('lift.compiler.unit', 'the story compiler\'s unit tests pass (python3 -m unittest in tools/story/tests)', async () => {
+    const r = unittest();
+    if (!r.ok) throw new Error(`the compiler's unit tests fail: ${r.tail || r.last}`);
+    return `${r.ran}; ${r.last}`;
+  }, { browser: false, timeout: 300000 });
+
+  // ---- chapters hand over: the stub Chapter 1, compiled and listed in a scratch tree (python3 tools/story/tests/stub.py <tmp>)
+  const STUB = path.join(PYTESTS, 'stub.py');
+  const stubTree = () => { const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'ck-stub-'));
+    const r = spawnSync('python3', [STUB, tmp], { encoding: 'utf8', timeout: 120000 });
+    if (r.status !== 0) { fs.rmSync(tmp, { recursive: true, force: true }); throw new Error(`the stub Chapter 1 does not build: ${(r.stderr || r.stdout).trim().split('\n').slice(0, 3).join(' | ')}`); }
+    return { tmp, ...JSON.parse(r.stdout) }; };
+
+  suite.test('lift.chapters.saves', 'with the stub Chapter 1 listed, the two packs load and the eight kept saves read with nothing dropped (design compiler-any-game, G11)', async () => {
+    const tree = stubTree();
+    try {
+      const { content, readSave } = await engineOf(ctx.dir, tree.content);
+      if (content.chapters.length !== 2) throw new Error(`the tree lists ${content.chapters.join(', ')}, not two packs`);
+      for (const [, file] of KEPT) { const text = fs.readFileSync(path.join(SAVES, file), 'utf8');
+        const r = readSave(storeWith(content.game.save_key, text), content);
+        if (!r) throw new Error(`readSave gave null for ${file} with the stub listed`);
+        if (r.dropped.length) throw new Error(`with the stub listed readSave dropped ${r.dropped.join(', ')} from ${file}`);
+        if (withoutStamp(r.state) !== withoutStamp(JSON.parse(text))) throw new Error(`with the stub listed the state readSave gives for ${file} is not the file's`); }
+      return `${content.chapters.join(' + ')} load; ${KEPT.length} saves, nothing dropped`;
+    } finally { fs.rmSync(tree.tmp, { recursive: true, force: true }); }
+  }, { browser: false, timeout: 300000 });
+
+  suite.test('lift.chapters.play', 'with the stub Chapter 1 listed, the Prologue play-through passes: the later chapter does not leak into it (design compiler-any-game, G11)', async () => {
+    const tree = stubTree();
+    const overlay = { '/data/game.json': path.join(tree.content, 'data', 'game.json'), '/data/story/C1.json': tree.pack };
+    const D2 = loadV2(tree.content);
+    const s = await Session.start(ctx.dir, { v2: true, overlay, data: D2 });
+    try {
+      const note = await playPrologue(s.t, D2, { wait: suite.wait, shared: {}, args: {}, out: path.join(ctx.here, 'out', 'v2-chapters') });
+      // the page that was played is the one with both packs: it is served the tree's game.json and the stub's pack
+      const listed = await s.t.ev('fetch("data/game.json").then((r) => r.json()).then((g) => g.packs.map((p) => p.chapter).join(",")).catch((e) => "error: " + e)');
+      if (listed !== 'P,C1') throw new Error(`the page is served the packs ${listed}, not P,C1: the tree's game.json is not over the folder's own`);
+      const stub = await s.t.ev('fetch("data/story/C1.json").then((r) => r.json()).then((p) => p.chapter).catch((e) => "error: " + e)');
+      if (stub !== 'C1') throw new Error(`the page is not served the stub's pack (data/story/C1.json gives ${stub})`);
+      const errs = s.newErrors(); if (errs.length) throw new Error('console errors on the page: ' + errs.slice(0, 3).join(' | '));
+      return `P + C1 listed; ${String(note).split(':')[0]}`;
+    } finally { await s.close(); fs.rmSync(tree.tmp, { recursive: true, force: true }); }
+  }, { browser: false, timeout: 900000 });
+
+  suite.test('lift.chapters.data', 'the data checker passes on the stub\'s tree and names the row for each of four breaks of `begins` (design compiler-any-game, "The data checker\'s part")', async () => {
+    const tree = stubTree();
+    const run = (dir) => spawnSync(process.execPath, [CHECKER, '--content', dir], { encoding: 'utf8' });
+    const json = (dir, rel, fn) => { const f = path.join(dir, rel), o = JSON.parse(fs.readFileSync(f, 'utf8')); fn(o); fs.writeFileSync(f, JSON.stringify(o)); };
+    const strip = (v, flag) => { if (Array.isArray(v)) { for (let i = v.length - 1; i >= 0; i--) { if (v[i] && typeof v[i] === 'object' && v[i]['set-flag'] === flag) v.splice(i, 1); else strip(v[i], flag); } }
+      else if (v && typeof v === 'object') for (const x of Object.values(v)) strip(x, flag); };
+    try {
+      const ok = run(tree.content);
+      if (ok.status !== 0) throw new Error(`the data checker fails on the stub's tree: ${(ok.stdout + ok.stderr).split('\n').filter((l) => /FAIL|Error/.test(l)).slice(0, 4).join(' | ')}`);
+      const flag = JSON.parse(fs.readFileSync(path.join(tree.content, 'data', 'game.json'), 'utf8')).packs[1].begins;
+      const cases = [
+        ['data.begins.first', 'data/game.json', 'first pack', (d) => json(d, 'data/game.json', (o) => { o.packs[0].begins = flag; })],
+        ['data.begins.none', 'data/game.json', 'begins', (d) => json(d, 'data/game.json', (o) => { delete o.packs[1].begins; })],
+        ['data.begins.undeclared', 'Each pack', flag, (d) => json(d, 'data/story/P.json', (o) => { o.flags = o.flags.filter((f) => f !== flag); })],
+        ['data.begins.unset', 'Each pack', flag, (d) => json(d, 'data/story/P.json', (o) => { strip(o, flag); })],
+      ];
+      for (const [name, row, word, breakIt] of cases) {
+        const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'ck-begins-')); fs.cpSync(tree.content, tmp, { recursive: true, verbatimSymlinks: true });
+        try { breakIt(tmp); const r = run(tmp), out = r.stdout + r.stderr, lines = out.split('\n').filter((l) => l.includes(`[${row}]`));
+          if (r.status === 0) throw new Error(`${name}: with the break the data checker passes`);
+          if (!lines.some((l) => /begins/.test(l) && l.includes(word))) throw new Error(`${name}: the data checker fails without a line of the row "${row}" that says begins and "${word}": ${out.split('\n').filter((l) => /FAIL/.test(l)).slice(0, 3).join(' | ')}`);
+        } finally { fs.rmSync(tmp, { recursive: true, force: true }); }
+      }
+      return `passes on P + C1; ${cases.map((c) => c[0]).join(', ')} each named`;
+    } finally { fs.rmSync(tree.tmp, { recursive: true, force: true }); }
+  }, { browser: false, timeout: 300000 });
+
+  suite.test('lift.sample.compile', 'the sample game compiles from its sources to its committed pack, byte for byte (design compiler-any-game, G6)', async () => {
+    const out = fs.mkdtempSync(path.join(os.tmpdir(), 'ck-sample-compile-'));
+    try {
+      const r = spawnSync('python3', [path.join(ROOT, 'tools', 'story', 'compile.py'), 'S', '--root', path.join(PYTESTS, 'sample-game'), '--content', SAMPLE, '--out', out], { encoding: 'utf8', timeout: 120000 });
+      if (r.status !== 0) throw new Error(`the sample game does not compile: ${(r.stderr || r.stdout).trim().split('\n').slice(0, 3).join(' | ')}`);
+      const same = (name) => fs.existsSync(path.join(out, name)) && fs.readFileSync(path.join(out, name)).equals(fs.readFileSync(path.join(SAMPLE, 'data', 'story', 'S.json')));
+      if (!same('S.json')) throw new Error('the compiled S.json is not game-v2/test/sample-game/data/story/S.json (compile it from tools/story/tests/sample-game and install it, or change the sources)');
+      const items = JSON.parse(fs.readFileSync(path.join(out, 'items.S.json'), 'utf8'));
+      if (items.list.length) throw new Error(`the sample's chapter has new items (${items.list.map((i) => i.id).join(', ')}): they are not in its data/items.json by this test's knowledge`);
+      return 'S.json is the committed bytes; no new items';
+    } finally { fs.rmSync(out, { recursive: true, force: true }); }
+  }, { browser: false, timeout: 300000 });
+
   suite.test('lift.sample.play', 'the sample game built and played by keys in its own session, seven steps (design "The sample play-through")', async () => {
     if (!fs.existsSync(BUILD)) suite.wait('until Phase 1.2 (tools/build.mjs does not exist)');
     const out = fs.mkdtempSync(path.join(os.tmpdir(), 'ck-sample-'));
@@ -211,7 +391,10 @@ export default function (suite, ctx) {
     const D = loadV2(out), heroId = D.cast.hero.id, heroName = D.game.start.hero.name, KEY = D.game.save_key;
     const otherKey = JSON.parse(fs.readFileSync(path.join(ctx.dir, 'data', 'game.json'), 'utf8')).save_key;
     const place = (who) => { const p = D.pack.places.find((x) => x.who === who); return p && resolve(D, p.at); };
-    const errand = Object.keys(D.pack.quests)[0], keeper = Object.keys(D.cast.people)[0], chest = D.pack.things[0];
+    const errand = Object.keys(D.pack.quests)[0], keeper = Object.keys(D.cast.people)[0];
+    // the chest is the thing that opens the loot screen; the parcel is the errand's fetch thing (the compiled pack, phase 7 of compiler-any-game)
+    const loots = (th) => (th.says || []).some((e) => (e.do || []).some((c) => c.open === 'loot'));
+    const chest = D.pack.things.find(loots), parcel = D.pack.things.find((th) => !loots(th) && (th.says || []).some((e) => (e.do || []).some((c) => c.quest === errand)));
     const s = await Session.start(out, { v2: true, page: 'index-bundle.html', data: D });
     const notes = [];
     try {
@@ -241,16 +424,20 @@ export default function (suite, ctx) {
           for (let i = 0; i < ZONE_WALKS && !fought; i++) { const c = z[(i * 7) % z.length]; await walkTo(t, D, c[0], c[1]); fought = await t.ev('window.__game.mode === "battle"'); }
           need(fought, `no fight started in ${ZONE_WALKS} walks across the zone`); await fightOut(); won = (await xp()) > xp0; }
         need(won, `XP is still ${xp0} after ${TRIES} fights`); });
-      await step(5, 'A on the chest; the loot screen; take the item', async () => { const at = resolve(D, chest.at); const f = await faceTo(t, D, at.x, at.y); need(f.ok, f.why); await t.A(120);
+      await step(5, 'A on the chest; the loot screen; take the item; A on the parcel', async () => { const at = resolve(D, chest.at); const f = await faceTo(t, D, at.x, at.y); need(f.ok, f.why); await t.A(120);
         for (let i = 0; i < TRIES * 2 && !(await t.ev('window.__game.mode === "page:loot"')); i++) { if (await t.ev('!!window.__game.dialogueOpen')) await t.A(150); else await sleep(150); }
         need(await t.ev('window.__game.mode === "page:loot"'), `the loot screen did not open (mode ${await t.ev('window.__game.mode')})`);
         const item = chest.says[0].do.find((c) => c.open === 'loot').with.items[0];
         // A on the item opens its choices, Look first: the cursor down to Take, then A
         for (let i = 0; i < TRIES && !(await bag()).includes(item); i++) { await t.A(250); await t.cursorTo('/^\\s*take\\b/i', { max: 4 }); await t.A(250); }
-        need((await bag()).includes(item), `the bag does not hold ${item}`); for (let i = 0; i < TRIES && (await t.ev('window.__game.mode === "page:loot"')); i++) await t.B(150); await idle(t, 3000); });
+        need((await bag()).includes(item), `the bag does not hold ${item}`); for (let i = 0; i < TRIES && (await t.ev('window.__game.mode === "page:loot"')); i++) await t.B(150); await idle(t, 3000);
+        // the parcel is a thing on its own spot, picked up with A: the errand moves on
+        need(parcel, 'the pack has no fetch thing of the errand'); const q0 = await quest();
+        const pa = resolve(D, parcel.at); const fp = await faceTo(t, D, pa.x, pa.y); need(fp.ok, fp.why); await t.A(120);
+        const pages = await readTalk(t); need(pages.length, 'A on the parcel said nothing'); await idle(t, 3000);
+        const q1 = await quest(); need(q1 && !q1.done && q1.stage === q0.stage + 1, `after the parcel ${errand} is ${JSON.stringify(q1)}, was ${JSON.stringify(q0)}`); });
       await step(6, `back through the door; A on ${keeper}`, async () => { await throughDoor(); const at = place(keeper); const f = await faceTo(t, D, at.x, at.y); need(f.ok, f.why); await t.A(120);
-        await readTalk(t); const q = await quest(); need(q && q.done, `${errand} is ${JSON.stringify(q)}, not done`);
-        const item = chest.says[0].do.find((c) => c.open === 'loot').with.items[0]; need(!(await bag()).includes(item), `the bag still holds ${item}`); });
+        await readTalk(t); const q = await quest(); need(q && q.done, `${errand} is ${JSON.stringify(q)}, not done`); });
       await step(7, 'save, reload, Continue', async () => { const before = await pos(t); await t.menu('Save'); await t.A(300); for (let i = 0; i < TRIES; i++) await t.B(150);
         await t.open({ clear: false }); need(await t.ev('T.onTitle() && T.sees(/continue/i)'), 'after a reload the title offers no Continue');
         await t.START(500); await t.ev('T.until(() => window.__game.player && window.__game.idle, 6000)'); const p = await pos(t);

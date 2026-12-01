@@ -2,9 +2,8 @@
 
 Forms: chapter-N, done:<quest>, active:<quest>, stage:<quest>:<n>, stage:<quest>:<a>-<b>, and plain flags; engine v2
 adds not:<condition>, has:<item>, used:<id>, armed and gold:<n>. A plain flag must be in story/flags.json (with what
-sets it) or be set by an events.set-flag in the sheet, so a typo fails. Each form names the build feature that must
-understand it (capabilities.json, D6). evaluate() answers a condition against an engine state exactly as
-game-v2/core/cond.js does; tools/story/tests/cond-vectors.json holds the cases both must pass.
+sets it) or be set by an events.set-flag in the sheet, so a typo fails. evaluate() answers a condition against an engine
+state exactly as game-v2/core/cond.js does; tools/story/tests/cond-vectors.json holds the cases both must pass.
 """
 import difflib
 import itertools
@@ -12,13 +11,14 @@ import re
 
 _FORMS = [
     ("chapter", re.compile(r'^chapter-(\d+)$')),
-    ("done", re.compile(r'^done:([a-z0-9-]+)$')),
-    ("active", re.compile(r'^active:([a-z0-9-]+)$')),
-    ("stage", re.compile(r'^stage:([a-z0-9-]+):(\d+)(?:-(\d+))?$')),
-    ("has", re.compile(r'^has:([a-z0-9-]+)$')),
-    ("used", re.compile(r'^used:([a-z0-9-]+)$')),
+    ("done", re.compile(r'^done:([a-z0-9.-]+)$')),
+    ("active", re.compile(r'^active:([a-z0-9.-]+)$')),
+    ("stage", re.compile(r'^stage:([a-z0-9.-]+):(\d+)(?:-(\d+))?$')),
+    ("has", re.compile(r'^has:([a-z0-9.-]+)$')),
+    ("used", re.compile(r'^used:([a-z0-9.-]+)$')),
     ("gold", re.compile(r'^gold:(\d+)$')),
 ]
+# an id may hold dots: a reply's id does (orwyn.wardens), and a later condition may name one (design compiler-any-game, fixed ids)
 QUEST_FORMS = ("done", "active", "stage")
 _FLAG = re.compile(r'^[a-z0-9][a-z0-9-]*$')
 
@@ -57,13 +57,6 @@ def base(p):
     while p[0] == "not":
         p = p[1]
     return p
-
-
-def feature(cond):
-    """The capability a build needs to understand this condition (the outer form: not:x needs cond:not; a list: cond:list)."""
-    if isinstance(cond, list):
-        return "cond:list"
-    return "cond:" + parse(cond)[0]
 
 
 def check(cond, quests, flags, items=None, used_ids=None):
@@ -155,26 +148,26 @@ def most_at_once(item_conds, quests, given=None):
     return len(item_conds) if best is None else best
 
 
-def words(cond, quest_names=None, flags=None):
-    """A condition in words, for the readable play (D10)."""
+def words(cond, quest_names=None, flags=None, hero="the hero"):
+    """A condition in words, for the readable play (D10). hero: the hero's name, as the game folder gives it."""
     if cond is None:
         return "Otherwise (no condition)"
     if isinstance(cond, list):
-        return "; and ".join(words(c, quest_names, flags) for c in cond)
+        return "; and ".join(words(c, quest_names, flags, hero) for c in cond)
     p = parse(cond)
     qn = lambda q: (quest_names or {}).get(q, q)
     if p[0] == "not":
-        return f"Unless: {words(cond[4:], quest_names, flags)}"
+        return f"Unless: {words(cond[4:], quest_names, flags, hero)}"
     if p[0] == "has":
-        return f"While Rowan has {p[1]} ({cond})"
+        return f"While {hero} has {p[1]} ({cond})"
     if p[0] == "used":
         return f"Once {p[1]} has been used ({cond})"
     if p[0] == "armed":
-        return "While Rowan wears a weapon (armed)"
+        return f"While {hero} wears a weapon (armed)"
     if p[0] == "hurt":
-        return "While Rowan is below full HP (hurt)"
+        return f"While {hero} is below full HP (hurt)"
     if p[0] == "gold":
-        return f"While Rowan has at least {p[1]} gold ({cond})"
+        return f"While {hero} has at least {p[1]} gold ({cond})"
     if p[0] == "chapter":
         return f"Once Chapter {p[1]} has begun ({cond})"
     if p[0] == "done":

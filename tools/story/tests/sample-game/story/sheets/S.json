@@ -1,0 +1,110 @@
+{
+ "sheet": 3,
+ "chapter": "S",
+ "script": "story/SAMPLE-SCRIPT.md",
+ "note": "The sample game's one chapter (design compiler-any-game, \"The sample game's sources\"). One scene, and a filled-out `staging`: the title, the start (the errand turned on, one line said by the hero), Keeper Wren's place, the encounters, the containers draft.",
+ "scenes": [
+  {
+   "scene": 1,
+   "title": "The keeper's errand",
+   "people": {
+    "keeper-wren": {
+     "lines": [
+      {
+       "when": "stage:sample-errand:1",
+       "lines": [
+        "The parcel is down on the shore, through the door behind you."
+       ]
+      },
+      {
+       "when": "done:sample-errand",
+       "lines": [
+        "The lighthouse is quiet again. Thank you, Tamsin."
+       ]
+      }
+     ]
+    }
+   },
+   "quests": {
+    "sample-errand": {
+     "steps": {
+      "0": {
+       "pages": [
+        "Tamsin. A parcel came for me and they left it down on the shore.",
+        "Fetch it for me? The rats are bold out there."
+       ]
+      },
+      "1": {
+       "pages": [
+        "A small parcel, tied twice with string. Wren's name is on it."
+       ]
+      },
+      "2": {
+       "gives": [],
+       "pages": [
+        "My parcel! Give it here, and mind the wax.",
+        "That is all I needed. Go well."
+       ]
+      }
+     }
+    }
+   },
+   "journal": {
+    "sample-errand": {
+     "0": "",
+     "1": "Keeper Wren's parcel is somewhere down on the shore.",
+     "2": "I have the parcel. Keeper Wren is in the lighthouse.",
+     "3": "Keeper Wren has her parcel."
+    }
+   },
+   "events": [
+    {
+     "event": "encounters",
+     "rate": "about one in 5 steps",
+     "note": "the tide pools on the shore"
+    }
+   ]
+  }
+ ],
+ "staging": {
+  "title": "The Sample Road",
+  "start": [
+   {
+    "quest": "sample-errand",
+    "to": "on"
+   },
+   {
+    "//": "the one line of the start script; its words are a quote of the script's opening, above its first scene",
+    "say": [
+     "The keeper sent for me. She will be at her desk."
+    ],
+    "who": "tamsin",
+    "mood": "calm"
+   }
+  ],
+  "places": [
+   {
+    "who": "keeper-wren",
+    "at": "sample-hall#keeper",
+    "facing": "down"
+   }
+  ],
+  "events": {
+   "encounters": {
+    "//": "fights on the shore's one zone, whether the hero wears a weapon or not (`when`: null)",
+    "map": "sample-yard",
+    "when": null,
+    "foes": [
+     "rat"
+    ],
+    "backdrop": "town"
+   }
+  },
+  "containers": {
+   "file": "story/drafts/YARD.md"
+  }
+ },
+ "notes": [
+  "the sample game's parcel is a fetch thing on the spot sample-yard#parcel, picked up with A; the chest is a plain loot chest and does not move the errand"
+ ]
+}

@@ -13,20 +13,22 @@ The story compiler reads this file (STAGING "talks" in tools/story/emit_engine.p
 
 - `## reply <person> <topic>`: a new answer. `- in:` where it goes: `replies` (every talk of theirs that has answers), or
   `all` (every talk of theirs), `talk <id>` (a talk of this file), or `when <conditions>` (their existing talk with exactly those conditions); several, split by ` ; `. An answer's label is at most 29 letters (the box). `- ask:` the choice. `- when:` conditions, space-separated (optional). `- sets:` the flag it
-  sets (default `asked-<topic>`). `- rowan: <mood> | <text>` Rowan's thought after it, with his face (optional). `- gets:` xp/gold.
+  sets (default `asked-<topic>`). `- hero: <mood> | <text>` Rowan's thought after it (until 1 Dec the field was `- rowan:`; a field this file does not have stops the compile), with his face (optional). `- gets:` xp/gold.
   `- leave: yes` for the goodbye. `- opens: shop <shop> buy|sell` opens the store (asked any number of times). Each `> ` line is a page the person says. Every new answer is asked once (no line twice); the
   chain's next answer opens on the flag the last one set.
 - `## talk <person> <id>`: a new talk with answers. `- when:` its conditions; `- after:` the existing talk it comes after (its
   conditions, as written in the pack); `> ` its greeting.
 - `- in: notice`: not an answer to choose but a remark: when the condition is true (a keepsake in the bag), the person says it
   unprompted the next time Rowan talks to them, once (their quest talk first), and their usual talk comes back after.
-- `## mark <person> <topic>`: an existing answer (`- ask:`) also sets a flag (`- sets:`).
+- `## mark <person> <topic>`: existing answers also set a flag (`- sets:`). `- attach: <reply id> [<reply id> ...]` names them by
+  their ids, as the save's `asked` holds them (an id of this file's `## reply` sections, `<person>.<topic>`, or an `- id:` of
+  story/drafts/FOLLOW-UPS.md); an id that no answer has stops the compile. (Until 1 Dec this was `- ask:`, a match by the answer's words.)
 
 ---
 
 ## mark orwyn father
 
-- ask: Tell me about my father
+- attach: orwyn.tell-me-about-my-father.done-lost-things orwyn.tell-me-about-my-father.active-lost-things
 - sets: asked-father
 
 ## reply orwyn wardens
@@ -42,7 +44,7 @@ The story compiler reads this file (STAGING "talks" in tools/story/emit_engine.p
 - in: when done:lost-things
 - ask: And the Hollowhorn Hills?
 - when: asked-wardens
-- rowan: worried | Stopped. Not ended. Stopped.
+- hero: worried | Stopped. Not ended. Stopped.
 > Goblins came down off the high moor two winters back and took the sheep farms one by one. Sergeant Brakenridge holds what's left, with too few men.
 > The Wardens asked for your father by name. Nobody reads a trail like Daveth. His letters came every month. Then, in the spring, they stopped.
 
@@ -60,7 +62,7 @@ The story compiler reads this file (STAGING "talks" in tools/story/emit_engine.p
 - in: when done:lost-things
 - ask: All those books of yours?
 - when: asked-orwyn-past
-- rowan: happy | Orwyn's house always did smell of old paper.
+- hero: happy | Orwyn's house always did smell of old paper.
 > My house is more shelf than house. Histories, herbals, sea charts, a dwarf's grammar I still can't read. The Loremistress of Highmarrow still writes to me, now and then. She says I have the best library south of the hills. She's being kind.
 > Come and read whenever you like. A man who reads is never only where he stands.
 
@@ -68,7 +70,7 @@ The story compiler reads this file (STAGING "talks" in tools/story/emit_engine.p
 
 - in: when done:lost-things ; when done:cellar-rats
 - ask: Need a hand behind the bar?
-- rowan: happy | A proper man. She said a proper man.
+- hero: happy | A proper man. She said a proper man.
 > You? Behind my bar? You'd drink the profits. Look at you, though. When did you get so tall? You'll be a proper man one of these days, Rowan.
 > Don't look so pleased with yourself. It wasn't a compliment. It was a warning to my barrels.
 
@@ -77,7 +79,7 @@ The story compiler reads this file (STAGING "talks" in tools/story/emit_engine.p
 - in: when done:lost-things ; when done:cellar-rats
 - ask: Remember when we were small?
 - when: asked-bar
-- rowan: worried | She remembers the frog. Of course she remembers the frog.
+- hero: worried | She remembers the frog. Of course she remembers the frog.
 > You followed me everywhere. Like a duckling. You fell in the pond trying to catch me a frog, and Orwyn fished you out by the collar.
 > You did catch it, though. I kept it a whole week. Don't you dare tell anyone.
 
@@ -93,7 +95,7 @@ The story compiler reads this file (STAGING "talks" in tools/story/emit_engine.p
 - in: when done:cellar-rats
 - ask: Anything for you, Pella
 - when: asked-crate
-- rowan: happy | Why did I say that out loud?
+- hero: happy | Why did I say that out loud?
 > Careful. Say things like that, and the whole village will talk.
 > ...Thank you, Rowan. Truly.
 
@@ -114,7 +116,7 @@ The story compiler reads this file (STAGING "talks" in tools/story/emit_engine.p
 
 - in: talk after-key
 - ask: Did you know my mother?
-- rowan: worried | I don't remember her laugh. I wish I did.
+- hero: worried | I don't remember her laugh. I wish I did.
 > Know her? Elin sat on that step and shelled peas with me every summer.
 > She had a laugh you could hear at the pond. You have it too, when you forget yourself.
 
@@ -192,7 +194,7 @@ On every talk with answers (29 Nov: the morning talk has the store now, and B ta
 
 - in: when done:lost-things
 - ask: Why did Father have to go?
-- rowan: worried | She signed it. Somebody had to.
+- hero: worried | She signed it. Somebody had to.
 > The Wardens asked for him by name. The letter came to me, as elder, and I signed it.
 > I think of that signature every day, Rowan. And I would sign it again. That is what being elder is.
 

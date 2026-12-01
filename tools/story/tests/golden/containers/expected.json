@@ -1,0 +1,16 @@
+[
+ {"id": "plain-barrel", "at": "yard#barrel", "show": ["not:used:plain-barrel"],
+  "says": [{"once": true, "do": [{"say": ["Empty. It smells of rain."], "who": "tamsin", "mood": "calm"}]}]},
+ {"id": "moody-barrel", "at": "yard#barrel-two", "show": ["not:used:moody-barrel"],
+  "says": [{"once": true, "do": [{"say": ["Something moved in there."], "who": "tamsin", "mood": "worried"}]}]},
+ {"id": "keepers-crate", "at": "yard#crate", "sprite": "containers:crate", "show": ["not:used:keepers-crate"], "solid": false,
+  "says": [{"once": true, "do": [{"say": ["Mine. Hands off."], "who": "keeper-wren", "mood": "worried"}]}]},
+ {"id": "golden-chest", "at": "yard#chest", "sprite": "containers:box", "solid": true,
+  "says": [{"when": ["not:used:golden-chest"],
+            "do": [{"if": ["not:searched-golden-chest"], "do": [{"say": ["A chest, banded with brass."], "who": "tamsin", "mood": "calm"}, {"set-flag": "searched-golden-chest"}]},
+                   {"open": "loot", "with": {"id": "golden-chest", "title": "THE GOLDEN CHEST", "items": ["torch", "rations-1-day"]}}]}]},
+ {"id": "bare-chest", "at": "yard#chest-two", "sprite": "containers:barrel", "solid": true,
+  "says": [{"when": ["not:used:bare-chest"],
+            "do": [{"if": ["not:searched-bare-chest"], "do": [{"say": ["Dust."], "who": "tamsin", "mood": "calm"}, {"set-flag": "searched-bare-chest"}]},
+                   {"open": "loot", "with": {"id": "bare-chest", "title": "THE BARE CHEST", "items": []}}]}]}
+]

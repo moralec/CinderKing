@@ -16,7 +16,6 @@ import helpers
 import compile as C
 import conds
 import emit_engine as EE
-import emit_phaser as E
 import quote
 import sheet
 
@@ -33,28 +32,28 @@ def load(path):
         return json.load(f)
 
 
-@unittest.skipUnless(helpers.have_build(helpers.CK96A), "CK96A build not here")
 class Pack(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.build = E.Build(helpers.CK96A)
+        cls.build = helpers.sources()       # what the game has: game-v2/data and story/quests.json
         cls.sheet = load(SHEET_P)
         cls.script = C.load_script(helpers.ROOT, cls.sheet)        # the script, and story/BOOKS.md beside it
         cls.titles = [t["title"] for t in load(os.path.join(helpers.ROOT, "story", "titles.json"))["titles"]]
         cls.flags = load(os.path.join(helpers.ROOT, "story", "flags.json"))["flags"]
-        cls.maps = EE.load_maps(helpers.ROOT, [GAME_MAPS] if os.path.isdir(GAME_MAPS) else [])
+        cls.maps = EE.load_maps(helpers.GAME)
         cls.pack, cls.items, cls.res = cls.emit(cls.sheet)
 
     @classmethod
     def emit(cls, sh):
         c = C.Compiler(sh, cls.script, cls.titles, cls.flags, cls.build)
+        c.root = helpers.ROOT
         c.run()
         assert not c.errors and not c.holds, c.errors + c.holds
         return EE.emit(c, sh, "P", cls.build, cls.maps, list(cls.flags), cls.script, helpers.ROOT)
 
     def ctx(self):
         new_people = [pid for sc in self.sheet["scenes"] for pid, p in (sc.get("people") or {}).items() if p.get("new")]   # Old Hollis
-        return EE.context_for(self.build, self.maps, list(self.flags), helpers.ROOT, self.res["books"], new_people)
+        return EE.context_for(self.build, self.maps, list(self.flags), self.res["books"], new_people)
 
     # --- the whole pack ------------------------------------------------------------------------------------------
 
@@ -71,13 +70,12 @@ class Pack(unittest.TestCase):
         self.assertEqual(EE.dumps(self.pack), EE.dumps(pack2))
         self.assertEqual(EE.dumps(self.items), EE.dumps(items2))
 
-    def test_every_player_string_is_a_quote_kept_or_new(self):
+    def test_every_player_string_is_a_quote_or_new(self):
         new = [t for _, t in self.res["new"]]
-        kept = [v for _, v in self.res["kept"]]
-        self.assertEqual(EE.quote_check(self.pack, self.items, self.script, new, kept, self.res["books"]), [])
+        self.assertEqual(EE.quote_check(self.pack, self.items, self.script, new, self.res["books"]), [])
         bad = copy.deepcopy(self.pack)
         bad["locks"][0]["line"] = "Listen to it out there. Orwyn's right: nobody goes anywhere tonight."
-        errs = EE.quote_check(bad, self.items, self.script, new, kept)
+        errs = EE.quote_check(bad, self.items, self.script, new)
         self.assertEqual(len(errs), 1)
         self.assertTrue(errs[0].startswith('locks[0].line: "Listen to it out there.'), errs)
 
@@ -88,9 +86,9 @@ class Pack(unittest.TestCase):
         c.run()
         self.assertTrue(any('"Go to bed?" is not in the script' in e for e in c.errors), c.errors)
 
-    def test_the_staging_carries_no_player_words(self):
-        """STAGING's words are only the title (a quote) and the closed-house line (declared new)."""
-        st = copy.deepcopy(EE.STAGING["P"])
+    def test_the_setup_carries_no_player_words(self):
+        """The setup's words are only the title (a quote) and the closed-house line (declared new)."""
+        st = copy.deepcopy(self.sheet["staging"])
         title, doors = st.pop("title"), st.pop("doors")
         self.assertEqual(self.script.find(title)[0], "quote")
         self.assertEqual(doors, {"*": {"line": {"new": "Nobody home."}}})
@@ -142,7 +140,7 @@ class Pack(unittest.TestCase):
 
     def test_cli_writes_the_pack_items_and_report(self):
         with tempfile.TemporaryDirectory() as d:
-            args = ["P", "--emit", "engine", "--out", d, "--build", helpers.CK96A]
+            args = ["P", "--emit", "engine", "--out", d]
             if os.path.isdir(GAME_MAPS):
                 args += ["--maps", GAME_MAPS]
             with contextlib.redirect_stdout(io.StringIO()):
@@ -165,7 +163,7 @@ class Pack(unittest.TestCase):
 
     def test_scene0_opening(self):
         self.assertEqual(self.pack["start"][:2], [{"quest": "lost-things", "to": "on"}, {"cover": "prologue"}])
-        # then Rowan's reflection, with his face (STAGING "thoughts", the author 28 Nov)
+        # then Rowan's reflection, with his face (the setup's "thoughts", the author 28 Nov)
         self.assertEqual({k: v for k, v in self.pack["start"][2].items() if k != "say"}, {"who": "rowan", "mood": "calm"})
         pella = self.pack["talks"]["pella-thrushcombe"][-1]
         self.assertEqual(pella["greet"], ["Morning, Rowan. Up early, for once."])
@@ -216,7 +214,7 @@ class Pack(unittest.TestCase):
                                     "line": "Rowan received [the Brass Key and a Moonpetal Draught]."},
                                    {"quest": "lost-things", "to": "done"}])
         self.assertEqual(self.talk("elder-maren", "done:lost-things")["greet"], ["So your father's things have come to you. Well. Well, well."])
-        # the Prologue's own items, and the keepsakes (STAGING "keepsakes", 28 Nov)
+        # the Prologue's own items, and the keepsakes (the setup's "keepsakes", 28 Nov)
         self.assertEqual({i["id"] for i in self.items["list"] if i.get("kind") != "keepsake"}, {"moonpetal-draught", "fathers-note"})
 
     def test_scene4_the_chest(self):
@@ -535,8 +533,7 @@ class Pack(unittest.TestCase):
         self.assertFalse(any(s == "---" for _, s in strings))     # a separator is never book text (book 2 showed one until 29 Nov)
         bad = copy.deepcopy(self.res["books"])
         bad["list"][1]["chapters"][2]["paras"][0] = "A warden owes the road two things."
-        errs = EE.quote_check(self.pack, self.items, self.script, [], [v for _, v in self.res["kept"]] +
-                              [t for _, t in self.res["new"]], bad)
+        errs = EE.quote_check(self.pack, self.items, self.script, [t for _, t in self.res["new"]], bad)
         self.assertEqual(len(errs), 1)
         self.assertTrue(errs[0].startswith("books.list[1].chapters[2].paras[0]:"), errs)
 

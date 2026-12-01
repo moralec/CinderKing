@@ -32,11 +32,13 @@ export const KEPT = [
 ];
 const keptFor = (name) => KEPT.find(([at]) => (at.endsWith(':') ? name.startsWith(at) : name === at));
 
-export default function (suite, ctx) {
-  const D = ctx.data, OUT = path.join(ctx.here, 'out', 'v2'), P = D.pack;
-  const SAVE_AT = typeof ctx.args['save-at'] === 'string' ? path.resolve(ctx.args['save-at']) : null;
-
-  suite.test('story.play.P', 'the Prologue with keys only, New game to the Chapter 1 cover (APPENDIX-C C4); stops at the first step that does not happen', async (t) => {
+/** The play-through itself, so that a second test can run it on other data (tests/lift.mjs, lift.chapters.play: the Prologue with
+ *  a later chapter's pack listed). t: a session's test context; D: that session's data (loadV2); wait: suite.wait; shared: ctx.shared
+ *  (what the play shows feeds the story part's rules) or a throwaway object; args: ctx.args (--save-at); out: where the pictures go. */
+export async function playPrologue(t, D, { wait, shared, args = {}, out }) {
+  const OUT = out, P = D.pack, suite = { wait }, ctx = { shared };
+  const SAVE_AT = typeof args['save-at'] === 'string' ? path.resolve(args['save-at']) : null;
+  {
     if (!D.game) suite.wait('no data/game.json in the build (the data agent fills game-v2/data)');
     if (!P) suite.wait('no story pack in data/game.json (data/story/P.json, from tools/story/emit_engine.py)');
     const model = { has: new Set(), used: new Set(), armed: false, turns: {}, asked: new Set() }, done = [];
@@ -358,5 +360,10 @@ export default function (suite, ctx) {
     for (const g of (P.gates || []).filter((x) => x.line && !firstGate(x))) await step(`the ${g.exit} road's end`, async () => { await idle(t, 4000); await road(g); });
     readTalk.onPage = null;
     return `${done.length} steps: ${done.join(', ')}`;
-  }, { timeout: 900000 });
+  }
+}
+
+export default function (suite, ctx) {
+  suite.test('story.play.P', 'the Prologue with keys only, New game to the Chapter 1 cover (APPENDIX-C C4); stops at the first step that does not happen',
+    (t) => playPrologue(t, ctx.data, { wait: suite.wait, shared: ctx.shared, args: ctx.args, out: path.join(ctx.here, 'out', 'v2') }), { timeout: 900000 });
 }

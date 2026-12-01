@@ -1,0 +1,554 @@
+diff -ruN -x node_modules -x __pycache__ -x out -x '*.pyc' -x .pytest_cache a/game-v2/test/sample-game/data/maps/sample-yard.tmj b/game-v2/test/sample-game/data/maps/sample-yard.tmj
+--- a/game-v2/test/sample-game/data/maps/sample-yard.tmj	2026-11-30 22:25:03.544337328 +0100
++++ b/game-v2/test/sample-game/data/maps/sample-yard.tmj	2026-12-01 13:15:51.136372006 +0100
+@@ -1 +1 @@
+-{"type":"map","version":"1.10","tiledversion":"1.10.2","orientation":"orthogonal","renderorder":"right-down","width":14,"height":11,"tilewidth":16,"tileheight":16,"infinite":false,"nextlayerid":5,"nextobjectid":4,"properties":[{"name":"id","type":"string","value":"sample-yard"},{"name":"name","type":"string","value":"The yard"}],"tilesets":[{"firstgid":1,"name":"walk","image":"walk.png","imagewidth":64,"imageheight":16,"tilewidth":16,"tileheight":16,"tilecount":4,"columns":4}],"layers":[{"id":1,"type":"imagelayer","name":"ground","image":"../../assets/maps/sample-yard.png","x":0,"y":0,"opacity":1,"visible":true},{"id":2,"type":"tilelayer","name":"walk","width":14,"height":11,"x":0,"y":0,"opacity":1,"visible":false,"data":[2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,1,2,2,1,1,1,2,2,2,2,2,2,2,2,1,1,1,1,1,1,1,1,1,1,2,2,2,2,1,1,1,1,1,1,1,1,1,1,2,2,2,2,1,1,1,1,1,1,1,1,1,1,2,2,1,1,1,1,1,1,1,1,2,2,1,1,2,2,1,1,1,1,1,1,1,2,2,2,1,2,2,2,1,1,1,1,1,1,1,1,1,2,1,2,2,2,2,1,1,1,1,1,1,1,1,1,1,1,2,2,2,2,2,2,2,2,4,2,2,2,2,2,2]},{"id":4,"type":"objectgroup","name":"places","x":0,"y":0,"opacity":1,"visible":true,"draworder":"topdown","objects":[{"name":"door","type":"door","x":112,"y":160,"width":16,"height":16,"properties":[{"name":"out","type":"string","value":"7,9"},{"name":"to","type":"string","value":"sample-hall#door"}],"id":1},{"name":"chest","type":"spot","x":192,"y":48,"point":true,"id":2},{"name":"rug","type":"zone","x":32,"y":112,"width":80,"height":32,"id":3}]}]}
+\ No newline at end of file
++{"type":"map","version":"1.10","tiledversion":"1.10.2","orientation":"orthogonal","renderorder":"right-down","width":14,"height":11,"tilewidth":16,"tileheight":16,"infinite":false,"nextlayerid":5,"nextobjectid":5,"properties":[{"name":"id","type":"string","value":"sample-yard"},{"name":"name","type":"string","value":"The yard"}],"tilesets":[{"firstgid":1,"name":"walk","image":"walk.png","imagewidth":64,"imageheight":16,"tilewidth":16,"tileheight":16,"tilecount":4,"columns":4}],"layers":[{"id":1,"type":"imagelayer","name":"ground","image":"../../assets/maps/sample-yard.png","x":0,"y":0,"opacity":1,"visible":true},{"id":2,"type":"tilelayer","name":"walk","width":14,"height":11,"x":0,"y":0,"opacity":1,"visible":false,"data":[2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,1,2,2,1,1,1,2,2,2,2,2,2,2,2,1,1,1,1,1,1,1,1,1,1,2,2,2,2,1,1,1,1,1,1,1,1,1,1,2,2,2,2,1,1,1,1,1,1,1,1,1,1,2,2,1,1,1,1,1,1,1,1,2,2,1,1,2,2,1,1,1,1,1,1,1,2,2,2,1,2,2,2,1,1,1,1,1,1,1,1,1,2,1,2,2,2,2,1,1,1,1,1,1,1,1,1,1,1,2,2,2,2,2,2,2,2,4,2,2,2,2,2,2]},{"id":4,"type":"objectgroup","name":"places","x":0,"y":0,"opacity":1,"visible":true,"draworder":"topdown","objects":[{"name":"door","type":"door","x":112,"y":160,"width":16,"height":16,"properties":[{"name":"out","type":"string","value":"7,9"},{"name":"to","type":"string","value":"sample-hall#door"}],"id":1},{"name":"chest","type":"spot","x":192,"y":48,"point":true,"id":2},{"name":"rug","type":"zone","x":32,"y":112,"width":80,"height":32,"id":3},{"name":"parcel","type":"spot","x":160,"y":80,"point":true,"id":4}]}]}
+\ No newline at end of file
+diff -ruN -x node_modules -x __pycache__ -x out -x '*.pyc' -x .pytest_cache a/game-v2/test/sample-game/data/story/S.json b/game-v2/test/sample-game/data/story/S.json
+--- a/game-v2/test/sample-game/data/story/S.json	2026-11-30 22:25:24.015367710 +0100
++++ b/game-v2/test/sample-game/data/story/S.json	2026-12-01 12:52:07.506094060 +0100
+@@ -3,8 +3,8 @@
+  "chapter": "S",
+  "title": "The Sample Road",
+  "from": {
+-  "sheet": null,
+-  "script": null,
++  "sheet": "story/sheets/S.json",
++  "script": "story/SAMPLE-SCRIPT.md",
+   "vocab": 1
+  },
+  "flags": [
+@@ -12,6 +12,10 @@
+  ],
+  "start": [
+   {
++   "quest": "sample-errand",
++   "to": "on"
++  },
++  {
+    "say": [
+     "The keeper sent for me. She will be at her desk."
+    ],
+@@ -29,12 +33,6 @@
+  "talks": {
+   "keeper-wren": [
+    {
+-    "when": "done:sample-errand",
+-    "greet": [
+-     "The hall is quiet again. Thank you, Tamsin."
+-    ]
+-   },
+-   {
+     "when": "stage:sample-errand:2",
+     "greet": [
+      "My parcel! Give it here, and mind the wax.",
+@@ -42,11 +40,6 @@
+     ],
+     "do": [
+      {
+-      "take": [
+-       "wren-parcel"
+-      ]
+-     },
+-     {
+       "give": [],
+       "gold": 5,
+       "xp": 20
+@@ -58,32 +51,60 @@
+     ]
+    },
+    {
+-    "when": "stage:sample-errand:1",
++    "when": "stage:sample-errand:0",
+     "greet": [
+-     "The chest is out in the yard, through the door behind you."
+-    ]
+-   },
+-   {
+-    "when": "not:active:sample-errand",
+-    "greet": [
+-     "Tamsin. A parcel came for me and they left it in the yard chest.",
++     "Tamsin. A parcel came for me and they left it out in the yard.",
+      "Fetch it for me? The rats are bold out there."
+     ],
+     "do": [
+      {
+       "quest": "sample-errand",
+-      "to": "on"
+-     },
+-     {
+-      "quest": "sample-errand",
+       "to": "advance"
+      }
+     ]
++   },
++   {
++    "when": "stage:sample-errand:1",
++    "greet": [
++     "The parcel is out in the yard, through the door behind you."
++    ]
++   },
++   {
++    "when": "done:sample-errand",
++    "greet": [
++     "The hall is quiet again. Thank you, Tamsin."
++    ]
+    }
+   ]
+  },
+  "things": [
+   {
++   "id": "sample-parcel",
++   "at": "sample-yard#parcel",
++   "sprite": "ui:note",
++   "show": [
++    "stage:sample-errand:1-1",
++    "not:used:sample-parcel"
++   ],
++   "says": [
++    {
++     "when": "stage:sample-errand:1-1",
++     "once": true,
++     "pages": [
++      {
++       "text": "A small parcel, tied twice with string. Wren's name is on it."
++      }
++     ],
++     "do": [
++      {
++       "quest": "sample-errand",
++       "to": "advance"
++      }
++     ]
++    }
++   ]
++  },
++  {
+    "id": "sample-chest",
+    "at": "sample-yard#chest",
+    "sprite": "containers:box",
+@@ -101,7 +122,7 @@
+        "do": [
+         {
+          "say": [
+-          "The yard chest. The keeper's parcel is inside."
++          "The yard chest. Someone left a torch in it."
+          ],
+          "who": "tamsin",
+          "mood": "calm"
+@@ -117,33 +138,9 @@
+         "id": "sample-chest",
+         "title": "THE CHEST",
+         "items": [
+-         "wren-parcel"
++         "torch"
+         ]
+        }
+-      },
+-      {
+-       "if": [
+-        "used:sample-chest",
+-        "stage:sample-errand:1"
+-       ],
+-       "do": [
+-        {
+-         "quest": "sample-errand",
+-         "to": "advance"
+-        }
+-       ]
+-      }
+-     ]
+-    },
+-    {
+-     "when": null,
+-     "do": [
+-      {
+-       "say": [
+-        "Empty now."
+-       ],
+-       "who": "tamsin",
+-       "mood": "calm"
+       }
+      ]
+     }
+@@ -174,7 +171,7 @@
+   {
+    "when": "stage:sample-errand:1",
+    "quest": "sample-errand",
+-   "text": "Keeper Wren's parcel is in the chest in the yard."
++   "text": "Keeper Wren's parcel is somewhere out in the yard."
+   }
+  ],
+  "gates": [],
+diff -ruN -x node_modules -x __pycache__ -x out -x '*.pyc' -x .pytest_cache a/tests/lift.mjs b/tests/lift.mjs
+--- a/tests/lift.mjs	2026-12-01 12:38:58.608848858 +0100
++++ b/tests/lift.mjs	2026-12-01 12:52:07.634220114 +0100
+@@ -8,6 +8,8 @@
+ //                         readSave: nothing dropped, and the state equal to the file's but for the time stamp
+ //   lift.saves.load       each kept save loaded in the browser through the hook: the map and the hero's cell are the file's
+ //   lift.sample.data      the data checker passes on the sample game, and fails, naming the row, on a copy with one row broken
++//   lift.sample.compile   the sample game compiled from its sources (tools/story/tests/sample-game) is its committed pack
++//                         (game-v2/test/sample-game/data/story/S.json), byte for byte
+ //   lift.sample.play      the sample game built into a temporary folder and played by keys in its own browser session, seven steps.
+ //                         Waits while tools/build.mjs does not exist (due from Phase 1.2).
+ //   lift.boundary.compiler  the same check on the story compiler (tools/story/*.py; design compiler-any-game, G7): a # comment and a
+@@ -369,6 +371,19 @@
+     } finally { fs.rmSync(tree.tmp, { recursive: true, force: true }); }
+   }, { browser: false, timeout: 300000 });
+ 
++  suite.test('lift.sample.compile', 'the sample game compiles from its sources to its committed pack, byte for byte (design compiler-any-game, G6)', async () => {
++    const out = fs.mkdtempSync(path.join(os.tmpdir(), 'ck-sample-compile-'));
++    try {
++      const r = spawnSync('python3', [path.join(ROOT, 'tools', 'story', 'compile.py'), 'S', '--root', path.join(PYTESTS, 'sample-game'), '--content', SAMPLE, '--out', out], { encoding: 'utf8', timeout: 120000 });
++      if (r.status !== 0) throw new Error(`the sample game does not compile: ${(r.stderr || r.stdout).trim().split('\n').slice(0, 3).join(' | ')}`);
++      const same = (name) => fs.existsSync(path.join(out, name)) && fs.readFileSync(path.join(out, name)).equals(fs.readFileSync(path.join(SAMPLE, 'data', 'story', 'S.json')));
++      if (!same('S.json')) throw new Error('the compiled S.json is not game-v2/test/sample-game/data/story/S.json (compile it from tools/story/tests/sample-game and install it, or change the sources)');
++      const items = JSON.parse(fs.readFileSync(path.join(out, 'items.S.json'), 'utf8'));
++      if (items.list.length) throw new Error(`the sample's chapter has new items (${items.list.map((i) => i.id).join(', ')}): they are not in its data/items.json by this test's knowledge`);
++      return 'S.json is the committed bytes; no new items';
++    } finally { fs.rmSync(out, { recursive: true, force: true }); }
++  }, { browser: false, timeout: 300000 });
++
+   suite.test('lift.sample.play', 'the sample game built and played by keys in its own session, seven steps (design "The sample play-through")', async () => {
+     if (!fs.existsSync(BUILD)) suite.wait('until Phase 1.2 (tools/build.mjs does not exist)');
+     const out = fs.mkdtempSync(path.join(os.tmpdir(), 'ck-sample-'));
+@@ -376,7 +391,10 @@
+     const D = loadV2(out), heroId = D.cast.hero.id, heroName = D.game.start.hero.name, KEY = D.game.save_key;
+     const otherKey = JSON.parse(fs.readFileSync(path.join(ctx.dir, 'data', 'game.json'), 'utf8')).save_key;
+     const place = (who) => { const p = D.pack.places.find((x) => x.who === who); return p && resolve(D, p.at); };
+-    const errand = Object.keys(D.pack.quests)[0], keeper = Object.keys(D.cast.people)[0], chest = D.pack.things[0];
++    const errand = Object.keys(D.pack.quests)[0], keeper = Object.keys(D.cast.people)[0];
++    // the chest is the thing that opens the loot screen; the parcel is the errand's fetch thing (the compiled pack, phase 7 of compiler-any-game)
++    const loots = (th) => (th.says || []).some((e) => (e.do || []).some((c) => c.open === 'loot'));
++    const chest = D.pack.things.find(loots), parcel = D.pack.things.find((th) => !loots(th) && (th.says || []).some((e) => (e.do || []).some((c) => c.quest === errand)));
+     const s = await Session.start(out, { v2: true, page: 'index-bundle.html', data: D });
+     const notes = [];
+     try {
+@@ -406,16 +424,20 @@
+           for (let i = 0; i < ZONE_WALKS && !fought; i++) { const c = z[(i * 7) % z.length]; await walkTo(t, D, c[0], c[1]); fought = await t.ev('window.__game.mode === "battle"'); }
+           need(fought, `no fight started in ${ZONE_WALKS} walks across the zone`); await fightOut(); won = (await xp()) > xp0; }
+         need(won, `XP is still ${xp0} after ${TRIES} fights`); });
+-      await step(5, 'A on the chest; the loot screen; take the item', async () => { const at = resolve(D, chest.at); const f = await faceTo(t, D, at.x, at.y); need(f.ok, f.why); await t.A(120);
++      await step(5, 'A on the chest; the loot screen; take the item; A on the parcel', async () => { const at = resolve(D, chest.at); const f = await faceTo(t, D, at.x, at.y); need(f.ok, f.why); await t.A(120);
+         for (let i = 0; i < TRIES * 2 && !(await t.ev('window.__game.mode === "page:loot"')); i++) { if (await t.ev('!!window.__game.dialogueOpen')) await t.A(150); else await sleep(150); }
+         need(await t.ev('window.__game.mode === "page:loot"'), `the loot screen did not open (mode ${await t.ev('window.__game.mode')})`);
+         const item = chest.says[0].do.find((c) => c.open === 'loot').with.items[0];
+         // A on the item opens its choices, Look first: the cursor down to Take, then A
+         for (let i = 0; i < TRIES && !(await bag()).includes(item); i++) { await t.A(250); await t.cursorTo('/^\\s*take\\b/i', { max: 4 }); await t.A(250); }
+-        need((await bag()).includes(item), `the bag does not hold ${item}`); for (let i = 0; i < TRIES && (await t.ev('window.__game.mode === "page:loot"')); i++) await t.B(150); await idle(t, 3000); });
++        need((await bag()).includes(item), `the bag does not hold ${item}`); for (let i = 0; i < TRIES && (await t.ev('window.__game.mode === "page:loot"')); i++) await t.B(150); await idle(t, 3000);
++        // the parcel is a thing on its own spot, picked up with A: the errand moves on
++        need(parcel, 'the pack has no fetch thing of the errand'); const q0 = await quest();
++        const pa = resolve(D, parcel.at); const fp = await faceTo(t, D, pa.x, pa.y); need(fp.ok, fp.why); await t.A(120);
++        const pages = await readTalk(t); need(pages.length, 'A on the parcel said nothing'); await idle(t, 3000);
++        const q1 = await quest(); need(q1 && !q1.done && q1.stage === q0.stage + 1, `after the parcel ${errand} is ${JSON.stringify(q1)}, was ${JSON.stringify(q0)}`); });
+       await step(6, `back through the door; A on ${keeper}`, async () => { await throughDoor(); const at = place(keeper); const f = await faceTo(t, D, at.x, at.y); need(f.ok, f.why); await t.A(120);
+-        await readTalk(t); const q = await quest(); need(q && q.done, `${errand} is ${JSON.stringify(q)}, not done`);
+-        const item = chest.says[0].do.find((c) => c.open === 'loot').with.items[0]; need(!(await bag()).includes(item), `the bag still holds ${item}`); });
++        await readTalk(t); const q = await quest(); need(q && q.done, `${errand} is ${JSON.stringify(q)}, not done`); });
+       await step(7, 'save, reload, Continue', async () => { const before = await pos(t); await t.menu('Save'); await t.A(300); for (let i = 0; i < TRIES; i++) await t.B(150);
+         await t.open({ clear: false }); need(await t.ev('T.onTitle() && T.sees(/continue/i)'), 'after a reload the title offers no Continue');
+         await t.START(500); await t.ev('T.until(() => window.__game.player && window.__game.idle, 6000)'); const p = await pos(t);
+diff -ruN -x node_modules -x __pycache__ -x out -x '*.pyc' -x .pytest_cache a/tests/README.md b/tests/README.md
+--- a/tests/README.md	2026-12-01 12:38:58.609745902 +0100
++++ b/tests/README.md	2026-12-01 12:52:07.634889010 +0100
+@@ -42,7 +42,7 @@
+ | `data.mjs` | Is `data/` whole: ids resolve, every quest step has what it needs, rewards, no orphans, a picture for every creature and item, everything placed and reachable on foot? | Reads the files; walks the maps in the game. |
+ | `credits.mjs` | Do the on-screen credits carry what the licences ask? | Opens the Credits page and reads it. |
+ | `engine.mjs` | Does the engine still do what earlier rounds built? | The rounds 1-3 replay; the R4 checker on a copy with the kit's data. |
+-| `lift.mjs` (v2 only) | Is the engine apart from the game (design docs/designs/engine-rework/design.md, "Guards")? No game's name in the engine; the eight kept saves still load; the sample game's data is whole; the sample game plays | `lift.boundary`: CinderKing's and the sample game's words as whole words in the engine's files, comments blanked; allow-list `boundary-allow.txt` (`word, file, reason` a line; a line that matches nothing fails). `lift.saves.<name>`: each file of `saves/` read by `core/store.js` readSave in Node, nothing dropped, the state the file's. `lift.saves.load`: each loaded through the hook, at the file's map and cell. `lift.sample.data`: `game-v2/test/data-check.mjs --content game-v2/test/sample-game`, and a copy with one row of "What a game folder must hold" broken at a time. `lift.sample.play`: the sample game built by `tools/build.mjs` into a temporary folder, played by keys in its own browser. `lift.boundary` and `lift.sample.play` say WAIT until `tools/build.mjs` exists (Phase 1.2). `lift.boundary.compiler` (design docs/designs/compiler-any-game/design.md, G7): the same check on the story compiler's own files, `tools/story/*.py` (not its tests), and on the engine's schema file `game-v2/core/schema.json`, with the same words; `blankComments(src, 'py')` blanks a `#` comment and a docstring and leaves every other string to be searched; no allow-list line. `lift.compiler.gate` (design docs/designs/compiler-any-game/design.md): the byte gate, `python3 -m unittest test_gate` in `tools/story/tests/`: the Prologue compiled into a scratch folder is the committed `P.json` and `items.P.json`, byte for byte, with `HOME` set to an empty folder (no old build of the game is read). `lift.compiler.unit`: the story compiler's unit tests, `python3 -m unittest` in the same folder. `lift.chapters.*` (chapters hand over, G11), on a scratch tree that `python3 tools/story/tests/stub.py <tmp>` builds: CinderKing's data with the stub Chapter 1 compiled and listed second, `begins: left-for-thornwood`. `lift.chapters.saves`: the two packs through the engine's `loadContent`, the eight kept saves read with nothing dropped. `lift.chapters.play`: the play-through of `play.mjs` (`playPrologue`) in a session of its own on `game-v2`, with the tree's `data/game.json` and `data/story/C1.json` served over the folder's own; pictures in `out/v2-chapters/`. `lift.chapters.data`: the data checker passes on the tree, and with each of four breaks (`data.begins.first`, `.none`, `.undeclared`, `.unset`) fails with a line of the right row |
++| `lift.mjs` (v2 only) | Is the engine apart from the game (design docs/designs/engine-rework/design.md, "Guards")? No game's name in the engine; the eight kept saves still load; the sample game's data is whole; the sample game plays | `lift.boundary`: CinderKing's and the sample game's words as whole words in the engine's files, comments blanked; allow-list `boundary-allow.txt` (`word, file, reason` a line; a line that matches nothing fails). `lift.saves.<name>`: each file of `saves/` read by `core/store.js` readSave in Node, nothing dropped, the state the file's. `lift.saves.load`: each loaded through the hook, at the file's map and cell. `lift.sample.data`: `game-v2/test/data-check.mjs --content game-v2/test/sample-game`, and a copy with one row of "What a game folder must hold" broken at a time. `lift.sample.compile`: `python3 tools/story/compile.py S --root tools/story/tests/sample-game --content game-v2/test/sample-game` gives the committed `data/story/S.json`, byte for byte. `lift.sample.play`: the sample game built by `tools/build.mjs` into a temporary folder, played by keys in its own browser. Since the compiled pack (1 Dec): step 5 also presses A on the parcel, a thing of its own; step 6 no longer asks that the bag lost an item. `lift.boundary` and `lift.sample.play` say WAIT until `tools/build.mjs` exists (Phase 1.2). `lift.boundary.compiler` (design docs/designs/compiler-any-game/design.md, G7): the same check on the story compiler's own files, `tools/story/*.py` (not its tests), and on the engine's schema file `game-v2/core/schema.json`, with the same words; `blankComments(src, 'py')` blanks a `#` comment and a docstring and leaves every other string to be searched; no allow-list line. `lift.compiler.gate` (design docs/designs/compiler-any-game/design.md): the byte gate, `python3 -m unittest test_gate` in `tools/story/tests/`: the Prologue compiled into a scratch folder is the committed `P.json` and `items.P.json`, byte for byte, with `HOME` set to an empty folder (no old build of the game is read). `lift.compiler.unit`: the story compiler's unit tests, `python3 -m unittest` in the same folder. `lift.chapters.*` (chapters hand over, G11), on a scratch tree that `python3 tools/story/tests/stub.py <tmp>` builds: CinderKing's data with the stub Chapter 1 compiled and listed second, `begins: left-for-thornwood`. `lift.chapters.saves`: the two packs through the engine's `loadContent`, the eight kept saves read with nothing dropped. `lift.chapters.play`: the play-through of `play.mjs` (`playPrologue`) in a session of its own on `game-v2`, with the tree's `data/game.json` and `data/story/C1.json` served over the folder's own; pictures in `out/v2-chapters/`. `lift.chapters.data`: the data checker passes on the tree, and with each of four breaks (`data.begins.first`, `.none`, `.undeclared`, `.unset`) fails with a line of the right row |
+ 
+ `lib/` holds what they share: `harness.mjs` (server, browser, keys, the in-page helpers), `driver.mjs` (the Chrome DevTools
+ driver), `adapter.mjs`, `gate.mjs` and `replay-rpg.mjs` (the build kit's rounds 1-3 replay), `review-v0.5.json` (calibration).
+diff -ruN -x node_modules -x __pycache__ -x out -x '*.pyc' -x .pytest_cache a/tests/v2-status.json b/tests/v2-status.json
+--- a/tests/v2-status.json	2026-12-01 12:33:47.586247925 +0100
++++ b/tests/v2-status.json	2026-12-01 12:52:07.634613115 +0100
+@@ -6,7 +6,7 @@
+   "re-pointed": 38,
+   "kept": 18,
+   "waiting": 40,
+-  "new": 26
++  "new": 27
+  },
+  "capabilities": {
+   "player": {
+@@ -1322,6 +1322,12 @@
+    "until": "Phase 1.0 (passes from now)",
+    "needs": []
+   },
++  "lift.sample.compile": {
++   "status": "new",
++   "what": "the sample game compiles from its sources to its committed pack, byte for byte",
++   "until": "compiler-any-game phase 7 (passes from now)",
++   "needs": []
++  },
+   "lift.sample.play": {
+    "status": "new",
+    "what": "the sample game built and played by keys, seven steps",
+diff -ruN -x node_modules -x __pycache__ -x out -x '*.pyc' -x .pytest_cache a/tools/story/emit_engine.py b/tools/story/emit_engine.py
+--- a/tools/story/emit_engine.py	2026-12-01 12:48:53.793672443 +0100
++++ b/tools/story/emit_engine.py	2026-12-01 12:51:36.774687623 +0100
+@@ -321,8 +321,8 @@
+                     who = bstep.get("npc")
+                     last = n == len(bq["steps"]) - 1
+                     do = []
+-                    if fields.get("gives"):
+-                        g = {"give": list(fields["gives"])}
++                    if "gives" in fields:           # an empty list too: the last talk's reward with no item
++                        g = {"give": list(fields["gives"] or [])}
+                         xp = (bq.get("reward") or {}).get("xp") if last else None
+                         gold = (bq.get("reward") or {}).get("gold") if last and bq.get("pays_gold") else None
+                         if gold:
+@@ -419,11 +419,15 @@
+                     if rate is None or not zone:
+                         self.errors.append(f"{P}: encounters need a rate (\"one in a-b steps\") and the map's fields zone")
+                         continue
+-                    enc = {"map": spec["map"], "zone": zone, "when": "armed", "rate": rate, "foes": list(spec["foes"])}
++                    # fights while the hero wears a weapon, unless the setup says another condition (`when`; null: always)
++                    enc = {"map": spec["map"], "zone": zone}
++                    if spec.get("when", "armed"):
++                        enc["when"] = spec.get("when", "armed")
++                    enc.update(rate=rate, foes=list(spec["foes"]))
+                     if spec.get("backdrop"):
+                         enc["backdrop"] = spec["backdrop"]
+                     encounters.append(enc)
+-                    self.became(sn, f"encounters: {spec['map']} zone {zone}, when armed, rate {rate}, foes {spec['foes']} (stand-in)")
++                    self.became(sn, f"encounters: {spec['map']} zone {zone}, when {enc.get('when') or 'always'}, rate {rate}, foes {spec['foes']}")
+                 elif kind == "cover":
+                     self.became(sn, f"the cover \"{spec['cover']}\" at the end of the hand-over talk")
+                 elif kind in st["not_data"]:
+diff -ruN -x node_modules -x __pycache__ -x out -x '*.pyc' -x .pytest_cache a/tools/story/tests/sample-game/story/drafts/YARD.md b/tools/story/tests/sample-game/story/drafts/YARD.md
+--- a/tools/story/tests/sample-game/story/drafts/YARD.md	1970-01-01 01:00:00.000000000 +0100
++++ b/tools/story/tests/sample-game/story/drafts/YARD.md	2026-12-01 12:51:36.775078919 +0100
+@@ -0,0 +1,14 @@
++# The yard (the sample game's containers draft)
++
++One thing: the chest in the yard. `kind: chest` names the sample game's thing kind (../kinds.json): a thing with a picture that
++blocks the way and opens the loot screen. `title:` is the loot screen's title, `items:` what is in it (one of the rule items),
++and the `> ` line is what the hero thinks the first time.
++
++## sample-chest
++
++at: sample-yard#chest
++kind: chest
++title: THE CHEST
++items: torch
++
++> The yard chest. Someone left a torch in it.
+diff -ruN -x node_modules -x __pycache__ -x out -x '*.pyc' -x .pytest_cache a/tools/story/tests/sample-game/story/kinds.json b/tools/story/tests/sample-game/story/kinds.json
+--- a/tools/story/tests/sample-game/story/kinds.json	1970-01-01 01:00:00.000000000 +0100
++++ b/tools/story/tests/sample-game/story/kinds.json	2026-12-01 12:51:36.775001148 +0100
+@@ -0,0 +1,7 @@
++{
++ "kinds": 1,
++ "note": "The sample game's thing kinds (design docs/designs/compiler-any-game/design.md, 'Kinds'). One kind, which the game itself does not have: a chest that opens the loot screen.",
++ "list": {
++  "chest": {"who": "$hero", "mood": "calm", "sprite": "containers:box", "solid": true, "loot": true}
++ }
++}
+diff -ruN -x node_modules -x __pycache__ -x out -x '*.pyc' -x .pytest_cache a/tools/story/tests/sample-game/story/quests.json b/tools/story/tests/sample-game/story/quests.json
+--- a/tools/story/tests/sample-game/story/quests.json	2026-12-01 10:50:02.711444918 +0100
++++ b/tools/story/tests/sample-game/story/quests.json	2026-12-01 12:51:36.774935988 +0100
+@@ -9,9 +9,10 @@
+    "pack": "S",
+    "giver": "keeper-wren",
+    "reward": {"xp": 20, "gold": 5},
++   "pays_gold": true,
+    "steps": [
+     {"type": "talk", "npc": "keeper-wren"},
+-    {"type": "fetch"},
++    {"type": "fetch", "find": {"id": "sample-parcel", "at": "sample-yard#parcel", "sprite": "ui:note"}},
+     {"type": "talk", "npc": "keeper-wren"}
+    ]
+   }
+diff -ruN -x node_modules -x __pycache__ -x out -x '*.pyc' -x .pytest_cache a/tools/story/tests/sample-game/story/SAMPLE-SCRIPT.md b/tools/story/tests/sample-game/story/SAMPLE-SCRIPT.md
+--- a/tools/story/tests/sample-game/story/SAMPLE-SCRIPT.md	2026-12-01 12:31:12.005607463 +0100
++++ b/tools/story/tests/sample-game/story/SAMPLE-SCRIPT.md	2026-12-01 12:51:36.775125192 +0100
+@@ -8,15 +8,19 @@
+ 
+ ## Scene 1. The Keeper's Errand
+ 
+-Keeper Wren sits at her desk in the hall.
++Keeper Wren sits at her desk in the hall. The errand is on from the start; her first words hand it over.
+ 
+-**Keeper Wren:** Tamsin. A parcel came for me and they left it in the yard chest.
++**Keeper Wren:** Tamsin. A parcel came for me and they left it out in the yard.
+ 
+ **Keeper Wren:** Fetch it for me? The rats are bold out there.
+ 
+ While the errand is on:
+ 
+-**Keeper Wren:** The chest is out in the yard, through the door behind you.
++**Keeper Wren:** The parcel is out in the yard, through the door behind you.
++
++Out in the yard, about one in 5 steps on the rug is a fight. The parcel lies on the ground:
++
++*A small parcel, tied twice with string. Wren's name is on it.*
+ 
+ With the parcel:
+ 
+@@ -27,3 +31,11 @@
+ Afterwards:
+ 
+ **Keeper Wren:** The hall is quiet again. Thank you, Tamsin.
++
++The journal, a line for each stage and one for the end:
++
++*Keeper Wren's parcel is somewhere out in the yard.*
++
++*I have the parcel. Keeper Wren is in the hall.*
++
++*Keeper Wren has her parcel.*
+diff -ruN -x node_modules -x __pycache__ -x out -x '*.pyc' -x .pytest_cache a/tools/story/tests/sample-game/story/sheets/S.json b/tools/story/tests/sample-game/story/sheets/S.json
+--- a/tools/story/tests/sample-game/story/sheets/S.json	2026-12-01 12:31:12.005377621 +0100
++++ b/tools/story/tests/sample-game/story/sheets/S.json	2026-12-01 12:51:36.775246242 +0100
+@@ -2,7 +2,7 @@
+  "sheet": 3,
+  "chapter": "S",
+  "script": "story/SAMPLE-SCRIPT.md",
+- "note": "The sample game's one chapter (design compiler-any-game, \"The sample game's sources\"). One scene. Its `staging` holds one key only, `start`: one line said by the hero; every other key of the setup takes its default.",
++ "note": "The sample game's one chapter (design compiler-any-game, \"The sample game's sources\"). One scene, and a filled-out `staging`: the title, the start (the errand turned on, one line said by the hero), Keeper Wren's place, the encounters, the containers draft.",
+  "scenes": [
+   {
+    "scene": 1,
+@@ -13,7 +13,7 @@
+       {
+        "when": "stage:sample-errand:1",
+        "lines": [
+-        "The chest is out in the yard, through the door behind you."
++        "The parcel is out in the yard, through the door behind you."
+        ]
+       },
+       {
+@@ -30,11 +30,17 @@
+      "steps": {
+       "0": {
+        "pages": [
+-        "Tamsin. A parcel came for me and they left it in the yard chest.",
++        "Tamsin. A parcel came for me and they left it out in the yard.",
+         "Fetch it for me? The rats are bold out there."
+        ]
+       },
++      "1": {
++       "pages": [
++        "A small parcel, tied twice with string. Wren's name is on it."
++       ]
++      },
+       "2": {
++       "gives": [],
+        "pages": [
+         "My parcel! Give it here, and mind the wax.",
+         "That is all I needed. Go well."
+@@ -42,12 +48,32 @@
+       }
+      }
+     }
+-   }
++   },
++   "journal": {
++    "sample-errand": {
++     "0": "",
++     "1": "Keeper Wren's parcel is somewhere out in the yard.",
++     "2": "I have the parcel. Keeper Wren is in the hall.",
++     "3": "Keeper Wren has her parcel."
++    }
++   },
++   "events": [
++    {
++     "event": "encounters",
++     "rate": "about one in 5 steps",
++     "note": "the rug in the yard"
++    }
++   ]
+   }
+  ],
+  "staging": {
++  "title": "The Sample Road",
+   "start": [
+    {
++    "quest": "sample-errand",
++    "to": "on"
++   },
++   {
+     "//": "the one line of the start script; its words are a quote of the script's opening, above its first scene",
+     "say": [
+      "The keeper sent for me. She will be at her desk."
+@@ -55,6 +81,30 @@
+     "who": "tamsin",
+     "mood": "calm"
+    }
+-  ]
+- }
++  ],
++  "places": [
++   {
++    "who": "keeper-wren",
++    "at": "sample-hall#keeper",
++    "facing": "down"
++   }
++  ],
++  "events": {
++   "encounters": {
++    "//": "fights on the yard's one zone, whether the hero wears a weapon or not (`when`: null)",
++    "map": "sample-yard",
++    "when": null,
++    "foes": [
++     "rat"
++    ],
++    "backdrop": "town"
++   }
++  },
++  "containers": {
++   "file": "story/drafts/YARD.md"
++  }
++ },
++ "notes": [
++  "the sample game's parcel is a fetch thing on the spot sample-yard#parcel, picked up with A; the chest is a plain loot chest and does not move the errand"
++ ]
+ }
+diff -ruN -x node_modules -x __pycache__ -x out -x '*.pyc' -x .pytest_cache a/tools/story/tests/test_any_chapter.py b/tools/story/tests/test_any_chapter.py
+--- a/tools/story/tests/test_any_chapter.py	2026-12-01 12:32:12.903109972 +0100
++++ b/tools/story/tests/test_any_chapter.py	2026-12-01 12:53:43.135231879 +0100
+@@ -228,10 +228,20 @@
+         return root
+ 
+     def bare(self):
+-        """A scratch copy of the sample's sources whose sheet has no `staging` at all (since phase 5 the sample's own sheet
+-        has one key of it, `start`; phase 7 fills it out)."""
++        """A scratch copy of the sample's sources whose sheet has no `staging` at all, and nothing that asks for one: the
++        sample's own sheet has a filled-out setup (phase 7), so the scene's encounters event, its journal pages and the words
++        of its fetch step are taken out with it."""
+         root = self.scratch()
+-        change(os.path.join(root, "story", "sheets", "S.json"), lambda d: d.pop("staging", None))
++
++        def strip(d):
++            d.pop("staging", None)
++            d.pop("notes", None)
++            sc = d["scenes"][0]
++            sc.pop("events", None)
++            gone = [t for t in sc.pop("journal", {}).get("sample-errand", {}).values() if t]
++            gone += sc["quests"]["sample-errand"]["steps"].pop("1", {}).get("pages", [])
++            sc["omit"] = [{"quote": t, "why": "not in the bare sheet"} for t in gone]      # the script's lines are still accounted for
++        change(os.path.join(root, "story", "sheets", "S.json"), strip)
+         return root
+ 
+     def test_chapter_none(self):
+diff -ruN -x node_modules -x __pycache__ -x out -x '*.pyc' -x .pytest_cache a/tools/story/tests/test_names.py b/tools/story/tests/test_names.py
+--- a/tools/story/tests/test_names.py	2026-12-01 12:32:58.976535421 +0100
++++ b/tools/story/tests/test_names.py	2026-12-01 12:53:00.580891763 +0100
+@@ -44,10 +44,10 @@
+         """The hero of one game is not a person of another: the sample's start line said by CinderKing's hero is refused."""
+         root = os.path.join(self.tmp, "root")
+         shutil.copytree(helpers.SAMPLE_SOURCES, root)
+-        self.change(os.path.join(root, "story", "sheets", "S.json"), lambda d: d["staging"]["start"][0].update(who="rowan"))
++        self.change(os.path.join(root, "story", "sheets", "S.json"), lambda d: next(c for c in d["staging"]["start"] if "say" in c).update(who="rowan"))
+         r = helpers.run_compile(self.out, chapter="S", root=root, more=("--content", helpers.SAMPLE))
+         self.assertEqual(r.returncode, 1)
+-        self.assertIn('start[0].who: "rowan" is not in the cast', r.stdout + r.stderr)
++        self.assertIn('.who: "rowan" is not in the cast', r.stdout + r.stderr)
+ 
+     def test_the_story_tree_names_the_games_hero(self):
+         r = helpers.run_compile(self.out, chapter="S", root=helpers.SAMPLE_SOURCES, more=("--content", helpers.SAMPLE))

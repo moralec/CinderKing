@@ -1,0 +1,104 @@
+{
+ "sheet": 3,
+ "chapter": "C1",
+ "script": "story/STUB-C1-SCRIPT.md",
+ "note": "The stub Chapter 1 (design compiler-any-game, D13): a test fixture, never installed in the game. One new quest that only this chapter's pack holds (stub-word: talk, talk, given by Pella), one trigger that turns it on, a journal line for a quest of the Prologue's pack (the-restless-crypt, stage 1) and one for its own; and, for the hand-over, what a later chapter gives to things the Prologue already has: a talk with no condition and a place for Pella, a notice on a free cell of brindlemere, a light.",
+ "scenes": [
+  {
+   "scene": 1,
+   "title": "A word at the Kettle",
+   "quests": {
+    "stub-word": {
+     "steps": {
+      "0": {
+       "pages": [
+        "A word before you take the east road, Rowan. Come back in when you have a minute."
+       ]
+      },
+      "1": {
+       "pages": [
+        "There. That was all I wanted. Mind the cemetery gate."
+       ]
+      }
+     }
+    }
+   },
+   "events": [
+    {
+     "event": "journal",
+     "quest": "the-restless-crypt",
+     "stage": 1,
+     "text": "Brother Tobin keeps the cemetery east of the gate. Pella says he never sleeps."
+    },
+    {
+     "event": "journal",
+     "quest": "stub-word",
+     "stage": 0,
+     "text": "Pella wants a word at the Kettle before I go east."
+    }
+   ]
+  },
+  {
+   "scene": 2,
+   "title": "After the road",
+   "people": {
+    "pella-thrushcombe": {
+     "talks": [
+      {
+       "greet": [
+        "You took the east road, then. The Kettle is quieter without you, Rowan."
+       ]
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "staging": {
+  "title": "The Road East",
+  "triggers": [
+   {
+    "//": "the stub's quest is turned on by content, as every quest is: here on walking into the Kettle once the chapter has begun",
+    "id": "c1-word",
+    "on": "enter",
+    "map": "brass-kettle",
+    "when": [
+     "left-for-thornwood",
+     "not:active:stub-word",
+     "not:done:stub-word"
+    ],
+    "once": true,
+    "do": [
+     {
+      "quest": "stub-word",
+      "to": "on"
+     }
+    ]
+   }
+  ],
+  "places": [
+   {
+    "//": "a place with no condition of its own: the mark alone keeps Pella at the Prologue's places before the chapter",
+    "who": "pella-thrushcombe",
+    "at": "brindlemere#pella-well",
+    "facing": "down"
+   }
+  ],
+  "lights": [
+   {
+    "map": "brindlemere",
+    "overlay": "night"
+   }
+  ],
+  "signs": {
+   "//": "the notice on a free cell of the village green (brindlemere#rowan-gate: no thing of the Prologue stands there)",
+   "file": "story/drafts/STUB-NOTICE.md",
+   "at": {
+    "stub-notice": "brindlemere#rowan-gate"
+   }
+  }
+ },
+ "notes": [
+  "the stub Chapter 1 is a test fixture: its words are made up for the tests"
+ ]
+}

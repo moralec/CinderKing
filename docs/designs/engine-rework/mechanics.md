@@ -9,7 +9,7 @@ kinds: enter, wear, win, level, hurt) and the pack's keys (`data/story/P.json`).
 | Mechanic | Chapter(s) | Mark | How |
 |---|---|---|---|
 | Chapter cover and chronicle | 1-8 | Data today | `cover` (`main.js:177`) and an entry in `data/covers.json`, as the Prologue's. `CHAPTERS.md:3` |
-| A chapter begins; its pack is loaded | 1-8 | Data today | A pack per chapter in `game.json` `packs` (`core/content.js:52`); entries gate on `chapter-N` (`core/cond.js:26`). `state.chapter` never changes, so `in-chapter:` stays `P` |
+| A chapter begins; its pack is loaded | 1-8 | Data today | A pack per chapter in `game.json` `packs` (`core/content.js:52`). **A listed flag begins a later chapter** (design compiler-any-game, 1 Dec): each later pack names one `begins` flag in `packs`, an earlier chapter's content sets it with `set-flag`, and the story compiler adds it to the later pack's entries (the mark), so they are false until then; the engine does not read `begins`. The data checker asks that the first pack has none, each later pack has one, and an earlier pack lists and sets it. Entries may still gate on `chapter-N` (`core/cond.js:26`). `state.chapter` never changes, so `in-chapter:` stays `P` |
 | A main quest as a chain of steps | 1-8 | Data today | `quest` (`to: advance`), `note`, `journal` on `stage:`. `STORY-RESEARCH.md:171-238` |
 | A person moves the quest on or gives a clue | 1-8 | Data today | `talks` with `when`, and `quest`. E.g. Gibbet Jack, `STORY-RESEARCH.md:178` |
 | An item given or taken by a person (bell, ledger, letter, ingot, blade) | 1, 2, 5, 6 | Data today | `give` / `take`. `STORY-RESEARCH.md:204, 211`; `game/data/world.json:161` |

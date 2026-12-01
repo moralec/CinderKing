@@ -1,0 +1,7 @@
+{
+ "kinds": 1,
+ "note": "The sample game's thing kinds (design docs/designs/compiler-any-game/design.md, 'Kinds'). One kind, which the game itself does not have: a chest that opens the loot screen.",
+ "list": {
+  "chest": {"who": "$hero", "mood": "calm", "sprite": "containers:box", "solid": true, "loot": true}
+ }
+}

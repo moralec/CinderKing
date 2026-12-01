@@ -38,8 +38,12 @@ def atoms(w):
 
 
 class Tree:
-    def __init__(self, pack, items, cast_names):
+    def __init__(self, pack, items, cast_names, hero=None):
         self.P, self.items, self.names = pack, items, cast_names
+        # the game's hero, from the game folder (data/cast.json, data/game.json): the id a pack says lines under, the name, the portrait
+        hero = hero or {}
+        self.hero_id, self.hero = hero.get("id"), hero.get("name") or "The hero"
+        self.hero_face = hero.get("portrait") or self.hero_id
         self.Q = {k: v.get("name", k) for k, v in pack.get("quests", {}).items()}
         self.moments = []
 
@@ -47,7 +51,7 @@ class Tree:
     def name(self, who):
         if not who:
             return None
-        return "Rowan" if who == "rowan" else self.names.get(who, who.replace("-", " ").title())
+        return self.hero if who == self.hero_id else self.names.get(who, who.replace("-", " ").title())
 
     def item(self, i):
         return self.items.get(i, i.replace("-", " ").title())
@@ -63,7 +67,7 @@ class Tree:
                 return f"before {q} is done" if m.group(1) == "done" else f"not at {q} step {m.group(3)}"
             return s
         if a.startswith("has:"):
-            return ("Rowan does not carry " if neg else "Rowan carries ") + self.item(a[4:])
+            return (f"{self.hero} does not carry " if neg else f"{self.hero} carries ") + self.item(a[4:])
         if a.startswith("used:"):
             return ("not yet used: " if neg else "already used: ") + a[5:].replace("-", " ")
         if a.startswith("active:"):
@@ -97,7 +101,7 @@ class Tree:
                 for t in d["pages"]:
                     out.append({"who": (speaker or "Game") if isinstance(t, str) else "Game", "text": t if isinstance(t, str) else t.get("text", "")})
             if "hint" in d:
-                out.append({"who": "Rowan", "text": d["hint"]})
+                out.append({"who": self.hero, "text": d["hint"]})
             if "give" in d:
                 eff["items"].update(d["give"] or [])
                 if d.get("line"):
@@ -109,7 +113,7 @@ class Tree:
             if d.get("heal"):
                 out.append({"who": "Reward", "text": "heals " + ("to full" if d["heal"] == "full" else f"{d['heal']} HP")})
             if "take" in d:
-                out.append({"who": "Quest", "text": "Rowan gives " + ", ".join(self.item(i) for i in d["take"])})
+                out.append({"who": "Quest", "text": f"{self.hero} gives " + ", ".join(self.item(i) for i in d["take"])})
             if "set-flag" in d:
                 eff["flags"].add(d["set-flag"])
             if "quest" in d and "to" in d:
@@ -132,7 +136,7 @@ class Tree:
                 if d.get("ask"):
                     out.append({"who": who or "Game", "text": d["ask"]})
                 for o in d["choice"] or []:
-                    out.append({"who": "Rowan", "text": o.get("say", ""), "choice": True})
+                    out.append({"who": self.hero, "text": o.get("say", ""), "choice": True})
                     self.lines(o.get("do"), speaker, out, eff)
             if "if" in d:
                 out.append({"who": "If", "text": "only " + self.phrase(d["if"])})
@@ -148,7 +152,7 @@ class Tree:
                 continue
             if x is not r:
                 out.append({"who": "If", "text": "asked again"})
-            out.append({"who": "Rowan", "text": x.get("say", ""), "choice": True})
+            out.append({"who": self.hero, "text": x.get("say", ""), "choice": True})
             for p in x.get("pages") or []:
                 out.append({"who": who if isinstance(p, str) else "Game", "text": p if isinstance(p, str) else p.get("text", "")})
             self.lines(x.get("do"), who, out, eff)
@@ -209,23 +213,23 @@ class Tree:
         for t in P.get("things", []):
             mp = (t.get("at") or "?#").split("#")[0]
             for e in t.get("says") or []:
-                pages = [{"who": "Rowan", "text": p if isinstance(p, str) else p.get("text", "")} for p in e.get("pages") or []]
+                pages = [{"who": self.hero, "text": p if isinstance(p, str) else p.get("text", "")} for p in e.get("pages") or []]
                 w = atoms(t.get("show")) + atoms(e.get("when"))
-                self.add("map:" + mp, "find", t["id"].replace("-", " "), w, e.get("do"), "Rowan", t.get("sprite"), extra=pages)
+                self.add("map:" + mp, "find", t["id"].replace("-", " "), w, e.get("do"), self.hero, t.get("sprite"), extra=pages)
         for tr in P.get("triggers", []):
             on = tr.get("on", "?")
             what = {"wear": "wears " + ", ".join(self.item(i) for i in tr.get("items", [])) if tr.get("items") else "wears something",
                     "enter": "enters " + tr.get("map", "?") + (" from " + tr["from"] if tr.get("from") else ""),
                     "win": "wins a fight", "level": "gains a level", "hurt": "is hurt"}.get(on, on)
             steps = (tr.get("do") or []) + ([{"run": tr["run"]}] if tr.get("run") else [])
-            self.add("trigger", "scene", "When Rowan " + what, tr.get("when"), steps, "Rowan", "portraits:rowan-calm")
+            self.add("trigger", "scene", f"When {self.hero} " + what, tr.get("when"), steps, self.hero, f"portraits:{self.hero_face}-calm")
         for sid, steps in P.get("scenes", {}).items():
-            self.add("scene:" + sid, "scene", "Scene " + sid, ["scene:" + sid], steps, None, "portraits:rowan-worried")
+            self.add("scene:" + sid, "scene", "Scene " + sid, ["scene:" + sid], steps, None, f"portraits:{self.hero_face}-worried")
         for g in P.get("gates", []):
             self.add("roads", "find", "Road " + g.get("exit", "?"), ["not:" + g["until"]] if g.get("until") else [],
                      [{"say": [g["line"]], "who": g.get("who")}] if g.get("line") else [], None, "ui:pin")
         for lk in P.get("locks", []):
-            self.add("roads", "find", "Door of " + lk.get("door", "?").split("#")[0].replace("-", " "), lk.get("when"), [{"say": [lk["line"]], "who": "rowan"}], None, "ui:key")
+            self.add("roads", "find", "Door of " + lk.get("door", "?").split("#")[0].replace("-", " "), lk.get("when"), [{"say": [lk["line"]], "who": self.hero_id}], None, "ui:key")
         for i, en in enumerate(P.get("encounters", [])):
             foes = ", ".join(en.get("foes", []))
             self.add("map:" + en.get("map", "?"), "fight", "Fights in the " + en.get("zone", "?"), en.get("when"), [], None, "foes:giant-rat",
@@ -412,17 +416,18 @@ class Tree:
         for r in ordered:
             del r["key"]
         groups = {}
+        thoughts = f"{self.hero}'s thoughts"
         for m in M:
             if place[m["id"]]:
                 continue
             o = m["owner"]
-            kind = "Fights" if m["kind"] == "fight" else "People" if m["kind"] == "person" else "Rowan's thoughts" if o == "trigger" else "Places and things"
+            kind = "Fights" if m["kind"] == "fight" else "People" if m["kind"] == "person" else thoughts if o == "trigger" else "Places and things"
             groups.setdefault((kind, o), []).append(m["id"])
-        order = ["People", "Places and things", "Rowan's thoughts", "Fights"]
+        order = ["People", "Places and things", thoughts, "Fights"]
         village = []
         for (kind, o), ids in sorted(groups.items(), key=lambda kv: (order.index(kv[0][0]), kv[0][1])):
             title = (o[4:].replace("-", " ").title() if o.startswith("map:") else "Roads and doors" if o == "roads"
-                     else "Rowan's thoughts" if o == "trigger" else M[ids[0]]["title"])
+                     else thoughts if o == "trigger" else M[ids[0]]["title"])
             village.append({"kind": kind, "title": title, "icon": next((M[i]["icon"] for i in ids if M[i]["icon"]), None), "moments": ids})
         return ordered, village
 
@@ -454,23 +459,30 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("pack", help="a compiled chapter pack, e.g. game-v2/data/story/P.json")
     ap.add_argument("--out", required=True, help="the page to write (.html)")
-    ap.add_argument("--game", default=GAME, help="the game folder (pictures, items, cast)")
+    ap.add_argument("--content", default=GAME, help="the game folder (pictures, items, cast); default: game-v2 beside this tool")
     a = ap.parse_args()
     pack = load(a.pack)
     items = {}
     for f in ("data/items.json", os.path.join("data/story", "items." + pack.get("chapter", "P") + ".json")):
-        p = os.path.join(a.game, f)
+        p = os.path.join(a.content, f)
         if os.path.exists(p):
             for it in load(p).get("list", []):
                 items[it["id"]] = it.get("name", it["id"])
     names = {}
-    cp = os.path.join(a.game, "data/cast.json")
+    cp = os.path.join(a.content, "data/cast.json")
     if os.path.exists(cp):
         cast = load(cp)
         for k, v in (cast.get("people") or {}).items():
             if isinstance(v, dict) and v.get("name"):
                 names[k] = v.get("short") or v["name"]
-    T = Tree(pack, items, names)
+    hero = {}
+    if os.path.exists(cp):
+        h = load(cp).get("hero") or {}
+        hero = {"id": h.get("id"), "name": h.get("name"), "portrait": os.path.basename(h["portrait"]) if h.get("portrait") else None}
+    gp = os.path.join(a.content, "data/game.json")
+    if os.path.exists(gp):
+        hero["name"] = ((load(gp).get("start") or {}).get("hero") or {}).get("name") or hero.get("name")
+    T = Tree(pack, items, names, hero)
     T.build()
     T.link()
     rows, village = T.rows()
@@ -482,7 +494,7 @@ def main():
         if not key or key in pics:
             return
         f, _, n = key.partition(":")
-        p = os.path.join(a.game, "assets", f, n + ".png")
+        p = os.path.join(a.content, "assets", f, n + ".png")
         if os.path.exists(p):
             with open(p, "rb") as fh:
                 pics[key] = "data:image/png;base64," + base64.b64encode(fh.read()).decode()
@@ -494,7 +506,7 @@ def main():
     for m in T.moments:
         for l in m["lines"]:
             if l["who"] not in faces:
-                pid = next((k for k, v in {**names, "rowan": "Rowan"}.items() if v == l["who"]), None) or next((p for p in pack.get("talks", {}) if T.name(p) == l["who"]), None)
+                pid = next((k for k, v in {**names, **({T.hero_face: T.hero} if T.hero_face else {})}.items() if v == l["who"]), None) or next((p for p in pack.get("talks", {}) if T.name(p) == l["who"]), None)
                 if pid:
                     faces[l["who"]] = f"portraits:{pid}-calm"
                     pic(faces[l["who"]])
@@ -502,7 +514,7 @@ def main():
         pic(k)
     moments = [{"id": m["id"], "owner": m["owner"], "title": m["title"].title() if m["owner"].startswith("map:") else m["title"], "icon": m["icon"], "when": T.phrase(m["when"]) or "from the start", "lines": m["lines"], "main": m["main"],
                 "engine": [T.phrase1(x) for x in engine.get(m["id"], [])]} for m in T.moments]
-    data = {"chapter": pack.get("chapter"), "title": pack.get("title"), "rows": rows, "village": village, "moments": moments, "pics": pics, "faces": faces, "check": {"lines": total, "missing": missing}}
+    data = {"chapter": pack.get("chapter"), "title": pack.get("title"), "hero": T.hero, "rows": rows, "village": village, "moments": moments, "pics": pics, "faces": faces, "check": {"lines": total, "missing": missing}}
     with open(os.path.join(HERE, "storytree.html"), encoding="utf-8") as f:
         page = f.read()
     page = page.replace("__DATA__", json.dumps(data, ensure_ascii=False).replace("<", "\\u003c"))

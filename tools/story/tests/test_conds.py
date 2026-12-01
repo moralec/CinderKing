@@ -15,7 +15,6 @@ class Lists(unittest.TestCase):
         self.assertEqual(conds.check(["stage:lost-things:1-3", "hollis-tales"], QUESTS, FLAGS),
                          ['"hollis-tales" is not a flag in story/flags.json (closest: "hollis-tale")'])
         self.assertEqual(conds.check([], QUESTS, FLAGS), ["an empty list is not a condition"])
-        self.assertEqual(conds.feature(["hollis-tale"]), "cond:list")
         self.assertIn("; and ", conds.words(["stage:lost-things:1-3", "hollis-tale"]))
         self.assertEqual(conds.most_at_once([None, "not:done:lost-things"], QUESTS, ["stage:lost-things:1-3", "hollis-tale"]), 2)
 
@@ -33,10 +32,6 @@ class Forms(unittest.TestCase):
         for bad in ("stage:lost-things", "act:lost-things", "Hollis Tale", "stage:lost-things:a-b", "done:"):
             with self.assertRaises(ValueError, msg=bad):
                 conds.parse(bad)
-
-    def test_features(self):
-        self.assertEqual(conds.feature("stage:lost-things:1-3"), "cond:stage")
-        self.assertEqual(conds.feature("hollis-tale"), "cond:flag")
 
 
 class Checks(unittest.TestCase):
@@ -106,7 +101,6 @@ class Vectors(unittest.TestCase):
         self.assertEqual(conds.parse("has:brass-key"), ("has", "brass-key"))
         self.assertEqual(conds.parse("armed"), ("armed",))
         self.assertEqual(conds.parse("gold:5"), ("gold", 5))
-        self.assertEqual(conds.feature("not:morning"), "cond:not")
 
     def test_new_forms_check(self):
         self.assertEqual(conds.check("not:morning", QUESTS, {"morning"}), [])
