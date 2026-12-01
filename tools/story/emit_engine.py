@@ -1520,9 +1520,10 @@ class Emitter:
         `sprite:`, `solid:`, `who:`) wins. Two shapes:
           - a kind with `once`: {id, at, show: [not:used:<id>], says: [{once, do: [{say: [line], who, mood}]}]}: the line is said
             once, then the thing is used (no arrow)
-          - a kind with `loot`: the entry has `title:` and may have `items:`; {id, at, says: [{when: [not:used:<id>], do: [the look,
-            said once (flag searched-<id>), then {open: loot, with: {id, title, items}}]}]}: the loot screen marks it used when
-            it is emptied
+          - a kind that `is` a "container" (behaviour-pieces D2): the entry has `title:` and may have `items:`; {id, at, says:
+            [pieces.container_entry: {when: [not:used:<id>], do: [the look, said once (flag searched-<id>), then {open: loot,
+            with: {id, title, items}}]}]}: the loot screen marks it used when it is emptied
+        A kind's `sprite_used` (the picture once used) is copied onto the thing after its `sprite`.
         An unknown kind stops the compile and names the file and the section."""
         cs = self.st.get("containers")
         if not cs:
@@ -1542,7 +1543,7 @@ class Emitter:
         groups, cur = {}, None
         for ln in lines:
             m = re.match(r"^##\s+([a-z0-9-]+)\s*$", ln)
-            f = re.match(r"^(at|kind|title|items|who|mood|once|sprite|solid|loot):(.*)$", ln)
+            f = re.match(r"^(at|kind|title|items|who|mood|once|sprite|sprite_used|solid|is|loot):(.*)$", ln)
             if m:
                 cur = groups.setdefault(m.group(1), {"at": None, "lines": [], "own": {}})
             elif ln.startswith("#"):
@@ -1569,14 +1570,15 @@ class Emitter:
                 self.errors.append(f"{P}: {here}: no kind \"{g['kind']}\" in story/kinds.json (the game's kinds: "
                                    f"{', '.join(known) or 'none'})")
                 continue
-            if not (k.get("once") or k.get("loot")) or not k.get("who"):
-                self.errors.append(f"{P}: {here}: the kind \"{g['kind']}\" is neither `once` nor `loot`, or has no `who`: "
-                                   f"it says nothing a container can be written from")
+            box = k.get("is") == kinds.CONTAINER
+            if not (k.get("once") or box) or not k.get("who"):
+                self.errors.append(f"{P}: {here}: the kind \"{g['kind']}\" is neither `once` nor `is: {kinds.CONTAINER}`, or has "
+                                   f"no `who`: it says nothing a container can be written from")
                 continue
             if not g["at"] or len(g["lines"]) != 1:
                 self.errors.append(f"{P}: needs an `at:` and exactly one `> ` line")
                 continue
-            if k.get("loot") and not g.get("title"):
+            if box and not g.get("title"):
                 self.errors.append(f"{P}: {here}: a thing of the kind \"{g['kind']}\" opens the loot screen and needs a `title:` line")
                 continue
             mid, spot = g["at"].split("#")
@@ -1586,7 +1588,9 @@ class Emitter:
             line, th = g["lines"][0], {"id": tid, "at": self.at(g["at"], f"{P}.at")}
             if k.get("sprite"):
                 th["sprite"] = k["sprite"]
-            if k.get("loot"):
+            if k.get("sprite_used"):
+                th["sprite_used"] = k["sprite_used"]
+            if box:
                 # a container (behaviour-pieces D1): the look the first time only, then the loot screen
                 items = (g.get("items") or "").split()
                 if "solid" in k:

@@ -1,9 +1,13 @@
 """Thing kinds (design compiler-any-game, "Kinds"): a named set of values for a thing, in <root>/story/kinds.json.
 
-    {"kinds": 1, "list": {"chest": {"who": "$hero", "mood": "calm", "sprite": "containers:box", "solid": true, "loot": true}}}
+    {"kinds": 1, "list": {"chest": {"who": "$hero", "mood": "calm", "sprite": "containers:box", "solid": true, "is": "container"}}}
 
 A placed thing names its kind (the line `kind:` of an entry of a containers draft) and takes the kind's values; a value the
 entry gives itself wins. `who`: "$hero" becomes the game's hero id when the pack is compiled.
+
+`is` names a behaviour piece (design behaviour-pieces, D2), which the compiler expands into a plain script (pieces.py):
+"container" opens the loot screen. It replaced `"loot": true`, which is refused with its new form. `sprite_used` is the
+thing's picture once used (an opened chest), copied onto the thing.
 """
 import json
 import os
@@ -12,7 +16,17 @@ import re
 FILE = os.path.join("story", "kinds.json")
 HERO = "$hero"
 # a kind's fields and the type of each
-FIELDS = {"who": str, "mood": str, "once": bool, "sprite": str, "solid": bool, "loot": bool}
+FIELDS = {"who": str, "mood": str, "once": bool, "sprite": str, "sprite_used": str, "solid": bool, "is": str}
+# the behaviour pieces a kind may be (`is`), each one a function of pieces.py
+CONTAINER = "container"
+PIECES = (CONTAINER,)
+# a field a kind had once, and how it is written now
+OLD = {"loot": '"is": "container"'}
+
+
+def moved(field):
+    """The message for a field that has a new form (OLD)."""
+    return f"`{field}` is now written {OLD[field]} (design behaviour-pieces, D2)"
 
 
 class KindError(Exception):
@@ -49,14 +63,19 @@ def validate(d):
             errs.append(f"{P}: expected an object")
             continue
         for f, v in k.items():
-            if f not in FIELDS:
+            if f in OLD:
+                errs.append(f"{P}: {moved(f)}")
+            elif f not in FIELDS:
                 errs.append(f"{P}: unknown field \"{f}\" (a kind has {', '.join(FIELDS)})")
             elif not isinstance(v, FIELDS[f]) or (FIELDS[f] is str and not v):
                 errs.append(f"{P}.{f}: expected {'true or false' if FIELDS[f] is bool else 'a text'}")
-        if k.get("once") and k.get("loot"):
-            errs.append(f"{P}: a kind is `once` (said once, then used) or `loot` (it opens the loot screen), not both")
-        if (k.get("once") or k.get("loot")) and not k.get("who"):
-            errs.append(f"{P}: a kind with `once` or `loot` needs `who` (\"{HERO}\", or a person id): who says the entry's line")
+            elif f == "is" and v not in PIECES:
+                errs.append(f"{P}.is: no piece \"{v}\" (the pieces: {', '.join(PIECES)})")
+        if k.get("once") and k.get("is"):
+            errs.append(f"{P}: a kind is `once` (said once, then used) or `is` a piece (\"{CONTAINER}\": it opens the loot "
+                        f"screen), not both")
+        if (k.get("once") or k.get("is")) and not k.get("who"):
+            errs.append(f"{P}: a kind with `once` or `is` needs `who` (\"{HERO}\", or a person id): who says the entry's line")
     return errs
 
 
@@ -76,6 +95,8 @@ def values(kinds, name, own, hero):
 def own_value(field, text):
     """An entry's own value as its draft line writes it (`once: yes`, `sprite: containers:box`): the typed value, or
     ValueError."""
+    if field in OLD:
+        raise ValueError(moved(field))
     if FIELDS[field] is bool:
         t = text.strip().lower()
         if t in ("yes", "true"):
@@ -85,4 +106,6 @@ def own_value(field, text):
         raise ValueError(f"`{field}:` is yes or no, not \"{text.strip()}\"")
     if not text.strip():
         raise ValueError(f"`{field}:` is empty")
+    if field == "is" and text.strip() not in PIECES:
+        raise ValueError(f"`is:` names no piece \"{text.strip()}\" (the pieces: {', '.join(PIECES)})")
     return text.strip()
