@@ -321,8 +321,8 @@ class Emitter:
                     who = bstep.get("npc")
                     last = n == len(bq["steps"]) - 1
                     do = []
-                    if fields.get("gives"):
-                        g = {"give": list(fields["gives"])}
+                    if "gives" in fields:           # an empty list too: the last talk's reward with no item
+                        g = {"give": list(fields["gives"] or [])}
                         xp = (bq.get("reward") or {}).get("xp") if last else None
                         gold = (bq.get("reward") or {}).get("gold") if last and bq.get("pays_gold") else None
                         if gold:
@@ -419,11 +419,15 @@ class Emitter:
                     if rate is None or not zone:
                         self.errors.append(f"{P}: encounters need a rate (\"one in a-b steps\") and the map's fields zone")
                         continue
-                    enc = {"map": spec["map"], "zone": zone, "when": "armed", "rate": rate, "foes": list(spec["foes"])}
+                    # fights while the hero wears a weapon, unless the setup says another condition (`when`; null: always)
+                    enc = {"map": spec["map"], "zone": zone}
+                    if spec.get("when", "armed"):
+                        enc["when"] = spec.get("when", "armed")
+                    enc.update(rate=rate, foes=list(spec["foes"]))
                     if spec.get("backdrop"):
                         enc["backdrop"] = spec["backdrop"]
                     encounters.append(enc)
-                    self.became(sn, f"encounters: {spec['map']} zone {zone}, when armed, rate {rate}, foes {spec['foes']} (stand-in)")
+                    self.became(sn, f"encounters: {spec['map']} zone {zone}, when {enc.get('when') or 'always'}, rate {rate}, foes {spec['foes']}")
                 elif kind == "cover":
                     self.became(sn, f"the cover \"{spec['cover']}\" at the end of the hand-over talk")
                 elif kind in st["not_data"]:

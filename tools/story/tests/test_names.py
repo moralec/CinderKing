@@ -44,10 +44,10 @@ class Hero(Tmp):
         """The hero of one game is not a person of another: the sample's start line said by CinderKing's hero is refused."""
         root = os.path.join(self.tmp, "root")
         shutil.copytree(helpers.SAMPLE_SOURCES, root)
-        self.change(os.path.join(root, "story", "sheets", "S.json"), lambda d: d["staging"]["start"][0].update(who="rowan"))
+        self.change(os.path.join(root, "story", "sheets", "S.json"), lambda d: next(c for c in d["staging"]["start"] if "say" in c).update(who="rowan"))
         r = helpers.run_compile(self.out, chapter="S", root=root, more=("--content", helpers.SAMPLE))
         self.assertEqual(r.returncode, 1)
-        self.assertIn('start[0].who: "rowan" is not in the cast', r.stdout + r.stderr)
+        self.assertIn('.who: "rowan" is not in the cast', r.stdout + r.stderr)
 
     def test_the_story_tree_names_the_games_hero(self):
         r = helpers.run_compile(self.out, chapter="S", root=helpers.SAMPLE_SOURCES, more=("--content", helpers.SAMPLE))

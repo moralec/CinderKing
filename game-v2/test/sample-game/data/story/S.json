@@ -3,14 +3,18 @@
  "chapter": "S",
  "title": "The Sample Road",
  "from": {
-  "sheet": null,
-  "script": null,
+  "sheet": "story/sheets/S.json",
+  "script": "story/SAMPLE-SCRIPT.md",
   "vocab": 1
  },
  "flags": [
   "searched-sample-chest"
  ],
  "start": [
+  {
+   "quest": "sample-errand",
+   "to": "on"
+  },
   {
    "say": [
     "The keeper sent for me. She will be at her desk."
@@ -29,23 +33,12 @@
  "talks": {
   "keeper-wren": [
    {
-    "when": "done:sample-errand",
-    "greet": [
-     "The hall is quiet again. Thank you, Tamsin."
-    ]
-   },
-   {
     "when": "stage:sample-errand:2",
     "greet": [
      "My parcel! Give it here, and mind the wax.",
      "That is all I needed. Go well."
     ],
     "do": [
-     {
-      "take": [
-       "wren-parcel"
-      ]
-     },
      {
       "give": [],
       "gold": 5,
@@ -58,31 +51,59 @@
     ]
    },
    {
-    "when": "stage:sample-errand:1",
+    "when": "stage:sample-errand:0",
     "greet": [
-     "The chest is out in the yard, through the door behind you."
-    ]
-   },
-   {
-    "when": "not:active:sample-errand",
-    "greet": [
-     "Tamsin. A parcel came for me and they left it in the yard chest.",
+     "Tamsin. A parcel came for me and they left it out in the yard.",
      "Fetch it for me? The rats are bold out there."
     ],
     "do": [
      {
       "quest": "sample-errand",
-      "to": "on"
-     },
-     {
-      "quest": "sample-errand",
       "to": "advance"
      }
+    ]
+   },
+   {
+    "when": "stage:sample-errand:1",
+    "greet": [
+     "The parcel is out in the yard, through the door behind you."
+    ]
+   },
+   {
+    "when": "done:sample-errand",
+    "greet": [
+     "The hall is quiet again. Thank you, Tamsin."
     ]
    }
   ]
  },
  "things": [
+  {
+   "id": "sample-parcel",
+   "at": "sample-yard#parcel",
+   "sprite": "ui:note",
+   "show": [
+    "stage:sample-errand:1-1",
+    "not:used:sample-parcel"
+   ],
+   "says": [
+    {
+     "when": "stage:sample-errand:1-1",
+     "once": true,
+     "pages": [
+      {
+       "text": "A small parcel, tied twice with string. Wren's name is on it."
+      }
+     ],
+     "do": [
+      {
+       "quest": "sample-errand",
+       "to": "advance"
+      }
+     ]
+    }
+   ]
+  },
   {
    "id": "sample-chest",
    "at": "sample-yard#chest",
@@ -101,7 +122,7 @@
        "do": [
         {
          "say": [
-          "The yard chest. The keeper's parcel is inside."
+          "The yard chest. Someone left a torch in it."
          ],
          "who": "tamsin",
          "mood": "calm"
@@ -117,33 +138,9 @@
         "id": "sample-chest",
         "title": "THE CHEST",
         "items": [
-         "wren-parcel"
+         "torch"
         ]
        }
-      },
-      {
-       "if": [
-        "used:sample-chest",
-        "stage:sample-errand:1"
-       ],
-       "do": [
-        {
-         "quest": "sample-errand",
-         "to": "advance"
-        }
-       ]
-      }
-     ]
-    },
-    {
-     "when": null,
-     "do": [
-      {
-       "say": [
-        "Empty now."
-       ],
-       "who": "tamsin",
-       "mood": "calm"
       }
      ]
     }
@@ -174,7 +171,7 @@
   {
    "when": "stage:sample-errand:1",
    "quest": "sample-errand",
-   "text": "Keeper Wren's parcel is in the chest in the yard."
+   "text": "Keeper Wren's parcel is somewhere out in the yard."
   }
  ],
  "gates": [],

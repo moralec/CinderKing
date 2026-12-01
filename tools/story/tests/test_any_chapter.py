@@ -228,10 +228,20 @@ class Sample(Tmp):
         return root
 
     def bare(self):
-        """A scratch copy of the sample's sources whose sheet has no `staging` at all (since phase 5 the sample's own sheet
-        has one key of it, `start`; phase 7 fills it out)."""
+        """A scratch copy of the sample's sources whose sheet has no `staging` at all, and nothing that asks for one: the
+        sample's own sheet has a filled-out setup (phase 7), so the scene's encounters event, its journal pages and the words
+        of its fetch step are taken out with it."""
         root = self.scratch()
-        change(os.path.join(root, "story", "sheets", "S.json"), lambda d: d.pop("staging", None))
+
+        def strip(d):
+            d.pop("staging", None)
+            d.pop("notes", None)
+            sc = d["scenes"][0]
+            sc.pop("events", None)
+            gone = [t for t in sc.pop("journal", {}).get("sample-errand", {}).values() if t]
+            gone += sc["quests"]["sample-errand"]["steps"].pop("1", {}).get("pages", [])
+            sc["omit"] = [{"quote": t, "why": "not in the bare sheet"} for t in gone]      # the script's lines are still accounted for
+        change(os.path.join(root, "story", "sheets", "S.json"), strip)
         return root
 
     def test_chapter_none(self):

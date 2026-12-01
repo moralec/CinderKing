@@ -9,9 +9,10 @@
    "pack": "S",
    "giver": "keeper-wren",
    "reward": {"xp": 20, "gold": 5},
+   "pays_gold": true,
    "steps": [
     {"type": "talk", "npc": "keeper-wren"},
-    {"type": "fetch"},
+    {"type": "fetch", "find": {"id": "sample-parcel", "at": "sample-yard#parcel", "sprite": "ui:note"}},
     {"type": "talk", "npc": "keeper-wren"}
    ]
   }

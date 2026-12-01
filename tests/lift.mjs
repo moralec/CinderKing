@@ -8,6 +8,8 @@
 //                         readSave: nothing dropped, and the state equal to the file's but for the time stamp
 //   lift.saves.load       each kept save loaded in the browser through the hook: the map and the hero's cell are the file's
 //   lift.sample.data      the data checker passes on the sample game, and fails, naming the row, on a copy with one row broken
+//   lift.sample.compile   the sample game compiled from its sources (tools/story/tests/sample-game) is its committed pack
+//                         (game-v2/test/sample-game/data/story/S.json), byte for byte
 //   lift.sample.play      the sample game built into a temporary folder and played by keys in its own browser session, seven steps.
 //                         Waits while tools/build.mjs does not exist (due from Phase 1.2).
 //   lift.boundary.compiler  the same check on the story compiler (tools/story/*.py; design compiler-any-game, G7): a # comment and a
@@ -369,6 +371,19 @@ export default function (suite, ctx) {
     } finally { fs.rmSync(tree.tmp, { recursive: true, force: true }); }
   }, { browser: false, timeout: 300000 });
 
+  suite.test('lift.sample.compile', 'the sample game compiles from its sources to its committed pack, byte for byte (design compiler-any-game, G6)', async () => {
+    const out = fs.mkdtempSync(path.join(os.tmpdir(), 'ck-sample-compile-'));
+    try {
+      const r = spawnSync('python3', [path.join(ROOT, 'tools', 'story', 'compile.py'), 'S', '--root', path.join(PYTESTS, 'sample-game'), '--content', SAMPLE, '--out', out], { encoding: 'utf8', timeout: 120000 });
+      if (r.status !== 0) throw new Error(`the sample game does not compile: ${(r.stderr || r.stdout).trim().split('\n').slice(0, 3).join(' | ')}`);
+      const same = (name) => fs.existsSync(path.join(out, name)) && fs.readFileSync(path.join(out, name)).equals(fs.readFileSync(path.join(SAMPLE, 'data', 'story', 'S.json')));
+      if (!same('S.json')) throw new Error('the compiled S.json is not game-v2/test/sample-game/data/story/S.json (compile it from tools/story/tests/sample-game and install it, or change the sources)');
+      const items = JSON.parse(fs.readFileSync(path.join(out, 'items.S.json'), 'utf8'));
+      if (items.list.length) throw new Error(`the sample's chapter has new items (${items.list.map((i) => i.id).join(', ')}): they are not in its data/items.json by this test's knowledge`);
+      return 'S.json is the committed bytes; no new items';
+    } finally { fs.rmSync(out, { recursive: true, force: true }); }
+  }, { browser: false, timeout: 300000 });
+
   suite.test('lift.sample.play', 'the sample game built and played by keys in its own session, seven steps (design "The sample play-through")', async () => {
     if (!fs.existsSync(BUILD)) suite.wait('until Phase 1.2 (tools/build.mjs does not exist)');
     const out = fs.mkdtempSync(path.join(os.tmpdir(), 'ck-sample-'));
@@ -376,7 +391,10 @@ export default function (suite, ctx) {
     const D = loadV2(out), heroId = D.cast.hero.id, heroName = D.game.start.hero.name, KEY = D.game.save_key;
     const otherKey = JSON.parse(fs.readFileSync(path.join(ctx.dir, 'data', 'game.json'), 'utf8')).save_key;
     const place = (who) => { const p = D.pack.places.find((x) => x.who === who); return p && resolve(D, p.at); };
-    const errand = Object.keys(D.pack.quests)[0], keeper = Object.keys(D.cast.people)[0], chest = D.pack.things[0];
+    const errand = Object.keys(D.pack.quests)[0], keeper = Object.keys(D.cast.people)[0];
+    // the chest is the thing that opens the loot screen; the parcel is the errand's fetch thing (the compiled pack, phase 7 of compiler-any-game)
+    const loots = (th) => (th.says || []).some((e) => (e.do || []).some((c) => c.open === 'loot'));
+    const chest = D.pack.things.find(loots), parcel = D.pack.things.find((th) => !loots(th) && (th.says || []).some((e) => (e.do || []).some((c) => c.quest === errand)));
     const s = await Session.start(out, { v2: true, page: 'index-bundle.html', data: D });
     const notes = [];
     try {
@@ -406,16 +424,20 @@ export default function (suite, ctx) {
           for (let i = 0; i < ZONE_WALKS && !fought; i++) { const c = z[(i * 7) % z.length]; await walkTo(t, D, c[0], c[1]); fought = await t.ev('window.__game.mode === "battle"'); }
           need(fought, `no fight started in ${ZONE_WALKS} walks across the zone`); await fightOut(); won = (await xp()) > xp0; }
         need(won, `XP is still ${xp0} after ${TRIES} fights`); });
-      await step(5, 'A on the chest; the loot screen; take the item', async () => { const at = resolve(D, chest.at); const f = await faceTo(t, D, at.x, at.y); need(f.ok, f.why); await t.A(120);
+      await step(5, 'A on the chest; the loot screen; take the item; A on the parcel', async () => { const at = resolve(D, chest.at); const f = await faceTo(t, D, at.x, at.y); need(f.ok, f.why); await t.A(120);
         for (let i = 0; i < TRIES * 2 && !(await t.ev('window.__game.mode === "page:loot"')); i++) { if (await t.ev('!!window.__game.dialogueOpen')) await t.A(150); else await sleep(150); }
         need(await t.ev('window.__game.mode === "page:loot"'), `the loot screen did not open (mode ${await t.ev('window.__game.mode')})`);
         const item = chest.says[0].do.find((c) => c.open === 'loot').with.items[0];
         // A on the item opens its choices, Look first: the cursor down to Take, then A
         for (let i = 0; i < TRIES && !(await bag()).includes(item); i++) { await t.A(250); await t.cursorTo('/^\\s*take\\b/i', { max: 4 }); await t.A(250); }
-        need((await bag()).includes(item), `the bag does not hold ${item}`); for (let i = 0; i < TRIES && (await t.ev('window.__game.mode === "page:loot"')); i++) await t.B(150); await idle(t, 3000); });
+        need((await bag()).includes(item), `the bag does not hold ${item}`); for (let i = 0; i < TRIES && (await t.ev('window.__game.mode === "page:loot"')); i++) await t.B(150); await idle(t, 3000);
+        // the parcel is a thing on its own spot, picked up with A: the errand moves on
+        need(parcel, 'the pack has no fetch thing of the errand'); const q0 = await quest();
+        const pa = resolve(D, parcel.at); const fp = await faceTo(t, D, pa.x, pa.y); need(fp.ok, fp.why); await t.A(120);
+        const pages = await readTalk(t); need(pages.length, 'A on the parcel said nothing'); await idle(t, 3000);
+        const q1 = await quest(); need(q1 && !q1.done && q1.stage === q0.stage + 1, `after the parcel ${errand} is ${JSON.stringify(q1)}, was ${JSON.stringify(q0)}`); });
       await step(6, `back through the door; A on ${keeper}`, async () => { await throughDoor(); const at = place(keeper); const f = await faceTo(t, D, at.x, at.y); need(f.ok, f.why); await t.A(120);
-        await readTalk(t); const q = await quest(); need(q && q.done, `${errand} is ${JSON.stringify(q)}, not done`);
-        const item = chest.says[0].do.find((c) => c.open === 'loot').with.items[0]; need(!(await bag()).includes(item), `the bag still holds ${item}`); });
+        await readTalk(t); const q = await quest(); need(q && q.done, `${errand} is ${JSON.stringify(q)}, not done`); });
       await step(7, 'save, reload, Continue', async () => { const before = await pos(t); await t.menu('Save'); await t.A(300); for (let i = 0; i < TRIES; i++) await t.B(150);
         await t.open({ clear: false }); need(await t.ev('T.onTitle() && T.sees(/continue/i)'), 'after a reload the title offers no Continue');
         await t.START(500); await t.ev('T.until(() => window.__game.player && window.__game.idle, 6000)'); const p = await pos(t);

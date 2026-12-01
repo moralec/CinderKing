@@ -2,7 +2,7 @@
  "sheet": 3,
  "chapter": "S",
  "script": "story/SAMPLE-SCRIPT.md",
- "note": "The sample game's one chapter (design compiler-any-game, \"The sample game's sources\"). One scene. Its `staging` holds one key only, `start`: one line said by the hero; every other key of the setup takes its default.",
+ "note": "The sample game's one chapter (design compiler-any-game, \"The sample game's sources\"). One scene, and a filled-out `staging`: the title, the start (the errand turned on, one line said by the hero), Keeper Wren's place, the encounters, the containers draft.",
  "scenes": [
   {
    "scene": 1,
@@ -13,7 +13,7 @@
       {
        "when": "stage:sample-errand:1",
        "lines": [
-        "The chest is out in the yard, through the door behind you."
+        "The parcel is out in the yard, through the door behind you."
        ]
       },
       {
@@ -30,11 +30,17 @@
      "steps": {
       "0": {
        "pages": [
-        "Tamsin. A parcel came for me and they left it in the yard chest.",
+        "Tamsin. A parcel came for me and they left it out in the yard.",
         "Fetch it for me? The rats are bold out there."
        ]
       },
+      "1": {
+       "pages": [
+        "A small parcel, tied twice with string. Wren's name is on it."
+       ]
+      },
       "2": {
+       "gives": [],
        "pages": [
         "My parcel! Give it here, and mind the wax.",
         "That is all I needed. Go well."
@@ -42,11 +48,31 @@
       }
      }
     }
-   }
+   },
+   "journal": {
+    "sample-errand": {
+     "0": "",
+     "1": "Keeper Wren's parcel is somewhere out in the yard.",
+     "2": "I have the parcel. Keeper Wren is in the hall.",
+     "3": "Keeper Wren has her parcel."
+    }
+   },
+   "events": [
+    {
+     "event": "encounters",
+     "rate": "about one in 5 steps",
+     "note": "the rug in the yard"
+    }
+   ]
   }
  ],
  "staging": {
+  "title": "The Sample Road",
   "start": [
+   {
+    "quest": "sample-errand",
+    "to": "on"
+   },
    {
     "//": "the one line of the start script; its words are a quote of the script's opening, above its first scene",
     "say": [
@@ -55,6 +81,30 @@
     "who": "tamsin",
     "mood": "calm"
    }
-  ]
- }
+  ],
+  "places": [
+   {
+    "who": "keeper-wren",
+    "at": "sample-hall#keeper",
+    "facing": "down"
+   }
+  ],
+  "events": {
+   "encounters": {
+    "//": "fights on the yard's one zone, whether the hero wears a weapon or not (`when`: null)",
+    "map": "sample-yard",
+    "when": null,
+    "foes": [
+     "rat"
+    ],
+    "backdrop": "town"
+   }
+  },
+  "containers": {
+   "file": "story/drafts/YARD.md"
+  }
+ },
+ "notes": [
+  "the sample game's parcel is a fetch thing on the spot sample-yard#parcel, picked up with A; the chest is a plain loot chest and does not move the errand"
+ ]
 }
