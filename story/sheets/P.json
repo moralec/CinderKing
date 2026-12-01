@@ -1,5 +1,5 @@
 {
- "sheet": 2,
+ "sheet": 3,
  "chapter": "P",
  "script": "story/PROLOGUE-SCRIPT.md",
  "quotable": [
@@ -13,8 +13,7 @@
   "story/drafts/BOOK-6-charts-of-the-wreckers-coast.md",
   "story/drafts/BOOK-7-grammar-of-the-dwarven-tongue.md",
   "story/drafts/BOOK-8-brindlemere-rolls.md",
-  "~/Work/localAI/bench/coding-semi/runs/CK148C/qwen3635ba3b/work/data/world.json",
-  "~/Work/localAI/bench/coding-semi/runs/CK148C/qwen3635ba3b/work/data/journal.json",
+  "story/drafts/FROM-THE-OLD-GAME.md",
   "story/drafts/PLAYTHROUGH-FIXES.md",
   "story/drafts/NARRATION-TO-THOUGHTS.md",
   "story/drafts/KEEPSAKES-V2.md"
@@ -40,12 +39,8 @@
       {
        "lines": [
         "Fenn's Store. Rope, rations, a blade if you must. Coin first, dear.",
-        {
-         "kept": true
-        },
-        {
-         "kept": true
-        }
+        "My sister Greta hunts in Pinewatch. Tell her to write.",
+        "I sell Pella at the Kettle more lamp oil than the rest of the village."
        ]
       }
      ]
@@ -1076,18 +1071,12 @@
    ],
    "journal": {
     "cellar-rats": {
-     "0": {
-      "kept": true
-     },
+     "0": "Pella at the Brass Kettle looks worried about something.",
      "1": {
       "new": "Pella's cellar is full of rats, and the one that ate her ham is the size of a dog. She asked me to clear it."
      },
-     "2": {
-      "kept": true
-     },
-     "3": {
-      "kept": true
-     }
+     "2": "The Ham Thief is dead: a giant rat. Pella will want to know her cellar is safe.",
+     "3": "Pella's cellar is safe. The rat had nested in a crate that is not hers, stamped with a ring of ash."
     }
    },
    "gates": [

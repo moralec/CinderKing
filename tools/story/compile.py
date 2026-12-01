@@ -1,19 +1,25 @@
 #!/usr/bin/env python3
-"""The script compiler (docs/designs/script-compiler/DESIGN.md, draft 2, approved 26 Nov 2026).
+"""The story compiler: an approved script in, a chapter's story pack out.
 
-    python3 tools/story/compile.py <chapter> --build <build folder> --out <dir>
-    python3 tools/story/compile.py <chapter> --emit engine --out <dir> [--build <old build>] [--maps <dir>]
+    python3 tools/story/compile.py <chapter> --out <dir>
+            [--root <game sources>] [--content <game folder>] [--maps <folder>]... [--saves <folder>] [--sheet <file>]
 
-Reads story/sheets/<chapter>.json (the sheet, written from the approved script), checks every string against the script
-(quote / kept / new, D2), coverage of the scenes the sheet covers, conditions (D3), ids, capabilities (D6) and the box
-measure (D5); orders and merges talks across scenes (D4); and writes into --out: data/world.json and data/journal.json
-(the patched copies), world.edits.json and journal.edits.json (line edits), diff.txt, expect.json, report.md and
-<chapter>.owned.json (which entries the chapter owns). Nothing goes into a build by itself.
-With --emit engine (engine v2, tools/story/emit_engine.py) the same checks run, and --out gets the whole story pack
-<chapter>.json (APPENDIX-A A4), items.<chapter>.json (the chapter's new items, A5) and emit-engine-report.md; the books are
-read from their drafts (story/drafts/BOOK-*.md, tools/story/bookdraft.py) into the pack's texts. The old
-build is still read for kept text, quest names and step kinds and the box measure (default: $CK96A_BUILD or CK96A).
-Exit 0: compiled (needs code is listed, not an error). Exit 1: errors or holds (report.md says which).
+    python3 tools/story/compile.py P --out <dir>
+
+Reads <root>/story/sheets/<chapter>.json (the sheet, written from the approved script) and checks it: every string a quote
+of the script (or of a file the sheet lists under "quotable") or declared new (D2), every line of the scenes the sheet
+covers placed, conditions (D3), ids. It orders and merges talks across scenes (D4). The emitter (emit_engine.py) then
+writes into --out the whole story pack <chapter>.json, items.<chapter>.json (the chapter's new items) and
+emit-engine-report.md; storytree.py adds story-tree-<chapter>.html.
+
+Everything comes from two folders (designs docs/designs/script-compiler/DESIGN.md and
+docs/designs/compiler-any-game/design.md): the game sources (--root: story/, with the quest declarations
+story/quests.json and the kept saves tests/saves/) and the game folder (--content: data/ and assets/; sources.py asks it
+who is in the cast, which items, monsters and covers there are, and which packs the game lists). No folder outside them
+is opened. The old emitter, which wrote line edits into an old build of the game, is retired: it lives on the branch
+`prologue-frozen`.
+
+Exit 0: the pack is written. Exit 1: errors or holds (the report says which).
 """
 import argparse
 import json
@@ -28,11 +34,11 @@ import conds        # noqa: E402
 import fit          # noqa: E402
 import quote        # noqa: E402
 import sheet        # noqa: E402
-import emit_phaser  # noqa: E402
-from emit_phaser import DELETE  # noqa: E402
+import sources      # noqa: E402
+from sheet import DELETE  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(HERE))
-NONE = object()      # "the build has no value here" (for kept)
+OLD_BOX = "by the old game's box"     # the fit model is the old game's (fit.py): its verdicts are warnings, never errors (RD4)
 
 
 def load_json(path, default=None):
@@ -44,31 +50,30 @@ def load_json(path, default=None):
 
 
 class Compiler:
-    def __init__(self, sh, script, titles, flags, build, owned=None):
-        self.sh, self.script, self.build = sh, script, build
+    def __init__(self, sh, script, titles, flags, src):
+        self.sh, self.script, self.src = sh, script, src       # src: sources.Sources (the game folder, the declared quests)
         self.titles = titles
         self.flags = dict(flags)                 # name -> {"set_by": ..., "what": ...}
-        self.owned = owned or []
         self.errors, self.holds, self.warnings, self.notes = [], [], [], []
-        self.quotes, self.new, self.kept = [], [], []
+        self.fit = []                            # the old fit model's verdicts: warnings in their own part of the report
+        self.quotes, self.new = [], []
         self.placed = []                         # every script text the sheet places (quotes, generated, defer, omit)
         self.defers, self.omits, self.generated = [], [], []
-        self.uses = {}                           # feature -> [where]
         self.conds = []                          # (path, cond)
         self.unplaced = []
-        self.long_page_needed = []
-        self.k = fit.read_constants(build.js("js/talkbox.js"))
+        self.declared = {}                       # the texts of this pack's declared quests: {quest: {"name", "as": {step: text}}}
+        self.k = dict(fit.DEFAULTS)
         self.moods = ["calm", "happy", "worried"]
 
     # --- strings (D2) -------------------------------------------------------------------------------------------
 
-    # the words inside the code-only sections (things, events, locks, gives_quest) are the player's words too: each is checked as a
-    # quote (or kept/new) and counts as placed, though the emitter cannot write the section itself (27 Nov, Scenes 4-7)
+    # the words inside things, events, locks and gives_quest are the player's words too: each is checked as a quote (or new)
+    # and counts as placed (27 Nov, Scenes 4-7)
     CODE_TEXT = {"pages", "text", "line", "say", "lines", "ask", "read"}
 
     def code_text(self, v, path, key=None):
         if isinstance(v, dict):
-            if set(v) <= {"kept"} or "new" in v:
+            if "new" in v:
                 if key in self.CODE_TEXT: self.text(v, path)
                 return
             for k, x in v.items(): self.code_text(x, f"{path}.{k}", k)
@@ -77,18 +82,17 @@ class Compiler:
         elif isinstance(v, str) and key in self.CODE_TEXT and v:
             self.text(v, path)
 
-    def use(self, feature, where):
-        self.uses.setdefault(feature, []).append(where)
-
-    def text(self, v, path, build_value=lambda: NONE, empty_ok=False, scene=None):
-        """Resolve one string value of the sheet: a quote, {"kept": true} or {"new": ...}."""
+    def text(self, v, path, empty_ok=False, place=True):
+        """Resolve one string value of the sheet: a quote or {"new": ...}. place=False: the quote is checked and not counted as
+        placing a line of the script (a declared quest's name)."""
         if isinstance(v, str):
             if v == "" and empty_ok:
                 return ""
             status, where = self.script.find(v)
             if status == "quote":
                 self.quotes.append((path, v, where))
-                self.placed.append(v)
+                if place:
+                    self.placed.append(v)
             elif status == "hold":
                 self.holds.append(f'{path}: "{v}" quotes undecided text ([[OPEN: ...]] in Scene {where}); '
                                   f'the author must decide it first')
@@ -98,13 +102,6 @@ class Compiler:
                                    ''.join(f' or {src}' for src in getattr(self.script, "sources", [])) +
                                    (f' (closest: "{close}", Scene {sc})' if close else ''))
             return v
-        if isinstance(v, dict) and "kept" in v:
-            bv = build_value()
-            if bv is NONE:
-                self.errors.append(f"{path}: kept, but the build has no value here")
-                return ""
-            self.kept.append((path, bv))
-            return bv
         if isinstance(v, dict) and "new" in v:
             self.new.append((path, v["new"], v.get("from")))
             if v.get("from"):
@@ -113,10 +110,10 @@ class Compiler:
         self.errors.append(f"{path}: not a string value")
         return ""
 
-    def page(self, p, path, build_value=lambda: NONE):
+    def page(self, p, path):
         if isinstance(p, dict) and "text" in p:
-            return {"text": self.text(p["text"], path + ".text", build_value)}
-        return self.text(p, path, build_value)
+            return {"text": self.text(p["text"], path + ".text")}
+        return self.text(p, path)
 
     def cond(self, c, path):
         self.conds.append((path, c))
@@ -125,7 +122,7 @@ class Compiler:
     # --- the sheet -> the chapter model ---------------------------------------------------------------------------
 
     def run(self):
-        sh, b = self.sh, self.build
+        sh, b = self.sh, self.src
         self.scenes = sheet.scenes_of(sh)
         missing = [s for s in self.scenes if s not in self.script.scenes]
         for s in missing:
@@ -148,10 +145,8 @@ class Compiler:
                 PP = f"{P}.people.{pid}"
                 npc = b.npc(pid)
                 if npc is None and pid not in self.new_people:
-                    self.errors.append(f"{PP}: no person \"{pid}\" in the build or the sheet's new people")
+                    self.errors.append(f"{PP}: no person \"{pid}\" in the cast (the game folder's data/cast.json) or the sheet's new people")
                     continue
-                if person.get("place"):
-                    self.use("place", PP + ".place")
                 for ti, t in enumerate(person.get("talks") or []):
                     PT = f"{PP}.talks[{ti}]"
                     replies = [self.reply(r, f"{PT}.replies[{ri}]") for ri, r in enumerate(t.get("replies") or [])]
@@ -164,65 +159,53 @@ class Compiler:
                     if t.get("mood"):
                         e["mood"] = self.mood(t["mood"], PT)
                     talks.setdefault(pid, []).append((sn, ti, e, PT))
-                    self.use("talk-list", PT)
                 for li, entry in enumerate(person.get("lines") or []):
                     PL = f"{PP}.lines[{li}]"
-                    base = (npc or {}).get("lines") or []
-                    ls = [self.text(s, f"{PL}.lines[{k}]", (lambda k=k: base[k] if k < len(base) else NONE))
-                          for k, s in enumerate(entry["lines"])]
+                    ls = [self.text(s, f"{PL}.lines[{k}]") for k, s in enumerate(entry["lines"])]
                     if entry.get("when"):
                         after.setdefault(pid, []).append((sn, li, {"when": self.cond(entry["when"], PL + ".when"), "lines": ls}, PL))
-                        self.use("lines-when", PL)
                     else:
                         if pid in base_lines and base_lines[pid][0] != ls:
                             self.warnings.append(f"{PL}: {pid}'s lines set again (the later scene wins)")
                         base_lines[pid] = (ls, PL)
             for qid, q in (sc.get("quests") or {}).items():
                 PQ = f"{P}.quests.{qid}"
-                bq = b.quest(qid)
-                if bq is None and not q.get("new"):
-                    self.errors.append(f"{PQ}: no quest \"{qid}\" in the build")
+                if b.quest(qid) is None:
+                    self.errors.append(f"{PQ}: the quest \"{qid}\" is not declared: add it to story/quests.json "
+                                       f"(name, kind, chapter, pack)")
                     continue
                 qm = quests.setdefault(qid, {"set": [], "steps": {}, "paths": []})
                 qm["paths"].append(PQ)
-                if q.get("new"):
-                    self.errors.append(f"{PQ}.new: a whole new quest is not written by this emitter yet")
                 for field, v in (q.get("set") or {}).items():
-                    val = self.field(field, v, f"{PQ}.set.{field}", lambda f=field: (bq or {}).get(f, NONE))
-                    qm["set"].append((field, val))
-                    self.field_feature(field, f"{PQ}.set.{field}")
+                    qm["set"].append((field, self.field(field, v, f"{PQ}.set.{field}")))
                 for n, fields in (q.get("steps") or {}).items():
                     n = int(n)
-                    bstep = ((bq or {}).get("steps") or [])[n] if bq and n < len(bq.get("steps", [])) else {}
                     lst = qm["steps"].setdefault(n, [])
                     for field, v in fields.items():
                         PS = f"{PQ}.steps.{n}.{field}"
-                        val = self.field(field, v, PS, lambda f=field, s=bstep: s.get(f, NONE))
-                        lst.append((field, val))
-                        self.field_feature(field, PS)
+                        lst.append((field, self.field(field, v, PS)))
                         if field in ("gives", "takes") and isinstance(v, list):
                             gives_checks.append((PS, v))
+            for qid in (sc.get("gives_quest") or {}):
+                if b.quest(qid) is None:
+                    self.errors.append(f"{P}.gives_quest.{qid}: the quest \"{qid}\" is not declared: add it to story/quests.json "
+                                       f"(name, kind, chapter, pack)")
             for iid, fields in (sc.get("items") or {}).items():
-                bi = b.item(iid) or {}
                 lst = items.setdefault(iid, [])
                 for field, v in fields.items():
-                    lst.append((field, self.field(field, v, f"{P}.items.{iid}.{field}", lambda f=field: bi.get(f, NONE))))
+                    lst.append((field, self.field(field, v, f"{P}.items.{iid}.{field}")))
             for qid, pmap in (sc.get("journal") or {}).items():
-                bj = b.journal["quests"].get(qid) or []
                 jm = journal.setdefault(qid, {})
                 for key, v in pmap.items():
                     lo, _, hi = str(key).partition('-')
                     for n in range(int(lo), int(hi or lo) + 1):
-                        val = self.text(v, f"{P}.journal.{qid}.{key}", (lambda n=n: bj[n] if n < len(bj) else NONE), empty_ok=True)
+                        val = self.text(v, f"{P}.journal.{qid}.{key}", empty_ok=True)
                         if n in jm and jm[n] != val:
                             self.errors.append(f"{P}.journal.{qid}.{key}: page {n} given twice, differently")
                         jm[n] = val
             for gi, g in enumerate(sc.get("gates") or []):
                 PG = f"{P}.gates[{gi}]"
-                self.use("gates", PG)
-                closed = next((c for c in b.world.get("closed", []) if c.get("zone") == g.get("zone") and c.get("until") == g.get("until")), {})
-                ex = {side: self.text(v, f"{PG}.exits.{side}", lambda s=side: closed.get("exits", {}).get(s, NONE))
-                      for side, v in (g.get("exits") or {}).items()}
+                ex = {side: self.text(v, f"{PG}.exits.{side}") for side, v in (g.get("exits") or {}).items()}
                 gate = {"zone": g["zone"], "until": self.cond(g["until"], PG + ".until"), "exits": ex}
                 if g.get("opens"):
                     gate["opens"] = self.text(g["opens"], PG + ".opens")
@@ -230,19 +213,27 @@ class Compiler:
             for i, d in enumerate(sc.get("generated") or []):
                 self.text(d["text"], f"{P}.generated[{i}]")
                 self.generated.append((sn, d["text"], d.get("by")))
-                if d.get("by"):
-                    self.use(d["by"], f"{P}.generated[{i}]")
             for i, d in enumerate(sc.get("defer") or []):
                 self.text(d["quote"], f"{P}.defer[{i}]")
                 self.defers.append((sn, d["quote"], d["card"] + (f" ({d['note']})" if d.get("note") else "")))
             for i, d in enumerate(sc.get("omit") or []):
                 self.text(d["quote"], f"{P}.omit[{i}]")
                 self.omits.append((sn, d["quote"], d["why"]))
-            for sec in sorted(sheet.CODE_ONLY):
+            for sec in sorted(sheet.WORDS_INSIDE):
                 if sc.get(sec):
-                    self.use(sec, f"{P}.{sec}")
-                    self.warnings.append(f"{P}.{sec}: not written into the data by this emitter (needs code)")
                     self.code_text(sc[sec], f"{P}.{sec}")
+        # the texts of the quests this chapter's pack holds (story/quests.json): the name, a defeat step's `as`. Another
+        # pack's quest is read for its steps only, and no text of it is checked here
+        for qid, q in b.quests.items():
+            if q.get("pack") != sh.get("chapter"):
+                continue
+            PD = f"story/quests.json: {qid}"
+            d = self.declared.setdefault(qid, {"as": {}})
+            if "name" in q:
+                d["name"] = self.text(q["name"], PD + ".name", place=False)
+            for n, st in enumerate(q.get("steps") or []):
+                if "as" in st:
+                    d["as"][n] = self.text(st["as"], f"{PD}.steps[{n}].as", place=False)
 
         # extensions: replies added to an earlier scene's talk (Pella's fourth reply), before its first leave reply
         for pid, ext, replies, before, PT, sn in extends:
@@ -274,7 +265,7 @@ class Compiler:
                            "new": self.new_people.get(pid) if b.npc(pid) is None else None}
 
         # quests: one ordered list of changes per quest (scene order)
-        for PS, ids in gives_checks:             # items a step gives must exist (in the build or the sheet)
+        for PS, ids in gives_checks:             # items a step gives must exist (in the game's items or the sheet)
             for iid in ids:
                 if b.item(iid) is None and iid not in items:
                     self.errors.append(f'{PS}: no quest item "{iid}"')
@@ -283,12 +274,6 @@ class Compiler:
         for qid, qm in quests.items():
             qmodel[qid] = {"set": self.dedupe(qm["set"], qm["paths"][0] + ".set"),
                            "steps": {n: self.dedupe(v, f"{qm['paths'][0]}.steps.{n}") for n, v in qm["steps"].items()}}
-        # a giver of a fetch quest is answered by js/treasures.js, which must hand a person with talks to the talk list
-        for pid in talks:
-            for lst in b.world["quests"].values():
-                for q in lst:
-                    if q.get("giver") == pid and any(s.get("type") == "fetch" for s in q.get("steps", [])):
-                        self.use("giver-talks", f"people.{pid} (gives the fetch quest {q['id']})")
         jmodel = {}
         for qid, jm in journal.items():
             n = max(jm) + 1
@@ -346,7 +331,6 @@ class Compiler:
             out["mood"] = self.mood(r["mood"], PR)
         if r.get("when"):
             out["when"] = self.cond(r["when"], PR + ".when")
-            self.use("reply-when", PR)
         if r.get("leave"):
             out["leave"] = True
         out["pages"] = [self.page(p, f"{PR}.pages[{k}]") for k, p in enumerate(r["pages"])]
@@ -358,20 +342,16 @@ class Compiler:
             if r["effect"].get("set-flag") and r["effect"]["set-flag"] not in self.flags:
                 self.errors.append(f'{PR}.effect.set-flag: "{r["effect"]["set-flag"]}" is not a flag in story/flags.json')
             out["effect"] = dict(r["effect"])
-            self.use("reply-effect", PR)
         # B leaves at any page of its pages (the script, Scene 0: Hollis's tale); the effect is then not done
         if r.get("skip"):
             if not r.get("leave"):
                 self.errors.append(f"{PR}.skip: only a reply that ends the talk (leave) may be left with B")
             out["skip"] = True
-            self.use("reply-skip", PR)
         if not fit.reply_fits(out["say"], self.k):
             room = (248 - fit.REPLY_X) // self.k["CW"]
-            msg = f'{PR}: the reply "{out["say"]}" is {len(out["say"])} letters, the box holds {room}'
-            if r.get("wide"):        # let through by the sheet, with its reason: a warning the author sees
-                self.warnings.append(msg + f' (let through: {r["wide"]})')
-            else:
-                self.errors.append(msg)
+            # a warning only: the old game's box is narrower than the engine's (RD4); "wide" still says why it was let through
+            self.fit.append(f'{PR}: {OLD_BOX} the reply "{out["say"]}" is too long ({len(out["say"])} letters, it holds {room})'
+                            + (f' (let through: {r["wide"]})' if r.get("wide") else ''))
         return out
 
     def mood(self, m, path):
@@ -379,23 +359,16 @@ class Compiler:
             self.errors.append(f'{path}: mood "{m}" (moods: {", ".join(self.moods)})')
         return m
 
-    def field(self, field, v, path, build_value):
+    def field(self, field, v, path):
         if v is None:
             return DELETE
         if not sheet.field_is_text(field):
             return v
         if field == "pages":
-            bp = build_value()
-            bp = bp if isinstance(bp, list) else []
-            return [self.page(p, f"{path}[{k}]", (lambda k=k: bp[k] if k < len(bp) else NONE)) for k, p in enumerate(v)]
+            return [self.page(p, f"{path}[{k}]") for k, p in enumerate(v)]
         if isinstance(v, list):
             return [self.text(s, f"{path}[{k}]") for k, s in enumerate(v)]
-        return self.text(v, path, build_value)
-
-    def field_feature(self, field, path):
-        f = {"before": "quest-before", "found_all": "found-all", "journal": "step-journal", "received": "step-received"}.get(field)
-        if f:
-            self.use(f, path)
+        return self.text(v, path)
 
     def dedupe(self, changes, path):
         """Changes from several scenes: one per key, in first-seen order; a key changed twice differently is an error."""
@@ -415,13 +388,9 @@ class Compiler:
         for path, c in self.conds:
             for e in conds.check(c, lengths, set(self.flags)):
                 self.errors.append(f"{path}: {e}")
-            try:
-                self.use(conds.feature(c), path)
-            except ValueError:
-                pass
 
     def check_coverage(self):
-        speakers = self.build.speakers()
+        speakers = self.src.speakers()
         for p in self.new_people.values():
             speakers |= {p.get("name"), p.get("short")} - {None}
         placed = self.placed + [g[1] for g in self.generated] + [d[1] for d in self.defers] + [o[1] for o in self.omits]
@@ -434,19 +403,18 @@ class Compiler:
                                    f'(not placed: {" / ".join(repr(x) for x in left)})')
 
     def check_fit(self, lengths):
-        b, k = self.build, self.k
-        have_long = emit_phaser.detect(b)[0].get("long-page")
+        """The old game's talk box, modelled in fit.py: a page that is too tall, or that fits only without the face, is a
+        warning worded "by the old game's box" (RD4), never an error: the engine's own box is wider."""
+        b, k = self.src, self.k
 
         def check(said, name, face, replies, path):
             verdict, m = fit.fit(said, name, face, replies, "v2", k)
             if verdict == "face-dropped":
-                self.warnings.append(f'{path}: fits only without the face (the game drops it): "{said}"')
+                self.fit.append(f'{path}: {OLD_BOX} it fits only without the face: "{said}"')
             elif verdict == "fail":
                 split = fit.suggest_split(said, name, face, replies, k)
-                self.errors.append(f'{path}: too tall for the box even without the face ({len(m["rows"])} rows, '
-                                   f'{replies} replies): "{said}"' + (f'; split: {split}' if split else ''))
-            if not have_long and fit.fit(said, name, face, replies, "v1", k)[0] != "ok":
-                self.long_page_needed.append(path)
+                self.fit.append(f'{path}: {OLD_BOX} it is too tall even without the face ({len(m["rows"])} rows, '
+                                f'{replies} replies): "{said}"' + (f'; split: {split}' if split else ''))
 
         def pages(pp, npc, replies_last, path):
             name = (npc.get("short") or npc.get("name")) if npc else None
@@ -473,7 +441,7 @@ class Compiler:
         for qid, qm in self.model["quests"].items():
             bq = b.quest(qid)
             for n, fields in qm["steps"].items():
-                step = dict(((bq or {}).get("steps") or [{}] * (n + 1))[n]) if bq and n < len(bq["steps"]) else {}
+                step = dict(bq["steps"][n]) if bq and n < len(bq.get("steps") or []) else {}
                 step.update({f: v for f, v in fields if v is not DELETE})
                 npc = b.npc(step.get("npc")) if step.get("type") == "talk" else None
                 if isinstance(step.get("pages"), list):
@@ -483,223 +451,36 @@ class Compiler:
             for f, v in qm["set"]:
                 if f in ("before", "found_all") and isinstance(v, str):
                     check(v, None, False, 0, f"quests.{qid}.set.{f}")
-        if self.long_page_needed:
-            self.use("long-page", "; ".join(self.long_page_needed))
-
-    # --- needs code ----------------------------------------------------------------------------------------------
-
-    def needs_code(self):
-        have, does = emit_phaser.detect(self.build)
-        out = []
-        for f, where in sorted(self.uses.items()):
-            if not have.get(f, False):
-                out.append({"feature": f, "does": does.get(f, "(not in capabilities.json)"), "where": where})
-        return out
 
 
-# --- outputs -----------------------------------------------------------------------------------------------------
+# --- inputs and outputs --------------------------------------------------------------------------------------------
 
-def shadowed(entries):
-    """Warnings for entries that can never be reached: after one with no condition, or a repeated condition."""
-    out, seen, open_ = [], set(), False
-    for e in entries:
-        c = emit_phaser.cond_of(e)
-        if open_:
-            out.append(f"{c} comes after an entry with no condition and is never reached")
-        elif c in seen:
-            out.append(f"{c} repeats an earlier entry and is never reached")
-        seen.add(c)
-        if c is None:
-            open_ = True
-    return out
-
-
-def plays(world, model, flags):
-    """expect.json's plays: what a player sees, by condition (D10)."""
-    qn = {q["id"]: q["name"] for lst in world["quests"].values() for q in lst}
-    out = []
-    npcs = {n["id"]: n for n in world["npcs"]}
-    for pid in model["people"]:
-        n = npcs.get(pid)
-        if not n:
-            continue
-        shown = n.get("short") or n["name"]          # Talk.who shows the short name
-        P = lambda p: p["text"] if isinstance(p, dict) else f"{shown}: {p}"
-        has_open_talk = any(not t.get("when") for t in (n["talk"] if isinstance(n.get("talk"), list) else [n["talk"]] if n.get("talk") else []))
-        lines_note = " (lines: never shown while a talk with no condition answers first)" if has_open_talk else " (lines)"
-        for t in (n.get("talk") if isinstance(n.get("talk"), list) else ([n["talk"]] if n.get("talk") else [])):
-            out.append({"npc": pid, "press": "A", "when": t.get("when"), "words": conds.words(t.get("when"), qn, flags),
-                        "see": [P(p) for p in t["greet"]],
-                        "replies": [{"say": r["say"], "when": r.get("when"), "leave": bool(r.get("leave")),
-                                     "see": [P(p) for p in r["pages"]]} for r in t["replies"]]})
-        for a in n.get("after") or []:
-            c = emit_phaser.cond_of(a)
-            out.append({"npc": pid, "press": "A", "when": c, "words": conds.words(c, qn, flags) + lines_note,
-                        "see": [P(l) for l in a["lines"]]})
-        if n.get("lines"):
-            out.append({"npc": pid, "press": "A", "when": None, "words": "Otherwise (no condition)" + lines_note,
-                        "see": [P(l) for l in n["lines"]]})
-    return out
-
-
-def render_play(expect):
-    out = []
-    cur = None
-    for p in expect["plays"]:
-        if p["npc"] != cur:
-            cur = p["npc"]
-            out.append(f"\n### {expect['people'][cur]['name']}\n")
-        out.append(f"{p['words']}, A on {expect['people'][cur]['name']}:")
-        for s in p["see"]:
-            out.append(f"    {s}")
-        if p.get("replies"):
-            out.append("    Replies: " + " ".join(f"[{r['say']}]" for r in p["replies"]))
-            for r in p["replies"]:
-                cond = f" (only {r['when']})" if r.get("when") else ""
-                body = " / ".join(r["see"]) if r["see"] else "(the talk ends)"
-                out.append(f"      [{r['say']}]{cond}{' (leaves)' if r['leave'] else ''} -> {body}")
-        out.append("")
-    for qid, q in expect["quests"].items():
-        out.append(f"\n### Quest: {q['name']} ({qid})\n")
-        if q.get("before"):
-            out.append(f"Before step 0 is done, A on one of its things: {q['before']}")
-        for i, s in enumerate(q["steps"]):
-            who = f"A on {expect['names'].get(s.get('npc'), s.get('npc'))}" if s.get("type") == "talk" else f"A on {s.get('name', s.get('thing'))}"
-            out.append(f"Step {i} ({s.get('type')}; stage:{qid}:{i}), {who}:")
-            for pg in s.get("pages", []):
-                out.append(f"    {pg['text'] if isinstance(pg, dict) else pg}")
-            for f in ("journal", "received"):
-                if s.get(f):
-                    out.append(f"    {f}: {s[f]}")
-            if s.get("gives"):
-                out.append(f"    gives: {', '.join(s['gives'])}")
-        if q.get("found_all"):
-            out.append(f"After the last find: {q['found_all']}")
-    for qid, pages in expect["journal"].items():
-        out.append(f"\n### Journal: {qid}\n")
-        for i, pg in enumerate(pages):
-            label = "done" if i == len(pages) - 1 else f"stage {i}"
-            out.append(f"- {label}: {pg or '(empty)'}")
-    return "\n".join(out)
-
-
-def write_outputs(c, out, chapter, build_dir):
-    os.makedirs(out, exist_ok=True)
-    res = {"errors": c.errors, "holds": c.holds}
-    needs = c.needs_code()
-    rep = [f"# Compile of chapter {chapter}", "",
-           f"- Sheet: `{c.sheet_path}`", f"- Script: `{c.sh['script']}`", f"- Build: `{build_dir}`",
-           f"- Talk schema in the build: {c.build.talk_schema()}",
-           f"- Scenes covered: {', '.join(map(str, c.scenes))}", ""]
-    failed = bool(c.errors or c.holds)
-    expect = None
-    if not failed:
-        owned = load_json(c.owned_path, {}) if c.owned_path else {}
-        W, J, owned_out, notes = emit_phaser.emit(c.build, c.model, (owned or {}).get("owned", []))
-        c.notes += notes
-        wtext, jtext = W.patched(), J.patched()
-        world, journal = json.loads(wtext), json.loads(jtext)          # the patched copies must be valid JSON
-        os.makedirs(os.path.join(out, "data"), exist_ok=True)
-        with open(os.path.join(out, "data", "world.json"), "w", encoding="utf-8") as f:
-            f.write(wtext)
-        with open(os.path.join(out, "data", "journal.json"), "w", encoding="utf-8") as f:
-            f.write(jtext)
-        for name, L in (("world.edits.json", W), ("journal.edits.json", J)):
-            with open(os.path.join(out, name), "w", encoding="utf-8") as f:
-                json.dump(L.sorted_edits(), f, indent=1, ensure_ascii=False)
-                f.write("\n")
-        with open(os.path.join(out, "diff.txt"), "w", encoding="utf-8") as f:
-            f.write(emit_phaser.diff_text(c.build, W, J))
-        with open(os.path.join(out, f"{chapter}.owned.json"), "w", encoding="utf-8") as f:
-            json.dump({"chapter": chapter, "note": "Design D4: the entries this chapter's compile emitted (person, field, "
-                       "condition). A recompile replaces these and keeps the build's other entries. Kept here because "
-                       "the game data carries no chapter tag.", "owned": owned_out}, f, indent=1, ensure_ascii=False)
-            f.write("\n")
-        npcs = {n["id"]: n for n in world["npcs"]}
-        for pid in c.model["people"]:
-            n = npcs.get(pid) or {}
-            for field in ("talk", "after"):
-                v = n.get(field)
-                for w in shadowed(v if isinstance(v, list) else ([v] if v else [])):
-                    c.warnings.append(f"people.{pid}.{field}: {w}")
-        quests = {q["id"]: q for lst in world["quests"].values() for q in lst}
-        expect = {"chapter": chapter, "build": build_dir,
-                  "names": {pid: n["name"] for pid, n in npcs.items() if any(s.get("npc") == pid for q in c.model["quests"] for s in quests[q]["steps"])},
-                  "people": {pid: {"name": npcs[pid]["name"], "face": pid in c.build.portraits,
-                                   **{f: npcs[pid].get(f) for f in ("talk", "after", "lines")}}
-                             for pid in c.model["people"] if pid in npcs},
-                  "quests": {qid: quests[qid] for qid in c.model["quests"]},
-                  "items": {iid: next(i for i in world["quest_items"] if i["id"] == iid) for iid in c.model["items"]},
-                  "journal": {qid: journal["quests"][qid] for qid in c.model["journal"]},
-                  "gates": c.model["gates"],
-                  "generated": [{"scene": s, "text": t, "by": by} for s, t, by in c.generated],
-                  "plays": plays(world, c.model, c.flags)}
-        with open(os.path.join(out, "expect.json"), "w", encoding="utf-8") as f:
-            json.dump(expect, f, indent=1, ensure_ascii=False)
-            f.write("\n")
-        c.W, c.J = W, J
-        rep.append(f"**Result: compiled.** {len(W.edits)} edit(s) of data/world.json, {len(J.edits)} of data/journal.json; "
-                   f"{len(needs)} feature(s) need code; {len(c.warnings)} warning(s).")
-    else:
-        rep.append(f"**Result: FAILED.** {len(c.errors)} error(s), {len(c.holds)} hold(s). No data written.")
-
-    def section(title, lines):
-        rep.extend(["", f"## {title}", ""])
-        rep.extend(lines if lines else ["(none)"])
-
-    section("Errors", [f"- {e}" for e in c.errors])
-    section("Holds (undecided text)", [f"- {h}" for h in c.holds])
-    section("Needs code", [f"- **{n['feature']}**: {n['does']}. Used by: {', '.join(n['where'][:6])}"
-                           + (f" (+{len(n['where']) - 6} more)" if len(n['where']) > 6 else "") for n in needs])
-    section("Warnings", [f"- {w}" for w in c.warnings])
-    if expect:
-        rep.extend(["", "## The play (read it against the approved script)", render_play(expect)])
-        section("Changed", [f"- {e['file']} line {e['line']}: {e['what']} ({len(e['old'])} line(s) -> {len(e['new'])})"
-                            for e in sorted(W.edits, key=lambda e: e["line"]) + sorted(J.edits, key=lambda e: e["line"])])
-        section("Merging (D4)", [f"- {n}" for n in c.notes])
-        carried = []
-        for qid, qm in c.model["quests"].items():
-            bq = c.build.quest(qid)
-            for n, fields in sorted(qm["steps"].items()):
-                set_ = {f for f, _ in fields}
-                if bq and n < len(bq["steps"]):
-                    rest = [k for k in bq["steps"][n] if k not in set_]
-                    carried.append(f"- quests.{qid}.steps[{n}]: {', '.join(rest)}")
-            if bq:
-                carried.append(f"- quests.{qid}: {', '.join(k for k in bq if k not in {f for f, _ in qm['set']} and k != 'steps')}")
-        section("Carried from the build (fields the sheet does not express)", carried)
-    section("New text (for the author)", [f"- {p}: \"{t}\"" + (f" (from the script's \"{fr}\")" if fr else "") for p, t, fr in c.new])
-    section("Kept from the build", [f"- {p}: \"{v}\"" for p, v in c.kept])
-    by_scene = {}
-    for p, t, s in c.quotes:
-        by_scene.setdefault(s, []).append((p, t))
-    q_lines = []
-    for s in sorted(by_scene, key=lambda x: (x is None, x)):
-        q_lines.append(f"- Scene {s}: {len(by_scene[s])} quote(s)")
-        q_lines += [f"  - {p}: \"{t}\"" for p, t in by_scene[s]]
-    section("Quotes by scene (the scene each is first found in)", q_lines)
-    section("Unplaced spans", [f"- Scene {s.scene}, line {s.line}, {s.kind}: \"{s.text}\"" for s in c.unplaced])
-    section("Deferred to other cards", [f"- Scene {s}: \"{q}\" -> {card}" for s, q, card in c.defers])
-    section("Omitted", [f"- Scene {s}: \"{q}\" ({why})" for s, q, why in c.omits])
-    section("Generated by code", [f"- Scene {s}: \"{t}\"" + (f" ({by})" if by else "") for s, t, by in c.generated])
-    with open(os.path.join(out, "report.md"), "w", encoding="utf-8") as f:
-        f.write("\n".join(rep) + "\n")
-    return not failed
-
+# --- inputs and outputs ------------------------------------------------------------------------------------------------
 
 def load_script(root, sh):
-    """The chapter's script as quotable text, with the sheet's further quotable texts (story/BOOKS.md) added."""
-    with open(os.path.join(root, sh["script"]), encoding="utf-8") as f:
+    """The chapter's script as quotable text, with the sheet's further quotable texts (story/BOOKS.md) added. Every one of
+    them is under the game sources: a path that leaves --root stops the compile."""
+    with open(inside(root, sh["script"], "the sheet's script"), encoding="utf-8") as f:
         script = quote.Script(f.read())
     for src in sh.get("quotable") or []:
-        with open(os.path.join(root, os.path.expanduser(src)), encoding="utf-8") as f:
+        with open(inside(root, src, "the sheet's quotable"), encoding="utf-8") as f:
             raw = f.read()
         if src.endswith(".json"):
-            # an old build's data (its world.json, journal.json): every string in it is one quotable paragraph, so a quote
-            # never runs across two strings or the JSON around them (27 Nov: Rats in the Kettle, quoted from the old game)
+            # a data file: every string in it is one quotable paragraph, so a quote never runs across two strings or the
+            # JSON around them
             raw = "\n\n".join(_json_strings(json.loads(raw)))
         script.add(quote.Script(raw), src)
     return script
+
+
+def inside(root, rel, what):
+    """The path of *rel* under the game sources; a path that leaves them (~, an absolute path, ..) stops the compile."""
+    path = os.path.normpath(os.path.join(root, rel))
+    base = os.path.normpath(root)
+    if rel.startswith("~") or os.path.isabs(rel) or not (path == base or path.startswith(base + os.sep)):
+        raise SystemExit(f"compile: {what} \"{rel}\" is outside the game sources ({base}): the compiler reads no folder "
+                         f"outside --root and --content. Copy the approved text into story/ and name that file")
+    return path
 
 
 def _json_strings(v):
@@ -710,31 +491,6 @@ def _json_strings(v):
     if isinstance(v, list):
         return [s for x in v for s in _json_strings(x)]
     return []
-
-
-def pack_list(content):
-    """`packs` of <content>/data/game.json: [{"chapter", "file", "begins"?}], in the order the engine joins them
-    (design compiler-any-game, D22)."""
-    game = load_json(os.path.join(content, "data", "game.json"))
-    if game is None:
-        raise SystemExit(f"compile: {os.path.join(content, 'data', 'game.json')} does not exist (--content is the game folder)")
-    return [dict(p) for p in game.get("packs") or []]
-
-
-def other_packs(content, chapter):
-    """Every other pack game.json lists, read from its committed file: ([(chapter, file, pack)], [note]). A listed pack whose
-    file is not there yet is left out and noted: a chapter may be listed before its first compile."""
-    out, notes = [], []
-    for p in pack_list(content):
-        if p.get("chapter") == chapter:
-            continue
-        pack = load_json(os.path.join(content, p["file"]))
-        if pack is None:
-            notes.append(f"the pack of chapter {p.get('chapter')} ({p['file']}) is listed in data/game.json and not there yet: "
-                         f"left out of the lost-id check")
-        else:
-            out.append((p.get("chapter"), p["file"], pack))
-    return out, notes
 
 
 def lost_ids(chapter, pack, others, saves_dir):
@@ -754,14 +510,14 @@ def lost_ids(chapter, pack, others, saves_dir):
                 asked.add(r["id"])
             if isinstance(r.get("then"), dict):
                 replies(r["then"].get("replies"))
-    for p in [pack] + [x[2] for x in others]:
+    for p in [pack] + [x["pack"] for x in others]:
         for lst in (p.get("talks") or {}).values():
             for t in lst:
                 replies(t.get("replies"))
         used.update(x["id"] for key in ("things", "triggers") for x in p.get(key) or [] if x.get("id"))
         flags.update(p.get("flags") or [])
     errors, n = [], 0
-    where = ", ".join([f"{chapter} (this compile)"] + [f"{ch} ({f})" for ch, f, _ in others])
+    where = ", ".join([f"{chapter} (this compile)"] + [f"{x['chapter']} ({x['file']})" for x in others])
     for name in files:
         save = load_json(os.path.join(saves_dir, name)) or {}
         for key, have, what in (("asked", asked, "no reply has this id"), ("used", used, "no thing or trigger has this id"),
@@ -775,32 +531,30 @@ def lost_ids(chapter, pack, others, saves_dir):
     return errors, f"{len(files)} kept save(s) of {saves_dir} checked against the packs {where}: {n} ids, {len(errors)} lost"
 
 
-CK96A = os.environ.get("CK96A_BUILD", os.path.expanduser("~/Work/localAI/bench/coding-semi/runs/CK96A/qwen3635ba3b/work"))
-
-
 def main(argv=None):
-    ap = argparse.ArgumentParser(description="Compile a chapter's story sheet against a build.")
+    ap = argparse.ArgumentParser(description="Compile a chapter's story sheet into its story pack.")
     ap.add_argument("chapter")
-    ap.add_argument("--emit", choices=["phaser", "engine"], default="phaser",
-                    help="phaser: line edits of a build's data (default); engine: the engine v2 story pack")
-    ap.add_argument("--build", help="a build folder (its data/ and js/); required for phaser, the old build for engine")
-    ap.add_argument("--maps", action="append", default=[], help="engine: a folder of exported .tmj maps (repeatable)")
+    ap.add_argument("--emit", choices=["phaser", "engine"], default="engine",
+                    help="engine (the default; accepted so that old commands still run). phaser is retired")
+    ap.add_argument("--build", help="retired with the old emitter: no old build is read")
+    ap.add_argument("--maps", action="append", default=[], help="a folder of exported .tmj maps (repeatable)")
     ap.add_argument("--out", required=True, help="where to write the outputs")
-    ap.add_argument("--books", help="ignored (kept so old commands still run): the books are in the pack's texts since 29 Nov")
-    ap.add_argument("--root", default=ROOT, help="the CinderKing repo (story/ lives here)")
+    ap.add_argument("--root", default=ROOT, help="the game sources: the folder that holds story/ (default: this repository)")
     ap.add_argument("--content", default=os.path.join(ROOT, "game-v2"),
-                    help="the game folder (its data/game.json lists the packs); default: game-v2 beside this tool")
+                    help="the game folder: the one that holds data/ and assets/ (default: game-v2 beside this tool)")
     ap.add_argument("--saves", help="the kept saves the lost-id check reads; default: <root>/tests/saves when it exists")
-    ap.add_argument("--sheet", help="default: story/sheets/<chapter>.json")
-    ap.add_argument("--owned", help="default: story/sheets/<chapter>.owned.json when it exists")
+    ap.add_argument("--sheet", help="default: <root>/story/sheets/<chapter>.json")
     a = ap.parse_args(argv)
-    if a.build is None:
-        if a.emit == "phaser":
-            ap.error("--build is required with --emit phaser")
-        a.build = CK96A
+    if a.emit == "phaser" or a.build is not None:
+        print(f"compile: {'--emit phaser' if a.emit == 'phaser' else '--build'} is retired: the old emitter and the old builds "
+              f"it wrote into are on the branch `prologue-frozen`. This compiler writes the engine's story pack from the "
+              f"repository alone.", file=sys.stderr)
+        return 1
     sheet_path = a.sheet or os.path.join(a.root, "story", "sheets", f"{a.chapter}.json")
     sh = sheet.load(sheet_path)
-    errs = sheet.validate(sh)
+    decl = load_json(os.path.join(a.root, "story", "quests.json"))
+    src = sources.Sources(a.content, (decl or {}).get("list") if isinstance((decl or {}).get("list"), dict) else {})
+    errs = sheet.validate(sh) + sheet.validate_quests(decl, [p["chapter"] for p in src.packs])
     if errs:
         for e in errs:
             print(e, file=sys.stderr)
@@ -808,24 +562,14 @@ def main(argv=None):
     script = load_script(a.root, sh)
     titles = [t["title"] for t in (load_json(os.path.join(a.root, "story", "titles.json"), {}) or {}).get("titles", [])]
     flags = (load_json(os.path.join(a.root, "story", "flags.json"), {}) or {}).get("flags", {})
-    build = emit_phaser.Build(a.build)
-    c = Compiler(sh, script, titles, flags, build)
+    c = Compiler(sh, script, titles, flags, src)
     c.sheet_path = os.path.relpath(sheet_path, a.root)
     c.root = a.root
-    owned = a.owned or os.path.join(a.root, "story", "sheets", f"{a.chapter}.owned.json")
-    c.owned_path = owned if os.path.exists(owned) else None
     c.run()
-    if a.emit == "engine":
-        return write_engine(c, sh, script, flags, build, a)
-    ok = write_outputs(c, a.out, a.chapter, a.build)
-    for e in c.errors + c.holds:
-        print(e, file=sys.stderr)
-    print(f"{'compiled' if ok else 'FAILED'}: {len(c.errors)} error(s), {len(c.holds)} hold(s), "
-          f"{len(c.needs_code())} needs code, {len(c.warnings)} warning(s); see {os.path.join(a.out, 'report.md')}")
-    return 0 if ok else 1
+    return write_engine(c, sh, script, flags, src, a)
 
 
-def write_engine(c, sh, script, flags, build, a):
+def write_engine(c, sh, script, flags, src, a):
     import emit_engine
     os.makedirs(a.out, exist_ok=True)
     rpath = os.path.join(a.out, "emit-engine-report.md")
@@ -838,16 +582,16 @@ def write_engine(c, sh, script, flags, build, a):
             print(e, file=sys.stderr)
         print(f"FAILED: {len(c.errors)} error(s), {len(c.holds)} hold(s); see {rpath}")
         return 1
-    # the compile's warnings about sections the Phaser emitter cannot write do not apply here
-    c.warnings = [w for w in c.warnings if "needs code" not in w]
     maps = emit_engine.load_maps(a.root, [os.path.abspath(m) for m in a.maps])
-    pack, items, res = emit_engine.emit(c, sh, a.chapter, build, maps, list(flags), script, a.root)
+    pack, items, res = emit_engine.emit(c, sh, a.chapter, src, maps, list(flags), script, a.root)
     res["warnings"] = c.warnings + res["warnings"]
+    res["fit"] = c.fit + res["fit"]
     # the lost-id check: an id a kept save holds must still be in this pack or in another listed one
-    others, notes = other_packs(a.content, a.chapter)
+    others = src.others(a.chapter)
     lost, said = lost_ids(a.chapter, pack, others, a.saves or os.path.join(a.root, "tests", "saves"))
     res["errors"] += lost
-    res["saves"] = [said] + notes
+    res["saves"] = [said] + [f"the pack of chapter {ch} ({f}) is listed in data/game.json and not there yet: left out of the "
+                             f"lost-id check" for ch, f in src.left_out]
     ok = not res["errors"]
     if ok:
         with open(os.path.join(a.out, f"{a.chapter}.json"), "w", encoding="utf-8") as f:
@@ -864,11 +608,11 @@ def write_engine(c, sh, script, flags, build, a):
         print((r.stdout or r.stderr).strip().splitlines()[-1] if (r.stdout or r.stderr).strip() else "story tree: no output",
               f"({tree})" if r.returncode == 0 else "(the story tree failed)")
     with open(rpath, "w", encoding="utf-8") as f:
-        f.write(emit_engine.report(a.chapter, pack, items, res, c, vocab_src, a.build, a.root))
+        f.write(emit_engine.report(a.chapter, pack, items, res, c, vocab_src, a.root))
     for e in res["errors"]:
         print(e, file=sys.stderr)
     print(f"{'emitted' if ok else 'FAILED'}: {len(res['errors'])} error(s), {len(res['gaps'])} gap(s), "
-          f"{len(res['warnings'])} warning(s); see {rpath}")
+          f"{len(res['warnings'])} warning(s), {len(res['fit'])} {OLD_BOX}; see {rpath}")
     return 0 if ok else 1
 
 

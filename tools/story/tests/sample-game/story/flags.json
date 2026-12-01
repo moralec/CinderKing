@@ -1,0 +1,9 @@
+{
+ "note": "The sample game's plain story flags, and what sets each one (as story/flags.json does for the game itself). A condition naming a flag that is not here fails the compile.",
+ "flags": {
+  "searched-sample-chest": {
+   "set_by": {"sheet": "S: the yard chest, the first time it is searched"},
+   "what": "the hero has looked into the yard chest"
+  }
+ }
+}

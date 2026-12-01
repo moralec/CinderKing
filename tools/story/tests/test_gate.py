@@ -1,5 +1,6 @@
 """The byte gate (design compiler-any-game, G5): the Prologue, compiled into a scratch folder, is the committed pack and the
-committed items file, byte for byte. It runs the compiler as a subprocess, as a person does."""
+committed items file, byte for byte. It runs the compiler as a subprocess, as a person does, and with no old build of the
+game to be found (design, G6: the repository alone is enough)."""
 import os
 import tempfile
 import unittest
@@ -24,17 +25,14 @@ def differing(out):
 
 
 class Gate(unittest.TestCase):
-    @classmethod
-    def setUpClass(cls):
-        if not helpers.have_build(helpers.CK96A):
-            raise unittest.SkipTest("the old build is not on this machine")
-
     def test_bytes(self):
-        """gate.bytes: both files equal the committed ones."""
+        """gate.bytes, sources.no-build: both files equal the committed ones, with HOME set to an empty folder and the old
+        build's variable naming a folder that is not there: nothing outside the repository is read."""
         with tempfile.TemporaryDirectory() as tmp:
-            r = helpers.run_compile(tmp)
+            out = os.path.join(tmp, "out")
+            r = helpers.run_compile(out, env=helpers.no_old_build(tmp))
             self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
-            self.assertEqual(differing(tmp), [], "the compiled Prologue is not the committed one (game-v2/data/story/)")
+            self.assertEqual(differing(out), [], "the compiled Prologue is not the committed one (game-v2/data/story/)")
 
     def test_fails(self):
         """gate.fails: with one word changed in a scratch copy of a draft, the comparison fails and names the file."""
@@ -42,7 +40,7 @@ class Gate(unittest.TestCase):
             root = helpers.scratch_root(tmp)
             helpers.edit(os.path.join(root, "story", "drafts", "SIGNS.md"), "> The old signpost", "> The ancient signpost")
             out = os.path.join(tmp, "out")
-            r = helpers.run_compile(out, root=root)
+            r = helpers.run_compile(out, root=root, env=helpers.no_old_build(tmp))
             self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
             self.assertEqual(differing(out), ["P.json"])
 

@@ -11,8 +11,8 @@
 //   lift.sample.play      the sample game built into a temporary folder and played by keys in its own browser session, seven steps.
 //                         Waits while tools/build.mjs does not exist (due from Phase 1.2).
 //   lift.compiler.gate    the byte gate (design docs/designs/compiler-any-game/design.md, G5): the Prologue compiled into a scratch
-//                         folder is the committed pack and items file, byte for byte (tools/story/tests/test_gate.py). Waits while
-//                         the old build is not on the machine.
+//                         folder is the committed pack and items file, byte for byte (tools/story/tests/test_gate.py), with no old
+//                         build of the game on the machine
 //   lift.compiler.unit    the story compiler's unit tests (`python3 -m unittest` in tools/story/tests)
 //
 // The allow-list of the boundary check, tests/boundary-allow.txt: one line each, `word, file, reason` (file from the repository root);
@@ -216,7 +216,6 @@ export default function (suite, ctx) {
   suite.test('lift.compiler.gate', 'the byte gate: the Prologue compiles to the committed pack and items, byte for byte (design compiler-any-game, G5)', async () => {
     const r = unittest('test_gate');
     if (!r.ok) throw new Error(`the byte gate fails: ${r.tail || r.last}`);
-    if (/^OK \(skipped=\d+\)/.test(r.last)) suite.wait('until the old build is on this machine (the compile still reads it; phase 2 of compiler-any-game ends that)');
     return `${r.ran}: P.json and items.P.json are the committed bytes`;
   }, { browser: false, timeout: 300000 });
 

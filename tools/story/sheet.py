@@ -1,20 +1,26 @@
 """The story sheet (design: "The sheet", D1): one JSON file per chapter, story/sheets/<chapter>.json, split by scene.
 
-A string value in a sheet is one of three classes (D2):
+A string value in a sheet is one of two classes (D2):
   "text"                       a quote: a substring of the chapter's quotable text (any scene)
-  {"kept": true}               the build's own value at that place, left as it is
   {"new": "text", "from": "x"} text the agent writes that the script does not give; listed for the author. The optional
                                "from" is the script text it renders (the journal's "I found the draught." from *the
                                draught.*), and counts for coverage.
 A page may be {"text": <string value>}: narration (a box with no name). In quests.<id>.set and steps.<n>, null removes
-the field from the build (CK-148 removes the old "wait").
+the field (it becomes DELETE, and the emitter leaves the field out).
+
+Versions 2 and 3 are read (design compiler-any-game, "The sheet, version 3"). Two older forms are errors in both, because
+only an old build of the game could answer them: {"kept": true} (write the string) and a scene quest's key "new" (declare
+the quest in story/quests.json).
 
 The scenes a sheet covers are the "scene" numbers of its "scenes"; coverage checks only those.
+
+The game's quest declarations, <root>/story/quests.json, are checked here too (validate_quests).
 """
 import re
 import json
 
-SHEET_VERSION = 2
+SHEET_VERSIONS = (2, 3)
+DELETE = object()      # a sheet null: leave the field out. Compared by identity, so there is exactly this one object
 
 TOP = {"sheet", "chapter", "script", "scenes", "note", "quotable", "books"}
 # "quotable": further texts a quote may come from (story/BOOKS.md), searched after the script; never covered.
@@ -32,13 +38,13 @@ TALK = {"when", "greet", "replies", "mood", "extend", "before"}
 # (set-flag, give, take, heal: Old Hollis's tale); "skip": B leaves at any page of it (a leave reply; card V2PP)
 REPLY = {"say", "pages", "when", "mood", "leave", "wide", "effect", "skip"}
 LINES = {"when", "lines"}
-QUEST = {"set", "steps", "new"}
+QUEST = {"set", "steps"}
 GATE = {"zone", "until", "exits", "opens"}
 DEFER = {"quote", "card", "note"}
 OMIT = {"quote", "why"}
 GENERATED = {"text", "by"}
-# Sections the design names that today's emitter cannot write into the build: listed as needs code (D6).
-CODE_ONLY = {"gives_quest", "things", "locks", "events"}
+# Sections whose words are checked one by one wherever they sit (a thing's pages, an event's text, a lock's line).
+WORDS_INSIDE = {"gives_quest", "things", "locks", "events"}
 
 
 def load(path):
@@ -63,14 +69,14 @@ def validate(sh):
         if isinstance(v, str):
             if not v and not empty_ok:
                 errs.append(f"{path}: empty string")
-        elif isinstance(v, dict) and set(v) == {"kept"}:
-            if v["kept"] is not True:
-                errs.append(f"{path}: kept must be true")
+        elif isinstance(v, dict) and "kept" in v:
+            errs.append(f"{path}: {{\"kept\": true}} is gone (no old build is read any more): write the string itself, as a "
+                        f"quote of the script or of a file the sheet lists under \"quotable\"")
         elif isinstance(v, dict) and "new" in v:
             if set(v) - {"new", "from"} or not isinstance(v["new"], str) or not v["new"]:
                 errs.append(f"{path}: a new text is {{\"new\": \"...\"}} with an optional \"from\"")
         else:
-            errs.append(f"{path}: expected a quote, {{\"kept\": true}} or {{\"new\": \"...\"}}")
+            errs.append(f"{path}: expected a quote or {{\"new\": \"...\"}}")
 
     def pages(v, path):
         if not isinstance(v, list):
@@ -85,8 +91,8 @@ def validate(sh):
 
     if not keys(sh, TOP, "sheet"):
         return errs
-    if sh.get("sheet") != SHEET_VERSION:
-        errs.append(f"sheet: version {sh.get('sheet')!r}, this compiler reads \"sheet\": {SHEET_VERSION}")
+    if sh.get("sheet") not in SHEET_VERSIONS:
+        errs.append(f"sheet: version {sh.get('sheet')!r}, this compiler reads \"sheet\": 2 or 3")
     for k in ("chapter", "script", "scenes"):
         if k not in sh:
             errs.append(f"sheet: missing \"{k}\"")
@@ -188,6 +194,10 @@ def validate(sh):
                             string_value(s, f"{PL}.lines[{k}]")
         for qid, q in (sc.get("quests") or {}).items():
             PQ = f"{P}.quests.{qid}"
+            if isinstance(q, dict) and "new" in q:
+                errs.append(f"{PQ}.new: a scene no longer makes a quest: declare \"{qid}\" in story/quests.json (name, kind, "
+                            f"chapter, pack) and leave \"new\" out")
+                q = {k: v for k, v in q.items() if k != "new"}
             if not keys(q, QUEST, PQ):
                 continue
             for field, v in (q.get("set") or {}).items():
@@ -239,3 +249,92 @@ def field_is_text(field):
 def scenes_of(sh):
     """The scene numbers the sheet covers (coverage checks only these)."""
     return [sc["scene"] for sc in sh.get("scenes") or []]
+
+
+# --- the quest declarations (design compiler-any-game, "The quest declarations") ---------------------------------------
+
+QUESTS_TOP = {"quests", "note", "list"}
+QUEST_DECL = {"name", "kind", "chapter", "pack", "giver", "reward", "from", "steps"}
+STEP_TYPES = {"talk": {"npc"}, "fetch": set(), "defeat": {"monster", "as"}, "open": set()}
+STEP_NEEDS = {"talk": ("npc",), "defeat": ("monster",)}
+
+
+def _id(v):
+    return isinstance(v, str) and re.fullmatch(r"[a-z0-9][a-z0-9-]*", v) is not None
+
+
+def _text(v):
+    """A piece of player text in a declaration: a quote, or {"new": "..."}."""
+    return (isinstance(v, str) and bool(v)) or (isinstance(v, dict) and set(v) <= {"new", "from"} and isinstance(v.get("new"), str)
+                                                 and bool(v["new"]))
+
+
+def validate_quests(decl, packs, path="story/quests.json"):
+    """Problems of a game's quest declarations, one line each (empty list = fine). decl: the file as read, or None when the
+    game has none; packs: the chapter ids data/game.json lists."""
+    if decl is None:
+        return []
+    errs = []
+    if not isinstance(decl, dict) or decl.get("quests") != 1 or not isinstance(decl.get("list"), dict):
+        return [f"{path}: expected {{\"quests\": 1, \"list\": {{<quest id>: ...}}}}"]
+    for k in decl:
+        if k not in QUESTS_TOP:
+            errs.append(f"{path}: unknown key \"{k}\" (allowed: {', '.join(sorted(QUESTS_TOP))})")
+    for qid, q in decl["list"].items():
+        P = f"{path}: {qid}"
+        if not _id(qid):
+            errs.append(f"{P}: a quest id is letters, digits and -")
+        if not isinstance(q, dict):
+            errs.append(f"{P}: expected an object")
+            continue
+        for k in q:
+            if k not in QUEST_DECL:
+                errs.append(f"{P}: unknown key \"{k}\" (allowed: {', '.join(sorted(QUEST_DECL))})")
+        if "from" in q:
+            # the name and the giver are the draft's (D24): written in one place only
+            if not isinstance(q["from"], str) or not q["from"] or q["from"].startswith(("/", "~")) or ".." in q["from"].split("/"):
+                errs.append(f"{P}.from: expected the path of a draft under the game sources (story/drafts/<FILE>.md)")
+            for k in ("name", "giver"):
+                if k in q:
+                    errs.append(f"{P}.{k}: a quest with \"from\" takes its {k} from that draft's `## quest {qid}` section; "
+                                f"leave \"{k}\" out here")
+        else:
+            if "name" not in q:
+                errs.append(f"{P}: missing \"name\" (a quote, or {{\"new\": \"...\"}}); or \"from\": the draft that names it")
+            elif not _text(q["name"]):
+                errs.append(f"{P}.name: expected a quote or {{\"new\": \"...\"}}")
+            if "giver" in q and not _id(q["giver"]):
+                errs.append(f"{P}.giver: expected a person id")
+        if q.get("kind") not in ("main", "side"):
+            errs.append(f"{P}.kind: {q.get('kind')!r}; a quest's kind is \"main\" or \"side\"")
+        ch = q.get("chapter")
+        if not ((isinstance(ch, str) and ch) or (isinstance(ch, int) and not isinstance(ch, bool) and ch >= 0)):
+            errs.append(f"{P}.chapter: expected a string or a whole number (the label the pack carries: \"P\", 1)")
+        if "pack" not in q:
+            errs.append(f"{P}: missing \"pack\" (the chapter whose pack holds this quest's record)")
+        elif q["pack"] not in packs:
+            errs.append(f"{P}.pack: \"{q['pack']}\" is not a chapter listed in `packs` of data/game.json "
+                        f"(listed: {', '.join(packs) or 'none'})")
+        if "reward" in q:
+            r = q["reward"]
+            if not isinstance(r, dict) or set(r) - {"xp", "gold"} or not all(isinstance(v, int) and not isinstance(v, bool) and v >= 0
+                                                                           for v in r.values()):
+                errs.append(f"{P}.reward: expected {{\"xp\": number, \"gold\": number}}")
+        if "steps" in q:
+            if not isinstance(q["steps"], list) or not q["steps"]:
+                errs.append(f"{P}.steps: expected a list of steps")
+                continue
+            for n, st in enumerate(q["steps"]):
+                PS = f"{P}.steps[{n}]"
+                if not isinstance(st, dict) or st.get("type") not in STEP_TYPES:
+                    errs.append(f"{PS}: a step needs \"type\": {', '.join(STEP_TYPES)}")
+                    continue
+                for k in st:
+                    if k != "type" and k not in STEP_TYPES[st["type"]]:
+                        errs.append(f"{PS}: a {st['type']} step has no \"{k}\" (allowed: {', '.join(sorted(STEP_TYPES[st['type']])) or 'nothing'})")
+                for k in STEP_NEEDS.get(st["type"], ()):
+                    if not _id(st.get(k)):
+                        errs.append(f"{PS}: a {st['type']} step needs \"{k}\" (an id)")
+                if "as" in st and not _text(st["as"]):
+                    errs.append(f"{PS}.as: expected a quote or {{\"new\": \"...\"}}")
+    return errs

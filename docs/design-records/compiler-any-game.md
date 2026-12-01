@@ -49,3 +49,19 @@ Full per-id tables with lines: design.md "Review findings" (consolidated review)
 | R-X1 | Later pack's `from` collides in _mergePacks | fixed | D21, `from` under the chapter id; trial verified by the main session 1 Dec |
 | C-M1-C-M10, R-M1-R-M13 | Re-review Majors (pack list order, branches, ids count, patterns honesty, wording, phase 7 loss, ...) | fixed | design.md "Re-review findings" with lines; spot-checked by the main session |
 | C-N1-C-N27, R-N1-R-N21 | Re-review Nits | fixed | |
+
+## Amendments after approval
+
+Small mechanical deviations made while building, each with its reason. None changes a decision of the design.
+
+| Phase | Row | What was done differently | Why |
+|---|---|---|---|
+| 0 | 0.2 | `lift.compiler.gate` says WAIT on any `OK (skipped=N)`, not only `skipped=1` | The skip is raised once for the class, so today it is 1; the looser match keeps the wait if a case is added. The wait went in phase 2 (row 2.9) |
+| 1 | 1.4 | A `## mark` section of `TALKS.md` is applied after every `## reply` section of the file, not in file order | An `- attach:` id may be the id of a reply written lower in the same file. The Prologue's one mark names two follow-up replies, so the pack is the same bytes |
+| 1 | 1.4 | Two more stops: a `## mark` still written with `- ask:`, and a follow-up id that does not start with its section's person and a dot | The design gives both rules in "Ids" and names no test for them; `test_ids.py` has one for each |
+| 2 | 2.2 | In `story/quests.json` the crypt quest's defeat step has `monster` and no `as` | The old build's name for it ("the Gravecaller") is not one of the fourteen approved strings, and a declared `as` of a quest whose pack is `P` is checked as player text. Chapter 1 writes it. Nothing in the Prologue's pack reads it |
+| 2 | 2.2 | `story/quests.json` and the sample's have a top-level `note` beside `quests` and `list` | As `story/flags.json` and `story/titles.json` have: the file says what it is |
+| 2 | 2.4 | `Sources` finds `cast`, `items`, `covers`, `audio`, `overlays` and the `srd` files through `files` of `data/game.json`, with the design's paths as the default | That is how the engine finds them (`core/content.js`); both games list the design's paths today |
+| 2 | 2.6, 2.7 | Every verdict of the old fit model is in the report's own part "By the old game's box", the "fits only without the face" ones too, and the summary line counts them apart from the warnings | "Risks and Mitigations" asks for their own part of the report; the face verdicts are the same model's, and were warnings already |
+| 2 | 2.8, 2.10 | `tools/story/tests/test_conds.py`: three asserts on `conds.feature` removed | Row 2.8 deletes the function; row 2.10 does not list the file |
+| 2 | 2.10 | `test_compile.py`: the cases that were written against the proof sheet's Scenes 0 to 3 are re-pointed at lines of the live sheet (Scenes 0 to 7); the old emitter's cases and the class `Merging` are gone | Row 2.10 moves the class to `story/sheets/P.json`; the proof sheet's exact lines are not all in it |

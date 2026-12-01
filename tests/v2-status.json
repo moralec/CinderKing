@@ -1331,7 +1331,7 @@
   "lift.compiler.gate": {
    "status": "new",
    "what": "the byte gate: the Prologue compiles to the committed P.json and items.P.json (design compiler-any-game, G5)",
-   "until": "compiler-any-game phase 0 (passes from now; it says WAIT itself while the old build is not on the machine, until phase 2)",
+   "until": "compiler-any-game phase 0 (passes from now; since phase 2 it needs no old build)",
    "needs": []
   },
   "lift.compiler.unit": {

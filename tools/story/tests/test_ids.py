@@ -31,8 +31,6 @@ def reply_ids(pack):
 class Scratch(unittest.TestCase):
     """A scratch copy of the game sources for each case, and the compile in it."""
     def setUp(self):
-        if not helpers.have_build(helpers.CK96A):
-            self.skipTest("the old build is not on this machine")
         self._tmp = tempfile.TemporaryDirectory()
         self.addCleanup(self._tmp.cleanup)
         self.tmp = self._tmp.name

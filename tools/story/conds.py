@@ -2,9 +2,8 @@
 
 Forms: chapter-N, done:<quest>, active:<quest>, stage:<quest>:<n>, stage:<quest>:<a>-<b>, and plain flags; engine v2
 adds not:<condition>, has:<item>, used:<id>, armed and gold:<n>. A plain flag must be in story/flags.json (with what
-sets it) or be set by an events.set-flag in the sheet, so a typo fails. Each form names the build feature that must
-understand it (capabilities.json, D6). evaluate() answers a condition against an engine state exactly as
-game-v2/core/cond.js does; tools/story/tests/cond-vectors.json holds the cases both must pass.
+sets it) or be set by an events.set-flag in the sheet, so a typo fails. evaluate() answers a condition against an engine
+state exactly as game-v2/core/cond.js does; tools/story/tests/cond-vectors.json holds the cases both must pass.
 """
 import difflib
 import itertools
@@ -58,13 +57,6 @@ def base(p):
     while p[0] == "not":
         p = p[1]
     return p
-
-
-def feature(cond):
-    """The capability a build needs to understand this condition (the outer form: not:x needs cond:not; a list: cond:list)."""
-    if isinstance(cond, list):
-        return "cond:list"
-    return "cond:" + parse(cond)[0]
 
 
 def check(cond, quests, flags, items=None, used_ids=None):

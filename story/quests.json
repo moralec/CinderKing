@@ -1,0 +1,56 @@
+{
+ "quests": 1,
+ "note": "The game's quest declarations (design docs/designs/compiler-any-game/design.md, \"The quest declarations\"; RD6): one row for each quest, in the shape the story compiler reads. `pack` is the chapter whose pack holds the quest's record; `chapter` is the label the record carries (the engine reads it only for chapter-N). `name` and a defeat step's `as` are player text: quotes of the pack's script or of a file its sheet lists under `quotable` (story/drafts/FROM-THE-OLD-GAME.md), or {\"new\": ...}. A quest with `from` takes its name and giver from that draft's `## quest <id>` section and writes neither here. The crypt quest's defeat step has no `as` yet: the old game's name for it is not approved text of the Prologue, and Chapter 1 will write it.",
+ "list": {
+  "lost-things": {
+   "name": "Lost Things",
+   "kind": "side",
+   "chapter": "P",
+   "pack": "P",
+   "giver": "orwyn",
+   "reward": {"xp": 25, "gold": 0},
+   "steps": [
+    {"type": "talk", "npc": "orwyn"},
+    {"type": "fetch"},
+    {"type": "fetch"},
+    {"type": "fetch"},
+    {"type": "talk", "npc": "orwyn"}
+   ]
+  },
+  "the-restless-crypt": {
+   "name": "The Restless Crypt",
+   "kind": "main",
+   "chapter": 1,
+   "pack": "P",
+   "giver": "elder-maren",
+   "reward": {"xp": 300, "gold": 25},
+   "steps": [
+    {"type": "talk", "npc": "elder-maren"},
+    {"type": "talk", "npc": "brother-tobin"},
+    {"type": "fetch"},
+    {"type": "open"},
+    {"type": "defeat", "monster": "cult-fanatic"},
+    {"type": "talk", "npc": "elder-maren"}
+   ]
+  },
+  "cellar-rats": {
+   "name": "Rats in the Kettle",
+   "kind": "side",
+   "chapter": "P",
+   "pack": "P",
+   "giver": "pella-thrushcombe",
+   "reward": {"xp": 50, "gold": 10},
+   "steps": [
+    {"type": "talk", "npc": "pella-thrushcombe"},
+    {"type": "defeat", "monster": "giant-rat", "as": "the Ham Thief"},
+    {"type": "talk", "npc": "pella-thrushcombe"}
+   ]
+  },
+  "pellas-knight": {
+   "kind": "side",
+   "chapter": "P",
+   "pack": "P",
+   "from": "story/drafts/KEEPSAKES.md"
+  }
+ }
+}

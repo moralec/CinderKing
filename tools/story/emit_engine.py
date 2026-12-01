@@ -1,14 +1,14 @@
 """The engine emitter (engine v2 DESIGN 6.1; APPENDIX-A A4): a chapter's whole story pack, data/story/<chapter>.json.
 
-    python3 tools/story/compile.py P --emit engine --out tools/story/out [--build <old build>] [--maps <dir of .tmj>]
+    python3 tools/story/compile.py P --out tools/story/out [--maps <dir of .tmj>]
 
-The compiler (compile.py) still does every check on the sheet first: each string a quote of the approved script, kept
-from the old build or declared new (D2), every script line placed, conditions, the box measure. Only a clean compile is
-emitted. This module then turns the compiler's model plus the sheet's sections the Phaser emitter could not write
-(things, events, locks, gives_quest) into the pack, in A4's key order, so two compiles of one sheet are the same bytes.
+The compiler (compile.py) does every check on the sheet first: each string a quote of the approved script or declared new
+(D2), every script line placed, conditions. Only a clean compile is emitted. This module then turns the compiler's model and
+the sheet's things, events, locks and gives_quest into the pack, in A4's key order, so two compiles of one sheet are the same
+bytes. What the game already has (the cast, the items, the monsters, the declared quests) is asked of sources.Sources.
 
 Sheet 2 still says some of the engine's data in prose ("the first time Rowan steps out of his house after opening the
-chest"). Until the sheet moves to version 3 (DESIGN 6.1, APPENDIX-C C2), STAGING below holds what the prose means for
+chest"). Until the sheet holds it (sheet 3's `staging`), STAGING below holds what the prose means for
 the engine: spots, which commands a scene runs, the conditions of the storm night. STAGING carries no player words of its
 own (its pages are references into the sheet), except the pack title (a quote, checked) and the closed-house line
 (new text, approved by the author 27 Nov). Every STAGING entry used is listed in the report as an assumption.
@@ -24,7 +24,7 @@ import re
 
 import conds
 import fit
-from emit_phaser import DELETE
+from sheet import DELETE
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
@@ -69,11 +69,7 @@ STAGING = {"P": {
     "title": "A Small Place",
     "start": [{"quest": "lost-things", "to": "on"}, {"cover": "prologue"}],
     "maps": {"rowan's house": "rowan-house", "brindlemere": "brindlemere"},
-    "quests": {"lost-things": {"kind": "side", "chapter": "P"},
-               "the-restless-crypt": {"kind": "main", "chapter": 1},
-               "cellar-rats": {"kind": "side", "chapter": "P"},
-               "pellas-knight": {"kind": "side", "chapter": "P"}},   # a keepsake's quest (KEEPSAKES.md, 29 Nov)
-    # the defeat steps of a quest (the old build's "defeat" steps): the object A starts the fight on, where it stands, its picture
+    # the defeat steps of a quest (story/quests.json, a step of type defeat): the object A starts the fight on, where it stands, its picture
     # three stages (story/drafts/PROLOGUE-THREE-STAGES.md, the author 29 Nov: "change the order so the storm happens AFTER beating the
     # ham eater"): the Ham Thief hides in the corner crate stack, a fight the moment Rowan searches it (no picture: the crates are
     # painted); its look line is the cellar file's section `search`; "monster": the named variant ham-thief (12 HP, 50 XP)
@@ -83,7 +79,7 @@ STAGING = {"P": {
     # mission is open (`while`), each fight's win setting beaten-cellar-<section>; its `enter` section is Rowan's thought on the first
     # step down
     "cellar": {"file": "story/drafts/KETTLE-CELLAR.md", "map": "kettle-cellar", "while": "stage:cellar-rats:1", "backdrop": "cellar"},
-    # quests whose last talk pays the old build's reward gold as well as its XP
+    # quests whose last talk pays the declared reward's gold as well as its XP
     "pays_gold": ("cellar-rats",),
     "places": [
         {"who": "orwyn", "when": ["storm-night", "not:morning"], "at": None},
@@ -355,15 +351,15 @@ def load_maps(root=ROOT, extra_dirs=()):
 # --- the emitter ------------------------------------------------------------------------------------------------------
 
 class Emitter:
-    def __init__(self, c, sh, chapter, build, maps, flags_registry, root=ROOT):
-        self.c, self.sh, self.chapter, self.b = c, sh, chapter, build
+    def __init__(self, c, sh, chapter, src, maps, flags_registry, root=ROOT):
+        self.c, self.sh, self.chapter, self.b = c, sh, chapter, src       # b: sources.Sources
         self.maps, self.flags_registry, self.root = maps, flags_registry, root
         self.st = STAGING.get(chapter)
         if self.st is None:
             raise SystemExit(f"emit_engine: no staging for chapter {chapter} (sheet 3 will make it unnecessary)")
         self.errors, self.warnings, self.gaps = [], [], []
         self.new = [(p, t) for p, t, _ in c.new]          # new texts the compiler listed
-        self.kept = [(p, v) for p, v in c.kept]
+        self.fit = []                                    # the old fit model's verdicts (warnings, RD4)
         self.scenes_done = {}                            # scene -> [what it became]
         self.used_events = set()
         self.books = c.model.get("books")
@@ -378,7 +374,7 @@ class Emitter:
             return v
         if isinstance(v, dict) and "new" in v:
             return v["new"]
-        self.errors.append(f"{path}: {v!r} cannot be written here (kept has no old-build field in this section)")
+        self.errors.append(f"{path}: {v!r} is not a text (a quote, or {{\"new\": \"...\"}})")
         return ""
 
     def narration(self, pages, path):
@@ -469,19 +465,28 @@ class Emitter:
             for qid in (sc.get("gives_quest") or {}):
                 if qid not in quest_ids:
                     quest_ids.append(qid)
+        # the record of a quest is written by one pack: the one its declaration names (D16). Those this chapter names come
+        # first, in the order it names them; then the pack's other declared quests (one a trigger turns on, say)
+        quest_ids += [q for q, d in b.quests.items() if d.get("pack") == self.chapter and q not in quest_ids]
         for qid in quest_ids:
-            bq = b.quest(qid) or {}
-            stq = st["quests"].get(qid, {})
-            meta = {"name": bq.get("name"), "kind": stq.get("kind"), "chapter": stq.get("chapter"), "giver": bq.get("giver")}
+            bq = b.quest(qid)
+            if bq is None:
+                self.errors.append(f"quests.{qid}: the quest is not declared: add it to story/quests.json (name, kind, chapter, pack)")
+                continue
+            if bq.get("pack") != self.chapter:
+                continue                  # another pack holds its record; this chapter gives it talks, things and journal lines only
+            meta = {"name": (c.declared.get(qid) or {}).get("name"), "kind": bq.get("kind"), "chapter": bq.get("chapter"),
+                    "giver": bq.get("giver")}
             for sc in self.sh["scenes"]:
                 g = (sc.get("gives_quest") or {}).get(qid)
                 if g and g.get("giver"):
                     meta["giver"] = g["giver"]
-            if not meta["name"] and qid in (getattr(self, "_ks_quests", None) or {}):
-                kq = self._ks_quests[qid]
+            if bq.get("from"):
+                # its name and giver are the draft's (D24): approved words of a draft, listed with the other draft text
+                kq = self.draft_quest(bq["from"], qid)
                 meta.update(name=kq.get("name"), giver=kq.get("giver"))
-            if meta["name"]:
-                self.kept.append((f"quests.{qid}.name", meta["name"]))
+                if kq.get("name"):
+                    self.new.append((f"quests.{qid}.name", kq["name"]))
             quests_meta[qid] = meta
 
         talks, things, journal = {}, [], []
@@ -489,7 +494,8 @@ class Emitter:
         step_talks = {}
         # quest steps: talks for talk steps, objects for fetch steps
         for qid, qm in c.model["quests"].items():
-            bq = b.quest(qid) or {"steps": []}
+            bq = dict(b.quest(qid) or {})
+            bq["steps"] = bq.get("steps") or []
             steps = dict(qm["steps"])
             setf = dict((k, v) for k, v in qm["set"] if not _is_delete(v))
             fetch = [n for n in sorted(steps) if n < len(bq["steps"]) and bq["steps"][n].get("type") == "fetch"]
@@ -524,14 +530,14 @@ class Emitter:
                     if th:
                         things.append(th)
                 else:
-                    self.errors.append(f"quests.{qid}.steps.{n}: the old build says type {bstep.get('type')!r}; the "
-                                       f"engine emitter writes talk, fetch and defeat steps")
+                    self.errors.append(f"quests.{qid}.steps.{n}: story/quests.json says type {bstep.get('type')!r} for this "
+                                       f"step; a sheet gives words to talk, fetch and defeat steps")
             if fetch:
                 things += self.finds(qid, fetch, steps, setf, lengths)
             for n in sorted(steps):
                 for k, _ in steps[n]:
                     if k in ("name", "log"):
-                        self.gaps.append(f"quests.{qid}.steps.{n}.{k}: an old-build field with no place in the pack "
+                        self.gaps.append(f"quests.{qid}.steps.{n}.{k}: a field with no place in the pack "
                                          f"(the engine's journal shows notes, not step logs): not written")
         # people
         for pid, ch in c.model["people"].items():
@@ -742,7 +748,7 @@ class Emitter:
         return pack, items
 
     def defeat(self, qid, n, bstep, fields):
-        """A defeat step (the old build's {"type": "defeat", "monster", "as"}): an object at the staged spot, shown while the
+        """A defeat step (story/quests.json: {"type": "defeat", "monster", "as"}): an object at the staged spot, shown while the
         quest is at that stage; A on it starts the fight, and winning it advances the quest."""
         f = self.st.get("defeats", {}).get(qid, {}).get(n)
         if f is None:
@@ -750,8 +756,8 @@ class Emitter:
             return None
         fight = {"battle": f.get("monster") or bstep.get("monster")}
         if bstep.get("as"):
-            fight["as"] = bstep["as"]
-            self.kept.append((f"quests.{qid}.steps.{n}.as", bstep["as"]))
+            # the monster's name here: the declared text, as the compiler resolved it (a quote, or new)
+            fight["as"] = ((self.c.declared.get(qid) or {}).get("as") or {}).get(n) or self.text(bstep["as"], f"quests.{qid}.steps.{n}.as")
         if f.get("backdrop"):
             fight["backdrop"] = f["backdrop"]
         fight["win"] = [{"quest": qid, "to": "advance"}]
@@ -1009,8 +1015,8 @@ class Emitter:
             self.errors.append(f"{P}: the follow-up \"{f['say']}\" has no `> ` pages")
             return
         if not fit.reply_fits(f["say"], self.c.k):
-            self.errors.append(f"{P}: the follow-up \"{f['say']}\" is {len(f['say'])} letters, the box holds "
-                               f"{(248 - fit.REPLY_X) // self.c.k['CW']}")
+            self.fit.append(f"{P}: by the old game's box the follow-up \"{f['say']}\" is too long ({len(f['say'])} letters, it "
+                            f"holds {(248 - fit.REPLY_X) // self.c.k['CW']})")
         x["then"] = {"say": f["say"]}
         if f["mood"]:
             x["then"]["mood"] = f["mood"]
@@ -1439,6 +1445,26 @@ class Emitter:
             out.append({"say": list(tut)})   # no speaker: the game-message box
             for i, t in enumerate(tut):
                 self.new.append((f"start.tutorial[{i}]", t))
+        return out
+
+    def draft_quest(self, rel, qid):
+        """A quest's name and giver from the `## quest <id>` section of a draft (story/quests.json, "from"): {"name", "giver"}."""
+        try:
+            with open(os.path.join(self.root, rel), encoding="utf-8") as f:
+                lines = f.read().splitlines()
+        except FileNotFoundError:
+            self.errors.append(f"quests.{qid}: story/quests.json names the draft {rel}, which does not exist")
+            return {}
+        out, on = {}, False
+        for ln in lines:
+            if ln.startswith("#"):
+                on = re.match(rf"^## quest {re.escape(qid)}\s*$", ln) is not None
+                continue
+            m = re.match(r"^- (name|giver):\s*(.+)$", ln)
+            if on and m:
+                out[m.group(1)] = m.group(2).strip()
+        if not out.get("name"):
+            self.errors.append(f"quests.{qid}: {rel} has no `## quest {qid}` section with a `- name:` (story/quests.json, \"from\")")
         return out
 
     def keepsake_rows(self):
@@ -2160,21 +2186,21 @@ def player_strings(pack, items=None, books=None):
     return out
 
 
-def quote_check(pack, items, script, new_texts, kept_texts, books=None):
-    """Every player string is a quote of the script (or of a quotable text the sheet adds: story/BOOKS.md), declared
-    new, or kept from the old build (D2). [] = clean."""
-    new_texts, kept_texts = set(new_texts), set(kept_texts)
+def quote_check(pack, items, script, new_texts, books=None):
+    """Every player string is a quote of the script (or of a quotable text the sheet adds: story/BOOKS.md) or declared
+    new (D2). [] = clean."""
+    new_texts = set(new_texts)
     errs = []
     for path, s in player_strings(pack, items, books):
         if not isinstance(s, str) or not s:
             errs.append(f"{path}: {s!r} is not a text")
             continue
-        if s in new_texts or s in kept_texts:
+        if s in new_texts:
             continue
         status, _ = script.find(s)
         if status != "quote":
             close, sc = script.closest(s)
-            errs.append(f'{path}: "{s}" is not in the script, not declared new and not kept' +
+            errs.append(f'{path}: "{s}" is not in the script and not declared new' +
                         (f' (closest: "{close}", Scene {sc})' if close else ''))
     return errs
 
@@ -2202,6 +2228,7 @@ class Context:
         self.backdrops = None if backdrops is None else set(backdrops)   # data/backdrops.json biomes (None: not checked)
         self.people, self.items, self.covers, self.monsters = set(people), set(items), set(covers), set(monsters)
         self.maps, self.flags_registry, self.quest_lengths, self.vocab = maps, set(flags_registry), dict(quest_lengths), vocab
+        self.quests = set(quest_lengths)            # every declared quest: a pack may name another pack's (story/quests.json)
         self.shops = None                           # the ids of game-v2's data/shops.json (None: not checked)
         self.vistas = None                          # the ids of game-v2's data/vistas.json (None: not checked; card V2VS)
 
@@ -2228,7 +2255,8 @@ def validate(pack, ctx, items=None):
     new_items = {i["id"] for i in (items or {}).get("list") or []}
     all_items = ctx.items | new_items
     quests = dict(ctx.quest_lengths)
-    for q in pack["quests"]:
+    known_quests = set(pack["quests"]) | ctx.quests          # this pack's records, and the quests other packs hold
+    for q in known_quests:
         quests.setdefault(q, 99)
     once_ids = {t["id"] for t in pack["things"] if any(e.get("once") for e in t.get("says") or [])}
     once_ids |= {t["id"] for t in pack["triggers"] if t.get("once")}
@@ -2311,12 +2339,12 @@ def validate(pack, ctx, items=None):
             elif word == "set-flag" and cmd["set-flag"] not in flags:
                 E.append(f"{P}: set-flag \"{cmd['set-flag']}\" is not in the pack's flags")
             elif word == "quest":
-                if cmd["quest"] not in pack["quests"]:
-                    E.append(f"{P}: no quest \"{cmd['quest']}\" in the pack")
+                if cmd["quest"] not in known_quests:
+                    E.append(f"{P}: no quest \"{cmd['quest']}\" in the pack or in story/quests.json")
                 if cmd["to"] not in ("on", "advance", "done"):
                     E.append(f"{P}: quest to must be on, advance or done")
-            elif word == "note" and cmd["quest"] not in pack["quests"]:
-                E.append(f"{P}: no quest \"{cmd['quest']}\" in the pack")
+            elif word == "note" and cmd["quest"] not in known_quests:
+                E.append(f"{P}: no quest \"{cmd['quest']}\" in the pack or in story/quests.json")
             elif word in ("give", "take"):
                 for it in cmd[word]:
                     if it not in all_items:
@@ -2499,8 +2527,8 @@ def validate(pack, ctx, items=None):
     for i, e in enumerate(pack["journal"]):
         if set(e) - {"when", "quest", "text"} or not e.get("text"):
             E.append(f"journal[{i}]: when, quest, text")
-        if e.get("quest") and e["quest"] not in pack["quests"]:
-            E.append(f"journal[{i}]: no quest \"{e['quest']}\"")
+        if e.get("quest") and e["quest"] not in known_quests:
+            E.append(f"journal[{i}]: no quest \"{e['quest']}\" in the pack or in story/quests.json")
         cond(e.get("when"), f"journal[{i}].when")
     for i, g in enumerate(pack["gates"]):
         P = f"gates[{i}]"
@@ -2554,21 +2582,21 @@ def validate(pack, ctx, items=None):
     return E, W
 
 
-def fit_check(pack, build, k):
-    """The box measure (fit.py, the old build's numbers until data/layouts.json) on the pages the compiler did not
-    measure: objects, scenes, triggers. [(level, message)]."""
+def fit_check(pack, src, k):
+    """The old game's talk box (fit.py) on the pages the compiler did not measure: objects, follow-ups, scenes, triggers.
+    [message]: warnings worded "by the old game's box", never errors (RD4)."""
     out = []
-    names = {n["id"]: (n.get("short") or n["name"]) for n in build.world["npcs"]}
 
     def check(p, who, replies, path):
         said = p["text"] if isinstance(p, dict) else p
-        name = None if isinstance(p, dict) else names.get(who)
-        face = (not isinstance(p, dict)) and who in build.portraits
+        npc = None if isinstance(p, dict) else src.npc(who)
+        name = (npc.get("short") or npc["name"]) if npc else None
+        face = (not isinstance(p, dict)) and who in src.portraits
         verdict, m = fit.fit(said, name, face, replies, "v2", k)
         if verdict == "face-dropped":
-            out.append(("warning", f"{path}: fits only without the face: \"{said}\""))
+            out.append(f"{path}: by the old game's box it fits only without the face: \"{said}\"")
         elif verdict == "fail":
-            out.append(("error", f"{path}: too tall for the box ({len(m['rows'])} rows): \"{said}\""))
+            out.append(f"{path}: by the old game's box it is too tall ({len(m['rows'])} rows): \"{said}\"")
 
     for i, th in enumerate(pack["things"]):
         for j, e in enumerate(th["says"]):
@@ -2585,7 +2613,7 @@ def fit_check(pack, build, k):
             def chained(r):
                 w = r.get("when") or []
                 return any(isinstance(x, str) and x in opened and opened[x] is not r for x in ([w] if isinstance(w, str) else w))
-            n = conds.most_at_once([r.get("when") for r in reps if not chained(r)], build.quest_lengths(), t.get("when"))
+            n = conds.most_at_once([r.get("when") for r in reps if not chained(r)], src.quest_lengths(), t.get("when"))
             for j, r in enumerate(t.get("replies") or []):
                 ps = (r.get("then") or {}).get("pages") or []
                 for m, p in enumerate(ps):
@@ -2634,48 +2662,45 @@ def dumps(obj):
     return json.dumps(obj, indent=1, ensure_ascii=False) + "\n"
 
 
-def context_for(build, maps, flags_registry, root=ROOT, books=None, new_people=()):
-    srd = os.path.join(build.folder, "data", "srd")
-    srd_items = [i["id"] for i in (load_json(os.path.join(srd, "items.json"), {}) or {}).get("items", [])]
-    mons = load_json(os.path.join(srd, "monsters.json"), {}) or {}
-    mons = [m["id"] for m in (mons.get("monsters") or mons.get("list") or [])] if isinstance(mons, dict) else []
-    # and the game's own (engine v2 adds creatures the old build lacks: the fox and the stray dog, 28 Nov)
-    v2 = load_json(os.path.join(root, "game-v2", "data", "srd", "monsters.json"), {}) or {}
-    mons += [m["id"] for m in v2.get("monsters") or [] if m["id"] not in mons]
-    covers = [c["id"] for c in (load_json(os.path.join(build.folder, "data", "covers.json"), {}) or {}).get("covers", [])]
-    people = [n["id"] for n in build.world["npcs"]] + list(new_people)    # the sheet's new people (Old Hollis)
-    items = [i["id"] for i in build.world["quest_items"]] + srd_items
+def context_for(src, maps, flags_registry, root=ROOT, books=None, new_people=()):
+    """What a pack may name, from the game folder (sources.Sources) and the sheet's new people."""
+    mons = src.monsters()
+    covers = src.covers()
+    people = src.people() + [p for p in new_people if p not in src.people()]    # the sheet's new people
+    items = src.item_ids()
     vocab, _ = load_vocab(root)
     backdrops = (load_json(os.path.join(root, "game-v2", "data", "backdrops.json"), {}) or {}).get("biomes")
-    ctx = Context(people, items, covers, mons, maps, flags_registry, build.quest_lengths(), vocab,
+    ctx = Context(people, items, covers, mons, maps, flags_registry, src.quest_lengths(), vocab,
                    [b["id"] for b in (books or {}).get("list", [])], backdrops)
     shops = load_json(os.path.join(root, "game-v2", "data", "shops.json"), {}) or {}
     ctx.shops = {k for k, v in shops.items() if isinstance(v, dict)} if shops else None
     vistas = load_json(os.path.join(root, "game-v2", "data", "vistas.json"), {}) or {}   # card V2VS, 30 Nov
     ctx.vistas = set((vistas.get("vistas") or {}).keys()) if vistas else None   # {"shops": 1, "<id>": {...}}
+    ctx.quests = set(src.quests)
     return ctx
 
 
-def emit(c, sh, chapter, build, maps, flags_registry, script, root=ROOT):
-    """The pack, the chapter's new items (A5), and the report's parts: {errors, warnings, gaps, ...}."""
-    em = Emitter(c, sh, chapter, build, maps, flags_registry, root)
+def emit(c, sh, chapter, src, maps, flags_registry, script, root=ROOT):
+    """The pack, the chapter's new items (A5), and the report's parts: {errors, warnings, gaps, fit, ...}."""
+    em = Emitter(c, sh, chapter, src, maps, flags_registry, root)
     pack, items = em.emit()
     books = em.books_file()
-    ctx = context_for(build, maps, flags_registry, root, books, getattr(c, "new_people", {}))
+    ctx = context_for(src, maps, flags_registry, root, books, getattr(c, "new_people", {}))
     v_err, v_warn = validate(pack, ctx, items)
-    q_err = quote_check(pack, items, script, [t for _, t in em.new], [v for _, v in em.kept if isinstance(v, str)], books)
-    fits = fit_check(pack, build, c.k)
+    q_err = quote_check(pack, items, script, [t for _, t in em.new], books)
     return pack, items, {
-        "errors": em.errors + v_err + q_err + [m for lvl, m in fits if lvl == "error"] + page_limit_check(pack),
-        "warnings": em.warnings + v_warn + [m for lvl, m in fits if lvl == "warning"],
-        "gaps": em.gaps, "became": em.scenes_done, "new": em.new, "kept": em.kept,
+        "errors": em.errors + v_err + q_err + page_limit_check(pack),
+        "warnings": em.warnings + v_warn,
+        "fit": em.fit + fit_check(pack, src, c.k),
+        "gaps": em.gaps, "became": em.scenes_done, "new": em.new,
         "strings": len(player_strings(pack, items, books)), "maps": maps, "books": books}
 
 
-def report(chapter, pack, items, res, compiler, vocab_src, build_dir, root=ROOT):
+def report(chapter, pack, items, res, compiler, vocab_src, root=ROOT):
     L = [f"# Engine emit of chapter {chapter}", "",
          f"- Sheet: `story/sheets/{chapter}.json` (sheet {compiler.sh.get('sheet')}); script: `{compiler.sh['script']}`",
-         f"- Old build (for kept text, quest names and step kinds, the box measure): `{build_dir}`",
+         f"- Game folder (the cast, items, monsters, covers; the packs listed): `{compiler.src.content}`; quests: "
+         f"`story/quests.json` ({len(compiler.src.quests)} declared)",
          f"- Vocabulary: {vocab_src}",
          f"- Map exports: " + "; ".join(f"{k}: {v['source']}" for k, v in sorted(res["maps"].items())),
          f"- Outputs: `{chapter}.json` (the pack, A4), `items.{chapter}.json` (the chapter's new items, A5)"
@@ -2687,7 +2712,7 @@ def report(chapter, pack, items, res, compiler, vocab_src, build_dir, root=ROOT)
     L.append(f"**Result: {'emitted' if ok else 'FAILED'}.** " + ", ".join(f"{k} {n}" for k, n in counts.items())
              + (f"; books {nb}, chapters {sum(len(b['chapters']) for b in res['books']['list'])}" if nb else "")
              + f"; {res['strings']} player strings, every one a quote (of the script or "
-             + (", ".join(getattr(compiler.script, "sources", [])) or "no other text") + "), kept or declared new.")
+             + (", ".join(getattr(compiler.script, "sources", [])) or "no other text") + ") or declared new.")
 
     def section(title, lines):
         L.extend(["", f"## {title}", ""])
@@ -2700,6 +2725,7 @@ def report(chapter, pack, items, res, compiler, vocab_src, build_dir, root=ROOT)
     section("Kept saves (the lost-id check)", [f"- {x}" for x in res.get("saves") or []])
     section("Gaps", [f"- {g}" for g in res["gaps"]])
     section("Warnings", [f"- {w}" for w in res["warnings"]])
+    section("By the old game's box (warnings only: the engine's box is wider; design compiler-any-game, RD4)",
+            [f"- {w}" for w in res.get("fit") or []])
     section("New text (for the author)", [f"- {p}: \"{t}\"" for p, t in res["new"]])
-    section("Kept from the old build", [f"- {p}: \"{v}\"" for p, v in res["kept"]])
     return "\n".join(L) + "\n"

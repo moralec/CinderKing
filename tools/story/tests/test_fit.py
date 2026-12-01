@@ -1,7 +1,6 @@
-"""fit.py, the box measure (D5): known pages, and the golden table measured in the game's own js/talkbox.js."""
+"""fit.py, the box measure (D5): known pages, and the golden table once measured in the old game's own js/talkbox.js.
+The model is the old game's box; since design compiler-any-game (RD4) its verdicts are warnings only."""
 import json
-import os
-import tempfile
 import unittest
 
 import helpers
@@ -65,16 +64,10 @@ class KnownPages(unittest.TestCase):
         self.assertTrue(fit.reply_fits("x" * 29))
         self.assertFalse(fit.reply_fits("Hollis told me about the dragon"))     # 31 letters
 
-    def test_constants_come_from_the_build(self):
-        if not helpers.have_build(helpers.CK96A):
-            self.skipTest("no CK96A build")
-        with open(os.path.join(helpers.CK96A, "js", "talkbox.js")) as f:
-            k = fit.read_constants(f.read())
-        self.assertEqual(k, fit.DEFAULTS)
-
 
 class Golden(unittest.TestCase):
-    """Heights measured headless in the real js/talkbox.js (tests/golden_pages.json, from helpers.make_golden)."""
+    """Heights measured headless in the old game's js/talkbox.js and kept in tests/golden_pages.json (the harness that
+    measured them went with the old builds; it is on the branch prologue-frozen)."""
 
     def setUp(self):
         with open(helpers.GOLDEN, encoding="utf-8") as f:
@@ -98,20 +91,6 @@ class Golden(unittest.TestCase):
                     self.assertEqual(m["h"], want["h"])
                     self.assertEqual(m["face"], want["face"])
                     self.assertEqual(len(m["rows"]), want["rows"])
-
-    def test_live_against_the_builds_talkbox(self):
-        """When node and the builds are here, measure again with the code itself (catches a changed talkbox.js)."""
-        cases, npcs, faces = helpers.golden_cases()
-        with tempfile.TemporaryDirectory() as d:
-            for model, build in (("v2", helpers.CK148_BUILD), ("v1", helpers.CK96A)):
-                got = helpers.node_measure(os.path.join(build, "js", "talkbox.js"), cases, npcs, faces, d)
-                if got is None:
-                    self.skipTest("node or the build is not here")
-                for c, g in zip(cases, got):
-                    name, face, said = self.split(c["page"])
-                    m = fit.fit(said, name, face, c["replies"], model)[1]
-                    with self.subTest(page=c["page"][:50], model=model):
-                        self.assertEqual((m["h"], m["face"]), (g["h"], g["face"]))
 
 
 if __name__ == "__main__":

@@ -1,5 +1,7 @@
 # The script compiler: an approved scene in, game data out
 
+**Since 1 Dec 2026** (docs/designs/compiler-any-game/design.md, phase 2): the old emitter this design describes (`tools/story/emit_phaser.py`, `--emit phaser`, `capabilities.json`, the old builds it wrote into) is retired. It lives on the branch `prologue-frozen`, with its tests. The compiler now writes only the engine's story pack, from the repository alone.
+
 Draft 2, 26 Nov 2026, after review 1 (`review-1.md`: 14 findings and 5 gaps, each answered in the record, R1-R19 below). Card CK-159, the
 first machine of CK-158. Author, 26 Nov: "building the systems that create the game. Just like the mapping a system where we give a
 reference and get something that works out, we should think the same for other building blocks" / "I prefer us to spend more time in the

@@ -1,0 +1,19 @@
+{
+ "quests": 1,
+ "note": "The sample game's quest declarations (design docs/designs/compiler-any-game/design.md, \"The sample game's sources\"). The shape is the game's own story/quests.json.",
+ "list": {
+  "sample-errand": {
+   "name": {"new": "The Keeper's Errand"},
+   "kind": "side",
+   "chapter": "S",
+   "pack": "S",
+   "giver": "keeper-wren",
+   "reward": {"xp": 20, "gold": 5},
+   "steps": [
+    {"type": "talk", "npc": "keeper-wren"},
+    {"type": "fetch"},
+    {"type": "talk", "npc": "keeper-wren"}
+   ]
+  }
+ }
+}
