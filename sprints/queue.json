@@ -1630,5 +1630,18 @@
   "retries": 0,
   "stop_on_fail": true,
   "start_dir": "/home/moralec/Work/CinderKing/game-v2"
+ },
+ {
+  "round": "V2CW",
+  "folder": "v2-cond-empty",
+  "theme": "engine-v2",
+  "steps": [
+   928
+  ],
+  "check": "node plans/v2-cond-empty/tests/step-928.mjs",
+  "cap": 60,
+  "retries": 0,
+  "stop_on_fail": true,
+  "start_dir": "/home/moralec/Work/CinderKing/game-v2"
  }
 ]

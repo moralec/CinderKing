@@ -1,0 +1,13 @@
+[
+ {
+  "id": "chunk-928",
+  "file": "chunk-928.md",
+  "feature": "engine-v2",
+  "integration": false,
+  "title": "core/cond.js: no comparison with a new empty list",
+  "touches": [
+   "core/cond.js"
+  ],
+  "test": "node plans/v2-cond-empty/tests/step-928.mjs"
+ }
+]
