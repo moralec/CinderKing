@@ -186,8 +186,10 @@ for (const id of content.game.maps) {
   try { m = await loadMap(content, id, getJson); } catch (e) { check(false, `loadMap: ${e.message}`, ROW.maps); continue; }
   check(exists(m.ground), `${id} ground ${m.ground} missing`, P);
   if (m.over) check(exists(m.over), `${id} over ${m.over} missing`, P);
-  for (const [name, d] of Object.entries(m.doors)) if (d.to) {
-    const map = d.to.split('#')[0];
+  // a door's or an exit's `to` (R3: an exit may carry its own, design door-conditions D1); loadMap checks each way's `until`,
+  // `shut` and an exit's `to` against its gate (steps 936, 938)
+  for (const w of [...Object.values(m.doors), ...Object.values(m.exits)]) if (w.to) {
+    const map = w.to.split('#')[0];
     if (content.game.maps.includes(map)) await loadMap(content, map, getJson).catch((e) => check(false, `loadMap: ${e.message}`, ROW.maps));
   }
 }
@@ -197,7 +199,17 @@ function mapsMissing() { return content.game.maps.some((id) => !content.maps[id]
 
 // places: start, home, every door's `to`, every map#name in the pack
 const refs = new Set([content.game.start.at, content.game.start.home]);
-for (const id of content.game.maps) for (const d of Object.values(content.maps[id].doors)) if (d.to) refs.add(d.to);
+for (const id of content.game.maps) for (const d of [...Object.values(content.maps[id].doors), ...Object.values(content.maps[id].exits)]) if (d.to) refs.add(d.to);
+// the ways' lines (R3): data/texts.json `shut` holds strings, and a line no door, exit or block names is reported (not failed)
+{
+  const lines = content.texts.shut || {}, named = new Set();
+  for (const id of content.game.maps) for (const k of ['doors', 'exits', 'blocks']) for (const w of Object.values(content.maps[id][k])) if (w.shut) named.add(w.shut);
+  for (const [k, v] of Object.entries(lines)) {
+    check(typeof v === 'string' && v.trim() !== '', `data/texts.json shut.${k} is not a line`, ROW.words);
+    if (!named.has(k)) notes.push(`data/texts.json shut.${k}: no door, exit or block names it`);
+  }
+  console.log('way lines checked: ' + Object.keys(lines).length);
+}
 JSON.stringify(content.pack).replace(/"([a-z0-9-]+#[a-z0-9-]+)"/g, (_, r) => { refs.add(r); return _; });
 for (const r of [...refs].sort()) {
   const map = r.split('#')[0];
@@ -212,6 +224,33 @@ for (const p of content.pack.places) named.add(p.who);
 for (const who of Object.keys(content.pack.talks)) named.add(who);
 JSON.stringify(content.pack.scenes).replace(/"(?:who|place|move|face)":"([a-z-]+)"/g, (_, w) => { named.add(w); return _; });
 for (const w of named) if (w !== HERO) check(!!cast.people[w], `pack names "${w}", not in the cast`);
+
+// a place's `face` and `walk`, and the cast's `wander` (step 948, design behaviour-pieces D6, D9): the values and keys core/schema.json
+// lists (`places`, `cast`); a wanderer's zone is a zone of its place's map, and not one an encounter reads; cast.json `wander.pause_ms`
+// ([min, max], whole ms) when any place wanders. Each failure names the place.
+const PLACE_FIELDS = isObj(SCHEMA.places) ? SCHEMA.places : {}, CAST_FIELDS = isObj(SCHEMA.cast) ? SCHEMA.cast : {};
+const FACES = Array.isArray(PLACE_FIELDS.face) ? PLACE_FIELDS.face : [], WALK_KEYS = Array.isArray(PLACE_FIELDS.walk) ? PLACE_FIELDS.walk : [];
+const wanderers = [];
+(content.pack.places || []).forEach((p, i) => {
+  const name = `places.${i} (${p.who} at ${p.at})`;
+  if (p.face !== undefined) check(FACES.includes(p.face), `${name}: face ${JSON.stringify(p.face)} is not one of ${FACES.join(', ')} (core/schema.json places.face)`, ROW.pack);
+  if (p.walk === undefined) return;
+  wanderers.push(name);
+  if (!check(isObj(p.walk) && isStr(p.walk.wander) && Object.keys(p.walk).every((k) => WALK_KEYS.includes(k)),
+    `${name}: walk is ${JSON.stringify(p.walk)}, must be {"wander": "<zone>"} (core/schema.json places.walk: ${WALK_KEYS.join(', ')})`, ROW.pack)) return;
+  if (!isStr(p.at)) return;   // on no map while this entry holds: nowhere to wander
+  const map = p.at.split('#')[0], zone = p.walk.wander;
+  if (!content.maps[map]) { notes.push(`${name}: map "${map}" is not in game.json (a later chapter): its wander zone is not checked`); return; }
+  check(Array.isArray(content.maps[map].zones[zone]), `${name}: walk.wander "${zone}" is not a zone of the map ${map}`, ROW.pack);
+  check(!(content.pack.encounters || []).some((e) => e.map === map && e.zone === zone),
+    `${name}: walk.wander "${zone}" is a zone the encounters read on ${map}: a wanderer needs a zone of its own`, ROW.pack);
+});
+if (cast.wander !== undefined || wanderers.length > 0) {
+  const w = cast.wander, pm = isObj(w) ? w.pause_ms : undefined, keys = Array.isArray(CAST_FIELDS.wander) ? CAST_FIELDS.wander : [];
+  check(isObj(w) && Object.keys(w).every((k) => keys.includes(k)) && Array.isArray(pm) && pm.length === 2
+    && pm.every((n) => Number.isInteger(n) && n >= 0) && pm[0] <= pm[1],
+    `cast.json wander is ${JSON.stringify(w)}, must be {"pause_ms": [min, max]} (whole ms, min <= max)` + (wanderers.length ? `: ${wanderers.join(', ')} wander${wanderers.length > 1 ? '' : 's'}` : ''), ROW.cast);
+}
 
 // gaps the Prologue still has (reported, not failed)
 const s = JSON.stringify(content.pack);

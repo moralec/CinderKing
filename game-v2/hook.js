@@ -34,6 +34,8 @@ export function installHook(engine) {
       // HUD is drawn; the suite read that gap as idle and Rowan as still nowhere, at null,null).
       if (!top) return false;
       if (typeof top.busy === 'function' && top.busy()) return false;
+      // a wanderer mid-step is something moving (step 946, design behaviour-pieces D10)
+      if (engine.people && engine.people.moving()) return false;
       return true;
     },
     configurable: true,
@@ -232,6 +234,13 @@ export function installHook(engine) {
     },
     configurable: true,
   });
+
+  // `where(who)` (step 946, design behaviour-pieces D10) — the live cell and facing of a person on the map, {x, y, facing}, or null
+  // when they are not on it. `places` gives where the story puts people; a wanderer may stand elsewhere.
+  window.__game.where = function (who) {
+    var w = engine.actors && engine.actors.where(who);
+    return w ? { x: w.x, y: w.y, facing: w.facing } : null;
+  };
 
   // `credits` — a copy of engine.content.texts.credits.
   Object.defineProperty(window.__game, 'credits', {

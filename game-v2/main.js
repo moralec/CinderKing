@@ -19,6 +19,7 @@ import { createActors } from './systems/actors.js';
 import { createTalk } from './systems/talk.js';
 import { createTriggers } from './systems/triggers.js';
 import { createWalk } from './systems/walk.js';
+import { createPeople } from './systems/people.js';
 import { createBattle } from './systems/battle.js';
 import { createDefeat } from './systems/defeat.js';
 import { createRunner } from './systems/runner.js';
@@ -269,7 +270,7 @@ export async function start() {
   // the `hurt` condition's max HP (card V2HC): asked with the state cond is given, so a loaded save is read as it is
   setHeroMax((s) => derive(s.hero, engine.content.items, engine.content.srd.rules).maxHp);
 
-  // 8. Create the systems in order: audio, map, actors, talk, runner, triggers, walk, battle, defeat, hud.
+  // 8. Create the systems in order: audio, map, actors, talk, runner, triggers, people, walk, battle, defeat, hud.
   engine.audio = createAudio(screen, content.audio);
   engine.map = createMap(engine);
   engine.actors = createActors(engine);
@@ -291,6 +292,8 @@ export async function start() {
   }
   engine.runner = createRunner(buildHandlers(engine), (when) => cond(when, engine.state, engine.content.pack.quests), input);
   engine.triggers = createTriggers(engine);
+  // the people of the map (step 945, design behaviour-pieces D7): made before the walk, whose refresh hands them the places
+  engine.people = createPeople(engine);
   engine.walk = createWalk(engine);
   engine.battle = createBattle(engine);
   engine.defeat = createDefeat(engine);

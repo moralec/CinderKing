@@ -1,12 +1,13 @@
 /** systems/walk.js – the walking mode (step 540: enter, refresh, busy, mode). */
 
-import { placesOn, thingsOn, patchesOn, lightFor, entryFor, talkFor, lineFor, repliesFor, encounterFor } from '../core/story.js';
+import { placesOn, thingsOn, patchesOn, lightFor, entryFor, encounterFor } from '../core/story.js';
 import { derive } from '../core/hero.js';
 import { doorAt, exitAt, zonesAt, counterAt } from '../core/tiled.js';
 import { resolve } from '../core/content.js';
 import { shutBy, closedOn, exitTo } from '../core/passage.js';
 import { reachTarget, facingToward } from './reach.js';
-import { setAt, markUsed, turn, setTurn, markAsked } from '../core/state.js';
+import { talkTo } from './converse.js';
+import { setAt, markUsed } from '../core/state.js';
 
 // Whether a door, an exit or a block lets the hero through, and what is said when it does not, is core/passage.js's (step 939, design
 // door-conditions D3): the story's locks and gates first (a closed gate's `do`, else its line, said by its `who`), then the map
@@ -54,8 +55,9 @@ export function createWalk(engine) {
     }
   };
 
-  // Refresh function defined outside the return object so `enter` can call it.
-  const refresh = async () => {
+  // Refresh function defined outside the return object so `enter` can call it. `entering` (step 944): the map was just entered, so
+  // engine.people puts every wanderer back on their spot (design behaviour-pieces D7).
+  const refresh = async (entering = false) => {
     const pack = engine.content.pack;
     const state = engine.state;
     const map = engine.map.current();
@@ -67,14 +69,19 @@ export function createWalk(engine) {
     // (step 916) only where the map has patches: a test's stand-in map without setPatches walks on as before
     if (typeof engine.map.setPatches === 'function') await engine.map.setPatches(patchesOn(pack, map.id, state));
 
-    // 2. Place people from the story.
+    // 2. Place people from the story. With engine.people (step 944, design behaviour-pieces D7) a place is a spawn point: standing
+    // people are put as before, a wanderer keeps their live cell (systems/people.js). A test's stand-in engine without it puts
+    // everyone through actors.setPlaces, as before.
     const places = placesOn(pack, map.id, state);
-    await engine.actors.setPlaces(
-      places.map(({ who, spot, facing, pose }) => {
-        const cell = resolve(engine.content, map.id + '#' + spot);
-        return { who, x: cell.x, y: cell.y, facing, pose };
-      })
-    );
+    const list = places.map(({ who, spot, facing, pose }) => {
+      const cell = resolve(engine.content, map.id + '#' + spot);
+      return { who, x: cell.x, y: cell.y, facing, pose };
+    });
+    if (engine.people) {
+      await engine.people.apply(places.map((p, i) => (p.walk ? { ...list[i], walk: p.walk } : list[i])), entering === true);
+    } else {
+      await engine.actors.setPlaces(list);
+    }
 
     // 3. Place things from the story.
     const things = thingsOn(pack, map.id, state);
@@ -163,8 +170,8 @@ export function createWalk(engine) {
         p = resolve(engine.content, ref);
       }
 
-      // Refresh: set blocks, places, things, light.
-      await refresh();
+      // Refresh: set blocks, places, things, light (entering: wanderers back on their spots, step 944).
+      await refresh(true);
 
       // Put the hero on the map.
       await engine.actors.put(heroId(), p.x, p.y, p.facing);
@@ -269,81 +276,11 @@ export function createWalk(engine) {
         }
         if (!o) return;
         if (o.kind === 'person') {
-          // A on a person: run their talk
-          const who = o.id;
-          const pack = engine.content.pack;
-          const state = engine.state;
-          // 1. Turn to face the hero (opposite of his facing)
-          const hero = engine.actors.where(heroId());
-          const opposite = { up: 'down', down: 'up', left: 'right', right: 'left' }[hero.facing];
-          engine.actors.face(who, opposite);
-          // 2. Their first true talk
-          const t = talkFor(pack, who, state);
-          if (!t) return;
-          firstPending = { kind: 'person', id: who };
-          // 3. Plain lines (turn: true): one page per press
-          if (t.turn) {
-            const { page, mood, next } = lineFor(t, turn(state, who));
-            setTurn(state, who, next);
-            await engine.runner.run([{ say: [page], who, mood }]);
-            await afterScript();
-            return;
-          }
-          // 4. No replies: greeting + do
-          if (!t.replies || t.replies.length === 0) {
-            const script = [{ say: t.greet, who, mood: t.mood ?? null }];
-            if (t.do) { script.push(...t.do); }
-            await engine.runner.run(script);
-            await afterScript();
-            return;
-          }
-          // 5. Replies: loop until leave or no shown replies
-          let pages = t.greet;
-          let mood = t.mood ?? null;
-          while (true) {
-            const shown = repliesFor(t, state, pack.quests);
-            if (shown.length === 0) {
-              await engine.talk.say(pages, who, mood);
-              break;
-            }
-            if (pages.length > 1) {
-              await engine.talk.say(pages.slice(0, -1), who, mood);
-            }
-            const ask = pages.length > 0 ? pages[pages.length - 1] : null;
-            const i = await engine.talk.choose(ask, shown.map((r) => r.say), who, mood);
-            const r = shown[i];
-            // Mark the reply asked if it has an id and once or then (step 823).
-            if (typeof r.id === 'string' && (r.once || r.then)) {
-              markAsked(state, r.id);
-            }
-            if (r.leave || r.do) {
-              let sayResult;
-              if (r.pages && r.pages.length > 0) {
-                sayResult = r.skip
-                  ? await engine.talk.say(r.pages, who, r.mood ?? null, {skip: true})
-                  : await engine.talk.say(r.pages, who, r.mood ?? null);
-              }
-              if (r.skip && sayResult === false) {
-                break;
-              }
-              if (r.do) {
-                await engine.runner.run(r.do);
-                await afterScript();
-              }
-              if (r.leave) break;
-              pages = [t.greet[t.greet.length - 1]];
-              mood = t.mood ?? null;
-            } else {
-              if (r.pages && r.pages.length > 0) {
-                pages = r.pages;
-                mood = r.mood ?? null;
-              } else {
-                pages = [t.greet[t.greet.length - 1]];
-                mood = t.mood ?? null;
-              }
-            }
-          }
-          await afterScript();
+          // A on a person (step 944): a wanderer first ends the step in progress (engine.people.settle), then the talk
+          // (systems/converse.js, design behaviour-pieces D5): they turn to the hero unless their place keeps their facing; the
+          // first talk is named here, and its XP given in afterScript (step 915).
+          if (engine.people) await engine.people.settle(o.id);
+          await talkTo(engine, o.id, { afterScript, first: (kind, id) => { firstPending = { kind, id }; } });
           return;
         }
         // o.kind === 'thing'
