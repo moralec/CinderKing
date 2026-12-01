@@ -16,6 +16,10 @@ final result."
 - **Who writes code.** Engine code goes through cards written by the local model on the GPU (the hybrid rule). Claude writes the
   step pages, reference diffs and tests, validated red then green before queueing. Claude writes content, the story compiler,
   tools and the suite. A step the local model fails twice is written by Claude, and the commit says so.
+- **If the runner stays paused (the author, 1 Dec: "Mix").** Cards stay queued for the local model. If localAI's runner is still
+  not live when every piece of work that needs no GPU is done, Claude applies the cards' own reference diffs in order, each
+  step's test red before and green after, each commit saying "written by Claude: the runner was paused". A card the runner has
+  already started is never applied by hand.
 - **Same file, one after another.** Cards that touch the same file are chained: each one's READY marker is written by
   `v2pipe.sh` only after the previous card has landed and been copied back (memory: cards-same-file).
 - **Branches.** Everything happens on `game-folder` and the branches after it. `main` is not touched, and nothing is pushed,
@@ -51,5 +55,9 @@ R1b is last: it renames every engine path, so doing it while cards are queued wo
   ($0.50), and listed in the final report for his look.
 
 ## Progress
+
+- 1 Dec ~17:30: localAI paused the sprint runner (operator's decision: only Meridian takes both cards; the runner moves to the
+  door's queue). Cards are prepared and added to the queue without READY; they run when localAI says the new runner is live.
+  Claude-side work (R1, R4a, the suite, R5's content that needs no new engine code) goes on meanwhile.
 
 Logged in `logs/` per session and in each design record; this file's table gets a ✅ per stage as it closes.
