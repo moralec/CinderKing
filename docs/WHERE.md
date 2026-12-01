@@ -2,7 +2,7 @@
 
 | Folder | Holds | Never holds |
 |---|---|---|
-| `game-v2/` | only what the game loads (code, data, assets) and its own tests | trials, mocks, sources |
+| `game-v2/` | only what the game loads (code, data, assets) and its own tests; the engine's build (`build.mjs`) and its sample game (`test/sample-game/`) | trials, mocks, sources |
 | `story/` | words: scripts, sheets, drafts (the compiler's input) | pictures other than chosen story art |
 | `art/library/` | approved pictures, one per piece (props, buildings, animals, foes, covers, characters) | candidates |
 | `art/characters/<who>/` | the chosen pictures of a character (`final`, `faces`, `portraits`, `game-sheets`, `looks`) | unchosen sets |

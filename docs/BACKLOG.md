@@ -3,11 +3,19 @@
 What happens next, in order. Each line says who does it and what it waits on. Standing rules are in CLAUDE.md and memory; the
 author's approvals are quoted in the card overviews and PROVENANCE.md.
 
-## 1. Next session starts here: the engine-style rework
+## 1. Now: the engine rework (Solarus and Tuxemon are the North Star)
 
-The author, 30 Nov: "Next session: Start wiring the game in an engine style like Unreal?" Not designed yet. Start with a design
-(design-first skill): what "engine style" means here (a scene/level editor? components on actors? a data-driven world file per
-map?), what it replaces, and how Qwen's cards carry it. Ask the author before deciding the shape; the Prologue must keep playing.
+- **Half 1 (lift the engine): done and merged into `main` on 1 Dec**, after the author's handheld test ("everything works").
+  The hero's name and the save name come from the game's data (cards V2NA, V2NW, V2NR, V2NS); `game-v2/build.mjs` builds the
+  engine with any game folder; the sample game (Tamsin, `game-v2/test/sample-game/`) plays to its end on the RG40XXV. Design
+  docs/designs/engine-rework/, record docs/design-records/engine-rework.md.
+- **Half 2 (the compiler for any game): building on branch `compiler-any-game`.** Approved 1 Dec, Draft 5 of
+  docs/designs/compiler-any-game/design.md; record docs/design-records/compiler-any-game.md. About 6.25 sessions; Chapter 1's
+  needs end after phase 4 (about 3.75). Ends with a handheld test and merge 2.
+- **Then the second refactor**, its own design and branch (engine reads the schema, behaviours, the sample's second chapter,
+  exit conditions, CinderKing's data in its own folder).
+- Chapter 1's story, maps and art may go ahead now; its wiring waits for Half 2's phase 4.
+- Small: `core/cond.js:75` compares with `[]` (always false; esbuild warns): a one-line card.
 
 ## 2. Done this session (30 Nov), for the record
 
