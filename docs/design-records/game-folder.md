@@ -1,6 +1,10 @@
 ---
 design: game-folder
-status: in-review
+status: approved
+review: docs/designs/game-folder/review-1.md
+approved-by: operator
+approved-on: 2026-12-01
+approval-quote: yes
 opened-on: 2026-12-01
 needs-design-because: 2. a changed data shape something else reads (where the game's data and pictures live, read by the build, the suite, the story compiler and the map tools)
 ---
@@ -20,7 +24,7 @@ Settled with the author, 1 Dec (questions in session):
 
 | # | Finding | Outcome | Note |
 |---|---|---|---|
-| 1 | The boundary checks (`tests/lift.mjs:45`, empty allow-list) fail on "cinderking" written into engine or compiler files as a default | fixed | D3: `--content` required in the engine, tests/lib and tools/story; CinderKing's `ship` moves to `cinderking/package.json`; only `tests/run.mjs` defaults to it (pending the author's yes on this change) |
+| 1 | The boundary checks (`tests/lift.mjs:45`, empty allow-list) fail on "cinderking" written into engine or compiler files as a default | fixed | D3: `--content` required in the engine, tests/lib and tools/story; CinderKing's `ship` moves to `cinderking/package.json`; only `tests/run.mjs` defaults to it (the author's yes, 1 Dec) |
 | 2 | 29 of 52 review tests read CinderKing's data (relative reads, `../../data`, `_battle.mjs`, r25's `/game-v2/data/`); D3 named only `_game.mjs` | fixed | D4: one `content()` helper from `$CONTENT`; every review test reads and serves through it |
 | 3 | `tests/lift.mjs` reads data from the engine folder in 5 places; `Session.start` needs `content` too | fixed | D4: `ctx.content`, read by loadData, lift, play, v2; `Session.start({ content })` |
 | 4 | The grep guard misses paths built from parts and reads relative to the working folder | fixed | Guard also greps the joined forms; `lift.boundary` and the suite are part of the guard |
