@@ -25,6 +25,7 @@ const loaded = [], sprites = [];
 let now = 1000, cam = { x: 30, y: 10 }, map = town, rowan = { x: 12, y: 8, facing: 'down' };
 const engine = {
   config: { TILE: 16 },
+  content: { cast: { hero: { id: 'rowan' } } },   // engine rework card V2NR: the animals ask for the hero by the cast's id
   clock: { now: () => now },
   screen: { loadSheet: async (key, url, fw, fh) => { loaded.push([key, url, fw, fh]); } },
   draw: { sprite(layer, key, frame, x, y) {
