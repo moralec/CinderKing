@@ -712,6 +712,69 @@ def _json_strings(v):
     return []
 
 
+def pack_list(content):
+    """`packs` of <content>/data/game.json: [{"chapter", "file", "begins"?}], in the order the engine joins them
+    (design compiler-any-game, D22)."""
+    game = load_json(os.path.join(content, "data", "game.json"))
+    if game is None:
+        raise SystemExit(f"compile: {os.path.join(content, 'data', 'game.json')} does not exist (--content is the game folder)")
+    return [dict(p) for p in game.get("packs") or []]
+
+
+def other_packs(content, chapter):
+    """Every other pack game.json lists, read from its committed file: ([(chapter, file, pack)], [note]). A listed pack whose
+    file is not there yet is left out and noted: a chapter may be listed before its first compile."""
+    out, notes = [], []
+    for p in pack_list(content):
+        if p.get("chapter") == chapter:
+            continue
+        pack = load_json(os.path.join(content, p["file"]))
+        if pack is None:
+            notes.append(f"the pack of chapter {p.get('chapter')} ({p['file']}) is listed in data/game.json and not there yet: "
+                         f"left out of the lost-id check")
+        else:
+            out.append((p.get("chapter"), p["file"], pack))
+    return out, notes
+
+
+def lost_ids(chapter, pack, others, saves_dir):
+    """The lost-id check (design compiler-any-game, "Ids"; RD3, D15): every id a kept save holds must still be in the pack being
+    written or in another listed pack. (errors, note): an error names the save, the list and the id; the note is the report's
+    line. A save's `asked` holds reply ids, its `used` the ids of things and triggers, its `flags` flags."""
+    if not saves_dir or not os.path.isdir(saves_dir):
+        return [], "no save was checked: the game has no kept-saves folder" + (f" ({saves_dir})" if saves_dir else "")
+    files = sorted(f for f in os.listdir(saves_dir) if f.endswith(".json"))
+    if not files:
+        return [], f"no save was checked: {saves_dir} holds no save"
+    asked, used, flags = set(), set(), set()
+
+    def replies(reps):
+        for r in reps or []:
+            if r.get("id"):
+                asked.add(r["id"])
+            if isinstance(r.get("then"), dict):
+                replies(r["then"].get("replies"))
+    for p in [pack] + [x[2] for x in others]:
+        for lst in (p.get("talks") or {}).values():
+            for t in lst:
+                replies(t.get("replies"))
+        used.update(x["id"] for key in ("things", "triggers") for x in p.get(key) or [] if x.get("id"))
+        flags.update(p.get("flags") or [])
+    errors, n = [], 0
+    where = ", ".join([f"{chapter} (this compile)"] + [f"{ch} ({f})" for ch, f, _ in others])
+    for name in files:
+        save = load_json(os.path.join(saves_dir, name)) or {}
+        for key, have, what in (("asked", asked, "no reply has this id"), ("used", used, "no thing or trigger has this id"),
+                                ("flags", flags, "no pack lists this flag")):
+            held = save.get(key) or []
+            for i in (held if isinstance(held, list) else list(held)):
+                n += 1
+                if i not in have:
+                    errors.append(f"lost id: the kept save {name} holds \"{i}\" in `{key}`, and {what} any more (packs searched: "
+                                  f"{where}). Put the id back; or, if the author says it may go, make the kept save again")
+    return errors, f"{len(files)} kept save(s) of {saves_dir} checked against the packs {where}: {n} ids, {len(errors)} lost"
+
+
 CK96A = os.environ.get("CK96A_BUILD", os.path.expanduser("~/Work/localAI/bench/coding-semi/runs/CK96A/qwen3635ba3b/work"))
 
 
@@ -725,6 +788,9 @@ def main(argv=None):
     ap.add_argument("--out", required=True, help="where to write the outputs")
     ap.add_argument("--books", help="ignored (kept so old commands still run): the books are in the pack's texts since 29 Nov")
     ap.add_argument("--root", default=ROOT, help="the CinderKing repo (story/ lives here)")
+    ap.add_argument("--content", default=os.path.join(ROOT, "game-v2"),
+                    help="the game folder (its data/game.json lists the packs); default: game-v2 beside this tool")
+    ap.add_argument("--saves", help="the kept saves the lost-id check reads; default: <root>/tests/saves when it exists")
     ap.add_argument("--sheet", help="default: story/sheets/<chapter>.json")
     ap.add_argument("--owned", help="default: story/sheets/<chapter>.owned.json when it exists")
     a = ap.parse_args(argv)
@@ -777,6 +843,11 @@ def write_engine(c, sh, script, flags, build, a):
     maps = emit_engine.load_maps(a.root, [os.path.abspath(m) for m in a.maps])
     pack, items, res = emit_engine.emit(c, sh, a.chapter, build, maps, list(flags), script, a.root)
     res["warnings"] = c.warnings + res["warnings"]
+    # the lost-id check: an id a kept save holds must still be in this pack or in another listed one
+    others, notes = other_packs(a.content, a.chapter)
+    lost, said = lost_ids(a.chapter, pack, others, a.saves or os.path.join(a.root, "tests", "saves"))
+    res["errors"] += lost
+    res["saves"] = [said] + notes
     ok = not res["errors"]
     if ok:
         with open(os.path.join(a.out, f"{a.chapter}.json"), "w", encoding="utf-8") as f:

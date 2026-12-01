@@ -12,13 +12,14 @@ import re
 
 _FORMS = [
     ("chapter", re.compile(r'^chapter-(\d+)$')),
-    ("done", re.compile(r'^done:([a-z0-9-]+)$')),
-    ("active", re.compile(r'^active:([a-z0-9-]+)$')),
-    ("stage", re.compile(r'^stage:([a-z0-9-]+):(\d+)(?:-(\d+))?$')),
-    ("has", re.compile(r'^has:([a-z0-9-]+)$')),
-    ("used", re.compile(r'^used:([a-z0-9-]+)$')),
+    ("done", re.compile(r'^done:([a-z0-9.-]+)$')),
+    ("active", re.compile(r'^active:([a-z0-9.-]+)$')),
+    ("stage", re.compile(r'^stage:([a-z0-9.-]+):(\d+)(?:-(\d+))?$')),
+    ("has", re.compile(r'^has:([a-z0-9.-]+)$')),
+    ("used", re.compile(r'^used:([a-z0-9.-]+)$')),
     ("gold", re.compile(r'^gold:(\d+)$')),
 ]
+# an id may hold dots: a reply's id does (orwyn.wardens), and a later condition may name one (design compiler-any-game, fixed ids)
 QUEST_FORMS = ("done", "active", "stage")
 _FLAG = re.compile(r'^[a-z0-9][a-z0-9-]*$')
 

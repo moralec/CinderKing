@@ -924,7 +924,9 @@ class Emitter:
         return t
 
     def follow_ups(self):
-        """STAGING "follow-ups": the drafts file's sections, {(person, say, condition or None): {once} or {then}} (read once)."""
+        """STAGING "follow-ups": the drafts file's sections, {(person, say, condition or None): {id, once} or {id, then}} (read
+        once). Each section writes its reply's id in one `- id:` line (fixed ids: an id is never made from the words); a section
+        with none, with two, or with an id that does not start with its person, and an id two sections share, are errors."""
         if hasattr(self, "_fu"):
             return self._fu
         self._fu, self._fu_used, self._fu_new = {}, set(), set()
@@ -941,10 +943,12 @@ class Emitter:
         for ln in lines:
             m = re.match(r"^##\s+([a-z0-9-]+):\s+(.+?)(?:\s+\(([^()]+)\))?\s*$", ln)
             if m:
-                cur = {"once": False, "say": None, "mood": None, "pages": []}
+                cur = {"once": False, "say": None, "mood": None, "pages": [], "id": None, "ids": []}
                 self._fu[(m.group(1), m.group(2), m.group(3))] = cur
             elif ln.startswith("## ") or ln.startswith("---"):
                 cur = None
+            elif cur is not None and re.match(r"^- id:", ln):
+                cur["ids"].append(ln[5:].strip())
             elif cur is not None and ln.strip() == "once":
                 cur["once"] = True
             elif cur is not None and ln.startswith("then: "):
@@ -953,6 +957,24 @@ class Emitter:
                 cur["mood"] = ln[6:].strip()
             elif cur is not None and ln.startswith("> ") and ln[2:].strip():
                 cur["pages"].append(ln[2:].strip())
+        seen = {}
+        for (pid, say, cond), f in self._fu.items():
+            sec = f"{fu['file']}, section \"{pid}: {say}\"" + (f" ({cond})" if cond else "")
+            if len(f["ids"]) != 1:
+                self.errors.append(f"follow-ups: {sec} has {'no' if not f['ids'] else len(f['ids'])} `- id:` line"
+                                   f"{'s' if f['ids'] else ''}: write exactly one, `- id: {pid}.<name>` (an id is written once, never "
+                                   f"made from the words)")
+                continue
+            fid = f["ids"][0]
+            if not re.match(r"^[a-z0-9.-]+$", fid) or not fid.startswith(pid + ".") or fid == pid + ".":
+                self.errors.append(f"follow-ups: {sec}: the id \"{fid}\" must start with \"{pid}.\" (letters, digits, - and .)")
+                continue
+            if fid in seen:
+                self.errors.append(f"follow-ups: {sec}: the id \"{fid}\" is also the id of the section {seen[fid]}")
+                continue
+            seen[fid] = sec.split(", ", 1)[1]
+            f["id"] = fid
+        self._fu_ids = seen
         return self._fu
 
     def follow_up(self, pid, talk, x):
@@ -977,8 +999,9 @@ class Emitter:
         if f["once"] == bool(f["say"]):
             self.errors.append(f"{P}: a section is either `once` or `then: ...` with its pages")
             return
-        slug = lambda v: re.sub(r"[^a-z0-9]+", "-", v.lower().replace("'", "")).strip("-")
-        x["id"] = ".".join([pid, slug(x["say"])] + ([slug(key[2])] if key[2] else []))
+        if not f["id"]:
+            return                    # the section's id is missing or wrong: follow_ups() has said so
+        x["id"] = f["id"]
         if f["once"]:
             x["once"] = True
             return
@@ -1047,7 +1070,7 @@ class Emitter:
                 cur = None
             if not cur:
                 continue
-            m = re.match(r"^- (in|ask|when|sets|rowan|gets|leave|after|takes|gives|quest|opens):\s*(.+)$", ln)
+            m = re.match(r"^- (in|ask|attach|when|sets|rowan|gets|leave|after|takes|gives|quest|opens):\s*(.+)$", ln)
             if m:
                 cur[m.group(1)] = m.group(2).strip()
             elif ln.startswith("> "):
@@ -1084,12 +1107,7 @@ class Emitter:
             if not pid or sec["kind"] == "talk":
                 continue
             if sec["kind"] == "mark":
-                hit = [r for t in talks[pid] for r in t.get("replies") or [] if r.get("say") == sec.get("ask")]
-                if not hit:
-                    self.errors.append(f"{P}: no answer \"{sec.get('ask')}\" of {pid}")
-                for r in hit:
-                    r["do"] = list(r.get("do") or []) + [{"set-flag": sec["sets"]}]
-                continue
+                continue                  # after the replies, below: a mark names answers by their ids
             where = sec.get("in", "replies")
             if where == "notice":
                 # a remark, said unprompted once its condition holds (a keepsake in the bag): a talk before their usual ones,
@@ -1187,6 +1205,36 @@ class Emitter:
                 at = next((i for i, x in enumerate(reps) if x.get("leave") and not (x.get("do") and "open" in x["do"][0])), len(reps))
                 reps.insert(at, copy.deepcopy(r))
             self.became(0, f"{pid}: the answer [{sec['ask']}]" + (f" (when {sec['when']})" if sec.get("when") else ""))
+        # the ids of this file's answers and of the follow-ups file: one id, one answer's section
+        fu_ids, own = getattr(self, "_fu_ids", {}), {}
+        for sec in [x for x in secs if x["kind"] == "reply"]:
+            pid = sec["who"] if sec["who"] in talks else next((k for k in talks if k.startswith(sec["who"] + "-")), None)
+            if not pid:
+                continue                  # no such person: said above
+            rid = f"{pid}.{sec['id']}"
+            here = f"{tf['file']}, section \"reply {sec['who']} {sec['id']}\""
+            if rid in own:
+                self.errors.append(f"talks: {here}: the id \"{rid}\" is also the id of an earlier section of this file")
+            elif rid in fu_ids:
+                self.errors.append(f"talks: {here}: the id \"{rid}\" is also the id of the follow-ups section {fu_ids[rid]}")
+            own[rid] = here
+        # `## mark`: answers that also set a flag, named by id (`- attach:`); an id that no answer has is an error
+        for sec in [x for x in secs if x["kind"] == "mark"]:
+            P = f"talks-file.mark {sec['who']} {sec['id']}"
+            here = f"{tf['file']}, section \"mark {sec['who']} {sec['id']}\""
+            if "ask" in sec:
+                self.errors.append(f"{P}: {here} has `- ask:`; a mark names its answers by id: `- attach: <reply id> [<reply id> ...]`")
+                continue
+            ids = (sec.get("attach") or "").split()
+            if not ids or not sec.get("sets"):
+                self.errors.append(f"{P}: {here} needs `- attach: <reply id> [<reply id> ...]` and `- sets: <flag>`")
+                continue
+            for rid in ids:
+                hit = [r for lst in talks.values() for t in lst for r in t.get("replies") or [] if r.get("id") == rid]
+                if not hit:
+                    self.errors.append(f"{P}: {here}: no answer has the id \"{rid}\"")
+                for r in hit:
+                    r["do"] = list(r.get("do") or []) + [{"set-flag": sec["sets"]}]
 
     def voice(self):
         """STAGING "voice": {intro: [pages], before: {find id: line}, reword: [(person, when, [pages])]} from the drafts file."""
@@ -1394,8 +1442,9 @@ class Emitter:
         return out
 
     def keepsake_rows(self):
-        """The drafts file's keepsakes table (| # | Name | Where | desc | use_note | Sells |) as [(slug, name, desc, use_note)];
-        [] with no STAGING "keepsakes" or no file (an error)."""
+        """The drafts file's keepsakes table (| # | Name | Where | desc | use_note | Sells | ... | id |) as [(id, name, desc,
+        use_note)]; [] with no STAGING "keepsakes" or no file (an error). The id is the table's 11th column (fixed ids: never
+        made from the name); a row with none, and an id two rows share, are errors."""
         ks = self.st.get("keepsakes")
         if not ks:
             return []
@@ -1414,7 +1463,14 @@ class Emitter:
             cells = [c.strip() for c in ln.strip().strip("|").split("|")]
             if len(cells) < 6 or not cells[0].isdigit():
                 continue
-            slug = re.sub(r"[^a-z0-9]+", "-", cells[1].lower().replace("'", "")).strip("-")
+            slug = cells[10] if len(cells) >= 11 else ""
+            if not re.match(r"^[a-z0-9][a-z0-9-]*$", slug):
+                self.errors.append(f"keepsakes: {ks['file']}, row {cells[0]} ({cells[1]}): no id in the table's 11th column "
+                                   f"(`id`: letters, digits and -; written once, never made from the name)")
+                continue
+            if any(r[0] == slug for r in rows):
+                self.errors.append(f"keepsakes: {ks['file']}, row {cells[0]} ({cells[1]}): the id \"{slug}\" is also the id of an earlier row")
+                continue
             rows.append((slug, cells[1], cells[3], cells[4]))
             # the 7th column (29 Nov): what Rowan thinks as he picks it up; the card keeps `desc` in the world's voice
             self._ks_look[slug] = cells[6] if len(cells) >= 7 and cells[6] else cells[3]
@@ -2641,6 +2697,7 @@ def report(chapter, pack, items, res, compiler, vocab_src, build_dir, root=ROOT)
     section("What each scene became", [f"- **Scene {s}**: " + "; ".join(dict.fromkeys(w)) for s, w in
                                        sorted(res["became"].items(), key=lambda x: (x[0] is None, x[0] or 0))])
     section("Assumed (staging until sheet 3; check each)", [f"- {a}" for a in ASSUMED])
+    section("Kept saves (the lost-id check)", [f"- {x}" for x in res.get("saves") or []])
     section("Gaps", [f"- {g}" for g in res["gaps"]])
     section("Warnings", [f"- {w}" for w in res["warnings"]])
     section("New text (for the author)", [f"- {p}: \"{t}\"" for p, t in res["new"]])

@@ -21,6 +21,11 @@ reply's own: `## orwyn: Tell me about my father (done:lost-things)`. Under it, e
 `then: <what Rowan says now>` (29 letters at most: one row of the reply box), an optional `mood: <mood>` for the answer, and the answer's
 pages, one line starting with `> ` each, in order (A turns the page). Other lines are notes and are not read.
 
+**Since 1 Dec** (design compiler-any-game, fixed ids): each section has exactly one line `- id: <id>`, the reply's id as the
+save's `asked` holds it. It starts with the person's id and a dot, and it is written once and never made from the words: when
+a reply is reworded, the heading and the sheet change and the `- id:` line stays, so a save that has asked it still finds it. A
+section with no `- id:`, or an id used twice, stops the compile.
+
 Sources: story/PROLOGUE-SCRIPT.md (Scenes 0 to 3: Pella's and Orwyn's lines, the voice); the finds (the draught in the north grass across
 the road, the shield in the reeds by the water, the key in the magpie's nest in the west trees); Fenn's Store sells rations (Scene 0,
 Mabel). Nothing new about the father, his chest or the crypt: Orwyn knows no more than the script lets him say.
@@ -28,6 +33,8 @@ Mabel). Nothing new about the father, his chest or the crypt: Orwyn knows no mor
 ---
 
 ## pella-thrushcombe: What's that noise downstairs?
+
+- id: pella-thrushcombe.whats-that-noise-downstairs
 
 Morning and after the key. The rats become her mission in Scene 7 (Rats in the Kettle); until then she will deal with it.
 
@@ -38,6 +45,8 @@ everything." Was: "Still those rats?" / "Still at it. Scratching all night long.
 
 ## pella-thrushcombe: Anything to eat?
 
+- id: pella-thrushcombe.anything-to-eat
+
 "On the house... this once." The second time she holds her to it.
 
 once
@@ -46,6 +55,8 @@ once
 
 ## pella-thrushcombe: Seen anything of Orwyn's? (stage:lost-things:1-3)
 
+- id: pella-thrushcombe.seen-anything-of-orwyns.stage-lost-things-1-3
+
 Her hint (the draught). The follow-up gives the same place again, shorter, so the hint is never lost.
 
 then: Where was that glint again?
@@ -53,11 +64,15 @@ then: Where was that glint again?
 
 ## pella-thrushcombe: Seen anything of Orwyn's? (stage:lost-things:4)
 
+- id: pella-thrushcombe.seen-anything-of-orwyns.stage-lost-things-4
+
 All three found: "the hints stop". Nothing more to ask.
 
 once
 
 ## orwyn: Any idea where they went?
+
+- id: orwyn.any-idea-where-they-went
 
 While the search is on. The follow-up adds no find: it points at the kinds of place (the water, up high) his first answer names.
 
@@ -67,6 +82,8 @@ then: Nothing else to go on?
 
 ## orwyn: Tell me about my father (active:lost-things)
 
+- id: orwyn.tell-me-about-my-father.active-lost-things
+
 The author's own example. A small thing about the man, nothing about where he went.
 
 then: C'mon, tell me something new.
@@ -75,11 +92,15 @@ then: C'mon, tell me something new.
 
 ## orwyn: Hollis told me about the dragon
 
+- id: orwyn.hollis-told-me-about-the-dragon
+
 A tale told once.
 
 once
 
 ## orwyn: Tell me about my father (done:lost-things)
+
+- id: orwyn.tell-me-about-my-father.done-lost-things
 
 After the key: the Scene 1 lines and the chest. The second time he sends Rowan to the chest.
 

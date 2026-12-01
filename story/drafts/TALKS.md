@@ -20,13 +20,15 @@ The story compiler reads this file (STAGING "talks" in tools/story/emit_engine.p
   conditions, as written in the pack); `> ` its greeting.
 - `- in: notice`: not an answer to choose but a remark: when the condition is true (a keepsake in the bag), the person says it
   unprompted the next time Rowan talks to them, once (their quest talk first), and their usual talk comes back after.
-- `## mark <person> <topic>`: an existing answer (`- ask:`) also sets a flag (`- sets:`).
+- `## mark <person> <topic>`: existing answers also set a flag (`- sets:`). `- attach: <reply id> [<reply id> ...]` names them by
+  their ids, as the save's `asked` holds them (an id of this file's `## reply` sections, `<person>.<topic>`, or an `- id:` of
+  story/drafts/FOLLOW-UPS.md); an id that no answer has stops the compile. (Until 1 Dec this was `- ask:`, a match by the answer's words.)
 
 ---
 
 ## mark orwyn father
 
-- ask: Tell me about my father
+- attach: orwyn.tell-me-about-my-father.done-lost-things orwyn.tell-me-about-my-father.active-lost-things
 - sets: asked-father
 
 ## reply orwyn wardens
