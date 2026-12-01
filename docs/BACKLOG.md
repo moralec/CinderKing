@@ -14,9 +14,23 @@ author's approvals are quoted in the card overviews and PROVENANCE.md.
   starts with its `begins` flag; card V2LP makes later packs answer first), has no game names in it, reads one schema file
   (`game-v2/core/schema.json`) and thing kinds. The sample game is compiled from its own sources, on its own coast maps
   ($0.27). Record docs/design-records/compiler-any-game.md. Not done: the stretch (page fit), left optional.
-- **Then the second refactor**, its own design and branch (engine reads the schema, behaviours, the sample's second chapter,
-  exit conditions, CinderKing's data in its own folder).
-- **Chapter 1 can now be written and wired**: new session, beat sheet first (chapter process).
+- **Next: the second refactor, in small steps** (the author, 1 Dec: "split the second refactor into smaller chunks"). Each
+  step: a short design of its own and the author's yes, its own branch, the tests, a handheld test (optional for steps that
+  change nothing on screen), merge into `main`, then the next. **R1 to R3 start in a new session.**
+
+  | Step | What | Changes the screen? | Size |
+  |---|---|---|---|
+  | R1 | CinderKing's data, maps and art move into a game folder of their own, as the sample game's are (a move, no behaviour change); do it before Chapter 1 so its files land in the right place | no | ~0.5 session |
+  | R2 | The engine checks a game's data against `game-v2/core/schema.json` when it loads (warnings first) | no | ~0.5 |
+  | R3 | Doors and exits with conditions in the map data ("opens only after X"), no code | a little | ~0.5 |
+  | R4a | Behaviours as pieces: containers (barrels, crates, chests) | yes | ~1 |
+  | R4b | Behaviours as pieces: people (walk, face, talk) | yes | ~1 |
+  | R5 | The sample game's second chapter, using R3 and R4: the chapter hand-over proven on another game | sample only | ~0.5 |
+
+  Copy Solarus and Tuxemon in each step (memory: north-star engines). Steps after R1 may be slotted between chapters.
+- **Optional: the text-fitting check** (Half 2's stretch, ~0.5 session): the compiler learns the new game's box and page
+  sizes, so overlong lines are caught at build time instead of on the handheld; most useful once Chapter 1's text is written.
+- **Chapter 1** (new session, beat sheet first; chapter process): after R1, so its files go straight into CinderKing's own folder.
 - Small: `core/cond.js:75` compares with `[]` (always false; esbuild warns): a one-line card.
 
 ## 2. Done this session (30 Nov), for the record
