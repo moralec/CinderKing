@@ -1,0 +1,145 @@
+{
+ "size": [
+  14,
+  11
+ ],
+ "areas": [
+  {
+   "cells": [
+    0,
+    0,
+    13,
+    10
+   ],
+   "col": "#e6e0c8",
+   "what": "wall tops"
+  },
+  {
+   "cells": [
+    1,
+    2,
+    12,
+    9
+   ],
+   "col": "#b07840",
+   "what": "floor"
+  },
+  {
+   "cells": [
+    1,
+    0,
+    12,
+    0
+   ],
+   "col": "#e6e0c8",
+   "what": "back wall top"
+  },
+  {
+   "cells": [
+    1,
+    1,
+    12,
+    1
+   ],
+   "col": "#e6e0c8",
+   "what": "back wall face"
+  },
+  {
+   "cells": [
+    7,
+    10,
+    7,
+    10
+   ],
+   "col": "#2a1a10",
+   "what": "door"
+  },
+  {
+   "cells": [
+    6,
+    1,
+    7,
+    1
+   ],
+   "col": "#90c8e0",
+   "edge": true,
+   "what": "window"
+  },
+  {
+   "cells": [
+    10,
+    2,
+    12,
+    4
+   ],
+   "col": "#808080",
+   "edge": true,
+   "what": "stair"
+  },
+  {
+   "cells": [
+    3,
+    3,
+    5,
+    4
+   ],
+   "col": "#a06030",
+   "edge": true,
+   "what": "desk"
+  },
+  {
+   "cells": [
+    1,
+    2,
+    2,
+    3
+   ],
+   "col": "#202020",
+   "edge": true,
+   "what": "stove"
+  },
+  {
+   "cells": [
+    6,
+    4,
+    9,
+    6
+   ],
+   "col": "#3c64a0",
+   "what": "rug"
+  },
+  {
+   "cells": [
+    1,
+    7,
+    1,
+    9
+   ],
+   "col": "#c06020",
+   "edge": true,
+   "what": "oil barrels"
+  },
+  {
+   "cells": [
+    11,
+    6,
+    12,
+    8
+   ],
+   "col": "#40a0a0",
+   "edge": true,
+   "what": "bed"
+  },
+  {
+   "cells": [
+    12,
+    9,
+    12,
+    9
+   ],
+   "col": "#d8a040",
+   "edge": true,
+   "what": "rope coil"
+  }
+ ]
+}

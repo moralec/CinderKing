@@ -1,0 +1,16 @@
+{"size": [14, 11], "areas": [
+ {"cells": [0,0,13,10], "col": "#5a8040", "what": "grass"},
+ {"cells": [0,0,13,1], "col": "#808080", "what": "cliff rocks top"},
+ {"cells": [0,0,0,8], "col": "#808080", "what": "cliff rocks left"},
+ {"cells": [6,6,12,9], "col": "#e0c070", "what": "sand beach"},
+ {"cells": [0,9,13,10], "col": "#3c64a0", "what": "sea"},
+ {"cells": [13,5,13,10], "col": "#3c64a0", "what": "sea east"},
+ {"cells": [1,6,5,8], "col": "#40a0a0", "what": "tide pools"},
+ {"cells": [3,4,12,5], "col": "#d8c060", "what": "path"},
+ {"cells": [9,5,10,6], "col": "#d8c060", "what": "path down"},
+ {"cells": [2,0,5,3], "col": "#f0f0f0", "edge": true, "what": "lighthouse"},
+ {"cells": [4,3,4,3], "col": "#2a1a10", "what": "door"},
+ {"cells": [12,3,12,3], "col": "#8c2830", "edge": true, "what": "chest"},
+ {"cells": [6,6,6,8], "col": "#4a2c18", "edge": true, "what": "boulders"},
+ {"cells": [8,2,9,3], "col": "#9050a0", "edge": true, "what": "boat"}
+]}

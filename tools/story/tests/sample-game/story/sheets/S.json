@@ -13,13 +13,13 @@
       {
        "when": "stage:sample-errand:1",
        "lines": [
-        "The parcel is out in the yard, through the door behind you."
+        "The parcel is down on the shore, through the door behind you."
        ]
       },
       {
        "when": "done:sample-errand",
        "lines": [
-        "The hall is quiet again. Thank you, Tamsin."
+        "The lighthouse is quiet again. Thank you, Tamsin."
        ]
       }
      ]
@@ -30,7 +30,7 @@
      "steps": {
       "0": {
        "pages": [
-        "Tamsin. A parcel came for me and they left it out in the yard.",
+        "Tamsin. A parcel came for me and they left it down on the shore.",
         "Fetch it for me? The rats are bold out there."
        ]
       },
@@ -52,8 +52,8 @@
    "journal": {
     "sample-errand": {
      "0": "",
-     "1": "Keeper Wren's parcel is somewhere out in the yard.",
-     "2": "I have the parcel. Keeper Wren is in the hall.",
+     "1": "Keeper Wren's parcel is somewhere down on the shore.",
+     "2": "I have the parcel. Keeper Wren is in the lighthouse.",
      "3": "Keeper Wren has her parcel."
     }
    },
@@ -61,7 +61,7 @@
     {
      "event": "encounters",
      "rate": "about one in 5 steps",
-     "note": "the rug in the yard"
+     "note": "the tide pools on the shore"
     }
    ]
   }
@@ -91,7 +91,7 @@
   ],
   "events": {
    "encounters": {
-    "//": "fights on the yard's one zone, whether the hero wears a weapon or not (`when`: null)",
+    "//": "fights on the shore's one zone, whether the hero wears a weapon or not (`when`: null)",
     "map": "sample-yard",
     "when": null,
     "foes": [

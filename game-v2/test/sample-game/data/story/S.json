@@ -53,7 +53,7 @@
    {
     "when": "stage:sample-errand:0",
     "greet": [
-     "Tamsin. A parcel came for me and they left it out in the yard.",
+     "Tamsin. A parcel came for me and they left it down on the shore.",
      "Fetch it for me? The rats are bold out there."
     ],
     "do": [
@@ -66,13 +66,13 @@
    {
     "when": "stage:sample-errand:1",
     "greet": [
-     "The parcel is out in the yard, through the door behind you."
+     "The parcel is down on the shore, through the door behind you."
     ]
    },
    {
     "when": "done:sample-errand",
     "greet": [
-     "The hall is quiet again. Thank you, Tamsin."
+     "The lighthouse is quiet again. Thank you, Tamsin."
     ]
    }
   ]
@@ -122,7 +122,7 @@
        "do": [
         {
          "say": [
-          "The yard chest. Someone left a torch in it."
+          "A sea chest above the tide line. Someone left a torch in it."
          ],
          "who": "tamsin",
          "mood": "calm"
@@ -166,12 +166,12 @@
   {
    "when": "stage:sample-errand:2",
    "quest": "sample-errand",
-   "text": "I have the parcel. Keeper Wren is in the hall."
+   "text": "I have the parcel. Keeper Wren is in the lighthouse."
   },
   {
    "when": "stage:sample-errand:1",
    "quest": "sample-errand",
-   "text": "Keeper Wren's parcel is somewhere out in the yard."
+   "text": "Keeper Wren's parcel is somewhere down on the shore."
   }
  ],
  "gates": [],
@@ -182,7 +182,7 @@
  "encounters": [
   {
    "map": "sample-yard",
-   "zone": "rug",
+   "zone": "tide-pools",
    "rate": 0.2,
    "foes": [
     "rat"

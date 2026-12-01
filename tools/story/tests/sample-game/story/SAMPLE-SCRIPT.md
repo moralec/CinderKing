@@ -8,17 +8,17 @@ As the game starts, Tamsin thinks (the start script says it; it belongs to no sc
 
 ## Scene 1. The Keeper's Errand
 
-Keeper Wren sits at her desk in the hall. The errand is on from the start; her first words hand it over.
+Keeper Wren sits at her desk in the lighthouse. The errand is on from the start; her first words hand it over.
 
-**Keeper Wren:** Tamsin. A parcel came for me and they left it out in the yard.
+**Keeper Wren:** Tamsin. A parcel came for me and they left it down on the shore.
 
 **Keeper Wren:** Fetch it for me? The rats are bold out there.
 
 While the errand is on:
 
-**Keeper Wren:** The parcel is out in the yard, through the door behind you.
+**Keeper Wren:** The parcel is down on the shore, through the door behind you.
 
-Out in the yard, about one in 5 steps on the rug is a fight. The parcel lies on the ground:
+Down on the shore, about one in 5 steps in the tide pools is a fight. The parcel lies on the sand:
 
 *A small parcel, tied twice with string. Wren's name is on it.*
 
@@ -30,12 +30,12 @@ With the parcel:
 
 Afterwards:
 
-**Keeper Wren:** The hall is quiet again. Thank you, Tamsin.
+**Keeper Wren:** The lighthouse is quiet again. Thank you, Tamsin.
 
 The journal, a line for each stage and one for the end:
 
-*Keeper Wren's parcel is somewhere out in the yard.*
+*Keeper Wren's parcel is somewhere down on the shore.*
 
-*I have the parcel. Keeper Wren is in the hall.*
+*I have the parcel. Keeper Wren is in the lighthouse.*
 
 *Keeper Wren has her parcel.*
