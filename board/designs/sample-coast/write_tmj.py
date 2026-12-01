@@ -12,9 +12,27 @@ VAL = {'.': 1, '#': 2, 'D': 4}
 def spot(name, x, y, i): return {'name': name, 'type': 'spot', 'x': x * 16, 'y': y * 16, 'point': True, 'id': i}
 
 
-def door(x, y, out, to, i):
-    return {'name': 'door', 'type': 'door', 'x': x * 16, 'y': y * 16, 'width': 16, 'height': 16,
-            'properties': [{'name': 'out', 'type': 'string', 'value': out}, {'name': 'to', 'type': 'string', 'value': to}], 'id': i}
+def prop(name, value): return {'name': name, 'type': 'string', 'value': value}
+
+
+def ways(until, shut):
+    """A way's own condition and line (R3, design door-conditions D1): `until` open while true, `shut` a line id of texts.json."""
+    return ([prop('until', until)] if until else []) + ([prop('shut', shut)] if shut else [])
+
+
+def door(x, y, out, to, i, name='door', until=None, shut=None):
+    return {'name': name, 'type': 'door', 'x': x * 16, 'y': y * 16, 'width': 16, 'height': 16,
+            'properties': [prop('out', out), prop('to', to)] + ways(until, shut), 'id': i}
+
+
+def exit_(name, x0, y0, x1, y1, to, i, until=None, shut=None):
+    return {'name': name, 'type': 'exit', 'x': x0 * 16, 'y': y0 * 16, 'width': (x1 - x0 + 1) * 16, 'height': (y1 - y0 + 1) * 16,
+            'properties': [prop('to', to)] + ways(until, shut), 'id': i}
+
+
+def block(name, x0, y0, x1, y1, i, until=None, shut=None):
+    return {'name': name, 'type': 'block', 'x': x0 * 16, 'y': y0 * 16, 'width': (x1 - x0 + 1) * 16, 'height': (y1 - y0 + 1) * 16,
+            **({'properties': ways(until, shut)} if until or shut else {}), 'id': i}
 
 
 def zone(name, x0, y0, x1, y1, i):
@@ -22,7 +40,9 @@ def zone(name, x0, y0, x1, y1, i):
 
 
 MAPDEFS = {
-    'sample-hall': ("The keeper's room", [door(7, 10, '7,9', 'sample-yard#door', 1), spot('start', 7, 8, 2), spot('keeper', 4, 5, 3)]),
+    # the front door waits until Tamsin has heard the keeper out (R3: stage 0 is "the keeper sent for me")
+    'sample-hall': ("The keeper's room", [door(7, 10, '7,9', 'sample-yard#door', 1, until='not:stage:sample-errand:0', shut='see-keeper'),
+                                          spot('start', 7, 8, 2), spot('keeper', 4, 5, 3)]),
     # the tide pools (the fight zone) are the rock shelf west of the boulders; the path from the door to the beach (the parcel) and the
     # chest never cross it
     'sample-yard': ('The shore', [door(4, 3, '4,4', 'sample-hall#door', 1), spot('chest', 12, 3, 2), zone('tide-pools', 1, 6, 5, 8, 3),

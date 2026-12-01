@@ -430,5 +430,8 @@
   "ask": "Quit the game? Anything not saved is lost.",
   "yes": "Quit",
   "no": "Not now"
+ },
+ "shut": {
+  "see-keeper": "I should hear what the keeper wants before I go out."
  }
 }

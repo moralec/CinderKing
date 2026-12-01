@@ -38,7 +38,10 @@ try {
   if (runs.length >= 2) must(runs[1].t - runs[0].t < W, `two cells in one walk time: the second step starts ${Math.round(runs[1].t - runs[0].t)} ms after the first, under ${W}`);
   p = await here();
   must(p && p.y === 7 && p.x <= 5, `he ran left two cells or more (got ${J(p)})`);
-  // 4. walking into the door (sample-hall 7,10; its out cell 7,9) changes the map to sample-yard
+  // 4. walking into the door (sample-hall 7,10; its out cell 7,9) changes the map to sample-yard. Since R3 (card V2DU, design
+  // door-conditions) the door is shut until Tamsin has heard the keeper (until not:stage:sample-errand:0): the errand moves to stage 1
+  // first, as talking to Wren does
+  await g.ev(`const q = __main.engine.state.quests; q['sample-errand'] = Object.assign({ done: false }, q['sample-errand'], { stage: 1 }); return 1`);
   await walkTo(g, 7, 9);
   await arrow(g, 'down');
   await g.waitFor('window.__game.player.map === "sample-yard" && window.__game.idle', 5000);

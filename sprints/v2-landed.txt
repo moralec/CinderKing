@@ -76,3 +76,4 @@ v2-cond-empty
 v2-schema-check
 v2-schema-strict
 v2-door-until
+v2-people
