@@ -21,8 +21,8 @@ must(S.SAVE_VERSION === 2, `SAVE_VERSION stays 2 (got ${S.SAVE_VERSION})`);
 const st = St.newState(game, content.srd.rules);
 st.asked = ['orwyn.tell-me-about-my-father.active-lost-things', 'pella-thrushcombe.anything-to-eat']; st.used = ['oak-shield']; st.flags = ['storm-night'];
 const box = storage();
-must(S.writeSave(st, box, when) === true, 'writeSave returns true');
-const rec = JSON.parse(box.getItem(S.SAVE_KEY) || '{}');
+must(S.writeSave(st, box, when, content) === true, 'writeSave returns true');
+const rec = JSON.parse(box.getItem(game.save_key) || '{}');
 must(JSON.stringify(rec.asked) === JSON.stringify(st.asked), `the save record holds asked (got ${JSON.stringify(rec.asked)})`);
 must(rec.save === 2 && JSON.stringify(rec.used) === '["oak-shield"]' && JSON.stringify(rec.flags) === '["storm-night"]', 'the other keys are still written');
 let back = null; try { back = S.readSave(box, content); } catch (e) { must(false, `readSave throws: ${e.message}`); }
@@ -30,20 +30,20 @@ must(back && JSON.stringify(back.state.asked) === JSON.stringify(st.asked), `ask
 must(back && JSON.stringify(back.state.used) === '["oak-shield"]', 'used comes back too');
 // 2. a save written before this card (no asked) still loads, with asked []
 delete rec.asked;
-const oldBox = storage({[S.SAVE_KEY]: JSON.stringify(rec)});
-must(S.hasSave(oldBox) === true, 'a save with no asked is still a save (hasSave true)');
+const oldBox = storage({[game.save_key]: JSON.stringify(rec)});
+must(S.hasSave(oldBox, content) === true, 'a save with no asked is still a save (hasSave true)');
 let old = null; try { old = S.readSave(oldBox, content); } catch (e) { must(false, `readSave of a save with no asked throws: ${e.message}`); }
 must(old && Array.isArray(old.state.asked) && old.state.asked.length === 0, `a save with no asked loads with asked: [] (got ${JSON.stringify(old && old.state.asked)})`);
 // a version 1 save (no notes, seen, asked) is upgraded and gets asked [] too
 const v1 = {...rec, save: 1}; delete v1.notes; delete v1.seen;
-let up = null; try { up = S.readSave(storage({[S.SAVE_KEY]: JSON.stringify(v1)}), content); } catch (e) { must(false, `readSave of a version 1 save throws: ${e.message}`); }
+let up = null; try { up = S.readSave(storage({[game.save_key]: JSON.stringify(v1)}), content); } catch (e) { must(false, `readSave of a version 1 save throws: ${e.message}`); }
 must(up && Array.isArray(up.state.asked) && up.state.asked.length === 0 && up.state.save === 2, `a version 1 save loads as version 2 with asked: [] (got ${JSON.stringify(up && {save: up.state.save, asked: up.state.asked})})`);
 // 3. asked of the wrong kind: the save is broken (null, never a throw; hasSave agrees)
 for (const bad of ['x', [1, 2], {a: true}, null]) {
-  const b = storage({[S.SAVE_KEY]: JSON.stringify({...rec, asked: bad})});
+  const b = storage({[game.save_key]: JSON.stringify({...rec, asked: bad})});
   let r = 'threw'; try { r = S.readSave(b, content); } catch (e) { r = 'threw: ' + e.message; }
   must(r === null, `asked ${JSON.stringify(bad)}: readSave returns null (got ${typeof r === 'string' ? r : JSON.stringify(r && r.state && r.state.asked)})`);
-  let h = 'threw'; try { h = S.hasSave(b); } catch (e) { h = 'threw'; }
+  let h = 'threw'; try { h = S.hasSave(b, content); } catch (e) { h = 'threw'; }
   must(h === false, `asked ${JSON.stringify(bad)}: hasSave is false (got ${h})`);
 }
 } catch (e) { failed++; console.log(`FAIL step-821: ${e && e.stack}`); }

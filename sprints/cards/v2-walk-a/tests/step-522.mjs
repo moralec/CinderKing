@@ -15,7 +15,7 @@ must(e0 instanceof Error && e0.name === 'ContentError' && e0.file === 'data/x.js
 must(e1 instanceof Error && e1.file === 'f' && e1.field === null, 'ContentError works with new too');
 // a fake game: every file the manifest lists, by path
 const files = () => ({
-  'data/game.json': {game: 1, title: 'T', save: 2, start: {at: 'brindlemere#rowan', facing: 'down', gold: 15},
+  'data/game.json': {game: 1, title: 'T', save: 2, save_key: 'cinderking.save', start: {at: 'brindlemere#rowan', facing: 'down', gold: 15},
     files: {cast: 'data/cast.json', items: 'data/items.json', shops: 'data/shops.json', texts: 'data/texts.json', layouts: 'data/layouts.json',
       audio: 'data/audio.json', overlays: 'data/overlays.json', covers: 'data/covers.json', backdrops: 'data/backdrops.json',
       battle: 'data/battle.json', defeat: 'data/defeat.json', srd: {rules: 'data/srd/rules.json', items: 'data/srd/items.json', monsters: 'data/srd/monsters.json'}},

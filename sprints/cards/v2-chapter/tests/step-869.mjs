@@ -31,14 +31,14 @@ try {
   must(threw, '"chapter:" with no id is an unknown condition');
   // 3. the save
   const box = mem();
-  must(St.writeSave(s, box, 'now') === true, 'writeSave');
+  must(St.writeSave(s, box, 'now', content) === true, 'writeSave');
   const back = (St.readSave(box, content) || {}).state;
   must(back && back.chapter === 'C1', `the chapter is saved and read back (got ${back && JSON.stringify(back.chapter)})`);
-  const rec = JSON.parse(box.getItem(St.SAVE_KEY)); delete rec.chapter; box.setItem(St.SAVE_KEY, JSON.stringify(rec));
+  const rec = JSON.parse(box.getItem(content.game.save_key)); delete rec.chapter; box.setItem(content.game.save_key, JSON.stringify(rec));
   const before = (St.readSave(box, content) || {}).state;
-  must(St.hasSave(box) && before && before.chapter === 'P', `a save made before has no chapter: it loads, in the Prologue (got ${before && JSON.stringify(before.chapter)})`);
-  rec.chapter = 7; box.setItem(St.SAVE_KEY, JSON.stringify(rec));
-  must(!St.hasSave(box), 'a save whose chapter is not a text is broken: no Continue');
+  must(St.hasSave(box, content) && before && before.chapter === 'P', `a save made before has no chapter: it loads, in the Prologue (got ${before && JSON.stringify(before.chapter)})`);
+  rec.chapter = 7; box.setItem(content.game.save_key, JSON.stringify(rec));
+  must(!St.hasSave(box, content), 'a save whose chapter is not a text is broken: no Continue');
   must(St.SAVE_VERSION === 2, 'SAVE_VERSION stays 2');
 } catch (x) { failed++; console.log(`FAIL step-869: ${x && x.stack || x}`); }
 console.log(failed ? 'FAIL step-869' : 'PASS step-869'); process.exit(failed ? 1 : 0);

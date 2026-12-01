@@ -15,7 +15,7 @@ const content = F.loadGame(asset('game'));
 const fresh = () => { const s = newState(content.game, {}); setAt(s, 'rowan-house', 5, 2, 'down'); s.gold = 15.37; s.bag = {'potion-of-healing': 2, 'fathers-note': 1};
   s.hero.worn = {weapon: 'rapier'}; s.flags = ['chest-opened']; s.quests = {'lost-things': {stage: 4, done: true}}; s.notes = {'lost-things': ['I found the shield.']}; s.used = ['p4-fits']; s.rng = 99; return s; };
 // save, then read: an equal state
-let st = F.fakeStorage(); const a = fresh(); S.writeSave(a, st, '2026-12-03T19:20:11Z');
+let st = F.fakeStorage(); const a = fresh(); S.writeSave(a, st, '2026-12-03T19:20:11Z', content);
 let r = S.readSave(st, content);
 must(r && same(r.dropped, []), `a save of this game reads back with nothing dropped (got ${JSON.stringify(r && r.dropped)})`);
 must(r && same(r.state, JSON.parse(st.getItem('cinderking.save'))), 'readSave gives the saved state, equal key by key');
@@ -26,12 +26,12 @@ must(S.readSave(F.fakeStorage({'cinderking.save': '{broken'}), content) === null
 must(S.readSave(F.fakeStorage({'cinderking.save': '{"save": 3}'}), content) === null, 'a save of a newer version: null');
 // unknown things are dropped and listed
 const b = fresh(); b.bag['old-sword'] = 1; b.hero.worn.armor = 'mithral-coat'; b.quests['lost-cat'] = {stage: 1, done: false}; b.notes['lost-cat'] = ['A cat.'];
-st = F.fakeStorage(); S.writeSave(b, st, '2026-12-03T19:20:11Z'); r = S.readSave(st, content);
+st = F.fakeStorage(); S.writeSave(b, st, '2026-12-03T19:20:11Z', content); r = S.readSave(st, content);
 must(r && same(r.dropped, ['item:old-sword', 'item:mithral-coat', 'quest:lost-cat']), `unknown bag item, worn item and quest are dropped and listed in that order (got ${JSON.stringify(r && r.dropped)})`);
 must(r && !('old-sword' in r.state.bag) && r.state.bag['potion-of-healing'] === 2, 'the unknown item leaves the bag; the known ones stay');
 must(r && !('armor' in r.state.hero.worn) && r.state.hero.worn.weapon === 'rapier', 'the worn slot with an unknown item is emptied; the others stay');
 must(r && !('lost-cat' in r.state.quests) && !('lost-cat' in r.state.notes) && 'lost-things' in r.state.quests, 'the unknown quest leaves quests and notes');
-const c = fresh(); setAt(c, 'sunken-mill', 3, 3, 'up'); st = F.fakeStorage(); S.writeSave(c, st, '2026-12-03T19:20:11Z'); r = S.readSave(st, content);
+const c = fresh(); setAt(c, 'sunken-mill', 3, 3, 'up'); st = F.fakeStorage(); S.writeSave(c, st, '2026-12-03T19:20:11Z', content); r = S.readSave(st, content);
 must(r && same(r.dropped, ['map:sunken-mill']), `an unknown map is listed as map:<id> (got ${JSON.stringify(r && r.dropped)})`);
 must(r && same(r.state.at, {map: 'brindlemere', spot: 'rowan', x: null, y: null, facing: 'down'}), `and Rowan is put back at the start (got ${JSON.stringify(r && r.state.at)})`);
 // a version 1 save is upgraded

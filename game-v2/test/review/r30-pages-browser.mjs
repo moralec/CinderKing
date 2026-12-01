@@ -35,6 +35,8 @@ try {
     c.pack.journal = c.pack.journal || {}; c.pack.quests = c.pack.quests || {};
     const P = {}; for (const f of ['sheet', 'items', 'shop', 'reader', 'menu', 'title']) Object.assign(P, await __stage.use('pages/' + f + '.js'));
     Object.assign(__stage.engine.pages, P); window.__P = P; __stage.engine.storage = { m: {}, getItem(k) { return this.m[k] ?? null; }, setItem(k, v) { this.m[k] = String(v); } };
+    // the save's name (engine rework card V2NS): the stage's little game takes CinderKing's
+    __stage.engine.content.game.save_key = 'cinderking.save';
     const s = __stage.engine.state; s.bag = {'potion-of-healing': 2, 'leather-armor': 1, dagger: 1, 'fathers-note': 1}; s.hero.hp = 4; s.gold = 15.37;`);
   await st.wait(200);
   const base = await count();

@@ -32,7 +32,7 @@ must(a.forceDefeat('robbed') === true && e.log.includes('force robbed'), 'forceD
 e.state.gold = 77; e.state.flags.push('morning'); e.rng.next(); e.rng.next();
 const seed = e.rng.seed();
 must(a.save() === true, 'save() writes the save and returns true');
-must(Sv.hasSave(e.storage), 'save() writes through core/store.js writeSave into engine.storage');
+must(Sv.hasSave(e.storage, e.content), 'save() writes through core/store.js writeSave into engine.storage');
 const stored = Sv.readSave(e.storage, e.content);
 must(stored && stored.state.gold === 77 && stored.state.rng === seed, `the save holds the state, with the dice's seed now (state.rng = engine.rng.seed()) (rng ${stored && stored.state.rng}, wanted ${seed})`);
 must(typeof stored.state.saved === 'string' && !isNaN(Date.parse(stored.state.saved)), 'saved with the time now as an ISO date');
@@ -42,7 +42,7 @@ must(pl && typeof pl.then === 'function', 'load returns a promise');
 must((await pl) === true && e.state !== old && e.state.gold === 77 && e.state.flags.includes('morning'), 'load() reads the save into engine.state and resolves true');
 must(e.rng.seed() === seed, 'the dice go on from the saved seed');
 must(e.log.some((l) => l.startsWith('enter {"map":"field"')), `and enters the saved place: engine.walk.enter(state.at, null) (log: ${JSON.stringify(e.log)})`);
-e.storage.removeItem(Sv.SAVE_KEY);
+e.storage.removeItem(e.content.game.save_key);
 must((await a.load()) === false, 'load() with no save resolves false');
 } catch (e) { failed++; console.log(`FAIL step-704: ${e && e.stack}`); }
 const src = fs.readFileSync(path.resolve(process.cwd(), 'hook.js'), 'utf8');

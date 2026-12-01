@@ -26,11 +26,11 @@ for (const [why, bad] of [
   ['a dice state that is not whole', {...full(), rng: 1.5}],
   ['a version 1 save with no hero', {save: 1}],
 ]) {
-  const r = safe(() => S.readSave(store(bad), content)), h = safe(() => S.hasSave(store(bad)));
+  const r = safe(() => S.readSave(store(bad), content)), h = safe(() => S.hasSave(store(bad), content));
   T.must(r === null, `${why}: readSave gives null (got ${typeof r === 'string' ? r : JSON.stringify(r && r.state).slice(0, 80)})`);
   T.must(h === false, `${why}: hasSave is false, so the title offers no Continue that cannot load (got ${h})`);
 }
-T.must(S.hasSave(store(full())) === true && S.readSave(store(full()), content) !== null, 'a fresh state written whole is a save');
+T.must(S.hasSave(store(full()), content) === true && S.readSave(store(full()), content) !== null, 'a fresh state written whole is a save');
 
 // 2. A quest only in notes is dropped and listed once.
 const n = full(); n.notes['lost-cat'] = ['A cat.'];
@@ -46,7 +46,7 @@ Bg.addGold(s, -0.3);   // 15 - 0.3: hundredths kept (a club costs 1 gp since 27 
 s.hero.xp = 25; s.hero.hp = 7; s.playtime = 1840;
 for (let i = 0; i < 7; i++) rng.roll('1d20');
 s.rng = rng.seed();
-const st = F.fakeStorage(); T.must(S.writeSave(s, st, when) === true, 'writeSave says it saved');
+const st = F.fakeStorage(); T.must(S.writeSave(s, st, when, content) === true, 'writeSave says it saved');
 r = S.readSave(st, content);
 T.must(r && r.dropped.length === 0, `nothing dropped (got ${JSON.stringify(r && r.dropped)})`);
 const back = r && r.state;

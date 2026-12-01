@@ -65,7 +65,7 @@ T.must(new C.ContentError('x', 'f.json') instanceof C.ContentError, 'new Content
 
 // A2 and DESIGN 4.3 write the picture next to the map file ("image": "rowan-house.png"): relative to data/maps/
 const files = {
-  'data/game.json': {game: 1, start: {at: 'room#door'}, maps: ['room'], packs: [{file: 'data/story/P.json'}],
+  'data/game.json': {game: 1, save_key: 'room.save', start: {at: 'room#door'}, maps: ['room'], packs: [{file: 'data/story/P.json'}],
     files: {cast: 'c.json', items: 'i.json', shops: 's.json', texts: 't.json', layouts: 'l.json', audio: 'a.json', overlays: 'o.json',
       covers: 'cv.json', backdrops: 'b.json', battle: 'bt.json', defeat: 'd.json', srd: {rules: 'r.json', items: 'si.json', monsters: 'm.json'}}},
   'c.json': {cast: 1}, 'i.json': {items: 1, list: []}, 's.json': {shops: 1}, 't.json': {texts: 1}, 'l.json': {layouts: 1},
