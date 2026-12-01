@@ -30,10 +30,14 @@ const GAME = 'data/game.json';
 /**
  * Load the game's content. getJson(path) returns a promise of the parsed JSON.
  * Every error is a ContentError whose message names the file and the field, so the author can find it.
+ * With opts.schema (step 931, design schema-check D1), each pack is checked against the schema file before the merge
+ * (core/schema-check.js): the warnings are content.warnings, and with opts.check 'error' the first one is thrown as a ContentError.
+ * Without opts nothing is checked and content has no `warnings` key.
  * @param {function(string): Promise<*>} getJson
+ * @param {{schema: Object, check: ('warn'|'error')}} [opts]
  * @returns {Promise<Object>}
  */
-async function loadContent(getJson) {
+async function loadContent(getJson, opts) {
   // 1. Read the manifest
   const game = await _load(getJson, GAME);
   if (!game || game.game !== 1) {
@@ -74,6 +78,17 @@ async function loadContent(getJson) {
     _checkVersion(packs[i], game.packs[i].file, 'pack');
   }
 
+  // 4b. The schema check (step 931): each pack before the merge, so a warning names its pack file
+  let warnings = null;
+  if (opts && opts.schema) {
+    warnings = [];
+    for (let i = 0; i < packs.length; i++) warnings.push(...checkPack(packs[i], opts.schema, game.packs[i].file));
+    if (opts.check === 'error' && warnings.length > 0) {
+      const w = warnings[0];
+      throw ContentError(`${w.file}: ${w.path}: ${w.what} (${warnings.length} problem(s) against core/schema.json)`, w.file, w.path);
+    }
+  }
+
   // 5. Merge every pack into one
   const pack = _mergePacks(packs, game.packs);
   const chapters = game.packs.map((p) => p.chapter);
@@ -89,7 +104,7 @@ async function loadContent(getJson) {
   _addItems(items, srd.items && srd.items.items, f.srd.items, 'items');
   _addItems(items, got.items.list, f.items, 'list');
 
-  return {
+  const content = {
     game,
     cast: got.cast,
     items,
@@ -107,6 +122,8 @@ async function loadContent(getJson) {
     chapters,
     maps: {},
   };
+  if (warnings) content.warnings = warnings;
+  return content;
 }
 
 // The lists the engine reads first-true (core/story.js takes the first entry whose condition holds). In these, and in a person's
@@ -246,6 +263,7 @@ function _checkVersion(data, path, key) {
 }
 
 import { parseMap, placeOf } from './tiled.js';
+import { checkPack } from './schema-check.js';
 
 /**
  * Resolve a path relative to the map file's folder (data/maps/).

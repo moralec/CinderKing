@@ -57,6 +57,16 @@ export function installHook(engine) {
     configurable: true,
   });
 
+  // `warnings` (step 933, design schema-check D3) — a fresh copy of what the schema check found in the game's packs at load
+  // (content.warnings), each {file, path, what}; [] when there is none.
+  Object.defineProperty(window.__game, 'warnings', {
+    get: function () {
+      var list = (engine.content && engine.content.warnings) || [];
+      return list.map(function (w) { return { file: w.file, path: w.path, what: w.what }; });
+    },
+    configurable: true,
+  });
+
   // `drawn()` — every text on screen, then every picture part.
   window.__game.drawn = function () {
     var texts = engine.text.drawn();

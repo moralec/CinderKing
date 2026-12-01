@@ -39,6 +39,9 @@ import { openCover, openBook } from './pages/reader.js';
 import { createHint } from './systems/hint.js';
 import { createAnimals } from './systems/animals.js';
 import { applyEffect, EFFECTS } from './core/effects.js';
+import { reportWarnings, SCHEMA_CONFIG } from './core/schema-check.js';
+// The engine's schema file (step 932, design schema-check D6): imported, so the bundle holds it and the game fetches nothing more.
+import schema from './core/schema.json' with { type: 'json' };
 
 // onFrame: called every frame by the screen; ticks the clock and polls input.
 function onFrame() {
@@ -209,6 +212,16 @@ export function buildHandlers(engine) {
 }
 
 /**
+ * What loadContent is given (step 932, design schema-check D1, D4): the schema file and the check mode of the settings given
+ * (by default core/schema-check.js SCHEMA_CONFIG).
+ * @param {{SCHEMA_CHECK: string}} [cfg]
+ * @returns {{schema: Object, check: string}}
+ */
+export function contentOptions(cfg = SCHEMA_CONFIG) {
+  return { schema, check: cfg.SCHEMA_CHECK };
+}
+
+/**
  * Start the engine: boot the screen, create subsystems, open the title,
  * and return a ready engine object. Nothing runs when the file is imported —
  * only `start()` starts the game.
@@ -240,7 +253,9 @@ export async function start() {
     } });
 
   // 6. Load content, create state, create RNG.
-  content = await loadContent((p) => screen.getJson(p));
+  content = await loadContent((p) => screen.getJson(p), contentOptions(SCHEMA_CONFIG));
+  // what the schema check found: on the console only, never on the screen (design schema-check D3)
+  reportWarnings(content.warnings, (m) => console.warn(m), SCHEMA_CONFIG.SCHEMA_WARN_SHOW);
   state = newState(content.game, content.srd.rules);
 
   // 7. Assemble the full engine (D0).
