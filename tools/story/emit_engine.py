@@ -145,6 +145,9 @@ class Emitter:
         self.c, self.sh, self.chapter, self.b = c, sh, chapter, src       # b: sources.Sources
         self.maps, self.flags_registry, self.root = maps, flags_registry, root
         self.st = setup_of(sh)
+        self.hero = src.hero["id"]                       # the game's hero (data/cast.json): who says a thought
+        if "thoughts" in self.st:
+            self.st["thoughts"] = dict(self.st["thoughts"], who=self.hero)
         self.errors, self.warnings, self.gaps = [], [], []
         # the chapter's place in the game's `packs` (data/game.json): the first pack is written as ever; a later pack
         # differs in two keys, `from` and `start` (design compiler-any-game, D21 and D23)
@@ -367,7 +370,7 @@ class Emitter:
             for tid, th in (sc.get("things") or {}).items():
                 things.append(self.thing(sc["scene"], tid, th))
         # the setup's draft readers (the signs' words from their drafts file, and the rest)
-        things += self.cellar(triggers_early) + self.keepsakes() + self.shelves() + self.signs("library") + self.signs("chapel") + self.chapel_candles() + self.signs("looks") + self.signs("scenery") + self.containers() + self.signs()      # the signs stay last (card V2SG step 811)
+        things += self.cellar(triggers_early) + self.keepsakes() + self.shelves() + self.signs("library") + self.signs("shrine") + self.shrine_candles() + self.signs("looks") + self.signs("scenery") + self.containers() + self.signs()      # the signs stay last (card V2SG step 811)
 
         # events: triggers, scenes, journal lines, encounters (the staged triggers first, then the cellar's)
         triggers, scenes, encounters = [json.loads(json.dumps(t)) for t in st.get("triggers", [])], {}, []
@@ -389,14 +392,14 @@ class Emitter:
                     continue
                 if kind == "storm":
                     triggers.append(dict(spec["trigger"]))
-                    self.became(sn, f"the trigger {spec['trigger']['id']} (enter brindlemere from rowan-house) runs "
-                                    f"scenes.{spec['trigger']['run']}")
+                    tg = spec["trigger"]
+                    self.became(sn, f"the trigger {tg.get('id')} ({tg.get('on')} {tg.get('map')}"
+                                    + (f" from {tg['from']}" if tg.get("from") else "") + f") runs scenes.{tg.get('run')}")
                 elif kind == "scene":
                     host = "p5-storm" if ev.get("who") else "p6-night"
-                    self.became(sn, f"the pages of scenes.{host} ({'Orwyn at the gate' if ev.get('who') else 'the morning line, by the bed'})")
+                    self.became(sn, f"the pages of scenes.{host} ({'said by ' + str(ev['who']) if ev.get('who') else 'no speaker'})")
                 elif kind == "night":
-                    self.became(sn, f"scenes.{spec['scene']} (fade, rain, the bell three times, Rowan sitting up, "
-                                    f"three lines, morning) sets {ev.get('set-flag')}")
+                    self.became(sn, f"scenes.{spec['scene']} ({len(st['scenes'].get(spec['scene']) or [])} commands) sets {ev.get('set-flag')}")
                 elif kind == "wear-line":
                     t = dict(spec["trigger"])
                     t["do"] = [{"hint": self.text(ev["text"], P + ".text")}]
@@ -622,11 +625,11 @@ class Emitter:
             # no picture and no `show` (the container stays drawn); a fled fight leaves it to search again, a won one ends the stage
             sec = self.cellar_sections().get(f["search"])
             if not sec or not sec["lines"]:
-                self.errors.append(f"defeats.{qid}.{n}: the cellar file has no section \"{f['search']}\" with Rowan's look line")
+                self.errors.append(f"defeats.{qid}.{n}: the cellar file has no section \"{f['search']}\" with the look line")
                 return None
             seen = f"searched-{f['id']}"
             self.new += [(f"things.{f['id']}.look[{i}]", x) for i, x in enumerate(sec["lines"])]
-            e["do"] = [{"if": ["not:" + seen], "do": [{"say": list(sec["lines"]), "who": "rowan", "mood": sec.get("mood", "worried")},
+            e["do"] = [{"if": ["not:" + seen], "do": [{"say": list(sec["lines"]), "who": self.hero, "mood": sec.get("mood", "worried")},
                                                      {"set-flag": seen}]}, fight]
             self.became(sn, f"the object {f['id']} at {f['at']} (painted): searching it starts the fight with {fight['battle']} "
                             f"({bstep.get('as')}); winning advances {qid}")
@@ -677,6 +680,7 @@ class Emitter:
         if not cs:
             return []
         secs = self.cellar_sections()
+        prefix = cs.get("id_prefix", "")            # the ids of the cellar's things and of its trigger start with it
         taken = {st["fight"].get("search") for q in self.b.quests.values() for st in q.get("steps") or [] if st.get("fight")}
         out = []
         for name, sec in secs.items():
@@ -686,19 +690,19 @@ class Emitter:
                 if len(on) != 4 or on[0] != "enter" or on[2] != "from" or not sec["lines"]:
                     self.errors.append(f"{P}: needs `- on: enter <map> from <map>` and a `> ` line")
                     continue
-                tid = "cellar-enter"
+                tid = prefix + "enter"
                 self.new += [(f"triggers.{tid}[{i}]", x) for i, x in enumerate(sec["lines"])]
                 triggers.append({"id": tid, "on": "enter", "map": on[1], "from": on[3], "when": [cs["while"]], "once": True,
-                                 "do": [{"say": list(sec["lines"]), "who": "rowan", "mood": sec.get("mood", "worried")}]})
-                self.became(0, f"the trigger {tid}: Rowan's thought on entering {on[1]} from {on[3]} while {cs['while']}")
+                                 "do": [{"say": list(sec["lines"]), "who": self.hero, "mood": sec.get("mood", "worried")}]})
+                self.became(0, f"the trigger {tid}: the hero's thought on entering {on[1]} from {on[3]} while {cs['while']}")
                 continue
             if name in taken:
                 continue
-            tid, at = "cellar-" + name, self.at(f"{cs['map']}#{name}", P + ".at")
+            tid, at = prefix + name, self.at(f"{cs['map']}#{name}", P + ".at")
             seen, beaten = "searched-" + tid, "beaten-" + tid
             look = list(sec["lines"])
             self.new += [(f"things.{tid}.look[{i}]", x) for i, x in enumerate(look)]
-            say = [{"if": ["not:" + seen], "do": [{"say": look, "who": "rowan", "mood": sec.get("mood", "calm")},
+            say = [{"if": ["not:" + seen], "do": [{"say": look, "who": self.hero, "mood": sec.get("mood", "calm")},
                                                   {"set-flag": seen}]}] if look else []
             if sec.get("foe"):
                 fight = {"battle": sec["foe"], "backdrop": cs["backdrop"], "win": [{"set-flag": beaten}]}
@@ -916,7 +920,7 @@ class Emitter:
             self.errors.append(f"talks: {tf['file']} does not exist")
             return
         secs, cur = [], None
-        for ln in lines:
+        for no, ln in enumerate(lines, 1):
             m = re.match(r"^## (reply|talk|mark) ([a-z0-9-]+) ([a-z0-9-]+)\s*$", ln)
             if m:
                 cur = {"kind": m.group(1), "who": m.group(2), "id": m.group(3), "pages": []}
@@ -926,12 +930,17 @@ class Emitter:
                 cur = None
             if not cur:
                 continue
-            m = re.match(r"^- (in|ask|attach|when|sets|rowan|gets|leave|after|takes|gives|quest|opens):\s*(.+)$", ln)
+            m = re.match(r"^- (in|ask|attach|when|sets|hero|gets|leave|after|takes|gives|quest|opens):\s*(.+)$", ln)
             if m:
                 cur[m.group(1)] = m.group(2).strip()
             elif ln.startswith("> "):
                 cur["pages"].append(ln[2:].strip())
-        th = self.st.get("thoughts") or {"who": "rowan", "mood": "calm"}
+            elif re.match(r"^- [a-z][a-z-]*:\s*\S", ln):
+                # a field this reader does not know would be passed over without a word (the hero's line is `- hero:`)
+                self.errors.append(f"talks: {tf['file']}, line {no}, section \"{cur['kind']} {cur['who']} {cur['id']}\": the field "
+                                   f"`{ln.split(':')[0]}:` is not one this file has (in, ask, attach, when, sets, hero, gets, leave, "
+                                   f"after, takes, gives, quest, opens); the hero's own line is `- hero: <mood> | <words>`")
+        th = self.st.get("thoughts") or {"who": self.hero, "mood": "calm"}
         def person(w, P):
             pid = w if w in talks else next((k for k in talks if k.startswith(w + "-")), None)
             if not pid:
@@ -972,8 +981,8 @@ class Emitter:
                 busy = ["not:" + t["when"] for t in talks[pid] if isinstance(t.get("when"), str) and any("quest" in x for x in t.get("do") or [])]
                 w = ([sec["when"]] if " " not in sec.get("when", "") else sec["when"].split()) if sec.get("when") else []
                 do = []
-                if sec.get("rowan"):
-                    mood, _, text = sec["rowan"].partition("|")
+                if sec.get("hero"):
+                    mood, _, text = sec["hero"].partition("|")
                     do.append({"say": [text.strip()], "who": th["who"], "mood": mood.strip()})
                 if sec.get("gets"):
                     g = {"give": []}
@@ -1028,10 +1037,10 @@ class Emitter:
             else:
                 r["once"], r["id"] = True, f"{pid}.{sec['id']}"
                 do = []
-                if sec.get("rowan"):
-                    mood, _, text = sec["rowan"].partition("|")
+                if sec.get("hero"):
+                    mood, _, text = sec["hero"].partition("|")
                     do.append({"say": [text.strip()], "who": th["who"], "mood": mood.strip()})
-                    self.new.append((f"talks.{pid}.{sec['id']}.rowan", text.strip()))
+                    self.new.append((f"talks.{pid}.{sec['id']}.hero", text.strip()))
                 if sec.get("gets"):
                     g = {"give": []}
                     for part in [x.strip() for x in sec["gets"].split(",") if x.strip()]:
@@ -1180,7 +1189,7 @@ class Emitter:
             m = re.match(r"^- (look|thinks|talk|says|then|gets):\s*(.+)$", ln)
             if cur and m:
                 secs[cur][m.group(1)] = m.group(2).strip()
-        th = self.st.get("thoughts") or {"who": "rowan", "mood": "calm"}
+        th = self.st.get("thoughts") or {"who": self.hero, "mood": "calm"}
         for oid, o in secs.items():
             P = f"observations.{oid}"
             miss = [k for k in ("look", "thinks", "talk", "says", "gets") if k not in o]
@@ -1415,7 +1424,7 @@ class Emitter:
                 self.gaps.append(f"tips.{head.strip()}: its (i) help \"{f['help']}\" waits for the help popup (not wired)")
             for i, x in enumerate(lines):
                 self.new.append((f"tips.{tid}[{i}]", x))
-            say = {"say": lines, "who": "rowan", "mood": f.get("mood", "calm")}
+            say = {"say": lines, "who": self.hero, "mood": f.get("mood", "calm")}
             when = f.get("when", "").split()
             on = f["on"].split()
             if on[0] == "pickup":
@@ -1478,7 +1487,7 @@ class Emitter:
                 if tch:
                     found.append({"if": ["not:" + tch["flag"]], "do": [{"say": [tch["line"]]}, {"set-flag": tch["flag"]}]})
                     self.new.append((f"things.{tid}.teach", tch["line"]))
-                do = [{"if": ["not:" + seen], "do": [{"say": [look], "who": "rowan", "mood": "calm"}, {"set-flag": seen}]},
+                do = [{"if": ["not:" + seen], "do": [{"say": [look], "who": self.hero, "mood": "calm"}, {"set-flag": seen}]},
                       {"open": "loot", "with": {"id": tid, "title": title, "items": [slug]}}]
                 if found:
                     do.append({"if": ["used:" + tid], "do": found})
@@ -1528,7 +1537,7 @@ class Emitter:
                 continue
             self.new.append((f"things.{tid}.says[0].do[0]", g["lines"][0]))
             out.append({"id": tid, "at": self.at(g["at"], f"containers.{tid}.at"), "show": ["not:used:" + tid],
-                        "says": [{"once": True, "do": [{"say": [g["lines"][0]], "who": "rowan", "mood": "calm"}]}]})
+                        "says": [{"once": True, "do": [{"say": [g["lines"][0]], "who": self.hero, "mood": "calm"}]}]})
         return out
 
     def shelves(self):
@@ -1547,46 +1556,52 @@ class Emitter:
             self.became(0, f"the shelf {tid} at {at}: {', '.join(ids)}")
         return out
 
-    def chapel_candles(self):
-        """the setup's "chapel" candles: the candle rack in three states, its pages the `> ` lines under `## chapel-candles-before`,
-        `-light` and `-after` of the chapel's drafts file. With the candle stub Rowan lights it: the stub is taken, he is healed fully
-        and given the XP (the gain pop-ups show both; no message line), and the flag is set."""
-        sg = self.st.get("chapel") or {}
+    def shrine_candles(self):
+        """the setup's "shrine" candles: a candle rack in three states, its id the setup's `shrine.candles.id`, its pages the `> `
+        lines under `## <id>-before`, `-light` and `-after` of the shrine's drafts file. With the candle item the hero lights it:
+        the item is taken, the hero is healed fully and given the XP (the gain pop-ups show both; no message line), and the flag
+        is set."""
+        sg = self.st.get("shrine") or {}
         c = sg.get("candles")
         if not c:
+            return []
+        cid = c.get("id")
+        if not cid:
+            self.errors.append("shrine.candles: the setup gives the candle rack no `id` (the thing's id, and the start of its three headings)")
             return []
         try:
             with open(os.path.join(self.root, sg["file"]), encoding="utf-8") as f:
                 lines = f.read().splitlines()
         except FileNotFoundError:
-            self.errors.append(f"chapel: {sg['file']} does not exist")
+            self.errors.append(f"shrine: {sg['file']} does not exist")
             return []
+        states = ("before", "light", "after")
         words, cur = {}, None
         for ln in lines:
-            m = re.match(r"^##\s+(chapel-candles-(?:before|light|after))\s*$", ln)
-            if m:
+            m = re.match(r"^##\s+(\S+)\s*$", ln)
+            if m and m.group(1) in [f"{cid}-{k}" for k in states]:
                 cur = m.group(1)
                 words.setdefault(cur, [])
             elif ln.startswith("#"):
                 cur = None
             elif cur and ln.startswith("> ") and ln[2:].strip():
                 words[cur].append(ln[2:].strip())
-        for k in ("before", "light", "after"):
-            if not words.get("chapel-candles-" + k):
-                self.errors.append(f"chapel: {sg['file']} has no `## chapel-candles-{k}` with `> ` lines")
+        for k in states:
+            if not words.get(f"{cid}-{k}"):
+                self.errors.append(f"shrine: {sg['file']} has no `## {cid}-{k}` with `> ` lines")
                 return []
         mid, spot = c["at"].split("#")
         if spot not in self.maps.get(mid, {}).get("spots", set()):
-            self.gaps.append(f"chapel.candles: the map {mid} has no spot \"{spot}\" yet: not placed")
+            self.gaps.append(f"shrine.candles: the map {mid} has no spot \"{spot}\" yet: not placed")
             return []
-        say = lambda k: {"say": words["chapel-candles-" + k], "who": "rowan", "mood": "calm"}
+        say = lambda k: {"say": words[f"{cid}-{k}"], "who": self.hero, "mood": "calm"}
         # a say is at most two screens (story/drafts/PAGE-LIMIT.md): longer words go in says of two pages each
-        says = lambda k: [{"say": words["chapel-candles-" + k][i:i + 2], "who": "rowan", "mood": "calm"}
-                          for i in range(0, len(words["chapel-candles-" + k]), 2)]
-        for k in ("before", "light", "after"):
-            for i, t in enumerate(words["chapel-candles-" + k]):
-                self.new.append((f"things.chapel-candles.{k}[{i}]", t))
-        return [{"id": "chapel-candles", "at": self.at(c["at"], "chapel.candles.at"), "says": [
+        says = lambda k: [{"say": words[f"{cid}-{k}"][i:i + 2], "who": self.hero, "mood": "calm"}
+                          for i in range(0, len(words[f"{cid}-{k}"]), 2)]
+        for k in states:
+            for i, t in enumerate(words[f"{cid}-{k}"]):
+                self.new.append((f"things.{cid}.{k}[{i}]", t))
+        return [{"id": cid, "at": self.at(c["at"], "shrine.candles.at"), "says": [
             {"when": c["flag"], "do": [say("after")]},
             {"when": "has:" + c["item"], "do": [*says("light"), {"take": [c["item"]]}, {"heal": "full", "magic": True},
                                                {"give": [], "xp": c["xp"]}, {"set-flag": c["flag"]}]},
@@ -1630,7 +1645,7 @@ class Emitter:
                 self.new.append((f"things.{tid}.says[0].pages[{i}]", t))
             out.append({"id": tid, "at": self.at(at, f"{key}.{tid}.at"), "says": [{"pages": [{"text": t} for t in pages]}]})
         for tid in words:
-            if tid not in sg["at"] and not (sg.get("candles") and tid.startswith("chapel-candles-")):
+            if tid not in sg["at"] and not (sg.get("candles") and tid.startswith(str(sg["candles"].get("id")) + "-")):
                 self.warnings.append(f"{key}: {sg['file']} has a sign `{tid}` the setup places nowhere: not written")
         return out
 
@@ -1694,10 +1709,8 @@ class Emitter:
                     ordered.remove(e2)
                     ordered.insert(ordered.index(e), e2)
         out["says"] = ordered
-        what = {"fathers-chest": "the chest (empty line first; opens with has:brass-key: take the key, give the gear and the note, set chest-opened; the locked line while not:has:brass-key)",
-                "hearth": "the hearth (Eat: a line and heal full / Not now) on the storm night",
-                "bookshelf": "the bookshelf: the reader's shelf page of the three books (data/books.json; card V2BR)",
-                "bed": "the bed: Go to sleep? Yes runs p6-night / Not yet, on the storm night"}.get(tid, f"the object {tid}")
+        what = f"the object {tid} ({len(ordered)} state{'s' if len(ordered) != 1 else ''}" + \
+            (f"; it needs {th['needs']}" if th.get("needs") else "") + ")"
         self.became(sn, f"{what} at {out['at']}")
         return out
 
@@ -2212,6 +2225,7 @@ class Context:
         self.shops = None                           # the ids of the game's data/shops.json (None: not checked)
         self.vistas = None                          # the ids of the game's data/vistas.json (None: not checked; card V2VS)
         self.sounds, self.loops, self.overlays = set(), set(), set()   # the game's data/audio.json and data/overlays.json
+        self.hero = None                            # the game's hero id (data/cast.json): may say a line and be placed
         self.later = False                          # the pack is not the first of the game's `packs`: its `from` is under its chapter id
 
 
@@ -2286,7 +2300,7 @@ def validate(pack, ctx, items=None):
                                              f"{m['source']}")
 
     def who(x, path, hero_ok=True):
-        if x == "rowan" and hero_ok:
+        if x == ctx.hero and hero_ok:
             return
         if x not in ctx.people:
             E.append(f"{path}: \"{x}\" is not in the cast")
@@ -2353,7 +2367,7 @@ def validate(pack, ctx, items=None):
                 E.append(f"{P}: no overlay \"{cmd['overlay']}\" (the game's data/overlays.json)")
             elif word == "place":
                 who(cmd["place"], P + ".place")
-                place(cmd["at"], P + ".at", null_ok=cmd["place"] != "rowan")
+                place(cmd["at"], P + ".at", null_ok=cmd["place"] != ctx.hero)
                 if cmd.get("facing") and cmd["facing"] not in DIRS:
                     E.append(f"{P}: facing {cmd['facing']}")
             elif word == "move":
@@ -2674,6 +2688,7 @@ def context_for(src, maps, flags_registry, books=None, new_people=(), chapter=No
     ctx.quests = set(src.quests)
     ctx.sounds, ctx.loops, ctx.overlays = set(src.sounds), set(src.loops), set(src.overlays)
     ctx.later = bool(src.place_of(chapter)) if chapter is not None else False
+    ctx.hero = src.hero["id"]
     return ctx
 
 

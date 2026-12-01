@@ -268,13 +268,13 @@ def scenes_of(sh):
 STAGING_KEYS = {
     "title": "text", "start": list, "maps": dict, "places": list, "gates": dict, "spans": dict, "events": dict, "not_data": dict,
     "triggers": list, "scenes": dict, "patches": list, "lights": list, "doors": dict, "items": dict,
-    "signs": {"at"}, "scenery": {"at"}, "looks": {"at"}, "library": {"at", "shelves"}, "chapel": {"at", "candles"},
-    "cellar": {"map", "while", "backdrop"},
+    "signs": {"at"}, "scenery": {"at"}, "looks": {"at"}, "library": {"at", "shelves"}, "shrine": {"at", "candles"},
+    "cellar": {"map", "while", "backdrop", "id_prefix"},
     "containers": set(), "follow-ups": set(), "observations": set(), "voice": set(), "talks": set(), "tips": set(),
     "keepsakes": {"map"},
-    "thoughts": None,           # {"who", "mood", "roads", "lines"}: not a draft
+    "thoughts": None,           # {"mood", "roads", "lines"}: not a draft; the hero's voice (who the hero is, the game folder says)
 }
-THOUGHTS = {"who", "mood", "roads", "lines"}
+THOUGHTS = {"mood", "roads", "lines"}
 REF = ({"scene", "event"}, {"field", "lo", "hi", "who"})
 
 

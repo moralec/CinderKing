@@ -4,6 +4,8 @@ The sample game is a small game kept in the repository to be tested (design docs
 game"; docs/designs/compiler-any-game/design.md, "The sample game's sources"). This is its one chapter's script: the story
 compiler quotes it as it quotes the game's own. Its words are the sample pack's.
 
+As the game starts, Tamsin thinks (the start script says it; it belongs to no scene): The keeper sent for me. She will be at her desk.
+
 ## Scene 1. The Keeper's Errand
 
 Keeper Wren sits at her desk in the hall.

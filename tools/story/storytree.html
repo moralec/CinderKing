@@ -74,8 +74,8 @@ dialog::backdrop{background:rgba(10,16,10,.55)}
 .gb .nm{display:block;margin-bottom:2px}
 .gb.cream{background:#f8f8e8;color:#203020;border:2px solid #203020}
 .gb.cream .nm{color:#8a4a1c}
-.gb.cream.rowan{flex-direction:row-reverse}
-.gb.cream.rowan .nm{color:#2f5a8a}
+.gb.cream.hero{flex-direction:row-reverse}
+.gb.cream.hero .nm{color:#2f5a8a}
 .gb.dark{background:#101810;color:#f8f8f8;border:2px solid #587058}
 .gb.dark mark{background:none;color:#f8d850}
 .gb.choice{background:#f8f8e8;color:#203020;border:2px solid #203020;display:block;margin-left:auto;width:max-content;max-width:85%}
@@ -145,7 +145,7 @@ dialog::backdrop{background:rgba(10,16,10,.55)}
   <p class="lede">The story top to bottom, as you play it. Each mission has a start, a middle and an end; the middle's steps are the mission's own journal lines. Between missions, the story's own moments. Last, everything that belongs to no mission. Click any box for every line in it, in the game's boxes. Made by tools/story/storytree.py from the game's compiled story; nothing is typed by hand.</p>
   <div class="bar"><input id="q" type="search" placeholder="Find a word anywhere in the story" aria-label="Search the story"><span class="count" id="count"></span></div>
   <div class="story" id="story"></div>
-  <section class="village"><h2>Around the village</h2><p class="lede" style="margin:0">Not part of any mission: what people say and what Rowan finds, any time or once something has happened.</p><div class="vgrid" id="village"></div></section>
+  <section class="village"><h2>Around the village</h2><p class="lede" style="margin:0">Not part of any mission: what people say and what <span id="hero-name">the hero</span> finds, any time or once something has happened.</p><div class="vgrid" id="village"></div></section>
   <p class="foot check" id="check"></p>
 </div>
 <dialog id="dlg" aria-labelledby="dt">
@@ -154,6 +154,7 @@ dialog::backdrop{background:rgba(10,16,10,.55)}
 </dialog>
 <script>
 const DATA = __DATA__;
+if (DATA.hero && document.getElementById("hero-name")) document.getElementById("hero-name").textContent = DATA.hero;
 const M = DATA.moments, PIC = DATA.pics, FACE = DATA.faces, fallback = PIC["ui:pin"] || "";
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const marks = (s) => esc(s).replace(/\[([^\]]+)\]/g, "<mark>$1</mark>");
@@ -203,7 +204,7 @@ function lines(ls) { let out = "", tags = [];
     flush();
     if (l.who === "If") out += `<div class="ifnote">${esc(l.text)}</div>`;
     else if (l.choice) out += `<div class="gb choice${hl}">${esc(l.text)}</div>`;
-    else if (FACE[l.who]) out += `<div class="gb cream${l.who === "Rowan" ? " rowan" : ""}${hl}"><img class="face" src="${PIC[FACE[l.who]]}" alt=""><div class="body"><span class="nm">${esc(l.who)}</span>${esc(l.text)}</div></div>`;
+    else if (FACE[l.who]) out += `<div class="gb cream${l.who === DATA.hero ? " hero" : ""}${hl}"><img class="face" src="${PIC[FACE[l.who]]}" alt=""><div class="body"><span class="nm">${esc(l.who)}</span>${esc(l.text)}</div></div>`;
     else if (l.who === "Book") out += `<div class="gb book${hl}">${esc(l.text)}</div>`;
     else out += `<div class="gb dark${hl}"><div class="body">${marks(l.text)}</div></div>`; }
   flush(); return out; }

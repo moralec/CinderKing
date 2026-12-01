@@ -148,26 +148,26 @@ def most_at_once(item_conds, quests, given=None):
     return len(item_conds) if best is None else best
 
 
-def words(cond, quest_names=None, flags=None):
-    """A condition in words, for the readable play (D10)."""
+def words(cond, quest_names=None, flags=None, hero="the hero"):
+    """A condition in words, for the readable play (D10). hero: the hero's name, as the game folder gives it."""
     if cond is None:
         return "Otherwise (no condition)"
     if isinstance(cond, list):
-        return "; and ".join(words(c, quest_names, flags) for c in cond)
+        return "; and ".join(words(c, quest_names, flags, hero) for c in cond)
     p = parse(cond)
     qn = lambda q: (quest_names or {}).get(q, q)
     if p[0] == "not":
-        return f"Unless: {words(cond[4:], quest_names, flags)}"
+        return f"Unless: {words(cond[4:], quest_names, flags, hero)}"
     if p[0] == "has":
-        return f"While Rowan has {p[1]} ({cond})"
+        return f"While {hero} has {p[1]} ({cond})"
     if p[0] == "used":
         return f"Once {p[1]} has been used ({cond})"
     if p[0] == "armed":
-        return "While Rowan wears a weapon (armed)"
+        return f"While {hero} wears a weapon (armed)"
     if p[0] == "hurt":
-        return "While Rowan is below full HP (hurt)"
+        return f"While {hero} is below full HP (hurt)"
     if p[0] == "gold":
-        return f"While Rowan has at least {p[1]} gold ({cond})"
+        return f"While {hero} has at least {p[1]} gold ({cond})"
     if p[0] == "chapter":
         return f"Once Chapter {p[1]} has begun ({cond})"
     if p[0] == "done":

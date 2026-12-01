@@ -10,6 +10,8 @@
 //   lift.sample.data      the data checker passes on the sample game, and fails, naming the row, on a copy with one row broken
 //   lift.sample.play      the sample game built into a temporary folder and played by keys in its own browser session, seven steps.
 //                         Waits while tools/build.mjs does not exist (due from Phase 1.2).
+//   lift.boundary.compiler  the same check on the story compiler (tools/story/*.py; design compiler-any-game, G7): a # comment and a
+//                         docstring are blanked, every other string is searched
 //   lift.compiler.gate    the byte gate (design docs/designs/compiler-any-game/design.md, G5): the Prologue compiled into a scratch
 //                         folder is the committed pack and items file, byte for byte (tools/story/tests/test_gate.py), with no old
 //                         build of the game on the machine
@@ -46,11 +48,39 @@ const ZONE_WALKS = 120;     // walks across the zone before no fight counts as a
  *  `//` inside a string is not taken for a comment (the pattern of game-v2/test/data-check.mjs, with template strings added) */
 export function blankComments(src, kind = 'js') {
   if (kind === 'json') return src;
+  if (kind === 'py') return blankPython(src);
   if (kind === 'html') return src.replace(/<!--[\s\S]*?-->/g, (c) => c.replace(/[^\n]/g, ' '));
   return src.replace(/\/\/[^\n]*|\/\*[\s\S]*?\*\/|'(?:[^'\\\n]|\\.)*'|"(?:[^"\\\n]|\\.)*"|`(?:[^`\\]|\\.)*`/g,
     (c) => (c[0] === '/' ? c.replace(/[^\n]/g, ' ') : c));
 }
-const kindOf = (file) => (file.endsWith('.html') ? 'html' : file.endsWith('.json') ? 'json' : 'js');
+/** Python: a `#` to the end of the line is blanked, and so is a docstring (a string that is the first statement of a module, a class
+ *  or a function). Both are found in the same single pass that finds strings, so a `#` inside a string is not taken for a comment.
+ *  Every other string is searched. */
+function blankPython(src) {
+  const blank = (c) => c.replace(/[^\n]/g, ' ');
+  const re = /#[^\n]*|[rRbBfFuU]{0,2}(?:"""[\s\S]*?"""|'''[\s\S]*?'''|"(?:[^"\\\n]|\\.)*"|'(?:[^'\\\n]|\\.)*')/g;
+  let out = '', last = 0;
+  for (const m of src.matchAll(re)) {
+    out += src.slice(last, m.index); last = m.index + m[0].length;
+    if (m[0][0] === '#') { out += blank(m[0]); continue; }
+    // a docstring: alone at the start of its line, and before it only the module's start, or the header of a def or a class
+    const lineStart = out.lastIndexOf('\n') + 1, alone = !out.slice(lineStart).trim();
+    const lines = out.slice(0, lineStart).split('\n').filter((l) => l.trim());
+    let doc = false;
+    if (alone && !lines.length) doc = true;
+    else if (alone && /:\s*$/.test(lines[lines.length - 1])) {
+      // walk back to the line that opens the header: every line after it must be inside its brackets
+      for (let i = lines.length - 1; i >= 0 && i >= lines.length - 12; i--) {
+        if (/^\s*(async\s+def|def|class)\b/.test(lines[i])) { const head = lines.slice(i).join('\n');
+          const depth = (t) => (t.match(/[([{]/g) || []).length - (t.match(/[)\]}]/g) || []).length;
+          doc = depth(head) === 0 && lines.slice(i, -1).every((_, k) => depth(lines.slice(i, i + k + 1).join('\n')) > 0); break; }
+      }
+    }
+    out += doc ? blank(m[0]) : m[0];
+  }
+  return out + src.slice(last);
+}
+const kindOf = (file) => (file.endsWith('.html') ? 'html' : file.endsWith('.json') ? 'json' : file.endsWith('.py') ? 'py' : 'js');
 const reEscape = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 /** the whole word, in any case; the spaces of a title match any run of spaces */
 const wordRe = (w) => new RegExp('\\b' + reEscape(w).replace(/ +/g, '\\s+') + '\\b', 'gi');
@@ -100,6 +130,14 @@ function engineFiles(root) {
   return out;
 }
 
+/** the story compiler's files the boundary check reads (design compiler-any-game, "The boundary check on the compiler"): tools/story/*.py,
+ *  not its tests and not its outputs */
+export function compilerFiles(root) {
+  const dir = path.join(root, 'tools', 'story'), out = {};
+  for (const f of fs.readdirSync(dir).sort()) if (f.endsWith('.py')) out[path.join('tools', 'story', f)] = fs.readFileSync(path.join(dir, f), 'utf8');
+  return out;
+}
+
 /** the boundary check's own cases (design, "Named test cases"), on planted text */
 function selfCheck() {
   const words = ['rowan', 'Rowan', 'chapel'];   // a hero's id and name, and a six-letter map id
@@ -113,6 +151,16 @@ function selfCheck() {
   must(!say('<!-- rowan --><p>x</p>', 'x.html').length, 'rowan in an HTML comment is reported');
   must(say("const u = 'http://x/rowan';").length, "a // inside a string was taken for a comment");
   must(!findWords({ 'x.js': "const m = 'crypt';" }, gameWordsFrom({ maps: ['crypt'] })).length, 'a five-letter map id is reported');
+  // Python (the story compiler's files): a # comment and a docstring are blanked; every other string is searched
+  must(say('x = "rowan"\n', 'x.py').length, "a planted \"rowan\" string in a Python file is not reported");
+  must(!say('x = 1  # rowan walks\n', 'x.py').length, 'rowan in a # comment is reported');
+  must(!say('"""The module: rowan."""\nimport os\n', 'x.py').length, 'rowan in a module docstring is reported');
+  must(!say('def f(a,\n      b):\n    """Rowan\n    walks."""\n    return 1\n', 'x.py').length, 'rowan in a function docstring is reported');
+  must(!say('class A:\n    \'\'\'rowan\'\'\'\n', 'x.py').length, 'rowan in a class docstring is reported');
+  must(say('x = "# rowan"\n', 'x.py').length, 'a # inside a Python string was taken for a comment');
+  must(say('def f():\n    x = 1\n    """rowan"""\n', 'x.py').length, 'a string that is not the first statement was taken for a docstring');
+  must(say('if a:\n    "rowan"\n', 'x.py').length, 'a string after an if was taken for a docstring');
+  must(say('def f():\n    """doc"""\n    return "chapel-candles-"\n', 'x.py').length, 'a game word at a - inside a Python string is not reported');
   const hits = findWords({ 'a.js': "const a = 'rowan';" }, ['rowan']);
   must(!applyAllow(hits, ['rowan, a.js, planted for the check']).left.length, 'a word on the allow-list for that file is reported');
   must(applyAllow([], ['rowan, a.js, planted for the check']).stale.length, 'an allow-list line that matches nothing is not reported as stale');
@@ -157,6 +205,27 @@ export default function (suite, ctx) {
     if (stale.length) throw new Error(`tests/boundary-allow.txt: a line matches nothing: ${stale.map((a) => `${a.word}, ${a.file}`).join('; ')}`);
     if (left.length) throw new Error(`${left.length} game word(s) in the engine: ${list(left)}`);
     return `${Object.keys(files).length} files, no game word`;
+  }, { browser: false });
+
+  suite.test('lift.boundary.compiler', 'no game name in the story compiler: CinderKing\'s and the sample game\'s words in tools/story/*.py, outside # comments and docstrings (design compiler-any-game, G7)', async () => {
+    selfCheck();
+    const files = compilerFiles(ROOT), words = [ctx.dir, SAMPLE].flatMap((g) => gameWords(g));
+    const hits = findWords(files, words);
+    const seen = new Set(), uniq = hits.filter((h) => { const k = `${h.word}|${h.file}|${h.line}`.toLowerCase(); if (seen.has(k)) return false; seen.add(k); return true; });
+    // the allow-list is the engine check's file too: only its lines for the compiler's files count here
+    const mine = (fs.existsSync(ALLOW) ? fs.readFileSync(ALLOW, 'utf8').split('\n') : []).filter((l) => l.split(',')[1] && l.split(',')[1].trim().startsWith(path.join('tools', 'story') + path.sep));
+    const { left, stale, bad } = applyAllow(uniq, mine);
+    const list = (xs) => xs.slice(0, 14).map((h) => `${h.word} at ${h.file}:${h.line}`).join('; ') + (xs.length > 14 ? `; and ${xs.length - 14} more` : '');
+    if (bad.length) throw new Error(`tests/boundary-allow.txt: a line needs word, file and reason: ${bad.map((a) => a.word || '(empty)').join(', ')}`);
+    if (stale.length) throw new Error(`tests/boundary-allow.txt: a line matches nothing: ${stale.map((a) => `${a.word}, ${a.file}`).join('; ')}`);
+    if (left.length) throw new Error(`${left.length} game word(s) in the story compiler: ${list(left)}`);
+    // a planted name in a scratch copy of the emitter is reported; in a comment or a docstring it is not
+    const E = path.join('tools', 'story', 'emit_engine.py'), src = files[E];
+    const planted = (text) => findWords({ [E]: src + text }, words).length;
+    if (!planted('\nPLANTED = "rowan"\n')) throw new Error('a planted "rowan" string in a copy of emit_engine.py is not reported');
+    if (planted('\n# rowan\n') || planted('\ndef planted():\n    """rowan"""\n')) throw new Error('rowan in a # comment or a docstring of a copy of emit_engine.py is reported');
+    if (!planted('\nPLANTED = "# rowan"\n')) throw new Error('"# rowan" inside a string of a copy of emit_engine.py is not reported');
+    return `${Object.keys(files).length} files, ${words.length} words of two games, no game word, no allow-list line`;
   }, { browser: false });
 
   for (const [, file] of KEPT) suite.test(`lift.saves.${savesName(file)}`, `kept save ${file}: readSave drops nothing and gives the file's state (design "Kept saves")`, async () => {

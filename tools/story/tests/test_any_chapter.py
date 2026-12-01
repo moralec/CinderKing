@@ -227,11 +227,19 @@ class Sample(Tmp):
         shutil.copytree(helpers.SAMPLE_SOURCES, root)
         return root
 
+    def bare(self):
+        """A scratch copy of the sample's sources whose sheet has no `staging` at all (since phase 5 the sample's own sheet
+        has one key of it, `start`; phase 7 fills it out)."""
+        root = self.scratch()
+        change(os.path.join(root, "story", "sheets", "S.json"), lambda d: d.pop("staging", None))
+        return root
+
     def test_chapter_none(self):
-        """chapter.none: the sample's sheet, which has no `staging`, compiles with no KeyError to a pack with empty lists,
+        """chapter.none: the sample's sheet with no `staging` compiles with no KeyError to a pack with empty lists,
         "start": [] and its chapter id as the title, and the report warns that the setup has no title."""
-        self.assertNotIn("staging", load(os.path.join(helpers.SAMPLE_SOURCES, "story", "sheets", "S.json")))
-        r, said, out = self.compile()
+        root = self.bare()
+        self.assertNotIn("staging", load(os.path.join(root, "story", "sheets", "S.json")))
+        r, said, out = self.compile(root)
         self.assertEqual(r.returncode, 0, said)
         self.assertNotIn("KeyError", said)
         pack = load(os.path.join(out, "S.json"))
@@ -252,11 +260,11 @@ class Sample(Tmp):
 
     def test_chapter_empty(self):
         """chapter.empty: a sheet whose `staging` is {} compiles to the same pack."""
-        r, said, out = self.compile()
+        root = self.bare()
+        r, said, out = self.compile(root)
         self.assertEqual(r.returncode, 0, said)
         with open(os.path.join(out, "S.json"), "rb") as f:
             none = f.read()
-        root = self.scratch()
         change(os.path.join(root, "story", "sheets", "S.json"), lambda d: d.update(staging={}))
         r, said, out = self.compile(root)
         self.assertEqual(r.returncode, 0, said)

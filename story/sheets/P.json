@@ -1112,7 +1112,8 @@
    "file": "story/drafts/KETTLE-CELLAR.md",
    "map": "kettle-cellar",
    "while": "stage:cellar-rats:1",
-   "backdrop": "cellar"
+   "backdrop": "cellar",
+   "id_prefix": "cellar-"
   },
   "places": [
    {
@@ -1497,7 +1498,6 @@
   },
   "thoughts": {
    "//": "Rowan's own lines show his face (the author, 28 Nov: \"every time certain self reflection appears it should include his face\"): the pack's narration pages that are his thoughts are said as Rowan; `roads`: the roads' lines too",
-   "who": "rowan",
    "mood": "calm",
    "roads": true,
    "lines": [
@@ -1552,7 +1552,7 @@
     ]
    }
   },
-  "chapel": {
+  "shrine": {
    "//": "the chapel of Aurelan (the author, 30 Nov: \"the place to put the candle he got ... he gets healed and a boost of XP\"; approved 30 Nov): its things' words; `candles` is the candle rack, three states from the same file",
    "file": "story/drafts/CHAPEL.md",
    "at": {
@@ -1562,6 +1562,7 @@
     "chapel-board": "chapel#board"
    },
    "candles": {
+    "id": "chapel-candles",
     "at": "chapel#candles",
     "item": "candle-stub",
     "flag": "candle-lit",

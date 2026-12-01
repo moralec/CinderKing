@@ -2,7 +2,7 @@
  "sheet": 3,
  "chapter": "S",
  "script": "story/SAMPLE-SCRIPT.md",
- "note": "The sample game's one chapter (design compiler-any-game, \"The sample game's sources\"). One scene, and no `staging` part at all: every key of the setup takes its default.",
+ "note": "The sample game's one chapter (design compiler-any-game, \"The sample game's sources\"). One scene. Its `staging` holds one key only, `start`: one line said by the hero; every other key of the setup takes its default.",
  "scenes": [
   {
    "scene": 1,
@@ -44,5 +44,17 @@
     }
    }
   }
- ]
+ ],
+ "staging": {
+  "start": [
+   {
+    "//": "the one line of the start script; its words are a quote of the script's opening, above its first scene",
+    "say": [
+     "The keeper sent for me. She will be at her desk."
+    ],
+    "who": "tamsin",
+    "mood": "calm"
+   }
+  ]
+ }
 }

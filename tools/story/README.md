@@ -82,10 +82,10 @@ unknown key is an error.
 | `patches`, `lights` | map patches; overlays by map and condition | `[]` |
 | `doors` | a closed door's line, by `map#door` or `*` | `{}` |
 | `items` | the chapter's new items: item type, icon | `{}` |
-| `signs`, `scenery`, `looks`, `library`, `chapel` | `{"file", "at": {thing id: "map#spot"}}`: a signs draft and where its things stand (`library` also `shelves`, `chapel` also `candles`) | not there |
-| `cellar` | `{"file", "map", "while", "backdrop"}`: the one searches draft | not there |
+| `signs`, `scenery`, `looks`, `library`, `shrine` | `{"file", "at": {thing id: "map#spot"}}`: a signs draft and where its things stand (`library` also `shelves`; `shrine` also `candles`: `{"id", "at", "item", "flag", "xp"}`, a candle rack whose three states are the draft's `## <id>-before`, `-light` and `-after`) | not there |
+| `cellar` | `{"file", "map", "while", "backdrop", "id_prefix"}`: the one searches draft; the ids of its things and of its trigger start with `id_prefix` | not there |
 | `containers`, `keepsakes`, `follow-ups`, `observations`, `voice`, `talks`, `tips` | `{"file"}`: one draft each (`keepsakes` also `map`) | not there |
-| `thoughts` | `{"who", "mood", "roads", "lines"}`: the hero's voice | not there |
+| `thoughts` | `{"mood", "roads", "lines"}`: the hero's voice | not there |
 
 Three things are written in a way of their own:
 
@@ -95,6 +95,11 @@ Three things are written in a way of their own:
 *   **The quest a scene gives.** `{"quest-of": 7}` is the quest that scene 7's `gives_quest` turns on.
 *   **Notes.** A `"//"` string is a note beside an entry. It is allowed in any object of the setup and is skipped wherever
     the setup is read.
+
+**No game's name is in the compiler.** The hero is the game folder's (`data/cast.json` `hero.id`, `data/game.json`
+`start.hero.name`): a thought is said by that id, whatever the game. In the talks draft the hero's own line is the field
+`- hero: <mood> | <words>`; a field the draft does not have stops the compile and names the line. The suite's
+`lift.boundary.compiler` reads `tools/story/*.py` for both games' words (comments and docstrings left out).
 
 ### `notes`
 
