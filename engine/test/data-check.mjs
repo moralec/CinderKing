@@ -15,6 +15,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { loadContent, loadMap, resolve } from '../core/content.js';
 import { SAVE_VERSION } from '../core/store.js';
+import { SCHEMA_CONFIG } from '../core/schema-check.js';
 
 const ENGINE = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const argv = process.argv.slice(2);
@@ -48,7 +49,9 @@ const SCHEMA_OBJECTS = (() => { try { const o = JSON.parse(fs.readFileSync(SCHEM
 if (!SCHEMA_OBJECTS) { console.log(`FAIL ${SCHEMA_FILE} is missing or has no "objects": it says which kinds of map object the engine knows`); process.exit(1); }
 // the whole schema file, for the loader's check (core/schema-check.js); --strict: a warning of that check fails
 const SCHEMA = JSON.parse(fs.readFileSync(SCHEMA_FILE, 'utf8'));
-const STRICT = argv.includes('--strict');
+// the engine stops the load on any schema warning when SCHEMA_CHECK is 'error' (R2b), so the check fails on them too; --strict
+// forces it in 'warn' mode
+const STRICT = argv.includes('--strict') || SCHEMA_CONFIG.SCHEMA_CHECK === 'error';
 // The engine's own pictures (config.js, pages/hud.js): not needed in a game folder.
 const ENGINE_PICS = (p) => p.startsWith('assets/fonts/') || ['heart', 'star', 'pin', 'coin'].some((ic) => p === `assets/ui/${ic}.png`);
 
@@ -163,7 +166,7 @@ if (!content) finish();
 console.log('loadContent: ok (' + Object.keys(content.items).length + ' items, pack ' + content.pack.chapter + ')');
 for (const w of content.warnings || []) {
   console.log(`warn: ${w.file}: ${w.path}: ${w.what}`);
-  if (STRICT) check(false, `${w.file}: ${w.path}: ${w.what} (against core/schema.json; --strict)`, ROW.pack);
+  if (STRICT) check(false, `${w.file}: ${w.path}: ${w.what} (against core/schema.json; the engine refuses to load it)`, ROW.pack);
 }
 const HERO = content.cast.hero.id;
 

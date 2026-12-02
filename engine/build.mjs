@@ -4,7 +4,7 @@
 //   node engine/build.mjs --content <game folder> --out <dir>   (or tools/build.mjs, the same)  a folder that runs from any static server:
 //        <dir>/index.html, <dir>/index-bundle.html (the bundle page, titled from the game's data/game.json),
 //        <dir>/dist/game.js (the engine, one IIFE, global name "Game"), <dir>/vendor/, <dir>/assets/, <dir>/data/
-//   node engine/build.mjs --content <game folder> --bundle-only [--out <dir>]
+//   node engine/build.mjs [--content <game folder>] --bundle-only [--out <dir>]   (no game folder needed with --out)
 //        writes only <dir>/dist/game.js (<dir> defaults to the game folder)
 //
 // The engine is the folder this file is in (so a copy of the engine folder builds itself). Its own pictures (the fonts and four HUD icons) are copied first, then the game
@@ -51,8 +51,15 @@ const escapeHtml = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;')
 
 function main() {
   const o = args(process.argv.slice(2));
+  // the bundle is the engine's code alone: --bundle-only with --out needs no game folder (`npm run bundle` in engine/)
+  if (o.bundleOnly && o.out && !o.content && !o.help) {
+    const file = path.join(path.resolve(o.out), 'dist', 'game.js');
+    bundle(file);
+    console.log(`build: ${path.relative(process.cwd(), file) || file}`);
+    return;
+  }
   if (o.help || !o.content) {
-    console.log('usage: node build.mjs --content <game folder> --out <dir>\n       node build.mjs --content <game folder> --bundle-only [--out <dir>]');
+    console.log('usage: node build.mjs --content <game folder> --out <dir>\n       node build.mjs [--content <game folder>] --bundle-only [--out <dir>]');
     process.exit(o.help ? 0 : 2);
   }
   const content = path.resolve(o.content);

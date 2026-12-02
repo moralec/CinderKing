@@ -1,6 +1,6 @@
 // step 934 (test/data-check.mjs: the schema check's warnings): node plans/v2-schema-check/tests/step-934.mjs (build folder)
 // On the sample game: no `warn:` line and exit 0, with and without --strict. On a copy whose pack has an unknown verb: a `warn:`
-// line naming the pack file and the path, exit 0; with --strict, exit 1.
+// line naming the pack file and the path; exit 0 when the engine's SCHEMA_CHECK is 'warn', 1 when it is 'error'; with --strict, exit 1.
 import fs from 'node:fs'; import os from 'node:os'; import path from 'node:path'; import { spawnSync } from 'node:child_process';
 let failed = 0; const must = (ok, msg) => { if (!ok) { failed++; console.log(`FAIL step-934: ${msg}`); } };
 const run = (content, ...more) => spawnSync(process.execPath, ['test/data-check.mjs', '--content', content, ...more], { encoding: 'utf8' });
@@ -18,8 +18,11 @@ try {
   const pf = path.join(tmp, FILE), pack = JSON.parse(fs.readFileSync(pf, 'utf8'));
   pack.start = [{ dance: 'jig' }].concat(pack.start || []);
   fs.writeFileSync(pf, JSON.stringify(pack));
-  const b = run(tmp);
-  must(b.status === 0, `a warning fails the check without --strict (exit ${b.status})`);
+  // without --strict the check follows the engine's SCHEMA_CHECK (core/schema-check.js): 'warn' passes, 'error' (since R2b, step 935)
+  // fails, because the engine then refuses to load the pack (final review of the second refactor, finding 2)
+  const { SCHEMA_CONFIG } = await import(new URL('file://' + path.resolve('core/schema-check.js')).href);
+  const b = run(tmp), want = SCHEMA_CONFIG.SCHEMA_CHECK === 'error' ? 1 : 0;
+  must(b.status === want, `without --strict and SCHEMA_CHECK '${SCHEMA_CONFIG.SCHEMA_CHECK}', a warning should exit ${want} (exit ${b.status})`);
   must(warns(b).length === 1 && warns(b)[0].includes(FILE) && warns(b)[0].includes('start[0]') && warns(b)[0].includes('dance'),
     `want one warn: line naming ${FILE}, start[0] and dance: ${JSON.stringify(warns(b))}`);
   const c = run(tmp, '--strict');
