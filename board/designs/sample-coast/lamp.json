@@ -1,0 +1,11 @@
+{"size": [10, 8], "areas": [
+ {"cells": [0,0,9,7], "col": "#e6e0c8", "what": "wall tops"},
+ {"cells": [1,2,8,6], "col": "#b07840", "what": "floor"},
+ {"cells": [1,1,8,1], "col": "#e6e0c8", "what": "back wall face"},
+ {"cells": [1,1,3,1], "col": "#90c8e0", "edge": true, "what": "window, west"},
+ {"cells": [6,1,8,1], "col": "#90c8e0", "edge": true, "what": "window, east"},
+ {"cells": [4,1,5,3], "col": "#e0b030", "edge": true, "what": "the great lamp"},
+ {"cells": [7,5,8,6], "col": "#808080", "edge": true, "what": "stair top"},
+ {"cells": [1,6,1,6], "col": "#c06020", "edge": true, "what": "oil cans"},
+ {"cells": [8,2,8,2], "col": "#a06030", "edge": true, "what": "tool rack"}
+]}
