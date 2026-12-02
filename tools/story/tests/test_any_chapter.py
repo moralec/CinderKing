@@ -282,7 +282,7 @@ class Sample(Tmp):
             self.assertEqual(f.read(), none)
 
     def test_chapter_content(self):
-        """chapter.content: the sample's sheet naming pella-thrushcombe is refused, though she is in game-v2/data/cast.json:
+        """chapter.content: the sample's sheet naming pella-thrushcombe is refused, though she is in cinderking/data/cast.json:
         the lists come from --content."""
         self.assertIn("pella-thrushcombe", load(os.path.join(helpers.CONTENT, "data", "cast.json"))["people"])
         root = self.scratch()

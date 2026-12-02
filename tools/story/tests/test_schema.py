@@ -1,5 +1,5 @@
 """The schema file (design compiler-any-game, phase 6, G12): what the engine understands is written once, in
-game-v2/core/schema.json (commands with their fields, conditions, triggers, objects, pages), and the compiler reads it from
+engine/core/schema.json (commands with their fields, conditions, triggers, objects, pages), and the compiler reads it from
 that one path. The scratch tree of these tests is a copy of the compiler's own files beside a scratch copy of the schema
 file, so that the file can be moved away or changed."""
 import glob
@@ -44,7 +44,7 @@ class TheFile(unittest.TestCase):
 
     def test_load_schema(self):
         d, where = EE.load_schema()
-        self.assertEqual(where, os.path.join("game-v2", "core", "schema.json"))
+        self.assertEqual(where, os.path.join("engine", "core", "schema.json"))
         self.assertEqual(d, load(SCHEMA))
 
     def test_none_left(self):
@@ -73,7 +73,7 @@ class TheFile(unittest.TestCase):
 
 
 class ScratchTools(unittest.TestCase):
-    """A scratch tree: <tmp>/tools/story/ (the compiler's own files) and <tmp>/game-v2/core/schema.json (a copy)."""
+    """A scratch tree: <tmp>/tools/story/ (the compiler's own files) and <tmp>/engine/core/schema.json (a copy)."""
     def setUp(self):
         self._tmp = tempfile.TemporaryDirectory()
         self.addCleanup(self._tmp.cleanup)
@@ -82,7 +82,7 @@ class ScratchTools(unittest.TestCase):
         os.makedirs(self.tools)
         for path in glob.glob(os.path.join(helpers.STORY, "*.py")) + glob.glob(os.path.join(helpers.STORY, "*.html")):
             shutil.copy(path, self.tools)
-        self.schema = os.path.join(self.tmp, "game-v2", "core", "schema.json")
+        self.schema = os.path.join(self.tmp, "engine", "core", "schema.json")
         os.makedirs(os.path.dirname(self.schema))
         shutil.copy(SCHEMA, self.schema)
         self.root = helpers.ROOT
@@ -114,7 +114,7 @@ class ScratchTools(unittest.TestCase):
         self.assertEqual(r.returncode, 0, said)
         self.assertEqual(test_gate.differing(self.out), [])
         with open(os.path.join(self.out, "emit-engine-report.md"), encoding="utf-8") as f:
-            self.assertIn("- Schema (what the engine understands): `game-v2/core/schema.json`", f.read())
+            self.assertIn("- Schema (what the engine understands): `engine/core/schema.json`", f.read())
 
     def test_path(self):
         """schema.path: with the file moved away, the compile stops and names the one path."""

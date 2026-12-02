@@ -1,5 +1,5 @@
 """Shared paths and helpers of the story compiler's tests. Everything a test reads is in the repository: the game's own
-folder (game-v2), the sample game (game-v2/test/sample-game, its sources in tests/sample-game), the drafts and the sheet."""
+folder (cinderking), the engine (engine), the sample game (engine/test/sample-game, its sources in tests/sample-game), the drafts and the sheet."""
 import os
 import shutil
 import subprocess
@@ -11,7 +11,7 @@ STORY = os.path.dirname(TESTS)
 ROOT = os.path.dirname(os.path.dirname(STORY))
 sys.path.insert(0, STORY)
 
-ENGINE = os.path.join(ROOT, "game-v2")                            # the engine (core/, test/data-check.mjs)
+ENGINE = os.path.join(ROOT, "engine")                             # the engine (core/, test/data-check.mjs)
 CONTENT = os.path.join(ROOT, "cinderking")                        # CinderKing's game folder (data/, assets/)
 SAMPLE = os.path.join(ENGINE, "test", "sample-game")              # the sample game's game folder
 SAMPLE_SOURCES = os.path.join(TESTS, "sample-game")               # the sample game's sources (story/)

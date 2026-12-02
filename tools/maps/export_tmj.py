@@ -3,7 +3,7 @@
 
     python3 -I tools/maps/export_tmj.py <run dir> --places tools/maps/places/<id>.json --out <game root>
 
-Writes, under the game root (the shape of game-v2/):
+Writes, under the game root (the shape of a game folder, cinderking/):
 
     data/maps/<id>.tmj         Tiled JSON 1.10: image layer "ground" (the run's result.png, whole), tile layer "walk"
                                (1 walk, 2 solid, 3 water, 4 door; never drawn), image layer "over" (the run's over.png),

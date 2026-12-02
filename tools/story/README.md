@@ -14,7 +14,7 @@ python3 tools/story/compile.py <chapter> --out <dir> --content <game folder>
         [--root <game sources>] [--maps <folder>]... [--saves <folder>] [--sheet <file>]
 
 python3 tools/story/compile.py P --content cinderking --out <dir>
-python3 tools/story/compile.py S --root tools/story/tests/sample-game --content game-v2/test/sample-game --out <dir>
+python3 tools/story/compile.py S --root tools/story/tests/sample-game --content engine/test/sample-game --out <dir>
 ```
 
 | Option | What it is | Default |
@@ -52,7 +52,7 @@ It writes into `--out`: `<chapter>.json` (the pack), `items.<chapter>.json` (the
  <content>/<file of each other listed pack>               for the lost-id check
  <content>/dev/book-pics/*.png        a book's pictures, when the folder exists
 
- game-v2/core/schema.json             the engine's schema file: what the engine understands (found from this tool's place)
+ engine/core/schema.json              the engine's schema file: what the engine understands (found from this tool's place)
 ```
 
 `sources.py` (the class `Sources`) is the one place that asks the game folder: is there such a person, item, monster or
@@ -183,7 +183,7 @@ author says so; the kept save is then made again.
 
 ## What the engine understands: the schema file
 
-`game-v2/core/schema.json`, the engine's, found from this tool's own place (one path; the compile stops when the file is
+`engine/core/schema.json`, the engine's, found from this tool's own place (one path; the compile stops when the file is
 missing). Five parts:
 
 | Part | Holds |
@@ -231,7 +231,7 @@ chapter starts, for ever (the engine has no verb to clear a flag). The first pac
 
 *   **Nothing new sets it.** An earlier chapter's content does, with `set-flag` (the Prologue's east gate sets
     `left-for-thornwood` after the Chapter 1 cover). The flag must be in `story/flags.json`. The data checker
-    (`game-v2/test/data-check.mjs`) refuses a `begins` on the first pack, a later pack without one, and a flag that no
+    (`engine/test/data-check.mjs`) refuses a `begins` on the first pack, a later pack without one, and a flag that no
     earlier pack lists and sets.
 *   **The mark.** The compiler adds the flag to every entry of the later pack that has a condition to carry it, so that
     nothing of the chapter shows before it begins:
@@ -282,7 +282,7 @@ The compile installs nothing. The byte gate compares with the installed files.
 cd tools/story/tests && python3 -m unittest             # all of them
 cd tools/story/tests && python3 -m unittest test_gate   # the byte gate
 python3 tools/story/tests/stub.py <scratch>             # the stub Chapter 1: build its tree, compile, install
-node tools/story/tests/load_packs.mjs game-v2 <scratch>/content   # both packs through the engine's own loader
+node tools/story/tests/load_packs.mjs engine <scratch>/content   # both packs through the engine's own loader
 ```
 
 *   **The mark and the stops** (`test_begins.py`): the mark function on a hand-made pack with entries of every list, and each
@@ -290,7 +290,7 @@ node tools/story/tests/load_packs.mjs game-v2 <scratch>/content   # both packs t
 *   **The byte gate** (`test_gate.py`): the Prologue compiled into a scratch folder is the committed
     `cinderking/data/story/P.json` and `items.P.json`, byte for byte, with `HOME` set to an empty folder. The suite runs it as
     `lift.compiler.gate`, and all the unit tests as `lift.compiler.unit`.
-*   **The sample game** (`tests/sample-game/story/`): the sources of the small game in `game-v2/test/sample-game`. Its sheet
+*   **The sample game** (`tests/sample-game/story/`): the sources of the small game in `engine/test/sample-game`. Its sheet
     has no `staging`.
 *   **The stub Chapter 1** (`tests/data/stub-c1/`, `tests/stub.py`): a small second chapter for CinderKing, compiled in a
     scratch tree beside the Prologue's committed pack. It is a test fixture and is never installed in the game.

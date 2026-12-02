@@ -3,7 +3,7 @@
 Forms: chapter-N, done:<quest>, active:<quest>, stage:<quest>:<n>, stage:<quest>:<a>-<b>, and plain flags; engine v2
 adds not:<condition>, has:<item>, used:<id>, armed and gold:<n>. A plain flag must be in story/flags.json (with what
 sets it) or be set by an events.set-flag in the sheet, so a typo fails. evaluate() answers a condition against an engine
-state exactly as game-v2/core/cond.js does; tools/story/tests/cond-vectors.json holds the cases both must pass.
+state exactly as engine/core/cond.js does; tools/story/tests/cond-vectors.json holds the cases both must pass.
 """
 import difflib
 import itertools
@@ -181,7 +181,7 @@ def words(cond, quest_names=None, flags=None, hero="the hero"):
     return f"Once {p[1]}" + (f": {what}" if what else "")
 
 
-# --- the engine's answer (game-v2/core/cond.js), for the shared vectors ------------------------------------------
+# --- the engine's answer (engine/core/cond.js), for the shared vectors ------------------------------------------
 
 def evaluate(when, state, quests=None):
     """True when `when` (None, a condition, or a list that must all hold) holds in an engine state

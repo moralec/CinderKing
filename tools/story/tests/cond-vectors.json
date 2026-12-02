@@ -1,5 +1,5 @@
 {
- "note": "Shared cases for the condition checker (engine v2 DESIGN 5.1): run by game-v2/core/cond.js (Node) and tools/story/conds.py (Python) so they cannot drift. states: named states; quests: the pack's quests; cases: a state name, a when (string, list or null) and the answer; bad: strings that must throw.",
+ "note": "Shared cases for the condition checker (engine v2 DESIGN 5.1): run by engine/core/cond.js (Node) and tools/story/conds.py (Python) so they cannot drift. states: named states; quests: the pack's quests; cases: a state name, a when (string, list or null) and the answer; bad: strings that must throw.",
  "states": {
   "base": {
    "flags": [

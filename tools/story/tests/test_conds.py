@@ -79,7 +79,7 @@ class States(unittest.TestCase):
 
 
 class Vectors(unittest.TestCase):
-    """The shared cases (cond-vectors.json) that game-v2/core/cond.js also runs: the engine and the compiler agree."""
+    """The shared cases (cond-vectors.json) that engine/core/cond.js also runs: the engine and the compiler agree."""
     @classmethod
     def setUpClass(cls):
         import json, os

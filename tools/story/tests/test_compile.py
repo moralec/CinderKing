@@ -1,6 +1,6 @@
 """compile.py: string classes and the error format (D2, D12), coverage, conditions, ids and the old box's warnings, on the
 Prologue's own sheet (story/sheets/P.json) with one thing changed at a time. What the game has is asked of
-sources.Sources over game-v2/data and story/quests.json."""
+sources.Sources over cinderking/data and story/quests.json."""
 import copy
 import json
 import os

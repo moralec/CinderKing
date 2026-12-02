@@ -36,7 +36,7 @@ PACK_KEYS = ["pack", "chapter", "title", "from", "flags", "start", "places", "ta
 
 # What the engine understands (the verbs of a script and their fields, the condition forms, the trigger kinds, the map object
 # kinds, the pages) is written once, in the engine's schema file; load_schema() reads it. One path, found from this tool's place.
-SCHEMA = os.path.join(ROOT, "game-v2", "core", "schema.json")
+SCHEMA = os.path.join(ROOT, "engine", "core", "schema.json")
 SCHEMA_PARTS = ("commands", "conditions", "triggers", "objects", "pages")
 # the keepsakes table's Title column (counted from 0; the 12th, after the id): a container's loot screen title (behaviour-pieces D4)
 KS_TITLE = 11
@@ -2149,7 +2149,7 @@ def _scripts(pack):
     for i, t in enumerate(pack.get("triggers") or []):
         if t.get("do"):
             out.append((f"triggers[{i}].do", t["do"]))
-    # a gate's `do` runs when the hero walks into the closed exit (game-v2/systems/walk.js gateSteps; design schema-check, review 1.2)
+    # a gate's `do` runs when the hero walks into the closed exit (engine/systems/walk.js gateSteps; design schema-check, review 1.2)
     for i, g in enumerate(pack.get("gates") or []):
         if g.get("do"):
             out.append((f"gates[{i}].do", g["do"]))

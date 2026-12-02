@@ -35,7 +35,7 @@ def load(path):
 class Pack(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.build = helpers.sources()       # what the game has: game-v2/data and story/quests.json
+        cls.build = helpers.sources()       # what the game has: cinderking/data and story/quests.json
         cls.sheet = load(SHEET_P)
         cls.script = C.load_script(helpers.ROOT, cls.sheet)        # the script, and story/BOOKS.md beside it
         cls.titles = [t["title"] for t in load(os.path.join(helpers.ROOT, "story", "titles.json"))["titles"]]
