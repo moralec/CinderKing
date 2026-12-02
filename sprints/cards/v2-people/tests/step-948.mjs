@@ -26,13 +26,14 @@ try {
   const g = check(copy(good));
   must(g.ok, `the keeper wandering in "nook", face keep, with cast.json wander: passes (${g.out.split('\n').filter((l) => l.startsWith('FAIL')).join(' | ')})`);
   must(check(copy((f) => { f.pack.places[0].face = 'hero'; })).ok, 'face "hero" with no walk and no cast wander: passes');
-  const PLACE = /places\.0 \(keeper-wren at sample-hall#keeper\)/;
+  // since R5 the sample game has two packs, merged later-first, so the keeper's place index is not 0: any index
+  const PLACE = /places\.\d+ \(keeper-wren at sample-hall#keeper\)/;
   const breaks = [
     ['a face not in the schema', (f) => { good(f); f.pack.places[0].face = 'sideways'; }, PLACE, /face "sideways"/],
     ['a walk that is not an object', (f) => { good(f); f.pack.places[0].walk = 'nook'; }, PLACE, /walk/],
     ['a walk with another key', (f) => { good(f); f.pack.places[0].walk = { wander: 'nook', speed: 2 }; }, PLACE, /walk/],
     ['a zone the map has not', (f) => { good(f); f.pack.places[0].walk = { wander: 'nowhere' }; }, PLACE, /"nowhere" is not a zone of the map sample-hall/],
-    ['a zone an encounter reads', (f) => { good(f); f.pack.places[0].at = 'sample-yard#parcel'; f.pack.places[0].walk = { wander: 'tide-pools' }; }, /places\.0 \(keeper-wren at sample-yard#parcel\)/, /encounters/],
+    ['a zone an encounter reads', (f) => { good(f); f.pack.places[0].at = 'sample-yard#parcel'; f.pack.places[0].walk = { wander: 'tide-pools' }; }, /places\.\d+ \(keeper-wren at sample-yard#parcel\)/, /encounters/],
     ['a wanderer with no cast wander', (f) => { good(f); delete f.cast.wander; }, PLACE, /cast\.json wander/],
     ['a cast wander with min over max', (f) => { good(f); f.cast.wander = { pause_ms: [2000, 800] }; }, PLACE, /pause_ms/],
     ['a cast wander with one number', (f) => { f.cast.wander = { pause_ms: [800] }; }, /cast\.json wander/, /pause_ms/],

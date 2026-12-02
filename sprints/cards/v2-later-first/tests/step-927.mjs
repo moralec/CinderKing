@@ -24,7 +24,9 @@ try {
   // ---- one-pack: with one pack, content.pack is the pack file, for the sample game and for this build's own
   const sGame = rd(SAMPLE, 'data/game.json'), sPack = rd(SAMPLE, sGame.packs[0].file);
   const own = rd('.', 'data/game.json'), P = rd('.', own.packs[0].file);
-  must(same((await C.loadContent(files(SAMPLE))).pack, sPack), 'one-pack: with one pack the sample game\'s content.pack is its pack file, unchanged');
+  // since R5 (design sample-chapter-2) the sample game has two packs (S, S2): the one-pack check reads its game.json with the first only
+  const sOne = { ...copy(sGame), packs: [sGame.packs[0]] };
+  must(same((await C.loadContent(files(SAMPLE, { 'data/game.json': sOne }))).pack, sPack), 'one-pack: with one pack the sample game\'s content.pack is its pack file, unchanged');
   must(same((await C.loadContent(files('.'))).pack, P), `one-pack: with one pack content.pack is ${own.packs[0].file}, unchanged`);
 
   // ---- the sample game with a second and a third pack made here. Pack A is the sample's pack with one entry more in each first-true
