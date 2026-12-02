@@ -142,6 +142,10 @@ fight on) or `open`.
 *   The declaration does not say how a quest starts. Content turns it on: a `quest ... on` command in the setup's `start` or
     in a trigger, or a scene's `gives_quest`.
 *   A quest a scene names and nobody declares stops the compile.
+*   In the sheet, a talk step may say `"sets": "<flag>"` (scene `quests.<id>.steps.<n>`): the talk sets that flag of
+    `story/flags.json` with `set-flag`, after its reward and before the quest moves on. The talk that ends a chapter sets
+    the flag the next pack `begins` on (design sample-chapter-2, D4: Solarus's `game:set_value` in the event's own script).
+    On another kind of step, or with a flag `story/flags.json` does not have, it stops the compile.
 
 ## Thing kinds
 

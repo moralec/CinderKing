@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
-"""write_tmj.py: write the sample game's two coast maps (game-v2/test/sample-game/data/maps/sample-hall.tmj, sample-yard.tmj) from
-the walk grids marked on the paintings (hall-walk.txt, yard-walk.txt: '.' walk 1, '#' wall 2, 'D' door 4) and the places below.
+"""write_tmj.py: write the sample game's three maps (game-v2/test/sample-game/data/maps/sample-hall.tmj, sample-yard.tmj and, for
+chapter 2, sample-lamp.tmj) from the walk grids marked on the paintings (hall-walk.txt, yard-walk.txt, lamp-walk.txt: '.' walk 1,
+'#' wall 2, 'D' door 4) and the places below.
 The shape is the old files' (Tiled 1.10 JSON, 16 px cells, a ground picture layer, a hidden walk layer, a places object layer)."""
 import json, os
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -42,11 +43,21 @@ def zone(name, x0, y0, x1, y1, i):
 MAPDEFS = {
     # the front door waits until Tamsin has heard the keeper out (R3: stage 0 is "the keeper sent for me")
     'sample-hall': ("The keeper's room", [door(7, 10, '7,9', 'sample-yard#door', 1, until='not:stage:sample-errand:0', shut='see-keeper'),
-                                          spot('start', 7, 8, 2), spot('keeper', 4, 5, 3)]),
+                                          spot('start', 7, 8, 2), spot('keeper', 4, 5, 3),
+                                          # the iron stair up to the lamp room waits for chapter 2 (design sample-chapter-2, D2): a way on
+                                          # an old map shut until a later chapter's flag
+                                          door(11, 4, '11,5', 'sample-lamp#stairs', 4, name='stairs', until='parcel-delivered',
+                                               shut='lamp-stairs')]),
     # the tide pools (the fight zone) are the rock shelf west of the boulders; the path from the door to the beach (the parcel) and the
     # chest never cross it
     'sample-yard': ('The shore', [door(4, 3, '4,4', 'sample-hall#door', 1), spot('chest', 12, 3, 2), zone('tide-pools', 1, 6, 5, 8, 3),
-                                  spot('parcel', 10, 7, 4)]),
+                                  spot('parcel', 10, 7, 4),
+                                  # chapter 2's oil flask, beside the boat and off the tide pools (design sample-chapter-2, D3)
+                                  spot('flask', 7, 3, 5)]),
+    # chapter 2's lamp room at the top of the tower (design sample-chapter-2, D3, D6): the stair back down, the keeper by the lamp, the
+    # locker under the west window
+    'sample-lamp': ('The lamp room', [door(7, 6, '6,6', 'sample-hall#stairs', 1, name='stairs'), spot('keeper', 5, 4, 2),
+                                      spot('locker', 1, 2, 3)]),
 }
 
 for mid, (name, objs) in MAPDEFS.items():

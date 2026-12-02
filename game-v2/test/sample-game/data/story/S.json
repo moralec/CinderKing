@@ -8,7 +8,8 @@
   "vocab": 1
  },
  "flags": [
-  "searched-sample-chest"
+  "searched-sample-chest",
+  "parcel-delivered"
  ],
  "start": [
   {
@@ -43,6 +44,9 @@
       "give": [],
       "gold": 5,
       "xp": 20
+     },
+     {
+      "set-flag": "parcel-delivered"
      },
      {
       "quest": "sample-errand",

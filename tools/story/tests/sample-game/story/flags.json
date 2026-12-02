@@ -4,6 +4,14 @@
   "searched-sample-chest": {
    "set_by": {"sheet": "S: the sea chest, the first time it is searched"},
    "what": "the hero has looked into the sea chest"
+  },
+  "parcel-delivered": {
+   "set_by": {"sheet": "S: Keeper Wren's last talk of the errand (the step's `sets`)"},
+   "what": "Keeper Wren has her parcel: chapter 1 is over, and the pack S2 (The Dark Lamp) begins on this flag"
+  },
+  "searched-lamp-locker": {
+   "set_by": {"sheet": "S2: the lamp-room locker, the first time it is searched"},
+   "what": "the hero has looked into the locker in the lamp room"
   }
  }
 }

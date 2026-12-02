@@ -11,6 +11,17 @@
    "quest": true,
    "use_note": "Wren's parcel. She is waiting for it in the lighthouse.",
    "story": "Brown paper, tied twice with string, the knot sealed with a drop of wax."
+  },
+  {
+   "id": "oil-flask",
+   "name": "Oil Flask",
+   "kind": "note",
+   "icon": "ui:bottle",
+   "desc": "A tin flask of lamp oil, for Keeper Wren's lamp.",
+   "read": "Lamp oil. Keep from flame.",
+   "quest": true,
+   "use_note": "Wren's oil flask. She is waiting for it in the lamp room.",
+   "story": "Dented tin with a cork stopper, the oil inside thin and clear as water."
   }
  ]
 }

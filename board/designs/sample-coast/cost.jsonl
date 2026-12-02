@@ -2,3 +2,5 @@
 {"ts": "2026-12-01T13:34:57", "file": "hall-t1.png", "model": "google/gemini-3.1-flash-image", "refs": ["hall-plan-4x.png", "anchor-room-4x.png"], "prompt_file": "hall-prompt.txt", "cost_usd": 0.0686565, "secs": 13.9}
 {"ts": "2026-12-01T13:35:35", "file": "yard-t2.png", "model": "google/gemini-3.1-flash-image", "refs": ["yard2-plan-4x.png", "anchor-out-4x.png"], "prompt_file": "yard2-prompt.txt", "cost_usd": 0.0686675, "secs": 11.4}
 {"ts": "2026-12-01T13:35:35", "file": "hall-t2.png", "model": "google/gemini-3.1-flash-image", "refs": ["hall2-plan-4x.png", "anchor-room-4x.png"], "prompt_file": "hall2-prompt.txt", "cost_usd": 0.068671, "secs": 14.4}
+{"ts": "2026-12-02T01:03:19", "file": "lamp-t2.png", "model": "google/gemini-3.1-flash-image", "refs": ["lamp-plan-4x.png", "sample-hall-4x.png"], "prompt_file": "lamp-prompt.txt", "cost_usd": 0.0686305, "secs": 8.6}
+{"ts": "2026-12-02T01:03:19", "file": "lamp-t1.png", "model": "google/gemini-3.1-flash-image", "refs": ["lamp-plan-4x.png", "sample-hall-4x.png"], "prompt_file": "lamp-prompt.txt", "cost_usd": 0.0686305, "secs": 8.7}

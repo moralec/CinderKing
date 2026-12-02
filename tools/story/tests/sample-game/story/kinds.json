@@ -1,7 +1,8 @@
 {
  "kinds": 1,
- "note": "The sample game's thing kinds (design docs/designs/compiler-any-game/design.md, 'Kinds'). One kind, which the game itself does not have: a chest that opens the loot screen.",
+ "note": "The sample game's thing kinds (design docs/designs/compiler-any-game/design.md, 'Kinds'). Two kinds, which the game itself does not have: a chest that opens the loot screen (chapter 1), and a locker that does the same and shows its opened picture once emptied (chapter 2; design sample-chapter-2 D3: a kind of its own, so that the chest and chapter 1's pack do not change).",
  "list": {
-  "chest": {"who": "$hero", "mood": "calm", "sprite": "containers:box", "solid": true, "is": "container"}
+  "chest": {"who": "$hero", "mood": "calm", "sprite": "containers:box", "solid": true, "is": "container"},
+  "locker": {"who": "$hero", "mood": "calm", "sprite": "containers:box", "sprite_used": "containers:box-open", "solid": true, "is": "container"}
  }
 }

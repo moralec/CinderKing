@@ -41,6 +41,7 @@
       },
       "2": {
        "gives": [],
+       "sets": "parcel-delivered",
        "pages": [
         "My parcel! Give it here, and mind the wax.",
         "That is all I needed. Go well."

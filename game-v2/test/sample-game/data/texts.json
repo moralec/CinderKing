@@ -432,6 +432,7 @@
   "no": "Not now"
  },
  "shut": {
-  "see-keeper": "I should hear what the keeper wants before I go out."
+  "see-keeper": "I should hear what the keeper wants before I go out.",
+  "lamp-stairs": "The lamp room is the keeper's. I have no business up there."
  }
 }

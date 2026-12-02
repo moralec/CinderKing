@@ -36,3 +36,26 @@ Depends on drafts in review: R3 (`until`, `shut` under `data/texts.json` `shut`,
 | X3 | (against R4b) D9 had Wren wandering in the yard, but her only place is the hall | fixed | R4 D10: no wanderer in any game (R4 record R5-3); R5 D7: nobody wanders |
 | X4 | (against R3) Step 5 hand-edited `sample-hall.tmj`, which `write_tmj.py` generates; a rerun would undo it | fixed | R3 D7 and "After landing": `write_tmj.py` learns the properties (R3 record 13); R5 D2 extends the same script |
 | X5 | (against R1b/R3) `write_tmj.py` hard-codes `game-v2/test/sample-game` | deferred | until R1b, which lands last and updates it; R3 draft 2 adds only a header note (R3 record 12); the script's `MAPS` is updated by whichever of R1b and R5 lands second (R5 Risks) |
+
+## Deviations found while building
+
+Built 2 Dec 2026 on the branch `second-refactor` (after R2, R3, R4a and R4b landed), by a session agent working unsupervised
+(the operator's approval quote). Every doubt was settled by what Solarus or Tuxemon does. No engine file changed.
+
+| # | Deviation | Why |
+|---|---|---|
+| 1 | The lamp room has a door `stairs` and the spots `keeper` and `locker`; D3's "spots `stairs`" is that door, not a spot of the same name | the hall's door leads to `sample-lamp#stairs`; a door is a place (core/tiled.js placeOf finds a door before a spot, so a spot of the same name would never be used). Solarus: a teletransporter's destination is an entity of the map, here the stair itself |
+| 2 | Wren's lamp-room place is two entries, `active:sample-lamp` and `done:sample-lamp` (the mark adds `parcel-delivered` to each) | D3 says "while sample-lamp is on or done", and a condition has no "or" (core/cond.js). Both engines read the first entry that holds; two entries are the data-only way |
+| 3 | Wren's place says `facing: up` (toward the lamp) with `face: keep` | D3 gives no facing; she tends the lamp, so she faces it and keeps her back to the hero when spoken to (Solarus's NPC subtype 0, which R4b copies) |
+| 4 | The flask's spot is 7,3 of the shore, on the grass west of the boat | D3 says "beside the boat, off the tide pools"; 7,3 is two steps off the path from the door and far from the zone (rows 6-8), so no fight on the way |
+| 5 | The lamp room's style picture was the sample's own `sample-hall.png` at 4x, not `anchor-room-4x.png` (CinderKing's room, which the hall was painted from) | D6's own rule: each game's maps in its own art; the room below is the closest reference and keeps one lighthouse |
+| 6 | Both takes painted a doorway into the bottom wall (copied from the hall reference); it was filled by hand with the wall-top pixels beside it (22 x 18 px moved, no new paint) | the hall's own doorway was narrowed by hand the same way (PROVENANCE.md, sample-hall.png); the room's only way out is the stair |
+| 7 | The spend was not told to the author before the first call (D6): the run was unsupervised. Two calls, $0.137, within the brief's $0.50 cap; logged in board/designs/sample-coast/cost.jsonl and PROVENANCE.md | the operator's approval asked for the work to run to the end unsupervised |
+| 8 | The painted lamp is unlit, and stays so after Wren says it burns again | one picture per map and no engine work in R5; a lit lamp would be a map patch or a light (a later choice for the author) |
+| 9 | tools/story/storytree.py now reads a journal line's `when` as a list too (not in the design's list of changes) | a later pack's lines carry the chapter's mark, a list: the story tree failed for S2, and already for the stub C1 (it never fails the compile, it said "the story tree failed") |
+| 10 | `sets` on a step that is not a talk, an undeclared flag, or a value that is not a string each stop the compile | D4 adds `sets` to the talk step only; Solarus and Tuxemon set the value in the event's own script, which here is the talk |
+| 11 | `oil-flask` is in data/items.json, as the parcel, and like `wren-parcel` no command gives it | D3 says "one quest item, as the parcel"; the fetch thing moves the quest on and the parcel is never given either |
+| 12 | lift.sample.play and lift.sample.chapter2 share a helper (`sampleKit`, `playSampleChapter1` in tests/lift.mjs): the six chapter-1 steps moved there unchanged but for `throughDoor`, which now takes where the door leads, and step 3, which checks the encounter's map, not `D.game.maps[1]` | the hall has two doors (as the design says); the game's `maps` list gained the lamp room |
+| 13 | lift.sample.chapter2's step 1 checks the stair at the start; "the flask is not drawn, not solid" is checked when chapter 1 first reaches the shore (step 1b, after chapter 1's step 3) | the flask is on the shore, not in the hall, so it can only be looked for there; it is still before the boundary |
+| 14 | test_sources used `S2` as the name of a pack not yet in the folder; it now uses `S3`, and a second case reads the sample's own S and S2 | the sample game has an S2 now |
+| 15 | write_tmj.py's `MAPS` still names `game-v2/test/sample-game` | X5: R1b has not landed, so R1b updates it when it moves the folder |

@@ -1,6 +1,7 @@
 {
  "note": "The sample game's titles: italic text in its script that is a title, not narration. The coverage check skips these (as story/titles.json does for the game itself).",
  "titles": [
-  {"title": "The Sample Road", "what": "the sample chapter's title", "script": "story/SAMPLE-SCRIPT.md"}
+  {"title": "The Sample Road", "what": "the sample chapter's title", "script": "story/SAMPLE-SCRIPT.md"},
+  {"title": "The Dark Lamp", "what": "the sample's second chapter's title", "script": "story/SAMPLE-SCRIPT-2.md"}
  ]
 }
