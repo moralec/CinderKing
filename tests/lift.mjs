@@ -8,10 +8,14 @@
 //                         readSave: nothing dropped, and the state equal to the file's but for the time stamp
 //   lift.saves.load       each kept save loaded in the browser through the hook: the map and the hero's cell are the file's
 //   lift.sample.data      the data checker passes on the sample game, and fails, naming the row, on a copy with one row broken
-//   lift.sample.compile   the sample game compiled from its sources (tools/story/tests/sample-game) is its committed pack
-//                         (game-v2/test/sample-game/data/story/S.json), byte for byte
-//   lift.sample.play      the sample game built into a temporary folder and played by keys in its own browser session, seven steps.
-//                         Waits while tools/build.mjs does not exist (due from Phase 1.2).
+//   lift.sample.compile   the sample game compiled from its sources (tools/story/tests/sample-game) is its committed packs
+//                         (game-v2/test/sample-game/data/story/S.json and S2.json), byte for byte
+//   lift.sample.play      the sample game built into a temporary folder and played by keys in its own browser session, seven steps,
+//                         with its chapter 2 listed (it must not leak into chapter 1). Waits while tools/build.mjs does not exist.
+//   lift.sample.chapter2  the sample game's chapter 2 (design docs/designs/sample-chapter-2/DESIGN.md): chapter 1 played by keys (the
+//                         same helper), the stair shut until then, then across the boundary for real: the flag, the shore's thought and
+//                         the quest on, the flask, the lamp room, the locker's loot and opened picture, Wren's kept facing, the quest
+//                         done, save and Continue, no schema warning. Waits while tools/build.mjs does not exist.
 //   lift.boundary.compiler  the same check on the story compiler (tools/story/*.py; design compiler-any-game, G7): a # comment and a
 //                         docstring are blanked, every other string is searched. And on the schema file, game-v2/core/schema.json
 //   lift.compiler.gate    the byte gate (design docs/designs/compiler-any-game/design.md, G5): the Prologue compiled into a scratch
@@ -46,7 +50,7 @@ import { pathToFileURL } from 'node:url';
 import { KEPT, playPrologue } from './play.mjs';
 import { Session, sleep } from './lib/harness.mjs';
 import { loadV2, resolve } from './lib/v2data.mjs';
-import { pos, idle, walkTo, faceTo, readTalk } from './lib/v2play.mjs';
+import { pos, idle, walkTo, faceTo, readTalk, squash } from './lib/v2play.mjs';
 
 /** the kept saves' test names: P-1-start.json -> lift.saves.P-1-start */
 const savesName = (file) => file.replace(/\.json$/, '');
@@ -198,6 +202,72 @@ async function engineOf(engineDir, contentDir = engineDir) {
 }
 /** a store that holds one text under the game's own save name */
 const storeWith = (key, text) => ({ getItem: (k) => (k === key ? text : null), setItem() {} });
+
+// ---- the sample game played by keys (lift.sample.play; lift.sample.chapter2, design sample-chapter-2) -----------------------------
+// the thing that opens the loot screen
+const opensLoot = (th) => (th.says || []).some((e) => (e.do || []).some((c) => c.open === 'loot'));
+/** What both sample play-throughs use, read from the built game's data D (its first pack, D.pack, is chapter 1's): the keeper, the
+ *  errand, the chest and the parcel, the hook's readings, and the key presses that go through a door, fight out and take from a loot
+ *  screen. A door is picked by where it leads (`to`), not by its place in the map: the hall has two since chapter 2. */
+function sampleKit(t, D) {
+  const need = (c, m) => { if (!c) throw new Error(m); };
+  const errand = Object.keys(D.pack.quests)[0], keeper = Object.keys(D.cast.people)[0];
+  const hall = D.game.start.at.split('#')[0], yard = D.pack.encounters[0].map;
+  const place = (who) => { const p = D.pack.places.find((x) => x.who === who); return p && resolve(D, p.at); };
+  // the chest is the thing that opens the loot screen; the parcel is the errand's fetch thing (the compiled pack, phase 7 of compiler-any-game)
+  const chest = D.pack.things.find(opensLoot), parcel = D.pack.things.find((th) => !opensLoot(th) && (th.says || []).some((e) => (e.do || []).some((c) => c.quest === errand)));
+  const quest = (id = errand) => t.ev(`(window.__game.quests || {})[${JSON.stringify(id)}] || null`);
+  const xp = () => t.ev('(window.__game.party || [{}])[0].xp');
+  const bag = () => t.ev('(window.__game.inventory || []).map((r) => r.id || (r.item && r.item.id))');
+  const throughDoor = async (toMap) => { const p = await pos(t), d = D.maps[p.map].doors.find((q) => q.to && q.to.split('#')[0] === toMap);
+    need(d, `no door of ${p.map} leads to ${toMap}`); const r = await walkTo(t, D, d.out.x, d.out.y); need(r.ok, r.why);
+    const dir = d.y > d.out.y ? 'down' : d.y < d.out.y ? 'up' : d.x > d.out.x ? 'right' : 'left'; await t.arrow(dir, 60);
+    await t.ev(`T.until(() => window.__game.player.map !== ${JSON.stringify(p.map)} && window.__game.idle, 5000)`); await idle(t, 4000); };
+  const fightOut = async () => { for (let i = 0; i < 300 && (await t.ev('window.__game.mode === "battle"')); i++) await t.A(150);
+    for (let i = 0; i < 8 && (await t.ev('!!window.__game.dialogueOpen')); i++) await t.A(150); await idle(t, 4000); };
+  /** A on a container: its look is read, the loot screen opens, the first item is taken (A, the cursor to Take, A), B leaves */
+  const loot = async (th) => { const at = resolve(D, th.at); const f = await faceTo(t, D, at.x, at.y); need(f.ok, f.why); await t.A(120);
+    for (let i = 0; i < TRIES * 2 && !(await t.ev('window.__game.mode === "page:loot"')); i++) { if (await t.ev('!!window.__game.dialogueOpen')) await t.A(150); else await sleep(150); }
+    need(await t.ev('window.__game.mode === "page:loot"'), `the loot screen did not open (mode ${await t.ev('window.__game.mode')})`);
+    const item = th.says[0].do.find((c) => c.open === 'loot').with.items[0];
+    // A on the item opens its choices, Look first: the cursor down to Take, then A
+    for (let i = 0; i < TRIES && !(await bag()).includes(item); i++) { await t.A(250); await t.cursorTo('/^\\s*take\\b/i', { max: 4 }); await t.A(250); }
+    need((await bag()).includes(item), `the bag does not hold ${item}`); for (let i = 0; i < TRIES && (await t.ev('window.__game.mode === "page:loot"')); i++) await t.B(150); await idle(t, 3000);
+    return item; };
+  return { need, errand, keeper, hall, yard, place, chest, parcel, quest, xp, bag, throughDoor, fightOut, loot };
+}
+
+/** Chapter 1 of the sample game by keys, steps 1-6 of "The sample play-through": boot and New game; A on the keeper; through the door;
+ *  a fight in the zone, won; the chest's loot and the parcel; back through the door and A on the keeper, the errand done.
+ *  step(n, what, fn) runs and names each step; after[n], when given, runs right after step n inside it (lift.sample.chapter2's
+ *  checks at the boundary). */
+async function playSampleChapter1(t, D, k, step, after = {}) {
+  const { need, errand, keeper, place, quest, xp, throughDoor, fightOut, chest, parcel } = k;
+  const heroId = D.cast.hero.id, heroName = D.game.start.hero.name;
+  const then = async (n) => { if (after[n]) await after[n](); };
+  await step(1, 'boot; New game', async () => {
+    need(await t.ev('T.onTitle()'), 'no title page'); await t.START(400); need(!(await t.ev('T.onTitle()')), 'START on New game did not leave the title');
+    await readTalk(t, { max: 8 }); need(await t.ev('T.until(() => !!window.__game.player && window.__game.idle, 6000)'), 'the game never became idle');
+    need((await t.ev('window.__game.party[0].name')) === heroName, `the hook's party[0].name is not ${heroName}`);
+    need(await t.ev(`window.__game.drawn().some((x) => x.id && x.id.startsWith(${JSON.stringify('sheet:' + heroId + '-')}))`), `no sheet of ${heroId} is drawn`); await then(1); });
+  await step(2, `A on ${keeper}`, async () => { const at = place(keeper); const f = await faceTo(t, D, at.x, at.y); need(f.ok, f.why); await t.A(120);
+    const pages = await readTalk(t); need(pages.length, 'no talk played'); const q = await quest(); need(q && !q.done && q.stage >= 1, `${errand} is ${JSON.stringify(q)}, not on`); await then(2); });
+  await step(3, 'through the door', async () => { await throughDoor(k.yard); need((await pos(t)).map === k.yard, `the map is ${(await pos(t)).map}`); await then(3); });
+  await step(4, 'a fight in the zone, won', async () => { const enc = D.pack.encounters[0], z = D.maps[enc.map].zones.filter((q) => q.name === enc.zone).flatMap((q) => q.cells);
+    const xp0 = await xp(); let won = false;
+    for (let tries = 0; tries < TRIES && !won; tries++) { if ((await pos(t)).map !== enc.map) await throughDoor(enc.map); let fought = false;
+      for (let i = 0; i < ZONE_WALKS && !fought; i++) { const c = z[(i * 7) % z.length]; await walkTo(t, D, c[0], c[1]); fought = await t.ev('window.__game.mode === "battle"'); }
+      need(fought, `no fight started in ${ZONE_WALKS} walks across the zone`); await fightOut(); won = (await xp()) > xp0; }
+    need(won, `XP is still ${xp0} after ${TRIES} fights`); await then(4); });
+  await step(5, 'A on the chest; the loot screen; take the item; A on the parcel', async () => { await k.loot(chest);
+    // the parcel is a thing on its own spot, picked up with A: the errand moves on
+    need(parcel, 'the pack has no fetch thing of the errand'); const q0 = await quest();
+    const pa = resolve(D, parcel.at); const fp = await faceTo(t, D, pa.x, pa.y); need(fp.ok, fp.why); await t.A(120);
+    const pages = await readTalk(t); need(pages.length, 'A on the parcel said nothing'); await idle(t, 3000);
+    const q1 = await quest(); need(q1 && !q1.done && q1.stage === q0.stage + 1, `after the parcel ${errand} is ${JSON.stringify(q1)}, was ${JSON.stringify(q0)}`); await then(5); });
+  await step(6, `back through the door; A on ${keeper}`, async () => { await throughDoor(k.hall); const at = place(keeper); const f = await faceTo(t, D, at.x, at.y); need(f.ok, f.why); await t.A(120);
+    await readTalk(t); const q = await quest(); need(q && q.done, `${errand} is ${JSON.stringify(q)}, not done`); await then(6); });
+}
 
 export default function (suite, ctx) {
   const ROOT = path.resolve(ctx.here, '..'), SAVES = path.join(ctx.here, 'saves'), ALLOW = path.join(ctx.here, 'boundary-allow.txt');
@@ -382,73 +452,36 @@ export default function (suite, ctx) {
     } finally { fs.rmSync(tree.tmp, { recursive: true, force: true }); }
   }, { browser: false, timeout: 300000 });
 
-  suite.test('lift.sample.compile', 'the sample game compiles from its sources to its committed pack, byte for byte (design compiler-any-game, G6)', async () => {
+  suite.test('lift.sample.compile', 'the sample game compiles from its sources to its committed packs S and S2, byte for byte (design compiler-any-game, G6; design sample-chapter-2)', async () => {
     const out = fs.mkdtempSync(path.join(os.tmpdir(), 'ck-sample-compile-'));
     try {
-      const r = spawnSync('python3', [path.join(ROOT, 'tools', 'story', 'compile.py'), 'S', '--root', path.join(PYTESTS, 'sample-game'), '--content', SAMPLE, '--out', out], { encoding: 'utf8', timeout: 120000 });
-      if (r.status !== 0) throw new Error(`the sample game does not compile: ${(r.stderr || r.stdout).trim().split('\n').slice(0, 3).join(' | ')}`);
-      const same = (name) => fs.existsSync(path.join(out, name)) && fs.readFileSync(path.join(out, name)).equals(fs.readFileSync(path.join(SAMPLE, 'data', 'story', 'S.json')));
-      if (!same('S.json')) throw new Error('the compiled S.json is not game-v2/test/sample-game/data/story/S.json (compile it from tools/story/tests/sample-game and install it, or change the sources)');
-      const items = JSON.parse(fs.readFileSync(path.join(out, 'items.S.json'), 'utf8'));
-      if (items.list.length) throw new Error(`the sample's chapter has new items (${items.list.map((i) => i.id).join(', ')}): they are not in its data/items.json by this test's knowledge`);
-      return 'S.json is the committed bytes; no new items';
+      const chapters = JSON.parse(fs.readFileSync(path.join(SAMPLE, 'data', 'game.json'), 'utf8')).packs.map((p) => p.chapter);
+      if (chapters.join(',') !== 'S,S2') throw new Error(`the sample game lists the packs ${chapters.join(', ')}, not S and S2`);
+      for (const ch of chapters) {
+        const r = spawnSync('python3', [path.join(ROOT, 'tools', 'story', 'compile.py'), ch, '--root', path.join(PYTESTS, 'sample-game'), '--content', SAMPLE, '--out', out], { encoding: 'utf8', timeout: 120000 });
+        if (r.status !== 0) throw new Error(`the sample game's ${ch} does not compile: ${(r.stderr || r.stdout).trim().split('\n').slice(0, 3).join(' | ')}`);
+        const same = fs.existsSync(path.join(out, ch + '.json')) && fs.readFileSync(path.join(out, ch + '.json')).equals(fs.readFileSync(path.join(SAMPLE, 'data', 'story', ch + '.json')));
+        if (!same) throw new Error(`the compiled ${ch}.json is not game-v2/test/sample-game/data/story/${ch}.json (compile it from tools/story/tests/sample-game and install it, or change the sources)`);
+        const items = JSON.parse(fs.readFileSync(path.join(out, `items.${ch}.json`), 'utf8'));
+        if (items.list.length) throw new Error(`the sample's chapter ${ch} has new items (${items.list.map((i) => i.id).join(', ')}): they are not in its data/items.json by this test's knowledge`);
+      }
+      return `${chapters.join(' and ')} are the committed bytes; no new items`;
     } finally { fs.rmSync(out, { recursive: true, force: true }); }
   }, { browser: false, timeout: 300000 });
 
-  suite.test('lift.sample.play', 'the sample game built and played by keys in its own session, seven steps (design "The sample play-through")', async () => {
+  suite.test('lift.sample.play', 'the sample game built and played by keys in its own session, seven steps, with chapter 2 listed (design "The sample play-through"; design sample-chapter-2)', async () => {
     if (!fs.existsSync(BUILD)) suite.wait('until Phase 1.2 (tools/build.mjs does not exist)');
     const out = fs.mkdtempSync(path.join(os.tmpdir(), 'ck-sample-'));
     execFileSync(process.execPath, [BUILD, '--content', SAMPLE, '--out', out], { stdio: 'inherit' });
-    const D = loadV2(out), heroId = D.cast.hero.id, heroName = D.game.start.hero.name, KEY = D.game.save_key;
+    const D = loadV2(out), KEY = D.game.save_key;
     const otherKey = JSON.parse(fs.readFileSync(path.join(ctx.content, 'data', 'game.json'), 'utf8')).save_key;
-    const place = (who) => { const p = D.pack.places.find((x) => x.who === who); return p && resolve(D, p.at); };
-    const errand = Object.keys(D.pack.quests)[0], keeper = Object.keys(D.cast.people)[0];
-    // the chest is the thing that opens the loot screen; the parcel is the errand's fetch thing (the compiled pack, phase 7 of compiler-any-game)
-    const loots = (th) => (th.says || []).some((e) => (e.do || []).some((c) => c.open === 'loot'));
-    const chest = D.pack.things.find(loots), parcel = D.pack.things.find((th) => !loots(th) && (th.says || []).some((e) => (e.do || []).some((c) => c.quest === errand)));
     const s = await Session.start(out, { v2: true, page: 'index-bundle.html', data: D });
     const notes = [];
     try {
-      const t = s.t, need = (c, m) => { if (!c) throw new Error(m); };
+      const t = s.t, k = sampleKit(t, D), need = k.need;
       const step = async (n, what, fn) => { try { await fn(); notes.push(n); } catch (e) { throw new Error(`step ${n} (${what}): ${e.message}`); } };
-      const quest = () => t.ev(`(window.__game.quests || {})[${JSON.stringify(errand)}] || null`);
-      const xp = () => t.ev('(window.__game.party || [{}])[0].xp');
-      const bag = () => t.ev('(window.__game.inventory || []).map((r) => r.id || (r.item && r.item.id))');
-      const throughDoor = async () => { const p = await pos(t), d = D.maps[p.map].doors[0]; const r = await walkTo(t, D, d.out.x, d.out.y); need(r.ok, r.why);
-        const dir = d.y > d.out.y ? 'down' : d.y < d.out.y ? 'up' : d.x > d.out.x ? 'right' : 'left'; await t.arrow(dir, 60);
-        await t.ev(`T.until(() => window.__game.player.map !== ${JSON.stringify(p.map)} && window.__game.idle, 5000)`); await idle(t, 4000); };
-      const fightOut = async () => { for (let i = 0; i < 300 && (await t.ev('window.__game.mode === "battle"')); i++) await t.A(150);
-        for (let i = 0; i < 8 && (await t.ev('!!window.__game.dialogueOpen')); i++) await t.A(150); await idle(t, 4000); };
-
       await t.open();
-      await step(1, 'boot; New game', async () => {
-        need(await t.ev('T.onTitle()'), 'no title page'); await t.START(400); need(!(await t.ev('T.onTitle()')), 'START on New game did not leave the title');
-        await readTalk(t, { max: 8 }); need(await t.ev('T.until(() => !!window.__game.player && window.__game.idle, 6000)'), 'the game never became idle');
-        need((await t.ev('window.__game.party[0].name')) === heroName, `the hook's party[0].name is not ${heroName}`);
-        need(await t.ev(`window.__game.drawn().some((x) => x.id && x.id.startsWith(${JSON.stringify('sheet:' + heroId + '-')}))`), `no sheet of ${heroId} is drawn`); });
-      await step(2, `A on ${keeper}`, async () => { const at = place(keeper); const f = await faceTo(t, D, at.x, at.y); need(f.ok, f.why); await t.A(120);
-        const pages = await readTalk(t); need(pages.length, 'no talk played'); const q = await quest(); need(q && !q.done && q.stage >= 1, `${errand} is ${JSON.stringify(q)}, not on`); });
-      await step(3, 'through the door', async () => { await throughDoor(); need((await pos(t)).map === D.game.maps[1], `the map is ${(await pos(t)).map}`); });
-      await step(4, 'a fight in the zone, won', async () => { const enc = D.pack.encounters[0], z = D.maps[enc.map].zones.filter((q) => q.name === enc.zone).flatMap((q) => q.cells);
-        const xp0 = await xp(); let won = false;
-        for (let tries = 0; tries < TRIES && !won; tries++) { if ((await pos(t)).map !== enc.map) await throughDoor(); let fought = false;
-          for (let i = 0; i < ZONE_WALKS && !fought; i++) { const c = z[(i * 7) % z.length]; await walkTo(t, D, c[0], c[1]); fought = await t.ev('window.__game.mode === "battle"'); }
-          need(fought, `no fight started in ${ZONE_WALKS} walks across the zone`); await fightOut(); won = (await xp()) > xp0; }
-        need(won, `XP is still ${xp0} after ${TRIES} fights`); });
-      await step(5, 'A on the chest; the loot screen; take the item; A on the parcel', async () => { const at = resolve(D, chest.at); const f = await faceTo(t, D, at.x, at.y); need(f.ok, f.why); await t.A(120);
-        for (let i = 0; i < TRIES * 2 && !(await t.ev('window.__game.mode === "page:loot"')); i++) { if (await t.ev('!!window.__game.dialogueOpen')) await t.A(150); else await sleep(150); }
-        need(await t.ev('window.__game.mode === "page:loot"'), `the loot screen did not open (mode ${await t.ev('window.__game.mode')})`);
-        const item = chest.says[0].do.find((c) => c.open === 'loot').with.items[0];
-        // A on the item opens its choices, Look first: the cursor down to Take, then A
-        for (let i = 0; i < TRIES && !(await bag()).includes(item); i++) { await t.A(250); await t.cursorTo('/^\\s*take\\b/i', { max: 4 }); await t.A(250); }
-        need((await bag()).includes(item), `the bag does not hold ${item}`); for (let i = 0; i < TRIES && (await t.ev('window.__game.mode === "page:loot"')); i++) await t.B(150); await idle(t, 3000);
-        // the parcel is a thing on its own spot, picked up with A: the errand moves on
-        need(parcel, 'the pack has no fetch thing of the errand'); const q0 = await quest();
-        const pa = resolve(D, parcel.at); const fp = await faceTo(t, D, pa.x, pa.y); need(fp.ok, fp.why); await t.A(120);
-        const pages = await readTalk(t); need(pages.length, 'A on the parcel said nothing'); await idle(t, 3000);
-        const q1 = await quest(); need(q1 && !q1.done && q1.stage === q0.stage + 1, `after the parcel ${errand} is ${JSON.stringify(q1)}, was ${JSON.stringify(q0)}`); });
-      await step(6, `back through the door; A on ${keeper}`, async () => { await throughDoor(); const at = place(keeper); const f = await faceTo(t, D, at.x, at.y); need(f.ok, f.why); await t.A(120);
-        await readTalk(t); const q = await quest(); need(q && q.done, `${errand} is ${JSON.stringify(q)}, not done`); });
+      await playSampleChapter1(t, D, k, step);
       await step(7, 'save, reload, Continue', async () => { const before = await pos(t); await t.menu('Save'); await t.A(300); for (let i = 0; i < TRIES; i++) await t.B(150);
         await t.open({ clear: false }); need(await t.ev('T.onTitle() && T.sees(/continue/i)'), 'after a reload the title offers no Continue');
         await t.START(500); await t.ev('T.until(() => window.__game.player && window.__game.idle, 6000)'); const p = await pos(t);
@@ -457,7 +490,85 @@ export default function (suite, ctx) {
         need(await t.ev(`localStorage.getItem(${JSON.stringify(otherKey)}) === null`), `the store holds ${otherKey}`); });
       const errs = s.newErrors(); if (errs.length) throw new Error('console errors on the page: ' + errs.slice(0, 3).join(' | '));
     } finally { await s.close(); fs.rmSync(out, { recursive: true, force: true }); }
-    return `${notes.length} steps`;
+    return `${notes.length} steps; packs ${D.game.packs.map((p) => p.chapter).join(', ')} listed`;
+  }, { browser: false, timeout: 900000 });
+
+  // ---- the sample game's chapter 2 (design docs/designs/sample-chapter-2/DESIGN.md, R5) ----------------------------------------
+  // Solarus's testing quest drives the real game: chapter 1 is played by keys (the helper lift.sample.play uses), the boundary is
+  // crossed for real, then chapter 2 is played to its end. A failure here is chapter 2's, named apart from lift.sample.play.
+  suite.test('lift.sample.chapter2', 'the sample game played by keys across the chapter boundary: the stair shut in chapter 1, Wren\'s last talk sets the flag, the shore\'s thought turns the lamp quest on, the flask, the lamp room, the locker\'s loot and its opened picture, Wren keeps her facing, the quest done, save and Continue (design sample-chapter-2)', async () => {
+    if (!fs.existsSync(BUILD)) suite.wait('until Phase 1.2 (tools/build.mjs does not exist)');
+    const out = fs.mkdtempSync(path.join(os.tmpdir(), 'ck-sample-ch2-'));
+    execFileSync(process.execPath, [BUILD, '--content', SAMPLE, '--out', out], { stdio: 'pipe' });
+    const D = loadV2(out), entry = D.game.packs[1], P2 = entry && D.packs[entry.chapter];
+    if (!P2) throw new Error(`the built sample game lists no second pack (packs: ${D.game.packs.map((p) => p.chapter).join(', ')})`);
+    const flag = entry.begins, lampQ = Object.keys(P2.quests)[0];
+    const flask = P2.things.find((th) => !opensLoot(th) && (th.says || []).some((e) => (e.do || []).some((c) => c.quest === lampQ)));
+    const locker = P2.things.find(opensLoot), thought = P2.triggers[0].do.find((c) => c.say).say[0];
+    const lamp = P2.places[0].at.split('#')[0], wrenId = P2.places[0].who;
+    // the hall's door to the lamp room and its shut line, from the map file (its `shut` names a line of data/texts.json `shut`)
+    const hallId = D.game.start.at.split('#')[0], hallTmj = JSON.parse(fs.readFileSync(path.join(out, 'data', 'maps', hallId + '.tmj'), 'utf8'));
+    const stairObj = hallTmj.layers.filter((l) => l.type === 'objectgroup').flatMap((l) => l.objects).find((o) => o.type === 'door' && (o.properties || []).some((p) => p.name === 'to' && p.value.startsWith(lamp + '#')));
+    if (!stairObj) throw new Error(`the hall has no door to ${lamp}`);
+    const shutLine = D.texts.shut[(stairObj.properties.find((p) => p.name === 'shut') || {}).value];
+    if (!shutLine) throw new Error('the hall\'s door to the lamp room has no shut line in data/texts.json');
+    const s = await Session.start(out, { v2: true, page: 'index-bundle.html', data: D });
+    const notes = [];
+    try {
+      const t = s.t, k = sampleKit(t, D), need = k.need;
+      const step = async (n, what, fn) => { try { await fn(); notes.push(n); } catch (e) { throw new Error(`${n} (${what}): ${e.message}`); } };
+      const has = (id) => t.ev(`window.__game.drawn().some((x) => x.layer === 'actors' && x.id === ${JSON.stringify(id)})`);
+      const flags = () => t.ev('window.__game.flags');
+      const said = (pages, line) => pages.some((p) => squash(p).includes(squash(line)));
+      const fa = resolve(D, flask.at);
+      await t.open();
+      await playSampleChapter1(t, D, k, async (n, what, fn) => step(`chapter 1 step ${n}`, what, fn), {
+        1: () => step('1', 'at the start the stair is shut: its line, and Tamsin stays in the hall', async () => {
+          const d = D.maps[hallId].doors.find((q) => q.name === stairObj.name); const w = await walkTo(t, D, d.out.x, d.out.y); need(w.ok, w.why);
+          await t.arrow(d.y < d.out.y ? 'up' : 'down', 60); const pages = await readTalk(t);
+          need(said(pages, shutLine), `walking up the stair said ${JSON.stringify(pages)}, not the line "${shutLine}"`);
+          need((await pos(t)).map === hallId, `walking up the stair took Tamsin to ${(await pos(t)).map}`);
+          need(!(await flags()).includes(flag), `${flag} is set at the start`); }),
+        3: () => step('1b', 'in chapter 1 the flask is not on the shore: not drawn, its cell free', async () => {
+          need(!(await has(flask.sprite)), `${flask.sprite} is drawn on the shore in chapter 1`);
+          need(!(await t.ev(`window.__game.blocked(${fa.x}, ${fa.y})`)), `the flask's cell ${fa.x},${fa.y} is blocked in chapter 1`); }),
+      });
+      await step('2', `after ${k.keeper}'s last talk ${flag} is set`, async () => { need((await flags()).includes(flag), `the flags are ${JSON.stringify(await flags())}`); });
+      await step('3', 'out to the shore: the thought, the lamp quest on, the flask drawn; A on it moves the quest on', async () => {
+        await k.throughDoor(k.yard); need((await pos(t)).map === k.yard, `the map is ${(await pos(t)).map}`);
+        const pages = await readTalk(t); need(said(pages, thought), `the shore said ${JSON.stringify(pages)}, not the thought "${thought}"`);
+        const q0 = await k.quest(lampQ); need(q0 && !q0.done && q0.stage === 0, `${lampQ} is ${JSON.stringify(q0)}, not on at stage 0`);
+        need(await has(flask.sprite), `${flask.sprite} is not drawn on the shore`);
+        const f = await faceTo(t, D, fa.x, fa.y); need(f.ok, f.why); await t.A(120);
+        const read = await readTalk(t); need(read.length, 'A on the flask said nothing');
+        const q1 = await k.quest(lampQ); need(q1 && !q1.done && q1.stage === 1, `after the flask ${lampQ} is ${JSON.stringify(q1)}`); });
+      await step('4', `back in the hall ${wrenId} is gone; up the stair to ${lamp}`, async () => {
+        await k.throughDoor(k.hall); need((await pos(t)).map === k.hall, `the map is ${(await pos(t)).map}`);
+        need((await t.ev(`window.__game.where(${JSON.stringify(wrenId)})`)) === null, `${wrenId} is still in the hall`);
+        await k.throughDoor(lamp); need((await pos(t)).map === lamp, `the stair took Tamsin to ${(await pos(t)).map}, not ${lamp}`); });
+      await step('5', 'A on the locker: the loot screen, the rope taken, the opened picture drawn', async () => {
+        need(await has(locker.sprite), `the locker (${locker.sprite}) is not drawn`);
+        await k.loot(locker);
+        need(await has(locker.sprite_used), `after the locker is emptied ${locker.sprite_used} is not drawn`); });
+      await step('6', `A on ${wrenId}: her facing kept, the quest done, XP up`, async () => {
+        const w0 = await t.ev(`window.__game.where(${JSON.stringify(wrenId)})`); need(w0, `${wrenId} is not in ${lamp}`);
+        const xp0 = await k.xp(); const f = await faceTo(t, D, w0.x, w0.y); need(f.ok, f.why); await t.A(120);
+        const pages = await readTalk(t); need(pages.length, `A on ${wrenId} said nothing`);
+        const w1 = await t.ev(`window.__game.where(${JSON.stringify(wrenId)})`);
+        need(w1 && w1.facing === w0.facing, `${wrenId} faced ${w0.facing} and now ${w1 && w1.facing}: her place says face keep`);
+        const q = await k.quest(lampQ); need(q && q.done, `${lampQ} is ${JSON.stringify(q)}, not done`);
+        need((await k.xp()) > xp0, `XP is still ${xp0}`); });
+      await step('7', 'save, reload, Continue: in the lamp room, the quest done, the flag set; no schema warning', async () => {
+        await t.menu('Save'); await t.A(300); for (let i = 0; i < TRIES; i++) await t.B(150);
+        await t.open({ clear: false }); need(await t.ev('T.onTitle() && T.sees(/continue/i)'), 'after a reload the title offers no Continue');
+        await t.START(500); await t.ev('T.until(() => window.__game.player && window.__game.idle, 6000)');
+        need((await pos(t)).map === lamp, `Continue put the hero on ${(await pos(t)).map}`);
+        const q = await k.quest(lampQ); need(q && q.done, `after Continue ${lampQ} is ${JSON.stringify(q)}`);
+        need((await flags()).includes(flag), `after Continue ${flag} is not set`);
+        const w = await t.ev('window.__game.warnings'); need(Array.isArray(w) && !w.length, `the schema check warns: ${JSON.stringify(w)}`); });
+      const errs = s.newErrors(); if (errs.length) throw new Error('console errors on the page: ' + errs.slice(0, 3).join(' | '));
+    } finally { await s.close(); fs.rmSync(out, { recursive: true, force: true }); }
+    return `${notes.length} steps (chapter 1 by keys, then chapter 2 to its end)`;
   }, { browser: false, timeout: 900000 });
   // ---- the schema check (design docs/designs/schema-check/DESIGN.md; cards V2SC, V2SX) ------------------------------------------
   const SCHEMA_CHECK_JS = path.join(ctx.dir, 'core', 'schema-check.js');

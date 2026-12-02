@@ -6,7 +6,7 @@
   "re-pointed": 38,
   "kept": 18,
   "waiting": 40,
-  "new": 29
+  "new": 30
  },
  "capabilities": {
   "player": {
@@ -1324,13 +1324,13 @@
   },
   "lift.sample.compile": {
    "status": "new",
-   "what": "the sample game compiles from its sources to its committed pack, byte for byte",
+   "what": "the sample game compiles from its sources to its committed packs S and S2, byte for byte",
    "until": "compiler-any-game phase 7 (passes from now)",
    "needs": []
   },
   "lift.sample.play": {
    "status": "new",
-   "what": "the sample game built and played by keys, seven steps",
+   "what": "the sample game built and played by keys, seven steps, with its chapter 2 listed (no leak into chapter 1; design sample-chapter-2)",
    "until": "Phase 1.2 (tools/build.mjs); it says WAIT itself until then",
    "needs": []
   },
@@ -1386,6 +1386,12 @@
    "status": "new",
    "what": "a wanderer on a scratch copy of the sample game (a zone in the hall, walk on the keeper's place, cast.json wander): she moves within the zone, A on her talks, the talk does not send her home, and leaving and entering the hall puts her on her spot (design behaviour-pieces, D10)",
    "until": "card V2PE (R4b, steps 940-948); it says WAIT itself until the engine has systems/people.js",
+   "needs": []
+  },
+  "lift.sample.chapter2": {
+   "status": "new",
+   "what": "the sample game's chapter 2 by keys across the boundary: the stair shut in chapter 1, the flag set by Wren's last talk, the shore's thought and the lamp quest on, the flask, the lamp room, the locker's loot and opened picture, Wren's kept facing, the quest done, save and Continue, no schema warning (design sample-chapter-2)",
+   "until": "R5 of the second refactor (passes from now); it says WAIT itself while tools/build.mjs does not exist",
    "needs": []
   }
  }
