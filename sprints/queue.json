@@ -395,7 +395,7 @@
   ],
   "cap": 90,
   "needs": [],
-  "start_dir": "/home/moralec/Work/CinderKing/game-v2",
+  "start_dir": "/home/moralec/Work/CinderKing/engine",
   "check": "for t in plans/v2-core-a/tests/step-*.mjs; do node $t || exit 1; done",
   "retries": 0,
   "stop_on_fail": true
@@ -411,7 +411,7 @@
   ],
   "cap": 90,
   "needs": [],
-  "start_dir": "/home/moralec/Work/CinderKing/game-v2",
+  "start_dir": "/home/moralec/Work/CinderKing/engine",
   "check": "for t in plans/v2-core-b/tests/step-*.mjs; do node $t || exit 1; done",
   "retries": 0,
   "stop_on_fail": true
@@ -432,7 +432,7 @@
   ],
   "cap": 90,
   "needs": [],
-  "start_dir": "/home/moralec/Work/CinderKing/game-v2",
+  "start_dir": "/home/moralec/Work/CinderKing/engine",
   "check": "for t in plans/v2-core-e/tests/step-*.mjs; do node $t || exit 1; done",
   "retries": 0,
   "stop_on_fail": true
@@ -457,7 +457,7 @@
   "needs": [
    "V2CE"
   ],
-  "start_dir": "/home/moralec/Work/CinderKing/game-v2",
+  "start_dir": "/home/moralec/Work/CinderKing/engine",
   "check": "for t in plans/v2-core-d/tests/step-*.mjs; do node $t || exit 1; done",
   "retries": 0,
   "stop_on_fail": true
@@ -480,7 +480,7 @@
   "needs": [
    "V2CD"
   ],
-  "start_dir": "/home/moralec/Work/CinderKing/game-v2",
+  "start_dir": "/home/moralec/Work/CinderKing/engine",
   "check": "for t in plans/v2-core-c/tests/step-*.mjs; do node $t || exit 1; done",
   "retries": 0,
   "stop_on_fail": true
@@ -504,7 +504,7 @@
   "needs": [
    "V2BB"
   ],
-  "start_dir": "/home/moralec/Work/CinderKing/game-v2",
+  "start_dir": "/home/moralec/Work/CinderKing/engine",
   "check": "for t in plans/v2-walk-a/tests/step-*.mjs; do node $t || exit 1; done",
   "retries": 0,
   "stop_on_fail": true
@@ -526,7 +526,7 @@
   "needs": [
    "V2WA"
   ],
-  "start_dir": "/home/moralec/Work/CinderKing/game-v2",
+  "start_dir": "/home/moralec/Work/CinderKing/engine",
   "check": "for t in plans/v2-walk-b/tests/step-*.mjs; do node $t || exit 1; done",
   "retries": 0,
   "stop_on_fail": true
@@ -542,7 +542,7 @@
   "needs": [
    "V2WB"
   ],
-  "start_dir": "/home/moralec/Work/CinderKing/game-v2",
+  "start_dir": "/home/moralec/Work/CinderKing/engine",
   "check": "node plans/v2-core-f/tests/step-571.mjs",
   "retries": 0,
   "stop_on_fail": true
@@ -564,7 +564,7 @@
   ],
   "cap": 120,
   "needs": [],
-  "start_dir": "/home/moralec/Work/CinderKing/game-v2",
+  "start_dir": "/home/moralec/Work/CinderKing/engine",
   "check": "for t in plans/v2-base-b/tests/step-*.mjs; do node $t || exit 1; done",
   "retries": 0,
   "stop_on_fail": true
@@ -587,7 +587,7 @@
   ],
   "retries": 0,
   "stop_on_fail": true,
-  "start_dir": "/home/moralec/Work/CinderKing/game-v2",
+  "start_dir": "/home/moralec/Work/CinderKing/engine",
   "check": "for t in plans/v2-talk-a/tests/step-*.mjs; do node $t || exit 1; done"
  },
  {
@@ -608,7 +608,7 @@
   "needs": [],
   "retries": 0,
   "stop_on_fail": true,
-  "start_dir": "/home/moralec/Work/CinderKing/game-v2",
+  "start_dir": "/home/moralec/Work/CinderKing/engine",
   "check": "for t in plans/v2-talk-b/tests/step-*.mjs; do node $t || exit 1; done"
  },
  {
@@ -630,7 +630,7 @@
   ],
   "retries": 0,
   "stop_on_fail": true,
-  "start_dir": "/home/moralec/Work/CinderKing/game-v2",
+  "start_dir": "/home/moralec/Work/CinderKing/engine",
   "check": "for t in plans/v2-pages-a/tests/step-*.mjs; do node $t || exit 1; done"
  },
  {
@@ -656,7 +656,7 @@
   ],
   "retries": 0,
   "stop_on_fail": true,
-  "start_dir": "/home/moralec/Work/CinderKing/game-v2",
+  "start_dir": "/home/moralec/Work/CinderKing/engine",
   "check": "for t in plans/v2-pages-b/tests/step-*.mjs; do node $t || exit 1; done"
  },
  {
@@ -677,7 +677,7 @@
   ],
   "retries": 0,
   "stop_on_fail": true,
-  "start_dir": "/home/moralec/Work/CinderKing/game-v2",
+  "start_dir": "/home/moralec/Work/CinderKing/engine",
   "check": "for t in plans/v2-battle-a/tests/step-*.mjs; do node $t || exit 1; done"
  },
  {
@@ -707,7 +707,7 @@
   ],
   "retries": 0,
   "stop_on_fail": true,
-  "start_dir": "/home/moralec/Work/CinderKing/game-v2",
+  "start_dir": "/home/moralec/Work/CinderKing/engine",
   "check": "for t in plans/v2-m4-a/tests/step-*.mjs; do node $t || exit 1; done"
  },
  {
@@ -723,7 +723,7 @@
   "needs": [],
   "retries": 0,
   "stop_on_fail": true,
-  "start_dir": "/home/moralec/Work/CinderKing/game-v2",
+  "start_dir": "/home/moralec/Work/CinderKing/engine",
   "check": "for t in plans/v2-shop-packs/tests/step-*.mjs; do node $t || exit 1; done"
  },
  {
@@ -744,7 +744,7 @@
   "needs": [],
   "retries": 0,
   "stop_on_fail": true,
-  "start_dir": "/home/moralec/Work/CinderKing/game-v2",
+  "start_dir": "/home/moralec/Work/CinderKing/engine",
   "check": "for t in plans/v2-items-card/tests/step-*.mjs; do node $t || exit 1; done"
  },
  {
@@ -762,7 +762,7 @@
   ],
   "retries": 0,
   "stop_on_fail": true,
-  "start_dir": "/home/moralec/Work/CinderKing/game-v2",
+  "start_dir": "/home/moralec/Work/CinderKing/engine",
   "check": "for t in plans/v2-journal-faces/tests/step-*.mjs; do node $t || exit 1; done"
  },
  {
@@ -780,7 +780,7 @@
   ],
   "retries": 0,
   "stop_on_fail": true,
-  "start_dir": "/home/moralec/Work/CinderKing/game-v2",
+  "start_dir": "/home/moralec/Work/CinderKing/engine",
   "check": "for t in plans/v2-chronicle/tests/step-*.mjs; do node $t || exit 1; done"
  },
  {
@@ -803,7 +803,7 @@
   "cap": 150,
   "retries": 0,
   "stop_on_fail": true,
-  "start_dir": "/home/moralec/Work/CinderKing/game-v2"
+  "start_dir": "/home/moralec/Work/CinderKing/engine"
  },
  {
   "round": "V2SG",
@@ -820,7 +820,7 @@
   "cap": 150,
   "retries": 0,
   "stop_on_fail": true,
-  "start_dir": "/home/moralec/Work/CinderKing/game-v2"
+  "start_dir": "/home/moralec/Work/CinderKing/engine"
  },
  {
   "round": "V2RA",
@@ -838,7 +838,7 @@
   "cap": 150,
   "retries": 0,
   "stop_on_fail": true,
-  "start_dir": "/home/moralec/Work/CinderKing/game-v2"
+  "start_dir": "/home/moralec/Work/CinderKing/engine"
  },
  {
   "round": "V2PP2",
@@ -856,7 +856,7 @@
   "cap": 150,
   "retries": 0,
   "stop_on_fail": true,
-  "start_dir": "/home/moralec/Work/CinderKing/game-v2"
+  "start_dir": "/home/moralec/Work/CinderKing/engine"
  },
  {
   "round": "V2RA2",
@@ -874,7 +874,7 @@
   "cap": 150,
   "retries": 0,
   "stop_on_fail": true,
-  "start_dir": "/home/moralec/Work/CinderKing/game-v2"
+  "start_dir": "/home/moralec/Work/CinderKing/engine"
  },
  {
   "round": "V2PP3",
@@ -890,7 +890,7 @@
   "cap": 60,
   "retries": 0,
   "stop_on_fail": true,
-  "start_dir": "/home/moralec/Work/CinderKing/game-v2"
+  "start_dir": "/home/moralec/Work/CinderKing/engine"
  },
  {
   "round": "V2BR",
@@ -913,7 +913,7 @@
   "cap": 150,
   "retries": 0,
   "stop_on_fail": true,
-  "start_dir": "/home/moralec/Work/CinderKing/game-v2"
+  "start_dir": "/home/moralec/Work/CinderKing/engine"
  },
  {
   "round": "V2BR2",
@@ -927,7 +927,7 @@
   "cap": 60,
   "retries": 0,
   "stop_on_fail": true,
-  "start_dir": "/home/moralec/Work/CinderKing/game-v2"
+  "start_dir": "/home/moralec/Work/CinderKing/engine"
  },
  {
   "round": "V2BL",
@@ -941,7 +941,7 @@
   "cap": 60,
   "retries": 0,
   "stop_on_fail": true,
-  "start_dir": "/home/moralec/Work/CinderKing/game-v2"
+  "start_dir": "/home/moralec/Work/CinderKing/engine"
  },
  {
   "round": "V2GT",
@@ -955,7 +955,7 @@
   "cap": 60,
   "retries": 0,
   "stop_on_fail": true,
-  "start_dir": "/home/moralec/Work/CinderKing/game-v2"
+  "start_dir": "/home/moralec/Work/CinderKing/engine"
  },
  {
   "round": "V2HA",
@@ -969,7 +969,7 @@
   "cap": 60,
   "retries": 0,
   "stop_on_fail": true,
-  "start_dir": "/home/moralec/Work/CinderKing/game-v2"
+  "start_dir": "/home/moralec/Work/CinderKing/engine"
  },
  {
   "round": "V2AN",
@@ -984,7 +984,7 @@
   "cap": 60,
   "retries": 0,
   "stop_on_fail": true,
-  "start_dir": "/home/moralec/Work/CinderKing/game-v2"
+  "start_dir": "/home/moralec/Work/CinderKing/engine"
  },
  {
   "round": "V2RV",
@@ -998,7 +998,7 @@
   "cap": 60,
   "retries": 0,
   "stop_on_fail": true,
-  "start_dir": "/home/moralec/Work/CinderKing/game-v2"
+  "start_dir": "/home/moralec/Work/CinderKing/engine"
  },
  {
   "round": "V2KS",
@@ -1013,7 +1013,7 @@
   "cap": 60,
   "retries": 0,
   "stop_on_fail": true,
-  "start_dir": "/home/moralec/Work/CinderKing/game-v2"
+  "start_dir": "/home/moralec/Work/CinderKing/engine"
  },
  {
   "round": "V2TP",
@@ -1028,7 +1028,7 @@
   "cap": 60,
   "retries": 0,
   "stop_on_fail": true,
-  "start_dir": "/home/moralec/Work/CinderKing/game-v2"
+  "start_dir": "/home/moralec/Work/CinderKing/engine"
  },
  {
   "round": "V2BP",
@@ -1042,7 +1042,7 @@
   "cap": 60,
   "retries": 0,
   "stop_on_fail": true,
-  "start_dir": "/home/moralec/Work/CinderKing/game-v2"
+  "start_dir": "/home/moralec/Work/CinderKing/engine"
  },
  {
   "round": "V2HT",
@@ -1056,7 +1056,7 @@
   "cap": 60,
   "retries": 0,
   "stop_on_fail": true,
-  "start_dir": "/home/moralec/Work/CinderKing/game-v2"
+  "start_dir": "/home/moralec/Work/CinderKing/engine"
  },
  {
   "round": "V2HU",
@@ -1070,7 +1070,7 @@
   "cap": 60,
   "retries": 0,
   "stop_on_fail": true,
-  "start_dir": "/home/moralec/Work/CinderKing/game-v2"
+  "start_dir": "/home/moralec/Work/CinderKing/engine"
  },
  {
   "round": "V2AR",
@@ -1085,7 +1085,7 @@
   "cap": 60,
   "retries": 0,
   "stop_on_fail": true,
-  "start_dir": "/home/moralec/Work/CinderKing/game-v2"
+  "start_dir": "/home/moralec/Work/CinderKing/engine"
  },
  {
   "round": "V2PK",
@@ -1099,7 +1099,7 @@
   "cap": 60,
   "retries": 0,
   "stop_on_fail": true,
-  "start_dir": "/home/moralec/Work/CinderKing/game-v2"
+  "start_dir": "/home/moralec/Work/CinderKing/engine"
  },
  {
   "round": "V2CU",
@@ -1113,7 +1113,7 @@
   "cap": 60,
   "retries": 0,
   "stop_on_fail": true,
-  "start_dir": "/home/moralec/Work/CinderKing/game-v2"
+  "start_dir": "/home/moralec/Work/CinderKing/engine"
  },
  {
   "round": "V2SN",
@@ -1127,7 +1127,7 @@
   "cap": 60,
   "retries": 0,
   "stop_on_fail": true,
-  "start_dir": "/home/moralec/Work/CinderKing/game-v2"
+  "start_dir": "/home/moralec/Work/CinderKing/engine"
  },
  {
   "round": "V2TX",
@@ -1141,7 +1141,7 @@
   "cap": 60,
   "retries": 0,
   "stop_on_fail": true,
-  "start_dir": "/home/moralec/Work/CinderKing/game-v2"
+  "start_dir": "/home/moralec/Work/CinderKing/engine"
  },
  {
   "round": "V2LK",
@@ -1155,7 +1155,7 @@
   "cap": 60,
   "retries": 0,
   "stop_on_fail": true,
-  "start_dir": "/home/moralec/Work/CinderKing/game-v2"
+  "start_dir": "/home/moralec/Work/CinderKing/engine"
  },
  {
   "round": "V2CT",
@@ -1169,7 +1169,7 @@
   "cap": 60,
   "retries": 0,
   "stop_on_fail": true,
-  "start_dir": "/home/moralec/Work/CinderKing/game-v2"
+  "start_dir": "/home/moralec/Work/CinderKing/engine"
  },
  {
   "round": "V2LF",
@@ -1183,7 +1183,7 @@
   "cap": 60,
   "retries": 0,
   "stop_on_fail": true,
-  "start_dir": "/home/moralec/Work/CinderKing/game-v2"
+  "start_dir": "/home/moralec/Work/CinderKing/engine"
  },
  {
   "round": "V2CN",
@@ -1197,7 +1197,7 @@
   "cap": 60,
   "retries": 0,
   "stop_on_fail": true,
-  "start_dir": "/home/moralec/Work/CinderKing/game-v2"
+  "start_dir": "/home/moralec/Work/CinderKing/engine"
  },
  {
   "round": "V2LF2",
@@ -1211,7 +1211,7 @@
   "cap": 60,
   "retries": 0,
   "stop_on_fail": true,
-  "start_dir": "/home/moralec/Work/CinderKing/game-v2"
+  "start_dir": "/home/moralec/Work/CinderKing/engine"
  },
  {
   "round": "V2AF",
@@ -1225,7 +1225,7 @@
   "cap": 60,
   "retries": 0,
   "stop_on_fail": true,
-  "start_dir": "/home/moralec/Work/CinderKing/game-v2"
+  "start_dir": "/home/moralec/Work/CinderKing/engine"
  },
  {
   "round": "V2FS",
@@ -1239,7 +1239,7 @@
   "cap": 60,
   "retries": 0,
   "stop_on_fail": true,
-  "start_dir": "/home/moralec/Work/CinderKing/game-v2"
+  "start_dir": "/home/moralec/Work/CinderKing/engine"
  },
  {
   "round": "V2FF",
@@ -1253,7 +1253,7 @@
   "cap": 60,
   "retries": 0,
   "stop_on_fail": true,
-  "start_dir": "/home/moralec/Work/CinderKing/game-v2"
+  "start_dir": "/home/moralec/Work/CinderKing/engine"
  },
  {
   "round": "V2IS",
@@ -1268,7 +1268,7 @@
   "cap": 60,
   "retries": 0,
   "stop_on_fail": true,
-  "start_dir": "/home/moralec/Work/CinderKing/game-v2"
+  "start_dir": "/home/moralec/Work/CinderKing/engine"
  },
  {
   "round": "V2FC",
@@ -1282,7 +1282,7 @@
   "cap": 60,
   "retries": 0,
   "stop_on_fail": true,
-  "start_dir": "/home/moralec/Work/CinderKing/game-v2"
+  "start_dir": "/home/moralec/Work/CinderKing/engine"
  },
  {
   "round": "V2IN",
@@ -1296,7 +1296,7 @@
   "cap": 60,
   "retries": 0,
   "stop_on_fail": true,
-  "start_dir": "/home/moralec/Work/CinderKing/game-v2"
+  "start_dir": "/home/moralec/Work/CinderKing/engine"
  },
  {
   "round": "V2OP",
@@ -1312,7 +1312,7 @@
   "cap": 90,
   "retries": 0,
   "stop_on_fail": true,
-  "start_dir": "/home/moralec/Work/CinderKing/game-v2"
+  "start_dir": "/home/moralec/Work/CinderKing/engine"
  },
  {
   "round": "V2PG",
@@ -1326,7 +1326,7 @@
   "cap": 90,
   "retries": 0,
   "stop_on_fail": true,
-  "start_dir": "/home/moralec/Work/CinderKing/game-v2"
+  "start_dir": "/home/moralec/Work/CinderKing/engine"
  },
  {
   "round": "V2RC",
@@ -1342,7 +1342,7 @@
   "cap": 90,
   "retries": 0,
   "stop_on_fail": true,
-  "start_dir": "/home/moralec/Work/CinderKing/game-v2"
+  "start_dir": "/home/moralec/Work/CinderKing/engine"
  },
  {
   "round": "V2IP",
@@ -1357,7 +1357,7 @@
   "cap": 90,
   "retries": 0,
   "stop_on_fail": true,
-  "start_dir": "/home/moralec/Work/CinderKing/game-v2"
+  "start_dir": "/home/moralec/Work/CinderKing/engine"
  },
  {
   "round": "V2CX",
@@ -1372,7 +1372,7 @@
   "cap": 90,
   "retries": 0,
   "stop_on_fail": true,
-  "start_dir": "/home/moralec/Work/CinderKing/game-v2"
+  "start_dir": "/home/moralec/Work/CinderKing/engine"
  },
  {
   "round": "V2BE",
@@ -1386,7 +1386,7 @@
   "cap": 90,
   "retries": 0,
   "stop_on_fail": true,
-  "start_dir": "/home/moralec/Work/CinderKing/game-v2"
+  "start_dir": "/home/moralec/Work/CinderKing/engine"
  },
  {
   "round": "V2GR",
@@ -1400,7 +1400,7 @@
   "cap": 120,
   "retries": 0,
   "stop_on_fail": true,
-  "start_dir": "/home/moralec/Work/CinderKing/game-v2"
+  "start_dir": "/home/moralec/Work/CinderKing/engine"
  },
  {
   "round": "V2C3",
@@ -1414,7 +1414,7 @@
   "cap": 120,
   "retries": 0,
   "stop_on_fail": true,
-  "start_dir": "/home/moralec/Work/CinderKing/game-v2"
+  "start_dir": "/home/moralec/Work/CinderKing/engine"
  },
  {
   "round": "V2HC",
@@ -1428,7 +1428,7 @@
   "cap": 90,
   "retries": 0,
   "stop_on_fail": true,
-  "start_dir": "/home/moralec/Work/CinderKing/game-v2"
+  "start_dir": "/home/moralec/Work/CinderKing/engine"
  },
  {
   "round": "V2GD",
@@ -1442,7 +1442,7 @@
   "cap": 90,
   "retries": 0,
   "stop_on_fail": true,
-  "start_dir": "/home/moralec/Work/CinderKing/game-v2"
+  "start_dir": "/home/moralec/Work/CinderKing/engine"
  },
  {
   "round": "V2WF",
@@ -1456,7 +1456,7 @@
   "cap": 90,
   "retries": 0,
   "stop_on_fail": true,
-  "start_dir": "/home/moralec/Work/CinderKing/game-v2"
+  "start_dir": "/home/moralec/Work/CinderKing/engine"
  },
  {
   "round": "V2GP",
@@ -1473,7 +1473,7 @@
   "cap": 90,
   "retries": 0,
   "stop_on_fail": true,
-  "start_dir": "/home/moralec/Work/CinderKing/game-v2"
+  "start_dir": "/home/moralec/Work/CinderKing/engine"
  },
  {
   "round": "V2CP",
@@ -1487,7 +1487,7 @@
   "cap": 90,
   "retries": 0,
   "stop_on_fail": true,
-  "start_dir": "/home/moralec/Work/CinderKing/game-v2"
+  "start_dir": "/home/moralec/Work/CinderKing/engine"
  },
  {
   "round": "V2VS",
@@ -1501,7 +1501,7 @@
   "cap": 90,
   "retries": 0,
   "stop_on_fail": true,
-  "start_dir": "/home/moralec/Work/CinderKing/game-v2"
+  "start_dir": "/home/moralec/Work/CinderKing/engine"
  },
  {
   "round": "V2GS",
@@ -1515,7 +1515,7 @@
   "cap": 90,
   "retries": 0,
   "stop_on_fail": true,
-  "start_dir": "/home/moralec/Work/CinderKing/game-v2"
+  "start_dir": "/home/moralec/Work/CinderKing/engine"
  },
  {
   "round": "V2MP",
@@ -1530,7 +1530,7 @@
   "cap": 90,
   "retries": 0,
   "stop_on_fail": true,
-  "start_dir": "/home/moralec/Work/CinderKing/game-v2"
+  "start_dir": "/home/moralec/Work/CinderKing/engine"
  },
  {
   "round": "V2FX",
@@ -1545,7 +1545,7 @@
   "cap": 90,
   "retries": 0,
   "stop_on_fail": true,
-  "start_dir": "/home/moralec/Work/CinderKing/game-v2"
+  "start_dir": "/home/moralec/Work/CinderKing/engine"
  },
  {
   "round": "V2NA",
@@ -1559,7 +1559,7 @@
   "cap": 90,
   "retries": 0,
   "stop_on_fail": true,
-  "start_dir": "/home/moralec/Work/CinderKing/game-v2"
+  "start_dir": "/home/moralec/Work/CinderKing/engine"
  },
  {
   "round": "V2NW",
@@ -1576,7 +1576,7 @@
   "cap": 120,
   "retries": 0,
   "stop_on_fail": true,
-  "start_dir": "/home/moralec/Work/CinderKing/game-v2"
+  "start_dir": "/home/moralec/Work/CinderKing/engine"
  },
  {
   "round": "V2NR",
@@ -1594,7 +1594,7 @@
   "cap": 120,
   "retries": 0,
   "stop_on_fail": true,
-  "start_dir": "/home/moralec/Work/CinderKing/game-v2"
+  "start_dir": "/home/moralec/Work/CinderKing/engine"
  },
  {
   "round": "V2NS",
@@ -1613,7 +1613,7 @@
   "cap": 120,
   "retries": 0,
   "stop_on_fail": true,
-  "start_dir": "/home/moralec/Work/CinderKing/game-v2"
+  "start_dir": "/home/moralec/Work/CinderKing/engine"
  },
  {
   "round": "V2LP",
@@ -1629,7 +1629,7 @@
   "cap": 90,
   "retries": 0,
   "stop_on_fail": true,
-  "start_dir": "/home/moralec/Work/CinderKing/game-v2"
+  "start_dir": "/home/moralec/Work/CinderKing/engine"
  },
  {
   "round": "V2CW",
@@ -1642,7 +1642,7 @@
   "cap": 60,
   "retries": 0,
   "stop_on_fail": true,
-  "start_dir": "/home/moralec/Work/CinderKing/game-v2"
+  "start_dir": "/home/moralec/Work/CinderKing/engine"
  },
  {
   "round": "V2SC",
@@ -1663,7 +1663,7 @@
   "theme": "engine-v2",
   "retries": 0,
   "stop_on_fail": true,
-  "start_dir": "/home/moralec/Work/CinderKing/game-v2"
+  "start_dir": "/home/moralec/Work/CinderKing/engine"
  },
  {
   "round": "V2SX",
@@ -1679,7 +1679,7 @@
   "theme": "engine-v2",
   "retries": 0,
   "stop_on_fail": true,
-  "start_dir": "/home/moralec/Work/CinderKing/game-v2"
+  "start_dir": "/home/moralec/Work/CinderKing/engine"
  },
  {
   "round": "V2DU",
@@ -1698,7 +1698,7 @@
   "theme": "engine-v2",
   "retries": 0,
   "stop_on_fail": true,
-  "start_dir": "/home/moralec/Work/CinderKing/game-v2"
+  "start_dir": "/home/moralec/Work/CinderKing/engine"
  },
  {
   "round": "V2PE",
@@ -1722,6 +1722,6 @@
   "theme": "engine-v2",
   "retries": 0,
   "stop_on_fail": true,
-  "start_dir": "/home/moralec/Work/CinderKing/game-v2"
+  "start_dir": "/home/moralec/Work/CinderKing/engine"
  }
 ]
