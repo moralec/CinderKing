@@ -48,7 +48,7 @@ export async function playPrologue(t, D, { wait, shared, args = {}, out }) {
       const lay = await tt.ev('({ over: T.overlaps(), off: T.offscreen() })'); for (const x of [...lay.over, ...lay.off]) SS.unfit.push(`story.play.P: ${x}`);
       const qa = /quest added|new quest/i.test(txt) && Object.values(P.quests || {}).find((q) => squash(txt).includes(squash(q.name)));
       if (qa && !SS.starts.some((x) => x.name === qa.name)) SS.starts.push({ quest: qa.name, name: qa.name, pages: [txt] }); };
-    const S = async () => { const h = await t.ev('({ flags: window.__game.flags || [], quests: window.__game.quests || {} })');
+    const S = async () => { const h = await t.ev('({ flags: window.__game.flags || [], quests: window.__game.quests || {}, hurt: (() => { const p = (window.__game.party || [])[0]; return !!p && p.hp < p.maxHp; })() })');
       const chapters = Object.entries(P.quests || {}).filter(([id, q]) => q.kind === 'main' && h.quests[id] && (h.quests[id].done || h.quests[id].stage > 0)).map(([, q]) => q.chapter);
       return { ...h, chapters, has: model.has, used: model.used, armed: model.armed }; };
     const fail = (why) => { throw new StepFail(why); };
@@ -317,6 +317,9 @@ export async function playPrologue(t, D, { wait, shared, args = {}, out }) {
     for (const r of rats) await step(`the rat ${r.id}`, () => fightThing(r.id, beaten(r.id), 4));
     const hints = ((P.talks || {})['pella-thrushcombe'] || []).filter((x) => Array.isArray(x.when) && x.when[0] === 'stage:cellar-rats:1');
     if (rats.length && hints.length) await step('Pella\'s hint upstairs', async () => {
+      // Rowan back up from the rats with less than full HP: Pella's cider comes first and heals him (TALKS.md cider-1, the author 30 Nov);
+      // which it is depends on the fights' rolls, so the run takes it when the state gives it, then asks for the hint
+      const pre = talkOf(D, 'pella-thrushcombe', await S()); if (pre && [].concat(pre.when).includes('hurt')) await talk('pella-thrushcombe', { expectWhen: pre.when });
       await talk('pella-thrushcombe', { expectWhen: ['stage:cellar-rats:1', ...rats.map((r) => 'beaten-' + r.id)], replies: 'all' }); });
     for (const id of ['cellar-sacks', 'cellar-kegs'].filter((x) => (P.things || []).some((y) => y.id === x)))
       await step(`the giant rat: ${id}`, () => fightThing(id, beaten(id), 8));

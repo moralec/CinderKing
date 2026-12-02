@@ -122,7 +122,7 @@ export async function readTalk(t, { max = 30, stop = null } = {}) {
   await idle(t, 3000); return pages;
 }
 
-/** a story condition worked out by the suite (DESIGN 5.1), against S = { flags: [], quests: { id: {stage, done} }, has: Set, used: Set, armed } */
+/** a story condition worked out by the suite (DESIGN 5.1), against S = { flags: [], quests: { id: {stage, done} }, has: Set, used: Set, armed, hurt } */
 export function cond(when, S) {
   if (when == null) return true;
   if (Array.isArray(when)) return when.every((w) => cond(w, S));
@@ -137,6 +137,7 @@ export function cond(when, S) {
   if ((m = /^used:(.+)$/.exec(w))) return !!(S.used && S.used.has(m[1]));
   if ((m = /^gold:(\d+)$/.exec(w))) return (S.gold || 0) >= +m[1];
   if (w === 'armed') return !!S.armed;
+  if (w === 'hurt') return !!S.hurt;     // core/cond.js: HP below the hero's maximum
   if ((m = /^chapter-(\d+)$/.exec(w))) return (S.chapters || []).includes(+m[1]);
   return (S.flags || []).includes(w);
 }
