@@ -1,76 +1,142 @@
-# Music (design, in review)
+# Music (design, in review: draft 2, after review 1)
 
-The author, 2 Dec: item 4 of the Prologue polish, "Music (free licensed medieval guitar)", after the handheld test; started on its
-own branch (`music`) before the test.
+The author, 2 Dec, in the list of Prologue polish items given in the session that also made the Yes / No prompts (commit b41c51d)
+and the people who come to Rowan (cff7349): "Music (free licensed medieval guitar)", to follow the author's test of the Prologue on
+the handheld; started early on its own branch (`music`). Then: "We also needs different songs. One per area and one for the cover
+menu". This design closes card CK-38 ("music and sound, Game Boy style: not decided", docs/designs/engine-v2/DESIGN.md:159) and
+brings back music, cut from engine v2 because no Prologue scene used it (docs/designs/engine-v2/review-1.md:204, resolved in
+resolution-1.md:50).
 
 ## What a player hears
 
-- The title: a soft guitar piece while the title shows.
-- Brindlemere: a walking tune in the village. Going into a house changes the tune; going out brings the village tune back.
-- The Brass Kettle: a tavern tune. The cellar: quieter, or none.
-- A fight: the map's tune keeps going (no fight tune yet; see question 3).
-- Scenes can change it: the storm night is rain only, no music; the morning after starts with birdsong and the village tune.
-- One tune never restarts when the next map has the same one (a house and its yard): it carries on.
-- A change fades the old tune out and the new one in (about a second), as Pokémon does between routes.
+- The title: its own tune (A Meeting in the Forest). It carries on over the Prologue's cover and chronicle after New game.
+- Each place has its tune (the table below). Going through a door, the old tune fades out with the screen and the new one starts as
+  the new room shows (the screen's fade is 300 ms each way, config.js `FADE_MS`); as in Pokémon, the old tune is gone by the time the
+  new room shows. Two maps with the same tune: it carries on, not restarted.
+- Fights leave the tune as it is (a fight does not touch audio today). Losing sends Rowan home, which gives his house's tune.
+- The storm night: the storm in the village plays over the village tune; once Rowan is home for the night his house is silent but for
+  the rain, until morning. The morning: birdsong in the village, with its tune.
+- The sound effects that are silent today (thunder, rain, the bell, birdsong, the door: see "Found while drafting") are heard.
+- A tune never holds the game: starting one returns at once; a file that is missing or slow is silence and one log line.
 
-## The tracks (a shortlist; the author listens and picks)
+## The tunes (the author's picks on the picks page, 2 Dec)
 
-Only music whose licence lets a game use it, with its credit in the game's credits and `cinderking/assets/music/CREDITS.md`.
+Picked on the picks page (board/designs/music/index.html: a screenshot of each place beside its tune, three choices each, the first
+recommended). The author answered "As recommended": the first choice for every place.
 
-| Source | Licence | What it is | Fits |
-|---|---|---|---|
-| **Shards of Luddu**, maxstack (itch.io, pay what you want) | CC-BY-SA 4.0 (the author's statement on the page's comments) | 4 acoustic-guitar folk tunes, seamless loops, WAV: *Town Streets* 3:18, *Taverna* 3:04 (+ no solo), *The Cloister* 2:24 (+ soft intro), *A Meeting in the Forest* 2:45 (+ no drums) | the whole Prologue: village, tavern, chapel and houses, title |
-| Fantasy Tavern Music Pack, Chris Gruchacz (itch.io, pay what you want) | the author's permission in a comment, commercial use, credit asked | 5 loops, harp, fiddle, flutes (no guitar) | a second tavern tune, if wanted |
-| OpenGameArt: *Classical Medieval Guitar* (CC-BY 3.0), *Medieval Town*, syncopika (CC-BY 3.0), RandomMind's medieval set (CC0) | as listed | guitar and lute pieces, some with loops | backups; their pages could not be read from here, so each licence is checked by hand before use |
+| Place | Tune | Musician, source | Licence | Loops |
+|---|---|---|---|---|
+| The cover (title) | A Meeting in the Forest | maxstack, Shards of Luddu (itch.io) | CC-BY-SA 4.0 | seamless (the pack's looped WAV) |
+| Brindlemere | Town Streets | maxstack, Shards of Luddu | CC-BY-SA 4.0 | seamless |
+| The Brass Kettle | Taverna | maxstack, Shards of Luddu | CC-BY-SA 4.0 | seamless |
+| The chapel | The Cloister | maxstack, Shards of Luddu | CC-BY-SA 4.0 | seamless |
+| The Kettle cellar | If My Complaints Could Passions Move (John Dowland, 1597), OpenGameArt node/107859 | Of Far Different Nature | CC0 | the whole piece, then again |
+| Rowan's house | Suonatore di Liuto, incompetech.com | Kevin MacLeod | CC-BY 4.0 | the whole piece, then again |
+| Orwyn's house | Classical/Medieval Song, OpenGameArt node/18466 | professorlamp | CC-BY 3.0 | the whole piece, then again |
+| Maren's cottage | Minstrel Guild, incompetech.com | Kevin MacLeod | CC-BY 4.0 | the whole piece, then again |
+| Fenn's store | Medieval: Minstrel Dance (its loop version), OpenGameArt | RandomMind | CC0 | seamless |
 
-Recommended: **Shards of Luddu** for the whole Prologue. It is guitar throughout, already looped, by one musician (one sound), and
-four tunes with variants cover every place. CC-BY-SA asks for the credit and that the tune files we change (cut, converted to ogg)
-stay under the same licence; the game itself does not.
+Every tune plays looped. The full Shards of Luddu versions are used (not No Drums, Soft Intro or No Solo). The only changes to any
+file are the conversion (ogg, mono, see Files) and, for MacLeod's and the OpenGameArt pieces, none to the music; CREDITS.md says so,
+as CC-BY and CC-BY-SA ask. The OpenGameArt licences and authors were read on each tune's page on 2 Dec (Orwyn's tune: the picks
+page called it "Classical Medieval Guitar"; its page's title is "Classical/Medieval Song" by professorlamp, and the picks page is
+corrected). Shards of Luddu's licence is its author's comment on the page ("All my music on Itch.io is under the CC-BY-SA 4.0
+License"); CREDITS.md keeps the comment's words, its URL and the date it was read. ShareAlike covers the tune files (they stay
+CC-BY-SA); the game is not an adaptation of the music.
 
-Proposed places:
+## Found while drafting
 
-| Place | Tune |
-|---|---|
-| Title | The Cloister (Soft Intro) |
-| Brindlemere | Town Streets |
-| Brass Kettle | Taverna |
-| Kettle cellar | none (the rats and the dark) |
-| Chapel | The Cloister |
-| Rowan's house, Orwyn's, Maren's, Fenn's store | A Meeting in the Forest (No Drums) |
-| The storm night (Scene 4) | none, the rain loop only (as today) |
+Nothing in the game calls `audio.ready` (engine/audio.js; its only caller is review r40), so no sound or loop file is ever loaded:
+thunder, rain, the bell, birdsong and the door are silent today, in the build the author is about to test too. The five files exist
+(cinderking/assets/sfx, 8-60 KB each). Fixed here: sounds and loops (160 KB) are loaded at boot; tunes are loaded when needed.
+
+Fixing it wakes a sleeping problem: the morning's `loop: birdsong` (story/sheets/P.json, the morning script) is never stopped, so it
+would play in every room for the rest of the game. Birdsong moves to the sound table below, in the village in the morning.
+
+## Where tunes come from: a sound table (story data, like the lights)
+
+Which tune plays is worked out from the map and the story state, as the map's light overlay already is (staging `lights`: map,
+condition, overlay; applied in `walk.refresh`). A new staging list, `sounds`, with the same shape:
+
+```
+"sounds": [
+  {"map": "rowan-house", "when": ["storm-night", "not:morning"], "music": "none", "loop": "rain"},
+  {"map": "brindlemere", "when": ["morning", "not:<the Prologue's end>"], "loop": "birdsong"},
+  {"map": "brindlemere", "music": "town-streets"},
+  {"map": "brass-kettle", "music": "taverna"},
+  ...one line per place
+]
+```
+
+For each map the first entry whose `when` holds gives the tune (`music`: a tune id or `none`) and the loop (`loop`: a loop id; no
+`loop`: none). This answers what the review asked about the storm night, a script's tune, the morning, birdsong and Continue
+(findings 18-23): the tune is a function of map and state, so the storm night, a save made during it and Continue all come out the
+same, and no script has to hold the music. The storm script (`p5-storm`) and the night script (`p6-night`) keep their own
+`loop: rain` / `loop: null` for the moments inside them; after a script the table applies again. The morning script's
+`loop: birdsong` goes (the table has it). No `music` script command: the Prologue has no scene that needs one (YAGNI, as engine v2
+decided); it can come later.
+
+When it is applied: when Rowan can walk, that is at the end of `walk.enter` and after each script (where the lights and places are
+worked out again), never while a script runs. So New game's cover and chronicle (a script, entered behind the black sheet) keep the
+title's tune, and the village tune starts when the Prologue's first walk does.
 
 ## The engine pieces (each copies a proven pattern)
 
 | Piece | What it does | Copies |
 |---|---|---|
-| **A map's tune** (Tiled map property `music`: a tune id, or `none`) | entering a map plays its tune; a map without the property keeps the one playing | Solarus's map `music` (an id, "none" or "same"); Tuxemon's map property and `play_music` |
-| **Tunes as data** (`audio.json` gains `music: {id: file}`) | ids to files, as sounds and loops already are | the existing sounds and loops |
-| **Play it** (`audio.music(id or null)`) | fades the old tune out and the new one in; the same id carries on; its own volume, below the sounds | Solarus `sol.audio.play_music` (same tune: not restarted); Pokémon's fade between routes |
-| **A scene's tune** (command `music: <id>` / `music: null` / `music: map`) | a script changes or stops it; `map` gives it back to the map | Tuxemon `play_music` / `stop_music`; the `music` command cut from engine v2 (record engine-v2, finding 39) comes back with a use |
-| **The title** (`game.json` `title.music`) | the tune of the title screen | Solarus's title script playing a tune |
+| **The sound table** (staging `sounds`, compiled into the pack; `core/story.js` picks the entry for a map and state) | the tune and the loop of a place, by condition | the pack's `lights` (same shape, same place in `walk.refresh`); Tuxemon's map music by condition; Solarus's map `music` |
+| **Tunes as data** (`audio.json` gains optional `music: {id: file}`, `title: <id>`, `musicVolume`) | ids to files; a game without them is silent; the file's version stays 1 | the existing sounds and loops |
+| **Play it** (`audio.music(id or null)`) | fades the old tune out (300 ms, with the screen) and the new one in; the same id carries on; `musicVolume` multiplies the global volume; returns at once. A tune asked for and then replaced before it loaded never starts. At most two tunes are decoded at a time (the playing one and the one coming in); the old one is removed from Phaser's cache after its fade | Solarus `sol.audio.play_music` (same tune: not restarted); Pokémon's fade between rooms |
+| **Loading on one queue** (`screen.loadAudio(key, url)`) | audio loads through the screen's load queue, the one pictures use, so a tune never shares a loader batch with a map's pictures and a map never waits on a tune | the screen's own queue for pictures (gfx/screen.js) |
+| **Sounds at boot** (`audio.ready` over all sounds and loops after `createAudio`) | the one-shot sounds are cached before their first use | Solarus loading its sounds at start |
+| **The title's tune** (`audio.json` `title`, played by `openTitle`) | the cover's tune | Solarus's title script playing a tune |
+| **Pad unlocks audio** (input.js: on the first pad press, resume the audio context) | the handheld's pad does not count as a key for the browser's autoplay lock; the first press unlocks sound as a key does on a PC | Phaser's own unlock on the first key |
 
-Files: ogg Vorbis, about 96 kbps stereo (a 3-minute tune is about 2 MB; the Prologue's five tunes about 10 MB). Loaded when first
-needed; the title loads the village tune while it shows, so the first step into Brindlemere does not wait. A browser plays sound
-only after a key: the title's first key starts it (on the handheld too).
+All calls guarded (`engine.audio && engine.audio.music`), so the review tests' stand-in engines, which have no audio, keep working.
+Nothing CinderKing-specific goes into the engine: which tune where is story data.
 
-Nothing CinderKing-specific goes into the engine: which tune where is map and story data.
+Story compiler: reads `sounds` (a staging list, like `lights`), checks each map exists, each `music` is a tune id in audio.json or
+`none`, each `loop` a loop id, each `when` a condition.
+
+## Files
+
+- assets/music/<id>.ogg: Vorbis, mono (the handheld's speaker is mono), about 64 kbps: a 3-minute tune is about 1.5 MB; nine tunes
+  about 12 MB in the ship. Measured once converted.
+- assets/music/CREDITS.md: one `## <id>` section per tune: Title, Author, Source URL, Licence (with its URL), Changes. It ships with
+  the game (build.mjs copies assets/).
+- The downloaded originals (WAV, MP3; the Shards of Luddu zip is 180 MB) are not committed: CREDITS.md names where each comes from.
+- The in-game credits (`texts.credits`, 38 columns a row) gain a Music part: per tune, its title, then "<author>, <licence>"; MacLeod's
+  as he asks ("Kevin MacLeod (incompetech.com)", "Licensed under CC BY 4.0").
+
+## Before building: the handheld
+
+No sound has ever played on the handheld (nothing loaded one). Neither the autoplay lock with the pad nor Vorbis in its browser has
+been tried. First step of the build: the sounds-at-boot fix alone, on the handheld, the door and the bell. If Vorbis fails there,
+tunes ship as ogg and m4a both (Phaser picks).
 
 ## Tests
 
-- engine review: entering a map with a tune plays it; the same tune across two maps is not restarted; `none` stops it; the
-  `music` command changes it and `map` gives it back; a fight leaves it playing; the volume of music is its own.
-- data-check: every map's `music` and every command's id is in `audio.json`; every file exists; every tune has a line in
-  CREDITS.md.
-- the Prologue play-through runs unchanged (music does not change what happens).
+- engine review (real game): the title plays its tune; New game keeps it over the cover, then the village tune; a door changes it;
+  two maps with one tune do not restart it; the storm night is rain only in Rowan's house, and so is a Continue from a save made then;
+  the morning has birdsong in the village and none in the Kettle; a tune asked for and replaced before loading never plays; a lost
+  fight gives Rowan's-house tune; no more than two tunes are in the cache. Read through the engine (the playing id), not by ear (the
+  test browser is muted).
+- review r40 (a missing file never holds a script): covers tunes too; its header (written before the files existed) is corrected.
+- data-check: every sound, loop and tune file exists; every `sounds` entry names known ids; `title` is a tune; every tune has its
+  CREDITS.md section and its line in `texts.credits`.
+- the Prologue play-through runs unchanged (music never holds a key or a script).
 - by ear, on the handheld: the author.
 
-## Questions for the author
+## The author's answers needed (recommended first)
 
-1. The tunes: Shards of Luddu for the whole Prologue (recommended), or listen to the others first?
-2. The places table above: as proposed (recommended), or changes?
-3. Fights: keep the map's tune (recommended for now: no guitar fight tune found yet), or find a separate fight tune?
-4. A music volume in the settings, apart from sounds: later, with the settings screen (recommended), or now?
+1. **The design as a whole**, with the sound table in place of a tune per map file (it is what makes the storm night, Continue and
+   birdsong right). Recommended.
+2. **The storm night: silence and rain in Rowan's house** until morning. Recommended (the script's "rain only").
+3. **Birdsong: in the village in the morning only**, until the Prologue's end. Recommended (today it would play everywhere).
+4. **Fights keep the map's tune; music volume fixed below the sounds**, a setting with the settings screen. Recommended (the two
+   answers taken from the picks).
 
 ## Size
 
-Half a session: the engine pieces with their tests, the tunes converted and placed, the credits.
+One session: the engine pieces with their tests, the table and the compiler's reader, the tunes converted and credited, the
+handheld check first.
