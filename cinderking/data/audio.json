@@ -1,2 +1,15 @@
 {"audio": 1, "sounds": {"thunder": "assets/sfx/thunder.ogg", "bell": "assets/sfx/bell.ogg", "door": "assets/sfx/door.ogg"},
- "loops": {"rain": "assets/sfx/rain.ogg", "birdsong": "assets/sfx/birdsong.ogg"}}
+ "loops": {"rain": "assets/sfx/rain.ogg", "birdsong": "assets/sfx/birdsong.ogg"},
+ "music": {
+  "a-meeting-in-the-forest": "assets/music/a-meeting-in-the-forest.ogg",
+  "town-streets": "assets/music/town-streets.ogg",
+  "taverna": "assets/music/taverna.ogg",
+  "the-cloister": "assets/music/the-cloister.ogg",
+  "if-my-complaints": "assets/music/if-my-complaints.ogg",
+  "suonatore-di-liuto": "assets/music/suonatore-di-liuto.ogg",
+  "classical-medieval-song": "assets/music/classical-medieval-song.ogg",
+  "minstrel-guild": "assets/music/minstrel-guild.ogg",
+  "minstrel-dance": "assets/music/minstrel-dance.ogg"
+ },
+ "title": "a-meeting-in-the-forest",
+ "musicVolume": 0.6}

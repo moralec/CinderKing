@@ -259,6 +259,23 @@ export function lightFor(pack, mapId, state) {
 }
 
 /**
+ * The tune and the loop of *mapId* now (docs/designs/music/DESIGN.md, approved 2 Dec): from `pack.sounds`, shaped like `lights`
+ * ({map, when, music, loop}). Each is read on its own: the tune is the `music` of the first entry on the map whose `when` holds and
+ * which has a `music` ("none": no tune), the loop the `loop` of the first such entry which has a `loop`. A map with no tune entry
+ * returns music `undefined` (the tune that plays carries on); with no loop entry, loop `null` (none).
+ * @returns {{music: string|null|undefined, loop: string|null}}
+ */
+export function soundsFor(pack, mapId, state) {
+  let music, loop = null, gotLoop = false;
+  for (const e of pack.sounds || []) {
+    if (e.map !== mapId || !cond(e.when, state, pack.quests)) continue;
+    if (music === undefined && 'music' in e) music = e.music === 'none' ? null : e.music;
+    if (!gotLoop && 'loop' in e) { loop = e.loop; gotLoop = true; }
+  }
+  return { music, loop };
+}
+
+/**
  * The map patches showing now on *mapId* (step 913; the open east gate, approved 30 Nov): each patch of `pack.patches` on that map
  * whose `when` is true, as {id, image, at}, in the pack's order. A patch is a small picture drawn over the map's ground at map pixel
  * `at` ([x, y]): the gate gone once the road is open. `id` is the patch's own id, or its image when it has none.

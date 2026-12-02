@@ -277,6 +277,12 @@ export async function start() {
 
   // 8. Create the systems in order: audio, map, actors, talk, runner, triggers, people, walk, battle, defeat, hud.
   engine.audio = createAudio(screen, content.audio);
+  // The handheld reads only the pad, and a pad press is not a key to the browser: each one asks the audio to resume, in case the
+  // browser held it until a gesture (Phaser unlocks on the first key or click by itself).
+  input.onPad = () => { const sm = screen.scene && screen.scene.sound; if (sm && sm.context && sm.context.state === 'suspended') sm.context.resume(); };
+  // Sounds and loops are small: loaded now, before their first use (docs/designs/music: before 2 Dec nothing loaded them, so none
+  // was heard). Not waited for: a sound asked for before its file is in is silence, as a missing file is.
+  engine.audio.ready([...Object.keys(content.audio.sounds || {}), ...Object.keys(content.audio.loops || {})]).catch((e) => console.log(e.message));
   engine.map = createMap(engine);
   engine.actors = createActors(engine);
   // a mark over a person's head for a moment (the "!" of someone who has seen the hero; docs/designs/npc-approach/DESIGN.md)
@@ -386,8 +392,9 @@ export async function newGame(engine) {
   // Show the HUD (place name, gold, HP, XP).
   await engine.hud.show(true);
 
-  // Push the walking mode last, so the game is idle only once the HUD is drawn.
+  // Push the walking mode last, so the game is idle only once the HUD is drawn; the place's tune takes over from the title's then.
   engine.input.push(engine.walk.mode);
+  if (engine.walk.begin) engine.walk.begin();
 }
 
 /**
@@ -417,6 +424,7 @@ export async function continueGame(engine) {
   // Show the HUD.
   await engine.hud.show(true);
 
-  // Push the walking mode.
+  // Push the walking mode; the place's tune takes over from the title's.
   engine.input.push(engine.walk.mode);
+  if (engine.walk.begin) engine.walk.begin();
 }

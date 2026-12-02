@@ -32,7 +32,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
 
 PACK_KEYS = ["pack", "chapter", "title", "from", "flags", "start", "places", "talks", "things", "scenes", "triggers",
-             "quests", "journal", "gates", "locks", "doors", "lights", "patches", "encounters", "texts"]
+             "quests", "journal", "gates", "locks", "doors", "lights", "sounds", "patches", "encounters", "texts"]
 
 # What the engine understands (the verbs of a script and their fields, the condition forms, the trigger kinds, the map object
 # kinds, the pages) is written once, in the engine's schema file; load_schema() reads it. One path, found from this tool's place.
@@ -59,7 +59,7 @@ class QuestOn:
 
 # --- the setup: what the sheet's prose means for the engine (the sheet's `staging`) --------------------------------------
 
-SETUP_LISTS = ("start", "places", "triggers", "patches", "lights")
+SETUP_LISTS = ("start", "places", "triggers", "patches", "lights", "sounds")
 SETUP_OBJECTS = ("maps", "gates", "spans", "events", "not_data", "scenes", "doors", "items")
 
 
@@ -561,7 +561,7 @@ class Emitter:
         flags_used = set()
         patches = self.patches(st, gates)
         pack_tmp = {"places": st["places"], "talks": talks, "things": things, "scenes": scenes, "triggers": triggers,
-                    "journal": journal, "gates": gates, "locks": locks, "lights": st["lights"], "encounters": encounters,
+                    "journal": journal, "gates": gates, "locks": locks, "lights": st["lights"], "sounds": st["sounds"], "encounters": encounters,
                     "start": start, "patches": patches}
         if self.later:
             # the mark: the chapter's `begins` flag on every entry the table of "The mark" names, when the lists are complete
@@ -596,6 +596,7 @@ class Emitter:
             "locks": locks,
             "doors": json.loads(json.dumps(st["doors"])),
             "lights": [dict(x) for x in st["lights"]],
+            "sounds": [dict(x) for x in st["sounds"]],   # the tune and loop of a place by condition (docs/designs/music)
             "patches": patches,
             "encounters": encounters,
             "texts": self.reader_books(),
@@ -2111,7 +2112,7 @@ def _scene_of_step(sh, qid, n):
 
 # --- chapters hand over: the mark, and the stops for a later pack (design compiler-any-game, "Chapters hand over") --------
 
-MARKED = ("places", "journal", "locks", "lights", "encounters", "triggers", "patches")   # lists whose entries take the flag in `when`
+MARKED = ("places", "journal", "locks", "lights", "sounds", "encounters", "triggers", "patches")   # lists whose entries take the flag in `when`
 
 
 def _marked(w, flag):
@@ -2186,7 +2187,7 @@ def maps_used(pack):
         at(t.get("at"))
     for lk in pack.get("locks") or []:
         at(lk.get("door"))
-    for key in ("triggers", "gates", "lights", "encounters", "patches"):
+    for key in ("triggers", "gates", "lights", "sounds", "encounters", "patches"):
         out |= {e["map"] for e in pack.get(key) or [] if isinstance(e.get("map"), str)}
     return out
 
@@ -2303,7 +2304,7 @@ def _all_conditions(pack):
             yield from norm(e.get("when"))
             for r in e.get("choice") or []:
                 yield from norm(r.get("when"))
-    for key in ("triggers", "journal", "locks", "lights", "encounters", "patches"):
+    for key in ("triggers", "journal", "locks", "lights", "sounds", "encounters", "patches"):
         for e in pack.get(key) or []:
             yield from norm(e.get("when"))
     for g in pack.get("gates") or []:
@@ -2425,6 +2426,7 @@ class Context:
         self.shops = None                           # the ids of the game's data/shops.json (None: not checked)
         self.vistas = None                          # the ids of the game's data/vistas.json (None: not checked; card V2VS)
         self.sounds, self.loops, self.overlays = set(), set(), set()   # the game's data/audio.json and data/overlays.json
+        self.tunes = set()                          # the game's data/audio.json `music` (docs/designs/music)
         self.hero = None                            # the game's hero id (data/cast.json): may say a line and be placed
         self.later = False                          # the pack is not the first of the game's `packs`: its `from` is under its chapter id
 
@@ -2439,7 +2441,7 @@ def validate(pack, ctx, items=None):
         E.append("pack: \"pack\" must be 1")
     for k, t in (("flags", list), ("start", list), ("places", list), ("talks", dict), ("things", list),
                  ("scenes", dict), ("triggers", list), ("quests", dict), ("journal", list), ("gates", list),
-                 ("locks", list), ("doors", dict), ("lights", list), ("encounters", list), ("texts", dict)):
+                 ("locks", list), ("doors", dict), ("lights", list), ("sounds", list), ("encounters", list), ("texts", dict)):
         if not isinstance(pack.get(k), t):
             E.append(f"pack.{k}: expected {t.__name__}")
             return E, W
@@ -2805,6 +2807,16 @@ def validate(pack, ctx, items=None):
         if set(l) - {"map", "when", "overlay"} or l.get("overlay") not in ctx.overlays:
             E.append(f"lights[{i}]: map, when, overlay (an overlay of the game's data/overlays.json)")
         cond(l.get("when"), f"lights[{i}].when")
+    for i, e in enumerate(pack["sounds"]):                  # docs/designs/music: the tune and loop of a place by condition
+        if set(e) - {"map", "when", "music", "loop"} or not isinstance(e.get("map"), str) or not ({"music", "loop"} & set(e)):
+            E.append(f"sounds[{i}]: map, when?, music? (a tune of the game's data/audio.json or \"none\"), loop? (a loop or null)")
+        elif e["map"] not in ctx.maps:
+            E.append(f"sounds[{i}]: no map \"{e['map']}\"")
+        if "music" in e and e["music"] != "none" and e["music"] not in ctx.tunes:
+            E.append(f"sounds[{i}]: no tune \"{e['music']}\" (the game's data/audio.json music)")
+        if "loop" in e and e["loop"] is not None and e["loop"] not in ctx.loops:
+            E.append(f"sounds[{i}]: no loop \"{e['loop']}\" (the game's data/audio.json)")
+        cond(e.get("when"), f"sounds[{i}].when")
     for i, e in enumerate(pack["encounters"]):
         if set(e) - {"map", "zone", "when", "rate", "foes", "backdrop"} or not (0 < e.get("rate", 0) <= 1):
             E.append(f"encounters[{i}]: map, zone, when, rate (0-1), foes, backdrop?")
@@ -2931,6 +2943,7 @@ def context_for(src, maps, flags_registry, books=None, new_people=(), chapter=No
     ctx.vistas = set((vistas.get("vistas") or {}).keys()) if vistas else None
     ctx.quests = set(src.quests)
     ctx.sounds, ctx.loops, ctx.overlays = set(src.sounds), set(src.loops), set(src.overlays)
+    ctx.tunes = set(src.tunes)
     ctx.later = bool(src.place_of(chapter)) if chapter is not None else False
     ctx.hero = src.hero["id"]
     return ctx

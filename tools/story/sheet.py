@@ -267,7 +267,7 @@ def scenes_of(sh):
 # the key table: a key's type, or for a draft key the fields it may have beside "file"
 STAGING_KEYS = {
     "title": "text", "start": list, "maps": dict, "places": list, "gates": dict, "spans": dict, "events": dict, "not_data": dict,
-    "triggers": list, "scenes": dict, "patches": list, "lights": list, "doors": dict, "items": dict,
+    "triggers": list, "scenes": dict, "patches": list, "lights": list, "sounds": list, "doors": dict, "items": dict,
     "signs": {"at"}, "scenery": {"at"}, "looks": {"at"}, "library": {"at", "shelves"}, "shrine": {"at", "candles"},
     "cellar": {"map", "while", "backdrop", "id_prefix"},
     "containers": set(), "follow-ups": set(), "observations": set(), "voice": set(), "talks": set(), "tips": set(),

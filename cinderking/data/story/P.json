@@ -4014,9 +4014,6 @@
     "fade": "in"
    },
    {
-    "loop": "birdsong"
-   },
-   {
     "say": [
      "Morning. The storm's gone. Everything smells of wet grass."
     ],
@@ -4497,6 +4494,57 @@
     "stage:the-restless-crypt:0"
    ],
    "overlay": "morning"
+  }
+ ],
+ "sounds": [
+  {
+   "map": "rowan-house",
+   "when": [
+    "storm-night",
+    "not:morning"
+   ],
+   "music": "none",
+   "loop": "rain"
+  },
+  {
+   "map": "brindlemere",
+   "when": [
+    "morning",
+    "stage:the-restless-crypt:0"
+   ],
+   "loop": "birdsong"
+  },
+  {
+   "map": "brindlemere",
+   "music": "town-streets"
+  },
+  {
+   "map": "brass-kettle",
+   "music": "taverna"
+  },
+  {
+   "map": "kettle-cellar",
+   "music": "if-my-complaints"
+  },
+  {
+   "map": "chapel",
+   "music": "the-cloister"
+  },
+  {
+   "map": "rowan-house",
+   "music": "suonatore-di-liuto"
+  },
+  {
+   "map": "orwyn-house",
+   "music": "classical-medieval-song"
+  },
+  {
+   "map": "maren-cottage",
+   "music": "minstrel-guild"
+  },
+  {
+   "map": "fenn-store",
+   "music": "minstrel-dance"
   }
  ],
  "patches": [

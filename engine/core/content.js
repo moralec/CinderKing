@@ -129,7 +129,7 @@ async function loadContent(getJson, opts) {
 // The lists the engine reads first-true (core/story.js takes the first entry whose condition holds). In these, and in a person's
 // talks, a later pack's entries go AHEAD of the earlier packs' (step 927): the later chapter's entry wins while its condition holds,
 // and the earlier one's is the fallback. Every other list keeps pack order.
-const FIRST_TRUE = ['places', 'journal', 'locks', 'lights', 'encounters'];
+const FIRST_TRUE = ['places', 'journal', 'locks', 'lights', 'encounters', 'sounds'];
 
 /**
  * Merge every pack into one. Start with a copy of the first pack, then each later pack in order.

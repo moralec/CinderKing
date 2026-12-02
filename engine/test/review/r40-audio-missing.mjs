@@ -1,7 +1,7 @@
-// A missing sound file never holds a script (27 Nov: data/audio.json names assets/sfx/*.ogg, and none of those files exists yet,
-// card CK-155). D36: "a missing file is silence and one log line". Every sound and loop of the pack runs through the runner, and
-// ready() over every id resolves, in the real game in headless Chromium. A guard: it passed before any change (audio.js returns
-// at once when a file is not loaded, and ready() resolves on the loader's 'complete' after its 'loaderror's).
+// A missing sound file never holds a script (written 27 Nov, card CK-155, when no file under assets/sfx existed; they all do now, and
+// since 2 Dec the game loads them at boot: docs/designs/music). D36: "a missing file is silence and one log line". Every sound and
+// loop of the pack runs through the runner, ready() over every id resolves, and every tune of audio.json `music` is asked for (a
+// missing tune is silence too), in the real game in headless Chromium.
 // Run from engine/: node test/review/r40-audio-missing.mjs
 import fs from 'node:fs';
 import { harness } from './_lib.mjs';
@@ -25,6 +25,9 @@ try {
   const again = await g.ev(`const e = __main.engine;
     return Promise.race([e.runner.run([{ sound: 'bell' }, { loop: 'rain' }, { loop: null }]).then(() => 'done'), new Promise((ok) => setTimeout(() => ok('held'), 3000))]);`);
   T.must(again === 'done', `after ready() the commands still come back (${again})`);
+  const tunes = Object.keys(audio.music || {});
+  const played = await g.ev(`const e = __main.engine; for (const id of ${JSON.stringify(tunes)}) e.audio.music(id); e.audio.music(null); return 'done';`);
+  T.must(played === 'done', `asking for every tune (${tunes.length}) returns at once, missing files or not (${played})`);
   T.must(g.errors.filter((e) => !/no sound file|Failed to load resource|404/i.test(e)).length === 0, `no page error: ${JSON.stringify(g.errors)}`);
 } catch (x) { T.must(false, 'threw: ' + (x && x.stack || x)); }
 clearTimeout(dog); await g.close(); T.end();

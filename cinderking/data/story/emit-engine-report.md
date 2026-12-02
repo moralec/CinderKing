@@ -1,12 +1,12 @@
 # Engine emit of chapter P
 
 - Sheet: `story/sheets/P.json` (sheet 3); script: `story/PROLOGUE-SCRIPT.md`
-- Game folder (the cast, items, monsters, covers; the packs listed): `/home/moralec/Work/CinderKing/cinderking`; quests: `story/quests.json` (4 declared)
+- Game folder (the cast, items, monsters, covers; the packs listed): `/home/moralec/Work/CinderKing/.claude/worktrees/music/cinderking`; quests: `story/quests.json` (4 declared)
 - Schema (what the engine understands): `engine/core/schema.json`
 - Map exports: brass-kettle: data/maps/brass-kettle.tmj; brindlemere: data/maps/brindlemere.tmj; chapel: data/maps/chapel.tmj; fenn-store: data/maps/fenn-store.tmj; kettle-cellar: data/maps/kettle-cellar.tmj; maren-cottage: data/maps/maren-cottage.tmj; orwyn-house: data/maps/orwyn-house.tmj; rowan-house: data/maps/rowan-house.tmj
 - Outputs: `P.json` (the pack, A4), `items.P.json` (the chapter's new items, A5)
 
-**Result: emitted.** flags 67, start 4, places 9, talks 5, things 60, scenes 2, triggers 14, quests 4, journal 14, gates 6, locks 1, doors 1, lights 4, patches 1, encounters 1, texts 8; books 8, chapters 56; 1083 player strings, every one a quote (of the script or story/BOOKS.md, story/drafts/BOOK-1-childs-history.md, story/drafts/BOOK-2-wardens-book.md, story/TALES.md, story/drafts/BOOK-3-hearth-book.md, story/drafts/BOOK-4-night-watch-of-highmarrow.md, story/drafts/BOOK-5-herbs-of-the-greenway.md, story/drafts/BOOK-6-charts-of-the-wreckers-coast.md, story/drafts/BOOK-7-grammar-of-the-dwarven-tongue.md, story/drafts/BOOK-8-brindlemere-rolls.md, story/drafts/FROM-THE-OLD-GAME.md, story/drafts/PLAYTHROUGH-FIXES.md, story/drafts/NARRATION-TO-THOUGHTS.md, story/drafts/KEEPSAKES-V2.md) or declared new.
+**Result: emitted.** flags 67, start 4, places 9, talks 5, things 60, scenes 2, triggers 14, quests 4, journal 14, gates 6, locks 1, doors 1, lights 4, sounds 10, patches 1, encounters 1, texts 8; books 8, chapters 56; 1083 player strings, every one a quote (of the script or story/BOOKS.md, story/drafts/BOOK-1-childs-history.md, story/drafts/BOOK-2-wardens-book.md, story/TALES.md, story/drafts/BOOK-3-hearth-book.md, story/drafts/BOOK-4-night-watch-of-highmarrow.md, story/drafts/BOOK-5-herbs-of-the-greenway.md, story/drafts/BOOK-6-charts-of-the-wreckers-coast.md, story/drafts/BOOK-7-grammar-of-the-dwarven-tongue.md, story/drafts/BOOK-8-brindlemere-rolls.md, story/drafts/FROM-THE-OLD-GAME.md, story/drafts/PLAYTHROUGH-FIXES.md, story/drafts/NARRATION-TO-THOUGHTS.md, story/drafts/KEEPSAKES-V2.md) or declared new.
 
 ## Errors
 
@@ -20,7 +20,7 @@
 - **Scene 3**: orwyn's talk at stage:lost-things:4 (done)
 - **Scene 4**: the object fathers-chest (3 states; it needs brass-key) at rowan-house#chest; the wear trigger p4-fits with the hint "It fits. Almost."; encounters: brindlemere zone wheat, when armed, rate 0.11, foes ['rat', 'rat', 'rat', 'fox', 'stray-dog']; the journal line when chest-opened
 - **Scene 5**: the object hearth (2 states) at rowan-house#hearth; the object bookshelf (1 state) at rowan-house#bookshelf; the object bed (2 states) at rowan-house#bed; the trigger p5-storm (enter brindlemere from brass-kettle) runs scenes.p5-storm; the pages of scenes.p5-storm (said by orwyn); the journal line when storm-night; the lock on rowan-house#door while ['storm-night', 'not:morning']
-- **Scene 6**: scenes.p6-night (19 commands) sets morning
+- **Scene 6**: scenes.p6-night (18 commands) sets morning
 - **Scene 7**: elder-maren's talk at stage:the-restless-crypt:0 (advance); pella-thrushcombe's talk at stage:cellar-rats:0 (advance); the object ham-thief at kettle-cellar#crates (painted): searching it starts the fight with ham-thief (the Ham Thief); winning advances cellar-rats; pella-thrushcombe's talk at stage:cellar-rats:2 (done); the pages of scenes.p6-night (no speaker); the cover "ch1" at the end of the hand-over talk; the-restless-crypt turned on in scenes.p6-night; elder-maren hands it over at stage 0; the journal line when morning; the journal line when stage:the-restless-crypt:1
 
 ## Notes (the sheet's `notes`: what its setup assumes, and what the pack cannot carry yet)
@@ -62,7 +62,7 @@
 
 ## Kept saves (the lost-id check)
 
-- 8 kept save(s) of /home/moralec/Work/CinderKing/tests/saves checked against the packs P (this compile): 204 ids, 0 lost
+- 8 kept save(s) of /home/moralec/Work/CinderKing/.claude/worktrees/music/tests/saves checked against the packs P (this compile): 204 ids, 0 lost
 
 ## Gaps
 

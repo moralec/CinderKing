@@ -182,6 +182,7 @@
  "locks": [],
  "doors": {},
  "lights": [],
+ "sounds": [],
  "patches": [],
  "encounters": [
   {

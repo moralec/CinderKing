@@ -40,7 +40,7 @@ const OPTIONAL_FILES = ['animals', 'vistas'];
 const SRD = ['rules', 'items', 'monsters'];
 // The keys of a pack, as the compiler writes them (tools/story/emit_engine.py:32-33, PACK_KEYS).
 const PACK_KEYS = ['pack', 'chapter', 'title', 'from', 'flags', 'start', 'places', 'talks', 'things', 'scenes', 'triggers',
-  'quests', 'journal', 'gates', 'locks', 'doors', 'lights', 'patches', 'encounters', 'texts'];
+  'quests', 'journal', 'gates', 'locks', 'doors', 'lights', 'sounds', 'patches', 'encounters', 'texts'];
 const ABILITIES = ['str', 'dex', 'con', 'int', 'wis', 'cha'];
 const FACINGS = ['up', 'down', 'left', 'right'];
 // The map object kinds: the engine's schema file (core/schema.json, `objects`), which the story compiler reads too.
@@ -259,8 +259,34 @@ if (cast.wander !== undefined || wanderers.length > 0) {
 const s = JSON.stringify(content.pack);
 for (const m of new Set([...s.matchAll(/"sprite":"([a-z]+):([a-z-]+)"/g)].map((x) => x[1] + '/' + x[2])))
   check(exists('assets/' + m + '.png'), `thing sprite assets/${m}.png missing (a picture named folder:name is assets/folder/name.png)`, P);
-for (const id of new Set([...s.matchAll(/"(?:sound|loop)":"([a-z-]+)"/g)].map((x) => x[1])))
+for (const id of new Set([...s.matchAll(/"(?:sound|loop)":"([a-z0-9-]+)"/g)].map((x) => x[1])))
   if (!content.audio.sounds[id] && !content.audio.loops[id]) notes.push(`sound "${id}" has no file in audio.json`);
+// audio (docs/designs/music, approved 2 Dec): every sound, loop and tune file is there; the sound table names known maps, tunes and
+// loops; the title's tune is a tune; every tune has its section in assets/music/CREDITS.md and its title as a row of the credits
+{
+  const AU = content.audio, tunes = AU.music || {};
+  for (const kind of ['sounds', 'loops', 'music'])
+    for (const [id, f] of Object.entries(AU[kind] || {})) check(exists(f), `audio.json ${kind}.${id}: no file ${f}`);
+  if (AU.title !== undefined) check(AU.title in tunes, `audio.json title "${AU.title}" is not a tune of audio.json music`);
+  for (const [i, e] of (content.pack.sounds || []).entries()) {
+    check(content.game.maps.includes(e.map), `sounds[${i}]: map "${e.map}" is not in game.json`);
+    if ('music' in e) check(e.music === 'none' || e.music in tunes, `sounds[${i}]: tune "${e.music}" is not in audio.json music`);
+    if ('loop' in e) check(e.loop === null || e.loop in (AU.loops || {}), `sounds[${i}]: loop "${e.loop}" is not in audio.json loops`);
+  }
+  if (Object.keys(tunes).length) {
+    const cf = path.join(CONTENT, 'assets', 'music', 'CREDITS.md');
+    const credits = fs.existsSync(cf) ? fs.readFileSync(cf, 'utf8') : '';
+    check(credits, 'assets/music/CREDITS.md missing (a section per tune: its title, author, source, licence)');
+    const rows = new Set((content.texts.credits || []).map((r) => r.trim()));
+    for (const id of Object.keys(tunes)) {
+      const sec = credits.split(/^## /m).find((x) => x.startsWith(id + '\n'));
+      if (!check(!!sec, `assets/music/CREDITS.md: no "## ${id}" section`)) continue;
+      const title = (/^- Title: (.+)$/m.exec(sec) || [])[1];
+      check(!!title, `assets/music/CREDITS.md ${id}: no "- Title:" line`);
+      if (title) check(rows.has(title), `tune "${title}" is not a row of the credits (data/texts.json credits)`);
+    }
+  }
+}
 for (const id of new Set([...s.matchAll(/"pose":"([a-z-]+)"/g)].map((x) => x[1])))
   if (!(cast.hero.poses || {})[id]) notes.push(`pose "${id}" has no picture in cast.json`);
 for (const id of new Set([...s.matchAll(/"cover":"([a-z0-9-]+)"/g)].map((x) => x[1])))

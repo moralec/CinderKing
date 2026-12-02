@@ -1439,9 +1439,6 @@
      "fade": "in"
     },
     {
-     "loop": "birdsong"
-    },
-    {
      "say": {
       "ref": {
        "scene": 7,
@@ -1496,6 +1493,58 @@
      "stage:the-restless-crypt:0"
     ],
     "overlay": "morning"
+   }
+  ],
+  "sounds": [
+   {
+    "//": "docs/designs/music (approved 2 Dec): the tune and loop of a place, first true entry for each; the storm night in Rowan's house is the rain only, birdsong in the village the morning Maren waits",
+    "map": "rowan-house",
+    "when": [
+     "storm-night",
+     "not:morning"
+    ],
+    "music": "none",
+    "loop": "rain"
+   },
+   {
+    "map": "brindlemere",
+    "when": [
+     "morning",
+     "stage:the-restless-crypt:0"
+    ],
+    "loop": "birdsong"
+   },
+   {
+    "map": "brindlemere",
+    "music": "town-streets"
+   },
+   {
+    "map": "brass-kettle",
+    "music": "taverna"
+   },
+   {
+    "map": "kettle-cellar",
+    "music": "if-my-complaints"
+   },
+   {
+    "map": "chapel",
+    "music": "the-cloister"
+   },
+   {
+    "map": "rowan-house",
+    "music": "suonatore-di-liuto"
+   },
+   {
+    "map": "orwyn-house",
+    "music": "classical-medieval-song"
+   },
+   {
+    "map": "maren-cottage",
+    "music": "minstrel-guild"
+   },
+   {
+    "map": "fenn-store",
+    "music": "minstrel-dance"
    }
   ],
   "doors": {

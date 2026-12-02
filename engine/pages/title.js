@@ -112,6 +112,11 @@ export async function openTitle(engine) {
   // `const` lines ran and threw a ReferenceError out of the input's press.
   let ready = false;
 
+  // 0. The title's tune (audio.json `title`; docs/designs/music): it carries on over New game's cover and chronicle, until the walk
+  // begins. The browser plays sound only after a key (or, on the handheld, a pad press: input.js), so it is heard from then.
+  const tune = engine.content.audio && engine.content.audio.title;
+  if (tune && engine.audio && engine.audio.music) engine.audio.music(tune);
+
   // 1. Push mode and hide HUD
   const mode = {
     name: 'title',

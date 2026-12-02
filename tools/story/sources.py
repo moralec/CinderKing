@@ -44,6 +44,7 @@ class Sources:
         self._covers = [c["id"] for c in (need("covers", "data/covers.json").get("covers")) or []]
         audio = need("audio", "data/audio.json")
         self.sounds, self.loops = set(audio.get("sounds") or {}), set(audio.get("loops") or {})
+        self.tunes = set(audio.get("music") or {})        # docs/designs/music
         overlays = need("overlays", "data/overlays.json")
         self.overlays = {k for k, v in overlays.items() if isinstance(v, dict)}
         self.moods = sorted({m for p in [h, *self._people.values()] for m in p.get("moods") or []})

@@ -20,7 +20,7 @@ export const SCHEMA_CONFIG = Object.freeze({
 // The command fields that hold a script of their own (`if` … `do`/`else`, `battle` … `win`/`lose`).
 const BRANCHES = ['do', 'else', 'win', 'lose'];
 // The pack lists whose entries carry a `when`.
-const WHEN_LISTS = ['places', 'journal', 'locks', 'lights', 'encounters', 'patches'];
+const WHEN_LISTS = ['places', 'journal', 'locks', 'lights', 'encounters', 'patches', 'sounds'];
 
 const each = (x, f) => { if (Array.isArray(x)) x.forEach(f); };
 const isObj = (x) => typeof x === 'object' && x !== null && !Array.isArray(x);

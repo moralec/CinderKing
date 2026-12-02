@@ -162,6 +162,9 @@ export function createInput(config) {
     // Detect new presses: actions that went down this poll.
     for (const action of newDown) {
       if (!padDown.has(action)) {
+        // A pad press is not a key to the browser, so it does not unlock sound the way a key does; whoever set `onPad` (main.js:
+        // resume the audio) hears of each one (docs/designs/music: the handheld reads only the pad).
+        if (typeof api.onPad === 'function') { try { api.onPad(); } catch (e) { /* never stops a press */ } }
         press(action);
         padDown.add(action);
         // Track held direction for repeat (like arrow keys).
@@ -199,5 +202,6 @@ export function createInput(config) {
     return padDown.has(action);
   }
 
-  return {push, pop, top, press, poll, down};
+  const api = {push, pop, top, press, poll, down, onPad: null};
+  return api;
 }

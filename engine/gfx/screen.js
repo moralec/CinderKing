@@ -81,21 +81,21 @@ function makeScreen(scene, W, H, getScale, layers) {
   // Phaser's loader runs one batch at a time, so loads go through a queue: each starts when the one before has ended, failed or not.
   let queue = Promise.resolve();
 
-  function load(key, url, add) {
-    const job = queue.then(() => runLoad(key, url, add));
+  function load(key, url, add, exists = () => scene.textures.exists(key), what = 'picture') {
+    const job = queue.then(() => runLoad(key, url, add, exists, what));
     queue = job.catch(() => {});
     return job;
   }
 
-  function runLoad(key, url, add) {
+  function runLoad(key, url, add, exists, what) {
     return new Promise((resolve, reject) => {
-      if (scene.textures.exists(key)) { resolve(); return; }
+      if (exists()) { resolve(); return; }
       let failed = false;
       const onError = (file) => { if (file && file.key === key) failed = true; };
       scene.load.on('loaderror', onError);
       scene.load.once('complete', () => {
         scene.load.off('loaderror', onError);
-        if (failed || !scene.textures.exists(key)) reject(new Error(`could not load picture: "${url}"`));
+        if (failed || !exists()) reject(new Error(`could not load ${what}: "${url}"`));
         else resolve();
       });
       add();
@@ -115,6 +115,11 @@ function makeScreen(scene, W, H, getScale, layers) {
     },
     loadImage(key, url) {
       return load(key, url, () => scene.load.image(key, url));
+    },
+    // a sound or a tune, on the same queue as pictures (docs/designs/music/DESIGN.md: a tune never shares a loader batch with a map's
+    // pictures); url may be a list (Phaser picks the first format the browser plays)
+    loadAudio(key, url) {
+      return load(key, String(url), () => scene.load.audio(key, url), () => scene.cache.audio.exists(key), 'sound');
     },
     loadSheet(key, url, fw, fh) {
       return load(key, url, () => scene.load.spritesheet(key, url, {frameWidth: fw, frameHeight: fh}));
