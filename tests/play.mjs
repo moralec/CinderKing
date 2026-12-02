@@ -150,7 +150,7 @@ export async function playPrologue(t, D, { wait, shared, args = {}, out }) {
     const hp = () => t.ev('(({ hp, maxHp }) => ({ hp, maxHp }))((window.__game.party || [{}])[0])');
     /** home to the hearth's stew (a full heal, any time but the storm night) when Rowan has less than `want` of his HP */
     async function topUp(want) { const h = await hp(); if (h.hp >= Math.min(want, h.maxHp)) return;
-      await useThing('hearth', { pick: 'Eat' }); const a = await hp(); need(a.hp === a.maxHp, `the stew left Rowan at ${a.hp} of ${a.maxHp} HP`); }
+      await useThing('hearth', { pick: 'Yes' }); const a = await hp(); need(a.hp === a.maxHp, `the stew left Rowan at ${a.hp} of ${a.maxHp} HP`); }
     /** A on a thing that is a fight (a rat in plain sight, or a search hiding one: Rowan's look first), fought out; a lost fight is
      *  fought again after the stew (a fled or lost foe stays where it was); won() says when it is beaten */
     async function fightThing(id, won, want = 0) {
@@ -324,7 +324,9 @@ export async function playPrologue(t, D, { wait, shared, args = {}, out }) {
     for (const id of ['cellar-sacks', 'cellar-kegs'].filter((x) => (P.things || []).some((y) => y.id === x)))
       await step(`the giant rat: ${id}`, () => fightThing(id, beaten(id), 8));
     await step('the Ham Thief in the cellar', async () => {
-      const th = (P.things || []).find((x) => (x.says || []).some((e) => (e.do || []).some((c) => c.battle && (c.win || []).some((w) => w.quest === 'cellar-rats'))));
+      // the fight may sit inside an answer (a thing that asks first, story/drafts/THING-PROMPTS.md) or an if: look through them
+      const steps = (list) => (list || []).flatMap((c) => [c, ...steps(c.do), ...steps(c.else), ...(c.choice || []).flatMap((r) => steps(r.do))]);
+      const th = (P.things || []).find((x) => (x.says || []).some((e) => steps(e.do).some((c) => c.battle && (c.win || []).some((w) => w.quest === 'cellar-rats'))));
       need(th, 'the pack has no fight that advances cellar-rats');
       return fightThing(th.id, (s) => !!s.quests['cellar-rats'] && s.quests['cellar-rats'].stage === 2, 99); });
     await step('Pella\'s reward', async () => { await paying('cellar-rats', 'pella-thrushcombe', () => talk('pella-thrushcombe', { expectWhen: 'stage:cellar-rats:2' }));
@@ -341,7 +343,7 @@ export async function playPrologue(t, D, { wait, shared, args = {}, out }) {
     await step('the door\'s refusal', async () => { const lk = (P.locks || [])[0]; need(lk, 'the pack has no lock'); const at = resolve(D, lk.door), d = D.maps[at.map].doors.find((q) => q.name === lk.door.split('#')[1]);
       const r = await walkTo(t, D, d.out.x, d.out.y); need(r.ok, r.why); await t.arrow(doorDir(d), 60); const got = (await readTalk(t)).join(' ');
       need(squash(got).includes(squash(lk.line)), `the locked door did not say ${JSON.stringify(lk.line)}`); need((await pos(t)).map === at.map, 'the locked door let Rowan out'); });
-    await step('the hearth', async () => { await useThing('hearth', { pick: 'Eat' }); });
+    await step('the hearth', async () => { await useThing('hearth', { pick: 'Yes' }); });
     await step('one book', async () => { await useThing('bookshelf');
       need(await t.ev('T.until(() => /^page:(book|reader)/.test(String(window.__game.mode || "")), 3000)'), 'no book page opened from the bookshelf');
       await t.B(200); await idle(t, 3000); });

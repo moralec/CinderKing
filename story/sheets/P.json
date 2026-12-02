@@ -719,12 +719,13 @@
       {
        "when": "storm-night",
        "pages": [
-        "Yesterday's stew, still warm in the pot."
+        "Yesterday's stew, still warm in the pot.",
+        "Have a bowl?"
        ],
        "choice": {
         "replies": [
          {
-          "say": "Eat",
+          "say": "Yes",
           "pages": [
            "I eat by the fire. That's better."
           ],
@@ -733,7 +734,9 @@
           }
          },
          {
-          "say": "Not now",
+          "say": {
+           "new": "No"
+          },
           "pages": []
          }
         ]
@@ -741,12 +744,13 @@
       },
       {
        "pages": [
-        "A pot of stew, keeping warm at the edge of the fire."
+        "A pot of stew, keeping warm at the edge of the fire.",
+        "Another bowl?"
        ],
        "choice": {
         "replies": [
          {
-          "say": "Eat",
+          "say": "Yes",
           "pages": [
            "Another bowl by the fire. I feel better for it."
           ],
@@ -755,7 +759,9 @@
           }
          },
          {
-          "say": "Not now",
+          "say": {
+           "new": "No"
+          },
           "pages": []
          }
         ]
@@ -807,7 +813,9 @@
           }
          },
          {
-          "say": "Not yet",
+          "say": {
+           "new": "No"
+          },
           "pages": []
          }
         ]
@@ -1568,6 +1576,10 @@
     "flag": "candle-lit",
     "xp": 50
    }
+  },
+  "prompts": {
+   "//": "things that ask before they act, as the bed does (the author, 2 Dec: \"Like 'Place candle in the rack' / yes / no\"; approved the same day, Yes first): the questions and their words",
+   "file": "story/drafts/THING-PROMPTS.md"
   },
   "looks": {
    "file": "story/drafts/MAREN-COTTAGE.md",

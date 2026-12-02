@@ -115,7 +115,7 @@ class Pack(unittest.TestCase):
             (lambda p: p["journal"][0].update(when="mornin"), "is not a flag"),
             (lambda p: th(p, "bed")["says"][0]["do"][-1]["choice"][0]["do"].__setitem__(0, {"run": "p7"}), 'no scene "p7"'),
             (lambda p: p["places"][2].update(who="maren"), "is not in the cast"),
-            (lambda p: next(d for d in th(p, "fathers-chest")["says"][1]["do"] if "give" in d).update(give=["sword"]), 'no item "sword"'),
+            (lambda p: next(d for d in th(p, "fathers-chest")["says"][1]["do"][0]["choice"][0]["do"] if "give" in d).update(give=["sword"]), 'no item "sword"'),
             (lambda p: p["triggers"].append(dict(p["triggers"][0], id="oak-shield")), "also an object's"),
             (lambda p: p.pop("texts"), "keys"),
         ]
@@ -243,16 +243,46 @@ class Pack(unittest.TestCase):
         self.assertEqual(ch["at"], "rowan-house#chest")
         self.assertEqual(ch["says"][0]["when"], "chest-opened")       # the empty line before the opening (C2)
         self.assertEqual(ch["says"][1]["when"], ["done:lost-things", "has:brass-key"])
-        # his two thoughts, then the how-to in the game-message box ([yellow] words), then the steps (29 Nov)
-        self.assertEqual(ch["says"][1]["do"][0]["who"], "rowan")
-        self.assertEqual(ch["says"][1]["do"][1], {"say": ["Press [START], then [Gear], to wear them."]})
-        self.assertEqual(ch["says"][1]["do"][2:], [{"take": ["brass-key"]},
+        # his question first (story/drafts/THING-PROMPTS.md, 2 Dec); on Yes his two thoughts, then the how-to in the game-message
+        # box ([yellow] words), then the steps (29 Nov)
+        (ask,) = ch["says"][1]["do"]
+        self.assertEqual((ask["who"], ask["ask"], [r["say"] for r in ask["choice"]]), ("rowan", "Father's key is in my hand. Open it?", ["Yes", "No"]))
+        yes = ask["choice"][0]["do"]
+        self.assertEqual(yes[0]["who"], "rowan")
+        self.assertEqual(yes[1], {"say": ["Press [START], then [Gear], to wear them."]})
+        self.assertEqual(yes[2:], [{"take": ["brass-key"]},
                                                {"give": ["rapier", "leather-armor", "shield", "healing-draught", "fathers-note"]},
                                                {"set-flag": "chest-opened"}])
         fits = next(t for t in self.pack["triggers"] if t["id"] == "p4-fits")
         self.assertEqual((fits["on"], fits["once"], fits["do"]), ("wear", True, [{"hint": "It fits. Almost."}]))
         note = next(i for i in self.items["list"] if i["id"] == "fathers-note")
         self.assertEqual(note["read"], "For the road, when it calls you. - D.")
+
+    def test_things_ask_before_they_act(self):
+        """story/drafts/THING-PROMPTS.md (the author, 2 Dec: "Like 'Place candle in the rack' / yes / no"; Yes first): the candle
+        rack asks before it lights, keeping its look; a thing only looked at (the well) asks after its look until Yes, which says
+        its line once and sets its flag."""
+        c = next(e for e in self.thing("chapel-candles")["says"] if e.get("when") == "has:candle-stub")
+        look, ask = c["do"]
+        self.assertEqual(look["say"], ["A rack of dawn candles. One burns at the end of the row, low and steady. Someone has kept it lit for two winters."])
+        self.assertEqual((ask["ask"], [r["say"] for r in ask["choice"]]), ("Set my stub beside it and light it?", ["Yes", "No"]))
+        self.assertIn({"set-flag": "candle-lit"}, ask["choice"][0]["do"])
+        self.assertNotIn("do", ask["choice"][1])
+        r = Runner(self.pack)
+        r.state["bag"]["candle-stub"] = 1
+        r.press_thing("chapel-candles", pick="No")
+        self.assertEqual((r.state["bag"].get("candle-stub"), "candle-lit" in r.state["flags"]), (1, False))
+        said = r.press_thing("chapel-candles", pick="Yes")
+        self.assertEqual(said[-2:], ["I set the stub beside it and light it from his flame.",
+                                     "Warmth runs through me, like standing in the first sun after a long night. The aches and the bites are gone."])
+        self.assertIn("candle-lit", r.state["flags"])
+        line = "Cold enough to make my teeth ache. Best water in the valley, Maren says, and for once she's right."
+        first = r.press_thing("well", pick="No")
+        self.assertEqual(first[-1], "Draw a bucket?")
+        self.assertNotIn("drew-well", r.state["flags"])
+        self.assertEqual(r.press_thing("well", pick="Yes")[-2:], ["Draw a bucket?", line])
+        self.assertIn("drew-well", r.state["flags"])
+        self.assertNotIn("Draw a bucket?", r.press_thing("well", pick="Yes"))   # asked no more
 
     def test_scene5_the_storm_and_the_night_at_home(self):
         tr = next(t for t in self.pack["triggers"] if t["id"] == "p5-storm")
@@ -270,7 +300,7 @@ class Pack(unittest.TestCase):
         self.assertEqual(self.pack["locks"][0]["when"], night)
         self.assertEqual(self.thing("hearth")["says"][0]["when"], night)
         ask = self.thing("hearth")["says"][0]["do"][-1]          # Rowan asks it himself (29 Nov)
-        self.assertEqual((ask["who"], [r["say"] for r in ask["choice"]]), ("rowan", ["Eat", "Not now"]))
+        self.assertEqual((ask["who"], ask["ask"], [r["say"] for r in ask["choice"]]), ("rowan", "Have a bowl?", ["Yes", "No"]))  # Yes / No (2 Dec)
         self.assertEqual(self.thing("bookshelf")["says"][0]["do"][0]["open"], "book")
         bed = self.thing("bed")["says"][0]
         self.assertEqual((bed["when"], bed["do"][-1]["ask"], bed["do"][-1]["choice"][0]["do"]), (night, "Sleep now?", [{"run": "p6-night"}]))
@@ -328,15 +358,17 @@ class Pack(unittest.TestCase):
             r.press_thing(tid)
         self.assertEqual(r.press_thing("cellar-rat-a"), [])                        # beaten: gone
         self.assertEqual(hint(), "Did you look in the sacks? Behind the kegs? That's where the scratching always comes from.")
+        # each hidden foe asks first (story/drafts/THING-PROMPTS.md, 2 Dec): "No" starts no fight
+        self.assertEqual(r.press_thing("cellar-kegs", pick="No"), ["Something hisses behind the kegs. Something big.", "Look behind them?"])
         r.flee = True
-        self.assertEqual(r.press_thing("cellar-sacks"), ["The sacks are moving."])
-        self.assertEqual(r.press_thing("cellar-sacks"), [])                        # fled: the look is not said twice, the fight again
+        self.assertEqual(r.press_thing("cellar-sacks", pick="Yes"), ["The sacks are moving.", "Kick them and see?"])
+        self.assertEqual(r.press_thing("cellar-sacks", pick="Yes"), ["Kick them and see?"])  # fled: the look is not said twice, the fight again
         r.flee = False
-        r.press_thing("cellar-sacks")
-        r.press_thing("cellar-kegs")
+        r.press_thing("cellar-sacks", pick="Yes")
+        r.press_thing("cellar-kegs", pick="Yes")
         self.assertEqual(r.fights, ["rat", "rat", "rat", "rat", "giant-rat", "giant-rat", "giant-rat", "giant-rat"])
         self.assertEqual(hint(), "The far corner. Where that carter's crate is. I hear it there at night.")
-        self.assertEqual(r.press_thing("ham-thief"), ["A crate stamped with a ring of ash. Something inside it is eating."])
+        self.assertEqual(r.press_thing("ham-thief", pick="Yes"), ["A crate stamped with a ring of ash. Something inside it is eating.", "Pull the lid off?"])
         self.assertEqual((r.fights[-1], r.state["quests"]["cellar-rats"]["stage"]), ("ham-thief", 2))
         self.assertEqual(r.press_thing("ham-thief"), [])                           # done
         self.assertEqual(r.press_thing("cellar-rack"), ["Pella's barrel rack. Something is tucked behind the end barrel."])
@@ -350,7 +382,7 @@ class Pack(unittest.TestCase):
                 if x["say"] == "Anything to eat?":
                     self.assertEqual(x["do"], [{"heal": "full"}])
         # the Ham Thief: Run works (not a boss); the named variant
-        fight = self.thing("ham-thief")["says"][0]["do"][-1]
+        fight = self.thing("ham-thief")["says"][0]["do"][-1]["choice"][0]["do"][-1]          # on Yes to its question (2 Dec)
         self.assertEqual((fight["battle"], fight.get("as"), fight.get("boss")), ("ham-thief", "the Ham Thief", None))
 
     def test_old_hollis_on_his_bench(self):
@@ -416,7 +448,7 @@ class Pack(unittest.TestCase):
         r.talk("orwyn")
         self.assertTrue(r.state["quests"]["lost-things"]["done"])
         self.assertEqual(r.state["bag"], {"brass-key": 1, "moonpetal-draught": 1})
-        r.press_thing("fathers-chest")
+        r.press_thing("fathers-chest", pick="Yes")
         self.assertIn("chest-opened", r.state["flags"])
         self.assertNotIn("brass-key", r.state["bag"])
         self.assertEqual(r.press_thing("fathers-chest"), ["Empty now. It still smells of cedar and old leather. Of him."])
@@ -438,8 +470,9 @@ class Pack(unittest.TestCase):
                                           "She asked me to clear it.")
         self.assertEqual(r.enter("kettle-cellar", "brass-kettle"), ["Something scrabbles in the dark. More than one something."])
         self.assertEqual(r.enter("kettle-cellar", "brass-kettle"), [])                 # once
-        for tid in ("cellar-rat-a", "cellar-rat-b", "cellar-rat-c", "cellar-sacks", "cellar-kegs", "ham-thief"):
-            r.press_thing(tid)
+        for tid, yes in (("cellar-rat-a", None), ("cellar-rat-b", None), ("cellar-rat-c", None), ("cellar-sacks", "Yes"),
+                         ("cellar-kegs", "Yes"), ("ham-thief", "Yes")):       # the hidden ones ask first (2 Dec)
+            r.press_thing(tid, pick=yes)
         self.assertEqual(r.fights, ["rat", "rat", "rat", "giant-rat", "giant-rat", "ham-thief"])
         self.assertEqual(r.state["quests"]["cellar-rats"]["stage"], 2)
         r.enter("brindlemere", "brass-kettle")
@@ -449,7 +482,7 @@ class Pack(unittest.TestCase):
         r.enter("brindlemere", "brass-kettle")                   # stage 3: the storm, Orwyn at the Kettle's door
         self.assertIn("storm-night", r.state["flags"])
         self.assertEqual(r.door("rowan-house#door"), self.pack["locks"][0]["line"])
-        self.assertEqual(r.press_thing("hearth", "Eat"), ["Yesterday's stew, still warm in the pot.",
+        self.assertEqual(r.press_thing("hearth", "Yes"), ["Yesterday's stew, still warm in the pot.", "Have a bowl?",
                                                           "I eat by the fire. That's better."])
         r.press_thing("bed", "Yes")                              # the night
         self.assertIn("morning", r.state["flags"])
@@ -478,7 +511,11 @@ class Pack(unittest.TestCase):
         self.assertEqual(r.press_thing("fathers-chest"), [locked])          # Scene 0: no key
         r.state["quests"]["lost-things"] = {"stage": 4, "done": True}
         r.state["bag"]["brass-key"] = 1                                        # Orwyn's gift (Scene 3)
-        self.assertTrue(r.press_thing("fathers-chest")[0].startswith("The key turns, stiff."))
+        self.assertEqual(r.press_thing("fathers-chest", pick="No"), ["Father's key is in my hand. Open it?"])   # asks first (2 Dec)
+        self.assertNotIn("chest-opened", r.state["flags"])
+        said = r.press_thing("fathers-chest", pick="Yes")
+        self.assertEqual(said[0], "Father's key is in my hand. Open it?")
+        self.assertTrue(said[1].startswith("The key turns, stiff."))
         self.assertEqual(r.press_thing("fathers-chest"), ["Empty now. It still smells of cedar and old leather. Of him."])
         sh = self.sheet
         self.assertFalse(any(d["card"] == "CK-149" for s in sh["scenes"] for d in s.get("defer") or []))

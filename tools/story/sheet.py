@@ -271,7 +271,7 @@ STAGING_KEYS = {
     "signs": {"at"}, "scenery": {"at"}, "looks": {"at"}, "library": {"at", "shelves"}, "shrine": {"at", "candles"},
     "cellar": {"map", "while", "backdrop", "id_prefix"},
     "containers": set(), "follow-ups": set(), "observations": set(), "voice": set(), "talks": set(), "tips": set(),
-    "keepsakes": {"map"},
+    "keepsakes": {"map"}, "prompts": set(),     # things that ask before they act (story/drafts/THING-PROMPTS.md, 2 Dec)
     "thoughts": None,           # {"mood", "roads", "lines"}: not a draft; the hero's voice (who the hero is, the game folder says)
 }
 THOUGHTS = {"mood", "roads", "lines"}

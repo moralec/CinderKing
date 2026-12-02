@@ -70,7 +70,11 @@
   "asked-cider-2",
   "asked-cider-3",
   "left-for-thornwood",
-  "candle-lit"
+  "candle-lit",
+  "pulled-bell-rope",
+  "prayed-altar",
+  "drew-well",
+  "skipped-stone"
  ],
  "start": [
   {
@@ -1966,15 +1970,30 @@
        ]
       },
       {
-       "battle": "ham-thief",
-       "as": "the Ham Thief",
-       "backdrop": "cellar",
-       "win": [
+       "choice": [
         {
-         "quest": "cellar-rats",
-         "to": "advance"
+         "say": "Yes",
+         "do": [
+          {
+           "battle": "ham-thief",
+           "as": "the Ham Thief",
+           "backdrop": "cellar",
+           "win": [
+            {
+             "quest": "cellar-rats",
+             "to": "advance"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "say": "No"
         }
-       ]
+       ],
+       "ask": "Pull the lid off?",
+       "who": "rowan",
+       "mood": "worried"
       }
      ]
     }
@@ -2003,34 +2022,49 @@
      ],
      "do": [
       {
-       "say": [
-        "The key turns, stiff. Inside, wrapped in his old cloak: his rapier, his leather jerkin, a round wooden shield, a healing draught.",
-        "And under them, a note in his hand: \"For the road, when it calls you. - D.\""
+       "choice": [
+        {
+         "say": "Yes",
+         "do": [
+          {
+           "say": [
+            "The key turns, stiff. Inside, wrapped in his old cloak: his rapier, his leather jerkin, a round wooden shield, a healing draught.",
+            "And under them, a note in his hand: \"For the road, when it calls you. - D.\""
+           ],
+           "who": "rowan",
+           "mood": "calm"
+          },
+          {
+           "say": [
+            "Press [START], then [Gear], to wear them."
+           ]
+          },
+          {
+           "take": [
+            "brass-key"
+           ]
+          },
+          {
+           "give": [
+            "rapier",
+            "leather-armor",
+            "shield",
+            "healing-draught",
+            "fathers-note"
+           ]
+          },
+          {
+           "set-flag": "chest-opened"
+          }
+         ]
+        },
+        {
+         "say": "No"
+        }
        ],
+       "ask": "Father's key is in my hand. Open it?",
        "who": "rowan",
        "mood": "calm"
-      },
-      {
-       "say": [
-        "Press [START], then [Gear], to wear them."
-       ]
-      },
-      {
-       "take": [
-        "brass-key"
-       ]
-      },
-      {
-       "give": [
-        "rapier",
-        "leather-armor",
-        "shield",
-        "healing-draught",
-        "fathers-note"
-       ]
-      },
-      {
-       "set-flag": "chest-opened"
       }
      ]
     },
@@ -2059,9 +2093,16 @@
      ],
      "do": [
       {
+       "say": [
+        "Yesterday's stew, still warm in the pot."
+       ],
+       "who": "rowan",
+       "mood": "calm"
+      },
+      {
        "choice": [
         {
-         "say": "Eat",
+         "say": "Yes",
          "do": [
           {
            "say": [
@@ -2076,10 +2117,10 @@
          ]
         },
         {
-         "say": "Not now"
+         "say": "No"
         }
        ],
-       "ask": "Yesterday's stew, still warm in the pot.",
+       "ask": "Have a bowl?",
        "who": "rowan",
        "mood": "calm"
       }
@@ -2088,9 +2129,16 @@
     {
      "do": [
       {
+       "say": [
+        "A pot of stew, keeping warm at the edge of the fire."
+       ],
+       "who": "rowan",
+       "mood": "calm"
+      },
+      {
        "choice": [
         {
-         "say": "Eat",
+         "say": "Yes",
          "do": [
           {
            "say": [
@@ -2105,10 +2153,10 @@
          ]
         },
         {
-         "say": "Not now"
+         "say": "No"
         }
        ],
-       "ask": "A pot of stew, keeping warm at the edge of the fire.",
+       "ask": "Another bowl?",
        "who": "rowan",
        "mood": "calm"
       }
@@ -2157,7 +2205,7 @@
          ]
         },
         {
-         "say": "Not yet"
+         "say": "No"
         }
        ],
        "ask": "Sleep now?",
@@ -2291,13 +2339,28 @@
        ]
       },
       {
-       "battle": "giant-rat",
-       "backdrop": "cellar",
-       "win": [
+       "choice": [
         {
-         "set-flag": "beaten-cellar-sacks"
+         "say": "Yes",
+         "do": [
+          {
+           "battle": "giant-rat",
+           "backdrop": "cellar",
+           "win": [
+            {
+             "set-flag": "beaten-cellar-sacks"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "say": "No"
         }
-       ]
+       ],
+       "ask": "Kick them and see?",
+       "who": "rowan",
+       "mood": "worried"
       }
      ]
     }
@@ -2331,13 +2394,28 @@
        ]
       },
       {
-       "battle": "giant-rat",
-       "backdrop": "cellar",
-       "win": [
+       "choice": [
         {
-         "set-flag": "beaten-cellar-kegs"
+         "say": "Yes",
+         "do": [
+          {
+           "battle": "giant-rat",
+           "backdrop": "cellar",
+           "win": [
+            {
+             "set-flag": "beaten-cellar-kegs"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "say": "No"
         }
-       ]
+       ],
+       "ask": "Look behind them?",
+       "who": "rowan",
+       "mood": "worried"
       }
      ]
     }
@@ -2901,6 +2979,38 @@
        ],
        "who": "rowan",
        "mood": "calm"
+      },
+      {
+       "if": [
+        "not:prayed-altar"
+       ],
+       "do": [
+        {
+         "choice": [
+          {
+           "say": "Yes",
+           "do": [
+            {
+             "say": [
+              "\"Aurelan, keep the road short and the nights warm.\" Mother's words. I haven't said them since she went."
+             ],
+             "who": "rowan",
+             "mood": "calm"
+            },
+            {
+             "set-flag": "prayed-altar"
+            }
+           ]
+          },
+          {
+           "say": "No"
+          }
+         ],
+         "ask": "Say a word for the road?",
+         "who": "rowan",
+         "mood": "calm"
+        }
+       ]
       }
      ]
     }
@@ -2935,6 +3045,38 @@
        ],
        "who": "rowan",
        "mood": "calm"
+      },
+      {
+       "if": [
+        "not:pulled-bell-rope"
+       ],
+       "do": [
+        {
+         "choice": [
+          {
+           "say": "Yes",
+           "do": [
+            {
+             "say": [
+              "My hand's on the rope. One pull and Maren would be here before the bell stopped swinging. I let go."
+             ],
+             "who": "rowan",
+             "mood": "calm"
+            },
+            {
+             "set-flag": "pulled-bell-rope"
+            }
+           ]
+          },
+          {
+           "say": "No"
+          }
+         ],
+         "ask": "Give it a pull?",
+         "who": "rowan",
+         "mood": "calm"
+        }
+       ]
       }
      ]
     }
@@ -2979,34 +3121,55 @@
      "do": [
       {
        "say": [
-        "A rack of dawn candles. One burns at the end of the row, low and steady. Someone has kept it lit for two winters.",
-        "I set the stub beside it and light it from his flame."
+        "A rack of dawn candles. One burns at the end of the row, low and steady. Someone has kept it lit for two winters."
        ],
        "who": "rowan",
        "mood": "calm"
       },
       {
-       "say": [
-        "Warmth runs through me, like standing in the first sun after a long night. The aches and the bites are gone."
+       "choice": [
+        {
+         "say": "Yes",
+         "do": [
+          {
+           "say": [
+            "I set the stub beside it and light it from his flame."
+           ],
+           "who": "rowan",
+           "mood": "calm"
+          },
+          {
+           "say": [
+            "Warmth runs through me, like standing in the first sun after a long night. The aches and the bites are gone."
+           ],
+           "who": "rowan",
+           "mood": "calm"
+          },
+          {
+           "take": [
+            "candle-stub"
+           ]
+          },
+          {
+           "heal": "full",
+           "magic": true
+          },
+          {
+           "give": [],
+           "xp": 50
+          },
+          {
+           "set-flag": "candle-lit"
+          }
+         ]
+        },
+        {
+         "say": "No"
+        }
        ],
+       "ask": "Set my stub beside it and light it?",
        "who": "rowan",
        "mood": "calm"
-      },
-      {
-       "take": [
-        "candle-stub"
-       ]
-      },
-      {
-       "heal": "full",
-       "magic": true
-      },
-      {
-       "give": [],
-       "xp": 50
-      },
-      {
-       "set-flag": "candle-lit"
       }
      ]
     },
@@ -3094,6 +3257,38 @@
       },
       {
        "set-flag": "looked-well"
+      },
+      {
+       "if": [
+        "not:drew-well"
+       ],
+       "do": [
+        {
+         "choice": [
+          {
+           "say": "Yes",
+           "do": [
+            {
+             "say": [
+              "Cold enough to make my teeth ache. Best water in the valley, Maren says, and for once she's right."
+             ],
+             "who": "rowan",
+             "mood": "calm"
+            },
+            {
+             "set-flag": "drew-well"
+            }
+           ]
+          },
+          {
+           "say": "No"
+          }
+         ],
+         "ask": "Draw a bucket?",
+         "who": "rowan",
+         "mood": "calm"
+        }
+       ]
       }
      ]
     },
@@ -3106,6 +3301,38 @@
        ],
        "who": "rowan",
        "mood": "calm"
+      },
+      {
+       "if": [
+        "not:drew-well"
+       ],
+       "do": [
+        {
+         "choice": [
+          {
+           "say": "Yes",
+           "do": [
+            {
+             "say": [
+              "Cold enough to make my teeth ache. Best water in the valley, Maren says, and for once she's right."
+             ],
+             "who": "rowan",
+             "mood": "calm"
+            },
+            {
+             "set-flag": "drew-well"
+            }
+           ]
+          },
+          {
+           "say": "No"
+          }
+         ],
+         "ask": "Draw a bucket?",
+         "who": "rowan",
+         "mood": "calm"
+        }
+       ]
       }
      ]
     }
@@ -3313,6 +3540,38 @@
       },
       {
        "set-flag": "looked-pond"
+      },
+      {
+       "if": [
+        "not:skipped-stone"
+       ],
+       "do": [
+        {
+         "choice": [
+          {
+           "say": "Yes",
+           "do": [
+            {
+             "say": [
+              "Three skips. Four, if nobody was counting. Orwyn always gets six and never lets me forget it."
+             ],
+             "who": "rowan",
+             "mood": "calm"
+            },
+            {
+             "set-flag": "skipped-stone"
+            }
+           ]
+          },
+          {
+           "say": "No"
+          }
+         ],
+         "ask": "Skip a stone?",
+         "who": "rowan",
+         "mood": "calm"
+        }
+       ]
       }
      ]
     },
@@ -3325,6 +3584,38 @@
        ],
        "who": "rowan",
        "mood": "calm"
+      },
+      {
+       "if": [
+        "not:skipped-stone"
+       ],
+       "do": [
+        {
+         "choice": [
+          {
+           "say": "Yes",
+           "do": [
+            {
+             "say": [
+              "Three skips. Four, if nobody was counting. Orwyn always gets six and never lets me forget it."
+             ],
+             "who": "rowan",
+             "mood": "calm"
+            },
+            {
+             "set-flag": "skipped-stone"
+            }
+           ]
+          },
+          {
+           "say": "No"
+          }
+         ],
+         "ask": "Skip a stone?",
+         "who": "rowan",
+         "mood": "calm"
+        }
+       ]
       }
      ]
     }

@@ -161,13 +161,14 @@ make the game more than missions").
 
 [PLAY] Inside, the storm night: rain on the roof, a flash at the window now and then.
 - **The door** (Rowan's thought): *Listen to it out there. Orwyn's right: no one's going anywhere tonight.*
-- **The hearth, the pot:** *Yesterday's stew, still warm in the pot.* **[Eat]** **[Not now]** -> *I eat by the fire. That's
-  better.* (HP to full; the second bowl: *Another bowl by the fire. I feel better for it.*)
+- **The hearth, the pot:** *Yesterday's stew, still warm in the pot.* *Have a bowl?* **[Yes]** **[No]** -> *I eat by the fire.
+  That's better.* (HP to full; later: *A pot of stew, keeping warm at the edge of the fire.* *Another bowl?* **[Yes]** **[No]** ->
+  *Another bowl by the fire. I feel better for it.*) (the author, 2 Dec: every question's answers are Yes / No)
 - **The bookshelf:** three books, each with three short chapters to choose from (text: story/BOOKS.md):
   1. *A Child's History of Aldermoor* (worn; from his lessons with Orwyn)
   2. *The Warden's Book of the Greenway* (his father's, with notes in the margins)
   3. *The Hearth Book* (Mother Hesk's sayings; his mother's copy)
-- **The bed:** *Sleep now?* **[Yes]** **[Not yet]** -> Scene 6.
+- **The bed:** *Sleep now?* **[Yes]** **[No]** -> Scene 6.
 
 **Journal:** *A storm. Orwyn sent me home to get some rest. We are going fishing in the morning.*
 
@@ -175,7 +176,7 @@ make the game more than missions").
 
 ## Scene 6. The night and the bell (approved 26 Nov: "this is perfect")
 
-[PLAY] At his bed: *Sleep now?* **[Yes]** **[Not yet]**. Yes:
+[PLAY] At his bed: *Sleep now?* **[Yes]** **[No]**. Yes:
 
 [SCENE]
 - Fade to black. Rain on the roof (sound). *Rain on the roof. I'm asleep before I know it.*

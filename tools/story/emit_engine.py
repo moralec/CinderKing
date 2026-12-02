@@ -535,6 +535,7 @@ class Emitter:
         self.deeper(talks)
         self.observations(talks, things)
         start = self.thoughts(talks, things, scenes, st["start"])
+        self.prompts(things)
         if self.later:
             # the engine runs the first pack's start only: a later pack's is written empty, and what would fill it stops the compile
             never = (f"chapter {self.chapter} is not the game's first pack, and the engine runs only the first pack's `start`: "
@@ -1647,6 +1648,118 @@ class Emitter:
             out.append({"id": tid, "at": at, "says": [{"do": [{"open": "book", "with": {"shelf": list(ids)}}]}]})
             self.became(0, f"the shelf {tid} at {at}: {', '.join(ids)}")
         return out
+
+    def prompts(self, things):
+        """the setup's "prompts" (story/drafts/THING-PROMPTS.md; the author, 2 Dec: "Like 'Place candle in the rack' / yes / no.
+        Pokemon has a lot of this input"): a thing asks before it acts, as the bed does ("Sleep now?" [Yes] [Not yet]). Runs after
+        `thoughts`, so every entry is a `do`. `## <thing id>` with `- ask:`; the answers are `## answers`'s, the same two for every
+        question (the author: "always Yes / No"). With `- when:` the entry of that condition keeps, before the question, its leading looks (an `if` of says and flags: the cellar's first-time look) and the
+        pages named by `- look:`; the rest of it runs on Yes, unchanged. With `- flag:` every entry of a thing that is only looked at
+        ends with the question until the flag is set; Yes says the `> ` lines and sets it. Yes is the first answer (the author: "yes
+        should be the default"), No does nothing."""
+        sg = self.st.get("prompts")
+        if not sg:
+            return
+        P0 = f"prompts: {sg.get('file')}"
+        try:
+            with open(os.path.join(self.root, sg["file"]), encoding="utf-8") as f:
+                lines = f.read().splitlines()
+        except FileNotFoundError:
+            self.errors.append(f"{P0} does not exist")
+            return
+        secs, cur = [], None
+        for ln in lines:
+            m = re.match(r"^##\s+(\S+)\s*$", ln)
+            if m:
+                cur = {"id": m.group(1), "look": [], "after": []}
+                secs.append(cur)
+                continue
+            if ln.startswith("#"):
+                cur = None
+                continue
+            if cur is None:
+                continue
+            m = re.match(r"^- (ask|yes|no|when|flag|look):\s*(.+?)\s*$", ln)
+            if m:
+                k, v = m.groups()
+                if k == "look":
+                    cur["look"].append(v)
+                else:
+                    cur[k] = v
+            elif ln.startswith("> ") and ln[2:].strip():
+                cur["after"].append(ln[2:].strip())
+        # the same two answers for every question (the author, 2 Dec: "always Yes / No. That is more a way to make it standard")
+        std = next((x for x in secs if x["id"] == "answers"), None)
+        if not std or "yes" not in std or "no" not in std:
+            self.errors.append(f"{P0}: `## answers` with `- yes:` and `- no:` (the two answers of every question) is missing")
+            return
+        for k in ("yes", "no"):
+            self.new.append((f"things.prompts.answers.{k}", std[k]))
+        by_id = {t["id"]: t for t in things}
+        whens = lambda e: e.get("when") if isinstance(e.get("when"), list) else ([e["when"]] if e.get("when") else [])
+        mine = lambda pages: [{"say": pages[i:i + 2], "who": self.hero, "mood": "calm"} for i in range(0, len(pages), 2)]
+        for s in secs:
+            if "ask" not in s:
+                continue
+            P = f"{P0} ## {s['id']}"
+            t = by_id.get(s["id"])
+            if not t:
+                self.gaps.append(f"{P}: no thing {s['id']} in this chapter (yet): not asked")
+                continue
+            if "yes" in s or "no" in s:
+                self.errors.append(f"{P}: a question has the standard answers of `## answers`, not its own `- yes:` / `- no:`")
+                continue
+            s["yes"], s["no"] = std["yes"], std["no"]
+            if ("when" in s) == ("flag" in s):
+                self.errors.append(f"{P}: give `- when:` (a thing that acts: which entry asks) or `- flag:` (a thing only looked at), one of them")
+                continue
+            bad = [s[k] for k in ("yes", "no") if len(s[k]) > 29]
+            if bad:
+                self.errors.append(f"{P}: the answer {json.dumps(bad[0])} is longer than 29 letters")
+                continue
+            self.new.append((f"things.{s['id']}.prompt.ask", s["ask"]))
+            # the question keeps the face of the look before it (the cellar's are worried), else calm
+            def face(steps):
+                said = [y for x in steps for y in [x, *(x.get("do") or [])] if y.get("who") == self.hero and y.get("mood")]
+                return said[-1]["mood"] if said else "calm"
+            ask = lambda yes, before=(): {"choice": [{"say": s["yes"], "do": yes}, {"say": s["no"]}], "ask": s["ask"], "who": self.hero,
+                                          "mood": face(list(before))}
+            if "when" in s:
+                want = s["when"].split()
+                e = next((e for e in t.get("says") or [] if whens(e) == want), None)
+                if e is None:
+                    self.errors.append(f"{P}: {s['id']} has no entry when {want} (its entries: {[whens(x) for x in t.get('says') or []]})")
+                    continue
+                pre, rest, look = [], list(e.get("do") or []), list(s["look"])
+                while rest:
+                    st0 = rest[0]
+                    if "if" in st0 and all(set(x) <= {"say", "who", "mood", "set-flag"} for x in st0.get("do") or []) and not st0.get("else"):
+                        pre.append(rest.pop(0))
+                        continue
+                    if look and isinstance(st0.get("say"), list) and st0["say"] and st0["say"][0] == look[0]:
+                        n = 0
+                        while n < len(st0["say"]) and look and st0["say"][n] == look[0]:
+                            n, look = n + 1, look[1:]
+                        pre.append({**st0, "say": st0["say"][:n]})
+                        rest = ([{**st0, "say": st0["say"][n:]}] if st0["say"][n:] else []) + rest[1:]
+                        continue
+                    break
+                if look:
+                    self.errors.append(f"{P}: the look {json.dumps(look[0])} is not where the entry starts")
+                    continue
+                if not rest:
+                    self.errors.append(f"{P}: nothing is left for Yes to do")
+                    continue
+                e["do"] = pre + [ask(rest, pre)]
+            else:
+                if not s["after"]:
+                    self.errors.append(f"{P}: a thing only looked at wants `> ` lines for Yes")
+                    continue
+                for i, x in enumerate(s["after"]):
+                    self.new.append((f"things.{s['id']}.prompt.after[{i}]", x))
+                for e in t.get("says") or []:
+                    e["do"] = list(e.get("do") or []) + [{"if": ["not:" + s["flag"]],
+                                                         "do": [ask(mine(s["after"]) + [{"set-flag": s["flag"]}], e.get("do") or [])]}]
 
     def shrine_candles(self):
         """the setup's "shrine" candles: a candle rack in three states, its id the setup's `shrine.candles.id`, its pages the `> `

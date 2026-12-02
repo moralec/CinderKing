@@ -408,6 +408,30 @@
     "staging": "chapel candles (story/drafts/CHAPEL.md)"
    },
    "what": "Rowan has lit his dawn candle in the chapel (Aurelan's blessing: full HP, 50 XP)"
+  },
+  "pulled-bell-rope": {
+   "set_by": {
+    "staging": "prompts.chapel-bell-rope: Yes to its question (story/drafts/THING-PROMPTS.md)"
+   },
+   "what": "Rowan has given the chapel's bell rope a pull (and let go)"
+  },
+  "prayed-altar": {
+   "set_by": {
+    "staging": "prompts.chapel-altar: Yes to its question (story/drafts/THING-PROMPTS.md)"
+   },
+   "what": "Rowan has said his mother's words for the road at the chapel's altar"
+  },
+  "drew-well": {
+   "set_by": {
+    "staging": "prompts.well: Yes to its question (story/drafts/THING-PROMPTS.md)"
+   },
+   "what": "Rowan has drawn a bucket from the village well"
+  },
+  "skipped-stone": {
+   "set_by": {
+    "staging": "prompts.pond: Yes to its question (story/drafts/THING-PROMPTS.md)"
+   },
+   "what": "Rowan has skipped a stone on the duck pond"
   }
  }
 }
