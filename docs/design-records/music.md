@@ -3,15 +3,16 @@ design: music
 status: in-review
 review: docs/designs/music/review-1.md
 opened-on: 2026-12-02
-needs-design-because: 2. a new data shape something else reads (audio.json music, the map property `music`, the `music` command); 1. new third-party assets under their own licences
+needs-design-because: 2. a new data shape something else reads (audio.json `music`/`title`/`musicVolume`, the staging list `sounds`); 1. new third-party assets under their own licences
 ---
 
 # Music
 
-Tunes by place for the Prologue (item 4 of the Prologue polish), on the branch `music`. The draft is
-docs/designs/music/DESIGN.md: a map's tune as a Tiled property, tunes as data in audio.json, `audio.music` with a fade and
-no restart of the same tune, a `music` command for scenes, the title's tune. Draft 2 (after review 1): tunes come from a sound table (staging `sounds`, like `lights`: map, condition, tune, loop), not a
-map property, and there is no `music` script command. One tune per place and one for the cover, picked on the picks page.
+Tunes by place for the Prologue, on the branch `music`. The draft is docs/designs/music/DESIGN.md (draft 2, after review 1):
+tunes come from a sound table (staging `sounds`, shaped like `lights`: map, condition, tune, loop), applied when Rowan can walk;
+tunes as data in audio.json (`music`, `title`, `musicVolume`); `audio.music` fades with the screen and does not restart the same
+tune; sounds and loops load at boot (they never loaded before); no `music` script command. One tune per place and one for the
+cover, picked by the author on the picks page (board/designs/music/index.html).
 
 ## Review findings
 
