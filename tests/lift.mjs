@@ -9,7 +9,7 @@
 //   lift.saves.load       each kept save loaded in the browser through the hook: the map and the hero's cell are the file's
 //   lift.sample.data      the data checker passes on the sample game, and fails, naming the row, on a copy with one row broken
 //   lift.sample.compile   the sample game compiled from its sources (tools/story/tests/sample-game) is its committed packs
-//                         (game-v2/test/sample-game/data/story/S.json and S2.json), byte for byte
+//                         (engine/test/sample-game/data/story/S.json and S2.json), byte for byte
 //   lift.sample.play      the sample game built into a temporary folder and played by keys in its own browser session, seven steps,
 //                         with its chapter 2 listed (it must not leak into chapter 1). Waits while tools/build.mjs does not exist.
 //   lift.sample.chapter2  the sample game's chapter 2 (design docs/designs/sample-chapter-2/DESIGN.md): chapter 1 played by keys (the
@@ -17,7 +17,7 @@
 //                         the quest on, the flask, the lamp room, the locker's loot and opened picture, Wren's kept facing, the quest
 //                         done, save and Continue, no schema warning. Waits while tools/build.mjs does not exist.
 //   lift.boundary.compiler  the same check on the story compiler (tools/story/*.py; design compiler-any-game, G7): a # comment and a
-//                         docstring are blanked, every other string is searched. And on the schema file, game-v2/core/schema.json
+//                         docstring are blanked, every other string is searched. And on the schema file, engine/core/schema.json
 //   lift.compiler.gate    the byte gate (design docs/designs/compiler-any-game/design.md, G5): the Prologue compiled into a scratch
 //                         folder is the committed pack and items file, byte for byte (tools/story/tests/test_gate.py), with no old
 //                         build of the game on the machine
@@ -62,7 +62,7 @@ const TRIES = 4;            // fights or Takes tried before a step of the sample
 const ZONE_WALKS = 120;     // walks across the zone before no fight counts as a failure (as story.play.P does)
 
 /** a source file with only its comments blanked (lengths and lines kept): one pass finds comments and strings together, so that
- *  `//` inside a string is not taken for a comment (the pattern of game-v2/test/data-check.mjs, with template strings added) */
+ *  `//` inside a string is not taken for a comment (the pattern of engine/test/data-check.mjs, with template strings added) */
 export function blankComments(src, kind = 'js') {
   if (kind === 'json') return src;
   if (kind === 'py') return blankPython(src);
@@ -135,7 +135,7 @@ export function applyAllow(hits, lines) {
 
 /** the engine's files the boundary check reads (design "The boundary check", "Files read"), from the repository root */
 function engineFiles(root) {
-  const E = path.join(root, 'game-v2'), out = {};
+  const E = path.join(root, 'engine'), out = {};
   const add = (abs) => { if (fs.existsSync(abs)) out[path.relative(root, abs)] = fs.readFileSync(abs, 'utf8'); };
   const jsIn = (dir, deep) => { if (!fs.existsSync(dir)) return; for (const f of fs.readdirSync(dir, { withFileTypes: true })) {
     const abs = path.join(dir, f.name); if (f.isDirectory()) { if (deep) jsIn(abs, deep); } else if (f.name.endsWith('.js')) add(abs); } };
@@ -143,17 +143,17 @@ function engineFiles(root) {
   for (const f of ['index.html', 'index-bundle.html', 'package.json', 'test/data-check.mjs']) add(path.join(E, f));
   for (const f of fs.readdirSync(path.join(root, 'tests', 'lib'))) if (f.endsWith('.mjs')) add(path.join(root, 'tests', 'lib', f));
   add(path.join(root, 'tools', 'build.mjs'));
-  add(path.join(root, 'game-v2', 'build.mjs'));
+  add(path.join(root, 'engine', 'build.mjs'));
   return out;
 }
 
 /** the story compiler's files the boundary check reads (design compiler-any-game, "The boundary check on the compiler"): tools/story/*.py,
- *  not its tests and not its outputs; and game-v2/core/schema.json */
+ *  not its tests and not its outputs; and engine/core/schema.json */
 export function compilerFiles(root) {
   const dir = path.join(root, 'tools', 'story'), out = {};
   for (const f of fs.readdirSync(dir).sort()) if (f.endsWith('.py')) out[path.join('tools', 'story', f)] = fs.readFileSync(path.join(dir, f), 'utf8');
   // and the engine's schema file, which the compiler reads: what the engine understands names no game either
-  const schema = path.join('game-v2', 'core', 'schema.json');
+  const schema = path.join('engine', 'core', 'schema.json');
   if (fs.existsSync(path.join(root, schema))) out[schema] = fs.readFileSync(path.join(root, schema), 'utf8');
   return out;
 }
@@ -192,7 +192,7 @@ const gameWordsFrom = ({ maps }) => maps.filter((w) => w.length >= LONG_WORD);
 const canon = (x) => (Array.isArray(x) ? x.map(canon) : x && typeof x === 'object' ? Object.fromEntries(Object.keys(x).sort().map((k) => [k, canon(x[k])])) : x);
 const withoutStamp = (s) => { const o = { ...s }; delete o.saved; return JSON.stringify(canon(o)); };
 // the engine's code from the engine folder (a built folder holds only the bundle), the game's data from `dir`
-const ENGINE_DIR = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..', 'game-v2');
+const ENGINE_DIR = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..', 'engine');
 // (engineDir: a folder with core/, else the engine folder; contentDir: the folder with data/, the same one unless given)
 async function engineOf(engineDir, contentDir = engineDir) {
   const imp = (rel) => import(pathToFileURL(path.join(fs.existsSync(path.join(engineDir, 'core', 'store.js')) ? engineDir : ENGINE_DIR, rel)).href);
@@ -271,7 +271,7 @@ async function playSampleChapter1(t, D, k, step, after = {}) {
 
 export default function (suite, ctx) {
   const ROOT = path.resolve(ctx.here, '..'), SAVES = path.join(ctx.here, 'saves'), ALLOW = path.join(ctx.here, 'boundary-allow.txt');
-  const SAMPLE = path.join(ROOT, 'game-v2', 'test', 'sample-game'), CHECKER = path.join(ROOT, 'game-v2', 'test', 'data-check.mjs');
+  const SAMPLE = path.join(ROOT, 'engine', 'test', 'sample-game'), CHECKER = path.join(ROOT, 'engine', 'test', 'data-check.mjs');
   const BUILD = path.join(ROOT, 'tools', 'build.mjs');
   const PYTESTS = path.join(ROOT, 'tools', 'story', 'tests');
   /** `python3 -m unittest [module]` in the compiler's tests folder: { ok, last, tail } (unittest writes its result to stderr) */
@@ -461,7 +461,7 @@ export default function (suite, ctx) {
         const r = spawnSync('python3', [path.join(ROOT, 'tools', 'story', 'compile.py'), ch, '--root', path.join(PYTESTS, 'sample-game'), '--content', SAMPLE, '--out', out], { encoding: 'utf8', timeout: 120000 });
         if (r.status !== 0) throw new Error(`the sample game's ${ch} does not compile: ${(r.stderr || r.stdout).trim().split('\n').slice(0, 3).join(' | ')}`);
         const same = fs.existsSync(path.join(out, ch + '.json')) && fs.readFileSync(path.join(out, ch + '.json')).equals(fs.readFileSync(path.join(SAMPLE, 'data', 'story', ch + '.json')));
-        if (!same) throw new Error(`the compiled ${ch}.json is not game-v2/test/sample-game/data/story/${ch}.json (compile it from tools/story/tests/sample-game and install it, or change the sources)`);
+        if (!same) throw new Error(`the compiled ${ch}.json is not engine/test/sample-game/data/story/${ch}.json (compile it from tools/story/tests/sample-game and install it, or change the sources)`);
         const items = JSON.parse(fs.readFileSync(path.join(out, `items.${ch}.json`), 'utf8'));
         if (items.list.length) throw new Error(`the sample's chapter ${ch} has new items (${items.list.map((i) => i.id).join(', ')}): they are not in its data/items.json by this test's knowledge`);
       }

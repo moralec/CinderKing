@@ -1,4 +1,4 @@
-// v2.mjs - browser tests of the new engine (game-v2/, DESIGN 8.1: the prefix `v2.`), played with real keys in headless Chromium.
+// v2.mjs - browser tests of the new engine (engine/, DESIGN 8.1: the prefix `v2.`), played with real keys in headless Chromium.
 // Loaded only by `node tests/run.mjs --v2`. Each test checks what is drawn (window.__game.drawn(), the screenshot) and reads the hook;
 // it never sets a state up except where it says "set-up". A test whose engine part has not landed yet says so with suite.wait(why):
 // the runner reports WAIT, and the same test turns on by itself the day the hook or the data it needs is there.

@@ -30,7 +30,7 @@ export const ADAPTER = `window.TA = {
     window.__game.actions.grantXp(0); return true; },
 };`;
 
-// ---- engine v2 (game-v2/, job T-01) ----------------------------------------------------------------------------------------
+// ---- engine v2 (engine/, job T-01) ----------------------------------------------------------------------------------------
 // A v2 build names NO internal here: everything the suite reads comes through window.__game (hook.js, APPENDIX-A A10). These are
 // the same TA functions answered from the hook, so the in-page helpers work on both builds. A set-up the hook does not offer yet
 // returns false (the test that needs it then says so); it never reaches inside the engine.

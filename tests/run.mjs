@@ -18,8 +18,8 @@
 //   --calibrate also run the simulation with the v0.5 review's levels and gear (README, "Calibration")
 //
 // Engine v2 (job T-01, V2-T01.md):
-//   node tests/run.mjs --v2 [--game game-v2] [--content cinderking] [--bundle] [--only <prefix>] [--shots DIR]
-//   --v2        the build is game-v2/ (default ../game-v2): read only through window.__game; every test id must be in v2-status.json
+//   node tests/run.mjs --v2 [--game engine] [--content cinderking] [--bundle] [--only <prefix>] [--shots DIR]
+//   --v2        the build is engine/ (default ../engine): read only through window.__game; every test id must be in v2-status.json
 //               (the run is refused otherwise); the v2 browser tests (v2.mjs) and story.play.P (play.mjs) are added. A test whose
 //               engine part or data has not landed is WAIT (not FAIL); a retired one RETIRED. Screenshots go to tests/out/v2/.
 //   --game      the build folder (same as the positional game dir)
@@ -48,7 +48,7 @@ for (let i = 0; i < argv.length; i++) { const a = argv[i]; if (VAL.has(a)) opt[a
 const csv = (s) => (typeof s === 'string' ? s.split(',').map((x) => x.trim()).filter(Boolean) : []);
 const hits = (id, pats) => pats.some((p) => id === p || id.startsWith(p + '.') || id.split('.')[0] === p);
 const V2 = !!opt.v2;
-const GAME = path.resolve(opt.game || rest[0] || path.join(HERE, '..', V2 ? 'game-v2' : 'game'));
+const GAME = path.resolve(opt.game || rest[0] || path.join(HERE, '..', V2 ? 'engine' : 'game'));
 const PAGE = V2 && opt.bundle ? 'index-bundle.html' : 'index.html';
 // the game folder (v2): its data/ and assets/ are served over the engine folder; the old build holds its own data
 const CONTENT = V2 ? path.resolve(opt.content || path.join(HERE, '..', 'cinderking')) : GAME;

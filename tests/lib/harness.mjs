@@ -151,7 +151,7 @@ const HELPERS = `window.T = {
     return true; },
 };`;
 
-// On a v2 build (game-v2/) the same window.T, answered from the hook: what is drawn is window.__game.drawn() (text rows with their
+// On a v2 build (engine/) the same window.T, answered from the hook: what is drawn is window.__game.drawn() (text rows with their
 // boxes, picture parts with theirs), the screen is window.__game.screen. Nothing here names Phaser or any engine variable.
 const HELPERS_V2 = `Object.assign(window.T, {
   scenes() { return []; },
