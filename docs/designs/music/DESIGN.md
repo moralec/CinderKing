@@ -1,4 +1,4 @@
-# Music (design, in review: draft 2, after review 1)
+# Music (design, approved 2 Dec: draft 2, after review 1)
 
 The author, 2 Dec, in the list of Prologue polish items given in the session that also made the Yes / No prompts (commit b41c51d)
 and the people who come to Rowan (cff7349): "Music (free licensed medieval guitar)", to follow the author's test of the Prologue on
@@ -127,7 +127,7 @@ tunes ship as ogg and m4a both (Phaser picks).
 - the Prologue play-through runs unchanged (music never holds a key or a script).
 - by ear, on the handheld: the author.
 
-## The author's answers needed (recommended first)
+## The author's answers (2 Dec: "This is approved", all four as recommended)
 
 1. **The design as a whole**, with the sound table in place of a tune per map file (it is what makes the storm night, Continue and
    birdsong right). Recommended.

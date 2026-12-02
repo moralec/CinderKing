@@ -1,8 +1,11 @@
 ---
 design: music
-status: in-review
+status: approved
 review: docs/designs/music/review-1.md
 opened-on: 2026-12-02
+approved-by: operator
+approved-on: 2026-12-02
+approval-quote: This is approved
 needs-design-because: 2. a new data shape something else reads (audio.json `music`/`title`/`musicVolume`, the staging list `sounds`); 1. new third-party assets under their own licences
 ---
 
