@@ -51,7 +51,7 @@ Built 2 Dec 2026 on the branch `second-refactor` (after R2, R3, R4a and R4b land
 | 5 | The lamp room's style picture was the sample's own `sample-hall.png` at 4x, not `anchor-room-4x.png` (CinderKing's room, which the hall was painted from) | D6's own rule: each game's maps in its own art; the room below is the closest reference and keeps one lighthouse |
 | 6 | Both takes painted a doorway into the bottom wall (copied from the hall reference); it was filled by hand with the wall-top pixels beside it (22 x 18 px moved, no new paint) | the hall's own doorway was narrowed by hand the same way (PROVENANCE.md, sample-hall.png); the room's only way out is the stair |
 | 7 | The spend was not told to the author before the first call (D6): the run was unsupervised. Two calls, $0.137, within the brief's $0.50 cap; logged in board/designs/sample-coast/cost.jsonl and PROVENANCE.md | the operator's approval asked for the work to run to the end unsupervised |
-| 8 | The painted lamp is unlit, and stays so after Wren says it burns again | one picture per map and no engine work in R5; a lit lamp would be a map patch or a light (a later choice for the author) |
+| 8 | The painted lamp is unlit and stays unlit; Wren's words say she has filled it and it will burn tonight, not that it burns now (review 2, finding 1) | a lit lamp needs a new picture: a map patch (`patches`, read by core/story.js patchesOn, as P.json's `east-gate-open`) or an overlay light are pack data the engine already reads, so no engine work, but R5 makes no new art beyond the map itself. A lit-lamp patch on `done:sample-lamp` waits for the author's go |
 | 9 | tools/story/storytree.py now reads a journal line's `when` as a list too (not in the design's list of changes) | a later pack's lines carry the chapter's mark, a list: the story tree failed for S2, and already for the stub C1 (it never fails the compile, it said "the story tree failed") |
 | 10 | `sets` on a step that is not a talk, an undeclared flag, or a value that is not a string each stop the compile | D4 adds `sets` to the talk step only; Solarus and Tuxemon set the value in the event's own script, which here is the talk |
 | 11 | `oil-flask` is in data/items.json, as the parcel, and like `wren-parcel` no command gives it | D3 says "one quest item, as the parcel"; the fetch thing moves the quest on and the parcel is never given either |
@@ -59,3 +59,18 @@ Built 2 Dec 2026 on the branch `second-refactor` (after R2, R3, R4a and R4b land
 | 13 | lift.sample.chapter2's step 1 checks the stair at the start; "the flask is not drawn, not solid" is checked when chapter 1 first reaches the shore (step 1b, after chapter 1's step 3) | the flask is on the shore, not in the hall, so it can only be looked for there; it is still before the boundary |
 | 14 | test_sources used `S2` as the name of a pack not yet in the folder; it now uses `S3`, and a second case reads the sample's own S and S2 | the sample game has an S2 now |
 | 15 | write_tmj.py's `MAPS` still names `game-v2/test/sample-game` | X5: R1b has not landed, so R1b updates it when it moves the folder |
+| 16 | The hall's stair opens when chapter 1 ends (Wren's last talk sets `parcel-delivered`), before the shore's thought turns the lamp quest on: a player who goes straight up finds the lamp room empty but for the locker (review 2, finding 3) | D2 says so: the stair waits for the chapter's flag, the one thing a later chapter may put on an old map. It is no soft-lock (the trigger is guarded and `once`; the locker is not re-lootable), the room is a quiet place to find before the story names it, and opening it on the quest instead would need a second flag or two ways, since a condition has no "or". Both engines open a way on one savegame value; accepted |
+
+## Review 2
+
+docs/designs/sample-chapter-2/review-2.md (fresh reviewer, 2 Dec: approve; 1 should-fix, 6 nits).
+
+| # | Finding | Outcome | Note |
+|---|---|---|---|
+| 1 | Deviation 8's reason was wrong (a patch or a light is pack data, not engine work), and Wren's lines said the lamp was lit beside a dark picture | fixed | deviation 8 reworded; the lamp stays unlit until the author gives the go for new art; Wren: "There. She is full again, and the ships will see her tonight." and "Hear the sea? It will sound calmer once she is burning."; the end journal "Keeper Wren has filled the lamp. It will burn tonight." |
+| 2 | Wren says there is no oil in a room painted with oil cans | fixed | "The lamp went out at dusk and every can up here is dry. My flask is down by the boat." |
+| 3 | The stair opens before the chapter's opening thought | accepted | deviation 16 |
+| 4 | The stage-1 journal line knew Wren was in the lamp room before Tamsin did | fixed | "I have the oil flask. The keeper will want it for the lamp." |
+| 5 | lift.sample.play's status line claimed a leak check it does not make | fixed | tests/v2-status.json: the leak checks are lift.sample.chapter2's 1 and 1b; play runs with chapter 2 listed |
+| 6 | Nothing checked that the shore's thought plays once | fixed | lift.sample.chapter2 step 3b: through the hall and back out to the shore, no page holds the thought |
+| 7 | lift.sample.chapter2 step 7 checked the map, not the cell, after Continue | fixed | it compares map, x and y with where the hero was saved, as lift.sample.play does |
