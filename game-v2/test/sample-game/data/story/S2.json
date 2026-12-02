@@ -1,0 +1,229 @@
+{
+ "pack": 1,
+ "chapter": "S2",
+ "title": "The Dark Lamp",
+ "from": {
+  "S2": {
+   "sheet": "story/sheets/S2.json",
+   "script": "story/SAMPLE-SCRIPT-2.md",
+   "vocab": 1
+  }
+ },
+ "flags": [
+  "parcel-delivered",
+  "searched-lamp-locker"
+ ],
+ "start": [],
+ "places": [
+  {
+   "who": "keeper-wren",
+   "when": [
+    "parcel-delivered",
+    "active:sample-lamp"
+   ],
+   "at": "sample-lamp#keeper",
+   "facing": "up",
+   "face": "keep"
+  },
+  {
+   "who": "keeper-wren",
+   "when": [
+    "parcel-delivered",
+    "done:sample-lamp"
+   ],
+   "at": "sample-lamp#keeper",
+   "facing": "up",
+   "face": "keep"
+  }
+ ],
+ "talks": {
+  "keeper-wren": [
+   {
+    "when": [
+     "parcel-delivered",
+     "stage:sample-lamp:1"
+    ],
+    "greet": [
+     "My flask! Pour it in slowly, and mind the wick.",
+     "There. She burns again, and the ships will see her tonight."
+    ],
+    "do": [
+     {
+      "give": [],
+      "xp": 25
+     },
+     {
+      "quest": "sample-lamp",
+      "to": "done"
+     }
+    ]
+   },
+   {
+    "when": [
+     "parcel-delivered",
+     "stage:sample-lamp:0"
+    ],
+    "greet": [
+     "The lamp went out at dusk and I have no oil up here. My flask is down by the boat."
+    ]
+   },
+   {
+    "when": [
+     "parcel-delivered",
+     "done:sample-lamp"
+    ],
+    "greet": [
+     "Hear the sea? It sounds calmer with the lamp lit."
+    ]
+   }
+  ]
+ },
+ "things": [
+  {
+   "id": "sample-flask",
+   "at": "sample-yard#flask",
+   "sprite": "ui:bottle",
+   "show": [
+    "parcel-delivered",
+    "stage:sample-lamp:0-0",
+    "not:used:sample-flask"
+   ],
+   "says": [
+    {
+     "when": [
+      "parcel-delivered",
+      "stage:sample-lamp:0-0"
+     ],
+     "once": true,
+     "pages": [
+      {
+       "text": "A tin flask of lamp oil, stoppered with cork."
+      }
+     ],
+     "do": [
+      {
+       "quest": "sample-lamp",
+       "to": "advance"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "lamp-locker",
+   "at": "sample-lamp#locker",
+   "sprite": "containers:box",
+   "sprite_used": "containers:box-open",
+   "solid": true,
+   "show": "parcel-delivered",
+   "says": [
+    {
+     "when": [
+      "parcel-delivered",
+      "not:used:lamp-locker"
+     ],
+     "do": [
+      {
+       "if": [
+        "not:searched-lamp-locker"
+       ],
+       "do": [
+        {
+         "say": [
+          "An old locker under the window. A coil of rope lies in the bottom."
+         ],
+         "who": "tamsin",
+         "mood": "calm"
+        },
+        {
+         "set-flag": "searched-lamp-locker"
+        }
+       ]
+      },
+      {
+       "open": "loot",
+       "with": {
+        "id": "lamp-locker",
+        "title": "THE LOCKER",
+        "items": [
+         "rope-hempen-50-feet"
+        ]
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "scenes": {},
+ "triggers": [
+  {
+   "id": "s2-dark-lamp",
+   "on": "enter",
+   "map": "sample-yard",
+   "when": [
+    "parcel-delivered",
+    "not:active:sample-lamp",
+    "not:done:sample-lamp"
+   ],
+   "once": true,
+   "do": [
+    {
+     "fade": "in"
+    },
+    {
+     "say": [
+      "The lamp at the top of the tower is dark. It is never dark."
+     ],
+     "who": "tamsin",
+     "mood": "worried"
+    },
+    {
+     "quest": "sample-lamp",
+     "to": "on"
+    }
+   ]
+  }
+ ],
+ "quests": {
+  "sample-lamp": {
+   "name": "The Dark Lamp",
+   "kind": "side",
+   "chapter": "S2",
+   "giver": "keeper-wren"
+  }
+ },
+ "journal": [
+  {
+   "when": [
+    "parcel-delivered",
+    "done:sample-lamp"
+   ],
+   "quest": "sample-lamp",
+   "text": "The lamp burns again."
+  },
+  {
+   "when": [
+    "parcel-delivered",
+    "stage:sample-lamp:1"
+   ],
+   "quest": "sample-lamp",
+   "text": "I have the oil flask. Keeper Wren is up in the lamp room."
+  },
+  {
+   "when": [
+    "parcel-delivered",
+    "stage:sample-lamp:0"
+   ],
+   "quest": "sample-lamp",
+   "text": "The lamp is dark. Keeper Wren will need oil from the shore."
+  }
+ ],
+ "gates": [],
+ "locks": [],
+ "doors": {},
+ "lights": [],
+ "patches": [],
+ "encounters": [],
+ "texts": {}
+}

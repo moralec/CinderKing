@@ -42,12 +42,18 @@
  },
  "maps": [
   "sample-hall",
-  "sample-yard"
+  "sample-yard",
+  "sample-lamp"
  ],
  "packs": [
   {
    "chapter": "S",
    "file": "data/story/S.json"
+  },
+  {
+   "chapter": "S2",
+   "file": "data/story/S2.json",
+   "begins": "parcel-delivered"
   }
  ]
 }

@@ -27,7 +27,7 @@ class Calls(unittest.TestCase):
         self.assertEqual([st["type"] for st in q["steps"]], ["talk", "fetch", "talk"])
         self.assertEqual(q["reward"], {"xp": 20, "gold": 5})
         self.assertIsNone(s.quest("cellar-rats"))
-        self.assertEqual(s.quest_lengths(), {"sample-errand": 3})
+        self.assertEqual(s.quest_lengths(), {"sample-errand": 3, "sample-lamp": 2})
         self.assertEqual(s.item("wren-parcel")["id"], "wren-parcel")
         self.assertIsNone(s.item("brass-key"))
         self.assertEqual(s.people(), ["keeper-wren"])
@@ -40,9 +40,11 @@ class Calls(unittest.TestCase):
         self.assertEqual(s.hero, {"id": "tamsin", "name": "Tamsin"})
         self.assertEqual((s.sounds, s.loops, s.overlays), (set(), set(), set()))
         self.assertEqual(s.moods, ["calm", "happy", "worried"])
-        self.assertEqual(s.packs, [{"chapter": "S", "file": "data/story/S.json"}])
+        self.assertEqual(s.packs, [{"chapter": "S", "file": "data/story/S.json"},
+                                   {"chapter": "S2", "file": "data/story/S2.json", "begins": "parcel-delivered"}])
         self.assertEqual(s.earlier("S"), [])
-        self.assertEqual(s.others("S"), [])
+        self.assertEqual([p["chapter"] for p in s.others("S")], ["S2"])
+        self.assertEqual([p["chapter"] for p in s.earlier("S2")], ["S"])
 
     def test_cinderking(self):
         s = helpers.sources()
@@ -75,11 +77,17 @@ class Calls(unittest.TestCase):
                 with open(os.path.join(content, "data", "game.json"), "w", encoding="utf-8") as f:
                     json.dump(game, f)
                 return sources.Sources(content, {})
-            s = listed([{"chapter": "S", "file": "data/story/S.json"}, {"chapter": "S2", "file": "data/story/S2.json", "begins": "s2"}])
-            self.assertEqual([(p["chapter"], p["pack"]["chapter"]) for p in s.earlier("S2")], [("S", "S")])
+            # a chapter whose pack is not in the folder (S3: the sample's own S2 is there since R5)
+            s = listed([{"chapter": "S", "file": "data/story/S.json"}, {"chapter": "S3", "file": "data/story/S3.json", "begins": "s3"}])
+            self.assertEqual([(p["chapter"], p["pack"]["chapter"]) for p in s.earlier("S3")], [("S", "S")])
             self.assertEqual(s.others("S"), [])
-            self.assertEqual(s.left_out, [("S2", "data/story/S2.json")])
-            self.assertEqual(s.packs[1]["begins"], "s2")
+            self.assertEqual(s.left_out, [("S3", "data/story/S3.json")])
+            self.assertEqual(s.packs[1]["begins"], "s3")
+            # the sample's own two chapters: S2 sees S before it, and S sees S2 among the others
+            s = listed([{"chapter": "S", "file": "data/story/S.json"}, {"chapter": "S2", "file": "data/story/S2.json", "begins": "parcel-delivered"}])
+            self.assertEqual([(p["chapter"], p["pack"]["chapter"]) for p in s.earlier("S2")], [("S", "S")])
+            self.assertEqual([p["chapter"] for p in s.others("S")], ["S2"])
+            self.assertEqual(s.left_out, [])
             s = listed([{"chapter": "S0", "file": "data/story/S0.json"}, {"chapter": "S", "file": "data/story/S.json"}])
             with self.assertRaises(SystemExit) as e:
                 s.earlier("S")
@@ -115,7 +123,7 @@ class QuestSchema(unittest.TestCase):
     def test_the_good_one_and_cinderkings_own_pass(self):
         self.assertEqual(sheet.validate_quests(self.GOOD, ["P", "C1"]), [])
         self.assertEqual(sheet.validate_quests(load(os.path.join(helpers.ROOT, "story", "quests.json")), ["P"]), [])
-        self.assertEqual(sheet.validate_quests(load(os.path.join(helpers.SAMPLE_SOURCES, "story", "quests.json")), ["S"]), [])
+        self.assertEqual(sheet.validate_quests(load(os.path.join(helpers.SAMPLE_SOURCES, "story", "quests.json")), ["S", "S2"]), [])
         self.assertEqual(sheet.validate_quests(None, ["P"]), [])       # a game with no quests needs no file
 
     def test_each_rule(self):

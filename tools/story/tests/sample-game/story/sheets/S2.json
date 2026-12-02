@@ -1,0 +1,108 @@
+{
+ "sheet": 3,
+ "chapter": "S2",
+ "script": "story/SAMPLE-SCRIPT-2.md",
+ "note": "The sample game's second chapter, The Dark Lamp (design docs/designs/sample-chapter-2/DESIGN.md). A later pack: it begins on parcel-delivered, which Wren's last talk of chapter 1 sets, and its start is empty. One scene: a trigger on the shore turns the quest on, the flask is a fetch thing beside the boat, Wren waits in the lamp room up the hall's stair, and a locker there opens the loot screen.",
+ "scenes": [
+  {
+   "scene": 1,
+   "title": "The dark lamp",
+   "people": {
+    "keeper-wren": {
+     "lines": [
+      {
+       "when": "stage:sample-lamp:0",
+       "lines": [
+        "The lamp went out at dusk and I have no oil up here. My flask is down by the boat."
+       ]
+      },
+      {
+       "when": "done:sample-lamp",
+       "lines": [
+        "Hear the sea? It sounds calmer with the lamp lit."
+       ]
+      }
+     ]
+    }
+   },
+   "quests": {
+    "sample-lamp": {
+     "steps": {
+      "0": {
+       "pages": [
+        "A tin flask of lamp oil, stoppered with cork."
+       ]
+      },
+      "1": {
+       "gives": [],
+       "pages": [
+        "My flask! Pour it in slowly, and mind the wick.",
+        "There. She burns again, and the ships will see her tonight."
+       ]
+      }
+     }
+    }
+   },
+   "journal": {
+    "sample-lamp": {
+     "0": "The lamp is dark. Keeper Wren will need oil from the shore.",
+     "1": "I have the oil flask. Keeper Wren is up in the lamp room.",
+     "2": "The lamp burns again."
+    }
+   }
+  }
+ ],
+ "staging": {
+  "title": "The Dark Lamp",
+  "triggers": [
+   {
+    "//": "the chapter starts on the shore (design D5, Tuxemon's event on entering a map): the hero's thought, a quote of the script, then the quest on. The chapter's mark adds parcel-delivered to `when`",
+    "id": "s2-dark-lamp",
+    "on": "enter",
+    "map": "sample-yard",
+    "when": [
+     "not:active:sample-lamp",
+     "not:done:sample-lamp"
+    ],
+    "once": true,
+    "do": [
+     {
+      "say": [
+       "The lamp at the top of the tower is dark. It is never dark."
+      ],
+      "who": "tamsin",
+      "mood": "worried"
+     },
+     {
+      "quest": "sample-lamp",
+      "to": "on"
+     }
+    ]
+   }
+  ],
+  "places": [
+   {
+    "//": "Wren tends the lamp while the quest is on and after it (design D3, D7): she keeps facing the lamp when spoken to (R4b `face`). Two entries, one per state, since a condition has no `or`; before the quest she is at her desk (chapter 1's place)",
+    "who": "keeper-wren",
+    "when": "active:sample-lamp",
+    "at": "sample-lamp#keeper",
+    "facing": "up",
+    "face": "keep"
+   },
+   {
+    "who": "keeper-wren",
+    "when": "done:sample-lamp",
+    "at": "sample-lamp#keeper",
+    "facing": "up",
+    "face": "keep"
+   }
+  ],
+  "containers": {
+   "file": "story/drafts/LAMP.md"
+  }
+ },
+ "notes": [
+  "the flask is a fetch thing on the spot sample-yard#flask, a cell beside the boat and off the tide pools; the shore is chapter 1's map, and the chapter's mark keeps the flask away until the chapter begins",
+  "the lamp room's stair door in the hall is shut until parcel-delivered by the map itself (R3 `until` and `shut`, written by board/designs/sample-coast/write_tmj.py), not by the pack"
+ ]
+}
