@@ -1,6 +1,6 @@
 // The author (27 Nov): "Location titles do not update immediately when entering a new area". walk.enter refreshed the HUD only
 // after a script; now the place's name is on the HUD as soon as the new map is up, before any talk. Real game, headless Chromium.
-// Run from game-v2/: node test/review/r38-hud-on-enter.mjs
+// Run from engine/: node test/review/r38-hud-on-enter.mjs
 import { harness } from './_lib.mjs';
 import { openReal } from './_game.mjs';
 const T = harness('review-r38-hud-on-enter');

@@ -1,5 +1,5 @@
-// Review 3: the shipped folder. Powerboat opens the game folder's index.html and cannot load modules, but game-v2/index.html is the
-// module page ("Cannot use import statement outside a module" when Powerboat is pointed at game-v2/). `npm run ship` makes ship/,
+// Review 3: the shipped folder. Powerboat opens the game folder's index.html and cannot load modules, but engine/index.html is the
+// module page ("Cannot use import statement outside a module" when Powerboat is pointed at engine/). `npm run ship` makes ship/,
 // a plain folder whose index.html is the bundle page, with vendor/, assets/, data/ and dist/game.js beside it; it must boot from a
 // plain static server rooted at ship/ asking for nothing outside it. Run: node test/review/r13-ship.mjs
 import fs from 'node:fs'; import {execSync} from 'node:child_process';

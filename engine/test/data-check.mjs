@@ -1,8 +1,8 @@
 // test/data-check.mjs - checks a game folder (data/, assets/) with the engine's own loader, in Node.
 //
-//   node game-v2/test/data-check.mjs [--content <game folder>] [--strict]
+//   node engine/test/data-check.mjs [--content <game folder>] [--strict]
 //
-// ENGINE is the folder above this script (game-v2/): the code it reads (pages/*.js, systems/battle.js, systems/defeat.js, the
+// ENGINE is the folder above this script (engine/): the code it reads (pages/*.js, systems/battle.js, systems/defeat.js, the
 // loader) comes from there. CONTENT is the game folder, by default the same as ENGINE: the data and the pictures come from there
 // (design engine-rework, "The data checker"). A picture passes when it is in CONTENT, or when it is one of the engine's own pictures
 // (the font and the four HUD icons, which the build supplies) and is in ENGINE.
@@ -19,7 +19,7 @@ import { SAVE_VERSION } from '../core/store.js';
 const ENGINE = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const argv = process.argv.slice(2);
 const ci = argv.indexOf('--content');
-if (ci >= 0 && !argv[ci + 1]) { console.error('usage: node game-v2/test/data-check.mjs [--content <game folder>] [--strict]'); process.exit(2); }
+if (ci >= 0 && !argv[ci + 1]) { console.error('usage: node engine/test/data-check.mjs [--content <game folder>] [--strict]'); process.exit(2); }
 // the game folder: --content, else the engine folder itself when it is a laid-out copy (a game's data/ and assets/ copied over the
 // engine, as a build or the card pipeline makes; Solarus runs the quest in the current folder when given none)
 const CONTENT = ci >= 0 ? path.resolve(argv[ci + 1]) : ENGINE;

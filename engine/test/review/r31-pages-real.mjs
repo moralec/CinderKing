@@ -1,7 +1,7 @@
-// Every page and the battle on the REAL data: the real game (main.js start() on game-v2's own data/ and assets/) in headless
+// Every page and the battle on the REAL data: the real game (main.js start() on the engine's own data/ and assets/) in headless
 // Chromium, then each page opened through its own open... function (and the battle through createBattle) on that engine, used with
 // real keys and closed. Checks: no page error, the page draws while open, closing leaves the walk mode on top, nothing left drawn.
-// Screenshots: dev/shots/pages-*.png. Run from game-v2/: node test/review/r31-pages-real.mjs   (about a minute)
+// Screenshots: dev/shots/pages-*.png. Run from engine/: node test/review/r31-pages-real.mjs   (about a minute)
 import fs from 'node:fs';
 import { harness } from './_lib.mjs';
 import { openReal } from './_game.mjs';

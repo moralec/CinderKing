@@ -1,6 +1,6 @@
 // r50: the animals of Brindlemere move (CK-90; card V2AN). Real game from New game: on the village map there are as many animal
 // sprites as data/animals.json's herds give (on the actors layer); over three seconds some of them move; a hen runs when Rowan
-// stands beside it; inside Rowan's house there are none. Run from game-v2/: node test/review/r50-animals-real.mjs
+// stands beside it; inside Rowan's house there are none. Run from engine/: node test/review/r50-animals-real.mjs
 import { harness } from './_lib.mjs';
 import { openReal } from './_game.mjs';
 const T = harness('review-r50-animals-real');

@@ -3,7 +3,7 @@
 // door shows Rowan's look once, then the loot screen (card V2OP: "THE BARREL"; B leaves the horseshoe in it, A takes it); emptied, it
 // gives 5 XP, shows the one how-to (dark box, [A] yellow) once, and the barrel stays, solid and searched; the knight's feed sack at the
 // barn door starts Pella's Knight; Pella's answer takes the knight, gives a draught and ends the quest.
-// Real game, headless Chromium. Run from game-v2/: node test/review/r52-containers-real.mjs
+// Real game, headless Chromium. Run from engine/: node test/review/r52-containers-real.mjs
 import { harness } from './_lib.mjs';
 import { openReal } from './_game.mjs';
 const T = harness('review-r52-containers-real');

@@ -1,6 +1,6 @@
 // r51: Orwyn's house, the library, and the deeper talks (the author, 28 Nov: "Big library at his home, an area we should create and
 // wired with more books"; "[Tell me about my father] ... then that changes to 'I am curious about the Wardens'"; wired, to review).
-// Real game, headless Chromium, keys only where Rowan walks. Run from game-v2/: node test/review/r51-library-real.mjs
+// Real game, headless Chromium, keys only where Rowan walks. Run from engine/: node test/review/r51-library-real.mjs
 // 1. the arrow into Brindlemere's orwyn door leads into orwyn-house at 8,9; Rowan walks to the west shelf: A opens the shelf page with
 //    "The Night Watch of Highmarrow" and "Herbs of the Greenway", A opens the first book, B back, B closed; then to the oak shield: A
 //    draws its words (story/drafts/ORWYN-HOUSE.md, from the pack).

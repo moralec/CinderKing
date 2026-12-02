@@ -1,10 +1,10 @@
-// Review 9 (card V2JF, the journal with faces): the real game (main.js on game-v2's own data and assets) in headless Chromium, the
+// Review 9 (card V2JF, the journal with faces): the real game (main.js on the engine's own data and assets) in headless Chromium, the
 // journal opened from the menu with real keys (Enter, Down x3, Space) and read with Left/Right/Up/Down, closed with Escape.
 // Checks: a row of faces (each quest's giver; Rowan for his own page), the chosen one framed, done quests last; the journal opens on
 // the quest in hand; "Where I am" (Rowan's own page) only when the line for now is no quest's words; no line printed twice (the
 // author's journal-twice.png); every row inside the panel; keys while the faces load are ignored (a second draw left the first one
 // on the screen, and Escape during it threw or closed under a page still being drawn); closing leaves nothing drawn.
-// Screenshots: dev/shots/journal-*.png. Run from game-v2/ (or the build folder): node test/review/r46-journal-faces-real.mjs
+// Screenshots: dev/shots/journal-*.png. Run from engine/ (or the build folder): node test/review/r46-journal-faces-real.mjs
 import fs from 'node:fs';
 import { harness } from './_lib.mjs';
 import { openReal } from './_game.mjs';

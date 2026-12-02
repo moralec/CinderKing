@@ -1,10 +1,10 @@
-// Review 9 (card V2IC, the item card): the real game (main.js on game-v2's own data and assets) in headless Chromium, played with
+// Review 9 (card V2IC, the item card): the real game (main.js on the engine's own data and assets) in headless Chromium, played with
 // real keys only: Enter for the menu, the arrows, Space (A), Escape (B). Items from the menu: Space opens a thing's card, Escape goes
 // back, Space on the card does the thing (wield, drink, take off); a quest thing's card says what it is for and Space does nothing;
 // Gear lists only what can be worn. Mabel's shop: the card of a pack is named as the list names it and says the shop's price, Space
 // buys the whole pack; with too little gold the card says so in red and Space does nothing; the Sell card sells. Every word on every
 // card stays on the 320x240 screen; closing leaves nothing drawn. Screenshots: dev/shots/card-*.png.
-// Run from game-v2/ (or the build folder): node test/review/r45-item-card-real.mjs   (about a minute)
+// Run from engine/ (or the build folder): node test/review/r45-item-card-real.mjs   (about a minute)
 import fs from 'node:fs';
 import { harness } from './_lib.mjs';
 import { openReal } from './_game.mjs';

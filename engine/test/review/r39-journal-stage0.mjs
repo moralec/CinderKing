@@ -1,6 +1,6 @@
 // The author (27 Nov): "Quest lost things is appearing before you get any quests". New game turns lost-things on at stage 0 (no
 // "Quest added" yet); the journal listed it at once. Now a quest at stage 0 and not done is left out until its first advance.
-// Run from game-v2/: node test/review/r39-journal-stage0.mjs
+// Run from engine/: node test/review/r39-journal-stage0.mjs
 import fs from 'node:fs';
 import { harness } from './_lib.mjs';
 const T = harness('review-r39-journal-stage0');

@@ -3,7 +3,7 @@
 // 27 Nov); core/tiled.js reads them (map.counters, counterAt) and they stay solid; A facing a counter cell talks to the person on its
 // far side (one or two counter cells deep), as if Rowan faced them; a thing on the counter still takes A first (systems/walk.js).
 // Anywhere along the counter (27 Nov, "Anywhere standing next to the bar"): the connected run of counter cells, its keeper on the far side.
-// Node: the real exported room files + the real walk with a small stand-in engine. Run from game-v2/: node test/review/r41-counter-talk.mjs
+// Node: the real exported room files + the real walk with a small stand-in engine. Run from engine/: node test/review/r41-counter-talk.mjs
 import fs from 'node:fs';
 import {harness, load, fresh} from './_lib.mjs';
 const T = harness('review-r41-counter-talk');

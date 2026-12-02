@@ -2,7 +2,7 @@
 // card CK-155). D36: "a missing file is silence and one log line". Every sound and loop of the pack runs through the runner, and
 // ready() over every id resolves, in the real game in headless Chromium. A guard: it passed before any change (audio.js returns
 // at once when a file is not loaded, and ready() resolves on the loader's 'complete' after its 'loaderror's).
-// Run from game-v2/: node test/review/r40-audio-missing.mjs
+// Run from engine/: node test/review/r40-audio-missing.mjs
 import fs from 'node:fs';
 import { harness } from './_lib.mjs';
 import { openReal } from './_game.mjs';

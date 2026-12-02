@@ -1,7 +1,7 @@
 // r47: Maren's cottage, the pilot house (CK-165, wired 28 Nov at the author's "wire everything now", to review). From New game:
 // outside Maren's door in Brindlemere, the arrow into the door leads into maren-cottage; keys only, Rowan walks to the painting, the
 // hearth and the ledger, and A at each draws its first page (the words of story/drafts/MAREN-COTTAGE.md, from the pack); then down
-// out of the door, back in Brindlemere by her door. Real game, headless Chromium. Run from game-v2/: node test/review/r47-maren-cottage-real.mjs
+// out of the door, back in Brindlemere by her door. Real game, headless Chromium. Run from engine/: node test/review/r47-maren-cottage-real.mjs
 import { harness } from './_lib.mjs';
 import { openReal } from './_game.mjs';
 const T = harness('review-r47-maren-cottage-real');

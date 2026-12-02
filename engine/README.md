@@ -1,4 +1,4 @@
-# game-v2: The Cinder King's own engine
+# engine: The Cinder King's own engine
 
 Design (approved 27 Nov 2026): ../docs/design-records/engine-v2.md and ../docs/designs/engine-v2/ (DESIGN.md; one spec page per file in
 APPENDIX-D-FILES.md). Every file here is written by the local model through a card (or DeepSeek as the fallback), reviewed by DeepSeek,
@@ -21,7 +21,8 @@ npm run bundle    # dist/game.js only (here, in this folder)
 `node build.mjs --content test/sample-game --out /tmp/sample`.
 
 This folder holds no game (design ../docs/designs/game-folder/DESIGN.md, step R1): CinderKing's data and pictures are in
-`../cinderking/`. During development the suite serves this folder with a game folder laid over it (`node ../tests/run.mjs --v2
+`../cinderking/`. The sample game in `test/sample-game/` is the engine's test fixture, kept inside the engine as Solarus keeps
+`tests/testing_quest` (step R1b, 2 Dec, when this folder got its name: docs/WHERE.md). During development the suite serves this folder with a game folder laid over it (`node ../tests/run.mjs --v2
 --content ../cinderking`): `/data/` from the game, `/assets/` from the game then the engine's own pictures (`engine-assets.mjs`), the
 rest from here. The review tests and the cards' step tests run in a laid-out copy (the engine with the game's `data/` and
 `assets/` copied over it), as `../sprints/v2pipe.sh` makes. `node test/data-check.mjs --content <game folder>` checks a game folder.

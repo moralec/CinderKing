@@ -1,7 +1,7 @@
 // r48: the village's things to look at (the author, 28 Nov: "map secondary elements in the map (the well, the fields, etc) and have an
 // option to interact with them. Same exactly as the signposts"; wired 28 Nov, to review). From New game, for each thing of
 // story/drafts/SCENERY.md: Rowan put on the cell he faces it from, facing it; A draws its first page (from the pack); A to the end
-// closes the box (the first look is Rowan's thought alone, a `do` say, since 28 Nov). Real game, headless Chromium. Run from game-v2/: node test/review/r48-village-things-real.mjs
+// closes the box (the first look is Rowan's thought alone, a `do` say, since 28 Nov). Real game, headless Chromium. Run from engine/: node test/review/r48-village-things-real.mjs
 import { harness } from './_lib.mjs';
 import { openReal } from './_game.mjs';
 const T = harness('review-r48-village-things-real');

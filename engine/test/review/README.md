@@ -51,8 +51,8 @@ place; a review test a card breaks is edited, never retired. Counts: 23 engine, 
 | `r42-counter-talk-real.mjs` | game | the real game on CinderKing's data | talking across a counter in the real game (author, 27 Nov: "we need to ... |
 | `r43-paths-walkable.mjs` | game | Brindlemere's map | Review r43: every painted path of Brindlemere is walkable (author 27 Nov, with a ... |
 | `r44-card-fits.mjs` | game | the build folder's data | Review 9 (card V2IC, the item card): core/itemfacts.js on the build folder's own data. ... |
-| `r45-item-card-real.mjs` | game | the real game on CinderKing's data | Review 9 (card V2IC, the item card): the real game (main.js on game-v2's own ... |
-| `r46-journal-faces-real.mjs` | game | the real game on CinderKing's data | Review 9 (card V2JF, the journal with faces): the real game (main.js on game-v2's ... |
+| `r45-item-card-real.mjs` | game | the real game on CinderKing's data | Review 9 (card V2IC, the item card): the real game (main.js on the engine's own ... |
+| `r46-journal-faces-real.mjs` | game | the real game on CinderKing's data | Review 9 (card V2JF, the journal with faces): the real game (main.js on the engine's ... |
 | `r47-maren-cottage-real.mjs` | game | the real game on CinderKing's data | Maren's cottage, the pilot house (CK-165, wired 28 Nov at the author's "wire everything ... |
 | `r48-village-things-real.mjs` | game | the real game on CinderKing's data | the village's things to look at (the author, 28 Nov: "map secondary elements in ... |
 | `r49-hint-arrow-real.mjs` | game | the real game on CinderKing's data | the gold arrow over what A would use (author 28 Nov, mockup B; card ... |

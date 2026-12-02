@@ -1,15 +1,15 @@
 #!/usr/bin/env node
 // build.mjs - the engine's build: the engine with one game folder (design docs/designs/engine-rework/design.md, "How a game is built").
 //
-//   node game-v2/build.mjs --content <game folder> --out <dir>   (or tools/build.mjs, the same)  a folder that runs from any static server:
+//   node engine/build.mjs --content <game folder> --out <dir>   (or tools/build.mjs, the same)  a folder that runs from any static server:
 //        <dir>/index.html, <dir>/index-bundle.html (the bundle page, titled from the game's data/game.json),
 //        <dir>/dist/game.js (the engine, one IIFE, global name "Game"), <dir>/vendor/, <dir>/assets/, <dir>/data/
-//   node game-v2/build.mjs --content <game folder> --bundle-only [--out <dir>]
+//   node engine/build.mjs --content <game folder> --bundle-only [--out <dir>]
 //        writes only <dir>/dist/game.js (<dir> defaults to the game folder)
 //
 // The engine is the folder this file is in (so a copy of the engine folder builds itself). Its own pictures (the fonts and four HUD icons) are copied first, then the game
 // folder's assets/ over them, so a game may replace one by shipping the same path. esbuild is found as tests/run.mjs finds it:
-// $ESBUILD, else game-v2/node_modules/.bin/esbuild.
+// $ESBUILD, else engine/node_modules/.bin/esbuild.
 import fs from 'node:fs';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
@@ -44,7 +44,7 @@ function bundle(outFile) {
   fs.mkdirSync(path.dirname(outFile), { recursive: true });
   execFileSync(esbuild(), [path.join(ENGINE, 'main.js'), '--bundle', '--format=iife', `--global-name=${GLOBAL}`,
     `--outfile=${outFile}`, '--log-level=warning'], { stdio: 'inherit', cwd: path.dirname(ENGINE) });   // a fixed folder: the bundle's path
-  // comments (// game-v2/main.js) are the same wherever the build is run from
+  // comments (// engine/main.js) are the same wherever the build is run from
 }
 
 const escapeHtml = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');

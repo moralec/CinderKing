@@ -1,4 +1,4 @@
-// Review 5 (talk): the real game (main.js start() on game-v2's own data) in headless Chromium, through the suite's harness and driver.
+// Review 5 (talk): the real game (main.js start() on the engine's own data) in headless Chromium, through the suite's harness and driver.
 // openReal() -> {ev, press, wait, waitFor, texts, errors, close}; ev() reaches window.__main.engine. Run from the build folder.
 import path from 'node:path'; import {pathToFileURL} from 'node:url';
 const SUITE = process.env.CINDER_TESTS || '/home/moralec/Work/CinderKing/tests';

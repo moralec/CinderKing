@@ -1,4 +1,4 @@
-// Review 5 (talk), r22: main.js's handler table in the real game (headless Chromium, game-v2's own data): Rowan placed, walked or
+// Review 5 (talk), r22: main.js's handler table in the real game (headless Chromium, the engine's own data): Rowan placed, walked or
 // turned by a script is where the state says he is (the night scene's bed and bedside); travel takes its facing from the step; the
 // bookshelf's `open` is a placeholder until the pages come, not an "unknown command" error; and, the shield picked up, its cell is
 // free. Run from the build folder: node test/review/r22-main-handlers.mjs

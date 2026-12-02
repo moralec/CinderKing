@@ -1,5 +1,5 @@
 // dev/walk-test.mjs - TEMPORARY: plays dev/walk.html in headless Chromium with real arrow keys (tests/lib harness + driver).
-// Run from game-v2/: CONTENT=<game folder> node dev/walk-test.mjs (the game's data/ and assets/ served over the engine)   Screenshots go to dev/shots/ (gitignored). Goes away with dev/ (card V2TB).
+// Run from engine/: CONTENT=<game folder> node dev/walk-test.mjs (the game's data/ and assets/ served over the engine)   Screenshots go to dev/shots/ (gitignored). Goes away with dev/ (card V2TB).
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';

@@ -1,5 +1,5 @@
 // dev/book-mock-test.mjs - plays dev/book-mock.html (card CK-164 mock-up) in headless Chromium with real keys (tests/lib harness +
-// driver). Run from anywhere: node game-v2/dev/book-mock-test.mjs   Screenshots (3x) go to board/designs/book-reader/draft-*.png
+// driver). Run from anywhere: node engine/dev/book-mock-test.mjs   Screenshots (3x) go to board/designs/book-reader/draft-*.png
 // (book 1 is now the DRAFT of the full schoolbook, with a picture page opening each chapter; the earlier shots of the approved
 // three-chapter mock-up are kept as they were).
 import fs from 'node:fs';

@@ -1,6 +1,6 @@
 // r49: the gold arrow over what A would use (author 28 Nov, mockup B; card V2HA). Real game from New game: Rowan stands facing the
 // well (a thing), Old Hollis (a person) and the Kettle's counter (inside, a counter cell): the arrow's rects are drawn on the hud layer
-// above the faced cell; facing empty grass, or with the talk box open, it is gone. Run from game-v2/: node test/review/r49-hint-arrow-real.mjs
+// above the faced cell; facing empty grass, or with the talk box open, it is gone. Run from engine/: node test/review/r49-hint-arrow-real.mjs
 import { harness } from './_lib.mjs';
 import { openReal } from './_game.mjs';
 const T = harness('review-r49-hint-arrow-real');

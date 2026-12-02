@@ -1,4 +1,4 @@
-// Review 7 (battle) in the REAL game (main.js on game-v2's data, headless Chromium): the rat in the wheat, as r31 starts it.
+// Review 7 (battle) in the REAL game (main.js on the engine's data, headless Chromium): the rat in the wheat, as r31 starts it.
 // Checks: Rowan's own sprite and the foe's portrait are drawn at 2x (ref-battle.png; before, draw.sprite ignored the scale: half
 // size, and Rowan, placed for 2x, cut off at the screen's left), Rowan's painted pixels all on the screen, facing the foe; the
 // Moonpetal Draught is not offered and the arrows move the potion list; after the fight the walk mode is on top, the HUD is back,

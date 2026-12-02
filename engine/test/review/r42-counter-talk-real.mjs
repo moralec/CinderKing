@@ -2,7 +2,7 @@
 // activate to talk to the characters"). From New game: outside the Kettle's door in Brindlemere, the arrow into the door, up the lane
 // to the bar, A: Pella's words are drawn on the box; the same at Fenn's Store with Mabel behind her counter. Keys only once outside
 // each door. Then (27 Nov, "Anywhere standing next to the bar") along the lane to the far end of the counter, away from the keeper,
-// and A there still draws their words. Real game, headless Chromium. Run from game-v2/: node test/review/r42-counter-talk-real.mjs
+// and A there still draws their words. Real game, headless Chromium. Run from engine/: node test/review/r42-counter-talk-real.mjs
 import { harness } from './_lib.mjs';
 import { openReal } from './_game.mjs';
 const T = harness('review-r42-counter-talk-real');
