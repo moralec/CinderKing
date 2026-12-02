@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CinderKing music picks</title>
+<style>
+:root { --bg:#f6f1e7; --card:#fffdf8; --ink:#2a2118; --soft:#6d5f50; --line:#e2d7c4; --accent:#9a4a1c; --pick:#f3e3cf; --ok:#2f6b3a; --warn:#9a6a00; }
+@media (prefers-color-scheme: dark) { :root { --bg:#1b1713; --card:#25201a; --ink:#efe6d8; --soft:#b3a691; --line:#3b332a; --accent:#e08a4f; --pick:#3a2c1f; --ok:#7fc48b; --warn:#e2b34a; } }
+* { box-sizing:border-box; }
+body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.5 Georgia, "Iowan Old Style", serif; }
+main { max-width:860px; margin:0 auto; padding:24px 16px 80px; }
+h1 { font-size:1.7rem; margin:0 0 4px; }
+.lede { color:var(--soft); margin:0 0 20px; }
+.how { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:12px 16px; margin-bottom:24px; font-size:.95rem; }
+.how b { color:var(--accent); }
+section { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:14px 16px; margin-bottom:14px; }
+section h2 { font-size:1.15rem; margin:0; }
+section .mood { color:var(--soft); font-size:.92rem; margin:2px 0 10px; }
+.place { display:grid; grid-template-columns:minmax(0,320px) 1fr; gap:16px; align-items:start; }
+.place img { width:100%; image-rendering:pixelated; border-radius:6px; border:1px solid var(--line); display:block; }
+.now { font:600 .85rem/1.4 system-ui, sans-serif; margin:6px 0 0; }
+.now span { color:var(--accent); }
+@media (max-width:640px) { .place { grid-template-columns:1fr; } }
+label.opt { display:grid; grid-template-columns:22px 1fr; gap:8px; padding:8px 10px; border-radius:8px; cursor:pointer; border:1px solid transparent; }
+label.opt:hover { border-color:var(--line); }
+label.opt:has(input:checked) { background:var(--pick); border-color:var(--accent); }
+input[type=radio] { margin-top:5px; accent-color:var(--accent); }
+.t { font-weight:bold; }
+.rec { font:bold .72rem/1 system-ui, sans-serif; color:var(--accent); border:1px solid var(--accent); border-radius:99px; padding:2px 7px; margin-left:6px; vertical-align:2px; }
+.meta { font:.82rem/1.45 system-ui, sans-serif; color:var(--soft); }
+.lic { font-weight:600; }
+.lic.cc0 { color:var(--ok); } .lic.by { color:var(--ok); } .lic.sa, .lic.check { color:var(--warn); }
+a { color:var(--accent); }
+textarea { width:100%; min-height:220px; font:13px/1.4 ui-monospace, monospace; background:var(--card); color:var(--ink); border:1px solid var(--line); border-radius:8px; padding:10px; }
+button { font:600 .95rem system-ui, sans-serif; background:var(--accent); color:#fff; border:0; border-radius:8px; padding:9px 16px; cursor:pointer; margin:8px 0; }
+table { border-collapse:collapse; width:100%; font:.85rem/1.4 system-ui, sans-serif; }
+td, th { border-bottom:1px solid var(--line); padding:6px 4px; text-align:left; vertical-align:top; }
+</style>
+</head>
+<body>
+<main>
+<h1>Music: one tune per place</h1>
+<p class="lede">Each place as it looks in the game, with the tune it gets. The Prologue's nine places, each with a recommended tune and alternatives. Every tune here is free for a game; the licence says what the credits must say.</p>
+
+<div class="how">
+<b>How to use this page.</b> Open <b>Listen</b> to hear a tune (it opens the tune's own page). Tick one per place; your ticks are kept in this browser. At the bottom, <b>Copy my picks</b> and paste them to me, or just say "as recommended".<br>
+<b>Licences.</b> <span class="lic cc0">CC0</span>: no conditions. <span class="lic by">CC-BY</span>: the credits name the musician. <span class="lic sa">CC-BY-SA</span>: the credits name him, and the tune files we cut stay under the same licence (the game does not). <span class="lic check">check</span>: the page could not be read from here; its licence is checked by hand before use.
+</div>
+
+<div id="places"></div>
+
+<section>
+<h2>Your picks</h2>
+<p class="mood">Copy and paste this to me.</p>
+<button id="copy">Copy my picks</button>
+<textarea id="out" readonly></textarea>
+</section>
+
+<section>
+<h2>The sources</h2>
+<table>
+<tr><th>Source</th><th>Licence</th><th>What it is</th></tr>
+<tr><td><a href="https://maxstack.itch.io/shards-of-luddu" target="_blank">Shards of Luddu</a>, maxstack</td><td><span class="lic sa">CC-BY-SA 4.0</span> (the author's comment on the page)</td><td>4 acoustic-guitar folk tunes, seamless loops, WAV; pay what you want (0 is fine)</td></tr>
+<tr><td><a href="https://incompetech.com" target="_blank">Kevin MacLeod</a> (incompetech)</td><td><span class="lic by">CC-BY 4.0</span></td><td>lute and early-music pieces; credit "Title, Kevin MacLeod (incompetech.com), CC BY 4.0"</td></tr>
+<tr><td>RandomMind (OpenGameArt)</td><td><span class="lic cc0">CC0</span></td><td>a medieval set: lute, flute, viola; full and loop versions</td></tr>
+<tr><td>John Dowland render (OpenGameArt)</td><td><span class="lic cc0">CC0</span></td><td>a 1597 lute song (public domain), rendered and released CC0</td></tr>
+<tr><td><a href="https://farbeyond-studio.itch.io/fantasy-music-loops" target="_blank">Fantasy Music Loops</a>, FarBeyond Studio</td><td><span class="lic by">CC-BY 4.0</span></td><td>7 fantasy loops, free; instruments not listed</td></tr>
+<tr><td><a href="https://chrisgruchacz.itch.io/fantasy-tavern-music-pack" target="_blank">Fantasy Tavern Music Pack</a>, Chris Gruchacz</td><td>the author's permission in a comment, credit asked</td><td>5 loops: harp, fiddle, flutes (no guitar)</td></tr>
+<tr><td>Classical Medieval Guitar (OpenGameArt)</td><td><span class="lic by">CC-BY 3.0</span></td><td>a solo classical guitar piece</td></tr>
+</table>
+</section>
+</main>
+
+<script>
+const S = {
+  luddu: 'https://maxstack.itch.io/shards-of-luddu',
+  suon: 'https://incompetech.filmmusic.io/song/4440-suonatore-di-liuto',
+  guild: 'https://incompetech.filmmusic.io/song/4056-minstrel-guild',
+  thatch: 'https://incompetech.filmmusic.io/search/thatched%20villagers/',
+  dance: 'https://opengameart.org/content/medieval-minstrel-dance',
+  inn: 'https://opengameart.org/content/medieval-the-old-tower-inn',
+  bard: 'https://opengameart.org/content/medieval-the-bards-tale',
+  feast: 'https://opengameart.org/content/medieval-kings-feast',
+  dowland: 'https://opengameart.org/node/107859',
+  guitar: 'https://opengameart.org/node/18466',
+  farb: 'https://farbeyond-studio.itch.io/fantasy-music-loops',
+  gru: 'https://soundcloud.com/chris_gruchacz/fantasy-tavern-music-pack-sampler',
+};
+const L = { sa:['sa','CC-BY-SA 4.0'], by4:['by','CC-BY 4.0'], by3:['by','CC-BY 3.0'], cc0:['cc0','CC0'], ck:['check','check'], cmt:['check','permission in a comment'] };
+const T = {
+  streets: ['Town Streets', 'maxstack, Shards of Luddu', 'sa', S.luddu, 'acoustic guitar, 90 bpm, 3:18, a walking tune'],
+  taverna: ['Taverna', 'maxstack, Shards of Luddu', 'sa', S.luddu, 'acoustic guitar, 100 bpm, 3:04, lively (a no-solo version too)'],
+  cloister: ['The Cloister', 'maxstack, Shards of Luddu', 'sa', S.luddu, 'acoustic guitar, 80 bpm, 2:24, calm'],
+  cloisterSoft: ['The Cloister (Soft Intro)', 'maxstack, Shards of Luddu', 'sa', S.luddu, 'the same tune, opening softly'],
+  forest: ['A Meeting in the Forest', 'maxstack, Shards of Luddu', 'sa', S.luddu, 'acoustic guitar, 70 bpm, 2:45, a setting-out feel'],
+  forestND: ['A Meeting in the Forest (No Drums)', 'maxstack, Shards of Luddu', 'sa', S.luddu, 'the same, guitar only, quieter'],
+  suon: ['Suonatore di Liuto', 'Kevin MacLeod', 'by4', S.suon, 'solo lute, gentle, intimate'],
+  guild: ['Minstrel Guild', 'Kevin MacLeod', 'by4', S.guild, 'lute and early instruments, bright'],
+  thatch: ['Thatched Villagers', 'Kevin MacLeod', 'ck', S.thatch, 'lute and recorder, a village scene (licence to confirm on its page)'],
+  dance: ['Medieval: Minstrel Dance', 'RandomMind', 'cc0', S.dance, 'lute, a light dance, loop version'],
+  inn: ['Medieval: The Old Tower Inn', 'RandomMind', 'cc0', S.inn, 'lute and viola, tavern'],
+  bard: ["Medieval: The Bard's Tale", 'RandomMind', 'cc0', S.bard, 'flute, a story feel, loop version'],
+  feast: ['Medieval Kings Feast', 'RandomMind', 'cc0', S.feast, 'a feast tune'],
+  dowland: ['If My Complaints Could Passions Move (Dowland, 1597)', 'render on OpenGameArt', 'cc0', S.dowland, 'lute song, slow and sad'],
+  guitar: ['Classical Medieval Guitar', 'OpenGameArt', 'by3', S.guitar, 'solo classical guitar'],
+  farb: ['Fantasy Music Loops (7 loops)', 'FarBeyond Studio', 'by4', S.farb, 'pick one of seven; instruments not listed'],
+  gru: ['Fantasy Tavern Music Pack', 'Chris Gruchacz', 'cmt', S.gru, 'harp, fiddle, flutes (the sampler on SoundCloud)'],
+};
+const PLACES = [
+  ['cover', 'The cover (title menu)', 'The first thing heard: calm, a little longing, the road ahead.', ['forest', 'cloisterSoft', 'bard']],
+  ['brindlemere', 'Brindlemere (the village)', 'Walking about in daylight; heard the most, so it must not tire.', ['streets', 'thatch', 'dance']],
+  ['brass-kettle', 'The Brass Kettle (the tavern)', 'Warm, busy, Pella behind the bar.', ['taverna', 'inn', 'gru']],
+  ['kettle-cellar', 'The Kettle cellar', 'Dark, rats in the sacks; uneasy.', ['dowland', 'farb', 'forestND']],
+  ['chapel', 'The chapel', 'Candles, the bell rope, quiet.', ['cloister', 'guitar', 'suon']],
+  ['rowan-house', "Rowan's house", 'Home: the hearth, the bed, his father gone.', ['suon', 'forestND', 'guitar']],
+  ['orwyn-house', "Orwyn's house", "An old man's house, his father's things.", ['guitar', 'suon', 'forestND']],
+  ['maren-cottage', "Maren's cottage", 'The elder; mornings, the Chapter 1 mission.', ['guild', 'thatch', 'cloister']],
+  ['fenn-store', "Fenn's store", 'A shop: bright, a little busy.', ['dance', 'guild', 'feast']],
+];
+const KEY = 'ck-music-picks';
+let picks = {};
+try { picks = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e) {}
+const root = document.getElementById('places');
+for (const [id, name, mood, opts] of PLACES) {
+  const sec = document.createElement('section');
+  sec.innerHTML = `<h2>${name}</h2><p class="mood">${mood}</p><div class="place"><div><img src="shots/${id}.png" alt="${name}" loading="lazy"><p class="now">Plays here: <span id="now-${id}"></span></p></div><div class="opts"></div></div>`;
+  const box = sec.querySelector('.opts');
+  opts.forEach((k, i) => {
+    const [title, who, lic, url, what] = T[k];
+    const [cls, licName] = L[lic];
+    const lab = document.createElement('label');
+    lab.className = 'opt';
+    const checked = (picks[id] || opts[0]) === k ? 'checked' : '';
+    lab.innerHTML = `<input type="radio" name="${id}" value="${k}" ${checked}>
+      <span><span class="t">${title}</span>${i === 0 ? '<span class="rec">recommended</span>' : ''}<br>
+      <span class="meta">${who} · <span class="lic ${cls}">${licName}</span> · ${what} · <a href="${url}" target="_blank" rel="noopener">Listen</a></span></span>`;
+    box.appendChild(lab);
+  });
+  root.appendChild(sec);
+}
+function render() {
+  const lines = ['Music picks:'];
+  for (const [id, name, , opts] of PLACES) {
+    const v = (document.querySelector(`input[name="${id}"]:checked`) || {}).value || opts[0];
+    picks[id] = v;
+    document.getElementById('now-' + id).textContent = T[v][0];
+    lines.push(`- ${name}: ${T[v][0]} (${T[v][1]})${v === opts[0] ? '' : ' [changed]'}`);
+  }
+  try { localStorage.setItem(KEY, JSON.stringify(picks)); } catch (e) {}
+  document.getElementById('out').value = lines.join('\n');
+}
+document.addEventListener('change', render);
+document.getElementById('copy').onclick = () => { const o = document.getElementById('out'); o.select(); try { navigator.clipboard.writeText(o.value); } catch (e) { document.execCommand('copy'); } };
+render();
+</script>
+</body>
+</html>
