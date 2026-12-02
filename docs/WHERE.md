@@ -2,7 +2,7 @@
 
 | Folder | Holds | Never holds |
 |---|---|---|
-| `game-v2/` | the engine: its code, its own pictures (fonts, four HUD icons), its tests, its build (`build.mjs`) and its sample game (`test/sample-game/`) | any game's data or pictures; trials, mocks, sources |
+| `engine/` | the engine: its code, its own pictures (fonts, four HUD icons), its tests, its build (`build.mjs`) and its sample game (`test/sample-game/`, the engine's test fixture, as Solarus keeps `tests/testing_quest`); `ship/` (git-ignored) is where `npm run ship` in `cinderking/` builds the game | any game's data or pictures; trials, mocks, sources |
 | `cinderking/` | CinderKing's game folder (step R1, 1 Dec): `data/` and `assets/` the game loads, `dev/book-pics/` (the books' picture sources the compiler reads), `package.json` (`npm run ship`) | engine code; trials, mocks |
 | `story/` | words: scripts, sheets, drafts (the compiler's input) | pictures other than chosen story art |
 | `art/library/` | approved pictures, one per piece (props, buildings, animals, foes, covers, characters) | candidates |
@@ -13,9 +13,11 @@
 | `tools/`, `tests/`, `docs/`, `review/` | tools, the test suite (`tests/out` is regenerated, not kept), designs and processes, critiques | - |
 
 **Trials** (candidates, test renders, mock pictures) go in the session's scratch folder or a git-ignored `trials/` folder, never in
-`art/`, `game-v2/` or `cinderking/`. When the author chooses, the winner moves into `art/` (and its game copy into `cinderking/assets`), with a
+`art/`, `engine/` or `cinderking/`. When the author chooses, the winner moves into `art/` (and its game copy into `cinderking/assets`), with a
 PROVENANCE.md row; the rest are deleted.
 
 On 30 Nov the trials already in the repo were deleted (about 1.9 GB: board design pictures, Highmarrow trial runs, Rowan's
 unchosen sets, agent/val, superseded map runs, test screenshots; the author: "Delete now"). The small rat's source moved to
 `art/library/foes/rat.png`.
+
+`game-v2/` was renamed `engine/` on 2 Dec (R1b); older records say game-v2.
