@@ -320,6 +320,9 @@ class Emitter:
             for n in sorted(set(steps) | fights):
                 fields = dict((k, v) for k, v in steps.get(n, []) if not _is_delete(v))
                 bstep = bq["steps"][n] if n < len(bq["steps"]) else {}
+                if "sets" in fields and bstep.get("type") != "talk":
+                    self.errors.append(f"quests.{qid}.steps.{n}.sets: only a talk step sets a flag (this step is "
+                                       f"{bstep.get('type')!r} in story/quests.json)")
                 if bstep.get("type") == "talk":
                     who = bstep.get("npc")
                     last = n == len(bq["steps"]) - 1
@@ -335,6 +338,18 @@ class Emitter:
                         if fields.get("received"):
                             g["line"] = fields["received"]
                         do.append(g)
+                    # `sets`: the flag this talk sets, at the moment it happens (design sample-chapter-2, D4: Solarus's
+                    # game:set_value in the event's script, Tuxemon's set_variable action); the talk that ends a chapter
+                    # sets the flag the next pack `begins` on
+                    if "sets" in fields:
+                        f = fields["sets"]
+                        if not isinstance(f, str) or not f:
+                            self.errors.append(f"quests.{qid}.steps.{n}.sets: expected a flag name (a string of "
+                                               f"story/flags.json), not {json.dumps(f)}")
+                        elif f not in self.flags_registry:
+                            self.errors.append(f"quests.{qid}.steps.{n}.sets: the flag \"{f}\" is not in story/flags.json")
+                        else:
+                            do.append({"set-flag": f})
                     do.append({"quest": qid, "to": "done" if last else "advance"})
                     t = {"when": f"stage:{qid}:{n}", "greet": list(fields.get("pages") or []), "do": do}
                     step_talks.setdefault(who, []).append((qid, n, t))

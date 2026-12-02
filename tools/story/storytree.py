@@ -389,9 +389,10 @@ class Tree:
             for jl in P.get("journal", []):
                 if jl.get("quest") != q:
                     continue
-                w = jl.get("when", "")
-                mm = re.match(r"^stage:" + re.escape(q) + r":(\d+)", w)
-                if w == f"done:{q}":
+                # a later pack's journal line carries its chapter's mark: a list, [flag, condition]
+                ws = atoms(jl.get("when"))
+                mm = next((x for x in (re.match(r"^stage:" + re.escape(q) + r":(\d+)", a) for a in ws if isinstance(a, str)) if x), None)
+                if f"done:{q}" in ws:
                     r["end_text"] = jl["text"]
                 elif mm and int(mm.group(1)) == 0:
                     r["start_text"] = jl["text"]
