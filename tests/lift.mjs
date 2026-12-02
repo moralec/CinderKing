@@ -13,7 +13,7 @@
 //   lift.sample.play      the sample game built into a temporary folder and played by keys in its own browser session, seven steps,
 //                         with its chapter 2 listed (it must not leak into chapter 1). Waits while tools/build.mjs does not exist.
 //   lift.sample.chapter2  the sample game's chapter 2 (design docs/designs/sample-chapter-2/DESIGN.md): chapter 1 played by keys (the
-//                         same helper), the stair shut until then, then across the boundary for real: the flag, the shore's thought and
+//                         same helper), the stair shut until then, then across the boundary for real: the flag, the shore's thought (once) and
 //                         the quest on, the flask, the lamp room, the locker's loot and opened picture, Wren's kept facing, the quest
 //                         done, save and Continue, no schema warning. Waits while tools/build.mjs does not exist.
 //   lift.boundary.compiler  the same check on the story compiler (tools/story/*.py; design compiler-any-game, G7): a # comment and a
@@ -542,6 +542,10 @@ export default function (suite, ctx) {
         const f = await faceTo(t, D, fa.x, fa.y); need(f.ok, f.why); await t.A(120);
         const read = await readTalk(t); need(read.length, 'A on the flask said nothing');
         const q1 = await k.quest(lampQ); need(q1 && !q1.done && q1.stage === 1, `after the flask ${lampQ} is ${JSON.stringify(q1)}`); });
+      await step('3b', 'the shore\'s thought plays once: through the hall and back out, it is not said again', async () => {
+        await k.throughDoor(k.hall); need((await pos(t)).map === k.hall, `the map is ${(await pos(t)).map}`);
+        await k.throughDoor(k.yard); need((await pos(t)).map === k.yard, `the map is ${(await pos(t)).map}`);
+        const pages = await readTalk(t); need(!said(pages, thought), `back on the shore the thought played again: ${JSON.stringify(pages)}`); });
       await step('4', `back in the hall ${wrenId} is gone; up the stair to ${lamp}`, async () => {
         await k.throughDoor(k.hall); need((await pos(t)).map === k.hall, `the map is ${(await pos(t)).map}`);
         need((await t.ev(`window.__game.where(${JSON.stringify(wrenId)})`)) === null, `${wrenId} is still in the hall`);
@@ -559,10 +563,11 @@ export default function (suite, ctx) {
         const q = await k.quest(lampQ); need(q && q.done, `${lampQ} is ${JSON.stringify(q)}, not done`);
         need((await k.xp()) > xp0, `XP is still ${xp0}`); });
       await step('7', 'save, reload, Continue: in the lamp room, the quest done, the flag set; no schema warning', async () => {
+        const before = await pos(t); need(before.map === lamp, `saving on ${before.map}, not ${lamp}`);
         await t.menu('Save'); await t.A(300); for (let i = 0; i < TRIES; i++) await t.B(150);
         await t.open({ clear: false }); need(await t.ev('T.onTitle() && T.sees(/continue/i)'), 'after a reload the title offers no Continue');
-        await t.START(500); await t.ev('T.until(() => window.__game.player && window.__game.idle, 6000)');
-        need((await pos(t)).map === lamp, `Continue put the hero on ${(await pos(t)).map}`);
+        await t.START(500); await t.ev('T.until(() => window.__game.player && window.__game.idle, 6000)'); const p = await pos(t);
+        need(p.map === before.map && p.x === before.x && p.y === before.y, `Continue put the hero at ${p.map} ${p.x},${p.y}, saved at ${before.map} ${before.x},${before.y}`);
         const q = await k.quest(lampQ); need(q && q.done, `after Continue ${lampQ} is ${JSON.stringify(q)}`);
         need((await flags()).includes(flag), `after Continue ${flag} is not set`);
         const w = await t.ev('window.__game.warnings'); need(Array.isArray(w) && !w.length, `the schema check warns: ${JSON.stringify(w)}`); });

@@ -1330,7 +1330,7 @@
   },
   "lift.sample.play": {
    "status": "new",
-   "what": "the sample game built and played by keys, seven steps, with its chapter 2 listed (no leak into chapter 1; design sample-chapter-2)",
+   "what": "the sample game built and played by keys, seven steps, run with its chapter 2 listed (the leak checks are lift.sample.chapter2's steps 1 and 1b)",
    "until": "Phase 1.2 (tools/build.mjs); it says WAIT itself until then",
    "needs": []
   },
@@ -1390,7 +1390,7 @@
   },
   "lift.sample.chapter2": {
    "status": "new",
-   "what": "the sample game's chapter 2 by keys across the boundary: the stair shut in chapter 1, the flag set by Wren's last talk, the shore's thought and the lamp quest on, the flask, the lamp room, the locker's loot and opened picture, Wren's kept facing, the quest done, save and Continue, no schema warning (design sample-chapter-2)",
+   "what": "the sample game's chapter 2 by keys across the boundary: the stair shut in chapter 1, the flag set by Wren's last talk, the shore's thought (once) and the lamp quest on, the flask, the lamp room, the locker's loot and opened picture, Wren's kept facing, the quest done, save and Continue, no schema warning (design sample-chapter-2)",
    "until": "R5 of the second refactor (passes from now); it says WAIT itself while tools/build.mjs does not exist",
    "needs": []
   }
