@@ -345,17 +345,20 @@ export function encounterFor(pack, mapId, zoneNames, state) {
 
 /**
  * Return the triggers of `pack.triggers` that match, in pack order.
- * `kind` is one of `'enter'`, `'wear'`, `'win'`, `'level'`, or `'hurt'`
+ * `kind` is one of `'enter'`, `'wear'`, `'win'`, `'level'`, `'hurt'`, or `'reach'`
  * (any other throws).
  * `detail` shape depends on kind:
  *   `'enter'`: `{map, from}`
  *   `'wear'`: `{item}`
+ *   `'reach'`: `{map, x, y, cellOf}`: the hero stepped onto (x, y); a trigger matches when it is on that map and the cell is at
+ *     most `within` steps (|dx| + |dy|, default 1) from its `near` spot (`cellOf(name)` gives that spot's {x, y}, or null). Pokémon's
+ *     map coord events and Solarus's sensor (a place on the map that runs a script when the hero walks onto it, by condition).
  *   `'win'`, `'level'`, `'hurt'`: no detail fields needed.
  * A trigger is included when its `when` is true and it is not
  * (`once` and `isUsed(state, trigger.id)`).
  */
 export function triggersFor(pack, kind, detail, state) {
-  if (!['enter', 'wear', 'win', 'level', 'hurt'].includes(kind)) {
+  if (!['enter', 'wear', 'win', 'level', 'hurt', 'reach'].includes(kind)) {
     throw new Error('unknown trigger kind: "' + kind + '"');
   }
   const trigs = pack.triggers;
@@ -370,6 +373,10 @@ export function triggersFor(pack, kind, detail, state) {
       if (t.from && t.from !== detail.from) continue;
     } else if (kind === 'wear') {
       if (!t.items || !t.items.includes(detail.item)) continue;
+    } else if (kind === 'reach') {
+      if (t.map !== detail.map) continue;
+      const c = detail.cellOf ? detail.cellOf(t.near) : null;
+      if (!c || Math.abs(c.x - detail.x) + Math.abs(c.y - detail.y) > (t.within ?? 1)) continue;
     }
     // Check when
     if (!cond(t.when, state, pack.quests)) continue;

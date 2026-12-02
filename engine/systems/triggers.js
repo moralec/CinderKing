@@ -1,4 +1,5 @@
-/** systems/triggers.js – scripts with no key press. */
+/** systems/triggers.js – scripts with no key press. A trigger with `approach: <person>` is played by the walk (walk.approach) after
+ * its script: the person's ! , their walk up to the hero, their talk, their walk off (docs/designs/npc-approach/DESIGN.md). */
 
 import { triggersFor } from '../core/story.js';
 import { markUsed } from '../core/state.js';
@@ -21,6 +22,11 @@ export function createTriggers(engine) {
           markUsed(state, trigger.id);
         }
         let script = trigger.do;
+        // a person who comes to the hero (`approach`, docs/designs/npc-approach/DESIGN.md): the walk plays it after the script
+        if (trigger.approach) {
+          queue.push({ script: script || [], approach: trigger });
+          continue;
+        }
         if (!script) {
           script = pack.scenes[trigger.run];
           if (script === undefined) {
@@ -40,8 +46,13 @@ export function createTriggers(engine) {
         // rejected promise, the queue would never empty and the walk (which drains on every press while scripts wait) would lock.
         try {
           while (queue.length > 0) {
-            const script = queue.shift();
-            await engine.runner.run(script);
+            const item = queue.shift();
+            if (item && item.approach) {
+              if (item.script.length) await engine.runner.run(item.script);
+              await engine.walk.approach(item.approach);
+            } else {
+              await engine.runner.run(item);
+            }
           }
         } finally {
           currentDrain = null;

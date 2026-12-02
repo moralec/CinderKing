@@ -257,11 +257,29 @@ export function createActors(engine) {
 
   // Walk who to (x, y) via the shortest path (BFS), one step at a time.
   async function walkTo(who, x, y) {
+    return walkUntil(who, (cx, cy) => cx === x && cy === y, x + ',' + y);
+  }
+
+  // Walk who to the nearest free cell beside `other` (up, down, left or right of them), then both turn to face each other: a Pokémon
+  // trainer's approach (they walk until next to the player), Tuxemon's char_move then char_face_char. Already beside: only the turn.
+  async function walkBeside(who, other) {
+    const o = people.get(other);
+    if (!o) throw new Error(other + ' is not on the map');
+    const beside = (cx, cy) => Math.abs(cx - o.x) + Math.abs(cy - o.y) === 1;
+    await walkUntil(who, beside, 'beside ' + other);
+    const p = people.get(who);
+    const way = p.x < o.x ? 'right' : p.x > o.x ? 'left' : p.y < o.y ? 'down' : 'up';
+    face(who, way);
+    face(other, { up: 'down', down: 'up', left: 'right', right: 'left' }[way]);
+  }
+
+  // Walk who by the shortest path (BFS) to the first cell where goal(x, y) holds, one step at a time.
+  async function walkUntil(who, goal, name) {
     if (!people.has(who)) {
       throw new Error(who + ' is not on the map');
     }
     const p = people.get(who);
-    if (p.x === x && p.y === y) {
+    if (goal(p.x, p.y)) {
       return Promise.resolve();
     }
 
@@ -279,10 +297,12 @@ export function createActors(engine) {
       { dx: 1, dy: 0, name: 'right' }
     ];
     let found = false;
+    let end = null;
     while (queue.length > 0) {
       const cur = queue.shift();
-      if (cur.x === x && cur.y === y) {
+      if (goal(cur.x, cur.y)) {
         found = true;
+        end = cur;
         break;
       }
       for (const d of dirs) {
@@ -296,12 +316,12 @@ export function createActors(engine) {
       }
     }
     if (!found) {
-      throw new Error('no path for "' + who + '" to ' + x + ',' + y);
+      throw new Error('no path for "' + who + '" to ' + name);
     }
 
     // Reconstruct path
     const path = [];
-    let cur = { x, y };
+    let cur = { x: end.x, y: end.y };
     while (cur.x !== start.x || cur.y !== start.y) {
       const prev = parent.get(cur.x + ',' + cur.y);
       const dir = prev.x < cur.x ? 'right' : prev.x > cur.x ? 'left' : prev.y < cur.y ? 'down' : 'up';
@@ -347,6 +367,7 @@ export function createActors(engine) {
     where,
     setOutfit,
     step,
-    walkTo
+    walkTo,
+    walkBeside
   };
 }

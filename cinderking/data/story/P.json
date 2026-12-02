@@ -108,6 +108,12 @@
   },
   {
    "who": "orwyn",
+   "when": "not:stage:lost-things:0",
+   "at": "brindlemere#orwyn-shore",
+   "facing": "down"
+  },
+  {
+   "who": "orwyn",
    "at": "brindlemere#pond-bench",
    "facing": "down"
   },
@@ -4037,6 +4043,43 @@
      "to": "on"
     }
    ]
+  },
+  {
+   "id": "approach-orwyn",
+   "on": "reach",
+   "map": "brindlemere",
+   "near": "pond-bench",
+   "within": 5,
+   "when": "stage:lost-things:0",
+   "once": true,
+   "approach": "orwyn",
+   "then": "brindlemere#orwyn-shore",
+   "do": []
+  },
+  {
+   "id": "approach-pella",
+   "on": "reach",
+   "map": "brindlemere",
+   "near": "pella-well",
+   "within": 5,
+   "when": "stage:cellar-rats:0",
+   "once": true,
+   "approach": "pella-thrushcombe",
+   "then": "brindlemere#kettle-door",
+   "do": []
+  },
+  {
+   "id": "approach-maren",
+   "on": "enter",
+   "map": "maren-cottage",
+   "when": [
+    "morning",
+    "stage:the-restless-crypt:0"
+   ],
+   "once": true,
+   "approach": "elder-maren",
+   "then": "maren-cottage#maren-desk",
+   "do": []
   },
   {
    "id": "cellar-enter",

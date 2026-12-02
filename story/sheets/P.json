@@ -1133,6 +1133,13 @@
     "at": null
    },
    {
+    "//": "the author, 2 Dec: \"Orwyn after his talk > stays in the pond but wanders to a new location\": once he has handed Rowan the search he stands at the water's edge (docs/designs/npc-approach/DESIGN.md)",
+    "who": "orwyn",
+    "when": "not:stage:lost-things:0",
+    "at": "brindlemere#orwyn-shore",
+    "facing": "down"
+   },
+   {
     "who": "orwyn",
     "at": "brindlemere#pond-bench",
     "facing": "down"
@@ -1260,6 +1267,46 @@
       "to": "on"
      }
     ]
+   },
+   {
+    "//": "people who spot Rowan and come to him (docs/designs/npc-approach/DESIGN.md, approved 2 Dec; the author: \"when sometimes you enter a new room and a NPC approaches you (usually with a ! sign and then they come)\"): Orwyn, the first time Rowan comes near the pond bench before the search; afterwards he walks to the water's edge",
+    "id": "approach-orwyn",
+    "on": "reach",
+    "map": "brindlemere",
+    "near": "pond-bench",
+    "within": 5,
+    "when": "stage:lost-things:0",
+    "once": true,
+    "approach": "orwyn",
+    "then": "brindlemere#orwyn-shore",
+    "do": []
+   },
+   {
+    "//": "people who spot Rowan and come to him (docs/designs/npc-approach/DESIGN.md, approved 2 Dec; the author: \"when sometimes you enter a new room and a NPC approaches you (usually with a ! sign and then they come)\"): Pella at the well with the rat mission; afterwards she walks back to the Kettle's door and goes in",
+    "id": "approach-pella",
+    "on": "reach",
+    "map": "brindlemere",
+    "near": "pella-well",
+    "within": 5,
+    "when": "stage:cellar-rats:0",
+    "once": true,
+    "approach": "pella-thrushcombe",
+    "then": "brindlemere#kettle-door",
+    "do": []
+   },
+   {
+    "//": "people who spot Rowan and come to him (docs/designs/npc-approach/DESIGN.md, approved 2 Dec; the author: \"when sometimes you enter a new room and a NPC approaches you (usually with a ! sign and then they come)\"): Maren in the morning, as Rowan walks into her cottage (the author: \"she comes to him when he enters her house\"); afterwards she goes back to her desk",
+    "id": "approach-maren",
+    "on": "enter",
+    "map": "maren-cottage",
+    "when": [
+     "morning",
+     "stage:the-restless-crypt:0"
+    ],
+    "once": true,
+    "approach": "elder-maren",
+    "then": "maren-cottage#maren-desk",
+    "do": []
    }
   ],
   "scenes": {

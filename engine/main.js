@@ -25,6 +25,7 @@ import { createDefeat } from './systems/defeat.js';
 import { createRunner } from './systems/runner.js';
 import { createHud } from './pages/hud.js';
 import { createGains } from './systems/gains.js';
+import { createEmote } from './systems/emote.js';
 import { createVista } from './systems/vista.js';
 import * as parts from './pages/parts.js';
 import { openTitle, openCredits } from './pages/title.js';
@@ -147,6 +148,10 @@ export function buildHandlers(engine) {
         throw new Error('move needs a path or to: "' + step.move + '"');
       }
       heroMoved(step.move);
+    },
+    // emote: a mark over a person's head for a moment ("!" when not given; Pokémon's emote_exclamation_mark).
+    emote: async (step) => {
+      if (engine.emote) await engine.emote.show(step.emote, step.mark ?? '!');
     },
     // face: turn a person.
     face: async (step) => {
@@ -274,6 +279,8 @@ export async function start() {
   engine.audio = createAudio(screen, content.audio);
   engine.map = createMap(engine);
   engine.actors = createActors(engine);
+  // a mark over a person's head for a moment (the "!" of someone who has seen the hero; docs/designs/npc-approach/DESIGN.md)
+  engine.emote = createEmote(engine);
   engine.talk = createTalk(engine);
   // Quit (the author, 30 Nov: "Most games have an exit and we do not have that"): on the handheld (Powerboat, which gives the page
   // window.close) the Start menu ends with Quit; it asks first (B is "Not now"), then closes the game back to the handheld's menu. A

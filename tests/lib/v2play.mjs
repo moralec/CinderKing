@@ -58,6 +58,11 @@ export function findPath(G, from, to, avoid = new Set()) {
   return path;
 }
 
+// a person who comes to the hero (an `approach` trigger, docs/designs/npc-approach/DESIGN.md) opens their talk while he walks: the run
+// sets onBox(fn) to play that talk as a player would; fn() answers true when it did, and the walk goes on
+let interrupt = null;
+export function onBox(fn) { interrupt = fn; }
+
 /** walk to x, y on the current map with the arrow keys. opts.avoid: cells to keep off (people). { ok, why, steps } */
 export async function walkTo(t, D, x, y, { avoid = [], bumps = 10 } = {}) {
   const p0 = await pos(t); if (!p0) return { ok: false, why: 'the hook has no player (hook.js part 2)' };
@@ -68,6 +73,7 @@ export async function walkTo(t, D, x, y, { avoid = [], bumps = 10 } = {}) {
     // the hero's tips (story/drafts/TIPS.md, 28 Nov) open a thought of his own as he walks into a place: read it as a player would
     // (A until the box closes) and walk on; any other box in the way stays an error below
     for (let i = 0; i < 6 && (await t.ev('!!window.__game.dialogueOpen')) && heroSays(D, await box(t)); i++) { await t.A(150); await idle(t, 3000); }
+    if (interrupt && (await t.ev('!!window.__game.dialogueOpen')) && (await interrupt())) { await idle(t, 4000); continue; }
     if (p.x === x && p.y === y) return { ok: true, steps };
     const path = findPath(G, p, { x, y }, block);
     if (!path) return { ok: false, why: `no way on the ${G.from === 'hook' ? 'hook\'s blocked()' : 'map file\'s walk grid'} from ${p.x},${p.y} to ${x},${y} on ${p.map}`, steps };

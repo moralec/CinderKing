@@ -13,7 +13,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { sleep } from './lib/harness.mjs';
 import { resolve } from './lib/v2data.mjs';
-import { pos, idle, grid, walkTo, faceTo, box, allText, readTalk, missing, pageText, placeOf, talkOf, squash, cond, findPath, repliesNow, markAsked } from './lib/v2play.mjs';
+import { onBox, pos, idle, grid, walkTo, faceTo, box, allText, readTalk, missing, pageText, placeOf, talkOf, squash, cond, findPath, repliesNow, markAsked } from './lib/v2play.mjs';
 
 class StepFail extends Error {}
 
@@ -101,11 +101,28 @@ export async function playPrologue(t, D, { wait, shared, args = {}, out }) {
     }
     const closed = () => t.ev('T.until(() => !window.__game.dialogueOpen && window.__game.idle, 4000)');
     /** talk to a person as the pack says they answer now; replies: 'all' (each shown reply, then the leaving one) or 'leave' */
+    // people who come to Rowan (`approach` triggers, docs/designs/npc-approach/DESIGN.md): their talk opens by itself as he walks near;
+    // the walk (onBox) plays it then, and the step that wants that talk takes the pages it drew (once each)
+    const came = new Map();   // trigger id -> {who, pages, claimed}
+    const liveApproaches = (s) => (P.triggers || []).filter((x) => x.approach && !came.has(x.id) && cond(x.when, s));
+    const claim = (who) => { const c = [...came.values()].find((v) => v.who === who && !v.claimed); if (!c) return null; c.claimed = true; return c.pages; };
+    onBox(async () => {
+      const s = await S(), map = (await pos(t)).map;
+      const a = liveApproaches(s).find((x) => x.map === map); if (!a) return false;
+      const tk = talkOf(D, a.approach, s); need(tk, `${a.approach} came to Rowan (${a.id}) with no talk now`);
+      const pages = await answer(a.approach, s, tk, 'leave'); came.set(a.id, { who: a.approach, pages, claimed: false });
+      await t.ev('T.until(() => !window.__game.dialogueOpen && window.__game.idle, 15000)'); return true; });
     async function talk(who, { replies = 'leave', expectWhen } = {}) {
+      const was = claim(who); if (was) return was;
       const s = await S(), at = placeOf(D, who, s); need(at, `the pack places ${who} nowhere now`);
       const tk = talkOf(D, who, s); need(tk, `the pack gives ${who} no talk now`);
       if (expectWhen) need(JSON.stringify(tk.when) === JSON.stringify(expectWhen), `the state makes ${who}'s talk ${JSON.stringify(tk.when)}, not ${JSON.stringify(expectWhen)} (flags ${JSON.stringify(s.flags)}, quests ${JSON.stringify(s.quests)})`);
+      const ap = liveApproaches(s).find((x) => x.approach === who);
+      if (ap) { await goRoute(ap.map); await faceTo(t, D, at.x, at.y); const c = claim(who); need(c, `${who} did not come to Rowan near ${ap.map}#${ap.near} (${ap.id})`); return c; }
       await faceAt(at); await t.A(120);
+      return answer(who, s, tk, replies); }
+    /** a talk that is open: read it as the pack says it goes now; replies: 'all' (each shown reply, then the leaving one) or 'leave' */
+    async function answer(who, s, tk, replies) {
       const key = who + ':' + JSON.stringify(tk.when);
       if (tk.turn) { const i = model.turns[key] || 0; model.turns[key] = i + 1; const got = (await readTalk(t)).join('\n'), w = pageText(tk.greet[i % tk.greet.length]);
         need(squash(got).includes(squash(w)), `${who}'s line ${i + 1} should be ${JSON.stringify(w)}; drawn: ${JSON.stringify(got.slice(0, 140))}`); await closed(); return [got]; }
@@ -354,7 +371,8 @@ export async function playPrologue(t, D, { wait, shared, args = {}, out }) {
     if (HOLLIS) await step('Old Hollis in the morning', async () => { await talk('old-hollis', { expectWhen: 'morning' }); });
     await step('Pella in the morning', async () => { await talk('pella-thrushcombe', { expectWhen: 'done:cellar-rats' }); });
     await step('Maren\'s hand-over', async () => { await t.ev('true'); const tk = talkOf(D, 'elder-maren', await S()); need(tk && /restless-crypt/.test(JSON.stringify(tk.when)), `Maren's talk now is ${JSON.stringify(tk && tk.when)}, not the hand-over`);
-      const s = await S(), at = placeOf(D, 'elder-maren', s); await faceAt(at); await t.A(120); const pages = await readTalk(t, { stop: () => false, max: 8 });
+      const s = await S(), at = placeOf(D, 'elder-maren', s); await faceAt(at); const was = claim('elder-maren');   // she comes to him at her door (2 Dec)
+      need(was, 'Maren did not come to Rowan as he walked into her cottage (approach-maren)'); const pages = was;
       const m = missing(pages, tk.greet); need(!m.length, `Maren did not say ${JSON.stringify(m[0])}`); });
     // the Chapter 1 cover waits for the east road (the author, 30 Nov: "it should wait until he leaves the area to the graveyard
     // area. That is the milestone"): the gate with a `do` and no line (card V2GD) shows it as Rowan steps into the road

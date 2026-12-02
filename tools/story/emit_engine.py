@@ -2743,6 +2743,20 @@ def validate(pack, ctx, items=None):
             W.append(f"{P}: enter map {t.get('map')} is not exported yet")
         if t.get("on") == "wear" and not all(x in all_items for x in t.get("items") or [None]):
             E.append(f"{P}: wear items must be items")
+        # a place that runs when Rowan steps near it, and a person who comes to him (docs/designs/npc-approach/DESIGN.md, 2 Dec)
+        if t.get("on") == "reach":
+            if not t.get("near") or not isinstance(t.get("within", 1), int) or t.get("within", 1) < 0:
+                E.append(f"{P}: a reach trigger has a map, near (a spot of it) and within (steps, 0 or more)")
+            else:
+                place(f"{t.get('map')}#{t['near']}", P + ".near", kinds=("spots",))
+        if "approach" in t:
+            who(t["approach"], P + ".approach", hero_ok=False)
+        if "then" in t:
+            if "approach" not in t:
+                E.append(f"{P}: then (where the person walks off to) wants an approach")
+            place(t["then"], P + ".then", kinds=("spots",))
+            if isinstance(t["then"], str) and t["then"].split("#")[0] != t.get("map"):
+                E.append(f"{P}: then must be on the trigger's map {t.get('map')} (they walk there)")
         if ("run" in t) == ("do" in t):
             E.append(f"{P}: a trigger has run or do")
         if "run" in t and t["run"] not in pack["scenes"]:

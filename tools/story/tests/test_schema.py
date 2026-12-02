@@ -26,7 +26,7 @@ class TheFile(unittest.TestCase):
         self.assertEqual(d["schema"], 1)
         self.assertEqual([k for k in d if k not in ("schema", "note")], ["commands", "conditions", "triggers", "objects", "pages",
                                                                           "places", "cast"])
-        self.assertEqual(len(d["commands"]), 24)
+        self.assertEqual(len(d["commands"]), 25)                    # 25 with emote (the "!", npc-approach, 2 Dec)
         for verb, f in d["commands"].items():
             self.assertEqual(set(f), {"needs", "may"}, verb)
             self.assertIn(verb, f["needs"], verb)                    # a command is named by its first field
@@ -36,7 +36,7 @@ class TheFile(unittest.TestCase):
         self.assertNotIn("scene", d["commands"])                    # `scene` is the engine's helper that `run` calls, not a verb
         self.assertEqual(d["objects"], ["door", "exit", "block", "zone", "spot", "counter"])
         self.assertEqual(d["pages"], ["shop", "book", "loot"])
-        self.assertEqual(d["triggers"], ["enter", "wear", "win", "level", "hurt"])
+        self.assertEqual(d["triggers"], ["enter", "wear", "win", "level", "hurt", "reach"])
         self.assertIn("hurt", d["conditions"])
         # card V2PE step 947 (design behaviour-pieces D9): a place's face and walk, the cast's wander
         self.assertEqual(d["places"], {"face": ["hero", "keep"], "walk": ["wander"]})

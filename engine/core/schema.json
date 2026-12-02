@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "note": "What the engine understands, written once (design docs/designs/compiler-any-game/design.md, \"The schema file\"): the commands of a script with their needed and optional fields, the condition forms (named as core/cond.js parse names them: `chapter:<id>` is in-chapter), the trigger kinds, the map object kinds, the pages a script may open, and (step 947, design docs/designs/behaviour-pieces/DESIGN.md D9) the fields a place entry may add, `face` with its values (the first is the default) and `walk` with its keys (`wander`: a zone of the place's map that no encounter reads), and the cast's `wander` with its keys (`pause_ms`: [min, max], the pause between a wanderer's steps). The story compiler (tools/story/emit_engine.py, load_schema), the data checker (test/data-check.mjs) and the engine's loader (core/content.js through core/schema-check.js, step 929-931, design docs/designs/schema-check/DESIGN.md) read it. The engine still keeps its own lists (core/effects.js, main.js, core/story.js, core/tiled.js, core/cond.js): a card that adds a verb adds its line here by hand.",
+ "note": "What the engine understands, written once (design docs/designs/compiler-any-game/design.md, \"The schema file\"): the commands of a script with their needed and optional fields, the condition forms (named as core/cond.js parse names them: `chapter:<id>` is in-chapter), the trigger kinds, the map object kinds, the pages a script may open, and (step 947, design docs/designs/behaviour-pieces/DESIGN.md D9) the fields a place entry may add, `face` with its values (the first is the default) and `walk` with its keys (`wander`: a zone of the place's map that no encounter reads), and the cast's `wander` with its keys (`pause_ms`: [min, max], the pause between a wanderer's steps). The story compiler (tools/story/emit_engine.py, load_schema), the data checker (test/data-check.mjs) and the engine's loader (core/content.js through core/schema-check.js, step 929-931, design docs/designs/schema-check/DESIGN.md) read it. The engine still keeps its own lists (core/effects.js, main.js, core/story.js, core/tiled.js, core/cond.js): a card that adds a verb adds its line here by hand. The trigger kind `reach` and a trigger's `approach`: a trigger may add `approach: <person>` (docs/designs/npc-approach/DESIGN.md, approved 2 Dec): after its `do`, the person shows a ! (emote), walks up beside the hero, their talk opens as if A were pressed, and then they walk to `then` (a place on this map; none: they stay). a `reach` trigger has `map`, `near` (a spot of that map) and `within` (steps, default 1).",
  "commands": {
   "say":       { "needs": ["say"], "may": ["who", "mood"] },
   "choice":    { "needs": ["choice"], "may": ["ask", "who", "mood"] },
@@ -18,6 +18,7 @@
   "place":     { "needs": ["place", "at"], "may": ["facing", "pose"] },
   "move":      { "needs": ["move"], "may": ["to", "path"] },
   "face":      { "needs": ["face", "dir"], "may": [] },
+  "emote":     { "needs": ["emote"], "may": ["mark"] },
   "travel":    { "needs": ["travel"], "may": ["facing"] },
   "sound":     { "needs": ["sound"], "may": [] },
   "loop":      { "needs": ["loop"], "may": [] },
@@ -28,7 +29,7 @@
   "vista":     { "needs": ["vista"], "may": [] }
  },
  "conditions": ["flag", "done", "active", "stage", "chapter", "in-chapter", "not", "has", "used", "armed", "gold", "hurt"],
- "triggers": ["enter", "wear", "win", "level", "hurt"],
+ "triggers": ["enter", "wear", "win", "level", "hurt", "reach"],
  "objects": ["door", "exit", "block", "zone", "spot", "counter"],
  "pages": ["shop", "book", "loot"],
  "places": { "face": ["hero", "keep"], "walk": ["wander"] },

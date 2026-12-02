@@ -136,6 +136,36 @@ export function createWalk(engine) {
     if (engine.fx.isBlack() && !engine.runner.running()) await engine.fx.fade('in');
   };
 
+  // A person who has seen the hero comes to him (docs/designs/npc-approach/DESIGN.md, approved 2 Dec; a trigger's `approach`, played
+  // from systems/triggers.js): a ! over their head (systems/emote.js), they walk up beside him and both turn (actors.walkBeside), their
+  // talk opens as A on them would (systems/converse.js), then they walk to the trigger's `then` (a place on this map). Copies Pokémon's
+  // trainer approach (the "!", the walk until next to the player, the talk) and Tuxemon's char_move / char_face_char. The map is worked
+  // out again (places, things) only after the walk off: the talk may change where they belong (Pella behind her bar once she has given
+  // her mission) and they would vanish or jump before walking. Not on the map: nothing (their talk is still there for A).
+  const approach = async (t) => {
+    const who = t.approach;
+    if (!engine.actors.where(who)) return;
+    if (engine.fx.isBlack() && !engine.runner.running()) await engine.fx.fade('in');
+    if (engine.people) await engine.people.settle(who);
+    if (engine.emote) await engine.emote.show(who, '!');
+    await engine.actors.walkBeside(who, heroId());
+    const h = engine.actors.where(heroId());
+    setAt(engine.state, engine.map.current().id, h.x, h.y, h.facing);
+    const light = async () => { await firstXp(); if (engine.hud) await engine.hud.refresh(); };
+    await talkTo(engine, who, { afterScript: light, first: (kind, id) => { firstPending = { kind, id }; } });
+    if (t.then && engine.actors.where(who)) {
+      const p = resolve(engine.content, t.then);
+      if (p.map === engine.map.current().id) {
+        try {
+          await engine.actors.walkTo(who, p.x, p.y);
+        } catch (e) {
+          console.warn('approach "' + t.id + '": ' + e.message);   // no way there now: the places put them where they belong
+        }
+      }
+    }
+    await afterScript();
+  };
+
   /**
    * Enter a map by reference 'map#name' or by a place object {map, x, y, facing}.
    * @param {string|object} ref – place reference like 'brindlemere#rowan' or {map, x, y, facing}.
@@ -436,6 +466,18 @@ export function createWalk(engine) {
       onFreeCell = await stepHero(dir);
       setAt(state, m.id, tx, ty, dir);
 
+      // 6b. A place that runs a script when he steps near it (a `reach` trigger; Pokémon's coord events, Solarus's sensor): someone who
+      // has seen him comes to him (walk.approach). It ends the step: no encounter, no running on.
+      if (engine.triggers) {
+        const cellOf = (name) => { try { return resolve(engine.content, m.id + '#' + name); } catch (e) { return null; } };
+        engine.triggers.fire('reach', { map: m.id, x: tx, y: ty, cellOf });
+        if (engine.triggers.waiting() > 0 && !engine.runner.running()) {
+          fought = true;
+          await afterScript();
+          return;
+        }
+      }
+
       // 7. Encounter check (encounters after a step in a zone).
       if (encountersOn && pack.encounters) {
         const zones = zonesAt(m, tx, ty);
@@ -497,5 +539,8 @@ export function createWalk(engine) {
 
     /** Enable or disable encounter checks after a step. */
     encounters: encounters,
+
+    /** A person who has seen the hero comes to him: a trigger with `approach` (systems/triggers.js). */
+    approach: approach,
   };
 }
