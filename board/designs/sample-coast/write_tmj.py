@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""write_tmj.py: write the sample game's three maps (game-v2/test/sample-game/data/maps/sample-hall.tmj, sample-yard.tmj and, for
+"""write_tmj.py: write the sample game's three maps (engine/test/sample-game/data/maps/sample-hall.tmj, sample-yard.tmj and, for
 chapter 2, sample-lamp.tmj) from the walk grids marked on the paintings (hall-walk.txt, yard-walk.txt, lamp-walk.txt: '.' walk 1,
 '#' wall 2, 'D' door 4) and the places below.
 The shape is the old files' (Tiled 1.10 JSON, 16 px cells, a ground picture layer, a hidden walk layer, a places object layer)."""
 import json, os
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, '..', '..', '..'))
-MAPS = os.path.join(ROOT, 'game-v2', 'test', 'sample-game', 'data', 'maps')
+MAPS = os.path.join(ROOT, 'engine', 'test', 'sample-game', 'data', 'maps')
 VAL = {'.': 1, '#': 2, 'D': 4}
 
 

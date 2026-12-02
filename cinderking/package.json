@@ -2,8 +2,8 @@
   "name": "cinderking",
   "version": "0.0.0",
   "private": true,
-  "description": "The Cinder King's game folder: data/ and assets/, built with the engine in ../game-v2 (design game-folder)",
+  "description": "The Cinder King's game folder: data/ and assets/, built with the engine in ../engine (design game-folder)",
   "scripts": {
-    "ship": "node ../game-v2/build.mjs --content . --out ../game-v2/ship"
+    "ship": "node ../engine/build.mjs --content . --out ../engine/ship"
   }
 }
