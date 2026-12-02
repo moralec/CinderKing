@@ -14,7 +14,7 @@ Once Wren has her parcel, Tamsin steps out onto the shore, looks up at the tower
 
 The lamp is out and Wren has gone up to it. While the lamp is dark, up in the lamp room:
 
-**Keeper Wren:** The lamp went out at dusk and I have no oil up here. My flask is down by the boat.
+**Keeper Wren:** The lamp went out at dusk and every can up here is dry. My flask is down by the boat.
 
 Beside the boat on the shore lies the flask:
 
@@ -24,11 +24,11 @@ With the flask:
 
 **Keeper Wren:** My flask! Pour it in slowly, and mind the wick.
 
-**Keeper Wren:** There. She burns again, and the ships will see her tonight.
+**Keeper Wren:** There. She is full again, and the ships will see her tonight.
 
 Afterwards:
 
-**Keeper Wren:** Hear the sea? It sounds calmer with the lamp lit.
+**Keeper Wren:** Hear the sea? It will sound calmer once she is burning.
 
 In the lamp room an old locker stands under the window, with a coil of rope in it.
 
@@ -36,6 +36,6 @@ The journal, a line for each stage and one for the end:
 
 *The lamp is dark. Keeper Wren will need oil from the shore.*
 
-*I have the oil flask. Keeper Wren is up in the lamp room.*
+*I have the oil flask. The keeper will want it for the lamp.*
 
-*The lamp burns again.*
+*Keeper Wren has filled the lamp. It will burn tonight.*

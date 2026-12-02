@@ -45,7 +45,7 @@
     ],
     "greet": [
      "My flask! Pour it in slowly, and mind the wick.",
-     "There. She burns again, and the ships will see her tonight."
+     "There. She is full again, and the ships will see her tonight."
     ],
     "do": [
      {
@@ -64,7 +64,7 @@
      "stage:sample-lamp:0"
     ],
     "greet": [
-     "The lamp went out at dusk and I have no oil up here. My flask is down by the boat."
+     "The lamp went out at dusk and every can up here is dry. My flask is down by the boat."
     ]
    },
    {
@@ -73,7 +73,7 @@
      "done:sample-lamp"
     ],
     "greet": [
-     "Hear the sea? It sounds calmer with the lamp lit."
+     "Hear the sea? It will sound calmer once she is burning."
     ]
    }
   ]
@@ -200,7 +200,7 @@
     "done:sample-lamp"
    ],
    "quest": "sample-lamp",
-   "text": "The lamp burns again."
+   "text": "Keeper Wren has filled the lamp. It will burn tonight."
   },
   {
    "when": [
@@ -208,7 +208,7 @@
     "stage:sample-lamp:1"
    ],
    "quest": "sample-lamp",
-   "text": "I have the oil flask. Keeper Wren is up in the lamp room."
+   "text": "I have the oil flask. The keeper will want it for the lamp."
   },
   {
    "when": [
