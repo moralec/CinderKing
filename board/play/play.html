@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="icon" href="data:,">
+<title>The Cinder King (test)</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #000; overflow: hidden; touch-action: none; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+  /* a test page around the game (not part of it): on a phone held upright the picture sits at the top and the buttons below */
+  @media (orientation: portrait) and (pointer: coarse) { canvas { top: calc(env(safe-area-inset-top) + 8px) !important; } }
+  #pad { position: fixed; left: 0; right: 0; bottom: 0; height: 44vh; display: none; font: 600 15px system-ui, sans-serif; color: #e8dcc8; }
+  @media (pointer: coarse) { #pad { display: block; } }
+  @media (orientation: landscape) and (pointer: coarse) { #pad { height: 100%; pointer-events: none; } #pad > * { pointer-events: auto; } }
+  .b { position: absolute; display: flex; align-items: center; justify-content: center; background: rgba(60, 46, 34, .85);
+       border: 2px solid rgba(232, 220, 200, .35); box-sizing: border-box; }
+  .b.on { background: rgba(160, 90, 40, .95); }
+  .d { width: 64px; height: 64px; border-radius: 12px; font-size: 22px; }
+  #up { left: 84px; bottom: calc(env(safe-area-inset-bottom) + 160px); }
+  #down { left: 84px; bottom: calc(env(safe-area-inset-bottom) + 24px); }
+  #left { left: 16px; bottom: calc(env(safe-area-inset-bottom) + 92px); }
+  #right { left: 152px; bottom: calc(env(safe-area-inset-bottom) + 92px); }
+  .r { width: 78px; height: 78px; border-radius: 50%; font-size: 24px; }
+  #a { right: 16px; bottom: calc(env(safe-area-inset-bottom) + 110px); }
+  #b { right: 106px; bottom: calc(env(safe-area-inset-bottom) + 50px); }
+  #start { right: 50%; transform: translateX(50%); bottom: calc(env(safe-area-inset-bottom) + 210px); width: 90px; height: 34px; border-radius: 17px; font-size: 13px; letter-spacing: .08em; }
+  @media (orientation: landscape) and (pointer: coarse) { #start { bottom: 12px; } #up { bottom: 160px; } }
+  #hint { position: fixed; left: 0; right: 0; top: 50%; text-align: center; font: 15px system-ui, sans-serif; color: #e8dcc8; display: none; }
+</style>
+</head>
+<body>
+<div id="pad">
+  <div class="b d" id="up" data-code="ArrowUp">▲</div>
+  <div class="b d" id="left" data-code="ArrowLeft">◀</div>
+  <div class="b d" id="right" data-code="ArrowRight">▶</div>
+  <div class="b d" id="down" data-code="ArrowDown">▼</div>
+  <div class="b r" id="b" data-code="KeyX">B</div>
+  <div class="b r" id="a" data-code="KeyZ">A</div>
+  <div class="b" id="start" data-code="Enter">START</div>
+</div>
+<script src="vendor/phaser.min.js"></script>
+<script type="module">
+  import { start } from './main.js';
+  start().catch(err => console.error(err));
+</script>
+<script>
+  // Each button presses the game's key while a finger is on it (the game reads keys on the window).
+  const key = (type, code) => window.dispatchEvent(new KeyboardEvent(type, { code, key: code, bubbles: true }));
+  const wake = () => { try { const c = window.__main && __main.engine.screen.scene.sound.context; if (c && c.state !== 'running') c.resume(); } catch (e) {} };
+  for (const el of document.querySelectorAll('#pad .b')) {
+    const code = el.dataset.code;
+    let held = false;
+    const down = (e) => { e.preventDefault(); wake(); if (held) return; held = true; el.classList.add('on'); key('keydown', code); };
+    const up = (e) => { e.preventDefault(); if (!held) return; held = false; el.classList.remove('on'); key('keyup', code); };
+    el.addEventListener('pointerdown', down);
+    el.addEventListener('pointerup', up);
+    el.addEventListener('pointercancel', up);
+    el.addEventListener('pointerleave', up);
+  }
+  document.addEventListener('touchend', wake, { passive: true });
+</script>
+</body>
+</html>

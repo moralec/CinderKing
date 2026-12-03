@@ -40,7 +40,7 @@ const OPTIONAL_FILES = ['animals', 'vistas'];
 const SRD = ['rules', 'items', 'monsters'];
 // The keys of a pack, as the compiler writes them (tools/story/emit_engine.py:32-33, PACK_KEYS).
 const PACK_KEYS = ['pack', 'chapter', 'title', 'from', 'flags', 'start', 'places', 'talks', 'things', 'scenes', 'triggers',
-  'quests', 'journal', 'gates', 'locks', 'doors', 'lights', 'sounds', 'patches', 'encounters', 'texts'];
+  'quests', 'journal', 'gates', 'locks', 'doors', 'lights', 'sounds', 'spoken', 'patches', 'encounters', 'texts'];
 const ABILITIES = ['str', 'dex', 'con', 'int', 'wis', 'cha'];
 const FACINGS = ['up', 'down', 'left', 'right'];
 // The map object kinds: the engine's schema file (core/schema.json, `objects`), which the story compiler reads too.
@@ -285,6 +285,27 @@ for (const id of new Set([...s.matchAll(/"(?:sound|loop)":"([a-z0-9-]+)"/g)].map
       check(!!title, `assets/music/CREDITS.md ${id}: no "- Title:" line`);
       if (title) check(rows.has(title), `tune "${title}" is not a row of the credits (data/texts.json credits)`);
     }
+  }
+}
+// voices (docs/designs/narration, approved 3 Dec): every voice file is there; every person who speaks has a `voice` and both lines;
+// every spoken text (greetings, short lines, the covers' lines and chronicles) has its file: a text edited since tools/voice ran is
+// a "stale voice" (python3 tools/voice/make.py --content <game> makes it); the voices have their credits
+{
+  const AU = content.audio, V = AU.voices || {};
+  const { voiceId } = await import('../audio.js');
+  for (const [id, f] of Object.entries(V)) check(exists(f), `audio.json voices.${id}: no file ${f}`);
+  const want = [];
+  for (const [who, d] of Object.entries(content.pack.spoken || {})) {
+    const v = content.cast.people[who] && content.cast.people[who].voice;
+    if (!check(!!v, `${who} speaks (the pack's spoken) but has no voice in cast.json`)) continue;
+    for (const k of ['hello', 'again']) if (check(typeof d[k] === 'string' && d[k], `${who}: no ${k} line (the pack's spoken)`)) want.push([v, d[k], `${who} ${k}`]);
+  }
+  if (AU.narrator) for (const c of content.covers.covers) for (const t of [c.line, ...(c.chronicle || [])]) want.push([AU.narrator, t, `cover ${c.id}`]);
+  if (AU.voice !== false && (want.length || Object.keys(V).length)) {
+    for (const [v, t, what] of want) check(voiceId(v, t) in V, `stale voice: ${what} "${t}" (${v}) has no file; run python3 tools/voice/make.py --content <game>`);
+    const vc = path.join(CONTENT, 'assets', 'voice', 'CREDITS.md');
+    check(fs.existsSync(vc), 'assets/voice/CREDITS.md missing (the model, its licence, the voices)');
+    check((content.texts.credits || []).some((r) => r.trim() === 'Voices'), 'the credits have no "Voices" part (data/texts.json credits)');
   }
 }
 for (const id of new Set([...s.matchAll(/"pose":"([a-z-]+)"/g)].map((x) => x[1])))

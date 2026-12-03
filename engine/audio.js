@@ -10,19 +10,37 @@
 // Tunes copy Solarus's sol.audio.play_music (asking for the tune that plays: it carries on, not restarted) and Pokémon's fade between
 // rooms (the old tune fades out with the screen, the new one fades in). At most two tunes are decoded at a time (Web Audio keeps a
 // decoded tune as raw samples, about 60 MB for 3 minutes of stereo): the old one is taken out of the cache once its fade has ended.
+//
+// A fourth channel, the voice (docs/designs/narration/DESIGN.md, approved 3 Dec): one spoken file at a time, found by voiceId(voice,
+// text) in audio.json's `voices` (tools/voice makes them), loaded when asked like a tune and dropped after it plays (greetings, kept
+// with keepVoices, stay). A newer voice() or voice(null) cuts it (a 50 ms fade); one that loads after a newer ask never starts. No
+// Web Audio, or audio.json `voice: false`: no voice at all. Ducking: one factor (1, or DUCK while the narrator speaks) multiplies every
+// tune and loop volume; duck(true/false) tweens it (down 200 ms, back 800 ms).
 
 const FADE_MS = 300;   // as the screen's fade (config.js FADE_MS): the old tune is gone by the time the new room shows
+const DUCK = 0.35;     // about 9 dB under a voice (the research note: about 10 dB)
+const DUCK_DOWN_MS = 200, DUCK_UP_MS = 800, CUT_MS = 50;
+
+/** FNV-1a 32 of "<voice>|<text, spaces collapsed>", 8 hex digits: the id tools/voice/make.py gives the same text. */
+export function voiceId(voice, text) {
+  const bytes = new TextEncoder().encode(voice + '|' + String(text).split(/\s+/).filter(Boolean).join(' '));
+  let h = 0x811c9dc5;
+  for (const b of bytes) { h ^= b; h = Math.imul(h, 0x01000193) >>> 0; }
+  return h.toString(16).padStart(8, '0');
+}
 
 /**
  * @param {{scene:object, loadAudio?:(key:string, url:string|string[])=>Promise<void>}} screen – the screen (gfx/screen.js)
  * @param {{sounds?:Record<string,string>, loops?:Record<string,string>, music?:Record<string,string|string[]>, title?:string,
  *          musicVolume?:number}} audioData – data/audio.json; music, title and musicVolume are optional (a game without them is silent)
  * @returns {{sound:(id:string)=>void, loop:(id:string|null)=>void, music:(id:string|null)=>void, volume:(v:number)=>void,
- *            ready:(ids:string[])=>Promise<void>, playing:()=>{music:string|null, loop:string|null}}}
+ *            ready:(ids:string[])=>Promise<void>, playing:()=>{music:string|null, loop:string|null, voice:string|null, duck:boolean},
+ *            voiceFor:(voice:string, text:string)=>string|null, voice:(ids:string|string[]|null)=>Promise<boolean>,
+ *            keepVoices:(ids:string[])=>Promise<void>, duck:(on:boolean)=>void}}
  */
 export function createAudio(screen, audioData) {
   const scene = screen.scene;
-  const A = { sounds: {}, loops: {}, music: {}, ...(audioData || {}) };
+  const A = { sounds: {}, loops: {}, music: {}, voices: {}, ...(audioData || {}) };
   const musicVolume = typeof A.musicVolume === 'number' ? A.musicVolume : 0.6;
   // Per audio object, not per module: a second createAudio (a test, a restart) must not inherit the volume or the loop of the first.
   let _volume = 1;
@@ -33,6 +51,22 @@ export function createAudio(screen, audioData) {
   let _musicAsk = 0;          // each music() call takes a number; a tune that loads after a newer call never starts
   const _loaded = new Set();  // ids whose files are loaded (or tried)
   const _failed = new Set();  // ids whose files could not load: asked for again, they are silence without a second try or log line
+  const _duckV = { v: 1 };    // the duck factor, tweened; _ducked is what was asked
+  let _ducked = false;
+  let _duckTween = null;
+  let _musicFade = { f: 1 };  // the playing tune's own fade-in (0 to 1)
+  let _voiceAsk = 0;
+  let _voiceId = null;
+  let _voiceSound = null;
+  const _keep = new Set();    // voice ids kept decoded (the greetings)
+  const voiceKey = (id) => 'voice:' + id;
+  const setVol = (s, v) => { if (s.setVolume) s.setVolume(v); else s.volume = v; };
+
+  /** Every tune and loop at its volume now: global volume, the tune's share and fade, the duck. */
+  function apply() {
+    if (_musicSound) setVol(_musicSound, _volume * musicVolume * _musicFade.f * _duckV.v);
+    if (_loopSound) setVol(_loopSound, _volume * _duckV.v);
+  }
 
   const sfxKey = (id) => 'sfx:' + id;
   const tuneKey = (id) => 'music:' + id;
@@ -63,7 +97,7 @@ export function createAudio(screen, audioData) {
 
   function startLoop() {
     if (!_loopId || _loopSound || !scene.cache.audio.exists(sfxKey(_loopId))) return;
-    _loopSound = scene.sound.add(sfxKey(_loopId), { loop: true, volume: _volume });
+    _loopSound = scene.sound.add(sfxKey(_loopId), { loop: true, volume: _volume * _duckV.v });
     _loopSound.play();
   }
 
@@ -115,8 +149,12 @@ export function createAudio(screen, audioData) {
       if (ask !== _musicAsk || !scene.cache.audio.exists(key)) return;
       const s = scene.sound.add(key, { loop: true, volume: 0 });
       s.play();
-      fadeTo(s, _volume * musicVolume, FADE_MS);
       _musicSound = s;
+      const fade = { f: 0 };
+      _musicFade = fade;
+      if (scene.tweens) scene.tweens.add({ targets: fade, f: 1, duration: FADE_MS, onUpdate: () => { if (_musicFade === fade) apply(); },
+        onComplete: () => { if (_musicFade === fade) apply(); } });
+      else { fade.f = 1; apply(); }
     };
     if (scene.cache.audio.exists(key)) { start(); return; }
     if (_failed.has(id)) return;
@@ -130,9 +168,91 @@ export function createAudio(screen, audioData) {
   function volume(v) {
     if (typeof v !== 'number' || v < 0 || v > 1) throw new Error('bad volume: ' + v);
     _volume = v;
-    if (_loopSound) _loopSound.setVolume(v);
-    if (_musicSound) _musicSound.setVolume(v * musicVolume);
+    apply();
   }
+
+  /** Duck the tune and the loop under a voice (true), or bring them back (false). */
+  function duck(on) {
+    on = !!on;
+    if (on === _ducked) return;
+    _ducked = on;
+    if (_duckTween) { _duckTween.stop(); _duckTween = null; }
+    const to = on ? DUCK : 1;
+    if (scene.tweens) _duckTween = scene.tweens.add({ targets: _duckV, v: to, duration: on ? DUCK_DOWN_MS : DUCK_UP_MS, onUpdate: apply, onComplete: apply });
+    else { _duckV.v = to; apply(); }
+  }
+
+  const voiceOn = () => A.voice !== false && !!(scene.sound && scene.sound.context && typeof scene.sound.context.decodeAudioData === 'function') && !!screen.loadAudio;
+
+  /** The id of a spoken text in this voice, or null when there is no file for it (or no voice). */
+  function voiceFor(voice, text) {
+    if (!voice || !text || !voiceOn()) return null;
+    const id = voiceId(voice, text);
+    return id in A.voices ? id : null;
+  }
+
+  function loadVoice(id) {
+    const key = voiceKey(id);
+    if (scene.cache.audio.exists(key)) return Promise.resolve(true);
+    if (_failed.has('voice:' + id)) return Promise.resolve(false);
+    return screen.loadAudio(key, A.voices[id]).then(() => true,
+      () => { if (!_failed.has('voice:' + id)) console.log('no voice file: "' + A.voices[id] + '"'); _failed.add('voice:' + id); return false; });
+  }
+
+  function dropVoice(id) {
+    if (_keep.has(id) || !scene.cache.audio.exists(voiceKey(id))) return;
+    if (scene.sound.removeByKey) scene.sound.removeByKey(voiceKey(id));
+    scene.cache.audio.remove(voiceKey(id));
+  }
+
+  function cutVoice() {
+    const s = _voiceSound, id = _voiceId;
+    _voiceSound = null;
+    _voiceId = null;
+    if (!s) return;
+    fadeTo(s, 0, CUT_MS, () => { s.stop(); s.destroy(); if (id !== _voiceId) dropVoice(id); });
+  }
+
+  /** Load the voices that stay decoded (the greetings: small, heard often). */
+  function keepVoices(ids) {
+    if (!voiceOn()) return Promise.resolve();
+    const known = ids.filter((id) => id in A.voices);
+    for (const id of known) _keep.add(id);
+    return Promise.all(known.map(loadVoice)).then(() => {});
+  }
+
+  /**
+   * Speak one file, or several one after another (null: stop). Cuts what is speaking. Resolves true when the last has played
+   * through, false when cut or silent. Never waits on the sound's end alone: each file also has a timer of its length.
+   */
+  async function voice(ids) {
+    const ask = ++_voiceAsk;
+    cutVoice();
+    if (ids === null || ids === undefined || !voiceOn()) return false;
+    const list = (Array.isArray(ids) ? ids : [ids]).filter((id) => id && id in A.voices);
+    if (!list.length) return false;
+    for (const id of list) {
+      const ok = await loadVoice(id);
+      if (ask !== _voiceAsk) return false;
+      if (!ok || !scene.cache.audio.exists(voiceKey(id))) continue;
+      const s = scene.sound.add(voiceKey(id), { volume: _volume });
+      _voiceSound = s;
+      _voiceId = id;
+      const ms = (s.duration ? s.duration * 1000 : 3000) + 400;
+      await new Promise((resolve) => {
+        let done = false;
+        const end = () => { if (!done) { done = true; resolve(); } };
+        s.once('complete', end);
+        s.once('destroy', end);
+        setTimeout(end, ms);
+        s.play();
+      });
+      if (ask !== _voiceAsk) return false;
+      if (_voiceSound === s) { _voiceSound = null; _voiceId = null; s.stop(); s.destroy(); dropVoice(id); }
+    }
+    return true;
+  }
+
 
   /** Load a set of sound/loop files. Resolves when every one has loaded or failed; rejects on an unknown id. */
   function ready(ids) {
@@ -143,10 +263,10 @@ export function createAudio(screen, audioData) {
     return Promise.all(toLoad.map((id) => fetchOne(id, sfxKey(id), A.sounds[id] || A.loops[id]))).then(() => { startLoop(); });
   }
 
-  /** What plays now: the tune and the loop asked for (ids, or null). */
+  /** What plays now: the tune and the loop asked for (ids, or null), the voice speaking, and whether the music is ducked. */
   function playing() {
-    return { music: _musicId, loop: _loopId };
+    return { music: _musicId, loop: _loopId, voice: _voiceId, duck: _ducked };
   }
 
-  return { sound, loop, music, volume, ready, playing };
+  return { sound, loop, music, volume, ready, playing, voiceFor, voice, keepVoices, duck };
 }

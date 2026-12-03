@@ -32,7 +32,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
 
 PACK_KEYS = ["pack", "chapter", "title", "from", "flags", "start", "places", "talks", "things", "scenes", "triggers",
-             "quests", "journal", "gates", "locks", "doors", "lights", "sounds", "patches", "encounters", "texts"]
+             "quests", "journal", "gates", "locks", "doors", "lights", "sounds", "spoken", "patches", "encounters", "texts"]
 
 # What the engine understands (the verbs of a script and their fields, the condition forms, the trigger kinds, the map object
 # kinds, the pages) is written once, in the engine's schema file; load_schema() reads it. One path, found from this tool's place.
@@ -550,6 +550,7 @@ class Emitter:
         self.tips(triggers, things)
 
         self.repeats(talks, things)
+        spoken = self.spoken_lines(talks, things)
 
         # an enter trigger runs before the screen fades in (systems/walk.js), so a line it says first would sit on a black screen
         # (the author, 30 Nov: "There is a black screen after going in the cellar and requires an A to dismiss"): fade in first
@@ -597,6 +598,7 @@ class Emitter:
             "doors": json.loads(json.dumps(st["doors"])),
             "lights": [dict(x) for x in st["lights"]],
             "sounds": [dict(x) for x in st["sounds"]],   # the tune and loop of a place by condition (docs/designs/music)
+            "spoken": spoken,                             # each person's greeting and short line (docs/designs/narration)
             "patches": patches,
             "encounters": encounters,
             "texts": self.reader_books(),
@@ -1166,6 +1168,62 @@ class Emitter:
             elif cur[0] == "reword":
                 v["reword"][-1][2].append(t)
         return v
+
+    def spoken_lines(self, talks, things):
+        """the setup's "spoken": {person: {hello, again}} from the drafts file (docs/designs/narration): `## <person>` sections with
+        `- hello: <words>` and `- again: <words>`. Every person named is in the cast; each has both; no two people share a line;
+        no line is also a written page (they are heard on every visit: the author's exception to "never the same line twice")."""
+        out = {}
+        sf = self.st.get("spoken")
+        if not sf:
+            return out
+        try:
+            with open(os.path.join(self.root, sf["file"]), encoding="utf-8") as f:
+                lines = f.read().splitlines()
+        except FileNotFoundError:
+            self.errors.append(f"spoken: {sf['file']} does not exist")
+            return out
+        cur = None
+        for ln in lines:
+            if ln.startswith("## "):
+                cur = ln[3:].strip()
+                out[cur] = {}
+                continue
+            m = re.match(r"^- (hello|again):\s*(.+)$", ln)
+            if m and cur:
+                out[cur][m.group(1)] = m.group(2).strip()
+        people = set(self.b._people)
+        written = set()
+        def pages(o):
+            if isinstance(o, str):
+                yield o
+            elif isinstance(o, dict):
+                for k, v in o.items():
+                    if k in ("pages", "greet", "say", "do", "replies", "then", "says", "text"):
+                        yield from pages(v)
+            elif isinstance(o, list):
+                for v in o:
+                    yield from pages(v)
+        for lst in talks.values():
+            written |= set(pages(lst))
+        for t in things:
+            written |= set(pages(t.get("says") or []))
+        said = {}
+        for who, d in out.items():
+            if people is not None and who not in people:
+                self.errors.append(f"spoken: \"{who}\" is not a person of the cast")
+            for k in ("hello", "again"):
+                if not d.get(k):
+                    self.errors.append(f"spoken: {who} has no `- {k}:` line")
+                    continue
+                x = " ".join(d[k].split())
+                if x in written:
+                    self.errors.append(f"spoken: {who}'s {k} \"{x}\" is also a written page")
+                said.setdefault(x, []).append(f"{who} {k}")
+        for x, who in said.items():
+            if len(who) > 1:
+                self.errors.append(f"spoken: \"{x}\" is said by {', '.join(who)} (each line once)")
+        return out
 
     def repeats(self, talks, things):
         """No line twice (the author, 28 Nov): a page said by two different things, or by two different people, is an error.
@@ -2441,7 +2499,7 @@ def validate(pack, ctx, items=None):
         E.append("pack: \"pack\" must be 1")
     for k, t in (("flags", list), ("start", list), ("places", list), ("talks", dict), ("things", list),
                  ("scenes", dict), ("triggers", list), ("quests", dict), ("journal", list), ("gates", list),
-                 ("locks", list), ("doors", dict), ("lights", list), ("sounds", list), ("encounters", list), ("texts", dict)):
+                 ("locks", list), ("doors", dict), ("lights", list), ("sounds", list), ("spoken", dict), ("encounters", list), ("texts", dict)):
         if not isinstance(pack.get(k), t):
             E.append(f"pack.{k}: expected {t.__name__}")
             return E, W

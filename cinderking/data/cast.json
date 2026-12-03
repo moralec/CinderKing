@@ -72,7 +72,8 @@
     "calm",
     "happy",
     "worried"
-   ]
+   ],
+   "voice": "bm_lewis"
   },
   "elder-maren": {
    "name": "Elder Maren",
@@ -82,7 +83,8 @@
     "calm",
     "happy",
     "worried"
-   ]
+   ],
+   "voice": "bf_isabella"
   },
   "pella-thrushcombe": {
    "name": "Pella Thrushcombe",
@@ -93,7 +95,8 @@
     "calm",
     "happy",
     "worried"
-   ]
+   ],
+   "voice": "bf_lily"
   },
   "mabel-fenn": {
    "name": "Mabel Fenn",
@@ -104,7 +107,8 @@
     "calm",
     "happy",
     "worried"
-   ]
+   ],
+   "voice": "bf_emma"
   },
   "old-hollis": {
    "name": "Old Hollis",
@@ -113,7 +117,8 @@
    "portrait": "assets/portraits/old-hollis",
    "moods": [
     "calm"
-   ]
+   ],
+   "voice": "bm_fable"
   }
  }
 }

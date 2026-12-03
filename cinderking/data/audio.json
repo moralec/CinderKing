@@ -1,4 +1,5 @@
-{"audio": 1, "sounds": {"thunder": "assets/sfx/thunder.ogg", "bell": "assets/sfx/bell.ogg", "door": "assets/sfx/door.ogg"},
+{"audio": 1,
+ "sounds": {"thunder": "assets/sfx/thunder.ogg", "bell": "assets/sfx/bell.ogg", "door": "assets/sfx/door.ogg"},
  "loops": {"rain": "assets/sfx/rain.ogg", "birdsong": "assets/sfx/birdsong.ogg"},
  "music": {
   "a-meeting-in-the-forest": "assets/music/a-meeting-in-the-forest.ogg",
@@ -12,4 +13,29 @@
   "minstrel-dance": "assets/music/minstrel-dance.ogg"
  },
  "title": "a-meeting-in-the-forest",
- "musicVolume": 0.6}
+ "musicVolume": 0.6,
+ "voice": true,
+ "narrator": "bm_george",
+ "voices": {
+  "fede6b36": "assets/voice/fede6b36.ogg",
+  "29c9928e": "assets/voice/29c9928e.ogg",
+  "745d033d": "assets/voice/745d033d.ogg",
+  "0969c425": "assets/voice/0969c425.ogg",
+  "b2c66a13": "assets/voice/b2c66a13.ogg",
+  "b2134e9a": "assets/voice/b2134e9a.ogg",
+  "6a6e70a3": "assets/voice/6a6e70a3.ogg",
+  "c1da6e6e": "assets/voice/c1da6e6e.ogg",
+  "e16dfb7a": "assets/voice/e16dfb7a.ogg",
+  "dbcc1ec2": "assets/voice/dbcc1ec2.ogg",
+  "e403e757": "assets/voice/e403e757.ogg",
+  "3e349a23": "assets/voice/3e349a23.ogg",
+  "3696b14a": "assets/voice/3696b14a.ogg",
+  "14afb540": "assets/voice/14afb540.ogg",
+  "a131c55b": "assets/voice/a131c55b.ogg",
+  "f8a89b8a": "assets/voice/f8a89b8a.ogg",
+  "6aeb9d28": "assets/voice/6aeb9d28.ogg",
+  "0a0e6384": "assets/voice/0a0e6384.ogg",
+  "d0903cb1": "assets/voice/d0903cb1.ogg",
+  "86d6e516": "assets/voice/86d6e516.ogg",
+  "76b35240": "assets/voice/76b35240.ogg"
+ }}

@@ -1,0 +1,195 @@
+{
+ "voice": 1,
+ "model": "Kokoro-82M (hexgrad), Apache 2.0, through voicebox",
+ "rows": [
+  {
+   "id": "fede6b36",
+   "voice": "bm_lewis",
+   "text": "Ah, Rowan, lad.",
+   "what": "orwyn hello",
+   "file": "assets/voice/fede6b36.ogg",
+   "seconds": 1.24,
+   "heard": "Ah Rowan, lad."
+  },
+  {
+   "id": "29c9928e",
+   "voice": "bm_lewis",
+   "text": "Yes, lad?",
+   "what": "orwyn again",
+   "file": "assets/voice/29c9928e.ogg",
+   "seconds": 0.92,
+   "heard": "Yes, lad."
+  },
+  {
+   "id": "745d033d",
+   "voice": "bf_isabella",
+   "text": "Well, child? Speak up.",
+   "what": "elder-maren hello",
+   "file": "assets/voice/745d033d.ogg",
+   "seconds": 1.71,
+   "heard": "Well, child, speak up."
+  },
+  {
+   "id": "0969c425",
+   "voice": "bf_isabella",
+   "text": "You again?",
+   "what": "elder-maren again",
+   "file": "assets/voice/0969c425.ogg",
+   "seconds": 0.98,
+   "heard": "You again"
+  },
+  {
+   "id": "b2c66a13",
+   "voice": "bf_lily",
+   "text": "What'll it be, Rowan?",
+   "what": "pella-thrushcombe hello",
+   "file": "assets/voice/b2c66a13.ogg",
+   "seconds": 1.66,
+   "heard": "What'll it be, Rowans"
+  },
+  {
+   "id": "b2134e9a",
+   "voice": "bf_lily",
+   "text": "Back again?",
+   "what": "pella-thrushcombe again",
+   "file": "assets/voice/b2134e9a.ogg",
+   "seconds": 1.17,
+   "heard": "Back again."
+  },
+  {
+   "id": "6a6e70a3",
+   "voice": "bf_emma",
+   "text": "Come in, come in!",
+   "what": "mabel-fenn hello",
+   "file": "assets/voice/6a6e70a3.ogg",
+   "seconds": 1.26,
+   "heard": "Come in, come in"
+  },
+  {
+   "id": "c1da6e6e",
+   "voice": "bf_emma",
+   "text": "Yes, love?",
+   "what": "mabel-fenn again",
+   "file": "assets/voice/c1da6e6e.ogg",
+   "seconds": 1.02,
+   "heard": "Yes love."
+  },
+  {
+   "id": "e16dfb7a",
+   "voice": "bm_fable",
+   "text": "Sit, sit, lad.",
+   "what": "old-hollis hello",
+   "file": "assets/voice/e16dfb7a.ogg",
+   "seconds": 1.75,
+   "heard": "Sit sit lad"
+  },
+  {
+   "id": "dbcc1ec2",
+   "voice": "bm_fable",
+   "text": "Yes, yes?",
+   "what": "old-hollis again",
+   "file": "assets/voice/dbcc1ec2.ogg",
+   "seconds": 1.34,
+   "heard": "Yes, yes."
+  },
+  {
+   "id": "e403e757",
+   "voice": "bm_george",
+   "text": "Every road begins at home.",
+   "what": "cover prologue line",
+   "file": "assets/voice/e403e757.ogg",
+   "seconds": 2.03,
+   "heard": "Every road begins at home."
+  },
+  {
+   "id": "3e349a23",
+   "voice": "bm_george",
+   "text": "The old folk always warned that this day would come. No one listened.",
+   "what": "cover prologue chronicle 1",
+   "file": "assets/voice/3e349a23.ogg",
+   "seconds": 4.5,
+   "heard": "The old folk always warned that this day would come. No one listened"
+  },
+  {
+   "id": "3696b14a",
+   "voice": "bm_george",
+   "text": "You grew up here, Rowan: a pond, the Brass Kettle, and folk who know your business.",
+   "what": "cover prologue chronicle 2",
+   "file": "assets/voice/3696b14a.ogg",
+   "seconds": 5.16,
+   "heard": "You grew up here, Rowan, a pond, the brass kettle, and folk who know your business."
+  },
+  {
+   "id": "14afb540",
+   "voice": "bm_george",
+   "text": "Two winters ago the Wardens of the Greenway called your father to the Hollowhorn Hills.",
+   "what": "cover prologue chronicle 3",
+   "file": "assets/voice/14afb540.ogg",
+   "seconds": 5.59,
+   "heard": "Two winters ago the wardens of the Greenway called your father to the Hollowhorn Hills."
+  },
+  {
+   "id": "a131c55b",
+   "voice": "bm_george",
+   "text": "His letters stopped in the spring. His old chest sits by your bed, locked.",
+   "what": "cover prologue chronicle 4",
+   "file": "assets/voice/a131c55b.ogg",
+   "seconds": 4.99,
+   "heard": "His letters stopped in the spring. His old chest sits by your bed, locked"
+  },
+  {
+   "id": "f8a89b8a",
+   "voice": "bm_george",
+   "text": "Orwyn keeps an eye on you. He says your father will be back. He says it every week.",
+   "what": "cover prologue chronicle 5",
+   "file": "assets/voice/f8a89b8a.ogg",
+   "seconds": 5.31,
+   "heard": "Orwin keeps an eye on you. He says your father will be back. He says it every week"
+  },
+  {
+   "id": "6aeb9d28",
+   "voice": "bm_george",
+   "text": "Old Hollis tells of a red dragon that burnt a kingdom long ago. It is only a tale. So everyone says.",
+   "what": "cover prologue chronicle 6",
+   "file": "assets/voice/6aeb9d28.ogg",
+   "seconds": 6.87,
+   "heard": "Old Hollies tells of a red dragon that burnt a kingdom long ago, it is only a tale, so everyone says."
+  },
+  {
+   "id": "0a0e6384",
+   "voice": "bm_george",
+   "text": "A bell tolls beneath the graveyard. Nobody rings it.",
+   "what": "cover ch1 line",
+   "file": "assets/voice/0a0e6384.ogg",
+   "seconds": 3.73,
+   "heard": "A bell tolls beneath the graveyard. Nobody rings it"
+  },
+  {
+   "id": "d0903cb1",
+   "voice": "bm_george",
+   "text": "The bell rang three times in the dark, and every door in Brindlemere opened.",
+   "what": "cover ch1 chronicle 1",
+   "file": "assets/voice/d0903cb1.ogg",
+   "seconds": 4.8,
+   "heard": "The bell rang three times in the dark, and every door in Brindlemeere opened."
+  },
+  {
+   "id": "86d6e516",
+   "voice": "bm_george",
+   "text": "It came from the graveyard. Nobody was up there.",
+   "what": "cover ch1 chronicle 2",
+   "file": "assets/voice/86d6e516.ogg",
+   "seconds": 3.14,
+   "heard": "It came from the graveyard. Nobody was up there."
+  },
+  {
+   "id": "76b35240",
+   "voice": "bm_george",
+   "text": "At first light Elder Maren sent for you.",
+   "what": "cover ch1 chronicle 3",
+   "file": "assets/voice/76b35240.ogg",
+   "seconds": 2.71,
+   "heard": "At first light, Elder Marin sent for you."
+  }
+ ]
+}

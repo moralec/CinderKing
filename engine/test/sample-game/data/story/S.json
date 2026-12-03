@@ -183,6 +183,7 @@
  "doors": {},
  "lights": [],
  "sounds": [],
+ "spoken": {},
  "patches": [],
  "encounters": [
   {

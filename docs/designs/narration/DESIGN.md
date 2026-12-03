@@ -142,3 +142,17 @@ Five sessions:
 4. Hollis's pictures: Retro Diffusion trials and the author's picks (paid generations, the price shown first; winners to art/,
    PROVENANCE, docs/WHERE.md).
 5. The multi-shot scene, the tale's voice, its tests.
+
+## Built (3 Dec)
+
+Sessions 2 and 3, and the licence from session 1:
+- story/drafts/SPOKEN.md and the sheet's staging `spoken`; the compiler checks them and writes the pack's `spoken` (a new pack key
+  after `sounds`).
+- cast.json `voice` per person; audio.json `voice`, `narrator`, `voices`; tools/voice/make.py; 21 files in assets/voice (62 s, about
+  0.4 MB); assets/voice/CREDITS.md; a Voices part in the credits.
+- engine/audio.js: `voiceId`, `voiceFor`, `voice`, `keepVoices`, `duck`; `playing()` gains `voice` and `duck`. Greetings in
+  systems/converse.js `greet` (the visit counted in walk.enter); narrated covers in pages/reader.js. data-check: voice files, stale
+  voices, credits. Review test r55.
+
+Still to do: the handheld check (session 1, with the author); Hollis's pictures and the multi-shot scene with his voice (sessions 4
+and 5).

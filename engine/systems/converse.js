@@ -20,6 +20,23 @@ export function faceOf(engine, who) {
   return entry && entry.face ? entry.face : 'hero';
 }
 
+const _greeted = new WeakMap();   // engine -> {visit, who: Set}: who has spoken to the hero on this visit to the map
+
+/**
+ * The person's spoken greeting, or their short line if they have greeted on this visit (docs/designs/narration, approved 3 Dec:
+ * "It uses it every time we interact" and "a secondary shorter stub per character"). Heard, not shown; not waited for.
+ */
+export function greet(engine, who) {
+  const d = engine.content.pack.spoken && engine.content.pack.spoken[who];
+  const person = d && engine.content.cast && engine.content.cast.people && engine.content.cast.people[who];
+  if (!person || !engine.audio || !engine.audio.voiceFor) return;
+  let g = _greeted.get(engine);
+  if (!g || g.visit !== engine.visit) { g = { visit: engine.visit, who: new Set() }; _greeted.set(engine, g); }
+  const id = engine.audio.voiceFor(person.voice, g.who.has(who) ? d.again : d.hello);
+  g.who.add(who);
+  if (id) engine.audio.voice(id);
+}
+
 /**
  * Talk to a person: they turn to the hero (unless their place says `face: "keep"`), then their first true talk runs.
  * @param {object} engine – content, state, actors, talk, runner, map
@@ -39,6 +56,7 @@ export async function talkTo(engine, who, { afterScript, first }) {
   const t = talkFor(pack, who, state);
   if (!t) return;
   first('person', who);
+  greet(engine, who);
   // 3. Plain lines (turn: true): one page per press
   if (t.turn) {
     const { page, mood, next } = lineFor(t, turn(state, who));

@@ -69,8 +69,8 @@
   "  Of Far Different Nature, CC0.",
   "Medieval: Minstrel Dance",
   "  RandomMind, CC0.",
-  "Tunes converted to mono Ogg; see",
-  "assets/music/CREDITS.md."
+  "Tunes cut to loops, mono Ogg; see",
+  "assets/music/CREDITS.md.", "", "Voices", "  Kokoro-82M by hexgrad,", "  Apache 2.0; made from the game's", "  own text. See", "  assets/voice/CREDITS.md."
  ],
  "shop": {
   "ask": "Buy {name} for {price} gp?",

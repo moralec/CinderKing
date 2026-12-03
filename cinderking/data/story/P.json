@@ -4547,6 +4547,28 @@
    "music": "minstrel-dance"
   }
  ],
+ "spoken": {
+  "orwyn": {
+   "hello": "Ah, Rowan, lad.",
+   "again": "Yes, lad?"
+  },
+  "elder-maren": {
+   "hello": "Well, child? Speak up.",
+   "again": "You again?"
+  },
+  "pella-thrushcombe": {
+   "hello": "What'll it be, Rowan?",
+   "again": "Back again?"
+  },
+  "mabel-fenn": {
+   "hello": "Come in, come in!",
+   "again": "Yes, love?"
+  },
+  "old-hollis": {
+   "hello": "Sit, sit, lad.",
+   "again": "Yes, yes?"
+  }
+ },
  "patches": [
   {
    "map": "brindlemere",

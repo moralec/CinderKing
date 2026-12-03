@@ -283,6 +283,13 @@ export async function start() {
   // Sounds and loops are small: loaded now, before their first use (docs/designs/music: before 2 Dec nothing loaded them, so none
   // was heard). Not waited for: a sound asked for before its file is in is silence, as a missing file is.
   engine.audio.ready([...Object.keys(content.audio.sounds || {}), ...Object.keys(content.audio.loops || {})]).catch((e) => console.log(e.message));
+  // Each person's greeting and short line (docs/designs/narration): small and heard often, so kept decoded from the start.
+  const spokenIds = [];
+  for (const [who, d] of Object.entries(content.pack.spoken || {})) {
+    const v = content.cast.people[who] && content.cast.people[who].voice;
+    for (const k of ['hello', 'again']) { const id = engine.audio.voiceFor(v, d[k]); if (id) spokenIds.push(id); }
+  }
+  engine.audio.keepVoices(spokenIds).catch((e) => console.log(e.message));
   engine.map = createMap(engine);
   engine.actors = createActors(engine);
   // a mark over a person's head for a moment (the "!" of someone who has seen the hero; docs/designs/npc-approach/DESIGN.md)

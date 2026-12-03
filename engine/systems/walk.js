@@ -206,6 +206,9 @@ export function createWalk(engine) {
         throw new Error('not a place: ' + JSON.stringify(ref));
       }
 
+      // A new visit to a map: people greet again (docs/designs/narration: the greeting on a visit's first talk, the short line after).
+      engine.visit = (engine.visit || 0) + 1;
+
       // Fade out if the screen is not already black.
       if (!engine.fx.isBlack()) {
         await engine.fx.fade('out');

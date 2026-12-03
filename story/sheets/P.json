@@ -1596,6 +1596,10 @@
    "//": "Rowan's own words and the lines that replace repeats (the author, 28 Nov): the drafts file's sections intro, before <find id>, reword <person> <when...>",
    "file": "story/drafts/ROWAN-VOICE.md"
   },
+  "spoken": {
+   "//": "each person's spoken greeting and short line (docs/designs/narration, approved 3 Dec): the drafts file's `## <person>` sections, `- hello:` and `- again:`",
+   "file": "story/drafts/SPOKEN.md"
+  },
   "talks": {
    "//": "deeper talks (the author, 28 Nov: \"just like with a real person you can get them out more\"): chained answers, new talks, the keepsakes shown to people; the drafts file's head says how to write it",
    "file": "story/drafts/TALKS.md"
