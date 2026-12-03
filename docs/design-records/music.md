@@ -37,7 +37,7 @@ cover, picked by the author on the picks page (board/designs/music/index.html).
 | 14 | a new command needs schema, handler, compiler, data-check | fixed | no `music` command (YAGNI); the compiler reads `sounds` like `lights` |
 | 15 | audio.js JSDoc out of date; volume semantics | fixed | JSDoc fixed with the change; musicVolume multiplies the global volume |
 | 16 | "a fight leaves it playing" tests nothing | fixed | test dropped; a lost fight giving Rowan's-house tune is tested |
-| 17 | audio loads bypass the screen's load queue | fixed | screen.loadAudio on the same queue |
+| 17 | audio loads bypass the screen's load queue | fixed | built 3 Dec: screen.loadAudio decodes outside Phaser's loader (the queue plan still made the title's art and talk faces wait about a second behind a tune; found by the reviews r53 and the play-through) |
 | 18 | the storm night is not one script | fixed | the sound table: rowan-house during storm-night: no tune, rain |
 | 19 | a map entered in a script overrides the script's tune | fixed | applied only when Rowan can walk; no script tune |
 | 20 | the morning tune is not the village tune | fixed | the morning: birdsong in the village, each place its own tune |

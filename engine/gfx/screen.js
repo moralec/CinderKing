@@ -116,10 +116,21 @@ function makeScreen(scene, W, H, getScale, layers) {
     loadImage(key, url) {
       return load(key, url, () => scene.load.image(key, url));
     },
-    // a sound or a tune, on the same queue as pictures (docs/designs/music/DESIGN.md: a tune never shares a loader batch with a map's
-    // pictures); url may be a list (Phaser picks the first format the browser plays)
+    // a sound or a tune (docs/designs/music): fetched and decoded straight into Phaser's audio cache, as Phaser's own AudioFile does,
+    // but outside its loader, which runs one batch at a time: a 3-minute tune takes about a second to decode, and on the loader's
+    // queue every picture asked for meanwhile (the title's art, a face in a talk) waited for it. Without Web Audio (Phaser's HTML5
+    // audio), through the loader's queue as before. url may be a list (the first is fetched; the loader picks by format).
     loadAudio(key, url) {
-      return load(key, String(url), () => scene.load.audio(key, url), () => scene.cache.audio.exists(key), 'sound');
+      if (scene.cache.audio.exists(key)) return Promise.resolve();
+      const ctx = scene.sound && scene.sound.context;
+      if (!ctx || typeof ctx.decodeAudioData !== 'function') {
+        return load(key, String(url), () => scene.load.audio(key, url), () => scene.cache.audio.exists(key), 'sound');
+      }
+      const path = Array.isArray(url) ? url[0] : url;
+      return fetch(path)
+        .then((res) => { if (!res.ok) throw new Error(`could not load sound: "${path}" (${res.status})`); return res.arrayBuffer(); })
+        .then((buf) => ctx.decodeAudioData(buf))
+        .then((audio) => { if (!scene.cache.audio.exists(key)) scene.cache.audio.add(key, audio); });
     },
     loadSheet(key, url, fw, fh) {
       return load(key, url, () => scene.load.spritesheet(key, url, {frameWidth: fw, frameHeight: fh}));

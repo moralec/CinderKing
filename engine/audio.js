@@ -3,8 +3,8 @@
 //
 // Three channels, independent of each other: a sound plays once; one loop at a time (rain, birdsong); one tune at a time (music).
 // Sounds and loops are small and loaded at boot (`ready` over all of them, from main.js): before 2 Dec nothing called `ready`, so no
-// sound was ever heard. A tune is loaded when it is first asked for, through the screen's load queue (a tune never shares a loader
-// batch with a map's pictures). Nothing here holds the game: every call returns at once; a missing or slow file is silence and one
+// sound was ever heard. A tune is loaded when it is first asked for, through screen.loadAudio, which decodes it outside Phaser's
+// loader (a tune never holds up a picture). Nothing here holds the game: every call returns at once; a missing or slow file is silence and one
 // log line.
 //
 // Tunes copy Solarus's sol.audio.play_music (asking for the tune that plays: it carries on, not restarted) and Pokémon's fade between
