@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CinderKing sound check</title>
+<style>
+:root { --bg:#f6f1e7; --card:#fffdf8; --ink:#2a2118; --soft:#6d5f50; --line:#e2d7c4; --accent:#9a4a1c; --pick:#f3e3cf; --ok:#2f6b3a; --warn:#9a6a00; }
+@media (prefers-color-scheme: dark) { :root { --bg:#1b1713; --card:#25201a; --ink:#efe6d8; --soft:#b3a691; --line:#3b332a; --accent:#e08a4f; --pick:#3a2c1f; --ok:#7fc48b; --warn:#e2b34a; } }
+* { box-sizing:border-box; }
+body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.5 Georgia, "Iowan Old Style", serif; }
+main { max-width:900px; margin:0 auto; padding:24px 16px 80px; }
+h1 { font-size:1.7rem; margin:0 0 4px; }
+h2 { font-size:1.3rem; margin:32px 0 6px; }
+.lede, .note { color:var(--soft); margin:0 0 14px; }
+.note { font-size:.92rem; }
+nav a { margin-right:14px; color:var(--accent); font:600 .95rem system-ui, sans-serif; }
+section.card { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:14px 16px; margin-bottom:14px; }
+.card h3 { margin:0 0 4px; font-size:1.08rem; }
+.grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(260px, 1fr)); gap:12px; }
+video { width:100%; border-radius:6px; border:1px solid var(--line); image-rendering:pixelated; background:#000; display:block; }
+.cap { font:.85rem/1.4 system-ui, sans-serif; color:var(--soft); margin:4px 0 0; }
+audio { width:100%; height:36px; }
+table { border-collapse:collapse; width:100%; font:.85rem/1.4 system-ui, sans-serif; }
+td, th { border-bottom:1px solid var(--line); padding:6px 4px; text-align:left; vertical-align:middle; }
+th { color:var(--soft); font-weight:600; }
+.num { text-align:right; white-space:nowrap; }
+label.opt { display:grid; grid-template-columns:22px 1fr; gap:8px; padding:8px 10px; border-radius:8px; cursor:pointer; border:1px solid transparent; align-items:start; }
+label.opt:has(input:checked) { background:var(--pick); border-color:var(--accent); }
+input[type=radio] { margin-top:8px; accent-color:var(--accent); }
+.v { font:600 .9rem system-ui, sans-serif; }
+.heard { font:.8rem system-ui, sans-serif; color:var(--soft); }
+.heard.bad { color:var(--warn); }
+.rec { font:bold .72rem/1 system-ui, sans-serif; color:var(--accent); border:1px solid var(--accent); border-radius:99px; padding:2px 7px; margin-left:6px; }
+textarea { width:100%; min-height:200px; font:13px/1.4 ui-monospace, monospace; background:var(--card); color:var(--ink); border:1px solid var(--line); border-radius:8px; padding:10px; }
+button { font:600 .95rem system-ui, sans-serif; background:var(--accent); color:#fff; border:0; border-radius:8px; padding:9px 16px; cursor:pointer; margin:8px 0; }
+.say { font-style:italic; }
+@media (max-width:640px) { .hide-sm { display:none; } }
+</style>
+</head>
+<body>
+<main>
+<h1>Sound check</h1>
+<p class="lede">Everything to listen to before the handheld: the game recorded with its music, shorter loops for the tunes, and the voices for the greetings and the narrator. Your picks are kept in this browser; copy them at the bottom.</p>
+<nav><a href="#game">The game</a><a href="#loops">Shorter loops</a><a href="#voices">Voices</a><a href="#again">Short lines</a><a href="#narrator">Narrator</a><a href="#picks">Your picks</a></nav>
+
+<h2 id="game">1. The game, recorded with its music</h2>
+<p class="note">Recorded on the PC from the real game in a browser (the music branch), sound and picture together; the keys were pressed by a script. Each door fades the old tune out and the new one in. The tunes here are the full songs now in the game.</p>
+<div class="grid" id="clips"></div>
+<section class="card" style="margin-top:12px"><h3>All of it, one take (56 s)</h3><video controls preload="none" poster="clips/all.jpg" src="clips/all.mp4"></video></section>
+
+<h2 id="loops">2. Shorter loops (the mobile trick)</h2>
+<p class="note">What matters on the handheld is memory, not file size: the browser keeps a playing tune unpacked, about 11 MB a minute (mono). A one-minute loop instead of the full song takes a third of the memory and a quarter of the file. I found each loop by computer (the two places a minute apart where the music is most alike) and smoothed the joint; I cannot hear them, so <b>the seam test is the one to judge</b>: the loop's last 8 seconds running into its first 8, as a player hears it. Lower quality (32 kbps) only saves file size, not memory. Minstrel Dance (Fenn's store) is already a 34-second loop.</p>
+<section class="card"><table id="loopTable"><thead><tr><th>Tune (place)</th><th>Full song now</th><th>Loop, 48 kbps</th><th>Seam test</th><th class="hide-sm">Loop, 32 kbps</th></tr></thead><tbody></tbody></table>
+<p class="cap" id="loopTotals"></p></section>
+<section class="card"><h3>Your choice for the tunes</h3>
+<label class="opt"><input type="radio" name="loops" value="loop48" checked><span><span class="v">Loops at 48 kbps</span><span class="rec">recommended</span><br><span class="heard">if the seams sound right; any tune whose seam is wrong keeps its full song</span></span></label>
+<label class="opt"><input type="radio" name="loops" value="loop32"><span><span class="v">Loops at 32 kbps</span><br><span class="heard">smaller files, a little duller</span></span></label>
+<label class="opt"><input type="radio" name="loops" value="full"><span><span class="v">Keep the full songs</span><br><span class="heard">about 3 times the memory on the handheld</span></span></label>
+<p class="cap">Tunes whose seam is wrong (tick):</p><div id="badSeams"></div></section>
+
+<h2 id="voices">3. The greetings: one voice per person</h2>
+<p class="note">Made on the PC with voicebox (Kokoro, a local model, Apache 2.0 licence; nothing leaves the house). Each person says their greeting every time a talk opens; the words are a first draft for you to change. Under each, what the speech recogniser heard back: a warning colour where the words came out wrong.</p>
+<div id="people"></div>
+
+<h2 id="again">3b. The short line: every later talk on the same visit</h2>
+<p class="note">The first talk with someone on a visit plays their greeting; each talk after that, until Rowan leaves the place, plays a short line instead. Two candidates per person, in the voice you picked. The recogniser mishears sounds like "Aha" and "Hm" (it expects words), so trust your ear over what it heard.</p>
+<div id="againList"></div>
+<h2 id="narrator">4. The narrator</h2>
+<p class="note">The Prologue's chronicle (its first lines), in four voices; each also over the title's tune, which drops to a third while the narrator speaks and comes back after (as the design says).</p>
+<section class="card" id="narr"></section>
+
+<h2 id="picks">Your picks</h2>
+<section class="card"><button id="copy">Copy my picks</button><textarea id="out" readonly></textarea></section>
+</main>
+<script>
+const CLIPS = [['1-title', 'The title: its own tune'], ['2-cover', 'New game: the title tune carries on over the cover'], ['3-brindlemere', 'Brindlemere: Town Streets'],
+  ['4-brass-kettle', 'The Brass Kettle: Taverna'], ['5-cellar', 'The cellar: the Dowland song'], ['6-chapel', 'The chapel: The Cloister'], ['7-maren', "Maren's cottage: Minstrel Guild"]];
+const TUNES = [{"id": "a-meeting-in-the-forest", "title": "A Meeting in the Forest", "place": "the cover", "full": {"sec": 164.6, "kb": 1166}, "loop48": {"sec": 54.9, "kb": 296}, "loop32": {"sec": 54.9, "kb": 209}}, {"id": "town-streets", "title": "Town Streets", "place": "Brindlemere", "full": {"sec": 198.5, "kb": 1353}, "loop48": {"sec": 64.0, "kb": 330}, "loop32": {"sec": 64.0, "kb": 233}}, {"id": "taverna", "title": "Taverna", "place": "the Brass Kettle", "full": {"sec": 183.6, "kb": 1374}, "loop48": {"sec": 74.4, "kb": 413}, "loop32": {"sec": 74.4, "kb": 300}}, {"id": "the-cloister", "title": "The Cloister", "place": "the chapel", "full": {"sec": 144.0, "kb": 908}, "loop48": {"sec": 54.0, "kb": 251}, "loop32": {"sec": 54.0, "kb": 169}}, {"id": "if-my-complaints", "title": "If My Complaints Could Passions Move", "place": "the Kettle cellar", "full": {"sec": 161.5, "kb": 1150}, "loop48": {"sec": 65.5, "kb": 355}, "loop32": {"sec": 65.5, "kb": 259}}, {"id": "suonatore-di-liuto", "title": "Suonatore di Liuto", "place": "Rowan's house", "full": {"sec": 144.5, "kb": 901}, "loop48": {"sec": 61.7, "kb": 280}, "loop32": {"sec": 61.7, "kb": 192}}, {"id": "classical-medieval-song", "title": "Classical/Medieval Song", "place": "Orwyn's house", "full": {"sec": 84.6, "kb": 587}, "loop48": {"sec": 62.9, "kb": 334}, "loop32": {"sec": 62.9, "kb": 232}}, {"id": "minstrel-guild", "title": "Minstrel Guild", "place": "Maren's cottage", "full": {"sec": 185.8, "kb": 1405}, "loop48": {"sec": 48.9, "kb": 273}, "loop32": {"sec": 48.9, "kb": 187}}];
+const PLAN = {"greetings": {"orwyn": {"name": "Orwyn", "who": "your father's old friend and your tutor, an old man by the pond", "text": "Ah, Rowan, lad.", "voices": ["bm_george", "bm_lewis", "bm_daniel", "am_onyx"], "speed": 0.92}, "elder-maren": {"name": "Elder Maren", "who": "the village elder, stern, older woman", "text": "Well, child? Speak up.", "voices": ["bf_isabella", "bf_emma", "bf_alice", "af_kore"], "speed": 0.9}, "pella-thrushcombe": {"name": "Pella Thrushcombe", "who": "keeps the Brass Kettle, brisk and warm", "text": "What'll it be, Rowan?", "voices": ["bf_lily", "bf_alice", "af_bella", "af_jessica"], "speed": 1.0}, "mabel-fenn": {"name": "Mabel Fenn", "who": "keeps the village store, cheerful", "text": "Come in, come in!", "voices": ["bf_emma", "af_sarah", "af_nicole", "bf_lily"], "speed": 1.0}, "old-hollis": {"name": "Old Hollis", "who": "the storyteller on the bench by his hut", "text": "Sit, sit, lad.", "voices": ["bm_fable", "am_santa", "bm_george", "bm_lewis"], "speed": 0.85}}, "narrator": {"text": "The old folk always warned that this day would come. No one listened. You grew up here, Rowan: a pond, the Brass Kettle, and folk who know your business. Two winters ago the Wardens of the Greenway called your father to the Hollowhorn Hills. His letters stopped in the spring. His old chest sits by your bed, locked.", "voices": ["bm_fable", "bm_george", "bf_emma", "bm_daniel"], "speed": 0.9}};
+const HEARD = {
+  'elder-maren-af_kore': 'Well child speak up.', 'elder-maren-bf_alice': 'Well child, speak up.', 'elder-maren-bf_emma': 'Well child, speak up.', 'elder-maren-bf_isabella': 'Well, child, speak up',
+  'mabel-fenn-af_nicole': 'Come in, come in.', 'mabel-fenn-af_sarah': 'Come in, come in', 'mabel-fenn-bf_emma': 'Come in, come in', 'mabel-fenn-bf_lily': 'Come in, come in.',
+  'old-hollis-am_santa': 'Sit, sit, lad', 'old-hollis-bm_fable': 'Sit, sit, lad', 'old-hollis-bm_george': 'Sit sit loud.!', 'old-hollis-bm_lewis': 'Sit, sit, lad.',
+  'orwyn-am_onyx': 'Ah, Rowan, lad.', 'orwyn-bm_daniel': 'Ars Rowan Lad.!', 'orwyn-bm_george': 'Rowan, lad. (the "Ah" lost)!', 'orwyn-bm_lewis': 'Ah, Rowan, lad',
+  'pella-thrushcombe-af_bella': 'Will it be, Rowan!', 'pella-thrushcombe-af_jessica': "What'll it be, Rowans?", 'pella-thrushcombe-bf_alice': "What'll it be, Rowans", 'pella-thrushcombe-bf_lily': "What'll it be, Rowans",
+  'narrator-bm_daniel': '"You grew up here row and a pond" (Rowan lost)!', 'narrator-bm_fable': 'every word right', 'narrator-bm_george': 'every word right', 'narrator-bf_emma': 'every word right' };
+const REC = { 'orwyn': 'bm_lewis', 'elder-maren': 'bf_isabella', 'pella-thrushcombe': 'bf_lily', 'mabel-fenn': 'bf_emma', 'old-hollis': 'bm_fable', 'narrator': 'bm_fable' };
+const KEY = 'ck-sound-picks';
+let saved = {}; try { saved = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e) {}
+const el = (h) => { const d = document.createElement('div'); d.innerHTML = h.trim(); return d.firstChild; };
+const voiceName = (v) => v.replace(/^(bm|bf|am|af)_/, (m) => ({ 'bm_': 'British man, ', 'bf_': 'British woman, ', 'am_': 'American man, ', 'af_': 'American woman, ' }[m])).replace(/, (\w)/, (m, c) => ', ' + c.toUpperCase());
+const heard = (k) => { const h = HEARD[k] || ''; const bad = h.endsWith('!'); return `<span class="heard ${bad ? 'bad' : ''}">heard: ${h.replace(/!$/, '')}</span>`; };
+// 1. clips
+const clips = document.getElementById('clips');
+for (const [f, cap] of CLIPS) clips.appendChild(el(`<section class="card"><video controls preload="none" poster="clips/${f}.jpg" src="clips/${f}.mp4"></video><p class="cap">${cap}</p></section>`));
+// 2. loops
+const mb = (s) => (s * 48000 * 4 / 1048576).toFixed(0);
+const tb = document.querySelector('#loopTable tbody'); let tf = 0, tl = 0, kf = 0, kl = 0;
+for (const t of TUNES) {
+  tf += t.full.sec; tl += t.loop48.sec; kf += t.full.kb; kl += t.loop48.kb;
+  tb.appendChild(el(`<table><tr><td><b>${t.title}</b><br><span class="heard">${t.place}</span></td>
+    <td><audio controls preload="none" src="loops/${t.id}-full.ogg"></audio><span class="heard">${t.full.sec} s · ${t.full.kb} KB · ${mb(t.full.sec)} MB in memory</span></td>
+    <td><audio controls loop preload="none" src="loops/${t.id}-loop48.ogg"></audio><span class="heard">${t.loop48.sec} s · ${t.loop48.kb} KB · ${mb(t.loop48.sec)} MB</span></td>
+    <td><audio controls preload="none" src="loops/${t.id}-seam.ogg"></audio><span class="heard">the joint at 8 s</span></td>
+    <td class="hide-sm"><audio controls loop preload="none" src="loops/${t.id}-loop32.ogg"></audio><span class="heard">${t.loop32.kb} KB</span></td></tr></table>`).querySelector('tr'));
+}
+document.getElementById('loopTotals').textContent = `All eight: full songs ${Math.round(tf / 60)} min, ${(kf / 1024).toFixed(1)} MB of files; loops ${Math.round(tl / 60)} min, ${(kl / 1024).toFixed(1)} MB. Memory for the tune playing (and the one fading in): up to about ${mb(198.5)} MB each now, about ${mb(74.4)} MB with loops.`;
+const bad = document.getElementById('badSeams');
+for (const t of TUNES) bad.appendChild(el(`<label class="opt"><input type="checkbox" name="seam" value="${t.id}"><span>${t.title}</span></label>`));
+// 3. voices
+const people = document.getElementById('people');
+for (const [who, g] of Object.entries(PLAN.greetings)) {
+  const sec = el(`<section class="card"><h3>${g.name}</h3><p class="cap">${g.who} · says: <span class="say">"${g.text}"</span></p></section>`);
+  for (const v of g.voices) {
+    const k = `${who}-${v}`, on = (saved[who] || REC[who]) === v ? 'checked' : '';
+    sec.appendChild(el(`<label class="opt"><input type="radio" name="${who}" value="${v}" ${on}><span><span class="v">${voiceName(v)}</span>${REC[who] === v ? '<span class="rec">recommended</span>' : ''}<audio controls preload="none" src="voices/${k}.ogg"></audio>${heard(k)}</span></label>`));
+  }
+  people.appendChild(sec);
+}
+// 4. narrator
+const narr = document.getElementById('narr');
+narr.appendChild(el(`<p class="cap">Reads: <span class="say">"${PLAN.narrator.text}"</span></p>`));
+for (const v of PLAN.narrator.voices) {
+  const k = `narrator-${v}`, on = (saved.narrator || REC.narrator) === v ? 'checked' : '';
+  narr.appendChild(el(`<label class="opt"><input type="radio" name="narrator" value="${v}" ${on}><span><span class="v">${voiceName(v)}</span>${REC.narrator === v ? '<span class="rec">recommended</span>' : ''}
+    <span class="heard">alone</span><audio controls preload="none" src="voices/${k}.ogg"></audio>
+    <span class="heard">over the title tune</span><audio controls preload="none" src="voices/${k}-over-music.ogg"></audio>${heard(k)}</span></label>`));
+}
+const AGAIN = {"orwyn-again1": {"voice": "bm_lewis", "text": "Yes, lad?", "heard": "Yes, lad.", "sec": 0.92}, "orwyn-again2": {"voice": "bm_lewis", "text": "Hm?", "heard": "HM.", "sec": 0.79}, "elder-maren-again1": {"voice": "bf_isabella", "text": "You again?", "heard": "You again", "sec": 0.98}, "elder-maren-again2": {"voice": "bf_isabella", "text": "Yes?", "heard": "Yes.", "sec": 1.0}, "pella-thrushcombe-again1": {"voice": "bf_lily", "text": "Back again?", "heard": "Back again.", "sec": 1.17}, "pella-thrushcombe-again2": {"voice": "bf_lily", "text": "Aha.", "heard": "or hers,", "sec": 1.13}, "mabel-fenn-again1": {"voice": "bf_emma", "text": "Oh! You again.", "heard": "Owed you agains.", "sec": 1.13}, "mabel-fenn-again2": {"voice": "bf_emma", "text": "Yes, love?", "heard": "Yes love.", "sec": 1.02}, "old-hollis-again1": {"voice": "bm_fable", "text": "Eh? Aha.", "heard": "Day Asha", "sec": 1.45}, "old-hollis-again2": {"voice": "bm_fable", "text": "Yes, yes?", "heard": "Yes, yes.", "sec": 1.34}};
+const AREC = { 'orwyn': 'again1', 'elder-maren': 'again1', 'pella-thrushcombe': 'again1', 'mabel-fenn': 'again2', 'old-hollis': 'again2' };
+const al = document.getElementById('againList');
+for (const [who, g] of Object.entries(PLAN.greetings)) {
+  const sec = el(`<section class="card"><h3>${g.name}</h3></section>`);
+  for (const n of ['again1', 'again2']) {
+    const a = AGAIN[`${who}-${n}`]; if (!a) continue;
+    const on = (saved[who + '-again'] || AREC[who]) === n ? 'checked' : '';
+    sec.appendChild(el(`<label class="opt"><input type="radio" name="${who}-again" value="${n}" ${on}><span><span class="v">"${a.text}"</span>${AREC[who] === n ? '<span class="rec">recommended</span>' : ''}<audio controls preload="none" src="voices/${who}-${n}.ogg"></audio><span class="heard">${a.sec} s · heard: ${a.heard}</span></span></label>`));
+  }
+  al.appendChild(sec);
+}
+// picks
+if (saved.loops) { const r = document.querySelector(`input[name=loops][value=${saved.loops}]`); if (r) r.checked = true; }
+for (const id of saved.seams || []) { const c = document.querySelector(`input[name=seam][value="${id}"]`); if (c) c.checked = true; }
+function render() {
+  const pick = (n) => (document.querySelector(`input[name="${n}"]:checked`) || {}).value;
+  const p = { loops: pick('loops'), seams: [...document.querySelectorAll('input[name=seam]:checked')].map((x) => x.value), narrator: pick('narrator') };
+  const lines = ['Sound picks:', `- Tunes: ${p.loops}${p.seams.length ? '; wrong seams (keep full): ' + p.seams.join(', ') : ''}`];
+  for (const [who, g] of Object.entries(PLAN.greetings)) { p[who] = pick(who); lines.push(`- ${g.name}: ${p[who]}`); }
+  for (const [who, g] of Object.entries(PLAN.greetings)) { const n = pick(who + '-again'); p[who + '-again'] = n; const a = AGAIN[`${who}-${n}`]; lines.push(`- ${g.name}, short line: ${a ? '"' + a.text + '"' : n}`); }
+  lines.push(`- Narrator: ${p.narrator}`);
+  try { localStorage.setItem(KEY, JSON.stringify(p)); } catch (e) {}
+  document.getElementById('out').value = lines.join('\n');
+}
+document.addEventListener('change', render);
+document.getElementById('copy').onclick = () => { const o = document.getElementById('out'); o.select(); try { navigator.clipboard.writeText(o.value); } catch (e) { document.execCommand('copy'); } };
+render();
+</script>
+</body>
+</html>

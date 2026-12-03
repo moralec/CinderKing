@@ -36,9 +36,11 @@ recommended). The author answered "As recommended": the first choice for every p
 | Maren's cottage | Minstrel Guild, incompetech.com | Kevin MacLeod | CC-BY 4.0 | the whole piece, then again |
 | Fenn's store | Medieval: Minstrel Dance (its loop version), OpenGameArt | RandomMind | CC0 | seamless |
 
-Every tune plays looped. The full Shards of Luddu versions are used (not No Drums, Soft Intro or No Solo). The only changes to any
-file are the conversion (ogg, mono, see Files) and, for MacLeod's and the OpenGameArt pieces, none to the music; CREDITS.md says so,
-as CC-BY and CC-BY-SA ask. The OpenGameArt licences and authors were read on each tune's page on 2 Dec (Orwyn's tune: the picks
+Every tune plays looped. The full Shards of Luddu versions are used (not No Drums, Soft Intro or No Solo). Changed 3 Dec (the author: "Let's go
+with your recommendations for the first version", after the sound-check page board/designs/music/listen.html): eight tunes are cut to
+a seamless loop of 49-74 s from the middle of the piece (found by self-similarity, a 25 ms crossfade at the joint), mono, 48 kbps;
+Minstrel Dance is its own 34 s loop. A decoded loop takes about a third of the full song's memory on the handheld (about 14 MB at
+most, from 36 MB); the files fall from 9 MB to 2.8 MB. CREDITS.md says what was changed, as CC-BY and CC-BY-SA ask. The OpenGameArt licences and authors were read on each tune's page on 2 Dec (Orwyn's tune: the picks
 page called it "Classical Medieval Guitar"; its page's title is "Classical/Medieval Song" by professorlamp, and the picks page is
 corrected). Shards of Luddu's licence is its author's comment on the page ("All my music on Itch.io is under the CC-BY-SA 4.0
 License"); CREDITS.md keeps the comment's words, its URL and the date it was read. ShareAlike covers the tune files (they stay
