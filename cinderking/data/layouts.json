@@ -1614,6 +1614,7 @@
       ]
     ],
     "cursor_ink": "#e0b030",
+    "target_ink": "#a04020",
     "slot_fill": "#f0f0dc",
     "slot_edge": "#203020",
     "empty_fill": "#e4ead8",

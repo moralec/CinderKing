@@ -1,8 +1,12 @@
 // pages/gear.js — the Gear page (step 898): Rowan in the middle and his twelve places around him, in the inline frame (a ground, a panel
 // with a capitals title, a bottom strip; board/designs/gear-v2 and board/designs/inline-all "Gear", approved 29 Nov). The right side shows
-// what in the bag fits the place under the cursor, and his AC / Hit / Dmg. A selects, B goes back, no keys line (step 893's rule): A on a
-// place opens the box of choices (Look first, Change, Take off; one choice: A does it); Change moves the cursor into the bag's grid; A on a
-// thing there opens the box (Look, Wear) and Wear puts it on (what was worn goes back into the bag); B returns to the place.
+// everything in the bag that can be worn, in one grid, and his AC / Hit / Dmg (the author, 4 Dec: "The bag on the inventory should not
+// be square by square. One general 'things on the bag you could wear' that shows everything and then land in the right square", as
+// Exiled Kingdoms does). A selects, B goes back, no keys line (step 893's rule). The arrows go from the places into the grid (right from
+// the right-hand column) and back (left from the grid's first column). A on a place: Look first, Change (to the first thing that fits
+// it, in the grid), Take off; one choice: A does it. On a thing in the grid, its place is marked; A: Look, Wear; Wear puts it on its
+// place (a free ring finger first; what was worn goes back into the bag) and the cursor lands on that place. B in the grid returns to
+// the places.
 // Named exports only. Draws only through the engine object. Pure engine code.
 import { group, panel, label, icon, sprite } from './parts.js';
 import { openItemCard } from './itemcard.js';
@@ -59,9 +63,20 @@ export async function openGear(engine) {
     return Object.keys(S.bag).filter((id) => S.bag[id] > 0 && fitsOf(items[id]) === p.fits)
       .sort((a, b) => items[a].name.localeCompare(items[b].name));
   }
+  // everything in the bag that can be worn, in the places' order, then by name
+  const order = (id) => places.findIndex((p) => p.fits === fitsOf(items[id]));
+  function wearables() {
+    return Object.keys(S.bag).filter((id) => S.bag[id] > 0 && order(id) >= 0)
+      .sort((a, b) => order(a) - order(b) || items[a].name.localeCompare(items[b].name));
+  }
+  // the place a thing goes on: the first of its places that is free, else the first (a second ring goes on the free finger)
+  function placeOf(id) {
+    const all = places.map((p, j) => j).filter((j) => places[j].fits === fitsOf(items[id]));
+    return all.find((j) => !wornIn(places[j])) ?? all[0];
+  }
 
-  function ring(x, y, w, h) {
-    const ink = hex(L.cursor_ink), t = L.ring;
+  function ring(x, y, w, h, inkName = L.cursor_ink) {
+    const ink = hex(inkName), t = L.ring;
     for (const r of [[x - t - 1, y - t - 1, w + 2 * t + 2, t], [x - t - 1, y + h + 1, w + 2 * t + 2, t], [x - t - 1, y - 1, t, h + 2], [x + w + 1, y - 1, t, h + 2]]) {
       dyn.add(engine.draw.rect('page', r[0], r[1], r[2], r[3], ink, 1));
     }
@@ -88,8 +103,9 @@ export async function openGear(engine) {
   function stripLines() {
     const p = places[at];
     if (inBag) {
-      const id = fitting(p)[k];
+      const id = wearables()[k];
       if (!id) return ['', ''];
+      const p = places[placeOf(id)];
       const was = wornIn(p);
       const l1 = was ? fill(T.for_worn, { name: items[id].name, was: items[was].name }) : items[id].name;
       const before = derive(S.hero, items, C.srd.rules);
@@ -108,12 +124,16 @@ export async function openGear(engine) {
     dyn.destroy(); dyn = group(); g.add(dyn);
     pics.destroy(); pics = group(); g.add(pics);
     const id0 = ++drawId;
-    // the twelve places
-    places.forEach((p, j) => { const [x, y] = placeXY(p); slot(x, y, wornIn(p), !inBag && j === at, id0); });
-    // the right side: what in the bag fits the place under the cursor, then his numbers
-    const p = places[at];
-    const fit = fitting(p);
-    dyn.add(label(engine, L.fits_title, fill(T.fits, { place: word(p).toLowerCase() }), { ink: P.soft }));
+    // the twelve places; with the cursor on a thing in the bag, the place it would go on is marked
+    const fit = wearables();
+    const goes = inBag && fit[k] ? placeOf(fit[k]) : -1;
+    places.forEach((p, j) => {
+      const [x, y] = placeXY(p);
+      slot(x, y, wornIn(p), !inBag && j === at, id0);
+      if (j === goes) ring(x, y, L.slot, L.slot, L.target_ink || P.soft);
+    });
+    // the right side: everything in the bag that can be worn, then his numbers
+    dyn.add(label(engine, L.fits_title, T.fits, { ink: P.soft }));
     const maxTop = Math.max(0, Math.ceil(fit.length / L.grid_cols) - L.grid_rows);
     if (top > maxTop) top = maxTop;
     for (let c = 0; c < per; c++) {
@@ -163,12 +183,20 @@ export async function openGear(engine) {
     drawMan();
   }
 
+  // put a thing on its place; the cursor lands there
   function putOn(id) {
-    const p = places[at];
-    wear(S, id, { ...items[id], slot: p.worn });
+    const j = placeOf(id);
+    wear(S, id, { ...items[id], slot: places[j].worn });
     if (engine.triggers) engine.triggers.fire('wear', { item: id });
-    inBag = false; k = 0; top = 0;
+    inBag = false; k = 0; top = 0; at = j;
     changed();
+  }
+
+  // into the grid at a thing (its row shown)
+  function toBag(n) {
+    inBag = true; k = Math.max(0, n);
+    const row = Math.floor(k / L.grid_cols);
+    top = Math.max(0, row - L.grid_rows + 1);
   }
 
   function offWith() {
@@ -180,14 +208,15 @@ export async function openGear(engine) {
   function options() {
     const p = places[at];
     if (inBag) {
-      const id = fitting(p)[k];
+      const id = wearables()[k];
       if (!id) return [];
-      return [{ text: T.look, run: () => look(id) }, { text: p.fits === 'weapon' ? T.wield : T.wear, run: () => putOn(id) }];
+      return [{ text: T.look, run: () => look(id) }, { text: fitsOf(items[id]) === 'weapon' ? T.wield : T.wear, run: () => putOn(id) }];
     }
     const id = wornIn(p);
     const out = [];
     if (id) out.push({ text: T.look, run: () => look(id) });
-    if (fitting(p).length) out.push({ text: T.change, run: () => { inBag = true; k = 0; top = 0; } });
+    const first = fitting(p)[0];
+    if (first) out.push({ text: T.change, run: () => toBag(wearables().indexOf(first)) });
     if (id) out.push({ text: T.off, run: () => offWith() });
     return out;
   }
@@ -203,7 +232,8 @@ export async function openGear(engine) {
   }
 
   function moveBag(action) {
-    const n = fitting(places[at]).length, cols = L.grid_cols;
+    const n = wearables().length, cols = L.grid_cols;
+    if (action === 'left' && k % cols === 0) { inBag = false; k = 0; top = 0; return; }   // back to the places
     if (action === 'left') k = Math.max(0, k - 1);
     else if (action === 'right') k = Math.min(n - 1, k + 1);
     else if (action === 'up') { if (k - cols >= 0) k -= cols; }
@@ -230,8 +260,13 @@ export async function openGear(engine) {
     if (['up', 'down', 'left', 'right'].includes(action)) {
       if (inBag) moveBag(action);
       else {
+        const was = at;
         at = step(action === 'left' ? -1 : action === 'right' ? 1 : 0, action === 'up' ? -1 : action === 'down' ? 1 : 0);
-        top = 0;
+        // right from the right-hand column: into the grid, at the row level with the place (the grid's first row for the top two)
+        if (action === 'right' && at === was && wearables().length) {
+          const n = Math.min(places[at].at[1], L.grid_rows - 1) * L.grid_cols;
+          toBag(n < wearables().length ? n : 0);
+        }
       }
       draw(); return;
     }
