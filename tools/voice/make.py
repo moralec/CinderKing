@@ -2,14 +2,14 @@
 
 usage: python3 tools/voice/make.py --content cinderking [--check] [--voicebox http://100.118.247.99:9977]
 
-What is spoken (and by whom):
-- each person's greeting and short line: the compiled packs' `spoken` ({person: {hello, again}}), in the person's cast.json `voice`;
-- each cover's line and chronicle sentences: data/covers.json, in audio.json's `narrator` voice.
+What is spoken: each person's greeting and short line, the compiled packs' `spoken` ({person: {hello, again}}), in the person's
+cast.json `voice`. Nothing else: the author, 4 Dec: "Is better to keep it with music and text only. For the characters I suggest only
+very short voice snippets."
 
 A spoken text's id is FNV-1a 32 of "<voice>|<text, spaces collapsed>" as 8 hex digits: the engine works out the same id from what it
 is about to show (engine/audio.js voiceId), so an edited line never plays an old reading; it is silent until this tool runs again,
-and data-check fails it ("stale voice"). Files: assets/voice/<id>.ogg, mono 48 kbps Vorbis, loudness evened (about -18 dBFS RMS,
-peaks under -1.5 dB). Only missing files are made (a model reads the same text a little differently each time). Each new file is
+and data-check fails it ("stale voice"). Files: assets/voice/<id>.ogg, mono 48 kbps Vorbis, the silence before and after cut off,
+loudness evened (about -18 dBFS RMS, peaks under -1.5 dB). Only missing files are made (a model reads the same text a little differently each time). Each new file is
 checked by voicebox's speech recogniser; a reading whose words come back different is listed, not hidden.
 
 Writes assets/voice/manifest.json (one row per text: id, voice, text, file, seconds, heard; and the model) and audio.json's
@@ -44,8 +44,6 @@ def voice_id(voice, text):
 def texts(content):
     """[(voice, text, what)] the game speaks."""
     cast = json.load(open(os.path.join(content, "data", "cast.json"), encoding="utf-8"))
-    audio = json.load(open(os.path.join(content, "data", "audio.json"), encoding="utf-8"))
-    covers = json.load(open(os.path.join(content, "data", "covers.json"), encoding="utf-8"))
     out = []
     for f in sorted(glob.glob(os.path.join(content, "data", "story", "*.json"))):
         if os.path.basename(f).startswith("items."):
@@ -58,13 +56,6 @@ def texts(content):
             for k in ("hello", "again"):
                 if d.get(k):
                     out.append((v, d[k], f"{who} {k}"))
-    nv = audio.get("narrator")
-    for c in covers.get("covers", []):
-        if not nv:
-            break
-        out.append((nv, c["line"], f"cover {c['id']} line"))
-        for i, s in enumerate(c.get("chronicle") or []):
-            out.append((nv, s, f"cover {c['id']} chronicle {i + 1}"))
     return out
 
 
@@ -84,10 +75,13 @@ def words(s):
 
 
 def encode(wav, out):
-    """Even the loudness, then mono 48 kbps Vorbis. Returns seconds."""
-    with tempfile.NamedTemporaryFile(suffix=".wav") as t:
-        t.write(wav)
-        t.flush()
+    """Cut the silence at both ends, even the loudness, then mono 48 kbps Vorbis. Returns seconds."""
+    trim = ("silenceremove=start_periods=1:start_threshold=-45dB:start_silence=0.02,areverse,"
+            "silenceremove=start_periods=1:start_threshold=-45dB:start_silence=0.06,areverse")
+    with tempfile.NamedTemporaryFile(suffix=".wav") as raw, tempfile.NamedTemporaryFile(suffix=".wav") as t:
+        raw.write(wav)
+        raw.flush()
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", raw.name, "-af", trim, t.name], check=True)
         r = subprocess.run(["ffmpeg", "-hide_banner", "-i", t.name, "-af", "volumedetect", "-f", "null", "-"], capture_output=True, text=True)
         mean = float(re.search(r"mean_volume: (-?[\d.]+) dB", r.stderr).group(1))
         peak = float(re.search(r"max_volume: (-?[\d.]+) dB", r.stderr).group(1))

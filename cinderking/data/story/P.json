@@ -4549,23 +4549,23 @@
  ],
  "spoken": {
   "orwyn": {
-   "hello": "Ah, Rowan, lad.",
+   "hello": "Rowan, lad.",
    "again": "Yes, lad?"
   },
   "elder-maren": {
-   "hello": "Well, child? Speak up.",
+   "hello": "Child.",
    "again": "You again?"
   },
   "pella-thrushcombe": {
-   "hello": "What'll it be, Rowan?",
+   "hello": "Rowan!",
    "again": "Back again?"
   },
   "mabel-fenn": {
-   "hello": "Come in, come in!",
+   "hello": "Hello, love!",
    "again": "Yes, love?"
   },
   "old-hollis": {
-   "hello": "Sit, sit, lad.",
+   "hello": "Sit, sit.",
    "again": "Yes, yes?"
   }
  },

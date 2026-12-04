@@ -50,3 +50,9 @@ line on later talks; no "read all text aloud").
 | 24 | 'Read all text aloud' contradicts no live speech | fixed | dropped (answer D, 3 Dec); audio.json voice switch until settings exist |
 | 25 | Conversation-only wording | fixed | paths for the sound-check page and the graveyard vista; recommendations written under each answer |
 | 26 | Session estimate leaves out art and canon | fixed | five sessions, the handheld check and the pictures included |
+
+## Changed after play
+
+4 Dec, the author: "I just tested and I think the narration is not working. Is better to keep it with music and text only. For
+the characters I suggest only very short voice snippets." The narrator, the ducking and the narrated covers are removed; the
+greetings and short lines are one or two words. See the design's "Changed after play (4 Dec)".

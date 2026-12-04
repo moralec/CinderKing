@@ -288,7 +288,7 @@ for (const id of new Set([...s.matchAll(/"(?:sound|loop)":"([a-z0-9-]+)"/g)].map
   }
 }
 // voices (docs/designs/narration, approved 3 Dec): every voice file is there; every person who speaks has a `voice` and both lines;
-// every spoken text (greetings, short lines, the covers' lines and chronicles) has its file: a text edited since tools/voice ran is
+// every spoken text (greetings and short lines) has its file: a text edited since tools/voice ran is
 // a "stale voice" (python3 tools/voice/make.py --content <game> makes it); the voices have their credits
 {
   const AU = content.audio, V = AU.voices || {};
@@ -300,7 +300,6 @@ for (const id of new Set([...s.matchAll(/"(?:sound|loop)":"([a-z0-9-]+)"/g)].map
     if (!check(!!v, `${who} speaks (the pack's spoken) but has no voice in cast.json`)) continue;
     for (const k of ['hello', 'again']) if (check(typeof d[k] === 'string' && d[k], `${who}: no ${k} line (the pack's spoken)`)) want.push([v, d[k], `${who} ${k}`]);
   }
-  if (AU.narrator) for (const c of content.covers.covers) for (const t of [c.line, ...(c.chronicle || [])]) want.push([AU.narrator, t, `cover ${c.id}`]);
   if (AU.voice !== false && (want.length || Object.keys(V).length)) {
     for (const [v, t, what] of want) check(voiceId(v, t) in V, `stale voice: ${what} "${t}" (${v}) has no file; run python3 tools/voice/make.py --content <game>`);
     const vc = path.join(CONTENT, 'assets', 'voice', 'CREDITS.md');

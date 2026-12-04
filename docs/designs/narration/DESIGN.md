@@ -156,3 +156,13 @@ Sessions 2 and 3, and the licence from session 1:
 
 Still to do: the handheld check (session 1, with the author); Hollis's pictures and the multi-shot scene with his voice (sessions 4
 and 5).
+
+## Changed after play (4 Dec)
+
+The author, 4 Dec, after testing: "I just tested and I think the narration is not working. Is better to keep it with music and text
+only. For the characters I suggest only very short voice snippets." So:
+- **No narrator.** The covers and chronicles are music and text, as before the voices; the narrator's files, the ducking (`duck`)
+  and the narrated covers are removed. Old Hollis's tale, when it becomes a scene, is pictures, text and music, with no voice
+  (sessions 4 and 5 lose the voice; the scene still sets `hollis-tale` only when watched to the end).
+- **Very short snippets.** Each person's greeting and short line are one or two words (story/drafts/SPOKEN.md); tools/voice cuts the
+  silence before and after: every clip is 0.75 to 1.3 s, 10 s in all.

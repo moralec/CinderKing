@@ -1,7 +1,7 @@
 # Engine emit of chapter P
 
 - Sheet: `story/sheets/P.json` (sheet 3); script: `story/PROLOGUE-SCRIPT.md`
-- Game folder (the cast, items, monsters, covers; the packs listed): `/home/moralec/Work/CinderKing/.claude/worktrees/music/cinderking`; quests: `story/quests.json` (4 declared)
+- Game folder (the cast, items, monsters, covers; the packs listed): `/home/moralec/Work/CinderKing/cinderking`; quests: `story/quests.json` (4 declared)
 - Schema (what the engine understands): `engine/core/schema.json`
 - Map exports: brass-kettle: data/maps/brass-kettle.tmj; brindlemere: data/maps/brindlemere.tmj; chapel: data/maps/chapel.tmj; fenn-store: data/maps/fenn-store.tmj; kettle-cellar: data/maps/kettle-cellar.tmj; maren-cottage: data/maps/maren-cottage.tmj; orwyn-house: data/maps/orwyn-house.tmj; rowan-house: data/maps/rowan-house.tmj
 - Outputs: `P.json` (the pack, A4), `items.P.json` (the chapter's new items, A5)
@@ -62,7 +62,7 @@
 
 ## Kept saves (the lost-id check)
 
-- 8 kept save(s) of /home/moralec/Work/CinderKing/.claude/worktrees/music/tests/saves checked against the packs P (this compile): 204 ids, 0 lost
+- 8 kept save(s) of /home/moralec/Work/CinderKing/tests/saves checked against the packs P (this compile): 204 ids, 0 lost
 
 ## Gaps
 

@@ -464,13 +464,6 @@ export async function openCover(engine, { id }) {
   let pageIndex = 0;
   coverDrawn = true;
 
-  // The narrator reads the cover's line, then each chronicle page's sentences (docs/designs/narration, approved 3 Dec). The music
-  // stays ducked from here to close(); A cuts what is being read. A text with no file (or no voice) is silent.
-  const audio = engine.audio && engine.audio.voiceFor ? engine.audio : null;
-  const narrator = engine.content.audio && engine.content.audio.narrator;
-  const read = (texts) => { if (audio) audio.voice(texts.map((t) => audio.voiceFor(narrator, t)).filter(Boolean)); };
-  if (audio) { audio.duck(true); read([cover.line]); }
-
   function showChroniclePage() {
     if (chronicleGroup) chronicleGroup.destroy();
     chronicleGroup = group();
@@ -504,7 +497,6 @@ export async function openCover(engine, { id }) {
       }
       y += sentenceRows.length * C.row + C.gap;
     }
-    read(page);
 
     // 6. The prompt: disc, "A", "Continue...".
     const pc = C.prompt;
@@ -542,7 +534,6 @@ export async function openCover(engine, { id }) {
   });
 
   function close() {
-    if (audio) { audio.voice(null); audio.duck(false); }
     pageGroup.destroy();
     engine.input.pop(mode);
     if (engine.input.top() && engine.input.top().name === 'walk' && engine.hud) {
