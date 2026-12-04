@@ -56,3 +56,6 @@ line on later talks; no "read all text aloud").
 4 Dec, the author: "I just tested and I think the narration is not working. Is better to keep it with music and text only. For
 the characters I suggest only very short voice snippets." The narrator, the ducking and the narrated covers are removed; the
 greetings and short lines are one or two words. See the design's "Changed after play (4 Dec)".
+
+4 Dec, the author: "I suggest we keep Hollis scene as is for now. We should not over complicate." The tale stays text; the
+multi-shot scene is dropped. The design ends at the people's short voices.

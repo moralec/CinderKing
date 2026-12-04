@@ -166,3 +166,9 @@ only. For the characters I suggest only very short voice snippets." So:
   (sessions 4 and 5 lose the voice; the scene still sets `hollis-tale` only when watched to the end).
 - **Very short snippets.** Each person's greeting and short line are one or two words (story/drafts/SPOKEN.md); tools/voice cuts the
   silence before and after: every clip is 0.75 to 1.3 s, 10 s in all.
+
+## Hollis's scene: not built (4 Dec)
+
+The author, 4 Dec: "I suggest we keep Hollis scene as is for now. We should not over complicate. And better to polish and go for the
+next chapter." Old Hollis's tale stays as it is: text pages in his talk. Sessions 4 and 5 (the pictures and the multi-shot scene) are
+dropped from this design; the vista stays one picture. What is built and stays: each person's short spoken greeting and short line.
