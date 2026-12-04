@@ -53,6 +53,10 @@ board/designs/**/*.mp4
 board/designs/**/*.webm
 board/designs/**/*.wav
 board/designs/**/*.mp3
+board/designs/**/*.ogg
+board/designs/**/*.opus
+board/designs/**/*.m4a
+board/designs/**/*.flac
 board/designs/**/*.zip
 # trials: candidates and test renders, never committed (docs/WHERE.md)
 trials/
