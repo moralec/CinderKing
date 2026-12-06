@@ -1,0 +1,35 @@
+[
+ {
+  "id": "chunk-952",
+  "file": "chunk-952.md",
+  "feature": "engine-v2",
+  "integration": false,
+  "title": "core/arena.js (new): newArena and step, the room, Rowan walking, the foe entering and walking to him",
+  "touches": [
+   "core/arena.js"
+  ],
+  "test": "node plans/v2-arena-core/tests/step-952.mjs"
+ },
+ {
+  "id": "chunk-953",
+  "file": "chunk-953.md",
+  "feature": "engine-v2",
+  "integration": false,
+  "title": "core/arena.js: attacks: the swing and the tell (committed when they start), the roll through strike(), the hold, the hit, the round clock, the bold foe",
+  "touches": [
+   "core/arena.js"
+  ],
+  "test": "node plans/v2-arena-core/tests/step-952.mjs && node plans/v2-arena-core/tests/step-953.mjs"
+ },
+ {
+  "id": "chunk-954",
+  "file": "chunk-954.md",
+  "feature": "engine-v2",
+  "integration": false,
+  "title": "core/arena.js: a draught costs a round, Run is a roll (none against a boss), and the end: won, lost or fled",
+  "touches": [
+   "core/arena.js"
+  ],
+  "test": "node plans/v2-arena-core/tests/step-952.mjs && node plans/v2-arena-core/tests/step-953.mjs && node plans/v2-arena-core/tests/step-954.mjs"
+ }
+]

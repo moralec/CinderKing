@@ -1,0 +1,35 @@
+[
+ {
+  "id": "chunk-949",
+  "file": "chunk-949.md",
+  "feature": "engine-v2",
+  "integration": false,
+  "title": "core/battle-rules.js: strike(attacker, defender, dice), one attack as data; act() goes through it",
+  "touches": [
+   "core/battle-rules.js"
+  ],
+  "test": "node plans/v2-fight-dice/tests/step-949.mjs"
+ },
+ {
+  "id": "chunk-950",
+  "file": "chunk-950.md",
+  "feature": "engine-v2",
+  "integration": false,
+  "title": "core/battle-rules.js: fightDice(world), a fight's own dice from one draw of the world's",
+  "touches": [
+   "core/battle-rules.js"
+  ],
+  "test": "node plans/v2-fight-dice/tests/step-949.mjs && node plans/v2-fight-dice/tests/step-950.mjs"
+ },
+ {
+  "id": "chunk-951",
+  "file": "chunk-951.md",
+  "feature": "engine-v2",
+  "integration": false,
+  "title": "systems/battle.js: a fight rolls only its own dice",
+  "touches": [
+   "systems/battle.js"
+  ],
+  "test": "node plans/v2-fight-dice/tests/step-949.mjs && node plans/v2-fight-dice/tests/step-950.mjs && node plans/v2-fight-dice/tests/step-951.mjs"
+ }
+]

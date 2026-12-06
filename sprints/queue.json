@@ -1723,5 +1723,41 @@
   "retries": 0,
   "stop_on_fail": true,
   "start_dir": "/home/moralec/Work/CinderKing/engine"
+ },
+ {
+  "round": "V2FD",
+  "folder": "v2-fight-dice",
+  "steps": [
+   949,
+   950,
+   951
+  ],
+  "needs": [
+   "V2PE"
+  ],
+  "check": "node plans/v2-fight-dice/tests/step-949.mjs && node plans/v2-fight-dice/tests/step-950.mjs && node plans/v2-fight-dice/tests/step-951.mjs",
+  "cap": 120,
+  "theme": "engine-v2",
+  "retries": 0,
+  "stop_on_fail": true,
+  "start_dir": "/home/moralec/Work/CinderKing/engine"
+ },
+ {
+  "round": "V2AC",
+  "folder": "v2-arena-core",
+  "steps": [
+   952,
+   953,
+   954
+  ],
+  "needs": [
+   "V2FD"
+  ],
+  "check": "node plans/v2-arena-core/tests/step-952.mjs && node plans/v2-arena-core/tests/step-953.mjs && node plans/v2-arena-core/tests/step-954.mjs",
+  "cap": 180,
+  "theme": "engine-v2",
+  "retries": 0,
+  "stop_on_fail": true,
+  "start_dir": "/home/moralec/Work/CinderKing/engine"
  }
 ]
