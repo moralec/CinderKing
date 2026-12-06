@@ -248,7 +248,8 @@ export async function start() {
   let engine;
 
   // 5. Create effects subsystem with extras that read engine at call time.
-  fx = createFx(screen, draw, clock, { random: () => engine.rng.next(), sound: (id) => engine.audio.sound(id),
+  // the flashes' timing draws from the looks dice, never the world's (design action-battle, step 955)
+  fx = createFx(screen, draw, clock, { random: () => engine.looks.next(), sound: (id) => engine.audio.sound(id),
     // a flash `at` a spot lights only that spot's box on the screen (step 907; the author, 30 Nov: the storm flashes at the window)
     flashAreas: (f) => {
       const m = engine.map.current(), s = m && m.spots && m.spots[f.at];
@@ -267,6 +268,9 @@ export async function start() {
   // 7. Assemble the full engine (D0).
   engine = {
     config, content, state, clock, rng: makeRng(state.rng), screen, text, draw, fx, input,
+    // the looks dice (design action-battle, step 955): screen flashes and gain specks draw from these, seeded from Math.random at
+    // boot and never saved, so a storm or a pop-up never moves the world's dice (engine.rng) and a seeded play-through repeats
+    looks: makeRng(Math.floor(Math.random() * 2147483647)),
     storage: globalThis.localStorage, ready: false,
     pages: { parts, openTitle, openCredits, openMenu, openJournal, openSave, openItems, openGear,
       openSheet, openShop, openCover, openBook, openBag, openBuy, openSell, openLoot },

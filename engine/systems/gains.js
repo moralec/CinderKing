@@ -28,8 +28,9 @@ export function createGains(engine) {
     return engine.map.toScreen(p.x * TILE + TILE / 2, p.y * TILE);
   }
 
+  // where a speck goes is a look: it draws from the looks dice (main.js, step 955), never from the world's dice
   function rnd() {
-    return engine.rng && typeof engine.rng.next === 'function' ? engine.rng.next() : Math.random();
+    return engine.looks && typeof engine.looks.next === 'function' ? engine.looks.next() : Math.random();
   }
 
   function addSpecks(look, at) {
