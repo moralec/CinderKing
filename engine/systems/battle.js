@@ -14,6 +14,36 @@ import { newFight, act, spoils, fightDice } from '../core/battle-rules.js';
 import { derive, grantXp, outfit } from '../core/hero.js';
 import { add, remove, addGold } from '../core/bag.js';
 
+/**
+ * The end of a fight, shared by the menu battle and the arena (design action-battle, step 959): Rowan's HP written back, the fight
+ * marked seen, and on a win the spoils given (XP, gold, things) from the fight's own dice.
+ * @returns {{gains: Array|null, levels: number}} gains: the pop-ups to show once the screen is closed (null unless won); levels:
+ *   how many levels the XP gave
+ */
+export function settle(engine, { foe, result, hp, dice, seen }) {
+  const state = engine.state, hero = state.hero;
+  hero.hp = hp;
+  markSeen(state, seen);
+  if (result !== 'won') return { gains: null, levels: 0 };
+  const sp = spoils(foe, dice);
+  const levels = grantXp(hero, sp.xp, engine.content.srd.rules);
+  addGold(state, sp.gold);
+  for (const id of sp.items) add(state, id, 1);
+  // the spoils as pop-ups next to Rowan once the fight's screen is closed (step 909), not as lines
+  return { gains: [{ kind: 'xp', n: sp.xp }, { kind: 'gold', n: Math.floor(sp.gold) }, ...sp.items.map((id) => ({ kind: 'item', id }))], levels };
+}
+
+/**
+ * After a fight's screen is taken down (step 959, shared): the HUD back when the map is on top, the gains shown, and a lost fight
+ * handed to the defeat. Resolves with the result once all that is done.
+ */
+export function finish(engine, result, gains) {
+  if (engine.input.top() && engine.input.top().name === 'walk' && engine.hud) engine.hud.show(true);
+  if (gains && engine.gains) engine.gains.show(gains);
+  if (result === 'lost') return engine.defeat.fall().then(() => result);
+  return Promise.resolve(result);
+}
+
 /** Fill a wording's names and numbers. */
 function fill(src, evt) {
   return src
@@ -33,8 +63,17 @@ function wording(rng, lines, kind, evt) {
 
 // A potion is drunk only when it heals by dice: the same rule as pages/items.js (review 6). The Moonpetal Draught is a quest thing
 // of kind 'potion' with no effect; offered here, A on it threw "Cannot read properties of undefined (reading 'heal')".
-function drinkable(item) {
+// Exported for the arena's B menu (design action-battle, step 958), which offers the same draughts.
+export function drinkable(item) {
   return !!item && item.kind === 'potion' && !!item.effect && typeof item.effect.heal === 'string';
+}
+
+/** The draughts in the bag that can be drunk in a fight (one or more held, drinkable), sorted by name: the menu battle's Item list
+ *  and the arena's (step 958). */
+export function potionList(state, items) {
+  return Object.keys(state.bag)
+    .filter((id) => state.bag[id] > 0 && drinkable(items[id]))
+    .sort((a, b) => items[a].name.localeCompare(items[b].name));
 }
 
 /**
@@ -286,7 +325,9 @@ export function createBattle(engine) {
       for (const evt of events) lines.push(...tellEvent(evt));
       if (f.over) {
         resultValue = f.over;
-        lines.push(...resultLines());
+        const end = settle(engine, { foe, result: f.over, hp: f.heroHp, dice, seen: 'fight:' + (opts.id || foeId) });
+        spoilGains = end.gains;
+        lines.push(...resultLines(end.levels));
         // The fight is over: the command menu (panel and Attack / Item / Run) is taken down while the end lines show; only A,
         // which closes the screen, is left. close() destroys the group after, which is safe on handles already destroyed.
         menuList.destroy();
@@ -306,9 +347,7 @@ export function createBattle(engine) {
 
     // Item: the potions that heal, sorted by name, in a list in the log panel; none: a line, not a turn.
     function openPotions() {
-      potions = Object.keys(engine.state.bag)
-        .filter((id) => engine.state.bag[id] > 0 && drinkable(content.items[id]))
-        .sort((a, b) => content.items[a].name.localeCompare(content.items[b].name));
+      potions = potionList(engine.state, content.items);
       if (potions.length === 0) {
         logLabels[0].set(content.texts.battle.none);
         for (let i = 1; i < logLayout.rows; i++) logLabels[i].set('');
@@ -379,20 +418,12 @@ export function createBattle(engine) {
       return true;
     };
 
-    /** The ending lines for the fight's result; on 'won' the spoils are given here, once. */
-    let spoilGains = null;   // set by resultLines on a win, shown by close (step 909)
-    function resultLines() {
+    /** The ending lines for the fight's result (the spoils are given by settle(), step 959). */
+    let spoilGains = null;   // settle()'s gains on a win, shown by close (step 909)
+    function resultLines(levels) {
       const lines = [];
       if (resultValue === 'won') {
-        const sp = spoils(foe, dice);
-        const levels = grantXp(hero, sp.xp, content.srd.rules);
-        addGold(engine.state, sp.gold);
-        for (const id of sp.items) {
-          add(engine.state, id, 1);
-        }
         lines.push(fill(content.texts.battle.won, foeNames));
-        // the spoils as pop-ups next to Rowan once the fight's screen is closed (step 909), not as lines
-        spoilGains = [{kind: 'xp', n: sp.xp}, {kind: 'gold', n: Math.floor(sp.gold)}, ...sp.items.map((id) => ({kind: 'item', id}))];
         if (levels > 0) {
           lines.push(content.texts.level_up.replace('{level}', String(hero.level)));
         }
@@ -405,9 +436,7 @@ export function createBattle(engine) {
 
     /** Close the battle: destroy group, pop mode, maybe call defeat.fall(), resolve. */
     function close() {
-      // Record the fight as seen.
-      markSeen(engine.state, 'fight:' + (opts.id || foeId));
-      // Destroy backdrop rectangles.
+      // (the fight was marked seen by settle(), step 959) Destroy backdrop rectangles.
       for (const h of backdropHandles) { if (h.destroy) h.destroy(); }
       backdropHandles = [];
       // Destroy foe portrait and hero sprite.
@@ -417,19 +446,12 @@ export function createBattle(engine) {
       heroSpriteHandle = null;
       groupHandle.destroy();
       engine.input.pop(mode);
-      if (engine.input.top() && engine.input.top().name === 'walk' && engine.hud) {
-        engine.hud.show(true);
-      }
       activeFlag = false;
       winNow = null;
-      if (spoilGains && engine.gains) engine.gains.show(spoilGains);
+      const gains = spoilGains;
       spoilGains = null;
-      if (resultValue === 'lost') {
-        return engine.defeat.fall().then(() => {
-          fight._resolve(resultValue);
-        });
-      }
-      fight._resolve(resultValue);
+      // the HUD, the gains and a defeat: the shared end (step 959)
+      return finish(engine, resultValue, gains).then((r) => fight._resolve(r));
     }
 
     // Return a promise that stays pending until the fight ends (part 4 resolves it).
