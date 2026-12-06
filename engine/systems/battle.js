@@ -10,7 +10,7 @@ function markSeen(state, id) {
   if (!state.seen.ids.includes(id)) state.seen.ids.push(id);
 }
 
-import { newFight, act, spoils } from '../core/battle-rules.js';
+import { newFight, act, spoils, fightDice } from '../core/battle-rules.js';
 import { derive, grantXp, outfit } from '../core/hero.js';
 import { add, remove, addGold } from '../core/bag.js';
 
@@ -76,6 +76,7 @@ export function createBattle(engine) {
   let foeSpriteHandle = null;
   let heroSpriteHandle = null;
   let winNow = null;     // the open fight's set-up win (win() below); null between fights
+  let dice = null;       // the open fight's own dice (fightDice, step 951); null between fights
 
   async function fight(foeId, opts) {
     opts = opts || {};
@@ -105,10 +106,13 @@ export function createBattle(engine) {
     const hero = engine.state.hero;
     const d = derive(hero, content.items, content.srd.rules);
     const hp = hero.hp !== null ? hero.hp : d.maxHp;
+    // The fight rolls only its own dice, seeded by one draw from the world's (design action-battle, step 951): however long the
+    // fight, the world's dice move by one, so what follows it repeats.
+    dice = fightDice(engine.rng);
     const f = newFight(
       { hp, maxHp: d.maxHp, ac: d.ac, attack: d.attack, damage: d.damage },
       foe,
-      engine.rng,
+      dice,
       { boss: !!opts.boss, as: opts.as }
     );
     const heroName = hero.name || content.cast.hero.name;
@@ -219,7 +223,7 @@ export function createBattle(engine) {
     }
 
     // 5. Tell the start.
-    const startLine = wording(engine.rng, battle.lines.start, 'start',
+    const startLine = wording(dice, battle.lines.start, 'start',
       { heroName, foeName: f.as, FoeName: f.as.charAt(0).toUpperCase() + f.as.slice(1) });
     toldLines.push(startLine);
     shownLines = [startLine];
@@ -243,7 +247,7 @@ export function createBattle(engine) {
           .replace('{ac}', String(isHero ? foe.ac : d.ac)));
         lastRoll = evt.roll;
       }
-      lines.push(wording(engine.rng, battle.lines[evt.kind], evt.kind, Object.assign({ max: d.maxHp }, foeNames, evt)));
+      lines.push(wording(dice, battle.lines[evt.kind], evt.kind, Object.assign({ max: d.maxHp }, foeNames, evt)));
       return lines;
     }
 
@@ -337,7 +341,7 @@ export function createBattle(engine) {
           } else if (action === 'a') {
             const id = potions[listHandle.index()];
             closeList();
-            const heal = engine.rng.roll(content.items[id].effect.heal);
+            const heal = dice.roll(content.items[id].effect.heal);
             remove(engine.state, id, 1);
             turn(act(f, { type: 'item', heal }));
           }
@@ -380,7 +384,7 @@ export function createBattle(engine) {
     function resultLines() {
       const lines = [];
       if (resultValue === 'won') {
-        const sp = spoils(foe, engine.rng);
+        const sp = spoils(foe, dice);
         const levels = grantXp(hero, sp.xp, content.srd.rules);
         addGold(engine.state, sp.gold);
         for (const id of sp.items) {

@@ -78,6 +78,40 @@ function checkHit(d20, bonus, ac) {
 }
 
 /**
+ * One attack, d20 against AC (step 949, design action-battle): the one rule every attack goes through, the menu battle's and the
+ * arena's. Pure: it reads the attacker and the defender, and draws from the dice it is given (int(20), then the damage on a hit).
+ * @param {{bonus: number, damage: string}} attacker
+ * @param {{ac: number}} defender
+ * @param {{int: (n: number) => number, roll: (d: string) => number}} dice
+ * @returns {{d20: number, hit: boolean, crit: boolean, dmg: number}}
+ */
+export function strike(attacker, defender, dice) {
+  if (!Number.isFinite(attacker.bonus)) throw new Error('bad attack bonus: ' + JSON.stringify(attacker.bonus));
+  if (typeof attacker.damage !== 'string') throw new Error('bad attack damage: ' + JSON.stringify(attacker.damage));
+  if (!Number.isFinite(defender.ac)) throw new Error('bad ac: ' + JSON.stringify(defender.ac));
+  var d20 = dice.int(20) + 1;
+  var r = checkHit(d20, attacker.bonus, defender.ac);
+  var dmg = 0;
+  if (r.crit) {
+    dmg = Math.max(1, damageWithCrit(attacker.damage, dice));
+  } else if (r.hit) {
+    dmg = Math.max(1, damageOnce(attacker.damage, dice));
+  }
+  return { d20: d20, hit: r.hit, crit: r.crit, dmg: dmg };
+}
+
+/**
+ * A fight's own dice (step 950, design action-battle): seeded by exactly one draw from the world's dice, so a fight of any
+ * length moves the world's dice by one and what follows it repeats. After core/wander.js, whose wanderers keep their own seeds.
+ * @param {{int: (n: number) => number}} world
+ * @returns {{next:()=>number, int:(n:number)=>number, roll:(dice:string)=>number, chance:(p:number)=>boolean, seed:()=>number}}
+ */
+export function fightDice(world) {
+  if (!world || typeof world.int !== 'function') throw new Error('no world dice for the fight');
+  return makeRng(world.int(2147483647));
+}
+
+/**
  * Start a new fight.
  * @param {{hp: number, maxHp: number, ac: number, attack: number, damage: string}} heroNow
  * @param {{hp: number, ac: number, attacks: Array<{bonus: number, damage: string}>}} foe
@@ -164,20 +198,10 @@ function doAttack(fight) {
   var rng = fight._rng;
 
   // Hero attacks
-  var d20h = rng.int(20) + 1;
-  var hResult = checkHit(d20h, hero.attack, foe.ac);
-
-  var hKind, hDmg;
-  if (hResult.crit) {
-    hKind = 'hero_crit';
-    hDmg = Math.max(1, damageWithCrit(hero.damage, rng));
-  } else if (hResult.hit) {
-    hKind = 'hero_hit';
-    hDmg = Math.max(1, damageOnce(hero.damage, rng));
-  } else {
-    hKind = 'hero_miss';
-    hDmg = 0;
-  }
+  var h = strike({ bonus: hero.attack, damage: hero.damage }, foe, rng);
+  var d20h = h.d20;
+  var hKind = h.crit ? 'hero_crit' : h.hit ? 'hero_hit' : 'hero_miss';
+  var hDmg = h.dmg;
 
   fight.foeHp = Math.max(0, fight.foeHp - hDmg);
   var hEvent = { kind: hKind, roll: d20h, dmg: hDmg, hp: fight.foeHp };
@@ -191,21 +215,10 @@ function doAttack(fight) {
   }
 
   // Foe attacks back
-  var foeAtk = foe.attacks[0];
-  var d20f = rng.int(20) + 1;
-  var fResult = checkHit(d20f, foeAtk.bonus, hero.ac);
-
-  var fKind, fDmg;
-  if (fResult.crit) {
-    fKind = 'foe_crit';
-    fDmg = Math.max(1, damageWithCrit(foeAtk.damage, rng));
-  } else if (fResult.hit) {
-    fKind = 'foe_hit';
-    fDmg = Math.max(1, damageOnce(foeAtk.damage, rng));
-  } else {
-    fKind = 'foe_miss';
-    fDmg = 0;
-  }
+  var f = strike(foe.attacks[0], hero, rng);
+  var d20f = f.d20;
+  var fKind = f.crit ? 'foe_crit' : f.hit ? 'foe_hit' : 'foe_miss';
+  var fDmg = f.dmg;
 
   fight.heroHp = Math.max(0, fight.heroHp - fDmg);
   var fEvent = { kind: fKind, roll: d20f, dmg: fDmg, hp: fight.heroHp };
@@ -279,21 +292,10 @@ function foeAnswer(fight, events) {
   var foe = fight._foe;
   var hero = fight._hero;
   var rng = fight._rng;
-  var foeAtk = foe.attacks[0];
-  var d20f = rng.int(20) + 1;
-  var fResult = checkHit(d20f, foeAtk.bonus, hero.ac);
-
-  var fKind, fDmg;
-  if (fResult.crit) {
-    fKind = 'foe_crit';
-    fDmg = Math.max(1, damageWithCrit(foeAtk.damage, rng));
-  } else if (fResult.hit) {
-    fKind = 'foe_hit';
-    fDmg = Math.max(1, damageOnce(foeAtk.damage, rng));
-  } else {
-    fKind = 'foe_miss';
-    fDmg = 0;
-  }
+  var f = strike(foe.attacks[0], hero, rng);
+  var d20f = f.d20;
+  var fKind = f.crit ? 'foe_crit' : f.hit ? 'foe_hit' : 'foe_miss';
+  var fDmg = f.dmg;
 
   fight.heroHp = Math.max(0, fight.heroHp - fDmg);
   var fEvent = { kind: fKind, roll: d20f, dmg: fDmg, hp: fight.heroHp };
