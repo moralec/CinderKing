@@ -1,0 +1,247 @@
+// systems/arena.js — the arena's screen (design action-battle, piece 5; card V2AS). core/arena.js keeps the rules and the state;
+// this file builds its input from the game's data, draws the fight, turns the frames' time into fixed steps of 1/60 s, reads the
+// keys and draws what each step's events say. The engine names no foe or place: every number and picture is in the game folder
+// (battle.json arena and moves, backdrops.json arenas, layouts.json arena, texts.json battle).
+// What it copies: Solarus's hero and enemy states (free, sword swinging; walk to the hero, attack, recover) as core/arena.js
+// already does; nothing of Solarus's or Tuxemon's code (both GPLv3; the engine is MIT).
+import { newArena, step, canPause, BODY } from '../core/arena.js';
+import { outfit } from '../core/hero.js';
+
+// Time is kept in sixtieths of a microsecond, so one step (1/60 s) is a whole 1 000 000 and frames of 1/60 s and 1/30 s are whole
+// numbers of steps (in whole microseconds a 1/30 s frame, 33 333, falls short of two steps). At most 4 steps run in one frame (a long
+// frame, a stall); the time beyond them is dropped, so the fight never races to catch up.
+const STEP_UNITS = 1000000;
+const MAX_STEPS = 4;
+const SHOW = 7;          // the last steps of a hold (a.hold from 7 down to 1) show the real d20 and the word
+const WALK_EVERY = 8;    // steps between two walk frames
+const BOB_EVERY = 15;    // steps between the two heights of a still portrait
+
+/**
+ * The newArena input for a fight, from the game's data (design action-battle, piece 5). Pure.
+ * spec: {foeId, foe (the SRD monster), hero: {hp, maxHp, ac, attack, damage}, dice, boss, backdrop}.
+ * Both sides take battle.json arena.round; the foe's moves are moves.default with moves[foeId] over it, field by field, without
+ * `frames`; the picture is arenas.bosses[foeId], else arenas[backdrop], else arenas.default.
+ * @returns {{input: object, picture: string, frames: object|null}}
+ */
+export function arenaInput(content, spec) {
+  const A = content.battle.arena, M = content.battle.moves, AR = content.backdrops.arenas;
+  if (!A || !M || !M.default || !AR || !AR.default) {
+    throw new Error('no arena data: battle.json arena and moves.default, backdrops.json arenas.default');
+  }
+  const { frames, ...moves } = { ...M.default, ...(M[spec.foeId] || {}) };
+  const own = (k) => k && k !== 'bosses' && k !== 'note' && AR[k] ? AR[k] : null;
+  const picture = (AR.bosses && AR.bosses[spec.foeId]) || own(spec.backdrop) || AR.default;
+  const input = {
+    room: { ...A.room },
+    hero: { ...spec.hero, moves: { ...A.hero, round: A.round } },
+    foe: { hp: spec.foe.hp, ac: spec.foe.ac, attacks: spec.foe.attacks, moves: { ...moves, round: A.round } },
+    dice: spec.dice,
+    boss: !!spec.boss,
+  };
+  if (A.flee !== undefined) input.flee = A.flee;
+  return { input, picture: picture.picture, frames: frames || null };
+}
+
+/**
+ * createArena(engine) -> {open(spec), update(ms), stepN(n, keys), view(), close()}
+ * open(spec): draws the fight and resolves with 'won', 'lost' or 'fled' when it is over (the screen stays until close()).
+ * update(ms): every frame (main.js), the frame's time: the steps it holds, at most 4. stepN(n, keys): the test hook's stepping.
+ */
+export function createArena(engine) {
+  const content = engine.content, cast = content.cast, L = content.layouts.arena, T = content.texts.battle;
+  const parts = engine.pages.parts;
+  let a = null, done = null, frames = null, foeSize = null, portrait = null;
+  let h = {};             // the handles
+  let log = [], lastRoll = null;
+  let units = 0, press = false, manual = false;
+  let die = null;         // {e: the roll, text: its word, face and label: the two texts}; shown while the roll's hold lasts
+  let floats = [];        // {handle, left, x, y}
+  let drinking = false, moved = 0, last = null;
+
+  const ink = (s) => parseInt(String(s).slice(1), 16);
+  const fs = () => (frames ? 1 : L.foe.scale);
+  // a body's centre is its (x, y) in the room; the room is drawn at the screen's (0, 0), so a room pixel is a screen pixel
+  function heroAt() {
+    const s = L.hero.scale;
+    return [Math.round(a.hero.x - cast.frame.w * s / 2), Math.round(a.hero.y + BODY / 2 - cast.frame.feet * s)];
+  }
+  function foeAt() {
+    const s = fs(), [w, hh] = foeSize, bob = portrait !== null && a.foe.state !== 'dead' ? (Math.floor(a.steps / BOB_EVERY) % 2) * 2 : 0;
+    return [Math.round(a.foe.x - w * s / 2), Math.round(a.foe.y + BODY / 2 - hh * s) - bob];
+  }
+
+  async function open(spec) {
+    if (a) throw new Error('an arena fight is already open');
+    const built = arenaInput(content, spec);
+    a = newArena(built.input);
+    frames = built.frames; log = []; lastRoll = null;
+    units = 0; press = false; manual = false; die = null; floats = []; drinking = false; moved = 0; last = { x: a.hero.x, y: a.hero.y };
+    const layer = L.layer;
+    await engine.screen.loadImage(built.picture, built.picture);
+    h.picture = engine.draw.image(layer, built.picture, 0, 0);
+    // Rowan, in his outfit's sheet, standing towards the foe
+    const sheet = cast.hero.sheets[outfit(engine.state.hero, content.items, cast)];
+    await engine.screen.loadSheet(sheet, sheet, cast.frame.w, cast.frame.h);
+    h.heroSheet = sheet;
+    h.hero = engine.draw.sprite(layer, sheet, cast.frame.stand[a.hero.face], ...heroAt(), { scale: L.hero.scale });
+    // the foe: its frames (battle.json moves.<id>.frames), else its still portrait, bobbing 2 px
+    if (frames) {
+      await engine.screen.loadSheet(frames.sheet, frames.sheet, frames.size[0], frames.size[1]);
+      foeSize = frames.size; portrait = null;
+      h.foe = engine.draw.sprite(layer, frames.sheet, frames.walk[0], ...foeAt());
+    } else {
+      const P = content.battle.portraits, e = P.monsters[spec.foeId];
+      if (!e) throw new Error('no portrait: "' + spec.foeId + '"');
+      await engine.screen.loadSheet(P.sheet, P.sheet, P.size, P.size);
+      foeSize = [P.size, P.size]; portrait = e.frame;
+      h.foe = engine.draw.sprite(layer, P.sheet, e.frame, ...foeAt(), { scale: L.foe.scale });
+    }
+    h.heroBar = parts.bar(engine, L.bars.hero, a.hero.hp, a.hero.maxHp, L.inks.hp, { layer });
+    h.foeBar = parts.bar(engine, L.bars.foe, a.foe.hp, a.foe.maxHp, L.inks.hp, { layer });
+    // named 'battle', as the menu battle's mode is, so what looks for that name keeps working
+    h.mode = { name: 'battle', press(action) { if (action === 'a') press = true; } };
+    engine.input.push(h.mode);
+    return new Promise((resolve) => { done = resolve; });
+  }
+
+  /** The keys of the step that runs now: the arrows held, and A when it was pressed since the last step that ran. */
+  function keysNow() {
+    const d = (k) => !!(engine.input.down && engine.input.down(k));
+    const keys = { dx: (d('right') ? 1 : 0) - (d('left') ? 1 : 0), dy: (d('down') ? 1 : 0) - (d('up') ? 1 : 0), a: press };
+    press = false;
+    return keys;
+  }
+
+  function update(ms) {
+    if (!a || a.over || manual) return;
+    if (!Number.isFinite(ms) || ms < 0) throw new Error('bad frame time: ' + JSON.stringify(ms));
+    units += Math.round(ms * 60000);
+    for (let n = 0; n < MAX_STEPS && units >= STEP_UNITS && !a.over; n++) {
+      units -= STEP_UNITS;
+      one(keysNow());
+    }
+    if (units >= STEP_UNITS) units %= STEP_UNITS;
+  }
+
+  /** The test hook's stepping (design: actions.arenaStep): from the first call on, the frames no longer step this fight. dx and dy
+   *  hold for all n steps; a, drink (a heal) and run apply to the first step only. The events of every step, in order. */
+  function stepN(n, keys) {
+    if (!a) throw new Error('no arena fight is open');
+    if (!Number.isInteger(n) || n < 1) throw new Error('bad step count: ' + JSON.stringify(n));
+    manual = true;
+    const k = keys || {}, all = [];
+    for (let i = 0; i < n && !a.over; i++) {
+      const ks = { dx: k.dx || 0, dy: k.dy || 0 };
+      if (i === 0) { if (k.a) ks.a = true; if (k.drink !== undefined) ks.drink = k.drink; if (k.run) ks.run = true; }
+      all.push(...one(ks));
+    }
+    return all;
+  }
+
+  /** One step: the rules move, then the screen follows the state and the events. */
+  function one(keys) {
+    const ev = step(a, keys);
+    for (const e of ev) told(e);
+    draw();
+    if (a.over && done) { const d = done; done = null; d(a.over); }
+    return ev;
+  }
+
+  function float(text, x, y, colour) {
+    const t = engine.text.write(L.layer, Math.round(x), Math.round(y), text, { ink: colour });
+    floats.push({ handle: t, left: L.float.life, x, y });
+  }
+
+  function told(e) {
+    if (e.kind === 'roll') {
+      lastRoll = e;
+      log.push(`${e.by} d20 ${e.d20} ${e.crit ? 'crit' : e.hit ? 'hit' : 'miss'}${e.hit ? ' ' + e.dmg : ''}`);
+      const on = e.by === 'hero' ? a.foe : a.hero, word = e.crit ? T.crit : e.hit ? T.hit : T.miss;
+      if (die) { die.face.destroy(); die.label.destroy(); }
+      die = { e, text: word,
+        face: engine.text.write(L.layer, Math.round(on.x + L.die.at[0]), Math.round(on.y + L.die.at[1]), '', { ink: L.inks.die }),
+        label: engine.text.write(L.layer, Math.round(on.x + L.label.at[0]), Math.round(on.y + L.label.at[1]), '', { ink: L.inks[e.crit ? 'crit' : e.hit ? 'hit' : 'miss'] }) };
+    } else if (e.kind === 'hurt') {
+      const on = e.who === 'hero' ? a.hero : a.foe;
+      float(String(e.dmg), on.x + L.float.at[0], on.y + L.float.at[1], L.inks[e.crit ? 'crit' : 'dmg']);
+      (e.who === 'hero' ? h.heroBar : h.foeBar).set(e.hp, on.maxHp);
+    } else if (e.kind === 'drink') {
+      drinking = true;
+      float('+' + e.heal, a.hero.x + L.float.at[0], a.hero.y + L.float.at[1], L.inks.heal);
+      h.heroBar.set(e.hp, a.hero.maxHp);
+    } else if (e.kind === 'swing' || e.kind === 'short') {
+      if (h.slash) h.slash.destroy();
+      const [dx, dy] = { up: [0, -1], down: [0, 1], left: [-1, 0], right: [1, 0] }[a.hero.face];
+      const len = L.slash.len, w = dx ? len : 2, hh = dy ? len : 2;
+      const x = a.hero.x + dx * (BODY / 2 + len / 2) - w / 2, y = a.hero.y + dy * (BODY / 2 + len / 2) - hh / 2;
+      h.slash = engine.draw.rect(L.layer, Math.round(x), Math.round(y), w, hh, ink(L.inks.slash), 1);
+    }
+  }
+
+  /** The screen as the state is: positions, frames, blinks, the tell, the tints, the die and the floating numbers. */
+  function draw() {
+    const H = a.hero, F = a.foe;
+    // Rowan: walking frames while he moves, else standing; blinking after a hit
+    const walking = H.x !== last.x || H.y !== last.y;
+    last = { x: H.x, y: H.y };
+    if (walking) moved++;
+    const walk = cast.frame.walk[H.face];
+    h.hero.frame(walking ? walk[Math.floor(moved / WALK_EVERY) % walk.length] : cast.frame.stand[H.face]);
+    h.hero.move(...heroAt());
+    h.hero.show(H.blink === 0 || Math.floor(H.blink / 4) % 2 === 0);
+    // the tint over Rowan: red while he blinks from a hit, blue while he drinks
+    if (H.state !== 'still') drinking = false;
+    const tint = drinking ? L.inks.drink : H.blink > 0 ? L.inks.hurt : null;
+    if (h.tint) { h.tint.destroy(); h.tint = null; }
+    if (tint) {
+      const [x, y] = heroAt(), s = L.hero.scale;
+      h.tint = engine.draw.rect(L.layer, x, y, cast.frame.w * s, cast.frame.h * s, ink(tint), L.tint);
+    }
+    // the slash lasts while he swings
+    if (h.slash && H.state !== 'swing') { h.slash.destroy(); h.slash = null; }
+    // the foe: its frames by state, or the portrait bobbing; blinking after a hit; "!" over it during its tell
+    if (frames) {
+      const list = F.state === 'tell' ? frames.tell : F.blink > 0 ? frames.hurt : frames.walk;
+      h.foe.frame(list[Math.floor(a.steps / WALK_EVERY) % list.length]);
+    }
+    h.foe.move(...foeAt());
+    h.foe.show(F.state !== 'dead' && (F.blink === 0 || Math.floor(F.blink / 4) % 2 === 0));
+    if (F.state === 'tell' && !h.tell) h.tell = engine.text.write(L.layer, Math.round(F.x + L.tell.at[0]), Math.round(F.y + L.tell.at[1]), L.tell.text, { ink: L.inks.tell });
+    if (h.tell) { if (F.state !== 'tell') { h.tell.destroy(); h.tell = null; } else h.tell.move(Math.round(F.x + L.tell.at[0]), Math.round(F.y + L.tell.at[1])); }
+    // the die tumbles over the target during the hold (its faces from the looks dice), then shows the real d20 and the word
+    if (die) {
+      if (a.hold === 0) { die.face.destroy(); die.label.destroy(); die = null; }
+      else if (a.hold > SHOW) {
+        const looks = engine.looks || { int: (n) => Math.floor(Math.random() * n) };
+        die.face.set(String(looks.int(20) + 1));
+      } else { die.face.set(String(die.e.d20)); die.label.set(die.text); }
+    }
+    // floating numbers rise and go
+    for (const f of floats) {
+      f.left--;
+      f.handle.move(Math.round(f.x), Math.round(f.y - L.float.rise * (1 - f.left / L.float.life)));
+      if (f.left <= 0) f.handle.destroy();
+    }
+    floats = floats.filter((f) => f.left > 0);
+  }
+
+  function view() {
+    if (!a) return null;
+    const side = (s) => ({ x: s.x, y: s.y, hp: s.hp, maxHp: s.maxHp, state: s.state });
+    return { steps: a.steps, hold: a.hold, over: a.over, canPause: canPause(a), boss: a.boss,
+      hero: { ...side(a.hero), face: a.hero.face }, foe: { ...side(a.foe), bold: a.foe.bold }, log: [...log], lastRoll };
+  }
+
+  /** Take the screen down (the caller ends the fight: card V2AM). */
+  function close() {
+    if (!a) return;
+    for (const k of Object.keys(h)) if (h[k] && typeof h[k].destroy === 'function') h[k].destroy();
+    if (die) { die.face.destroy(); die.label.destroy(); die = null; }
+    for (const f of floats) f.handle.destroy();
+    floats = [];
+    if (engine.input.top() === h.mode) engine.input.pop(h.mode);
+    h = {}; a = null; done = null;
+  }
+
+  return { open, update, stepN, view, close, active: () => !!a };
+}

@@ -25,6 +25,7 @@ import { createDefeat } from './systems/defeat.js';
 import { createRunner } from './systems/runner.js';
 import { createHud } from './pages/hud.js';
 import { createGains } from './systems/gains.js';
+import { createArena } from './systems/arena.js';
 import { createEmote } from './systems/emote.js';
 import { createVista } from './systems/vista.js';
 import * as parts from './pages/parts.js';
@@ -326,6 +327,18 @@ export async function start() {
   if (engine.content.layouts && engine.content.layouts.gains) {
     engine.gains = createGains(engine);
     everyFrame.push(() => engine.gains.update());
+  }
+  // the arena's screen (design action-battle, step 962): when the game has its look (layouts.json arena), made here and stepped
+  // every frame with the frame's time from the clock; it steps only while a fight is open (systems/battle.js opens it, card V2AM)
+  if (engine.content.layouts && engine.content.layouts.arena) {
+    engine.arena = createArena(engine);
+    let lastFrame = null;
+    everyFrame.push(() => {
+      const now = clock.now();
+      const ms = lastFrame === null ? 0 : now - lastFrame;
+      lastFrame = now;
+      engine.arena.update(ms);
+    });
   }
   // the gold arrow over what A would use (author 28 Nov, mockup B; card V2HA)
   // (a build without the hint's look or without animals, e.g. an older test stage, simply has none)
