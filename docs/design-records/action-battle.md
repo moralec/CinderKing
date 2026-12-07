@@ -104,3 +104,14 @@ mirrored to face Rowan. Rules unchanged; `moves.default.enter` 0.6 s keeps rule 
 - approved-by: operator
 - approved-on: 2026-12-07
 - approval-quote: This is approved
+
+## Addendum B: lunges, keeping apart, hits on the HP bar, pace by speed (approved)
+
+Opened 2026-12-07 after the author played the arena build on the handheld (play notes 10-13): strikes are lunges (the picture
+slides forward and back; no slash bar), the foe walks back after its strike, the two keep `arena.space` apart, hits show on the HP
+bar (no damage float), and a foe's pace is Rowan's round scaled by 30 / its fastest SRD speed (simulated: wolf 74->63%, spider
+94->84%). Addendum: `docs/designs/action-battle/addendum-b-lunge.md`.
+
+- approved-by: operator
+- approved-on: 2026-12-07
+- approval-quote: approved
