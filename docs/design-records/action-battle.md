@@ -115,3 +115,13 @@ bar (no damage float), and a foe's pace is Rowan's round scaled by 30 / its fast
 - approved-by: operator
 - approved-on: 2026-12-07
 - approval-quote: approved
+
+## Addendum C: fight frames for Rowan and every foe (approved)
+
+Opened 2026-12-07 after the author saw the Gemini frame mock-ups ("wow this is perfect!"): every foe gets 7 frames (walk, wind-up,
+attack, recoil) and its own lunge shape (`arc`, `lift`); Rowan gets fight frames (walk, ready, wind-up, slash, hurt, drink). The rules
+do not change. Open point: the roll frames have no use while B opens the menu. Addendum: `docs/designs/action-battle/addendum-c-frames.md`.
+
+- approved-by: operator
+- approved-on: 2026-12-07
+- approval-quote: approved
