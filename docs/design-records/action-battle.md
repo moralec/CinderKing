@@ -95,3 +95,12 @@ test; C0: the garbled comment in chunk-951). Both re-proved fail-then-pass on a 
 | R11 | Old suites expect win/lose and old lastRoll; band without potions | fixed | C7 maps them; autofight never-drink setting |
 | R12 | C1 overview card numbers | fixed | C5/C6 and G1; wolf 94/100 |
 | R13 | Room placement on screen | fixed | picture drawn at (0, 0), room.w x room.h |
+
+## Addendum A: the narrow strip (approved)
+
+Opened 2026-12-07 after the author played the arena preview: a 320 x 64 strip at 2x, both HP panels on top, foes animated and
+mirrored to face Rowan. Rules unchanged; `moves.default.enter` 0.6 s keeps rule 11. Addendum: `docs/designs/action-battle/addendum-strip.md`.
+
+- approved-by: operator
+- approved-on: 2026-12-07
+- approval-quote: This is approved
