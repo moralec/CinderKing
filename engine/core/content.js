@@ -142,9 +142,11 @@ const ARENA_MIN_REACH = 24;   // the smallest reach: a hero pushed 8 px by a blo
  * Addendum B: lunge, room pixels a strike's picture slides forward, more than 0; hpbar {drain, flash}, seconds (drain more than 0,
  * flash 0 or more), with inks.chip and inks.flash as '#rrggbb'.
  * Addendum D: intro {flashes: 0 to 6, flash, bars: seconds}; sounds {moment: an audio.json sounds id}, the moments alert, swing,
- * foe, dice, hit, miss, crit, drink, win, reward, lose; win {blink, fade, pause, fanfare, gap, hold, out: seconds}; roll {at: [dx, dy]
+ * foe, dice, hit, miss, crit, drink, win, reward, lose; win {blink, fade, pause, fanfare, gap, hold, out: seconds; rewards?: {dy: 0 to
+ * 64, scale: 1 to 4, line: 8 to 64, rise: 0 to 32 pixels} with inks xp, gold, text, edge and texts battle.reward xp, gold ({n}) and
+ * item ({name})}; roll {at: [dx, dy]
  * screen pixels from the target, scale: 1 to 4, face_scale?: 1 to 4, and picture {sheet, size [w, h], tumble, face, nat20?: frame
- * lists, face_at, nat20_at?: [x, y] inside it} or size: pixels 8 to 64} with inks face, number, nat20, text, total, ac and texts battle.ac;
+ * lists, face_at, nat20_at?: [x, y] inside it} or size: pixels 8 to 64} beats?: {land, bonus, total, word}: parts of the hold, in that order, below 1} with inks face, number, nat20, text, total, ac and texts battle.ac;
  * word {at: [x, y], scale: 1 to 8, life: seconds, grow: seconds} with inks edge, hit, miss, crit; shake {px: 1 to 8, time: seconds}.
  */
 function _checkArenaLayout(layouts, file, audio, texts) {
@@ -204,12 +206,36 @@ function _checkArenaLayout(layouts, file, audio, texts) {
   if (L.win !== undefined) {
     object(L.win, 'arena.win');
     for (const k of ['blink', 'fade', 'pause', 'fanfare', 'gap', 'hold', 'out']) secs(L.win[k], 'arena.win.' + k, 0);
+    const R = L.win.rewards;
+    if (R !== undefined) {
+      object(R, 'arena.win.rewards');
+      whole(R.dy, 'arena.win.rewards.dy', 0, 64);
+      whole(R.scale, 'arena.win.rewards.scale', 1, 4);
+      whole(R.line, 'arena.win.rewards.line', 8, 64);
+      whole(R.rise, 'arena.win.rewards.rise', 0, 32);
+      inks(['xp', 'gold', 'text', 'edge'], 'win.rewards');
+      const TR = texts && texts.battle && texts.battle.reward;
+      for (const [k, slot] of [['xp', '{n}'], ['gold', '{n}'], ['item', '{name}']]) {
+        const v = TR && TR[k];
+        if (typeof v !== 'string' || !v.includes(slot)) throw bad('texts battle.reward.' + k, v, `must be words with ${slot} in them (arena.win.rewards needs it)`);
+      }
+    }
   }
   if (L.roll !== undefined) {
     object(L.roll, 'arena.roll');
     if (!Array.isArray(L.roll.at) || L.roll.at.length !== 2 || !L.roll.at.every((n) => typeof n === 'number' && Number.isFinite(n))) throw bad('arena.roll.at', L.roll.at, 'must be [dx, dy] in screen pixels');
     whole(L.roll.scale, 'arena.roll.scale', 1, 4);
     if (L.roll.face_scale !== undefined) whole(L.roll.face_scale, 'arena.roll.face_scale', 1, 4);
+    const BT = L.roll.beats;
+    if (BT !== undefined) {
+      object(BT, 'arena.roll.beats');
+      let last = 0;
+      for (const k of ['land', 'bonus', 'total', 'word']) {
+        const v = BT[k];
+        if (typeof v !== 'number' || !(v >= last && v < 1)) throw bad('arena.roll.beats.' + k, v, `must be a part of the hold from ${last} to below 1, in the order land, bonus, total, word`);
+        last = v;
+      }
+    }
     const P = L.roll.picture;
     if (P === undefined) whole(L.roll.size, 'arena.roll.size', 8, 64);
     else {
