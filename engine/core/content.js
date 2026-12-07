@@ -194,6 +194,20 @@ function _checkArena(game, battle, battlePath, backdrops, backdropsPath) {
     if (typeof v !== 'number' || !Number.isFinite(v) || v < lo || v > hi) throw bad(file, field, v, what);
     return v;
   };
+  // a set of frames in one sheet (addendum A; addendum C: the foe's strike and recoil, Rowan's own): sheet, size [w, h], the
+  // lists `need` (each a non-empty list of frame numbers) and `may` (the same when there), faces "left" or "right" when there
+  const frameSet = (v, at, need, may) => {
+    const F = obj(v, battlePath, at);
+    if (typeof F.sheet !== 'string' || !F.sheet) throw bad(battlePath, at + '.sheet', F.sheet, 'must be a picture path');
+    if (!Array.isArray(F.size) || F.size.length !== 2 || !F.size.every((n) => Number.isInteger(n) && n > 0)) throw bad(battlePath, at + '.size', F.size, 'must be [w, h] in whole pixels');
+    for (const k of [...need, ...may]) {
+      const list = F[k];
+      if (list === undefined && may.includes(k)) continue;
+      if (!Array.isArray(list) || !list.length || !list.every((n) => Number.isInteger(n) && n >= 0)) throw bad(battlePath, `${at}.${k}`, list, 'must be a list of frame numbers');
+    }
+    // the way the frames are drawn: the arena mirrors them to face the other side (addendum A, step 967)
+    if (F.faces !== undefined && F.faces !== 'left' && F.faces !== 'right') throw bad(battlePath, at + '.faces', F.faces, 'must be "left" or "right"');
+  };
   const B = battle || {};
 
   // battle.json arena: the round, the chance to run, the room and the hero's moves
@@ -216,6 +230,8 @@ function _checkArena(game, battle, battlePath, backdrops, backdropsPath) {
     num(H.swing, battlePath, 'arena.hero.swing', Number.MIN_VALUE, Infinity, 'must be a number of seconds, more than 0');
     // addendum B: Rowan's speed rating (feet), which sets each foe's pace; the least distance between the two bodies
     if (H.feet !== undefined) num(H.feet, battlePath, 'arena.hero.feet', Number.MIN_VALUE, Infinity, 'must be a speed in feet, more than 0');
+    // Rowan's own fight frames (addendum C): ready, walk, wind-up, slash, hurt, drink
+    if (H.frames !== undefined) frameSet(H.frames, 'arena.hero.frames', ['stand', 'walk', 'wind', 'strike', 'hurt', 'drink'], []);
     if (A.space !== undefined && (num(A.space, battlePath, 'arena.space', 12, Infinity, 'must be a number of pixels, at least 12') >= H.reach)) {
       throw bad(battlePath, 'arena.space', A.space, `must be less than arena.hero.reach (${H.reach}), so Rowan can reach a foe that has come up to him`);
     }
@@ -241,16 +257,13 @@ function _checkArena(game, battle, battlePath, backdrops, backdropsPath) {
       for (const k of ['enter', 'tell', 'recover', 'bold']) field(k, Number.MIN_VALUE, 'must be a number of seconds, more than 0');
       // a foe's own time between strikes (addendum B): it wins over the pace from its speed
       if (m.round !== undefined) num(m.round, battlePath, `${at}.round`, Number.MIN_VALUE, Infinity, 'must be a number of seconds, more than 0');
-      if (m.frames !== undefined) {
-        const F = obj(m.frames, battlePath, at + '.frames');
-        if (typeof F.sheet !== 'string' || !F.sheet) throw bad(battlePath, at + '.frames.sheet', F.sheet, 'must be a picture path');
-        if (!Array.isArray(F.size) || F.size.length !== 2 || !F.size.every((n) => Number.isInteger(n) && n > 0)) throw bad(battlePath, at + '.frames.size', F.size, 'must be [w, h] in whole pixels');
-        for (const k of ['walk', 'tell', 'hurt']) {
-          const list = F[k];
-          if (!Array.isArray(list) || !list.length || !list.every((n) => Number.isInteger(n) && n >= 0)) throw bad(battlePath, `${at}.frames.${k}`, list, 'must be a list of frame numbers');
-        }
-        // the way the frames are drawn: the arena mirrors them to face Rowan (addendum A, step 967)
-        if (F.faces !== undefined && F.faces !== 'left' && F.faces !== 'right') throw bad(battlePath, at + '.frames.faces', F.faces, 'must be "left" or "right"');
+      if (m.frames !== undefined) frameSet(m.frames, at + '.frames', ['walk', 'tell', 'hurt'], ['strike', 'recoil']);
+      // the shape of its lunge (addendum C): arc, how high the picture rises on the way (below 0: it dips); lift, how far above
+      // the ground it is always drawn (a flyer); room pixels, each 0 when left out
+      if (m.lunge !== undefined) {
+        const G = obj(m.lunge, battlePath, at + '.lunge');
+        if (G.arc !== undefined) num(G.arc, battlePath, at + '.lunge.arc', -Infinity, Infinity, 'must be a number of pixels');
+        if (G.lift !== undefined) num(G.lift, battlePath, at + '.lunge.lift', 0, Infinity, 'must be a number of pixels, 0 or more');
       }
     }
   }
