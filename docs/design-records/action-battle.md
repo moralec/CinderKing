@@ -125,3 +125,14 @@ do not change. Open point: the roll frames have no use while B opens the menu. A
 - approved-by: operator
 - approved-on: 2026-12-07
 - approval-quote: approved
+
+## Addendum D: the warning, sounds, big words, the dice in full, a pause and a reward at the win (approved)
+
+Opened 2026-12-07 after play notes 14-19 and the mock-up (https://claude.ai/artifact/3PQWmpf6hCav1BFDzkqV5i; the author: "This is
+GREAT> Approved"): a flash and warning sound before the arena, the roll shown in full (d20, bonus, total, AC) over a 1.1 s hold, big
+Hit!/Miss!/Critical!, eleven synthesized sounds, and at a win a pause, a fanfare and the gains over Rowan in the arena. The odds do
+not change. The roll display: Sum, the hold 1.1 s (the author's approval below covers both, as recommended). Addendum: `docs/designs/action-battle/addendum-d-feel.md`.
+
+- approved-by: operator
+- approved-on: 2026-12-07
+- approval-quote: approved
