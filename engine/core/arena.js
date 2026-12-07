@@ -10,7 +10,7 @@ import { strike } from './battle-rules.js';
 
 /** One step of the arena, in seconds. */
 export const STEP = 1 / 60;
-/** Steps the arena holds still while a die tumbles (0.32 s). */
+/** Steps the arena holds still while a die tumbles (0.32 s), unless the input's hold says otherwise (addendum D). */
 export const HOLD = 19;
 /** Two bodies never come closer than this, in pixels (the least `space` a game can set). */
 export const BODY = 12;
@@ -54,8 +54,9 @@ function faceOf(dx, dy) {
  * @param {{room: {w: number, h: number, wall: number, hero: number[], foe: number[]},
  *   hero: {hp: number, maxHp: number, ac: number, attack: number, damage: string, moves: {speed: number, reach: number, swing: number, round: number}},
  *   foe: {hp: number, ac: number, attacks: Array<{bonus: number, damage: string}>, moves: {speed: number, reach: number, enter: number, tell: number, recover: number, round: number, bold: number}},
- *   dice: {int: Function, roll: Function, next: Function}, boss?: boolean, flee?: number, space?: number}} o
+ *   dice: {int: Function, roll: Function, next: Function}, boss?: boolean, flee?: number, space?: number, hold?: number}} o
  *   space: the least distance between the two bodies' centres, in pixels (addendum B); left out, BODY.
+ *   hold: the steps a roll holds the fight still, a whole number, at least HOLD (addendum D); left out, HOLD.
  */
 export function newArena(o) {
   const room = o && o.room;
@@ -80,6 +81,9 @@ export function newArena(o) {
   if (!Number.isFinite(flee) || flee < 0 || flee > 1) throw new Error('bad flee: ' + JSON.stringify(flee));
   const space = o.space === undefined ? BODY : o.space;
   if (!Number.isFinite(space) || space < BODY) throw new Error('bad space: ' + JSON.stringify(o.space));
+  // the hold (addendum D): a whole number of steps, at least HOLD; left out, HOLD
+  const hold = o.hold === undefined ? HOLD : o.hold;
+  if (!Number.isInteger(hold) || hold < HOLD) throw new Error('bad hold: ' + JSON.stringify(o.hold));
   const hp = spot(room.hero, room, 'arena room hero'), fp = spot(room.foe, room, 'arena room foe');
   // shared reach: both sides use the longer reach, so whenever Rowan can hit the foe, the foe can hit him (no hit-and-step-back)
   const reach = Math.max(H.moves.reach, F.moves.reach);
@@ -92,7 +96,7 @@ export function newArena(o) {
     x: fp.x, y: fp.y, state: 'enter', hp: F.hp, maxHp: F.hp, ac: F.ac, attack: { bonus: atk.bonus, damage: atk.damage },
     moves: { ...F.moves, reach }, round: 0, left: ticks(F.moves.enter), bold: false, blink: 0, push: null
   };
-  return { room: { ...room }, hero, foe, dice, boss: !!o.boss, flee, space, steps: 0, hold: 0, quiet: 0, pending: null, over: null };
+  return { room: { ...room }, hero, foe, dice, boss: !!o.boss, flee, space, holdLen: hold, steps: 0, hold: 0, quiet: 0, pending: null, over: null };
 }
 
 /** Whether the B menu may open now: not during a foe's tell, a hold, Rowan's swing or drink, or after the end. */
@@ -104,7 +108,7 @@ function roll(a, by, ev) {
   const h = a.hero, f = a.foe;
   const r = by === 'hero' ? strike({ bonus: h.attack, damage: h.damage }, f, a.dice) : strike(f.attack, h, a.dice);
   a.pending = { by, hit: r.hit, crit: r.crit, dmg: r.dmg };
-  a.hold = HOLD;
+  a.hold = a.holdLen;
   a.quiet = 0;
   ev.push({ kind: 'roll', by, d20: r.d20, hit: r.hit, crit: r.crit, dmg: r.dmg });
 }

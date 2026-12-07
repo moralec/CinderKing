@@ -474,7 +474,8 @@ export function createBattle(engine) {
   /**
    * An arena fight (design action-battle, step 964): engine.arena (systems/arena.js) plays it; at its end the shared end, as the
    * menu battle's: Rowan's HP written back, the fight seen, the spoils (settle), then the screen closed, the gains, a defeat (finish).
-   * The won and fled lines are dropped (the fade says it); a level-up's line is told after the gains.
+   * The won and fled lines are dropped (the fade says it); a level-up's line is told after the gains. Addendum D: a won fight
+   * first plays the arena's reward (the gains shown there, so not on the map), and fades in again if that left the screen black.
    */
   async function arenaFight(foe, foeId, opts, heroNums) {
     if (!engine.arena) throw new Error('battle is "arena" but the game has no arena screen (layouts.json arena)');
@@ -488,10 +489,13 @@ export function createBattle(engine) {
     toldLines = arenaView.log;
     lastRoll = arenaView.lastRoll;
     const end = settle(engine, { foe, result, hp: arenaView.hero.hp, dice, seen: 'fight:' + (opts.id || foeId) });
+    // addendum D: a win's show in the arena (the gains over Rowan there, then a fade to black); the gains are not shown again
+    const shown = result === 'won' && engine.arena.reward ? await engine.arena.reward(end.gains) : false;
     engine.arena.close();
     activeFlag = false;
     winNow = null;
-    const r = await finish(engine, result, end.gains);
+    if (shown && engine.fx && engine.fx.isBlack()) await engine.fx.fade('in');
+    const r = await finish(engine, result, shown ? null : end.gains);
     if (end.levels > 0) await engine.talk.say([content.texts.level_up.replace('{level}', String(engine.state.hero.level))]);
     return r;
   }

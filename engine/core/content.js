@@ -81,7 +81,7 @@ async function loadContent(getJson, opts) {
   // 4a. The arena's fields (design action-battle, step 956): game.json battle, battle.json arena and moves, backdrops.json arenas
   _checkArena(game, got.battle, f.battle, got.backdrops, f.backdrops);
   // the arena's place on the screen (addendum A, step 967): layouts.json arena at, zoom, picture_at and panels, when given
-  _checkArenaLayout(got.layouts, f.layouts);
+  _checkArenaLayout(got.layouts, f.layouts, got.audio, got.texts);
 
   // 4b. The schema check (step 931): each pack before the merge, so a warning names its pack file
   let warnings = null;
@@ -141,8 +141,13 @@ const ARENA_MIN_REACH = 24;   // the smallest reach: a hero pushed 8 px by a blo
  * at, picture_at: [x, y] screen pixels; zoom: a whole number 1 to 4; panels.hero {panel, name, hp}, panels.foe {panel, name}.
  * Addendum B: lunge, room pixels a strike's picture slides forward, more than 0; hpbar {drain, flash}, seconds (drain more than 0,
  * flash 0 or more), with inks.chip and inks.flash as '#rrggbb'.
+ * Addendum D: intro {flashes: 0 to 6, flash, bars: seconds}; sounds {moment: an audio.json sounds id}, the moments alert, swing,
+ * foe, dice, hit, miss, crit, drink, win, reward, lose; win {blink, fade, pause, fanfare, gap, hold, out: seconds}; roll {at: [dx, dy]
+ * screen pixels from the target, scale: 1 to 4, face_scale?: 1 to 4, and picture {sheet, size [w, h], tumble, face, nat20?: frame
+ * lists, face_at, nat20_at?: [x, y] inside it} or size: pixels 8 to 64} with inks face, number, nat20, text, total, ac and texts battle.ac;
+ * word {at: [x, y], scale: 1 to 8, life: seconds, grow: seconds} with inks edge, hit, miss, crit; shake {px: 1 to 8, time: seconds}.
  */
-function _checkArenaLayout(layouts, file) {
+function _checkArenaLayout(layouts, file, audio, texts) {
   const L = layouts && layouts.arena;
   if (L === undefined || L === null) return;
   const bad = (field, v, what) => ContentError(`${file}: ${field} is ${JSON.stringify(v)}, ${what}`, file, field);
@@ -165,6 +170,79 @@ function _checkArenaLayout(layouts, file) {
       const v = L.inks && L.inks[k];
       if (typeof v !== 'string' || !/^#[0-9a-fA-F]{6}$/.test(v)) throw bad('arena.inks.' + k, v, "must be a colour '#rrggbb' (arena.hpbar needs it)");
     }
+  }
+  // addendum D
+  const secs = (v, field, lo) => {
+    if (!(typeof v === 'number' && Number.isFinite(v) && v >= lo && v <= 10)) throw bad(field, v, `must be a number of seconds, ${lo > 0 ? 'more than 0' : '0 or more'} and at most 10`);
+  };
+  const whole = (v, field, lo, hi) => {
+    if (!(Number.isInteger(v) && v >= lo && v <= hi)) throw bad(field, v, `must be a whole number from ${lo} to ${hi}`);
+  };
+  const object = (v, field) => { if (!v || typeof v !== 'object' || Array.isArray(v)) throw bad(field, v, 'must be an object'); };
+  const inks = (keys, why) => {
+    for (const k of keys) {
+      const v = L.inks && L.inks[k];
+      if (typeof v !== 'string' || !/^#[0-9a-fA-F]{6}$/.test(v)) throw bad('arena.inks.' + k, v, `must be a colour '#rrggbb' (arena.${why} needs it)`);
+    }
+  };
+  if (L.intro !== undefined) {
+    object(L.intro, 'arena.intro');
+    whole(L.intro.flashes, 'arena.intro.flashes', 0, 6);
+    secs(L.intro.flash, 'arena.intro.flash', 0.01);
+    secs(L.intro.bars, 'arena.intro.bars', 0.01);
+  }
+  if (L.sounds !== undefined) {
+    object(L.sounds, 'arena.sounds');
+    const moments = ['alert', 'swing', 'foe', 'dice', 'hit', 'miss', 'crit', 'drink', 'win', 'reward', 'lose'];
+    const have = (audio && audio.sounds) || {};
+    for (const [k, v] of Object.entries(L.sounds)) {
+      if (k === 'note') continue;
+      if (!moments.includes(k)) throw bad('arena.sounds.' + k, v, 'is not a moment of the arena: ' + moments.join(', '));
+      if (typeof v !== 'string' || !Object.prototype.hasOwnProperty.call(have, v)) throw bad('arena.sounds.' + k, v, 'must name a sound in audio.json sounds');
+    }
+  }
+  if (L.win !== undefined) {
+    object(L.win, 'arena.win');
+    for (const k of ['blink', 'fade', 'pause', 'fanfare', 'gap', 'hold', 'out']) secs(L.win[k], 'arena.win.' + k, 0);
+  }
+  if (L.roll !== undefined) {
+    object(L.roll, 'arena.roll');
+    if (!Array.isArray(L.roll.at) || L.roll.at.length !== 2 || !L.roll.at.every((n) => typeof n === 'number' && Number.isFinite(n))) throw bad('arena.roll.at', L.roll.at, 'must be [dx, dy] in screen pixels');
+    whole(L.roll.scale, 'arena.roll.scale', 1, 4);
+    if (L.roll.face_scale !== undefined) whole(L.roll.face_scale, 'arena.roll.face_scale', 1, 4);
+    const P = L.roll.picture;
+    if (P === undefined) whole(L.roll.size, 'arena.roll.size', 8, 64);
+    else {
+      object(P, 'arena.roll.picture');
+      if (typeof P.sheet !== 'string' || !P.sheet) throw bad('arena.roll.picture.sheet', P.sheet, 'must be the path of a picture');
+      if (!Array.isArray(P.size) || P.size.length !== 2 || !P.size.every((v) => Number.isInteger(v) && v >= 8 && v <= 96)) throw bad('arena.roll.picture.size', P.size, 'must be [w, h], whole pixels from 8 to 96');
+      for (const f of ['tumble', 'face', 'nat20']) {
+        const v = P[f];
+        if (v === undefined && f === 'nat20') continue;
+        if (!Array.isArray(v) || v.length === 0 || !v.every((i) => Number.isInteger(i) && i >= 0)) throw bad('arena.roll.picture.' + f, v, 'must be a list of frame numbers, 0 or more');
+      }
+      for (const f of ['face_at', 'nat20_at']) {
+        const v = P[f];
+        if (v === undefined && f === 'nat20_at') continue;
+        if (!Array.isArray(v) || v.length !== 2 || !v.every((n) => Number.isInteger(n) && n >= 0) || v[0] > P.size[0] || v[1] > P.size[1]) throw bad('arena.roll.picture.' + f, v, `must be [x, y], whole pixels inside the picture (${P.size[0]} x ${P.size[1]})`);
+      }
+    }
+    inks(['face', 'number', 'nat20', 'text', 'total', 'ac'], 'roll');
+    const ac = texts && texts.battle && texts.battle.ac;
+    if (typeof ac !== 'string' || !ac.includes('{ac}')) throw bad('texts battle.ac', ac, 'must be words with {ac} in them (arena.roll needs it)');
+  }
+  if (L.word !== undefined) {
+    object(L.word, 'arena.word');
+    spot(L.word.at, 'arena.word.at');
+    whole(L.word.scale, 'arena.word.scale', 1, 8);
+    secs(L.word.life, 'arena.word.life', 0.01);
+    if (L.word.grow !== undefined) secs(L.word.grow, 'arena.word.grow', 0);
+    inks(['edge', 'hit', 'miss', 'crit'], 'word');
+  }
+  if (L.shake !== undefined) {
+    object(L.shake, 'arena.shake');
+    whole(L.shake.px, 'arena.shake.px', 1, 8);
+    secs(L.shake.time, 'arena.shake.time', 0.01);
   }
   if (L.panels !== undefined) {
     if (!L.panels || typeof L.panels !== 'object' || Array.isArray(L.panels)) throw bad('arena.panels', L.panels, 'must be an object');
@@ -232,6 +310,8 @@ function _checkArena(game, battle, battlePath, backdrops, backdropsPath) {
     if (H.feet !== undefined) num(H.feet, battlePath, 'arena.hero.feet', Number.MIN_VALUE, Infinity, 'must be a speed in feet, more than 0');
     // Rowan's own fight frames (addendum C): ready, walk, wind-up, slash, hurt, drink
     if (H.frames !== undefined) frameSet(H.frames, 'arena.hero.frames', ['stand', 'walk', 'wind', 'strike', 'hurt', 'drink'], []);
+    // the roll's hold (addendum D): seconds, at least HOLD's 0.32 and at most 3
+    if (A.hold !== undefined) num(A.hold, battlePath, 'arena.hold', 0.32, 3, 'must be a number of seconds from 0.32 to 3');
     if (A.space !== undefined && (num(A.space, battlePath, 'arena.space', 12, Infinity, 'must be a number of pixels, at least 12') >= H.reach)) {
       throw bad(battlePath, 'arena.space', A.space, `must be less than arena.hero.reach (${H.reach}), so Rowan can reach a foe that has come up to him`);
     }
