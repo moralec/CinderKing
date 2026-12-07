@@ -120,14 +120,15 @@ export function createArena(engine) {
     // the HP panels (layouts.arena.panels, addendum A): Rowan's name and HP numbers, the foe's name; under the bars
     foeName = (spec.foe && spec.foe.name) || spec.foeId;
     const PN = L.panels || {};
+    // the panels' words in layouts.arena.inks.text (the pages' own ink is made for their light panels)
     if (PN.hero) {
       h.heroPanel = parts.panel(engine, PN.hero.panel, { layer });
-      h.heroName = parts.label(engine, PN.hero.name, cast.hero.name, { layer });
-      h.heroHp = parts.label(engine, PN.hero.hp, `${a.hero.hp}/${a.hero.maxHp}`, { layer, right: true });
+      h.heroName = parts.label(engine, PN.hero.name, cast.hero.name, { layer, ink: L.inks.text });
+      h.heroHp = parts.label(engine, PN.hero.hp, `${a.hero.hp}/${a.hero.maxHp}`, { layer, right: true, ink: L.inks.text });
     }
     if (PN.foe) {
       h.foePanel = parts.panel(engine, PN.foe.panel, { layer });
-      h.foeName = parts.label(engine, PN.foe.name, foeName, { layer });
+      h.foeName = parts.label(engine, PN.foe.name, foeName, { layer, ink: L.inks.text });
     }
     h.heroBar = parts.bar(engine, L.bars.hero, a.hero.hp, a.hero.maxHp, L.inks.hp, { layer });
     h.foeBar = parts.bar(engine, L.bars.foe, a.foe.hp, a.foe.maxHp, L.inks.hp, { layer });
@@ -209,7 +210,8 @@ export function createArena(engine) {
   }
 
   function update(ms) {
-    if (!a || a.over || manual || helping || menu) return;
+    // nothing steps until open() has drawn the fight (h.mode is pushed last): its pictures load over several frames
+    if (!a || !h.mode || a.over || manual || helping || menu) return;
     if (!Number.isFinite(ms) || ms < 0) throw new Error('bad frame time: ' + JSON.stringify(ms));
     units += Math.round(ms * 60000);
     for (let n = 0; n < MAX_STEPS && units >= STEP_UNITS && !a.over; n++) {
@@ -225,6 +227,7 @@ export function createArena(engine) {
    *  everything throws while the (i) help or the B menu is open. The events of every step, in order. */
   function stepN(n, keys) {
     if (!a) throw new Error('no arena fight is open');
+    if (!h.mode) throw new Error('the arena fight is still opening');
     if (!Number.isInteger(n) || n < 1) throw new Error('bad step count: ' + JSON.stringify(n));
     if (helping) throw new Error('the (i) help is open');
     if (menu) throw new Error('the B menu is open');
@@ -334,7 +337,6 @@ export function createArena(engine) {
         const looks = engine.looks || { int: (n) => Math.floor(Math.random() * n) };
         die.face.set(String(looks.int(20) + 1));
       } else { die.face.set(String(die.e.d20)); die.label.set(die.text); }
-      if (frames && foeFlip() !== h.foe.flipped) h.foe.flip(foeFlip());
     }
     // floating numbers rise and go
     for (const f of floats) {
