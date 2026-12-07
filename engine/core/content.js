@@ -80,6 +80,8 @@ async function loadContent(getJson, opts) {
 
   // 4a. The arena's fields (design action-battle, step 956): game.json battle, battle.json arena and moves, backdrops.json arenas
   _checkArena(game, got.battle, f.battle, got.backdrops, f.backdrops);
+  // the arena's place on the screen (addendum A, step 967): layouts.json arena at, zoom, picture_at and panels, when given
+  _checkArenaLayout(got.layouts, f.layouts);
 
   // 4b. The schema check (step 931): each pack before the merge, so a warning names its pack file
   let warnings = null;
@@ -132,6 +134,37 @@ async function loadContent(getJson, opts) {
 // The arena's numbers (design action-battle, "Data"): checked whenever they are there, required when game.json says
 // "battle": "arena". Each failure is a ContentError naming the field. Lengths are pixels, times seconds, speeds pixels a second.
 const ARENA_MIN_REACH = 24;   // the smallest reach: a hero pushed 8 px by a blow stays in reach of the foe that struck him (rule 10)
+
+/**
+ * layouts.json arena's placement (design action-battle, addendum A): each field is checked when it is there (none is required;
+ * left out, the room is drawn at the screen's top left, 1 screen pixel a room pixel, the picture where the room is, no panels).
+ * at, picture_at: [x, y] screen pixels; zoom: a whole number 1 to 4; panels.hero {panel, name, hp}, panels.foe {panel, name}.
+ */
+function _checkArenaLayout(layouts, file) {
+  const L = layouts && layouts.arena;
+  if (L === undefined || L === null) return;
+  const bad = (field, v, what) => ContentError(`${file}: ${field} is ${JSON.stringify(v)}, ${what}`, file, field);
+  const spot = (v, field) => {
+    if (!Array.isArray(v) || v.length !== 2 || !v.every((n) => typeof n === 'number' && Number.isFinite(n) && n >= 0)) throw bad(field, v, 'must be [x, y] in screen pixels, 0 or more');
+  };
+  const rect = (v, field) => {
+    if (!Array.isArray(v) || v.length !== 4 || !v.every((n) => typeof n === 'number' && Number.isFinite(n) && n >= 0) || v[2] < 1 || v[3] < 1) throw bad(field, v, 'must be [x, y, w, h] in screen pixels, w and h at least 1');
+  };
+  if (L.at !== undefined) spot(L.at, 'arena.at');
+  if (L.picture_at !== undefined) spot(L.picture_at, 'arena.picture_at');
+  if (L.zoom !== undefined && !(Number.isInteger(L.zoom) && L.zoom >= 1 && L.zoom <= 4)) throw bad('arena.zoom', L.zoom, 'must be a whole number from 1 to 4');
+  if (L.panels !== undefined) {
+    if (!L.panels || typeof L.panels !== 'object' || Array.isArray(L.panels)) throw bad('arena.panels', L.panels, 'must be an object');
+    for (const side of ['hero', 'foe']) {
+      const P = L.panels[side];
+      if (P === undefined) continue;
+      if (!P || typeof P !== 'object' || Array.isArray(P)) throw bad('arena.panels.' + side, P, 'must be an object');
+      rect(P.panel, `arena.panels.${side}.panel`);
+      spot(P.name, `arena.panels.${side}.name`);
+      if (side === 'hero') spot(P.hp, 'arena.panels.hero.hp');
+    }
+  }
+}
 
 function _checkArena(game, battle, battlePath, backdrops, backdropsPath) {
   const mode = game.battle === undefined ? 'menu' : game.battle;
@@ -196,6 +229,8 @@ function _checkArena(game, battle, battlePath, backdrops, backdropsPath) {
           const list = F[k];
           if (!Array.isArray(list) || !list.length || !list.every((n) => Number.isInteger(n) && n >= 0)) throw bad(battlePath, `${at}.frames.${k}`, list, 'must be a list of frame numbers');
         }
+        // the way the frames are drawn: the arena mirrors them to face Rowan (addendum A, step 967)
+        if (F.faces !== undefined && F.faces !== 'left' && F.faces !== 'right') throw bad(battlePath, at + '.frames.faces', F.faces, 'must be "left" or "right"');
       }
     }
   }
