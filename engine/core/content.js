@@ -139,6 +139,8 @@ const ARENA_MIN_REACH = 24;   // the smallest reach: a hero pushed 8 px by a blo
  * layouts.json arena's placement (design action-battle, addendum A): each field is checked when it is there (none is required;
  * left out, the room is drawn at the screen's top left, 1 screen pixel a room pixel, the picture where the room is, no panels).
  * at, picture_at: [x, y] screen pixels; zoom: a whole number 1 to 4; panels.hero {panel, name, hp}, panels.foe {panel, name}.
+ * Addendum B: lunge, room pixels a strike's picture slides forward, more than 0; hpbar {drain, flash}, seconds (drain more than 0,
+ * flash 0 or more), with inks.chip and inks.flash as '#rrggbb'.
  */
 function _checkArenaLayout(layouts, file) {
   const L = layouts && layouts.arena;
@@ -153,6 +155,17 @@ function _checkArenaLayout(layouts, file) {
   if (L.at !== undefined) spot(L.at, 'arena.at');
   if (L.picture_at !== undefined) spot(L.picture_at, 'arena.picture_at');
   if (L.zoom !== undefined && !(Number.isInteger(L.zoom) && L.zoom >= 1 && L.zoom <= 4)) throw bad('arena.zoom', L.zoom, 'must be a whole number from 1 to 4');
+  if (L.lunge !== undefined && !(typeof L.lunge === 'number' && Number.isFinite(L.lunge) && L.lunge > 0)) throw bad('arena.lunge', L.lunge, 'must be a number of room pixels, more than 0');
+  if (L.hpbar !== undefined) {
+    const P = L.hpbar;
+    if (!P || typeof P !== 'object' || Array.isArray(P)) throw bad('arena.hpbar', P, 'must be an object');
+    if (!(typeof P.drain === 'number' && Number.isFinite(P.drain) && P.drain > 0)) throw bad('arena.hpbar.drain', P.drain, 'must be a number of seconds, more than 0');
+    if (!(typeof P.flash === 'number' && Number.isFinite(P.flash) && P.flash >= 0)) throw bad('arena.hpbar.flash', P.flash, 'must be a number of seconds, 0 or more');
+    for (const k of ['chip', 'flash']) {
+      const v = L.inks && L.inks[k];
+      if (typeof v !== 'string' || !/^#[0-9a-fA-F]{6}$/.test(v)) throw bad('arena.inks.' + k, v, "must be a colour '#rrggbb' (arena.hpbar needs it)");
+    }
+  }
   if (L.panels !== undefined) {
     if (!L.panels || typeof L.panels !== 'object' || Array.isArray(L.panels)) throw bad('arena.panels', L.panels, 'must be an object');
     for (const side of ['hero', 'foe']) {
@@ -201,6 +214,11 @@ function _checkArena(game, battle, battlePath, backdrops, backdropsPath) {
     num(H.speed, battlePath, 'arena.hero.speed', Number.MIN_VALUE, Infinity, 'must be a number of pixels a second, more than 0');
     num(H.reach, battlePath, 'arena.hero.reach', ARENA_MIN_REACH, Infinity, `must be a number of pixels, at least ${ARENA_MIN_REACH}`);
     num(H.swing, battlePath, 'arena.hero.swing', Number.MIN_VALUE, Infinity, 'must be a number of seconds, more than 0');
+    // addendum B: Rowan's speed rating (feet), which sets each foe's pace; the least distance between the two bodies
+    if (H.feet !== undefined) num(H.feet, battlePath, 'arena.hero.feet', Number.MIN_VALUE, Infinity, 'must be a speed in feet, more than 0');
+    if (A.space !== undefined && (num(A.space, battlePath, 'arena.space', 12, Infinity, 'must be a number of pixels, at least 12') >= H.reach)) {
+      throw bad(battlePath, 'arena.space', A.space, `must be less than arena.hero.reach (${H.reach}), so Rowan can reach a foe that has come up to him`);
+    }
   }
 
   // battle.json moves: default (all fields) and one entry per monster id (any fields, over default)
@@ -221,6 +239,8 @@ function _checkArena(game, battle, battlePath, backdrops, backdropsPath) {
       field('speed', 0, 'must be a number of pixels a second, 0 or more');
       field('reach', ARENA_MIN_REACH, `must be a number of pixels, at least ${ARENA_MIN_REACH}`);
       for (const k of ['enter', 'tell', 'recover', 'bold']) field(k, Number.MIN_VALUE, 'must be a number of seconds, more than 0');
+      // a foe's own time between strikes (addendum B): it wins over the pace from its speed
+      if (m.round !== undefined) num(m.round, battlePath, `${at}.round`, Number.MIN_VALUE, Infinity, 'must be a number of seconds, more than 0');
       if (m.frames !== undefined) {
         const F = obj(m.frames, battlePath, at + '.frames');
         if (typeof F.sheet !== 'string' || !F.sheet) throw bad(battlePath, at + '.frames.sheet', F.sheet, 'must be a picture path');
