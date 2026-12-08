@@ -88,8 +88,9 @@ export async function openWorldMap(engine) {
       const m = A.mark, cx = x0 + Math.round((cell.x * T + T / 2) * k), cy = y0 + Math.round((cell.y * T + T / 2) * k);
       blink([rect(cx - Math.floor(m / 2), cy - Math.floor(m / 2), m, m, A.mark_ink)]);
     }
-    // the roads: each side an exit touches, once, named after the grid's neighbour on that side (none at the grid's edge)
-    if (shown === mine.map) {
+    // the roads: each side an exit touches, once, named after the grid's neighbour on that side (none at the grid's edge);
+    // layouts.worldmap.area.roads false: none (play notes 8 Dec: the names take too much space)
+    if (shown === mine.map && A.roads !== false) {
       const sides = new Map();
       for (const ex of Object.values(map.exits || {})) {
         const cs = ex.cells || [];
