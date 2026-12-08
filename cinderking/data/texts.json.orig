@@ -1,0 +1,482 @@
+{
+ "texts": 1,
+ "received": "Rowan received [{items}].",
+ "quest_added": "Quest added: [{name}]",
+ "level_up": "Rowan is now level {level}.",
+ "saved": "Game saved.",
+ "menu": {
+  "quit": "Quit",
+  "items": "Bag",
+  "gear": "Gear",
+  "sheet": "Character",
+  "journal": "Journal",
+  "save": "Save",
+  "bag": "Bag"
+ },
+ "title": {
+  "new": "New game",
+  "continue": "Continue",
+  "credits": "Credits",
+  "tagline": [],
+  "controls": "Controls"
+ },
+ "credits": [
+  "Ashes of Aldermoor",
+  "",
+  "Game by Carlos Morales.",
+  "",
+  "This work includes material taken from",
+  "the System Reference Document 5.1",
+  "(\"SRD 5.1\") by Wizards of the Coast",
+  "LLC and available at",
+  "https://dnd.wizards.com/resources/",
+  "systems-reference-document.",
+  "The SRD 5.1 is licensed under the",
+  "Creative Commons Attribution 4.0",
+  "International License available at",
+  "https://creativecommons.org/licenses/",
+  "by/4.0/legalcode.",
+  "",
+  "Ashes of Aldermoor is not affiliated",
+  "with Wizards of the Coast.",
+  "",
+  "Font: Press Start 2P by CodeMan38,",
+  "SIL Open Font License (OFL).",
+  "Drawing: Phaser 3, MIT licence.",
+  "Tiles: DawnLike by DragonDePlatino,",
+  "palette by DawnBringer, CC-BY 4.0.",
+  "Foe pictures: Dungeon Crawl Stone",
+  "Soup tiles, CC0.",
+  "",
+  "Music:",
+  "A Meeting in the Forest",
+  "Town Streets",
+  "Taverna",
+  "The Cloister",
+  "  maxstack (Shards of Luddu),",
+  "  CC-BY-SA 4.0.",
+  "Suonatore di Liuto",
+  "Minstrel Guild",
+  "Heavy Heart",
+  "Morning",
+  "Ghost Processional",
+  "Midnight Tale",
+  "Virtutes Instrumenti",
+  "  Kevin MacLeod (incompetech.com),",
+  "  Licensed under CC BY 4.0.",
+  "Classical/Medieval Song",
+  "  professorlamp, CC-BY 3.0.",
+  "If My Complaints Could Passions Move",
+  "  John Dowland (1597), rendered by",
+  "  Of Far Different Nature, CC0.",
+  "Medieval: Minstrel Dance",
+  "  RandomMind, CC0.",
+  "Tunes cut to loops, mono Ogg; see",
+  "assets/music/CREDITS.md.",
+  "",
+  "Voices",
+  "  Kokoro-82M by hexgrad,",
+  "  Apache 2.0; made from the game's",
+  "  own text. See",
+  "  assets/voice/CREDITS.md."
+ ],
+ "shop": {
+  "ask": "Buy {name} for {price} gp?",
+  "poor": "Not enough gold.",
+  "bought": "Bought {name}.",
+  "buy": "Buy",
+  "sell": "Sell",
+  "gold": "{gold} gp",
+  "sold": "Sold {name} for {gold} gp.",
+  "cant_sell": "You cannot sell that.",
+  "keys": ""
+ },
+ "nobody_home": "Nobody home.",
+ "save": {
+  "failed": "The game could not be saved."
+ },
+ "menu_help": {
+  "quit": "Back to the handheld's menu.",
+  "sheet": "Your character sheet.",
+  "gear": "What you wear.",
+  "items": "What you carry.",
+  "journal": "Where you are in your quests.",
+  "save": "Save the game.",
+  "bag": "What you carry."
+ },
+ "journal": {
+  "title": "Quest",
+  "none": "Nothing to note yet.",
+  "back": "",
+  "now": "Where I am"
+ },
+ "sheet": {
+  "title": "{name}, {cls}",
+  "level": "Level {level}",
+  "xp": "XP",
+  "hp": "HP",
+  "abilities": "ABILITY SCORES",
+  "attack": "ATTACK",
+  "defense": "DEFENSE",
+  "stats": {
+   "str": "STR",
+   "dex": "DEX",
+   "con": "CON",
+   "int": "INT",
+   "wis": "WIS",
+   "cha": "CHA"
+  },
+  "attack_row": "Attack {attack}",
+  "damage_row": "Damage {damage}",
+  "ac_row": "Armor Class {ac}",
+  "speed_row": "Speed {speed} ft",
+  "foot": "",
+  "labels": {
+   "attack": "Attack",
+   "damage": "Damage",
+   "ac": "Armor Class",
+   "speed": "Speed"
+  },
+  "speed_value": "{speed} ft",
+  "strip": "Level {level}. {left} XP to level {next}.",
+  "strip_max": "Level {level}."
+ },
+ "items": {
+  "worn": "Worn",
+  "bag": "Bag",
+  "empty": "Nothing here.",
+  "do": {
+   "potion": "A: drink",
+   "weapon": "A: wield",
+   "armor": "A: wear",
+   "shield": "A: wear",
+   "off": "A: take off",
+   "note": "A: read",
+   "none": "Nothing to do with it."
+  },
+  "drank": "You drink it. HP {hp}/{max}.",
+  "compare": "{what} {now} -> {then}",
+  "ac": "AC",
+  "atk": "Attack",
+  "same": "No change.",
+  "look": "",
+  "worn_mark": "E",
+  "count_mark": "x{n}",
+  "keepsakes": "Keepsakes {n}/{all}"
+ },
+ "card": {
+  "now": "NOW",
+  "with": "WITH IT",
+  "without": "WITHOUT",
+  "after": "AFTER",
+  "quest": "Quest item",
+  "kind": {
+   "weapon": "{cat} weapon",
+   "armor": "{cat} armour",
+   "shield": "Shield",
+   "potion": "Potion",
+   "other": "Gear"
+  },
+  "line": "{kind} · {price} gp",
+  "damage": "{dice} {type} damage.",
+  "thrown": "thrown {near}/{far}",
+  "range": "range {near}/{far}",
+  "weighs": "Weighs {lb} lb.",
+  "count": "{n} in the bag.",
+  "numbers": [
+   "No",
+   "One",
+   "Two",
+   "Three",
+   "Four",
+   "Five",
+   "Six",
+   "Seven",
+   "Eight",
+   "Nine"
+  ],
+  "ac_flat": "AC {base}.",
+  "ac_dex": "AC {base}, plus DEX.",
+  "ac_dex_max": "AC {base}, plus DEX up to +{max}.",
+  "quiet": "Quiet: no stealth penalty.",
+  "noisy": "Noisy: stealth penalty.",
+  "str": "Needs STR {n}.",
+  "no_str": "No STR needed.",
+  "shield": "+{n} AC while you carry it.",
+  "hand": "Held in the other hand.",
+  "heals": "Heals {dice} HP: {lo} to {hi}.",
+  "used_up": "Used up when drunk.",
+  "keep": "I should keep this safe.",
+  "no_use": "No use from the bag.",
+  "nothing": "Nothing to wear or drink.",
+  "swap": "{from} → {to}",
+  "worn": "E {name}",
+  "empty": "empty",
+  "bare": "bare hands",
+  "attack": "Attack",
+  "dmg": "Damage",
+  "ac": "AC",
+  "hp": "HP",
+  "up": "↑",
+  "down": "↓",
+  "full": "HP is full: it is kept.",
+  "kept": "At full HP it is kept.",
+  "fight": "In a fight: Item, then A.",
+  "more": "A hit does {n} more on average.",
+  "less": "A hit does {n} less on average.",
+  "same_hit": "Hits do the same on average.",
+  "w_same": "Without it, hits do the same.",
+  "w_less": "Without it, {n} less a hit.",
+  "ac_more": "Foes need {n} more to hit you.",
+  "ac_less": "Foes need {n} less to hit you.",
+  "ac_same": "Your AC stays the same.",
+  "w_ac": "Without it, AC {ac}.",
+  "worth": "Worth {price} gp; sells for {sell}.",
+  "not_sale": "Not for sale: a quest item.",
+  "no_price": "No price: it cannot be sold.",
+  "gold_to": "{gold} gp → {after} gp",
+  "short": "{n} gp short.",
+  "worn_sell": "Worn: take it off to sell it.",
+  "keys_do": "",
+  "keys_buy": "",
+  "keys_poor": "Not enough gold.",
+  "keys_sell": "",
+  "keys_back": "",
+  "acts": {
+   "drink": "drink",
+   "wield": "wield",
+   "wear": "wear",
+   "off": "take off",
+   "read": "read"
+  }
+ },
+ "book": {
+  "shelf": "THE BOOKSHELF",
+  "open": "",
+  "cursor": "▶",
+  "hint": "",
+  "count": "{n} / {total}",
+  "pic_none": [
+   "",
+   "(picture",
+   "to come)"
+  ]
+ },
+ "cover": {
+  "more": "A",
+  "continue": "Continue..."
+ },
+ "battle": {
+  "attack": "Attack",
+  "item": "Item",
+  "run": "Run",
+  "roll": "d20: {roll} {sign} {bonus} = {total} vs AC {ac}",
+  "none": "Nothing to drink.",
+  "won": "{Foe} is beaten!",
+  "fled": "{hero} gets away.",
+  "spoils": "You gain {xp} XP and {gold} gp.",
+  "found": "You find {items}.",
+  "level": "Lv {level}",
+  "ac": "AC {ac}",
+  "hit": "Hit!",
+  "miss": "Miss!",
+  "crit": "Critical!",
+  "controls_help": {
+   "pages": [
+    "Get close to your opponent, attack with [A], or use [B] for more actions."
+   ],
+   "help": null
+  },
+  "reward": {
+   "xp": "+{n} XP",
+   "gold": "+{n} gold",
+   "item": "+{name}"
+  },
+  "items": "Items",
+  "heals": "Heals {heal}"
+ },
+ "itemscreen": {
+  "note": "the one item screen's own words (pages/itemscreen.js, step 881); each screen's spec brings its title and actions",
+  "keys": "",
+  "keys_box": "",
+  "look": "Look closer",
+  "cancel": "Cancel",
+  "nothing": "Nothing here.",
+  "keys_a": "A {verb}",
+  "keys_look": "START look closer",
+  "keys_b": "B {back}",
+  "keys_gap": "   ",
+  "back": "back",
+  "yes_no": "",
+  "look_choice": "Look"
+ },
+ "bag": {
+  "note": "My bag (pages/bag.js, step 885): what he carries and is not wearing",
+  "title": "MY BAG",
+  "gold": "{gold} gp",
+  "count": "{n} things",
+  "one": "1 thing",
+  "many": "{name} x{n}",
+  "drank": "HP {hp}/{max}.",
+  "verbs": {
+   "drink": "drink",
+   "read": "read",
+   "wear": "wear",
+   "wield": "wear"
+  }
+ },
+ "trade": {
+  "note": "buying and selling (pages/trade.js, step 886): one talk reply each",
+  "titles": {
+   "fenn-store": "FENN'S STORE"
+  },
+  "buy_title": "ON SALE",
+  "sell_title": "MY BAG",
+  "leave": "leave",
+  "gold": "{gold} gp",
+  "price": "{price} gp",
+  "pack": "{name} x{n}",
+  "many": "{name} x{n}",
+  "buy": "buy",
+  "sell": "sell",
+  "ask_buy": "Buy the {name} for {price} gp?",
+  "ask_sell": "Sell the {name} to {keeper} for {price} gp?",
+  "poor": "Not enough gold.",
+  "bought": "Bought the {name}.",
+  "sold": "Sold the {name} for {gold} gp.",
+  "cant_sell": "You cannot sell that.",
+  "pays": "{keeper} pays {price} gp.",
+  "dmg": "Dmg {now}, was {was}.",
+  "ac": "AC {now}, was {was}."
+ },
+ "loot": {
+  "note": "a barrel, crate, sack or chest (pages/loot.js, step 887)",
+  "close": "close",
+  "take": "take",
+  "take_all": "TAKE ALL",
+  "take_all_verb": "take all",
+  "in_bag": "In my bag",
+  "count": "{n} things",
+  "one": "1 thing",
+  "many": "{name} x{n}",
+  "all": "Take all {n} things",
+  "all_one": "Take the last thing"
+ },
+ "gear": {
+  "note": "the Gear page (pages/gear.js, card V2GR): no keys line (A selects, B goes back)",
+  "title": "GEAR",
+  "places": {
+   "head": "Head",
+   "armor": "Armour",
+   "gloves": "Gloves",
+   "neck": "Neck",
+   "left_hand": "Left hand",
+   "right_hand": "Right hand",
+   "ring1": "Ring",
+   "ring2": "Ring",
+   "cloak": "Cloak",
+   "bracers": "Bracers",
+   "boots": "Boots",
+   "belt": "Belt"
+  },
+  "place": "{place}  {name}",
+  "fit_none": "Nothing in the bag fits it.",
+  "fit_one": "1 thing in the bag fits it.",
+  "fit_many": "{n} things in the bag fit it.",
+  "fits": "In bag",
+  "stats": [
+   "AC {ac}  Hit {hit}",
+   "Dmg {dmg}"
+  ],
+  "for_worn": "{name} (for the {was})",
+  "dmg": "Dmg {now}, was {was}.",
+  "ac": "AC {now}, was {was}.",
+  "look": "Look",
+  "change": "Change",
+  "off": "Take off",
+  "wear": "Wear",
+  "wield": "Wield"
+ },
+ "card3": {
+  "note": "item card v3 (card V2C3): the three headings; `reads` puts a letter's written words into its story until it has its own; a quest item with no special line of its own",
+  "story": "Story",
+  "chars": "Characteristics",
+  "special": "Special features",
+  "quest_special": "Quest item: it cannot be sold.",
+  "reads": "It reads: \"{text}\""
+ },
+ "gains": {
+  "note": "the gain pop-ups' numbers (card V2GP)",
+  "hp": "+{n}",
+  "xp": "+{n} XP",
+  "gold": "+{n}"
+ },
+ "controls_page": {
+  "note": "the Controls page's words (card V2CT); a row's sign is a disc (one letter), a pill (a word) or the cross (the d-pad)",
+  "heading": "Controls",
+  "keys": "Keys",
+  "pad": "Pad",
+  "back": "Back",
+  "back_mark": "B",
+  "rows": [
+   {
+    "sign": "disc",
+    "mark": "A",
+    "what": "Talk, look, pick up, choose",
+    "keys": [
+     "Z",
+     "Space"
+    ],
+    "pad": [
+     "A"
+    ]
+   },
+   {
+    "sign": "disc",
+    "mark": "B",
+    "what": "Back, close",
+    "keys": [
+     "X",
+     "Esc"
+    ],
+    "pad": [
+     "B"
+    ]
+   },
+   {
+    "sign": "pill",
+    "mark": "START",
+    "what": "Open the menu",
+    "keys": [
+     "Enter"
+    ],
+    "pad": [
+     "Start"
+    ]
+   },
+   {
+    "sign": "cross",
+    "what": "Walk",
+    "keys": [
+     "←",
+     "↑",
+     "↓",
+     "→"
+    ],
+    "pad": [
+     "D-pad"
+    ]
+   }
+  ]
+ },
+ "quit": {
+  "note": "the Start menu's Quit, on the handheld only (main.js; the author, 30 Nov)",
+  "ask": "Quit the game? Anything not saved is lost.",
+  "yes": "Quit",
+  "no": "Not now"
+ },
+ "shut": {
+  "crypt-door": "Locked. Iron, and new rust on old rust.",
+  "iron-gate": "Locked. A captain's lock, the plaque says."
+ }
+}

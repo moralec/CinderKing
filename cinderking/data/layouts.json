@@ -1806,7 +1806,7 @@
   "rows": {
    "x": 25,
    "y": 52,
-   "step": 40
+   "step": 34
   },
   "sign": {
    "ink": "#d8d8c8",
@@ -2118,6 +2118,41 @@
   "shake": {
    "px": 3,
    "time": 0.3
+  }
+ },
+ "worldmap": {
+  "note": "the map on X (design map-screen, approved 8 Dec 2026): the area page and the world page, screen pixels; the world's 300 x 204 picture at 10,22 (6 x 6 cells of 50 x 34), its cursor's area name under it",
+  "veil": "#0c1420",
+  "title": [
+   160,
+   10
+  ],
+  "title_ink": "#f8f8e8",
+  "area": {
+   "box": [
+    8,
+    26,
+    304,
+    192
+   ],
+   "mark_ink": "#f8d048",
+   "mark": 4,
+   "blink": 0.5,
+   "edge_ink": "#f8f8e8",
+   "edge_back": "#0c1420"
+  },
+  "world": {
+   "at": [
+    10,
+    22
+   ],
+   "frame_ink": "#f8d048",
+   "cursor_ink": "#f8f8e8",
+   "name": [
+    160,
+    228
+   ],
+   "name_ink": "#f8f8e8"
   }
  }
 }

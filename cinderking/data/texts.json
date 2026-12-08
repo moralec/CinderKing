@@ -444,6 +444,17 @@
     ]
    },
    {
+    "sign": "disc",
+    "mark": "X",
+    "what": "Map",
+    "keys": [
+     "C"
+    ],
+    "pad": [
+     "X"
+    ]
+   },
+   {
     "sign": "pill",
     "mark": "START",
     "what": "Open the menu",
