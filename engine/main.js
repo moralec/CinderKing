@@ -258,6 +258,15 @@ export async function start() {
       const T = engine.config.TILE, [bx, by, bw, bh] = f.box || [0, 0, T, T];
       const p = engine.map.toScreen(s.x * T + bx, s.y * T + by);
       return [[p.x, p.y, bw, bh]];
+    },
+    // the current map's area on the screen, cut to the screen: [x, y, w, h], or null with no map (design storm-light: a strike
+    // `at` a spot lights the room, not the black around a small room)
+    mapArea: () => {
+      const m = engine.map.current();
+      if (!m) return null;
+      const a = engine.map.toScreen(0, 0), b = engine.map.toScreen(m.w * m.tile, m.h * m.tile);
+      const x0 = Math.max(0, a.x), y0 = Math.max(0, a.y), x1 = Math.min(screen.w, b.x), y1 = Math.min(screen.h, b.y);
+      return x1 > x0 && y1 > y0 ? [x0, y0, x1 - x0, y1 - y0] : null;
     } });
 
   // 6. Load content, create state, create RNG.

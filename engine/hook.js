@@ -51,6 +51,16 @@ export function installHook(engine) {
     configurable: true,
   });
 
+  // `fx` — the storm's last strike (design storm-light): {index, id, at} (at: the clock's time when its light started), or null
+  // before any, so a test can wait for a strike without guessing the looks dice.
+  Object.defineProperty(window.__game, 'fx', {
+    get: function () {
+      var last = engine.fx && typeof engine.fx.lastStrike === 'function' ? engine.fx.lastStrike() : null;
+      return { lastStrike: last ? { index: last.index, id: last.id, at: last.at } : null };
+    },
+    configurable: true,
+  });
+
   // `screen` — a fresh copy of {w, h, scale} from engine.screen.
   Object.defineProperty(window.__game, 'screen', {
     get: function () {
