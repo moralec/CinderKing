@@ -16,7 +16,7 @@ Notes:
 - Kit additions that are NOT SRD content: the `sprite`, `slot`, `effect` and `base` fields, and the ids `longsword-plus-1`,
   `shortbow-plus-1`, `greataxe-plus-2`, `chain-mail-plus-1`, `leather-armor-plus-1` (the SRD's "Weapon, +1, +2, or +3" and
   "Armor, +1, +2, or +3" applied to one base item each).
-- The world, its places, people, story and quests in `../world.json` are original to this project (the campaign "The Cinder King" in
+- The world, its places, people, story and quests in `../world.json` are original to this project (the campaign "Ashes of Aldermoor" in
   the land of Aldermoor). They use no setting, story, character or place of Wizards of the Coast or of anyone else.
 - "Dungeons & Dragons" and "D&D" are trademarks of Wizards of the Coast LLC. This game is not affiliated with, endorsed, sponsored or
   approved by Wizards of the Coast. Do not use those names or any Wizards of the Coast setting in the game.

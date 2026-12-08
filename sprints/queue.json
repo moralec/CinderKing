@@ -1948,5 +1948,74 @@
   "retries": 0,
   "stop_on_fail": true,
   "start_dir": "/home/moralec/Work/CinderKing/engine"
+ },
+ {
+  "round": "V2AB",
+  "folder": "v2-arena-bar",
+  "steps": [
+   979,
+   980
+  ],
+  "needs": [
+   "V2FW"
+  ],
+  "check": "node plans/v2-arena-bar/tests/step-980.mjs",
+  "cap": 120,
+  "theme": "engine-v2",
+  "retries": 0,
+  "stop_on_fail": true,
+  "start_dir": "/home/moralec/Work/CinderKing/engine"
+ },
+ {
+  "round": "V2SL",
+  "folder": "v2-storm-light",
+  "steps": [
+   981,
+   982
+  ],
+  "needs": [
+   "V2AB"
+  ],
+  "check": "node plans/v2-storm-light/tests/step-982.mjs",
+  "cap": 120,
+  "theme": "engine-v2",
+  "retries": 0,
+  "stop_on_fail": true,
+  "start_dir": "/home/moralec/Work/CinderKing/engine"
+ },
+ {
+  "round": "V2M1",
+  "folder": "v2-map-m1",
+  "steps": [
+   983,
+   984,
+   985
+  ],
+  "needs": [
+   "V2SL"
+  ],
+  "check": "node plans/v2-map-m1/tests/step-985.mjs",
+  "cap": 150,
+  "theme": "engine-v2",
+  "retries": 0,
+  "stop_on_fail": true,
+  "start_dir": "/home/moralec/Work/CinderKing/engine"
+ },
+ {
+  "round": "V2M2",
+  "folder": "v2-map-m2",
+  "steps": [
+   986,
+   987
+  ],
+  "needs": [
+   "V2M1"
+  ],
+  "check": "node plans/v2-map-m2/tests/step-987.mjs",
+  "cap": 120,
+  "theme": "engine-v2",
+  "retries": 0,
+  "stop_on_fail": true,
+  "start_dir": "/home/moralec/Work/CinderKing/engine"
  }
 ]
