@@ -2,6 +2,8 @@
 
 Change `pages/worldmap.js` (a new file) only.
 
+**The test's set-up (not to change):** the test runs on CinderKing's game folder (`/home/moralec/Work/CinderKing/cinderking`), served over this build's engine, and imports V2M1's helper `_map.mjs` from the game's card folder when `plans/v2-map-m1/` is not in the build. Both are there and work; if the test fails, the failure is in the code you wrote. Do not create `data/` in the build, and do not write files under `plans/`.
+
 **Why:** design map-screen (`docs/designs/map-screen/design.md`, approved 8 Dec 2026: "approved"), "What the player sees": one press of X shows the area Rowan is in, the next the whole world, the next closes; B closes at any time; A does nothing. Copies A Link to the Past's map screen and Solarus's pause-menu map (the world a picture, the hero's place from his map's place in the world).
 
 **What to do:**

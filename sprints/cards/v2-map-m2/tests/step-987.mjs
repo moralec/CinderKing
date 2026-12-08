@@ -4,7 +4,11 @@
 // keeper's room by its door and the lamp room as itself, three empty cells. On the sample game, in the browser: X in the keeper's room
 // opens the shore with the mark at the hall's door, X the world, X closes; data-check passes the sample game.
 import fs from 'node:fs'; import path from 'node:path'; import { execFileSync } from 'node:child_process';
-import { openGame } from '../../v2-map-m1/tests/_map.mjs';
+import nodeFs from 'node:fs'; import { pathToFileURL as toUrl } from 'node:url';
+// V2M1's helper: in the build's plans/ when it is there, else in the game's card folder (the runner copies only this card's folder)
+const CARDS = process.env.CINDER_CARDS || '/home/moralec/Work/CinderKing/sprints/cards';
+const MAP = nodeFs.existsSync('plans/v2-map-m1/tests/_map.mjs') ? 'plans/v2-map-m1/tests/_map.mjs' : CARDS + '/v2-map-m1/tests/_map.mjs';
+const { openGame } = await import(toUrl(nodeFs.realpathSync(MAP)).href);
 let failed = 0; const must = (ok, msg) => { if (!ok) { failed++; console.log(`FAIL step-987: ${msg}`); } };
 const dog = setTimeout(() => { console.log('FAIL step-987: no answer in 150 s'); process.exit(1); }, 150000);
 const J = (x) => JSON.stringify(x);

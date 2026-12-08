@@ -5,7 +5,13 @@
 // place blinking, the four neighbours' names at its roads. Indoors: the area's map, the mark at the room's door. A "self" room: the
 // room itself, its own name, no road names. X: the world (the grey picture, a visited area's cell in colour, a frame and a blinking
 // mark on Rowan's area, a cursor moved by the arrows, stopping at the edges, the area's name below); X again or B closes; A nothing.
-import { openGame } from '../../v2-map-m1/tests/_map.mjs';
+import nodeFs from 'node:fs'; import { pathToFileURL as toUrl } from 'node:url';
+// V2M1's helper: in the build's plans/ when it is there, else in the game's card folder (the runner copies only this card's folder)
+const CARDS = process.env.CINDER_CARDS || '/home/moralec/Work/CinderKing/sprints/cards';
+const MAP = nodeFs.existsSync('plans/v2-map-m1/tests/_map.mjs') ? 'plans/v2-map-m1/tests/_map.mjs' : CARDS + '/v2-map-m1/tests/_map.mjs';
+const { openGame } = await import(toUrl(nodeFs.realpathSync(MAP)).href);
+// the game: CinderKing's own folder (data/ and assets/), served over this build's engine; the runner's build is the engine alone, with no data/
+const GAME = process.env.CINDER_GAME || '/home/moralec/Work/CinderKing/cinderking';
 let failed = 0; const must = (ok, msg) => { if (!ok) { failed++; console.log(`FAIL step-986: ${msg}`); } };
 const dog = setTimeout(() => { console.log('FAIL step-986: no answer in 200 s'); process.exit(1); }, 200000);
 const J = (x) => JSON.stringify(x);
@@ -14,7 +20,7 @@ const LOOK = { veil: '#0c1420', title: [160, 10], title_ink: '#f8f8e8',
   world: { at: [10, 22], frame_ink: '#f8d048', cursor_ink: '#f8f8e8', name: [160, 228], name_ink: '#f8f8e8' } };
 let g = null;
 try {
-  g = await openGame(null);
+  g = await openGame(GAME);
   await g.ev(`const e = __main.engine; e.content.world = await (await fetch('data/world.json')).json(); e.content.layouts.worldmap = ${J(LOOK)};
     window.__wm = await import('/pages/worldmap.js'); return 1`);
   const open = async () => {

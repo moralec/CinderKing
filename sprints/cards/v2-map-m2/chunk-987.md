@@ -2,6 +2,8 @@
 
 Change `main.js`, `test/sample-game/data/game.json`, `test/sample-game/data/layouts.json` and `test/sample-game/data/world.json` (a new file) only.
 
+**The test's set-up (not to change):** the test runs on the engine's sample game and imports V2M1's helper `_map.mjs` from the game's card folder when `plans/v2-map-m1/` is not in the build. Both are there and work; if the test fails, the failure is in the code you wrote. Do not create `data/` in the build, and do not write files under `plans/`.
+
 **Why:** design map-screen (`docs/designs/map-screen/design.md`, approved 8 Dec 2026: "approved"), "Where": the page is registered in `engine.pages` as `openWorldMap`, so X opens it in any game with a world file. The engine's sample game gets a small one, so the engine is tested without CinderKing. Its pictures are the shore's own ground picture (no new picture in the engine).
 
 **What to do:**

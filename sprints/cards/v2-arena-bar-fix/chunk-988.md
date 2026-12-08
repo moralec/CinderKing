@@ -2,6 +2,8 @@
 
 Change `systems/arena.js` only.
 
+**The test's set-up (not to change):** it runs step-963 and step-980 from the game's card folder when `plans/` lacks them. Both are there and work; a failure is in `systems/arena.js`. Do not write files under `plans/`.
+
 **Why:** card V2AB (step 980) rewrote the `return` of `view()` to add `bar`, and left out `help: helping`. The older test
 plans/v2-arena-menu/tests/step-963.mjs reads `view().help` and now fails ("the next arena fight: no help").
 
