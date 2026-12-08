@@ -352,7 +352,7 @@ class Stub(Tmp):
         self.assertNotIn("//", pack["triggers"][0])
         rep = self.report(self.tree["out"])
         self.assertIn("8 kept save(s)", rep)
-        self.assertIn("C1 (this compile), P (data/story/P.json): 204 ids, 0 lost", rep)
+        self.assertIn("C1 (this compile), P (data/story/P.json): 199 ids, 0 lost", rep)
 
     def test_chapter_from(self):
         """chapter.from: the stub's `from` has one key, C1, holding sheet, script and vocab; its `start` is []; the Prologue,

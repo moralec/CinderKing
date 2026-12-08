@@ -255,8 +255,8 @@ class Pack(unittest.TestCase):
         self.assertEqual(yes[2:], [{"take": ["brass-key"]},
                                                {"give": ["rapier", "leather-armor", "shield", "healing-draught", "fathers-note"]},
                                                {"set-flag": "chest-opened"}])
-        fits = next(t for t in self.pack["triggers"] if t["id"] == "p4-fits")
-        self.assertEqual((fits["on"], fits["once"], fits["do"]), ("wear", True, [{"hint": "It fits. Almost."}]))
+        # the wear hint "It fits. Almost." is retired (play notes 7 Dec #4, the author: "Remove it"; 8 Dec)
+        self.assertFalse(any(t["id"] == "p4-fits" for t in self.pack["triggers"]))
         note = next(i for i in self.items["list"] if i["id"] == "fathers-note")
         self.assertEqual(note["read"], "For the road, when it calls you. - D.")
 
@@ -455,8 +455,8 @@ class Pack(unittest.TestCase):
         self.assertNotIn("brass-key", r.state["bag"])
         self.assertEqual(r.press_thing("fathers-chest"), ["Empty now. It still smells of cedar and old leather. Of him."])
         r.state["hero"]["worn"]["weapon"] = "rapier"
-        # the hint, then Rowan's tip (story/drafts/TIPS.md "armed", approved 28 Nov)
-        self.assertEqual(r.wear("rapier"), ["It fits. Almost.", "Armed at last. The rats in the north wheat had better watch out.",
+        # Rowan's tip (story/drafts/TIPS.md "armed", approved 28 Nov); the hint before it is retired (play notes 7 Dec #4)
+        self.assertEqual(r.wear("rapier"), ["Armed at last. The rats in the north wheat had better watch out.",
                                             "Foes hide in [tall grass] and in wild places off the road. Beating them earns [experience], and experience makes you stronger."])
         self.assertEqual(r.wear("shield"), [])                   # once
         self.assertTrue(conds.evaluate(self.pack["encounters"][0]["when"], r.state))

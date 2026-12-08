@@ -95,3 +95,5 @@ v2-storm-light
 v2-map-m1
 v2-map-m2
 v2-arena-bar-fix
+v2-run-y
+v2-talk-auto
