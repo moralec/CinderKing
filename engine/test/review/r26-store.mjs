@@ -7,6 +7,7 @@ const S = await load('core/store.js'), St = await load('core/state.js'), Bg = aw
 const {makeRng} = await load('core/rng.js');
 const F = await import(pathToFileURL(path.resolve('plans/v2-pages-a/tests/fakes.mjs')).href);
 const content = F.loadGame(path.resolve('plans/v2-pages-a/assets/game'));
+content.game.save = S.SAVE_VERSION;   // the fixture's game follows the engine's save version (design map-screen: version 3)
 const items = {...content.items, club: {id: 'club', name: 'Club', kind: 'weapon', cost_gp: 0.1}}; content.items = items;
 const when = '2026-12-03T19:20:11Z';
 const store = (obj) => F.fakeStorage({'cinderking.save': typeof obj === 'string' ? obj : JSON.stringify(obj)});
