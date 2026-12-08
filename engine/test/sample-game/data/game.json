@@ -38,7 +38,8 @@
    "rules": "data/srd/rules.json",
    "items": "data/srd/items.json",
    "monsters": "data/srd/monsters.json"
-  }
+  },
+  "world": "data/world.json"
  },
  "maps": [
   "sample-hall",

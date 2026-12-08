@@ -1,0 +1,50 @@
+{
+ "world": 1,
+ "note": "the sample game's world for the map on X (design map-screen): the shore with its rooms, and three empty cells; the shore's own ground picture stands for the painting, in colour and as the grey (the engine draws the grey whole, then a visited area's cell of the colour picture over it)",
+ "name": "The Sample Coast",
+ "grid": [
+  2,
+  2
+ ],
+ "picture": "assets/maps/sample-yard.png",
+ "grey": "assets/maps/sample-yard.png",
+ "cell": [
+  112,
+  88
+ ],
+ "areas": {
+  "the-shore": {
+   "at": [
+    0,
+    0
+   ],
+   "name": "The Shore",
+   "map": "sample-yard",
+   "rooms": {
+    "sample-hall": "door",
+    "sample-lamp": "self"
+   }
+  },
+  "the-headland": {
+   "at": [
+    1,
+    0
+   ],
+   "name": "The Headland"
+  },
+  "the-dunes": {
+   "at": [
+    0,
+    1
+   ],
+   "name": "The Dunes"
+  },
+  "the-reef": {
+   "at": [
+    1,
+    1
+   ],
+   "name": "The Reef"
+  }
+ }
+}

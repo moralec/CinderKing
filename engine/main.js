@@ -38,6 +38,7 @@ import { openShop } from './pages/shop.js';
 import { openBag } from './pages/bag.js';
 import { openBuy, openSell } from './pages/trade.js';
 import { openLoot } from './pages/loot.js';
+import { openWorldMap } from './pages/worldmap.js';
 import { openCover, openBook } from './pages/reader.js';
 import { createHint } from './systems/hint.js';
 import { createAnimals } from './systems/animals.js';
@@ -283,7 +284,9 @@ export async function start() {
     looks: makeRng(Math.floor(Math.random() * 2147483647)),
     storage: globalThis.localStorage, ready: false,
     pages: { parts, openTitle, openCredits, openMenu, openJournal, openSave, openItems, openGear,
-      openSheet, openShop, openCover, openBook, openBag, openBuy, openSell, openLoot },
+      openSheet, openShop, openCover, openBook, openBag, openBuy, openSell, openLoot,
+      // the map on X (design map-screen)
+      openWorldMap },
   };
 
   // the `hurt` condition's max HP (card V2HC): asked with the state cond is given, so a loaded save is read as it is
