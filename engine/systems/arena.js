@@ -773,7 +773,7 @@ export function createArena(engine) {
   function view() {
     if (!a) return null;
     const side = (s) => ({ x: s.x, y: s.y, hp: s.hp, maxHp: s.maxHp, state: s.state });
-    return { steps: a.steps, hold: a.hold, over: a.over, canPause: canPause(a), boss: a.boss, menu: !!menu,
+    return { steps: a.steps, hold: a.hold, over: a.over, canPause: canPause(a), boss: a.boss, menu: !!menu, help: helping,
       bar: menu && menu.bar ? { index: menu.bar.index, ids: [...menu.bar.ids] } : null,
       hero: { ...side(a.hero), face: a.hero.face }, foe: { ...side(a.foe), bold: a.foe.bold }, log: [...log], lastRoll };
   }
