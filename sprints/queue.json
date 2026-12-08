@@ -2052,7 +2052,7 @@
   "start_dir": "/home/moralec/Work/CinderKing/engine"
  },
  {
-  "round": "V2TA",
+  "round": "V2AU",
   "folder": "v2-talk-auto",
   "steps": [
    990
@@ -2062,7 +2062,7 @@
   ],
   "check": "node plans/v2-talk-auto/tests/step-990.mjs",
   "cap": 60,
-  "theme": "engine-v2 card V2TA: messages after an action go by themselves (play notes #7; light)",
+  "theme": "engine-v2 card V2AU: messages after an action go by themselves (play notes #7; light)",
   "retries": 0,
   "stop_on_fail": true,
   "start_dir": "/home/moralec/Work/CinderKing/engine"

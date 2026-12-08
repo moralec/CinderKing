@@ -1,4 +1,4 @@
-# Card V2TA: messages after an action go by themselves (step 990)
+# Card V2AU: messages after an action go by themselves (step 990)
 
 Play notes 7 Dec #7 (the author): "Think like "game saved" that are messages after an action, should not wait for another A before
 they disband." Chosen 8 Dec ("#7 Messages close themselves"). `talk.say` gets `{auto: ms}`: each drawn page turns by itself once that
