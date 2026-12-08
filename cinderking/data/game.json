@@ -1,22 +1,22 @@
 {
  "game": 1,
- "title": "The Sample Road",
+ "title": "Ashes of Aldermoor",
  "save": 3,
- "save_key": "sample.save",
+ "save_key": "cinderking.save",
  "start": {
-  "at": "sample-hall#start",
-  "facing": "up",
-  "home": "sample-hall#start",
-  "gold": 0,
+  "at": "brindlemere#rowan",
+  "facing": "down",
+  "home": "rowan-house#bedside",
+  "gold": 15,
   "hero": {
-   "name": "Tamsin",
+   "name": "Rowan",
    "cls": "Ranger",
    "stats": {
     "str": 16,
     "dex": 14,
     "con": 15,
-    "int": 10,
-    "wis": 12,
+    "int": 9,
+    "wis": 13,
     "cha": 11
    },
    "speed": 30
@@ -38,24 +38,38 @@
    "rules": "data/srd/rules.json",
    "items": "data/srd/items.json",
    "monsters": "data/srd/monsters.json"
-  }
+  },
+  "animals": "data/animals.json",
+  "vistas": "data/vistas.json"
  },
  "maps": [
-  "sample-hall",
-  "sample-yard",
-  "sample-lamp",
+  "brindlemere",
   "rowan-house",
-  "brindlemere"
+  "brass-kettle",
+  "fenn-store",
+  "kettle-cellar",
+  "maren-cottage",
+  "orwyn-house",
+  "chapel",
+  "thornwood",
+  "tobin-lodge",
+  "crypt-f1",
+  "catacombs",
+  "crypt-f2"
  ],
  "packs": [
   {
-   "chapter": "S",
-   "file": "data/story/S.json"
+   "chapter": "P",
+   "file": "data/story/P.json"
   },
   {
-   "chapter": "S2",
-   "file": "data/story/S2.json",
-   "begins": "parcel-delivered"
+   "chapter": "1",
+   "file": "data/story/1.json",
+   "begins": "left-for-thornwood"
   }
- ]
+ ],
+ "xp_first": {
+  "person": 5,
+  "thing": 2
+ }
 }
