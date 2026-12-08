@@ -1,11 +1,11 @@
 // input.js part 1+2: the stack of modes, keys, and held-arrow repeat (page D35).
 // No imports; config is passed in. Works in Node with no window.
 
-/** Seven valid action names the game recognises. */
-const ACTIONS = ['up', 'down', 'left', 'right', 'a', 'b', 'start'];
+/** The action names the game recognises: the seven of D35 and `map` (design map-screen: the map on X). */
+const ACTIONS = ['up', 'down', 'left', 'right', 'a', 'b', 'start', 'map'];
 
 /** Non-direction actions that never repeat when held. */
-const NO_REPEAT = new Set(['a', 'b', 'start']);
+const NO_REPEAT = new Set(['a', 'b', 'start', 'map']);
 
 /**
  * createInput(config) — returns the input API object.

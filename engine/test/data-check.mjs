@@ -13,7 +13,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { loadContent, loadMap, resolve } from '../core/content.js';
+import { loadContent, loadMap, resolve, checkWorld } from '../core/content.js';
 import { SAVE_VERSION } from '../core/store.js';
 import { SCHEMA_CONFIG } from '../core/schema-check.js';
 
@@ -36,7 +36,7 @@ const ROW = {
 // and the SRD's three.
 const FILES = ['cast', 'items', 'shops', 'texts', 'layouts', 'audio', 'overlays', 'covers', 'backdrops', 'battle', 'defeat'];
 const VERSIONED = ['cast', 'items', 'shops', 'texts', 'layouts', 'audio', 'overlays'];
-const OPTIONAL_FILES = ['animals', 'vistas'];
+const OPTIONAL_FILES = ['animals', 'vistas', 'world'];
 const SRD = ['rules', 'items', 'monsters'];
 // The keys of a pack, as the compiler writes them (tools/story/emit_engine.py:32-33, PACK_KEYS).
 const PACK_KEYS = ['pack', 'chapter', 'title', 'from', 'flags', 'start', 'places', 'talks', 'things', 'scenes', 'triggers',
@@ -197,6 +197,22 @@ for (const id of content.game.maps) {
   }
 }
 console.log('loadMap: ' + content.game.maps.join(', ') + ': done');
+
+// the world of the map on X (design map-screen): its shape (core/content.js checkWorld, as main.js reads it), its two pictures, and
+// each room's door or spot on its area's map (the loader reads no map, so that part is checked here)
+if (F.world !== undefined && inContent(F.world)) {
+  const world = readRaw(F.world);
+  let ok = true;
+  try { checkWorld(world, content.game, content.layouts, F.world); } catch (e) { ok = check(false, `checkWorld: ${e.message}`, ROW.files); }
+  if (ok) {
+    for (const k of ['picture', 'grey']) check(exists(world[k]), `${F.world}: ${k} ${world[k]} missing`, P);
+    for (const [id, a] of Object.entries(world.areas)) for (const [room, where] of Object.entries(a.rooms || {})) {
+      if (where === 'self') continue;
+      const m = content.maps[a.map];
+      check(m && (m.doors[where] || m.spots[where]), `${F.world}: areas.${id}.rooms.${room} is "${where}", not a door or spot of ${a.map}`, ROW.files);
+    }
+  }
+}
 if (mapsMissing()) finish();   // the places below need every map
 function mapsMissing() { return content.game.maps.some((id) => !content.maps[id]); }
 

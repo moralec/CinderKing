@@ -7,7 +7,7 @@ import { createDraw } from './gfx/draw.js';
 import { createFx } from './gfx/fx.js';
 import { createInput } from './input.js';
 import { installHook } from './hook.js';
-import { loadContent, resolve } from './core/content.js';
+import { loadContent, resolve, checkWorld } from './core/content.js';
 import { newState, setAt } from './core/state.js';
 import { makeRng } from './core/rng.js';
 import { readSave } from './core/store.js';
@@ -354,6 +354,14 @@ export async function start() {
   if (engine.content.layouts && engine.content.layouts.hint) {
     engine.hint = createHint(engine);
     everyFrame.push(() => engine.hint.update());
+  }
+  // the world of the map on X (design map-screen): game.json files.world, optional; checked here, as it is read (a broken one stops
+  // the start with the field named, as a broken game.json does)
+  const worldFile = ((engine.content.game || {}).files || {}).world;   // game.json files.world
+  if (worldFile) {
+    const world = await screen.getJson(worldFile);
+    checkWorld(world, engine.content.game, engine.content.layouts, worldFile);
+    engine.content.world = world;
   }
   // the vistas (card V2VS; the author, 30 Nov: "This is awesome and approved"): wordless full-screen pictures at key moments
   const vistaFile = ((engine.content.game || {}).files || {}).vistas;   // game.json files.vistas

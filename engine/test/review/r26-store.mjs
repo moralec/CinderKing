@@ -25,6 +25,8 @@ for (const [why, bad] of [
   ['flags as an object', {...full(), flags: {a: 1}}],
   ['a dice state that is not whole', {...full(), rng: 1.5}],
   ['a version 1 save with no hero', {save: 1}],
+  ['visited as a string', {...full(), visited: 'rowan-house'}],
+  ['a version 2 save with no place', {save: 2, hero: full().hero}],
 ]) {
   const r = safe(() => S.readSave(store(bad), content)), h = safe(() => S.hasSave(store(bad), content));
   T.must(r === null, `${why}: readSave gives null (got ${typeof r === 'string' ? r : JSON.stringify(r && r.state).slice(0, 80)})`);
@@ -51,7 +53,7 @@ r = S.readSave(st, content);
 T.must(r && r.dropped.length === 0, `nothing dropped (got ${JSON.stringify(r && r.dropped)})`);
 const back = r && r.state;
 T.must(back && back.gold === 14.7, `gold kept to the hundredth: 14.7 (got ${back && back.gold})`);
-for (const k of ['at', 'hero', 'bag', 'flags', 'quests', 'notes', 'used', 'seen', 'playtime', 'rng'])
+for (const k of ['at', 'hero', 'bag', 'flags', 'quests', 'notes', 'used', 'seen', 'playtime', 'rng', 'visited'])
   T.must(back && JSON.stringify(back[k]) === JSON.stringify(s[k]), `${k} comes back equal (got ${JSON.stringify(back && back[k])})`);
 const next = [rng.roll('1d20'), rng.roll('1d20'), rng.roll('1d20')];
 const again = back && makeRng(back.rng); T.must(again && JSON.stringify([again.roll('1d20'), again.roll('1d20'), again.roll('1d20')]) === JSON.stringify(next), 'the dice go on where they were after loading');
@@ -59,5 +61,14 @@ const again = back && makeRng(back.rng); T.must(again && JSON.stringify([again.r
 // 4. A version 1 save of the same game is upgraded and keeps everything it had.
 const v1 = JSON.parse(st.getItem('cinderking.save')); v1.save = 1; delete v1.notes; delete v1.seen;
 r = S.readSave(store(v1), content);
-T.must(r && r.state.save === 2 && r.state.gold === 14.7 && r.state.hero.worn.weapon === 'rapier' && JSON.stringify(r.state.notes) === '{}', 'a version 1 save loads, upgraded, with its gold and gear');
+T.must(r && r.state.save === S.SAVE_VERSION && r.state.gold === 14.7 && r.state.hero.worn.weapon === 'rapier' && JSON.stringify(r.state.notes) === '{}', 'a version 1 save loads, upgraded, with its gold and gear');
+
+// 5. Version 3 (design map-screen): a version 2 save gets visited, its own map; visited maps the game does not have are dropped.
+const v2 = JSON.parse(st.getItem('cinderking.save')); v2.save = 2; delete v2.visited;
+r = S.readSave(store(v2), content);
+T.must(r && r.state.save === 3 && JSON.stringify(r.state.visited) === JSON.stringify([v2.at.map]), `a version 2 save loads with visited = its own map (got ${JSON.stringify(r && r.state.visited)})`);
+const odd = full(); odd.visited = ['brindlemere', 'no-such-map', 'brindlemere'];
+r = S.readSave(store(odd), content);
+T.must(r && JSON.stringify(r.state.visited) === '["brindlemere"]' && r.dropped.includes('visited:no-such-map'), `an unknown visited map is dropped and listed, a repeat kept once (got ${JSON.stringify(r && [r.state.visited, r.dropped])})`);
+T.must(JSON.stringify(full().visited) === JSON.stringify([content.game.start.at.split('#')[0]]), 'a new state has visited = the start map');
 T.end();

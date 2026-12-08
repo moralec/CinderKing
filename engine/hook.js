@@ -183,6 +183,25 @@ export function installHook(engine) {
     configurable: true,
   });
 
+  // `visited` (design map-screen) — a fresh copy of the maps Rowan has stood on, in the order first entered ([] when none).
+  Object.defineProperty(window.__game, 'visited', {
+    get: function () {
+      return Array.isArray(engine.state.visited) ? engine.state.visited.slice() : [];
+    },
+    configurable: true,
+  });
+
+  // `worldmap` (design map-screen) — while the map page is the top mode, what it shows: {view: 'area'|'world', cursor: [x, y]|null};
+  // else null.
+  Object.defineProperty(window.__game, 'worldmap', {
+    get: function () {
+      var top = engine.input.top();
+      if (!top || top.name !== 'page:worldmap' || typeof top.view !== 'function') return null;
+      return top.view();
+    },
+    configurable: true,
+  });
+
   // `dialogueOpen` — true while the conversation box is open.
   Object.defineProperty(window.__game, 'dialogueOpen', {
     get: function () {
@@ -296,6 +315,11 @@ export function installHook(engine) {
     },
     pressStart: function () {
       engine.input.press('start');
+      return true;
+    },
+    // the map on X (design map-screen): the `map` action, as the X button gives it
+    pressMap: function () {
+      engine.input.press('map');
       return true;
     },
 

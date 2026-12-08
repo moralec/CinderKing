@@ -758,4 +758,55 @@ export function resolve(content, ref) {
   return { map: mapName, x, y, facing };
 }
 
+/**
+ * checkWorld(world, game, layouts, file): the world file of the map on X (design map-screen), named in game.json files.world.
+ * Throws a ContentError naming the field. world 1; name; grid [w, h] whole numbers 1-16; picture, grey (paths); cell [w, h] whole
+ * numbers 1-320; areas: every cell of the grid exactly once, each id lower case with hyphens, `at` [x, y] inside the grid, a name;
+ * `map` (optional) a map of game.json maps; `rooms` (optional) map id -> a door or spot name on `map`, or "self"; a name other
+ * than "self" needs the area's `map`; no map in two areas. layouts.worldmap must be there with it.
+ * Whether each door or spot is on its map is for test/data-check.mjs, which reads the maps (no map is read here).
+ */
+export function checkWorld(world, game, layouts, file = 'data/world.json') {
+  const bad = (field, v, why) => ContentError(`${file}: ${field} is ${JSON.stringify(v)}: ${why}`, file, field);
+  const isObj = (x) => typeof x === 'object' && x !== null && !Array.isArray(x);
+  const whole = (v, lo, hi) => Number.isInteger(v) && v >= lo && v <= hi;
+  const pair = (v, lo, hi) => Array.isArray(v) && v.length === 2 && whole(v[0], lo, hi) && whole(v[1], lo, hi);
+  const words = (v) => typeof v === 'string' && v.trim().length > 0;
+  if (!isObj(world) || world.world !== 1) throw bad('world', isObj(world) ? world.world : world, 'must be 1');
+  if (!words(world.name)) throw bad('name', world.name, 'must be words');
+  if (!pair(world.grid, 1, 16)) throw bad('grid', world.grid, 'must be [w, h], whole numbers 1-16');
+  for (const k of ['picture', 'grey']) if (!words(world[k])) throw bad(k, world[k], 'must be a picture path');
+  if (!pair(world.cell, 1, 320)) throw bad('cell', world.cell, 'must be [w, h], whole numbers 1-320');
+  if (!isObj(world.areas)) throw bad('areas', world.areas, 'must be an object of areas by id');
+  const [W, H] = world.grid, cells = new Map(), owner = new Map(), maps = Array.isArray(game.maps) ? game.maps : [];
+  const own = (id, m, field) => {
+    if (!maps.includes(m)) throw bad(field, m, 'is not a map of data/game.json maps');
+    if (owner.has(m)) throw bad(field, m, `is already in the area "${owner.get(m)}"`);
+    owner.set(m, id);
+  };
+  for (const [id, a] of Object.entries(world.areas)) {
+    const f = 'areas.' + id;
+    if (!/^[a-z0-9][a-z0-9-]*$/.test(id)) throw bad(f, id, 'an area id is lower case letters, digits and hyphens');
+    if (!isObj(a)) throw bad(f, a, 'must be an object');
+    if (!pair(a.at, 0, 15) || a.at[0] >= W || a.at[1] >= H) throw bad(f + '.at', a.at, `must be [x, y] inside the ${W} x ${H} grid`);
+    const key = a.at.join(',');
+    if (cells.has(key)) throw bad(f + '.at', a.at, `is the cell of "${cells.get(key)}" too`);
+    cells.set(key, id);
+    if (!words(a.name)) throw bad(f + '.name', a.name, 'must be words');
+    if (a.map !== undefined) own(id, a.map, f + '.map');
+    if (a.rooms !== undefined) {
+      if (!isObj(a.rooms)) throw bad(f + '.rooms', a.rooms, 'must be an object: map id -> a door or spot name, or "self"');
+      for (const [m, where] of Object.entries(a.rooms)) {
+        if (!words(where)) throw bad(`${f}.rooms.${m}`, where, 'must be a door or spot name, or "self"');
+        if (where !== 'self' && a.map === undefined) throw bad(`${f}.rooms.${m}`, where, 'is shown on the area\'s map, but the area has no map');
+        own(id, m, `${f}.rooms.${m}`);
+      }
+    }
+  }
+  if (cells.size !== W * H) throw bad('areas', cells.size, `holds ${cells.size} cells; the ${W} x ${H} grid needs every one of its ${W * H}`);
+  if (!isObj(layouts) || !isObj(layouts.worldmap)) {
+    throw ContentError(`data/layouts.json: worldmap is missing: a game with a world file (${file}) needs the map page\'s look`, 'data/layouts.json', 'worldmap');
+  }
+}
+
 export { ContentError, loadContent };

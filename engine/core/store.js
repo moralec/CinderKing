@@ -1,12 +1,12 @@
 /** core/store.js – the save store (part 1 of 2) */
 
 /** The current save version number (matches data/game.json save). */
-export const SAVE_VERSION = 2;
+export const SAVE_VERSION = 3;
 
 /** The keys stored in a save record. */
 const SAVE_KEYS = [
   'save', 'saved', 'playtime', 'at', 'hero', 'bag', 'gold',
-  'flags', 'quests', 'notes', 'used', 'asked', 'seen', 'chapter', 'rng',
+  'flags', 'quests', 'notes', 'used', 'asked', 'seen', 'chapter', 'rng', 'visited',
 ];
 
 /** The name the game's save is stored under (step 923): the game's own, data/game.json save_key (core/content.js requires it). */
@@ -63,6 +63,7 @@ function broken(s) {
   if (!isObj(s.seen) || !isStrList(s.seen.covers) || !isObj(s.seen.lines)) return 'seen';
   if (typeof s.chapter !== 'string' || !s.chapter) return 'chapter';
   if (!Number.isInteger(s.rng)) return 'rng';
+  if (!isStrList(s.visited)) return 'visited';
   return '';
 }
 
@@ -93,6 +94,13 @@ export const UPGRADES = [
     out.save = 2;
     if (!out.notes) out.notes = {};
     if (!out.seen) out.seen = { covers: [], lines: {} };
+    return out;
+  },
+  /** Version 2 → 3 (design map-screen): add visited, the save's own map when it has one (a broken save is caught after, never here). */
+  (v2) => {
+    const out = { ...v2 };
+    out.save = 3;
+    if (!Array.isArray(out.visited)) out.visited = (isObj(out.at) && typeof out.at.map === 'string') ? [out.at.map] : [];
     return out;
   },
 ];
@@ -154,6 +162,14 @@ export function readSave(storage, content) {
     state.at = { map, spot, x: null, y: null, facing: content.game.start.facing };
     dropped.push(`map:${at.map}`);
   }
+
+  // 4e. Visited maps not in content.game.maps (design map-screen).
+  const kept = [];
+  for (const id of state.visited) {
+    if (content.game.maps.includes(id)) { if (!kept.includes(id)) kept.push(id); }
+    else dropped.push(`visited:${id}`);
+  }
+  state.visited = kept;
 
   return { state, dropped };
 }

@@ -26,6 +26,7 @@ export const KEYS = Object.freeze({
   Space: 'a',
   KeyX: 'b',
   Escape: 'b',
+  KeyC: 'map',     // the map on X (design map-screen): C on the keyboard, where X is already B
   Enter: 'start',
 });
 

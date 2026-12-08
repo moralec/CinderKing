@@ -1,7 +1,7 @@
 {
  "game": 1,
  "title": "The Sample Road",
- "save": 2,
+ "save": 3,
  "save_key": "sample.save",
  "start": {
   "at": "sample-hall#start",
@@ -43,7 +43,9 @@
  "maps": [
   "sample-hall",
   "sample-yard",
-  "sample-lamp"
+  "sample-lamp",
+  "rowan-house",
+  "brindlemere"
  ],
  "packs": [
   {

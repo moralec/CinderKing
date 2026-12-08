@@ -230,6 +230,9 @@ export function createWalk(engine) {
 
       // Update the game state.
       setAt(engine.state, mapName, p.x, p.y, p.facing);
+      // the map is visited (design map-screen: the map on X colours the areas Rowan has been to)
+      if (!Array.isArray(engine.state.visited)) engine.state.visited = [];
+      if (!engine.state.visited.includes(mapName)) engine.state.visited.push(mapName);
 
       // The HUD shows the new place's name before the screen fades in (author, 27 Nov: "Location titles do not update immediately
       // when entering a new area").
@@ -385,6 +388,18 @@ export function createWalk(engine) {
         // a wear trigger fired on the Gear page runs now, back on the map; then places, things and light, and the HUD (an item used
         // in the menu changes HP; the review-5 rule: every way back to the map refreshes it)
         await afterScript();
+      } finally {
+        _busy = false;
+      }
+      return;
+    }
+
+    // MAP (design map-screen): the map on X, when the game has a world file and the map page; else nothing
+    if (action === 'map') {
+      if (!engine.content.world || !engine.pages || typeof engine.pages.openWorldMap !== 'function') return;
+      _busy = true;
+      try {
+        await engine.pages.openWorldMap(engine);
       } finally {
         _busy = false;
       }
