@@ -17,11 +17,7 @@
   "new": "New game",
   "continue": "Continue",
   "credits": "Credits",
-  "tagline": [
-   "A tale",
-   "of",
-   "Aldermoor"
-  ],
+  "tagline": [],
   "controls": "Controls"
  },
  "credits": [
