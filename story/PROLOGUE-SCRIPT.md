@@ -139,7 +139,6 @@ The others: **Elder Maren:** Your father's key? Well. Well, well. **Pella:** A k
 
 **Journal:** *My father's gear was in the chest, and a note: "For the road, when it calls you." I should show Orwyn.*
 
-The first time Rowan wears the rapier, the jerkin or the shield (a short line over the map, no box): *It fits. Almost.*
 The chest afterwards: *Empty now. It still smells of cedar and old leather. Of him.*
 The note goes in the bag as a keepsake; read from Items: *For the road, when it calls you. - D.*
 

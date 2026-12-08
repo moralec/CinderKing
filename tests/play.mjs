@@ -304,8 +304,8 @@ export async function playPrologue(t, D, { wait, shared, args = {}, out }) {
       await t.arrow('up', 150); await t.arrow('left', 150); await t.arrow('left', 150); await wearHere();                                   // armour: the leather
       await t.arrow('left', 150); await t.arrow('down', 150); await wearHere();                                                            // left hand: the shield
       for (let i = 0; i < 4; i++) await t.B(150); model.armed = true;
-      const t0 = Date.now(); let seen = ''; while (Date.now() - t0 < 3000 && !/fits/i.test(seen)) { seen = await allText(t); await sleep(80); }
-      need(/it fits/i.test(seen), 'wearing the gear did not show the hint "It fits. Almost."');
+      // the hint "It fits. Almost." is retired (the author, 7 Dec play notes #4; removed 8 Dec): the armed tip is the first thing shown
+      let seen = '';
       // the armed tip: Rowan's thought, then the game message on experience (the author, 30 Nov); A through both
       let all = seen; const t1 = Date.now(); while (Date.now() - t1 < 3000 && !await t.ev('!!window.__game.dialogueOpen')) await sleep(80);
       for (let i = 0; i < 10 && await t.ev('!!window.__game.dialogueOpen'); i++) { await sleep(700); all += ' ' + squash(await allText(t)); await t.A(250); }

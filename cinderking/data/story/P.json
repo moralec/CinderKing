@@ -4102,21 +4102,6 @@
    ]
   },
   {
-   "id": "p4-fits",
-   "on": "wear",
-   "items": [
-    "rapier",
-    "leather-armor",
-    "shield"
-   ],
-   "once": true,
-   "do": [
-    {
-     "hint": "It fits. Almost."
-    }
-   ]
-  },
-  {
    "id": "p5-storm",
    "on": "enter",
    "map": "brindlemere",

@@ -87,7 +87,7 @@ async function drink(t, name) {
 }
 /** the things in the bag, counted: on v2 the inventory is rows with a count (two potions are one row), on the old build a list of names */
 const bagCount = (t) => t.ev(t.v2 ? 'T.bagCount()' : 'window.__game.inventory.length');
-/** v2: a wear set-up (actions.equip) fires the pack's `wear` triggers (P: the hint "It fits. Almost."), which wait for the next key
+/** v2: a wear set-up (actions.equip) fires the pack's `wear` triggers (P: the armed tip on the rapier), which wait for the next key
  *  on the map: a B (nothing else on the map) lets them run, then the game is idle again before the test's own keys */
 const settle = async (t) => { if (!t.v2) return; await t.B(80); await t.ev('T.idle(6000)'); await sleep(50); };
 async function openShop(t, id) {

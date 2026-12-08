@@ -663,12 +663,6 @@
    },
    "events": [
     {
-     "event": "wear-line",
-     "when": "first time Rowan wears the rapier, the jerkin or the shield",
-     "text": "It fits. Almost.",
-     "how": "a short line over the map, no box"
-    },
-    {
      "event": "journal",
      "when": "chest-opened",
      "text": "My father's gear was in the chest, and a note: \"For the road, when it calls you.\" I should show Orwyn."
@@ -1211,18 +1205,6 @@
    "night": {
     "scene": "p6-night"
    },
-   "wear-line": {
-    "trigger": {
-     "id": "p4-fits",
-     "on": "wear",
-     "items": [
-      "rapier",
-      "leather-armor",
-      "shield"
-     ],
-     "once": true
-    }
-   },
    "encounters": {
     "//": "CK-126, approved 28 Nov (prologue review): rats common, a fox (SRD Jackal) and a stray dog (SRD Mastiff) now and then",
     "map": "brindlemere",
@@ -1712,7 +1694,6 @@
   "gates: the east road leads to thornwood#west (no such map yet) and its drawn gate is the block east-gate; the other roads have no `to` (closed until chapter-2)",
   "the storm night is [storm-night, not:morning]: used for the hearth, the bed, the house door's lock and the lights",
   "p5-storm and p6-night: the command lists of DESIGN 4.3 (since 29 Nov, three stages: Orwyn at brindlemere#kettle-step facing up, below the Kettle's door; after his lines a fade and Rowan travels to rowan-house#door; the bell three times with waits of 1800 ms; Rowan sits up at rowan-house#bed; the morning at rowan-house#bedside); the quest the-restless-crypt is turned on in the night (APPENDIX-C C2)",
-  "the wear trigger p4-fits fires on the rapier, leather-armor or shield, once",
   "encounters: the wheat zone (the places file's fields) of brindlemere, rate from the sheet's \"about one in 8-10 steps\" (1/9), foes [\"rat\"] as a stand-in: the Prologue's foe list is not decided",
   "Maren's hand-over ends with the cover \"ch1\" (the sheet's cover event, when Rowan takes Maren's mission)",
   "the bookshelf opens the reader's shelf of the sheet's books in order (data/books.json; ids book-aldermoor, book-wardens-greenway, book-hearth): {\"open\": \"book\", \"with\": {\"shelf\": [<id>...]}} (card V2BR)",
