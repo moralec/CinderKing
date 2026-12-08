@@ -2141,7 +2141,9 @@
    "mark": 4,
    "blink": 0.5,
    "edge_ink": "#f8f8e8",
-   "edge_back": "#0c1420"
+   "edge_back": "#0c1420",
+   "roads": false,
+   "roads_note": "no neighbour names at the roads (the author, 8 Dec: they take too much space; card V2MR)"
   },
   "world": {
    "at": [
