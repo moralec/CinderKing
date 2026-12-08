@@ -8,7 +8,7 @@ Build: engine/ship of 7 Dec 10:05 (engine at V2AM, 0743841), installed 10:30 at 
 
 | # | Where | Note (the author's words) | Kind | Status |
 |---|---|---|---|---|
-| 1 | Signposts (Brindlemere, any map with one) | "Signpost: We need to be carefull that if we approach them from the back, the characters body is covered." | art / map (draw order: the post should hide Rowan when he stands behind it) | open |
+| 1 | Signposts (Brindlemere, any map with one) | "Signpost: We need to be carefull that if we approach them from the back, the characters body is covered." | art / map (draw order: the post should hide Rowan when he stands behind it) | DONE 8 Dec: both Brindlemere signs' boards on the front layer (tools/maps/signmask.py); checked in the browser |
 | 2 | The ruins (Prologue) | "The ruins in the prollogue deserves an improvement" | art / map (to ask: what about them falls short) | open |
 | 3 | Voice snippets (e.g. "Hello, love") | "We need to revisit the recordings of the \"hello love\" etc. Text is fine but voices could be better. Worth generating alternatives" | sound / voices (words stay; make alternative takes to choose from) | open |
 | 4 | Wearing the rapier, leather armour or shield (Prologue, script p4-fits) | "\"If fits, almost\" has a message style that is different and shosuld be decomissioned" | words / UI: the line is "It fits. Almost.", shown as a `hint` step, the only `hint` left in the Prologue pack (cinderking/data/story/P.json); that box style to be retired | DONE 8 Dec: removed (author: "Remove it"); the armed tip covers the moment |
