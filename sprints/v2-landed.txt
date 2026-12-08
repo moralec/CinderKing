@@ -90,3 +90,8 @@ v2-arena-lunge
 v2-arena-frames
 v2-arena-feel
 v2-arena-words
+v2-arena-bar
+v2-storm-light
+v2-map-m1
+v2-map-m2
+v2-arena-bar-fix
