@@ -1,0 +1,14 @@
+[
+ {
+  "id": "chunk-955",
+  "file": "chunk-955.md",
+  "feature": "engine-v2",
+  "integration": false,
+  "title": "main.js, systems/gains.js: the looks dice (engine.looks); flashes and gain specks never draw from the world's dice",
+  "touches": [
+   "main.js",
+   "systems/gains.js"
+  ],
+  "test": "node plans/v2-looks-dice/tests/step-955.mjs"
+ }
+]

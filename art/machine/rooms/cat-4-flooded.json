@@ -1,0 +1,91 @@
+{
+ "id": "cat-4-flooded",
+ "name": "flooded gallery, half under black still water",
+ "size": [
+  20,
+  13
+ ],
+ "anchor": "machine:out/crypt-f1/p02/result.png",
+ "anchor_what": "the crypt's first floor, the Knight's Hall, as painted (the same crypt)",
+ "room": "the flooded gallery, half under black still water of an ancient catacomb under a forest graveyard, three hundred years old: cold grey-blue stone walls, cracked flagstones, cobwebs, dim torchlight, solemn and eerie but not gory",
+ "walls": {
+  "top": "#6c6a78",
+  "face": "#4e4c5a",
+  "side": "#6c6a78",
+  "floor": "#4a4e58"
+ },
+ "door": null,
+ "openings": [
+  {
+   "side": "top",
+   "at": [
+    9,
+    10
+   ]
+  },
+  {
+   "side": "right",
+   "at": [
+    6,
+    7
+   ]
+  },
+  {
+   "side": "bottom",
+   "at": [
+    9,
+    10
+   ]
+  }
+ ],
+ "blocks": [
+  {
+   "id": "pool",
+   "cells": [
+    2,
+    4,
+    6,
+    10
+   ],
+   "col": "#3c64a0",
+   "solid": true,
+   "what": "a pool of still dark green-blue water filling this side of the floor, faint reflections of torchlight on it, broken flagstones at its edge (water, not a hole: its surface is visible)"
+  },
+  {
+   "id": "seep",
+   "cells": [
+    12,
+    0,
+    16,
+    1
+   ],
+   "col": "#40a060",
+   "solid": true,
+   "what": "the wall with water seeping down it in green streaks"
+  },
+  {
+   "id": "niches",
+   "cells": [
+    1,
+    0,
+    6,
+    1
+   ],
+   "col": "#e6e0c8",
+   "solid": true,
+   "what": "burial niches cut into the wall, half flooded"
+  },
+  {
+   "id": "coffin",
+   "cells": [
+    14,
+    9,
+    16,
+    10
+   ],
+   "col": "#808080",
+   "solid": true,
+   "what": "a broken stone coffin tipped over in a puddle"
+  }
+ ]
+}

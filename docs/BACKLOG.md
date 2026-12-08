@@ -73,3 +73,25 @@ author's approvals are quoted in the card overviews and PROVENANCE.md.
   bench/q1/runs/CODING-R4F4-STOP is absent; never touch DONE markers.
 - Card round names and folders must be new: check `bench/q1/runs/CODING-<R>-DONE` and `sprints/cards/<folder>` first.
 - The updates page for the author: https://claude.ai/artifact/WZRCyou9nXuRrqXnkreEiK (scratchpad/updates/index.html).
+
+## 7. Future improvements (engine; every chapter gains)
+
+- **Battle music** (the author, 5 Dec: "Battle music engine we need to put in the backlog as a future improvement as it affects all
+  chapters"). Today a fight leaves the map's tune playing (engine/audio.js: one tune at a time, chosen by the map's sound table;
+  docs/designs/music/DESIGN.md: "Fights leave the tune as it is"), so the Gravecaller is fought to drips and the backwards bell.
+  Wanted: a fight tune that starts as the battle opens, fades back to the map's tune (or its loop) when it ends, and a boss's own
+  tune; chosen in data (e.g. `battle.json` or the encounter: `music: <id>`, a boss's `music`), no game names in the engine.
+  Copy Pokémon's battle theme switch and Solarus's `sol.audio.play_music` (carry on, not restart). Also: hit and miss sounds
+  (no battle sound exists today). A Qwen card, with a short design and the author's yes; then the tunes picked per chapter.
+- **Action battles: a Zelda-style one-against-one arena** (the author, 5 Dec, after playing the mock-up
+  https://claude.ai/artifact/1mTCtT38ZaAEUzGWUCRJMa: "Omg this is so much fun. I love it. Let's design it properly and make it
+  part of the engine"). It replaces the menu battle: Rowan walks, swings (A) and opens the options with B (Item, Run); no dodge; foes show a tell before they strike;
+  every blow that lands rolls a d20 against AC, shown as a die over the target with one word (Hit!, Miss!, Critical!). Being
+  designed now: docs/design-records/action-battle.md (design-first), then a Qwen card. Copies Solarus (hero states, sword,
+  enemy attack consequences, knockback, invulnerable blink).
+- **The map on X, in two zooms** (the author, 5 Dec: "backlog for an x to open the map in two zooms. Again like Zelda in game
+  out colour"). X opens a full-screen map, as in Zelda's map screen: one zoom shows the area Rowan is in, the other the whole
+  world (the 6 x 6 world painting, story/WORLD-ROADS.md), with Rowan's place marked; areas not yet visited dark or uncoloured,
+  visited ones in colour, the rest grey; mock-up approved 6 Dec: https://claude.ai/artifact/3g58oo95aBHL8d9MwiUHnG. B closes it. Engine: a map page drawn from data
+  (world.json's grid, each map's own picture shrunk), no game names in the engine; copy Zelda: A Link to the Past's map screen
+  and Solarus's pause-menu map (sol pause_submenu map). A Qwen card, with a short design and the author's yes.

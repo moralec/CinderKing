@@ -50,12 +50,22 @@
   "kettle-cellar",
   "maren-cottage",
   "orwyn-house",
-  "chapel"
+  "chapel",
+  "thornwood",
+  "tobin-lodge",
+  "crypt-f1",
+  "catacombs",
+  "crypt-f2"
  ],
  "packs": [
   {
    "chapter": "P",
    "file": "data/story/P.json"
+  },
+  {
+   "chapter": "1",
+   "file": "data/story/1.json",
+   "begins": "left-for-thornwood"
   }
  ],
  "xp_first": {

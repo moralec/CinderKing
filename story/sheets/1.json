@@ -1,0 +1,1268 @@
+{
+ "sheet": 3,
+ "chapter": "1",
+ "script": "story/CHAPTER-1-SCRIPT.md",
+ "note": "Chapter 1, The Restless Crypt, as data, from story/CHAPTER-1-SCRIPT.md (draft 5 Dec, written unsupervised; for the author's review). The quest the-restless-crypt is the Prologue's record (pack P); this pack gives its talks, things, journal lines and the hand-over to Chapter 2.",
+ "scenes": [
+  {
+   "scene": 2,
+   "title": "Hale up the yew",
+   "people": {
+    "hale": {
+     "talks": [
+      {
+       "when": "stage:the-restless-crypt:1",
+       "mood": "worried",
+       "greet": [
+        "Don't come any closer to the graves! They're up. The old ones. They're walking about.",
+        "I'm not coming down. Not till it's light properly. Not till Brother Tobin says."
+       ],
+       "replies": [
+        {
+         "say": "Who are you?",
+         "pages": [
+          "Hale. I dig for Brother Tobin. Graves, mostly. Well. Only graves.",
+          "I've never had one come back up at me before."
+         ]
+        },
+        {
+         "say": "Where's Brother Tobin?",
+         "pages": [
+          "In the lodge. One of them got his arm. He sent me for help and I... climbed a tree instead."
+         ]
+        },
+        {
+         "say": "What happened?",
+         "pages": [
+          "The bell went, under the crypt. Three times. Then the ground by the old stones started heaving.",
+          "I ran. I had the crypt key on my belt, and now I haven't. It's down there in the grass somewhere, with them."
+         ]
+        },
+        {
+         "say": "Stay there, then",
+         "leave": true,
+         "pages": [
+          "I will. I'm good at staying."
+         ]
+        }
+       ]
+      },
+      {
+       "when": "stage:the-restless-crypt:2",
+       "mood": "worried",
+       "greet": [
+        "The key's big, black iron. Brother Tobin will skin me for losing it. If those things don't first."
+       ]
+      },
+      {
+       "when": [
+        "tobin-at-bell"
+       ],
+       "mood": "happy",
+       "greet": [
+        "I filled in three graves this morning. They stayed filled. Best day's work I've ever done."
+       ]
+      },
+      {
+       "when": "hale-lamp",
+       "greet": [
+        "I'm watching the door. If anything comes up that isn't you, I'm going back up the yew."
+       ]
+      }
+     ]
+    }
+   },
+   "omit": [
+    {
+     "quote": "You got it back! And you put two of them down. I saw from up there.",
+     "why": "placed by the setup's trigger ch1-hale-lamp"
+    },
+    {
+     "quote": "Hale's lamp. It's still warm from his hands.",
+     "why": "placed by the setup's trigger ch1-hale-lamp"
+    },
+    {
+     "quote": "Here. It's dark under the ground, darker than you'd think. Take my lamp. I'll keep the lodge fire going for when you're back.",
+     "why": "placed by the setup's trigger ch1-hale-lamp"
+    }
+   ],
+   "gates": [
+    {
+     "zone": "thornwood",
+     "until": "chapter-1",
+     "exits": {
+      "road-west": {
+       "new": "The road home. Not yet."
+      }
+     }
+    },
+    {
+     "zone": "thornwood",
+     "until": "chapter-1-done",
+     "exits": {
+      "road-north": {
+       "new": "Highmarrow is days up that road. Not with the dead walking behind me."
+      }
+     }
+    },
+    {
+     "zone": "thornwood",
+     "until": "chapter-2",
+     "exits": {
+      "road-north": {
+       "new": "North to Highmarrow, past the old trees: Chapter 2. It is still being written, so for now the story stops here."
+      },
+      "road-east": {
+       "new": "The old road runs on east, out to the open downs. Too far for one day."
+      },
+      "road-south": {
+       "new": "Down there the leaves are already turning. Autumn Hollow. Another day."
+      }
+     }
+    }
+   ],
+   "things": {
+    "tw-mother-grave": {
+     "at": "thornwood#mother-grave",
+     "needs": "heather",
+     "says": [
+      {
+       "when": "laid-heather",
+       "pages": [
+        "The heather's still on her stone. Nobody has moved it, not even the wind."
+       ]
+      },
+      {
+       "when": "left-for-thornwood",
+       "pages": [
+        "I lay the heather on her stone, where the grass is neatest.",
+        "There. Better than roses, Mother."
+       ],
+       "effect": {
+        "take": [
+         "heather"
+        ],
+        "set-flag": "laid-heather"
+       }
+      },
+      {
+       "pages": [
+        "Elin. Mother's stone, and the grass still neat around it. Whatever woke last night, it left her alone."
+       ]
+      }
+     ]
+    }
+   },
+   "items": {
+    "heather": {
+     "name": {
+      "new": "Wild Heather"
+     },
+     "desc": "Ling heather, the small purple kind that grows where nothing else will bother: on walls, on old graves, on the roofs of houses nobody mends. In the villages of the Thornreach road it is the flower for the dead who came from far away."
+    }
+   }
+  },
+  {
+   "scene": 3,
+   "title": "Brother Tobin in his lodge",
+   "quests": {
+    "the-restless-crypt": {
+     "steps": {
+      "1": {
+       "pages": [
+        "Elin's boy. Rowan. I'd stand, but one of my old parishioners took a bite out of me last night.",
+        "Maren sent you, I expect. Good. The dead are up, and I'm not fit to put them down.",
+        "That bell is the crypt's own. Thornreach's funeral bell. It's rung once a year, on the Night of Ash, by me, and gently.",
+        "Last night was not the Night of Ash. And it was not me.",
+        "Hale dropped the crypt key among the old graves when he ran. Two of them still walk there. Bring me that key, and we'll see who's down there ringing."
+       ]
+      }
+     }
+    }
+   },
+   "people": {
+    "brother-tobin": {
+     "talks": [
+      {
+       "when": "tobin-at-bell",
+       "mood": "happy",
+       "greet": [
+        "Come back for the Night of Ash, Rowan. You can hold the rope."
+       ]
+      },
+      {
+       "when": "stage:the-restless-crypt:4",
+       "mood": "worried",
+       "greet": [
+        "Still ringing? I can feel it in my teeth. Go carefully, Rowan."
+       ]
+      },
+      {
+       "when": "stage:the-restless-crypt:3",
+       "greet": [
+        "That's it, black iron and all. The crypt door's at the east end of the yard. I'll be no use on the stairs; take Hale's lamp, if he'll part with it."
+       ]
+      },
+      {
+       "when": "stage:the-restless-crypt:2",
+       "greet": [
+        "Among the oldest stones, south of the path. Hale runs like a hare, but never far."
+       ],
+       "replies": [
+        {
+         "say": "The bell",
+         "pages": [
+          "It came here with Thornreach's dead, three hundred years ago. Hung under the crypt, where they lie.",
+          "Rung right, it tells them they are remembered. Rung wrong... well. You've seen the graves.",
+          "Backwards, from the last stroke to the first, it calls them instead of resting them. My order teaches it. I always took it for a tale to frighten novices."
+         ]
+        },
+        {
+         "say": "Why are Thornreach's dead here?",
+         "skip": true,
+         "pages": [
+          "That's a sermon, lad, and I've a good one. Sit, if you've the time.",
+          "When Thornreach burned, the fire took the living first and left the dead for after. There were too many to bury and no one left to bury them.",
+          "So the priests of Mother Hesk came out of the hills with carts. Grey robes, wheat in their hair. They walked into the ash where no one else would walk.",
+          "They carried the dead out of the city for forty days. Lords and bakers in the same cart. Hesk does not ask who you were, only that you are laid down.",
+          "And they brought them here, to Thornwood, the oldest ground Hesk ever blessed, three days down the road from the smoke.",
+          "Brindlemere fed the carters, and dug beside them, and buried its own beside the strangers. That is why our graveyard is far too big for a village of sixty souls.",
+          "The priests hung Thornreach's own bell over the crypt, so the dead would hear a sound they knew. Once a year we ring it for them, gently, and they sleep on.",
+          "Every family let the priests take their dead. Every family but one, and that one we do not name in Hesk's house.",
+          "To wake the dead that Hesk has laid down is the worst thing my order knows. It says to them: you were forgotten. It says to Hesk: your work was nothing.",
+          "So when you hear that bell rung wrong, Rowan, know that somebody meant it. Bells don't ring themselves.",
+          "I tell it better with two good arms."
+         ],
+         "leave": true
+        },
+        {
+         "say": "My mother's grave",
+         "pages": [
+          "Quiet as the day we laid her down. I went and looked, first thing, before the arm.",
+          "The bell has no hold on her. It only knows Thornreach's dead. She's Brindlemere's, and Hesk's, and yours."
+         ]
+        },
+        {
+         "say": "Your arm",
+         "pages": [
+          "Mother Hesk will mend it, given a fortnight and a good deal of complaining."
+         ]
+        },
+        {
+         "say": "I'll find the key",
+         "leave": true,
+         "pages": [
+          "Hesk walk with you. And mind the hands; they grip."
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   "journal": {
+    "the-restless-crypt": {
+     "2": "Brother Tobin is hurt. Someone rang Thornreach's funeral bell under the crypt, and the old dead are walking. Hale dropped the crypt key among the old graves, where two of them still wander.",
+     "0-1": "The Thornwood bell rang last night. Elder Maren has sent me east, to ask Brother Tobin at the cemetery what happened."
+    }
+   },
+   "omit": [
+    {
+     "quote": "A low fire, and a pot of something that smells like it was soup yesterday.",
+     "why": "placed by the setup's draft story/drafts/CH1-LOOKS.md (Rowan's look)"
+    },
+    {
+     "quote": "The graveyard ledger, open at today. \"Night of the bell. Seven up. Arm bitten.\" Brother Tobin keeps very short records.",
+     "why": "placed by the setup's draft story/drafts/CH1-LOOKS.md (Rowan's look)"
+    },
+    {
+     "quote": "Jars of salt, jars of herbs, and three books on Mother Hesk, all falling apart from use.",
+     "why": "placed by the setup's draft story/drafts/CH1-LOOKS.md (Rowan's look)"
+    },
+    {
+     "quote": "Spades, worn shiny at the grip. One of them is half Hale's height.",
+     "why": "placed by the setup's draft story/drafts/CH1-LOOKS.md (Rowan's look)"
+    },
+    {
+     "quote": "A narrow cot and a wheat sheaf hung over it. Mother Hesk watches Brother Tobin sleep.",
+     "why": "placed by the setup's draft story/drafts/CH1-LOOKS.md (Rowan's look)"
+    },
+    {
+     "quote": "The oldest yew I've ever seen. Its roots have lifted half the wall.",
+     "why": "placed by the setup's draft story/drafts/CH1-LOOKS.md (Rowan's look)"
+    },
+    {
+     "quote": "Thornreach's bell, green with age. Up close it hums, even now it's still.",
+     "why": "placed by the setup's draft story/drafts/CH1-LOOKS.md (Rowan's look)"
+    },
+    {
+     "quote": "Why the Dead Go to Thornwood",
+     "why": "the sermon's title, in the script's heading only; the game shows its pages"
+    }
+   ]
+  },
+  {
+   "scene": 4,
+   "title": "The crypt key",
+   "quests": {
+    "the-restless-crypt": {
+     "steps": {
+      "2": {
+       "pages": [
+        "Black iron, as long as my hand. Hale's crypt key."
+       ]
+      }
+     }
+    }
+   },
+   "journal": {
+    "the-restless-crypt": {
+     "3": "I found the crypt key in the grass. The crypt door is at the east end of the graveyard."
+    }
+   },
+   "omit": [
+    {
+     "quote": "It's wearing livery. Rotten through, but there's a thorn on it, and a bell.",
+     "why": "placed by the setup's draft story/drafts/CH1-THORNWOOD.md (Rowan's look)"
+    },
+    {
+     "quote": "Another. This one still has a ring on its finger bone.",
+     "why": "placed by the setup's draft story/drafts/CH1-THORNWOOD.md (Rowan's look)"
+    }
+   ]
+  },
+  {
+   "scene": 5,
+   "title": "The crypt door",
+   "journal": {
+    "the-restless-crypt": {
+     "4": "The crypt is open. Hale gave me his lamp. The bell is somewhere below."
+    },
+    "hales-charm": {
+     "0": "",
+     "1": "Hale lost his charm, a little Hesk sheaf on a red thread, when he ran from the crypt. It must still be down there.",
+     "2": "I have Hale's charm. He'll be glad of it.",
+     "3": "I gave Hale his charm back. Tobin made it for him the day he started digging."
+    }
+   },
+   "items": {
+    "hales-lamp": {
+     "name": {
+      "new": "Hale's Lamp"
+     },
+     "desc": "A tin lamp with a horn window, dented and soot-black at the top. A gravedigger's lamp: it hangs from a spade's handle, and it burns badly but long."
+    }
+   },
+   "omit": [
+    {
+     "quote": "The key turns hard. Whatever's down there, it can hear me now.",
+     "why": "placed by the setup's trigger ch1-crypt-open"
+    },
+    {
+     "quote": "Pitch black past the door. Hale had a lamp...",
+     "why": "placed by the setup's trigger ch1-crypt-dark"
+    },
+    {
+     "quote": "Locked. Iron, and new rust on old rust.",
+     "why": "placed in data/texts.json shut (thornwood.tmj's crypt door: its own shut line)"
+    }
+   ],
+   "quests": {
+    "hales-charm": {
+     "steps": {
+      "0": {
+       "pages": [
+        "Rowan? If you see a little sheaf of plaited straw down there, on a red thread... it's mine.",
+        "Brother Tobin made it for me the day I started digging. I had it on when I ran. I didn't have it when I stopped."
+       ]
+      },
+      "1": {
+       "pages": [
+        "A little sheaf of plaited straw on a red thread, trodden flat. Hale's. He must have come up those stairs at a gallop."
+       ],
+       "journal": {
+        "new": "I found Hale's charm in the Knight's Hall."
+       }
+      },
+      "2": {
+       "gives": [
+        "healing-draught",
+        "healing-draught"
+       ],
+       "received": "Rowan received [two Healing Draughts].",
+       "pages": [
+        "My charm! You went in there, with them, and you found it.",
+        "Brother Tobin keeps draughts for the bad days. He won't miss two. Well, he will. But he'll know where they went."
+       ]
+      }
+     }
+    }
+   }
+  },
+  {
+   "scene": 7,
+   "title": "The Catacombs",
+   "events": [
+    {
+     "event": "encounters",
+     "when": "Rowan holds a weapon",
+     "where": "the six wings of the Catacombs",
+     "rate": "about one in 14 steps"
+    }
+   ],
+   "items": {
+    "captains-key": {
+     "name": {
+      "new": "The Captain's Key"
+     },
+     "desc": "A heavy brass key on a rotten chain, stamped with a tower and a bell. The captains of Thornreach's Night Watch carried the keys of the city's gates; this one was buried with its keeper, who never gave it up."
+    }
+   },
+   "omit": [
+    {
+     "quote": "Tunnels, all the way down. This was never built for one village. It was built for a city.",
+     "why": "placed by the setup's trigger ch1-catacombs"
+    },
+    {
+     "quote": "More of Thornreach. Each little shelf a whole person, and not one name I know.",
+     "why": "placed by the setup's draft story/drafts/CH1-LOOKS.md (Rowan's look)"
+    },
+    {
+     "quote": "Skulls, stacked neat as bread loaves. Someone took care over this, once.",
+     "why": "placed by the setup's draft story/drafts/CH1-LOOKS.md (Rowan's look)"
+    },
+    {
+     "quote": "A bell, carved over the arch. The same bell as on the old headstone.",
+     "why": "placed by the setup's draft story/drafts/CH1-LOOKS.md (Rowan's look)"
+    },
+    {
+     "quote": "Something pale is lying under the water. I'll leave it there.",
+     "why": "placed by the setup's draft story/drafts/CH1-LOOKS.md (Rowan's look)"
+    },
+    {
+     "quote": "Names and trades: a glover, a bell-founder, a captain of the Night Watch. All of the same year.",
+     "why": "placed by the setup's draft story/drafts/CH1-LOOKS.md (Rowan's look)"
+    },
+    {
+     "quote": "An empty plinth with two iron feet still bolted to it. Whatever stood here walked off.",
+     "why": "placed by the setup's draft story/drafts/CH1-LOOKS.md (Rowan's look)"
+    },
+    {
+     "quote": "A wheat sheaf, carved in stone. Mother Hesk's. It's warmer here.",
+     "why": "placed by the setup's draft story/drafts/CH1-CATACOMBS.md (Rowan's look)"
+    },
+    {
+     "quote": "Carved words: \"Laid down, they are not lost.\" Brother Tobin says that at every burial.",
+     "why": "placed by the setup's draft story/drafts/CH1-LOOKS.md (Rowan's look)"
+    },
+    {
+     "quote": "A cold fire, bedrolls, a stewpot. People have been living down here. Living ones.",
+     "why": "placed by the setup's draft story/drafts/CH1-CATACOMBS.md (Rowan's look)"
+    },
+    {
+     "quote": "A ring of ash poured on the floor, round and careful. Not a fire. A sign.",
+     "why": "placed by the setup's draft story/drafts/CH1-LOOKS.md (Rowan's look)"
+    },
+    {
+     "quote": "A purse, still tied to a belt that has nothing left to hold up.",
+     "why": "placed by the setup's draft story/drafts/CH1-CATACOMBS.md (Rowan's look)"
+    },
+    {
+     "quote": "Somebody's last supper: a heel of bread gone to stone, and a silver spoon.",
+     "why": "placed by the setup's draft story/drafts/CH1-CATACOMBS.md (Rowan's look)"
+    },
+    {
+     "quote": "A soldier's kit. The buckles are good brass.",
+     "why": "placed by the setup's draft story/drafts/CH1-CATACOMBS.md (Rowan's look)"
+    },
+    {
+     "quote": "A little bottle in a bony fist.",
+     "why": "placed by the setup's draft story/drafts/CH1-CATACOMBS.md (Rowan's look)"
+    },
+    {
+     "quote": "Coins in the mud, as if someone dropped them running.",
+     "why": "placed by the setup's draft story/drafts/CH1-CATACOMBS.md (Rowan's look)"
+    },
+    {
+     "quote": "The air round that shadow is colder than the stone.",
+     "why": "placed by the setup's draft story/drafts/CH1-CATACOMBS.md (Rowan's look)"
+    },
+    {
+     "quote": "A captain's tomb, the lid ajar. A key on a chain round the bones' neck. Sorry, Captain.",
+     "why": "placed by the setup's draft story/drafts/CH1-CATACOMBS.md (Rowan's look)"
+    },
+    {
+     "quote": "A suit of armour, and no one inside it. It turned its helm when I moved.",
+     "why": "placed by the setup's draft story/drafts/CH1-CATACOMBS.md (Rowan's look)"
+    },
+    {
+     "quote": "Locked. A captain's lock, the plaque says.",
+     "why": "placed in data/texts.json shut (catacombs.tmj's iron-gate block: its own shut line)"
+    }
+   ],
+   "quests": {
+    "watch-badges": {
+     "set": {
+      "found_all": "That's three. Orwyn will want to see these."
+     },
+     "steps": {
+      "0": {
+       "pages": [
+        "A bronze badge, green with age: a tower and a bell. Thornreach's Night Watch. Orwyn would know it."
+       ],
+       "journal": {
+        "new": "I found a watch badge in the north galleries."
+       }
+      },
+      "1": {
+       "pages": [
+        "A watchman's badge in the silt, the tower and the bell nearly worn away. Somebody stood a cold night in this."
+       ],
+       "journal": {
+        "new": "I found a watch badge in the flooded hall."
+       }
+      },
+      "2": {
+       "pages": [
+        "Under the fallen stones, a bronze badge still on its strip of leather. They buried their watchmen with them."
+       ],
+       "journal": {
+        "new": "I found a watch badge under the fallen stones."
+       }
+      }
+     }
+    }
+   },
+   "journal": {
+    "watch-badges": {
+     "0": "",
+     "1-2": "Bronze badges of Thornreach's Night Watch lie in the Catacombs. Orwyn kept a gate for the Highmarrow watch; he should see them.",
+     "3": "I have three of the Night Watch badges. Orwyn is by the pond in Brindlemere.",
+     "4": "I gave Orwyn the three badges. The Highmarrow watch will draw a lamp for each of them."
+    }
+   }
+  },
+  {
+   "scene": 8,
+   "title": "The Bell Chamber",
+   "journal": {
+    "the-restless-crypt": {
+     "5": "The Gravecaller is dead and the bell is still. He carried an ash-ring token and a red rag. I should tell Brother Tobin, then Elder Maren."
+    }
+   },
+   "items": {
+    "ash-ring-token": {
+     "name": {
+      "new": "Ash-ring Token"
+     },
+     "desc": "A disc of copper the size of a thumbnail, stamped on one side with a ring of ash and on the other with nothing at all. It is too light to be a coin and too plain to be a charm."
+    },
+    "red-rag": {
+     "name": {
+      "new": "Red Rag"
+     },
+     "desc": "A strip of wool dyed a hard red, knotted as an armband. Highwaymen on the north road wear such rags, and so do the men who pay them."
+    }
+   },
+   "omit": [
+    {
+     "quote": "There. A man in a black hood, ringing it from the last stroke to the first. The dead are kneeling to him.",
+     "why": "placed by the setup's trigger ch1-bell-chamber"
+    },
+    {
+     "quote": "A village boy. The Choir sends its regards to Thornwood.",
+     "why": "placed by the setup's trigger ch1-bell-chamber"
+    },
+    {
+     "quote": "They are not yours to bury. They never were. Kneel with them, or lie down.",
+     "why": "placed by the setup's trigger ch1-bell-chamber"
+    },
+    {
+     "quote": "The bell's stopped. They've lain down, all of them, as if someone had finally said goodnight.",
+     "why": "placed by the setup's trigger ch1-dead-laid"
+    },
+    {
+     "quote": "A copper token stamped with a ring of ash, like the one poured on the floor in the vaults. And a rag dyed red, knotted like a band.",
+     "why": "placed by the setup's trigger ch1-dead-laid (folded into the Gravecaller fight's win)"
+    },
+    {
+     "quote": "A city of towers, and over it a dragon with its wings wide. The towers are on fire.",
+     "why": "placed by the setup's draft story/drafts/CH1-LOOKS.md (Rowan's look)"
+    },
+    {
+     "quote": "Black wax. Nobody lights black candles for Mother Hesk.",
+     "why": "placed by the setup's draft story/drafts/CH1-LOOKS.md (Rowan's look)"
+    },
+    {
+     "quote": "Smashed from inside.",
+     "why": "placed by the setup's draft story/drafts/CH1-LOOKS.md (Rowan's look)"
+    },
+    {
+     "quote": "This one held two. Both gone up.",
+     "why": "placed by the setup's draft story/drafts/CH1-LOOKS.md (Rowan's look)"
+    }
+   ]
+  },
+  {
+   "scene": 10,
+   "title": "Back to Maren",
+   "quests": {
+    "the-restless-crypt": {
+     "steps": {
+      "5": {
+       "pages": [
+        "Rowan! Half the village has been at my door asking after you. Is it done?",
+        "Laid down again. Hesk be thanked, and Tobin, and you. Here. The village owes you, and the village pays.",
+        "A mark on the bell, you say. Show me the token, too.",
+        "No, I don't know it. Neither of them. And I've read every roll in Brindlemere twice.",
+        "The Loremistress of Highmarrow knows most things. If anyone can read that mark, it's Ilsabet Quill."
+       ],
+       "gives": [],
+       "sets": "chapter-1-done"
+      }
+     }
+    },
+    "watch-badges": {
+     "steps": {
+      "3": {
+       "gives": [],
+       "received": "Rowan received [15 gold].",
+       "pages": [
+        "Thornreach's Night Watch. Lad, where did you... no. I can guess where.",
+        "Highmarrow's watch was made from what was left of theirs. The oldest pages of our roll are in their hand, and nobody can read them now.",
+        "I'll send these up to the watch house. The roll draws a lamp beside every name that's gone. These men have waited long enough for theirs."
+       ]
+      }
+     }
+    }
+   },
+   "people": {
+    "orwyn": {
+     "lines": [
+      {
+       "when": "done:the-restless-crypt",
+       "lines": [
+        "Tobin's bell, rung backwards? Highmarrow's Night Watch used to hang men for less, in my day."
+       ]
+      }
+     ]
+    },
+    "pella-thrushcombe": {
+     "lines": [
+      {
+       "when": "done:the-restless-crypt",
+       "lines": [
+        "Look at you, coming home from a crypt with all your fingers. I'll pour you something. Small."
+       ]
+      }
+     ]
+    },
+    "mabel-fenn": {
+     "lines": [
+      {
+       "when": "done:the-restless-crypt",
+       "lines": [
+        "Back in one piece? Then you'll be wanting more rope. Everybody always wants more rope."
+       ]
+      }
+     ]
+    },
+    "old-hollis": {
+     "lines": [
+      {
+       "when": "done:the-restless-crypt",
+       "lines": [
+        "A man ringing a dead city's bell. Told you, lad. Bells don't ring themselves. Somebody always pulls the rope."
+       ]
+      }
+     ]
+    }
+   },
+   "journal": {
+    "the-restless-crypt": {
+     "6": "The dead of Thornwood sleep again. The bell carries a founder's mark nobody here can read. Elder Maren says the Loremistress of Highmarrow, Ilsabet Quill, knows most things."
+    }
+   },
+   "omit": [
+    {
+     "quote": "Heather, growing wild against the wall. Mother liked it better than roses. She said roses gave themselves airs.",
+     "why": "placed by the cellar story/drafts/CH1-THORNWOOD.md, ## heather"
+    },
+    {
+     "quote": "Did you, now. She'd have liked that. She picked it on the way up, and left half of it on strangers' graves. / Said nobody should lie under bare grass just because their people were far away.",
+     "why": "placed by story/drafts/CH1-TALKS.md, ## reply brother-tobin heather"
+    },
+    {
+     "quote": "Bring my lantern back in one piece, dear. And yourself.",
+     "why": "placed by story/drafts/CH1-TALKS.md, ## reply mabel-fenn bye"
+    }
+   ]
+  }
+ ],
+ "notes": [
+  "Written unsupervised on 5 Dec (the author: \"Continue in a loop unsupervised\"): every word is for his review (story/CHAPTER-1-STEPS.md, For the author)."
+ ],
+ "staging": {
+  "title": "The Restless Crypt",
+  "start": [],
+  "maps": {},
+  "places": [
+   {
+    "who": "brother-tobin",
+    "when": [
+     "dead-laid",
+     "not:tobin-at-bell"
+    ],
+    "at": "crypt-f2#candles",
+    "facing": "down"
+   },
+   {
+    "who": "brother-tobin",
+    "at": "tobin-lodge#tobin",
+    "facing": "down"
+   },
+   {
+    "who": "hale",
+    "when": [
+     "dead-laid",
+     "not:tobin-at-bell"
+    ],
+    "at": "crypt-f2#relief",
+    "facing": "down"
+   },
+   {
+    "who": "hale",
+    "when": "stage:the-restless-crypt:1-2",
+    "at": "thornwood#hale",
+    "facing": "down"
+   },
+   {
+    "who": "hale",
+    "at": "thornwood#lych-gate",
+    "facing": "down"
+   }
+  ],
+  "gates": {
+   "thornwood": {
+    "to": {
+     "road-west": "brindlemere#east-road"
+    }
+   }
+  },
+  "spans": {},
+  "events": {
+   "encounters": [
+    {
+     "map": "catacombs",
+     "zone": "ossuary",
+     "rate": 0.07,
+     "foes": [
+      "thornreach-dead",
+      "thornreach-dead",
+      "thornreach-dead",
+      "crypt-leech",
+      "crypt-leech"
+     ],
+     "backdrop": "crypt"
+    },
+    {
+     "map": "catacombs",
+     "zone": "galleries-n",
+     "rate": 0.07,
+     "foes": [
+      "thornreach-dead",
+      "thornreach-dead",
+      "thornreach-dead",
+      "crypt-leech"
+     ],
+     "backdrop": "crypt"
+    },
+    {
+     "map": "catacombs",
+     "zone": "flooded",
+     "rate": 0.08,
+     "foes": [
+      "risen",
+      "risen",
+      "giant-rat",
+      "giant-rat",
+      "giant-rat",
+      "crypt-leech"
+     ],
+     "backdrop": "crypt"
+    },
+    {
+     "map": "catacombs",
+     "zone": "galleries-s",
+     "rate": 0.06,
+     "foes": [
+      "crypt-leech",
+      "crypt-leech",
+      "crypt-leech",
+      "thornreach-dead"
+     ],
+     "backdrop": "crypt"
+    },
+    {
+     "map": "catacombs",
+     "zone": "vaults",
+     "rate": 0.07,
+     "foes": [
+      "choir-acolyte",
+      "choir-acolyte",
+      "choir-acolyte",
+      "tomb-spider",
+      "tomb-spider"
+     ],
+     "backdrop": "crypt"
+    },
+    {
+     "map": "catacombs",
+     "zone": "collapsed",
+     "rate": 0.07,
+     "foes": [
+      "tomb-spider",
+      "tomb-spider",
+      "crypt-leech",
+      "crypt-leech"
+     ],
+     "backdrop": "crypt"
+    },
+    {
+     "//": "Thornwood's wild (author, 5 Dec: anything outside the roads can lead to battles; foes and rate approved 5 Dec): the Wardens' book's road beasts",
+     "map": "thornwood",
+     "zone": "wild",
+     "rate": 0.05,
+     "foes": [
+      "wolf",
+      "wolf",
+      "giant-wolf-spider",
+      "stirge",
+      "fox"
+     ],
+     "backdrop": "forest"
+    }
+   ]
+  },
+  "not_data": {},
+  "triggers": [
+   {
+    "id": "ch1-thornwood",
+    "on": "enter",
+    "map": "thornwood",
+    "when": "chapter-1",
+    "once": true,
+    "do": [
+     {
+      "say": [
+       "The trees close in fast out here. Quiet, too. No birds."
+      ],
+      "who": "rowan",
+      "mood": "worried"
+     }
+    ]
+   },
+   {
+    "id": "ch1-lych-gate",
+    "on": "reach",
+    "map": "thornwood",
+    "near": "lych-gate",
+    "within": 2,
+    "when": "chapter-1",
+    "once": true,
+    "do": [
+     {
+      "say": [
+       "The lych-gate's roof has half fallen in. And the graves past it... the earth's been turned. From underneath."
+      ],
+      "who": "rowan",
+      "mood": "worried"
+     }
+    ]
+   },
+   {
+    "id": "ch1-hale-lamp",
+    "on": "reach",
+    "map": "thornwood",
+    "near": "lych-gate",
+    "within": 3,
+    "when": [
+     "stage:the-restless-crypt:3",
+     "not:hale-lamp"
+    ],
+    "once": true,
+    "do": [
+     {
+      "say": [
+       "You got it back! And you put two of them down. I saw from up there.",
+       "Here. It's dark under the ground, darker than you'd think. Take my lamp. I'll keep the lodge fire going for when you're back."
+      ],
+      "who": "hale",
+      "mood": "happy"
+     },
+     {
+      "give": [
+       "hales-lamp"
+      ]
+     },
+     {
+      "set-flag": "hale-lamp"
+     },
+     {
+      "say": [
+       "Hale's lamp. It's still warm from his hands."
+      ],
+      "who": "rowan",
+      "mood": "calm"
+     },
+     {
+      "quest": "hales-charm",
+      "to": "on"
+     }
+    ]
+   },
+   {
+    "id": "ch1-crypt-dark",
+    "on": "reach",
+    "map": "thornwood",
+    "near": "crypt-step",
+    "within": 1,
+    "when": [
+     "stage:the-restless-crypt:3",
+     "not:hale-lamp"
+    ],
+    "once": true,
+    "do": [
+     {
+      "say": [
+       "Pitch black past the door. Hale had a lamp..."
+      ],
+      "who": "rowan",
+      "mood": "worried"
+     }
+    ]
+   },
+   {
+    "id": "ch1-crypt-open",
+    "on": "reach",
+    "map": "thornwood",
+    "near": "crypt-step",
+    "within": 1,
+    "when": [
+     "stage:the-restless-crypt:3",
+     "hale-lamp"
+    ],
+    "once": true,
+    "do": [
+     {
+      "sound": "gate"
+     },
+     {
+      "say": [
+       "The key turns hard. Whatever's down there, it can hear me now."
+      ],
+      "who": "rowan",
+      "mood": "worried"
+     },
+     {
+      "set-flag": "crypt-open"
+     },
+     {
+      "quest": "the-restless-crypt",
+      "to": "advance"
+     }
+    ]
+   },
+   {
+    "id": "ch1-knights-hall",
+    "on": "enter",
+    "map": "crypt-f1",
+    "when": "chapter-1",
+    "once": true,
+    "do": [
+     {
+      "say": [
+       "Cold. And that sound, under my feet... the bell, slow, one stroke at a time."
+      ],
+      "who": "rowan",
+      "mood": "worried"
+     }
+    ]
+   },
+   {
+    "id": "ch1-catacombs",
+    "on": "enter",
+    "map": "catacombs",
+    "when": "chapter-1",
+    "once": true,
+    "do": [
+     {
+      "say": [
+       "Tunnels, all the way down. This was never built for one village. It was built for a city."
+      ],
+      "who": "rowan",
+      "mood": "worried"
+     },
+     {
+      "quest": "watch-badges",
+      "to": "on"
+     }
+    ]
+   },
+   {
+    "id": "ch1-bell-chamber",
+    "on": "enter",
+    "map": "crypt-f2",
+    "when": "stage:the-restless-crypt:4",
+    "once": true,
+    "do": [
+     {
+      "sound": "bell-back"
+     },
+     {
+      "say": [
+       "There. A man in a black hood, ringing it from the last stroke to the first. The dead are kneeling to him."
+      ],
+      "who": "rowan",
+      "mood": "worried"
+     },
+     {
+      "say": [
+       "A village boy. The Choir sends its regards to Thornwood.",
+       "They are not yours to bury. They never were. Kneel with them, or lie down."
+      ],
+      "who": "gravecaller",
+      "mood": "cold"
+     }
+    ]
+   },
+   {
+    "id": "ch1-dead-laid",
+    "on": "won",
+    "do": [
+     {
+      "fade": "out"
+     },
+     {
+      "set-flag": "dead-laid"
+     },
+     {
+      "fade": "in"
+     },
+     {
+      "say": [
+       "The bell's stopped. They've lain down, all of them, as if someone had finally said goodnight."
+      ],
+      "who": "rowan",
+      "mood": "calm"
+     },
+     {
+      "say": [
+       "A copper token stamped with a ring of ash, like the one poured on the floor in the vaults. And a rag dyed red, knotted like a band."
+      ],
+      "who": "rowan",
+      "mood": "worried"
+     },
+     {
+      "give": [
+       "ash-ring-token",
+       "red-rag"
+      ],
+      "gold": 20
+     },
+     {
+      "say": [
+       "It stopped, and I came down as fast as an old man with one arm can. Hesk be thanked. And you, Rowan.",
+       "Look at this. On the lip of the bell. A founder's mark. I've rung this bell forty years and never once looked under it."
+      ],
+      "who": "brother-tobin",
+      "mood": "happy"
+     },
+     {
+      "say": [
+       "I can't read it. It's no letter I know. Maren might, or someone with more books than sense.",
+       "I'll ring it right on the Night of Ash, gently, the way it's meant. Go home, lad. Tell Maren the dead are sleeping."
+      ],
+      "who": "brother-tobin",
+      "mood": "happy"
+     },
+     {
+      "say": [
+       "You were down there the whole time with him? I'm never climbing a tree again. Well. Not this week."
+      ],
+      "who": "hale",
+      "mood": "worried"
+     },
+     {
+      "set-flag": "tobin-at-bell"
+     },
+     {
+      "note": "Brother Tobin found a founder's mark on the bell's lip. He can't read it. Elder Maren might.",
+      "quest": "the-restless-crypt"
+     }
+    ],
+    "fight": "gravecaller"
+   }
+  ],
+  "scenes": {},
+  "patches": [],
+  "lights": [
+   {
+    "map": "crypt-f1",
+    "overlay": "crypt"
+   },
+   {
+    "map": "catacombs",
+    "overlay": "crypt"
+   },
+   {
+    "map": "crypt-f2",
+    "overlay": "crypt"
+   }
+  ],
+  "sounds": [
+   {
+    "map": "thornwood",
+    "when": "not:dead-laid",
+    "music": "heavy-heart"
+   },
+   {
+    "map": "thornwood",
+    "music": "morning"
+   },
+   {
+    "map": "tobin-lodge",
+    "music": "midnight-tale"
+   },
+   {
+    "map": "crypt-f1",
+    "when": "not:dead-laid",
+    "music": "ghost-processional"
+   },
+   {
+    "map": "crypt-f1",
+    "music": "virtutes-instrumenti"
+   },
+   {
+    "map": "catacombs",
+    "when": "not:dead-laid",
+    "music": "ghost-processional"
+   },
+   {
+    "map": "catacombs",
+    "music": "virtutes-instrumenti"
+   },
+   {
+    "map": "crypt-f2",
+    "music": "none"
+   }
+  ],
+  "doors": {},
+  "cellar": [
+   {
+    "file": "story/drafts/CH1-LODGE.md",
+    "map": "tobin-lodge",
+    "while": "chapter-1",
+    "backdrop": "graveyard",
+    "id_prefix": "lodge-"
+   },
+   {
+    "file": "story/drafts/CH1-THORNWOOD.md",
+    "map": "thornwood",
+    "while": "stage:the-restless-crypt:1-4",
+    "backdrop": "graveyard",
+    "id_prefix": "tw-"
+   },
+   {
+    "file": "story/drafts/CH1-CATACOMBS.md",
+    "map": "catacombs",
+    "while": "chapter-1",
+    "backdrop": "crypt",
+    "id_prefix": "cat-"
+   },
+   {
+    "file": "story/drafts/CH1-BELL-CHAMBER.md",
+    "map": "crypt-f2",
+    "while": "stage:the-restless-crypt:4",
+    "backdrop": "crypt",
+    "id_prefix": "bell-"
+   }
+  ],
+  "looks": {
+   "file": "story/drafts/CH1-LOOKS.md",
+   "at": {
+    "tw-pond": "thornwood#pond",
+    "tw-open-graves": "thornwood#open-graves",
+    "tw-old-headstone": "thornwood#old-headstone",
+    "tw-yew": "thornwood#yew",
+    "lodge-hearth": "tobin-lodge#hearth",
+    "lodge-ledger": "tobin-lodge#ledger",
+    "lodge-shelf": "tobin-lodge#shelf",
+    "lodge-spades": "tobin-lodge#spades",
+    "f1-knight": "crypt-f1#knight",
+    "f1-niches-w": "crypt-f1#niches-w",
+    "f1-niches-e": "crypt-f1#niches-e",
+    "f1-offerings": "crypt-f1#offerings",
+    "f1-coffin-1": "crypt-f1#coffin-1",
+    "f1-coffin-2": "crypt-f1#coffin-2",
+    "cat-niches-entry": "catacombs#niches-entry",
+    "cat-ossuary-wall": "catacombs#ossuary-wall",
+    "cat-relief-bell": "catacombs#relief-bell",
+    "cat-pool-edge": "catacombs#pool-edge",
+    "cat-plaques": "catacombs#plaques",
+    "cat-plinth": "catacombs#plinth",
+    "cat-panel": "catacombs#panel",
+    "cat-ash-ring": "catacombs#ash-ring",
+    "f2-relief": "crypt-f2#relief",
+    "f2-candles": "crypt-f2#candles",
+    "f2-coffin-w": "crypt-f2#coffin-w",
+    "f2-coffin-e": "crypt-f2#coffin-e",
+    "f2-bell": "crypt-f2#bell",
+    "tw-waystone": "thornwood#waystone",
+    "tw-road-grave": "thornwood#road-grave",
+    "tw-three-stones": "thornwood#three-stones",
+    "tw-notch-west": "thornwood#notch-west",
+    "tw-notch-two": "thornwood#notch-two",
+    "tw-lych-sheaf": "thornwood#lych-sheaf",
+    "tw-crypt-sheaf": "thornwood#crypt-sheaf",
+    "tw-ruined-chapel": "thornwood#ruined-chapel"
+   }
+  },
+  "items": {
+   "hales-lamp": {
+    "kind": "tool",
+    "icon": "ui:torch",
+    "quest": true
+   },
+   "captains-key": {
+    "kind": "key",
+    "icon": "ui:key",
+    "quest": true
+   },
+   "ash-ring-token": {
+    "kind": "token",
+    "icon": "keepsakes:waystation-token",
+    "quest": true
+   },
+   "red-rag": {
+    "kind": "token",
+    "icon": "ui:rope",
+    "quest": true
+   },
+   "heather": {
+    "kind": "token",
+    "icon": "keepsakes:heather",
+    "quest": true
+   }
+  },
+  "spoken": {
+   "file": "story/drafts/SPOKEN-1.md"
+  },
+  "talks": {
+   "file": "story/drafts/CH1-TALKS.md"
+  }
+ },
+ "quotable": [
+  "story/PROLOGUE-SCRIPT.md"
+ ]
+}

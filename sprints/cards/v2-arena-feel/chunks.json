@@ -1,0 +1,38 @@
+[
+ {
+  "id": "chunk-975",
+  "file": "chunk-975.md",
+  "feature": "engine-v2",
+  "integration": false,
+  "title": "core/arena.js: the roll's hold from the input; systems/arena.js arenaInput: arena.hold; core/content.js: addendum D's checks",
+  "touches": [
+   "core/arena.js",
+   "core/content.js",
+   "systems/arena.js"
+  ],
+  "test": "node plans/v2-arena-feel/tests/step-975.mjs"
+ },
+ {
+  "id": "chunk-976",
+  "file": "chunk-976.md",
+  "feature": "engine-v2",
+  "integration": false,
+  "title": "systems/gains.js: show at a spot and layer; systems/battle.js: a won arena fight's reward in the arena",
+  "touches": [
+   "systems/gains.js",
+   "systems/battle.js"
+  ],
+  "test": "node plans/v2-arena-feel/tests/step-976.mjs"
+ },
+ {
+  "id": "chunk-977",
+  "file": "chunk-977.md",
+  "feature": "engine-v2",
+  "integration": false,
+  "title": "systems/arena.js: the warning, the sounds, the roll in full, the big word, a critical's shake, the win's show",
+  "touches": [
+   "systems/arena.js"
+  ],
+  "test": "node plans/v2-arena-feel/tests/step-977.mjs"
+ }
+]

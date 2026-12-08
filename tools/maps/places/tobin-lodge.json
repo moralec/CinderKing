@@ -1,0 +1,32 @@
+{
+ "places": 1,
+ "note": "The painted room (out/tobin-lodge/p01, art/machine/paint_room.py + mark_room.py, 27 Nov): a whole painted picture, marked afterwards. Marked from p01 (5 Dec): wall rows 0-2; hearth 1..3 x 3; table 4..6 x 4..5; stool 4,6; spades 1,4..6; cot 7..8 x 3..5; door 4,8 entered from 4,7. The shrine (8,1-2) sits above the cot, out of reach: look lines on the shelf and ledger instead. Chapter 1, marked 5 Dec; awaiting the author's check (story/CHAPTER-1-STEPS.md A12).",
+ "id": "tobin-lodge",
+ "name": "Brother Tobin's lodge",
+ "to": {
+  "door": "thornwood#lodge"
+ },
+ "spots": {
+  "tobin": [
+   7,
+   6
+  ],
+  "ledger": [
+   4,
+   4
+  ],
+  "hearth": [
+   2,
+   3
+  ],
+  "shelf": [
+   5,
+   2
+  ],
+  "spades": [
+   1,
+   5
+  ],
+  "cot": [8, 5]
+ }
+}

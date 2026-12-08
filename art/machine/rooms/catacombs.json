@@ -1,0 +1,248 @@
+{
+ "id": "catacombs",
+ "name": "The Catacombs",
+ "size": [
+  60,
+  39
+ ],
+ "note": "Not painted as one room: nine halls painted with paint_room.py (rooms/cat-*.json), joined and carved by hand (story/CHAPTER-1-STEPS.md A1-A2).",
+ "marks": {
+  "run": "out/catacombs/joined",
+  "rows": [
+   "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+   "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+   "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+   "TTTTTTTTT..TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+   "T.............TTTT.TT.....TT....TT.....TT..................T",
+   "T.............TTTT........TT....TT.........TTT.........TTTTT",
+   "T.........................TT....TT.........TTT.........TTTTT",
+   "T......................................................TTTTT",
+   "T..................TT.....TT....TT.....TT.TTTT.........TTTTT",
+   "TTTTTT.............TT.....TT....TT.TTTTTT.TTTT.........TTTTT",
+   "TTTTTT..........TTTTT.....TT....TT.TTTTTT......TT..TT......T",
+   "TTTTTT.........TTTTTT..............TTTTTT......TT..TT......T",
+   "TTTTTTTTT..TTTTTTTTTTTTTTT..TTTTTTTTTTTTTTTTTTTTT..TTTTTTTTT",
+   "TTTTTTTTT..TTTTTTTTTTTTTTT..TTTTTTTTTTTTTTTTTTTTT..TTTTTTTTT",
+   "TTTTTTTTT..TTTTTTTTTTTTTTT..TTTTTTTTTTTTTTTTTTTTT..TTTTTTTTT",
+   "TTTTTTTTT..TTTTTTTTTTTTTTT..TTTTTTTTTTTTTTTTTTTTT..TTTTTTTTT",
+   "TTTTTTTTT..TTTTTTTTTTTTTTT..TTTTTTTTTTTTTTTTTTTTT..TTTTTTTTT",
+   "T..................TT........TT........TT..................T",
+   "T.TTTTTTT..........TT..................TT...TTTT.....TTTT..T",
+   "T.TTTTTTT...................................TTTT.....TTTT..T",
+   "T.TTTTTTT.................TTT..TTT.........................T",
+   "T.TTTTTTT..........TT..................TT..................T",
+   "T.TTTTTTT......TTT.TT.....TTT..TTT.....TT...TTTT.....TTTT..T",
+   "T.TTTTTTT......TTT.TT..................TT...TTTT.....TTTT..T",
+   "T..............TTT.TT..................TT..................T",
+   "TTTTTTTTT..TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+   "TTTTTTTTT..TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+   "TTTTTTTTT..TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+   "TTTTTTTTT..TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+   "TTTTTTTTT..TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+   "T..............TTTTTT...T..TTTTTT..TTTTTT........TT..T.....T",
+   "T.TTTT.....................TTTTTT......TT............T.....T",
+   "T.TTTT...............................................T..T..T",
+   "T.......................................................TTTT",
+   "T..................TT..............T...TT............T..TTTT",
+   "T.TTTTT.......TTT..TT.TT...............TT............T..TTTT",
+   "T.TTTTT.......TTT..TT.TT............TTTTT............T..TTTT",
+   "T.TTTTT............TT...........TTTTTTTTT............T..TTTT",
+   "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT"
+  ],
+  "door": null,
+  "arrival": null,
+  "counters": [],
+  "over": [],
+  "doors": {
+   "up": {
+    "at": [
+     9,
+     3
+    ],
+    "out": [
+     9,
+     4
+    ],
+    "dir": "up"
+   },
+   "up-2": {
+    "at": [
+     10,
+     3
+    ],
+    "out": [
+     10,
+     4
+    ],
+    "dir": "up"
+   },
+   "down": {
+    "at": [
+     57,
+     32
+    ],
+    "out": [
+     57,
+     31
+    ],
+    "dir": "down"
+   },
+   "down-2": {
+    "at": [
+     58,
+     32
+    ],
+    "out": [
+     58,
+     31
+    ],
+    "dir": "down"
+   }
+  },
+  "block": {
+   "name": "iron-gate",
+   "cells": [
+    [
+     53,
+     33
+    ]
+   ]
+  },
+  "zones": {
+   "ossuary": [
+    [
+     21,
+     4,
+     38,
+     11
+    ]
+   ],
+   "galleries-n": [
+    [
+     41,
+     4,
+     58,
+     11
+    ]
+   ],
+   "flooded": [
+    [
+     1,
+     17,
+     18,
+     24
+    ]
+   ],
+   "galleries-s": [
+    [
+     41,
+     17,
+     58,
+     24
+    ]
+   ],
+   "vaults": [
+    [
+     1,
+     30,
+     18,
+     37
+    ]
+   ],
+   "collapsed": [
+    [
+     21,
+     30,
+     38,
+     37
+    ]
+   ]
+  },
+  "spots": {
+   "captains-tomb": [
+    56,
+    10
+   ],
+   "stash": [
+    16,
+    31
+   ],
+   "camp": [
+    12,
+    36
+   ],
+   "shrine": [
+    29,
+    17
+   ],
+   "panel": [
+    35,
+    16
+   ],
+   "plaques": [
+    54,
+    16
+   ],
+   "ossuary-wall": [
+    24,
+    3
+   ],
+   "niches-entry": [
+    3,
+    3
+   ],
+   "ash-ring": [
+    12,
+    29
+   ],
+   "relief-bell": [
+    57,
+    29
+   ],
+   "plinth": [
+    49,
+    30
+   ],
+   "pool-edge": [
+    9,
+    21
+   ],
+   "warden": [
+    50,
+    33
+   ],
+   "shade-n": [
+    54,
+    10
+   ],
+   "loot-flooded": [
+    11,
+    24
+   ],
+   "loot-ossuary": [
+    30,
+    10
+   ],
+   "loot-galleries": [
+    49,
+    22
+   ],
+   "loot-collapsed": [
+    30,
+    33
+   ],
+   "loot-vaults": [
+    8,
+    34
+   ]
+  },
+  "note": "Marked from the joined picture (5 Dec): every hall's back wall rows 0-3, floor rows 4-11, cols 1-18; the furniture solid as painted; the ten carved passages walkable (horizontal at rows 5-7, 19-20, 31-33; vertical through the lower hall's back-wall arch); the stair up 9..10,3 (entered up); the stair down 57..58,32 (entered going down), behind the iron bars (col 53, rows 30-37) whose gate cell 53,33 is the block `iron-gate`; the pool in hall 4 solid. Encounter zones per wing; halls 1, 5 and 9 have none.",
+  "status": "Chapter 1, marked 5 Dec; awaiting the author's check (story/CHAPTER-1-STEPS.md A12).",
+  "ways": {
+   "iron-gate": {
+    "until": "has:captains-key, beaten-cat-warden",
+    "shut": "iron-gate"
+   }
+  }
+ }
+}

@@ -119,6 +119,38 @@
     "calm"
    ],
    "voice": "bm_fable"
+  },
+  "brother-tobin": {
+   "name": "Brother Tobin",
+   "title": "keeper of Thornwood",
+   "sheet": "assets/people/brother-tobin.png",
+   "portrait": "assets/portraits/brother-tobin",
+   "moods": [
+    "calm",
+    "happy",
+    "worried"
+   ],
+   "voice": "bm_george"
+  },
+  "hale": {
+   "name": "Hale",
+   "title": "gravedigger's lad",
+   "sheet": "assets/people/hale.png",
+   "portrait": "assets/portraits/hale",
+   "moods": [
+    "calm",
+    "happy",
+    "worried"
+   ],
+   "voice": "bm_daniel"
+  },
+  "gravecaller": {
+   "name": "The Gravecaller",
+   "sheet": "assets/people/gravecaller.png",
+   "portrait": "assets/portraits/gravecaller",
+   "moods": [
+    "cold"
+   ]
   }
  }
 }

@@ -316,7 +316,9 @@ class Emitter:
             setf = dict((k, v) for k, v in qm["set"] if not _is_delete(v))
             fetch = [n for n in sorted(steps) if n < len(bq["steps"]) and bq["steps"][n].get("type") == "fetch"]
             # a defeat step needs no words in the sheet: its object is declared with the step (story/quests.json, `fight`)
-            fights = {i for i, x in enumerate(bq["steps"]) if x.get("type") == "defeat" and x.get("fight")}
+            # its `pack` (Chapter 1, 5 Dec): the pack that writes the fight's object, when it is not the quest record's pack
+            fights = {i for i, x in enumerate(bq["steps"]) if x.get("type") == "defeat" and x.get("fight")
+                      and x["fight"].get("pack", bq.get("pack")) == self.chapter}
             for n in sorted(set(steps) | fights):
                 fields = dict((k, v) for k, v in steps.get(n, []) if not _is_delete(v))
                 bstep = bq["steps"][n] if n < len(bq["steps"]) else {}
@@ -413,7 +415,7 @@ class Emitter:
                     continue
                 spec = st["events"].get(kind, {})
                 need = {"storm": "trigger", "night": "scene", "wear-line": "trigger", "encounters": "map", "cover": "cover"}.get(kind)
-                if need and need not in spec:
+                if need and (any(need not in x for x in spec) if isinstance(spec, list) else need not in spec):
                     self.errors.append(f"{P}: the setup has no `events.{kind}` (with `{need}`) for the sheet's event \"{kind}\"")
                     continue
                 if kind == "storm":
@@ -432,20 +434,25 @@ class Emitter:
                     triggers.append(t)
                     self.became(sn, f"the wear trigger {t['id']} with the hint \"{t['do'][0]['hint']}\"")
                 elif kind == "encounters":
-                    rate = _rate(ev.get("rate"))
-                    zone = next(iter(sorted(self.maps.get(spec["map"], {}).get("zones", set()))), None)
-                    if rate is None or not zone:
-                        self.errors.append(f"{P}: encounters need a rate (\"one in a-b steps\") and the map's fields zone")
-                        continue
-                    # fights while the hero wears a weapon, unless the setup says another condition (`when`; null: always)
-                    enc = {"map": spec["map"], "zone": zone}
-                    if spec.get("when", "armed"):
-                        enc["when"] = spec.get("when", "armed")
-                    enc.update(rate=rate, foes=list(spec["foes"]))
-                    if spec.get("backdrop"):
-                        enc["backdrop"] = spec["backdrop"]
-                    encounters.append(enc)
-                    self.became(sn, f"encounters: {spec['map']} zone {zone}, when {enc.get('when') or 'always'}, rate {rate}, foes {spec['foes']}")
+                    # one spec, or (Chapter 1, 5 Dec: the Catacombs' six wings) a list, each with its own `zone` and `rate`
+                    for sp in (spec if isinstance(spec, list) else [spec]):
+                        rate = sp.get("rate") or _rate(ev.get("rate"))
+                        zone = sp.get("zone") or next(iter(sorted(self.maps.get(sp["map"], {}).get("zones", set()))), None)
+                        if rate is None or not zone:
+                            self.errors.append(f"{P}: encounters need a rate (\"one in a-b steps\") and the map's fields zone")
+                            continue
+                        if zone not in self.maps.get(sp["map"], {}).get("zones", set()):
+                            self.errors.append(f"{P}: {sp['map']} has no zone \"{zone}\"")
+                            continue
+                        # fights while the hero wears a weapon, unless the setup says another condition (`when`; null: always)
+                        enc = {"map": sp["map"], "zone": zone}
+                        if sp.get("when", "armed"):
+                            enc["when"] = sp.get("when", "armed")
+                        enc.update(rate=rate, foes=list(sp["foes"]))
+                        if sp.get("backdrop"):
+                            enc["backdrop"] = sp["backdrop"]
+                        encounters.append(enc)
+                        self.became(sn, f"encounters: {sp['map']} zone {zone}, when {enc.get('when') or 'always'}, rate {rate}, foes {sp['foes']}")
                 elif kind == "cover":
                     self.became(sn, f"the cover \"{spec['cover']}\" at the end of the hand-over talk")
                 elif kind in st["not_data"]:
@@ -547,6 +554,19 @@ class Emitter:
                 if v[sec]:
                     self.errors.append(f"voice: {self.st['voice']['file']} has `## {sec}`, which goes into `start`, but {never}")
             start = []
+        # what follows a story fight (Chapter 1, 5 Dec: the dead lie down after the Gravecaller): a setup trigger {"on": "won",
+        # "fight": <the thing's id>} is not an engine trigger (core/story.js fires `win` after an encounter only, systems/walk.js);
+        # its `do` runs at the end of that fight's `win` branch, after the quest moves on
+        for t in [t for t in triggers if t.get("on") == "won"]:
+            triggers.remove(t)
+            hit = [c for th in things if th.get("id") == t.get("fight") for s in (th.get("says") or []) for c in (s.get("do") or [])
+                   if isinstance(c, dict) and "battle" in c]
+            if not hit:
+                self.errors.append(f"triggers.{t.get('id')}: \"on\": \"won\" names the fight \"{t.get('fight')}\", and no thing of "
+                                   f"this pack with that id starts a battle")
+                continue
+            for c in hit:
+                c.setdefault("win", []).extend(json.loads(json.dumps(t.get("do") or [])))
         self.tips(triggers, things)
 
         self.repeats(talks, things)
@@ -647,6 +667,8 @@ class Emitter:
             fight["as"] = ((self.c.declared.get(qid) or {}).get("as") or {}).get(n) or self.text(bstep["as"], f"quests.{qid}.steps.{n}.as")
         if f.get("backdrop"):
             fight["backdrop"] = f["backdrop"]
+        if f.get("boss") == "yes":            # no running (Chapter 1's Gravecaller, 5 Dec)
+            fight["boss"] = True
         fight["win"] = [{"quest": qid, "to": "advance"}]
         e = {"when": f"stage:{qid}:{n}"}
         pages = self.narration(fields.get("pages"), f"quests.{qid}.steps.{n}.pages")
@@ -672,14 +694,23 @@ class Emitter:
                                                       f"{fight['battle']} ({bstep.get('as')}); winning advances {qid}")
         return {"id": f["id"], "at": f["at"], "sprite": f["sprite"], "show": f"stage:{qid}:{n}", "says": [e]}
 
-    def cellar_sections(self):
-        """the setup's "cellar": the drafts file's `## <name>` sections as {name: {key: value, "lines": [...]}} (`- key: value`
-        fields, `> ` lines); {} with no staging. Read once."""
+    def cellars(self):
+        """the setup's "cellar" as a list: one drafts file, or (Chapter 1, 5 Dec: a file per map) a list of them"""
         cs = self.st.get("cellar")
-        if not cs:
-            return {}
-        if getattr(self, "_cellar", None) is not None:
-            return self._cellar
+        return [] if not cs else cs if isinstance(cs, list) else [cs]
+
+    def cellar_sections(self, cs=None):
+        """the setup's "cellar": the drafts file's `## <name>` sections as {name: {key: value, "lines": [...]}} (`- key: value`
+        fields, `> ` lines); {} with no staging. Read once. With no `cs`: every cellar's sections together (a defeat step's
+        `search` names a section of any of them)."""
+        if cs is None:
+            out = {}
+            for c in self.cellars():
+                out.update(self.cellar_sections(c))
+            return out
+        cache = self.__dict__.setdefault("_cellar", {})
+        if cs["file"] in cache:
+            return cache[cs["file"]]
         try:
             with open(os.path.join(self.root, cs["file"]), encoding="utf-8") as fh:
                 text = fh.read()
@@ -697,7 +728,7 @@ class Emitter:
                 elif ln.startswith("> "):
                     sec["lines"].append(ln[2:].strip())
             out[head.strip()] = sec
-        self._cellar = out
+        cache[cs["file"]] = out
         return out
 
     def cellar(self, triggers):
@@ -710,10 +741,14 @@ class Emitter:
           - title: <TITLE> [items: <item> ...]  a painted container on the loot screen (no once; emptied, it is used): Rowan's look
             the first time; with no items his look is all there is (the loot screen marks it used at once)
         `enter`: Rowan's thought on the first step down while the mission is open, once (`- on: enter <map> from <map>`)."""
-        cs = self.st.get("cellar")
-        if not cs:
-            return []
-        secs = self.cellar_sections()
+        out = []
+        for cs in self.cellars():
+            out += self.one_cellar(cs, triggers)
+        return out
+
+    def one_cellar(self, cs, triggers):
+        """one drafts file of the setup's "cellar" (see cellar)"""
+        secs = self.cellar_sections(cs)
         prefix = cs.get("id_prefix", "")            # the ids of the cellar's things and of its trigger start with it
         taken = {st["fight"].get("search") for q in self.b.quests.values() for st in q.get("steps") or [] if st.get("fight")}
         out = []
@@ -739,12 +774,17 @@ class Emitter:
             mood = sec.get("mood", "calm")
             say = [{"if": ["not:" + seen], "do": [{"say": look, "who": self.hero, "mood": mood},
                                                   {"set-flag": seen}]}] if look else []
+            while_ = sec.get("while", cs["while"])      # a section may name its own condition (Chapter 1, 5 Dec)
             if sec.get("foe"):
-                fight = {"battle": sec["foe"], "backdrop": cs["backdrop"], "win": [{"set-flag": beaten}]}
+                fight = {"battle": sec["foe"], "backdrop": sec.get("backdrop", cs["backdrop"]), "win": [{"set-flag": beaten}]}
+                if sec.get("as"):
+                    fight["as"] = sec["as"]
+                if sec.get("boss") == "yes":
+                    fight["boss"] = True
                 th = {"id": tid, "at": at}
                 if sec.get("sprite"):
-                    th.update(sprite=sec["sprite"], show=[cs["while"], "not:" + beaten])
-                th["says"] = [{"when": [cs["while"], "not:" + beaten], "do": say + [fight]}]
+                    th.update(sprite=sec["sprite"], show=[while_, "not:" + beaten])
+                th["says"] = [{"when": [while_, "not:" + beaten], "do": say + [fight]}]
                 self.became(0, f"the object {tid} at {at}: {'in plain sight' if sec.get('sprite') else 'searched'}, the fight "
                                f"with {sec['foe']}; won, {beaten}")
             elif sec.get("title"):
@@ -753,8 +793,29 @@ class Emitter:
                 # a container (behaviour-pieces D1): its look, then the loot screen
                 th = {"id": tid, "at": at, "says": [pieces.container_entry(tid, look, self.hero, mood, sec["title"], items, [])]}
                 self.became(0, f"the object {tid} at {at}: the loot screen {sec['title']} ({', '.join(items) or 'empty'})")
+            elif sec.get("heal"):
+                # a shrine (Chapter 1, 5 Dec: Mother Hesk's in the Catacombs): Rowan's look the first time, then healed on every visit
+                th = {"id": tid, "at": at, "says": [{"when": while_, "do": say + [{"heal": sec["heal"]}]}]}
+                self.became(0, f"the object {tid} at {at}: heals ({sec['heal']}) while {while_}")
+            elif sec.get("gold") or sec.get("items"):
+                # a find (Chapter 1, 5 Dec: loot where the dead fell): Rowan's look, then the gold and items, once
+                got, items = "found-" + tid, sec.get("items", "").split()
+                give = {"give": items}
+                if sec.get("gold"):
+                    give["gold"] = int(sec["gold"])
+                # `- sound: <id>` (Chapter 1's extras, 5 Dec: the stone lid of the Captain's tomb) plays before the look
+                snd = [{"sound": sec["sound"]}] if sec.get("sound") else []
+                th = {"id": tid, "at": at, "says": [{"when": [while_, "not:" + got],
+                      "do": snd + ([{"say": look, "who": self.hero, "mood": mood}] if look else []) + [give, {"set-flag": got}]}]}
+                if sec.get("sprite"):          # lying in plain sight (the Gravecaller's leavings), gone once taken
+                    th.update(sprite=sec["sprite"], show=[while_, "not:" + got])
+                self.became(0, f"the object {tid} at {at}: a find ({sec.get('gold', 0)} gold, {', '.join(items) or 'no items'}), once")
+            elif sec.get("sprite"):
+                # a figure (Chapter 1, 5 Dec: the kneeling dead): a picture shown while its condition holds; Rowan's look the first time
+                th = {"id": tid, "at": at, "sprite": sec["sprite"], "show": while_, "says": [{"when": while_, "do": say}] if say else []}
+                self.became(0, f"the object {tid} at {at}: the picture {sec['sprite']} while {while_}")
             else:
-                self.errors.append(f"{P}: a section needs `- foe:` or `- title:`")
+                self.errors.append(f"{P}: a section needs `- foe:`, `- title:`, `- heal:`, `- gold:`/`- items:` or `- sprite:`")
                 continue
             out.append(th)
         return out

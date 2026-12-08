@@ -67,6 +67,9 @@ def stub_tree(tmp, own_map=False):
         for name in sorted(os.listdir(os.path.join(STUB, "drafts"))):
             shutil.copy(os.path.join(STUB, "drafts", name), os.path.join(story, "drafts", name))
     quests = _load(os.path.join(story, "quests.json"))
+    # the stub stands beside the Prologue alone (below): the quests whose record is a later pack's (Chapter 1's side missions,
+    # 5 Dec) are left out with that pack
+    quests["list"] = {k: v for k, v in quests["list"].items() if str(v.get("pack", "P")) == "P"}
     quests["list"].update(_load(os.path.join(STUB, "quests.json"))["list"])
     _dump(os.path.join(story, "quests.json"), quests)
     flags = _load(os.path.join(story, "flags.json"))
@@ -78,6 +81,8 @@ def stub_tree(tmp, own_map=False):
     os.symlink(os.path.join(CONTENT, "assets"), os.path.join(content, "assets"))
     gj = os.path.join(content, "data", "game.json")
     game = _load(gj)
+    # the stub stands beside the Prologue alone: the game's own later packs (Chapter 1, 5 Dec) are left out of its copy
+    game["packs"] = [p for p in game["packs"] if p["chapter"] == "P"]
     game["packs"].append({"chapter": CHAPTER, "file": f"data/story/{CHAPTER}.json", "begins": BEGINS})
     if own_map:
         yard = _load(os.path.join(SAMPLE, "data", "maps", "sample-yard.tmj"))

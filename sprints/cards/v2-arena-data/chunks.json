@@ -1,0 +1,24 @@
+[
+ {
+  "id": "chunk-956",
+  "file": "chunk-956.md",
+  "feature": "engine-v2",
+  "integration": false,
+  "title": "core/content.js: the arena's fields (game.json battle, battle.json arena and moves, backdrops.json arenas) checked, each failure naming its field",
+  "touches": [
+   "core/content.js"
+  ],
+  "test": "node plans/v2-arena-data/tests/step-956.mjs"
+ },
+ {
+  "id": "chunk-957",
+  "file": "chunk-957.md",
+  "feature": "engine-v2",
+  "integration": false,
+  "title": "test/data-check.mjs: the arena's pictures: foes with no frames and backdrops with no arena listed; frames outside the sheet, missing pictures and start spots too close (rule 11) failed",
+  "touches": [
+   "test/data-check.mjs"
+  ],
+  "test": "node plans/v2-arena-data/tests/step-956.mjs && node plans/v2-arena-data/tests/step-957.mjs"
+ }
+]

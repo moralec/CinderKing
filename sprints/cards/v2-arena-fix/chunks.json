@@ -1,0 +1,13 @@
+[
+ {
+  "id": "chunk-969",
+  "file": "chunk-969.md",
+  "feature": "engine-v2",
+  "integration": false,
+  "title": "systems/arena.js: nothing steps until open() has drawn the fight; the HP panels' words in layouts.arena.inks.text",
+  "touches": [
+   "systems/arena.js"
+  ],
+  "test": "node plans/v2-arena-fix/tests/step-969.mjs"
+ }
+]

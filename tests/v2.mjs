@@ -14,7 +14,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { decodePng, sleep } from './lib/harness.mjs';
 import { resolve } from './lib/v2data.mjs';
-import { pos, idle, grid, walkTo, faceTo, box, allText, readTalk, missing, pageText, placeOf, talkOf, squash, cond, repliesNow, markAsked } from './lib/v2play.mjs';
+import { pos, idle, grid, walkTo, faceTo, box, allText, readTalk, missing, pageText, placeOf, talkOf, squash, cond, repliesNow, markAsked, onBox } from './lib/v2play.mjs';
 
 /** the story state as the hook tells it (flags, quests), plus what the test itself knows (things given) */
 export const storyState = async (t, extra = {}) => ({ ...(await t.ev('({ flags: window.__game.flags || [], quests: window.__game.quests || {} })')), has: new Set(), used: new Set(), armed: false, ...extra });
@@ -214,14 +214,23 @@ export default function (suite, ctx) {
     t.must(!(await t.ev('window.__game.dialogueOpen')), 'after her last line the box is still open');
     // Orwyn: the hand-over (the quest goes up one), then his replies
     const oat = placeOf(D, 'orwyn', S); t.must(oat, 'the pack places Orwyn nowhere now');
-    f = await faceTo(t, D, oat.x, oat.y); t.must(f.ok, `to Orwyn at ${oat.map} ${oat.x},${oat.y}: ${f.why}`);
     const hand = talkOf(D, 'orwyn', S);
-    await t.A(120); const pages = await readTalk(t);
+    // he may come to Rowan as he walks near (an `approach` trigger, docs/designs/npc-approach): his talk opens by itself then, and
+    // the walk reads it (onBox); else Rowan faces him and presses A
+    const ap = ((D.pack && D.pack.triggers) || []).find((x) => x.approach === 'orwyn' && cond(x.when, S));
+    let pages = null;
+    if (ap) onBox(async () => { if (!/orwyn/i.test(await box(t))) return false; pages = await readTalk(t); return true; });
+    try { f = await faceTo(t, D, oat.x, oat.y); } finally { onBox(null); }
+    if (ap) t.must(pages, `Orwyn did not come to Rowan as he walked near (${ap.id})`);
+    else { t.must(f.ok, `to Orwyn at ${oat.map} ${oat.x},${oat.y}: ${f.why}`); await t.A(120); pages = await readTalk(t); }
     const miss = missing(pages, hand.greet); t.must(!miss.length, `Orwyn's talk did not draw ${JSON.stringify(miss[0])} (drew ${pages.length} pages)`);
     await t.ev('T.until(() => !window.__game.dialogueOpen && window.__game.idle, 3000)');
     S = await storyState(t);
     const talk2 = talkOf(D, 'orwyn', S);
     if (!talk2 || !talk2.replies) return `Maren ${heard.length} lines; Orwyn ${pages.length} pages; no replies at this stage`;
+    // where he stands now (an approach leaves him beside Rowan, or walks him on to his `then` spot)
+    const live = ((await t.ev('window.__game.places')) || []).find((p) => p.who === 'orwyn') || oat;
+    f = await faceTo(t, D, live.x, live.y); t.must(f.ok, `to Orwyn at ${live.x},${live.y} for his replies: ${f.why}`);
     await t.A(120);
     const asked = new Set(), shown = repliesNow(talk2, S, asked), hidden = talk2.replies.filter((r) => !shown.includes(r) && !shown.some((s) => s.say === r.say));
     const upTo = await readTalk(t, { stop: (txt) => shown.every((r) => squash(txt).includes(squash(r.say))) });

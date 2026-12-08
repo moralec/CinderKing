@@ -74,7 +74,8 @@
   "pulled-bell-rope",
   "prayed-altar",
   "drew-well",
-  "skipped-stone"
+  "skipped-stone",
+  "chapter-1-done"
  ],
  "start": [
   {
@@ -4396,7 +4397,7 @@
    "exit": "east",
    "to": "thornwood#west",
    "block": "east-gate",
-   "until": "stage:the-restless-crypt:1-5",
+   "until": "chapter-1",
    "line": "Hmm... the Thornwood road. Brother Tobin's graveyard is in there, and the old crypt. Not a place to wander on my own.",
    "who": "rowan",
    "mood": "calm"
@@ -4417,10 +4418,16 @@
   {
    "map": "brindlemere",
    "exit": "north",
-   "until": "chapter-2",
+   "until": "chapter-1-done",
    "line": "The north road. Father took this way, two winters ago. Days of walking, and I've nothing packed.",
    "who": "rowan",
    "mood": "calm"
+  },
+  {
+   "map": "brindlemere",
+   "exit": "north",
+   "until": "chapter-2",
+   "line": "The farm road up to Larkspur Fields. Wheat and windmills, and nothing I'm needed for."
   },
   {
    "map": "brindlemere",
@@ -4437,12 +4444,6 @@
    "line": "The coast road. Wreckers out that way, Pella says. And I'd never be back before dark.",
    "who": "rowan",
    "mood": "calm"
-  },
-  {
-   "map": "brindlemere",
-   "exit": "east",
-   "until": "chapter-2",
-   "line": "The road to Thornwood: Chapter 1. It is still being written, so for now the Prologue ends here."
   }
  ],
  "locks": [
@@ -4578,7 +4579,7 @@
     910,
     158
    ],
-   "when": "stage:the-restless-crypt:1-5"
+   "when": "chapter-1"
   }
  ],
  "encounters": [
@@ -5126,7 +5127,7 @@
     {
      "title": "Moonpetal",
      "paras": [
-      "A small white flower that opens only under a full moon, on the edge of still water. The fen-folk say it is Ysolde's.",
+      "A small white flower that opens at night, and widest under a full moon, on the edge of still water. The fen-folk say it is Ysolde's.",
       "Steeped in clean water it makes a draught for fever and for wounds. Keep it dark, keep it cool, and keep it for the day you need it."
      ],
      "pic": {

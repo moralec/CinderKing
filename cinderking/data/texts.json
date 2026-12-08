@@ -4,7 +4,8 @@
  "quest_added": "Quest added: [{name}]",
  "level_up": "Rowan is now level {level}.",
  "saved": "Game saved.",
- "menu": {"quit": "Quit", 
+ "menu": {
+  "quit": "Quit",
   "items": "Bag",
   "gear": "Gear",
   "sheet": "Character",
@@ -60,6 +61,11 @@
   "  CC-BY-SA 4.0.",
   "Suonatore di Liuto",
   "Minstrel Guild",
+  "Heavy Heart",
+  "Morning",
+  "Ghost Processional",
+  "Midnight Tale",
+  "Virtutes Instrumenti",
   "  Kevin MacLeod (incompetech.com),",
   "  Licensed under CC BY 4.0.",
   "Classical/Medieval Song",
@@ -70,7 +76,13 @@
   "Medieval: Minstrel Dance",
   "  RandomMind, CC0.",
   "Tunes cut to loops, mono Ogg; see",
-  "assets/music/CREDITS.md.", "", "Voices", "  Kokoro-82M by hexgrad,", "  Apache 2.0; made from the game's", "  own text. See", "  assets/voice/CREDITS.md."
+  "assets/music/CREDITS.md.",
+  "",
+  "Voices",
+  "  Kokoro-82M by hexgrad,",
+  "  Apache 2.0; made from the game's",
+  "  own text. See",
+  "  assets/voice/CREDITS.md."
  ],
  "shop": {
   "ask": "Buy {name} for {price} gp?",
@@ -87,7 +99,8 @@
  "save": {
   "failed": "The game could not be saved."
  },
- "menu_help": {"quit": "Back to the handheld's menu.", 
+ "menu_help": {
+  "quit": "Back to the handheld's menu.",
   "sheet": "Your character sheet.",
   "gear": "What you wear.",
   "items": "What you carry.",
@@ -268,7 +281,21 @@
   "spoils": "You gain {xp} XP and {gold} gp.",
   "found": "You find {items}.",
   "level": "Lv {level}",
-  "ac": "AC {ac}"
+  "ac": "AC {ac}",
+  "hit": "Hit!",
+  "miss": "Miss!",
+  "crit": "Critical!",
+  "controls_help": {
+   "pages": [
+    "Get close to your opponent, attack with [A], or use [B] for more actions."
+   ],
+   "help": null
+  },
+  "reward": {
+   "xp": "+{n} XP",
+   "gold": "+{n} gold",
+   "item": "+{name}"
+  }
  },
  "itemscreen": {
   "note": "the one item screen's own words (pages/itemscreen.js, step 881); each screen's spec brings its title and actions",
@@ -372,8 +399,20 @@
   "wear": "Wear",
   "wield": "Wield"
  },
- "card3": {"note": "item card v3 (card V2C3): the three headings; `reads` puts a letter's written words into its story until it has its own; a quest item with no special line of its own", "story": "Story", "chars": "Characteristics", "special": "Special features", "quest_special": "Quest item: it cannot be sold.", "reads": "It reads: \"{text}\""},
- "gains": {"note": "the gain pop-ups' numbers (card V2GP)", "hp": "+{n}", "xp": "+{n} XP", "gold": "+{n}"},
+ "card3": {
+  "note": "item card v3 (card V2C3): the three headings; `reads` puts a letter's written words into its story until it has its own; a quest item with no special line of its own",
+  "story": "Story",
+  "chars": "Characteristics",
+  "special": "Special features",
+  "quest_special": "Quest item: it cannot be sold.",
+  "reads": "It reads: \"{text}\""
+ },
+ "gains": {
+  "note": "the gain pop-ups' numbers (card V2GP)",
+  "hp": "+{n}",
+  "xp": "+{n} XP",
+  "gold": "+{n}"
+ },
  "controls_page": {
   "note": "the Controls page's words (card V2CT); a row's sign is a disc (one letter), a pill (a word) or the cross (the d-pad)",
   "heading": "Controls",
@@ -432,5 +471,14 @@
    }
   ]
  },
- "quit": {"note": "the Start menu's Quit, on the handheld only (main.js; the author, 30 Nov)", "ask": "Quit the game? Anything not saved is lost.", "yes": "Quit", "no": "Not now"}
+ "quit": {
+  "note": "the Start menu's Quit, on the handheld only (main.js; the author, 30 Nov)",
+  "ask": "Quit the game? Anything not saved is lost.",
+  "yes": "Quit",
+  "no": "Not now"
+ },
+ "shut": {
+  "crypt-door": "Locked. Iron, and new rust on old rust.",
+  "iron-gate": "Locked. A captain's lock, the plaque says."
+ }
 }

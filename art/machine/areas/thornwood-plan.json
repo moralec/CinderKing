@@ -1,0 +1,895 @@
+{
+ "id": "thornwood",
+ "size": [
+  64,
+  44
+ ],
+ "style": "cinderking/assets/maps/brindlemere.png",
+ "ground": "#2f5530",
+ "area": "Thornwood, a dense old forest east of an English village, a quiet morning after a storm: the ancient paved Thornreach road runs straight through it from west to east with tall square waystones beside it and an old stone bridge over a winding river that runs north to south; a woodsman's hut, a meadow and a pond on the village side; deep in the wood west of the river an ancient walled graveyard with a squat stone crypt house, a priest's small stone lodge and a big dark yew by its gate; a roofless ruined chapel across the river; glades of long grass; dirt tracks north and south; mossy, solemn, a little eerie",
+ "ground_what": "a DENSE dark old forest that fills every cell not given to a marked area: big old oaks and pines packed crown to crown, roots, ferns and deep shade between them, no open grass at all outside the marked meadow, clearings and glades; near the bottom edge a few trees turning gold and red (the autumn wood beyond)",
+ "blocks": [
+  {
+   "cells": [
+    2,
+    22,
+    4,
+    30
+   ],
+   "col": "#6a7a3a",
+   "outline": false,
+   "what": "a dense hawthorn thicket, thorny, small white blossom"
+  },
+  {
+   "cells": [
+    11,
+    20,
+    13,
+    23
+   ],
+   "col": "#6a7a3a",
+   "outline": false,
+   "what": "a dense hawthorn thicket, thorny, small white blossom"
+  },
+  {
+   "cells": [
+    13,
+    0,
+    15,
+    1
+   ],
+   "col": "#6a7a3a",
+   "outline": false,
+   "what": "a dense hawthorn thicket, thorny, small white blossom"
+  },
+  {
+   "cells": [
+    60,
+    0,
+    63,
+    2
+   ],
+   "col": "#6a7a3a",
+   "outline": false,
+   "what": "a dense hawthorn thicket, thorny, small white blossom"
+  },
+  {
+   "cells": [
+    3,
+    5,
+    12,
+    21
+   ],
+   "col": "#5a8040",
+   "outline": false,
+   "what": "open rough meadow around the pond, a few lone trees, where the forest thins towards the village"
+  },
+  {
+   "cells": [
+    13,
+    1,
+    24,
+    7
+   ],
+   "col": "#5a8040",
+   "outline": false,
+   "what": "the woodsman's small clearing of open grass round his hut, by the road"
+  },
+  {
+   "cells": [
+    54,
+    11,
+    62,
+    21
+   ],
+   "col": "#5a8040",
+   "outline": false,
+   "what": "a clearing in the deep wood"
+  },
+  {
+   "cells": [
+    35,
+    24,
+    43,
+    31
+   ],
+   "col": "#40a060",
+   "outline": false,
+   "what": "a glade of long wild grass and ferns, knee-high, inside the deep wood"
+  },
+  {
+   "cells": [
+    22,
+    32,
+    30,
+    40
+   ],
+   "col": "#40a060",
+   "outline": false,
+   "what": "a glade of long wild grass and ferns, knee-high, inside the deep wood"
+  },
+  {
+   "cells": [
+    53,
+    30,
+    60,
+    38
+   ],
+   "col": "#40a060",
+   "outline": false,
+   "what": "a glade of long wild grass and ferns, knee-high, inside the deep wood"
+  },
+  {
+   "cells": [
+    5,
+    32,
+    13,
+    39
+   ],
+   "col": "#40a060",
+   "outline": false,
+   "what": "a glade of long wild grass and ferns, knee-high"
+  },
+  {
+   "cells": [
+    52,
+    0,
+    54,
+    6
+   ],
+   "col": "#3c64a0",
+   "outline": false,
+   "what": "a winding forest river about three tiles wide, dark water, grassy banks"
+  },
+  {
+   "cells": [
+    50,
+    6,
+    53,
+    12
+   ],
+   "col": "#3c64a0",
+   "outline": false,
+   "what": "a winding forest river about three tiles wide, dark water, grassy banks"
+  },
+  {
+   "cells": [
+    47,
+    12,
+    51,
+    20
+   ],
+   "col": "#3c64a0",
+   "outline": false,
+   "what": "a winding forest river about three tiles wide, dark water, grassy banks"
+  },
+  {
+   "cells": [
+    45,
+    20,
+    49,
+    27
+   ],
+   "col": "#3c64a0",
+   "outline": false,
+   "what": "a winding forest river about three tiles wide, dark water, grassy banks"
+  },
+  {
+   "cells": [
+    46,
+    27,
+    50,
+    35
+   ],
+   "col": "#3c64a0",
+   "outline": false,
+   "what": "a winding forest river about three tiles wide, dark water, grassy banks"
+  },
+  {
+   "cells": [
+    47,
+    35,
+    50,
+    43
+   ],
+   "col": "#3c64a0",
+   "outline": false,
+   "what": "a winding forest river about three tiles wide, dark water, grassy banks"
+  },
+  {
+   "cells": [
+    6,
+    0,
+    7,
+    2
+   ],
+   "col": "#3c64a0",
+   "outline": false,
+   "what": "a narrow forest stream coming in from the top edge"
+  },
+  {
+   "cells": [
+    6,
+    5,
+    7,
+    12
+   ],
+   "col": "#3c64a0",
+   "outline": false,
+   "what": "the narrow stream running south into the pond"
+  },
+  {
+   "cells": [
+    0,
+    3,
+    12,
+    4
+   ],
+   "col": "#b8a070",
+   "outline": false,
+   "what": "an ancient paved road two tiles wide, flat grey stones laid edge to edge, worn and broken, grass in the cracks, a shallow ditch along each side; it comes in from the left edge (from the village)"
+  },
+  {
+   "cells": [
+    11,
+    5,
+    12,
+    9
+   ],
+   "col": "#b8a070",
+   "outline": false,
+   "what": "the same old paved road bending south"
+  },
+  {
+   "cells": [
+    11,
+    8,
+    63,
+    9
+   ],
+   "col": "#b8a070",
+   "outline": false,
+   "what": "the same ancient paved road running dead straight east through the forest off the right edge, flat stones edge to edge, ditches both sides"
+  },
+  {
+   "cells": [
+    49,
+    7,
+    53,
+    10
+   ],
+   "col": "#808080",
+   "outline": true,
+   "what": "an old arched stone bridge carrying the paved road over the river, low parapets"
+  },
+  {
+   "cells": [
+    5,
+    3,
+    8,
+    4
+   ],
+   "col": "#808080",
+   "outline": true,
+   "what": "a small old stone culvert bridge carrying the paved road over the stream"
+  },
+  {
+   "cells": [
+    30,
+    0,
+    31,
+    7
+   ],
+   "col": "#c08850",
+   "outline": false,
+   "what": "a narrow dirt road running north off the top edge from the paved road"
+  },
+  {
+   "cells": [
+    40,
+    10,
+    41,
+    33
+   ],
+   "col": "#c08850",
+   "outline": false,
+   "what": "a narrow dirt track running south from the paved road through the dense wood, east of the graveyard"
+  },
+  {
+   "cells": [
+    30,
+    32,
+    41,
+    33
+   ],
+   "col": "#c08850",
+   "outline": false,
+   "what": "the dirt track bending west through the wood"
+  },
+  {
+   "cells": [
+    30,
+    32,
+    31,
+    43
+   ],
+   "col": "#c08850",
+   "outline": false,
+   "what": "the dirt track running south off the bottom edge"
+  },
+  {
+   "cells": [
+    14,
+    7,
+    14,
+    7
+   ],
+   "col": "#c8c8c0",
+   "outline": true,
+   "what": "a tall grey square-cut standing stone beside the road, numbers carved on its face, mossy"
+  },
+  {
+   "cells": [
+    45,
+    7,
+    45,
+    7
+   ],
+   "col": "#c8c8c0",
+   "outline": true,
+   "what": "a tall grey square-cut standing stone beside the road, numbers carved on its face"
+  },
+  {
+   "cells": [
+    34,
+    10,
+    35,
+    10
+   ],
+   "col": "#c8c8c0",
+   "outline": true,
+   "what": "an old square-cut standing stone fallen flat in the grass beside the road, cracked"
+  },
+  {
+   "cells": [
+    32,
+    1,
+    32,
+    1
+   ],
+   "col": "#4a2c18",
+   "outline": true,
+   "what": "a small weathered wooden signpost"
+  },
+  {
+   "cells": [
+    29,
+    40,
+    29,
+    40
+   ],
+   "col": "#4a2c18",
+   "outline": true,
+   "what": "a small weathered wooden signpost"
+  },
+  {
+   "cells": [
+    15,
+    3,
+    19,
+    6
+   ],
+   "col": "#b07840",
+   "outline": true,
+   "what": "a woodsman's small timber hut with a mossy thatched roof, its door in the middle of its front wall at the bottom"
+  },
+  {
+   "cells": [
+    20,
+    5,
+    22,
+    6
+   ],
+   "col": "#4a2c18",
+   "outline": true,
+   "what": "a woodpile of split logs stacked against the hut"
+  },
+  {
+   "cells": [
+    17,
+    7,
+    17,
+    7
+   ],
+   "col": "#c08850",
+   "outline": false,
+   "what": "a short path from the hut door to the road"
+  },
+  {
+   "cells": [
+    4,
+    13,
+    10,
+    19
+   ],
+   "col": "#3c64a0",
+   "outline": true,
+   "what": "a small still pond with reeds, small white night-flowers closed in the day along its edge"
+  },
+  {
+   "cells": [
+    20,
+    11,
+    21,
+    13
+   ],
+   "col": "#1a3a20",
+   "outline": true,
+   "what": "one huge ancient churchyard yew tree, almost black-green, dense, its red-brown trunk at the bottom"
+  },
+  {
+   "cells": [
+    23,
+    10,
+    24,
+    13
+   ],
+   "col": "#c08850",
+   "outline": false,
+   "what": "an old cart track from the paved road to the lych-gate, two deep ruts worn in it"
+  },
+  {
+   "cells": [
+    25,
+    10,
+    29,
+    13
+   ],
+   "col": "#808080",
+   "outline": true,
+   "what": "a small one-storey lodge of rough grey stone with a dark slate roof and a little chimney, its wooden door in the middle of its front wall at the bottom"
+  },
+  {
+   "cells": [
+    14,
+    14,
+    33,
+    27
+   ],
+   "col": "#6a7a5a",
+   "outline": true,
+   "what": "an ancient, very large graveyard in the forest, enclosed by a crumbling grey mossy stone wall all round with a ruined round stone tower at two of its corners; inside wide, grassy and quiet, the village graves scattered, much open grass"
+  },
+  {
+   "cells": [
+    23,
+    14,
+    24,
+    14
+   ],
+   "col": "#d8a040",
+   "outline": true,
+   "what": "a lych-gate in the graveyard's top wall: a small gateway with a little peaked wooden roof over it"
+  },
+  {
+   "cells": [
+    23,
+    15,
+    24,
+    20
+   ],
+   "col": "#9a9060",
+   "outline": false,
+   "what": "the old cart track running on inside the graveyard, two worn ruts"
+  },
+  {
+   "cells": [
+    25,
+    19,
+    28,
+    20
+   ],
+   "col": "#9a9060",
+   "outline": false,
+   "what": "the cart track turning to the crypt house"
+  },
+  {
+   "cells": [
+    26,
+    15,
+    31,
+    18
+   ],
+   "col": "#5c5a68",
+   "outline": true,
+   "what": "a squat grand old crypt house of dark grey stone with a steep slate roof and carved battlements, a black iron-barred gate in the middle of its front wall at the bottom"
+  },
+  {
+   "cells": [
+    19,
+    17,
+    19,
+    17
+   ],
+   "col": "#f0d040",
+   "outline": true,
+   "what": "one small well-kept grave with a little cross and fresh wild flowers"
+  },
+  {
+   "cells": [
+    16,
+    22,
+    22,
+    25
+   ],
+   "col": "#a06030",
+   "outline": false,
+   "what": "a patch of old graves whose earth has been pushed up and broken open from below, headstones tilted, dark holes in the ground"
+  },
+  {
+   "cells": [
+    16,
+    16,
+    16,
+    16
+   ],
+   "col": "#c8c8c0",
+   "outline": true,
+   "what": "a weathered upright headstone"
+  },
+  {
+   "cells": [
+    18,
+    19,
+    18,
+    19
+   ],
+   "col": "#c8c8c0",
+   "outline": true,
+   "what": "a weathered stone cross grave marker"
+  },
+  {
+   "cells": [
+    21,
+    16,
+    21,
+    16
+   ],
+   "col": "#c8c8c0",
+   "outline": true,
+   "what": "a weathered upright headstone"
+  },
+  {
+   "cells": [
+    26,
+    22,
+    26,
+    22
+   ],
+   "col": "#c8c8c0",
+   "outline": true,
+   "what": "a weathered upright headstone"
+  },
+  {
+   "cells": [
+    29,
+    23,
+    29,
+    23
+   ],
+   "col": "#c8c8c0",
+   "outline": true,
+   "what": "a weathered stone cross grave marker"
+  },
+  {
+   "cells": [
+    31,
+    21,
+    31,
+    21
+   ],
+   "col": "#c8c8c0",
+   "outline": true,
+   "what": "a weathered upright headstone"
+  },
+  {
+   "cells": [
+    25,
+    25,
+    25,
+    25
+   ],
+   "col": "#c8c8c0",
+   "outline": true,
+   "what": "a weathered upright headstone"
+  },
+  {
+   "cells": [
+    30,
+    26,
+    30,
+    26
+   ],
+   "col": "#c8c8c0",
+   "outline": true,
+   "what": "a weathered upright headstone"
+  },
+  {
+   "cells": [
+    16,
+    20,
+    16,
+    20
+   ],
+   "col": "#c8c8c0",
+   "outline": true,
+   "what": "a weathered upright headstone"
+  },
+  {
+   "cells": [
+    21,
+    26,
+    21,
+    26
+   ],
+   "col": "#c8c8c0",
+   "outline": true,
+   "what": "a weathered stone cross grave marker"
+  },
+  {
+   "cells": [
+    13,
+    24,
+    13,
+    25
+   ],
+   "col": "#9050a0",
+   "outline": true,
+   "what": "a clump of wild purple heather growing against the outside of the graveyard wall"
+  },
+  {
+   "cells": [
+    56,
+    13,
+    61,
+    18
+   ],
+   "col": "#a89c8c",
+   "outline": true,
+   "what": "a roofless ruined stone chapel with tall broken gothic windows and ivy, its doorway at the bottom"
+  },
+  {
+   "cells": [
+    38,
+    10,
+    38,
+    10
+   ],
+   "col": "#c8c8c0",
+   "outline": true,
+   "what": "a lonely small grave by the side of the paved road, off the paving: a low stone with a single notch cut in it"
+  },
+  {
+   "cells": [
+    2,
+    5,
+    2,
+    5
+   ],
+   "col": "#4a7a30",
+   "outline": true,
+   "what": "an old oak by the road with a small notch cut in its bark at shoulder height"
+  },
+  {
+   "cells": [
+    27,
+    7,
+    27,
+    7
+   ],
+   "col": "#4a7a30",
+   "outline": true,
+   "what": "an old oak by the road with two small notches cut in its bark"
+  },
+  {
+   "cells": [
+    44,
+    11,
+    44,
+    11
+   ],
+   "col": "#9a9a90",
+   "outline": true,
+   "what": "three stones heaped by a little path down to the river"
+  },
+  {
+   "cells": [
+    45,
+    11,
+    46,
+    13
+   ],
+   "col": "#c08850",
+   "outline": false,
+   "what": "a little footpath from the road down to the riverbank"
+  }
+ ],
+ "labels": [
+  [
+   0,
+   2,
+   "from Brindlemere"
+  ],
+  [
+   25,
+   0,
+   "north: Highmarrow"
+  ],
+  [
+   8,
+   0,
+   "stream"
+  ],
+  [
+   55,
+   0,
+   "river"
+  ],
+  [
+   2,
+   5,
+   "culvert"
+  ],
+  [
+   30,
+   7,
+   "old Thornreach road"
+  ],
+  [
+   56,
+   8,
+   "east: Mistral Downs"
+  ],
+  [
+   48,
+   11,
+   "stone bridge"
+  ],
+  [
+   15,
+   2,
+   "Hale's hut"
+  ],
+  [
+   4,
+   13,
+   "pond"
+  ],
+  [
+   2,
+   21,
+   "meadow"
+  ],
+  [
+   25,
+   9,
+   "Tobin's lodge"
+  ],
+  [
+   19,
+   10,
+   "yew"
+  ],
+  [
+   14,
+   13,
+   "graveyard (ruined towers)"
+  ],
+  [
+   26,
+   14,
+   "crypt"
+  ],
+  [
+   17,
+   16,
+   "Elin's"
+  ],
+  [
+   16,
+   26,
+   "open graves"
+  ],
+  [
+   8,
+   25,
+   "heather"
+  ],
+  [
+   56,
+   12,
+   "ruined chapel"
+  ],
+  [
+   35,
+   23,
+   "glade"
+  ],
+  [
+   22,
+   31,
+   "glade"
+  ],
+  [
+   53,
+   29,
+   "glade"
+  ],
+  [
+   5,
+   31,
+   "glade"
+  ],
+  [
+   20,
+   42,
+   "south: Autumn Hollow"
+  ],
+  [
+   51,
+   40,
+   "river south"
+  ],
+  [
+   13,
+   5,
+   "waystone 8"
+  ],
+  [
+   42,
+   6,
+   "waystone 7"
+  ],
+  [
+   33,
+   11,
+   "fallen"
+  ],
+  [
+   37,
+   11,
+   "road grave"
+  ],
+  [
+   1,
+   6,
+   "notch"
+  ],
+  [
+   26,
+   6,
+   "2 notches"
+  ],
+  [
+   43,
+   13,
+   "3 stones"
+  ],
+  [
+   2,
+   21,
+   "hawthorn"
+  ],
+  [
+   23,
+   12,
+   "cart track"
+  ]
+ ],
+ "world_cell": [
+  2,
+  3
+ ],
+ "approved": "2026-12-05 (author: the plan is right)",
+ "extra": "Signposts and stones carry no letters or numbers that can be read: only small blank marks. The layout of IMAGE 1 is fixed: the paved road enters at the top-left and runs across the UPPER part of the map (rows 8-9 of 44), the graveyard is BELOW the road, the river runs down the right half; do not move, flip or rearrange anything."
+}

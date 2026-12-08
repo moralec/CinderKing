@@ -1,0 +1,108 @@
+{
+ "id": "cat-6-galleries-s",
+ "name": "burial gallery, with rows of stone tombs, darker and colder",
+ "size": [
+  20,
+  13
+ ],
+ "anchor": "machine:out/crypt-f1/p02/result.png",
+ "anchor_what": "the crypt's first floor, the Knight's Hall, as painted (the same crypt)",
+ "room": "the burial gallery, with rows of stone tombs, darker and colder of an ancient catacomb under a forest graveyard, three hundred years old: cold grey-blue stone walls, cracked flagstones, cobwebs, dim torchlight, solemn and eerie but not gory",
+ "walls": {
+  "top": "#6c6a78",
+  "face": "#4e4c5a",
+  "side": "#6c6a78",
+  "floor": "#4a4e58"
+ },
+ "door": null,
+ "openings": [
+  {
+   "side": "top",
+   "at": [
+    9,
+    10
+   ]
+  },
+  {
+   "side": "left",
+   "at": [
+    6,
+    7
+   ]
+  }
+ ],
+ "blocks": [
+  {
+   "id": "niches",
+   "cells": [
+    1,
+    0,
+    7,
+    1
+   ],
+   "col": "#e6e0c8",
+   "solid": true,
+   "what": "burial niches cut into the wall holding clay urns"
+  },
+  {
+   "id": "plaques",
+   "cells": [
+    12,
+    0,
+    18,
+    1
+   ],
+   "col": "#b8a070",
+   "solid": true,
+   "what": "a row of small carved stone plaques set in the wall"
+  },
+  {
+   "id": "tomb-1",
+   "cells": [
+    4,
+    3,
+    7,
+    4
+   ],
+   "col": "#808080",
+   "solid": true,
+   "what": "a plain stone tomb chest lying across"
+  },
+  {
+   "id": "tomb-2",
+   "cells": [
+    4,
+    9,
+    7,
+    10
+   ],
+   "col": "#808080",
+   "solid": true,
+   "what": "a plain stone tomb chest lying across"
+  },
+  {
+   "id": "tomb-3",
+   "cells": [
+    12,
+    3,
+    15,
+    4
+   ],
+   "col": "#808080",
+   "solid": true,
+   "what": "a plain stone tomb chest lying across"
+  },
+  {
+   "id": "tomb-4",
+   "cells": [
+    12,
+    9,
+    15,
+    10
+   ],
+   "col": "#808080",
+   "solid": true,
+   "what": "a plain stone tomb chest lying across, its lid cracked"
+  }
+ ]
+}

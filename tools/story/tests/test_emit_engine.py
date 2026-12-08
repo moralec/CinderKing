@@ -24,7 +24,9 @@ GAME_MAPS = os.path.join(helpers.CONTENT, "data", "maps")      # the exports the
 BOOK1_MD = os.path.join(helpers.ROOT, "story", "drafts", "BOOK-1-childs-history.md")
 BOOK2_MD = os.path.join(helpers.ROOT, "story", "drafts", "BOOK-2-wardens-book.md")   # approved 28 Nov: 12 chapters
 BOOKS_MD = os.path.join(helpers.ROOT, "story", "BOOKS.md")
-BOOK_DRAFTS = sorted(glob.glob(os.path.join(helpers.ROOT, "story", "drafts", "BOOK-*.md")))   # 29 Nov: each book's only source
+# 29 Nov: each book's only source; the Prologue's own books, in its sheet's order (5 Dec: Chapter 1's drafts 9-10 are not its)
+BOOK_DRAFTS = [os.path.join(helpers.ROOT, b["draft"]) for b in
+               json.load(open(os.path.join(helpers.ROOT, "story", "sheets", "P.json"), encoding="utf-8"))["books"]["list"]]
 
 
 def load(path):
@@ -192,11 +194,11 @@ class Pack(unittest.TestCase):
                          ["What's that noise downstairs?", "Anything to eat?", "See you, Pella"])
         maren = self.pack["talks"]["elder-maren"][-1]
         self.assertTrue(maren["turn"] and "when" not in maren)
-        self.assertEqual(sorted(g["exit"] for g in self.pack["gates"]), ["east", "east", "east", "north", "south", "west"])
-        # the east road: the first gate (Scene 0, until chapter-1) owns the road's end and the drawn gate; the second (Scene 7,
-        # until chapter-2) is the Prologue's honest end, a line only
+        self.assertEqual(sorted(g["exit"] for g in self.pack["gates"]), ["east", "east", "north", "north", "south", "west"])
+        # the east road: the first gate (Scene 0, until chapter-1) owns the road's end and the drawn gate; the second shows the
+        # Chapter 1 cover (the Prologue's honest end, until chapter-2, went when Chapter 1's pack was listed, 5 Dec)
         east = [g for g in self.pack["gates"] if g["exit"] == "east"]
-        self.assertEqual([(g["until"], "to" in g, "block" in g) for g in east], [("stage:the-restless-crypt:1-5", True, True), ("left-for-thornwood", False, False), ("chapter-2", False, False)])
+        self.assertEqual([(g["until"], "to" in g, "block" in g) for g in east], [("chapter-1", True, True), ("left-for-thornwood", False, False)])
         # the author, 30 Nov: the cover is the milestone of leaving by the east road, not the end of Maren's talk (card V2GD)
         self.assertEqual(east[1]["do"], [{"cover": "ch1"}, {"set-flag": "left-for-thornwood"}])
         self.assertEqual(self.pack["doors"]["*"]["line"], {"new": "Nobody home."})
@@ -335,7 +337,7 @@ class Pack(unittest.TestCase):
         self.assertEqual(self.talk("mabel-fenn", "morning")["greet"], ["Did you hear it? The bell? Half the village was up."])
         self.assertEqual(self.talk("orwyn", "morning")["greet"][0], "Morning, lad. You heard it too, then.")
         east = next(g for g in self.pack["gates"] if g["exit"] == "east")
-        self.assertEqual((east["until"], east["block"]), ("stage:the-restless-crypt:1-5", "east-gate"))
+        self.assertEqual((east["until"], east["block"]), ("chapter-1", "east-gate"))
         self.assertEqual(self.pack["journal"][0]["when"], "stage:the-restless-crypt:1")
 
     def test_the_cellar_three_stages(self):
@@ -493,7 +495,7 @@ class Pack(unittest.TestCase):
         self.assertEqual(r.covers, ["prologue"])                 # the mission alone does not end the Prologue
         self.assertEqual(r.gate("east"), "ran")                  # leaving by the east road: the Chapter 1 cover
         self.assertEqual(r.covers, ["prologue", "ch1"])
-        self.assertEqual(r.gate("east"), [g for g in self.pack["gates"] if g["exit"] == "east"][2]["line"])   # then the road's honest end
+        self.assertIsNone(r.gate("east"))                       # then the road is open: Chapter 1 is listed (5 Dec), no honest end
         self.assertIsNotNone(r.gate("north"))
         self.assertTrue(r.journal_now().startswith("The Thornwood bell rang last night."))
         self.assertEqual(r.talk("pella-thrushcombe")[0], "Back behind my own bar, thanks to you. That ham is avenged.")   # her done talk

@@ -432,6 +432,168 @@
     "staging": "prompts.pond: Yes to its question (story/drafts/THING-PROMPTS.md)"
    },
    "what": "Rowan has skipped a stone on the duck pond"
+  },
+  "crypt-open": {
+   "set_by": {
+    "sheet": "Chapter 1 sheet: the trigger ch1-crypt-open (the crypt door, stage 3 with Hale's lamp)"
+   },
+   "what": "the Thornwood crypt's door is open (thornwood.tmj door crypt: until)"
+  },
+  "dead-laid": {
+   "set_by": {
+    "sheet": "Chapter 1 sheet: the trigger ch1-dead-laid (the win over the Gravecaller)"
+   },
+   "what": "the bell is still and the dead lie down again"
+  },
+  "chapter-1-done": {
+   "set_by": {
+    "sheet": "Chapter 1 sheet: Maren's last talk of the-restless-crypt (sets)"
+   },
+   "what": "Chapter 1 is over; Chapter 2 begins on it"
+  },
+  "heard-sermon": {
+   "set_by": {
+    "sheet": "Chapter 1 sheet: brother-tobin, the reply Sit (after the sermon's last page)"
+   },
+   "what": "Tobin's sermon, Why the Dead Go to Thornwood, has been heard"
+  },
+  "hale-lamp": {
+   "set_by": {
+    "sheet": "Chapter 1 sheet: the trigger ch1-hale-lamp (Hale down from the yew, stage 3)"
+   },
+   "what": "Hale has given Rowan his lamp"
+  },
+  "tobin-at-bell": {
+   "set_by": {
+    "sheet": "Chapter 1 sheet: the trigger ch1-tobin-bell (Tobin's words at the bell)"
+   },
+   "what": "Tobin has shown Rowan the founder's mark"
+  },
+  "searched-cat-shrine": {
+   "set_by": {
+    "sheet": "Chapter 1 sheet: the setup's cellar, thing cat-shrine"
+   },
+   "what": "Rowan's first look at cat-shrine (Chapter 1)"
+  },
+  "searched-tw-risen-1": {
+   "set_by": {
+    "sheet": "Chapter 1 sheet: the setup's cellar, thing tw-risen-1"
+   },
+   "what": "Rowan's first look at tw-risen-1 (Chapter 1)"
+  },
+  "searched-cat-shade-n": {
+   "set_by": {
+    "sheet": "Chapter 1 sheet: the setup's cellar, thing cat-shade-n"
+   },
+   "what": "Rowan's first look at cat-shade-n (Chapter 1)"
+  },
+  "found-cat-loot-vaults": {
+   "set_by": {
+    "sheet": "Chapter 1 sheet: the setup's cellar, thing cat-loot-vaults"
+   },
+   "what": "the find has been taken: cat-loot-vaults (Chapter 1)"
+  },
+  "searched-bell-dead-1": {
+   "set_by": {
+    "sheet": "Chapter 1 sheet: the setup's cellar, thing bell-dead-1"
+   },
+   "what": "Rowan's first look at bell-dead-1 (Chapter 1)"
+  },
+  "beaten-cat-warden": {
+   "set_by": {
+    "sheet": "Chapter 1 sheet: the setup's cellar, thing cat-warden"
+   },
+   "what": "the fight has been won: cat-warden (Chapter 1)"
+  },
+  "found-cat-loot-ossuary": {
+   "set_by": {
+    "sheet": "Chapter 1 sheet: the setup's cellar, thing cat-loot-ossuary"
+   },
+   "what": "the find has been taken: cat-loot-ossuary (Chapter 1)"
+  },
+  "beaten-cat-shade-n": {
+   "set_by": {
+    "sheet": "Chapter 1 sheet: the setup's cellar, thing cat-shade-n"
+   },
+   "what": "the fight has been won: cat-shade-n (Chapter 1)"
+  },
+  "found-cat-captains-tomb": {
+   "set_by": {
+    "sheet": "Chapter 1 sheet: the setup's cellar, thing cat-captains-tomb"
+   },
+   "what": "the find has been taken: cat-captains-tomb (Chapter 1)"
+  },
+  "found-cat-loot-collapsed": {
+   "set_by": {
+    "sheet": "Chapter 1 sheet: the setup's cellar, thing cat-loot-collapsed"
+   },
+   "what": "the find has been taken: cat-loot-collapsed (Chapter 1)"
+  },
+  "beaten-tw-risen-2": {
+   "set_by": {
+    "sheet": "Chapter 1 sheet: the setup's cellar, thing tw-risen-2"
+   },
+   "what": "the fight has been won: tw-risen-2 (Chapter 1)"
+  },
+  "searched-cat-warden": {
+   "set_by": {
+    "sheet": "Chapter 1 sheet: the setup's cellar, thing cat-warden"
+   },
+   "what": "Rowan's first look at cat-warden (Chapter 1)"
+  },
+  "found-cat-stash": {
+   "set_by": {
+    "sheet": "Chapter 1 sheet: the setup's cellar, thing cat-stash"
+   },
+   "what": "the find has been taken: cat-stash (Chapter 1)"
+  },
+  "searched-tw-risen-2": {
+   "set_by": {
+    "sheet": "Chapter 1 sheet: the setup's cellar, thing tw-risen-2"
+   },
+   "what": "Rowan's first look at tw-risen-2 (Chapter 1)"
+  },
+  "beaten-tw-risen-1": {
+   "set_by": {
+    "sheet": "Chapter 1 sheet: the setup's cellar, thing tw-risen-1"
+   },
+   "what": "the fight has been won: tw-risen-1 (Chapter 1)"
+  },
+  "found-cat-loot-galleries": {
+   "set_by": {
+    "sheet": "Chapter 1 sheet: the setup's cellar, thing cat-loot-galleries"
+   },
+   "what": "the find has been taken: cat-loot-galleries (Chapter 1)"
+  },
+  "found-cat-loot-flooded": {
+   "set_by": {
+    "sheet": "Chapter 1 sheet: the setup's cellar, thing cat-loot-flooded"
+   },
+   "what": "the find has been taken: cat-loot-flooded (Chapter 1)"
+  },
+  "searched-lodge-cot": {
+   "set_by": {
+    "sheet": "Chapter 1 sheet: the setup's cellar, thing lodge-cot"
+   },
+   "what": "Rowan's first look at lodge-cot, Brother Tobin's cot, where he rests (Chapter 1)"
+  },
+  "found-tw-heather": {
+   "set_by": {
+    "sheet": "Chapter 1 sheet: the setup's cellar, thing tw-heather"
+   },
+   "what": "Rowan has picked the wild heather by Thornwood's wall (Chapter 1)"
+  },
+  "laid-heather": {
+   "set_by": {
+    "sheet": "Chapter 1 sheet: the thing tw-mother-grave"
+   },
+   "what": "Rowan laid the heather on his mother's grave (Chapter 1)"
+  },
+  "asked-heather": {
+   "set_by": {
+    "sheet": "Chapter 1: story/drafts/CH1-TALKS.md, ## reply brother-tobin heather"
+   },
+   "what": "Rowan told Brother Tobin about the heather on his mother's grave (Chapter 1)"
   }
  }
 }

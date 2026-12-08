@@ -22,8 +22,8 @@ What the run gives:
   plan.json       fields [[x0, y0, x1, y1], ...] (inclusive cells)
   run.json        "grid": for a room, the grid file whose "door" {x, y} and "arrival" {x, y} are the room's one door
 What the places file adds (tools/maps/places/<id>.json): the map's id and name, `to` for the doors that lead somewhere (a door
-with no room gets no `to`), the block's name, the fields' zone name, and the story's spots {name: [x, y]}. A room may also name
-doors the run does not know: `doors` {name: {"at": [x, y], "out": [x, y], "dir": "up"}} (a second cell of a wide doorway, the
+with no room gets no `to`), the block's name, the fields' zone name, and the story's spots {name: [x, y]}, and `ways` (a door's, exit's or block's own `until` and `shut`). A room may also name
+doors the run does not know (and `zones` {name: [[x0, y0, x1, y1], ...]}: named encounter zones, 5 Dec): `doors` {name: {"at": [x, y], "out": [x, y], "dir": "up"}} (a second cell of a wide doorway, the
 cellar stairs; `dir` is the one arrow key that enters it, A2), and `solid` [[x, y], ...]: floor cells of the run made solid
 (the top row of the stairs, so Rowan never walks onto them from the side); `walk` [[x, y], ...]: solid cells made walkable
 (a bench, the top rows of a roof copied onto over.png so Rowan walks behind it; the author, 29 Nov). `counters` [[x, y], ...]: the solid cells of a bar or
@@ -147,8 +147,8 @@ def main():
         d, arr = grid.get('door'), grid.get('arrival')
         if d and arr:
             doors['door'] = ((d['x'], d['y']), (arr['x'], arr['y']))
-        elif 'door' not in places.get('doors', {}):
-            die(f'{rj["grid"]}: a room wants "door" and "arrival" (or the places file a door "door")')
+        elif not places.get('doors'):   # a room with only named doors (the crypt's stairs, 5 Dec) is fine
+            die(f'{rj["grid"]}: a room wants "door" and "arrival" (or the places file its doors)')
     dirs = {}
     for name, spec in places.get('doors', {}).items():
         if layers:
@@ -213,6 +213,13 @@ def main():
         for x0, y0, x1, y1 in fields:
             objects.append(rect(places['fields'], 'zone', x0, y0, x1, y1))
 
+    # ---- named zones from the places file (the Catacombs' wings, 5 Dec): {name: [[x0, y0, x1, y1], ...]} inclusive cells -----
+    for name, boxes in places.get('zones', {}).items():
+        for x0, y0, x1, y1 in boxes:
+            if not (0 <= x0 <= x1 < w and 0 <= y0 <= y1 < h):
+                die(f'{a.places}: zone "{name}" box {x0},{y0},{x1},{y1} is outside the map')
+            objects.append(rect(name, 'zone', x0, y0, x1, y1))
+
     # ---- counters: solid cells a person is talked to across (A2 amendment, 27 Nov) -------------------------------------------
     cset = sorted({(x, y) for x, y in places.get('counters', [])}, key=lambda c: (c[1], c[0]))
     for x, y in cset:
@@ -234,6 +241,14 @@ def main():
         if not (0 <= x < w and 0 <= y < h):
             die(f'spot "{name}" {x},{y} is outside the map')
         objects.append({'name': name, 'type': 'spot', 'x': x * TILE, 'y': y * TILE, 'point': True})
+    # ---- ways: a door's, exit's or block's own `until` and `shut` (the engine's map conditions, core/tiled.js step 936) ----
+    for name, way in places.get('ways', {}).items():   # {name: {"until": "a, b", "shut": "<texts.json shut line id>"}} (5 Dec)
+        hit = [o for o in objects if o['name'] == name and o['type'] in ('door', 'exit', 'block')]
+        if not hit:
+            die(f'{a.places}: ways names "{name}", which is no door, exit or block of the map')
+        for k in ('until', 'shut'):
+            if way.get(k):
+                hit[0].setdefault('properties', []).append(prop(k, way[k]))
     for i, o in enumerate(objects):
         o['id'] = i + 1
 

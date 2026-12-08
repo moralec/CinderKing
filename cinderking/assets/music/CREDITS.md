@@ -67,3 +67,38 @@ edit to the music). The originals are not kept in the game's repository: each se
 - Author: RandomMind
 - Source: https://opengameart.org/content/medieval-minstrel-dance (its loop version)
 - Licence: CC0 1.0, https://creativecommons.org/publicdomain/zero/1.0/ (read on the source page, 2 Dec 2026)
+
+## heavy-heart
+- Title: Heavy Heart
+- Author: Kevin MacLeod (incompetech.com)
+- Source: https://incompetech.com/music/royalty-free/ (the MP3, downloaded 5 Dec 2026)
+- Licence: CC BY 4.0, https://creativecommons.org/licenses/by/4.0/ ("Heavy Heart" Kevin MacLeod (incompetech.com), Licensed under Creative Commons: By Attribution 4.0 License)
+- Changed (5 Dec 2026): cut to a 70-second seamless loop (a 25 ms crossfade at the joint), raised 4.4 dB to the Prologue's loudness with a peak limiter, mono, 48 kbps Vorbis. Chapter 1, picked by the author 5 Dec.
+
+## morning
+- Title: Morning
+- Author: Kevin MacLeod (incompetech.com)
+- Source: https://incompetech.com/music/royalty-free/ (the MP3, downloaded 5 Dec 2026)
+- Licence: CC BY 4.0, https://creativecommons.org/licenses/by/4.0/ ("Morning" Kevin MacLeod (incompetech.com), Licensed under Creative Commons: By Attribution 4.0 License)
+- Changed (5 Dec 2026): cut to a 48-second seamless loop (a 25 ms crossfade at the joint), raised 4.2 dB to the Prologue's loudness with a peak limiter, mono, 48 kbps Vorbis. Chapter 1, picked by the author 5 Dec.
+
+## ghost-processional
+- Title: Ghost Processional
+- Author: Kevin MacLeod (incompetech.com)
+- Source: https://incompetech.com/music/royalty-free/ (the MP3, downloaded 5 Dec 2026)
+- Licence: CC BY 4.0, https://creativecommons.org/licenses/by/4.0/ ("Ghost Processional" Kevin MacLeod (incompetech.com), Licensed under Creative Commons: By Attribution 4.0 License)
+- Changed (5 Dec 2026): cut to a 58-second seamless loop (a 25 ms crossfade at the joint), raised 9.7 dB to the Prologue's loudness with a peak limiter, mono, 48 kbps Vorbis. Chapter 1, picked by the author 5 Dec.
+
+## midnight-tale
+- Title: Midnight Tale
+- Author: Kevin MacLeod (incompetech.com)
+- Source: https://incompetech.com/music/royalty-free/ (the MP3, downloaded 5 Dec 2026)
+- Licence: CC BY 4.0, https://creativecommons.org/licenses/by/4.0/ ("Midnight Tale" Kevin MacLeod (incompetech.com), Licensed under Creative Commons: By Attribution 4.0 License)
+- Changed (5 Dec 2026): cut to a 52-second seamless loop (a 25 ms crossfade at the joint), raised 4.2 dB to the Prologue's loudness with a peak limiter, mono, 48 kbps Vorbis. Chapter 1, picked by the author 5 Dec.
+
+## virtutes-instrumenti
+- Title: Virtutes Instrumenti
+- Author: Kevin MacLeod (incompetech.com)
+- Source: https://incompetech.com/music/royalty-free/ (the MP3, downloaded 5 Dec 2026)
+- Licence: CC BY 4.0, https://creativecommons.org/licenses/by/4.0/ ("Virtutes Instrumenti" Kevin MacLeod (incompetech.com), Licensed under Creative Commons: By Attribution 4.0 License)
+- Changed (5 Dec 2026): cut to a 64-second seamless loop (a 25 ms crossfade at the joint), raised 6.1 dB to the Prologue's loudness with a peak limiter, mono, 48 kbps Vorbis. Chapter 1, picked by the author 5 Dec.

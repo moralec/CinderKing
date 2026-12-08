@@ -77,3 +77,16 @@ v2-schema-check
 v2-schema-strict
 v2-door-until
 v2-people
+v2-fight-dice
+v2-arena-core
+v2-looks-dice
+v2-arena-data
+v2-battle-split
+v2-arena-screen
+v2-arena-menu
+v2-arena-strip
+v2-arena-fix
+v2-arena-lunge
+v2-arena-frames
+v2-arena-feel
+v2-arena-words

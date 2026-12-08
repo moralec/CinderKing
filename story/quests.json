@@ -1,6 +1,6 @@
 {
  "quests": 1,
- "note": "The game's quest declarations (design docs/designs/compiler-any-game/design.md, \"The quest declarations\"; RD6): one row for each quest, in the shape the story compiler reads. `pack` is the chapter whose pack holds the quest's record; `chapter` is the label the record carries (the engine reads it only for chapter-N). `name` and a defeat step's `as` are player text: quotes of the pack's script or of a file its sheet lists under `quotable` (story/drafts/FROM-THE-OLD-GAME.md), or {\"new\": ...}. A quest with `from` takes its name and giver from that draft's `## quest <id>` section and writes neither here. A fetch step's `find` is the thing its find is (id, at, sprite); a defeat step's `fight` is the thing A starts the fight on (id, at, and optionally monster, backdrop, sprite, search: `search` names the section of the setup's cellar draft whose look line it takes, for a foe hidden in a painted container); `pays_gold`: the last talk pays the reward's gold as well as its XP. The crypt quest's defeat step has no `as` yet: the old game's name for it is not approved text of the Prologue, and Chapter 1 will write it.",
+ "note": "The game's quest declarations (design docs/designs/compiler-any-game/design.md, \"The quest declarations\"; RD6): one row for each quest, in the shape the story compiler reads. `pack` is the chapter whose pack holds the quest's record; `chapter` is the label the record carries (the engine reads it only for chapter-N). `name` and a defeat step's `as` are player text: quotes of the pack's script or of a file its sheet lists under `quotable` (story/drafts/FROM-THE-OLD-GAME.md), or {\"new\": ...}. A quest with `from` takes its name and giver from that draft's `## quest <id>` section and writes neither here. A fetch step's `find` is the thing its find is (id, at, sprite); a defeat step's `fight` is the thing A starts the fight on (id, at, and optionally monster, backdrop, sprite, search: `search` names the section of the setup's cellar draft whose look line it takes, for a foe hidden in a painted container); `pays_gold`: the last talk pays the reward's gold as well as its XP. The crypt quest's steps 2 and 4 are Chapter 1's (story/CHAPTER-1-SCRIPT.md, 5 Dec): the crypt key in the graveyard grass, and the Gravecaller (a named Cult Fanatic) at his bell; its `open` step is content (a reach trigger at the crypt door sets crypt-open and advances it). A fight's `boss`: no running.",
  "list": {
   "lost-things": {
    "name": "Lost Things",
@@ -8,13 +8,43 @@
    "chapter": "P",
    "pack": "P",
    "giver": "orwyn",
-   "reward": {"xp": 25, "gold": 0},
+   "reward": {
+    "xp": 25,
+    "gold": 0
+   },
    "steps": [
-    {"type": "talk", "npc": "orwyn"},
-    {"type": "fetch", "find": {"id": "oak-shield", "at": "brindlemere#reeds", "sprite": "ui:shield"}},
-    {"type": "fetch", "find": {"id": "moonpetal-bottle", "at": "brindlemere#north-grass", "sprite": "ui:bottle"}},
-    {"type": "fetch", "find": {"id": "brass-key-nest", "at": "brindlemere#magpie-nest", "sprite": "ui:key"}},
-    {"type": "talk", "npc": "orwyn"}
+    {
+     "type": "talk",
+     "npc": "orwyn"
+    },
+    {
+     "type": "fetch",
+     "find": {
+      "id": "oak-shield",
+      "at": "brindlemere#reeds",
+      "sprite": "ui:shield"
+     }
+    },
+    {
+     "type": "fetch",
+     "find": {
+      "id": "moonpetal-bottle",
+      "at": "brindlemere#north-grass",
+      "sprite": "ui:bottle"
+     }
+    },
+    {
+     "type": "fetch",
+     "find": {
+      "id": "brass-key-nest",
+      "at": "brindlemere#magpie-nest",
+      "sprite": "ui:key"
+     }
+    },
+    {
+     "type": "talk",
+     "npc": "orwyn"
+    }
    ]
   },
   "the-restless-crypt": {
@@ -23,14 +53,51 @@
    "chapter": 1,
    "pack": "P",
    "giver": "elder-maren",
-   "reward": {"xp": 300, "gold": 25},
+   "reward": {
+    "xp": 300,
+    "gold": 25
+   },
+   "pays_gold": true,
    "steps": [
-    {"type": "talk", "npc": "elder-maren"},
-    {"type": "talk", "npc": "brother-tobin"},
-    {"type": "fetch"},
-    {"type": "open"},
-    {"type": "defeat", "monster": "cult-fanatic"},
-    {"type": "talk", "npc": "elder-maren"}
+    {
+     "type": "talk",
+     "npc": "elder-maren"
+    },
+    {
+     "type": "talk",
+     "npc": "brother-tobin"
+    },
+    {
+     "type": "fetch",
+     "find": {
+      "id": "crypt-key",
+      "at": "thornwood#key",
+      "sprite": "ui:key"
+     }
+    },
+    {
+     "type": "open"
+    },
+    {
+     "type": "defeat",
+     "monster": "gravecaller",
+     "as": {
+      "new": "the Gravecaller"
+     },
+     "fight": {
+      "id": "gravecaller",
+      "at": "crypt-f2#gravecaller",
+      "monster": "gravecaller",
+      "backdrop": "crypt",
+      "sprite": "foes:gravecaller",
+      "boss": "yes",
+      "pack": "1"
+     }
+    },
+    {
+     "type": "talk",
+     "npc": "elder-maren"
+    }
    ]
   },
   "cellar-rats": {
@@ -39,13 +106,32 @@
    "chapter": "P",
    "pack": "P",
    "giver": "pella-thrushcombe",
-   "reward": {"xp": 50, "gold": 10},
+   "reward": {
+    "xp": 50,
+    "gold": 10
+   },
    "pays_gold": true,
    "steps": [
-    {"type": "talk", "npc": "pella-thrushcombe"},
-    {"type": "defeat", "monster": "giant-rat", "as": "the Ham Thief",
-     "fight": {"id": "ham-thief", "at": "kettle-cellar#crates", "monster": "ham-thief", "backdrop": "cellar", "search": "crates"}},
-    {"type": "talk", "npc": "pella-thrushcombe"}
+    {
+     "type": "talk",
+     "npc": "pella-thrushcombe"
+    },
+    {
+     "type": "defeat",
+     "monster": "giant-rat",
+     "as": "the Ham Thief",
+     "fight": {
+      "id": "ham-thief",
+      "at": "kettle-cellar#crates",
+      "monster": "ham-thief",
+      "backdrop": "cellar",
+      "search": "crates"
+     }
+    },
+    {
+     "type": "talk",
+     "npc": "pella-thrushcombe"
+    }
    ]
   },
   "pellas-knight": {
@@ -53,6 +139,81 @@
    "chapter": "P",
    "pack": "P",
    "from": "story/drafts/KEEPSAKES.md"
+  },
+  "hales-charm": {
+   "name": {
+    "new": "Hale's Charm"
+   },
+   "kind": "side",
+   "chapter": 1,
+   "pack": "1",
+   "giver": "hale",
+   "reward": {
+    "xp": 25,
+    "gold": 0
+   },
+   "steps": [
+    {
+     "type": "talk",
+     "npc": "hale"
+    },
+    {
+     "type": "fetch",
+     "find": {
+      "id": "hales-charm",
+      "at": "crypt-f1#charm",
+      "sprite": "keepsakes:corn-dolly"
+     }
+    },
+    {
+     "type": "talk",
+     "npc": "hale"
+    }
+   ]
+  },
+  "watch-badges": {
+   "name": {
+    "new": "The Night Watch Badges"
+   },
+   "kind": "side",
+   "chapter": 1,
+   "pack": "1",
+   "giver": "orwyn",
+   "reward": {
+    "xp": 40,
+    "gold": 15
+   },
+   "pays_gold": true,
+   "steps": [
+    {
+     "type": "fetch",
+     "find": {
+      "id": "watch-badge-1",
+      "at": "catacombs#badge-1",
+      "sprite": "keepsakes:thornreach-penny"
+     }
+    },
+    {
+     "type": "fetch",
+     "find": {
+      "id": "watch-badge-2",
+      "at": "catacombs#badge-2",
+      "sprite": "keepsakes:thornreach-penny"
+     }
+    },
+    {
+     "type": "fetch",
+     "find": {
+      "id": "watch-badge-3",
+      "at": "catacombs#badge-3",
+      "sprite": "keepsakes:thornreach-penny"
+     }
+    },
+    {
+     "type": "talk",
+     "npc": "orwyn"
+    }
+   ]
   }
  }
 }

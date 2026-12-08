@@ -62,6 +62,11 @@ export function findPath(G, from, to, avoid = new Set()) {
 // sets onBox(fn) to play that talk as a player would; fn() answers true when it did, and the walk goes on
 let interrupt = null;
 export function onBox(fn) { interrupt = fn; }
+// a random fight (an encounter zone) that starts while the hero walks: a run sets onFight(t, fn) to fight it out as a player would;
+// fn() answers true when the fight ended, and the walk goes on (the fight's own dice, card V2FD, move when encounters fall). Kept per
+// session t: the suite runs several sessions in one process, and one run's fn must never act on another's page (it hung lift.sample.play).
+const fightOuts = new WeakMap();
+export function onFight(t, fn) { if (fn) fightOuts.set(t, fn); else fightOuts.delete(t); }
 
 /** walk to x, y on the current map with the arrow keys. opts.avoid: cells to keep off (people). { ok, why, steps } */
 export async function walkTo(t, D, x, y, { avoid = [], bumps = 10 } = {}) {
@@ -74,6 +79,9 @@ export async function walkTo(t, D, x, y, { avoid = [], bumps = 10 } = {}) {
     // (A until the box closes) and walk on; any other box in the way stays an error below
     for (let i = 0; i < 6 && (await t.ev('!!window.__game.dialogueOpen')) && heroSays(D, await box(t)); i++) { await t.A(150); await idle(t, 3000); }
     if (interrupt && (await t.ev('!!window.__game.dialogueOpen')) && (await interrupt())) { await idle(t, 4000); continue; }
+    const fightOut = fightOuts.get(t);
+    if (fightOut && (await t.ev('window.__game.mode === "battle"'))) { if (!(await fightOut())) return { ok: false, why: `a fight that began at ${p.x},${p.y} on ${p.map} did not end`, steps };
+      for (let i = 0; i < 8 && (await t.ev('!!window.__game.dialogueOpen')); i++) await t.A(150); await idle(t, 4000); continue; }
     if (p.x === x && p.y === y) return { ok: true, steps };
     const path = findPath(G, p, { x, y }, block);
     if (!path) return { ok: false, why: `no way on the ${G.from === 'hook' ? 'hook\'s blocked()' : 'map file\'s walk grid'} from ${p.x},${p.y} to ${x},${y} on ${p.map}`, steps };

@@ -1,0 +1,101 @@
+{
+ "id": "cat-9-gate",
+ "name": "last hall of the catacomb, cut across by a great iron gate before a stair going deeper",
+ "size": [
+  20,
+  13
+ ],
+ "anchor": "machine:out/crypt-f1/p02/result.png",
+ "anchor_what": "the crypt's first floor, the Knight's Hall, as painted (the same crypt)",
+ "room": "the last hall of the catacomb, cut across by a great iron gate before a stair going deeper of an ancient catacomb under a forest graveyard, three hundred years old: cold grey-blue stone walls, cracked flagstones, cobwebs, dim torchlight, solemn and eerie but not gory",
+ "walls": {
+  "top": "#6c6a78",
+  "face": "#4e4c5a",
+  "side": "#6c6a78",
+  "floor": "#4a4e58"
+ },
+ "door": null,
+ "openings": [
+  {
+   "side": "left",
+   "at": [
+    6,
+    7
+   ]
+  }
+ ],
+ "blocks": [
+  {
+   "id": "torch-w",
+   "cells": [
+    4,
+    0,
+    4,
+    1
+   ],
+   "col": "#f0d040",
+   "solid": true,
+   "what": "an iron torch bracket on the wall, burning"
+  },
+  {
+   "id": "torch-e",
+   "cells": [
+    10,
+    0,
+    10,
+    1
+   ],
+   "col": "#f0d040",
+   "solid": true,
+   "what": "an iron torch bracket on the wall, burning"
+  },
+  {
+   "id": "plinth",
+   "cells": [
+    7,
+    0,
+    8,
+    1
+   ],
+   "col": "#b8a070",
+   "solid": true,
+   "what": "an empty stone plinth against the wall, as if a statue once stood on it"
+  },
+  {
+   "id": "gate",
+   "cells": [
+    13,
+    2,
+    13,
+    11
+   ],
+   "col": "#202020",
+   "solid": true,
+   "what": "a wall of heavy black iron bars from floor to ceiling, with a locked iron gate in its middle"
+  },
+  {
+   "id": "stairs-down",
+   "cells": [
+    16,
+    5,
+    17,
+    7
+   ],
+   "col": "#202020",
+   "solid": false,
+   "what": "a dark stairway going down through the floor, the steps descending away into blackness"
+  },
+  {
+   "id": "carving",
+   "cells": [
+    15,
+    0,
+    18,
+    1
+   ],
+   "col": "#e6e0c8",
+   "solid": true,
+   "what": "a carved stone relief of a bell in the wall"
+  }
+ ]
+}

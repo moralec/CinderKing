@@ -50,14 +50,15 @@ class Calls(unittest.TestCase):
         s = helpers.sources()
         self.assertEqual(s.hero, {"id": "rowan", "name": "Rowan"})
         self.assertEqual(s.npc("pella-thrushcombe"), {"id": "pella-thrushcombe", "name": "Pella Thrushcombe", "short": "Pella", "face": True})
-        self.assertEqual(len(s.people()), 5)
-        self.assertEqual(s.quest_lengths(), {"lost-things": 5, "the-restless-crypt": 6, "cellar-rats": 3})   # pellas-knight has no steps
+        self.assertEqual(len(s.people()), 8)     # the Prologue's five, and Chapter 1's Tobin, Hale and the Gravecaller (5 Dec)
+        self.assertEqual(s.quest_lengths(), {"lost-things": 5, "the-restless-crypt": 6, "cellar-rats": 3, "hales-charm": 3, "watch-badges": 4})   # pellas-knight has no steps
         self.assertEqual(s.covers(), ["prologue", "ch1"])
-        self.assertEqual((s.sounds, s.loops), ({"thunder", "bell", "door"}, {"rain", "birdsong"}))
-        self.assertEqual(s.overlays, {"storm", "storm-indoor", "storm-vista", "night", "morning"})
+        arena = {"arena-" + k for k in ("alert", "swing", "foe", "dice", "hit", "miss", "crit", "drink", "win", "blip", "lose")}   # action-battle addendum D, 7 Dec
+        self.assertEqual((s.sounds, s.loops), ({"thunder", "thunder-near", "thunder-far", "bell", "door", "gate", "stone", "bell-back"} | arena, {"rain", "birdsong"}))
+        self.assertEqual(s.overlays, {"storm", "storm-indoor", "storm-vista", "night", "morning", "crypt"})
         self.assertIn("Pella", s.speakers())
         self.assertIn("Rowan", s.speakers())
-        self.assertEqual([p["chapter"] for p in s.packs], ["P"])
+        self.assertEqual([p["chapter"] for p in s.packs], ["P", "1"])
         self.assertEqual(s.place_of("P"), 0)
         self.assertIsNone(s.place_of("C1"))
 
@@ -122,7 +123,7 @@ class QuestSchema(unittest.TestCase):
 
     def test_the_good_one_and_cinderkings_own_pass(self):
         self.assertEqual(sheet.validate_quests(self.GOOD, ["P", "C1"]), [])
-        self.assertEqual(sheet.validate_quests(load(os.path.join(helpers.ROOT, "story", "quests.json")), ["P"]), [])
+        self.assertEqual(sheet.validate_quests(load(os.path.join(helpers.ROOT, "story", "quests.json")), ["P", "1"]), [])
         self.assertEqual(sheet.validate_quests(load(os.path.join(helpers.SAMPLE_SOURCES, "story", "quests.json")), ["S", "S2"]), [])
         self.assertEqual(sheet.validate_quests(None, ["P"]), [])       # a game with no quests needs no file
 

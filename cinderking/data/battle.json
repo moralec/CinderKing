@@ -278,6 +278,616 @@
    },
    "stray-dog": {
     "frame": 20
+   },
+   "zombie": {
+    "frame": 71
+   },
+   "animated-armor": {
+    "frame": 72
+   },
+   "gravecaller": {
+    "frame": 73
+   },
+   "risen": {
+    "frame": 71
+   },
+   "thornreach-dead": {
+    "frame": 11
+   },
+   "crypt-leech": {
+    "frame": 7
+   },
+   "tomb-spider": {
+    "frame": 9
+   },
+   "choir-acolyte": {
+    "frame": 4
+   },
+   "grave-ooze": {
+    "frame": 15
+   },
+   "ash-shade": {
+    "frame": 18
+   },
+   "gate-warden": {
+    "frame": 72
+   }
+  }
+ },
+ "arena": {
+  "note": "the arena (design action-battle, addendum A): a 160 x 32 strip drawn at 2x at the foot of the screen; the spots 140 apart, more than 2 x 34 + 90 x 0.6 (rule 11)",
+  "round": 1.3,
+  "flee": 0.6,
+  "room": {
+   "w": 160,
+   "h": 32,
+   "wall": 4,
+   "hero": [
+    10,
+    20
+   ],
+   "foe": [
+    150,
+    20
+   ]
+  },
+  "hero": {
+   "speed": 90,
+   "reach": 34,
+   "swing": 0.25,
+   "feet": 30,
+   "frames": {
+    "sheet": "assets/people/rowan-arena.png",
+    "size": [
+     56,
+     46
+    ],
+    "faces": "right",
+    "walk": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "stand": [
+     4
+    ],
+    "wind": [
+     5
+    ],
+    "strike": [
+     6
+    ],
+    "hurt": [
+     7
+    ],
+    "drink": [
+     8
+    ]
+   }
+  },
+  "space": 30,
+  "hold": 1.55
+ },
+ "moves": {
+  "note": "each foe's arena moves over default (room pixels a second, room pixels, seconds); still portraits until the foes' frames are bought (C9) Addendum C (7 Dec): every foe has frames from assets/foes/arena (walk 0-3, wind-up 4 as the tell, recoil 6 as hurt; the attack 5 while it lunges, the recoil 6 just after; lunge arc and lift per foe).",
+  "default": {
+   "speed": 40,
+   "reach": 26,
+   "enter": 0.6,
+   "tell": 0.5,
+   "recover": 0.6,
+   "bold": 4
+  },
+  "rat": {
+   "speed": 70,
+   "reach": 24,
+   "frames": {
+    "sheet": "assets/foes/arena/rat.png",
+    "size": [
+     34,
+     15
+    ],
+    "faces": "right",
+    "walk": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "tell": [
+     4
+    ],
+    "hurt": [
+     6
+    ],
+    "strike": [
+     5
+    ],
+    "recoil": [
+     6
+    ]
+   }
+  },
+  "giant-rat": {
+   "speed": 55,
+   "reach": 26,
+   "frames": {
+    "sheet": "assets/foes/arena/giant-rat.png",
+    "size": [
+     50,
+     26
+    ],
+    "faces": "right",
+    "walk": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "tell": [
+     4
+    ],
+    "hurt": [
+     6
+    ],
+    "strike": [
+     5
+    ],
+    "recoil": [
+     6
+    ]
+   }
+  },
+  "stray-dog": {
+   "speed": 75,
+   "frames": {
+    "sheet": "assets/foes/arena/stray-dog.png",
+    "size": [
+     58,
+     31
+    ],
+    "faces": "right",
+    "walk": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "tell": [
+     4
+    ],
+    "hurt": [
+     6
+    ],
+    "strike": [
+     5
+    ],
+    "recoil": [
+     6
+    ]
+   },
+   "lunge": {
+    "arc": 9
+   }
+  },
+  "fox": {
+   "speed": 80,
+   "reach": 24,
+   "tell": 0.45,
+   "frames": {
+    "sheet": "assets/foes/arena/fox.png",
+    "size": [
+     44,
+     27
+    ],
+    "faces": "right",
+    "walk": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "tell": [
+     4
+    ],
+    "hurt": [
+     6
+    ],
+    "strike": [
+     5
+    ],
+    "recoil": [
+     6
+    ]
+   },
+   "lunge": {
+    "arc": 17
+   }
+  },
+  "wolf": {
+   "speed": 80,
+   "reach": 30,
+   "tell": 0.45,
+   "frames": {
+    "sheet": "assets/foes/arena/wolf.png",
+    "size": [
+     58,
+     30
+    ],
+    "faces": "right",
+    "walk": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "tell": [
+     4
+    ],
+    "hurt": [
+     6
+    ],
+    "strike": [
+     5
+    ],
+    "recoil": [
+     6
+    ]
+   },
+   "lunge": {
+    "arc": 13
+   }
+  },
+  "giant-wolf-spider": {
+   "speed": 60,
+   "reach": 30,
+   "frames": {
+    "sheet": "assets/foes/arena/giant-wolf-spider.png",
+    "size": [
+     58,
+     41
+    ],
+    "faces": "right",
+    "walk": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "tell": [
+     4
+    ],
+    "hurt": [
+     6
+    ],
+    "strike": [
+     5
+    ],
+    "recoil": [
+     6
+    ]
+   },
+   "lunge": {
+    "arc": 10
+   }
+  },
+  "stirge": {
+   "speed": 85,
+   "reach": 24,
+   "tell": 0.4,
+   "frames": {
+    "sheet": "assets/foes/arena/stirge.png",
+    "size": [
+     40,
+     31
+    ],
+    "faces": "right",
+    "walk": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "tell": [
+     4
+    ],
+    "hurt": [
+     6
+    ],
+    "strike": [
+     5
+    ],
+    "recoil": [
+     6
+    ]
+   },
+   "lunge": {
+    "arc": -11,
+    "lift": 17
+   }
+  },
+  "risen": {
+   "speed": 35,
+   "reach": 28,
+   "tell": 0.6,
+   "frames": {
+    "sheet": "assets/foes/arena/risen.png",
+    "size": [
+     40,
+     41
+    ],
+    "faces": "right",
+    "walk": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "tell": [
+     4
+    ],
+    "hurt": [
+     6
+    ],
+    "strike": [
+     5
+    ],
+    "recoil": [
+     6
+    ]
+   }
+  },
+  "thornreach-dead": {
+   "speed": 40,
+   "reach": 28,
+   "tell": 0.6,
+   "frames": {
+    "sheet": "assets/foes/arena/thornreach-dead.png",
+    "size": [
+     46,
+     41
+    ],
+    "faces": "right",
+    "walk": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "tell": [
+     4
+    ],
+    "hurt": [
+     6
+    ],
+    "strike": [
+     5
+    ],
+    "recoil": [
+     6
+    ]
+   }
+  },
+  "choir-acolyte": {
+   "speed": 45,
+   "reach": 26,
+   "frames": {
+    "sheet": "assets/foes/arena/choir-acolyte.png",
+    "size": [
+     52,
+     43
+    ],
+    "faces": "right",
+    "walk": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "tell": [
+     4
+    ],
+    "hurt": [
+     6
+    ],
+    "strike": [
+     5
+    ],
+    "recoil": [
+     6
+    ]
+   }
+  },
+  "crypt-leech": {
+   "speed": 30,
+   "reach": 24,
+   "tell": 0.6,
+   "frames": {
+    "sheet": "assets/foes/arena/stirge.png",
+    "size": [
+     40,
+     31
+    ],
+    "faces": "right",
+    "walk": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "tell": [
+     4
+    ],
+    "hurt": [
+     6
+    ],
+    "strike": [
+     5
+    ],
+    "recoil": [
+     6
+    ]
+   }
+  },
+  "tomb-spider": {
+   "speed": 60,
+   "reach": 28,
+   "frames": {
+    "sheet": "assets/foes/arena/giant-wolf-spider.png",
+    "size": [
+     58,
+     41
+    ],
+    "faces": "right",
+    "walk": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "tell": [
+     4
+    ],
+    "hurt": [
+     6
+    ],
+    "strike": [
+     5
+    ],
+    "recoil": [
+     6
+    ]
+   },
+   "lunge": {
+    "arc": 10
+   }
+  },
+  "ham-thief": {
+   "speed": 60,
+   "reach": 26,
+   "frames": {
+    "sheet": "assets/foes/arena/giant-rat.png",
+    "size": [
+     50,
+     26
+    ],
+    "faces": "right",
+    "walk": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "tell": [
+     4
+    ],
+    "hurt": [
+     6
+    ],
+    "strike": [
+     5
+    ],
+    "recoil": [
+     6
+    ]
+   }
+  },
+  "ash-shade": {
+   "speed": 50,
+   "reach": 30,
+   "tell": 0.5,
+   "frames": {
+    "sheet": "assets/foes/arena/ash-shade.png",
+    "size": [
+     72,
+     40
+    ],
+    "faces": "right",
+    "walk": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "tell": [
+     4
+    ],
+    "hurt": [
+     6
+    ],
+    "strike": [
+     5
+    ],
+    "recoil": [
+     6
+    ]
+   },
+   "lunge": {
+    "lift": 5
+   }
+  },
+  "gate-warden": {
+   "speed": 35,
+   "reach": 34,
+   "tell": 0.65,
+   "recover": 0.8,
+   "frames": {
+    "sheet": "assets/foes/arena/gate-warden.png",
+    "size": [
+     52,
+     52
+    ],
+    "faces": "right",
+    "walk": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "tell": [
+     4
+    ],
+    "hurt": [
+     6
+    ],
+    "strike": [
+     5
+    ],
+    "recoil": [
+     6
+    ]
+   }
+  },
+  "gravecaller": {
+   "speed": 40,
+   "reach": 32,
+   "tell": 0.6,
+   "frames": {
+    "sheet": "assets/foes/arena/gravecaller.png",
+    "size": [
+     60,
+     40
+    ],
+    "faces": "right",
+    "walk": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "tell": [
+     4
+    ],
+    "hurt": [
+     6
+    ],
+    "strike": [
+     5
+    ],
+    "recoil": [
+     6
+    ]
    }
   }
  }

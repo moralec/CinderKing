@@ -3,6 +3,8 @@
 //
 // The keys: arrows, Space = A, Escape = B, Enter = START. What a list must look like for these tests to drive it:
 // the row under the cursor starts with '>' (as the Start menu and the shop already do), ArrowUp/ArrowDown move it.
+import fs from 'node:fs';
+import path from 'node:path';
 import { KEY, sleep, sigDist } from './lib/harness.mjs';
 import { offersRest, isSettlement } from './data.mjs';
 import { helpers } from './lib/gate.mjs';
@@ -34,6 +36,30 @@ async function press(t, at) {
   await t.arrow(s.dir, 80);
   const f = (await t.state()).facing; t.must(f === s.dir, `the arrow key ${s.dir} towards a blocked tile did not turn the hero (facing ${f})`);
   await t.A(150);
+}
+/** the story bosses of the packs: a thing whose talk starts a `battle` with boss: true -> { id, at: {map, x, y}, as } */
+export function bossesV2(D) {
+  const out = [];
+  for (const pk of Object.values(D.packs || {})) for (const th of pk.things || []) for (const s of th.says || [])
+    for (const c of s.do || []) if (c && c.battle && c.boss) out.push({ id: th.id, at: resolveV2(D, th.at), as: c.as || c.battle, battle: c.battle, when: s.when });
+  return out;
+}
+/** v2 (re-pointed, Chapter 1 5 Dec): the kept save before the first story boss (tests/saves-1/C1-boss.json, made by the Chapter 1 play-through),
+ *  A on the boss, Run five times: the fight goes on */
+async function fleeBossV2(t, D) {
+  const b = bossesV2(D)[0]; t.must(b && b.at, 'no story boss in the packs (a `battle` with boss: true on a thing)');
+  const file = path.join(path.dirname(new URL(import.meta.url).pathname), 'saves-1', 'C1-boss.json');
+  t.must(fs.existsSync(file), 'tests/saves-1/C1-boss.json is missing (the save before the Gravecaller)');
+  await t.ev(`localStorage.setItem(${JSON.stringify(D.game.save_key)}, ${JSON.stringify(fs.readFileSync(file, 'utf8'))})`);
+  t.must(await t.ev('window.__game.actions.load()'), 'the hook did not load tests/saves-1/C1-boss.json'); await t.ev('T.idle(4000)'); await t.readAll();
+  await press(t, b.at); await t.readAll();
+  t.must((await t.state()).battle, `set-up: A on ${b.as} at ${b.at.map} ${b.at.x},${b.at.y} started no battle`);
+  await t.ev('TA.setHp(99999)');
+  let runs = 0; for (let i = 0; i < 5; i++) { if (await cmd(t, 'Run', KEY.B)) runs++; await t.readAll(); if (!(await t.state()).battle) break; }
+  const st = await t.state();
+  t.must(runs > 0, 'the battle menu never offered Run');
+  t.must(st.battle, `Run ended the fight with ${b.as} (result ${st.result}): the boss can be walked away from`);
+  return `${b.as}: Run ${runs} times, the fight goes on`;
 }
 /** START, cursor to Items, A: the cursor must now be on a row of the bag */
 async function itemsList(t, names) {
@@ -349,6 +375,7 @@ export default function (suite, { data: D }) {
 
   suite.test('ui.flee.boss', 'battle: there is no running from a story boss (Run five times, the fight goes on)', async (t) => {
     await t.play(); await setup(t, 'a.setEncounters(false)');
+    if (t.v2) return fleeBossV2(t, D);
     const q = W.quests.main[0], k = q.steps.findIndex((s) => s.type === 'defeat');
     await t.ev(`T.hookPlay('main', 0, ${k})`);
     await press(t, await t.ev(`T.quest('main', 0).steps[${k}].at`)); await t.readAll();

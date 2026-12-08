@@ -3,6 +3,42 @@
  "model": "Kokoro-82M (hexgrad), Apache 2.0, through voicebox",
  "rows": [
   {
+   "id": "379e30f6",
+   "voice": "bm_george",
+   "text": "Ah, Rowan.",
+   "what": "brother-tobin hello",
+   "file": "assets/voice/379e30f6.ogg",
+   "seconds": 1.06,
+   "heard": "Rowand"
+  },
+  {
+   "id": "a6acfc24",
+   "voice": "bm_george",
+   "text": "Mm, lad?",
+   "what": "brother-tobin again",
+   "file": "assets/voice/a6acfc24.ogg",
+   "seconds": 1.23,
+   "heard": "MM Lad."
+  },
+  {
+   "id": "15eb6273",
+   "voice": "bm_daniel",
+   "text": "Oh! You.",
+   "what": "hale hello",
+   "file": "assets/voice/15eb6273.ogg",
+   "seconds": 0.86,
+   "heard": "Oh, you"
+  },
+  {
+   "id": "b894eb99",
+   "voice": "bm_daniel",
+   "text": "Still here!",
+   "what": "hale again",
+   "file": "assets/voice/b894eb99.ogg",
+   "seconds": 1.02,
+   "heard": "Still here."
+  },
+  {
    "id": "c0c4e8a1",
    "voice": "bm_lewis",
    "text": "Rowan, lad.",

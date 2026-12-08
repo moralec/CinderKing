@@ -1,0 +1,2513 @@
+{
+ "pack": 1,
+ "chapter": "1",
+ "title": "The Restless Crypt",
+ "from": {
+  "1": {
+   "sheet": "story/sheets/1.json",
+   "script": "story/CHAPTER-1-SCRIPT.md",
+   "vocab": 1
+  }
+ },
+ "flags": [
+  "left-for-thornwood",
+  "crypt-open",
+  "dead-laid",
+  "chapter-1-done",
+  "hale-lamp",
+  "tobin-at-bell",
+  "searched-cat-shrine",
+  "searched-tw-risen-1",
+  "searched-cat-shade-n",
+  "found-cat-loot-vaults",
+  "searched-bell-dead-1",
+  "beaten-cat-warden",
+  "found-cat-loot-ossuary",
+  "beaten-cat-shade-n",
+  "found-cat-captains-tomb",
+  "found-cat-loot-collapsed",
+  "beaten-tw-risen-2",
+  "searched-cat-warden",
+  "found-cat-stash",
+  "searched-tw-risen-2",
+  "beaten-tw-risen-1",
+  "found-cat-loot-galleries",
+  "found-cat-loot-flooded",
+  "searched-lodge-cot",
+  "found-tw-heather",
+  "laid-heather",
+  "asked-heather"
+ ],
+ "start": [],
+ "places": [
+  {
+   "who": "brother-tobin",
+   "when": [
+    "left-for-thornwood",
+    "dead-laid",
+    "not:tobin-at-bell"
+   ],
+   "at": "crypt-f2#candles",
+   "facing": "down"
+  },
+  {
+   "when": "left-for-thornwood",
+   "who": "brother-tobin",
+   "at": "tobin-lodge#tobin",
+   "facing": "down"
+  },
+  {
+   "who": "hale",
+   "when": [
+    "left-for-thornwood",
+    "dead-laid",
+    "not:tobin-at-bell"
+   ],
+   "at": "crypt-f2#relief",
+   "facing": "down"
+  },
+  {
+   "who": "hale",
+   "when": [
+    "left-for-thornwood",
+    "stage:the-restless-crypt:1-2"
+   ],
+   "at": "thornwood#hale",
+   "facing": "down"
+  },
+  {
+   "when": "left-for-thornwood",
+   "who": "hale",
+   "at": "thornwood#lych-gate",
+   "facing": "down"
+  }
+ ],
+ "talks": {
+  "hale": [
+   {
+    "when": [
+     "left-for-thornwood",
+     "stage:hales-charm:2"
+    ],
+    "greet": [
+     "My charm! You went in there, with them, and you found it.",
+     "Brother Tobin keeps draughts for the bad days. He won't miss two. Well, he will. But he'll know where they went."
+    ],
+    "do": [
+     {
+      "give": [
+       "healing-draught",
+       "healing-draught"
+      ],
+      "xp": 25,
+      "line": "Rowan received [two Healing Draughts]."
+     },
+     {
+      "quest": "hales-charm",
+      "to": "done"
+     }
+    ]
+   },
+   {
+    "when": [
+     "left-for-thornwood",
+     "stage:hales-charm:0"
+    ],
+    "greet": [
+     "Rowan? If you see a little sheaf of plaited straw down there, on a red thread... it's mine.",
+     "Brother Tobin made it for me the day I started digging. I had it on when I ran. I didn't have it when I stopped."
+    ],
+    "do": [
+     {
+      "quest": "hales-charm",
+      "to": "advance"
+     }
+    ]
+   },
+   {
+    "when": [
+     "left-for-thornwood",
+     "stage:the-restless-crypt:1"
+    ],
+    "mood": "worried",
+    "greet": [
+     "Don't come any closer to the graves! They're up. The old ones. They're walking about.",
+     "I'm not coming down. Not till it's light properly. Not till Brother Tobin says."
+    ],
+    "replies": [
+     {
+      "say": "Who are you?",
+      "pages": [
+       "Hale. I dig for Brother Tobin. Graves, mostly. Well. Only graves.",
+       "I've never had one come back up at me before."
+      ]
+     },
+     {
+      "say": "Where's Brother Tobin?",
+      "pages": [
+       "In the lodge. One of them got his arm. He sent me for help and I... climbed a tree instead."
+      ]
+     },
+     {
+      "say": "What happened?",
+      "pages": [
+       "The bell went, under the crypt. Three times. Then the ground by the old stones started heaving.",
+       "I ran. I had the crypt key on my belt, and now I haven't. It's down there in the grass somewhere, with them."
+      ]
+     },
+     {
+      "say": "Stay there, then",
+      "pages": [
+       "I will. I'm good at staying."
+      ],
+      "leave": true
+     }
+    ]
+   },
+   {
+    "when": [
+     "left-for-thornwood",
+     "stage:the-restless-crypt:2"
+    ],
+    "mood": "worried",
+    "greet": [
+     "The key's big, black iron. Brother Tobin will skin me for losing it. If those things don't first."
+    ]
+   },
+   {
+    "when": [
+     "left-for-thornwood",
+     "tobin-at-bell"
+    ],
+    "mood": "happy",
+    "greet": [
+     "I filled in three graves this morning. They stayed filled. Best day's work I've ever done."
+    ]
+   },
+   {
+    "when": [
+     "left-for-thornwood",
+     "hale-lamp"
+    ],
+    "greet": [
+     "I'm watching the door. If anything comes up that isn't you, I'm going back up the yew."
+    ]
+   }
+  ],
+  "brother-tobin": [
+   {
+    "when": [
+     "left-for-thornwood",
+     "laid-heather",
+     "not:asked-heather",
+     "not:stage:the-restless-crypt:1"
+    ],
+    "greet": [
+     "Did you, now. She'd have liked that. She picked it on the way up, and left half of it on strangers' graves.",
+     "Said nobody should lie under bare grass just because their people were far away."
+    ],
+    "do": [
+     {
+      "set-flag": "asked-heather"
+     }
+    ]
+   },
+   {
+    "when": [
+     "left-for-thornwood",
+     "stage:the-restless-crypt:1"
+    ],
+    "greet": [
+     "Elin's boy. Rowan. I'd stand, but one of my old parishioners took a bite out of me last night.",
+     "Maren sent you, I expect. Good. The dead are up, and I'm not fit to put them down.",
+     "That bell is the crypt's own. Thornreach's funeral bell. It's rung once a year, on the Night of Ash, by me, and gently.",
+     "Last night was not the Night of Ash. And it was not me.",
+     "Hale dropped the crypt key among the old graves when he ran. Two of them still walk there. Bring me that key, and we'll see who's down there ringing."
+    ],
+    "do": [
+     {
+      "quest": "the-restless-crypt",
+      "to": "advance"
+     }
+    ]
+   },
+   {
+    "when": [
+     "left-for-thornwood",
+     "tobin-at-bell"
+    ],
+    "mood": "happy",
+    "greet": [
+     "Come back for the Night of Ash, Rowan. You can hold the rope."
+    ]
+   },
+   {
+    "when": [
+     "left-for-thornwood",
+     "stage:the-restless-crypt:4"
+    ],
+    "mood": "worried",
+    "greet": [
+     "Still ringing? I can feel it in my teeth. Go carefully, Rowan."
+    ]
+   },
+   {
+    "when": [
+     "left-for-thornwood",
+     "stage:the-restless-crypt:3"
+    ],
+    "greet": [
+     "That's it, black iron and all. The crypt door's at the east end of the yard. I'll be no use on the stairs; take Hale's lamp, if he'll part with it."
+    ]
+   },
+   {
+    "when": [
+     "left-for-thornwood",
+     "stage:the-restless-crypt:2"
+    ],
+    "greet": [
+     "Among the oldest stones, south of the path. Hale runs like a hare, but never far."
+    ],
+    "replies": [
+     {
+      "say": "The bell",
+      "pages": [
+       "It came here with Thornreach's dead, three hundred years ago. Hung under the crypt, where they lie.",
+       "Rung right, it tells them they are remembered. Rung wrong... well. You've seen the graves.",
+       "Backwards, from the last stroke to the first, it calls them instead of resting them. My order teaches it. I always took it for a tale to frighten novices."
+      ]
+     },
+     {
+      "say": "Why are Thornreach's dead here?",
+      "pages": [
+       "That's a sermon, lad, and I've a good one. Sit, if you've the time.",
+       "When Thornreach burned, the fire took the living first and left the dead for after. There were too many to bury and no one left to bury them.",
+       "So the priests of Mother Hesk came out of the hills with carts. Grey robes, wheat in their hair. They walked into the ash where no one else would walk.",
+       "They carried the dead out of the city for forty days. Lords and bakers in the same cart. Hesk does not ask who you were, only that you are laid down.",
+       "And they brought them here, to Thornwood, the oldest ground Hesk ever blessed, three days down the road from the smoke.",
+       "Brindlemere fed the carters, and dug beside them, and buried its own beside the strangers. That is why our graveyard is far too big for a village of sixty souls.",
+       "The priests hung Thornreach's own bell over the crypt, so the dead would hear a sound they knew. Once a year we ring it for them, gently, and they sleep on.",
+       "Every family let the priests take their dead. Every family but one, and that one we do not name in Hesk's house.",
+       "To wake the dead that Hesk has laid down is the worst thing my order knows. It says to them: you were forgotten. It says to Hesk: your work was nothing.",
+       "So when you hear that bell rung wrong, Rowan, know that somebody meant it. Bells don't ring themselves.",
+       "I tell it better with two good arms."
+      ],
+      "leave": true,
+      "skip": true
+     },
+     {
+      "say": "My mother's grave",
+      "pages": [
+       "Quiet as the day we laid her down. I went and looked, first thing, before the arm.",
+       "The bell has no hold on her. It only knows Thornreach's dead. She's Brindlemere's, and Hesk's, and yours."
+      ]
+     },
+     {
+      "say": "Your arm",
+      "pages": [
+       "Mother Hesk will mend it, given a fortnight and a good deal of complaining."
+      ]
+     },
+     {
+      "say": "I'll find the key",
+      "pages": [
+       "Hesk walk with you. And mind the hands; they grip."
+      ],
+      "leave": true
+     }
+    ]
+   }
+  ],
+  "orwyn": [
+   {
+    "when": [
+     "left-for-thornwood",
+     "stage:watch-badges:3"
+    ],
+    "greet": [
+     "Thornreach's Night Watch. Lad, where did you... no. I can guess where.",
+     "Highmarrow's watch was made from what was left of theirs. The oldest pages of our roll are in their hand, and nobody can read them now.",
+     "I'll send these up to the watch house. The roll draws a lamp beside every name that's gone. These men have waited long enough for theirs."
+    ],
+    "do": [
+     {
+      "give": [],
+      "gold": 15,
+      "xp": 40,
+      "line": "Rowan received [15 gold]."
+     },
+     {
+      "quest": "watch-badges",
+      "to": "done"
+     }
+    ]
+   },
+   {
+    "when": [
+     "left-for-thornwood",
+     "done:the-restless-crypt"
+    ],
+    "greet": [
+     "Tobin's bell, rung backwards? Highmarrow's Night Watch used to hang men for less, in my day."
+    ]
+   }
+  ],
+  "pella-thrushcombe": [
+   {
+    "when": [
+     "left-for-thornwood",
+     "done:the-restless-crypt"
+    ],
+    "greet": [
+     "Look at you, coming home from a crypt with all your fingers. I'll pour you something. Small."
+    ]
+   }
+  ],
+  "mabel-fenn": [
+   {
+    "when": [
+     "left-for-thornwood",
+     "crypt-open",
+     "not:done:the-restless-crypt"
+    ],
+    "greet": [
+     "Going down into Tobin's crypt, are you? Then you'll want a lantern that won't blow out, and Mother Hesk's sheaf round your neck. I've put out both."
+    ],
+    "replies": [
+     {
+      "say": "Let me see your wares",
+      "do": [
+       {
+        "open": "shop",
+        "with": {
+         "shop": "fenn-store-1",
+         "mode": "buy"
+        }
+       }
+      ],
+      "leave": true
+     },
+     {
+      "say": "I've things to sell",
+      "do": [
+       {
+        "open": "shop",
+        "with": {
+         "shop": "fenn-store-1",
+         "mode": "sell"
+        }
+       }
+      ],
+      "leave": true
+     },
+     {
+      "say": "Bye, Mabel",
+      "pages": [
+       "Bring my lantern back in one piece, dear. And yourself."
+      ],
+      "leave": true
+     }
+    ]
+   },
+   {
+    "when": [
+     "left-for-thornwood",
+     "done:the-restless-crypt"
+    ],
+    "greet": [
+     "Back in one piece? Then you'll be wanting more rope. Everybody always wants more rope."
+    ],
+    "replies": [
+     {
+      "say": "Let me see your wares",
+      "do": [
+       {
+        "open": "shop",
+        "with": {
+         "shop": "fenn-store-1",
+         "mode": "buy"
+        }
+       }
+      ],
+      "leave": true
+     },
+     {
+      "say": "I've things to sell",
+      "do": [
+       {
+        "open": "shop",
+        "with": {
+         "shop": "fenn-store-1",
+         "mode": "sell"
+        }
+       }
+      ],
+      "leave": true
+     },
+     {
+      "say": "Bye, Mabel",
+      "pages": [
+       "Bring my lantern back in one piece, dear. And yourself."
+      ],
+      "leave": true
+     }
+    ]
+   }
+  ],
+  "old-hollis": [
+   {
+    "when": [
+     "left-for-thornwood",
+     "done:the-restless-crypt"
+    ],
+    "greet": [
+     "A man ringing a dead city's bell. Told you, lad. Bells don't ring themselves. Somebody always pulls the rope."
+    ]
+   }
+  ],
+  "elder-maren": [
+   {
+    "when": [
+     "left-for-thornwood",
+     "stage:the-restless-crypt:5"
+    ],
+    "greet": [
+     "Rowan! Half the village has been at my door asking after you. Is it done?",
+     "Laid down again. Hesk be thanked, and Tobin, and you. Here. The village owes you, and the village pays.",
+     "A mark on the bell, you say. Show me the token, too.",
+     "No, I don't know it. Neither of them. And I've read every roll in Brindlemere twice.",
+     "The Loremistress of Highmarrow knows most things. If anyone can read that mark, it's Ilsabet Quill."
+    ],
+    "do": [
+     {
+      "give": [],
+      "gold": 25,
+      "xp": 300
+     },
+     {
+      "set-flag": "chapter-1-done"
+     },
+     {
+      "quest": "the-restless-crypt",
+      "to": "done"
+     }
+    ]
+   }
+  ]
+ },
+ "things": [
+  {
+   "id": "gravecaller",
+   "at": "crypt-f2#gravecaller",
+   "sprite": "foes:gravecaller",
+   "show": [
+    "left-for-thornwood",
+    "stage:the-restless-crypt:4"
+   ],
+   "says": [
+    {
+     "when": [
+      "left-for-thornwood",
+      "stage:the-restless-crypt:4"
+     ],
+     "do": [
+      {
+       "battle": "gravecaller",
+       "as": "the Gravecaller",
+       "backdrop": "crypt",
+       "boss": true,
+       "win": [
+        {
+         "quest": "the-restless-crypt",
+         "to": "advance"
+        },
+        {
+         "fade": "out"
+        },
+        {
+         "set-flag": "dead-laid"
+        },
+        {
+         "fade": "in"
+        },
+        {
+         "say": [
+          "The bell's stopped. They've lain down, all of them, as if someone had finally said goodnight."
+         ],
+         "who": "rowan",
+         "mood": "calm"
+        },
+        {
+         "say": [
+          "A copper token stamped with a ring of ash, like the one poured on the floor in the vaults. And a rag dyed red, knotted like a band."
+         ],
+         "who": "rowan",
+         "mood": "worried"
+        },
+        {
+         "give": [
+          "ash-ring-token",
+          "red-rag"
+         ],
+         "gold": 20
+        },
+        {
+         "say": [
+          "It stopped, and I came down as fast as an old man with one arm can. Hesk be thanked. And you, Rowan.",
+          "Look at this. On the lip of the bell. A founder's mark. I've rung this bell forty years and never once looked under it."
+         ],
+         "who": "brother-tobin",
+         "mood": "happy"
+        },
+        {
+         "say": [
+          "I can't read it. It's no letter I know. Maren might, or someone with more books than sense.",
+          "I'll ring it right on the Night of Ash, gently, the way it's meant. Go home, lad. Tell Maren the dead are sleeping."
+         ],
+         "who": "brother-tobin",
+         "mood": "happy"
+        },
+        {
+         "say": [
+          "You were down there the whole time with him? I'm never climbing a tree again. Well. Not this week."
+         ],
+         "who": "hale",
+         "mood": "worried"
+        },
+        {
+         "set-flag": "tobin-at-bell"
+        },
+        {
+         "note": "Brother Tobin found a founder's mark on the bell's lip. He can't read it. Elder Maren might.",
+         "quest": "the-restless-crypt"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "crypt-key",
+   "at": "thornwood#key",
+   "sprite": "ui:key",
+   "show": [
+    "left-for-thornwood",
+    "stage:the-restless-crypt:2-2",
+    "not:used:crypt-key"
+   ],
+   "says": [
+    {
+     "when": [
+      "left-for-thornwood",
+      "stage:the-restless-crypt:2-2"
+     ],
+     "once": true,
+     "pages": [
+      {
+       "text": "Black iron, as long as my hand. Hale's crypt key."
+      }
+     ],
+     "do": [
+      {
+       "quest": "the-restless-crypt",
+       "to": "advance"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "hales-charm",
+   "at": "crypt-f1#charm",
+   "sprite": "keepsakes:corn-dolly",
+   "show": [
+    "left-for-thornwood",
+    "stage:hales-charm:1-1",
+    "not:used:hales-charm"
+   ],
+   "says": [
+    {
+     "when": [
+      "left-for-thornwood",
+      "stage:hales-charm:1-1"
+     ],
+     "once": true,
+     "pages": [
+      {
+       "text": "A little sheaf of plaited straw on a red thread, trodden flat. Hale's. He must have come up those stairs at a gallop."
+      }
+     ],
+     "do": [
+      {
+       "quest": "hales-charm",
+       "to": "advance"
+      },
+      {
+       "note": "I found Hale's charm in the Knight's Hall.",
+       "quest": "hales-charm"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "watch-badge-1",
+   "at": "catacombs#badge-1",
+   "sprite": "keepsakes:thornreach-penny",
+   "show": [
+    "left-for-thornwood",
+    "stage:watch-badges:0-2",
+    "not:used:watch-badge-1"
+   ],
+   "says": [
+    {
+     "when": [
+      "left-for-thornwood",
+      "stage:watch-badges:0-2"
+     ],
+     "once": true,
+     "pages": [
+      {
+       "text": "A bronze badge, green with age: a tower and a bell. Thornreach's Night Watch. Orwyn would know it."
+      }
+     ],
+     "do": [
+      {
+       "quest": "watch-badges",
+       "to": "advance"
+      },
+      {
+       "note": "I found a watch badge in the north galleries.",
+       "quest": "watch-badges"
+      },
+      {
+       "if": "stage:watch-badges:3",
+       "do": [
+        {
+         "say": [
+          {
+           "text": "That's three. Orwyn will want to see these."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "watch-badge-2",
+   "at": "catacombs#badge-2",
+   "sprite": "keepsakes:thornreach-penny",
+   "show": [
+    "left-for-thornwood",
+    "stage:watch-badges:0-2",
+    "not:used:watch-badge-2"
+   ],
+   "says": [
+    {
+     "when": [
+      "left-for-thornwood",
+      "stage:watch-badges:0-2"
+     ],
+     "once": true,
+     "pages": [
+      {
+       "text": "A watchman's badge in the silt, the tower and the bell nearly worn away. Somebody stood a cold night in this."
+      }
+     ],
+     "do": [
+      {
+       "quest": "watch-badges",
+       "to": "advance"
+      },
+      {
+       "note": "I found a watch badge in the flooded hall.",
+       "quest": "watch-badges"
+      },
+      {
+       "if": "stage:watch-badges:3",
+       "do": [
+        {
+         "say": [
+          {
+           "text": "That's three. Orwyn will want to see these."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "watch-badge-3",
+   "at": "catacombs#badge-3",
+   "sprite": "keepsakes:thornreach-penny",
+   "show": [
+    "left-for-thornwood",
+    "stage:watch-badges:0-2",
+    "not:used:watch-badge-3"
+   ],
+   "says": [
+    {
+     "when": [
+      "left-for-thornwood",
+      "stage:watch-badges:0-2"
+     ],
+     "once": true,
+     "pages": [
+      {
+       "text": "Under the fallen stones, a bronze badge still on its strip of leather. They buried their watchmen with them."
+      }
+     ],
+     "do": [
+      {
+       "quest": "watch-badges",
+       "to": "advance"
+      },
+      {
+       "note": "I found a watch badge under the fallen stones.",
+       "quest": "watch-badges"
+      },
+      {
+       "if": "stage:watch-badges:3",
+       "do": [
+        {
+         "say": [
+          {
+           "text": "That's three. Orwyn will want to see these."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tw-mother-grave",
+   "at": "thornwood#mother-grave",
+   "show": "left-for-thornwood",
+   "says": [
+    {
+     "when": [
+      "left-for-thornwood",
+      "laid-heather"
+     ],
+     "pages": [
+      {
+       "text": "The heather's still on her stone. Nobody has moved it, not even the wind."
+      }
+     ]
+    },
+    {
+     "when": [
+      "left-for-thornwood",
+      "has:heather"
+     ],
+     "pages": [
+      {
+       "text": "I lay the heather on her stone, where the grass is neatest."
+      },
+      {
+       "text": "There. Better than roses, Mother."
+      }
+     ],
+     "do": [
+      {
+       "take": [
+        "heather"
+       ]
+      },
+      {
+       "set-flag": "laid-heather"
+      }
+     ]
+    },
+    {
+     "when": "left-for-thornwood",
+     "pages": [
+      {
+       "text": "Elin. Mother's stone, and the grass still neat around it. Whatever woke last night, it left her alone."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "lodge-cot",
+   "at": "tobin-lodge#cot",
+   "show": "left-for-thornwood",
+   "says": [
+    {
+     "when": [
+      "left-for-thornwood",
+      "chapter-1"
+     ],
+     "do": [
+      {
+       "if": [
+        "not:searched-lodge-cot"
+       ],
+       "do": [
+        {
+         "say": [
+          "A narrow cot and a wheat sheaf hung over it. Mother Hesk watches Brother Tobin sleep."
+         ],
+         "who": "rowan",
+         "mood": "calm"
+        },
+        {
+         "set-flag": "searched-lodge-cot"
+        }
+       ]
+      },
+      {
+       "heal": "full"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tw-risen-1",
+   "at": "thornwood#risen-1",
+   "sprite": "foes:risen",
+   "show": [
+    "left-for-thornwood",
+    "stage:the-restless-crypt:1-4",
+    "not:beaten-tw-risen-1"
+   ],
+   "says": [
+    {
+     "when": [
+      "left-for-thornwood",
+      "stage:the-restless-crypt:1-4",
+      "not:beaten-tw-risen-1"
+     ],
+     "do": [
+      {
+       "if": [
+        "not:searched-tw-risen-1"
+       ],
+       "do": [
+        {
+         "say": [
+          "It's wearing livery. Rotten through, but there's a thorn on it, and a bell."
+         ],
+         "who": "rowan",
+         "mood": "worried"
+        },
+        {
+         "set-flag": "searched-tw-risen-1"
+        }
+       ]
+      },
+      {
+       "battle": "risen",
+       "backdrop": "graveyard",
+       "win": [
+        {
+         "set-flag": "beaten-tw-risen-1"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tw-risen-2",
+   "at": "thornwood#risen-2",
+   "sprite": "foes:risen",
+   "show": [
+    "left-for-thornwood",
+    "stage:the-restless-crypt:1-4",
+    "not:beaten-tw-risen-2"
+   ],
+   "says": [
+    {
+     "when": [
+      "left-for-thornwood",
+      "stage:the-restless-crypt:1-4",
+      "not:beaten-tw-risen-2"
+     ],
+     "do": [
+      {
+       "if": [
+        "not:searched-tw-risen-2"
+       ],
+       "do": [
+        {
+         "say": [
+          "Another. This one still has a ring on its finger bone."
+         ],
+         "who": "rowan",
+         "mood": "worried"
+        },
+        {
+         "set-flag": "searched-tw-risen-2"
+        }
+       ]
+      },
+      {
+       "battle": "risen",
+       "backdrop": "graveyard",
+       "win": [
+        {
+         "set-flag": "beaten-tw-risen-2"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tw-heather",
+   "at": "thornwood#heather",
+   "says": [
+    {
+     "when": [
+      "left-for-thornwood",
+      "not:found-tw-heather"
+     ],
+     "do": [
+      {
+       "say": [
+        "Heather, growing wild against the wall. Mother liked it better than roses. She said roses gave themselves airs."
+       ],
+       "who": "rowan",
+       "mood": "calm"
+      },
+      {
+       "give": [
+        "heather"
+       ]
+      },
+      {
+       "set-flag": "found-tw-heather"
+      }
+     ]
+    }
+   ],
+   "sprite": "keepsakes:heather",
+   "show": [
+    "left-for-thornwood",
+    "not:found-tw-heather"
+   ]
+  },
+  {
+   "id": "cat-shade-n",
+   "at": "catacombs#shade-n",
+   "sprite": "foes:ash-shade",
+   "show": [
+    "left-for-thornwood",
+    "chapter-1",
+    "not:beaten-cat-shade-n"
+   ],
+   "says": [
+    {
+     "when": [
+      "left-for-thornwood",
+      "chapter-1",
+      "not:beaten-cat-shade-n"
+     ],
+     "do": [
+      {
+       "if": [
+        "not:searched-cat-shade-n"
+       ],
+       "do": [
+        {
+         "say": [
+          "The air round that shadow is colder than the stone."
+         ],
+         "who": "rowan",
+         "mood": "worried"
+        },
+        {
+         "set-flag": "searched-cat-shade-n"
+        }
+       ]
+      },
+      {
+       "battle": "ash-shade",
+       "backdrop": "crypt",
+       "win": [
+        {
+         "set-flag": "beaten-cat-shade-n"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cat-captains-tomb",
+   "at": "catacombs#captains-tomb",
+   "show": "left-for-thornwood",
+   "says": [
+    {
+     "when": [
+      "left-for-thornwood",
+      "beaten-cat-shade-n",
+      "not:found-cat-captains-tomb"
+     ],
+     "do": [
+      {
+       "sound": "stone"
+      },
+      {
+       "say": [
+        "A captain's tomb, the lid ajar. A key on a chain round the bones' neck. Sorry, Captain."
+       ],
+       "who": "rowan",
+       "mood": "calm"
+      },
+      {
+       "give": [
+        "captains-key"
+       ]
+      },
+      {
+       "set-flag": "found-cat-captains-tomb"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cat-warden",
+   "at": "catacombs#warden",
+   "sprite": "foes:gate-warden",
+   "show": [
+    "left-for-thornwood",
+    "chapter-1",
+    "not:beaten-cat-warden"
+   ],
+   "says": [
+    {
+     "when": [
+      "left-for-thornwood",
+      "chapter-1",
+      "not:beaten-cat-warden"
+     ],
+     "do": [
+      {
+       "if": [
+        "not:searched-cat-warden"
+       ],
+       "do": [
+        {
+         "say": [
+          "A suit of armour, and no one inside it. It turned its helm when I moved."
+         ],
+         "who": "rowan",
+         "mood": "worried"
+        },
+        {
+         "set-flag": "searched-cat-warden"
+        }
+       ]
+      },
+      {
+       "battle": "gate-warden",
+       "backdrop": "crypt",
+       "win": [
+        {
+         "set-flag": "beaten-cat-warden"
+        }
+       ],
+       "boss": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cat-shrine",
+   "at": "catacombs#shrine",
+   "show": "left-for-thornwood",
+   "says": [
+    {
+     "when": [
+      "left-for-thornwood",
+      "chapter-1"
+     ],
+     "do": [
+      {
+       "if": [
+        "not:searched-cat-shrine"
+       ],
+       "do": [
+        {
+         "say": [
+          "A wheat sheaf, carved in stone. Mother Hesk's. It's warmer here."
+         ],
+         "who": "rowan",
+         "mood": "calm"
+        },
+        {
+         "set-flag": "searched-cat-shrine"
+        }
+       ]
+      },
+      {
+       "heal": "full"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cat-stash",
+   "at": "catacombs#stash",
+   "show": "left-for-thornwood",
+   "says": [
+    {
+     "when": [
+      "left-for-thornwood",
+      "chapter-1",
+      "not:found-cat-stash"
+     ],
+     "do": [
+      {
+       "say": [
+        "A cold fire, bedrolls, a stewpot. People have been living down here. Living ones."
+       ],
+       "who": "rowan",
+       "mood": "calm"
+      },
+      {
+       "give": [
+        "healing-draught"
+       ],
+       "gold": 15
+      },
+      {
+       "set-flag": "found-cat-stash"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cat-loot-ossuary",
+   "at": "catacombs#loot-ossuary",
+   "show": "left-for-thornwood",
+   "says": [
+    {
+     "when": [
+      "left-for-thornwood",
+      "chapter-1",
+      "not:found-cat-loot-ossuary"
+     ],
+     "do": [
+      {
+       "say": [
+        "A purse, still tied to a belt that has nothing left to hold up."
+       ],
+       "who": "rowan",
+       "mood": "calm"
+      },
+      {
+       "give": [],
+       "gold": 8
+      },
+      {
+       "set-flag": "found-cat-loot-ossuary"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cat-loot-galleries",
+   "at": "catacombs#loot-galleries",
+   "show": "left-for-thornwood",
+   "says": [
+    {
+     "when": [
+      "left-for-thornwood",
+      "chapter-1",
+      "not:found-cat-loot-galleries"
+     ],
+     "do": [
+      {
+       "say": [
+        "Somebody's last supper: a heel of bread gone to stone, and a silver spoon."
+       ],
+       "who": "rowan",
+       "mood": "calm"
+      },
+      {
+       "give": [],
+       "gold": 5
+      },
+      {
+       "set-flag": "found-cat-loot-galleries"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cat-loot-vaults",
+   "at": "catacombs#loot-vaults",
+   "show": "left-for-thornwood",
+   "says": [
+    {
+     "when": [
+      "left-for-thornwood",
+      "chapter-1",
+      "not:found-cat-loot-vaults"
+     ],
+     "do": [
+      {
+       "say": [
+        "A soldier's kit. The buckles are good brass."
+       ],
+       "who": "rowan",
+       "mood": "calm"
+      },
+      {
+       "give": [
+        "studded-leather-armor"
+       ]
+      },
+      {
+       "set-flag": "found-cat-loot-vaults"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cat-loot-flooded",
+   "at": "catacombs#loot-flooded",
+   "show": "left-for-thornwood",
+   "says": [
+    {
+     "when": [
+      "left-for-thornwood",
+      "chapter-1",
+      "not:found-cat-loot-flooded"
+     ],
+     "do": [
+      {
+       "say": [
+        "A little bottle in a bony fist."
+       ],
+       "who": "rowan",
+       "mood": "calm"
+      },
+      {
+       "give": [
+        "healing-draught"
+       ]
+      },
+      {
+       "set-flag": "found-cat-loot-flooded"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cat-loot-collapsed",
+   "at": "catacombs#loot-collapsed",
+   "show": "left-for-thornwood",
+   "says": [
+    {
+     "when": [
+      "left-for-thornwood",
+      "chapter-1",
+      "not:found-cat-loot-collapsed"
+     ],
+     "do": [
+      {
+       "say": [
+        "Coins in the mud, as if someone dropped them running."
+       ],
+       "who": "rowan",
+       "mood": "calm"
+      },
+      {
+       "give": [
+        "healing-draught"
+       ],
+       "gold": 6
+      },
+      {
+       "set-flag": "found-cat-loot-collapsed"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "bell-dead-1",
+   "at": "crypt-f2#dead-1",
+   "sprite": "foes:kneeling-dead",
+   "show": [
+    "left-for-thornwood",
+    "stage:the-restless-crypt:4"
+   ],
+   "says": [
+    {
+     "when": [
+      "left-for-thornwood",
+      "stage:the-restless-crypt:4"
+     ],
+     "do": [
+      {
+       "if": [
+        "not:searched-bell-dead-1"
+       ],
+       "do": [
+        {
+         "say": [
+          "Kneeling, with its skull bowed to the bell."
+         ],
+         "who": "rowan",
+         "mood": "calm"
+        },
+        {
+         "set-flag": "searched-bell-dead-1"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "bell-dead-2",
+   "at": "crypt-f2#dead-2",
+   "sprite": "foes:kneeling-dead",
+   "show": [
+    "left-for-thornwood",
+    "stage:the-restless-crypt:4"
+   ],
+   "says": []
+  },
+  {
+   "id": "bell-dead-3",
+   "at": "crypt-f2#dead-3",
+   "sprite": "foes:kneeling-dead",
+   "show": [
+    "left-for-thornwood",
+    "stage:the-restless-crypt:4"
+   ],
+   "says": []
+  },
+  {
+   "id": "bell-dead-4",
+   "at": "crypt-f2#dead-4",
+   "sprite": "foes:kneeling-dead",
+   "show": [
+    "left-for-thornwood",
+    "stage:the-restless-crypt:4"
+   ],
+   "says": []
+  },
+  {
+   "id": "tw-pond",
+   "at": "thornwood#pond",
+   "show": "left-for-thornwood",
+   "says": [
+    {
+     "when": "left-for-thornwood",
+     "pages": [
+      {
+       "text": "Black water, and not a ripple. Even the frogs are keeping their heads down."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tw-open-graves",
+   "at": "thornwood#open-graves",
+   "show": "left-for-thornwood",
+   "says": [
+    {
+     "when": "left-for-thornwood",
+     "pages": [
+      {
+       "text": "These weren't dug. They were climbed out of."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tw-old-headstone",
+   "at": "thornwood#old-headstone",
+   "show": "left-for-thornwood",
+   "says": [
+    {
+     "when": "left-for-thornwood",
+     "pages": [
+      {
+       "text": "The writing's worn to nothing. Only a bell is still sharp, cut deep at the top."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tw-yew",
+   "at": "thornwood#yew",
+   "show": "left-for-thornwood",
+   "says": [
+    {
+     "when": "left-for-thornwood",
+     "pages": [
+      {
+       "text": "The oldest yew I've ever seen. Its roots have lifted half the wall."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "lodge-hearth",
+   "at": "tobin-lodge#hearth",
+   "show": "left-for-thornwood",
+   "says": [
+    {
+     "when": "left-for-thornwood",
+     "pages": [
+      {
+       "text": "A low fire, and a pot of something that smells like it was soup yesterday."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "lodge-ledger",
+   "at": "tobin-lodge#ledger",
+   "show": "left-for-thornwood",
+   "says": [
+    {
+     "when": "left-for-thornwood",
+     "pages": [
+      {
+       "text": "The graveyard ledger, open at today. \"Night of the bell. Seven up. Arm bitten.\" Brother Tobin keeps very short records."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "lodge-shelf",
+   "at": "tobin-lodge#shelf",
+   "show": "left-for-thornwood",
+   "says": [
+    {
+     "when": "left-for-thornwood",
+     "pages": [
+      {
+       "text": "Jars of salt, jars of herbs, and three books on Mother Hesk, all falling apart from use."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "lodge-spades",
+   "at": "tobin-lodge#spades",
+   "show": "left-for-thornwood",
+   "says": [
+    {
+     "when": "left-for-thornwood",
+     "pages": [
+      {
+       "text": "Spades, worn shiny at the grip. One of them is half Hale's height."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "f1-knight",
+   "at": "crypt-f1#knight",
+   "show": "left-for-thornwood",
+   "says": [
+    {
+     "when": "left-for-thornwood",
+     "pages": [
+      {
+       "text": "A stone knight on her tomb. Someone has set real iron in her hands, a broken blade."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "f1-niches-w",
+   "at": "crypt-f1#niches-w",
+   "show": "left-for-thornwood",
+   "says": [
+    {
+     "when": "left-for-thornwood",
+     "pages": [
+      {
+       "text": "Urns, rows of them. Somebody still brings flowers; these are only a week old."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "f1-niches-e",
+   "at": "crypt-f1#niches-e",
+   "show": "left-for-thornwood",
+   "says": [
+    {
+     "when": "left-for-thornwood",
+     "pages": [
+      {
+       "text": "Broken open from the inside. Whoever lay here has gone for a walk."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "f1-offerings",
+   "at": "crypt-f1#offerings",
+   "show": "left-for-thornwood",
+   "says": [
+    {
+     "when": "left-for-thornwood",
+     "pages": [
+      {
+       "text": "Coins, a comb, a wooden horse. Gifts for the dead. They stay where they are."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "f1-coffin-1",
+   "at": "crypt-f1#coffin-1",
+   "show": "left-for-thornwood",
+   "says": [
+    {
+     "when": "left-for-thornwood",
+     "pages": [
+      {
+       "text": "The lid's been pushed off. Not prised. Pushed."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "f1-coffin-2",
+   "at": "crypt-f1#coffin-2",
+   "show": "left-for-thornwood",
+   "says": [
+    {
+     "when": "left-for-thornwood",
+     "pages": [
+      {
+       "text": "Empty. Nail marks on the inside of the lid."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cat-niches-entry",
+   "at": "catacombs#niches-entry",
+   "show": "left-for-thornwood",
+   "says": [
+    {
+     "when": "left-for-thornwood",
+     "pages": [
+      {
+       "text": "More of Thornreach. Each little shelf a whole person, and not one name I know."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cat-ossuary-wall",
+   "at": "catacombs#ossuary-wall",
+   "show": "left-for-thornwood",
+   "says": [
+    {
+     "when": "left-for-thornwood",
+     "pages": [
+      {
+       "text": "Skulls, stacked neat as bread loaves. Someone took care over this, once."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cat-relief-bell",
+   "at": "catacombs#relief-bell",
+   "show": "left-for-thornwood",
+   "says": [
+    {
+     "when": "left-for-thornwood",
+     "pages": [
+      {
+       "text": "A bell, carved over the arch. The same bell as on the old headstone."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cat-pool-edge",
+   "at": "catacombs#pool-edge",
+   "show": "left-for-thornwood",
+   "says": [
+    {
+     "when": "left-for-thornwood",
+     "pages": [
+      {
+       "text": "Something pale is lying under the water. I'll leave it there."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cat-plaques",
+   "at": "catacombs#plaques",
+   "show": "left-for-thornwood",
+   "says": [
+    {
+     "when": "left-for-thornwood",
+     "pages": [
+      {
+       "text": "Names and trades: a glover, a bell-founder, a captain of the Night Watch. All of the same year."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cat-plinth",
+   "at": "catacombs#plinth",
+   "show": "left-for-thornwood",
+   "says": [
+    {
+     "when": "left-for-thornwood",
+     "pages": [
+      {
+       "text": "An empty plinth with two iron feet still bolted to it. Whatever stood here walked off."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cat-panel",
+   "at": "catacombs#panel",
+   "show": "left-for-thornwood",
+   "says": [
+    {
+     "when": "left-for-thornwood",
+     "pages": [
+      {
+       "text": "Carved words: \"Laid down, they are not lost.\" Brother Tobin says that at every burial."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cat-ash-ring",
+   "at": "catacombs#ash-ring",
+   "show": "left-for-thornwood",
+   "says": [
+    {
+     "when": "left-for-thornwood",
+     "pages": [
+      {
+       "text": "A ring of ash poured on the floor, round and careful. Not a fire. A sign."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "f2-relief",
+   "at": "crypt-f2#relief",
+   "show": "left-for-thornwood",
+   "says": [
+    {
+     "when": "left-for-thornwood",
+     "pages": [
+      {
+       "text": "A city of towers, and over it a dragon with its wings wide. The towers are on fire."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "f2-candles",
+   "at": "crypt-f2#candles",
+   "show": "left-for-thornwood",
+   "says": [
+    {
+     "when": "left-for-thornwood",
+     "pages": [
+      {
+       "text": "Black wax. Nobody lights black candles for Mother Hesk."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "f2-coffin-w",
+   "at": "crypt-f2#coffin-w",
+   "show": "left-for-thornwood",
+   "says": [
+    {
+     "when": "left-for-thornwood",
+     "pages": [
+      {
+       "text": "Smashed from inside."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "f2-coffin-e",
+   "at": "crypt-f2#coffin-e",
+   "show": "left-for-thornwood",
+   "says": [
+    {
+     "when": "left-for-thornwood",
+     "pages": [
+      {
+       "text": "This one held two. Both gone up."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "f2-bell",
+   "at": "crypt-f2#bell",
+   "show": "left-for-thornwood",
+   "says": [
+    {
+     "when": "left-for-thornwood",
+     "pages": [
+      {
+       "text": "Thornreach's bell, green with age. Up close it hums, even now it's still."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tw-waystone",
+   "at": "thornwood#waystone",
+   "show": "left-for-thornwood",
+   "says": [
+    {
+     "when": "left-for-thornwood",
+     "pages": [
+      {
+       "text": "A square grey stone, fallen on its side in the grass. Worn smooth, but my fingers find a number cut in it: an eight."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tw-road-grave",
+   "at": "thornwood#road-grave",
+   "show": "left-for-thornwood",
+   "says": [
+    {
+     "when": "left-for-thornwood",
+     "pages": [
+      {
+       "text": "A little stone at the roadside, one notch cut in its top. Whoever lies here was laid with their head to the sunrise."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tw-three-stones",
+   "at": "thornwood#three-stones",
+   "show": "left-for-thornwood",
+   "says": [
+    {
+     "when": "left-for-thornwood",
+     "pages": [
+      {
+       "text": "Three stones in a heap, set there on purpose. Father's sign for water close by."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tw-notch-west",
+   "at": "thornwood#notch-west",
+   "show": "left-for-thornwood",
+   "says": [
+    {
+     "when": "left-for-thornwood",
+     "pages": [
+      {
+       "text": "A notch in the bark, about as high as my shoulder. Father cuts them just like that."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tw-notch-two",
+   "at": "thornwood#notch-two",
+   "show": "left-for-thornwood",
+   "says": [
+    {
+     "when": "left-for-thornwood",
+     "pages": [
+      {
+       "text": "Two notches in this one, one above the other."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tw-lych-sheaf",
+   "at": "thornwood#lych-sheaf",
+   "show": "left-for-thornwood",
+   "says": [
+    {
+     "when": "left-for-thornwood",
+     "pages": [
+      {
+       "text": "A sheaf of wheat carved over the gate, worn soft as a loaf. Mother Hesk's."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tw-crypt-sheaf",
+   "at": "thornwood#crypt-sheaf",
+   "show": "left-for-thornwood",
+   "says": [
+    {
+     "when": "left-for-thornwood",
+     "pages": [
+      {
+       "text": "The sheaf again, cut bigger and deeper above the iron gate."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tw-ruined-chapel",
+   "at": "thornwood#ruined-chapel",
+   "show": "left-for-thornwood",
+   "says": [
+    {
+     "when": "left-for-thornwood",
+     "pages": [
+      {
+       "text": "A chapel with no roof and no name. The ivy holds up what the masons can't any more."
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "scenes": {},
+ "triggers": [
+  {
+   "id": "ch1-thornwood",
+   "on": "enter",
+   "map": "thornwood",
+   "when": [
+    "left-for-thornwood",
+    "chapter-1"
+   ],
+   "once": true,
+   "do": [
+    {
+     "fade": "in"
+    },
+    {
+     "say": [
+      "The trees close in fast out here. Quiet, too. No birds."
+     ],
+     "who": "rowan",
+     "mood": "worried"
+    }
+   ]
+  },
+  {
+   "id": "ch1-lych-gate",
+   "on": "reach",
+   "map": "thornwood",
+   "near": "lych-gate",
+   "within": 2,
+   "when": [
+    "left-for-thornwood",
+    "chapter-1"
+   ],
+   "once": true,
+   "do": [
+    {
+     "say": [
+      "The lych-gate's roof has half fallen in. And the graves past it... the earth's been turned. From underneath."
+     ],
+     "who": "rowan",
+     "mood": "worried"
+    }
+   ]
+  },
+  {
+   "id": "ch1-hale-lamp",
+   "on": "reach",
+   "map": "thornwood",
+   "near": "lych-gate",
+   "within": 3,
+   "when": [
+    "left-for-thornwood",
+    "stage:the-restless-crypt:3",
+    "not:hale-lamp"
+   ],
+   "once": true,
+   "do": [
+    {
+     "say": [
+      "You got it back! And you put two of them down. I saw from up there.",
+      "Here. It's dark under the ground, darker than you'd think. Take my lamp. I'll keep the lodge fire going for when you're back."
+     ],
+     "who": "hale",
+     "mood": "happy"
+    },
+    {
+     "give": [
+      "hales-lamp"
+     ]
+    },
+    {
+     "set-flag": "hale-lamp"
+    },
+    {
+     "say": [
+      "Hale's lamp. It's still warm from his hands."
+     ],
+     "who": "rowan",
+     "mood": "calm"
+    },
+    {
+     "quest": "hales-charm",
+     "to": "on"
+    }
+   ]
+  },
+  {
+   "id": "ch1-crypt-dark",
+   "on": "reach",
+   "map": "thornwood",
+   "near": "crypt-step",
+   "within": 1,
+   "when": [
+    "left-for-thornwood",
+    "stage:the-restless-crypt:3",
+    "not:hale-lamp"
+   ],
+   "once": true,
+   "do": [
+    {
+     "say": [
+      "Pitch black past the door. Hale had a lamp..."
+     ],
+     "who": "rowan",
+     "mood": "worried"
+    }
+   ]
+  },
+  {
+   "id": "ch1-crypt-open",
+   "on": "reach",
+   "map": "thornwood",
+   "near": "crypt-step",
+   "within": 1,
+   "when": [
+    "left-for-thornwood",
+    "stage:the-restless-crypt:3",
+    "hale-lamp"
+   ],
+   "once": true,
+   "do": [
+    {
+     "sound": "gate"
+    },
+    {
+     "say": [
+      "The key turns hard. Whatever's down there, it can hear me now."
+     ],
+     "who": "rowan",
+     "mood": "worried"
+    },
+    {
+     "set-flag": "crypt-open"
+    },
+    {
+     "quest": "the-restless-crypt",
+     "to": "advance"
+    }
+   ]
+  },
+  {
+   "id": "ch1-knights-hall",
+   "on": "enter",
+   "map": "crypt-f1",
+   "when": [
+    "left-for-thornwood",
+    "chapter-1"
+   ],
+   "once": true,
+   "do": [
+    {
+     "fade": "in"
+    },
+    {
+     "say": [
+      "Cold. And that sound, under my feet... the bell, slow, one stroke at a time."
+     ],
+     "who": "rowan",
+     "mood": "worried"
+    }
+   ]
+  },
+  {
+   "id": "ch1-catacombs",
+   "on": "enter",
+   "map": "catacombs",
+   "when": [
+    "left-for-thornwood",
+    "chapter-1"
+   ],
+   "once": true,
+   "do": [
+    {
+     "fade": "in"
+    },
+    {
+     "say": [
+      "Tunnels, all the way down. This was never built for one village. It was built for a city."
+     ],
+     "who": "rowan",
+     "mood": "worried"
+    },
+    {
+     "quest": "watch-badges",
+     "to": "on"
+    }
+   ]
+  },
+  {
+   "id": "ch1-bell-chamber",
+   "on": "enter",
+   "map": "crypt-f2",
+   "when": [
+    "left-for-thornwood",
+    "stage:the-restless-crypt:4"
+   ],
+   "once": true,
+   "do": [
+    {
+     "sound": "bell-back"
+    },
+    {
+     "say": [
+      "There. A man in a black hood, ringing it from the last stroke to the first. The dead are kneeling to him."
+     ],
+     "who": "rowan",
+     "mood": "worried"
+    },
+    {
+     "say": [
+      "A village boy. The Choir sends its regards to Thornwood.",
+      "They are not yours to bury. They never were. Kneel with them, or lie down."
+     ],
+     "who": "gravecaller",
+     "mood": "cold"
+    }
+   ]
+  }
+ ],
+ "quests": {
+  "hales-charm": {
+   "name": "Hale's Charm",
+   "kind": "side",
+   "chapter": 1,
+   "giver": "hale"
+  },
+  "watch-badges": {
+   "name": "The Night Watch Badges",
+   "kind": "side",
+   "chapter": 1,
+   "giver": "orwyn"
+  }
+ },
+ "journal": [
+  {
+   "when": [
+    "left-for-thornwood",
+    "done:the-restless-crypt"
+   ],
+   "quest": "the-restless-crypt",
+   "text": "The dead of Thornwood sleep again. The bell carries a founder's mark nobody here can read. Elder Maren says the Loremistress of Highmarrow, Ilsabet Quill, knows most things."
+  },
+  {
+   "when": [
+    "left-for-thornwood",
+    "stage:the-restless-crypt:5"
+   ],
+   "quest": "the-restless-crypt",
+   "text": "The Gravecaller is dead and the bell is still. He carried an ash-ring token and a red rag. I should tell Brother Tobin, then Elder Maren."
+  },
+  {
+   "when": [
+    "left-for-thornwood",
+    "done:watch-badges"
+   ],
+   "quest": "watch-badges",
+   "text": "I gave Orwyn the three badges. The Highmarrow watch will draw a lamp for each of them."
+  },
+  {
+   "when": [
+    "left-for-thornwood",
+    "stage:watch-badges:3"
+   ],
+   "quest": "watch-badges",
+   "text": "I have three of the Night Watch badges. Orwyn is by the pond in Brindlemere."
+  },
+  {
+   "when": [
+    "left-for-thornwood",
+    "stage:watch-badges:1-2"
+   ],
+   "quest": "watch-badges",
+   "text": "Bronze badges of Thornreach's Night Watch lie in the Catacombs. Orwyn kept a gate for the Highmarrow watch; he should see them."
+  },
+  {
+   "when": [
+    "left-for-thornwood",
+    "done:hales-charm"
+   ],
+   "quest": "hales-charm",
+   "text": "I gave Hale his charm back. Tobin made it for him the day he started digging."
+  },
+  {
+   "when": [
+    "left-for-thornwood",
+    "stage:hales-charm:2"
+   ],
+   "quest": "hales-charm",
+   "text": "I have Hale's charm. He'll be glad of it."
+  },
+  {
+   "when": [
+    "left-for-thornwood",
+    "stage:hales-charm:1"
+   ],
+   "quest": "hales-charm",
+   "text": "Hale lost his charm, a little Hesk sheaf on a red thread, when he ran from the crypt. It must still be down there."
+  },
+  {
+   "when": [
+    "left-for-thornwood",
+    "stage:the-restless-crypt:4"
+   ],
+   "quest": "the-restless-crypt",
+   "text": "The crypt is open. Hale gave me his lamp. The bell is somewhere below."
+  },
+  {
+   "when": [
+    "left-for-thornwood",
+    "stage:the-restless-crypt:3"
+   ],
+   "quest": "the-restless-crypt",
+   "text": "I found the crypt key in the grass. The crypt door is at the east end of the graveyard."
+  },
+  {
+   "when": [
+    "left-for-thornwood",
+    "stage:the-restless-crypt:0-1"
+   ],
+   "quest": "the-restless-crypt",
+   "text": "The Thornwood bell rang last night. Elder Maren has sent me east, to ask Brother Tobin at the cemetery what happened."
+  },
+  {
+   "when": [
+    "left-for-thornwood",
+    "stage:the-restless-crypt:2"
+   ],
+   "quest": "the-restless-crypt",
+   "text": "Brother Tobin is hurt. Someone rang Thornreach's funeral bell under the crypt, and the old dead are walking. Hale dropped the crypt key among the old graves, where two of them still wander."
+  }
+ ],
+ "gates": [
+  {
+   "map": "thornwood",
+   "exit": "road-west",
+   "to": "brindlemere#east-road",
+   "until": "chapter-1",
+   "line": "The road home. Not yet."
+  },
+  {
+   "map": "thornwood",
+   "exit": "road-north",
+   "until": "chapter-1-done",
+   "line": "Highmarrow is days up that road. Not with the dead walking behind me."
+  },
+  {
+   "map": "thornwood",
+   "exit": "road-north",
+   "until": "chapter-2",
+   "line": "North to Highmarrow, past the old trees: Chapter 2. It is still being written, so for now the story stops here."
+  },
+  {
+   "map": "thornwood",
+   "exit": "road-east",
+   "until": "chapter-2",
+   "line": "The old road runs on east, out to the open downs. Too far for one day."
+  },
+  {
+   "map": "thornwood",
+   "exit": "road-south",
+   "until": "chapter-2",
+   "line": "Down there the leaves are already turning. Autumn Hollow. Another day."
+  }
+ ],
+ "locks": [],
+ "doors": {},
+ "lights": [
+  {
+   "when": "left-for-thornwood",
+   "map": "crypt-f1",
+   "overlay": "crypt"
+  },
+  {
+   "when": "left-for-thornwood",
+   "map": "catacombs",
+   "overlay": "crypt"
+  },
+  {
+   "when": "left-for-thornwood",
+   "map": "crypt-f2",
+   "overlay": "crypt"
+  }
+ ],
+ "sounds": [
+  {
+   "map": "thornwood",
+   "when": [
+    "left-for-thornwood",
+    "not:dead-laid"
+   ],
+   "music": "heavy-heart"
+  },
+  {
+   "when": "left-for-thornwood",
+   "map": "thornwood",
+   "music": "morning"
+  },
+  {
+   "when": "left-for-thornwood",
+   "map": "tobin-lodge",
+   "music": "midnight-tale"
+  },
+  {
+   "map": "crypt-f1",
+   "when": [
+    "left-for-thornwood",
+    "not:dead-laid"
+   ],
+   "music": "ghost-processional"
+  },
+  {
+   "when": "left-for-thornwood",
+   "map": "crypt-f1",
+   "music": "virtutes-instrumenti"
+  },
+  {
+   "map": "catacombs",
+   "when": [
+    "left-for-thornwood",
+    "not:dead-laid"
+   ],
+   "music": "ghost-processional"
+  },
+  {
+   "when": "left-for-thornwood",
+   "map": "catacombs",
+   "music": "virtutes-instrumenti"
+  },
+  {
+   "when": "left-for-thornwood",
+   "map": "crypt-f2",
+   "music": "none"
+  }
+ ],
+ "spoken": {
+  "brother-tobin": {
+   "hello": "Ah, Rowan.",
+   "again": "Mm, lad?"
+  },
+  "hale": {
+   "hello": "Oh! You.",
+   "again": "Still here!"
+  }
+ },
+ "patches": [],
+ "encounters": [
+  {
+   "map": "catacombs",
+   "zone": "ossuary",
+   "when": [
+    "left-for-thornwood",
+    "armed"
+   ],
+   "rate": 0.07,
+   "foes": [
+    "thornreach-dead",
+    "thornreach-dead",
+    "thornreach-dead",
+    "crypt-leech",
+    "crypt-leech"
+   ],
+   "backdrop": "crypt"
+  },
+  {
+   "map": "catacombs",
+   "zone": "galleries-n",
+   "when": [
+    "left-for-thornwood",
+    "armed"
+   ],
+   "rate": 0.07,
+   "foes": [
+    "thornreach-dead",
+    "thornreach-dead",
+    "thornreach-dead",
+    "crypt-leech"
+   ],
+   "backdrop": "crypt"
+  },
+  {
+   "map": "catacombs",
+   "zone": "flooded",
+   "when": [
+    "left-for-thornwood",
+    "armed"
+   ],
+   "rate": 0.08,
+   "foes": [
+    "risen",
+    "risen",
+    "giant-rat",
+    "giant-rat",
+    "giant-rat",
+    "crypt-leech"
+   ],
+   "backdrop": "crypt"
+  },
+  {
+   "map": "catacombs",
+   "zone": "galleries-s",
+   "when": [
+    "left-for-thornwood",
+    "armed"
+   ],
+   "rate": 0.06,
+   "foes": [
+    "crypt-leech",
+    "crypt-leech",
+    "crypt-leech",
+    "thornreach-dead"
+   ],
+   "backdrop": "crypt"
+  },
+  {
+   "map": "catacombs",
+   "zone": "vaults",
+   "when": [
+    "left-for-thornwood",
+    "armed"
+   ],
+   "rate": 0.07,
+   "foes": [
+    "choir-acolyte",
+    "choir-acolyte",
+    "choir-acolyte",
+    "tomb-spider",
+    "tomb-spider"
+   ],
+   "backdrop": "crypt"
+  },
+  {
+   "map": "catacombs",
+   "zone": "collapsed",
+   "when": [
+    "left-for-thornwood",
+    "armed"
+   ],
+   "rate": 0.07,
+   "foes": [
+    "tomb-spider",
+    "tomb-spider",
+    "crypt-leech",
+    "crypt-leech"
+   ],
+   "backdrop": "crypt"
+  },
+  {
+   "map": "thornwood",
+   "zone": "wild",
+   "when": [
+    "left-for-thornwood",
+    "armed"
+   ],
+   "rate": 0.05,
+   "foes": [
+    "wolf",
+    "wolf",
+    "giant-wolf-spider",
+    "stirge",
+    "fox"
+   ],
+   "backdrop": "forest"
+  }
+ ],
+ "texts": {}
+}

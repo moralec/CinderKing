@@ -42,6 +42,11 @@
   "tint": "#101a40",
   "alpha": 0.6
  },
+ "crypt": {
+  "note": "Chapter 1's crypt maps (the Knight's Hall, the Catacombs, the Bell Chamber): dim, Rowan carries Hale's lamp (5 Dec)",
+  "tint": "#0c1018",
+  "alpha": 0.35
+ },
  "morning": {
   "tint": "#ffe0a0",
   "alpha": 0.14

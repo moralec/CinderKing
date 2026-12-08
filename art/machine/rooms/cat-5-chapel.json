@@ -1,0 +1,127 @@
+{
+ "id": "cat-5-chapel",
+ "name": "old underground chapel of a harvest goddess of the hearth and the dead, the calm heart of the catacomb, warmer light",
+ "size": [
+  20,
+  13
+ ],
+ "anchor": "machine:out/crypt-f1/p02/result.png",
+ "anchor_what": "the crypt's first floor, the Knight's Hall, as painted (the same crypt)",
+ "room": "the old underground chapel of a harvest goddess of the hearth and the dead, the calm heart of the catacomb, warmer light of an ancient catacomb under a forest graveyard, three hundred years old: cold grey-blue stone walls, cracked flagstones, cobwebs, dim torchlight, solemn and eerie but not gory",
+ "walls": {
+  "top": "#6c6a78",
+  "face": "#4e4c5a",
+  "side": "#6c6a78",
+  "floor": "#4a4e58"
+ },
+ "door": null,
+ "openings": [
+  {
+   "side": "top",
+   "at": [
+    3,
+    4
+   ]
+  },
+  {
+   "side": "left",
+   "at": [
+    6,
+    7
+   ]
+  },
+  {
+   "side": "right",
+   "at": [
+    6,
+    7
+   ]
+  }
+ ],
+ "blocks": [
+  {
+   "id": "candles",
+   "cells": [
+    1,
+    0,
+    2,
+    1
+   ],
+   "col": "#f8e090",
+   "solid": true,
+   "what": "a niche of small candles, a few still burning"
+  },
+  {
+   "id": "shrine",
+   "cells": [
+    8,
+    0,
+    11,
+    1
+   ],
+   "col": "#d8c060",
+   "solid": true,
+   "what": "a carved stone shrine in the wall: a sheaf of wheat carved in relief over a small stone altar, a clay lamp burning on it"
+  },
+  {
+   "id": "panel",
+   "cells": [
+    14,
+    0,
+    18,
+    1
+   ],
+   "col": "#e6e0c8",
+   "solid": true,
+   "what": "a long carved stone panel in the wall covered in rows of worn carved marks"
+  },
+  {
+   "id": "bench-1",
+   "cells": [
+    6,
+    5,
+    8,
+    5
+   ],
+   "col": "#b8a070",
+   "solid": true,
+   "what": "a low stone bench"
+  },
+  {
+   "id": "bench-2",
+   "cells": [
+    11,
+    5,
+    13,
+    5
+   ],
+   "col": "#b8a070",
+   "solid": true,
+   "what": "a low stone bench"
+  },
+  {
+   "id": "bench-3",
+   "cells": [
+    6,
+    8,
+    8,
+    8
+   ],
+   "col": "#b8a070",
+   "solid": true,
+   "what": "a low stone bench"
+  },
+  {
+   "id": "bench-4",
+   "cells": [
+    11,
+    8,
+    13,
+    8
+   ],
+   "col": "#b8a070",
+   "solid": true,
+   "what": "a low stone bench"
+  }
+ ]
+}

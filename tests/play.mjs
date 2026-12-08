@@ -13,7 +13,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { sleep } from './lib/harness.mjs';
 import { resolve } from './lib/v2data.mjs';
-import { onBox, pos, idle, grid, walkTo, faceTo, box, allText, readTalk, missing, pageText, placeOf, talkOf, squash, cond, findPath, repliesNow, markAsked } from './lib/v2play.mjs';
+import { onBox, onFight, pos, idle, grid, walkTo, faceTo, box, allText, readTalk, missing, pageText, placeOf, talkOf, squash, cond, findPath, repliesNow, markAsked } from './lib/v2play.mjs';
 
 class StepFail extends Error {}
 
@@ -164,6 +164,7 @@ export async function playPrologue(t, D, { wait, shared, args = {}, out }) {
         if (marked.some((m) => /^(item|run)\b/i.test(m))) { for (let k = 0; k < 3 && !(await t.ev('T.marked().some((m) => /^attack/i.test(m))')); k++) await t.arrow('up', 120); }
         await t.A(150); }
       return !(await t.ev('window.__game.mode === "battle"')); }
+    onFight(t, fightOut);   // a random fight that starts on a walk (the wheat on the way to the cellar) is fought out, and the walk goes on
     const hp = () => t.ev('(({ hp, maxHp }) => ({ hp, maxHp }))((window.__game.party || [{}])[0])');
     /** home to the hearth's stew (a full heal, any time but the storm night) when Rowan has less than `want` of his HP */
     async function topUp(want) { const h = await hp(); if (h.hp >= Math.min(want, h.maxHp)) return;
@@ -321,8 +322,8 @@ export async function playPrologue(t, D, { wait, shared, args = {}, out }) {
     await step('one fight in the wheat', async () => {
       const enc = (P.encounters || [])[0]; need(enc, 'the pack has no encounters'); await goRoute(enc.map);
       const z = D.maps[enc.map].zones.filter((q) => q.name === enc.zone).flatMap((q) => q.cells); need(z.length, `no zone ${enc.zone} on ${enc.map}`);
-      let fought = false;
-      for (let i = 0; i < 120 && !fought; i++) { const c = z[(i * 7) % z.length]; await walkTo(t, D, c[0], c[1]); fought = await t.ev('window.__game.mode === "battle"'); }
+      let fought = false; onFight(t, null);   // this step wants the fight itself: the walk leaves it open
+      try { for (let i = 0; i < 120 && !fought; i++) { const c = z[(i * 7) % z.length]; await walkTo(t, D, c[0], c[1]); fought = await t.ev('window.__game.mode === "battle"'); } } finally { onFight(t, fightOut); }
       need(fought, 'no fight started in 120 walks across the wheat');
       need(await fightOut(), 'the fight did not end'); for (let i = 0; i < 8 && (await t.ev('!!window.__game.dialogueOpen')); i++) await t.A(150); await idle(t, 4000); });
     const cellarIn = (P.triggers || []).find((x) => x.on === 'enter' && x.map === 'kettle-cellar');
@@ -380,7 +381,10 @@ export async function playPrologue(t, D, { wait, shared, args = {}, out }) {
       const g = (P.gates || []).find((x) => (x.do || []).some((d) => d.cover === 'ch1')); need(g, 'the pack has no gate whose do shows the ch1 cover');
       await approach(g); return `${await readCover('ch1')} pages`; });
     // the Prologue's end: the road Maren opened is open (its drawn gate too), and its end says so honestly (card V2GT)
-    for (const g of (P.gates || []).filter((x) => x.line && !firstGate(x))) await step(`the ${g.exit} road's end`, async () => { await idle(t, 4000); await road(g); });
+    // a road's later line speaks once the gates before it on that exit are open: Chapter 1's north road end (until chapter-2, after
+    // chapter-1-done) is not the Prologue's, and is played by tests/chapter1-play.mjs
+    const opened = async (g) => { const s = await S(), all = (P.gates || []).filter((x) => x.map === g.map && x.exit === g.exit); return all.slice(0, all.indexOf(g)).every((x) => cond(x.until, s)); };
+    for (const g of (P.gates || []).filter((x) => x.line && !firstGate(x))) if (await opened(g)) await step(`the ${g.exit} road's end`, async () => { await idle(t, 4000); await road(g); });
     readTalk.onPage = null;
     return `${done.length} steps: ${done.join(', ')}`;
   }

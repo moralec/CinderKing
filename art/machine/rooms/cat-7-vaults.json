@@ -1,0 +1,108 @@
+{
+ "id": "cat-7-vaults",
+ "name": "robbed burial vault where grave robbers have made a rough camp",
+ "size": [
+  20,
+  13
+ ],
+ "anchor": "machine:out/crypt-f1/p02/result.png",
+ "anchor_what": "the crypt's first floor, the Knight's Hall, as painted (the same crypt)",
+ "room": "the robbed burial vault where grave robbers have made a rough camp of an ancient catacomb under a forest graveyard, three hundred years old: cold grey-blue stone walls, cracked flagstones, cobwebs, dim torchlight, solemn and eerie but not gory",
+ "walls": {
+  "top": "#6c6a78",
+  "face": "#4e4c5a",
+  "side": "#6c6a78",
+  "floor": "#4a4e58"
+ },
+ "door": null,
+ "openings": [
+  {
+   "side": "top",
+   "at": [
+    9,
+    10
+   ]
+  },
+  {
+   "side": "right",
+   "at": [
+    6,
+    7
+   ]
+  }
+ ],
+ "blocks": [
+  {
+   "id": "niches",
+   "cells": [
+    1,
+    0,
+    8,
+    1
+   ],
+   "col": "#e6e0c8",
+   "solid": true,
+   "what": "burial niches pried open and empty"
+  },
+  {
+   "id": "ashring",
+   "cells": [
+    11,
+    0,
+    13,
+    1
+   ],
+   "col": "#808080",
+   "solid": true,
+   "what": "a large ring drawn in grey ash on the stone wall"
+  },
+  {
+   "id": "coffin-1",
+   "cells": [
+    2,
+    4,
+    4,
+    5
+   ],
+   "col": "#3c64a0",
+   "solid": true,
+   "what": "a smashed open stone coffin"
+  },
+  {
+   "id": "coffin-2",
+   "cells": [
+    2,
+    9,
+    4,
+    10
+   ],
+   "col": "#3c64a0",
+   "solid": true,
+   "what": "a smashed open stone coffin"
+  },
+  {
+   "id": "stash",
+   "cells": [
+    16,
+    2,
+    18,
+    3
+   ],
+   "col": "#f0d040",
+   "solid": true,
+   "what": "a pile of stolen grave goods: a small iron-bound chest, silver cups and candlesticks"
+  },
+  {
+   "id": "camp",
+   "cells": [
+    12,
+    9,
+    16,
+    10
+   ],
+   "col": "#a06030",
+   "solid": false,
+   "what": "a rough camp on the floor: two bedrolls and a ring of stones around a cold campfire"
+  }
+ ]
+}

@@ -1759,5 +1759,194 @@
   "retries": 0,
   "stop_on_fail": true,
   "start_dir": "/home/moralec/Work/CinderKing/engine"
+ },
+ {
+  "round": "V2LD",
+  "folder": "v2-looks-dice",
+  "steps": [
+   955
+  ],
+  "needs": [
+   "V2AC"
+  ],
+  "check": "node plans/v2-looks-dice/tests/step-955.mjs",
+  "cap": 90,
+  "theme": "engine-v2",
+  "retries": 0,
+  "stop_on_fail": true,
+  "start_dir": "/home/moralec/Work/CinderKing/engine"
+ },
+ {
+  "round": "V2AD",
+  "folder": "v2-arena-data",
+  "steps": [
+   956,
+   957
+  ],
+  "needs": [
+   "V2LD"
+  ],
+  "check": "node plans/v2-arena-data/tests/step-956.mjs && node plans/v2-arena-data/tests/step-957.mjs",
+  "cap": 150,
+  "theme": "engine-v2",
+  "retries": 0,
+  "stop_on_fail": true,
+  "start_dir": "/home/moralec/Work/CinderKing/engine"
+ },
+ {
+  "round": "V2BS",
+  "folder": "v2-battle-split",
+  "steps": [
+   958,
+   959
+  ],
+  "needs": [
+   "V2AD"
+  ],
+  "check": "node plans/v2-battle-split/tests/step-958.mjs && node plans/v2-battle-split/tests/step-959.mjs",
+  "cap": 150,
+  "theme": "engine-v2",
+  "retries": 0,
+  "stop_on_fail": true,
+  "start_dir": "/home/moralec/Work/CinderKing/engine"
+ },
+ {
+  "round": "V2AS",
+  "folder": "v2-arena-screen",
+  "steps": [
+   960,
+   961,
+   962
+  ],
+  "needs": [
+   "V2BS"
+  ],
+  "check": "node plans/v2-arena-screen/tests/step-960.mjs && node plans/v2-arena-screen/tests/step-961.mjs && node plans/v2-arena-screen/tests/step-962.mjs",
+  "cap": 210,
+  "theme": "engine-v2",
+  "retries": 0,
+  "stop_on_fail": true,
+  "start_dir": "/home/moralec/Work/CinderKing/engine"
+ },
+ {
+  "round": "V2AM",
+  "folder": "v2-arena-menu",
+  "steps": [
+   963,
+   964,
+   965
+  ],
+  "needs": [
+   "V2AS"
+  ],
+  "check": "node plans/v2-arena-menu/tests/step-963.mjs && node plans/v2-arena-menu/tests/step-964.mjs && node plans/v2-arena-menu/tests/step-965.mjs",
+  "cap": 210,
+  "theme": "engine-v2",
+  "retries": 0,
+  "stop_on_fail": true,
+  "start_dir": "/home/moralec/Work/CinderKing/engine"
+ },
+ {
+  "round": "V2ST",
+  "folder": "v2-arena-strip",
+  "steps": [
+   966,
+   967,
+   968
+  ],
+  "needs": [
+   "V2AM"
+  ],
+  "check": "node plans/v2-arena-strip/tests/step-966.mjs && node plans/v2-arena-strip/tests/step-967.mjs && node plans/v2-arena-strip/tests/step-968.mjs",
+  "cap": 210,
+  "theme": "engine-v2",
+  "retries": 0,
+  "stop_on_fail": true,
+  "start_dir": "/home/moralec/Work/CinderKing/engine"
+ },
+ {
+  "round": "V2AX",
+  "folder": "v2-arena-fix",
+  "steps": [
+   969
+  ],
+  "needs": [
+   "V2ST"
+  ],
+  "check": "node plans/v2-arena-fix/tests/step-969.mjs",
+  "cap": 120,
+  "theme": "engine-v2",
+  "retries": 0,
+  "stop_on_fail": true,
+  "start_dir": "/home/moralec/Work/CinderKing/engine"
+ },
+ {
+  "round": "V2LB",
+  "folder": "v2-arena-lunge",
+  "steps": [
+   970,
+   971,
+   972
+  ],
+  "needs": [
+   "V2AX"
+  ],
+  "check": "node plans/v2-arena-lunge/tests/step-972.mjs",
+  "cap": 150,
+  "theme": "engine-v2",
+  "retries": 0,
+  "stop_on_fail": true,
+  "start_dir": "/home/moralec/Work/CinderKing/engine"
+ },
+ {
+  "round": "V2FR",
+  "folder": "v2-arena-frames",
+  "steps": [
+   973,
+   974
+  ],
+  "needs": [
+   "V2LB"
+  ],
+  "check": "node plans/v2-arena-frames/tests/step-974.mjs",
+  "cap": 120,
+  "theme": "engine-v2",
+  "retries": 0,
+  "stop_on_fail": true,
+  "start_dir": "/home/moralec/Work/CinderKing/engine"
+ },
+ {
+  "round": "V2FE",
+  "folder": "v2-arena-feel",
+  "steps": [
+   975,
+   976,
+   977
+  ],
+  "needs": [
+   "V2FR"
+  ],
+  "check": "node plans/v2-arena-feel/tests/step-977.mjs",
+  "cap": 120,
+  "theme": "engine-v2",
+  "retries": 0,
+  "stop_on_fail": true,
+  "start_dir": "/home/moralec/Work/CinderKing/engine"
+ },
+ {
+  "round": "V2FW",
+  "folder": "v2-arena-words",
+  "steps": [
+   978
+  ],
+  "needs": [
+   "V2FE"
+  ],
+  "check": "node plans/v2-arena-words/tests/step-978.mjs",
+  "cap": 60,
+  "theme": "engine-v2",
+  "retries": 0,
+  "stop_on_fail": true,
+  "start_dir": "/home/moralec/Work/CinderKing/engine"
  }
 ]

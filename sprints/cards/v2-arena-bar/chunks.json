@@ -1,0 +1,2 @@
+[{"id": "chunk-979", "file": "chunk-979.md", "feature": "engine-v2", "integration": false, "title": "core/content.js: the checks of the B menu's style, dim and bar (addendum E), the cursor sound moment", "touches": ["core/content.js"], "test": "node plans/v2-arena-bar/tests/step-979.mjs"},
+{"id": "chunk-980", "file": "chunk-980.md", "feature": "engine-v2", "integration": false, "title": "systems/arena.js: the B menu in a cream box over a dim; Items opens a bar of things to use", "touches": ["systems/arena.js"], "test": "node plans/v2-arena-bar/tests/step-980.mjs"}]

@@ -184,9 +184,18 @@
     },
     {
      "zone": "brindlemere",
+     "until": "chapter-1-done",
+     "exits": {
+      "north": "The north road. Father took this way, two winters ago. Days of walking, and I've nothing packed."
+     }
+    },
+    {
+     "zone": "brindlemere",
      "until": "chapter-2",
      "exits": {
-      "north": "The north road. Father took this way, two winters ago. Days of walking, and I've nothing packed.",
+      "north": {
+       "new": "The farm road up to Larkspur Fields. Wheat and windmills, and nothing I'm needed for."
+      },
       "south": "Willowfen. Reeds, mud and midges... and worse, people say. No thank you.",
       "west": "The coast road. Wreckers out that way, Pella says. And I'd never be back before dark."
      }
@@ -1086,18 +1095,7 @@
      "2": "The Ham Thief is dead: a giant rat. Pella will want to know her cellar is safe.",
      "3": "Pella's cellar is safe. The rat had nested in a crate that is not hers, stamped with a ring of ash."
     }
-   },
-   "gates": [
-    {
-     "zone": "brindlemere",
-     "until": "chapter-2",
-     "exits": {
-      "east": {
-       "new": "The road to Thornwood: Chapter 1. It is still being written, so for now the Prologue ends here."
-      }
-     }
-    }
-   ]
+   }
   }
  ],
  "staging": {
@@ -1243,7 +1241,7 @@
     "at": {
      "map": "brindlemere",
      "exit": "east",
-     "after": "stage:the-restless-crypt:1-5",
+     "after": "chapter-1",
      "flag": "left-for-thornwood"
     }
    }

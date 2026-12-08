@@ -1,0 +1,139 @@
+{
+ "id": "cat-2-ossuary",
+ "name": "ossuary, a hall whose walls are built of stacked skulls and long bones",
+ "size": [
+  20,
+  13
+ ],
+ "anchor": "machine:out/crypt-f1/p02/result.png",
+ "anchor_what": "the crypt's first floor, the Knight's Hall, as painted (the same crypt)",
+ "room": "the ossuary, a hall whose walls are built of stacked skulls and long bones of an ancient catacomb under a forest graveyard, three hundred years old: cold grey-blue stone walls, cracked flagstones, cobwebs, dim torchlight, solemn and eerie but not gory",
+ "walls": {
+  "top": "#6c6a78",
+  "face": "#4e4c5a",
+  "side": "#6c6a78",
+  "floor": "#4a4e58"
+ },
+ "door": null,
+ "openings": [
+  {
+   "side": "left",
+   "at": [
+    6,
+    7
+   ]
+  },
+  {
+   "side": "right",
+   "at": [
+    6,
+    7
+   ]
+  },
+  {
+   "side": "bottom",
+   "at": [
+    3,
+    4
+   ]
+  }
+ ],
+ "blocks": [
+  {
+   "id": "bonewall-w",
+   "cells": [
+    1,
+    0,
+    7,
+    1
+   ],
+   "col": "#e6e0c8",
+   "solid": true,
+   "what": "the wall built of rows of stacked skulls and long bones"
+  },
+  {
+   "id": "bonewall-e",
+   "cells": [
+    11,
+    0,
+    18,
+    1
+   ],
+   "col": "#e6e0c8",
+   "solid": true,
+   "what": "the wall built of rows of stacked skulls and long bones"
+  },
+  {
+   "id": "torch",
+   "cells": [
+    9,
+    0,
+    9,
+    1
+   ],
+   "col": "#f0d040",
+   "solid": true,
+   "what": "an iron torch bracket on the wall, burning"
+  },
+  {
+   "id": "pillar-1",
+   "cells": [
+    6,
+    4,
+    6,
+    4
+   ],
+   "col": "#b8a070",
+   "solid": true,
+   "what": "a pillar built of stacked skulls and bones"
+  },
+  {
+   "id": "pillar-2",
+   "cells": [
+    13,
+    4,
+    13,
+    4
+   ],
+   "col": "#b8a070",
+   "solid": true,
+   "what": "a pillar built of stacked skulls and bones"
+  },
+  {
+   "id": "pillar-3",
+   "cells": [
+    6,
+    9,
+    6,
+    9
+   ],
+   "col": "#b8a070",
+   "solid": true,
+   "what": "a pillar built of stacked skulls and bones"
+  },
+  {
+   "id": "pillar-4",
+   "cells": [
+    13,
+    9,
+    13,
+    9
+   ],
+   "col": "#b8a070",
+   "solid": true,
+   "what": "a pillar built of stacked skulls and bones"
+  },
+  {
+   "id": "skulls",
+   "cells": [
+    16,
+    10,
+    18,
+    11
+   ],
+   "col": "#e0c070",
+   "solid": true,
+   "what": "a tumbled heap of skulls in the corner"
+  }
+ ]
+}

@@ -329,7 +329,7 @@ class Stub(Tmp):
 
     def test_the_tree(self):
         """The tree is scratch: the game's own game.json is not changed, and the tree lists C1 second with its `begins`."""
-        self.assertEqual([p["chapter"] for p in load(os.path.join(helpers.CONTENT, "data", "game.json"))["packs"]], ["P"])
+        self.assertEqual([p["chapter"] for p in load(os.path.join(helpers.CONTENT, "data", "game.json"))["packs"]], ["P", "1"])
         self.assertEqual(load(self.game_json)["packs"][1], {"chapter": "C1", "file": "data/story/C1.json", "begins": "left-for-thornwood"})
         with open(os.path.join(self.tree["content"], "data", "story", "P.json"), "rb") as a, open(INSTALLED, "rb") as b:
             self.assertEqual(a.read(), b.read())

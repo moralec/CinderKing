@@ -1,0 +1,108 @@
+{
+ "id": "cat-8-collapsed",
+ "name": "half-collapsed hall, where the ceiling has fallen in, overrun by spiders",
+ "size": [
+  20,
+  13
+ ],
+ "anchor": "machine:out/crypt-f1/p02/result.png",
+ "anchor_what": "the crypt's first floor, the Knight's Hall, as painted (the same crypt)",
+ "room": "the half-collapsed hall, where the ceiling has fallen in, overrun by spiders of an ancient catacomb under a forest graveyard, three hundred years old: cold grey-blue stone walls, cracked flagstones, cobwebs, dim torchlight, solemn and eerie but not gory",
+ "walls": {
+  "top": "#6c6a78",
+  "face": "#4e4c5a",
+  "side": "#6c6a78",
+  "floor": "#4a4e58"
+ },
+ "door": null,
+ "openings": [
+  {
+   "side": "left",
+   "at": [
+    6,
+    7
+   ]
+  },
+  {
+   "side": "right",
+   "at": [
+    6,
+    7
+   ]
+  }
+ ],
+ "blocks": [
+  {
+   "id": "fall",
+   "cells": [
+    7,
+    0,
+    12,
+    3
+   ],
+   "col": "#808080",
+   "solid": true,
+   "what": "a great fall of rubble and broken stone from the collapsed ceiling, spilling across the floor"
+  },
+  {
+   "id": "webs",
+   "cells": [
+    1,
+    9,
+    4,
+    11
+   ],
+   "col": "#e6e0c8",
+   "solid": true,
+   "what": "thick spider webs across the corner and a pale egg sac"
+  },
+  {
+   "id": "webs-2",
+   "cells": [
+    16,
+    1,
+    18,
+    2
+   ],
+   "col": "#e6e0c8",
+   "solid": true,
+   "what": "thick spider webs across the corner"
+  },
+  {
+   "id": "pillar-1",
+   "cells": [
+    4,
+    4,
+    4,
+    4
+   ],
+   "col": "#b8a070",
+   "solid": true,
+   "what": "a broken stone pillar stump"
+  },
+  {
+   "id": "pillar-2",
+   "cells": [
+    15,
+    8,
+    15,
+    8
+   ],
+   "col": "#b8a070",
+   "solid": true,
+   "what": "a broken stone pillar stump"
+  },
+  {
+   "id": "rubble",
+   "cells": [
+    14,
+    11,
+    17,
+    11
+   ],
+   "col": "#b8a070",
+   "solid": true,
+   "what": "a line of fallen stones along the wall"
+  }
+ ]
+}

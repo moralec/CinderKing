@@ -1,0 +1,292 @@
+{
+ "layouts": 1,
+ "parts": {
+  "panel": {
+   "fill": "#203020",
+   "alpha": 0.85,
+   "edge": "#587058",
+   "radius": 3
+  },
+  "card": {
+   "fill": "#f8f8e8",
+   "edge": "#203020",
+   "alpha": 1,
+   "radius": 3
+  },
+  "back": "#101810",
+  "ink": "#203020",
+  "soft": "#587058",
+  "row": 12,
+  "cursor": ">",
+  "blank": " ",
+  "more_up": "^",
+  "more_down": "v"
+ },
+ "battle": {
+  "note": "read off board/designs/screen-320/ref-battle.png (the approved battle screen, card CK-161B), in game pixels",
+  "bands": {
+   "sky": 32,
+   "near": 104
+  },
+  "foe": {
+   "panel": [
+    3,
+    3,
+    142,
+    30
+   ],
+   "name": [
+    10,
+    8
+   ],
+   "bar": [
+    10,
+    21,
+    84,
+    4
+   ],
+   "ac": [
+    135,
+    18
+   ],
+   "at": [
+    242,
+    28
+   ]
+  },
+  "hero": {
+   "panel": [
+    79,
+    143,
+    110,
+    30
+   ],
+   "name": [
+    86,
+    148
+   ],
+   "bar": [
+    86,
+    161,
+    36,
+    4
+   ],
+   "hp": [
+    181,
+    158
+   ],
+   "feet": [
+    36,
+    160
+   ]
+  },
+  "menu": {
+   "panel": [
+    239,
+    135,
+    78,
+    52
+   ],
+   "list": [
+    245,
+    141,
+    66,
+    42
+   ],
+   "gap": 14
+  },
+  "log": {
+   "panel": [
+    3,
+    189,
+    314,
+    50
+   ],
+   "at": [
+    12,
+    195
+   ],
+   "gap": 10,
+   "rows": 4,
+   "cols": 37
+  },
+  "inks": {
+   "hp": "#58a048",
+   "hp_low": "#c84830",
+   "low": 0.3,
+   "text": "#203020"
+  },
+  "shadows": {
+   "note": "the shadows under Rowan and the foe in ref-battle.png: one rect a row (x, w) from y down, in ink at alpha (the ground darkened by a quarter)",
+   "ink": "#000000",
+   "alpha": 0.25,
+   "hero": {
+    "y": 164,
+    "rows": [
+     [
+      28,
+      16
+     ],
+     [
+      22,
+      28
+     ],
+     [
+      19,
+      34
+     ],
+     [
+      18,
+      36
+     ],
+     [
+      18,
+      36
+     ],
+     [
+      19,
+      34
+     ],
+     [
+      22,
+      28
+     ],
+     [
+      28,
+      16
+     ]
+    ]
+   },
+   "foe": {
+    "y": 100,
+    "rows": [
+     [
+      263,
+      26
+     ],
+     [
+      254,
+      44
+     ],
+     [
+      250,
+      52
+     ],
+     [
+      248,
+      56
+     ],
+     [
+      248,
+      56
+     ],
+     [
+      250,
+      52
+     ],
+     [
+      254,
+      44
+     ],
+     [
+      263,
+      26
+     ]
+    ]
+   }
+  }
+ },
+ "arena": {
+  "note": "the arena's screen (systems/arena.js), in room pixels; at is from a body's centre",
+  "layer": "page",
+  "hero": {
+   "scale": 1
+  },
+  "foe": {
+   "scale": 2
+  },
+  "bars": {
+   "hero": [
+    8,
+    8,
+    60,
+    4
+   ],
+   "foe": [
+    252,
+    8,
+    60,
+    4
+   ]
+  },
+  "die": {
+   "at": [
+    -4,
+    -44
+   ]
+  },
+  "label": {
+   "at": [
+    -16,
+    -56
+   ]
+  },
+  "float": {
+   "at": [
+    -4,
+    -30
+   ],
+   "rise": 12,
+   "life": 40
+  },
+  "tell": {
+   "at": [
+    -2,
+    -40
+   ],
+   "text": "!"
+  },
+  "slash": {
+   "len": 14
+  },
+  "tint": 0.35,
+  "inks": {
+   "hp": "#58a048",
+   "die": "#f8f8e8",
+   "hit": "#f8f8e8",
+   "miss": "#a0a0a0",
+   "crit": "#f8d048",
+   "dmg": "#f8f8e8",
+   "heal": "#78d058",
+   "slash": "#ffffff",
+   "hurt": "#c84830",
+   "drink": "#4878c8",
+   "tell": "#e83020"
+  },
+  "menu": {
+   "panel": [
+    232,
+    150,
+    80,
+    56
+   ],
+   "list": [
+    240,
+    158,
+    64,
+    40
+   ],
+   "potions": [
+    240,
+    158,
+    64,
+    40
+   ],
+   "note": [
+    240,
+    192
+   ],
+   "gap": 14
+  }
+ }
+}

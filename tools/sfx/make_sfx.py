@@ -75,6 +75,7 @@ def birdsong():
 
 if __name__ == "__main__":
     out = sys.argv[1]; os.makedirs(out, exist_ok=True)
-    for name, fn in (("thunder", thunder), ("bell", bell), ("door", door), ("rain", rain), ("birdsong", birdsong)):
+    # thunder and rain are made by make_sfx_storm.py since 7 Dec (the author's pick); the old ones stay here, unused
+    for name, fn in (("bell", bell), ("door", door), ("birdsong", birdsong)):
         x = fn().astype(np.float32); sf.write(os.path.join(out, name + ".ogg"), x, SR, format="OGG", subtype="VORBIS")
         print(name, f"{len(x) / SR:.1f} s")

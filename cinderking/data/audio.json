@@ -1,6 +1,30 @@
-{"audio": 1,
- "sounds": {"thunder": "assets/sfx/thunder.ogg", "bell": "assets/sfx/bell.ogg", "door": "assets/sfx/door.ogg"},
- "loops": {"rain": "assets/sfx/rain.ogg", "birdsong": "assets/sfx/birdsong.ogg"},
+{
+ "audio": 1,
+ "sounds": {
+  "thunder": "assets/sfx/thunder.ogg",
+  "thunder-near": "assets/sfx/thunder-near.ogg",
+  "thunder-far": "assets/sfx/thunder-far.ogg",
+  "bell": "assets/sfx/bell.ogg",
+  "door": "assets/sfx/door.ogg",
+  "gate": "assets/sfx/gate.ogg",
+  "stone": "assets/sfx/stone.ogg",
+  "bell-back": "assets/sfx/bell-back.ogg",
+  "arena-alert": "assets/sfx/arena-alert.ogg",
+  "arena-swing": "assets/sfx/arena-swing.ogg",
+  "arena-foe": "assets/sfx/arena-foe.ogg",
+  "arena-dice": "assets/sfx/arena-dice.ogg",
+  "arena-hit": "assets/sfx/arena-hit.ogg",
+  "arena-miss": "assets/sfx/arena-miss.ogg",
+  "arena-crit": "assets/sfx/arena-crit.ogg",
+  "arena-drink": "assets/sfx/arena-drink.ogg",
+  "arena-win": "assets/sfx/arena-win.ogg",
+  "arena-blip": "assets/sfx/arena-blip.ogg",
+  "arena-lose": "assets/sfx/arena-lose.ogg"
+ },
+ "loops": {
+  "rain": "assets/sfx/rain.ogg",
+  "birdsong": "assets/sfx/birdsong.ogg"
+ },
  "music": {
   "a-meeting-in-the-forest": "assets/music/a-meeting-in-the-forest.ogg",
   "town-streets": "assets/music/town-streets.ogg",
@@ -10,12 +34,21 @@
   "suonatore-di-liuto": "assets/music/suonatore-di-liuto.ogg",
   "classical-medieval-song": "assets/music/classical-medieval-song.ogg",
   "minstrel-guild": "assets/music/minstrel-guild.ogg",
-  "minstrel-dance": "assets/music/minstrel-dance.ogg"
+  "minstrel-dance": "assets/music/minstrel-dance.ogg",
+  "heavy-heart": "assets/music/heavy-heart.ogg",
+  "morning": "assets/music/morning.ogg",
+  "ghost-processional": "assets/music/ghost-processional.ogg",
+  "midnight-tale": "assets/music/midnight-tale.ogg",
+  "virtutes-instrumenti": "assets/music/virtutes-instrumenti.ogg"
  },
  "title": "a-meeting-in-the-forest",
  "musicVolume": 0.6,
  "voice": true,
  "voices": {
+  "379e30f6": "assets/voice/379e30f6.ogg",
+  "a6acfc24": "assets/voice/a6acfc24.ogg",
+  "15eb6273": "assets/voice/15eb6273.ogg",
+  "b894eb99": "assets/voice/b894eb99.ogg",
   "c0c4e8a1": "assets/voice/c0c4e8a1.ogg",
   "29c9928e": "assets/voice/29c9928e.ogg",
   "582bd8f9": "assets/voice/582bd8f9.ogg",
@@ -26,4 +59,5 @@
   "c1da6e6e": "assets/voice/c1da6e6e.ogg",
   "8b6a0d2b": "assets/voice/8b6a0d2b.ogg",
   "dbcc1ec2": "assets/voice/dbcc1ec2.ogg"
- }}
+ }
+}
