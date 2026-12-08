@@ -27,12 +27,14 @@ export const KEYS = Object.freeze({
   KeyX: 'b',
   Escape: 'b',
   KeyC: 'map',     // the map on X (design map-screen): C on the keyboard, where X is already B
+  ShiftLeft: 'y',  // Y held: run (the author, 8 Dec: "Y run to hold, X map, A act, B back and start options")
+  ShiftRight: 'y',
   Enter: 'start',
 });
 
 // Game pad: the browser's standard button numbers to actions, and how far the stick must be pushed to count.
 export const PAD = Object.freeze({
-  buttons: Object.freeze({0: 'a', 1: 'b', 2: 'map', 9: 'start', 12: 'up', 13: 'down', 14: 'left', 15: 'right'}),
+  buttons: Object.freeze({0: 'a', 1: 'b', 3: 'y', 9: 'start', 12: 'up', 13: 'down', 14: 'left', 15: 'right'}),
   stick: 0.5,
 });
 

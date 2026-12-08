@@ -27,13 +27,13 @@ export function createWalk(engine) {
   // enter forgets it, so Rowan never walks straight back out of a door he has just come through.
   let stepping = false;
   let pending = null;
-  // B held on the map: run (twice the walking speed, WALK_MS / 2). No input or no down(): walking pace. engine.input is optional
+  // Y held on the map: run (twice the walking speed, WALK_MS / 2; B was the run key until 8 Dec, now only back). No input or no down(): walking pace. engine.input is optional
   // here: the walk's own engine contract (map, actors, fx, content, state, runner) does not include it (the step and review fixtures).
   const held = (k) => !!(engine.input && engine.input.down && engine.input.down(k));
   // The hero's id (step 918): the cast's, read when it is used, never a game's name
   const heroId = () => engine.content.cast.hero.id;
   const stepHero = async (dir) => {
-    const isRun = held('b');
+    const isRun = held('y');
     const t = isRun ? engine.config.WALK_MS / 2 : undefined;
     stepping = true;
     try { await engine.actors.step(heroId(), dir, t); return true; } finally { stepping = false; }
@@ -540,7 +540,7 @@ export function createWalk(engine) {
       _busy = false;
     }
     // Running on: chain the next step when on a free cell, still running, direction still held, no fight.
-    if (!pending && onFreeCell && !fought && held('b') && held(dir)) {
+    if (!pending && onFreeCell && !fought && held('y') && held(dir)) {
       await press(dir);
     }
     if (pending) {
