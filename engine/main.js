@@ -76,8 +76,11 @@ export function buildHandlers(engine) {
     // what Rowan gains shows as pop-ups by him (card V2GP; the author, 30 Nov: "way too many text"), with the HUD moving at once
     if (engine.hud) await engine.hud.refresh();
     if (engine.gains && Array.isArray(r.gains) && r.gains.length) engine.gains.show(r.gains);
+    // the quest-added line goes by itself (layouts.talk.game.auto_ms; play notes 7 Dec #7); the other lines wait for A
+    const autoMs = ((engine.content.layouts.talk || {}).game || {}).auto_ms;
     for (const line of lines) {
-      await engine.talk.say([{ text: line }], null, null);
+      const added = r.questAdded && line === lines[lines.length - 1];
+      await engine.talk.say([{ text: line }], null, null, added ? { auto: autoMs } : {});
     }
   };
   // Rowan placed, walked or turned by a script (the night scene's bed and bedside) is where the game is: the state (a save, the

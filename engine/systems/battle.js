@@ -496,7 +496,9 @@ export function createBattle(engine) {
     winNow = null;
     if (shown && engine.fx && engine.fx.isBlack()) await engine.fx.fade('in');
     const r = await finish(engine, result, shown ? null : end.gains);
-    if (end.levels > 0) await engine.talk.say([content.texts.level_up.replace('{level}', String(engine.state.hero.level))]);
+    // the level-up line goes by itself (layouts.talk.game.auto_ms; play notes 7 Dec #7)
+    if (end.levels > 0) await engine.talk.say([content.texts.level_up.replace('{level}', String(engine.state.hero.level))], null, null,
+      { auto: ((content.layouts.talk || {}).game || {}).auto_ms });
     return r;
   }
 

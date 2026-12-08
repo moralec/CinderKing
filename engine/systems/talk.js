@@ -230,7 +230,9 @@ export function createTalk(engine) {
   }
 
   /** Show a list of pages. Resolves true when every page is turned with A (or pages is empty).
-      With opts.skip true, a B press on a drawn page closes the box and resolves false. */
+      With opts.skip true, a B press on a drawn page closes the box and resolves false.
+      With opts.auto a number of ms (a message after an action: "Game saved."; play notes 7 Dec #7), each drawn page also turns by
+      itself once that long has passed on the game's clock; A still turns it at once. No number, or no clock: A only. */
   async function say(pages, who, mood, opts = {}) {
     claim();
     // A string here would be shown one letter a page.
@@ -238,6 +240,7 @@ export function createTalk(engine) {
     if (pages.length === 0) return true;
 
     const skip = !!opts.skip;
+    const auto = typeof opts.auto === 'number' && opts.auto > 0 && engine.clock ? opts.auto : null;
     const help = opts.help || null;
     if (help) for (const r of help) if (String(r).length > layout.help.cols) throw new Error('help row too long: "' + r + '"');
 
@@ -275,7 +278,11 @@ export function createTalk(engine) {
       for (const page of pages) {
         if (left) throw new Error('left');
         await drawPage(page, who, mood, [], help);
-        await new Promise((resolve) => { turn = resolve; });
+        await new Promise((resolve) => {
+          turn = resolve;
+          // the page turns by itself after `auto` ms unless A (or B) turned it first
+          if (auto != null) engine.clock.after(auto).then(() => { if (turn === resolve) { turn = null; resolve(); } });
+        });
         destroyAll();
       }
       resolveFn(true);
