@@ -2034,5 +2034,37 @@
   "retries": 0,
   "stop_on_fail": true,
   "start_dir": "/home/moralec/Work/CinderKing/engine"
+ },
+ {
+  "round": "V2RY",
+  "folder": "v2-run-y",
+  "steps": [
+   989
+  ],
+  "needs": [
+   "V2M2"
+  ],
+  "check": "node plans/v2-run-y/tests/step-989.mjs",
+  "cap": 60,
+  "theme": "engine-v2",
+  "retries": 0,
+  "stop_on_fail": true,
+  "start_dir": "/home/moralec/Work/CinderKing/engine"
+ },
+ {
+  "round": "V2TA",
+  "folder": "v2-talk-auto",
+  "steps": [
+   990
+  ],
+  "needs": [
+   "V2RY"
+  ],
+  "check": "node plans/v2-talk-auto/tests/step-990.mjs",
+  "cap": 60,
+  "theme": "engine-v2 card V2TA: messages after an action go by themselves (play notes #7; light)",
+  "retries": 0,
+  "stop_on_fail": true,
+  "start_dir": "/home/moralec/Work/CinderKing/engine"
  }
 ]

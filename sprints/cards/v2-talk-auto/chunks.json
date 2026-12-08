@@ -1,0 +1,1 @@
+[{"id":"chunk-990","file":"chunk-990.md","feature":"engine-v2","integration":false,"title":"messages after an action go by themselves (talk.say auto)","touches":["systems/talk.js","pages/menu.js","main.js","systems/battle.js"],"test":"node plans/v2-talk-auto/tests/step-990.mjs"}]
