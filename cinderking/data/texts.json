@@ -467,15 +467,17 @@
    },
    {
     "sign": "cross",
-    "what": "Walk",
+    "what": "Walk; hold Y to run",
     "keys": [
      "←",
      "↑",
      "↓",
-     "→"
+     "→",
+     "Shift"
     ],
     "pad": [
-     "D-pad"
+     "D-pad",
+     "Y"
     ]
    }
   ]
