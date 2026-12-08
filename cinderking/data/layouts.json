@@ -1965,28 +1965,64 @@
   },
   "menu": {
    "panel": [
-    232,
-    96,
-    80,
-    56
+    236,
+    100,
+    76,
+    48
    ],
    "list": [
-    240,
-    104,
+    244,
+    110,
     64,
-    40
+    32
    ],
-   "potions": [
-    176,
-    96,
-    136,
-    56
-   ],
-   "note": [
-    176,
-    140
-   ],
-   "gap": 14
+   "gap": 16,
+   "style": "card",
+   "dim": 0.18,
+   "bar": {
+    "panel": [
+     6,
+     32,
+     308,
+     38
+    ],
+    "slots": 6,
+    "first": [
+     16,
+     37
+    ],
+    "slot": [
+     24,
+     28
+    ],
+    "step": 26,
+    "icon": [
+     4,
+     3
+    ],
+    "count": [
+     22,
+     19
+    ],
+    "name": [
+     182,
+     40
+    ],
+    "line": 10,
+    "more_left": [
+     7,
+     47
+    ],
+    "more_right": [
+     171,
+     47
+    ],
+    "chosen_fill": "#f8f8e8",
+    "frame_ink": "#203020",
+    "slot_fill": "#e6e2c8",
+    "slot_edge": "#a8a48c",
+    "what_ink": "#587058"
+   }
   },
   "lunge": 8,
   "hpbar": {
@@ -2009,7 +2045,8 @@
    "drink": "arena-drink",
    "win": "arena-win",
    "reward": "arena-blip",
-   "lose": "arena-lose"
+   "lose": "arena-lose",
+   "cursor": "arena-blip"
   },
   "win": {
    "blink": 0.6,

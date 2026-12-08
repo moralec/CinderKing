@@ -1,0 +1,1 @@
+[{"id":"chunk-988","file":"chunk-988.md","feature":"engine-v2","integration":false,"title":"systems/arena.js: view() names help again (fix after V2AB)","touches":["systems/arena.js"],"test":"node plans/v2-arena-bar-fix/tests/step-988.mjs"}]

@@ -2017,5 +2017,22 @@
   "retries": 0,
   "stop_on_fail": true,
   "start_dir": "/home/moralec/Work/CinderKing/engine"
+ },
+ {
+  "round": "V2ABF",
+  "folder": "v2-arena-bar-fix",
+  "steps": [
+   988
+  ],
+  "needs": [
+   "V2M2"
+  ],
+  "check": "node plans/v2-arena-bar-fix/tests/step-988.mjs",
+  "cap": 60,
+  "fix": true,
+  "theme": "engine-v2",
+  "retries": 0,
+  "stop_on_fail": true,
+  "start_dir": "/home/moralec/Work/CinderKing/engine"
  }
 ]

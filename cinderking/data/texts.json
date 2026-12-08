@@ -295,7 +295,9 @@
    "xp": "+{n} XP",
    "gold": "+{n} gold",
    "item": "+{name}"
-  }
+  },
+  "items": "Items",
+  "heals": "Heals {heal}"
  },
  "itemscreen": {
   "note": "the one item screen's own words (pages/itemscreen.js, step 881); each screen's spec brings its title and actions",
