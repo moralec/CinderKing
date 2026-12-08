@@ -136,3 +136,41 @@ not change. The roll display: Sum, the hold 1.1 s (the author's approval below c
 - approved-by: operator
 - approved-on: 2026-12-07
 - approval-quote: approved
+
+## Addendum E: the B menu in a cream box, and a bar of things to use (approved)
+
+Opened 2026-12-08 after play note 20 ("Action menu in fights is not white and difficult to navigate (I suggest items and run, and
+items opens a visual bar with things you can use)") and the mock-up (https://claude.ai/artifact/9VUngEEtUP5KvRh3TRJskq; the author:
+"Visually both look great."): B opens a cream box (Items, Run), the fight dimmed; Items opens a bar of slots under the health panels,
+each thing's icon and count, its name and what it does; left/right, A uses, B back. What B offers and the rules do not change.
+Addendum: `docs/designs/action-battle/addendum-e-menu.md`. Review: `docs/designs/action-battle/addendum-e-review.md`.
+
+- approved-by: operator
+- approved-on: 2026-12-08
+- approval-quote: approved
+
+Review findings (21: 10 major, 11 nits), all fixed in the revised addendum the same day:
+
+| # | Finding | Outcome | Note |
+|---|---|---|---|
+| 1 | see review | fixed | arrows placed in data; slots/name moved |
+| 2 | see review | fixed | icons with itemscreen's draw number; closeMenu removes all |
+| 3 | see review | fixed | no bar: today's list stays |
+| 4 | see review | fixed | battle.items falls back to battle.item; heals required with bar |
+| 5 | see review | fixed | cursor over things only, stops at ends |
+| 6 | see review | fixed | name/what places, textfit rows(), 16 letters; none at name |
+| 7 | see review | fixed | count right-aligned, shown above 1 |
+| 8 | see review | fixed | three slot looks in data |
+| 9 | see review | fixed | step-963 superseded for CinderKing data, kept on its fixture; 964/965 checked |
+| 10 | see review | fixed | view().bar {index, ids} |
+| 11 | see review | fixed | style lookup written out, checked |
+| 12 | see review | fixed | cursor added to the moments |
+| 13 | see review | fixed | panel/list/gap checked |
+| 14 | see review | fixed | dim rect order and coverage stated |
+| 15 | see review | fixed | destroyed and rebuilt, cursor on Items |
+| 16 | see review | fixed | other keys ignored |
+| 17 | see review | fixed | boss box one gap shorter |
+| 18 | see review | fixed | 'moved slightly' said |
+| 19 | see review | fixed | facts call corrected |
+| 20 | see review | fixed | potionList exactly |
+| 21 | see review | fixed | paths added |
