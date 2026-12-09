@@ -3683,6 +3683,24 @@
    ]
   },
   {
+   "id": "ruin-tree",
+   "at": "brindlemere#ruin-tree",
+   "says": [
+    {
+     "do": [
+      {
+       "say": [
+        "A tree has taken the old house for itself. It grows right where the hearth must have been, its roots in the old ashes.",
+        "Somebody cooked for strangers here, once. Now the tree has the warm spot."
+       ],
+       "who": "rowan",
+       "mood": "calm"
+      }
+     ]
+    }
+   ]
+  },
+  {
    "id": "woodpile",
    "at": "brindlemere#woodpile",
    "says": [

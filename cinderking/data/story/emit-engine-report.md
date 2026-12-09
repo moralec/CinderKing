@@ -6,7 +6,7 @@
 - Map exports: brass-kettle: data/maps/brass-kettle.tmj; brindlemere: data/maps/brindlemere.tmj; catacombs: data/maps/catacombs.tmj; chapel: data/maps/chapel.tmj; crypt-f1: data/maps/crypt-f1.tmj; crypt-f2: data/maps/crypt-f2.tmj; fenn-store: data/maps/fenn-store.tmj; kettle-cellar: data/maps/kettle-cellar.tmj; maren-cottage: data/maps/maren-cottage.tmj; orwyn-house: data/maps/orwyn-house.tmj; rowan-house: data/maps/rowan-house.tmj; thornwood: data/maps/thornwood.tmj; tobin-lodge: data/maps/tobin-lodge.tmj
 - Outputs: `P.json` (the pack, A4), `items.P.json` (the chapter's new items, A5)
 
-**Result: emitted.** flags 68, start 4, places 9, talks 5, things 60, scenes 2, triggers 13, quests 4, journal 20, gates 6, locks 1, doors 1, lights 4, sounds 10, spoken 5, patches 1, encounters 1, texts 8; books 8, chapters 61; 1120 player strings, every one a quote (of the script or story/BOOKS.md, story/drafts/BOOK-1-childs-history.md, story/drafts/BOOK-2-wardens-book.md, story/TALES.md, story/drafts/BOOK-3-hearth-book.md, story/drafts/BOOK-4-night-watch-of-highmarrow.md, story/drafts/BOOK-5-herbs-of-the-greenway.md, story/drafts/BOOK-6-charts-of-the-wreckers-coast.md, story/drafts/BOOK-7-grammar-of-the-dwarven-tongue.md, story/drafts/BOOK-8-brindlemere-rolls.md, story/drafts/FROM-THE-OLD-GAME.md, story/drafts/PLAYTHROUGH-FIXES.md, story/drafts/NARRATION-TO-THOUGHTS.md, story/drafts/KEEPSAKES-V2.md) or declared new.
+**Result: emitted.** flags 68, start 4, places 9, talks 5, things 61, scenes 2, triggers 13, quests 4, journal 20, gates 6, locks 1, doors 1, lights 4, sounds 10, spoken 5, patches 1, encounters 1, texts 8; books 8, chapters 61; 1122 player strings, every one a quote (of the script or story/BOOKS.md, story/drafts/BOOK-1-childs-history.md, story/drafts/BOOK-2-wardens-book.md, story/TALES.md, story/drafts/BOOK-3-hearth-book.md, story/drafts/BOOK-4-night-watch-of-highmarrow.md, story/drafts/BOOK-5-herbs-of-the-greenway.md, story/drafts/BOOK-6-charts-of-the-wreckers-coast.md, story/drafts/BOOK-7-grammar-of-the-dwarven-tongue.md, story/drafts/BOOK-8-brindlemere-rolls.md, story/drafts/FROM-THE-OLD-GAME.md, story/drafts/PLAYTHROUGH-FIXES.md, story/drafts/NARRATION-TO-THOUGHTS.md, story/drafts/KEEPSAKES-V2.md) or declared new.
 
 ## Errors
 
@@ -82,7 +82,7 @@
 - people.pella-thrushcombe.talk[5](no when).replies[2](Seen anything of Orwyn's?).pages[0]: by the old game's box it fits only without the face: "A little bottle? There was something glinting in the grass across the road this morning. North side."
 - people.orwyn.talk[2](active:lost-things).replies[2](Hollis told me about the dragon).pages[0]: by the old game's box it fits only without the face: "Hollis and his dragon. Every child in Brindlemere's had that one. I'll tell you a thing he gets wrong, though. Sir Cador? My grandmother always said the champion was a woman. And that she came through here once, on her way south."
 - talks.pella-thrushcombe[12].replies[2].then.pages[0]: by the old game's box it fits only without the face: "Across the road, north side. In the grass. Honestly, Rowan."
-- things[59].says[0].do[0].say[0]: by the old game's box it fits only without the face: "Notices, pinned three deep. HARVEST HOME at the chapel, first dawn after the wheat is in: bring a dish, bring a bench. LOST: a brown goose called Duchess; ask at the Kettle. HONEY at the beekeeper's door. Knock gently."
+- things[60].says[0].do[0].say[0]: by the old game's box it fits only without the face: "Notices, pinned three deep. HARVEST HOME at the chapel, first dawn after the wheat is in: bring a dish, bring a bench. LOST: a brown goose called Duchess; ask at the Kettle. HONEY at the beekeeper's door. Knock gently."
 
 ## New text (for the author)
 
@@ -192,6 +192,8 @@
 - things.mill-wheel.says[0].pages[1]: "It groans every turn, as if it's done this too long."
 - things.waystation-ruin.says[0].pages[0]: "The old stone house with no roof. There's a tree growing inside it."
 - things.waystation-ruin.says[0].pages[1]: "Over the door, worn almost smooth, a carved cup and a loaf. A house that fed travellers, once."
+- things.ruin-tree.says[0].pages[0]: "A tree has taken the old house for itself. It grows right where the hearth must have been, its roots in the old ashes."
+- things.ruin-tree.says[0].pages[1]: "Somebody cooked for strangers here, once. Now the tree has the warm spot."
 - things.woodpile.says[0].pages[0]: "Split logs, stacked as neat as a wall."
 - things.woodpile.says[0].pages[1]: "Whoever stacked these had a lot of time on their hands."
 - things.crates-fenn-wall.says[0].do[0]: "Mabel's stock. Nailed shut, and she'd know."

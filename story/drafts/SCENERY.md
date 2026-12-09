@@ -85,6 +85,14 @@ The roofless stone house in the south-east corner (cell 54, 40; from 54, 41, fac
 > The old stone house with no roof. There's a tree growing inside it.
 > Over the door, worn almost smooth, a carved cup and a loaf. A house that fed travellers, once.
 
+## ruin-tree
+
+The tree inside the roofless house (cell 57, 37; from inside, 56, 37 facing right or 58, 37 facing left). The author, 9 Dec: "the
+character should be able to walk inside and comment on the tree".
+
+> A tree has taken the old house for itself. It grows right where the hearth must have been, its roots in the old ashes.
+> Somebody cooked for strangers here, once. Now the tree has the warm spot.
+
 ## woodpile
 
 The stack by Hollis's hut (cell 4, 33; from 4, 32, facing down).
