@@ -872,6 +872,8 @@ export function createArena(engine) {
     prize = [];
     for (const f of floats) f.handle.destroy();
     floats = [];
+    for (const d of drops) d.parts.forEach((q) => q.h.destroy());   // the damage numbers at the panels go with the fight
+    drops = [];
     if (h.chipHero) h.chipHero.destroy();
     if (h.chipFoe) h.chipFoe.destroy();
     if (h.flashHero) h.flashHero.destroy();

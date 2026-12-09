@@ -2224,7 +2224,8 @@
   "theme": "engine-v2 card V2DC: the damage numbers go with the fight (the suite after V2DB)",
   "retries": 0,
   "stop_on_fail": true,
-  "start_dir": "/home/moralec/Work/CinderKing/engine"
+  "start_dir": "/home/moralec/Work/CinderKing/engine",
+  "done_by_hand": "9 Dec: the GPUs were held all night (localAI big-MoE); the author: \"apply the fix\". The reference diff applied by Claude in engine/, commit 'Engine v2: card V2DC (by hand)'; step 1002 passes."
  },
  {
   "round": "V2CV",
