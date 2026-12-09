@@ -47,6 +47,11 @@ export function parse(text) {
   const mUsed = /^used:(.+)$/.exec(text);
   if (mUsed) return { form: 'used', id: mUsed[1] };
 
+  // ── seen:<id> (play notes 9 Dec #4: what the game has shown, state.seen.ids; a book's chapter read to its end is
+  //    book:<book>.<n>, pages/reader.js) ──
+  const mSeen = /^seen:(.+)$/.exec(text);
+  if (mSeen) return { form: 'seen', id: mSeen[1] };
+
   // ── gold:<n> ────────────────────────────────────────────────
   const mGold = /^gold:(\d+)$/.exec(text);
   if (mGold) return { form: 'gold', a: Number(mGold[1]) };
@@ -141,6 +146,10 @@ function evaluate(p, state, quests) {
     // ── used:<id> ─────────────────────────────────────────────
     case 'used':
       return state.used.includes(p.id);
+
+    // ── seen:<id> ─────────────────────────────────────────────
+    case 'seen':
+      return !!(state.seen && Array.isArray(state.seen.ids) && state.seen.ids.includes(p.id));
 
     // ── armed ─────────────────────────────────────────────────
     case 'armed':
