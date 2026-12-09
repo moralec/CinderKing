@@ -394,6 +394,10 @@ function _checkArenaLayout(layouts, file, audio, texts) {
     secs(L.dmg.life, 'arena.dmg.life', 0.01);
     whole(L.dmg.drop, 'arena.dmg.drop', 0, 32);
     inks(['dmg', 'dmg_hero', 'crit', 'edge'], 'dmg');
+    // the author's pick "Both" (9 Dec): bar, the number under the lost part; hold, seconds the lost part stays; count, the HP numbers roll
+    for (const k of ['bar', 'count']) if (L.dmg[k] !== undefined && typeof L.dmg[k] !== 'boolean') throw bad('arena.dmg.' + k, L.dmg[k], 'must be true or false');
+    if (L.dmg.hold !== undefined) secs(L.dmg.hold, 'arena.dmg.hold', 0);
+    if ((L.dmg.bar || L.dmg.count || L.dmg.hold) && L.hpbar === undefined) throw bad('arena.dmg', L.dmg, 'bar, count and hold need arena.hpbar');
   }
 }
 
