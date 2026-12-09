@@ -99,8 +99,18 @@ The others keep their Scene 0 lines and, once Orwyn's mission is on, add one hin
 - the key (west, under the trees): *A little brass key, tangled in a magpie's nest. Warm from the sun. Thief of a bird. That is all three.*
 (The counter follows the order. Before Scene 1 they answer: *Someone's things. Orwyn will know whose.*)
 
-**Journal:** each find adds a line (*I found the shield.* / *the draught.* / *the key.*); after all three: *I have all three of Orwyn's things.
-He is waiting by the pond.*
+**Journal:** one paragraph that updates as things are found (the author, 9 Dec: "reads like an updated paragraph", not "I found
+this, I found that"). One found:
+- the shield: *Orwyn's oak shield is back in my hands; the wind had dropped it in the reeds. His moonpetal draught and the little brass key are still out there somewhere, and the key was my father's.*
+- the draught: *I have Orwyn's moonpetal draught, out of the long grass. His oak shield and the little brass key are still lost somewhere in the village, and the key was my father's.*
+- the key: *I have the little brass key, my father's key, back from a magpie's nest. Orwyn's oak shield and his moonpetal draught are still out there.*
+
+Two found:
+- the key still missing: *The shield and the draught are found. Only the little brass key is still missing, and it matters most: it was my father's.*
+- the draught still missing: *I have the oak shield and my father's brass key. Only Orwyn's moonpetal draught is still missing, somewhere in the grass.*
+- the shield still missing: *I have the moonpetal draught and my father's brass key. Only Orwyn's oak shield is still missing; the wind could have carried it anywhere near the water.*
+
+After all three: *I have all three of Orwyn's things. He is waiting by the pond.*
 
 Once all three are found the hints stop, e.g. **Pella:** Found them all? Go on then, he's waiting.
 

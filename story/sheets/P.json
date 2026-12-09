@@ -427,7 +427,7 @@
        "pages": [
         "Orwyn's oak shield, half in the reeds. He'll want that back."
        ],
-       "journal": "I found the shield."
+       "journal": null
       },
       "2": {
        "name": {
@@ -439,19 +439,13 @@
        "pages": [
         "A little bottle of moonpetal draught, glinting in the grass. Somebody dropped this."
        ],
-       "journal": {
-        "new": "I found the draught.",
-        "from": "the draught."
-       }
+       "journal": null
       },
       "3": {
        "pages": [
         "A little brass key, tangled in a magpie's nest. Warm from the sun. Thief of a bird."
        ],
-       "journal": {
-        "new": "I found the key.",
-        "from": "the key."
-       }
+       "journal": null
       }
      }
     }
@@ -461,6 +455,45 @@
      "4": "I have all three of Orwyn's things. He is waiting by the pond."
     }
    },
+   "events": [
+    {
+     "//": "the journal reads as one paragraph that updates as things are found (the author, 9 Dec), not a line per find",
+     "event": "journal",
+     "quest": "lost-things",
+     "when": ["stage:lost-things:2", "used:oak-shield"],
+     "text": "Orwyn's oak shield is back in my hands; the wind had dropped it in the reeds. His moonpetal draught and the little brass key are still out there somewhere, and the key was my father's."
+    },
+    {
+     "event": "journal",
+     "quest": "lost-things",
+     "when": ["stage:lost-things:2", "used:moonpetal-bottle"],
+     "text": "I have Orwyn's moonpetal draught, out of the long grass. His oak shield and the little brass key are still lost somewhere in the village, and the key was my father's."
+    },
+    {
+     "event": "journal",
+     "quest": "lost-things",
+     "when": ["stage:lost-things:2", "used:brass-key-nest"],
+     "text": "I have the little brass key, my father's key, back from a magpie's nest. Orwyn's oak shield and his moonpetal draught are still out there."
+    },
+    {
+     "event": "journal",
+     "quest": "lost-things",
+     "when": ["stage:lost-things:3", "not:used:brass-key-nest"],
+     "text": "The shield and the draught are found. Only the little brass key is still missing, and it matters most: it was my father's."
+    },
+    {
+     "event": "journal",
+     "quest": "lost-things",
+     "when": ["stage:lost-things:3", "not:used:moonpetal-bottle"],
+     "text": "I have the oak shield and my father's brass key. Only Orwyn's moonpetal draught is still missing, somewhere in the grass."
+    },
+    {
+     "event": "journal",
+     "quest": "lost-things",
+     "when": ["stage:lost-things:3", "not:used:oak-shield"],
+     "text": "I have the moonpetal draught and my father's brass key. Only Orwyn's oak shield is still missing; the wind could have carried it anywhere near the water."
+    }
+   ],
    "generated": [
     {
      "text": "Two more to find.",

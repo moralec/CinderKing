@@ -2089,6 +2089,10 @@ class Emitter:
                 P = f"scenes[{sn}].events[{ei}]"
                 if ev.get("quest") and ev.get("stage") is not None:
                     e = {"when": f"stage:{ev['quest']}:{ev['stage']}", "quest": ev["quest"]}
+                elif ev.get("quest") and ev.get("when") and all(_parses(c) for c in (ev["when"] if isinstance(ev["when"], list) else [ev["when"]])):
+                    # a quest's own page under a finer condition (the author, 9 Dec: the journal "reads like an updated paragraph",
+                    # not "I found this, I found that"): e.g. the stage and which finds are used
+                    e = {"when": ev["when"], "quest": ev["quest"]}
                 elif _parses(ev.get("when")):
                     e = {"when": ev["when"]}
                 else:

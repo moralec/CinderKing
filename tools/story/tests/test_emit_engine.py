@@ -226,7 +226,8 @@ class Pack(unittest.TestCase):
             self.assertEqual((found["do"][0]["who"], found["do"][0]["mood"]), ("rowan", "calm"))
             steps = [d for d in found["do"] if "say" not in d]
             self.assertEqual(steps[0], {"quest": "lost-things", "to": "advance"})
-            self.assertEqual(steps[1]["quest"], "lost-things")
+            # no "I found ..." note any more: the journal's own paragraph updates (the author, 9 Dec)
+            self.assertFalse(any("note" in d for d in steps))
             # not there before Orwyn asks (the author, 29 Nov: "The things should appear only after you talk to Orwyn")
             self.assertIn("stage:lost-things:1-3", th["show"])
             self.assertEqual(len(th["says"]), 1)
@@ -447,7 +448,12 @@ class Pack(unittest.TestCase):
         for tid in ("brass-key-nest", "oak-shield", "moonpetal-bottle"):
             said.append(r.press_thing(tid)[-1])
         self.assertEqual(said, ["Two more to find.", "One more to find.", "That is all three."])
-        self.assertEqual(r.state["notes"]["lost-things"], ["I found the key.", "I found the shield.", "I found the draught."])
+        self.assertNotIn("lost-things", r.state["notes"])          # one updating paragraph, no line per find (the author, 9 Dec)
+        jl = [e for e in self.pack["journal"] if e.get("quest") == "lost-things"]
+        self.assertIn({"when": ["stage:lost-things:2", "used:oak-shield"], "quest": "lost-things",
+                       "text": "Orwyn's oak shield is back in my hands; the wind had dropped it in the reeds. His moonpetal draught and the "
+                               "little brass key are still out there somewhere, and the key was my father's."}, jl)
+        self.assertEqual(sum(1 for e in jl if isinstance(e["when"], list)), 6)
         self.assertEqual(r.press_thing("oak-shield"), [])        # used: never answers again
         self.assertEqual(r.journal_now(), "I have all three of Orwyn's things. He is waiting by the pond.")
         r.talk("orwyn")

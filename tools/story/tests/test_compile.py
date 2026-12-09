@@ -60,7 +60,9 @@ class Sheet(unittest.TestCase):
 
     def test_new_text_is_listed(self):
         c = self.compile()
-        self.assertIn(("scenes[2].quests.lost-things.steps.3.journal", "I found the key.", "the key."), c.new)
+        # the finds' journal is quoted from the script now (one updating paragraph, the author, 9 Dec), not new text
+        self.assertIn("The shield and the draught are found. Only the little brass key is still missing, and it matters most: it was my father's.",
+                      {t for _, t, _ in c.quotes})
         self.assertIn(("scenes[3].people.elder-maren.lines[0].lines[0]", "So your father's things have come to you. Well. Well, well.", None), c.new)
 
     def test_the_strings_from_the_old_game_are_quotes(self):
@@ -74,9 +76,9 @@ class Sheet(unittest.TestCase):
 
     def test_a_new_from_must_quote_the_script(self):
         sh = copy.deepcopy(self.sheet)
-        self.scene(sh, 2)["quests"]["lost-things"]["steps"]["3"]["journal"]["from"] = "the keys."
+        self.scene(sh, 2)["quests"]["lost-things"]["steps"]["2"]["log"]["from"] = "the keys."
         c = self.compile(sh)
-        self.assertTrue(any(e.startswith('scenes[2].quests.lost-things.steps.3.journal.from: "the keys." is not in the script')
+        self.assertTrue(any(e.startswith('scenes[2].quests.lost-things.steps.2.log.from: "the keys." is not in the script')
                             for e in c.errors), c.errors)
 
     def test_unplaced_speech_fails(self):
