@@ -2082,5 +2082,21 @@
   "retries": 0,
   "stop_on_fail": true,
   "start_dir": "/home/moralec/Work/CinderKing/engine"
+ },
+ {
+  "round": "V2BW",
+  "folder": "v2-boundary-word",
+  "steps": [
+   992
+  ],
+  "needs": [
+   "V2MR"
+  ],
+  "check": "node plans/v2-boundary-word/tests/step-992.mjs",
+  "cap": 30,
+  "theme": "engine-v2 card V2BW: no hero name in the arena.space message (lift.boundary, 9 Dec; light)",
+  "retries": 0,
+  "stop_on_fail": true,
+  "start_dir": "/home/moralec/Work/CinderKing/engine"
  }
 ]
