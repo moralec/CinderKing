@@ -2114,5 +2114,22 @@
   "retries": 0,
   "stop_on_fail": true,
   "start_dir": "/home/moralec/Work/CinderKing/engine"
+ },
+ {
+  "round": "V2RD",
+  "folder": "v2-arena-reach",
+  "steps": [
+   994,
+   995
+  ],
+  "needs": [
+   "V2HL"
+  ],
+  "check": "node plans/v2-arena-reach/tests/step-995.mjs",
+  "cap": 40,
+  "theme": "engine-v2 card V2RD: a strike lands only in reach, for both; Y rolls Rowan away (addendum F, approved 9 Dec)",
+  "retries": 0,
+  "stop_on_fail": true,
+  "start_dir": "/home/moralec/Work/CinderKing/engine"
  }
 ]

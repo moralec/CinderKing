@@ -28,7 +28,7 @@ try {
     const ar = Ar.createArena(e);
     const ended = ar.open(spec(e, 'rat', { dice: loaded(20) })); await flush();
     const near = () => { const v = ar.view(); return v.foe.x - v.hero.x > 31 ? 1 : 0; };
-    for (let n = 0; n < 900 && !ar.view().over; n++) ar.stepN(1, { dx: near(), a: true });
+    for (let n = 0; n < 900 && !ar.view().over; n++) ar.stepN(1, { dx: near(), a: ar.view().foe.state !== 'recover' });
     must(ar.view().over === 'won', 'set-up: won'); await ended;
     return { e, L, hc, audio, fx, shows, ar };
   }
@@ -109,7 +109,7 @@ try {
     ar.open(spec(e, 'giant-rat', { dice: loaded(14) })); await flush();
     const near = () => { const v = ar.view(); return v.foe.x - v.hero.x > 31 ? 1 : 0; };
     let n0 = -1;
-    for (let n = 0; n < 900 && n0 < 0; n++) { const ev = ar.stepN(1, { dx: near(), a: true }); if (ev.some((x) => x.kind === 'roll' && x.by === 'hero')) n0 = n; }
+    for (let n = 0; n < 900 && n0 < 0; n++) { const ev = ar.stepN(1, { dx: near(), a: ar.view().foe.state !== 'recover' }); if (ev.some((x) => x.kind === 'roll' && x.by === 'hero')) n0 = n; }
     must(n0 >= 0, 'set-up: Rowan rolls');
     const len = Math.round(1.55 * 60), want = beats || { land: 0.35, bonus: 0.5, total: 0.65, word: 0.8 };
     const at = {}; const has = (str) => e.text.live().some((h) => h.visible && h.str === str);

@@ -168,7 +168,7 @@ export async function playPrologue(t, D, { wait, shared, args = {}, out }) {
           const r = await t.ev(`(() => { const G = window.__game, v = G.battle.arena; if (!v || v.over) return 'over';
             const ex = v.foe.x - v.hero.x, ey = v.foe.y - v.hero.y, near = Math.abs(ex) <= ${reach} - 4 && Math.abs(ey) <= 8;
             const dx = Math.abs(ex) > ${reach} - 8 ? Math.sign(ex) : 0, dy = Math.abs(ey) > 4 ? Math.sign(ey) : 0;
-            try { const o = G.actions.arenaStep(near ? 3 : 2, near ? { a: true } : { dx, dy }); return o.ok ? 'ok' : o.why; } catch (e) { return String(e.message || e); } })()`);
+            try { const o = G.actions.arenaStep(near ? 3 : 2, near ? { a: v.foe.state !== 'recover' } : { dx, dy }); return o.ok ? 'ok' : o.why; } catch (e) { return String(e.message || e); } })()`);
           if (r === 'over') break;
           if (r !== 'ok') { if (await t.ev('!!window.__game.dialogueOpen')) await t.A(150); else await sleep(100); } }
         for (let i = 0; i < 60 && (await t.ev('window.__game.battle.active || !!window.__game.dialogueOpen')); i++) await t.A(150);

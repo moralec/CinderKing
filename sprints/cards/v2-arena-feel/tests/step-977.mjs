@@ -37,7 +37,7 @@ try {
   }
   const near = (o) => { const v = o.ar.view(); return v.foe.x - v.hero.x > 31 ? 1 : 0; };
   async function heroRoll(o) {   // walk up and swing until Rowan's roll; its events
-    for (let n = 0; n < 900; n++) { const ev = o.ar.stepN(1, { dx: near(o), a: true }); const r = ev.find((x) => x.kind === 'roll' && x.by === 'hero'); if (r) return r; }
+    for (let n = 0; n < 900; n++) { const ev = o.ar.stepN(1, { dx: near(o), a: o.ar.view().foe.state !== 'recover' }); const r = ev.find((x) => x.kind === 'roll' && x.by === 'hero'); if (r) return r; }
     return null;
   }
   const texts = (o, pred) => o.e.text.live().filter((h) => h.visible && pred(h));
@@ -51,6 +51,8 @@ try {
     must(o.audio.includes('s-dice'), `his roll: the dice sound (heard ${J(o.audio)})`);
     o.ar.stepN(25);
     must(o.audio.includes(r.crit ? 's-crit' : r.hit ? 's-hit' : 's-miss'), `the word's moment: its sound (heard ${J(o.audio)})`);
+    // addendum F: wait for a moment the rules allow a pause (no tell, no hold)
+    for (let n = 0; n < 300 && !o.ar.view().canPause; n++) o.ar.stepN(1);
     const before = o.audio.length; o.ar.stepN(1, { drink: POT });
     must(o.audio.slice(before).includes('s-drink'), `a draught: the drink sound (heard ${J(o.audio.slice(before))})`);
     o.ar.close();
@@ -174,7 +176,7 @@ try {
     // a critical that ends the fight: the shake stops with it, the picture back in its place
     const o = await open({ hold: 1.1, d20s: [20], foe: 'rat', fields: { roll: { at: [-25, 10], scale: 2, picture: PIC }, word: { at: [160, 30], scale: 5, life: 0.7 }, shake: { px: 3, time: 0.3 } } });
     const pic = o.e.draw.live().find((h) => h.kind === 'image'), p0 = [pic.x, pic.y];
-    for (let n = 0; n < 900 && !o.ar.view().over; n++) o.ar.stepN(1, { dx: near(o), a: true });
+    for (let n = 0; n < 900 && !o.ar.view().over; n++) o.ar.stepN(1, { dx: near(o), a: o.ar.view().foe.state !== 'recover' });
     must(o.ar.view().over === 'won', 'set-up: a critical wins');
     must(pic.x === p0[0] && pic.y === p0[1], `the fight over: the picture back in its place (got ${pic.x}, ${pic.y})`);
     o.ar.close();
@@ -204,7 +206,7 @@ try {
   {
     const o = await open({ d20s: [20, 20, 20], fields: { sounds: SOUNDS, win: WIN }, foe: 'rat' });
     const shows = []; o.e.gains = { show: (list, opts) => shows.push({ list, opts, at: o.hc.now() }) };
-    for (let n = 0; n < 900 && !o.ar.view().over; n++) o.ar.stepN(1, { dx: near(o), a: true });
+    for (let n = 0; n < 900 && !o.ar.view().over; n++) o.ar.stepN(1, { dx: near(o), a: o.ar.view().foe.state !== 'recover' });
     must(o.ar.view().over === 'won', 'set-up: won');
     const res = await o.ended; must(res === 'won', 'open() resolves won as before');
     const foe = o.e.draw.live().find((h) => h.kind === 'sprite' && h !== o.e.draw.live().find((x) => x.kind === 'sprite'));
@@ -235,7 +237,7 @@ try {
   }
   {
     const o = await open({ fields: { sounds: SOUNDS }, foe: 'rat', d20s: [20, 20, 20] });
-    for (let n = 0; n < 900 && !o.ar.view().over; n++) o.ar.stepN(1, { dx: near(o), a: true });
+    for (let n = 0; n < 900 && !o.ar.view().over; n++) o.ar.stepN(1, { dx: near(o), a: o.ar.view().foe.state !== 'recover' });
     must(await o.ar.reward([{ kind: 'xp', n: 5 }]) === false, 'no arena.win: false at once');
     o.ar.close();
   }
