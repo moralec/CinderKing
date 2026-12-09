@@ -1,6 +1,7 @@
 {
  "game": 1,
  "title": "Ashes of Aldermoor",
+ "battle": "arena",
  "save": 3,
  "save_key": "cinderking.save",
  "start": {
