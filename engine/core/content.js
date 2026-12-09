@@ -383,7 +383,17 @@ function _checkArenaLayout(layouts, file, audio, texts) {
       rect(P.panel, `arena.panels.${side}.panel`);
       spot(P.name, `arena.panels.${side}.name`);
       if (side === 'hero') spot(P.hp, 'arena.panels.hero.hp');
+      else if (P.hp !== undefined) spot(P.hp, 'arena.panels.foe.hp');
+      if (P.dmg !== undefined) spot(P.dmg, `arena.panels.${side}.dmg`);
     }
+  }
+  // play notes 9 Dec #8: the damage number under the panel of whoever is hit
+  if (L.dmg !== undefined) {
+    object(L.dmg, 'arena.dmg');
+    whole(L.dmg.scale, 'arena.dmg.scale', 1, 4);
+    secs(L.dmg.life, 'arena.dmg.life', 0.01);
+    whole(L.dmg.drop, 'arena.dmg.drop', 0, 32);
+    inks(['dmg', 'dmg_hero', 'crit', 'edge'], 'dmg');
   }
 }
 
