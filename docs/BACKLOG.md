@@ -1,97 +1,66 @@
-# CinderKing backlog (rewritten 30 Nov, end of session)
+# CinderKing backlog (rewritten 10 Dec, end of the 9 Dec session)
 
-What happens next, in order. Each line says who does it and what it waits on. Standing rules are in CLAUDE.md and memory; the
-author's approvals are quoted in the card overviews and PROVENANCE.md.
+What comes next, in order. Each line says who does it and what it waits on. Standing rules are in CLAUDE.md and memory; the
+author's approvals are quoted in the card overviews, PROVENANCE.md and the play notes. The 30 Nov backlog is in git history.
 
-## 1. Now: the engine rework (Solarus and Tuxemon are the North Star)
+## Where things stand (10 Dec)
 
-- **Half 1 (lift the engine): done and merged into `main` on 1 Dec**, after the author's handheld test ("everything works").
-  The hero's name and the save name come from the game's data (cards V2NA, V2NW, V2NR, V2NS); `game-v2/build.mjs` builds the
-  engine with any game folder; the sample game (Tamsin, `game-v2/test/sample-game/`) plays to its end on the RG40XXV. Design
-  docs/designs/engine-rework/, record docs/design-records/engine-rework.md.
-- **Half 2 (the compiler for any game): done and merged into `main` on 1 Dec** (merge 2), after the author's handheld test of
-  both games. The compiler reads only the repository (no old build), keeps fixed ids, compiles any chapter (each later pack
-  starts with its `begins` flag; card V2LP makes later packs answer first), has no game names in it, reads one schema file
-  (`game-v2/core/schema.json`) and thing kinds. The sample game is compiled from its own sources, on its own coast maps
-  ($0.27). Record docs/design-records/compiler-any-game.md. Not done: the stretch (page fit), left optional.
-- **Next: the second refactor, in small steps** (the author, 1 Dec: "split the second refactor into smaller chunks"). Each
-  step: a short design of its own and the author's yes, its own branch, the tests, a handheld test (optional for steps that
-  change nothing on screen), merge into `main`, then the next. **R1 to R3 start in a new session.**
+- Branch `prologue-polish`, last commit cacbd57. **38 commits since the last push (655c537): not pushed.** Ask before pushing.
+- Test site https://aoa.ag-insights.co.uk deployed 9 Dec late at a2a8835. cacbd57 (unreachable squares closed) is not on it yet;
+  nothing visible changes, so it can wait for the next deploy. Ask before each deploy.
+- Handheld: cacbd57 installed (backup game.bak-9dec-f); the Ports list shows the box cover (the author's pick).
+- Runner: **stopped** (`localai-coding-sprints`). localAI holds all three GPUs for its big-MoE night, with no end time.
 
-  | Step | What | Changes the screen? | Size |
-  |---|---|---|---|
-  | R1 | CinderKing's data, maps and art move into a game folder of their own, as the sample game's are (a move, no behaviour change); do it before Chapter 1 so its files land in the right place | no | ~0.5 session |
-  | R1b | Rename the engine folder (`game-v2/` → a name the author picks, `engine/` the plain choice) and lift the sample game beside CinderKing (`game-v2/test/sample-game/` → its own top-level folder): one engine, one folder per game. Touches outside the repo (the handheld port's build path, the sprint runner's `start_dir`), so it is a step of its own, right after R1 (the author, 1 Dec) | no | ~0.5 |
-  | R2 | The engine checks a game's data against `game-v2/core/schema.json` when it loads (warnings first) | no | ~0.5 |
-  | R3 | Doors and exits with conditions in the map data ("opens only after X"), no code | a little | ~0.5 |
-  | R4a | Behaviours as pieces: containers (barrels, crates, chests) | yes | ~1 |
-  | R4b | Behaviours as pieces: people (walk, face, talk) | yes | ~1 |
-  | R5 | The sample game's second chapter, using R3 and R4: the chapter hand-over proven on another game | sample only | ~0.5 |
+## 1. Next session, first
 
-  Copy Solarus and Tuxemon in each step (memory: north-star engines). Steps after R1 may be slotted between chapters.
-- **Optional: the text-fitting check** (Half 2's stretch, ~0.5 session): the compiler learns the new game's box and page
-  sizes, so overlong lines are caught at build time instead of on the handheld; most useful once Chapter 1's text is written.
-- **Chapter 1** (new session, beat sheet first; chapter process): after R1, so its files go straight into CinderKing's own folder.
-- Small: `core/cond.js:75` compares with `[]` (always false; esbuild warns): a one-line card.
+1. **Restart the runner for the narrator card V2CV** (play notes 9 Dec #1), once the GPUs are free (read :9980/gpu-queue/status).
+   V2DC was done by hand (690ad30) and has no DONE marker in localAI's runner. Make sure the runner won't pick V2DC again: the
+   queue entry says `done_by_hand`, but feed_chunks only skips a card with a DONE/SKIPPED marker (bench/q1/runs/CODING-V2DC-*).
+   That folder is localAI's: ask localAI through its inbox, or ask the author. Then start the runner, land V2CV
+   (sprints/v2pipe.sh V2CV v2-cover-voice) and check the suite.
+2. **After V2CV lands:** wire covers.json `voice`/`music` (the clips are already in the game data), listen in the browser, then
+   send the author a clip of the Chapter 1 opening ("At first light...") and of the new damage bar.
+3. **Push** the 38+ commits, on the author's go.
 
-## 2. Done this session (30 Nov), for the record
+## 2. Waiting on the author
 
-- Cards landed: V2CP (Controls page), V2VS (storm-night vista), V2GS (pop-ups stack per column), V2MP (map patches: the east
-  gate drawn open while the road is), V2FX (XP for the first talk with each person and first look at each thing; step 916, a
-  guard for maps without patches). `game.json` `xp_first` = person 5, thing 2.
-- Orwyn's four books: Night Watch 8 chapters, Herbs 8 plates, Charts 6 charts, Grammar a rune page; 17 woodcut pictures
-  ($1.145, Gemini) in assets/books and dev/book-pics.
-- The handheld (ANBERNIC RG40XXV, Knulli): the v2 bundle runs in Powerboat at 60 fps. Port in
-  `~/Work/powerboat-test/portmaster-v2/`; deploy notes in memory (rg40xxv-device). Fixed: doubled presses (gptokeyb now maps
-  buttons to unused F-keys and stays only for Select + Start), the FPS counter is off, Quit on the Start menu (handheld only:
-  main.js, `texts.quit`), the Ports list entry with name, cover, screenshot and description.
+- **7 Dec #5: quest-giver voices** ("Rowan, help me"): help lines were made 9 Dec, two takes each. They wait on his words and
+  picks; wiring them is small once picked.
+- **The four Brindlemere buildings with a door but no inside:** Old Hollis's hut (7,31), the beekeeper's cottage (13,14), the
+  barn (7,8) and the watermill (19,40). Proposal: real rooms for Hollis's hut and the beekeeper's (people already point at them,
+  ~$0.15 each, the Hale's-hut recipe), and a locked line for the barn and mill. The doors do nothing today, which reads as a bug.
+- **The ruined chapel's doorway** (Thornwood 58,20): open the inside, or keep it shut? Squares from 58,19 up are solid.
+- **Brindlemere 43-46,9:** he marked them open, but they already were. If Rowan still can't walk there, the wheat look on 44,9
+  is the likely cause: move it one square.
 
-## 3. Waiting on the author
+## 3. Art still standing in (PROVENANCE.md, STAND-IN rows)
 
-| # | Item | Notes |
-|---|---|---|
-| 3.1 | The handheld test | one row per press; A and B the right way round (`POWERBOAT_PAD_DEBUG=1` writes the pad in cinderking/log.txt; turn it off after); Start → Quit; the cover in Ports (may need Update gamelists) |
-| 3.2 | The play-through of the finished Prologue | served at http://100.118.247.99:9988/ (no-cache server in the scratchpad), or on the handheld |
-| 3.3 | Push engine-v2 to the public repo | **only with the author's go**, after the Prologue is done |
-| 3.4 | More vistas | if the storm night plays well ("if we are happy we do more"); at most 2-3 per chapter |
-| 3.5 | Rowan sitting / lying for the night | `pose "sit"` has no picture (data-check gap) |
+Use the 9 Dec people recipe (memory: art pipeline): Nano Banana through OpenRouter, the face with Rowan, Orwyn and Pella as style
+references, and the walk sheet with Orwyn's sheet as the layout plus the new face, cut by cut48.py. Show prices and picks first.
 
-## 4. Small things for Claude or Qwen
+- **Old Hollis:** walk sheet and face (one mood only). He's in the Prologue, so this is the most visible one.
+- **The Gravecaller:** face, map sprite and foe picture (a recoloured cultist today).
+- **Heather** (Elin's grave) and the two keepsake pictures that Chapter 1's side missions reuse.
 
-- core/cond.js:75 `when === []` is always false (esbuild warns): a one-step Qwen card.
-- Powerboat launcher: remove `POWERBOAT_PAD_DEBUG=1` once A/B is confirmed.
+## 4. Chapter 1 (the pilot; memory: chapter process)
 
-## 5. Before Chapter 1
+- The 9 Dec round of Chapter 1 notes is done (1-9 to 1-14: cover line, Hale's hut, replies once, Rowan's looks box, Tobin and
+  Hale art). The author plays it next on the test site or the handheld: expect a new notes round.
+- Thornwood: 225 squares opened from his walk-map marks; Rowan walks behind the lodge roof, tower and chapel wall. Recheck the
+  walk map after his next play (http://100.118.247.99:9988/walk-map/, rebuilt by tools/maps/walkmap_build.py).
+- `tools/maps/reach_check.py <chapter>` is the check that everything a chapter places can be reached; run it after any map or
+  placement change. Every map now has no unreachable walkable squares.
+- Open story questions S2 (where the star-iron comes from) and S3 (where the other two blade pieces are) block Chapters 4-5 only.
 
-1. The pack refactor (one pack per chapter).
-2. Chapter 1, layer by layer, beat sheet first, in a new session.
+## 5. Set aside by the author (don't start without him)
 
-## 6. Housekeeping
+- 7 Dec #8: the arena's red "!" warning design ("8 we can ignore for now").
+- 7 Dec #9: simpler arena backgrounds ("and 9 also").
 
-- localAI's answers on calling the GPU door and the sprint runner are in INBOX.md (20261130T133312Z-6e21d819). Until a skill exists:
-  read `GET http://100.118.247.99:9980/gpu-queue/status`; never `gpu-lease <word>`; start the runner only when it is inactive and
-  bench/q1/runs/CODING-R4F4-STOP is absent; never touch DONE markers.
-- Card round names and folders must be new: check `bench/q1/runs/CODING-<R>-DONE` and `sprints/cards/<folder>` first.
-- The updates page for the author: https://claude.ai/artifact/WZRCyou9nXuRrqXnkreEiK (scratchpad/updates/index.html).
+## 6. Known gaps to keep in mind
 
-## 7. Future improvements (engine; every chapter gains)
-
-- **Battle music** (the author, 5 Dec: "Battle music engine we need to put in the backlog as a future improvement as it affects all
-  chapters"). Today a fight leaves the map's tune playing (engine/audio.js: one tune at a time, chosen by the map's sound table;
-  docs/designs/music/DESIGN.md: "Fights leave the tune as it is"), so the Gravecaller is fought to drips and the backwards bell.
-  Wanted: a fight tune that starts as the battle opens, fades back to the map's tune (or its loop) when it ends, and a boss's own
-  tune; chosen in data (e.g. `battle.json` or the encounter: `music: <id>`, a boss's `music`), no game names in the engine.
-  Copy Pokémon's battle theme switch and Solarus's `sol.audio.play_music` (carry on, not restart). Also: hit and miss sounds
-  (no battle sound exists today). A Qwen card, with a short design and the author's yes; then the tunes picked per chapter.
-- **Action battles: a Zelda-style one-against-one arena** (the author, 5 Dec, after playing the mock-up
-  https://claude.ai/artifact/1mTCtT38ZaAEUzGWUCRJMa: "Omg this is so much fun. I love it. Let's design it properly and make it
-  part of the engine"). It replaces the menu battle: Rowan walks, swings (A) and opens the options with B (Item, Run); no dodge; foes show a tell before they strike;
-  every blow that lands rolls a d20 against AC, shown as a die over the target with one word (Hit!, Miss!, Critical!). Being
-  designed now: docs/design-records/action-battle.md (design-first), then a Qwen card. Copies Solarus (hero states, sword,
-  enemy attack consequences, knockback, invulnerable blink).
-- **The map on X, in two zooms** (the author, 5 Dec: "backlog for an x to open the map in two zooms. Again like Zelda in game
-  out colour"). X opens a full-screen map, as in Zelda's map screen: one zoom shows the area Rowan is in, the other the whole
-  world (the 6 x 6 world painting, story/WORLD-ROADS.md), with Rowan's place marked; areas not yet visited dark or uncoloured,
-  visited ones in colour, the rest grey; mock-up approved 6 Dec: https://claude.ai/artifact/3g58oo95aBHL8d9MwiUHnG. B closes it. Engine: a map page drawn from data
-  (world.json's grid, each map's own picture shrunk), no game names in the engine; copy Zelda: A Link to the Past's map screen
-  and Solarus's pause-menu map (sol pause_submenu map). A Qwen card, with a short design and the author's yes.
+- The kie.ai key refuses this machine (its IP list). Image work goes through OpenRouter (art/machine/paint_room.py `call`).
+- The Prologue compiles with 6 gaps: pose "sit" has no picture in cast.json. These are old and harmless, but worth a picture
+  some day.
+- The shop test `ui.shop.buy` showed as "waiting" in the last run; story.play.P (which talks across both counters) passed.
+  Run the shop tests once after the closed counter rows.
