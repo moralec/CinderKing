@@ -80,7 +80,7 @@ export async function walkTo(t, D, x, y, { avoid = [], bumps = 10 } = {}) {
     for (let i = 0; i < 6 && (await t.ev('!!window.__game.dialogueOpen')) && heroSays(D, await box(t)); i++) { await t.A(150); await idle(t, 3000); }
     if (interrupt && (await t.ev('!!window.__game.dialogueOpen')) && (await interrupt())) { await idle(t, 4000); continue; }
     const fightOut = fightOuts.get(t);
-    if (fightOut && (await t.ev('window.__game.mode === "battle"'))) { if (!(await fightOut())) return { ok: false, why: `a fight that began at ${p.x},${p.y} on ${p.map} did not end`, steps };
+    if (fightOut && (await t.ev('window.__game.battle.active'))) { if (!(await fightOut())) return { ok: false, why: `a fight that began at ${p.x},${p.y} on ${p.map} did not end`, steps };
       for (let i = 0; i < 8 && (await t.ev('!!window.__game.dialogueOpen')); i++) await t.A(150); await idle(t, 4000); continue; }
     if (p.x === x && p.y === y) return { ok: true, steps };
     const path = findPath(G, p, { x, y }, block);

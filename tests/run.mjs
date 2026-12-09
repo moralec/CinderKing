@@ -103,9 +103,25 @@ for (let grew = true; grew;) { grew = false; for (const x of [...chosen]) if (x.
 chosen.sort((a, b) => tests.indexOf(a) - tests.indexOf(b));
 
 const results = [], status = {};
-let session = null;
-const lazy = { // a browser only when a test opens the page; a new one after a test that hung
-  async get() { if (!session) session = V2 ? await Session.start(GAME, { v2: true, page: PAGE, overlay: OVERLAY, data: ctx.data, content: CONTENT }) : await Session.start(GAME); return session; },
+let session = null, sessionFight = null;
+// A test may ask for the menu fight (opts.fight: 'menu'): CinderKing fights in the arena (game.json "battle": "arena", restored 9 Dec),
+// and the engine reads that once at start-up, so those tests get a session of their own whose data/game.json says "menu". The menu
+// fight stays the engine's other kind (systems/battle.js), and its tests keep checking it on CinderKing's foes and data.
+const MENU_OVERLAY = (() => {
+  if (!V2) return null;
+  const g = JSON.parse(fs.readFileSync(path.join(CONTENT, 'data', 'game.json'), 'utf8'));
+  if ((g.battle || 'menu') === 'menu') return null;
+  const f = path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'ck-menu-fight-')), 'game.json');
+  fs.writeFileSync(f, JSON.stringify(Object.assign({}, g, { battle: 'menu' }), null, 1));
+  return Object.assign({}, OVERLAY, { '/data/game.json': f });
+})();
+const lazy = { // a browser only when a test opens the page; a new one after a test that hung, or when the fight kind changes
+  async get(fight = null) {
+    const want = fight === 'menu' && MENU_OVERLAY ? 'menu' : null;
+    if (session && sessionFight !== want) await lazy.drop();
+    if (!session) { sessionFight = want;
+      session = V2 ? await Session.start(GAME, { v2: true, page: PAGE, overlay: want ? MENU_OVERLAY : OVERLAY, data: ctx.data, content: CONTENT }) : await Session.start(GAME); }
+    return session; },
   async drop() { if (session) { const s = session; session = null; await s.close().catch(() => {}); } },
 };
 const PLAIN = { page: null, newErrors: () => [], t: { notes: [], data: {}, must(c, m) { if (!c) throw new Error(m); }, note(s) { this.notes.push(String(s)); } } };   // for tests that read files only
@@ -139,7 +155,7 @@ for (const x of chosen) {
   else if (st && missingCaps(st).length) { r.status = 'WAIT'; r.note = `until ${st.until || '?'} (needs ${missingCaps(st).join(', ')})`; }
   else if (x.opts.needs && status[x.opts.needs] !== 'PASS') { r.status = V2 && status[x.opts.needs] === 'WAIT' ? 'WAIT' : 'SKIP'; r.note = `needs ${x.opts.needs} (${status[x.opts.needs] || 'not run'})`; }
   else {
-    const s = x.opts.browser === false ? PLAIN : await lazy.get().catch((e) => { r.status = 'FAIL'; r.error = 'browser: ' + first(e); return null; });
+    const s = x.opts.browser === false ? PLAIN : await lazy.get(x.opts.fight).catch((e) => { r.status = 'FAIL'; r.error = 'browser: ' + first(e); return null; });
     if (s) {
       const t = s.t; t.notes = []; t.data = {}; s.newErrors();
       let timer;
