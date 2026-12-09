@@ -9,7 +9,7 @@ its paragraphs, one per blank-line-separated block. Lines in *italics* and `---`
 - id: book-hearth
 - title: The Hearth Book
 - note: Sayings of Mother Hesk, the Hearth. Every house in the village has a copy.
-- status: approved 2026-11-26 (BOOKS.md: "approved 26 Nov, plain: the lore stands apart from the story"); "the book says" dropped 29 Nov ("Keep both")
+- status: approved 2026-11-26 (BOOKS.md: "approved 26 Nov, plain: the lore stands apart from the story"); "the book says" dropped 29 Nov ("Keep both"); chapters 4-8 added 9 Dec (the author: "is too short" ... "lets do the book now")
 
 ---
 
@@ -24,3 +24,39 @@ In autumn, when the harvest is in, every village lights a candle for its dead. I
 ## 3. The Bell of Thornwood
 
 In the old graveyard of Thornwood hangs a bell that came out of a great burning long ago. Once a year, on the Day of the Dead, its keeper rings it at dusk, so that those who died in the fire stay asleep.
+
+## 4. The Fire on the Hearth
+
+A house is as old as its fire. Bank it with ash at night, and wake it from the same coals in the morning. A fire that goes out is a house that has forgotten something.
+
+When a family moves, the mother carries a live coal to the new hearth in a clay pot. Only then is it a home and not a house.
+
+## 5. The Harvest Home
+
+When the last cart comes in, the last sheaf is not threshed. It is plaited into a little straw woman and hung over the hearth for the winter.
+
+In spring she is taken down and ploughed back into the first furrow, so the field remembers what it gave.
+
+## 6. The Right Words
+
+These are the words for the dead: "Sleep, and be kept. The hearth remembers you."
+
+A priest should say them if one is near. If none is near, anyone may, and should. It is better said badly by a stranger than not said at all.
+
+## 7. What the Hearth Asks
+
+Feed a guest before you ask their name.
+
+Do not let the sun set on a quarrel under one roof.
+
+Bread is broken, never cut, at a table with an empty chair.
+
+What you take from the field, you owe back to it. What you take from the dead, you owe twice.
+
+## 8. For the One Who Is Away
+
+When someone in the house is on the road, set a bowl for them on the shelf each night, and a little of the supper in it.
+
+In the morning it goes to the birds. It is not for the one who is away. It is so the house does not get used to one fewer.
+
+Under the last saying, in a small, neat hand: For Daveth, every night.
