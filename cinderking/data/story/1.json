@@ -2114,6 +2114,63 @@
    ]
   },
   {
+   "id": "tw-chapel-window",
+   "at": "thornwood#chapel-window",
+   "show": "left-for-thornwood",
+   "says": [
+    {
+     "when": "left-for-thornwood",
+     "do": [
+      {
+       "say": [
+        "Three tall windows, and not a scrap of glass left in any of them. The dawn must pour straight in."
+       ],
+       "who": "rowan",
+       "mood": "calm"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tw-chapel-side-window",
+   "at": "thornwood#chapel-side-window",
+   "show": "left-for-thornwood",
+   "says": [
+    {
+     "when": "left-for-thornwood",
+     "do": [
+      {
+       "say": [
+        "This stone's far more worn than the graveyard wall. Folk were praying out here long before Thornwood buried anyone, I'd guess."
+       ],
+       "who": "rowan",
+       "mood": "calm"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tw-chapel-stone",
+   "at": "thornwood#chapel-stone",
+   "show": "left-for-thornwood",
+   "says": [
+    {
+     "when": "left-for-thornwood",
+     "do": [
+      {
+       "say": [
+        "A chip of carved stone, lying in the grass. Whatever it showed once, the rain has worn it smooth."
+       ],
+       "who": "rowan",
+       "mood": "calm"
+      }
+     ]
+    }
+   ]
+  },
+  {
    "id": "hale-hearth",
    "at": "hale-hut#hearth",
    "show": "left-for-thornwood",

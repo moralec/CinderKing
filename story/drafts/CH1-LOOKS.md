@@ -52,6 +52,18 @@ story/CHAPTER-1-SCRIPT.md's looks (Scenes 1, 3, 6, 7, 8). None repeats a line sa
 
 > A chapel with no roof and no name. The ivy holds up what the masons can't any more.
 
+## tw-chapel-window
+
+> Three tall windows, and not a scrap of glass left in any of them. The dawn must pour straight in.
+
+## tw-chapel-side-window
+
+> This stone's far more worn than the graveyard wall. Folk were praying out here long before Thornwood buried anyone, I'd guess.
+
+## tw-chapel-stone
+
+> A chip of carved stone, lying in the grass. Whatever it showed once, the rain has worn it smooth.
+
 ## lodge-hearth
 
 > A low fire, and a pot of something that smells like it was soup yesterday.
