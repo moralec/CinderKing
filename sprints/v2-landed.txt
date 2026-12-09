@@ -102,3 +102,7 @@ v2-boundary-word
 v2-help-line
 v2-arena-reach
 v2-arena-stats
+v2-play-fixes
+v2-arena-damage
+v2-arena-dmgbar
+v2-cond-seen

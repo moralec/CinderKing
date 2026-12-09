@@ -313,6 +313,8 @@ class Compiler:
             book = {"id": b["id"], "title": self.text(b["title"], PB + ".title")}
             if b.get("note"):
                 book["note"] = self.text(b["note"], PB + ".note")
+            if b.get("after"):
+                book["after"] = self.text(b["after"], PB + ".after")
             book["chapters"] = []
             for ci, ch in enumerate(b["chapters"]):
                 PC = f"{PB}.chapters[{ci}]"

@@ -14,7 +14,9 @@
     "His letters stopped in the spring. His old chest sits by your bed, locked.",
     "Orwyn keeps an eye on you. He says your father will be back. He says it every week.",
     "Old Hollis tells of a red dragon that burnt a kingdom long ago. It is only a tale. So everyone says."
-   ]
+   ],
+   "voice": "gpt-audio:sage",
+   "music": "cover-bed-prologue"
   },
   {
    "id": "ch1",
@@ -27,7 +29,9 @@
     "The bell rang three times in the dark, and every door in Brindlemere opened.",
     "It came from the graveyard. Nobody was up there.",
     "At first light Elder Maren sent for you."
-   ]
+   ],
+   "voice": "gpt-audio:sage",
+   "music": "cover-bed-ch1"
   }
  ]
 }

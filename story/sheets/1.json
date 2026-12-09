@@ -1128,16 +1128,16 @@
    },
    {
     "map": "thornwood",
-    "music": "morning"
+    "place": "wild"
    },
    {
     "map": "tobin-lodge",
-    "music": "midnight-tale"
+    "place": "home"
    },
    {
     "map": "crypt-f1",
     "when": "not:dead-laid",
-    "music": "ghost-processional"
+    "place": "dark"
    },
    {
     "map": "crypt-f1",
@@ -1146,7 +1146,7 @@
    {
     "map": "catacombs",
     "when": "not:dead-laid",
-    "music": "ghost-processional"
+    "place": "dark"
    },
    {
     "map": "catacombs",

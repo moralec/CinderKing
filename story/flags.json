@@ -594,6 +594,30 @@
     "sheet": "Chapter 1: story/drafts/CH1-TALKS.md, ## reply brother-tobin heather"
    },
    "what": "Rowan told Brother Tobin about the heather on his mother's grave (Chapter 1)"
+  },
+  "after-book-hearth": {
+   "set_by": {
+    "sheet": "P scene 5: the bookshelf, after the Hearth Book is read to its end (its draft's `after`)"
+   },
+   "what": "Rowan has thought of his mother's note after reading the Hearth Book"
+  },
+  "after-book-night-watch": {
+   "set_by": {
+    "sheet": "P library: the shelf orwyn-shelf-west, after the Night Watch of Highmarrow is read to its end (its draft's `after`)"
+   },
+   "what": "Rowan has thought of the notes in other hands after reading the Night Watch of Highmarrow"
+  },
+  "after-book-wreckers-charts": {
+   "set_by": {
+    "sheet": "P library: the shelf orwyn-shelf-east, after the Charts of the Wrecker's Coast is read to its end (its draft's `after`)"
+   },
+   "what": "Rowan has thought of the notes in other hands after reading the Charts of the Wrecker's Coast"
+  },
+  "after-book-dwarven-grammar": {
+   "set_by": {
+    "sheet": "P library: the shelf orwyn-shelf-east, after the Grammar of the Dwarven Tongue is read to its end (its draft's `after`)"
+   },
+   "what": "Rowan has thought of the notes in other hands after reading the Grammar of the Dwarven Tongue"
   }
  }
 }

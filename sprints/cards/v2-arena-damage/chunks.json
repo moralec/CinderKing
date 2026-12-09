@@ -1,0 +1,1 @@
+[{"id":"chunk-998","file":"chunk-998.md","feature":"engine-v2","integration":false,"title":"damage numbers under the panels; the foe HP numbers (play notes 9 Dec #8)","touches":["core/content.js","systems/arena.js"],"test":"node plans/v2-arena-damage/tests/step-998.mjs"}]

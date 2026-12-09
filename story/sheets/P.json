@@ -1522,35 +1522,35 @@
    },
    {
     "map": "brindlemere",
-    "music": "town-streets"
+    "place": "town"
    },
    {
     "map": "brass-kettle",
-    "music": "taverna"
+    "place": "inn"
    },
    {
     "map": "kettle-cellar",
-    "music": "if-my-complaints"
+    "place": "dark"
    },
    {
     "map": "chapel",
-    "music": "the-cloister"
+    "place": "holy"
    },
    {
     "map": "rowan-house",
-    "music": "suonatore-di-liuto"
+    "place": "home"
    },
    {
     "map": "orwyn-house",
-    "music": "classical-medieval-song"
+    "place": "home"
    },
    {
     "map": "maren-cottage",
-    "music": "minstrel-guild"
+    "place": "home"
    },
    {
     "map": "fenn-store",
-    "music": "minstrel-dance"
+    "place": "shop"
    }
   ],
   "doors": {

@@ -2163,5 +2163,51 @@
   "retries": 0,
   "stop_on_fail": true,
   "start_dir": "/home/moralec/Work/CinderKing/engine"
+ },
+ {
+  "round": "V2DN",
+  "folder": "v2-arena-damage",
+  "steps": [
+   998
+  ],
+  "needs": [
+   "V2PN"
+  ],
+  "check": "node plans/v2-arena-damage/tests/step-998.mjs",
+  "cap": 40,
+  "theme": "engine-v2 card V2DN: damage numbers under the panels, the foe's HP numbers (play notes 9 Dec #8)",
+  "retries": 0,
+  "stop_on_fail": true,
+  "start_dir": "/home/moralec/Work/CinderKing/engine"
+ },
+ {
+  "round": "V2DB",
+  "folder": "v2-arena-dmgbar",
+  "steps": [
+   999
+  ],
+  "needs": [
+   "V2DN"
+  ],
+  "check": "node plans/v2-arena-dmgbar/tests/step-999.mjs",
+  "cap": 40,
+  "theme": "engine-v2 card V2DB: the damage number linked with the HP bar (the author: Both)",
+  "retries": 0,
+  "stop_on_fail": true,
+  "start_dir": "/home/moralec/Work/CinderKing/engine"
+ },
+ {
+  "round": "V2SE",
+  "folder": "v2-cond-seen",
+  "steps": [
+   1000
+  ],
+  "needs": [],
+  "check": "node plans/v2-cond-seen/tests/step-1000.mjs",
+  "cap": 40,
+  "theme": "engine-v2 card V2SE: the condition seen:<id> (Rowan thinks after the Hearth Book)",
+  "retries": 0,
+  "stop_on_fail": true,
+  "start_dir": "/home/moralec/Work/CinderKing/engine"
  }
 ]

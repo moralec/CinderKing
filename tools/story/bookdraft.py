@@ -17,7 +17,7 @@ import re
 
 _CHAPTER = re.compile(r'^## (\d+)\. (.+)$')
 _PIC = re.compile(r'^!\[([a-z0-9-]+)\]\([^)]*\)$')
-_FIELD = re.compile(r'^- (id|title|note|status): (.+)$')
+_FIELD = re.compile(r'^- (id|title|note|status|after): (.+)$')
 
 
 class BookDraftError(ValueError):
@@ -86,6 +86,9 @@ def read(path):
     if 'note' in book:
         out['note'] = book['note']
     out['status'] = book['status']
+    # after: what Rowan thinks once, when he closes the shelf having read the book to its end (play notes 9 Dec #4)
+    if 'after' in book:
+        out['after'] = book['after']
     # the key order the sheet's books had: title, paras, pic
     out['chapters'] = [{'title': c['title'], 'paras': c['paras'], **({'pic': c['pic']} if 'pic' in c else {})} for c in chapters]
     out['lines'] = where

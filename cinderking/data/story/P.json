@@ -75,7 +75,11 @@
   "prayed-altar",
   "drew-well",
   "skipped-stone",
-  "chapter-1-done"
+  "chapter-1-done",
+  "after-book-hearth",
+  "after-book-night-watch",
+  "after-book-wreckers-charts",
+  "after-book-dwarven-grammar"
  ],
  "start": [
   {
@@ -2174,6 +2178,24 @@
          "book-hearth"
         ]
        }
+      },
+      {
+       "if": [
+        "seen:book:book-hearth.8",
+        "not:after-book-hearth"
+       ],
+       "do": [
+        {
+         "say": [
+          "Mother's hand. \"For Daveth, every night.\""
+         ],
+         "who": "rowan",
+         "mood": "calm"
+        },
+        {
+         "set-flag": "after-book-hearth"
+        }
+       ]
       }
      ]
     }
@@ -2780,6 +2802,24 @@
          "book-herbs-greenway"
         ]
        }
+      },
+      {
+       "if": [
+        "seen:book:book-night-watch.8",
+        "not:after-book-night-watch"
+       ],
+       "do": [
+        {
+         "say": [
+          "Orwyn's pencil in the margins. \"Always say good evening.\" \"Read them all. Twice.\""
+         ],
+         "who": "rowan",
+         "mood": "calm"
+        },
+        {
+         "set-flag": "after-book-night-watch"
+        }
+       ]
       }
      ]
     }
@@ -2799,6 +2839,42 @@
          "book-dwarven-grammar"
         ]
        }
+      },
+      {
+       "if": [
+        "seen:book:book-wreckers-charts.6",
+        "not:after-book-wreckers-charts"
+       ],
+       "do": [
+        {
+         "say": [
+          "Someone wrote on these charts. \"Pay the harbour-master first.\" And at the empty edge: \"So far.\""
+         ],
+         "who": "rowan",
+         "mood": "calm"
+        },
+        {
+         "set-flag": "after-book-wreckers-charts"
+        }
+       ]
+      },
+      {
+       "if": [
+        "seen:book:book-dwarven-grammar.4",
+        "not:after-book-dwarven-grammar"
+       ],
+       "do": [
+        {
+         "say": [
+          "Orwyn's pencil gives up after one row of runes. \"Got this far.\""
+         ],
+         "who": "rowan",
+         "mood": "calm"
+        },
+        {
+         "set-flag": "after-book-dwarven-grammar"
+        }
+       ]
       }
      ]
     }
@@ -4562,7 +4638,7 @@
   },
   {
    "map": "kettle-cellar",
-   "music": "if-my-complaints"
+   "music": "ghost-processional"
   },
   {
    "map": "chapel",
@@ -4574,15 +4650,15 @@
   },
   {
    "map": "orwyn-house",
-   "music": "classical-medieval-song"
+   "music": "suonatore-di-liuto"
   },
   {
    "map": "maren-cottage",
-   "music": "minstrel-guild"
+   "music": "suonatore-di-liuto"
   },
   {
    "map": "fenn-store",
-   "music": "minstrel-dance"
+   "music": "pippin-the-hunchback"
   }
  ],
  "spoken": {
@@ -5145,8 +5221,7 @@
      "title": "For the One Who Is Away",
      "paras": [
       "When someone in the house is on the road, set a bowl for them on the shelf each night, and a little of the supper in it.",
-      "In the morning it goes to the birds. It is not for the one who is away. It is so the house does not get used to one fewer.",
-      "Under the last saying, in a small, neat hand: For Daveth, every night."
+      "In the morning it goes to the birds. It is not for the one who is away. It is so the house does not get used to one fewer."
      ],
      "pic": {
       "src": "assets/books/hearth-bowl.png",
@@ -5226,8 +5301,7 @@
      "title": "Faces at the Gate",
      "paras": [
       "Look at the boots, then the hands. A carter's boots are mud to the ankle; a carter with clean boots is not a carter.",
-      "Soft hands on a woodcutter, a farmer who cannot name his village, a pilgrim in a hurry: write them down, and say good evening.",
-      "In the margin, in pencil: Always say good evening."
+      "Soft hands on a woodcutter, a farmer who cannot name his village, a pilgrim in a hurry: write them down, and say good evening."
      ],
      "pic": {
       "src": "assets/books/watch-faces.png",
@@ -5239,8 +5313,7 @@
      "title": "The Quiet Post",
      "paras": [
       "The library gate is the quietest post in Highmarrow. Most men ask to be moved within the year.",
-      "The ones who stay learn to hear the building: the stove ticking as it cools, mice in the map room, a page turning where no reader is.",
-      "In the margin, in pencil: Read them all. Twice."
+      "The ones who stay learn to hear the building: the stove ticking as it cools, mice in the map room, a page turning where no reader is."
      ],
      "pic": {
       "src": "assets/books/watch-quiet-post.png",
@@ -5365,8 +5438,7 @@
     {
      "title": "Saltmere Harbour",
      "paras": [
-      "Everything that comes by sea passes Saltmere's counting-house. The Combine counts every ship, every crate and every coin.",
-      "A note in a careful hand: pay the harbour-master first."
+      "Everything that comes by sea passes Saltmere's counting-house. The Combine counts every ship, every crate and every coin."
      ],
      "pic": {
       "src": "assets/books/saltmere-harbour.png",
@@ -5423,7 +5495,7 @@
     {
      "title": "The Open Sea",
      "paras": [
-      "Beyond this line the chart has nothing. A navigator's hand has added: so far."
+      "Beyond this line the chart has nothing."
      ],
      "pic": {
       "src": "assets/books/the-open-sea.png",
@@ -5476,8 +5548,7 @@
     {
      "title": "The Runes",
      "paras": [
-      "Four rows of runes, each with its sound pencilled beside it. The pencil stops after the first row.",
-      "Under the chart, in pencil: Got this far."
+      "Four rows of runes, each with its sound pencilled beside it."
      ],
      "pic": {
       "src": "assets/books/the-runes.png",

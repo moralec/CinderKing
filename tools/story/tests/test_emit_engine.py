@@ -563,7 +563,7 @@ class Pack(unittest.TestCase):
         self.assertEqual(b2[1]["title"], "Reading a Trail")
         # book 3, the Hearth Book: 8 chapters, a picture each (chapters 4-8 added 9 Dec, the author: "is too short"; the pictures the
         # same day, the audit: "go ahead with the book pictures"); the first three
-        # (approved 26 Nov) one paragraph each; the last ends on a line in Elin's hand
+        # (approved 26 Nov) one paragraph each; the last ends on the bowl saying (the line in Elin's hand became Rowan's thought, 9 Dec)
         b3 = bk["list"][2]
         self.assertEqual(len(b3["chapters"]), 8, b3["id"])
         for ch in b3["chapters"]:
@@ -571,7 +571,12 @@ class Pack(unittest.TestCase):
             self.assertTrue(ch["pic"]["src"].startswith("assets/books/hearth-"), ch["title"])
         self.assertTrue(all(len(ch["paras"]) == 1 for ch in b3["chapters"][:3]))
         self.assertEqual(b3["chapters"][5]["title"], "The Right Words")
-        self.assertEqual(b3["chapters"][7]["paras"][-1], "Under the last saying, in a small, neat hand: For Daveth, every night.")
+        self.assertTrue(b3["chapters"][7]["paras"][-1].startswith("In the morning it goes to the birds."))
+        # no note in another hand is left in a book's text (play notes 9 Dec #4: "he comments"; each is the book's `after`)
+        for b in bk["list"]:
+            for ch in b["chapters"]:
+                for para in ch["paras"]:
+                    self.assertNotRegex(para, r"in pencil|in a (small|careful)[a-z, ]* hand|hand has added", (b["id"], para))
         # Orwyn's books 4-7 (the split approved 30 Nov: "that split is srihg"): Night Watch 8 chapters, Herbs 8 plates, Charts 6
         # charts, Grammar 4 (the rune page); a picture for every chapter since 9 Dec (the Night Watch's other 6 and the Grammar's 3).
         # Maren's book 8: three chapters, a picture each
@@ -675,7 +680,16 @@ class Pack(unittest.TestCase):
         self.assertEqual(shelf["at"], "rowan-house#bookshelf")
         ids = [b["id"] for b in self.res["books"]["list"]][:3]     # Rowan's three (Orwyn's are on his shelves, 28 Nov)
         # card V2BR: the reader's own shelf page picks the book; no choice box
-        self.assertEqual(shelf["says"], [{"do": [{"open": "book", "with": {"shelf": ids}}]}])
+        # then the thought after the Hearth Book, once, when its last chapter has been read (play notes 9 Dec #4, card V2SE)
+        self.assertEqual(shelf["says"], [{"do": [{"open": "book", "with": {"shelf": ids}},
+                                                 {"if": ["seen:book:book-hearth.8", "not:after-book-hearth"],
+                                                  "do": [{"say": ['Mother\'s hand. "For Daveth, every night."'], "who": "rowan", "mood": "calm"},
+                                                         {"set-flag": "after-book-hearth"}]}]}])
+        # Orwyn's shelves carry the thoughts of his three books with notes in other hands; Maren's has none
+        afters = {t["id"]: [s["if"][0] for s in t["says"][0]["do"][1:] if "if" in s] for t in self.pack["things"] if t["id"] in ("orwyn-shelf-west", "orwyn-shelf-east", "maren-shelf")}
+        self.assertEqual(afters.get("orwyn-shelf-west"), ["seen:book:book-night-watch.8"])
+        self.assertEqual(afters.get("orwyn-shelf-east"), ["seen:book:book-wreckers-charts.6", "seen:book:book-dwarven-grammar.4"])
+        self.assertEqual(afters.get("maren-shelf"), [])
         p = copy.deepcopy(self.pack)
         next(t for t in p["things"] if t["id"] == "bookshelf")["says"][0]["do"][0]["with"]["shelf"][1] = "book-x"
         errs, _ = EE.validate(p, self.ctx(), self.items)

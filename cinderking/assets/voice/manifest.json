@@ -181,6 +181,87 @@
    "seconds": 3.17,
    "heard": "Yes, yes?",
    "take": "A (picked 9 Dec)"
+  },
+  {
+   "id": "2cee8d5a",
+   "voice": "gpt-audio:sage",
+   "text": "The old folk always warned that this day would come. No one listened.",
+   "what": "narrator cover-prologue",
+   "file": "assets/voice/2cee8d5a.ogg",
+   "seconds": 7.25,
+   "heard": "The old folk always warned that this day would come. No one listened."
+  },
+  {
+   "id": "edda5eb3",
+   "voice": "gpt-audio:sage",
+   "text": "You grew up here, Rowan: a pond, the Brass Kettle, and folk who know your business.",
+   "what": "narrator cover-prologue",
+   "file": "assets/voice/edda5eb3.ogg",
+   "seconds": 8.06,
+   "heard": "You grew up here, Rowan. A pond, the brass kettle, and folk who know your business"
+  },
+  {
+   "id": "74751d15",
+   "voice": "gpt-audio:sage",
+   "text": "Two winters ago the Wardens of the Greenway called your father to the Hollowhorn Hills.",
+   "what": "narrator cover-prologue",
+   "file": "assets/voice/74751d15.ogg",
+   "seconds": 8.05,
+   "heard": "Two winters ago, the wardens of the Greenway called your father to the Hollow Horn Hills."
+  },
+  {
+   "id": "56439eb8",
+   "voice": "gpt-audio:sage",
+   "text": "His letters stopped in the spring. His old chest sits by your bed, locked.",
+   "what": "narrator cover-prologue",
+   "file": "assets/voice/56439eb8.ogg",
+   "seconds": 7.79,
+   "heard": "His letters stopped in the spring His old chest sits by your bed, locked."
+  },
+  {
+   "id": "6bcd5a6b",
+   "voice": "gpt-audio:sage",
+   "text": "Orwyn keeps an eye on you. He says your father will be back. He says it every week.",
+   "what": "narrator cover-prologue",
+   "file": "assets/voice/6bcd5a6b.ogg",
+   "seconds": 8.54,
+   "heard": "Orwin keeps an eye on you He says your father will be back. He says it every week."
+  },
+  {
+   "id": "6be8887f",
+   "voice": "gpt-audio:sage",
+   "text": "Old Hollis tells of a red dragon that burnt a kingdom long ago. It is only a tale. So everyone says.",
+   "what": "narrator cover-prologue",
+   "file": "assets/voice/6be8887f.ogg",
+   "seconds": 11.08,
+   "heard": "Old Hollis tells of a red dragon that burnt a kingdom long ago. It is only a tale. So everyone says."
+  },
+  {
+   "id": "b3bfea6e",
+   "voice": "gpt-audio:sage",
+   "text": "The bell rang three times in the dark, and every door in Brindlemere opened.",
+   "what": "narrator cover-ch1",
+   "file": "assets/voice/b3bfea6e.ogg",
+   "seconds": 8.63,
+   "heard": "The bell rang three times in the dark, and every door in Brindlemere opened"
+  },
+  {
+   "id": "c50fa8b9",
+   "voice": "gpt-audio:sage",
+   "text": "It came from the graveyard. Nobody was up there.",
+   "what": "narrator cover-ch1",
+   "file": "assets/voice/c50fa8b9.ogg",
+   "seconds": 5.79,
+   "heard": "from the graveyard. Nobody was up there."
+  },
+  {
+   "id": "c2c0451f",
+   "voice": "gpt-audio:sage",
+   "text": "At first light Elder Maren sent for you.",
+   "what": "narrator cover-ch1",
+   "file": "assets/voice/c2c0451f.ogg",
+   "seconds": 4.62,
+   "heard": "First Light, Elder Marin sent for you."
   }
  ]
 }

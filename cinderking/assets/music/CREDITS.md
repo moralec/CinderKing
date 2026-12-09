@@ -102,3 +102,22 @@ edit to the music). The originals are not kept in the game's repository: each se
 - Source: https://incompetech.com/music/royalty-free/ (the MP3, downloaded 5 Dec 2026)
 - Licence: CC BY 4.0, https://creativecommons.org/licenses/by/4.0/ ("Virtutes Instrumenti" Kevin MacLeod (incompetech.com), Licensed under Creative Commons: By Attribution 4.0 License)
 - Changed (5 Dec 2026): cut to a 64-second seamless loop (a 25 ms crossfade at the joint), raised 6.1 dB to the Prologue's loudness with a peak limiter, mono, 48 kbps Vorbis. Chapter 1, picked by the author 5 Dec.
+
+## pippin-the-hunchback
+- Title: Pippin the Hunchback
+- Author: Kevin MacLeod (incompetech.com)
+- Source: https://incompetech.com/music/royalty-free/mp3-royaltyfree/Pippin%20the%20Hunchback.mp3
+- Licence: Licensed under Creative Commons: By Attribution 4.0, https://creativecommons.org/licenses/by/4.0/
+- Changed (9 Dec 2026): cut to a 64-second seamless loop from the middle of the piece (a 25 ms crossfade at the joint), mono, 48 kbps Vorbis.
+
+## cover-bed-prologue
+- Title: Heavy Heart
+- Author: Kevin MacLeod (incompetech.com)
+- The same piece and licence as heavy-heart (above): "Heavy Heart" Kevin MacLeod (incompetech.com), Licensed under Creative Commons: By Attribution 4.0 License.
+- Changed (9 Dec 2026): heavy-heart.ogg lowered 11.4 dB, the bed under the Prologue cover's narrator (the author's pick "Music, a touch of room").
+
+## cover-bed-ch1
+- Title: Ghost Processional
+- Author: Kevin MacLeod (incompetech.com)
+- The same piece and licence as ghost-processional (above): "Ghost Processional" Kevin MacLeod (incompetech.com), Licensed under Creative Commons: By Attribution 4.0 License.
+- Changed (9 Dec 2026): ghost-processional.ogg lowered 11.4 dB, the bed under the Chapter 1 cover's narrator.

@@ -8,10 +8,13 @@ secrets, the family "we do not name", or who rang the bell.
 
 Grammar: tools/story/bookdraft.py. Not built until the status reads "approved"; then the lodge's shelf opens it (with Book 10).
 
+*9 Dec (play notes #4, the author: "keep it simple and he comments"): Brother Tobin's entry for Elin stays (a register is for the dead's names); `after` is Rowan's thought once he has read the book to its end.*
+
 - id: book-thornwood-register
 - title: The Thornwood Register
 - note: The graveyard's book of burials, kept by every keeper of Thornwood in turn.
 - status: draft 2026-12-05 (unsupervised; waiting for the author)
+- after: Mother.
 
 ---
 

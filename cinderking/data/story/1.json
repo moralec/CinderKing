@@ -2340,12 +2340,12 @@
   {
    "when": "left-for-thornwood",
    "map": "thornwood",
-   "music": "morning"
+   "music": "midnight-tale"
   },
   {
    "when": "left-for-thornwood",
    "map": "tobin-lodge",
-   "music": "midnight-tale"
+   "music": "suonatore-di-liuto"
   },
   {
    "map": "crypt-f1",

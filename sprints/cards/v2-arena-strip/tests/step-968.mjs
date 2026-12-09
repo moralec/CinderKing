@@ -36,11 +36,13 @@ try {
   must(pics.length === 1 && pics[0].x === 0 && pics[0].y === 30, `the picture is drawn once, at picture_at [0, 30] (got ${J(pics.map((p) => [p.x, p.y]))})`);
   // 2. Rowan and the rat at 2x, their feet on their spots' screen places
   const hero = live().find((d) => d.kind === 'sprite' && d.key === sheet);
-  const hs = L.hero.scale * Z, hx = Math.round(sx(ROOM.hero[0]) - fw * hs / 2), hy = Math.round(sy(ROOM.hero[1] + 6) - feet * hs);
+  // since V2PN (play notes 9 Dec #5) a picture's left edge is kept inside the room as drawn: between at[0] and at[0] + room.w x zoom - width
+  const inRoom = (left, w) => Math.max(STRIP.at[0], Math.min(STRIP.at[0] + ROOM.w * Z - w, left));
+  const hs = L.hero.scale * Z, hx = Math.round(inRoom(sx(ROOM.hero[0]) - fw * hs / 2, fw * hs)), hy = Math.round(sy(ROOM.hero[1] + 6) - feet * hs);
   must(hero && hero.opts.scale === hs, `Rowan drawn at hero.scale x zoom, ${hs} (got ${hero && hero.opts.scale})`);
   must(hero && hero.x === hx && hero.y === hy, `Rowan at ${hx},${hy}: x ${ROOM.hero[0]} and his foot at the screen's y ${sy(ROOM.hero[1] + 6)} (got ${hero && [hero.x, hero.y]})`);
   const rat = C.battle.moves.rat.frames, foe = live().find((d) => d.kind === 'sprite' && d.key === rat.sheet);
-  const fx = Math.round(sx(ROOM.foe[0]) - 32 * Z / 2), fy = Math.round(sy(ROOM.foe[1] + 6) - 32 * Z);
+  const fx = Math.round(inRoom(sx(ROOM.foe[0]) - 32 * Z / 2, 32 * Z)), fy = Math.round(sy(ROOM.foe[1] + 6) - 32 * Z);
   must(foe && foe.opts.scale === Z && foe.x === fx && foe.y === fy, `the rat's frames at 2x, at ${fx},${fy} (got ${foe && J([foe.opts.scale, foe.x, foe.y])})`);
   must(foe && !foe.flipped, 'the rat\'s frames face left and Rowan is on its left: not mirrored');
   // 3. the panels: boxes, the names, Rowan's HP numbers (right-aligned at their spot), drawn before the bars

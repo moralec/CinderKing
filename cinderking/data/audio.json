@@ -32,10 +32,13 @@
   "minstrel-guild": "assets/music/minstrel-guild.ogg",
   "minstrel-dance": "assets/music/minstrel-dance.ogg",
   "heavy-heart": "assets/music/heavy-heart.ogg",
+  "cover-bed-prologue": "assets/music/cover-bed-prologue.ogg",
+  "cover-bed-ch1": "assets/music/cover-bed-ch1.ogg",
   "morning": "assets/music/morning.ogg",
   "ghost-processional": "assets/music/ghost-processional.ogg",
   "midnight-tale": "assets/music/midnight-tale.ogg",
-  "virtutes-instrumenti": "assets/music/virtutes-instrumenti.ogg"
+  "virtutes-instrumenti": "assets/music/virtutes-instrumenti.ogg",
+  "pippin-the-hunchback": "assets/music/pippin-the-hunchback.ogg"
  },
  "title": "a-meeting-in-the-forest",
  "musicVolume": 0.6,
@@ -58,5 +61,14 @@
   "b53830df": "assets/voice/b53830df.ogg",
   "3bfdf1bc": "assets/voice/3bfdf1bc.ogg",
   "3612f49f": "assets/voice/3612f49f.ogg",
-  "54e39326": "assets/voice/54e39326.ogg"
+  "54e39326": "assets/voice/54e39326.ogg",
+  "2cee8d5a": "assets/voice/2cee8d5a.ogg",
+  "edda5eb3": "assets/voice/edda5eb3.ogg",
+  "74751d15": "assets/voice/74751d15.ogg",
+  "56439eb8": "assets/voice/56439eb8.ogg",
+  "6bcd5a6b": "assets/voice/6bcd5a6b.ogg",
+  "6be8887f": "assets/voice/6be8887f.ogg",
+  "b3bfea6e": "assets/voice/b3bfea6e.ogg",
+  "c50fa8b9": "assets/voice/c50fa8b9.ogg",
+  "c2c0451f": "assets/voice/c2c0451f.ogg"
  }}

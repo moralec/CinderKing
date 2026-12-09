@@ -6,10 +6,15 @@ compiler reads it and the game shows it. BOOKS.md's heading for it read: "3. The
 Grammar: the `- ` fields above the first chapter; each chapter a `## <n>. <title>` heading, an optional picture line, then
 its paragraphs, one per blank-line-separated block. Lines in *italics* and `---` are notes, never book text.
 
+*9 Dec (play notes #4): the last line, "Under the last saying, in a small, neat hand: For Daveth, every night.", read as a commentary; the
+author picked "Rowan thinks. That's awesome": it is gone from the book, and `after` is Rowan's thought once he closes the shelf
+having read the book to its end.*
+
 - id: book-hearth
 - title: The Hearth Book
 - note: Sayings of Mother Hesk, the Hearth. Every house in the village has a copy.
 - status: approved 2026-11-26 (BOOKS.md: "approved 26 Nov, plain: the lore stands apart from the story"); "the book says" dropped 29 Nov ("Keep both"); chapters 4-8 added 9 Dec (the author: "is too short" ... "lets do the book now")
+- after: Mother's hand. "For Daveth, every night."
 
 ---
 
@@ -74,5 +79,3 @@ What you take from the field, you owe back to it. What you take from the dead, y
 When someone in the house is on the road, set a bowl for them on the shelf each night, and a little of the supper in it.
 
 In the morning it goes to the birds. It is not for the one who is away. It is so the house does not get used to one fewer.
-
-Under the last saying, in a small, neat hand: For Daveth, every night.

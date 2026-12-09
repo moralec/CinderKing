@@ -617,7 +617,7 @@ class Emitter:
             "locks": locks,
             "doors": json.loads(json.dumps(st["doors"])),
             "lights": [dict(x) for x in st["lights"]],
-            "sounds": [dict(x) for x in st["sounds"]],   # the tune and loop of a place by condition (docs/designs/music)
+            "sounds": self.sounds_of(st["sounds"]),   # the tune and loop of a place by condition (docs/designs/music; kinds: story/music.json)
             "spoken": spoken,                             # each person's greeting and short line (docs/designs/narration)
             "patches": patches,
             "encounters": encounters,
@@ -1755,6 +1755,18 @@ class Emitter:
             out.append(th)
         return out
 
+    def book_afters(self, shelf):
+        """A book's `after` (play notes 9 Dec #4, the author: "Rowan thinks"; the notes in other hands, "he comments"): once the
+        shelf closes with the book's last chapter read to its end (seen:book:<id>.<n>, card V2SE), the hero's thought, once
+        (flag after-<id>). One step per book of the shelf that has an `after`."""
+        steps = []
+        for b in (self.books or {}).get("list", []):
+            if b.get("after") and b["id"] in shelf:
+                f = "after-" + b["id"]
+                steps.append({"if": [f"seen:book:{b['id']}.{len(b['chapters'])}", f"not:{f}"],
+                              "do": [{"say": [b["after"]], "who": self.hero, "mood": "calm"}, {"set-flag": f}]})
+        return steps
+
     def shelves(self):
         """the setup's "library" shelves: a bookshelf thing per shelf, A opens the book page with its books (as Rowan's shelf)."""
         out = []
@@ -1767,7 +1779,7 @@ class Emitter:
             for b in ids:
                 if b not in known:
                     self.errors.append(f"library.{tid}: no book \"{b}\" in the sheet's books")
-            out.append({"id": tid, "at": at, "says": [{"do": [{"open": "book", "with": {"shelf": list(ids)}}]}]})
+            out.append({"id": tid, "at": at, "says": [{"do": [{"open": "book", "with": {"shelf": list(ids)}}] + self.book_afters(ids)}]})
             self.became(0, f"the shelf {tid} at {at}: {', '.join(ids)}")
         return out
 
@@ -2020,6 +2032,9 @@ class Emitter:
                     e.pop("choice")
                     e["do"] = [{"open": "book", "with": {"shelf": [self.book_by_title[r["say"]] for r in reps
                                                                   if r["say"] in self.book_by_title]}}]
+                    # a book's `after` (play notes 9 Dec #4, the author: "Rowan thinks"): once he closes the shelf having read
+                    # the book's last chapter to its end (seen:book:<id>.<n>, card V2SE), his thought, once (flag after-<id>)
+                    e["do"] += self.book_afters(e["do"][0]["with"]["shelf"])
             do = self.effect(s.get("effect"), PS)
             if do:
                 e["do"] = do
@@ -2198,6 +2213,35 @@ class Emitter:
         out = {"books": 1}
         out.update({k: self.books[k] for k in ("ask", "back", "mark") if k in self.books})
         out["list"] = [dict({"id": i}, **b) for i, b in self.reader_books().items()]
+        return out
+
+    def sounds_of(self, rows):
+        """The sheet's `sounds` rows with each `place` (a kind of place, or a mood: the game's story/music.json, the author 9 Dec)
+        written as that kind's `music`. A mood plays its first kind's tune. A row's own `music` (a story moment) stays as it is."""
+        out = []
+        if not any("place" in r for r in rows):
+            return [dict(r) for r in rows]
+        try:
+            with open(os.path.join(self.root, "story", "music.json"), encoding="utf-8") as fh:
+                M = json.load(fh)
+        except (OSError, ValueError) as e:
+            self.errors.append(f"staging.sounds: a row names `place` but story/music.json cannot be read ({e})")
+            return [dict(r) for r in rows]
+        kinds, moods = M.get("kinds") or {}, M.get("moods") or {}
+        for i, r in enumerate(rows):
+            r = dict(r)
+            if "place" in r:
+                k = r.pop("place")
+                if k in moods and moods[k]:
+                    k = moods[k][0]
+                if "music" in r:
+                    self.errors.append(f"staging.sounds[{i}]: both `place` and `music` (one or the other)")
+                elif k not in kinds:
+                    self.errors.append(f"staging.sounds[{i}]: no kind of place \"{k}\" in story/music.json (kinds: "
+                                       f"{', '.join(kinds)}; moods: {', '.join(moods)})")
+                else:
+                    r["music"] = kinds[k]
+            out.append(r)
         return out
 
     def places_note(self, places):

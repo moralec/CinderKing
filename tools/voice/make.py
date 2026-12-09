@@ -58,6 +58,13 @@ def texts(content):
             for k in ("hello", "again", "help"):
                 if d.get(k):
                     out.append((v, d[k], f"{who} {k}"))
+    # the chapter covers' narrator (play notes 9 Dec #1, the author's pick: the wise woman, "Music, a touch of room"): one file a
+    # chronicle sentence in covers.json `voice`; the engine speaks a page's sentences one after another (card V2CV)
+    cpath = os.path.join(content, "data", "covers.json")
+    for c in (json.load(open(cpath, encoding="utf-8")).get("covers") or []) if os.path.exists(cpath) else []:
+        if c.get("voice"):
+            for s in c.get("chronicle") or []:
+                out.append((c["voice"], s, f"narrator cover-{c['id']}"))
     return out
 
 
@@ -106,10 +113,13 @@ def words(s):
     return re.sub(r"[^a-z' ]", " ", s.lower().replace("’", "'")).split()
 
 
-def encode(wav, out):
-    """Cut the silence at both ends, even the loudness, then mono 48 kbps Vorbis. Returns seconds."""
+def encode(wav, out, room=False):
+    """Cut the silence at both ends, even the loudness, then mono 48 kbps Vorbis. Returns seconds. room (the narrator): a touch of
+    room (one faint 40 ms echo, the author's pick of five, 9 Dec) and 0.6 s of quiet after, the pause before the next sentence."""
     trim = ("silenceremove=start_periods=1:start_threshold=-45dB:start_silence=0.02,areverse,"
             "silenceremove=start_periods=1:start_threshold=-45dB:start_silence=0.06,areverse")
+    if room:
+        trim += ",aecho=0.8:0.5:40:0.12,apad=pad_dur=0.6"
     with tempfile.NamedTemporaryFile(suffix=".wav") as raw, tempfile.NamedTemporaryFile(suffix=".wav") as t:
         raw.write(wav)
         raw.flush()
@@ -160,7 +170,7 @@ def main():
                 print(f"  (cloud: gpt-audio said \"{said}\", ${cost})")
             else:
                 wav = speak(a.voicebox, voice, text)
-            sec = encode(wav, os.path.join(a.content, file))
+            sec = encode(wav, os.path.join(a.content, file), room=what.startswith("narrator "))
             heard = hear(a.voicebox, wav)
             print(f"made {vid} {voice} {what}: \"{text}\" -> heard \"{heard}\"")
             row = {"id": vid, "voice": voice, "text": norm(text), "what": what, "file": file, "seconds": sec, "heard": heard}

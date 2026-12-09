@@ -1,0 +1,18 @@
+{
+ "music": 1,
+ "note": "Music by kind of place (the author, 9 Dec: \"songs for 1. Outdoors. 2. Indoors friendly and 3. Indoors Evil\", \"or some kind of cluster so we can reuse (churches, taverns, etc)\"; picks from the listening page https://claude.ai/artifact/6PyCxAxzRuwYnUmwUuXEjC). A row of a sheet's staging `sounds` names `place` (a kind, or a mood) instead of `music`; the compiler writes the kind's tune. A mood plays its first kind's tune. A row's own `music` (a story moment) is written as it is.",
+ "moods": {
+  "outdoors": ["town", "wild"],
+  "friendly": ["home", "inn", "shop", "holy"],
+  "evil": ["dark"]
+ },
+ "kinds": {
+  "town": "town-streets",
+  "wild": "midnight-tale",
+  "home": "suonatore-di-liuto",
+  "inn": "taverna",
+  "shop": "pippin-the-hunchback",
+  "holy": "the-cloister",
+  "dark": "ghost-processional"
+ }
+}

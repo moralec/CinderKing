@@ -6,10 +6,13 @@ compiler reads it and the game shows it. BOOKS.md's heading for it read: "4. The
 Grammar: the `- ` fields above the first chapter; each chapter a `## <n>. <title>` heading, an optional picture line, then
 its paragraphs, one per blank-line-separated block. Lines in *italics* and `---` are notes, never book text.
 
+*9 Dec (play notes #4, the author on the notes in other hands: "keep it simple and he comments"): Orwyn's two pencil notes ("In the margin, in pencil: Always say good evening." and "... Read them all. Twice.") are gone from the book; `after` is Rowan's thought once he closes the shelf having read the book to its end.*
+
 - id: book-night-watch
 - title: The Night Watch of Highmarrow
 - note: A watchman's handbook, its corners worn round.
 - status: approved 2026-11-28 (prologue review: "This is ALL approved"); pages and pictures extended 30 Nov (ORWYN-BOOKS-PROPOSAL.md; the split "that split is srihg", the pages "go ahead")
+- after: Orwyn's pencil in the margins. "Always say good evening." "Read them all. Twice."
 
 ---
 
@@ -65,8 +68,6 @@ Look at the boots, then the hands. A carter's boots are mud to the ankle; a cart
 
 Soft hands on a woodcutter, a farmer who cannot name his village, a pilgrim in a hurry: write them down, and say good evening.
 
-In the margin, in pencil: Always say good evening.
-
 ## 7. The Quiet Post
 
 ![watch-quiet-post](../../cinderking/assets/books/watch-quiet-post.png)
@@ -74,8 +75,6 @@ In the margin, in pencil: Always say good evening.
 The library gate is the quietest post in Highmarrow. Most men ask to be moved within the year.
 
 The ones who stay learn to hear the building: the stove ticking as it cools, mice in the map room, a page turning where no reader is.
-
-In the margin, in pencil: Read them all. Twice.
 
 ## 8. The Last Watch
 
