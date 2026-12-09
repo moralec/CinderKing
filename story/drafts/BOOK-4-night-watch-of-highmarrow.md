@@ -15,6 +15,8 @@ its paragraphs, one per blank-line-separated block. Lines in *italics* and `---`
 
 ## 1. One Road Up
 
+![watch-road-up](../../cinderking/assets/books/watch-road-up.png)
+
 Highmarrow sits on a sheer rock with one road up, and the town is built from the stones of Thornreach's last fortress.
 
 The gate shuts at dusk. A watchman's first duty is the lamp above it; his second is to know every face that passes under it.
@@ -23,6 +25,8 @@ The town has a saying, and the book prints it on its first page: Highmarrow forg
 
 ## 2. The Library Gate
 
+![watch-library-gate](../../cinderking/assets/books/watch-library-gate.png)
+
 The Lantern Society's library holds more books about the Burning than anywhere in Aldermoor. The watch keeps its door at night.
 
 No lamp burns inside but the reader's own, and no book leaves without the Loremistress's mark.
@@ -30,6 +34,8 @@ No lamp burns inside but the reader's own, and no book leaves without the Loremi
 A good library watchman learns to read upside down across a desk. A bad one falls asleep in the histories.
 
 ## 3. The Night of Ash
+
+![watch-night-of-ash](../../cinderking/assets/books/watch-night-of-ash.png)
 
 Once a year, on the Night of Ash, the watch stands bareheaded at the gate from midnight to dawn, and no one is let in or out.
 
@@ -45,11 +51,15 @@ A name is never struck out. When a watchman dies, a small lamp is drawn beside i
 
 ## 5. Lamp and Oil
 
+![watch-lamp-oil](../../cinderking/assets/books/watch-lamp-oil.png)
+
 The gate lamp is filled at dusk and at midnight, and never left to gutter. A dark gate is an open gate.
 
 A watchman carries his own flint. Borrowing one is a fine of a day's pay; losing one, two.
 
 ## 6. Faces at the Gate
+
+![watch-faces](../../cinderking/assets/books/watch-faces.png)
 
 Look at the boots, then the hands. A carter's boots are mud to the ankle; a carter with clean boots is not a carter.
 
@@ -58,6 +68,8 @@ Soft hands on a woodcutter, a farmer who cannot name his village, a pilgrim in a
 In the margin, in pencil: Always say good evening.
 
 ## 7. The Quiet Post
+
+![watch-quiet-post](../../cinderking/assets/books/watch-quiet-post.png)
 
 The library gate is the quietest post in Highmarrow. Most men ask to be moved within the year.
 

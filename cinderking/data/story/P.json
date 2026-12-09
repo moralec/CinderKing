@@ -5041,40 +5041,70 @@
      "title": "Why We Bury Our Dead",
      "paras": [
       "Mother Hesk keeps the hearth, the harvest, and the dead laid to rest. A body given to the earth with the right words sleeps; a body left without them wanders. That is why the priests of Hesk keep the graveyards, and why to wake the dead is the worst thing a person can do."
-     ]
+     ],
+     "pic": {
+      "src": "assets/books/hearth-graves.png",
+      "w": 127,
+      "h": 180
+     }
     },
     {
      "title": "The Day of the Dead",
      "paras": [
       "In autumn, when the harvest is in, every village lights a candle for its dead. In Brindlemere the candles are set along the pond, and the children are told to be quiet and not to laugh. They laugh anyway. Mother Hesk does not mind."
-     ]
+     ],
+     "pic": {
+      "src": "assets/books/hearth-candles.png",
+      "w": 131,
+      "h": 180
+     }
     },
     {
      "title": "The Bell of Thornwood",
      "paras": [
       "In the old graveyard of Thornwood hangs a bell that came out of a great burning long ago. Once a year, on the Day of the Dead, its keeper rings it at dusk, so that those who died in the fire stay asleep."
-     ]
+     ],
+     "pic": {
+      "src": "assets/books/hearth-bell.png",
+      "w": 132,
+      "h": 180
+     }
     },
     {
      "title": "The Fire on the Hearth",
      "paras": [
       "A house is as old as its fire. Bank it with ash at night, and wake it from the same coals in the morning. A fire that goes out is a house that has forgotten something.",
       "When a family moves, the mother carries a live coal to the new hearth in a clay pot. Only then is it a home and not a house."
-     ]
+     ],
+     "pic": {
+      "src": "assets/books/hearth-fire.png",
+      "w": 130,
+      "h": 180
+     }
     },
     {
      "title": "The Harvest Home",
      "paras": [
       "When the last cart comes in, the last sheaf is not threshed. It is plaited into a little straw woman and hung over the hearth for the winter.",
       "In spring she is taken down and ploughed back into the first furrow, so the field remembers what it gave."
-     ]
+     ],
+     "pic": {
+      "src": "assets/books/hearth-straw-woman.png",
+      "w": 130,
+      "h": 180
+     }
     },
     {
      "title": "The Right Words",
      "paras": [
       "These are the words for the dead: \"Sleep, and be kept. The hearth remembers you.\"",
       "A priest should say them if one is near. If none is near, anyone may, and should. It is better said badly by a stranger than not said at all."
-     ]
+     ],
+     "pic": {
+      "src": "assets/books/hearth-right-words.png",
+      "w": 130,
+      "h": 180
+     }
     },
     {
      "title": "What the Hearth Asks",
@@ -5083,7 +5113,12 @@
       "Do not let the sun set on a quarrel under one roof.",
       "Bread is broken, never cut, at a table with an empty chair.",
       "What you take from the field, you owe back to it. What you take from the dead, you owe twice."
-     ]
+     ],
+     "pic": {
+      "src": "assets/books/hearth-bread.png",
+      "w": 133,
+      "h": 180
+     }
     },
     {
      "title": "For the One Who Is Away",
@@ -5091,7 +5126,12 @@
       "When someone in the house is on the road, set a bowl for them on the shelf each night, and a little of the supper in it.",
       "In the morning it goes to the birds. It is not for the one who is away. It is so the house does not get used to one fewer.",
       "Under the last saying, in a small, neat hand: For Daveth, every night."
-     ]
+     ],
+     "pic": {
+      "src": "assets/books/hearth-bowl.png",
+      "w": 140,
+      "h": 179
+     }
     }
    ]
   },
@@ -5106,7 +5146,11 @@
       "The gate shuts at dusk. A watchman's first duty is the lamp above it; his second is to know every face that passes under it.",
       "The town has a saying, and the book prints it on its first page: Highmarrow forgets nothing, and forgives less."
      ],
-     "pic": null
+     "pic": {
+      "src": "assets/books/watch-road-up.png",
+      "w": 131,
+      "h": 180
+     }
     },
     {
      "title": "The Library Gate",
@@ -5115,7 +5159,11 @@
       "No lamp burns inside but the reader's own, and no book leaves without the Loremistress's mark.",
       "A good library watchman learns to read upside down across a desk. A bad one falls asleep in the histories."
      ],
-     "pic": null
+     "pic": {
+      "src": "assets/books/watch-library-gate.png",
+      "w": 131,
+      "h": 180
+     }
     },
     {
      "title": "The Night of Ash",
@@ -5123,7 +5171,11 @@
       "Once a year, on the Night of Ash, the watch stands bareheaded at the gate from midnight to dawn, and no one is let in or out.",
       "Every watchman knows why, and leaves it there."
      ],
-     "pic": null
+     "pic": {
+      "src": "assets/books/watch-night-of-ash.png",
+      "w": 132,
+      "h": 180
+     }
     },
     {
      "title": "The Watch Roll",
@@ -5143,7 +5195,11 @@
       "The gate lamp is filled at dusk and at midnight, and never left to gutter. A dark gate is an open gate.",
       "A watchman carries his own flint. Borrowing one is a fine of a day's pay; losing one, two."
      ],
-     "pic": null
+     "pic": {
+      "src": "assets/books/watch-lamp-oil.png",
+      "w": 126,
+      "h": 180
+     }
     },
     {
      "title": "Faces at the Gate",
@@ -5152,7 +5208,11 @@
       "Soft hands on a woodcutter, a farmer who cannot name his village, a pilgrim in a hurry: write them down, and say good evening.",
       "In the margin, in pencil: Always say good evening."
      ],
-     "pic": null
+     "pic": {
+      "src": "assets/books/watch-faces.png",
+      "w": 130,
+      "h": 180
+     }
     },
     {
      "title": "The Quiet Post",
@@ -5161,7 +5221,11 @@
       "The ones who stay learn to hear the building: the stove ticking as it cools, mice in the map room, a page turning where no reader is.",
       "In the margin, in pencil: Read them all. Twice."
      ],
-     "pic": null
+     "pic": {
+      "src": "assets/books/watch-quiet-post.png",
+      "w": 133,
+      "h": 180
+     }
     },
     {
      "title": "The Last Watch",
@@ -5358,7 +5422,11 @@
       "The first words a traveller learns at Karn Doruhl are the greeting: May your forge stay hot.",
       "The answer is: And your debts be few. To answer anything else, the grammar warns, is to be remembered."
      ],
-     "pic": null
+     "pic": {
+      "src": "assets/books/dwarf-greeting.png",
+      "w": 131,
+      "h": 180
+     }
     },
     {
      "title": "Numbers",
@@ -5366,7 +5434,11 @@
       "The dwarves count in twelves, on the joints of their fingers. A dwarf counts his debts before he counts his sheep.",
       "There are eleven words for owing, sorted by how long ago."
      ],
-     "pic": null
+     "pic": {
+      "src": "assets/books/dwarf-numbers.png",
+      "w": 128,
+      "h": 180
+     }
     },
     {
      "title": "The Word for Paid",
@@ -5374,7 +5446,11 @@
       "The grammar lists no word for paid. The nearest, the author writes, means not yet.",
       "He adds that he asked about this in the market hall at Karn Doruhl, and was not answered."
      ],
-     "pic": null
+     "pic": {
+      "src": "assets/books/dwarf-paid.png",
+      "w": 140,
+      "h": 178
+     }
     },
     {
      "title": "The Runes",

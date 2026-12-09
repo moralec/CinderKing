@@ -15,17 +15,23 @@ its paragraphs, one per blank-line-separated block. Lines in *italics* and `---`
 
 ## 1. Greetings
 
+![dwarf-greeting](../../cinderking/assets/books/dwarf-greeting.png)
+
 The first words a traveller learns at Karn Doruhl are the greeting: May your forge stay hot.
 
 The answer is: And your debts be few. To answer anything else, the grammar warns, is to be remembered.
 
 ## 2. Numbers
 
+![dwarf-numbers](../../cinderking/assets/books/dwarf-numbers.png)
+
 The dwarves count in twelves, on the joints of their fingers. A dwarf counts his debts before he counts his sheep.
 
 There are eleven words for owing, sorted by how long ago.
 
 ## 3. The Word for Paid
+
+![dwarf-paid](../../cinderking/assets/books/dwarf-paid.png)
 
 The grammar lists no word for paid. The nearest, the author writes, means not yet.
 

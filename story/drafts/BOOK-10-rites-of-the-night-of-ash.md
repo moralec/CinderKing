@@ -16,11 +16,15 @@ champion.
 
 ## 1. The Night
 
+![rites-no-lamp](../../cinderking/assets/books/rites-no-lamp.png)
+
 On the Night of Ash the priests of Aurelan hold their dawn service in the ruins of Thornreach, and Highmarrow's watch stands bareheaded at its gate. At Thornwood, the keeper goes down to the bell alone.
 
 He goes up at midnight with no lamp. The dead, the book says, should see nothing on that night that the city did not see.
 
 ## 2. Forty Strokes
+
+![rites-wool](../../cinderking/assets/books/rites-wool.png)
 
 The bell is rung forty times, once for each day the carts came out of the smoke. The clapper is bound in undyed wool, so that the sound is low and round and carries no further than the wall.
 
@@ -28,11 +32,15 @@ Between the strokes the keeper says the names he knows. When the names run out, 
 
 ## 3. What Must Not Be Done
 
+![rites-warning](../../cinderking/assets/books/rites-warning.png)
+
 The bell is never rung for the living, nor in anger, nor to call a crowd. It is never rung on any other night.
 
 And it is never rung from the last stroke back to the first. The old priests wrote that a bell rung backwards calls back what it once sent to sleep. They did not write how they knew.
 
 ## 4. The Lip of the Bell
+
+![rites-mark](../../cinderking/assets/books/rites-mark.png)
 
 The bell came from Thornreach with the dead, and the book does not say who cast it. There is a founder's mark on its lip, small and worn.
 

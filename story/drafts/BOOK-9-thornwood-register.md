@@ -17,11 +17,15 @@ Grammar: tools/story/bookdraft.py. Not built until the status reads "approved"; 
 
 ## 1. The First Pages
 
+![register-tailboard](../../cinderking/assets/books/register-tailboard.png)
+
 The register opens in a grey priest's hand, small and careful, written on a cart's tailboard by the look of the blots.
 
 There are no names at first. Only numbers, one day at a time: forty, then sixty, then thirty-one, and once two hundred and nine, with the word "rain" beside it. On the fortieth day the numbers stop, and a different hand writes across the whole page: Every one of them laid down.
 
 ## 2. Names
+
+![register-names](../../cinderking/assets/books/register-names.png)
 
 After the carts, the register learns names. A miller of Brindlemere. A carter's wife. A stranger found on the road "in a good coat, and no boots".
 
@@ -29,11 +33,15 @@ Each keeper writes the way they went: fever, old age, the river, a kick from a h
 
 ## 3. Rung
 
+![register-rung](../../cinderking/assets/books/register-rung.png)
+
 Once a year, at the foot of a page, a keeper writes one word: "Rung." Sometimes a few more. "Rung, in snow." "Rung, though my hands are bad." "Rung. All quiet."
 
 Three hundred years of keepers, and not one year missing.
 
 ## 4. A Name Near the End
+
+![register-stone](../../cinderking/assets/books/register-stone.png)
 
 Near the last written page, in Brother Tobin's square hand: Elin, of Brindlemere, wife of Daveth, mother of Rowan. A fever, the winter the pond froze through.
 

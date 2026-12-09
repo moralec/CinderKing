@@ -561,19 +561,22 @@ class Pack(unittest.TestCase):
         self.assertEqual(len(b2), 12)
         self.assertTrue(all(ch["pic"] and ch["pic"]["src"].startswith("assets/books/") for ch in b2))
         self.assertEqual(b2[1]["title"], "Reading a Trail")
-        # book 3, the Hearth Book: 8 chapters, no pictures (chapters 4-8 added 9 Dec, the author: "is too short"); the first three
+        # book 3, the Hearth Book: 8 chapters, a picture each (chapters 4-8 added 9 Dec, the author: "is too short"; the pictures the
+        # same day, the audit: "go ahead with the book pictures"); the first three
         # (approved 26 Nov) one paragraph each; the last ends on a line in Elin's hand
         b3 = bk["list"][2]
         self.assertEqual(len(b3["chapters"]), 8, b3["id"])
         for ch in b3["chapters"]:
-            self.assertEqual(list(ch), ["title", "paras"])
+            self.assertEqual(list(ch), ["title", "paras", "pic"])
+            self.assertTrue(ch["pic"]["src"].startswith("assets/books/hearth-"), ch["title"])
         self.assertTrue(all(len(ch["paras"]) == 1 for ch in b3["chapters"][:3]))
         self.assertEqual(b3["chapters"][5]["title"], "The Right Words")
         self.assertEqual(b3["chapters"][7]["paras"][-1], "Under the last saying, in a small, neat hand: For Daveth, every night.")
         # Orwyn's books 4-7 (the split approved 30 Nov: "that split is srihg"): Night Watch 8 chapters, Herbs 8 plates, Charts 6
-        # charts, Grammar 4 (the rune page); 17 pictures among them. Maren's book 8: three chapters, a picture each
-        want = {"book-night-watch": (8, 2), "book-herbs-greenway": (8, 8), "book-wreckers-charts": (6, 6),
-                "book-dwarven-grammar": (4, 1), "book-brindlemere-rolls": (3, 3)}
+        # charts, Grammar 4 (the rune page); a picture for every chapter since 9 Dec (the Night Watch's other 6 and the Grammar's 3).
+        # Maren's book 8: three chapters, a picture each
+        want = {"book-night-watch": (8, 8), "book-herbs-greenway": (8, 8), "book-wreckers-charts": (6, 6),
+                "book-dwarven-grammar": (4, 4), "book-brindlemere-rolls": (3, 3)}
         for b in bk["list"][3:]:
             n, pics = want[b["id"]]
             self.assertEqual(len(b["chapters"]), n, b["id"])
