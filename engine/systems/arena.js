@@ -56,6 +56,8 @@ export function arenaInput(content, spec) {
   if (A.space !== undefined) input.space = A.space;
   // the roll's hold (addendum D): battle.json arena.hold, seconds, as steps; never shorter than the rules' own HOLD
   if (A.hold !== undefined) input.hold = Math.max(HOLD, Math.round(A.hold * 60));
+  // the dodge roll (addendum F): battle.json arena.dodge {px, time, wait}; left out, Y does nothing
+  if (A.dodge !== undefined) input.dodge = { ...A.dodge };
   const shape = { arc: (lunge && lunge.arc) || 0, lift: (lunge && lunge.lift) || 0 };
   return { input, picture: picture.picture, frames: frames || null, lunge: shape, heroFrames: heroFrames || null };
 }
@@ -74,7 +76,7 @@ export function createArena(engine) {
   let a = null, done = null, frames = null, foeSize = null, portrait = null;
   let h = {};             // the handles
   let log = [], lastRoll = null;
-  let units = 0, press = false, manual = false;
+  let units = 0, press = false, pressY = false, manual = false;
   let die = null;         // {e: the roll, text: its word, face and label: the two texts}; shown while the roll's hold lasts
   let floats = [];        // {handle, left, x, y}
   let drinking = false, moved = 0, last = null;
@@ -140,7 +142,7 @@ export function createArena(engine) {
     const built = arenaInput(content, spec);
     a = newArena(built.input);
     frames = built.frames; heroFrames = built.heroFrames; shape = built.lunge; recoil = 0; log = []; lastRoll = null;
-    units = 0; press = false; manual = false; die = null; floats = []; drinking = false; moved = 0; last = { x: a.hero.x, y: a.hero.y };
+    units = 0; press = false; pressY = false; manual = false; die = null; floats = []; drinking = false; moved = 0; last = { x: a.hero.x, y: a.hero.y };
     dice = spec.dice; pending = {}; menu = null; helping = false;
     lunge = {}; off = { hero: [0, 0], foe: [0, 0] }; shown = { hero: a.hero.hp, foe: a.foe.hp }; bars = {}; flash = {};
     roll = null; word = null; jolt = 0; jx = 0; jy = 0; quick = false; prize = [];
@@ -195,6 +197,7 @@ export function createArena(engine) {
     h.mode = { name: 'battle', press(action) {
       if (menu) return menuKey(action);
       if (action === 'a') press = true;
+      else if (action === 'y') pressY = true;
       else if (action === 'b') openMenu();
     } };
     engine.input.push(h.mode);
@@ -367,10 +370,10 @@ export function createArena(engine) {
   /** The keys of the step that runs now: the arrows held, and A when it was pressed since the last step that ran. */
   function keysNow() {
     const d = (k) => !!(engine.input.down && engine.input.down(k));
-    const keys = { dx: (d('right') ? 1 : 0) - (d('left') ? 1 : 0), dy: (d('down') ? 1 : 0) - (d('up') ? 1 : 0), a: press };
+    const keys = { dx: (d('right') ? 1 : 0) - (d('left') ? 1 : 0), dy: (d('down') ? 1 : 0) - (d('up') ? 1 : 0), a: press, y: pressY };
     if (pending.drink !== undefined) keys.drink = pending.drink;
     if (pending.run) keys.run = true;
-    press = false; pending = {};
+    press = false; pressY = false; pending = {};
     return keys;
   }
 
@@ -411,6 +414,7 @@ export function createArena(engine) {
       const ks = { dx: k.dx || 0, dy: k.dy || 0 };
       if (i === 0) {
         if (k.a) ks.a = true;
+        if (k.y) ks.y = true;
         // a drink or a run chosen in the B menu goes with the next step, as it does with the frames
         if (heal !== undefined) ks.drink = heal; else if (pending.drink !== undefined) ks.drink = pending.drink;
         if (k.run || pending.run) ks.run = true;
@@ -466,6 +470,18 @@ export function createArena(engine) {
       if (L.hpbar) { bars[e.who] = { kind: 'hit', from: shown[e.who], to: e.hp, max: on.maxHp, i: 0, n: ticks(L.hpbar.drain) }; flash[e.who] = ticks(L.hpbar.flash); }
       shown[e.who] = e.hp;
       if (e.who === 'hero' && h.heroHp) h.heroHp.set(`${e.hp}/${on.maxHp}`);
+    } else if (e.kind === 'dodge') {
+      log.push('hero dodge');
+      play('dodge');
+    } else if (e.kind === 'miss') {
+      // addendum F: an attack that lands out of reach: the miss sound and the big word, no die and no hold; a foe's lunges at the air
+      log.push(`${e.by} miss (out of reach)`);
+      play('miss');
+      if (L.word) showWord(T.miss, 'miss');
+      if (e.by === 'foe' && L.lunge) {
+        const d = Math.sqrt((a.hero.x - a.foe.x) ** 2 + (a.hero.y - a.foe.y) ** 2) || 1;
+        lunge.foe = { dx: (a.hero.x - a.foe.x) / d, dy: (a.hero.y - a.foe.y) / d, px: L.lunge, i: 0, n: HOLD - SHOW };
+      }
     } else if (e.kind === 'over') {
       if (e.result === 'lost') play('lose');
     } else if (e.kind === 'drink') {
@@ -534,10 +550,16 @@ export function createArena(engine) {
       // his fight frames (addendum C): the wind-up for the first WIND of his swing, then the slash; drinking; hurt while he
       // blinks; walking; else standing ready. Mirrored to face the foe.
       const HF = heroFrames, n = ticks(content.battle.arena.hero.swing);
+      if (H.state === 'roll' && HF.roll && a.dodge) {
+        // the dodge roll (addendum F): its frames once through, in order, over the roll
+        const k = Math.min(HF.roll.length - 1, Math.floor((a.dodge.n - H.left) * HF.roll.length / a.dodge.n));
+        h.hero.frame(HF.roll[k]);
+      } else {
       const list = H.state === 'swing' ? (H.left > n - Math.ceil(n * WIND) ? HF.wind : HF.strike)
         : drinking && H.state === 'still' ? HF.drink : H.blink > 0 ? HF.hurt : walking ? HF.walk : HF.stand;
       h.hero.frame(list[Math.floor((list === HF.walk ? moved : a.steps) / WALK_EVERY) % list.length]);
       if (h.hero.flip) h.hero.flip(heroFlip());
+      }
     } else {
       const walk = cast.frame.walk[H.face];
       h.hero.frame(walking ? walk[Math.floor(moved / WALK_EVERY) % walk.length] : cast.frame.stand[H.face]);

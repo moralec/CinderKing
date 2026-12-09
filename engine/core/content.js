@@ -439,7 +439,14 @@ function _checkArena(game, battle, battlePath, backdrops, backdropsPath) {
     // addendum B: Rowan's speed rating (feet), which sets each foe's pace; the least distance between the two bodies
     if (H.feet !== undefined) num(H.feet, battlePath, 'arena.hero.feet', Number.MIN_VALUE, Infinity, 'must be a speed in feet, more than 0');
     // Rowan's own fight frames (addendum C): ready, walk, wind-up, slash, hurt, drink
-    if (H.frames !== undefined) frameSet(H.frames, 'arena.hero.frames', ['stand', 'walk', 'wind', 'strike', 'hurt', 'drink'], []);
+    if (H.frames !== undefined) frameSet(H.frames, 'arena.hero.frames', ['stand', 'walk', 'wind', 'strike', 'hurt', 'drink'], ['roll']);
+    // the dodge roll (addendum F): pixels and seconds, both more than 0; wait, seconds before the next roll, 0 or more
+    if (A.dodge !== undefined) {
+      const DG = obj(A.dodge, battlePath, 'arena.dodge');
+      num(DG.px, battlePath, 'arena.dodge.px', Number.MIN_VALUE, Infinity, 'must be a number of pixels, more than 0');
+      num(DG.time, battlePath, 'arena.dodge.time', Number.MIN_VALUE, 3, 'must be a number of seconds, more than 0 and at most 3');
+      if (DG.wait !== undefined) num(DG.wait, battlePath, 'arena.dodge.wait', 0, 10, 'must be a number of seconds, 0 to 10');
+    }
     // the roll's hold (addendum D): seconds, at least HOLD's 0.32 and at most 3
     if (A.hold !== undefined) num(A.hold, battlePath, 'arena.hold', 0.32, 3, 'must be a number of seconds from 0.32 to 3');
     if (A.space !== undefined && (num(A.space, battlePath, 'arena.space', 12, Infinity, 'must be a number of pixels, at least 12') >= H.reach)) {
@@ -467,6 +474,9 @@ function _checkArena(game, battle, battlePath, backdrops, backdropsPath) {
       for (const k of ['enter', 'tell', 'recover', 'bold']) field(k, Number.MIN_VALUE, 'must be a number of seconds, more than 0');
       // a foe's own time between strikes (addendum B): it wins over the pace from its speed
       if (m.round !== undefined) num(m.round, battlePath, `${at}.round`, Number.MIN_VALUE, Infinity, 'must be a number of seconds, more than 0');
+      // addendum F: chase, true or false (it keeps coming during its tell); overreach, pixels its strike reaches beyond the reach
+      if (m.chase !== undefined && typeof m.chase !== 'boolean') throw ContentError(`${battlePath}: ${at}.chase must be true or false (got ${JSON.stringify(m.chase)})`, battlePath, `${at}.chase`);
+      if (m.overreach !== undefined) num(m.overreach, battlePath, `${at}.overreach`, 0, Infinity, 'must be a number of pixels, 0 or more');
       if (m.frames !== undefined) frameSet(m.frames, at + '.frames', ['walk', 'tell', 'hurt'], ['strike', 'recoil']);
       // the shape of its lunge (addendum C): arc, how high the picture rises on the way (below 0: it dips); lift, how far above
       // the ground it is always drawn (a flyer); room pixels, each 0 when left out

@@ -2,8 +2,13 @@
 
 // After Solarus (behaviour only: Solarus is GPLv3, this engine MIT): the hero's states (free, sword swinging), an enemy that walks to
 // the hero, attacks and recovers, and the knockback and blink after a hit. After Tuxemon: a monster's moves are data (`moves`).
-// There is no dodge. Every attack that reaches is settled by strike() (core/battle-rules.js): the d20 against AC decides, never the
-// movement. An attack is committed when it starts: Rowan's when A is pressed with the foe in his reach, the foe's when its tell starts.
+// Every attack that reaches is settled by strike() (core/battle-rules.js): the d20 against AC. Addendum F (approved 9 Dec): an attack
+// is decided when it lands, not when it starts: Rowan's at the end of his swing, the foe's at the end of its tell; in reach then, it
+// rolls; out of reach, it misses with no die (a `miss` event). Landed or missed, it has cost that side its round. So that walking
+// back during a tell does not beat every foe (addendum F, 9 Dec): a foe with moves.chase keeps coming during its tell, and its
+// strike reaches moves.overreach pixels beyond the reach (the lunge). The dodge roll (addendum F): Y moves Rowan fast, away from the
+// foe or the way held; it leaves his round alone but waits dodge.wait before the next roll; no shelter: only where he is when a
+// strike lands counts.
 // Pure: step() advances the arena by one fixed step of 1/60 s; the same arena, keys and dice give the same events.
 
 import { strike } from './battle-rules.js';
@@ -53,8 +58,10 @@ function faceOf(dx, dy) {
  * A new arena.
  * @param {{room: {w: number, h: number, wall: number, hero: number[], foe: number[]},
  *   hero: {hp: number, maxHp: number, ac: number, attack: number, damage: string, moves: {speed: number, reach: number, swing: number, round: number}},
- *   foe: {hp: number, ac: number, attacks: Array<{bonus: number, damage: string}>, moves: {speed: number, reach: number, enter: number, tell: number, recover: number, round: number, bold: number}},
- *   dice: {int: Function, roll: Function, next: Function}, boss?: boolean, flee?: number, space?: number, hold?: number}} o
+ *   foe: {hp: number, ac: number, attacks: Array<{bonus: number, damage: string}>, moves: {speed: number, reach: number, enter: number, tell: number, recover: number, round: number, bold: number, chase?: boolean, overreach?: number}},
+ *   dice: {int: Function, roll: Function, next: Function}, boss?: boolean, flee?: number, space?: number, hold?: number,
+ *   dodge?: {px: number, time: number, wait?: number}}} o
+ *   dodge: the roll (addendum F): pixels moved over seconds, then seconds before the next roll (left out, 0); left out, Y does nothing.
  *   space: the least distance between the two bodies' centres, in pixels (addendum B); left out, BODY.
  *   hold: the steps a roll holds the fight still, a whole number, at least HOLD (addendum D); left out, HOLD.
  */
@@ -73,6 +80,9 @@ export function newArena(o) {
   if (!atk || !Number.isFinite(atk.bonus) || typeof atk.damage !== 'string') throw new Error('bad foe attack: ' + JSON.stringify(atk));
   num(F.moves.speed, 'foe moves speed', 0);
   for (const k of ['reach', 'enter', 'tell', 'recover', 'round', 'bold']) num(F.moves[k], 'foe moves ' + k, Number.MIN_VALUE);
+  // addendum F: chase, whether it keeps coming during its tell (left out, false); overreach, pixels its strike reaches beyond the reach
+  if (F.moves.chase !== undefined && typeof F.moves.chase !== 'boolean') throw new Error('bad foe moves chase: ' + JSON.stringify(F.moves.chase));
+  if (F.moves.overreach !== undefined) num(F.moves.overreach, 'foe moves overreach', 0);
   const dice = o.dice;
   if (!dice || typeof dice.int !== 'function' || typeof dice.roll !== 'function' || typeof dice.next !== 'function') {
     throw new Error('no dice for the arena');
@@ -84,19 +94,26 @@ export function newArena(o) {
   // the hold (addendum D): a whole number of steps, at least HOLD; left out, HOLD
   const hold = o.hold === undefined ? HOLD : o.hold;
   if (!Number.isInteger(hold) || hold < HOLD) throw new Error('bad hold: ' + JSON.stringify(o.hold));
+  // the dodge roll (addendum F): {px, time} more than 0, wait 0 or more; kept as pixels and steps
+  let dodge = null;
+  if (o.dodge !== undefined) {
+    if (!o.dodge || typeof o.dodge !== 'object') throw new Error('bad dodge: ' + JSON.stringify(o.dodge));
+    const wait = o.dodge.wait === undefined ? 0 : num(o.dodge.wait, 'dodge wait', 0);
+    dodge = { px: num(o.dodge.px, 'dodge px', Number.MIN_VALUE), n: ticks(num(o.dodge.time, 'dodge time', Number.MIN_VALUE)), wait: Math.round(wait * 60) };
+  }
   const hp = spot(room.hero, room, 'arena room hero'), fp = spot(room.foe, room, 'arena room foe');
   // shared reach: both sides use the longer reach, so whenever Rowan can hit the foe, the foe can hit him (no hit-and-step-back)
   const reach = Math.max(H.moves.reach, F.moves.reach);
   const hero = {
     x: hp.x, y: hp.y, face: 'down', state: 'free', hp: H.hp, maxHp: H.maxHp, ac: H.ac, attack: H.attack, damage: H.damage,
-    moves: { ...H.moves, reach }, round: 0, left: 0, aim: false, blink: 0, push: null
+    moves: { ...H.moves, reach }, round: 0, left: 0, aim: false, blink: 0, push: null, roll: null, rollWait: 0
   };
   hero.face = faceOf(Math.abs(fp.x - hp.x) >= Math.abs(fp.y - hp.y) ? Math.sign(fp.x - hp.x) : 0, Math.sign(fp.y - hp.y));
   const foe = {
     x: fp.x, y: fp.y, state: 'enter', hp: F.hp, maxHp: F.hp, ac: F.ac, attack: { bonus: atk.bonus, damage: atk.damage },
-    moves: { ...F.moves, reach }, round: 0, left: ticks(F.moves.enter), bold: false, blink: 0, push: null
+    moves: { ...F.moves, reach, chase: !!F.moves.chase, overreach: F.moves.overreach || 0 }, round: 0, left: ticks(F.moves.enter), bold: false, blink: 0, push: null
   };
-  return { room: { ...room }, hero, foe, dice, boss: !!o.boss, flee, space, holdLen: hold, steps: 0, hold: 0, quiet: 0, pending: null, over: null };
+  return { room: { ...room }, hero, foe, dice, boss: !!o.boss, flee, space, holdLen: hold, dodge, steps: 0, hold: 0, quiet: 0, pending: null, over: null };
 }
 
 /** Whether the B menu may open now: not during a foe's tell, a hold, Rowan's swing or drink, or after the end. */
@@ -132,12 +149,27 @@ function land(a, ev) {
 function heroStep(a, keys, ev) {
   const h = a.hero, f = a.foe;
   if (h.round > 0) h.round--;
+  if (h.rollWait > 0) h.rollWait--;
   if (h.state === 'swing') {
-    if (--h.left === 0) { h.state = 'free'; if (h.aim) roll(a, 'hero', ev); }
+    if (--h.left === 0) {
+      h.state = 'free';
+      // addendum F: decided as the swing lands: the foe within reach now, it rolls; else a miss with no die
+      if (f.state !== 'dead' && dist(h, f) <= h.moves.reach) roll(a, 'hero', ev);
+      else ev.push({ kind: 'miss', by: 'hero' });
+    }
     return;
   }
   if (h.state === 'still') {
     if (--h.left === 0) h.state = 'free';
+    return;
+  }
+  if (h.state === 'roll') {
+    // the dodge roll (addendum F): an even slide over its steps; walls and the foe's body stop it, as they stop a step
+    const v = a.dodge.px / a.dodge.n, ox = h.x, oy = h.y;
+    h.x += h.roll.dx * v; h.y += h.roll.dy * v;
+    clamp(h, a.room);
+    if (dist(h, f) < a.space && dist(h, f) < len(ox - f.x, oy - f.y)) { h.x = ox; h.y = oy; }
+    if (--h.left === 0) { h.state = 'free'; h.roll = null; h.rollWait = a.dodge.wait; }
     return;
   }
   if (keys.run && f.state !== 'tell') {
@@ -145,6 +177,18 @@ function heroStep(a, keys, ev) {
     if (a.dice.next() < a.flee) { a.over = 'fled'; ev.push({ kind: 'over', result: 'fled' }); return; }
     ev.push({ kind: 'run_fail' });
     h.state = 'still'; h.left = ticks(h.moves.round);
+    return;
+  }
+  if (keys.y && a.dodge && h.rollWait === 0) {
+    // the dodge roll (addendum F): the way held, else straight away from the foe; his round is left alone
+    let dx = keys.dx || 0, dy = keys.dy || 0;
+    if (dx === 0 && dy === 0) {
+      const d = dist(h, f);
+      if (d > 0) { dx = (h.x - f.x) / d; dy = (h.y - f.y) / d; } else dx = h.face === 'right' ? 1 : -1;
+    } else { const n = len(dx, dy); dx /= n; dy /= n; }
+    h.state = 'roll'; h.left = a.dodge.n; h.roll = { dx, dy };
+    if (keys.dx || keys.dy) h.face = faceOf(keys.dx || 0, keys.dy || 0);
+    ev.push({ kind: 'dodge' });
     return;
   }
   if (keys.drink !== undefined && keys.drink !== null && f.state !== 'tell') {
@@ -189,10 +233,17 @@ function foeStep(a, ev) {
     return;
   }
   if (f.state === 'tell') {
+    // addendum F: a foe that chases keeps coming at its own speed during its tell, never inside `space`
+    if (f.moves.chase) {
+      const d = dist(f, h), v = Math.min(f.moves.speed * STEP, d - a.space);
+      if (v > 0) { f.x += (h.x - f.x) / d * v; f.y += (h.y - f.y) / d * v; clamp(f, a.room); }
+    }
     if (--f.left === 0) {
-      // the strike (committed when the tell began): the body stays where it is; the screen draws the lunge (addendum B)
+      // the strike: the body stays where it is; the screen draws the lunge (addendum B). Addendum F: decided now, as it lands:
+      // Rowan within reach and its overreach, it rolls; else a miss with no die. Either way the foe recovers.
       f.state = 'recover'; f.left = ticks(f.moves.recover); f.bold = false;
-      roll(a, 'foe', ev);
+      if (dist(f, h) <= f.moves.reach + f.moves.overreach) roll(a, 'foe', ev);
+      else ev.push({ kind: 'miss', by: 'foe' });
     }
     return;
   }
@@ -219,7 +270,8 @@ function drift(b, room) {
 /**
  * Advance the arena by one step (1/60 s).
  * @param {object} a an arena from newArena
- * @param {{dx?: number, dy?: number, a?: boolean, drink?: number, run?: boolean}} [keys] dx, dy: -1, 0 or 1; a: A pressed this step;
+ * @param {{dx?: number, dy?: number, a?: boolean, y?: boolean, drink?: number, run?: boolean}} [keys] dx, dy: -1, 0 or 1; a: A pressed
+ *   this step; y: Y pressed this step (the dodge roll, addendum F);
  *   drink: the heal of a draught taken from the B menu; run: Run picked in the B menu
  * @returns {Array<object>} what happened in this step
  */
