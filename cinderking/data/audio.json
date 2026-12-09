@@ -1,5 +1,4 @@
-{
- "audio": 1,
+{"audio": 1,
  "sounds": {
   "thunder": "assets/sfx/thunder.ogg",
   "thunder-near": "assets/sfx/thunder-near.ogg",
@@ -21,10 +20,7 @@
   "arena-blip": "assets/sfx/arena-blip.ogg",
   "arena-lose": "assets/sfx/arena-lose.ogg"
  },
- "loops": {
-  "rain": "assets/sfx/rain.ogg",
-  "birdsong": "assets/sfx/birdsong.ogg"
- },
+ "loops": {"rain": "assets/sfx/rain.ogg", "birdsong": "assets/sfx/birdsong.ogg"},
  "music": {
   "a-meeting-in-the-forest": "assets/music/a-meeting-in-the-forest.ogg",
   "town-streets": "assets/music/town-streets.ogg",
@@ -45,19 +41,18 @@
  "musicVolume": 0.6,
  "voice": true,
  "voices": {
-  "379e30f6": "assets/voice/379e30f6.ogg",
-  "a6acfc24": "assets/voice/a6acfc24.ogg",
-  "15eb6273": "assets/voice/15eb6273.ogg",
-  "b894eb99": "assets/voice/b894eb99.ogg",
-  "c0c4e8a1": "assets/voice/c0c4e8a1.ogg",
-  "29c9928e": "assets/voice/29c9928e.ogg",
-  "582bd8f9": "assets/voice/582bd8f9.ogg",
-  "0969c425": "assets/voice/0969c425.ogg",
-  "445295a1": "assets/voice/445295a1.ogg",
-  "5fb217ec": "assets/voice/5fb217ec.ogg",
-  "244e3c4d": "assets/voice/244e3c4d.ogg",
-  "c1da6e6e": "assets/voice/c1da6e6e.ogg",
-  "8b6a0d2b": "assets/voice/8b6a0d2b.ogg",
-  "dbcc1ec2": "assets/voice/dbcc1ec2.ogg"
- }
-}
+  "921cea46": "assets/voice/921cea46.ogg",
+  "fef06e14": "assets/voice/fef06e14.ogg",
+  "aa396e47": "assets/voice/aa396e47.ogg",
+  "d50c609d": "assets/voice/d50c609d.ogg",
+  "5098fb79": "assets/voice/5098fb79.ogg",
+  "b668dfb6": "assets/voice/b668dfb6.ogg",
+  "677f1ca3": "assets/voice/677f1ca3.ogg",
+  "a3f28677": "assets/voice/a3f28677.ogg",
+  "4745ab84": "assets/voice/4745ab84.ogg",
+  "8ac24173": "assets/voice/8ac24173.ogg",
+  "b53830df": "assets/voice/b53830df.ogg",
+  "3bfdf1bc": "assets/voice/3bfdf1bc.ogg",
+  "3612f49f": "assets/voice/3612f49f.ogg",
+  "54e39326": "assets/voice/54e39326.ogg"
+ }}

@@ -75,8 +75,8 @@
   "assets/music/CREDITS.md.",
   "",
   "Voices",
-  "  Kokoro-82M by hexgrad,",
-  "  Apache 2.0; made from the game's",
+  "  AI-generated voices: OpenAI",
+  "  gpt-audio, made from the game's",
   "  own text. See",
   "  assets/voice/CREDITS.md."
  ],

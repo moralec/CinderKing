@@ -26,7 +26,9 @@ import sys
 import tempfile
 import urllib.request
 
-MODEL = "Kokoro-82M (hexgrad), Apache 2.0, through voicebox"
+MODEL = "Kokoro-82M (hexgrad), Apache 2.0, through voicebox; voices named gpt-audio:<voice>: OpenAI gpt-audio through OpenRouter"
+HERE = os.path.dirname(os.path.abspath(__file__))
+KEYS = os.path.expanduser("~/Work/localAI/keys.json")
 
 
 def norm(s):
@@ -53,10 +55,40 @@ def texts(content):
             v = (cast["people"].get(who) or {}).get("voice")
             if not v:
                 sys.exit(f"tools/voice: {who} speaks ({os.path.basename(f)} spoken) but has no `voice` in cast.json")
-            for k in ("hello", "again"):
+            for k in ("hello", "again", "help"):
                 if d.get(k):
                     out.append((v, d[k], f"{who} {k}"))
     return out
+
+
+def speak_cloud(voice, text, who):
+    """voice "gpt-audio:<name>": OpenAI gpt-audio through OpenRouter (streamed pcm16, 24 kHz), told the person's direction
+    (directions.json) and to say only the line (play notes #3, 9 Dec). Returns (wav bytes, transcript, cost)."""
+    import base64, io, wave
+    d = json.load(open(os.path.join(HERE, "directions.json"), encoding="utf-8"))["people"].get(who)
+    if not d:
+        sys.exit(f"tools/voice: {who} has a gpt-audio voice but no direction in tools/voice/directions.json")
+    key = json.load(open(KEYS))["OPENROUTER_API_KEY"]
+    body = {"model": "openai/gpt-audio", "modalities": ["text", "audio"], "audio": {"voice": voice.split(":", 1)[1], "format": "pcm16"},
+            "stream": True, "usage": {"include": True},
+            "messages": [{"role": "system", "content": "You are a voice actor for a fantasy video game. Speak ONLY the exact line given, "
+                          "nothing before or after, no extra words. " + d}, {"role": "user", "content": "Line: " + text}]}
+    req = urllib.request.Request("https://openrouter.ai/api/v1/chat/completions", data=json.dumps(body).encode(),
+                                 headers={"Authorization": "Bearer " + key, "Content-Type": "application/json"})
+    pcm, said, cost = b"", "", None
+    for ln in urllib.request.urlopen(req, timeout=180):
+        ln = ln.decode().strip()
+        if not ln.startswith("data:") or ln == "data: [DONE]":
+            continue
+        ev = json.loads(ln[5:])
+        cost = (ev.get("usage") or {}).get("cost", cost)
+        for c in ev.get("choices", []):
+            au = (c.get("delta") or {}).get("audio") or {}
+            pcm += base64.b64decode(au["data"]) if au.get("data") else b""
+            said += au.get("transcript") or ""
+    buf = io.BytesIO()
+    w = wave.open(buf, "wb"); w.setnchannels(1); w.setsampwidth(2); w.setframerate(24000); w.writeframes(pcm); w.close()
+    return buf.getvalue(), norm(said), cost
 
 
 def speak(base, voice, text):
@@ -123,7 +155,11 @@ def main():
             if a.check:
                 missing.append(f"{what}: \"{text}\"")
                 continue
-            wav = speak(a.voicebox, voice, text)
+            if voice.startswith("gpt-audio:"):
+                wav, said, cost = speak_cloud(voice, text, what.rsplit(" ", 1)[0])
+                print(f"  (cloud: gpt-audio said \"{said}\", ${cost})")
+            else:
+                wav = speak(a.voicebox, voice, text)
             sec = encode(wav, os.path.join(a.content, file))
             heard = hear(a.voicebox, wav)
             print(f"made {vid} {voice} {what}: \"{text}\" -> heard \"{heard}\"")

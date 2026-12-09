@@ -73,7 +73,7 @@
     "happy",
     "worried"
    ],
-   "voice": "bm_lewis"
+   "voice": "gpt-audio:ash"
   },
   "elder-maren": {
    "name": "Elder Maren",
@@ -84,7 +84,7 @@
     "happy",
     "worried"
    ],
-   "voice": "bf_isabella"
+   "voice": "gpt-audio:sage"
   },
   "pella-thrushcombe": {
    "name": "Pella Thrushcombe",
@@ -96,7 +96,7 @@
     "happy",
     "worried"
    ],
-   "voice": "bf_lily"
+   "voice": "gpt-audio:nova"
   },
   "mabel-fenn": {
    "name": "Mabel Fenn",
@@ -108,7 +108,7 @@
     "happy",
     "worried"
    ],
-   "voice": "bf_emma"
+   "voice": "gpt-audio:marin"
   },
   "old-hollis": {
    "name": "Old Hollis",
@@ -118,7 +118,7 @@
    "moods": [
     "calm"
    ],
-   "voice": "bm_fable"
+   "voice": "gpt-audio:fable"
   },
   "brother-tobin": {
    "name": "Brother Tobin",
@@ -130,7 +130,7 @@
     "happy",
     "worried"
    ],
-   "voice": "bm_george"
+   "voice": "gpt-audio:cedar"
   },
   "hale": {
    "name": "Hale",
@@ -142,7 +142,7 @@
     "happy",
     "worried"
    ],
-   "voice": "bm_daniel"
+   "voice": "gpt-audio:verse"
   },
   "gravecaller": {
    "name": "The Gravecaller",
