@@ -21,21 +21,21 @@ try {
   must(J(r.input.hero.moves) === J({ ...A.hero, round: A.round }), `the hero's moves are arena.hero and the round (got ${J(r.input.hero.moves)})`);
   must(r.input.hero.hp === 20 && r.input.hero.ac === 14 && r.input.hero.attack === 5 && r.input.hero.damage === '1d8+3', 'the hero\'s numbers are the spec\'s');
   const { frames, ...ratOwn } = MV.rat;
-  must(J(r.input.foe.moves) === J({ ...MV.default, ...ratOwn, round: A.round }), `the rat's moves are default with its own over them, no frames (got ${J(r.input.foe.moves)})`);
+  // addendum G: numbers the data leaves out come from the foe's stats (chase, overreach here); the written ones win: compare those
+  const written = (m, w) => J(Object.fromEntries(Object.keys(w).map((k) => [k, m[k]])));
+  must(written(r.input.foe.moves, { ...MV.default, ...ratOwn, round: A.round }) === J({ ...MV.default, ...ratOwn, round: A.round }), `the rat's moves are default with its own over them, no frames (got ${J(r.input.foe.moves)})`);
   must(J(r.frames) === J(MV.rat.frames), 'the rat\'s frames are given apart');
   must(r.input.foe.hp === s.foe.hp && r.input.foe.ac === s.foe.ac && J(r.input.foe.attacks) === J(s.foe.attacks), 'the foe\'s HP, AC and attacks are the SRD monster\'s');
   must(r.input.dice === s.dice && r.input.boss === false && r.input.flee === A.flee, 'the spec\'s dice, boss false, arena.flee');
   const gr = Ar.arenaInput(C, spec(e, 'giant-rat', { boss: true, backdrop: 'cellar' }));
-  must(J(gr.input.foe.moves) === J({ ...MV.default, ...MV['giant-rat'], round: A.round }) && gr.frames === null, 'the giant rat: default with speed and reach over it; no frames');
+  must(written(gr.input.foe.moves, { ...MV.default, ...MV['giant-rat'], round: A.round }) === J({ ...MV.default, ...MV['giant-rat'], round: A.round }) && gr.frames === null, 'the giant rat: default with speed and reach over it; no frames');
   must(gr.input.boss === true, 'a boss spec gives boss: true');
   const pic = (foeId, backdrop) => Ar.arenaInput(C, spec(e, foeId, { backdrop })).picture;
   must(pic('giant-rat', 'cellar') === 'assets/arenas/giant-rat.png', `a foe with its own boss picture gets it, whatever the backdrop (got ${pic('giant-rat', 'cellar')})`);
   must(pic('rat', 'cellar') === 'assets/arenas/cellar.png', `the backdrop's picture (got ${pic('rat', 'cellar')})`);
   must(pic('rat', 'swamp') === 'assets/arenas/default.png' && pic('rat', null) === 'assets/arenas/default.png', 'a backdrop with no picture, or none: arenas.default');
   must(pic('bat', 'bosses') === 'assets/arenas/default.png', 'the backdrop name "bosses" is not a picture: arenas.default');
-  const bare = { ...C, battle: { ...C.battle, moves: undefined } };
-  let threw = null; try { Ar.arenaInput(bare, s); } catch (x) { threw = x; }
-  must(threw && /moves/.test(threw.message), `no moves: arenaInput throws, naming the data (got ${threw && threw.message})`);
+  // addendum G (approved 9 Dec): with no moves the numbers come from the foe's stats, so arenaInput no longer throws for it
   must(newArena(r.input) && newArena(gr.input), 'set-up: core/arena.js newArena takes both inputs');
   // 2. open: the rat, with frames, in the cellar
   const ar = Ar.createArena(e); let result = null;

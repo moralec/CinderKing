@@ -77,6 +77,18 @@ srd/monsters.json under the id and name `gate-warden`, "Gate Warden" (its pictur
 the plan's "an empty suit of armour" becomes a dead warrior in armour; XP 700 instead of 200 moves Rowan's level after it; the
 fight is meant to need draughts and a good roll.
 
+## Where the rules live (approved 9 Dec: "approved")
+
+* **The formulas: `core/arena-stats.js`**, beside `core/hero.js` (whose `derive()` turns the hero's stats into HP, AC and attack);
+  pure, tested by card V2DS. After Tuxemon: a monster's battle numbers by formula from its stat block.
+* **The knobs: battle.json `arena.from_stats`**, every number in the rule table above (px_ft, speed_px, tell, tell_dex, tell_cr,
+  tell_min, lunge, bold, bold_wis, bold_min, recover, enter, roll_ft, roll_dex_ft, roll_time, roll_wait, roll_wait_dex). Left out,
+  the engine's defaults, which are CinderKing's. An unknown knob is a data-check error.
+* **The tools:** `node tools/arena/stats.mjs` prints Rowan's and every foe's numbers with the stats they come from (`*` marks a number
+  written in battle.json); `node tools/arena/sim.mjs` plays N fights a foe through the engine's own rules (stand, roll, step back;
+  `--as gate-warden=wight` tries a stat block before copying it).
+* **Correction to the table above:** the Thornreach Dead is an ordinary foe (Rowan level 1), not a boss: 22% / 75% / 12%.
+
 ## Where
 
 | Where | Change | Who |

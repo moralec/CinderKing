@@ -65,8 +65,7 @@ try {
   await fails('arena.hero.reach', BT, arena((g, b) => { b.arena.hero.reach = 20; }));
   await fails('arena.hero.swing', BT, arena((g, b) => { delete b.arena.hero.swing; }));
   await fails('moves', BT, arena((g, b) => { delete b.moves; }));
-  await fails('moves.default', BT, arena((g, b) => { delete b.moves.default; }));
-  await fails('moves.default.tell', BT, arena((g, b) => { delete b.moves.default.tell; }));
+  // addendum G (approved 9 Dec): moves.default and its numbers may be left out (they come from the foe's stats); no longer refused
   await fails('moves.default.reach', BT, arena((g, b) => { b.moves.default.reach = 23; }));
   await fails('moves.rat.speed', BT, arena((g, b) => { b.moves.rat.speed = -1; }));
   await fails('moves.wolf.reach', BT, arena((g, b) => { b.moves.wolf.reach = 10; }));

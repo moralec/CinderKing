@@ -2131,5 +2131,21 @@
   "retries": 0,
   "stop_on_fail": true,
   "start_dir": "/home/moralec/Work/CinderKing/engine"
+ },
+ {
+  "round": "V2DS",
+  "folder": "v2-arena-stats",
+  "steps": [
+   996
+  ],
+  "needs": [
+   "V2RD"
+  ],
+  "check": "node plans/v2-arena-stats/tests/step-996.mjs",
+  "cap": 40,
+  "theme": "engine-v2 card V2DS: the arena's numbers from the D&D stats (addendum G, approved 9 Dec)",
+  "retries": 0,
+  "stop_on_fail": true,
+  "start_dir": "/home/moralec/Work/CinderKing/engine"
  }
 ]
