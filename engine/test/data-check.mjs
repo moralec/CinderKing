@@ -456,10 +456,17 @@ await section('the arena', async () => {
     check(exists(v.picture), `arenas.${k}.picture: ${v.picture} missing`, P);
   }
   if (A && M) {
-    const all = Object.entries(M).filter(([id]) => id !== 'note').map(([, m]) => m);
-    const reach = Math.max(A.hero.reach, ...all.map((m) => m.reach).filter(isNum)), enter = Math.max(...all.map((m) => m.enter).filter(isNum));
-    const [hx, hy] = A.room.hero, [fx, fy] = A.room.foe, apart = Math.sqrt((fx - hx) ** 2 + (fy - hy) ** 2), need = 2 * reach + A.hero.speed * enter;
-    check(apart > need, `battle.json arena.room: the start spots are ${Math.round(apart)} px apart; the hero could reach a foe still entering (rule 11: more than 2 x ${reach} + ${A.hero.speed} x ${enter} = ${Math.round(need)} px)`);
+    // addendum G: each foe met with its numbers from its stats (core/arena-stats.js), a number in battle.json over it; the hero
+    // at the start (his stats, no gear), his written speed and reach over them
+    const G = await import('../core/arena-stats.js'), K = G.knobs(A.from_stats);
+    const mons = content.srd.monsters.monsters, st = content.game.start.hero;
+    const all = [...meet].map((id) => mons.find((m) => m.id === id)).filter(Boolean)
+      .map((m) => ({ ...G.foeMoves(m, K), ...(moves.default || {}), ...(moves[m.id] || {}) }));
+    const hm = G.heroMoves({ stats: st.stats, worn: {} }, content.items || {}, A.hero.feet || st.speed || 30, K);
+    const heroReach = isNum(A.hero.reach) ? A.hero.reach : hm.reach, heroSpeed = isNum(A.hero.speed) ? A.hero.speed : hm.speed;
+    const reach = Math.max(heroReach, ...all.map((m) => m.reach).filter(isNum)), enter = Math.max(0, ...all.map((m) => m.enter).filter(isNum));
+    const [hx, hy] = A.room.hero, [fx, fy] = A.room.foe, apart = Math.sqrt((fx - hx) ** 2 + (fy - hy) ** 2), need = 2 * reach + heroSpeed * enter;
+    check(apart > need, `battle.json arena.room: the start spots are ${Math.round(apart)} px apart; the hero could reach a foe still entering (rule 11: more than 2 x ${reach} + ${heroSpeed} x ${enter} = ${Math.round(need)} px)`);
   }
   console.log(`arena checked: ${meet.size} foes, ${Object.keys(arenas).filter((k) => k !== 'note').length} arena pictures`);
 });

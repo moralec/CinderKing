@@ -44,7 +44,9 @@ try {
   await g.press('ArrowDown');
   for (let i = 0; i < 80 && !(await open()); i++) await g.wait(50);
   T.must(await open(), 'Orwyn comes up and his talk opens');
-  T.must(flat(await said()).includes(ow('hello')), `his talk opens with his greeting "${pack.spoken.orwyn.hello}"`);
+  // card V2HL (9 Dec): a talk that gives a quest opens with the person's help line instead (Orwyn's first talk gives one)
+  const first = flat(await said()), helps = pack.spoken.orwyn.help !== undefined && first.includes(ow('help'));
+  T.must(first.includes(ow('hello')) || helps, `his talk opens with his greeting "${pack.spoken.orwyn.hello}" or, giving a quest, his help line "${pack.spoken.orwyn.help}"`);
   await closeTalk();
   // 5. A on him again, same visit: the short line, each time
   for (let k = 0; k < 2; k++) {

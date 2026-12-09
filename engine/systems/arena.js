@@ -5,6 +5,7 @@
 // What it copies: Solarus's hero and enemy states (free, sword swinging; walk to the hero, attack, recover) as core/arena.js
 // already does; nothing of Solarus's or Tuxemon's code (both GPLv3; the engine is MIT).
 import { newArena, step, canPause, BODY, HOLD } from '../core/arena.js';
+import { knobs, foeMoves, heroMoves } from '../core/arena-stats.js';
 import { outfit } from '../core/hero.js';
 import { remove } from '../core/bag.js';
 import { potionList } from './battle.js';
@@ -33,21 +34,26 @@ const WIND = 0.4;        // the part of Rowan's swing that shows his wind-up fra
  * arena.hold (addendum D, seconds) as steps, never fewer than HOLD.
  * @returns {{input: object, picture: string, frames: object|null, lunge: {arc: number, lift: number}, heroFrames: object|null}}
  */
-export function arenaInput(content, spec) {
-  const A = content.battle.arena, M = content.battle.moves, AR = content.backdrops.arenas;
-  if (!A || !M || !M.default || !AR || !AR.default) {
-    throw new Error('no arena data: battle.json arena and moves.default, backdrops.json arenas.default');
+export function arenaInput(content, spec, hero) {
+  const A = content.battle.arena, M = content.battle.moves || {}, AR = content.backdrops.arenas;
+  if (!A || !AR || !AR.default) {
+    throw new Error('no arena data: battle.json arena, backdrops.json arenas.default');
   }
-  const { frames, lunge, ...moves } = { ...M.default, ...(M[spec.foeId] || {}) };
-  const { frames: heroFrames, ...heroMoves } = A.hero;
-  const feet = (spec.hero && spec.hero.feet) || A.hero.feet;
+  // addendum G: the numbers from the D&D stats (core/arena-stats.js, knobs battle.json arena.from_stats); a number written in
+  // battle.json (moves.default, moves.<foe>, arena.hero, arena.dodge) wins over the rule
+  const K = knobs(A.from_stats);
+  const { frames, lunge, ...set } = { ...(M.default || {}), ...(M[spec.foeId] || {}) };
+  const moves = { ...(spec.foe && spec.foe.abilities ? foeMoves(spec.foe, K) : {}), ...set };
+  const { frames: heroFrames, ...heroSet } = A.hero;
+  const feet = (spec.hero && spec.hero.feet) || A.hero.feet || (content.game && content.game.start && content.game.start.hero && content.game.start.hero.speed);
+  const mine = hero && hero.stats && feet ? heroMoves(hero, content.items || {}, feet, K) : null;
   const sp = spec.foe && spec.foe.speed ? Math.max(0, ...Object.values(spec.foe.speed).filter((v) => Number.isFinite(v))) : 0;
   const round = moves.round !== undefined ? moves.round : feet && sp > 0 ? A.round * feet / sp : A.round;
   const own = (k) => k && k !== 'bosses' && k !== 'note' && AR[k] ? AR[k] : null;
   const picture = (AR.bosses && AR.bosses[spec.foeId]) || own(spec.backdrop) || AR.default;
   const input = {
     room: { ...A.room },
-    hero: { ...spec.hero, moves: { ...heroMoves, round: A.round } },
+    hero: { ...spec.hero, moves: { ...(mine ? { speed: mine.speed, reach: mine.reach } : {}), ...heroSet, round: A.round } },
     foe: { hp: spec.foe.hp, ac: spec.foe.ac, attacks: spec.foe.attacks, moves: { ...moves, round } },
     dice: spec.dice,
     boss: !!spec.boss,
@@ -58,6 +64,7 @@ export function arenaInput(content, spec) {
   if (A.hold !== undefined) input.hold = Math.max(HOLD, Math.round(A.hold * 60));
   // the dodge roll (addendum F): battle.json arena.dodge {px, time, wait}; left out, Y does nothing
   if (A.dodge !== undefined) input.dodge = { ...A.dodge };
+  else if (mine) input.dodge = { ...mine.dodge };
   const shape = { arc: (lunge && lunge.arc) || 0, lift: (lunge && lunge.lift) || 0 };
   return { input, picture: picture.picture, frames: frames || null, lunge: shape, heroFrames: heroFrames || null };
 }
@@ -139,7 +146,7 @@ export function createArena(engine) {
 
   async function open(spec) {
     if (a) throw new Error('an arena fight is already open');
-    const built = arenaInput(content, spec);
+    const built = arenaInput(content, spec, engine.state && engine.state.hero);
     a = newArena(built.input);
     frames = built.frames; heroFrames = built.heroFrames; shape = built.lunge; recoil = 0; log = []; lastRoll = null;
     units = 0; press = false; pressY = false; manual = false; die = null; floats = []; drinking = false; moved = 0; last = { x: a.hero.x, y: a.hero.y };

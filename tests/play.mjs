@@ -162,7 +162,7 @@ export async function playPrologue(t, D, { wait, shared, args = {}, out }) {
       // the arena (game.json "battle": "arena", restored 9 Dec): walk at the foe and strike when it is in reach, as a player does, through
       // the hook's steps (actions.arenaStep). The arena's positions are pixels (battle.json arena.hero.reach); its first fight opens
       // the (i) help, a box closed with A. In the arena window.__game.mode can still read "walk": battle.active says the fight is on
-      const reach = ((D.battle || {}).arena || {}).hero ? D.battle.arena.hero.reach : 30;
+      const reach = (((D.battle || {}).arena || {}).hero || {}).reach || 34;   // addendum G: from the stats when not written (5 ft = 34 px)
       if (await t.ev('T.until(() => !!(window.__game.battle || {}).arena || !window.__game.battle.active, 1500)') && (await t.ev('!!(window.__game.battle || {}).arena'))) {
         for (let i = 0; i < 900 && (await t.ev('window.__game.battle.active')); i++) {
           const r = await t.ev(`(() => { const G = window.__game, v = G.battle.arena; if (!v || v.over) return 'over';

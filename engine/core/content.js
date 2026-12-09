@@ -270,7 +270,7 @@ function _checkArenaLayout(layouts, file, audio, texts) {
   }
   if (L.sounds !== undefined) {
     object(L.sounds, 'arena.sounds');
-    const moments = ['alert', 'swing', 'foe', 'dice', 'hit', 'miss', 'crit', 'drink', 'win', 'reward', 'lose', 'cursor'];
+    const moments = ['alert', 'swing', 'foe', 'dice', 'hit', 'miss', 'crit', 'drink', 'win', 'reward', 'lose', 'cursor', 'dodge'];   // dodge: the roll (addendum F)
     const have = (audio && audio.sounds) || {};
     for (const [k, v] of Object.entries(L.sounds)) {
       if (k === 'note') continue;
@@ -433,8 +433,12 @@ function _checkArena(game, battle, battlePath, backdrops, backdropsPath) {
       if (p[0] < R.wall || p[0] > R.w - R.wall || p[1] < R.wall || p[1] > R.h - R.wall) throw bad(battlePath, field, p, 'is inside a wall');
     }
     const H = obj(A.hero, battlePath, 'arena.hero');
-    num(H.speed, battlePath, 'arena.hero.speed', Number.MIN_VALUE, Infinity, 'must be a number of pixels a second, more than 0');
-    num(H.reach, battlePath, 'arena.hero.reach', ARENA_MIN_REACH, Infinity, `must be a number of pixels, at least ${ARENA_MIN_REACH}`);
+    // addendum G: the knobs of the numbers from the D&D stats; speed and reach, when written, win over them
+    let K;
+    try { K = statKnobs(A.from_stats); } catch (e) { throw ContentError(`${battlePath}: arena.from_stats: ${e.message}`, battlePath, 'arena.from_stats'); }
+    if (H.speed !== undefined) num(H.speed, battlePath, 'arena.hero.speed', Number.MIN_VALUE, Infinity, 'must be a number of pixels a second, more than 0');
+    if (H.reach !== undefined) num(H.reach, battlePath, 'arena.hero.reach', ARENA_MIN_REACH, Infinity, `must be a number of pixels, at least ${ARENA_MIN_REACH}`);
+    const heroReach = H.reach !== undefined ? H.reach : Math.round(5 * K.px_ft);
     num(H.swing, battlePath, 'arena.hero.swing', Number.MIN_VALUE, Infinity, 'must be a number of seconds, more than 0');
     // addendum B: Rowan's speed rating (feet), which sets each foe's pace; the least distance between the two bodies
     if (H.feet !== undefined) num(H.feet, battlePath, 'arena.hero.feet', Number.MIN_VALUE, Infinity, 'must be a speed in feet, more than 0');
@@ -449,8 +453,8 @@ function _checkArena(game, battle, battlePath, backdrops, backdropsPath) {
     }
     // the roll's hold (addendum D): seconds, at least HOLD's 0.32 and at most 3
     if (A.hold !== undefined) num(A.hold, battlePath, 'arena.hold', 0.32, 3, 'must be a number of seconds from 0.32 to 3');
-    if (A.space !== undefined && (num(A.space, battlePath, 'arena.space', 12, Infinity, 'must be a number of pixels, at least 12') >= H.reach)) {
-      throw bad(battlePath, 'arena.space', A.space, `must be less than arena.hero.reach (${H.reach}), so the hero can reach a foe that has come up to him`);
+    if (A.space !== undefined && (num(A.space, battlePath, 'arena.space', 12, Infinity, 'must be a number of pixels, at least 12') >= heroReach)) {
+      throw bad(battlePath, 'arena.space', A.space, `must be less than the hero's reach (${heroReach}), so the hero can reach a foe that has come up to him`);
     }
   }
 
@@ -459,14 +463,13 @@ function _checkArena(game, battle, battlePath, backdrops, backdropsPath) {
     if (need) throw ContentError(`${battlePath}: moves is missing (game.json says "battle": "arena")`, battlePath, 'moves');
   } else {
     const M = obj(B.moves, battlePath, 'moves');
-    if (M.default === undefined && need) throw ContentError(`${battlePath}: moves.default is missing (game.json says "battle": "arena")`, battlePath, 'moves.default');
     for (const [id, m] of Object.entries(M)) {
       if (id === 'note') continue;
       const at = 'moves.' + id;
       obj(m, battlePath, at);
-      const all = id === 'default';
+      // addendum G: every number may be left out (it comes from the foe's stats); one written wins
       const field = (k, lo, what) => {
-        if (m[k] === undefined) { if (all) throw ContentError(`${battlePath}: ${at}.${k} is missing`, battlePath, `${at}.${k}`); return; }
+        if (m[k] === undefined) return;
         num(m[k], battlePath, `${at}.${k}`, lo, Infinity, what);
       };
       field('speed', 0, 'must be a number of pixels a second, 0 or more');
@@ -490,7 +493,7 @@ function _checkArena(game, battle, battlePath, backdrops, backdropsPath) {
 
   // the start spots: farther apart than twice the longest reach (the data check adds the enter time, rule 11)
   if (B.arena !== undefined && B.moves !== undefined) {
-    const reaches = [B.arena.hero.reach, ...Object.entries(B.moves).filter(([id]) => id !== 'note').map(([, m]) => m.reach).filter((r) => r !== undefined)];
+    const reaches = [B.arena.hero.reach !== undefined ? B.arena.hero.reach : Math.round(5 * statKnobs(B.arena.from_stats).px_ft), ...Object.entries(B.moves).filter(([id]) => id !== 'note').map(([, m]) => m.reach).filter((r) => r !== undefined)];
     const longest = Math.max(...reaches), [hx, hy] = B.arena.room.hero, [fx, fy] = B.arena.room.foe;
     if (Math.sqrt((fx - hx) * (fx - hx) + (fy - hy) * (fy - hy)) <= 2 * longest) {
       throw ContentError(`${battlePath}: arena.room's start spots are ${Math.round(Math.sqrt((fx - hx) ** 2 + (fy - hy) ** 2))} px apart, not more than twice the longest reach (${2 * longest} px)`, battlePath, 'arena.room');
@@ -654,6 +657,7 @@ function _checkVersion(data, path, key) {
 
 import { parseMap, placeOf } from './tiled.js';
 import { checkPack } from './schema-check.js';
+import { knobs as statKnobs } from './arena-stats.js';
 
 /**
  * Resolve a path relative to the map file's folder (data/maps/).
