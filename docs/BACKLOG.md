@@ -5,7 +5,7 @@ author's approvals are quoted in the card overviews, PROVENANCE.md and the play 
 
 ## Where things stand (10 Dec)
 
-- Branch `prologue-polish`, last commit cacbd57. **38 commits since the last push (655c537): not pushed.** Ask before pushing.
+- Branch `prologue-polish` pushed to GitHub 10 Dec at 8611095 (the author: "push the commit"). Ask before each push.
 - Test site https://aoa.ag-insights.co.uk deployed 9 Dec late at a2a8835. cacbd57 (unreachable squares closed) is not on it yet;
   nothing visible changes, so it can wait for the next deploy. Ask before each deploy.
 - Handheld: cacbd57 installed (backup game.bak-9dec-f); the Ports list shows the box cover (the author's pick).
@@ -20,7 +20,7 @@ author's approvals are quoted in the card overviews, PROVENANCE.md and the play 
    (sprints/v2pipe.sh V2CV v2-cover-voice) and check the suite.
 2. **After V2CV lands:** wire covers.json `voice`/`music` (the clips are already in the game data), listen in the browser, then
    send the author a clip of the Chapter 1 opening ("At first light...") and of the new damage bar.
-3. **Push** the 38+ commits, on the author's go.
+3. Push new work on the author's go (last push 10 Dec, 8611095).
 
 ## 2. Waiting on the author
 
