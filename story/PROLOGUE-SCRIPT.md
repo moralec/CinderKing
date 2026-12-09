@@ -178,7 +178,7 @@ make the game more than missions").
 [PLAY] At his bed: *Sleep now?* **[Yes]** **[No]**. Yes:
 
 [SCENE]
-- Fade to black. Rain on the roof (sound). *Rain on the roof. I'm asleep before I know it.*
+- A slow fade to black. Rain on the roof (sound), no words: Yes goes straight into the storm (the author, 9 Dec: "drop the line ... longer fade to and from black ... just automatically").
 - Black, a moment. Then the bell: one toll, a pause, a second, a third (sound). The screen fades up on Rowan's room at night, dark blue,
   Rowan sitting up in bed.
 - *A bell. Far off, towards Thornwood.*

@@ -841,9 +841,6 @@
      "event": "night",
      "pages": [
       {
-       "text": "Rain on the roof. I'm asleep before I know it."
-      },
-      {
        "text": "A bell. Far off, towards Thornwood."
       },
       {
@@ -1339,20 +1336,15 @@
    ],
    "p6-night": [
     {
-     "fade": "out"
+     "fade": "out",
+     "ms": 1200
     },
     {
      "loop": "rain"
     },
     {
-     "say": {
-      "ref": {
-       "scene": 6,
-       "event": "night",
-       "lo": 0,
-       "hi": 1
-      }
-     }
+     "//": "Yes goes straight to the storm (play 9 Dec, the author: \"drop the line ... start a bit slowly (longer fade to and from black) but just automatically\"): a slow fade out, the rain on black a moment, then the vista",
+     "wait": 900
     },
     {
      "//": "the storm-night vista (card V2VS; the author, 30 Nov: \"This is awesome and approved\"): no words, the crypt in the distance as the storm breaks, its own three bells; the rain and the flashes fall over it, without the room's tint",
@@ -1373,15 +1365,16 @@
      "pose": "sit"
     },
     {
-     "fade": "in"
+     "fade": "in",
+     "ms": 1200
     },
     {
      "say": {
       "ref": {
        "scene": 6,
        "event": "night",
-       "lo": 1,
-       "hi": 4
+       "lo": 0,
+       "hi": 2
       }
      }
     },

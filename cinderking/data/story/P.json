@@ -3950,17 +3950,14 @@
   ],
   "p6-night": [
    {
-    "fade": "out"
+    "fade": "out",
+    "ms": 1200
    },
    {
     "loop": "rain"
    },
    {
-    "say": [
-     "Rain on the roof. I'm asleep before I know it."
-    ],
-    "who": "rowan",
-    "mood": "calm"
+    "wait": 900
    },
    {
     "overlay": "storm-vista"
@@ -3980,7 +3977,8 @@
     "pose": "sit"
    },
    {
-    "fade": "in"
+    "fade": "in",
+    "ms": 1200
    },
    {
     "say": [

@@ -15,7 +15,7 @@
       ],
       "pan": 6000,
       "len": 7000,
-      "fade_in": 600,
+      "fade_in": 1200,
       "fade_out": 700,
       "sounds": [
         {

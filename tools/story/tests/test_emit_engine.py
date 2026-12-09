@@ -324,8 +324,11 @@ class Pack(unittest.TestCase):
         self.assertIn({"set-flag": "morning"}, s)
         self.assertNotIn({"quest": "cellar-rats", "to": "on"}, s)        # the night no longer starts Rats (three stages, 29 Nov)
         lines = [p for c in s if "say" in c and c.get("who") == "rowan" for p in c["say"]]
-        self.assertEqual(lines[:3], ["Rain on the roof. I'm asleep before I know it.", "A bell. Far off, towards Thornwood.",
+        self.assertEqual(lines[:2], ["A bell. Far off, towards Thornwood.",
                                      "The rain's stopped. The bell's stopped. I lie awake a long time. Then I sleep."])  # 29 Nov
+        # Yes goes straight into the storm, slowly and with no A (the author, 9 Dec: "drop the line ... longer fade to and from black")
+        self.assertEqual(s[:3], [{"fade": "out", "ms": 1200}, {"loop": "rain"}, {"wait": 900}])
+        self.assertIn({"fade": "in", "ms": 1200}, s)
 
     def test_scene7_the_morning(self):
         s = self.pack["scenes"]["p6-night"]
