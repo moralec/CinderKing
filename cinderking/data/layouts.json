@@ -2048,7 +2048,8 @@
    "win": "arena-win",
    "reward": "arena-blip",
    "lose": "arena-lose",
-   "cursor": "arena-blip"
+   "cursor": "arena-blip",
+   "dodge": "arena-swing"
   },
   "win": {
    "blink": 0.6,

@@ -332,8 +332,6 @@
    ]
   },
   "hero": {
-   "speed": 90,
-   "reach": 34,
    "swing": 0.25,
    "feet": 30,
    "frames": {
@@ -363,6 +361,11 @@
     ],
     "drink": [
      8
+    ],
+    "roll": [
+     9,
+     10,
+     11
     ]
    }
   },
@@ -370,18 +373,8 @@
   "hold": 1.55
  },
  "moves": {
-  "note": "each foe's arena moves over default (room pixels a second, room pixels, seconds); still portraits until the foes' frames are bought (C9) Addendum C (7 Dec): every foe has frames from assets/foes/arena (walk 0-3, wind-up 4 as the tell, recoil 6 as hurt; the attack 5 while it lunges, the recoil 6 just after; lunge arc and lift per foe).",
-  "default": {
-   "speed": 40,
-   "reach": 26,
-   "enter": 0.6,
-   "tell": 0.5,
-   "recover": 0.6,
-   "bold": 4
-  },
+  "note": "addendum G (approved 9 Dec): every number comes from the foe's SRD stats (engine core/arena-stats.js, knobs in arena.from_stats); an entry keeps its pictures (frames, lunge's arc and lift). A number written here wins over the rule.",
   "rat": {
-   "speed": 70,
-   "reach": 24,
    "frames": {
     "sheet": "assets/foes/arena/rat.png",
     "size": [
@@ -410,8 +403,6 @@
    }
   },
   "giant-rat": {
-   "speed": 55,
-   "reach": 26,
    "frames": {
     "sheet": "assets/foes/arena/giant-rat.png",
     "size": [
@@ -440,7 +431,6 @@
    }
   },
   "stray-dog": {
-   "speed": 75,
    "frames": {
     "sheet": "assets/foes/arena/stray-dog.png",
     "size": [
@@ -472,9 +462,6 @@
    }
   },
   "fox": {
-   "speed": 80,
-   "reach": 24,
-   "tell": 0.45,
    "frames": {
     "sheet": "assets/foes/arena/fox.png",
     "size": [
@@ -506,9 +493,6 @@
    }
   },
   "wolf": {
-   "speed": 80,
-   "reach": 30,
-   "tell": 0.45,
    "frames": {
     "sheet": "assets/foes/arena/wolf.png",
     "size": [
@@ -540,8 +524,6 @@
    }
   },
   "giant-wolf-spider": {
-   "speed": 60,
-   "reach": 30,
    "frames": {
     "sheet": "assets/foes/arena/giant-wolf-spider.png",
     "size": [
@@ -573,9 +555,6 @@
    }
   },
   "stirge": {
-   "speed": 85,
-   "reach": 24,
-   "tell": 0.4,
    "frames": {
     "sheet": "assets/foes/arena/stirge.png",
     "size": [
@@ -608,9 +587,6 @@
    }
   },
   "risen": {
-   "speed": 35,
-   "reach": 28,
-   "tell": 0.6,
    "frames": {
     "sheet": "assets/foes/arena/risen.png",
     "size": [
@@ -639,9 +615,6 @@
    }
   },
   "thornreach-dead": {
-   "speed": 40,
-   "reach": 28,
-   "tell": 0.6,
    "frames": {
     "sheet": "assets/foes/arena/thornreach-dead.png",
     "size": [
@@ -670,8 +643,6 @@
    }
   },
   "choir-acolyte": {
-   "speed": 45,
-   "reach": 26,
    "frames": {
     "sheet": "assets/foes/arena/choir-acolyte.png",
     "size": [
@@ -700,9 +671,6 @@
    }
   },
   "crypt-leech": {
-   "speed": 30,
-   "reach": 24,
-   "tell": 0.6,
    "frames": {
     "sheet": "assets/foes/arena/stirge.png",
     "size": [
@@ -731,8 +699,6 @@
    }
   },
   "tomb-spider": {
-   "speed": 60,
-   "reach": 28,
    "frames": {
     "sheet": "assets/foes/arena/giant-wolf-spider.png",
     "size": [
@@ -764,8 +730,6 @@
    }
   },
   "ham-thief": {
-   "speed": 60,
-   "reach": 26,
    "frames": {
     "sheet": "assets/foes/arena/giant-rat.png",
     "size": [
@@ -794,9 +758,6 @@
    }
   },
   "ash-shade": {
-   "speed": 50,
-   "reach": 30,
-   "tell": 0.5,
    "frames": {
     "sheet": "assets/foes/arena/ash-shade.png",
     "size": [
@@ -828,10 +789,6 @@
    }
   },
   "gate-warden": {
-   "speed": 35,
-   "reach": 34,
-   "tell": 0.65,
-   "recover": 0.8,
    "frames": {
     "sheet": "assets/foes/arena/gate-warden.png",
     "size": [
@@ -860,9 +817,6 @@
    }
   },
   "gravecaller": {
-   "speed": 40,
-   "reach": 32,
-   "tell": 0.6,
    "frames": {
     "sheet": "assets/foes/arena/gravecaller.png",
     "size": [
