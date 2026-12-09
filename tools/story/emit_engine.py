@@ -2895,7 +2895,9 @@ def validate(pack, ctx, items=None):
         if set(m) - {"name", "kind", "chapter", "giver"} or m.get("kind") not in ("main", "side") or not m.get("name"):
             E.append(f"quests.{q}: name, kind (main or side), chapter, giver")
         if m.get("giver"):
-            who(m["giver"], f"quests.{q}.giver", hero_ok=False)
+            # the hero may be the face of a quest he finds himself (play notes 9 Dec #3: the owner's face gave the answer away);
+            # the engine's Quest page draws cast.hero for him
+            who(m["giver"], f"quests.{q}.giver")
     for i, e in enumerate(pack["journal"]):
         if set(e) - {"when", "quest", "text"} or not e.get("text"):
             E.append(f"journal[{i}]: when, quest, text")

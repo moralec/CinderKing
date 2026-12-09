@@ -2147,5 +2147,21 @@
   "retries": 0,
   "stop_on_fail": true,
   "start_dir": "/home/moralec/Work/CinderKing/engine"
+ },
+ {
+  "round": "V2PN",
+  "folder": "v2-play-fixes",
+  "steps": [
+   997
+  ],
+  "needs": [
+   "V2DS"
+  ],
+  "check": "node plans/v2-play-fixes/tests/step-997.mjs",
+  "cap": 40,
+  "theme": "engine-v2 card V2PN: play fixes 9 Dec (the apple's heal, the hidden blink, pictures inside the room)",
+  "retries": 0,
+  "stop_on_fail": true,
+  "start_dir": "/home/moralec/Work/CinderKing/engine"
  }
 ]

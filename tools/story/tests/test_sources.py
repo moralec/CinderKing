@@ -203,11 +203,11 @@ class Quests(Scratch):
         decl = load(self.path("story", "quests.json"))["list"]["pellas-knight"]
         self.assertNotIn("name", decl)
         self.assertNotIn("giver", decl)
-        self.assertEqual(new["quests"]["pellas-knight"], {"name": "The Wooden Knight", "kind": "side", "chapter": "P", "giver": "pella-thrushcombe"})
+        self.assertEqual(new["quests"]["pellas-knight"], {"name": "The Wooden Knight", "kind": "side", "chapter": "P", "giver": "rowan"})
         with open(self.path("story", "drafts", "KEEPSAKES.md"), encoding="utf-8") as f:
             draft = f.read()
         self.assertIn("- name: The Wooden Knight", draft)
-        self.assertIn("- giver: pella-thrushcombe", draft)
+        self.assertIn("- giver: rowan", draft)
 
     def test_undeclared(self):
         """quest.undeclared: a quest named in a scene and not declared stops the compile."""
