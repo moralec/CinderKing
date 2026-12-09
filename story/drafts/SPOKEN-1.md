@@ -7,3 +7,4 @@
 ## hale
 - hello: Oh! You.
 - again: Still here!
+- help: Please, help us!

@@ -1232,7 +1232,8 @@ class Emitter:
 
     def spoken_lines(self, talks, things):
         """the setup's "spoken": {person: {hello, again}} from the drafts file (docs/designs/narration): `## <person>` sections with
-        `- hello: <words>` and `- again: <words>`. Every person named is in the cast; each has both; no two people share a line;
+        `- hello: <words>` and `- again: <words>`, and optionally `- help: <words>` (heard instead of the greeting on the talk that gives a
+        quest: play notes #5, 9 Dec). Every person named is in the cast; each has hello and again; no two people share a line;
         no line is also a written page (they are heard on every visit: the author's exception to "never the same line twice")."""
         out = {}
         sf = self.st.get("spoken")
@@ -1250,7 +1251,7 @@ class Emitter:
                 cur = ln[3:].strip()
                 out[cur] = {}
                 continue
-            m = re.match(r"^- (hello|again):\s*(.+)$", ln)
+            m = re.match(r"^- (hello|again|help):\s*(.+)$", ln)
             if m and cur:
                 out[cur][m.group(1)] = m.group(2).strip()
         people = set(self.b._people)
@@ -1273,9 +1274,10 @@ class Emitter:
         for who, d in out.items():
             if people is not None and who not in people:
                 self.errors.append(f"spoken: \"{who}\" is not a person of the cast")
-            for k in ("hello", "again"):
+            for k in ("hello", "again", "help"):
                 if not d.get(k):
-                    self.errors.append(f"spoken: {who} has no `- {k}:` line")
+                    if k != "help":
+                        self.errors.append(f"spoken: {who} has no `- {k}:` line")
                     continue
                 x = " ".join(d[k].split())
                 if x in written:

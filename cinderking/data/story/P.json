@@ -4588,15 +4588,18 @@
  "spoken": {
   "orwyn": {
    "hello": "Rowan, lad.",
-   "again": "Yes, lad?"
+   "again": "Yes, lad?",
+   "help": "Rowan, a hand?"
   },
   "elder-maren": {
    "hello": "Child.",
-   "again": "You again?"
+   "again": "You again?",
+   "help": "Rowan, I need you."
   },
   "pella-thrushcombe": {
    "hello": "Hello, trouble.",
-   "again": "Missed me?"
+   "again": "Missed me?",
+   "help": "Rowan, help me!"
   },
   "mabel-fenn": {
    "hello": "Hello, love!",

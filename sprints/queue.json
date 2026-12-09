@@ -2098,5 +2098,21 @@
   "retries": 0,
   "stop_on_fail": true,
   "start_dir": "/home/moralec/Work/CinderKing/engine"
+ },
+ {
+  "round": "V2HL",
+  "folder": "v2-help-line",
+  "steps": [
+   993
+  ],
+  "needs": [
+   "V2BW"
+  ],
+  "check": "node plans/v2-help-line/tests/step-993.mjs",
+  "cap": 30,
+  "theme": "engine-v2 card V2HL: a person's help line on the talk that gives their quest (play notes #5, 9 Dec; light)",
+  "retries": 0,
+  "stop_on_fail": true,
+  "start_dir": "/home/moralec/Work/CinderKing/engine"
  }
 ]

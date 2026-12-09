@@ -43,6 +43,16 @@
    "take": "A (picked 9 Dec)"
   },
   {
+   "id": "398fa150",
+   "voice": "gpt-audio:verse",
+   "text": "Please, help us!",
+   "what": "hale help",
+   "file": "assets/voice/398fa150.ogg",
+   "seconds": 1.7,
+   "heard": "Please, help us!",
+   "take": "A (the voice picked 9 Dec)"
+  },
+  {
    "id": "5098fb79",
    "voice": "gpt-audio:ash",
    "text": "Rowan, lad.",
@@ -61,6 +71,16 @@
    "seconds": 1.02,
    "heard": "Yes, lad?",
    "take": "B (picked 9 Dec)"
+  },
+  {
+   "id": "53e43395",
+   "voice": "gpt-audio:ash",
+   "text": "Rowan, a hand?",
+   "what": "orwyn help",
+   "file": "assets/voice/53e43395.ogg",
+   "seconds": 1.86,
+   "heard": "Rowan, a hand?",
+   "take": "B (the voice picked 9 Dec)"
   },
   {
    "id": "677f1ca3",
@@ -83,6 +103,16 @@
    "take": "A (picked 9 Dec)"
   },
   {
+   "id": "2130d916",
+   "voice": "gpt-audio:sage",
+   "text": "Rowan, I need you.",
+   "what": "elder-maren help",
+   "file": "assets/voice/2130d916.ogg",
+   "seconds": 2.03,
+   "heard": "Rowan, I need you.",
+   "take": "A (the voice picked 9 Dec)"
+  },
+  {
    "id": "4745ab84",
    "voice": "gpt-audio:nova",
    "text": "Hello, trouble.",
@@ -101,6 +131,16 @@
    "seconds": 0.7,
    "heard": "Missed me?",
    "take": "B (picked 9 Dec)"
+  },
+  {
+   "id": "1d5ad852",
+   "voice": "gpt-audio:nova",
+   "text": "Rowan, help me!",
+   "what": "pella-thrushcombe help",
+   "file": "assets/voice/1d5ad852.ogg",
+   "seconds": 1.47,
+   "heard": "Rowan, help me!",
+   "take": "B (the voice picked 9 Dec)"
   },
   {
    "id": "b53830df",

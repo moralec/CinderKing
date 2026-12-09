@@ -2386,7 +2386,8 @@
   },
   "hale": {
    "hello": "Oh! You.",
-   "again": "Still here!"
+   "again": "Still here!",
+   "help": "Please, help us!"
   }
  },
  "patches": [],
