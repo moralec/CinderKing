@@ -443,7 +443,7 @@ function _checkArena(game, battle, battlePath, backdrops, backdropsPath) {
     // the roll's hold (addendum D): seconds, at least HOLD's 0.32 and at most 3
     if (A.hold !== undefined) num(A.hold, battlePath, 'arena.hold', 0.32, 3, 'must be a number of seconds from 0.32 to 3');
     if (A.space !== undefined && (num(A.space, battlePath, 'arena.space', 12, Infinity, 'must be a number of pixels, at least 12') >= H.reach)) {
-      throw bad(battlePath, 'arena.space', A.space, `must be less than arena.hero.reach (${H.reach}), so Rowan can reach a foe that has come up to him`);
+      throw bad(battlePath, 'arena.space', A.space, `must be less than arena.hero.reach (${H.reach}), so the hero can reach a foe that has come up to him`);
     }
   }
 
