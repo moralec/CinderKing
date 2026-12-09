@@ -25,7 +25,8 @@ TO = {'rowan-house': {'door': 'brindlemere#rowan'},
       'chapel': {'door': 'brindlemere#chapel'},
       # Chapter 1 (5 Dec)
       'tobin-lodge': {'door': 'thornwood#lodge'},
-      'thornwood': {'lodge': 'tobin-lodge#door', 'crypt': 'crypt-f1#stairs-up'},   # road-west leads by a story gate (E2)
+      'hale-hut': {'door': 'thornwood#hut'},   # play notes 9 Dec #10
+      'thornwood': {'lodge': 'tobin-lodge#door', 'crypt': 'crypt-f1#stairs-up', 'hut': 'hale-hut#door'},   # road-west leads by a story gate (E2)
       'crypt-f1': {'stairs-up': 'thornwood#crypt', 'stairs-up-2': 'thornwood#crypt',
                    'stairs-down': 'catacombs#up', 'stairs-down-2': 'catacombs#up'},
       'crypt-f2': {'stairs-up': 'catacombs#down', 'stairs-up-2': 'catacombs#down'},

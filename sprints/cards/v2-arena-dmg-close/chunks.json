@@ -1,0 +1,1 @@
+[{"id":"chunk-1002","file":"chunk-1002.md","feature":"engine-v2","integration":false,"title":"the damage numbers go with the fight (close() clears them)","touches":["systems/arena.js"],"test":"node plans/v2-arena-dmg-close/tests/step-1002.mjs"}]

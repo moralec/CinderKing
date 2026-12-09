@@ -611,7 +611,7 @@ export default function (suite, ctx) {
     for (const p of S.pages) { try { await H.open({ open: p, with: {} }); } catch (e) { bad.push(`the open handler refuses the schema's page ${p}: ${e.message}`); } }
     { let threw = false; try { await H.open({ open: 'no-such-page', with: {} }); } catch { threw = true; } if (!threw) bad.push('the open handler accepts any page: the probe proves nothing'); }
     // conditions: one example text per form parses to a listed form, and every listed form has an example
-    const EXAMPLES = ['a-flag', 'done:q', 'active:q', 'stage:q:1', 'stage:q:1-2', 'chapter-2', 'chapter:c1', 'not:a-flag', 'has:i', 'used:t', 'armed', 'gold:5', 'hurt'];
+    const EXAMPLES = ['a-flag', 'done:q', 'active:q', 'stage:q:1', 'stage:q:1-2', 'chapter-2', 'chapter:c1', 'not:a-flag', 'has:i', 'used:t', 'armed', 'gold:5', 'hurt', 'seen:book:book-hearth.8'];
     const seen = new Set();
     for (const t of EXAMPLES) { try { const f = parse(t).form; seen.add(f); if (!S.conditions.includes(f)) bad.push(`cond.js parses "${t}" to ${f}, which the schema does not list`); } catch (e) { bad.push(`cond.js refuses "${t}": ${e.message}`); } }
     for (const f of S.conditions) if (!seen.has(f)) bad.push(`the schema lists the form ${f}, which no example gives (add one to EXAMPLES)`);

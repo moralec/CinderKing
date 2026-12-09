@@ -2209,5 +2209,37 @@
   "retries": 0,
   "stop_on_fail": true,
   "start_dir": "/home/moralec/Work/CinderKing/engine"
+ },
+ {
+  "round": "V2DC",
+  "folder": "v2-arena-dmg-close",
+  "steps": [
+   1002
+  ],
+  "needs": [
+   "V2DB"
+  ],
+  "check": "node plans/v2-arena-dmg-close/tests/step-1002.mjs",
+  "cap": 40,
+  "theme": "engine-v2 card V2DC: the damage numbers go with the fight (the suite after V2DB)",
+  "retries": 0,
+  "stop_on_fail": true,
+  "start_dir": "/home/moralec/Work/CinderKing/engine"
+ },
+ {
+  "round": "V2CV",
+  "folder": "v2-cover-voice",
+  "steps": [
+   1001
+  ],
+  "needs": [
+   "V2SE"
+  ],
+  "check": "node plans/v2-cover-voice/tests/step-1001.mjs",
+  "cap": 40,
+  "theme": "engine-v2 card V2CV: the chapter covers narrated (play notes 9 Dec #1)",
+  "retries": 0,
+  "stop_on_fail": true,
+  "start_dir": "/home/moralec/Work/CinderKing/engine"
  }
 ]

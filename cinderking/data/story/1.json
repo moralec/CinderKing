@@ -140,20 +140,26 @@
       "pages": [
        "Hale. I dig for Brother Tobin. Graves, mostly. Well. Only graves.",
        "I've never had one come back up at me before."
-      ]
+      ],
+      "id": "hale.who-are-you",
+      "once": true
      },
      {
       "say": "Where's Brother Tobin?",
       "pages": [
        "In the lodge. One of them got his arm. He sent me for help and I... climbed a tree instead."
-      ]
+      ],
+      "id": "hale.wheres-brother-tobin",
+      "once": true
      },
      {
       "say": "What happened?",
       "pages": [
        "The bell went, under the crypt. Three times. Then the ground by the old stones started heaving.",
        "I ran. I had the crypt key on my belt, and now I haven't. It's down there in the grass somewhere, with them."
-      ]
+      ],
+      "id": "hale.what-happened",
+      "once": true
      },
      {
       "say": "Stay there, then",
@@ -275,7 +281,9 @@
        "It came here with Thornreach's dead, three hundred years ago. Hung under the crypt, where they lie.",
        "Rung right, it tells them they are remembered. Rung wrong... well. You've seen the graves.",
        "Backwards, from the last stroke to the first, it calls them instead of resting them. My order teaches it. I always took it for a tale to frighten novices."
-      ]
+      ],
+      "id": "brother-tobin.the-bell",
+      "once": true
      },
      {
       "say": "Why are Thornreach's dead here?",
@@ -300,13 +308,17 @@
       "pages": [
        "Quiet as the day we laid her down. I went and looked, first thing, before the arm.",
        "The bell has no hold on her. It only knows Thornreach's dead. She's Brindlemere's, and Hesk's, and yours."
-      ]
+      ],
+      "id": "brother-tobin.my-mothers-grave",
+      "once": true
      },
      {
       "say": "Your arm",
       "pages": [
        "Mother Hesk will mend it, given a fortnight and a good deal of complaining."
-      ]
+      ],
+      "id": "brother-tobin.your-arm",
+      "once": true
      },
      {
       "say": "I'll find the key",
@@ -603,12 +615,14 @@
       "stage:the-restless-crypt:2-2"
      ],
      "once": true,
-     "pages": [
-      {
-       "text": "Black iron, as long as my hand. Hale's crypt key."
-      }
-     ],
      "do": [
+      {
+       "say": [
+        "Black iron, as long as my hand. Hale's crypt key."
+       ],
+       "who": "rowan",
+       "mood": "calm"
+      },
       {
        "quest": "the-restless-crypt",
        "to": "advance"
@@ -633,12 +647,14 @@
       "stage:hales-charm:1-1"
      ],
      "once": true,
-     "pages": [
-      {
-       "text": "A little sheaf of plaited straw on a red thread, trodden flat. Hale's. He must have come up those stairs at a gallop."
-      }
-     ],
      "do": [
+      {
+       "say": [
+        "A little sheaf of plaited straw on a red thread, trodden flat. Hale's. He must have come up those stairs at a gallop."
+       ],
+       "who": "rowan",
+       "mood": "calm"
+      },
       {
        "quest": "hales-charm",
        "to": "advance"
@@ -667,12 +683,14 @@
       "stage:watch-badges:0-2"
      ],
      "once": true,
-     "pages": [
-      {
-       "text": "A bronze badge, green with age: a tower and a bell. Thornreach's Night Watch. Orwyn would know it."
-      }
-     ],
      "do": [
+      {
+       "say": [
+        "A bronze badge, green with age: a tower and a bell. Thornreach's Night Watch. Orwyn would know it."
+       ],
+       "who": "rowan",
+       "mood": "calm"
+      },
       {
        "quest": "watch-badges",
        "to": "advance"
@@ -686,10 +704,10 @@
        "do": [
         {
          "say": [
-          {
-           "text": "That's three. Orwyn will want to see these."
-          }
-         ]
+          "That's three. Orwyn will want to see these."
+         ],
+         "who": "rowan",
+         "mood": "calm"
         }
        ]
       }
@@ -713,12 +731,14 @@
       "stage:watch-badges:0-2"
      ],
      "once": true,
-     "pages": [
-      {
-       "text": "A watchman's badge in the silt, the tower and the bell nearly worn away. Somebody stood a cold night in this."
-      }
-     ],
      "do": [
+      {
+       "say": [
+        "A watchman's badge in the silt, the tower and the bell nearly worn away. Somebody stood a cold night in this."
+       ],
+       "who": "rowan",
+       "mood": "calm"
+      },
       {
        "quest": "watch-badges",
        "to": "advance"
@@ -732,10 +752,10 @@
        "do": [
         {
          "say": [
-          {
-           "text": "That's three. Orwyn will want to see these."
-          }
-         ]
+          "That's three. Orwyn will want to see these."
+         ],
+         "who": "rowan",
+         "mood": "calm"
         }
        ]
       }
@@ -759,12 +779,14 @@
       "stage:watch-badges:0-2"
      ],
      "once": true,
-     "pages": [
-      {
-       "text": "Under the fallen stones, a bronze badge still on its strip of leather. They buried their watchmen with them."
-      }
-     ],
      "do": [
+      {
+       "say": [
+        "Under the fallen stones, a bronze badge still on its strip of leather. They buried their watchmen with them."
+       ],
+       "who": "rowan",
+       "mood": "calm"
+      },
       {
        "quest": "watch-badges",
        "to": "advance"
@@ -778,10 +800,10 @@
        "do": [
         {
          "say": [
-          {
-           "text": "That's three. Orwyn will want to see these."
-          }
-         ]
+          "That's three. Orwyn will want to see these."
+         ],
+         "who": "rowan",
+         "mood": "calm"
         }
        ]
       }
@@ -799,9 +821,13 @@
       "left-for-thornwood",
       "laid-heather"
      ],
-     "pages": [
+     "do": [
       {
-       "text": "The heather's still on her stone. Nobody has moved it, not even the wind."
+       "say": [
+        "The heather's still on her stone. Nobody has moved it, not even the wind."
+       ],
+       "who": "rowan",
+       "mood": "calm"
       }
      ]
     },
@@ -810,15 +836,15 @@
       "left-for-thornwood",
       "has:heather"
      ],
-     "pages": [
-      {
-       "text": "I lay the heather on her stone, where the grass is neatest."
-      },
-      {
-       "text": "There. Better than roses, Mother."
-      }
-     ],
      "do": [
+      {
+       "say": [
+        "I lay the heather on her stone, where the grass is neatest.",
+        "There. Better than roses, Mother."
+       ],
+       "who": "rowan",
+       "mood": "calm"
+      },
       {
        "take": [
         "heather"
@@ -831,9 +857,13 @@
     },
     {
      "when": "left-for-thornwood",
-     "pages": [
+     "do": [
       {
-       "text": "Elin. Mother's stone, and the grass still neat around it. Whatever woke last night, it left her alone."
+       "say": [
+        "Elin. Mother's stone, and the grass still neat around it. Whatever woke last night, it left her alone."
+       ],
+       "who": "rowan",
+       "mood": "calm"
       }
      ]
     }
@@ -1425,9 +1455,13 @@
    "says": [
     {
      "when": "left-for-thornwood",
-     "pages": [
+     "do": [
       {
-       "text": "Black water, and not a ripple. Even the frogs are keeping their heads down."
+       "say": [
+        "Black water, and not a ripple. Even the frogs are keeping their heads down."
+       ],
+       "who": "rowan",
+       "mood": "calm"
       }
      ]
     }
@@ -1440,9 +1474,13 @@
    "says": [
     {
      "when": "left-for-thornwood",
-     "pages": [
+     "do": [
       {
-       "text": "These weren't dug. They were climbed out of."
+       "say": [
+        "These weren't dug. They were climbed out of."
+       ],
+       "who": "rowan",
+       "mood": "calm"
       }
      ]
     }
@@ -1455,9 +1493,13 @@
    "says": [
     {
      "when": "left-for-thornwood",
-     "pages": [
+     "do": [
       {
-       "text": "The writing's worn to nothing. Only a bell is still sharp, cut deep at the top."
+       "say": [
+        "The writing's worn to nothing. Only a bell is still sharp, cut deep at the top."
+       ],
+       "who": "rowan",
+       "mood": "calm"
       }
      ]
     }
@@ -1470,9 +1512,13 @@
    "says": [
     {
      "when": "left-for-thornwood",
-     "pages": [
+     "do": [
       {
-       "text": "The oldest yew I've ever seen. Its roots have lifted half the wall."
+       "say": [
+        "The oldest yew I've ever seen. Its roots have lifted half the wall."
+       ],
+       "who": "rowan",
+       "mood": "calm"
       }
      ]
     }
@@ -1485,9 +1531,13 @@
    "says": [
     {
      "when": "left-for-thornwood",
-     "pages": [
+     "do": [
       {
-       "text": "A low fire, and a pot of something that smells like it was soup yesterday."
+       "say": [
+        "A low fire, and a pot of something that smells like it was soup yesterday."
+       ],
+       "who": "rowan",
+       "mood": "calm"
       }
      ]
     }
@@ -1500,9 +1550,13 @@
    "says": [
     {
      "when": "left-for-thornwood",
-     "pages": [
+     "do": [
       {
-       "text": "The graveyard ledger, open at today. \"Night of the bell. Seven up. Arm bitten.\" Brother Tobin keeps very short records."
+       "say": [
+        "The graveyard ledger, open at today. \"Night of the bell. Seven up. Arm bitten.\" Brother Tobin keeps very short records."
+       ],
+       "who": "rowan",
+       "mood": "calm"
       }
      ]
     }
@@ -1515,9 +1569,13 @@
    "says": [
     {
      "when": "left-for-thornwood",
-     "pages": [
+     "do": [
       {
-       "text": "Jars of salt, jars of herbs, and three books on Mother Hesk, all falling apart from use."
+       "say": [
+        "Jars of salt, jars of herbs, and three books on Mother Hesk, all falling apart from use."
+       ],
+       "who": "rowan",
+       "mood": "calm"
       }
      ]
     }
@@ -1530,9 +1588,13 @@
    "says": [
     {
      "when": "left-for-thornwood",
-     "pages": [
+     "do": [
       {
-       "text": "Spades, worn shiny at the grip. One of them is half Hale's height."
+       "say": [
+        "Spades, worn shiny at the grip. One of them is half Hale's height."
+       ],
+       "who": "rowan",
+       "mood": "calm"
       }
      ]
     }
@@ -1545,9 +1607,13 @@
    "says": [
     {
      "when": "left-for-thornwood",
-     "pages": [
+     "do": [
       {
-       "text": "A stone knight on her tomb. Someone has set real iron in her hands, a broken blade."
+       "say": [
+        "A stone knight on her tomb. Someone has set real iron in her hands, a broken blade."
+       ],
+       "who": "rowan",
+       "mood": "calm"
       }
      ]
     }
@@ -1560,9 +1626,13 @@
    "says": [
     {
      "when": "left-for-thornwood",
-     "pages": [
+     "do": [
       {
-       "text": "Urns, rows of them. Somebody still brings flowers; these are only a week old."
+       "say": [
+        "Urns, rows of them. Somebody still brings flowers; these are only a week old."
+       ],
+       "who": "rowan",
+       "mood": "calm"
       }
      ]
     }
@@ -1575,9 +1645,13 @@
    "says": [
     {
      "when": "left-for-thornwood",
-     "pages": [
+     "do": [
       {
-       "text": "Broken open from the inside. Whoever lay here has gone for a walk."
+       "say": [
+        "Broken open from the inside. Whoever lay here has gone for a walk."
+       ],
+       "who": "rowan",
+       "mood": "calm"
       }
      ]
     }
@@ -1590,9 +1664,13 @@
    "says": [
     {
      "when": "left-for-thornwood",
-     "pages": [
+     "do": [
       {
-       "text": "Coins, a comb, a wooden horse. Gifts for the dead. They stay where they are."
+       "say": [
+        "Coins, a comb, a wooden horse. Gifts for the dead. They stay where they are."
+       ],
+       "who": "rowan",
+       "mood": "calm"
       }
      ]
     }
@@ -1605,9 +1683,13 @@
    "says": [
     {
      "when": "left-for-thornwood",
-     "pages": [
+     "do": [
       {
-       "text": "The lid's been pushed off. Not prised. Pushed."
+       "say": [
+        "The lid's been pushed off. Not prised. Pushed."
+       ],
+       "who": "rowan",
+       "mood": "calm"
       }
      ]
     }
@@ -1620,9 +1702,13 @@
    "says": [
     {
      "when": "left-for-thornwood",
-     "pages": [
+     "do": [
       {
-       "text": "Empty. Nail marks on the inside of the lid."
+       "say": [
+        "Empty. Nail marks on the inside of the lid."
+       ],
+       "who": "rowan",
+       "mood": "calm"
       }
      ]
     }
@@ -1635,9 +1721,13 @@
    "says": [
     {
      "when": "left-for-thornwood",
-     "pages": [
+     "do": [
       {
-       "text": "More of Thornreach. Each little shelf a whole person, and not one name I know."
+       "say": [
+        "More of Thornreach. Each little shelf a whole person, and not one name I know."
+       ],
+       "who": "rowan",
+       "mood": "calm"
       }
      ]
     }
@@ -1650,9 +1740,13 @@
    "says": [
     {
      "when": "left-for-thornwood",
-     "pages": [
+     "do": [
       {
-       "text": "Skulls, stacked neat as bread loaves. Someone took care over this, once."
+       "say": [
+        "Skulls, stacked neat as bread loaves. Someone took care over this, once."
+       ],
+       "who": "rowan",
+       "mood": "calm"
       }
      ]
     }
@@ -1665,9 +1759,13 @@
    "says": [
     {
      "when": "left-for-thornwood",
-     "pages": [
+     "do": [
       {
-       "text": "A bell, carved over the arch. The same bell as on the old headstone."
+       "say": [
+        "A bell, carved over the arch. The same bell as on the old headstone."
+       ],
+       "who": "rowan",
+       "mood": "calm"
       }
      ]
     }
@@ -1680,9 +1778,13 @@
    "says": [
     {
      "when": "left-for-thornwood",
-     "pages": [
+     "do": [
       {
-       "text": "Something pale is lying under the water. I'll leave it there."
+       "say": [
+        "Something pale is lying under the water. I'll leave it there."
+       ],
+       "who": "rowan",
+       "mood": "calm"
       }
      ]
     }
@@ -1695,9 +1797,13 @@
    "says": [
     {
      "when": "left-for-thornwood",
-     "pages": [
+     "do": [
       {
-       "text": "Names and trades: a glover, a bell-founder, a captain of the Night Watch. All of the same year."
+       "say": [
+        "Names and trades: a glover, a bell-founder, a captain of the Night Watch. All of the same year."
+       ],
+       "who": "rowan",
+       "mood": "calm"
       }
      ]
     }
@@ -1710,9 +1816,13 @@
    "says": [
     {
      "when": "left-for-thornwood",
-     "pages": [
+     "do": [
       {
-       "text": "An empty plinth with two iron feet still bolted to it. Whatever stood here walked off."
+       "say": [
+        "An empty plinth with two iron feet still bolted to it. Whatever stood here walked off."
+       ],
+       "who": "rowan",
+       "mood": "calm"
       }
      ]
     }
@@ -1725,9 +1835,13 @@
    "says": [
     {
      "when": "left-for-thornwood",
-     "pages": [
+     "do": [
       {
-       "text": "Carved words: \"Laid down, they are not lost.\" Brother Tobin says that at every burial."
+       "say": [
+        "Carved words: \"Laid down, they are not lost.\" Brother Tobin says that at every burial."
+       ],
+       "who": "rowan",
+       "mood": "calm"
       }
      ]
     }
@@ -1740,9 +1854,13 @@
    "says": [
     {
      "when": "left-for-thornwood",
-     "pages": [
+     "do": [
       {
-       "text": "A ring of ash poured on the floor, round and careful. Not a fire. A sign."
+       "say": [
+        "A ring of ash poured on the floor, round and careful. Not a fire. A sign."
+       ],
+       "who": "rowan",
+       "mood": "calm"
       }
      ]
     }
@@ -1755,9 +1873,13 @@
    "says": [
     {
      "when": "left-for-thornwood",
-     "pages": [
+     "do": [
       {
-       "text": "A city of towers, and over it a dragon with its wings wide. The towers are on fire."
+       "say": [
+        "A city of towers, and over it a dragon with its wings wide. The towers are on fire."
+       ],
+       "who": "rowan",
+       "mood": "calm"
       }
      ]
     }
@@ -1770,9 +1892,13 @@
    "says": [
     {
      "when": "left-for-thornwood",
-     "pages": [
+     "do": [
       {
-       "text": "Black wax. Nobody lights black candles for Mother Hesk."
+       "say": [
+        "Black wax. Nobody lights black candles for Mother Hesk."
+       ],
+       "who": "rowan",
+       "mood": "calm"
       }
      ]
     }
@@ -1785,9 +1911,13 @@
    "says": [
     {
      "when": "left-for-thornwood",
-     "pages": [
+     "do": [
       {
-       "text": "Smashed from inside."
+       "say": [
+        "Smashed from inside."
+       ],
+       "who": "rowan",
+       "mood": "calm"
       }
      ]
     }
@@ -1800,9 +1930,13 @@
    "says": [
     {
      "when": "left-for-thornwood",
-     "pages": [
+     "do": [
       {
-       "text": "This one held two. Both gone up."
+       "say": [
+        "This one held two. Both gone up."
+       ],
+       "who": "rowan",
+       "mood": "calm"
       }
      ]
     }
@@ -1815,9 +1949,13 @@
    "says": [
     {
      "when": "left-for-thornwood",
-     "pages": [
+     "do": [
       {
-       "text": "Thornreach's bell, green with age. Up close it hums, even now it's still."
+       "say": [
+        "Thornreach's bell, green with age. Up close it hums, even now it's still."
+       ],
+       "who": "rowan",
+       "mood": "calm"
       }
      ]
     }
@@ -1830,9 +1968,13 @@
    "says": [
     {
      "when": "left-for-thornwood",
-     "pages": [
+     "do": [
       {
-       "text": "A square grey stone, fallen on its side in the grass. Worn smooth, but my fingers find a number cut in it: an eight."
+       "say": [
+        "A square grey stone, fallen on its side in the grass. Worn smooth, but my fingers find a number cut in it: an eight."
+       ],
+       "who": "rowan",
+       "mood": "calm"
       }
      ]
     }
@@ -1845,9 +1987,13 @@
    "says": [
     {
      "when": "left-for-thornwood",
-     "pages": [
+     "do": [
       {
-       "text": "A little stone at the roadside, one notch cut in its top. Whoever lies here was laid with their head to the sunrise."
+       "say": [
+        "A little stone at the roadside, one notch cut in its top. Whoever lies here was laid with their head to the sunrise."
+       ],
+       "who": "rowan",
+       "mood": "calm"
       }
      ]
     }
@@ -1860,9 +2006,13 @@
    "says": [
     {
      "when": "left-for-thornwood",
-     "pages": [
+     "do": [
       {
-       "text": "Three stones in a heap, set there on purpose. Father's sign for water close by."
+       "say": [
+        "Three stones in a heap, set there on purpose. Father's sign for water close by."
+       ],
+       "who": "rowan",
+       "mood": "calm"
       }
      ]
     }
@@ -1875,9 +2025,13 @@
    "says": [
     {
      "when": "left-for-thornwood",
-     "pages": [
+     "do": [
       {
-       "text": "A notch in the bark, about as high as my shoulder. Father cuts them just like that."
+       "say": [
+        "A notch in the bark, about as high as my shoulder. Father cuts them just like that."
+       ],
+       "who": "rowan",
+       "mood": "calm"
       }
      ]
     }
@@ -1890,9 +2044,13 @@
    "says": [
     {
      "when": "left-for-thornwood",
-     "pages": [
+     "do": [
       {
-       "text": "Two notches in this one, one above the other."
+       "say": [
+        "Two notches in this one, one above the other."
+       ],
+       "who": "rowan",
+       "mood": "calm"
       }
      ]
     }
@@ -1905,9 +2063,13 @@
    "says": [
     {
      "when": "left-for-thornwood",
-     "pages": [
+     "do": [
       {
-       "text": "A sheaf of wheat carved over the gate, worn soft as a loaf. Mother Hesk's."
+       "say": [
+        "A sheaf of wheat carved over the gate, worn soft as a loaf. Mother Hesk's."
+       ],
+       "who": "rowan",
+       "mood": "calm"
       }
      ]
     }
@@ -1920,9 +2082,13 @@
    "says": [
     {
      "when": "left-for-thornwood",
-     "pages": [
+     "do": [
       {
-       "text": "The sheaf again, cut bigger and deeper above the iron gate."
+       "say": [
+        "The sheaf again, cut bigger and deeper above the iron gate."
+       ],
+       "who": "rowan",
+       "mood": "calm"
       }
      ]
     }
@@ -1935,9 +2101,108 @@
    "says": [
     {
      "when": "left-for-thornwood",
-     "pages": [
+     "do": [
       {
-       "text": "A chapel with no roof and no name. The ivy holds up what the masons can't any more."
+       "say": [
+        "A chapel with no roof and no name. The ivy holds up what the masons can't any more."
+       ],
+       "who": "rowan",
+       "mood": "calm"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "hale-hearth",
+   "at": "hale-hut#hearth",
+   "show": "left-for-thornwood",
+   "says": [
+    {
+     "when": "left-for-thornwood",
+     "do": [
+      {
+       "say": [
+        "Cold ash, and a kettle nobody has filled today."
+       ],
+       "who": "rowan",
+       "mood": "calm"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "hale-pegs",
+   "at": "hale-hut#pegs",
+   "show": "left-for-thornwood",
+   "says": [
+    {
+     "when": "left-for-thornwood",
+     "do": [
+      {
+       "say": [
+        "Hale's coat, patched at both elbows. He ran without it."
+       ],
+       "who": "rowan",
+       "mood": "calm"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "hale-table",
+   "at": "hale-hut#table",
+   "show": "left-for-thornwood",
+   "says": [
+    {
+     "when": "left-for-thornwood",
+     "do": [
+      {
+       "say": [
+        "A bowl of porridge gone hard, and half a loaf. He never finished his supper."
+       ],
+       "who": "rowan",
+       "mood": "calm"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "hale-bed",
+   "at": "hale-hut#bed",
+   "show": "left-for-thornwood",
+   "says": [
+    {
+     "when": "left-for-thornwood",
+     "do": [
+      {
+       "say": [
+        "A straw bed and one thin blanket, a stone's throw from the graves. He's braver than he looks."
+       ],
+       "who": "rowan",
+       "mood": "calm"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "hale-axe",
+   "at": "hale-hut#axe",
+   "show": "left-for-thornwood",
+   "says": [
+    {
+     "when": "left-for-thornwood",
+     "do": [
+      {
+       "say": [
+        "The axe is sharp and the logs are split neat. Somebody here takes care of his tools."
+       ],
+       "who": "rowan",
+       "mood": "calm"
       }
      ]
     }
@@ -2282,13 +2547,17 @@
    "exit": "road-west",
    "to": "brindlemere#east-road",
    "until": "chapter-1",
-   "line": "The road home. Not yet."
+   "line": "The road home. Not yet.",
+   "who": "rowan",
+   "mood": "calm"
   },
   {
    "map": "thornwood",
    "exit": "road-north",
    "until": "chapter-1-done",
-   "line": "Highmarrow is days up that road. Not with the dead walking behind me."
+   "line": "Highmarrow is days up that road. Not with the dead walking behind me.",
+   "who": "rowan",
+   "mood": "calm"
   },
   {
    "map": "thornwood",
@@ -2300,13 +2569,17 @@
    "map": "thornwood",
    "exit": "road-east",
    "until": "chapter-2",
-   "line": "The old road runs on east, out to the open downs. Too far for one day."
+   "line": "The old road runs on east, out to the open downs. Too far for one day.",
+   "who": "rowan",
+   "mood": "calm"
   },
   {
    "map": "thornwood",
    "exit": "road-south",
    "until": "chapter-2",
-   "line": "Down there the leaves are already turning. Autumn Hollow. Another day."
+   "line": "Down there the leaves are already turning. Autumn Hollow. Another day.",
+   "who": "rowan",
+   "mood": "calm"
   }
  ],
  "locks": [],
@@ -2341,6 +2614,11 @@
    "when": "left-for-thornwood",
    "map": "thornwood",
    "music": "midnight-tale"
+  },
+  {
+   "when": "left-for-thornwood",
+   "map": "hale-hut",
+   "music": "suonatore-di-liuto"
   },
   {
    "when": "left-for-thornwood",

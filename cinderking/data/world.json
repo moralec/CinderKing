@@ -172,6 +172,7 @@
    "map": "thornwood",
    "rooms": {
     "tobin-lodge": "lodge",
+    "hale-hut": "hut",
     "crypt-f1": "crypt",
     "catacombs": "self",
     "crypt-f2": "self"

@@ -5,7 +5,8 @@
  "name": "Thornwood",
  "to": {
   "lodge": "tobin-lodge#door",
-  "crypt": "crypt-f1#stairs-up"
+  "crypt": "crypt-f1#stairs-up",
+  "hut": "hale-hut#door"
  },
  "spots": {
   "west": [

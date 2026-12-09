@@ -1120,6 +1120,15 @@
     "overlay": "crypt"
    }
   ],
+  "thoughts": {
+   "//": "play notes 9 Dec #14 (the author: \"Self reflections are using the wrong type of box\"): every line with no speaker and no [brackets] is Rowan's, said with his face (the Prologue's rule, the author 28-29 Nov); Chapter 1's sheet never had it",
+   "mood": "calm",
+   "roads": true
+  },
+  "follow-ups": {
+   "//": "a reply asked once goes (play notes 9 Dec #12; the Prologue's rule, story/drafts/FOLLOW-UPS.md)",
+   "file": "story/drafts/FOLLOW-UPS-CH1.md"
+  },
   "sounds": [
    {
     "map": "thornwood",
@@ -1129,6 +1138,10 @@
    {
     "map": "thornwood",
     "place": "wild"
+   },
+   {
+    "map": "hale-hut",
+    "place": "home"
    },
    {
     "map": "tobin-lodge",
@@ -1225,7 +1238,12 @@
     "tw-notch-two": "thornwood#notch-two",
     "tw-lych-sheaf": "thornwood#lych-sheaf",
     "tw-crypt-sheaf": "thornwood#crypt-sheaf",
-    "tw-ruined-chapel": "thornwood#ruined-chapel"
+    "tw-ruined-chapel": "thornwood#ruined-chapel",
+    "hale-hearth": "hale-hut#hearth",
+    "hale-pegs": "hale-hut#pegs",
+    "hale-table": "hale-hut#table",
+    "hale-bed": "hale-hut#bed",
+    "hale-axe": "hale-hut#axe"
    }
   },
   "items": {

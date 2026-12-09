@@ -143,3 +143,25 @@ story/CHAPTER-1-SCRIPT.md's looks (Scenes 1, 3, 6, 7, 8). None repeats a line sa
 ## f2-bell
 
 > Thornreach's bell, green with age. Up close it hums, even now it's still.
+
+## hale-hearth
+
+*Hale's hut (play notes 9 Dec #10: the author picked an inside for the thatched hut by the road; the map's note calls it Hale's).*
+
+> Cold ash, and a kettle nobody has filled today.
+
+## hale-pegs
+
+> Hale's coat, patched at both elbows. He ran without it.
+
+## hale-table
+
+> A bowl of porridge gone hard, and half a loaf. He never finished his supper.
+
+## hale-bed
+
+> A straw bed and one thin blanket, a stone's throw from the graves. He's braver than he looks.
+
+## hale-axe
+
+> The axe is sharp and the logs are split neat. Somebody here takes care of his tools.

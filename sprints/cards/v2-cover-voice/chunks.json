@@ -1,0 +1,1 @@
+[{"id":"chunk-1001","file":"chunk-1001.md","feature":"engine-v2","integration":false,"title":"the chapter covers narrated: the page read aloud, A skips to the next page, the cover tune","touches":["core/content.js","pages/reader.js"],"test":"node plans/v2-cover-voice/tests/step-1001.mjs"}]
