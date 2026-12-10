@@ -3815,6 +3815,194 @@
    ]
   },
   {
+   "id": "hollis-hearth",
+   "at": "old-hollis-hut#hearth",
+   "says": [
+    {
+     "do": [
+      {
+       "say": [
+        "A low fire, and his clay pipe cooling on the mantel. The whole hut smells of his tobacco."
+       ],
+       "who": "rowan",
+       "mood": "calm"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "hollis-keepsakes",
+   "at": "old-hollis-hut#keepsakes",
+   "says": [
+    {
+     "do": [
+      {
+       "say": [
+        "A dented helmet, a cracked horn, a little carved dragon. He swears every one of them comes from a story.",
+        "He's told me where the helmet came from three times. Three different battles."
+       ],
+       "who": "rowan",
+       "mood": "calm"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "hollis-chair",
+   "at": "old-hollis-hut#chair",
+   "says": [
+    {
+     "do": [
+      {
+       "say": [
+        "His rocking chair, turned to the fire. The cushion has the shape of him in it."
+       ],
+       "who": "rowan",
+       "mood": "calm"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "hollis-bed",
+   "at": "old-hollis-hut#bed",
+   "says": [
+    {
+     "do": [
+      {
+       "say": [
+        "A patchwork quilt, every square a different cloth. Half the village must have given him a scrap."
+       ],
+       "who": "rowan",
+       "mood": "calm"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "hollis-staff",
+   "at": "old-hollis-hut#staff",
+   "says": [
+    {
+     "do": [
+      {
+       "say": [
+        "Walking sticks, and one old staff notched all the way down. A notch for every tale, he says."
+       ],
+       "who": "rowan",
+       "mood": "calm"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "bee-hearth",
+   "at": "beekeeper-cottage#hearth",
+   "says": [
+    {
+     "do": [
+      {
+       "say": [
+        "Wax melting in a pot over the fire. It smells like the chapel at dawn."
+       ],
+       "who": "rowan",
+       "mood": "calm"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "bee-jars",
+   "at": "beekeeper-cottage#jars",
+   "says": [
+    {
+     "do": [
+      {
+       "say": [
+        "Row on row of honey jars, sealed with wax and cloth. The whole wall glows."
+       ],
+       "who": "rowan",
+       "mood": "calm"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "bee-gear",
+   "at": "beekeeper-cottage#gear",
+   "says": [
+    {
+     "do": [
+      {
+       "say": [
+        "A pale veil, a wide straw hat, the smoker. Whoever lives here is out with the hives."
+       ],
+       "who": "rowan",
+       "mood": "calm"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "bee-table",
+   "at": "beekeeper-cottage#table",
+   "says": [
+    {
+     "do": [
+      {
+       "say": [
+        "Honeycomb dripping into a bowl, and bundles of beeswax candles tied with string. Dawn candles, for the chapel."
+       ],
+       "who": "rowan",
+       "mood": "calm"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "bee-skeps",
+   "at": "beekeeper-cottage#skeps",
+   "says": [
+    {
+     "do": [
+      {
+       "say": [
+        "Empty skeps, the old straw hives, stacked and waiting for the spring swarms."
+       ],
+       "who": "rowan",
+       "mood": "calm"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "bee-bed",
+   "at": "beekeeper-cottage#bed",
+   "says": [
+    {
+     "do": [
+      {
+       "say": [
+        "A lavender blanket, and a dried sprig of it on the pillow. Even the bed smells sweet."
+       ],
+       "who": "rowan",
+       "mood": "calm"
+      }
+     ]
+    }
+   ]
+  },
+  {
    "id": "crates-fenn-wall",
    "at": "brindlemere#crates-fenn-wall",
    "show": [
@@ -4594,6 +4782,16 @@
    "line": {
     "new": "Nobody home."
    }
+  },
+  "brindlemere#barn": {
+   "line": {
+    "new": "Barred from the inside. Only hay and the farm cats in there."
+   }
+  },
+  "brindlemere#watermill": {
+   "line": {
+    "new": "Locked. Behind it, the millstones grind away."
+   }
   }
  },
  "lights": [
@@ -4670,6 +4868,14 @@
   },
   {
    "map": "orwyn-house",
+   "music": "suonatore-di-liuto"
+  },
+  {
+   "map": "old-hollis-hut",
+   "music": "suonatore-di-liuto"
+  },
+  {
+   "map": "beekeeper-cottage",
    "music": "suonatore-di-liuto"
   },
   {

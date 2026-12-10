@@ -3,10 +3,10 @@
 - Sheet: `story/sheets/P.json` (sheet 3); script: `story/PROLOGUE-SCRIPT.md`
 - Game folder (the cast, items, monsters, covers; the packs listed): `/home/moralec/Work/CinderKing/cinderking`; quests: `story/quests.json` (6 declared)
 - Schema (what the engine understands): `engine/core/schema.json`
-- Map exports: brass-kettle: data/maps/brass-kettle.tmj; brindlemere: data/maps/brindlemere.tmj; catacombs: data/maps/catacombs.tmj; chapel: data/maps/chapel.tmj; crypt-f1: data/maps/crypt-f1.tmj; crypt-f2: data/maps/crypt-f2.tmj; fenn-store: data/maps/fenn-store.tmj; hale-hut: data/maps/hale-hut.tmj; kettle-cellar: data/maps/kettle-cellar.tmj; maren-cottage: data/maps/maren-cottage.tmj; orwyn-house: data/maps/orwyn-house.tmj; rowan-house: data/maps/rowan-house.tmj; thornwood: data/maps/thornwood.tmj; tobin-lodge: data/maps/tobin-lodge.tmj
+- Map exports: beekeeper-cottage: data/maps/beekeeper-cottage.tmj; brass-kettle: data/maps/brass-kettle.tmj; brindlemere: data/maps/brindlemere.tmj; catacombs: data/maps/catacombs.tmj; chapel: data/maps/chapel.tmj; crypt-f1: data/maps/crypt-f1.tmj; crypt-f2: data/maps/crypt-f2.tmj; fenn-store: data/maps/fenn-store.tmj; hale-hut: data/maps/hale-hut.tmj; kettle-cellar: data/maps/kettle-cellar.tmj; maren-cottage: data/maps/maren-cottage.tmj; old-hollis-hut: data/maps/old-hollis-hut.tmj; orwyn-house: data/maps/orwyn-house.tmj; rowan-house: data/maps/rowan-house.tmj; thornwood: data/maps/thornwood.tmj; tobin-lodge: data/maps/tobin-lodge.tmj
 - Outputs: `P.json` (the pack, A4), `items.P.json` (the chapter's new items, A5)
 
-**Result: emitted.** flags 72, start 4, places 9, talks 5, things 62, scenes 2, triggers 13, quests 4, journal 20, gates 6, locks 1, doors 1, lights 4, sounds 10, spoken 5, patches 1, encounters 1, texts 8; books 8, chapters 61; 1117 player strings, every one a quote (of the script or story/BOOKS.md, story/drafts/BOOK-1-childs-history.md, story/drafts/BOOK-2-wardens-book.md, story/TALES.md, story/drafts/BOOK-3-hearth-book.md, story/drafts/BOOK-4-night-watch-of-highmarrow.md, story/drafts/BOOK-5-herbs-of-the-greenway.md, story/drafts/BOOK-6-charts-of-the-wreckers-coast.md, story/drafts/BOOK-7-grammar-of-the-dwarven-tongue.md, story/drafts/BOOK-8-brindlemere-rolls.md, story/drafts/FROM-THE-OLD-GAME.md, story/drafts/PLAYTHROUGH-FIXES.md, story/drafts/NARRATION-TO-THOUGHTS.md, story/drafts/KEEPSAKES-V2.md) or declared new.
+**Result: emitted.** flags 72, start 4, places 9, talks 5, things 73, scenes 2, triggers 13, quests 4, journal 20, gates 6, locks 1, doors 3, lights 4, sounds 12, spoken 5, patches 1, encounters 1, texts 8; books 8, chapters 61; 1131 player strings, every one a quote (of the script or story/BOOKS.md, story/drafts/BOOK-1-childs-history.md, story/drafts/BOOK-2-wardens-book.md, story/TALES.md, story/drafts/BOOK-3-hearth-book.md, story/drafts/BOOK-4-night-watch-of-highmarrow.md, story/drafts/BOOK-5-herbs-of-the-greenway.md, story/drafts/BOOK-6-charts-of-the-wreckers-coast.md, story/drafts/BOOK-7-grammar-of-the-dwarven-tongue.md, story/drafts/BOOK-8-brindlemere-rolls.md, story/drafts/FROM-THE-OLD-GAME.md, story/drafts/PLAYTHROUGH-FIXES.md, story/drafts/NARRATION-TO-THOUGHTS.md, story/drafts/KEEPSAKES-V2.md) or declared new.
 
 ## Errors
 
@@ -82,7 +82,7 @@
 - people.pella-thrushcombe.talk[5](no when).replies[2](Seen anything of Orwyn's?).pages[0]: by the old game's box it fits only without the face: "A little bottle? There was something glinting in the grass across the road this morning. North side."
 - people.orwyn.talk[2](active:lost-things).replies[2](Hollis told me about the dragon).pages[0]: by the old game's box it fits only without the face: "Hollis and his dragon. Every child in Brindlemere's had that one. I'll tell you a thing he gets wrong, though. Sir Cador? My grandmother always said the champion was a woman. And that she came through here once, on her way south."
 - talks.pella-thrushcombe[12].replies[2].then.pages[0]: by the old game's box it fits only without the face: "Across the road, north side. In the grass. Honestly, Rowan."
-- things[61].says[0].do[0].say[0]: by the old game's box it fits only without the face: "Notices, pinned three deep. HARVEST HOME at the chapel, first dawn after the wheat is in: bring a dish, bring a bench. LOST: a brown goose called Duchess; ask at the Kettle. HONEY at the beekeeper's door. Knock gently."
+- things[72].says[0].do[0].say[0]: by the old game's box it fits only without the face: "Notices, pinned three deep. HARVEST HOME at the chapel, first dawn after the wheat is in: bring a dish, bring a bench. LOST: a brown goose called Duchess; ask at the Kettle. HONEY at the beekeeper's door. Knock gently."
 
 ## New text (for the author)
 
@@ -197,6 +197,18 @@
 - things.ruin-tree.says[0].pages[1]: "Somebody cooked for strangers here, once. Now the tree has the warm spot."
 - things.woodpile.says[0].pages[0]: "Split logs, stacked as neat as a wall."
 - things.woodpile.says[0].pages[1]: "Whoever stacked these had a lot of time on their hands."
+- things.hollis-hearth.says[0].pages[0]: "A low fire, and his clay pipe cooling on the mantel. The whole hut smells of his tobacco."
+- things.hollis-keepsakes.says[0].pages[0]: "A dented helmet, a cracked horn, a little carved dragon. He swears every one of them comes from a story."
+- things.hollis-keepsakes.says[0].pages[1]: "He's told me where the helmet came from three times. Three different battles."
+- things.hollis-chair.says[0].pages[0]: "His rocking chair, turned to the fire. The cushion has the shape of him in it."
+- things.hollis-bed.says[0].pages[0]: "A patchwork quilt, every square a different cloth. Half the village must have given him a scrap."
+- things.hollis-staff.says[0].pages[0]: "Walking sticks, and one old staff notched all the way down. A notch for every tale, he says."
+- things.bee-hearth.says[0].pages[0]: "Wax melting in a pot over the fire. It smells like the chapel at dawn."
+- things.bee-jars.says[0].pages[0]: "Row on row of honey jars, sealed with wax and cloth. The whole wall glows."
+- things.bee-gear.says[0].pages[0]: "A pale veil, a wide straw hat, the smoker. Whoever lives here is out with the hives."
+- things.bee-table.says[0].pages[0]: "Honeycomb dripping into a bowl, and bundles of beeswax candles tied with string. Dawn candles, for the chapel."
+- things.bee-skeps.says[0].pages[0]: "Empty skeps, the old straw hives, stacked and waiting for the spring swarms."
+- things.bee-bed.says[0].pages[0]: "A lavender blanket, and a dried sprig of it on the pillow. Even the bed smells sweet."
 - things.crates-fenn-wall.says[0].do[0]: "Mabel's stock. Nailed shut, and she'd know."
 - things.sacks-mill.says[0].do[0]: "Flour, and more flour. Nothing I need."
 - things.barrels-kettle-wall.says[0].do[0]: "Empty. They smell of last year's cider."
@@ -338,6 +350,8 @@
 - tips.tip-level[0]: "I'm getting better at this. Father would laugh to see it."
 - tips.tip-hurt[0]: "That hurt more than I'd like. There's a draught in my bag, if it comes to it."
 - doors.*.line: "Nobody home."
+- doors.*.line: "Barred from the inside. Only hay and the farm cats in there."
+- doors.*.line: "Locked. Behind it, the millstones grind away."
 - items.old-horseshoe.name: "Old Horseshoe"
 - items.old-horseshoe.desc: "A rusty horseshoe, three nails still in it."
 - items.old-horseshoe.use_note: "Hung points-up, it keeps the luck in. Or Mabel would give me a coin for the iron."

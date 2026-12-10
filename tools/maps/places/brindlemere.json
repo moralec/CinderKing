@@ -9,7 +9,9 @@
   "fenn": "fenn-store#door",
   "maren": "maren-cottage#door",
   "orwyn": "orwyn-house#door",
-  "chapel": "chapel#door"
+  "chapel": "chapel#door",
+  "hollis": "old-hollis-hut#door",
+  "beekeeper": "beekeeper-cottage#door"
  },
  "block": "east-gate",
  "fields": "wheat",

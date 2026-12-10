@@ -26,6 +26,8 @@ TO = {'rowan-house': {'door': 'brindlemere#rowan'},
       # Chapter 1 (5 Dec)
       'tobin-lodge': {'door': 'thornwood#lodge'},
       'hale-hut': {'door': 'thornwood#hut'},   # play notes 9 Dec #10
+      'old-hollis-hut': {'door': 'brindlemere#hollis'},   # 10 Dec: Brindlemere's doors with no inside
+      'beekeeper-cottage': {'door': 'brindlemere#beekeeper'},
       'thornwood': {'lodge': 'tobin-lodge#door', 'crypt': 'crypt-f1#stairs-up', 'hut': 'hale-hut#door'},   # road-west leads by a story gate (E2)
       'crypt-f1': {'stairs-up': 'thornwood#crypt', 'stairs-up-2': 'thornwood#crypt',
                    'stairs-down': 'catacombs#up', 'stairs-down-2': 'catacombs#up'},

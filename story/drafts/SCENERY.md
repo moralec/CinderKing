@@ -99,3 +99,58 @@ The stack by Hollis's hut (cell 4, 33; from 4, 32, facing down).
 
 > Split logs, stacked as neat as a wall.
 > Whoever stacked these had a lot of time on their hands.
+
+# Inside Old Hollis's hut (10 Dec)
+
+The room painted 10 Dec (art/machine/rooms/old-hollis-hut.json); the author: "Lets do 1" (real rooms for Hollis's hut and the
+beekeeper's). Hollis sits on his bench outside, so the hut is empty. New text, for the author's check.
+
+## hollis-hearth
+
+> A low fire, and his clay pipe cooling on the mantel. The whole hut smells of his tobacco.
+
+## hollis-keepsakes
+
+> A dented helmet, a cracked horn, a little carved dragon. He swears every one of them comes from a story.
+> He's told me where the helmet came from three times. Three different battles.
+
+## hollis-chair
+
+> His rocking chair, turned to the fire. The cushion has the shape of him in it.
+
+## hollis-bed
+
+> A patchwork quilt, every square a different cloth. Half the village must have given him a scrap.
+
+## hollis-staff
+
+> Walking sticks, and one old staff notched all the way down. A notch for every tale, he says.
+
+# Inside the beekeeper's cottage (10 Dec)
+
+The room painted 10 Dec (art/machine/rooms/beekeeper-cottage.json). Nobody is in: the beekeeper is out at the hives. New text, for
+the author's check.
+
+## bee-hearth
+
+> Wax melting in a pot over the fire. It smells like the chapel at dawn.
+
+## bee-jars
+
+> Row on row of honey jars, sealed with wax and cloth. The whole wall glows.
+
+## bee-gear
+
+> A pale veil, a wide straw hat, the smoker. Whoever lives here is out with the hives.
+
+## bee-table
+
+> Honeycomb dripping into a bowl, and bundles of beeswax candles tied with string. Dawn candles, for the chapel.
+
+## bee-skeps
+
+> Empty skeps, the old straw hives, stacked and waiting for the spring swarms.
+
+## bee-bed
+
+> A lavender blanket, and a dried sprig of it on the pillow. Even the bed smells sweet.

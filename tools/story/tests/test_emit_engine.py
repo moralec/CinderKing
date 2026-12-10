@@ -93,7 +93,10 @@ class Pack(unittest.TestCase):
         st = copy.deepcopy(self.sheet["staging"])
         title, doors = st.pop("title"), st.pop("doors")
         self.assertEqual(self.script.find(title)[0], "quote")
-        self.assertEqual(doors, {"*": {"line": {"new": "Nobody home."}}})
+        # 10 Dec (the author: "Lets do 1"): the barn and the watermill stay shut, each with its own line (declared new)
+        self.assertEqual(doors, {"*": {"line": {"new": "Nobody home."}},
+                                 "brindlemere#barn": {"line": {"new": "Barred from the inside. Only hay and the farm cats in there."}},
+                                 "brindlemere#watermill": {"line": {"new": "Locked. Behind it, the millstones grind away."}}})
         texts = []
 
         def walk(v, key=None):

@@ -17,6 +17,10 @@ author's approvals are quoted in the card overviews, PROVENANCE.md and the play 
   loading screen with "Tap to start" (title tune from its start), sounds after the title; the cover starts the place's tune. Deployed
   at af1ce9d; not pushed. The author: "this is great. We can mark it as done".
 
+- **Brindlemere's doors** (the author, 10 Dec: "Lets do 1"): Old Hollis's hut and the beekeeper's cottage are painted rooms with
+  looks (new text in story/drafts/SCENERY.md, to review); the barn and the watermill say their own locked lines.
+- **The ruined chapel's doorway** in Thornwood stays shut (the author, 10 Dec: "2 Closed").
+
 ## 1. Next session, first
 
 1. **Restart the runner for the narrator card V2CV** (play notes 9 Dec #1), once the GPUs are free (read :9980/gpu-queue/status).
@@ -32,12 +36,8 @@ author's approvals are quoted in the card overviews, PROVENANCE.md and the play 
 
 - **7 Dec #5: quest-giver voices** ("Rowan, help me"): help lines were made 9 Dec, two takes each. They wait on his words and
   picks; wiring them is small once picked.
-- **The four Brindlemere buildings with a door but no inside:** Old Hollis's hut (7,31), the beekeeper's cottage (13,14), the
-  barn (7,8) and the watermill (19,40). Proposal: real rooms for Hollis's hut and the beekeeper's (people already point at them,
-  ~$0.15 each, the Hale's-hut recipe), and a locked line for the barn and mill. The doors do nothing today, which reads as a bug.
-- **The ruined chapel's doorway** (Thornwood 58,20): open the inside, or keep it shut? Squares from 58,19 up are solid.
-- **Brindlemere 43-46,9:** he marked them open, but they already were. If Rowan still can't walk there, the wheat look on 44,9
-  is the likely cause: move it one square.
+- **Brindlemere 43-46,9:** walkable on the map; the wheat look at 44,9 is a thing and blocks its square (shown to the author on a
+  map, 10 Dec). Move the look one square up into the field, or make it not solid, if he wants that square open.
 
 ## 3. Art still standing in (PROVENANCE.md, STAND-IN rows)
 

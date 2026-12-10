@@ -1,0 +1,135 @@
+{
+ "id": "old-hollis-hut",
+ "name": "Old Hollis's hut",
+ "size": [
+  9,
+  7
+ ],
+ "anchor": "machine:out/rowan-house/p03/result.png",
+ "anchor_what": "Rowan's house as the game paints it (the approved room style: the same village, the same hand)",
+ "room": "the inside of an old storyteller's tiny one-room thatched cottage in a medieval English village of the 1300s: low dark beams, whitewashed stone walls gone yellow with pipe smoke, worn plank floor, cosy and cluttered, an old man who lives alone and talks to anyone who will listen",
+ "walls": {
+  "top": "#8a6a48",
+  "face": "#d8ccb0",
+  "side": "#8a6a48",
+  "floor": "#7a5a3c"
+ },
+ "door": {
+  "at": [
+   4,
+   6
+  ],
+  "out": [
+   4,
+   5
+  ]
+ },
+ "blocks": [
+  {
+   "id": "hearth",
+   "cells": [
+    1,
+    0,
+    2,
+    1
+   ],
+   "col": "#808080",
+   "solid": true,
+   "what": "a small stone fireplace in the top wall with a low fire, a clay pipe and a tobacco jar on the mantel"
+  },
+  {
+   "id": "keepsakes",
+   "cells": [
+    5,
+    0,
+    7,
+    1
+   ],
+   "col": "#b07840",
+   "solid": true,
+   "what": "a crooked wall shelf crammed with odd old keepsakes: a dented iron helmet, a cracked hunting horn, a jar of buttons, a carved wooden dragon"
+  },
+  {
+   "id": "chair",
+   "cells": [
+    2,
+    3,
+    2,
+    3
+   ],
+   "col": "#c03030",
+   "solid": true,
+   "what": "a battered rocking chair with a moth-eaten red cushion, facing the fire"
+  },
+  {
+   "id": "bed",
+   "cells": [
+    7,
+    2,
+    7,
+    4
+   ],
+   "col": "#e0c070",
+   "solid": true,
+   "what": "a narrow box bed along the right wall with a faded patchwork quilt"
+  },
+  {
+   "id": "staff",
+   "cells": [
+    1,
+    4,
+    1,
+    5
+   ],
+   "col": "#a06030",
+   "solid": true,
+   "what": "a barrel with a few walking sticks and an old notched staff standing in it"
+  }
+ ],
+ "marks": {
+  "run": "out/old-hollis-hut/p01",
+  "rows": [
+   "TTTTTTTTT",
+   "TTTTTTTTT",
+   "TTTTTTTTT",
+   "TT.....TT",
+   "TT.....TT",
+   "TT.....TT",
+   "TTTT.TTTT"
+  ],
+  "door": [
+   4,
+   6
+  ],
+  "arrival": [
+   4,
+   5
+  ],
+  "counters": [],
+  "over": [],
+  "spots": {
+   "hearth": [
+    3,
+    2
+   ],
+   "keepsakes": [
+    6,
+    2
+   ],
+   "chair": [
+    1,
+    3
+   ],
+   "bed": [
+    7,
+    4
+   ],
+   "staff": [
+    1,
+    5
+   ]
+  },
+  "note": "Marked from p01 (10 Dec, --mute 0.7, first try): wall rows 0-2 (the hearth 2..3 and the keepsake shelf 5..7 on the wall face); the rocking chair 1,3, the stick barrel 1,4..5, the box bed 7 x 3..5; door 4,6 entered from 4,5.",
+  "status": "Brindlemere's door with no inside (the author, 10 Dec: \"Lets do 1\": real rooms for Hollis's hut and the beekeeper's); awaiting the author's check."
+ }
+}
