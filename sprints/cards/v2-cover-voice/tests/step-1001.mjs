@@ -34,10 +34,10 @@ try {
     const pages = pagesOf(cover); const missing = [pages[1][0]];
     const A = fakeAudio(missing); e.audio = A;
     let closed = false; R.openCover(e, { id: 'prologue' }).then(() => { closed = true; }); await flush();
-    must(A.calls.length === 0, `nothing plays on the cover's painting (got ${J(A.calls)})`);
-    e.input.press('a'); await flush();
-    must(J(A.calls[0]) === J(['music', 'bed']), `the first A: cover.music starts (got ${J(A.calls[0])})`);
-    must(J(A.calls[1]) === J(['voice', pages[0].map((s) => 'gpt-audio:sage|' + s)]), `page 1 speaks its sentences, one after another (got ${J(A.calls[1])})`);
+    // 10 Dec (the author agreed): cover.music starts as the cover appears, so the title's tune stops there; nothing is spoken yet
+    must(J(A.calls) === J([['music', 'bed']]), `the cover's painting: cover.music starts, nothing spoken (got ${J(A.calls)})`);
+    A.calls.length = 0; e.input.press('a'); await flush();
+    must(A.calls.length === 1 && J(A.calls[0]) === J(['voice', pages[0].map((s) => 'gpt-audio:sage|' + s)]), `the first A: page 1 speaks its sentences, one after another, the tune goes on (got ${J(A.calls)})`);
     A.calls.length = 0; e.input.press('a'); await flush();
     const want2 = pages[1].filter((s) => !missing.includes(s)).map((s) => 'gpt-audio:sage|' + s);
     must(A.calls.length === 1 && A.calls[0][0] === 'voice' && J(A.calls[0][1]) === J(want2.length ? want2 : null), `A: page 2 speaks its own, a sentence with no file skipped (got ${J(A.calls)})`);

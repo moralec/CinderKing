@@ -83,7 +83,9 @@ When it is applied: when Rowan can walk, that is at the end of `walk.enter` and 
 worked out again), never while a script runs. So New game's cover and chronicle (a script, entered behind the black sheet) keep the
 title's tune, and the village tune starts when the Prologue's first walk does. **Amended 10 Dec:** a chapter cover applies the
 place's tune and loop as it appears (`walk.placeSounds`, called by `openCover`), script or not; the author heard the title's tune run
-on through the cover, the chronicle and the first lines, and change only as Rowan first moved.
+on through the cover, the chronicle and the first lines, and change only as Rowan first moved. **Amended again 10 Dec (card V2CV, the author agreed):**
+a cover with its own `music` (the narrator's bed) plays that from the moment it appears until it closes, then the place's tune;
+only a cover without `music` starts the place's tune as it appears. Two changes, not three.
 
 ## The engine pieces (each copies a proven pattern)
 

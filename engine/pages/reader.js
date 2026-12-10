@@ -418,8 +418,14 @@ export async function openCover(engine, { id }) {
   const mode = { name: 'page:cover', press(action) { onPress(action); } };
   engine.input.push(mode);
   if (engine.hud) engine.hud.show(false);
-  // the place's tune takes over as the cover appears (systems/walk.js placeSounds), not when the walk comes back after the script
-  if (engine.walk && engine.walk.placeSounds) engine.walk.placeSounds();
+  // The title's tune stops as the cover appears (the author, 10 Dec: "change to the map music the moment the chapter screen appears"):
+  // a cover with its own `music` (the narrator's bed, card V2CV) plays it from here until the cover closes, then the place's tune
+  // (the author agreed, 10 Dec: two changes, not three); a cover without one starts the place's tune now (systems/walk.js placeSounds).
+  let before;                 // the tune playing when the cover opened (undefined: cover.music not started)
+  if (engine.audio && cover.music && typeof engine.audio.music === 'function') {
+    before = engine.audio.playing ? (engine.audio.playing().music || null) : null;
+    engine.audio.music(cover.music);
+  } else if (engine.walk && engine.walk.placeSounds) engine.walk.placeSounds();
 
   const pageGroup = group();
 
@@ -469,9 +475,8 @@ export async function openCover(engine, { id }) {
   // The narrator (play notes 9 Dec #1; the author: "A stops and skips that narration. The next page then starts with narration
   // until A is hit again"): with cover.voice, each chronicle page speaks its sentences one after another (one file a sentence,
   // audio.voiceFor(cover.voice, sentence); a sentence with no file is skipped); A cuts it and the next page speaks its own. With
-  // cover.music, that tune plays from the first chronicle page until the cover closes, then the tune that was playing comes back.
+  // cover.music, that tune plays from the cover's first sight until it closes (see above), then the place's tune.
   const audio = engine.audio || null;
-  let before;                 // the tune playing when the chronicle opened (undefined: cover.music not started)
   function narrate() {
     if (!audio || !cover.voice || typeof audio.voice !== 'function') return;
     const ids = chroniclePages[pageIndex].map((s) => audio.voiceFor(cover.voice, s)).filter(Boolean);
@@ -527,10 +532,6 @@ export async function openCover(engine, { id }) {
         // First 'a': destroy cover group AND black (the map shows through), show first chronicle page.
         coverGroup.destroy();
         black.destroy();
-        if (audio && cover.music && typeof audio.music === 'function') {
-          before = audio.playing ? (audio.playing().music || null) : null;
-          audio.music(cover.music);
-        }
         showChroniclePage();
         narrate();
       } else if (pageIndex < chroniclePages.length - 1) {
@@ -555,7 +556,9 @@ export async function openCover(engine, { id }) {
 
   function close() {
     if (audio && cover.voice && typeof audio.voice === 'function') audio.voice(null);
-    if (audio && before !== undefined) audio.music(before);
+    if (audio && before !== undefined) {
+      if (engine.walk && engine.walk.placeSounds) engine.walk.placeSounds(); else audio.music(before);
+    }
     pageGroup.destroy();
     engine.input.pop(mode);
     if (engine.input.top() && engine.input.top().name === 'walk' && engine.hud) {

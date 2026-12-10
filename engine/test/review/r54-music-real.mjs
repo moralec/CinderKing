@@ -27,8 +27,8 @@ try {
   // loaded once the title is up, not before it (10 Dec: the phone saw black while seventy files fought the title's): within 5 s of it
   T.must(sfx.length === 0, `sounds and loops are loaded while the title shows (missing: ${sfx.join(', ') || 'none'})`);
 
-  // 2. New game: the village tune from the moment the cover appears (the author, 10 Dec: "change to the map music the moment the
-  // chapter screen appears"), and still once Rowan walks
+  // 2. New game: the title's tune stops the moment the cover appears (the author, 10 Dec: "change to the map music the moment the
+  // chapter screen appears"); the village tune once the cover closes and Rowan walks
   let coverTune = null;
   for (let i = 0; i < 40 && !(await g.ev('return window.__game.mode === "walk" && window.__game.idle;')); i++) {
     const mode = await g.ev('return window.__game.mode;');
@@ -36,7 +36,8 @@ try {
     if (await g.ev('return window.__game.idle;')) await g.press('Space');
     await g.wait(300);
   }
-  T.must(coverTune === 'town-streets', `the village tune starts as the Prologue's cover appears (${coverTune})`);
+  // 10 Dec: the cover's own tune (the narrator's bed, card V2CV) starts as it appears; the village tune comes when it closes
+  T.must(coverTune === 'cover-bed-prologue', `the Prologue's own tune starts as its cover appears (${coverTune})`);
   for (let i = 0; i < 30 && await g.ev('return !!window.__game.dialogueOpen;'); i++) { await g.press('Space'); await g.wait(250); }
   await g.idle(8000);
   T.must((await now()).music === 'town-streets', `walking in Brindlemere: Town Streets (${JSON.stringify(await now())})`);
