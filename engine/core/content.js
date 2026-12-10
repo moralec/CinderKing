@@ -429,6 +429,8 @@ function _checkArenaLayout(layouts, file, audio, texts) {
       if (!Array.isArray(R.freeze.dim) || R.freeze.dim.length !== 4 || !R.freeze.dim.every(Number.isInteger)) throw bad('arena.tray.freeze.dim', R.freeze.dim, 'must be [x, y, w, h]');
       hex(R.freeze.ink, 'arena.tray.freeze.ink');
       if (!(typeof R.freeze.alpha === 'number' && R.freeze.alpha >= 0 && R.freeze.alpha <= 1)) throw bad('arena.tray.freeze.alpha', R.freeze.alpha, 'must be from 0 to 1');
+      if (R.freeze.at !== undefined && !(typeof R.freeze.at === 'number' && R.freeze.at >= 0 && R.freeze.at <= 0.5)) throw bad('arena.tray.freeze.at', R.freeze.at, 'must be a part of the lunge from 0 to 0.5 (its peak)');
+      if (R.freeze.pose !== undefined && !['wind', 'strike', 'stand'].includes(R.freeze.pose)) throw bad('arena.tray.freeze.pose', R.freeze.pose, 'must be wind, strike or stand');
     }
     object(R.beats, 'arena.tray.beats');
     for (const k of ['land', 'word', 'drop', 'next', 'rest']) secs(R.beats[k], 'arena.tray.beats.' + k, 0);
@@ -516,7 +518,7 @@ function _checkArena(game, battle, battlePath, backdrops, backdropsPath) {
       if (DG.wait !== undefined) num(DG.wait, battlePath, 'arena.dodge.wait', 0, 10, 'must be a number of seconds, 0 to 10');
     }
     // the roll's hold (addendum D): seconds, at least HOLD's 0.32 and at most 3
-    if (A.hold !== undefined) num(A.hold, battlePath, 'arena.hold', 0.32, 3, 'must be a number of seconds from 0.32 to 3');
+    if (A.hold !== undefined) num(A.hold, battlePath, 'arena.hold', 0.32, 6, 'must be a number of seconds from 0.32 to 6');   // 6: the dice tray's freeze (10 Dec)
     if (A.space !== undefined && (num(A.space, battlePath, 'arena.space', 12, Infinity, 'must be a number of pixels, at least 12') >= heroReach)) {
       throw bad(battlePath, 'arena.space', A.space, `must be less than the hero's reach (${heroReach}), so the hero can reach a foe that has come up to him`);
     }

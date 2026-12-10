@@ -507,6 +507,11 @@ export function createArena(engine) {
           face: engine.text.write(L.layer, ...textAt(on, L.die.at), '', { ink: L.inks.die }),
           label: engine.text.write(L.layer, ...textAt(on, L.label.at), '', { ink: L.inks[e.crit ? 'crit' : e.hit ? 'hit' : 'miss'] }) };
       }
+      // the freeze: Rowan's strike held at its peak (his lunge set back to its middle; it plays out after the hold)
+      if (e.by === 'hero' && L.tray && L.tray.freeze && L.lunge) {
+        const [dx, dy] = { up: [0, -1], down: [0, 1], left: [-1, 0], right: [1, 0] }[a.hero.face], n = ticks(content.battle.arena.hero.swing);
+        lunge.hero = { dx, dy, px: L.lunge, i: Math.floor(n * (L.tray.freeze.at ?? 0.5)), n };
+      }
       // the foe's strike: its picture slides to Rowan and back while the die tumbles (addendum B)
       if (e.by === 'foe' && L.lunge) {
         const d = Math.sqrt((a.hero.x - a.foe.x) ** 2 + (a.hero.y - a.foe.y) ** 2) || 1;
@@ -588,7 +593,11 @@ export function createArena(engine) {
     const H = a.hero, F = a.foe;
     // the freeze (tray.freeze; the author, 10 Dec: "the play should freeze and you see what happens and then unfreezes"): while a
     // roll holds the fight, once the lunges are done, the frames stop and the scene dims; the hit at the hold's end unfreezes it
-    const FZ = L.tray && L.tray.freeze, frozen = !!(FZ && a.hold > 0 && !lunge.foe && !lunge.hero);
+    // (10 Dec, later: "do the freeze earlier, during the attack", then "it could even be the frame just before, so it freezes
+    // before it's clear if the hit will land") the strike holds part of the way in (freeze.at: the part of the lunge's there-and-back,
+    // 0.5 its peak) in freeze.pose (Rowan's frames of that name: wind, his sword raised); the rest plays after the hold
+    const FZ = L.tray && L.tray.freeze, holding = !!(FZ && a.hold > 0);
+    const frozen = holding && (!lunge.foe || lunge.foe.held) && (!lunge.hero || lunge.hero.held);
     if (!frozen) anim++;
     if (h.trayDim) h.trayDim.show(!!(FZ && a.hold > 0));
     // addendum D: a critical's shake moves the room and its picture a few pixels, the other way each step; the panels stay. It
@@ -604,7 +613,8 @@ export function createArena(engine) {
     for (const who of ['hero', 'foe']) {
       const g = lunge[who];
       if (!g) { off[who] = [0, 0]; continue; }
-      g.i++;
+      g.held = holding && g.i >= Math.floor(g.n * (FZ.at ?? 0.5));
+      if (!g.held) g.i++;
       const k = g.i >= g.n ? 0 : Math.sin(Math.PI * g.i / g.n);
       off[who] = [g.dx * g.px * k, g.dy * g.px * k];
       if (who === 'foe' && shape.arc) off.foe[1] -= shape.arc > 0 ? shape.arc * Math.sin(Math.PI * k) : shape.arc * k;
@@ -623,7 +633,8 @@ export function createArena(engine) {
         const k = Math.min(HF.roll.length - 1, Math.floor((a.dodge.n - H.left) * HF.roll.length / a.dodge.n));
         h.hero.frame(HF.roll[k]);
       } else {
-      const list = H.state === 'swing' ? (H.left > n - Math.ceil(n * WIND) ? HF.wind : HF.strike)
+      const list = holding && tray && !tray.foe && HF[FZ.pose || 'strike'] ? HF[FZ.pose || 'strike']
+        : H.state === 'swing' ? (H.left > n - Math.ceil(n * WIND) ? HF.wind : HF.strike)
         : drinking && H.state === 'still' ? HF.drink : H.blink > 0 ? HF.hurt : walking ? HF.walk : HF.stand;
       h.hero.frame(list[Math.floor((list === HF.walk ? moved : anim) / WALK_EVERY) % list.length]);
       if (h.hero.flip) h.hero.flip(heroFlip());
