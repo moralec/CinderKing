@@ -58,12 +58,14 @@ export function createWalk(engine) {
   // The place's tune and loop (docs/designs/music/DESIGN.md, approved 2 Dec): from the story's sound table (core/story.js
   // soundsFor), worked out when Rowan can walk: at the end of entering a map and after each script, never while a script runs (a
   // travel inside a script waits for the script's end), and only once the walk has begun (`begin`, from New game and Continue once
-  // the walking mode is pushed), so the title's tune carries on over New game's cover and chronicle. A test's stand-in engine
-  // without audio: nothing.
+  // the walking mode is pushed). A test's stand-in engine without audio: nothing.
+  // A chapter cover starts the place's tune at once, script or not (placeSounds below; the author, 10 Dec: "change to the map
+  // music the moment the chapter screen appears"), so the title's tune ends at the cover rather than when Rowan can first walk.
   let soundsLive = false;
-  const applySounds = () => {
-    if (!soundsLive || !engine.audio || !engine.audio.music) return;
-    if (engine.runner && engine.runner.running()) return;
+  const applySounds = (now = false) => {
+    if (!engine.audio || !engine.audio.music) return;
+    if (!now && !soundsLive) return;
+    if (!now && engine.runner && engine.runner.running()) return;
     const map = engine.map.current();
     if (!map) return;
     const s = soundsFor(engine.content.pack, map.id, engine.state);
@@ -573,6 +575,8 @@ export function createWalk(engine) {
 
     /** The walk has begun (the walking mode is pushed): the place's tune and loop play from now on (docs/designs/music). */
     begin: () => { soundsLive = true; applySounds(); },
+    /** The place's tune and loop now, even inside a script and before the walk has begun (a chapter cover, pages/reader.js). */
+    placeSounds: () => applySounds(true),
     /** Whether the walk mode is currently busy (entering or a step in progress). */
     busy: () => _busy,
 

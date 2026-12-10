@@ -9,7 +9,8 @@ resolution-1.md:50).
 
 ## What a player hears
 
-- The title: its own tune (A Meeting in the Forest). It carries on over the Prologue's cover and chronicle after New game.
+- The title: its own tune (A Meeting in the Forest). ~~It carries on over the Prologue's cover and chronicle after New game.~~
+  Changed 10 Dec (the author: "change to the map music the moment the chapter screen appears"): it plays until the cover appears.
 - Each place has its tune (the table below). Going through a door, the old tune fades out with the screen and the new one starts as
   the new room shows (the screen's fade is 300 ms each way, config.js `FADE_MS`); as in Pokémon, the old tune is gone by the time the
   new room shows. Two maps with the same tune: it carries on, not restarted.
@@ -80,7 +81,9 @@ decided); it can come later.
 
 When it is applied: when Rowan can walk, that is at the end of `walk.enter` and after each script (where the lights and places are
 worked out again), never while a script runs. So New game's cover and chronicle (a script, entered behind the black sheet) keep the
-title's tune, and the village tune starts when the Prologue's first walk does.
+title's tune, and the village tune starts when the Prologue's first walk does. **Amended 10 Dec:** a chapter cover applies the
+place's tune and loop as it appears (`walk.placeSounds`, called by `openCover`), script or not; the author heard the title's tune run
+on through the cover, the chronicle and the first lines, and change only as Rowan first moved.
 
 ## The engine pieces (each copies a proven pattern)
 

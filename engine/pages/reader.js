@@ -418,6 +418,8 @@ export async function openCover(engine, { id }) {
   const mode = { name: 'page:cover', press(action) { onPress(action); } };
   engine.input.push(mode);
   if (engine.hud) engine.hud.show(false);
+  // the place's tune takes over as the cover appears (systems/walk.js placeSounds), not when the walk comes back after the script
+  if (engine.walk && engine.walk.placeSounds) engine.walk.placeSounds();
 
   const pageGroup = group();
 
