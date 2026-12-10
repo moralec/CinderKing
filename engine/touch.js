@@ -3,7 +3,8 @@
 // on the RG40XXV), with Start under it; they press through input.touchDown/touchUp, so a held arrow repeats and Y held runs exactly as
 // a pad does. Shown only where the main pointer is a finger (pointer: coarse): a desktop, the handheld and the tests never see it.
 // Upright (the author, 10 Dec: "keep the vertical gameboy style alignment") the picture fills the width at the top and the controls
-// sit below it, as an emulator's portrait skin (Delta, vaporBoy); held sideways they sit either side of it. gfx/screen.js places the
+// sit below it on a purple body after Delta's Game Boy Color skin (big A and B, small X and Y, Start only); held sideways they sit
+// either side of it. gfx/screen.js places the
 // picture on a page marked data-touch. It imports nothing: input and config are passed in.
 
 const CSS = `
@@ -31,11 +32,40 @@ const CSS = `
 #tc .start { position: absolute; bottom: calc(env(safe-area-inset-bottom, 0px) + 10px); padding: 6px 14px; border-radius: 14px;
   right: calc(env(safe-area-inset-right, 0px) + var(--edge) + var(--pad) * .5 - 34px); width: 68px; text-align: center;
   color: rgba(255,255,255,.8); font-size: 11px; background: rgba(255,255,255,.12); border: 2px solid rgba(255,255,255,.28); }
+#tc .body { display: none; }
 #tc-safe-top { position: fixed; top: 0; left: 0; width: 0; height: env(safe-area-inset-top, 0px); visibility: hidden; }
 @media (orientation: portrait) {
-  #tc { --pad: min(var(--pad-px), var(--pad-vw)); }
-  #tc .pad, #tc .face { top: calc(var(--game-bottom, 60%) / 2 + 50% - 20px); }
-  #tc .start { right: auto; left: calc(50% - 34px); bottom: calc(env(safe-area-inset-bottom, 0px) + 22px); }
+  /* Upright: Delta's Game Boy Color skin, in our own drawing (the author, 10 Dec: "copy the Delta GBC colours, big A and B and add
+     the small X and Y ... remove the menu"): a purple body under the picture, near-black controls outlined in black, along the
+     bottom where the thumbs rest. Sizes in vw follow Delta's skin on a 390 pt iPhone (pad 161 pt, A and B 78 pt). */
+  #tc .body { display: block; position: absolute; left: 0; right: 0; top: var(--game-bottom, 60%); bottom: 0; pointer-events: none;
+    background: linear-gradient(#8525F0, #6110C4); box-shadow: inset 0 7px 0 #7220CD; }
+  #tc .pad { top: auto; transform: none; left: 3vw; bottom: calc(env(safe-area-inset-bottom, 0px) + 74px); width: 43vw; height: 43vw; }
+  #tc .pad i { background: #1b1b1b; border: 3px solid #000; box-shadow: 0 3px 6px rgba(0,0,0,.35); }
+  #tc .pad .h { left: 2%; right: 2%; top: 33%; bottom: 33%; border-radius: 14px; }
+  #tc .pad .v { top: 2%; bottom: 2%; left: 33%; right: 33%; border-radius: 14px; }
+  #tc .pad::after { content: ''; position: absolute; left: 41%; top: 41%; width: 18%; height: 18%; border-radius: 50%; background: #111;
+    pointer-events: none; }
+  #tc .pad b { opacity: 1; border-width: 11px; }
+  #tc .pad .up { border-bottom-color: #0b0b0b; left: calc(50% - 11px); } #tc .pad .down { border-top-color: #0b0b0b; left: calc(50% - 11px); }
+  #tc .pad .left { border-right-color: #0b0b0b; top: calc(50% - 11px); } #tc .pad .right { border-left-color: #0b0b0b; top: calc(50% - 11px); }
+  #tc .pad .up.on { border-bottom-color: #5a5a5a; } #tc .pad .down.on { border-top-color: #5a5a5a; }
+  #tc .pad .left.on { border-right-color: #5a5a5a; } #tc .pad .right.on { border-left-color: #5a5a5a; }
+  #tc .face { top: auto; transform: none; right: 3vw; bottom: calc(env(safe-area-inset-bottom, 0px) + 74px); width: 50vw; height: 54vw; }
+  #tc .btn { background: #1c1c1c; border: 3px solid #000; color: #090909; text-shadow: 0 1px 0 #333; font-family: system-ui, sans-serif;
+    font-weight: 800; box-shadow: 0 3px 6px rgba(0,0,0,.35); }
+  #tc .btn.on { background: #3a3a3a; }
+  #tc .a, #tc .b { width: 21vw; height: 21vw; font-size: 8vw; }
+  #tc .a { right: 0; top: 14vw; left: auto; bottom: auto; }
+  #tc .b { left: 8.5vw; top: 32vw; right: auto; bottom: auto; }
+  #tc .x, #tc .y { width: 13vw; height: 13vw; font-size: 5vw; }
+  #tc .x { right: 4vw; top: 0; left: auto; bottom: auto; }
+  #tc .y { left: 12.5vw; top: 17vw; right: auto; bottom: auto; }
+  #tc .start { right: auto; left: calc(50% - 6vw); width: 12vw; height: 22px; padding: 0; bottom: calc(env(safe-area-inset-bottom, 0px) + 40px);
+    background: #1c1c1c; border: 3px solid #000; border-radius: 11px; color: transparent; font-size: 0; }
+  #tc .start.on { background: #3a3a3a; }
+  #tc .start::after { content: 'START'; position: absolute; top: 100%; left: -20px; right: -20px; margin-top: 4px; text-align: center;
+    color: #000; font: 800 13px system-ui, sans-serif; pointer-events: none; }
 }
 `;
 
@@ -64,7 +94,7 @@ export function createTouch(input, config, doc = globalThis.document) {
   root.style.setProperty('--pad-px', `${T.PAD_PX}px`);
   root.style.setProperty('--pad-vw', `${T.PAD_VW}vw`);
   root.style.setProperty('--edge', `${T.EDGE_PX}px`);
-  root.innerHTML = `<div class="pad"><i class="h"></i><i class="v"></i><b class="up"></b><b class="down"></b><b class="left"></b><b class="right"></b></div>
+  root.innerHTML = `<div class="body"></div><div class="pad"><i class="h"></i><i class="v"></i><b class="up"></b><b class="down"></b><b class="left"></b><b class="right"></b></div>
 <div class="face"><div class="btn x" data-a="map">X</div><div class="btn y" data-a="y">Y</div><div class="btn a" data-a="a">A</div><div class="btn b" data-a="b">B</div></div>
 <div class="start" data-a="start">START</div>`;
   doc.body.appendChild(root);
