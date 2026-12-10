@@ -2,11 +2,12 @@
 // and control overlays"). A D-pad on the left and the handheld's diamond on the right (A right, B bottom, X top, Y left, as printed
 // on the RG40XXV), with Start under it; they press through input.touchDown/touchUp, so a held arrow repeats and Y held runs exactly as
 // a pad does. Shown only where the main pointer is a finger (pointer: coarse): a desktop, the handheld and the tests never see it.
-// Held sideways the picture is drawn 4x on most phones and leaves ~200 CSS px each side, where the controls sit beside it. Upright,
-// a cover asks for the phone to be turned. It imports nothing: input and config are passed in.
+// Upright (the author, 10 Dec: "keep the vertical gameboy style alignment") the picture fills the width at the top and the controls
+// sit below it, as an emulator's portrait skin (Delta, vaporBoy); held sideways they sit either side of it. gfx/screen.js places the
+// picture on a page marked data-touch. It imports nothing: input and config are passed in.
 
 const CSS = `
-#tc, #tc-turn { position: fixed; inset: 0; z-index: 10; font-family: ui-monospace, Menlo, Consolas, monospace; }
+#tc { position: fixed; inset: 0; z-index: 10; font-family: ui-monospace, Menlo, Consolas, monospace; }
 #tc { pointer-events: none; touch-action: none; }
 #tc * { pointer-events: auto; touch-action: none; user-select: none; -webkit-user-select: none; box-sizing: border-box; }
 #tc .pad { position: absolute; top: 50%; transform: translateY(-50%); width: var(--pad); height: var(--pad); border-radius: 50%;
@@ -30,9 +31,12 @@ const CSS = `
 #tc .start { position: absolute; bottom: calc(env(safe-area-inset-bottom, 0px) + 10px); padding: 6px 14px; border-radius: 14px;
   right: calc(env(safe-area-inset-right, 0px) + var(--edge) + var(--pad) * .5 - 34px); width: 68px; text-align: center;
   color: rgba(255,255,255,.8); font-size: 11px; background: rgba(255,255,255,.12); border: 2px solid rgba(255,255,255,.28); }
-#tc-turn { display: none; background: #000; color: #ddd; align-items: center; justify-content: center; text-align: center;
-  font-size: 18px; line-height: 1.6; padding: 24px; }
-@media (orientation: portrait) { #tc-turn { display: flex; } #tc { display: none; } }
+#tc-safe-top { position: fixed; top: 0; left: 0; width: 0; height: env(safe-area-inset-top, 0px); visibility: hidden; }
+@media (orientation: portrait) {
+  #tc { --pad: min(var(--pad-px), var(--pad-vw)); }
+  #tc .pad, #tc .face { top: calc(var(--game-bottom, 60%) / 2 + 50% - 20px); }
+  #tc .start { right: auto; left: calc(50% - 34px); bottom: calc(env(safe-area-inset-bottom, 0px) + 22px); }
+}
 `;
 
 // Which direction a point on the pad means: none inside the dead middle, else the axis pushed furthest.
@@ -57,18 +61,22 @@ export function createTouch(input, config, doc = globalThis.document) {
   root.id = 'tc';
   // The pad's size: as large as the thumb wants, never taller than the screen allows.
   root.style.setProperty('--pad', `min(${T.PAD_PX}px, ${T.PAD_VH}vh)`);
+  root.style.setProperty('--pad-px', `${T.PAD_PX}px`);
+  root.style.setProperty('--pad-vw', `${T.PAD_VW}vw`);
   root.style.setProperty('--edge', `${T.EDGE_PX}px`);
   root.innerHTML = `<div class="pad"><i class="h"></i><i class="v"></i><b class="up"></b><b class="down"></b><b class="left"></b><b class="right"></b></div>
 <div class="face"><div class="btn x" data-a="map">X</div><div class="btn y" data-a="y">Y</div><div class="btn a" data-a="a">A</div><div class="btn b" data-a="b">B</div></div>
 <div class="start" data-a="start">START</div>`;
   doc.body.appendChild(root);
 
-  const turn = doc.createElement('div');
-  turn.id = 'tc-turn';
-  turn.textContent = 'Turn your phone sideways to play.';
-  doc.body.appendChild(turn);
+  // the notch's height, read by gfx/screen.js to start the picture below it when upright
+  const safeTop = doc.createElement('div');
+  safeTop.id = 'tc-safe-top';
+  doc.body.appendChild(safeTop);
+  // gfx/screen.js places the picture for the controls on a page marked so
+  doc.documentElement.setAttribute('data-touch', '');
 
-  // The first touch anywhere asks for the whole screen, held sideways; browsers that refuse (iPhone Safari) carry on as they are.
+  // The first touch anywhere asks for the whole screen; browsers that refuse (iPhone Safari) carry on as they are.
   let askedFull = false;
   doc.addEventListener('pointerdown', () => {
     if (askedFull) return;
@@ -76,9 +84,7 @@ export function createTouch(input, config, doc = globalThis.document) {
     const el = doc.documentElement;
     const req = el.requestFullscreen || el.webkitRequestFullscreen;
     if (req) {
-      Promise.resolve(req.call(el, {navigationUI: 'hide'}))
-        .then(() => globalThis.screen && screen.orientation && screen.orientation.lock && screen.orientation.lock('landscape'))
-        .catch(() => {});
+      Promise.resolve(req.call(el, {navigationUI: 'hide'})).catch(() => {});
     }
   }, {capture: true});
 
@@ -133,5 +139,5 @@ export function createTouch(input, config, doc = globalThis.document) {
   doc.addEventListener('touchmove', (e) => e.preventDefault(), {passive: false});
   doc.addEventListener('dblclick', (e) => e.preventDefault());
 
-  return {root, turn};
+  return {root};
 }
