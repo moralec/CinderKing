@@ -2,11 +2,9 @@
 
 <p align="center"><img src="story/art/ashes-of-aldermoor-cover.png" alt="Ashes of Aldermoor cover" width="320"></p>
 
-> **Every night, a bell tolls beneath the grave of Brindlemere.** Nobody in the village rang it. Nobody alive, anyway.
-
-A 16-bit fantasy RPG in the spirit of the Game Boy Color classics: a small village, a haunted crypt, a cult that sings to wake a
-dragon, and d20 battles drawn from the SRD 5.1 rules. I'm building it with a hybrid team of AI agents: a model running on a home
-server in my office writes the engine, cloud models plan and review the work, and I play each build and say what is wrong.
+A pixel-art RPG across Aldermoor: a trail of ash, a broken sword, a king who sleeps under Cindermaw. Classic d20 battles, drawn
+from the SRD 5.1 rules. I'm building it with a hybrid team of AI agents: a model running on a home server in my office writes
+the engine, cloud models plan and review the work, and I play each build and say what is wrong.
 
 <p align="center"><img src="docs/readme/screens.png" alt="Brindlemere, a look at the wheat, and a fight with the Gravecaller" width="820"></p>
 
@@ -33,9 +31,9 @@ and pictures, and `node engine/build.mjs --content <folder> --out <dir>` builds 
 
 ## How it is made
 
-- **The engine, written locally.** Qwen3.6-35B-A3B (3B active parameters) runs on a Mac Pro (2012) with two NVIDIA cards, a
-  Tesla T4 and a Quadro RTX 4000, through llama.cpp and the Pi coding agent. It works from *cards*: small steps, each with a test,
-  each in a fresh session, and a step only counts when its test passes. Most of the engine was written this way.
+- **The engine, written locally.** Qwen3.6-35B-A3B (3B active parameters) runs on a Mac Pro (2012) with three NVIDIA cards (a
+  Tesla T4, an RTX 2080 Ti and a Quadro RTX 4000) through llama.cpp and the Pi coding agent. It works from *cards*: small steps,
+  each with a test, each in a fresh session, and a step only counts when its test passes. Most of the engine was written this way.
 - **The senior developers, in the cloud.** Claude writes the cards, reviews each build and drafts the story text from my outline.
   Some engine changes are also made directly by a Claude session when it's quicker than a card (the phone controls, for example);
   `PROVENANCE.md` records which is which, change by change.
@@ -49,8 +47,8 @@ and pictures, and `node engine/build.mjs --content <folder> --out <dir>` builds 
   the short spoken lines are made locally with Kokoro-82M; the one-off sounds are synthesized by script.
 
 Why the hybrid way: I started out aiming for 100 % local. The coding works locally; planning doesn't yet (local plans came out far
-weaker than a frontier model's in blind reviews). So the code is local where it can be, and the planning comes home when a bigger
-card lets me run larger models.
+weaker than a frontier model's in blind reviews). So the code is local where it can be, and the planning and reviews are done in
+the cloud.
 
 ## What is where
 
