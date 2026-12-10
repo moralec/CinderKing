@@ -52,7 +52,7 @@ const CSS = `
   #tc .pad .up.on { border-bottom-color: #5a5a5a; } #tc .pad .down.on { border-top-color: #5a5a5a; }
   #tc .pad .left.on { border-right-color: #5a5a5a; } #tc .pad .right.on { border-left-color: #5a5a5a; }
   #tc .face { top: auto; transform: none; right: 3vw; bottom: calc(env(safe-area-inset-bottom, 0px) + 74px); width: 50vw; height: 54vw; }
-  #tc .btn { background: #1c1c1c; border: 3px solid #000; color: #090909; text-shadow: 0 1px 0 #333; font-family: system-ui, sans-serif;
+  #tc .btn { background: #1c1c1c; border: 3px solid #000; color: #6e6e6e; text-shadow: 0 -1px 0 #000; font-family: system-ui, sans-serif;
     font-weight: 800; box-shadow: 0 3px 6px rgba(0,0,0,.35); }
   #tc .btn.on { background: #3a3a3a; }
   #tc .a, #tc .b { width: 21vw; height: 21vw; font-size: 8vw; }
