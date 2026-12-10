@@ -143,6 +143,8 @@ try {
     const L = e.content.layouts.arena;
     L.panels = { hero: { panel: [4, 4, 150, 24], name: [10, 8], hp: [148, 8], dmg: [26, 31] }, foe: { panel: [166, 4, 150, 24], name: [172, 8], hp: [310, 8], dmg: [294, 31] } };
     L.dmg = { scale: 2, life: 0.8, drop: 0 };
+    L.word = L.word || { at: [160, 44], scale: 5, life: 0.7, grow: 0.1 }; L.inks.edge = L.inks.edge || '#120c24';
+    L.tray.beats.after = 1;   // 10 Dec: the tray and the big word clear together, 1 s after the total
     const mode = e.input.top();
     for (let i = 0; i < 6000 && !ar.view().over; i++) {
       const v = ar.view(); if (v.foe.x - v.hero.x > 30) e.held.add('right'); else { e.held.delete('right'); mode.press('a'); }
@@ -155,6 +157,12 @@ try {
     must(minus() === 0 && ar.view().tray && ar.view().tray.held, `at the blow the "-9" waits for the damage dice (got ${minus()} on screen, tray ${J(ar.view().tray)})`);
     let k = 0; for (; k < 400 && minus() === 0; k++) { ar.update(1000 / 60); await flush(); }
     must(minus() > 0 && ar.view().tray.total, `the "-9" comes with the tray's total (after ${k} frames)`);
+    // beats.after (10 Dec: the dice "should stay visible all the way until the hit indicator disappears; those two aligned")
+    const bigHit = () => live(e).some((t) => t.str === e.content.texts.battle.hit || t.str === e.content.texts.battle.crit);
+    for (let i = 0; i < 50; i++) { ar.update(1000 / 60); await flush(); }
+    must(ar.view().tray && bigHit(), `0.8 s after the total the tray and the big word are both still up (tray ${J(ar.view().tray)}, word ${bigHit()})`);
+    for (let i = 0; i < 20; i++) { ar.update(1000 / 60); await flush(); }
+    must(!ar.view().tray && !bigHit(), `1.2 s after it both are gone together (tray ${J(ar.view().tray)}, word ${bigHit()})`);
     for (let i = 0; i < 90; i++) { ar.update(1000 / 60); await flush(); }
     must(minus() === 0, `1.5 s later it has faded though the fight no longer steps (got ${minus()} left)`);
     ar.close();

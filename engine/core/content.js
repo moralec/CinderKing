@@ -434,6 +434,9 @@ function _checkArenaLayout(layouts, file, audio, texts) {
     }
     object(R.beats, 'arena.tray.beats');
     for (const k of ['land', 'word', 'drop', 'next', 'rest']) secs(R.beats[k], 'arena.tray.beats.' + k, 0);
+    // after (10 Dec): seconds the result stays (after the total on a hit, after the word on a miss); then the tray and the big word
+    // clear together; left out, the tray stays until the next roll
+    if (R.beats.after !== undefined) secs(R.beats.after, 'arena.tray.beats.after', 0);
     const needs = texts && texts.battle && texts.battle.needs;
     if (typeof needs !== 'string' || !needs.includes('{n}')) throw bad('texts battle.needs', needs, 'must be words with {n} in them (arena.tray needs it)');
     const tw = texts && texts.battle && texts.battle.tray;

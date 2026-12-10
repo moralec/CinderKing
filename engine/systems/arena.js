@@ -655,7 +655,7 @@ export function createArena(engine) {
     }
     h.hero.move(...heroAt());
     // blinking, but never hidden while a roll holds the fight (play notes 9 Dec #5: frozen on a hidden beat, a body vanished for 1.5 s)
-    h.hero.show(a.hold > 0 || H.blink === 0 || Math.floor(H.blink / 4) % 2 === 0);
+    h.hero.show(a.hold > 0 || !!L.tray || H.blink === 0 || Math.floor(H.blink / 4) % 2 === 0);
     // the tint over Rowan: red while he blinks from a hit, blue while he drinks
     if (H.state !== 'still') drinking = false;
     const tint = drinking ? L.inks.drink : H.blink > 0 ? L.inks.hurt : null;
@@ -675,7 +675,8 @@ export function createArena(engine) {
       if (frames.faces && h.foe.flip) h.foe.flip(foeFlip());
     }
     h.foe.move(...foeAt());
-    h.foe.show(F.state !== 'dead' && (a.hold > 0 || F.blink === 0 || Math.floor(F.blink / 4) % 2 === 0));
+    // with the tray (10 Dec: "enemy disappearing after a hit") a hit shows by its hurt frames, never by vanishing
+    h.foe.show(F.state !== 'dead' && (a.hold > 0 || !!L.tray || F.blink === 0 || Math.floor(F.blink / 4) % 2 === 0));
     if (F.state === 'tell' && !h.tell) h.tell = engine.text.write(L.layer, ...textAt({ x: F.x, y: F.y - shape.lift }, L.tell.at), L.tell.text, { ink: L.inks.tell });
     if (h.tell) { if (F.state !== 'tell') { h.tell.destroy(); h.tell = null; } else h.tell.move(...textAt({ x: F.x, y: F.y - shape.lift }, L.tell.at)); }
     // the die tumbles over the target during the hold (its faces from the looks dice), then shows the real d20 and the word
@@ -789,8 +790,17 @@ export function createArena(engine) {
       const e = R.e, k = e.crit ? 'crit' : e.hit ? 'hit' : 'miss';
       R.hs.word = engine.text.write(L.layer, ...T2.word, T.tray[k], { ink: I[k] });
       said(e, R.said);
+      if (word && B.after !== undefined) word.keep = true;
     }
     const F = R.e.faces || [];
+    // beats.after (the author, 10 Dec: the damage dice "should stay visible all the way until the hit indicator disappears. Those two
+    // should be aligned"): the result stays that long, then the tray and the big word go together
+    const all = ticks(B.drop + Math.max(0, F.length - 1) * B.next + B.rest);
+    if (B.after !== undefined && R.t >= (R.e.hit ? all : ticks(B.word)) + ticks(B.after) && (!R.e.hit || R.hs.total)) {
+      if (word && word.keep) clearWord();
+      clearTray();
+      return;
+    }
     if (!R.e.hit) return;
     for (let i = 0; i < F.length; i++) {
       const start = ticks(B.drop + i * B.next), x = T2.dmg[0] + i * T2.step;
@@ -799,7 +809,6 @@ export function createArena(engine) {
       if (restNow) R.dmg[i] = trayDie('d' + F[i].sides, R.colour, x, T2.dmg[1], F[i].value, g && g.n ? g : (g && (g.s.destroy(), null)));
       else R.dmg[i] = trayDie('d' + F[i].sides, R.colour, x, T2.dmg[1] - Math.round(10 * (1 - (R.t - start) / ticks(B.rest))), null, g);
     }
-    const all = ticks(B.drop + Math.max(0, F.length - 1) * B.next + B.rest);
     if (R.t >= all && !R.hs.total) {
       const p = R.e.plus, str = F.length === 0 ? '= ' + R.e.dmg : (p ? (p > 0 ? '+' : '-') + Math.abs(p) + ' ' : '') + '= ' + R.e.dmg;
       R.hs.total = engine.text.write(L.layer, T2.dmg[0] + F.length * T2.step + 2, T2.word[1], str, { ink: I.text });
@@ -891,7 +900,8 @@ export function createArena(engine) {
       word.hs = bigText(word.str, x, y, word.ink, k).map((t) => t.h);
       word.k = k;
     }
-    if (--word.left <= 0) clearWord();
+    // a word the tray keeps (tray beats.after) stays until the tray clears it
+    if (--word.left <= 0) { if (word.keep) word.left = 1; else clearWord(); }
   }
 
   function clearWord() {

@@ -372,7 +372,7 @@
   },
   "space": 30,
   "hold": 2.2,
-  "settle": 1.5
+  "settle": 2.1
  },
  "moves": {
   "note": "addendum G (approved 9 Dec): every number comes from the foe's SRD stats (engine core/arena-stats.js, knobs in arena.from_stats); an entry keeps its pictures (frames, lunge's arc and lift). A number written here wins over the rule.",
