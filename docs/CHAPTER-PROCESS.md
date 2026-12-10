@@ -1,27 +1,109 @@
-# Building a chapter, layer by layer (draft, agreed in shape 30 Nov)
+# Building a chapter (version 2, draft for the author, 10 Dec)
 
-The author, 30 Nov: "We should start thinking about the process to develop a new chapter ... layer by layer"; on the proposal:
-"that makes sense". To be written up properly, with a checklist per layer, in a new session after the Prologue's final
-adjustments; Chapter 1 (The Restless Crypt) is the proposed pilot.
+Version 1 (agreed in shape 30 Nov) gave the layers. Chapter 1, the pilot, showed where they leak. The author, 10 Dec: "For Chapter 2
+we need a stronger process because this time for example we had placeholder things all the way to the end. We should do a
+checklist."
 
-Before any chapter: the approved design docs/designs/systems-before-ch1/design.md (fixed ids, a story pack per chapter, the play
-report, screen parts), so a chapter is data, not code.
+## What went wrong in Chapter 1
 
-| # | Layer | Who | Ends with |
-|---|---|---|---|
-| 1 | Beat sheet: missions, scenes, their order, who is there, what changes in the world (one page; the order is locked here) | author + Claude | author's OK |
-| 2 | Engine gaps found in the beat sheet (group fights, bump fights, new screens): cards to Qwen at once, they take longest | Claude -> Qwen | cards landed |
-| 3 | World: maps painted, walk grid, doors, spots | map machine + Claude | author's OK per map |
-| 4 | Cast: faces, sprites, foes (SRD + named variants), icons; paid generation only with the author's OK | Claude | - |
-| 5 | Words: script, talks, looks, books, signs, containers in story/drafts; read as the story-tree page; the house rules (two paragraphs, no repeated lines, thoughts never instruct, replies once) | Claude | author's OK |
-| 6 | Balance: the XP table (fights, rewards, level at each door), loot, prices | Claude | author's OK |
-| 7 | Assemble: compile, install, a keys-only play-through test of the whole chapter | Claude | test passes |
-| 8 | Play and polish: the author plays; the play report lists what was never seen; each round's changes go back through their layer | author | author's OK |
-| 9 | Close: cover and chronicle, provenance, commit, the chapter's opening joined to the end of the one before | Claude | - |
+| What happened | Why it slipped | The fix below |
+|---|---|---|
+| Stand-in art until the last day: Old Hollis, the Gravecaller, the heather, Hale's charm and the badges borrowing the corn dolly and the penny | a stand-in was allowed to "carry on", and nothing counted them | the stand-in register, gate C |
+| Doors that led nowhere (Hollis's hut, the beekeeper's, the barn, the mill), found in play | nobody listed every door on the map | the map checklist: every door has a room or a locked line |
+| A look that blocked a walkable square (the wheat at 44,9) | looks were solid by default and no check walked every square | reach check + "every look: solid or not, on purpose" |
+| Orwyn's shield on the wall before the quest that brings it home | art that should change with the story was painted into the map | "what changes in the world" in the beat sheet becomes a list of state pictures |
+| New words installed as "to review" and never read | no gate for words before play | gate B |
+| The backlog said things were open that were done (the help lines) | the backlog was rewritten by hand, not ticked | the chapter's own checklist file, ticked as things land |
+| A third of the engine changes made by Claude sessions, not cards | quicker in the moment | engine gaps go to cards in layer 2; a direct change needs the author's OK and a PROVENANCE row |
 
-Layers 3-6 run side by side once layer 1 is locked; only the play-through waits for all of them.
+## The rule
 
-Open for the author: is Chapter 1 the pilot; are the checkpoints at layers 1, 3, 5, 6 and 8 the right number.
+**No placeholder lives without a row.** Anything a chapter ships that is not final (a picture, a room, a line, a sound, a fight
+number) gets a row in the chapter's stand-in register the moment it goes in: what, where, why, and which layer replaces it. The
+chapter cannot close, and cannot go to the author for its final play, while the register has an open row. Rows close when the
+real thing is installed and approved, never by deletion.
 
-Why the layers (the Prologue's lessons): the late changes cost most (the storm moved after the Ham Thief, the A/B and choice-box
-rules, the follow-up replies). Locking the order first and the controls rules before the screens avoids them.
+## Files per chapter
+
+- `story/CHAPTER-N-PLAN.md`: the beat sheet (layer 1).
+- `story/CHAPTER-N-CHECKLIST.md`: this file's checklists copied, one box per item, ticked with the commit that did it. It is the
+  chapter's status; the backlog only points to it.
+- `story/CHAPTER-N-STANDINS.md`: the stand-in register.
+
+## The layers and their checklists
+
+Gates (the author signs off): **A** after layer 1, **B** after layers 3-6, **C** before the final play, **D** to close.
+
+### 1. Beat sheet (author + Claude) → gate A
+
+- [ ] Missions, scenes and their order; who is in each; the order is locked.
+- [ ] **Every place** the chapter uses, with every door in it, and what is behind each door (a room, or "locked: <line>").
+- [ ] **Every person**: new or returning, faces (which moods), walk sheet, where they stand, which scenes.
+- [ ] **Every foe and fight**: which foe, where, alone or a group, the boss.
+- [ ] **Every item and keepsake**: what it looks like in words, so the picture can be checked against them.
+- [ ] **What changes in the world** as the story moves (a shield back on its hook, a door opened, people moved, the light): each
+      becomes a state picture or a placement with a condition, listed here.
+- [ ] Music and voice per place and per cover.
+- [ ] Open story questions this chapter depends on: answered, or not blocking.
+
+### 2. Engine gaps (Claude → cards for the local model)
+
+- [ ] Every beat checked against what the engine does today; each gap written as a card with its test.
+- [ ] Cards queued at once (they take longest), landed, the suite run.
+- [ ] Any change made directly instead of by card: the author's OK first, and a PROVENANCE row.
+
+### 3. World: maps and rooms
+
+For **every** map and room in the beat sheet:
+- [ ] painted and approved (world painting cell read, neighbours' edges matched, lore ledger; memory: map recipe);
+- [ ] walk grid marked; `tools/maps/reach_check.py N` clean (no walkable square unreachable, everything placed reachable);
+- [ ] every door leads to a room or says its locked line (no silent doors);
+- [ ] every spot named in the words exists; every look's square is solid or open **on purpose**;
+- [ ] state pictures from the beat sheet painted (the "before" and "after" of what changes);
+- [ ] walk map rebuilt and looked at (http://100.118.247.99:9988/walk-map/).
+
+### 4. Cast and things
+
+For **every** person, foe and item in the beat sheet:
+- [ ] people: faces in every mood the words use, walk sheet, any pose the words ask for (sit, kneel);
+- [ ] foes: icon, battle portrait, arena strip at Rowan's proportions;
+- [ ] items: their own picture (no borrowing another item's), checked against the beat sheet's words;
+- [ ] shown to the author together on one page (an artifact), approved;
+- [ ] paid generation only with the author's OK; PROVENANCE row per picture.
+
+### 5. Words → gate B (with 3, 4 and 6)
+
+- [ ] Script, talks, looks, signs, books, containers in story/drafts.
+- [ ] The house rules: two paragraphs a page, no line twice, thoughts never instruct, replies once, game messages never say "I".
+- [ ] Every mood a line asks for exists in cast.json.
+- [ ] The author has read every new line (the story-tree page), not "to review".
+
+### 6. Balance
+
+- [ ] XP table: every fight and reward; Rowan's level at each door.
+- [ ] Loot and prices; the boss fight played once by keys at the expected level.
+
+### 7. Assemble → gate C
+
+- [ ] Compile (0 errors, gaps listed and each one either fixed or a register row).
+- [ ] **Stand-in register: zero open rows.**
+- [ ] Keys-only play-through test of the whole chapter passes.
+- [ ] Full test suite run; failures fixed or written down as known.
+- [ ] Deployed to the test site and the handheld (on the author's go).
+
+### 8. Play and polish (author)
+
+- [ ] The author plays; the play report lists what was never seen.
+- [ ] Each note goes back through its layer and its checklist box, not patched around it.
+
+### 9. Close → gate D
+
+- [ ] Cover and chronicle; the opening joined to the end of the chapter before.
+- [ ] PROVENANCE rows complete; CREDITS for anything third-party.
+- [ ] Checklist all ticked; backlog updated from it; pushed on the author's go.
+
+## Open for the author
+
+1. Are four gates (A, B, C, D) the right number, or do you want to see each map and each cast page on its own as well?
+2. Should the stand-in register block the test site too (nothing with a stand-in goes to testers), or only the chapter's close?
+3. Engine changes: cards only, or Claude sessions allowed for small fixes with a PROVENANCE row?
