@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <!-- The test site's page (https://aoa.ag-insights.co.uk; deploy only, see web/README.md). It is ship/index.html plus: robots noindex,
+       and a loading screen (#boot) that the engine's main.js fills in (data-stage: screen, content, ready) and closes on the first tap,
+       key or pad press, so the title's tune can play from its start (the author, 10 Dec). -->
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <link rel="icon" href="data:,">
+  <meta name="robots" content="noindex">
+  <title>Ashes of Aldermoor</title>
+  <style>
+    html, body {
+      margin: 0;
+      height: 100%;
+      background: #000;
+      overflow: hidden;
+      touch-action: none;
+      overscroll-behavior: none;
+      -webkit-user-select: none;
+      user-select: none;
+      -webkit-touch-callout: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+    #boot { position: fixed; inset: 0; z-index: 20; background: #101018; color: #c8c8b8; display: flex; flex-direction: column;
+      align-items: center; justify-content: center; gap: 18px; padding: 24px; font: 15px/1.5 system-ui, sans-serif; text-align: center; }
+    /* the box art: the left half of the title screen's picture (assets/ui/title.png, 320x240) */
+    #boot .art { width: min(62vw, 37vh); aspect-ratio: 2 / 3; background: url(assets/ui/title.png) left top / auto 100% no-repeat;
+      image-rendering: pixelated; box-shadow: 0 0 0 2px #2a2a36; }
+    #boot .bar { width: min(240px, 60vw); height: 6px; background: #2a2a36; border-radius: 3px; overflow: hidden; }
+    #boot .bar i { display: block; height: 100%; width: 12%; background: #f8a040; transition: width .6s ease-out; }
+    #boot[data-stage=screen] .bar i { width: 40%; }
+    #boot[data-stage=content] .bar i { width: 80%; }
+    #boot[data-stage=ready] .bar i { width: 100%; }
+    #boot .go, #boot[data-stage=ready] .wait { display: none; }
+    #boot[data-stage=ready] .go { display: block; font-size: 18px; color: #f2f0e0; animation: blink 1.4s ease-in-out infinite; }
+    #boot .tap { display: none; }
+    #boot .keys { font-size: 13px; color: #8f8f86; max-width: 34em; }
+    @media (pointer: coarse) { #boot .tap { display: inline; } #boot .press, #boot .keys { display: none; } }
+    @keyframes blink { 50% { opacity: .45; } }
+    @media (prefers-reduced-motion: reduce) { #boot[data-stage=ready] .go { animation: none; } #boot .bar i { transition: none; } }
+  </style>
+</head>
+<body>
+  <div id="boot">
+    <div class="art" role="img" aria-label="Ashes of Aldermoor"></div>
+    <div class="bar"><i></i></div>
+    <div class="wait">Loading…</div>
+    <div class="go"><span class="tap">Tap to start</span><span class="press">Press any key to start</span></div>
+    <div class="keys"><b>Arrows</b> move · <b>Z</b> or <b>Space</b> act (A) · <b>X</b> or <b>Esc</b> back (B) · hold <b>Shift</b> to run ·
+      <b>C</b> map · <b>Enter</b> menu. A pad works too.</div>
+  </div>
+  <script src="vendor/phaser.min.js"></script>
+  <script src="dist/game.js"></script>
+  <script>
+    Game.start().catch(err => console.error(err));
+  </script>
+</body>
+</html>

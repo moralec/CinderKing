@@ -233,6 +233,35 @@ export function contentOptions(cfg = SCHEMA_CONFIG) {
   return { schema, check: cfg.SCHEMA_CHECK };
 }
 
+// The page's loading screen, if it has one (#boot): its data-stage follows the start (screen, content, ready) for the page to show.
+function bootStage(stage) {
+  const el = typeof document !== 'undefined' && document.getElementById('boot');
+  if (el) el.dataset.stage = stage;
+}
+
+// With a loading screen, wait for the first tap, key or pad press, then let the audio run and take the screen away. Nothing is
+// pushed on the input yet, so that press reaches no mode.
+function startGate(screen, input) {
+  const el = typeof document !== 'undefined' && document.getElementById('boot');
+  if (!el) return Promise.resolve();
+  bootStage('ready');
+  return new Promise((resolve) => {
+    const padWas = input.onPad;
+    const go = () => {
+      window.removeEventListener('keydown', go, true);
+      window.removeEventListener('pointerdown', go, true);
+      input.onPad = padWas;
+      const sm = screen.scene && screen.scene.sound;
+      if (sm && sm.context && sm.context.state === 'suspended') sm.context.resume().catch(() => {});
+      el.remove();
+      resolve();
+    };
+    window.addEventListener('keydown', go, true);
+    window.addEventListener('pointerdown', go, true);
+    input.onPad = () => { if (padWas) padWas(); go(); };
+  });
+}
+
 /**
  * Start the engine: boot the screen, create subsystems, open the title,
  * and return a ready engine object. Nothing runs when the file is imported —
@@ -247,6 +276,7 @@ export async function start() {
 
   // 2. Boot the screen with onFrame as the frame callback.
   screen = await boot(config, onFrame);
+  bootStage('screen');
 
   // 3. Create text and drawing subsystems.
   text = createText(screen);
@@ -278,6 +308,7 @@ export async function start() {
 
   // 6. Load content, create state, create RNG.
   content = await loadContent((p) => screen.getJson(p), contentOptions(SCHEMA_CONFIG));
+  bootStage('content');
   // what the schema check found: on the console only, never on the screen (design schema-check D3)
   reportWarnings(content.warnings, (m) => console.warn(m), SCHEMA_CONFIG.SCHEMA_WARN_SHOW);
   state = newState(content.game, content.srd.rules);
@@ -303,16 +334,19 @@ export async function start() {
   // The handheld reads only the pad, and a pad press is not a key to the browser: each one asks the audio to resume, in case the
   // browser held it until a gesture (Phaser unlocks on the first key or click by itself). A touch control press asks too.
   input.onPad = () => { const sm = screen.scene && screen.scene.sound; if (sm && sm.context && sm.context.state === 'suspended') sm.context.resume(); };
-  // Sounds and loops are small: loaded now, before their first use (docs/designs/music: before 2 Dec nothing loaded them, so none
-  // was heard). Not waited for: a sound asked for before its file is in is silence, as a missing file is.
-  engine.audio.ready([...Object.keys(content.audio.sounds || {}), ...Object.keys(content.audio.loops || {})]).catch((e) => console.log(e.message));
-  // Each person's greeting and short line (docs/designs/narration): small and heard often, so kept decoded from the start.
-  const spokenIds = [];
-  for (const [who, d] of Object.entries(content.pack.spoken || {})) {
-    const v = content.cast.people[who] && content.cast.people[who].voice;
-    for (const k of ['hello', 'again']) { const id = engine.audio.voiceFor(v, d[k]); if (id) spokenIds.push(id); }
-  }
-  engine.audio.keepVoices(spokenIds).catch((e) => console.log(e.message));
+  // Sounds and loops are small: loaded before their first use (docs/designs/music: before 2 Dec nothing loaded them, so none was
+  // heard), but once the title is up, not before it: some seventy files fought the title's own for the line, and a phone saw black
+  // for seconds (the author, 10 Dec: "the game takes a few seconds to load"). Not waited for: a sound asked for before its file is in
+  // is silence, as a missing file is. Each person's greeting and short line (docs/designs/narration) is kept decoded likewise.
+  const preloadSounds = () => {
+    engine.audio.ready([...Object.keys(content.audio.sounds || {}), ...Object.keys(content.audio.loops || {})]).catch((e) => console.log(e.message));
+    const spokenIds = [];
+    for (const [who, d] of Object.entries(content.pack.spoken || {})) {
+      const v = content.cast.people[who] && content.cast.people[who].voice;
+      for (const k of ['hello', 'again']) { const id = engine.audio.voiceFor(v, d[k]); if (id) spokenIds.push(id); }
+    }
+    engine.audio.keepVoices(spokenIds).catch((e) => console.log(e.message));
+  };
   engine.map = createMap(engine);
   engine.actors = createActors(engine);
   // a mark over a person's head for a moment (the "!" of someone who has seen the hero; docs/designs/npc-approach/DESIGN.md)
@@ -392,7 +426,14 @@ export async function start() {
   // 10. The play starts without start() waiting for it: start() resolves with the engine while the title is up (D37; the page and
   // the review harness read the engine then). The title resolves 'new' or 'continue'; an error is logged, not lost.
   (async () => {
-    const pick = await engine.pages.openTitle(engine);
+    // A page with a loading screen (#boot: the test site's, cinderking/web/index.html) is told the game is ready, and the title waits
+    // for a tap, a key or a pad press there: the browser plays no sound before one, so the title's tune is heard from its start
+    // (the author, 10 Dec: "audio only is starting on the first key press"). The engine's own page and the handheld have no #boot.
+    await startGate(screen, input);
+    const titled = engine.pages.openTitle(engine);
+    for (let i = 0; i < 100 && !(input.top() && input.top().name === 'title'); i++) await new Promise((r) => setTimeout(r, 30));
+    preloadSounds();
+    const pick = await titled;
     if (pick === 'continue') await continueGame(engine);
     else await newGame(engine);
   })().catch((e) => console.error(e));

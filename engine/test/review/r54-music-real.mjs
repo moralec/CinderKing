@@ -21,9 +21,11 @@ try {
   // 1. the title and the sounds loaded at boot
   await g.waitFor('window.__game && window.__game.mode === "title" && window.__game.idle', 15000);
   T.must((await now()).music === 'a-meeting-in-the-forest', `the title plays its tune (${JSON.stringify(await now())})`);
-  const sfx = await g.ev(`const c = __main.engine.screen.scene.cache.audio; for (let i = 0; i < 50 && !c.exists('sfx:thunder'); i++) await new Promise((r) => setTimeout(r, 100));
-    return ['thunder', 'bell', 'door', 'rain', 'birdsong'].filter((id) => !c.exists('sfx:' + id));`);
-  T.must(sfx.length === 0, `sounds and loops are loaded at boot (missing: ${sfx.join(', ') || 'none'})`);
+  const sfx = await g.ev(`const c = __main.engine.screen.scene.cache.audio; const ids = ['thunder', 'bell', 'door', 'rain', 'birdsong'];
+    for (let i = 0; i < 50 && ids.some((id) => !c.exists('sfx:' + id)); i++) await new Promise((r) => setTimeout(r, 100));
+    return ids.filter((id) => !c.exists('sfx:' + id));`);
+  // loaded once the title is up, not before it (10 Dec: the phone saw black while seventy files fought the title's): within 5 s of it
+  T.must(sfx.length === 0, `sounds and loops are loaded while the title shows (missing: ${sfx.join(', ') || 'none'})`);
 
   // 2. New game: the village tune from the moment the cover appears (the author, 10 Dec: "change to the map music the moment the
   // chapter screen appears"), and still once Rowan walks
