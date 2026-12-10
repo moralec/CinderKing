@@ -335,6 +335,21 @@ for (const [id, shop] of Object.entries(content.shops)) if (isObj(shop)) {
   for (const w of shop.wares || []) { const wid = typeof w === 'string' ? w : w.id; check(!!content.items[wid], `shop ${id}: ware "${wid}" not in items`); }
 }
 
+// the weapons the hero can get (the author, 10 Dec: "remove anything that is ranged or two-handed ... replace them with other
+// weapons that are one-handed"): the arena fights only at arm's length and Rowan's fight sheets are drawn one-handed, so no
+// weapon named in a shop, a story pack (give, chests, rewards, places) or game.json may be ranged, two-handed or heavy
+{
+  const named = new Set(), add = (o) => { if (typeof o === 'string') named.add(o); else if (o && typeof o === 'object') Object.values(o).forEach(add); };
+  add([content.shops, content.pack, content.packs || [], content.game]);
+  for (const id of named) {
+    const w = content.items[id];
+    if (!w || w.kind !== 'weapon') continue;
+    const props = w.properties || [];
+    check(!/ranged/.test(w.category || '') && !props.includes('two-handed') && !props.includes('heavy'),
+      `weapon "${id}" (${w.category}${props.length ? ', ' + props.join(', ') : ''}) is ranged or two-handed: the arena fights one-handed at arm's length`);
+  }
+}
+
 // --- what the pages and the battle read (pages/*.js, systems/battle.js, systems/defeat.js) ----------------------------
 // Every `layouts.<a>.<b>` / `texts.<a>.<b>` the code reads must exist, also through the code's own short names
 // (`const L = engine.content.layouts.sheet;` then `L.portrait`). A name bound twice in a file (reader.js's `L` is the book's,
