@@ -84,6 +84,8 @@ async function loadContent(getJson, opts) {
   _checkArenaLayout(got.layouts, f.layouts, got.audio, got.texts);
   // the overlays' flashes (design storm-light): old flashes and strikes, each field when it is there
   _checkOverlays(got.overlays, f.overlays, got.audio);
+  // the chapter covers' narrator (play notes 9 Dec #1): voice a voice name, music a tune of audio.json, each when given
+  _checkCovers(got.covers, f.covers, got.audio);
 
   // 4b. The schema check (step 931): each pack before the merge, so a warning names its pack file
   let warnings = null;
@@ -399,6 +401,18 @@ function _checkArenaLayout(layouts, file, audio, texts) {
     if (L.dmg.hold !== undefined) secs(L.dmg.hold, 'arena.dmg.hold', 0);
     if ((L.dmg.bar || L.dmg.count || L.dmg.hold) && L.hpbar === undefined) throw bad('arena.dmg', L.dmg, 'bar, count and hold need arena.hpbar');
   }
+}
+
+function _checkCovers(covers, file, audio) {
+  const list = (covers && covers.covers) || [];
+  list.forEach((c, i) => {
+    if (c.voice !== undefined && !(typeof c.voice === 'string' && c.voice.length > 0)) {
+      throw ContentError(`${file}: covers[${i}].voice is ${JSON.stringify(c.voice)}, must be a voice name (a string)`, file, `covers[${i}].voice`);
+    }
+    if (c.music !== undefined && !(typeof c.music === 'string' && audio && audio.music && c.music in audio.music)) {
+      throw ContentError(`${file}: covers[${i}].music is ${JSON.stringify(c.music)}, must be a tune of audio.json music`, file, `covers[${i}].music`);
+    }
+  });
 }
 
 function _checkArena(game, battle, battlePath, backdrops, backdropsPath) {

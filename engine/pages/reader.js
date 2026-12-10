@@ -466,6 +466,18 @@ export async function openCover(engine, { id }) {
   let pageIndex = 0;
   coverDrawn = true;
 
+  // The narrator (play notes 9 Dec #1; the author: "A stops and skips that narration. The next page then starts with narration
+  // until A is hit again"): with cover.voice, each chronicle page speaks its sentences one after another (one file a sentence,
+  // audio.voiceFor(cover.voice, sentence); a sentence with no file is skipped); A cuts it and the next page speaks its own. With
+  // cover.music, that tune plays from the first chronicle page until the cover closes, then the tune that was playing comes back.
+  const audio = engine.audio || null;
+  let before;                 // the tune playing when the chronicle opened (undefined: cover.music not started)
+  function narrate() {
+    if (!audio || !cover.voice || typeof audio.voice !== 'function') return;
+    const ids = chroniclePages[pageIndex].map((s) => audio.voiceFor(cover.voice, s)).filter(Boolean);
+    audio.voice(ids.length ? ids : null);
+  }
+
   function showChroniclePage() {
     if (chronicleGroup) chronicleGroup.destroy();
     chronicleGroup = group();
@@ -515,11 +527,17 @@ export async function openCover(engine, { id }) {
         // First 'a': destroy cover group AND black (the map shows through), show first chronicle page.
         coverGroup.destroy();
         black.destroy();
+        if (audio && cover.music && typeof audio.music === 'function') {
+          before = audio.playing ? (audio.playing().music || null) : null;
+          audio.music(cover.music);
+        }
         showChroniclePage();
+        narrate();
       } else if (pageIndex < chroniclePages.length - 1) {
         // Next chronicle page.
         pageIndex++;
         showChroniclePage();
+        narrate();
       } else {
         // Last chronicle page: close.
         close();
@@ -536,6 +554,8 @@ export async function openCover(engine, { id }) {
   });
 
   function close() {
+    if (audio && cover.voice && typeof audio.voice === 'function') audio.voice(null);
+    if (audio && before !== undefined) audio.music(before);
     pageGroup.destroy();
     engine.input.pop(mode);
     if (engine.input.top() && engine.input.top().name === 'walk' && engine.hud) {
