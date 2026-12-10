@@ -57,7 +57,7 @@ function faceOf(dx, dy) {
 /**
  * A new arena.
  * @param {{room: {w: number, h: number, wall: number, hero: number[], foe: number[]},
- *   hero: {hp: number, maxHp: number, ac: number, attack: number, damage: string, moves: {speed: number, reach: number, swing: number, round: number}},
+ *   hero: {hp: number, maxHp: number, ac: number, attack: number, damage: string, moves: {speed: number, reach: number, swing: number, round: number, strike?: number}},
  *   foe: {hp: number, ac: number, attacks: Array<{bonus: number, damage: string}>, moves: {speed: number, reach: number, enter: number, tell: number, recover: number, round: number, bold: number, chase?: boolean, overreach?: number}},
  *   dice: {int: Function, roll: Function, next: Function}, boss?: boolean, flee?: number, space?: number, hold?: number,
  *   dodge?: {px: number, time: number, wait?: number}}} o
@@ -75,6 +75,7 @@ export function newArena(o) {
   num(H.hp, 'hero hp', 1); num(H.maxHp, 'hero maxHp', 1); num(H.ac, 'hero ac', 0); num(H.attack, 'hero attack', -99);
   if (typeof H.damage !== 'string') throw new Error('bad hero damage: ' + JSON.stringify(H.damage));
   for (const k of ['speed', 'reach', 'swing', 'round']) num(H.moves[k], 'hero moves ' + k, Number.MIN_VALUE);
+  if (H.moves.strike !== undefined && !(H.moves.strike > 0 && H.moves.strike <= 1)) throw new Error('bad hero moves strike: ' + JSON.stringify(H.moves.strike));
   num(F.hp, 'foe hp', 1); num(F.ac, 'foe ac', 0);
   const atk = F.attacks && F.attacks[0];
   if (!atk || !Number.isFinite(atk.bonus) || typeof atk.damage !== 'string') throw new Error('bad foe attack: ' + JSON.stringify(atk));
@@ -106,7 +107,7 @@ export function newArena(o) {
   const reach = Math.max(H.moves.reach, F.moves.reach);
   const hero = {
     x: hp.x, y: hp.y, face: 'down', state: 'free', hp: H.hp, maxHp: H.maxHp, ac: H.ac, attack: H.attack, damage: H.damage,
-    moves: { ...H.moves, reach }, round: 0, left: 0, aim: false, blink: 0, push: null, roll: null, rollWait: 0
+    moves: { ...H.moves, reach, strike: H.moves.strike === undefined ? 1 : H.moves.strike }, strikeAt: 0, round: 0, left: 0, aim: false, blink: 0, push: null, roll: null, rollWait: 0
   };
   hero.face = faceOf(Math.abs(fp.x - hp.x) >= Math.abs(fp.y - hp.y) ? Math.sign(fp.x - hp.x) : 0, Math.sign(fp.y - hp.y));
   const foe = {
@@ -151,9 +152,12 @@ function heroStep(a, keys, ev) {
   if (h.round > 0) h.round--;
   if (h.rollWait > 0) h.rollWait--;
   if (h.state === 'swing') {
-    if (--h.left === 0) {
-      h.state = 'free';
-      // addendum F: decided as the swing lands: the foe within reach now, it rolls; else a miss with no die
+    --h.left;
+    if (h.left === 0) h.state = 'free';
+    // addendum F: decided as the swing lands: the foe within reach now, it rolls; else a miss with no die. moves.strike (10/12
+    // review, "freeze before it's clear if the hit will land"): the part of the swing where it lands, left out 1 (its end); before
+    // the end, the roll's hold falls mid-swing and the rest of the swing plays after it
+    if (h.left === h.strikeAt) {
       if (f.state !== 'dead' && dist(h, f) <= h.moves.reach) roll(a, 'hero', ev);
       else ev.push({ kind: 'miss', by: 'hero' });
     }
@@ -202,6 +206,7 @@ function heroStep(a, keys, ev) {
   if (keys.a && h.round === 0) {
     h.aim = f.state !== 'dead' && dist(h, f) <= h.moves.reach;
     h.state = 'swing'; h.left = ticks(h.moves.swing); h.round = ticks(h.moves.round);
+    h.strikeAt = Math.min(h.left - 1, h.left - Math.round(h.left * h.moves.strike));
     ev.push({ kind: h.aim ? 'swing' : 'short' });
     return;
   }

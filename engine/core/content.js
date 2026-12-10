@@ -506,6 +506,8 @@ function _checkArena(game, battle, battlePath, backdrops, backdropsPath) {
     if (H.reach !== undefined) num(H.reach, battlePath, 'arena.hero.reach', ARENA_MIN_REACH, Infinity, `must be a number of pixels, at least ${ARENA_MIN_REACH}`);
     const heroReach = H.reach !== undefined ? H.reach : Math.round(5 * K.px_ft);
     num(H.swing, battlePath, 'arena.hero.swing', Number.MIN_VALUE, Infinity, 'must be a number of seconds, more than 0');
+    // 10/12 review: the part of his swing where it lands and the roll falls (left out, 1: its end)
+    if (H.strike !== undefined) num(H.strike, battlePath, 'arena.hero.strike', Number.MIN_VALUE, 1, 'must be a part of the swing, more than 0 and at most 1');
     // addendum B: Rowan's speed rating (feet), which sets each foe's pace; the least distance between the two bodies
     if (H.feet !== undefined) num(H.feet, battlePath, 'arena.hero.feet', Number.MIN_VALUE, Infinity, 'must be a speed in feet, more than 0');
     // Rowan's own fight frames (addendum C): ready, walk, wind-up, slash, hurt, drink

@@ -402,7 +402,13 @@ export async function playPrologue(t, D, { wait, shared, args = {}, out }) {
       need(lv, 'the pack has no leaving-<map>-<exit> trigger that sets the next chapter\'s flag');
       const g = (P.gates || []).find((x) => x.map === lv.map && x.to && x.until === [].concat(lv.when)[0]);
       need(g, `no road out of ${lv.map} that opens with ${JSON.stringify([].concat(lv.when)[0])}`);
-      await approach(g); return `${await readCover('ch1')} pages`; });
+      await approach(g);
+      // the cover is played by the next chapter's pack (ch1-thornwood): with another chapter listed in its place (lift.chapters.play's
+      // stub C1) no pack plays it, and the Prologue's end is the flag set and the road open
+      const plays = await t.ev('fetch("data/game.json").then((r) => r.json()).then((gm) => Promise.all(gm.packs.filter((p) => p.chapter !== "P").map((p) => fetch(p.file).then((r) => r.text())))).then((xs) => xs.some((x) => /"cover":\\s*"ch1"/.test(x))).catch(() => true)');
+      if (!plays) { const flag = (lv.do.find((d) => d['set-flag']) || {})['set-flag'], s2 = await S();
+        need(s2.flags.includes(flag), `nearing the road's end did not set ${flag}`); return `no listed chapter plays the cover; ${flag} set`; }
+      return `${await readCover('ch1')} pages`; });
     // the Prologue's end: the road Maren opened is open (its drawn gate too), and its end says so honestly (card V2GT)
     // a road's later line speaks once the gates before it on that exit are open: Chapter 1's north road end (until chapter-2, after
     // chapter-1-done) is not the Prologue's, and is played by tests/chapter1-play.mjs

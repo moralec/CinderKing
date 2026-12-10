@@ -532,6 +532,16 @@ await section('the pictures', async () => {
     else if (/^assets\/.+\.png$/.test(o)) pics.add(o); } else if (o && typeof o === 'object') Object.values(o).forEach(walkPics); };
   walkPics([content.layouts, content.texts, content.items, content.battle, content.covers, content.cast, content.pack]);
   for (const f of CODE) for (const m of fs.readFileSync(path.join(ENGINE, f), 'utf8').matchAll(/'ui:([a-z0-9-]+)'/g)) pics.add('assets/ui/' + m[1] + '.png');
+  // the dice tray's sheet is a pattern (layouts arena.tray.dice.sheet, "{d}-{c}"): each die of tray.dice.faces in each colour the
+  // tray can pick (tray.colours hero, foe and types, and a foe's battle.json moves .dice)
+  const T = (content.layouts.arena || {}).tray;
+  for (const p of [...pics]) if (/\{[dc]\}/.test(p)) {
+    pics.delete(p);
+    if (!T) { check(false, `picture ${p} is a pattern with no layouts arena.tray`, P); continue; }
+    const cols = new Set([T.colours.hero, T.colours.foe, ...Object.values(T.colours.types || {}),
+      ...Object.values((content.battle && content.battle.moves) || {}).map((m) => m && m.dice).filter(Boolean)]);
+    for (const d of Object.keys(T.dice.faces)) for (const c of cols) pics.add(p.replace('{d}', d).replace('{c}', c));
+  }
   for (const p of [...pics].sort()) check(exists(p), `picture ${p} missing`, P);
   console.log('pictures checked: ' + pics.size);
 });

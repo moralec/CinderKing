@@ -4,6 +4,7 @@
 //    string rolled one by one). 2. layouts.arena.tray: the plaque, "needs N+", the d20 at rest with its number, the word, the damage
 //    dice and the total, in the roller's colour (Rowan's tray.colours.hero; a beast's tray.colours.types.beast). 3. after the fight
 //    is won, the "-N" still fades (update() with the fight over). 4. the content check names a bad tray.
+//    1b. arena.hero.strike (10/12 review, "freezing AFTER the hit"): Rowan's roll mid-swing, so the freeze comes before the blow.
 import path from 'node:path'; import fs from 'node:fs'; import os from 'node:os'; import { pathToFileURL } from 'node:url';
 const CARDS = process.env.CINDER_CARDS || '/home/moralec/Work/CinderKing/sprints/cards';
 const GAME = process.env.CINDER_GAME || '/home/moralec/Work/CinderKing/cinderking';
@@ -33,6 +34,24 @@ try {
     const a = makeRng(11), b = makeRng(11); let same = true;
     for (let i = 0; i < 300; i++) { const x = B.strike({ bonus: 4, damage: '2d6+2' }, { ac: 12 }, a); const d20 = b.int(20) + 1; const hit = d20 === 20 || (d20 !== 1 && d20 + 4 >= 12); let dmg = 0; if (hit) { dmg = b.roll('2d6+2'); if (d20 === 20) dmg += b.roll('2d6'); } if (x.d20 !== d20 || x.dmg !== Math.max(hit ? 1 : 0, dmg)) same = false; if (x.hit && x.faces.reduce((t, f) => t + f.value, 0) + x.plus !== x.dmg) same = false; }
     must(same, '300 strikes on the game\'s dice: the same d20s and damage as rolling the whole string, and the faces plus the fixed part make the damage');
+  }
+  // 1b. (10/12 review: "it's freezing AFTER the hit, not before") arena.hero.strike: Rowan's roll falls that part of the way into his
+  // swing, so the hold catches him mid-swing and the rest of the swing plays after it; left out, the end of the swing (as before)
+  {
+    const AR = await imp('core/arena.js');
+    const make = (strike) => AR.newArena({ room: { w: 200, h: 100, wall: 4, hero: [80, 50], foe: [100, 50] }, hold: 30,
+      hero: { hp: 10, maxHp: 10, ac: 12, attack: 4, damage: '1d6', moves: { speed: 60, reach: 30, swing: 0.25, round: 1, ...(strike === undefined ? {} : { strike }) } },
+      foe: { hp: 50, ac: 10, attacks: [{ bonus: 1, damage: '1d4' }], moves: { speed: 0, reach: 30, enter: 5, tell: 1, recover: 1, round: 5, bold: 100 } },
+      dice: makeRng(3) });
+    const when = (a) => { AR.step(a, { a: true }); let n = 0; for (; n < 40; n++) { const ev = AR.step(a, {}); if (ev.some((e) => e.kind === 'roll' && e.by === 'hero')) return n + 1; } return -1; };
+    let a = make(0.4), at = when(a);
+    must(at === 6 && a.hero.state === 'swing' && a.hold === 30, `strike 0.4 of a 15-step swing: the roll at step 6, mid-swing, the hold on (got ${at}, ${a.hero.state}, hold ${a.hold})`);
+    for (let i = 0; i < 30; i++) AR.step(a, {});
+    must(a.hold === 0 && a.hero.state === 'swing' && a.hero.left === 9, `after the hold the swing goes on where it stopped (got ${a.hero.state}, left ${a.hero.left})`);
+    a = make(undefined); at = when(a);
+    must(at === 15 && a.hero.state === 'free', `strike left out: the roll as the swing ends (got ${at}, ${a.hero.state})`);
+    let bad = null; try { make(1.5); } catch (x) { bad = x; }
+    must(bad && /strike/.test(bad.message), 'a strike above 1 is refused');
   }
   // 2. the tray on the arena cards' stage
   const { F, stage, spec } = await import(pathToFileURL(path.join(pick('v2-arena-words/tests'), '_stage.mjs')).href);

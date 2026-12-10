@@ -507,11 +507,6 @@ export function createArena(engine) {
           face: engine.text.write(L.layer, ...textAt(on, L.die.at), '', { ink: L.inks.die }),
           label: engine.text.write(L.layer, ...textAt(on, L.label.at), '', { ink: L.inks[e.crit ? 'crit' : e.hit ? 'hit' : 'miss'] }) };
       }
-      // the freeze: Rowan's strike held at its peak (his lunge set back to its middle; it plays out after the hold)
-      if (e.by === 'hero' && L.tray && L.tray.freeze && L.lunge) {
-        const [dx, dy] = { up: [0, -1], down: [0, 1], left: [-1, 0], right: [1, 0] }[a.hero.face], n = ticks(content.battle.arena.hero.swing);
-        lunge.hero = { dx, dy, px: L.lunge, i: Math.floor(n * (L.tray.freeze.at ?? 0.5)), n };
-      }
       // the foe's strike: its picture slides to Rowan and back while the die tumbles (addendum B)
       if (e.by === 'foe' && L.lunge) {
         const d = Math.sqrt((a.hero.x - a.foe.x) ** 2 + (a.hero.y - a.foe.y) ** 2) || 1;
@@ -595,7 +590,8 @@ export function createArena(engine) {
     // roll holds the fight, once the lunges are done, the frames stop and the scene dims; the hit at the hold's end unfreezes it
     // (10 Dec, later: "do the freeze earlier, during the attack", then "it could even be the frame just before, so it freezes
     // before it's clear if the hit will land") the strike holds part of the way in (freeze.at: the part of the lunge's there-and-back,
-    // 0.5 its peak) in freeze.pose (Rowan's frames of that name: wind, his sword raised); the rest plays after the hold
+    // 0.5 its peak) in freeze.pose (Rowan's frames of that name: wind, his sword raised); the rest plays after the hold.
+    // Rowan's roll falls mid-swing (battle.json arena.hero.strike), so his lunge is caught there, before the slash
     const FZ = L.tray && L.tray.freeze, holding = !!(FZ && a.hold > 0);
     const frozen = holding && (!lunge.foe || lunge.foe.held) && (!lunge.hero || lunge.hero.held);
     if (!frozen) anim++;

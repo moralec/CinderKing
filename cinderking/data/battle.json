@@ -333,6 +333,7 @@
   },
   "hero": {
    "swing": 0.25,
+   "strike": 0.4,
    "feet": 30,
    "frames": {
     "sheet": "assets/people/rowan-arena.png",
