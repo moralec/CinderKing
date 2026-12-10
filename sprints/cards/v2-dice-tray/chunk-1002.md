@@ -24,7 +24,8 @@ after a few seconds".
   starts an attack; `systems/arena.js` holds the hurt side's bar and "-N" for the tray's total, and the fight's end waits for it.
 * `systems/arena.js`, beats.after (10 Dec: the dice "should stay visible all the way until the hit indicator disappears; those two
   aligned"): the result stays that long, then the tray and the big word clear together; with the tray, a hit body never vanishes
-  ("enemy disappearing after a hit").
+  ("enemy disappearing after a hit"); a foe beaten by the blow stays until the win's show, and the tray and the big word stay while
+  it blinks and fades out ("it should last as long as the character flashing by the hit").
 * `core/content.js`: the tray's check; `picture_at` may be negative (the scene lifted over the tray); texts battle.needs and tray.
 
 **Test:** `node plans/v2-dice-tray/tests/step-1002.mjs`
@@ -303,7 +304,7 @@ index bd1e092..ce76965 100644
        throw bad(battlePath, 'arena.space', A.space, `must be less than the hero's reach (${heroReach}), so the hero can reach a foe that has come up to him`);
      }
 diff --git c/engine/systems/arena.js w/engine/systems/arena.js
-index bdc1438..2dfbbfa 100644
+index bdc1438..866b08b 100644
 --- c/engine/systems/arena.js
 +++ w/engine/systems/arena.js
 @@ -62,6 +62,8 @@ export function arenaInput(content, spec, hero) {
@@ -473,7 +474,7 @@ index bdc1438..2dfbbfa 100644
      // the tint over Rowan: red while he blinks from a hit, blue while he drinks
      if (H.state !== 'still') drinking = false;
      const tint = drinking ? L.inks.drink : H.blink > 0 ? L.inks.hurt : null;
-@@ -619,11 +671,12 @@ export function createArena(engine) {
+@@ -619,11 +671,13 @@ export function createArena(engine) {
        // addendum C: its strike frames while its picture lunges, its recoil frames just after (each when it has them)
        const list = F.state === 'tell' ? frames.tell : lunge.foe && frames.strike ? frames.strike
          : recoil > 0 && frames.recoil ? frames.recoil : F.blink > 0 ? frames.hurt : frames.walk;
@@ -484,11 +485,12 @@ index bdc1438..2dfbbfa 100644
      h.foe.move(...foeAt());
 -    h.foe.show(F.state !== 'dead' && (a.hold > 0 || F.blink === 0 || Math.floor(F.blink / 4) % 2 === 0));
 +    // with the tray (10 Dec: "enemy disappearing after a hit") a hit shows by its hurt frames, never by vanishing
-+    h.foe.show(F.state !== 'dead' && (a.hold > 0 || !!L.tray || F.blink === 0 || Math.floor(F.blink / 4) % 2 === 0));
++    // a foe beaten by the blow stays (its hurt frames) until the win's show blinks it away, so the tray's dice are read with it
++    h.foe.show((F.state !== 'dead' || (!!L.tray && !!done)) && (a.hold > 0 || !!L.tray || F.blink === 0 || Math.floor(F.blink / 4) % 2 === 0));
      if (F.state === 'tell' && !h.tell) h.tell = engine.text.write(L.layer, ...textAt({ x: F.x, y: F.y - shape.lift }, L.tell.at), L.tell.text, { ink: L.inks.tell });
      if (h.tell) { if (F.state !== 'tell') { h.tell.destroy(); h.tell = null; } else h.tell.move(...textAt({ x: F.x, y: F.y - shape.lift }, L.tell.at)); }
      // the die tumbles over the target during the hold (its faces from the looks dice), then shows the real d20 and the word
-@@ -640,7 +693,16 @@ export function createArena(engine) {
+@@ -640,7 +694,16 @@ export function createArena(engine) {
        }
      }
      if (roll) drawRoll();
@@ -505,7 +507,7 @@ index bdc1438..2dfbbfa 100644
      // floating numbers rise and go
      for (const f of floats) {
        f.left--;
-@@ -656,7 +718,109 @@ export function createArena(engine) {
+@@ -656,7 +719,109 @@ export function createArena(engine) {
        if (d.left <= 0) d.parts.forEach((q) => q.h.destroy());
      }
      drops = drops.filter((d) => d.left > 0);
@@ -616,7 +618,7 @@ index bdc1438..2dfbbfa 100644
    }
  
    /** The roll's beats as parts of its hold when layouts.arena.roll.beats is not given (addendum D). */
-@@ -736,7 +900,8 @@ export function createArena(engine) {
+@@ -736,7 +901,8 @@ export function createArena(engine) {
        word.hs = bigText(word.str, x, y, word.ink, k).map((t) => t.h);
        word.k = k;
      }
@@ -626,16 +628,27 @@ index bdc1438..2dfbbfa 100644
    }
  
    function clearWord() {
-@@ -766,7 +931,7 @@ export function createArena(engine) {
+@@ -766,14 +932,17 @@ export function createArena(engine) {
    async function reward(gains) {
      if (!a || a.over !== 'won' || !L.win || quick) return false;
      const W = L.win;
 -    clearRoll();
-+    clearRoll(); clearTray();
++    // the tray's result and the big word stay while the beaten foe blinks (the author, 10 Dec: the dice should last "as long as the
++    // character flashing by the hit"), then go as it fades out
++    clearRoll(); if (!L.tray) clearTray();
      const n = Math.max(1, Math.round(W.blink * 15));
      for (let i = 0; i < n; i++) { h.foe.show(i % 2 === 1); await wait(1 / 15); }
-     clearWord();
-@@ -846,7 +1011,8 @@ export function createArena(engine) {
+-    clearWord();
++    if (!L.tray) clearWord();
+     h.foe.show(true);
+     const m = Math.max(1, Math.round(W.fade * 30));
+     for (let i = 1; i <= m; i++) { if (h.foe.alpha) h.foe.alpha(1 - i / m); await wait(1 / 30); }
+     h.foe.show(false);
++    clearTray(); clearWord();
+     await wait(W.pause);
+     play('win');
+     await wait(W.fanfare);
+@@ -846,7 +1015,8 @@ export function createArena(engine) {
      const side = (s) => ({ x: s.x, y: s.y, hp: s.hp, maxHp: s.maxHp, state: s.state });
      return { steps: a.steps, hold: a.hold, over: a.over, canPause: canPause(a), boss: a.boss, menu: !!menu, help: helping,
        bar: menu && menu.bar ? { index: menu.bar.index, ids: [...menu.bar.ids] } : null,
@@ -645,7 +658,7 @@ index bdc1438..2dfbbfa 100644
    }
  
    /** A test set-up (hook.js actions.winBattle, through systems/battle.js win()): the foe falls at once and the fight ends 'won'.
-@@ -866,8 +1032,9 @@ export function createArena(engine) {
+@@ -866,8 +1036,9 @@ export function createArena(engine) {
      if (!a) return;
      closeMenu();
      for (const k of Object.keys(h)) if (h[k] && typeof h[k].destroy === 'function') h[k].destroy();

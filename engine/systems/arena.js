@@ -676,7 +676,8 @@ export function createArena(engine) {
     }
     h.foe.move(...foeAt());
     // with the tray (10 Dec: "enemy disappearing after a hit") a hit shows by its hurt frames, never by vanishing
-    h.foe.show(F.state !== 'dead' && (a.hold > 0 || !!L.tray || F.blink === 0 || Math.floor(F.blink / 4) % 2 === 0));
+    // a foe beaten by the blow stays (its hurt frames) until the win's show blinks it away, so the tray's dice are read with it
+    h.foe.show((F.state !== 'dead' || (!!L.tray && !!done)) && (a.hold > 0 || !!L.tray || F.blink === 0 || Math.floor(F.blink / 4) % 2 === 0));
     if (F.state === 'tell' && !h.tell) h.tell = engine.text.write(L.layer, ...textAt({ x: F.x, y: F.y - shape.lift }, L.tell.at), L.tell.text, { ink: L.inks.tell });
     if (h.tell) { if (F.state !== 'tell') { h.tell.destroy(); h.tell = null; } else h.tell.move(...textAt({ x: F.x, y: F.y - shape.lift }, L.tell.at)); }
     // the die tumbles over the target during the hold (its faces from the looks dice), then shows the real d20 and the word
@@ -931,14 +932,17 @@ export function createArena(engine) {
   async function reward(gains) {
     if (!a || a.over !== 'won' || !L.win || quick) return false;
     const W = L.win;
-    clearRoll(); clearTray();
+    // the tray's result and the big word stay while the beaten foe blinks (the author, 10 Dec: the dice should last "as long as the
+    // character flashing by the hit"), then go as it fades out
+    clearRoll(); if (!L.tray) clearTray();
     const n = Math.max(1, Math.round(W.blink * 15));
     for (let i = 0; i < n; i++) { h.foe.show(i % 2 === 1); await wait(1 / 15); }
-    clearWord();
+    if (!L.tray) clearWord();
     h.foe.show(true);
     const m = Math.max(1, Math.round(W.fade * 30));
     for (let i = 1; i <= m; i++) { if (h.foe.alpha) h.foe.alpha(1 - i / m); await wait(1 / 30); }
     h.foe.show(false);
+    clearTray(); clearWord();
     await wait(W.pause);
     play('win');
     await wait(W.fanfare);
