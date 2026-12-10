@@ -127,7 +127,7 @@ function roll(a, by, ev) {
   a.pending = { by, hit: r.hit, crit: r.crit, dmg: r.dmg };
   a.hold = a.holdLen;
   a.quiet = 0;
-  ev.push({ kind: 'roll', by, d20: r.d20, hit: r.hit, crit: r.crit, dmg: r.dmg });
+  ev.push({ kind: 'roll', by, d20: r.d20, hit: r.hit, crit: r.crit, dmg: r.dmg, faces: r.faces, plus: r.plus });
 }
 
 function land(a, ev) {

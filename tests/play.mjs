@@ -394,9 +394,14 @@ export async function playPrologue(t, D, { wait, shared, args = {}, out }) {
       need(was, 'Maren did not come to Rowan as he walked into her cottage (approach-maren)'); const pages = was;
       const m = missing(pages, tk.greet); need(!m.length, `Maren did not say ${JSON.stringify(m[0])}`); });
     // the Chapter 1 cover waits for the east road (the author, 30 Nov: "it should wait until he leaves the area to the graveyard
-    // area. That is the milestone"): the gate with a `do` and no line (card V2GD) shows it as Rowan steps into the road
+    // area. That is the milestone"), and since 10 Dec plays once he is in the next map (10/12 review note 8: "the chapter 1 should
+    // start once you enter the new map, not before"): nearing the road's end sets the chapter's flag (the pack's leaving-<map>-<exit>
+    // reach trigger), the road is open, and Chapter 1's first trigger on entering shows the cover
     await step('the Chapter 1 cover', async () => { need(!(await t.ev('/^page:(cover|reader)/.test(String(window.__game.mode || ""))')), 'the Chapter 1 cover came up before the east road');
-      const g = (P.gates || []).find((x) => (x.do || []).some((d) => d.cover === 'ch1')); need(g, 'the pack has no gate whose do shows the ch1 cover');
+      const lv = (P.triggers || []).find((x) => x.on === 'reach' && /^leaving-/.test(x.id) && (x.do || []).some((d) => d['set-flag']));
+      need(lv, 'the pack has no leaving-<map>-<exit> trigger that sets the next chapter\'s flag');
+      const g = (P.gates || []).find((x) => x.map === lv.map && x.to && x.until === [].concat(lv.when)[0]);
+      need(g, `no road out of ${lv.map} that opens with ${JSON.stringify([].concat(lv.when)[0])}`);
       await approach(g); return `${await readCover('ch1')} pages`; });
     // the Prologue's end: the road Maren opened is open (its drawn gate too), and its end says so honestly (card V2GT)
     // a road's later line speaks once the gates before it on that exit are open: Chapter 1's north road end (until chapter-2, after

@@ -237,7 +237,8 @@ function _checkArenaLayout(layouts, file, audio, texts) {
     if (!Array.isArray(v) || v.length !== 4 || !v.every((n) => typeof n === 'number' && Number.isFinite(n) && n >= 0) || v[2] < 1 || v[3] < 1) throw bad(field, v, 'must be [x, y, w, h] in screen pixels, w and h at least 1');
   };
   if (L.at !== undefined) spot(L.at, 'arena.at');
-  if (L.picture_at !== undefined) spot(L.picture_at, 'arena.picture_at');
+  // the picture may sit partly above or left of the screen (10/12 review note 6: lifted 32 px over the dice tray)
+  if (L.picture_at !== undefined && !(Array.isArray(L.picture_at) && L.picture_at.length === 2 && L.picture_at.every((n) => Number.isInteger(n) && n >= -240 && n <= 240))) throw bad('arena.picture_at', L.picture_at, 'must be [x, y], whole screen pixels from -240 to 240');
   if (L.zoom !== undefined && !(Number.isInteger(L.zoom) && L.zoom >= 1 && L.zoom <= 4)) throw bad('arena.zoom', L.zoom, 'must be a whole number from 1 to 4');
   if (L.lunge !== undefined && !(typeof L.lunge === 'number' && Number.isFinite(L.lunge) && L.lunge > 0)) throw bad('arena.lunge', L.lunge, 'must be a number of room pixels, more than 0');
   if (L.hpbar !== undefined) {
@@ -400,6 +401,35 @@ function _checkArenaLayout(layouts, file, audio, texts) {
     for (const k of ['bar', 'count']) if (L.dmg[k] !== undefined && typeof L.dmg[k] !== 'boolean') throw bad('arena.dmg.' + k, L.dmg[k], 'must be true or false');
     if (L.dmg.hold !== undefined) secs(L.dmg.hold, 'arena.dmg.hold', 0);
     if ((L.dmg.bar || L.dmg.count || L.dmg.hold) && L.hpbar === undefined) throw bad('arena.dmg', L.dmg, 'bar, count and hold need arena.hpbar');
+  }
+  // the dice tray (10/12 review note 6): boxes [x, y, w, h, ink name]; plaque [x, y, h]; d20, needs, word, dmg [x, y]; step pixels;
+  // dice {sheet with {d} and {c}, size, tumble, rest, faces {d4..d20: [x, y]}}; colours {hero, foe, types?}; beats in seconds;
+  // inks; texts battle.needs with {n}
+  if (L.tray !== undefined) {
+    const R = L.tray, hex = (v, f) => { if (typeof v !== 'string' || !/^#[0-9a-fA-F]{6}$/.test(v)) throw bad(f, v, "must be a colour '#rrggbb'"); };
+    const xy = (v, f) => { if (!Array.isArray(v) || v.length !== 2 || !v.every((n) => Number.isInteger(n))) throw bad(f, v, 'must be [x, y], whole screen pixels'); };
+    object(R, 'arena.tray'); object(R.inks, 'arena.tray.inks');
+    for (const k of ['wood_dark', 'plaque_hero', 'plaque_foe', 'name_hero', 'name_foe', 'dim', 'text', 'num', 'nat20', 'num_edge', 'hit', 'miss', 'crit']) hex(R.inks[k], 'arena.tray.inks.' + k);
+    if (!Array.isArray(R.boxes) || !R.boxes.length) throw bad('arena.tray.boxes', R.boxes, 'must be a list of [x, y, w, h, ink name]');
+    R.boxes.forEach((b, i) => { if (!Array.isArray(b) || b.length !== 5 || !b.slice(0, 4).every(Number.isInteger) || !R.inks[b[4]]) throw bad('arena.tray.boxes[' + i + ']', b, 'must be [x, y, w, h, a name in tray.inks]'); hex(R.inks[b[4]], 'arena.tray.inks.' + b[4]); });
+    if (!Array.isArray(R.plaque) || R.plaque.length !== 3 || !R.plaque.every(Number.isInteger)) throw bad('arena.tray.plaque', R.plaque, 'must be [x, y, h]');
+    for (const k of ['d20', 'needs', 'word', 'dmg']) xy(R[k], 'arena.tray.' + k);
+    whole(R.step, 'arena.tray.step', 1, 128);
+    const D = R.dice; object(D, 'arena.tray.dice');
+    if (typeof D.sheet !== 'string' || !D.sheet.includes('{d}') || !D.sheet.includes('{c}')) throw bad('arena.tray.dice.sheet', D.sheet, 'must be a path with {d} and {c} in it');
+    whole(D.size, 'arena.tray.dice.size', 8, 64); whole(D.rest, 'arena.tray.dice.rest', 0, 63);
+    if (!Array.isArray(D.tumble) || !D.tumble.length || !D.tumble.every((n) => Number.isInteger(n) && n >= 0)) throw bad('arena.tray.dice.tumble', D.tumble, 'must be a list of frames');
+    object(D.faces, 'arena.tray.dice.faces');
+    for (const d of ['d4', 'd6', 'd8', 'd10', 'd12', 'd20']) { const f = D.faces[d]; if (!Array.isArray(f) || f.length !== 2 || !f.every((n) => typeof n === 'number' && n >= 0 && n <= D.size)) throw bad('arena.tray.dice.faces.' + d, f, 'must be [x, y], the face\'s middle in the frame'); }
+    object(R.colours, 'arena.tray.colours');
+    for (const k of ['hero', 'foe']) if (typeof R.colours[k] !== 'string' || !R.colours[k]) throw bad('arena.tray.colours.' + k, R.colours[k], 'must be a colour name of the dice sheets');
+    if (R.colours.types !== undefined) object(R.colours.types, 'arena.tray.colours.types');
+    object(R.beats, 'arena.tray.beats');
+    for (const k of ['land', 'word', 'drop', 'next', 'rest']) secs(R.beats[k], 'arena.tray.beats.' + k, 0);
+    const needs = texts && texts.battle && texts.battle.needs;
+    if (typeof needs !== 'string' || !needs.includes('{n}')) throw bad('texts battle.needs', needs, 'must be words with {n} in them (arena.tray needs it)');
+    const tw = texts && texts.battle && texts.battle.tray;
+    if (!tw || !['hit', 'miss', 'crit'].every((k) => typeof tw[k] === 'string' && tw[k])) throw bad('texts battle.tray', tw, 'must be {hit, miss, crit}: the tray\'s words');
   }
 }
 

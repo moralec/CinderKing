@@ -102,6 +102,8 @@ export function createArena(engine) {
   let shown = {};         // {hero, foe}: the HP each bar shows
   let bars = {};          // {hero, foe}: {kind: 'hit' | 'heal', from, to, max, i, n} while a bar drains or fills
   let flash = {};         // {hero, foe}: steps left of the panel's flash
+  let tray = null;        // the dice tray's roll (layouts.arena.tray; 10/12 review note 6): {e, t, name, foe, need, colour, hs}, until the next roll
+  let trayColour = null;  // {hero, foe}: the dice colours of this fight
   let roll = null;        // addendum D: the roll in full while its hold lasts: {e, on, bonus, ac, total, said, hs: {...}}
   let word = null;        // addendum D: the big word: {str, ink, left, n, g, k, hs: [handles]}
   let jolt = 0;           // addendum D: steps left of a critical's shake
@@ -156,7 +158,7 @@ export function createArena(engine) {
     units = 0; press = false; pressY = false; manual = false; die = null; floats = []; drops = []; drinking = false; moved = 0; last = { x: a.hero.x, y: a.hero.y };
     dice = spec.dice; pending = {}; menu = null; helping = false;
     lunge = {}; off = { hero: [0, 0], foe: [0, 0] }; shown = { hero: a.hero.hp, foe: a.foe.hp }; bars = {}; flash = {};
-    roll = null; word = null; jolt = 0; jx = 0; jy = 0; quick = false; prize = [];
+    roll = null; tray = null; word = null; jolt = 0; jx = 0; jy = 0; quick = false; prize = [];
     // addendum D: the warning before the fight (layouts.arena.intro): its sound, the screen flashing white, black bars closing
     // from the top and the bottom; the fight is drawn behind them, and they open on it before the first step
     const curtain = L.intro ? await introClose() : null;
@@ -203,6 +205,8 @@ export function createArena(engine) {
     }
     h.heroBar = parts.bar(engine, L.bars.hero, a.hero.hp, a.hero.maxHp, L.inks.hp, { layer });
     h.foeBar = parts.bar(engine, L.bars.foe, a.foe.hp, a.foe.maxHp, L.inks.hp, { layer });
+    // the dice tray (10/12 review note 6): its wood and felt, and the dice of both sides' colours
+    if (L.tray) await openTray(spec);
     // addendum D: the die's picture, when the game has one
     if (L.roll && L.roll.picture) await engine.screen.loadSheet(L.roll.picture.sheet, L.roll.picture.sheet, ...L.roll.picture.size);
     if (curtain) await introOpen(curtain);
@@ -392,12 +396,26 @@ export function createArena(engine) {
 
   function update(ms) {
     // nothing steps until open() has drawn the fight (h.mode is pushed last): its pictures load over several frames
+    if (a && h.mode && !manual && (a.over || helping || menu)) { idle(ms); return; }
     if (!a || !h.mode || a.over || manual || helping || menu) return;
     if (!Number.isFinite(ms) || ms < 0) throw new Error('bad frame time: ' + JSON.stringify(ms));
     units += Math.round(ms * 60000);
     for (let n = 0; n < MAX_STEPS && units >= STEP_UNITS && !a.over; n++) {
       units -= STEP_UNITS;
       one(keysNow());
+    }
+    if (units >= STEP_UNITS) units %= STEP_UNITS;
+  }
+
+  /** While the fight waits (over, the help, the B menu): the numbers and the bars still fade and drain, a step's worth at a time
+   *  (10/12 review note 5); nothing else moves. */
+  function idle(ms) {
+    if (!Number.isFinite(ms) || ms < 0) return;
+    units += Math.round(ms * 60000);
+    for (let n = 0; n < MAX_STEPS && units >= STEP_UNITS; n++) {
+      units -= STEP_UNITS;
+      if (floats.length || drops.length || word) { if (word) drawWord(); fadeAll(); }
+      drawBars();
     }
     if (units >= STEP_UNITS) units %= STEP_UNITS;
   }
@@ -472,7 +490,14 @@ export function createArena(engine) {
       if (e.by === 'foe') play('foe');
       if (die) { die.face.destroy(); die.label.destroy(); die = null; }
       clearRoll();
-      if (L.roll) {
+      if (L.tray) {
+        // the tray: who rolls, the number to reach (the AC less the bonus: "needs N+", THAC0's spirit), then the d20, the word and
+        // the damage dice; it stays until the next roll
+        const bonus = e.by === 'hero' ? a.hero.attack : a.foe.attack.bonus, ac = e.by === 'hero' ? a.foe.ac : a.hero.ac;
+        clearTray();
+        tray = { e, t: 0, foe: e.by === 'foe', name: (e.by === 'hero' ? cast.hero.name : foeName).toUpperCase(),
+          need: Math.max(2, Math.min(20, ac - bonus)), colour: e.by === 'hero' ? trayColour.hero : trayColour.foe, said, hs: {}, dmg: [] };
+      } else if (L.roll) {
         // addendum D: the roll in full, drawn by draw() over the hold: the die, its bonus, the total and the AC to reach
         const bonus = e.by === 'hero' ? a.hero.attack : a.foe.attack.bonus, ac = e.by === 'hero' ? a.foe.ac : a.hero.ac;
         roll = { e, on, said, bonus, ac, total: e.d20 + bonus, done: false, hs: {} };
@@ -640,7 +665,16 @@ export function createArena(engine) {
       }
     }
     if (roll) drawRoll();
+    if (tray) drawTray();
     if (word) drawWord();
+    fadeAll();
+    drawBars();
+  }
+
+  /** The floating numbers, the damage numbers and the big word go on fading even while the fight does not step (10/12 review
+   *  note 5, the author: "the damage should disappear always after a few seconds"): draw() calls this each step, update() each
+   *  step's worth of time while the fight waits (the win, the B menu, the help). */
+  function fadeAll() {
     // floating numbers rise and go
     for (const f of floats) {
       f.left--;
@@ -656,7 +690,98 @@ export function createArena(engine) {
       if (d.left <= 0) d.parts.forEach((q) => q.h.destroy());
     }
     drops = drops.filter((d) => d.left > 0);
-    drawBars();
+  }
+
+  /** The dice tray (layouts.arena.tray; 10/12 review note 6, approved 10 Dec: "This is perfect"). Its wood and felt along the
+   *  screen's foot (tray.boxes: [x, y, w, h, ink name] drawn in order), and the dice sheets of this fight's two colours
+   *  (tray.dice.sheet with {d} the die, d4 to d20, and {c} the colour; frames of tray.dice.size px): Rowan's tray.colours.hero; the
+   *  foe's its battle.json moves entry's `dice`, else tray.colours.types by its SRD type, else tray.colours.foe. */
+  async function openTray(spec) {
+    const T2 = L.tray, D = T2.dice, mv = (content.battle.moves || {})[spec.foeId] || {};
+    const type = String((spec.foe && spec.foe.type) || '').toLowerCase();
+    trayColour = { hero: T2.colours.hero, foe: mv.dice || (T2.colours.types || {})[type] || T2.colours.foe };
+    for (const c of new Set([trayColour.hero, trayColour.foe])) {
+      for (const d of Object.keys(D.faces)) {
+        const key = D.sheet.replace('{d}', d).replace('{c}', c);
+        await engine.screen.loadSheet(key, key, D.size, D.size);
+      }
+    }
+    h.trayBoxes = T2.boxes.map(([x, y, w, hh, k]) => engine.draw.rect(L.layer, x, y, w, hh, ink(T2.inks[k]), 1));
+  }
+
+  /** A die of the tray: its sheet's frame (tumbling: one of tray.dice.tumble, a new one every 5 steps; at rest tray.dice.rest) at
+   *  [x, y]; at rest its number centred on the die's face (tray.dice.faces.<d>: the face's middle in the frame), in the game's font
+   *  with a one-pixel dark edge (inks.num_edge), gold (inks.num; a natural 20 inks.nat20). Handles: {s, n}. */
+  function trayDie(d, colour, x, y, value, old) {
+    const D = L.tray.dice, key = D.sheet.replace('{d}', d).replace('{c}', colour);
+    const rest = value !== null && value !== undefined;
+    const fr = rest ? D.rest : D.tumble[Math.floor(tray.t / 5) % D.tumble.length];
+    const out = old || { s: engine.draw.sprite(L.layer, key, fr, Math.round(x), Math.round(y)), n: null };
+    out.s.frame(fr); out.s.move(Math.round(x), Math.round(y));
+    if (rest && !out.n) {
+      const str = String(value), [fx, fy] = D.faces[d];
+      const tx = Math.round(x + fx - (FS * str.length - 1) / 2), ty = Math.round(y + fy - (FS - 1) / 2);
+      out.n = edged(str, tx, ty, L.tray.inks[d === 'd20' && value === 20 ? 'nat20' : 'num']);
+    }
+    return out;
+  }
+
+  /** Words in the game's font with a one-pixel edge of tray inks.num_edge on four sides: [handle]. */
+  function edged(str, x, y, colour) {
+    const e = ink(L.tray.inks.num_edge) ? L.tray.inks.num_edge : L.inks.edge;
+    const out = [[-1, 0], [1, 0], [0, -1], [0, 1]].map(([dx, dy]) => engine.text.write(L.layer, x + dx, y + dy, str, { ink: e }));
+    out.push(engine.text.write(L.layer, x, y, str, { ink: colour }));
+    return out;
+  }
+
+  /** The tray's roll, a step at a time (tray.beats, seconds from the roll): the plaque with the roller's name on the tray's top
+   *  edge and "needs N+" (texts battle.needs) at once; the d20 tumbles in from the left and lands at tray.d20 (beats.land); the
+   *  word at tray.word (texts battle.tray hit, miss, crit; beats.word: the roll's sound and big word too); on a hit the damage dice drop in one after another from
+   *  tray.dmg, tray.step apart (beats.drop, a die every beats.next), land (beats.rest after each starts) and then "+N = total"
+   *  ("= total" with nothing fixed; a plain number of damage shows only "= N"). */
+  function drawTray() {
+    const R = tray, T2 = L.tray, B = T2.beats, I = T2.inks, at = (sec) => R.t >= ticks(sec);
+    R.t++;
+    if (!R.hs.plaque) {
+      const [px, py, ph] = T2.plaque, w = R.name.length * FS + 10;
+      R.hs.plaque = [engine.draw.rect(L.layer, px - 1, py - 1, w + 2, ph + 2, ink(I.wood_dark), 1),
+        engine.draw.rect(L.layer, px, py, w, ph, ink(R.foe ? I.plaque_foe : I.plaque_hero), 1),
+        engine.text.write(L.layer, px + 5, py + Math.round((ph - FS) / 2), R.name, { ink: R.foe ? I.name_foe : I.name_hero })];
+      R.hs.needs = engine.text.write(L.layer, ...T2.needs, T.needs.replace('{n}', String(R.need)), { ink: I.dim });
+    }
+    // the d20: in from the left, a few bounces, then at rest
+    const [lx, ly] = T2.d20, landed = at(B.land);
+    if (landed) R.hs.d20 = trayDie('d20', R.colour, lx, ly, R.e.d20, R.hs.d20 && R.hs.d20.n ? R.hs.d20 : (R.hs.d20 && (R.hs.d20.s.destroy(), null)));
+    else {
+      const k = 1 - Math.pow(1 - Math.min(1, R.t / ticks(B.land)), 3);
+      R.hs.d20 = trayDie('d20', R.colour, lx - 50 * (1 - k), ly - 6 - Math.round(Math.abs(Math.sin(k * Math.PI * 2)) * 4 * (1 - k)), null, R.hs.d20);
+    }
+    if (at(B.word) && !R.hs.word) {
+      const e = R.e, k = e.crit ? 'crit' : e.hit ? 'hit' : 'miss';
+      R.hs.word = engine.text.write(L.layer, ...T2.word, T.tray[k], { ink: I[k] });
+      said(e, R.said);
+    }
+    const F = R.e.faces || [];
+    if (!R.e.hit) return;
+    for (let i = 0; i < F.length; i++) {
+      const start = ticks(B.drop + i * B.next), x = T2.dmg[0] + i * T2.step;
+      if (R.t < start) break;
+      const restNow = R.t >= start + ticks(B.rest), g = R.dmg[i];
+      if (restNow) R.dmg[i] = trayDie('d' + F[i].sides, R.colour, x, T2.dmg[1], F[i].value, g && g.n ? g : (g && (g.s.destroy(), null)));
+      else R.dmg[i] = trayDie('d' + F[i].sides, R.colour, x, T2.dmg[1] - Math.round(10 * (1 - (R.t - start) / ticks(B.rest))), null, g);
+    }
+    const all = ticks(B.drop + Math.max(0, F.length - 1) * B.next + B.rest);
+    if (R.t >= all && !R.hs.total) {
+      const p = R.e.plus, str = F.length === 0 ? '= ' + R.e.dmg : (p ? (p > 0 ? '+' : '-') + Math.abs(p) + ' ' : '') + '= ' + R.e.dmg;
+      R.hs.total = engine.text.write(L.layer, T2.dmg[0] + F.length * T2.step + 2, T2.word[1], str, { ink: I.text });
+    }
+  }
+
+  function clearTray() {
+    if (!tray) return;
+    const kill = (v) => { if (!v) return; if (Array.isArray(v)) v.forEach(kill); else if (v.destroy) v.destroy(); else { kill(v.s); kill(v.n); } };
+    Object.values(tray.hs).forEach(kill); tray.dmg.forEach(kill);
+    tray = null;
   }
 
   /** The roll's beats as parts of its hold when layouts.arena.roll.beats is not given (addendum D). */
@@ -766,7 +891,7 @@ export function createArena(engine) {
   async function reward(gains) {
     if (!a || a.over !== 'won' || !L.win || quick) return false;
     const W = L.win;
-    clearRoll();
+    clearRoll(); clearTray();
     const n = Math.max(1, Math.round(W.blink * 15));
     for (let i = 0; i < n; i++) { h.foe.show(i % 2 === 1); await wait(1 / 15); }
     clearWord();
@@ -866,8 +991,9 @@ export function createArena(engine) {
     if (!a) return;
     closeMenu();
     for (const k of Object.keys(h)) if (h[k] && typeof h[k].destroy === 'function') h[k].destroy();
+    for (const b of h.trayBoxes || []) b.destroy();
     if (die) { die.face.destroy(); die.label.destroy(); die = null; }
-    clearRoll(); clearWord(); jolt = 0; jx = 0; jy = 0;
+    clearRoll(); clearTray(); clearWord(); jolt = 0; jx = 0; jy = 0;
     for (const t of prize) t.h.destroy();
     prize = [];
     for (const f of floats) f.handle.destroy();

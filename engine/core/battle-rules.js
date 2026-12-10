@@ -65,6 +65,34 @@ function damageWithCrit(damage, rng) {
 }
 
 /**
+ * The damage dice's faces, for the dice tray: [{sides, value}] from the rolls strike noted ({dice: 'NdS+M', value}). One die's face
+ * is its roll less the modifier; several dice of one roll share what is left as evenly as the sides allow (the total is the real one).
+ * @param {{dice: string, value: number}[]} rolls
+ * @returns {{sides: number, value: number}[]}
+ */
+function faces(rolls) {
+  var out = [];
+  rolls.forEach(function (r) {
+    var m = r.dice.match(/^(\d+)d(\d+)([+-]\d+)?$/);
+    if (!m) return;
+    var n = +m[1], sides = +m[2], left = r.value - (m[3] ? +m[3] : 0);
+    for (var i = 0; i < n; i++) {
+      var v = Math.max(1, Math.min(sides, Math.round(left / (n - i))));
+      out.push({ sides: sides, value: v });
+      left -= v;
+    }
+  });
+  return out;
+}
+
+/** The damage's fixed part ('1d8+3' -> 3, '2d4-1' -> -1, '1d6' -> 0; a plain number is all fixed). */
+function plusOf(damage) {
+  if (isPlainNumber(damage)) return Number(damage);
+  var m = damage.match(/^\d+d\d+([+-]\d+)?$/);
+  return m && m[1] ? +m[1] : 0;
+}
+
+/**
  * Check if an attack hits.
  * @param {number} d20
  * @param {number} bonus
@@ -83,7 +111,7 @@ function checkHit(d20, bonus, ac) {
  * @param {{bonus: number, damage: string}} attacker
  * @param {{ac: number}} defender
  * @param {{int: (n: number) => number, roll: (d: string) => number}} dice
- * @returns {{d20: number, hit: boolean, crit: boolean, dmg: number}}
+ * @returns {{d20: number, hit: boolean, crit: boolean, dmg: number, faces: {sides: number, value: number}[], plus: number}}
  */
 export function strike(attacker, defender, dice) {
   if (!Number.isFinite(attacker.bonus)) throw new Error('bad attack bonus: ' + JSON.stringify(attacker.bonus));
@@ -92,12 +120,24 @@ export function strike(attacker, defender, dice) {
   var d20 = dice.int(20) + 1;
   var r = checkHit(d20, attacker.bonus, defender.ac);
   var dmg = 0;
+  // the damage rolls as they are made, for the dice tray (10/12 review note 6): each dice string asked for and what it gave. The
+  // same calls in the same order as before; only noted
+  var rolls = [];
+  // several dice of one string ('2d6+1') are rolled one by one ('1d6' twice, then the +1): the same draws from the game's dice, and
+  // each die's own face for the tray
+  var seen = { int: dice.int, roll: function (d) {
+    var m = d.match(/^(\d+)d(\d+)([+-]\d+)?$/);
+    if (!m || +m[1] < 2) { var v = dice.roll(d); rolls.push({ dice: d, value: v }); return v; }
+    var sum = m[3] ? +m[3] : 0;
+    for (var i = 0; i < +m[1]; i++) { var f = dice.roll('1d' + m[2]); rolls.push({ dice: '1d' + m[2], value: f }); sum += f; }
+    return sum;
+  } };
   if (r.crit) {
-    dmg = Math.max(1, damageWithCrit(attacker.damage, dice));
+    dmg = Math.max(1, damageWithCrit(attacker.damage, seen));
   } else if (r.hit) {
-    dmg = Math.max(1, damageOnce(attacker.damage, dice));
+    dmg = Math.max(1, damageOnce(attacker.damage, seen));
   }
-  return { d20: d20, hit: r.hit, crit: r.crit, dmg: dmg };
+  return { d20: d20, hit: r.hit, crit: r.crit, dmg: dmg, faces: faces(rolls), plus: plusOf(attacker.damage) };
 }
 
 /**

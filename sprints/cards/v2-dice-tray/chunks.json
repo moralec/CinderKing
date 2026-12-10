@@ -1,0 +1,1 @@
+[{"id":"chunk-1002","file":"chunk-1002.md","feature":"engine-v2","integration":false,"title":"the dice tray: plaque, needs N+, our own dice, the word, the damage dice and the total; numbers that keep fading while the fight waits","touches":["core/battle-rules.js","core/arena.js","core/content.js","systems/arena.js"],"test":"node plans/v2-dice-tray/tests/step-1002.mjs"}]

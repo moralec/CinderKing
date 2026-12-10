@@ -64,6 +64,9 @@ recipe is a script now: art/characters/nbpeople.py.
 - A sitting picture for Hollis on his bench (the Prologue's 6 compiler gaps include pose "sit").
 - Rowan's head overlaps the work table in the beekeeper's cottage.
 
+- The suite's data.placed and data.reachable fail (seen 10 Dec night, not from the dice tray): Pella stands on brass-kettle 9,3 and
+  Mabel on fenn-store 8,3, both solid cells; orwyn-shield-hung at orwyn-house 5,1 cannot be walked to.
+
 ## 6. Known gaps to keep in mind
 
 - The kie.ai key refuses this machine (its IP list). Image work goes through OpenRouter (art/machine/paint_room.py `call`).

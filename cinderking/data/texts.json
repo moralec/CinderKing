@@ -294,7 +294,13 @@
    "item": "+{name}"
   },
   "items": "Items",
-  "heals": "Heals {heal}"
+  "heals": "Heals {heal}",
+  "needs": "needs {n}+",
+  "tray": {
+   "hit": "HIT",
+   "miss": "MISS",
+   "crit": "CRIT!"
+  }
  },
  "itemscreen": {
   "note": "the one item screen's own words (pages/itemscreen.js, step 881); each screen's spec brings its title and actions",

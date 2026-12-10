@@ -1860,16 +1860,16 @@
   }
  },
  "arena": {
-  "note": "the arena's screen (systems/arena.js): on the talk box's layer, so the (i) help shows over it; the room at `at`, `zoom` screen pixels a room pixel; the picture (320 x 240, the whole screen) at picture_at; text offsets are screen pixels from a body's centre; tint 0 (7 Dec): the tint covers Rowan's whole 48 x 48 frame, a square at 2x, so it is off and the blink alone shows a hit; addendum B (7 Dec): lunge 8 room px, hpbar drain 0.5 s and flash 0.1 s, no slash bar, no floating numbers; addendum D (7 Dec, mock-up https://claude.ai/artifact/3PQWmpf6hCav1BFDzkqV5i): the warning (intro), the sounds by moment, the win's show, the roll in full over the hold, the big word, a critical's shake; 7 Dec after the video: the word lowered to just over the fighters, the die under it, the win's rewards big over Rowan (win.rewards); the roll's beats and battle.json arena.hold 1.55 s measured from the approved mock-up (land 0.40 s, total 0.57 s, word 1.03 s, gone 1.55 s)",
+  "note": "the arena's screen (systems/arena.js): on the talk box's layer, so the (i) help shows over it; the room at `at`, `zoom` screen pixels a room pixel; the picture (320 x 240, the whole screen) at picture_at; text offsets are screen pixels from a body's centre; tint 0 (7 Dec): the tint covers Rowan's whole 48 x 48 frame, a square at 2x, so it is off and the blink alone shows a hit; addendum B (7 Dec): lunge 8 room px, hpbar drain 0.5 s and flash 0.1 s, no slash bar, no floating numbers; addendum D (7 Dec, mock-up https://claude.ai/artifact/3PQWmpf6hCav1BFDzkqV5i): the warning (intro), the sounds by moment, the win's show, the roll in full over the hold, the big word, a critical's shake; 7 Dec after the video: the word lowered to just over the fighters, the die under it, the win's rewards big over Rowan (win.rewards); the roll's beats and battle.json arena.hold 1.55 s measured from the approved mock-up (land 0.40 s, total 0.57 s, word 1.03 s, gone 1.55 s); 10 Dec (10/12 review note 6): the dice tray at the screen's foot (tray), the scene lifted 32 px (at, picture_at) so it clears the fighters",
   "layer": "box",
   "at": [
    0,
-   164
+   132
   ],
   "zoom": 2,
   "picture_at": [
    0,
-   0
+   -32
   ],
   "panels": {
    "hero": {
@@ -2142,6 +2142,130 @@
    "bar": true,
    "hold": 0.4,
    "count": true
+  },
+  "tray": {
+   "note": "the dice tray (10/12 review note 6, approved 10 Dec): wood and felt along the foot of the screen, the plaque names who rolls, needs N+, the d20, the word, the damage dice and the total; dice blue for Rowan, red (oxblood) for the bad foes, teal for nature",
+   "boxes": [
+    [
+     0,
+     194,
+     320,
+     46,
+     "wood_dark"
+    ],
+    [
+     2,
+     196,
+     316,
+     43,
+     "wood"
+    ],
+    [
+     5,
+     199,
+     310,
+     38,
+     "felt_dark"
+    ],
+    [
+     6,
+     200,
+     308,
+     36,
+     "felt"
+    ]
+   ],
+   "plaque": [
+    10,
+    188,
+    11
+   ],
+   "d20": [
+    10,
+    200
+   ],
+   "needs": [
+    50,
+    214
+   ],
+   "word": [
+    136,
+    214
+   ],
+   "dmg": [
+    178,
+    200
+   ],
+   "step": 34,
+   "dice": {
+    "sheet": "assets/arenas/dice/{d}-{c}.png",
+    "size": 36,
+    "tumble": [
+     0,
+     1,
+     2
+    ],
+    "rest": 3,
+    "faces": {
+     "d4": [
+      19.3,
+      20.9
+     ],
+     "d6": [
+      17.0,
+      18.9
+     ],
+     "d8": [
+      17.5,
+      15.1
+     ],
+     "d10": [
+      17.4,
+      16.9
+     ],
+     "d12": [
+      17.4,
+      14.6
+     ],
+     "d20": [
+      17.5,
+      15.5
+     ]
+    }
+   },
+   "colours": {
+    "hero": "blue",
+    "foe": "oxblood",
+    "types": {
+     "beast": "teal",
+     "plant": "teal"
+    }
+   },
+   "beats": {
+    "land": 0.4,
+    "word": 0.5,
+    "drop": 0.62,
+    "next": 0.12,
+    "rest": 0.3
+   },
+   "inks": {
+    "wood_dark": "#4a2a14",
+    "wood": "#7a4a26",
+    "felt_dark": "#243a27",
+    "felt": "#2f4a32",
+    "plaque_hero": "#c99a4a",
+    "plaque_foe": "#4a1a16",
+    "name_hero": "#1b3550",
+    "name_foe": "#f0a898",
+    "dim": "#a9bdb0",
+    "text": "#f4f1e6",
+    "num": "#f2c35a",
+    "nat20": "#fff2b0",
+    "num_edge": "#120c24",
+    "hit": "#9be36a",
+    "miss": "#e86a5a",
+    "crit": "#ffd25a"
+   }
   }
  },
  "worldmap": {
