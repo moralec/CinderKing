@@ -11,6 +11,12 @@ author's approvals are quoted in the card overviews, PROVENANCE.md and the play 
 - Handheld: cacbd57 installed (backup game.bak-9dec-f); the Ports list shows the box cover (the author's pick).
 - Runner: **stopped** (`localai-coding-sprints`). localAI holds all three GPUs for its big-MoE night, with no end time.
 
+## Done 10 Dec
+
+- **The web version on phones** (logs/2026-12-10.md): touch controls, upright Game Boy layout in Delta GBC colours, fill scaling,
+  loading screen with "Tap to start" (title tune from its start), sounds after the title; the cover starts the place's tune. Deployed
+  at af1ce9d; not pushed. The author: "this is great. We can mark it as done".
+
 ## 1. Next session, first
 
 1. **Restart the runner for the narrator card V2CV** (play notes 9 Dec #1), once the GPUs are free (read :9980/gpu-queue/status).
