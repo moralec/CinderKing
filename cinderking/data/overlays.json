@@ -12,8 +12,63 @@
     3000,
     6000
    ],
-   "ms": 90,
-   "sound": "thunder"
+   "light": "#dce8ff",
+   "fade": 260,
+   "strikes": [
+    {
+     "id": "near",
+     "weight": 1,
+     "room": 0.42,
+     "window": 1.0,
+     "beam": 0.55,
+     "flicker": [
+      [
+       0,
+       70
+      ],
+      [
+       120,
+       200
+      ]
+     ],
+     "sound": "thunder-near",
+     "delay_ms": 50
+    },
+    {
+     "id": "middle",
+     "weight": 2,
+     "room": 0.3,
+     "window": 0.95,
+     "beam": 0.42,
+     "flicker": [
+      [
+       0,
+       60
+      ],
+      [
+       140,
+       210
+      ]
+     ],
+     "sound": "thunder",
+     "delay_ms": 700
+    },
+    {
+     "id": "far",
+     "weight": 2,
+     "room": 0.16,
+     "window": 0.8,
+     "beam": 0.25,
+     "flicker": [
+      [
+       0,
+       110
+      ]
+     ],
+     "sound": "thunder-far",
+     "delay_ms": 1600
+    }
+   ]
   }
  },
  "storm-indoor": {
@@ -24,8 +79,6 @@
     4000,
     8000
    ],
-   "ms": 90,
-   "sound": "thunder",
    "at": "window",
    "box": [
     9,
@@ -33,14 +86,84 @@
     15,
     12
    ],
-   "alpha": 0.9
+   "light": "#dce8ff",
+   "fade": 260,
+   "glow": {
+    "px": 6,
+    "alpha": 0.5
+   },
+   "beam": {
+    "length": 120,
+    "left": 30,
+    "right": 22
+   },
+   "strikes": [
+    {
+     "id": "near",
+     "weight": 1,
+     "room": 0.42,
+     "window": 1.0,
+     "beam": 0.55,
+     "flicker": [
+      [
+       0,
+       70
+      ],
+      [
+       120,
+       200
+      ]
+     ],
+     "sound": "thunder-near",
+     "delay_ms": 50
+    },
+    {
+     "id": "middle",
+     "weight": 2,
+     "room": 0.3,
+     "window": 0.95,
+     "beam": 0.42,
+     "flicker": [
+      [
+       0,
+       60
+      ],
+      [
+       140,
+       210
+      ]
+     ],
+     "sound": "thunder",
+     "delay_ms": 700
+    },
+    {
+     "id": "far",
+     "weight": 2,
+     "room": 0.16,
+     "window": 0.8,
+     "beam": 0.25,
+     "flicker": [
+      [
+       0,
+       110
+      ]
+     ],
+     "sound": "thunder-far",
+     "delay_ms": 1600
+    }
+   ]
   },
   "loop": "rain",
-  "flash_note": "the flash lights only the room's window spot: box = [dx, dy, w, h] in pixels from the spot cell's corner; a room with no window spot only hears the thunder (the author, 30 Nov: flashes at the window only)"
+  "flash_note": "design storm-light (approved 8 Dec): each flash is one of three strikes (near, middle, far, by weight on the looks dice); the room lights at the strike's strength, the window box white with a glow, a beam of rows falling across the floor; the thunder after delay_ms. Supersedes the 30 Nov window-only flash."
  },
  "night": {
   "tint": "#101a40",
   "alpha": 0.6
+ },
+ "crypt": {
+  "note": "Chapter 1's crypt maps (the Knight's Hall, the Catacombs, the Bell Chamber): dim, Rowan carries Hale's lamp (5 Dec)",
+  "tint": "#0c1018",
+  "alpha": 0.35
  },
  "morning": {
   "tint": "#ffe0a0",
@@ -56,8 +179,63 @@
     1500,
     3000
    ],
-   "ms": 90,
-   "sound": "thunder"
+   "light": "#dce8ff",
+   "fade": 260,
+   "strikes": [
+    {
+     "id": "near",
+     "weight": 1,
+     "room": 0.42,
+     "window": 1.0,
+     "beam": 0.55,
+     "flicker": [
+      [
+       0,
+       70
+      ],
+      [
+       120,
+       200
+      ]
+     ],
+     "sound": "thunder-near",
+     "delay_ms": 50
+    },
+    {
+     "id": "middle",
+     "weight": 2,
+     "room": 0.3,
+     "window": 0.95,
+     "beam": 0.42,
+     "flicker": [
+      [
+       0,
+       60
+      ],
+      [
+       140,
+       210
+      ]
+     ],
+     "sound": "thunder",
+     "delay_ms": 700
+    },
+    {
+     "id": "far",
+     "weight": 2,
+     "room": 0.16,
+     "window": 0.8,
+     "beam": 0.25,
+     "flicker": [
+      [
+       0,
+       110
+      ]
+     ],
+     "sound": "thunder-far",
+     "delay_ms": 1600
+    }
+   ]
   },
   "note": "the storm over the storm-night vista (card V2VS): rain and flashes, no tint, so the painting keeps its colours"
  }

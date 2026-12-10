@@ -38,6 +38,9 @@ try {
   await press('b'); await g.wait(600);
   must(await g.ev('return __main.engine.input.top().name') === 'walk', 'B closes the book');
   // a fight: ends through the test hook's win (the same close as every ending)
+  // set-up (9 Dec): the arena's (i) help, shown on the first arena fight, is not what this test is about: marked seen, as the review
+  // helper marks Rowan's tips said (while it is open the hook's win cannot end the fight)
+  await g.ev(`const s = __main.engine.state.seen; s.ids = s.ids || []; if (!s.ids.includes('help:arena')) s.ids.push('help:arena'); return 1`);
   await g.ev(`window.__fight = __main.engine.battle.fight('rat', {}); return 1`); await g.wait(1500);
   must(await g.ev('return __main.engine.battle.active()') === true, 'set-up: a fight with a rat is open');
   must(!(await ids()).includes('fight:rat'), 'not recorded while the fight is on');

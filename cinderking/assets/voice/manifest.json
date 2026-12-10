@@ -1,96 +1,267 @@
 {
  "voice": 1,
- "model": "Kokoro-82M (hexgrad), Apache 2.0, through voicebox",
+ "model": "Kokoro-82M (hexgrad), Apache 2.0, through voicebox; voices named gpt-audio:<voice>: OpenAI gpt-audio through OpenRouter",
  "rows": [
   {
-   "id": "c0c4e8a1",
-   "voice": "bm_lewis",
+   "id": "921cea46",
+   "voice": "gpt-audio:cedar",
+   "text": "Ah, Rowan.",
+   "what": "brother-tobin hello",
+   "file": "assets/voice/921cea46.ogg",
+   "seconds": 1.4,
+   "heard": "Ah, Rowan.",
+   "take": "A (picked 9 Dec)"
+  },
+  {
+   "id": "fef06e14",
+   "voice": "gpt-audio:cedar",
+   "text": "Mm, lad?",
+   "what": "brother-tobin again",
+   "file": "assets/voice/fef06e14.ogg",
+   "seconds": 2.03,
+   "heard": "Mm, lad?",
+   "take": "A (picked 9 Dec)"
+  },
+  {
+   "id": "aa396e47",
+   "voice": "gpt-audio:verse",
+   "text": "Oh! You.",
+   "what": "hale hello",
+   "file": "assets/voice/aa396e47.ogg",
+   "seconds": 1.69,
+   "heard": "Oh! You.",
+   "take": "A (picked 9 Dec)"
+  },
+  {
+   "id": "d50c609d",
+   "voice": "gpt-audio:verse",
+   "text": "Still here!",
+   "what": "hale again",
+   "file": "assets/voice/d50c609d.ogg",
+   "seconds": 1.04,
+   "heard": "Still here!",
+   "take": "A (picked 9 Dec)"
+  },
+  {
+   "id": "398fa150",
+   "voice": "gpt-audio:verse",
+   "text": "Please, help us!",
+   "what": "hale help",
+   "file": "assets/voice/398fa150.ogg",
+   "seconds": 1.7,
+   "heard": "Please, help us!",
+   "take": "A (the voice picked 9 Dec)"
+  },
+  {
+   "id": "5098fb79",
+   "voice": "gpt-audio:ash",
    "text": "Rowan, lad.",
    "what": "orwyn hello",
-   "file": "assets/voice/c0c4e8a1.ogg",
-   "seconds": 0.96,
-   "heard": "Rowan, l"
+   "file": "assets/voice/5098fb79.ogg",
+   "seconds": 1.92,
+   "heard": "Rowan, lad.",
+   "take": "B (picked 9 Dec)"
   },
   {
-   "id": "29c9928e",
-   "voice": "bm_lewis",
+   "id": "b668dfb6",
+   "voice": "gpt-audio:ash",
    "text": "Yes, lad?",
    "what": "orwyn again",
-   "file": "assets/voice/29c9928e.ogg",
-   "seconds": 0.86,
-   "heard": "Yes, lad."
+   "file": "assets/voice/b668dfb6.ogg",
+   "seconds": 1.02,
+   "heard": "Yes, lad?",
+   "take": "B (picked 9 Dec)"
   },
   {
-   "id": "582bd8f9",
-   "voice": "bf_isabella",
+   "id": "53e43395",
+   "voice": "gpt-audio:ash",
+   "text": "Rowan, a hand?",
+   "what": "orwyn help",
+   "file": "assets/voice/53e43395.ogg",
+   "seconds": 1.86,
+   "heard": "Rowan, a hand?",
+   "take": "B (the voice picked 9 Dec)"
+  },
+  {
+   "id": "677f1ca3",
+   "voice": "gpt-audio:sage",
    "text": "Child.",
    "what": "elder-maren hello",
-   "file": "assets/voice/582bd8f9.ogg",
-   "seconds": 0.75,
-   "heard": "Child"
+   "file": "assets/voice/677f1ca3.ogg",
+   "seconds": 0.66,
+   "heard": "Child.",
+   "take": "A (picked 9 Dec)"
   },
   {
-   "id": "0969c425",
-   "voice": "bf_isabella",
+   "id": "a3f28677",
+   "voice": "gpt-audio:sage",
    "text": "You again?",
    "what": "elder-maren again",
-   "file": "assets/voice/0969c425.ogg",
-   "seconds": 0.84,
-   "heard": "You again"
+   "file": "assets/voice/a3f28677.ogg",
+   "seconds": 1.1,
+   "heard": "You again?",
+   "take": "A (picked 9 Dec)"
   },
   {
-   "id": "445295a1",
-   "voice": "bf_lily",
+   "id": "2130d916",
+   "voice": "gpt-audio:sage",
+   "text": "Rowan, I need you.",
+   "what": "elder-maren help",
+   "file": "assets/voice/2130d916.ogg",
+   "seconds": 2.03,
+   "heard": "Rowan, I need you.",
+   "take": "A (the voice picked 9 Dec)"
+  },
+  {
+   "id": "4745ab84",
+   "voice": "gpt-audio:nova",
    "text": "Hello, trouble.",
    "what": "pella-thrushcombe hello",
-   "file": "assets/voice/445295a1.ogg",
-   "seconds": 1.43,
-   "heard": "Hello troubles."
+   "file": "assets/voice/4745ab84.ogg",
+   "seconds": 1.14,
+   "heard": "Hello, trouble.",
+   "take": "B (picked 9 Dec)"
   },
   {
-   "id": "5fb217ec",
-   "voice": "bf_lily",
+   "id": "8ac24173",
+   "voice": "gpt-audio:nova",
    "text": "Missed me?",
    "what": "pella-thrushcombe again",
-   "file": "assets/voice/5fb217ec.ogg",
-   "seconds": 1.06,
-   "heard": "Missed me."
+   "file": "assets/voice/8ac24173.ogg",
+   "seconds": 0.7,
+   "heard": "Missed me?",
+   "take": "B (picked 9 Dec)"
   },
   {
-   "id": "244e3c4d",
-   "voice": "bf_emma",
+   "id": "1d5ad852",
+   "voice": "gpt-audio:nova",
+   "text": "Rowan, help me!",
+   "what": "pella-thrushcombe help",
+   "file": "assets/voice/1d5ad852.ogg",
+   "seconds": 1.47,
+   "heard": "Rowan, help me!",
+   "take": "B (the voice picked 9 Dec)"
+  },
+  {
+   "id": "b53830df",
+   "voice": "gpt-audio:marin",
    "text": "Hello, love!",
    "what": "mabel-fenn hello",
-   "file": "assets/voice/244e3c4d.ogg",
-   "seconds": 1.04,
-   "heard": "Hello love."
+   "file": "assets/voice/b53830df.ogg",
+   "seconds": 0.93,
+   "heard": "Hello, love!",
+   "take": "A (picked 9 Dec)"
   },
   {
-   "id": "c1da6e6e",
-   "voice": "bf_emma",
+   "id": "3bfdf1bc",
+   "voice": "gpt-audio:marin",
    "text": "Yes, love?",
    "what": "mabel-fenn again",
-   "file": "assets/voice/c1da6e6e.ogg",
-   "seconds": 0.93,
-   "heard": "Yes love."
+   "file": "assets/voice/3bfdf1bc.ogg",
+   "seconds": 0.82,
+   "heard": "Yes, love?",
+   "take": "A (picked 9 Dec)"
   },
   {
-   "id": "8b6a0d2b",
-   "voice": "bm_fable",
+   "id": "3612f49f",
+   "voice": "gpt-audio:fable",
    "text": "Sit, sit.",
    "what": "old-hollis hello",
-   "file": "assets/voice/8b6a0d2b.ogg",
-   "seconds": 1.21,
-   "heard": "Sit sit."
+   "file": "assets/voice/3612f49f.ogg",
+   "seconds": 2.13,
+   "heard": "Sit, sit.",
+   "take": "A (picked 9 Dec)"
   },
   {
-   "id": "dbcc1ec2",
-   "voice": "bm_fable",
+   "id": "54e39326",
+   "voice": "gpt-audio:fable",
    "text": "Yes, yes?",
    "what": "old-hollis again",
-   "file": "assets/voice/dbcc1ec2.ogg",
-   "seconds": 1.28,
-   "heard": "Yes, yes."
+   "file": "assets/voice/54e39326.ogg",
+   "seconds": 3.17,
+   "heard": "Yes, yes?",
+   "take": "A (picked 9 Dec)"
+  },
+  {
+   "id": "2cee8d5a",
+   "voice": "gpt-audio:sage",
+   "text": "The old folk always warned that this day would come. No one listened.",
+   "what": "narrator cover-prologue",
+   "file": "assets/voice/2cee8d5a.ogg",
+   "seconds": 7.25,
+   "heard": "The old folk always warned that this day would come. No one listened."
+  },
+  {
+   "id": "edda5eb3",
+   "voice": "gpt-audio:sage",
+   "text": "You grew up here, Rowan: a pond, the Brass Kettle, and folk who know your business.",
+   "what": "narrator cover-prologue",
+   "file": "assets/voice/edda5eb3.ogg",
+   "seconds": 8.06,
+   "heard": "You grew up here, Rowan. A pond, the brass kettle, and folk who know your business"
+  },
+  {
+   "id": "74751d15",
+   "voice": "gpt-audio:sage",
+   "text": "Two winters ago the Wardens of the Greenway called your father to the Hollowhorn Hills.",
+   "what": "narrator cover-prologue",
+   "file": "assets/voice/74751d15.ogg",
+   "seconds": 8.05,
+   "heard": "Two winters ago, the wardens of the Greenway called your father to the Hollow Horn Hills."
+  },
+  {
+   "id": "56439eb8",
+   "voice": "gpt-audio:sage",
+   "text": "His letters stopped in the spring. His old chest sits by your bed, locked.",
+   "what": "narrator cover-prologue",
+   "file": "assets/voice/56439eb8.ogg",
+   "seconds": 7.79,
+   "heard": "His letters stopped in the spring His old chest sits by your bed, locked."
+  },
+  {
+   "id": "6bcd5a6b",
+   "voice": "gpt-audio:sage",
+   "text": "Orwyn keeps an eye on you. He says your father will be back. He says it every week.",
+   "what": "narrator cover-prologue",
+   "file": "assets/voice/6bcd5a6b.ogg",
+   "seconds": 8.54,
+   "heard": "Orwin keeps an eye on you He says your father will be back. He says it every week."
+  },
+  {
+   "id": "6be8887f",
+   "voice": "gpt-audio:sage",
+   "text": "Old Hollis tells of a red dragon that burnt a kingdom long ago. It is only a tale. So everyone says.",
+   "what": "narrator cover-prologue",
+   "file": "assets/voice/6be8887f.ogg",
+   "seconds": 11.08,
+   "heard": "Old Hollis tells of a red dragon that burnt a kingdom long ago. It is only a tale. So everyone says."
+  },
+  {
+   "id": "b3bfea6e",
+   "voice": "gpt-audio:sage",
+   "text": "The bell rang three times in the dark, and every door in Brindlemere opened.",
+   "what": "narrator cover-ch1",
+   "file": "assets/voice/b3bfea6e.ogg",
+   "seconds": 8.63,
+   "heard": "The bell rang three times in the dark, and every door in Brindlemere opened"
+  },
+  {
+   "id": "c50fa8b9",
+   "voice": "gpt-audio:sage",
+   "text": "It came from the graveyard. Nobody was up there.",
+   "what": "narrator cover-ch1",
+   "file": "assets/voice/c50fa8b9.ogg",
+   "seconds": 5.79,
+   "heard": "from the graveyard. Nobody was up there."
+  },
+  {
+   "id": "c2c0451f",
+   "voice": "gpt-audio:sage",
+   "text": "At first light Elder Maren sent for you.",
+   "what": "narrator cover-ch1",
+   "file": "assets/voice/c2c0451f.ogg",
+   "seconds": 4.62,
+   "heard": "First Light, Elder Marin sent for you."
   }
  ]
 }

@@ -10,9 +10,39 @@
    "leather-armor",
    "shield",
    "rope-hempen-50-feet",
-   {"id": "torch", "pack": 10},
-   {"id": "rations-1-day", "pack": 2},
+   {
+    "id": "torch",
+    "pack": 10
+   },
+   {
+    "id": "rations-1-day",
+    "pack": 2
+   },
    "potion-of-healing"
+  ]
+ },
+ "fenn-store-1": {
+  "keeper": "mabel-fenn",
+  "note": "Chapter 1 (story/CHAPTER-1-EXTRAS.md): the store once the crypt is open, two more wares",
+  "wares": [
+   "dagger",
+   "club",
+   "quarterstaff",
+   "shortbow",
+   "leather-armor",
+   "shield",
+   "rope-hempen-50-feet",
+   {
+    "id": "torch",
+    "pack": 10
+   },
+   {
+    "id": "rations-1-day",
+    "pack": 2
+   },
+   "potion-of-healing",
+   "lantern-hooded",
+   "hesk-charm"
   ]
  }
 }

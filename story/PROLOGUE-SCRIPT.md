@@ -99,8 +99,18 @@ The others keep their Scene 0 lines and, once Orwyn's mission is on, add one hin
 - the key (west, under the trees): *A little brass key, tangled in a magpie's nest. Warm from the sun. Thief of a bird. That is all three.*
 (The counter follows the order. Before Scene 1 they answer: *Someone's things. Orwyn will know whose.*)
 
-**Journal:** each find adds a line (*I found the shield.* / *the draught.* / *the key.*); after all three: *I have all three of Orwyn's things.
-He is waiting by the pond.*
+**Journal:** one paragraph that updates as things are found (the author, 9 Dec: "reads like an updated paragraph", not "I found
+this, I found that"). One found:
+- the shield: *Orwyn's oak shield is back in my hands; the wind had dropped it in the reeds. His moonpetal draught and the little brass key are still out there somewhere, and the key was my father's.*
+- the draught: *I have Orwyn's moonpetal draught, out of the long grass. His oak shield and the little brass key are still lost somewhere in the village, and the key was my father's.*
+- the key: *I have the little brass key, my father's key, back from a magpie's nest. Orwyn's oak shield and his moonpetal draught are still out there.*
+
+Two found:
+- the key still missing: *The shield and the draught are found. Only the little brass key is still missing, and it matters most: it was my father's.*
+- the draught still missing: *I have the oak shield and my father's brass key. Only Orwyn's moonpetal draught is still missing, somewhere in the grass.*
+- the shield still missing: *I have the moonpetal draught and my father's brass key. Only Orwyn's oak shield is still missing; the wind could have carried it anywhere near the water.*
+
+After all three: *I have all three of Orwyn's things. He is waiting by the pond.*
 
 Once all three are found the hints stop, e.g. **Pella:** Found them all? Go on then, he's waiting.
 
@@ -139,7 +149,6 @@ The others: **Elder Maren:** Your father's key? Well. Well, well. **Pella:** A k
 
 **Journal:** *My father's gear was in the chest, and a note: "For the road, when it calls you." I should show Orwyn.*
 
-The first time Rowan wears the rapier, the jerkin or the shield (a short line over the map, no box): *It fits. Almost.*
 The chest afterwards: *Empty now. It still smells of cedar and old leather. Of him.*
 The note goes in the bag as a keepsake; read from Items: *For the road, when it calls you. - D.*
 
@@ -179,7 +188,7 @@ make the game more than missions").
 [PLAY] At his bed: *Sleep now?* **[Yes]** **[No]**. Yes:
 
 [SCENE]
-- Fade to black. Rain on the roof (sound). *Rain on the roof. I'm asleep before I know it.*
+- A slow fade to black. Rain on the roof (sound), no words: Yes goes straight into the storm (the author, 9 Dec: "drop the line ... longer fade to and from black ... just automatically").
 - Black, a moment. Then the bell: one toll, a pause, a second, a third (sound). The screen fades up on Rowan's room at night, dark blue,
   Rowan sitting up in bed.
 - *A bell. Far off, towards Thornwood.*

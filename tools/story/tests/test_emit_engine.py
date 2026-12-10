@@ -24,7 +24,9 @@ GAME_MAPS = os.path.join(helpers.CONTENT, "data", "maps")      # the exports the
 BOOK1_MD = os.path.join(helpers.ROOT, "story", "drafts", "BOOK-1-childs-history.md")
 BOOK2_MD = os.path.join(helpers.ROOT, "story", "drafts", "BOOK-2-wardens-book.md")   # approved 28 Nov: 12 chapters
 BOOKS_MD = os.path.join(helpers.ROOT, "story", "BOOKS.md")
-BOOK_DRAFTS = sorted(glob.glob(os.path.join(helpers.ROOT, "story", "drafts", "BOOK-*.md")))   # 29 Nov: each book's only source
+# 29 Nov: each book's only source; the Prologue's own books, in its sheet's order (5 Dec: Chapter 1's drafts 9-10 are not its)
+BOOK_DRAFTS = [os.path.join(helpers.ROOT, b["draft"]) for b in
+               json.load(open(os.path.join(helpers.ROOT, "story", "sheets", "P.json"), encoding="utf-8"))["books"]["list"]]
 
 
 def load(path):
@@ -91,7 +93,10 @@ class Pack(unittest.TestCase):
         st = copy.deepcopy(self.sheet["staging"])
         title, doors = st.pop("title"), st.pop("doors")
         self.assertEqual(self.script.find(title)[0], "quote")
-        self.assertEqual(doors, {"*": {"line": {"new": "Nobody home."}}})
+        # 10 Dec (the author: "Lets do 1"): the barn and the watermill stay shut, each with its own line (declared new)
+        self.assertEqual(doors, {"*": {"line": {"new": "Nobody home."}},
+                                 "brindlemere#barn": {"line": {"new": "Barred from the inside. Only hay and the farm cats in there."}},
+                                 "brindlemere#watermill": {"line": {"new": "Locked. Behind it, the millstones grind away."}}})
         texts = []
 
         def walk(v, key=None):
@@ -192,11 +197,11 @@ class Pack(unittest.TestCase):
                          ["What's that noise downstairs?", "Anything to eat?", "See you, Pella"])
         maren = self.pack["talks"]["elder-maren"][-1]
         self.assertTrue(maren["turn"] and "when" not in maren)
-        self.assertEqual(sorted(g["exit"] for g in self.pack["gates"]), ["east", "east", "east", "north", "south", "west"])
-        # the east road: the first gate (Scene 0, until chapter-1) owns the road's end and the drawn gate; the second (Scene 7,
-        # until chapter-2) is the Prologue's honest end, a line only
+        self.assertEqual(sorted(g["exit"] for g in self.pack["gates"]), ["east", "east", "north", "north", "south", "west"])
+        # the east road: the first gate (Scene 0, until chapter-1) owns the road's end and the drawn gate; the second shows the
+        # Chapter 1 cover (the Prologue's honest end, until chapter-2, went when Chapter 1's pack was listed, 5 Dec)
         east = [g for g in self.pack["gates"] if g["exit"] == "east"]
-        self.assertEqual([(g["until"], "to" in g, "block" in g) for g in east], [("stage:the-restless-crypt:1-5", True, True), ("left-for-thornwood", False, False), ("chapter-2", False, False)])
+        self.assertEqual([(g["until"], "to" in g, "block" in g) for g in east], [("chapter-1", True, True), ("left-for-thornwood", False, False)])
         # the author, 30 Nov: the cover is the milestone of leaving by the east road, not the end of Maren's talk (card V2GD)
         self.assertEqual(east[1]["do"], [{"cover": "ch1"}, {"set-flag": "left-for-thornwood"}])
         self.assertEqual(self.pack["doors"]["*"]["line"], {"new": "Nobody home."})
@@ -224,7 +229,8 @@ class Pack(unittest.TestCase):
             self.assertEqual((found["do"][0]["who"], found["do"][0]["mood"]), ("rowan", "calm"))
             steps = [d for d in found["do"] if "say" not in d]
             self.assertEqual(steps[0], {"quest": "lost-things", "to": "advance"})
-            self.assertEqual(steps[1]["quest"], "lost-things")
+            # no "I found ..." note any more: the journal's own paragraph updates (the author, 9 Dec)
+            self.assertFalse(any("note" in d for d in steps))
             # not there before Orwyn asks (the author, 29 Nov: "The things should appear only after you talk to Orwyn")
             self.assertIn("stage:lost-things:1-3", th["show"])
             self.assertEqual(len(th["says"]), 1)
@@ -253,8 +259,8 @@ class Pack(unittest.TestCase):
         self.assertEqual(yes[2:], [{"take": ["brass-key"]},
                                                {"give": ["rapier", "leather-armor", "shield", "healing-draught", "fathers-note"]},
                                                {"set-flag": "chest-opened"}])
-        fits = next(t for t in self.pack["triggers"] if t["id"] == "p4-fits")
-        self.assertEqual((fits["on"], fits["once"], fits["do"]), ("wear", True, [{"hint": "It fits. Almost."}]))
+        # the wear hint "It fits. Almost." is retired (play notes 7 Dec #4, the author: "Remove it"; 8 Dec)
+        self.assertFalse(any(t["id"] == "p4-fits" for t in self.pack["triggers"]))
         note = next(i for i in self.items["list"] if i["id"] == "fathers-note")
         self.assertEqual(note["read"], "For the road, when it calls you. - D.")
 
@@ -322,8 +328,11 @@ class Pack(unittest.TestCase):
         self.assertIn({"set-flag": "morning"}, s)
         self.assertNotIn({"quest": "cellar-rats", "to": "on"}, s)        # the night no longer starts Rats (three stages, 29 Nov)
         lines = [p for c in s if "say" in c and c.get("who") == "rowan" for p in c["say"]]
-        self.assertEqual(lines[:3], ["Rain on the roof. I'm asleep before I know it.", "A bell. Far off, towards Thornwood.",
+        self.assertEqual(lines[:2], ["A bell. Far off, towards Thornwood.",
                                      "The rain's stopped. The bell's stopped. I lie awake a long time. Then I sleep."])  # 29 Nov
+        # Yes goes straight into the storm, slowly and with no A (the author, 9 Dec: "drop the line ... longer fade to and from black")
+        self.assertEqual(s[:3], [{"fade": "out", "ms": 1200}, {"loop": "rain"}, {"wait": 900}])
+        self.assertIn({"fade": "in", "ms": 1200}, s)
 
     def test_scene7_the_morning(self):
         s = self.pack["scenes"]["p6-night"]
@@ -335,7 +344,7 @@ class Pack(unittest.TestCase):
         self.assertEqual(self.talk("mabel-fenn", "morning")["greet"], ["Did you hear it? The bell? Half the village was up."])
         self.assertEqual(self.talk("orwyn", "morning")["greet"][0], "Morning, lad. You heard it too, then.")
         east = next(g for g in self.pack["gates"] if g["exit"] == "east")
-        self.assertEqual((east["until"], east["block"]), ("stage:the-restless-crypt:1-5", "east-gate"))
+        self.assertEqual((east["until"], east["block"]), ("chapter-1", "east-gate"))
         self.assertEqual(self.pack["journal"][0]["when"], "stage:the-restless-crypt:1")
 
     def test_the_cellar_three_stages(self):
@@ -442,7 +451,12 @@ class Pack(unittest.TestCase):
         for tid in ("brass-key-nest", "oak-shield", "moonpetal-bottle"):
             said.append(r.press_thing(tid)[-1])
         self.assertEqual(said, ["Two more to find.", "One more to find.", "That is all three."])
-        self.assertEqual(r.state["notes"]["lost-things"], ["I found the key.", "I found the shield.", "I found the draught."])
+        self.assertNotIn("lost-things", r.state["notes"])          # one updating paragraph, no line per find (the author, 9 Dec)
+        jl = [e for e in self.pack["journal"] if e.get("quest") == "lost-things"]
+        self.assertIn({"when": ["stage:lost-things:2", "used:oak-shield"], "quest": "lost-things",
+                       "text": "Orwyn's oak shield is back in my hands; the wind had dropped it in the reeds. His moonpetal draught and the "
+                               "little brass key are still out there somewhere, and the key was my father's."}, jl)
+        self.assertEqual(sum(1 for e in jl if isinstance(e["when"], list)), 6)
         self.assertEqual(r.press_thing("oak-shield"), [])        # used: never answers again
         self.assertEqual(r.journal_now(), "I have all three of Orwyn's things. He is waiting by the pond.")
         r.talk("orwyn")
@@ -453,8 +467,8 @@ class Pack(unittest.TestCase):
         self.assertNotIn("brass-key", r.state["bag"])
         self.assertEqual(r.press_thing("fathers-chest"), ["Empty now. It still smells of cedar and old leather. Of him."])
         r.state["hero"]["worn"]["weapon"] = "rapier"
-        # the hint, then Rowan's tip (story/drafts/TIPS.md "armed", approved 28 Nov)
-        self.assertEqual(r.wear("rapier"), ["It fits. Almost.", "Armed at last. The rats in the north wheat had better watch out.",
+        # Rowan's tip (story/drafts/TIPS.md "armed", approved 28 Nov); the hint before it is retired (play notes 7 Dec #4)
+        self.assertEqual(r.wear("rapier"), ["Armed at last. The rats in the north wheat had better watch out.",
                                             "Foes hide in [tall grass] and in wild places off the road. Beating them earns [experience], and experience makes you stronger."])
         self.assertEqual(r.wear("shield"), [])                   # once
         self.assertTrue(conds.evaluate(self.pack["encounters"][0]["when"], r.state))
@@ -493,7 +507,7 @@ class Pack(unittest.TestCase):
         self.assertEqual(r.covers, ["prologue"])                 # the mission alone does not end the Prologue
         self.assertEqual(r.gate("east"), "ran")                  # leaving by the east road: the Chapter 1 cover
         self.assertEqual(r.covers, ["prologue", "ch1"])
-        self.assertEqual(r.gate("east"), [g for g in self.pack["gates"] if g["exit"] == "east"][2]["line"])   # then the road's honest end
+        self.assertIsNone(r.gate("east"))                       # then the road is open: Chapter 1 is listed (5 Dec), no honest end
         self.assertIsNotNone(r.gate("north"))
         self.assertTrue(r.journal_now().startswith("The Thornwood bell rang last night."))
         self.assertEqual(r.talk("pella-thrushcombe")[0], "Back behind my own bar, thanks to you. That ham is avenged.")   # her done talk
@@ -550,15 +564,27 @@ class Pack(unittest.TestCase):
         self.assertEqual(len(b2), 12)
         self.assertTrue(all(ch["pic"] and ch["pic"]["src"].startswith("assets/books/") for ch in b2))
         self.assertEqual(b2[1]["title"], "Reading a Trail")
-        for b in bk["list"][2:3]:
-            self.assertEqual(len(b["chapters"]), 3, b["id"])
+        # book 3, the Hearth Book: 8 chapters, a picture each (chapters 4-8 added 9 Dec, the author: "is too short"; the pictures the
+        # same day, the audit: "go ahead with the book pictures"); the first three
+        # (approved 26 Nov) one paragraph each; the last ends on the bowl saying (the line in Elin's hand became Rowan's thought, 9 Dec)
+        b3 = bk["list"][2]
+        self.assertEqual(len(b3["chapters"]), 8, b3["id"])
+        for ch in b3["chapters"]:
+            self.assertEqual(list(ch), ["title", "paras", "pic"])
+            self.assertTrue(ch["pic"]["src"].startswith("assets/books/hearth-"), ch["title"])
+        self.assertTrue(all(len(ch["paras"]) == 1 for ch in b3["chapters"][:3]))
+        self.assertEqual(b3["chapters"][5]["title"], "The Right Words")
+        self.assertTrue(b3["chapters"][7]["paras"][-1].startswith("In the morning it goes to the birds."))
+        # no note in another hand is left in a book's text (play notes 9 Dec #4: "he comments"; each is the book's `after`)
+        for b in bk["list"]:
             for ch in b["chapters"]:
-                self.assertEqual(list(ch), ["title", "paras"])
-                self.assertEqual(len(ch["paras"]), 1)
+                for para in ch["paras"]:
+                    self.assertNotRegex(para, r"in pencil|in a (small|careful)[a-z, ]* hand|hand has added", (b["id"], para))
         # Orwyn's books 4-7 (the split approved 30 Nov: "that split is srihg"): Night Watch 8 chapters, Herbs 8 plates, Charts 6
-        # charts, Grammar 4 (the rune page); 17 pictures among them. Maren's book 8: three chapters, a picture each
-        want = {"book-night-watch": (8, 2), "book-herbs-greenway": (8, 8), "book-wreckers-charts": (6, 6),
-                "book-dwarven-grammar": (4, 1), "book-brindlemere-rolls": (3, 3)}
+        # charts, Grammar 4 (the rune page); a picture for every chapter since 9 Dec (the Night Watch's other 6 and the Grammar's 3).
+        # Maren's book 8: three chapters, a picture each
+        want = {"book-night-watch": (8, 8), "book-herbs-greenway": (8, 8), "book-wreckers-charts": (6, 6),
+                "book-dwarven-grammar": (4, 4), "book-brindlemere-rolls": (3, 3)}
         for b in bk["list"][3:]:
             n, pics = want[b["id"]]
             self.assertEqual(len(b["chapters"]), n, b["id"])
@@ -657,7 +683,16 @@ class Pack(unittest.TestCase):
         self.assertEqual(shelf["at"], "rowan-house#bookshelf")
         ids = [b["id"] for b in self.res["books"]["list"]][:3]     # Rowan's three (Orwyn's are on his shelves, 28 Nov)
         # card V2BR: the reader's own shelf page picks the book; no choice box
-        self.assertEqual(shelf["says"], [{"do": [{"open": "book", "with": {"shelf": ids}}]}])
+        # then the thought after the Hearth Book, once, when its last chapter has been read (play notes 9 Dec #4, card V2SE)
+        self.assertEqual(shelf["says"], [{"do": [{"open": "book", "with": {"shelf": ids}},
+                                                 {"if": ["seen:book:book-hearth.8", "not:after-book-hearth"],
+                                                  "do": [{"say": ['Mother\'s hand. "For Daveth, every night."'], "who": "rowan", "mood": "calm"},
+                                                         {"set-flag": "after-book-hearth"}]}]}])
+        # Orwyn's shelves carry the thoughts of his three books with notes in other hands; Maren's has none
+        afters = {t["id"]: [s["if"][0] for s in t["says"][0]["do"][1:] if "if" in s] for t in self.pack["things"] if t["id"] in ("orwyn-shelf-west", "orwyn-shelf-east", "maren-shelf")}
+        self.assertEqual(afters.get("orwyn-shelf-west"), ["seen:book:book-night-watch.8"])
+        self.assertEqual(afters.get("orwyn-shelf-east"), ["seen:book:book-wreckers-charts.6", "seen:book:book-dwarven-grammar.4"])
+        self.assertEqual(afters.get("maren-shelf"), [])
         p = copy.deepcopy(self.pack)
         next(t for t in p["things"] if t["id"] == "bookshelf")["says"][0]["do"][0]["with"]["shelf"][1] = "book-x"
         errs, _ = EE.validate(p, self.ctx(), self.items)

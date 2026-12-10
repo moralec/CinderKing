@@ -329,7 +329,9 @@ export async function openSave(engine, args) {
   }
 
   // 4. Tell the result via the conversation box.
-  await engine.talk.say([{ text: ok ? texts.saved : texts.save.failed }], null, null);
+  // "Game saved." goes by itself (layouts.talk.game.auto_ms; play notes 7 Dec #7); the failure waits for A
+  const autoMs = ((engine.content.layouts.talk || {}).game || {}).auto_ms;
+  await engine.talk.say([{ text: ok ? texts.saved : texts.save.failed }], null, null, ok ? { auto: autoMs } : {});
 
   // 5. Close: pop the mode, show HUD if walk is back on top.
   engine.input.pop(mode);

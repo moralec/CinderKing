@@ -1,0 +1,108 @@
+{
+ "id": "cat-3-galleries-n",
+ "name": "burial gallery, with rows of stone tombs of the old kingdom's dead",
+ "size": [
+  20,
+  13
+ ],
+ "anchor": "machine:out/crypt-f1/p02/result.png",
+ "anchor_what": "the crypt's first floor, the Knight's Hall, as painted (the same crypt)",
+ "room": "the burial gallery, with rows of stone tombs of the old kingdom's dead of an ancient catacomb under a forest graveyard, three hundred years old: cold grey-blue stone walls, cracked flagstones, cobwebs, dim torchlight, solemn and eerie but not gory",
+ "walls": {
+  "top": "#6c6a78",
+  "face": "#4e4c5a",
+  "side": "#6c6a78",
+  "floor": "#4a4e58"
+ },
+ "door": null,
+ "openings": [
+  {
+   "side": "left",
+   "at": [
+    6,
+    7
+   ]
+  },
+  {
+   "side": "bottom",
+   "at": [
+    9,
+    10
+   ]
+  }
+ ],
+ "blocks": [
+  {
+   "id": "niches",
+   "cells": [
+    1,
+    0,
+    7,
+    1
+   ],
+   "col": "#e6e0c8",
+   "solid": true,
+   "what": "burial niches cut into the wall holding clay urns"
+  },
+  {
+   "id": "shields",
+   "cells": [
+    11,
+    0,
+    18,
+    1
+   ],
+   "col": "#c03030",
+   "solid": true,
+   "what": "a row of carved stone shields set in the wall, their paint long faded"
+  },
+  {
+   "id": "tomb-1",
+   "cells": [
+    3,
+    3,
+    6,
+    4
+   ],
+   "col": "#808080",
+   "solid": true,
+   "what": "a plain stone tomb chest lying across"
+  },
+  {
+   "id": "tomb-2",
+   "cells": [
+    3,
+    8,
+    6,
+    9
+   ],
+   "col": "#808080",
+   "solid": true,
+   "what": "a plain stone tomb chest lying across"
+  },
+  {
+   "id": "tomb-3",
+   "cells": [
+    13,
+    3,
+    16,
+    4
+   ],
+   "col": "#808080",
+   "solid": true,
+   "what": "a plain stone tomb chest lying across"
+  },
+  {
+   "id": "captain",
+   "cells": [
+    13,
+    8,
+    16,
+    10
+   ],
+   "col": "#d8a040",
+   "solid": true,
+   "what": "a grander stone tomb with a carved helmet and a sword on its lid, a captain's tomb, its heavy lid shifted a little"
+  }
+ ]
+}

@@ -1,0 +1,1 @@
+[{"id":"chunk-999","file":"chunk-999.md","feature":"engine-v2","integration":false,"title":"the damage number under the lost part of the bar; the lost part holds; the HP numbers roll","touches":["core/content.js","systems/arena.js"],"test":"node plans/v2-arena-dmgbar/tests/step-999.mjs"}]

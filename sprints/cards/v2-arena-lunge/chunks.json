@@ -1,0 +1,36 @@
+[
+ {
+  "id": "chunk-970",
+  "file": "chunk-970.md",
+  "feature": "engine-v2",
+  "integration": false,
+  "title": "core/arena.js: the two keep apart, no jump at the foe's strike, the foe walks back",
+  "touches": [
+   "core/arena.js"
+  ],
+  "test": "node plans/v2-arena-lunge/tests/step-970.mjs"
+ },
+ {
+  "id": "chunk-971",
+  "file": "chunk-971.md",
+  "feature": "engine-v2",
+  "integration": false,
+  "title": "systems/arena.js arenaInput: each foe's pace by its speed; core/content.js: the new fields' checks",
+  "touches": [
+   "systems/arena.js",
+   "core/content.js"
+  ],
+  "test": "node plans/v2-arena-lunge/tests/step-971.mjs"
+ },
+ {
+  "id": "chunk-972",
+  "file": "chunk-972.md",
+  "feature": "engine-v2",
+  "integration": false,
+  "title": "systems/arena.js: the lunges, the HP bars' drain and fill, the slash and floating numbers only when the layout has them",
+  "touches": [
+   "systems/arena.js"
+  ],
+  "test": "node plans/v2-arena-lunge/tests/step-972.mjs"
+ }
+]

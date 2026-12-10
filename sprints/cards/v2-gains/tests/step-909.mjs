@@ -40,7 +40,11 @@ try {
   // 4. a won fight: no spoils line; engine.gains.show gets the XP and the gold after the screen closes
   await g.ev(`window.__shown = []; window.__lines = new Set(); __main.engine.gains = {show(list) { window.__shown.push({list, mode: __main.engine.input.top() && __main.engine.input.top().name}); }, update() {}, clear() {}};
     window.__spy = setInterval(() => { for (const t of __main.engine.text.drawn()) window.__lines.add(t.text); }, 20); return 1`);
+  // set-up (9 Dec): the arena's (i) help, shown on the first arena fight, is not what this test is about: marked seen, as the review
+  // helper marks Rowan's tips said (while it is open the hook's win cannot end the fight)
+  await g.ev(`const s = __main.engine.state.seen; s.ids = s.ids || []; if (!s.ids.includes('help:arena')) s.ids.push('help:arena'); return 1`);
   must(await g.ev(`return window.__game.actions.startBattle('rat')`), 'set-up: a fight with a rat starts');
+  await g.wait(1500);   // the arena's opening (the warning's flashes and bars) is over before the hook's win (9 Dec)
   await g.wait(800);
   await g.ev(`return window.__game.actions.winBattle()`);
   for (let i = 0; i < 12 && (await g.ev(`return __main.engine.battle.active()`)); i++) { await g.press('Space'); await g.wait(250); }

@@ -1,0 +1,35 @@
+{
+ "texts": 1,
+ "level_up": "Rowan is now level {level}.",
+ "battle": {
+  "attack": "Attack",
+  "item": "Item",
+  "run": "Run",
+  "roll": "d20: {roll} {sign} {bonus} = {total} vs AC {ac}",
+  "none": "Nothing to drink.",
+  "won": "{Foe} is beaten!",
+  "fled": "{hero} gets away.",
+  "spoils": "You gain {xp} XP and {gold} gp.",
+  "found": "You find {items}.",
+  "level": "Lv {level}",
+  "ac": "AC {ac}",
+  "hit": "Hit!",
+  "miss": "Miss!",
+  "crit": "Critical!",
+  "controls_help": {
+   "pages": [
+    "The card's arena."
+   ],
+   "help": [
+    "Arrows: walk",
+    "A: swing",
+    "B: options"
+   ]
+  },
+  "reward": {
+   "xp": "+{n} XP",
+   "gold": "+{n} gold",
+   "item": "+{name}"
+  }
+ }
+}

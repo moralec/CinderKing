@@ -13,7 +13,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { sleep } from './lib/harness.mjs';
 import { resolve } from './lib/v2data.mjs';
-import { onBox, pos, idle, grid, walkTo, faceTo, box, allText, readTalk, missing, pageText, placeOf, talkOf, squash, cond, findPath, repliesNow, markAsked } from './lib/v2play.mjs';
+import { onBox, onFight, pos, idle, grid, walkTo, faceTo, box, allText, readTalk, missing, pageText, placeOf, talkOf, squash, cond, findPath, repliesNow, markAsked } from './lib/v2play.mjs';
 
 class StepFail extends Error {}
 
@@ -159,11 +159,30 @@ export async function playPrologue(t, D, { wait, shared, args = {}, out }) {
       SS.paid.push({ quest, want: { xp: g.xp || 0, gold: g.gold || 0 }, gold: a.gold - b.gold, xp: a.xp - b.xp, items: (g.give || []).filter((id) => !a.bag.includes(id)) }); }
     /** fight to the end with A on Attack (an arrow still held from the walk when the fight began can leave the cursor on Item or Run) */
     async function fightOut() {
-      for (let i = 0; i < 300 && (await t.ev('window.__game.mode === "battle"')); i++) {
+      // the arena (game.json "battle": "arena", restored 9 Dec): walk at the foe and strike when it is in reach, as a player does, through
+      // the hook's steps (actions.arenaStep). The arena's positions are pixels (battle.json arena.hero.reach); its first fight opens
+      // the (i) help, a box closed with A. In the arena window.__game.mode can still read "walk": battle.active says the fight is on
+      const reach = (((D.battle || {}).arena || {}).hero || {}).reach || 34;   // addendum G: from the stats when not written (5 ft = 34 px)
+      if (await t.ev('T.until(() => !!(window.__game.battle || {}).arena || !window.__game.battle.active, 1500)') && (await t.ev('!!(window.__game.battle || {}).arena'))) {
+        for (let i = 0; i < 900 && (await t.ev('window.__game.battle.active')); i++) {
+          const r = await t.ev(`(() => { const G = window.__game, v = G.battle.arena; if (!v || v.over) return 'over';
+            const ex = v.foe.x - v.hero.x, ey = v.foe.y - v.hero.y, near = Math.abs(ex) <= ${reach} - 4 && Math.abs(ey) <= 8;
+            const dx = Math.abs(ex) > ${reach} - 8 ? Math.sign(ex) : 0, dy = Math.abs(ey) > 4 ? Math.sign(ey) : 0;
+            try { const o = G.actions.arenaStep(near ? 3 : 2, near ? { a: v.foe.state !== 'recover' } : { dx, dy }); return o.ok ? 'ok' : o.why; } catch (e) { return String(e.message || e); } })()`);
+          if (r === 'over') break;
+          if (r !== 'ok') { if (await t.ev('!!window.__game.dialogueOpen')) await t.A(150); else await sleep(100); } }
+        for (let i = 0; i < 60 && (await t.ev('window.__game.battle.active || !!window.__game.dialogueOpen')); i++) await t.A(150);
+        // a lost fight's telling ("... carries you home") opens a moment after the arena closes: wait for it and read it as a player would
+        if (/lost/i.test(String(await t.ev('window.__game.battle.result')))) {
+          for (let k = 0; k < 3; k++) { if (!(await t.ev('T.until(() => !!window.__game.dialogueOpen, 3000)'))) break;
+            for (let i = 0; i < 20 && (await t.ev('!!window.__game.dialogueOpen')); i++) await t.A(150); } }
+        return !(await t.ev('window.__game.battle.active')); }
+      for (let i = 0; i < 300 && (await t.ev('window.__game.battle.active')); i++) {
         const marked = await t.ev('T.marked()');
         if (marked.some((m) => /^(item|run)\b/i.test(m))) { for (let k = 0; k < 3 && !(await t.ev('T.marked().some((m) => /^attack/i.test(m))')); k++) await t.arrow('up', 120); }
         await t.A(150); }
-      return !(await t.ev('window.__game.mode === "battle"')); }
+      return !(await t.ev('window.__game.battle.active')); }
+    onFight(t, fightOut);   // a random fight that starts on a walk (the wheat on the way to the cellar) is fought out, and the walk goes on
     const hp = () => t.ev('(({ hp, maxHp }) => ({ hp, maxHp }))((window.__game.party || [{}])[0])');
     /** home to the hearth's stew (a full heal, any time but the storm night) when Rowan has less than `want` of his HP */
     async function topUp(want) { const h = await hp(); if (h.hp >= Math.min(want, h.maxHp)) return;
@@ -174,8 +193,8 @@ export async function playPrologue(t, D, { wait, shared, args = {}, out }) {
       const th = (P.things || []).find((x) => x.id === id); need(th, `the pack has no thing ${id}`);
       for (let tries = 0; tries < 4; tries++) {
         await topUp(want); await faceAt(th.at); await t.A(150);
-        for (let i = 0; i < 8 && !(await t.ev('window.__game.mode === "battle"')); i++) { if (await t.ev('!!window.__game.dialogueOpen')) await t.A(150); else await sleep(150); }
-        need(await t.ev('T.until(() => window.__game.mode === "battle", 4000)'), `A on ${id} at ${th.at} started no fight (mode ${await t.ev('window.__game.mode')})`);
+        for (let i = 0; i < 8 && !(await t.ev('window.__game.battle.active')); i++) { if (await t.ev('!!window.__game.dialogueOpen')) await t.A(150); else await sleep(150); }
+        need(await t.ev('T.until(() => window.__game.battle.active, 4000)'), `A on ${id} at ${th.at} started no fight (mode ${await t.ev('window.__game.mode')})`);
         need(await fightOut(), `the fight at ${id} did not end`);
         for (let i = 0; i < 8 && (await t.ev('!!window.__game.dialogueOpen')); i++) await t.A(150); await idle(t, 4000);
         if (won(await S())) return tries ? `won at the ${tries + 1}th try` : null;
@@ -303,8 +322,8 @@ export async function playPrologue(t, D, { wait, shared, args = {}, out }) {
       await t.arrow('up', 150); await t.arrow('left', 150); await t.arrow('left', 150); await wearHere();                                   // armour: the leather
       await t.arrow('left', 150); await t.arrow('down', 150); await wearHere();                                                            // left hand: the shield
       for (let i = 0; i < 4; i++) await t.B(150); model.armed = true;
-      const t0 = Date.now(); let seen = ''; while (Date.now() - t0 < 3000 && !/fits/i.test(seen)) { seen = await allText(t); await sleep(80); }
-      need(/it fits/i.test(seen), 'wearing the gear did not show the hint "It fits. Almost."');
+      // the hint "It fits. Almost." is retired (the author, 7 Dec play notes #4; removed 8 Dec): the armed tip is the first thing shown
+      let seen = '';
       // the armed tip: Rowan's thought, then the game message on experience (the author, 30 Nov); A through both
       let all = seen; const t1 = Date.now(); while (Date.now() - t1 < 3000 && !await t.ev('!!window.__game.dialogueOpen')) await sleep(80);
       for (let i = 0; i < 10 && await t.ev('!!window.__game.dialogueOpen'); i++) { await sleep(700); all += ' ' + squash(await allText(t)); await t.A(250); }
@@ -321,8 +340,8 @@ export async function playPrologue(t, D, { wait, shared, args = {}, out }) {
     await step('one fight in the wheat', async () => {
       const enc = (P.encounters || [])[0]; need(enc, 'the pack has no encounters'); await goRoute(enc.map);
       const z = D.maps[enc.map].zones.filter((q) => q.name === enc.zone).flatMap((q) => q.cells); need(z.length, `no zone ${enc.zone} on ${enc.map}`);
-      let fought = false;
-      for (let i = 0; i < 120 && !fought; i++) { const c = z[(i * 7) % z.length]; await walkTo(t, D, c[0], c[1]); fought = await t.ev('window.__game.mode === "battle"'); }
+      let fought = false; onFight(t, null);   // this step wants the fight itself: the walk leaves it open
+      try { for (let i = 0; i < 120 && !fought; i++) { const c = z[(i * 7) % z.length]; await walkTo(t, D, c[0], c[1]); fought = await t.ev('window.__game.battle.active'); } } finally { onFight(t, fightOut); }
       need(fought, 'no fight started in 120 walks across the wheat');
       need(await fightOut(), 'the fight did not end'); for (let i = 0; i < 8 && (await t.ev('!!window.__game.dialogueOpen')); i++) await t.A(150); await idle(t, 4000); });
     const cellarIn = (P.triggers || []).find((x) => x.on === 'enter' && x.map === 'kettle-cellar');
@@ -380,7 +399,10 @@ export async function playPrologue(t, D, { wait, shared, args = {}, out }) {
       const g = (P.gates || []).find((x) => (x.do || []).some((d) => d.cover === 'ch1')); need(g, 'the pack has no gate whose do shows the ch1 cover');
       await approach(g); return `${await readCover('ch1')} pages`; });
     // the Prologue's end: the road Maren opened is open (its drawn gate too), and its end says so honestly (card V2GT)
-    for (const g of (P.gates || []).filter((x) => x.line && !firstGate(x))) await step(`the ${g.exit} road's end`, async () => { await idle(t, 4000); await road(g); });
+    // a road's later line speaks once the gates before it on that exit are open: Chapter 1's north road end (until chapter-2, after
+    // chapter-1-done) is not the Prologue's, and is played by tests/chapter1-play.mjs
+    const opened = async (g) => { const s = await S(), all = (P.gates || []).filter((x) => x.map === g.map && x.exit === g.exit); return all.slice(0, all.indexOf(g)).every((x) => cond(x.until, s)); };
+    for (const g of (P.gates || []).filter((x) => x.line && !firstGate(x))) if (await opened(g)) await step(`the ${g.exit} road's end`, async () => { await idle(t, 4000); await road(g); });
     readTalk.onPage = null;
     return `${done.length} steps: ${done.join(', ')}`;
   }

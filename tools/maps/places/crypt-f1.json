@@ -1,0 +1,92 @@
+{
+ "places": 1,
+ "note": "The painted room (out/crypt-f1/p02, art/machine/paint_room.py + mark_room.py, 27 Nov): a whole painted picture, marked afterwards. Marked from p02 (5 Dec): the back wall rows 0-3, the stair up 9..10 x 0..3 (its foot 9,3 and 10,3 the door cells, entered with up from row 4); the knight's tomb 2..4 x 5..8; pillars 7 and 12 x 5..6 and 8..9; coffins 15..18 x 5..6 and 7..9; the offering ledge 1 x 9..11 and 1..5 x 11; the stair down 15..18 x 10..11, entered from the west (15,10 and 15,11 the door cells, walking right). Chapter 1, marked 5 Dec; awaiting the author's check (story/CHAPTER-1-STEPS.md A12).",
+ "id": "crypt-f1",
+ "name": "The Hollow Crypt",
+ "to": {
+  "stairs-up": "thornwood#crypt",
+  "stairs-up-2": "thornwood#crypt",
+  "stairs-down": "catacombs#up",
+  "stairs-down-2": "catacombs#up"
+ },
+ "doors": {
+  "stairs-up": {
+   "at": [
+    9,
+    3
+   ],
+   "out": [
+    9,
+    4
+   ],
+   "dir": "up"
+  },
+  "stairs-up-2": {
+   "at": [
+    10,
+    3
+   ],
+   "out": [
+    10,
+    4
+   ],
+   "dir": "up"
+  },
+  "stairs-down": {
+   "at": [
+    15,
+    10
+   ],
+   "out": [
+    14,
+    10
+   ],
+   "dir": "right"
+  },
+  "stairs-down-2": {
+   "at": [
+    15,
+    11
+   ],
+   "out": [
+    14,
+    11
+   ],
+   "dir": "right"
+  }
+ },
+ "spots": {
+  "knight": [
+   4,
+   6
+  ],
+  "niches-w": [
+   3,
+   3
+  ],
+  "niches-e": [
+   16,
+   3
+  ],
+  "offerings": [
+   3,
+   11
+  ],
+  "coffin-1": [
+   15,
+   5
+  ],
+  "coffin-2": [
+   15,
+   8
+  ],
+  "entry": [
+   9,
+   5
+  ],
+  "charm": [
+   18,
+   4
+  ]
+ }
+}

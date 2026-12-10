@@ -1,6 +1,6 @@
 // r54: music (docs/designs/music/DESIGN.md, approved 2 Dec). Real game, headless Chromium (muted: the test reads the tune and the
-// loop the engine plays, audio.playing(), and the sounds Phaser holds, not the sound itself). The title plays its tune, which carries
-// on over New game's cover; the village tune once Rowan walks; a door changes it; the same tune asked again is not restarted; a tune
+// loop the engine plays, audio.playing(), and the sounds Phaser holds, not the sound itself). The title plays its tune until New game's
+// cover appears, where the village tune takes over (the author, 10 Dec); the village tune once Rowan walks; a door changes it; the same tune asked again is not restarted; a tune
 // replaced before it loaded never plays; no more than two tunes are cached; the storm night in Rowan's house is the rain only, and so
 // is a Continue from a save made then; the morning has birdsong in the village and none in the Kettle; sounds and loops are loaded at
 // boot (before 2 Dec none ever was).
@@ -21,11 +21,14 @@ try {
   // 1. the title and the sounds loaded at boot
   await g.waitFor('window.__game && window.__game.mode === "title" && window.__game.idle', 15000);
   T.must((await now()).music === 'a-meeting-in-the-forest', `the title plays its tune (${JSON.stringify(await now())})`);
-  const sfx = await g.ev(`const c = __main.engine.screen.scene.cache.audio; for (let i = 0; i < 50 && !c.exists('sfx:thunder'); i++) await new Promise((r) => setTimeout(r, 100));
-    return ['thunder', 'bell', 'door', 'rain', 'birdsong'].filter((id) => !c.exists('sfx:' + id));`);
-  T.must(sfx.length === 0, `sounds and loops are loaded at boot (missing: ${sfx.join(', ') || 'none'})`);
+  const sfx = await g.ev(`const c = __main.engine.screen.scene.cache.audio; const ids = ['thunder', 'bell', 'door', 'rain', 'birdsong'];
+    for (let i = 0; i < 50 && ids.some((id) => !c.exists('sfx:' + id)); i++) await new Promise((r) => setTimeout(r, 100));
+    return ids.filter((id) => !c.exists('sfx:' + id));`);
+  // loaded once the title is up, not before it (10 Dec: the phone saw black while seventy files fought the title's): within 5 s of it
+  T.must(sfx.length === 0, `sounds and loops are loaded while the title shows (missing: ${sfx.join(', ') || 'none'})`);
 
-  // 2. New game: the title's tune over the cover, the village tune once Rowan walks
+  // 2. New game: the title's tune stops the moment the cover appears (the author, 10 Dec: "change to the map music the moment the
+  // chapter screen appears"); the village tune once the cover closes and Rowan walks
   let coverTune = null;
   for (let i = 0; i < 40 && !(await g.ev('return window.__game.mode === "walk" && window.__game.idle;')); i++) {
     const mode = await g.ev('return window.__game.mode;');
@@ -33,7 +36,8 @@ try {
     if (await g.ev('return window.__game.idle;')) await g.press('Space');
     await g.wait(300);
   }
-  T.must(coverTune === 'a-meeting-in-the-forest', `the title's tune carries on over the Prologue's cover (${coverTune})`);
+  // 10 Dec: the cover's own tune (the narrator's bed, card V2CV) starts as it appears; the village tune comes when it closes
+  T.must(coverTune === 'cover-bed-prologue', `the Prologue's own tune starts as its cover appears (${coverTune})`);
   for (let i = 0; i < 30 && await g.ev('return !!window.__game.dialogueOpen;'); i++) { await g.press('Space'); await g.wait(250); }
   await g.idle(8000);
   T.must((await now()).music === 'town-streets', `walking in Brindlemere: Town Streets (${JSON.stringify(await now())})`);

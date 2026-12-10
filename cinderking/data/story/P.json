@@ -74,7 +74,12 @@
   "pulled-bell-rope",
   "prayed-altar",
   "drew-well",
-  "skipped-stone"
+  "skipped-stone",
+  "chapter-1-done",
+  "after-book-hearth",
+  "after-book-night-watch",
+  "after-book-wreckers-charts",
+  "after-book-dwarven-grammar"
  ],
  "start": [
   {
@@ -1182,6 +1187,7 @@
        "Paid for their bread with pennies like this one. Some of that bread was never paid for at all, mind. Keep it. Mabel will give you a couple of coins for it, the old magpie."
       ],
       "when": "has:thornreach-penny",
+      "mood": "happy",
       "once": true,
       "id": "old-hollis.penny",
       "do": [
@@ -1203,6 +1209,7 @@
        "has:carved-knight",
        "stage:pellas-knight:1"
       ],
+      "mood": "worried",
       "once": true,
       "id": "old-hollis.knight",
       "do": [
@@ -1217,6 +1224,7 @@
      },
      {
       "say": "Sit down",
+      "mood": "happy",
       "pages": [
        "Three hundred years ago, give or take a winter, there was a kingdom called Thornreach, and a dragon called the Cinder King, and the dragon ate the kingdom in a night. You know that bit. Everyone knows that bit.",
        "What they don't know is Sir Cador.",
@@ -1269,6 +1277,7 @@
        "Paid for their bread with pennies like this one. Some of that bread was never paid for at all, mind. Keep it. Mabel will give you a couple of coins for it, the old magpie."
       ],
       "when": "has:thornreach-penny",
+      "mood": "happy",
       "once": true,
       "id": "old-hollis.penny",
       "do": [
@@ -1290,6 +1299,7 @@
        "has:carved-knight",
        "stage:pellas-knight:1"
       ],
+      "mood": "worried",
       "once": true,
       "id": "old-hollis.knight",
       "do": [
@@ -1304,6 +1314,7 @@
      },
      {
       "say": "Sit down",
+      "mood": "happy",
       "pages": [
        "Three hundred years ago, give or take a winter, there was a kingdom called Thornreach, and a dragon called the Cinder King, and the dragon ate the kingdom in a night. You know that bit. Everyone knows that bit.",
        "What they don't know is Sir Cador.",
@@ -1343,6 +1354,7 @@
      "not:morning",
      "not:stage:lost-things:1-3"
     ],
+    "mood": "happy",
     "greet": [
      "Back again? Most folk can't sit through it once."
     ],
@@ -1354,6 +1366,7 @@
        "Paid for their bread with pennies like this one. Some of that bread was never paid for at all, mind. Keep it. Mabel will give you a couple of coins for it, the old magpie."
       ],
       "when": "has:thornreach-penny",
+      "mood": "happy",
       "once": true,
       "id": "old-hollis.penny",
       "do": [
@@ -1375,6 +1388,7 @@
        "has:carved-knight",
        "stage:pellas-knight:1"
       ],
+      "mood": "worried",
       "once": true,
       "id": "old-hollis.knight",
       "do": [
@@ -1772,10 +1786,6 @@
        "to": "advance"
       },
       {
-       "note": "I found the shield.",
-       "quest": "lost-things"
-      },
-      {
        "if": "stage:lost-things:2",
        "do": [
         {
@@ -1840,10 +1850,6 @@
        "to": "advance"
       },
       {
-       "note": "I found the draught.",
-       "quest": "lost-things"
-      },
-      {
        "if": "stage:lost-things:2",
        "do": [
         {
@@ -1906,10 +1912,6 @@
       {
        "quest": "lost-things",
        "to": "advance"
-      },
-      {
-       "note": "I found the key.",
-       "quest": "lost-things"
       },
       {
        "if": "stage:lost-things:2",
@@ -2185,6 +2187,24 @@
          "book-hearth"
         ]
        }
+      },
+      {
+       "if": [
+        "seen:book:book-hearth.8",
+        "not:after-book-hearth"
+       ],
+       "do": [
+        {
+         "say": [
+          "Mother's hand. \"For Daveth, every night.\""
+         ],
+         "who": "rowan",
+         "mood": "calm"
+        },
+        {
+         "set-flag": "after-book-hearth"
+        }
+       ]
       }
      ]
     }
@@ -2791,6 +2811,24 @@
          "book-herbs-greenway"
         ]
        }
+      },
+      {
+       "if": [
+        "seen:book:book-night-watch.8",
+        "not:after-book-night-watch"
+       ],
+       "do": [
+        {
+         "say": [
+          "Orwyn's pencil in the margins. \"Always say good evening.\" \"Read them all. Twice.\""
+         ],
+         "who": "rowan",
+         "mood": "calm"
+        },
+        {
+         "set-flag": "after-book-night-watch"
+        }
+       ]
       }
      ]
     }
@@ -2810,6 +2848,42 @@
          "book-dwarven-grammar"
         ]
        }
+      },
+      {
+       "if": [
+        "seen:book:book-wreckers-charts.6",
+        "not:after-book-wreckers-charts"
+       ],
+       "do": [
+        {
+         "say": [
+          "Someone wrote on these charts. \"Pay the harbour-master first.\" And at the empty edge: \"So far.\""
+         ],
+         "who": "rowan",
+         "mood": "calm"
+        },
+        {
+         "set-flag": "after-book-wreckers-charts"
+        }
+       ]
+      },
+      {
+       "if": [
+        "seen:book:book-dwarven-grammar.4",
+        "not:after-book-dwarven-grammar"
+       ],
+       "do": [
+        {
+         "say": [
+          "Orwyn's pencil gives up after one row of runes. \"Got this far.\""
+         ],
+         "who": "rowan",
+         "mood": "calm"
+        },
+        {
+         "set-flag": "after-book-dwarven-grammar"
+        }
+       ]
       }
      ]
     }
@@ -2837,6 +2911,18 @@
    "id": "orwyn-shield",
    "at": "orwyn-house#shield",
    "says": [
+    {
+     "when": "not:done:lost-things",
+     "do": [
+      {
+       "say": [
+        "An empty hook over the desk, and a paler ring on the wall where Orwyn's oak shield always hangs."
+       ],
+       "who": "rowan",
+       "mood": "calm"
+      }
+     ]
+    },
     {
      "do": [
       {
@@ -2972,6 +3058,14 @@
      ]
     }
    ]
+  },
+  {
+   "id": "orwyn-shield-hung",
+   "at": "orwyn-house#shield-hook",
+   "sprite": "maps:orwyn-shield",
+   "show": "done:lost-things",
+   "says": [],
+   "solid": false
   },
   {
    "id": "chapel-altar",
@@ -3375,7 +3469,8 @@
       }
      ]
     }
-   ]
+   ],
+   "solid": false
   },
   {
    "id": "wheat-west",
@@ -3694,6 +3789,24 @@
    ]
   },
   {
+   "id": "ruin-tree",
+   "at": "brindlemere#ruin-tree",
+   "says": [
+    {
+     "do": [
+      {
+       "say": [
+        "A tree has taken the old house for itself. It grows right where the hearth must have been, its roots in the old ashes.",
+        "Somebody cooked for strangers here, once. Now the tree has the warm spot."
+       ],
+       "who": "rowan",
+       "mood": "calm"
+      }
+     ]
+    }
+   ]
+  },
+  {
    "id": "woodpile",
    "at": "brindlemere#woodpile",
    "says": [
@@ -3703,6 +3816,194 @@
        "say": [
         "Split logs, stacked as neat as a wall.",
         "Whoever stacked these had a lot of time on their hands."
+       ],
+       "who": "rowan",
+       "mood": "calm"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "hollis-hearth",
+   "at": "old-hollis-hut#hearth",
+   "says": [
+    {
+     "do": [
+      {
+       "say": [
+        "A low fire, and his clay pipe cooling on the mantel. The whole hut smells of his tobacco."
+       ],
+       "who": "rowan",
+       "mood": "calm"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "hollis-keepsakes",
+   "at": "old-hollis-hut#keepsakes",
+   "says": [
+    {
+     "do": [
+      {
+       "say": [
+        "A dented helmet, a cracked horn, a little carved dragon. He swears every one of them comes from a story.",
+        "He's told me where the helmet came from three times. Three different battles."
+       ],
+       "who": "rowan",
+       "mood": "calm"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "hollis-chair",
+   "at": "old-hollis-hut#chair",
+   "says": [
+    {
+     "do": [
+      {
+       "say": [
+        "His rocking chair, turned to the fire. The cushion has the shape of him in it."
+       ],
+       "who": "rowan",
+       "mood": "calm"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "hollis-bed",
+   "at": "old-hollis-hut#bed",
+   "says": [
+    {
+     "do": [
+      {
+       "say": [
+        "A patchwork quilt, every square a different cloth. Half the village must have given him a scrap."
+       ],
+       "who": "rowan",
+       "mood": "calm"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "hollis-staff",
+   "at": "old-hollis-hut#staff",
+   "says": [
+    {
+     "do": [
+      {
+       "say": [
+        "Walking sticks, and one old staff notched all the way down. A notch for every tale, he says."
+       ],
+       "who": "rowan",
+       "mood": "calm"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "bee-hearth",
+   "at": "beekeeper-cottage#hearth",
+   "says": [
+    {
+     "do": [
+      {
+       "say": [
+        "Wax melting in a pot over the fire. It smells like the chapel at dawn."
+       ],
+       "who": "rowan",
+       "mood": "calm"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "bee-jars",
+   "at": "beekeeper-cottage#jars",
+   "says": [
+    {
+     "do": [
+      {
+       "say": [
+        "Row on row of honey jars, sealed with wax and cloth. The whole wall glows."
+       ],
+       "who": "rowan",
+       "mood": "calm"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "bee-gear",
+   "at": "beekeeper-cottage#gear",
+   "says": [
+    {
+     "do": [
+      {
+       "say": [
+        "A pale veil, a wide straw hat, the smoker. Whoever lives here is out with the hives."
+       ],
+       "who": "rowan",
+       "mood": "calm"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "bee-table",
+   "at": "beekeeper-cottage#table",
+   "says": [
+    {
+     "do": [
+      {
+       "say": [
+        "Honeycomb dripping into a bowl, and bundles of beeswax candles tied with string. Dawn candles, for the chapel."
+       ],
+       "who": "rowan",
+       "mood": "calm"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "bee-skeps",
+   "at": "beekeeper-cottage#skeps",
+   "says": [
+    {
+     "do": [
+      {
+       "say": [
+        "Empty skeps, the old straw hives, stacked and waiting for the spring swarms."
+       ],
+       "who": "rowan",
+       "mood": "calm"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "bee-bed",
+   "at": "beekeeper-cottage#bed",
+   "says": [
+    {
+     "do": [
+      {
+       "say": [
+        "A lavender blanket, and a dried sprig of it on the pillow. Even the bed smells sweet."
        ],
        "who": "rowan",
        "mood": "calm"
@@ -3949,17 +4250,14 @@
   ],
   "p6-night": [
    {
-    "fade": "out"
+    "fade": "out",
+    "ms": 1200
    },
    {
     "loop": "rain"
    },
    {
-    "say": [
-     "Rain on the roof. I'm asleep before I know it."
-    ],
-    "who": "rowan",
-    "mood": "calm"
+    "wait": 900
    },
    {
     "overlay": "storm-vista"
@@ -3979,7 +4277,8 @@
     "pose": "sit"
    },
    {
-    "fade": "in"
+    "fade": "in",
+    "ms": 1200
    },
    {
     "say": [
@@ -4097,21 +4396,6 @@
      ],
      "who": "rowan",
      "mood": "worried"
-    }
-   ]
-  },
-  {
-   "id": "p4-fits",
-   "on": "wear",
-   "items": [
-    "rapier",
-    "leather-armor",
-    "shield"
-   ],
-   "once": true,
-   "do": [
-    {
-     "hint": "It fits. Almost."
     }
    ]
   },
@@ -4318,7 +4602,7 @@
    "name": "The Wooden Knight",
    "kind": "side",
    "chapter": "P",
-   "giver": "pella-thrushcombe"
+   "giver": "rowan"
   }
  },
  "journal": [
@@ -4365,6 +4649,54 @@
    "text": "The brass key opens my father's chest, the one by my bed. Orwyn says it is time."
   },
   {
+   "when": [
+    "stage:lost-things:3",
+    "not:used:oak-shield"
+   ],
+   "quest": "lost-things",
+   "text": "I have the moonpetal draught and my father's brass key. Only Orwyn's oak shield is still missing; the wind could have carried it anywhere near the water."
+  },
+  {
+   "when": [
+    "stage:lost-things:3",
+    "not:used:moonpetal-bottle"
+   ],
+   "quest": "lost-things",
+   "text": "I have the oak shield and my father's brass key. Only Orwyn's moonpetal draught is still missing, somewhere in the grass."
+  },
+  {
+   "when": [
+    "stage:lost-things:3",
+    "not:used:brass-key-nest"
+   ],
+   "quest": "lost-things",
+   "text": "The shield and the draught are found. Only the little brass key is still missing, and it matters most: it was my father's."
+  },
+  {
+   "when": [
+    "stage:lost-things:2",
+    "used:brass-key-nest"
+   ],
+   "quest": "lost-things",
+   "text": "I have the little brass key, my father's key, back from a magpie's nest. Orwyn's oak shield and his moonpetal draught are still out there."
+  },
+  {
+   "when": [
+    "stage:lost-things:2",
+    "used:moonpetal-bottle"
+   ],
+   "quest": "lost-things",
+   "text": "I have Orwyn's moonpetal draught, out of the long grass. His oak shield and the little brass key are still lost somewhere in the village, and the key was my father's."
+  },
+  {
+   "when": [
+    "stage:lost-things:2",
+    "used:oak-shield"
+   ],
+   "quest": "lost-things",
+   "text": "Orwyn's oak shield is back in my hands; the wind had dropped it in the reeds. His moonpetal draught and the little brass key are still out there somewhere, and the key was my father's."
+  },
+  {
    "when": "stage:lost-things:4",
    "quest": "lost-things",
    "text": "I have all three of Orwyn's things. He is waiting by the pond."
@@ -4396,7 +4728,7 @@
    "exit": "east",
    "to": "thornwood#west",
    "block": "east-gate",
-   "until": "stage:the-restless-crypt:1-5",
+   "until": "chapter-1",
    "line": "Hmm... the Thornwood road. Brother Tobin's graveyard is in there, and the old crypt. Not a place to wander on my own.",
    "who": "rowan",
    "mood": "calm"
@@ -4417,10 +4749,16 @@
   {
    "map": "brindlemere",
    "exit": "north",
-   "until": "chapter-2",
+   "until": "chapter-1-done",
    "line": "The north road. Father took this way, two winters ago. Days of walking, and I've nothing packed.",
    "who": "rowan",
    "mood": "calm"
+  },
+  {
+   "map": "brindlemere",
+   "exit": "north",
+   "until": "chapter-2",
+   "line": "The farm road up to Larkspur Fields. Wheat and windmills, and nothing I'm needed for."
   },
   {
    "map": "brindlemere",
@@ -4437,12 +4775,6 @@
    "line": "The coast road. Wreckers out that way, Pella says. And I'd never be back before dark.",
    "who": "rowan",
    "mood": "calm"
-  },
-  {
-   "map": "brindlemere",
-   "exit": "east",
-   "until": "chapter-2",
-   "line": "The road to Thornwood: Chapter 1. It is still being written, so for now the Prologue ends here."
   }
  ],
  "locks": [
@@ -4459,6 +4791,16 @@
   "*": {
    "line": {
     "new": "Nobody home."
+   }
+  },
+  "brindlemere#barn": {
+   "line": {
+    "new": "Barred from the inside. Only hay and the farm cats in there."
+   }
+  },
+  "brindlemere#watermill": {
+   "line": {
+    "new": "Locked. Behind it, the millstones grind away."
    }
   }
  },
@@ -4524,7 +4866,7 @@
   },
   {
    "map": "kettle-cellar",
-   "music": "if-my-complaints"
+   "music": "ghost-processional"
   },
   {
    "map": "chapel",
@@ -4536,29 +4878,40 @@
   },
   {
    "map": "orwyn-house",
-   "music": "classical-medieval-song"
+   "music": "suonatore-di-liuto"
+  },
+  {
+   "map": "old-hollis-hut",
+   "music": "suonatore-di-liuto"
+  },
+  {
+   "map": "beekeeper-cottage",
+   "music": "suonatore-di-liuto"
   },
   {
    "map": "maren-cottage",
-   "music": "minstrel-guild"
+   "music": "suonatore-di-liuto"
   },
   {
    "map": "fenn-store",
-   "music": "minstrel-dance"
+   "music": "pippin-the-hunchback"
   }
  ],
  "spoken": {
   "orwyn": {
    "hello": "Rowan, lad.",
-   "again": "Yes, lad?"
+   "again": "Yes, lad?",
+   "help": "Rowan, a hand?"
   },
   "elder-maren": {
    "hello": "Child.",
-   "again": "You again?"
+   "again": "You again?",
+   "help": "Rowan, I need you."
   },
   "pella-thrushcombe": {
    "hello": "Hello, trouble.",
-   "again": "Missed me?"
+   "again": "Missed me?",
+   "help": "Rowan, help me!"
   },
   "mabel-fenn": {
    "hello": "Hello, love!",
@@ -4578,7 +4931,7 @@
     910,
     158
    ],
-   "when": "stage:the-restless-crypt:1-5"
+   "when": "chapter-1"
   }
  ],
  "encounters": [
@@ -5021,19 +5374,96 @@
      "title": "Why We Bury Our Dead",
      "paras": [
       "Mother Hesk keeps the hearth, the harvest, and the dead laid to rest. A body given to the earth with the right words sleeps; a body left without them wanders. That is why the priests of Hesk keep the graveyards, and why to wake the dead is the worst thing a person can do."
-     ]
+     ],
+     "pic": {
+      "src": "assets/books/hearth-graves.png",
+      "w": 127,
+      "h": 180
+     }
     },
     {
      "title": "The Day of the Dead",
      "paras": [
       "In autumn, when the harvest is in, every village lights a candle for its dead. In Brindlemere the candles are set along the pond, and the children are told to be quiet and not to laugh. They laugh anyway. Mother Hesk does not mind."
-     ]
+     ],
+     "pic": {
+      "src": "assets/books/hearth-candles.png",
+      "w": 131,
+      "h": 180
+     }
     },
     {
      "title": "The Bell of Thornwood",
      "paras": [
       "In the old graveyard of Thornwood hangs a bell that came out of a great burning long ago. Once a year, on the Day of the Dead, its keeper rings it at dusk, so that those who died in the fire stay asleep."
-     ]
+     ],
+     "pic": {
+      "src": "assets/books/hearth-bell.png",
+      "w": 132,
+      "h": 180
+     }
+    },
+    {
+     "title": "The Fire on the Hearth",
+     "paras": [
+      "A house is as old as its fire. Bank it with ash at night, and wake it from the same coals in the morning. A fire that goes out is a house that has forgotten something.",
+      "When a family moves, the mother carries a live coal to the new hearth in a clay pot. Only then is it a home and not a house."
+     ],
+     "pic": {
+      "src": "assets/books/hearth-fire.png",
+      "w": 130,
+      "h": 180
+     }
+    },
+    {
+     "title": "The Harvest Home",
+     "paras": [
+      "When the last cart comes in, the last sheaf is not threshed. It is plaited into a little straw woman and hung over the hearth for the winter.",
+      "In spring she is taken down and ploughed back into the first furrow, so the field remembers what it gave."
+     ],
+     "pic": {
+      "src": "assets/books/hearth-straw-woman.png",
+      "w": 130,
+      "h": 180
+     }
+    },
+    {
+     "title": "The Right Words",
+     "paras": [
+      "These are the words for the dead: \"Sleep, and be kept. The hearth remembers you.\"",
+      "A priest should say them if one is near. If none is near, anyone may, and should. It is better said badly by a stranger than not said at all."
+     ],
+     "pic": {
+      "src": "assets/books/hearth-right-words.png",
+      "w": 130,
+      "h": 180
+     }
+    },
+    {
+     "title": "What the Hearth Asks",
+     "paras": [
+      "Feed a guest before you ask their name.",
+      "Do not let the sun set on a quarrel under one roof.",
+      "Bread is broken, never cut, at a table with an empty chair.",
+      "What you take from the field, you owe back to it. What you take from the dead, you owe twice."
+     ],
+     "pic": {
+      "src": "assets/books/hearth-bread.png",
+      "w": 133,
+      "h": 180
+     }
+    },
+    {
+     "title": "For the One Who Is Away",
+     "paras": [
+      "When someone in the house is on the road, set a bowl for them on the shelf each night, and a little of the supper in it.",
+      "In the morning it goes to the birds. It is not for the one who is away. It is so the house does not get used to one fewer."
+     ],
+     "pic": {
+      "src": "assets/books/hearth-bowl.png",
+      "w": 140,
+      "h": 179
+     }
     }
    ]
   },
@@ -5048,7 +5478,11 @@
       "The gate shuts at dusk. A watchman's first duty is the lamp above it; his second is to know every face that passes under it.",
       "The town has a saying, and the book prints it on its first page: Highmarrow forgets nothing, and forgives less."
      ],
-     "pic": null
+     "pic": {
+      "src": "assets/books/watch-road-up.png",
+      "w": 131,
+      "h": 180
+     }
     },
     {
      "title": "The Library Gate",
@@ -5057,7 +5491,11 @@
       "No lamp burns inside but the reader's own, and no book leaves without the Loremistress's mark.",
       "A good library watchman learns to read upside down across a desk. A bad one falls asleep in the histories."
      ],
-     "pic": null
+     "pic": {
+      "src": "assets/books/watch-library-gate.png",
+      "w": 131,
+      "h": 180
+     }
     },
     {
      "title": "The Night of Ash",
@@ -5065,7 +5503,11 @@
       "Once a year, on the Night of Ash, the watch stands bareheaded at the gate from midnight to dawn, and no one is let in or out.",
       "Every watchman knows why, and leaves it there."
      ],
-     "pic": null
+     "pic": {
+      "src": "assets/books/watch-night-of-ash.png",
+      "w": 132,
+      "h": 180
+     }
     },
     {
      "title": "The Watch Roll",
@@ -5085,25 +5527,35 @@
       "The gate lamp is filled at dusk and at midnight, and never left to gutter. A dark gate is an open gate.",
       "A watchman carries his own flint. Borrowing one is a fine of a day's pay; losing one, two."
      ],
-     "pic": null
+     "pic": {
+      "src": "assets/books/watch-lamp-oil.png",
+      "w": 126,
+      "h": 180
+     }
     },
     {
      "title": "Faces at the Gate",
      "paras": [
       "Look at the boots, then the hands. A carter's boots are mud to the ankle; a carter with clean boots is not a carter.",
-      "Soft hands on a woodcutter, a farmer who cannot name his village, a pilgrim in a hurry: write them down, and say good evening.",
-      "In the margin, in pencil: Always say good evening."
+      "Soft hands on a woodcutter, a farmer who cannot name his village, a pilgrim in a hurry: write them down, and say good evening."
      ],
-     "pic": null
+     "pic": {
+      "src": "assets/books/watch-faces.png",
+      "w": 130,
+      "h": 180
+     }
     },
     {
      "title": "The Quiet Post",
      "paras": [
       "The library gate is the quietest post in Highmarrow. Most men ask to be moved within the year.",
-      "The ones who stay learn to hear the building: the stove ticking as it cools, mice in the map room, a page turning where no reader is.",
-      "In the margin, in pencil: Read them all. Twice."
+      "The ones who stay learn to hear the building: the stove ticking as it cools, mice in the map room, a page turning where no reader is."
      ],
-     "pic": null
+     "pic": {
+      "src": "assets/books/watch-quiet-post.png",
+      "w": 133,
+      "h": 180
+     }
     },
     {
      "title": "The Last Watch",
@@ -5126,7 +5578,7 @@
     {
      "title": "Moonpetal",
      "paras": [
-      "A small white flower that opens only under a full moon, on the edge of still water. The fen-folk say it is Ysolde's.",
+      "A small white flower that opens at night, and widest under a full moon, on the edge of still water. The fen-folk say it is Ysolde's.",
       "Steeped in clean water it makes a draught for fever and for wounds. Keep it dark, keep it cool, and keep it for the day you need it."
      ],
      "pic": {
@@ -5222,8 +5674,7 @@
     {
      "title": "Saltmere Harbour",
      "paras": [
-      "Everything that comes by sea passes Saltmere's counting-house. The Combine counts every ship, every crate and every coin.",
-      "A note in a careful hand: pay the harbour-master first."
+      "Everything that comes by sea passes Saltmere's counting-house. The Combine counts every ship, every crate and every coin."
      ],
      "pic": {
       "src": "assets/books/saltmere-harbour.png",
@@ -5280,7 +5731,7 @@
     {
      "title": "The Open Sea",
      "paras": [
-      "Beyond this line the chart has nothing. A navigator's hand has added: so far."
+      "Beyond this line the chart has nothing."
      ],
      "pic": {
       "src": "assets/books/the-open-sea.png",
@@ -5300,7 +5751,11 @@
       "The first words a traveller learns at Karn Doruhl are the greeting: May your forge stay hot.",
       "The answer is: And your debts be few. To answer anything else, the grammar warns, is to be remembered."
      ],
-     "pic": null
+     "pic": {
+      "src": "assets/books/dwarf-greeting.png",
+      "w": 131,
+      "h": 180
+     }
     },
     {
      "title": "Numbers",
@@ -5308,7 +5763,11 @@
       "The dwarves count in twelves, on the joints of their fingers. A dwarf counts his debts before he counts his sheep.",
       "There are eleven words for owing, sorted by how long ago."
      ],
-     "pic": null
+     "pic": {
+      "src": "assets/books/dwarf-numbers.png",
+      "w": 128,
+      "h": 180
+     }
     },
     {
      "title": "The Word for Paid",
@@ -5316,13 +5775,16 @@
       "The grammar lists no word for paid. The nearest, the author writes, means not yet.",
       "He adds that he asked about this in the market hall at Karn Doruhl, and was not answered."
      ],
-     "pic": null
+     "pic": {
+      "src": "assets/books/dwarf-paid.png",
+      "w": 140,
+      "h": 178
+     }
     },
     {
      "title": "The Runes",
      "paras": [
-      "Four rows of runes, each with its sound pencilled beside it. The pencil stops after the first row.",
-      "Under the chart, in pencil: Got this far."
+      "Four rows of runes, each with its sound pencilled beside it."
      ],
      "pic": {
       "src": "assets/books/the-runes.png",

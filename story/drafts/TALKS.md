@@ -219,6 +219,7 @@ On every talk with answers (29 Nov: the morning talk has the store now, and B ta
 - in: replies
 - ask: Whose face is on this?
 - when: has:thornreach-penny
+- mood: happy
 - gets: xp 10
 > Give it here. Ha! A Thornreach penny. See the three towers on the back? That's the old capital. Burned the night the sky went black, three hundred years gone. The ones who got out came down this road.
 > Paid for their bread with pennies like this one. Some of that bread was never paid for at all, mind. Keep it. Mabel will give you a couple of coins for it, the old magpie.
@@ -238,6 +239,7 @@ Asking around (the author, 29 Nov: "he finds it random ... and then asking aroun
 - in: replies
 - ask: Know who carved this?
 - when: has:carved-knight stage:pellas-knight:1
+- mood: worried
 - quest: pellas-knight advance
 > Let's see. A lady knight, braid and all. Only one woman in this village carved like that, and she's gone now. Ask her granddaughter at the Kettle.
 

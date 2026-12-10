@@ -6,10 +6,30 @@
 // and in a story fight the hero cannot die (his HP is set very high before the first blow). The foe keeps its own numbers and
 // falls to real blows; whether a real hero can win that fight is balance.mjs's question, not this file's.
 import { sleep } from './lib/harness.mjs';
+import { bossesV2 } from './ui.mjs';
 
 const squash = (s) => String(s).toLowerCase().replace(/[^a-z0-9]/g, '');
 const words = (s) => String(s).trim().split(/\s+/).filter(Boolean).length;
 const END = '/^\\s*THE END\\s*$/';
+
+/** v2 (re-pointed, Chapter 1 5 Dec): every story boss (a `battle` with boss: true) speaks before the first blow: a line of his
+ *  comes before the battle: any line in its own `do` (a mute boss, the Gate Warden, is told by Rowan's look), or the boss's own
+ *  (`who` = the battle's monster id) in an `enter` trigger of his map at his stage (the Gravecaller's two lines on entering the Bell Chamber) */
+function bossIntroV2(t, D) {
+  const bosses = bossesV2(D); t.must(bosses.length > 0, 'no story boss in the packs');
+  const said = (list, who) => JSON.stringify(list || []).includes('"say"') && (who == null || JSON.stringify(list).includes(`"who":"${who}"`));
+  const bad = [];
+  for (const b of bosses) {
+    const th = Object.values(D.packs).flatMap((pk) => pk.things || []).find((x) => x.id === b.id);
+    const own = (th.says || []).some((s) => { const i = (s.do || []).findIndex((c) => c && c.battle); return i > 0 && said(s.do.slice(0, i), null); });   // anyone's line: a mute boss is told by Rowan's look (the Gate Warden)
+    const st = [].concat(b.when || []).find((w) => /^stage:/.test(w));
+    const onMap = Object.values(D.packs).flatMap((pk) => pk.triggers || []).some((tr) => tr.on === 'enter' && tr.map === b.at.map
+      && (!st || [].concat(tr.when || []).includes(st)) && said(tr.do, b.battle));
+    if (!own && !onMap) bad.push(`${b.as} (${b.id} on ${b.at.map})`);
+  }
+  t.must(!bad.length, `these bosses fight without a word first: ${bad.join(', ')}`);
+  return `${bosses.length} boss(es) speak before the fight: ${bosses.map((b) => b.as).join(', ')}`;
+}
 
 export default function (suite, ctx) {
   const D = ctx.data, W = D.world, main = W.quests.main, side = W.quests.side;
@@ -148,6 +168,7 @@ export default function (suite, ctx) {
   }, { browser: false });
 
   suite.test('story.boss.intro', 'bosses speak BEFORE the fight: the last boss has `intro` pages in the data, and every `intro` is shown before the first blow', (t) => {
+    if (ctx.v2) return bossIntroV2(t, ctx.data);
     const fights = S.bosses.filter((x) => x.kind === 'main'); t.must(fights.length > 0, 'no boss was fought in this run (run the story tests with it)');
     const fin = main[main.length - 1].steps.find((s) => s.type === 'defeat');
     t.must(fin && (fin.intro || []).length, `the last boss (${fin ? fin.as : '?'}) has no \`intro\` pages: his challenge is in \`pages\`, which the game shows after he is defeated`);

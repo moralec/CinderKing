@@ -1,0 +1,162 @@
+{
+ "id": "tobin-lodge",
+ "name": "Brother Tobin's lodge",
+ "size": [
+  10,
+  9
+ ],
+ "anchor": "machine:out/rowan-house/p03/result.png",
+ "anchor_what": "Rowan's house as the game paints it (the approved room style)",
+ "room": "the inside of a gravekeeper-priest's one-room stone lodge at the edge of an old forest graveyard in medieval England: rough grey stone walls, a low beamed ceiling, a worn flagstone floor, a small peat fire, plain and poor but tidy, quiet and a little sad",
+ "walls": {
+  "top": "#a8a090",
+  "face": "#8a8478",
+  "side": "#a8a090",
+  "floor": "#7a7064"
+ },
+ "door": {
+  "at": [
+   5,
+   8
+  ],
+  "out": [
+   5,
+   7
+  ]
+ },
+ "blocks": [
+  {
+   "id": "hearth",
+   "cells": [
+    1,
+    0,
+    2,
+    1
+   ],
+   "col": "#c06020",
+   "solid": true,
+   "what": "a small stone fireplace in the top wall with a low peat fire and an iron pot"
+  },
+  {
+   "id": "shelf",
+   "cells": [
+    4,
+    0,
+    6,
+    1
+   ],
+   "col": "#a06030",
+   "solid": true,
+   "what": "a plank shelf on the wall with clay jars, a few old books and a bundle of candles"
+  },
+  {
+   "id": "shrine",
+   "cells": [
+    8,
+    0,
+    8,
+    1
+   ],
+   "col": "#d8c060",
+   "solid": true,
+   "what": "a small wall shrine of a harvest goddess: a sheaf of wheat tied with red string and a little clay lamp"
+  },
+  {
+   "id": "cot",
+   "cells": [
+    8,
+    3,
+    8,
+    5
+   ],
+   "col": "#b8a070",
+   "solid": true,
+   "what": "a narrow wooden cot with a grey wool blanket, along the right wall"
+  },
+  {
+   "id": "table",
+   "cells": [
+    3,
+    4,
+    5,
+    5
+   ],
+   "col": "#4a2c18",
+   "solid": true,
+   "what": "a rough wooden table with a big open ledger book and a candle stub on it"
+  },
+  {
+   "id": "stool",
+   "cells": [
+    4,
+    6,
+    4,
+    6
+   ],
+   "col": "#b07840",
+   "solid": true,
+   "what": "a three-legged wooden stool"
+  },
+  {
+   "id": "spades",
+   "cells": [
+    1,
+    4,
+    1,
+    6
+   ],
+   "col": "#808080",
+   "solid": true,
+   "what": "two gravedigger's spades and a pick leaning against the left wall"
+  }
+ ],
+ "marks": {
+  "run": "out/tobin-lodge/p01",
+  "rows": [
+   "TTTTTTTTTT",
+   "TTTTTTTTTT",
+   "TTTTTTTTTT",
+   "TTT....TTT",
+   "TT..TTTTTT",
+   "TT..TTTTTT",
+   "TT..T....T",
+   "T........T",
+   "TTTT.TTTTT"
+  ],
+  "door": [
+   4,
+   8
+  ],
+  "arrival": [
+   4,
+   7
+  ],
+  "counters": [],
+  "over": [],
+  "spots": {
+   "tobin": [
+    7,
+    6
+   ],
+   "ledger": [
+    4,
+    4
+   ],
+   "hearth": [
+    2,
+    3
+   ],
+   "shelf": [
+    5,
+    2
+   ],
+   "spades": [
+    1,
+    5
+   ],
+   "cot": [8, 5]
+  },
+  "note": "Marked from p01 (5 Dec): wall rows 0-2; hearth 1..3 x 3; table 4..6 x 4..5; stool 4,6; spades 1,4..6; cot 7..8 x 3..5; door 4,8 entered from 4,7. The shrine (8,1-2) sits above the cot, out of reach: look lines on the shelf and ledger instead.",
+  "status": "Chapter 1, marked 5 Dec; awaiting the author's check (story/CHAPTER-1-STEPS.md A12)."
+ }
+}

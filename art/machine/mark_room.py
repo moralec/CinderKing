@@ -22,7 +22,18 @@ TO = {'rowan-house': {'door': 'brindlemere#rowan'},
       'kettle-cellar': {'door': 'brass-kettle#stairs', 'door-east': 'brass-kettle#stairs'},
       'maren-cottage': {'door': 'brindlemere#maren'},
       'orwyn-house': {'door': 'brindlemere#orwyn'},
-      'chapel': {'door': 'brindlemere#chapel'}}
+      'chapel': {'door': 'brindlemere#chapel'},
+      # Chapter 1 (5 Dec)
+      'tobin-lodge': {'door': 'thornwood#lodge'},
+      'hale-hut': {'door': 'thornwood#hut'},   # play notes 9 Dec #10
+      'old-hollis-hut': {'door': 'brindlemere#hollis'},   # 10 Dec: Brindlemere's doors with no inside
+      'beekeeper-cottage': {'door': 'brindlemere#beekeeper'},
+      'thornwood': {'lodge': 'tobin-lodge#door', 'crypt': 'crypt-f1#stairs-up', 'hut': 'hale-hut#door'},   # road-west leads by a story gate (E2)
+      'crypt-f1': {'stairs-up': 'thornwood#crypt', 'stairs-up-2': 'thornwood#crypt',
+                   'stairs-down': 'catacombs#up', 'stairs-down-2': 'catacombs#up'},
+      'crypt-f2': {'stairs-up': 'catacombs#down', 'stairs-up-2': 'catacombs#down'},
+      'catacombs': {'up': 'crypt-f1#stairs-down', 'up-2': 'crypt-f1#stairs-down',
+                    'down': 'crypt-f2#stairs-up', 'down-2': 'crypt-f2#stairs-up'}}
 
 
 def main():
@@ -71,6 +82,16 @@ def main():
               'id': rid, 'name': spec['name'], 'to': TO[rid]}
     if m.get('doors'): places['doors'] = m['doors']
     places['spots'] = m['spots']
+    if m.get('ways'): places['ways'] = m['ways']           # a door's or block's own until and shut (export_tmj.py, 5 Dec)
+    if m.get('exits'):   # an outdoor area (Thornwood, 5 Dec): exits and doors go in layers.json, as the outdoor runs give them
+        json.dump({'exits': m['exits'], 'doors': {n: d['at'] for n, d in m.get('doors', {}).items()},
+                   'access': {n: d['out'] for n, d in m.get('doors', {}).items()}},
+                  open(os.path.join(run, 'layers.json'), 'w'), indent=1)
+        places.pop('doors', None)
+    if m.get('zones'): places['zones'] = m['zones']          # named encounter zones (the Catacombs, 5 Dec)
+    if m.get('block'):                                       # one named block over drawn cells (the iron gate, 5 Dec)
+        places['block'] = m['block']['name']
+        json.dump({'gate blocking cells': m['block']['cells']}, open(os.path.join(run, 'check-layers.json'), 'w'), indent=1)
     if m.get('counters'):
         places['counters'] = m['counters']
         places['counters_note'] = ('counter cells (solid): A facing one talks to the person on its far side, across one or two '

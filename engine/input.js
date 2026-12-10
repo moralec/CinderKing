@@ -1,11 +1,11 @@
 // input.js part 1+2: the stack of modes, keys, and held-arrow repeat (page D35).
 // No imports; config is passed in. Works in Node with no window.
 
-/** Seven valid action names the game recognises. */
-const ACTIONS = ['up', 'down', 'left', 'right', 'a', 'b', 'start'];
+/** The action names the game recognises: the seven of D35, `map` (design map-screen: the map on X) and `y` (held: run). */
+const ACTIONS = ['up', 'down', 'left', 'right', 'a', 'b', 'start', 'map', 'y'];
 
 /** Non-direction actions that never repeat when held. */
-const NO_REPEAT = new Set(['a', 'b', 'start']);
+const NO_REPEAT = new Set(['a', 'b', 'start', 'map', 'y']);
 
 /**
  * createInput(config) — returns the input API object.
@@ -15,7 +15,7 @@ export function createInput(config) {
   const stack = [];
 
   // Part 2: key event tracking for held-arrow repeat.
-  // Maps action (up/down/left/right) -> { downTime, active, src }: src 'key' or 'pad', so leaving the window lets go of the keys
+  // Maps action (up/down/left/right) -> { downTime, active, src }: src 'key', 'pad' or 'touch', so leaving the window lets go of the keys
   // only (the pad is read fresh every frame), and a key's keyup does not end a direction the pad pressed last.
   const held = {};
 
@@ -109,13 +109,13 @@ export function createInput(config) {
     // A key let go while the window is not in front sends no keyup (alt-tab, a click elsewhere, a system dialog), and the held
     // arrow would then repeat for ever; so leaving the window lets go of every key.
     window.addEventListener('blur', () => {
-      release('key');
+      release('key'); touchClear();
       for (const k of Object.keys(keyCodes)) keyCodes[k].clear();
     });
     if (typeof document !== 'undefined') {
       document.addEventListener('visibilitychange', () => {
         if (document.hidden) {
-          release('key');
+          release('key'); touchClear();
           for (const k of Object.keys(keyCodes)) keyCodes[k].clear();
         }
       });
@@ -191,7 +191,7 @@ export function createInput(config) {
     }
   }
 
-  /** down(action) — is this action held now? True while a game key of that action is down
+  /** down(action) — is this action held now? True while a game key of that action is down, a touch control holds it,
    *  or while the pad holds it (in padDown since the last poll()); else false.
    *  Throws for an action not in ACTIONS. */
   function down(action) {
@@ -199,9 +199,36 @@ export function createInput(config) {
       throw new Error('unknown action: "' + action + '"');
     }
     if (keyCodes[action] && keyCodes[action].size > 0) return true;
+    if (touchSet.has(action)) return true;
     return padDown.has(action);
   }
 
-  const api = {push, pop, top, press, poll, down, onPad: null};
+  // Part 4: the touch controls on a phone (touch.js) press and let go through these, as a third source beside the keys and the pad:
+  // a held direction repeats and down('y') is true while the thumb stays on Y.
+  const touchSet = new Set();
+
+  /** touchDown(action) — a touch control went down. A touch is a gesture to the browser, but onPad is told too (audio resume). */
+  function touchDown(action) {
+    if (!ACTIONS.includes(action)) throw new Error('unknown action: "' + action + '"');
+    if (touchSet.has(action)) return;
+    touchSet.add(action);
+    if (typeof api.onPad === 'function') { try { api.onPad(); } catch (e) { /* never stops a press */ } }
+    press(action);
+    if (!NO_REPEAT.has(action)) hold(action, performance.now(), 'touch');
+  }
+
+  /** touchUp(action) — a touch control was let go; letting go of one that is not down does nothing. */
+  function touchUp(action) {
+    if (!touchSet.delete(action)) return;
+    release('touch', action);
+  }
+
+  /** touchClear() — let go of every touch control (the page hidden, the touch cancelled). */
+  function touchClear() {
+    touchSet.clear();
+    release('touch');
+  }
+
+  const api = {push, pop, top, press, poll, down, touchDown, touchUp, touchClear, onPad: null};
   return api;
 }

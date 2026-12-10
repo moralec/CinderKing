@@ -1,0 +1,887 @@
+// systems/arena.js — the arena's screen (design action-battle, piece 5; card V2AS). core/arena.js keeps the rules and the state;
+// this file builds its input from the game's data, draws the fight, turns the frames' time into fixed steps of 1/60 s, reads the
+// keys and draws what each step's events say. The engine names no foe or place: every number and picture is in the game folder
+// (battle.json arena and moves, backdrops.json arenas, layouts.json arena, texts.json battle).
+// What it copies: Solarus's hero and enemy states (free, sword swinging; walk to the hero, attack, recover) as core/arena.js
+// already does; nothing of Solarus's or Tuxemon's code (both GPLv3; the engine is MIT).
+import { newArena, step, canPause, BODY, HOLD } from '../core/arena.js';
+import { knobs, foeMoves, heroMoves } from '../core/arena-stats.js';
+import { outfit } from '../core/hero.js';
+import { remove } from '../core/bag.js';
+import { potionList } from './battle.js';
+import { rows as wrap } from '../core/textfit.js';
+
+// Time is kept in sixtieths of a microsecond, so one step (1/60 s) is a whole 1 000 000 and frames of 1/60 s and 1/30 s are whole
+// numbers of steps (in whole microseconds a 1/30 s frame, 33 333, falls short of two steps). At most 4 steps run in one frame (a long
+// frame, a stall); the time beyond them is dropped, so the fight never races to catch up.
+const STEP_UNITS = 1000000;
+const MAX_STEPS = 4;
+const SHOW = 7;          // the last steps of a hold (a.hold from 7 down to 1) show the real d20 and the word
+const WALK_EVERY = 8;    // steps between two walk frames
+const BOB_EVERY = 15;    // steps between the two heights of a still portrait
+const RECOIL = 15;       // steps the foe shows its recoil frames after its lunge (0.25 s; addendum C)
+const WIND = 0.4;        // the part of Rowan's swing that shows his wind-up frames (addendum C)
+
+/**
+ * The newArena input for a fight, from the game's data (design action-battle, piece 5). Pure.
+ * spec: {foeId, foe (the SRD monster), hero: {hp, maxHp, ac, attack, damage}, dice, boss, backdrop}.
+ * Rowan takes battle.json arena.round; the foe's moves are moves.default with moves[foeId] over it, field by field, without
+ * `frames` and `lunge`; the picture is arenas.bosses[foeId], else arenas[backdrop], else arenas.default.
+ * Addendum C: the foe's lunge shape {arc, lift} (moves lunge, each 0 when left out) and Rowan's frames (arena.hero.frames, else
+ * null) go to the drawing, not to the rules.
+ * The foe's pace (addendum B): its own moves round when set; else arena.round x Rowan's feet / the foe's fastest SRD speed, when
+ * both are known (Rowan's feet: spec.hero.feet, else arena.hero.feet); else arena.round. arena.space goes to the rules, and
+ * arena.hold (addendum D, seconds) as steps, never fewer than HOLD.
+ * @returns {{input: object, picture: string, frames: object|null, lunge: {arc: number, lift: number}, heroFrames: object|null}}
+ */
+export function arenaInput(content, spec, hero) {
+  const A = content.battle.arena, M = content.battle.moves || {}, AR = content.backdrops.arenas;
+  if (!A || !AR || !AR.default) {
+    throw new Error('no arena data: battle.json arena, backdrops.json arenas.default');
+  }
+  // addendum G: the numbers from the D&D stats (core/arena-stats.js, knobs battle.json arena.from_stats); a number written in
+  // battle.json (moves.default, moves.<foe>, arena.hero, arena.dodge) wins over the rule
+  const K = knobs(A.from_stats);
+  const { frames, lunge, ...set } = { ...(M.default || {}), ...(M[spec.foeId] || {}) };
+  const moves = { ...(spec.foe && spec.foe.abilities ? foeMoves(spec.foe, K) : {}), ...set };
+  const { frames: heroFrames, ...heroSet } = A.hero;
+  const feet = (spec.hero && spec.hero.feet) || A.hero.feet || (content.game && content.game.start && content.game.start.hero && content.game.start.hero.speed);
+  const mine = hero && hero.stats && feet ? heroMoves(hero, content.items || {}, feet, K) : null;
+  const sp = spec.foe && spec.foe.speed ? Math.max(0, ...Object.values(spec.foe.speed).filter((v) => Number.isFinite(v))) : 0;
+  const round = moves.round !== undefined ? moves.round : feet && sp > 0 ? A.round * feet / sp : A.round;
+  const own = (k) => k && k !== 'bosses' && k !== 'note' && AR[k] ? AR[k] : null;
+  const picture = (AR.bosses && AR.bosses[spec.foeId]) || own(spec.backdrop) || AR.default;
+  const input = {
+    room: { ...A.room },
+    hero: { ...spec.hero, moves: { ...(mine ? { speed: mine.speed, reach: mine.reach } : {}), ...heroSet, round: A.round } },
+    foe: { hp: spec.foe.hp, ac: spec.foe.ac, attacks: spec.foe.attacks, moves: { ...moves, round } },
+    dice: spec.dice,
+    boss: !!spec.boss,
+  };
+  if (A.flee !== undefined) input.flee = A.flee;
+  if (A.space !== undefined) input.space = A.space;
+  // the roll's hold (addendum D): battle.json arena.hold, seconds, as steps; never shorter than the rules' own HOLD
+  if (A.hold !== undefined) input.hold = Math.max(HOLD, Math.round(A.hold * 60));
+  // the dodge roll (addendum F): battle.json arena.dodge {px, time, wait}; left out, Y does nothing
+  if (A.dodge !== undefined) input.dodge = { ...A.dodge };
+  else if (mine) input.dodge = { ...mine.dodge };
+  const shape = { arc: (lunge && lunge.arc) || 0, lift: (lunge && lunge.lift) || 0 };
+  return { input, picture: picture.picture, frames: frames || null, lunge: shape, heroFrames: heroFrames || null };
+}
+
+/**
+ * createArena(engine) -> {open(spec), update(ms), stepN(n, keys), view(), winNow(), reward(gains), close()}
+ * open(spec): draws the fight and resolves with 'won', 'lost' or 'fled' when it is over (the screen stays until close()).
+ * update(ms): every frame (main.js), the frame's time: the steps it holds, at most 4. stepN(n, keys): the test hook's stepping.
+ * B opens the options (Item, and Run unless the foe is a boss) when core/arena.js canPause says so; the fight waits while they are
+ * open (design action-battle, "The B menu", step 963). winNow(): a test set-up, the foe falls at once.
+ * reward(gains) (addendum D): the win's show, after open() resolved 'won', before close(); see reward below.
+ */
+export function createArena(engine) {
+  const content = engine.content, cast = content.cast, L = content.layouts.arena, T = content.texts.battle;
+  const parts = engine.pages.parts;
+  let a = null, done = null, frames = null, foeSize = null, portrait = null;
+  let h = {};             // the handles
+  let log = [], lastRoll = null;
+  let units = 0, press = false, pressY = false, manual = false;
+  let die = null;         // {e: the roll, text: its word, face and label: the two texts}; shown while the roll's hold lasts
+  let floats = [];        // {handle, left, x, y}
+  let drops = [];         // the damage numbers at the panels (layouts.arena.dmg): {parts: [{h, x, y}], left, life}
+  let drinking = false, moved = 0, last = null;
+  let dice = null;        // the fight's own dice (the spec's): a draught's heal is rolled on them
+  let pending = {};       // a drink (its heal) or a run chosen in the B menu, for the next step that runs
+  let menu = null;        // the B menu while it is open: {panel, list, rows, potions: null | {list, ids}, note, dim, bar}
+                          // (addendum E: bar null | {ids, index, top, g: handles, pics: icons, n: draw number})
+  let helping = false;    // the (i) help is open: nothing steps
+  let foeName = '';       // the foe's name, for its panel
+  let heroFrames = null;  // addendum C: Rowan's fight frames (battle.json arena.hero.frames), else his overworld sprite
+  let shape = { arc: 0, lift: 0 };   // addendum C: the foe's lunge shape, room pixels
+  let recoil = 0;         // addendum C: steps left of the foe's recoil frames after its lunge
+  let lunge = {};         // addendum B: {hero, foe}: {dx, dy, px, i, n}, a picture sliding forward and back
+  let off = { hero: [0, 0], foe: [0, 0] };   // the pictures' lunge offsets now, room pixels
+  let shown = {};         // {hero, foe}: the HP each bar shows
+  let bars = {};          // {hero, foe}: {kind: 'hit' | 'heal', from, to, max, i, n} while a bar drains or fills
+  let flash = {};         // {hero, foe}: steps left of the panel's flash
+  let roll = null;        // addendum D: the roll in full while its hold lasts: {e, on, bonus, ac, total, said, hs: {...}}
+  let word = null;        // addendum D: the big word: {str, ink, left, n, g, k, hs: [handles]}
+  let jolt = 0;           // addendum D: steps left of a critical's shake
+  let jx = 0, jy = 0;     // addendum D: the shake's offset now, screen pixels
+  let quick = false;      // winNow (a test set-up) ended the fight: no reward show
+  let prize = [];         // addendum D: the win's reward lines over Rowan: [{h, x, y}] handles with their places
+
+  const ink = (s) => parseInt(String(s).slice(1), 16);
+  const ticks = (sec) => Math.max(1, Math.round(sec * 60));
+  // Where the room is on the screen (design action-battle, addendum A): its top left at layouts.arena.at, drawn at
+  // layouts.arena.zoom screen pixels a room pixel; left out, the screen's (0, 0) and 1, as before.
+  const AT = L.at || [0, 0], ZOOM = L.zoom || 1, PIC = L.picture_at || AT;
+  const sx = (x) => AT[0] + jx + x * ZOOM, sy = (y) => AT[1] + jy + y * ZOOM;
+  const FS = (engine.config && engine.config.FONT && engine.config.FONT.size) || 8;   // the font's letter, screen pixels
+  // addendum D: a sound by its moment (layouts.arena.sounds names the audio.json sound); none when the game names none
+  const play = (moment) => { const id = L.sounds && L.sounds[moment]; if (id && engine.audio) engine.audio.sound(id); };
+  const wait = (sec) => engine.clock.after(Math.round(sec * 1000));
+  const fs = () => (frames ? 1 : L.foe.scale) * ZOOM;
+  // Rowan's picture: [scale, frame width, feet row, frame height]: his fight frames (feet on their bottom row, drawn at the zoom,
+  // addendum C), else his overworld sprite at layouts arena hero.scale
+  const heroLook = () => (heroFrames ? [ZOOM, heroFrames.size[0], heroFrames.size[1], heroFrames.size[1]] : [L.hero.scale * ZOOM, cast.frame.w, cast.frame.feet, cast.frame.h]);
+  // a body's centre is its (x, y) in the room; its sprite is drawn with its feet on the screen spot of the body's foot
+  // a picture's left edge kept inside the room as drawn (play notes 9 Dec #5: a foe pushed to the wall hung half off the screen);
+  // the body stays where the rules put it
+  const inRoom = (left, width) => Math.max(AT[0], Math.min(AT[0] + a.room.w * ZOOM - width, left));
+  function heroAt() {
+    const [s, w, feet] = heroLook();
+    return [Math.round(inRoom(sx(a.hero.x + off.hero[0]) - w * s / 2, w * s)), Math.round(sy(a.hero.y + off.hero[1] + BODY / 2) - feet * s)];
+  }
+  function foeAt() {
+    const s = fs(), [w, hh] = foeSize, bob = portrait !== null && a.foe.state !== 'dead' ? (Math.floor(a.steps / BOB_EVERY) % 2) * 2 * ZOOM : 0;
+    return [Math.round(inRoom(sx(a.foe.x + off.foe[0]) - w * s / 2, w * s)), Math.round(sy(a.foe.y + off.foe[1] - shape.lift + BODY / 2) - hh * s) - bob];
+  }
+  // a text's spot: the body's screen spot plus the layout's offset (screen pixels)
+  const textAt = (on, off) => [Math.round(sx(on.x) + off[0]), Math.round(sy(on.y) + off[1])];
+  // a foe with frames faces Rowan: mirrored when he is on the other side from the way its frames are drawn (frames.faces)
+  function foeFlip() {
+    if (!frames || !frames.faces) return false;
+    return (a.hero.x < a.foe.x ? 'left' : 'right') !== frames.faces;
+  }
+  // Rowan's fight frames face the foe the same way (addendum C)
+  function heroFlip() {
+    if (!heroFrames || !heroFrames.faces) return false;
+    return (a.foe.x < a.hero.x ? 'left' : 'right') !== heroFrames.faces;
+  }
+
+  async function open(spec) {
+    if (a) throw new Error('an arena fight is already open');
+    const built = arenaInput(content, spec, engine.state && engine.state.hero);
+    a = newArena(built.input);
+    frames = built.frames; heroFrames = built.heroFrames; shape = built.lunge; recoil = 0; log = []; lastRoll = null;
+    units = 0; press = false; pressY = false; manual = false; die = null; floats = []; drops = []; drinking = false; moved = 0; last = { x: a.hero.x, y: a.hero.y };
+    dice = spec.dice; pending = {}; menu = null; helping = false;
+    lunge = {}; off = { hero: [0, 0], foe: [0, 0] }; shown = { hero: a.hero.hp, foe: a.foe.hp }; bars = {}; flash = {};
+    roll = null; word = null; jolt = 0; jx = 0; jy = 0; quick = false; prize = [];
+    // addendum D: the warning before the fight (layouts.arena.intro): its sound, the screen flashing white, black bars closing
+    // from the top and the bottom; the fight is drawn behind them, and they open on it before the first step
+    const curtain = L.intro ? await introClose() : null;
+    const layer = L.layer;
+    await engine.screen.loadImage(built.picture, built.picture);
+    h.picture = engine.draw.image(layer, built.picture, PIC[0], PIC[1]);
+    // Rowan: his fight frames, standing ready and facing the foe (addendum C); else in his outfit's sheet, standing towards the foe
+    if (heroFrames) {
+      await engine.screen.loadSheet(heroFrames.sheet, heroFrames.sheet, heroFrames.size[0], heroFrames.size[1]);
+      h.heroSheet = heroFrames.sheet;
+      h.hero = engine.draw.sprite(layer, heroFrames.sheet, heroFrames.stand[0], ...heroAt(), { scale: ZOOM, flip: heroFlip() });
+    } else {
+      const sheet = cast.hero.sheets[outfit(engine.state.hero, content.items, cast)];
+      await engine.screen.loadSheet(sheet, sheet, cast.frame.w, cast.frame.h);
+      h.heroSheet = sheet;
+      h.hero = engine.draw.sprite(layer, sheet, cast.frame.stand[a.hero.face], ...heroAt(), { scale: L.hero.scale * ZOOM });
+    }
+    // the foe: its frames (battle.json moves.<id>.frames), else its still portrait, bobbing 2 px
+    if (frames) {
+      await engine.screen.loadSheet(frames.sheet, frames.sheet, frames.size[0], frames.size[1]);
+      foeSize = frames.size; portrait = null;
+      h.foe = engine.draw.sprite(layer, frames.sheet, frames.walk[0], ...foeAt(), ZOOM === 1 && !foeFlip() ? undefined : { scale: fs(), flip: foeFlip() });
+    } else {
+      const P = content.battle.portraits, e = P.monsters[spec.foeId];
+      if (!e) throw new Error('no portrait: "' + spec.foeId + '"');
+      await engine.screen.loadSheet(P.sheet, P.sheet, P.size, P.size);
+      foeSize = [P.size, P.size]; portrait = e.frame;
+      h.foe = engine.draw.sprite(layer, P.sheet, e.frame, ...foeAt(), { scale: fs() });
+    }
+    // the HP panels (layouts.arena.panels, addendum A): Rowan's name and HP numbers, the foe's name; under the bars
+    foeName = (spec.foe && spec.foe.name) || spec.foeId;
+    const PN = L.panels || {};
+    // the panels' words in layouts.arena.inks.text (the pages' own ink is made for their light panels)
+    if (PN.hero) {
+      h.heroPanel = parts.panel(engine, PN.hero.panel, { layer });
+      h.heroName = parts.label(engine, PN.hero.name, cast.hero.name, { layer, ink: L.inks.text });
+      h.heroHp = parts.label(engine, PN.hero.hp, `${a.hero.hp}/${a.hero.maxHp}`, { layer, right: true, ink: L.inks.text });
+    }
+    if (PN.foe) {
+      h.foePanel = parts.panel(engine, PN.foe.panel, { layer });
+      h.foeName = parts.label(engine, PN.foe.name, foeName, { layer, ink: L.inks.text });
+      // play notes 9 Dec #8: the foe's HP numbers too, when panels.foe.hp is given
+      if (PN.foe.hp) h.foeHp = parts.label(engine, PN.foe.hp, `${a.foe.hp}/${a.foe.maxHp}`, { layer, right: true, ink: L.inks.text });
+    }
+    h.heroBar = parts.bar(engine, L.bars.hero, a.hero.hp, a.hero.maxHp, L.inks.hp, { layer });
+    h.foeBar = parts.bar(engine, L.bars.foe, a.foe.hp, a.foe.maxHp, L.inks.hp, { layer });
+    // addendum D: the die's picture, when the game has one
+    if (L.roll && L.roll.picture) await engine.screen.loadSheet(L.roll.picture.sheet, L.roll.picture.sheet, ...L.roll.picture.size);
+    if (curtain) await introOpen(curtain);
+    // named 'battle', as the menu battle's mode is, so what looks for that name keeps working
+    h.mode = { name: 'battle', press(action) {
+      if (menu) return menuKey(action);
+      if (action === 'a') press = true;
+      else if (action === 'y') pressY = true;
+      else if (action === 'b') openMenu();
+    } };
+    engine.input.push(h.mode);
+    const ended = new Promise((resolve) => { done = resolve; });
+    // the (i) help, once, on the first arena fight: before the first step, and nothing steps until it is closed (design: the data)
+    const seen = engine.state.seen;
+    if (!(seen.ids && seen.ids.includes('help:arena'))) {
+      const help = T.controls_help;
+      helping = true;
+      await engine.talk.say(help.pages, null, null, { help: help.help });
+      if (!seen.ids) seen.ids = [];
+      if (!seen.ids.includes('help:arena')) seen.ids.push('help:arena');
+      helping = false;
+    }
+    return ended;
+  }
+
+  /** Addendum D, the warning: the sound, intro.flashes white flashes of intro.flash ms (each followed by as long a gap), then two
+   *  black bars on the fade layer close from the top and the bottom over intro.bars s, a frame every 1/30 s. */
+  async function introClose() {
+    const I = L.intro, W = engine.screen.w, HH = engine.screen.h;
+    play('alert');
+    for (let i = 0; i < I.flashes; i++) {
+      if (engine.fx) await engine.fx.flash(Math.round(I.flash * 1000)); else await wait(I.flash);
+      await wait(I.flash);
+    }
+    const c = { hs: [], n: Math.max(1, Math.round(I.bars * 30)) };
+    c.shut = (k) => {
+      for (const r of c.hs) r.destroy();
+      const hh = Math.round(HH / 2 * k);
+      c.hs = hh > 0 ? [engine.draw.rect('fade', 0, 0, W, hh, 0x000000, 1), engine.draw.rect('fade', 0, HH - hh, W, hh, 0x000000, 1)] : [];
+    };
+    for (let i = 1; i <= c.n; i++) { c.shut(i / c.n); await wait(1 / 30); }
+    return c;
+  }
+
+  /** The bars open again over the same time, on the fight drawn behind them. */
+  async function introOpen(c) {
+    for (let i = c.n - 1; i >= 0; i--) { c.shut(i / c.n); await wait(1 / 30); }
+  }
+
+  /** The B menu (design action-battle, "The B menu"): it opens only when the rules allow a pause (canPause: Rowan free, no tell,
+   *  no hold); Item and, unless the foe is a boss, Run, from texts.json battle. Addendum E: in layouts.parts[menu.style] (the
+   *  cream card), the fight dimmed under it (menu.dim), Items (texts battle.items, else battle.item); with menu.bar, Items opens
+   *  the bar of things to use in place of the draughts' list. */
+  function openMenu() {
+    if (!a || a.over || helping || !canPause(a)) return;
+    const M = L.menu, rows = a.boss ? [T.items || T.item] : [T.items || T.item, T.run];
+    const dim = M.dim > 0 ? engine.draw.rect(L.layer, 0, 0, engine.config.SCREEN.W, engine.config.SCREEN.H, 0x000000, M.dim) : null;
+    menu = { panel: null, list: null, rows, potions: null, note: null, dim, bar: null };
+    showBox();
+  }
+
+  /** Addendum E: the menu's style, a layouts.parts panel style, or the default panel when menu.style is not given. */
+  const menuStyle = () => (L.menu.style ? content.layouts.parts[L.menu.style] : undefined);
+
+  /** The box of Items and Run, its cursor on the first row; with the bar, against a boss (one row) the box is one gap shorter. */
+  function showBox() {
+    const M = L.menu, [x, y, w, hh] = M.panel;
+    const short = M.bar && menu.rows.length < 2 ? M.gap : 0;
+    menu.panel = parts.panel(engine, [x, y, w, hh - short], { layer: L.layer, style: menuStyle() });
+    menu.list = parts.list(engine, M.list, menu.rows, { gap: M.gap, layer: L.layer });
+  }
+
+  function hideBox() {
+    if (menu.list) menu.list.destroy();
+    if (menu.panel) menu.panel.destroy();
+    menu.list = null; menu.panel = null;
+  }
+
+  function closeMenu() {
+    if (!menu) return;
+    if (menu.potions) menu.potions.list.destroy();
+    if (menu.note) menu.note.destroy();
+    if (menu.bar) clearBar();
+    hideBox();
+    if (menu.dim) menu.dim.destroy();
+    menu = null;
+  }
+
+  /** A draught from the bag: its heal rolled on the fight's dice, and it leaves the bag. */
+  function quaff(id) {
+    const heal = dice.roll(content.items[id].effect.heal);
+    remove(engine.state, id, 1);
+    return heal;
+  }
+
+  /** Addendum E: the bar of things to use (layouts.arena.menu.bar), drawn again whole at each move. A slot per thing of
+   *  potionList, its icon (items.json icon, else layouts.items.icons by kind, as core/itemfacts.js gives it) and its count above
+   *  1; the chosen slot framed 2 px in frame_ink; empty slots after the things; the chosen thing's name (two rows at most) and
+   *  texts battle.heals on the right, or texts battle.none with nothing to use; < and > when the row scrolls. An icon loads after
+   *  the call: one that arrives once the bar has moved on or closed is destroyed (as pages/itemscreen.js does). */
+  function drawBar() {
+    const B = L.menu.bar, b = menu.bar;
+    for (const g of b.g) g.destroy();
+    for (const p of b.pics) p.destroy();
+    b.g = []; b.pics = [];
+    const n = ++b.n, [sw, sh] = B.slot;
+    if (b.index < b.top) b.top = b.index;
+    if (b.index >= b.top + B.slots) b.top = b.index - B.slots + 1;
+    const box = (x, y, w, hh, fill, edge) => b.g.push(engine.draw.box(L.layer, x, y, w, hh, { fill: ink(fill), edge: ink(edge), alpha: 1, radius: 0 }));
+    const words = (at, str, opts) => b.g.push(parts.label(engine, at, str, { layer: L.layer, ...opts }));
+    b.g.push(parts.panel(engine, B.panel, { layer: L.layer, style: menuStyle() }));
+    for (let k = 0; k < B.slots; k++) {
+      const i = b.top + k, id = b.ids[i], x = B.first[0] + k * B.step, y = B.first[1];
+      if (id !== undefined && i === b.index) { box(x, y, sw, sh, B.frame_ink, B.frame_ink); box(x + 1, y + 1, sw - 2, sh - 2, B.chosen_fill, B.frame_ink); }
+      else box(x, y, sw, sh, B.slot_fill, B.slot_edge);
+      if (id === undefined) continue;
+      const count = engine.state.bag[id] || 0;
+      if (count > 1) words([x + B.count[0], y + B.count[1]], String(count), { right: true });
+      const item = content.items[id], icons = content.layouts.items && content.layouts.items.icons;
+      const pic = item.icon ?? ((icons && icons[item.kind]) ?? null);
+      if (pic) parts.icon(engine, [x + B.icon[0], y + B.icon[1]], pic, { layer: L.layer })
+        .then((p) => { if (menu && menu.bar === b && b.n === n) b.pics.push(p); else p.destroy(); }).catch(() => {});
+    }
+    if (b.top > 0) words(B.more_left, '<');
+    if (b.top + B.slots < b.ids.length) words(B.more_right, '>');
+    if (b.ids.length === 0) { words(B.name, T.none); return; }
+    const item = content.items[b.ids[b.index]];
+    wrap(item.name, 16, 16, 0).slice(0, 2).forEach((row, r) => words([B.name[0], B.name[1] + r * B.line], row.text));
+    words([B.name[0], B.name[1] + 2 * B.line], T.heals.replace('{heal}', item.effect.heal), { ink: B.what_ink });
+  }
+
+  function clearBar() {
+    const b = menu.bar;
+    for (const g of b.g) g.destroy();
+    for (const p of b.pics) p.destroy();
+    b.n++; menu.bar = null;
+  }
+
+  function menuKey(action) {
+    const M = L.menu;
+    if (menu.bar) {
+      const b = menu.bar;
+      if (action === 'left' || action === 'right') {
+        const to = b.index + (action === 'left' ? -1 : 1);
+        if (to >= 0 && to < b.ids.length) { b.index = to; play('cursor'); drawBar(); }
+      } else if (action === 'b') { clearBar(); showBox(); }
+      else if (action === 'a' && b.ids.length > 0) { pending.drink = quaff(b.ids[b.index]); closeMenu(); }
+      return;
+    }
+    const P = menu.potions;
+    if (P) {
+      if (action === 'up' || action === 'down') P.list.move(action === 'up' ? -1 : 1);
+      else if (action === 'b') { P.list.destroy(); menu.potions = null; }
+      else if (action === 'a') { pending.drink = quaff(P.ids[P.list.index()]); closeMenu(); }
+      return;
+    }
+    if (action === 'up' || action === 'down') {
+      const d = action === 'up' ? -1 : 1, i = menu.list.index();
+      // addendum E: with the bar the box's cursor stops at its ends; without it the list moves as it always has
+      if (!M.bar) menu.list.move(d);
+      else if (i + d >= 0 && i + d < menu.rows.length) { menu.list.move(d); play('cursor'); }
+      return;
+    }
+    if (action === 'b') { closeMenu(); return; }
+    if (action !== 'a') return;
+    const row = menu.rows[menu.list.index()];
+    if (row === T.run) { pending.run = true; closeMenu(); return; }
+    // Item: the bag's draughts (the menu battle's list, shared), or the words for none; the menu stays
+    const ids = potionList(engine.state, content.items);
+    // addendum E: the bar in place of the box
+    if (M.bar) { hideBox(); menu.bar = { ids, index: 0, top: 0, g: [], pics: [], n: 0 }; drawBar(); return; }
+    if (menu.note) { menu.note.destroy(); menu.note = null; }
+    if (ids.length === 0) { menu.note = parts.label(engine, M.note, T.none, { layer: L.layer }); return; }
+    const rows = ids.map((id) => content.items[id].name + ' x' + engine.state.bag[id]);
+    menu.potions = { ids, list: parts.list(engine, M.potions, rows, { gap: M.gap, layer: L.layer }) };
+  }
+
+  /** The keys of the step that runs now: the arrows held, and A when it was pressed since the last step that ran. */
+  function keysNow() {
+    const d = (k) => !!(engine.input.down && engine.input.down(k));
+    const keys = { dx: (d('right') ? 1 : 0) - (d('left') ? 1 : 0), dy: (d('down') ? 1 : 0) - (d('up') ? 1 : 0), a: press, y: pressY };
+    if (pending.drink !== undefined) keys.drink = pending.drink;
+    if (pending.run) keys.run = true;
+    press = false; pressY = false; pending = {};
+    return keys;
+  }
+
+  function update(ms) {
+    // nothing steps until open() has drawn the fight (h.mode is pushed last): its pictures load over several frames
+    if (!a || !h.mode || a.over || manual || helping || menu) return;
+    if (!Number.isFinite(ms) || ms < 0) throw new Error('bad frame time: ' + JSON.stringify(ms));
+    units += Math.round(ms * 60000);
+    for (let n = 0; n < MAX_STEPS && units >= STEP_UNITS && !a.over; n++) {
+      units -= STEP_UNITS;
+      one(keysNow());
+    }
+    if (units >= STEP_UNITS) units %= STEP_UNITS;
+  }
+
+  /** The test hook's stepping (design: actions.arenaStep): from the first call on, the frames no longer step this fight. dx and dy
+   *  hold for all n steps; a, drink and run apply to the first step only. drink is an item id from the bag: as in the B menu, its
+   *  heal is rolled on the fight's dice and it leaves the bag. drink and run throw, taking no step, when the rules allow no pause;
+   *  everything throws while the (i) help or the B menu is open. The events of every step, in order. */
+  function stepN(n, keys) {
+    if (!a) throw new Error('no arena fight is open');
+    if (!h.mode) throw new Error('the arena fight is still opening');
+    if (!Number.isInteger(n) || n < 1) throw new Error('bad step count: ' + JSON.stringify(n));
+    if (helping) throw new Error('the (i) help is open');
+    if (menu) throw new Error('the B menu is open');
+    const k = keys || {}, all = [];
+    if ((k.drink !== undefined || k.run) && !canPause(a)) throw new Error('no pause now: ' + (k.run ? 'run' : 'drink') + ' refused');
+    let heal;
+    if (k.drink !== undefined) {
+      const item = content.items[k.drink];
+      if (!item || !(engine.state.bag[k.drink] > 0) || !potionList(engine.state, content.items).includes(k.drink)) {
+        throw new Error('not a draught in the bag: ' + JSON.stringify(k.drink));
+      }
+      heal = quaff(k.drink);
+    }
+    manual = true;
+    for (let i = 0; i < n && !a.over; i++) {
+      const ks = { dx: k.dx || 0, dy: k.dy || 0 };
+      if (i === 0) {
+        if (k.a) ks.a = true;
+        if (k.y) ks.y = true;
+        // a drink or a run chosen in the B menu goes with the next step, as it does with the frames
+        if (heal !== undefined) ks.drink = heal; else if (pending.drink !== undefined) ks.drink = pending.drink;
+        if (k.run || pending.run) ks.run = true;
+        pending = {};
+      }
+      all.push(...one(ks));
+    }
+    return all;
+  }
+
+  /** One step: the rules move, then the screen follows the state and the events. */
+  function one(keys) {
+    const ev = step(a, keys);
+    for (const e of ev) told(e);
+    draw();
+    if (a.over && done) { const d = done; done = null; d(a.over); }
+    return ev;
+  }
+
+  function float(text, x, y, colour) {
+    const t = engine.text.write(L.layer, Math.round(x), Math.round(y), text, { ink: colour });
+    floats.push({ handle: t, left: L.float.life, x, y });
+  }
+
+  /** A damage number at a panel (layouts.arena.dmg {scale, life, drop}): centred on spot, big and edged; it drops dmg.drop pixels
+   *  over its life and is gone. A new one at the same panel replaces the old. */
+  function drop(text, spot, ink, steps) {
+    const D = L.dmg, k = D.scale, w = [...text].length * FS * k;
+    const x = Math.round(spot[0] - w / 2), y = Math.round(spot[1]);
+    for (const d of drops.filter((q) => q.spot === spot)) d.parts.forEach((q) => q.h.destroy());
+    drops = drops.filter((q) => q.spot !== spot);
+    const life = steps || Math.max(1, ticks(D.life));
+    drops.push({ spot, parts: bigText(text, x, y, ink, k), left: life, life });
+  }
+
+  function told(e) {
+    if (e.kind === 'roll') {
+      lastRoll = e;
+      log.push(`${e.by} d20 ${e.d20} ${e.crit ? 'crit' : e.hit ? 'hit' : 'miss'}${e.hit ? ' ' + e.dmg : ''}`);
+      const on = e.by === 'hero' ? a.foe : a.hero, said = e.crit ? T.crit : e.hit ? T.hit : T.miss;
+      play('dice');
+      if (e.by === 'foe') play('foe');
+      if (die) { die.face.destroy(); die.label.destroy(); die = null; }
+      clearRoll();
+      if (L.roll) {
+        // addendum D: the roll in full, drawn by draw() over the hold: the die, its bonus, the total and the AC to reach
+        const bonus = e.by === 'hero' ? a.hero.attack : a.foe.attack.bonus, ac = e.by === 'hero' ? a.foe.ac : a.hero.ac;
+        roll = { e, on, said, bonus, ac, total: e.d20 + bonus, done: false, hs: {} };
+      } else {
+        die = { e, text: said, said: false,
+          face: engine.text.write(L.layer, ...textAt(on, L.die.at), '', { ink: L.inks.die }),
+          label: engine.text.write(L.layer, ...textAt(on, L.label.at), '', { ink: L.inks[e.crit ? 'crit' : e.hit ? 'hit' : 'miss'] }) };
+      }
+      // the foe's strike: its picture slides to Rowan and back while the die tumbles (addendum B)
+      if (e.by === 'foe' && L.lunge) {
+        const d = Math.sqrt((a.hero.x - a.foe.x) ** 2 + (a.hero.y - a.foe.y) ** 2) || 1;
+        lunge.foe = { dx: (a.hero.x - a.foe.x) / d, dy: (a.hero.y - a.foe.y) / d, px: Math.max(L.lunge, d - a.space), i: 0, n: HOLD - SHOW };
+      }
+    } else if (e.kind === 'hurt') {
+      const on = e.who === 'hero' ? a.hero : a.foe;
+      const spotDmg = L.dmg && L.panels && L.panels[e.who] && L.panels[e.who].dmg;
+      // play notes 9 Dec, the author's pick "Both": with dmg.bar the number sits under the lost part of the hurt side's bar (3 px
+      // below it, kept 8 px inside the bar's ends) and lasts as long as the lost part: dmg.hold, then the drain
+      const dInk = L.inks[e.crit ? 'crit' : e.who === 'hero' ? 'dmg_hero' : 'dmg'];
+      if (L.dmg && L.dmg.bar) {
+        const [bx, by, bw, bh] = L.bars[e.who], fw = (v) => Math.round(bw * Math.max(0, Math.min(1, v / on.maxHp)));
+        const cx = bx + (fw(shown[e.who]) + fw(e.hp)) / 2;
+        drop('-' + e.dmg, [Math.max(bx + 8, Math.min(bx + bw - 8, cx)), by + bh + 3], dInk, ticks((L.dmg.hold || 0) + L.hpbar.drain));
+      } else if (spotDmg) drop('-' + e.dmg, spotDmg, dInk);
+      else if (L.float) float(String(e.dmg), ...textAt(on, L.float.at), L.inks[e.crit ? 'crit' : 'dmg']);
+      (e.who === 'hero' ? h.heroBar : h.foeBar).set(e.hp, on.maxHp);
+      // the lost part of the bar turns light and drains away; the panel flashes once (addendum B)
+      // dmg.hold: the lost part stays that long before it drains
+      if (L.hpbar) { bars[e.who] = { kind: 'hit', from: shown[e.who], to: e.hp, max: on.maxHp, i: 0, n: ticks(L.hpbar.drain), wait: L.dmg && L.dmg.hold ? ticks(L.dmg.hold) : 0 }; flash[e.who] = ticks(L.hpbar.flash); }
+      shown[e.who] = e.hp;
+      // dmg.count: the HP numbers roll down with the drain (drawBars), not at once
+      const counting = L.hpbar && L.dmg && L.dmg.count;
+      if (!counting && e.who === 'hero' && h.heroHp) h.heroHp.set(`${e.hp}/${on.maxHp}`);
+      if (!counting && e.who === 'foe' && h.foeHp) h.foeHp.set(`${e.hp}/${on.maxHp}`);
+    } else if (e.kind === 'dodge') {
+      log.push('hero dodge');
+      play('dodge');
+    } else if (e.kind === 'miss') {
+      // addendum F: an attack that lands out of reach: the miss sound and the big word, no die and no hold; a foe's lunges at the air
+      log.push(`${e.by} miss (out of reach)`);
+      play('miss');
+      if (L.word) showWord(T.miss, 'miss');
+      if (e.by === 'foe' && L.lunge) {
+        const d = Math.sqrt((a.hero.x - a.foe.x) ** 2 + (a.hero.y - a.foe.y) ** 2) || 1;
+        lunge.foe = { dx: (a.hero.x - a.foe.x) / d, dy: (a.hero.y - a.foe.y) / d, px: L.lunge, i: 0, n: HOLD - SHOW };
+      }
+    } else if (e.kind === 'over') {
+      if (e.result === 'lost') play('lose');
+    } else if (e.kind === 'drink') {
+      drinking = true;
+      play('drink');
+      if (L.float) float('+' + e.heal, ...textAt(a.hero, L.float.at), L.inks.heal);
+      // the bar fills from where it was, in the heal ink (addendum B); without hpbar, at once
+      if (L.hpbar && e.heal > 0) bars.hero = { kind: 'heal', from: shown.hero, to: e.hp, max: a.hero.maxHp, i: 0, n: ticks(L.hpbar.drain) };
+      else h.heroBar.set(e.hp, a.hero.maxHp);
+      shown.hero = e.hp;
+      if (h.heroHp) h.heroHp.set(`${e.hp}/${a.hero.maxHp}`);
+    } else if (e.kind === 'swing' || e.kind === 'short') {
+      play('swing');
+      const [dx, dy] = { up: [0, -1], down: [0, 1], left: [-1, 0], right: [1, 0] }[a.hero.face];
+      // Rowan's swing: his picture slides forward and back over the swing (addendum B)
+      if (L.lunge) lunge.hero = { dx, dy, px: L.lunge, i: 0, n: ticks(content.battle.arena.hero.swing) };
+      // the slash bar, only when the layout has one
+      if (!L.slash) return;
+      if (h.slash) h.slash.destroy();
+      // in room pixels, then onto the screen: the slash grows with the zoom
+      const len = L.slash.len, w = dx ? len : 2, hh = dy ? len : 2;
+      const x = a.hero.x + dx * (BODY / 2 + len / 2) - w / 2, y = a.hero.y + dy * (BODY / 2 + len / 2) - hh / 2;
+      h.slash = engine.draw.rect(L.layer, Math.round(sx(x)), Math.round(sy(y)), w * ZOOM, hh * ZOOM, ink(L.inks.slash), 1);
+    }
+  }
+
+  /** Addendum D: the moment a roll's result shows: its sound (hit, miss or crit) and, with layouts.arena.word, the big word; a
+   *  critical also shakes the screen (layouts.arena.shake). */
+  function said(e, text) {
+    const kind = e.crit ? 'crit' : e.hit ? 'hit' : 'miss';
+    play(kind);
+    if (L.word) showWord(text, kind);
+    if (e.crit && L.shake) jolt = ticks(L.shake.time);
+  }
+
+  /** Addendum D: the moment a roll's result shows: its sound (hit, miss or crit) and, with layouts.arena.word, the big word; a
+   *  critical also shakes the screen (layouts.arena.shake). */
+
+  /** The screen as the state is: positions, frames, blinks, the tell, the tints, the die and the floating numbers. */
+  function draw() {
+    const H = a.hero, F = a.foe;
+    // addendum D: a critical's shake moves the room and its picture a few pixels, the other way each step; the panels stay. It
+    // stops when the fight is over (no step follows to bring the picture back)
+    if (jolt > 0) jolt--;
+    if (a.over) jolt = 0;
+    jx = jolt > 0 ? (jolt % 2 ? 1 : -1) * L.shake.px : 0;
+    jy = jolt > 0 && jolt % 4 < 2 ? 1 : 0;
+    if (L.shake) h.picture.move(PIC[0] + jx, PIC[1] + jy);
+    // the lunges: forward and back on a half sine, one step a draw; the foe's picture also rises on its arc (a leap; below 0 it
+    // dips, a dive), and shows its recoil frames for RECOIL steps once it is back (addendum C)
+    if (recoil > 0) recoil--;
+    for (const who of ['hero', 'foe']) {
+      const g = lunge[who];
+      if (!g) { off[who] = [0, 0]; continue; }
+      g.i++;
+      const k = g.i >= g.n ? 0 : Math.sin(Math.PI * g.i / g.n);
+      off[who] = [g.dx * g.px * k, g.dy * g.px * k];
+      if (who === 'foe' && shape.arc) off.foe[1] -= shape.arc > 0 ? shape.arc * Math.sin(Math.PI * k) : shape.arc * k;
+      if (g.i >= g.n) { lunge[who] = null; if (who === 'foe') recoil = RECOIL; }
+    }
+    // Rowan: walking frames while he moves, else standing; blinking after a hit
+    const walking = H.x !== last.x || H.y !== last.y;
+    last = { x: H.x, y: H.y };
+    if (walking) moved++;
+    if (heroFrames) {
+      // his fight frames (addendum C): the wind-up for the first WIND of his swing, then the slash; drinking; hurt while he
+      // blinks; walking; else standing ready. Mirrored to face the foe.
+      const HF = heroFrames, n = ticks(content.battle.arena.hero.swing);
+      if (H.state === 'roll' && HF.roll && a.dodge) {
+        // the dodge roll (addendum F): its frames once through, in order, over the roll
+        const k = Math.min(HF.roll.length - 1, Math.floor((a.dodge.n - H.left) * HF.roll.length / a.dodge.n));
+        h.hero.frame(HF.roll[k]);
+      } else {
+      const list = H.state === 'swing' ? (H.left > n - Math.ceil(n * WIND) ? HF.wind : HF.strike)
+        : drinking && H.state === 'still' ? HF.drink : H.blink > 0 ? HF.hurt : walking ? HF.walk : HF.stand;
+      h.hero.frame(list[Math.floor((list === HF.walk ? moved : a.steps) / WALK_EVERY) % list.length]);
+      if (h.hero.flip) h.hero.flip(heroFlip());
+      }
+    } else {
+      const walk = cast.frame.walk[H.face];
+      h.hero.frame(walking ? walk[Math.floor(moved / WALK_EVERY) % walk.length] : cast.frame.stand[H.face]);
+    }
+    h.hero.move(...heroAt());
+    // blinking, but never hidden while a roll holds the fight (play notes 9 Dec #5: frozen on a hidden beat, a body vanished for 1.5 s)
+    h.hero.show(a.hold > 0 || H.blink === 0 || Math.floor(H.blink / 4) % 2 === 0);
+    // the tint over Rowan: red while he blinks from a hit, blue while he drinks
+    if (H.state !== 'still') drinking = false;
+    const tint = drinking ? L.inks.drink : H.blink > 0 ? L.inks.hurt : null;
+    if (h.tint) { h.tint.destroy(); h.tint = null; }
+    if (tint) {
+      const [x, y] = heroAt(), [s, w, , hh] = heroLook();
+      h.tint = engine.draw.rect(L.layer, x, y, w * s, hh * s, ink(tint), L.tint);
+    }
+    // the slash lasts while he swings
+    if (h.slash && H.state !== 'swing') { h.slash.destroy(); h.slash = null; }
+    // the foe: its frames by state, or the portrait bobbing; blinking after a hit; "!" over it during its tell
+    if (frames) {
+      // addendum C: its strike frames while its picture lunges, its recoil frames just after (each when it has them)
+      const list = F.state === 'tell' ? frames.tell : lunge.foe && frames.strike ? frames.strike
+        : recoil > 0 && frames.recoil ? frames.recoil : F.blink > 0 ? frames.hurt : frames.walk;
+      h.foe.frame(list[Math.floor(a.steps / WALK_EVERY) % list.length]);
+      if (frames.faces && h.foe.flip) h.foe.flip(foeFlip());
+    }
+    h.foe.move(...foeAt());
+    h.foe.show(F.state !== 'dead' && (a.hold > 0 || F.blink === 0 || Math.floor(F.blink / 4) % 2 === 0));
+    if (F.state === 'tell' && !h.tell) h.tell = engine.text.write(L.layer, ...textAt({ x: F.x, y: F.y - shape.lift }, L.tell.at), L.tell.text, { ink: L.inks.tell });
+    if (h.tell) { if (F.state !== 'tell') { h.tell.destroy(); h.tell = null; } else h.tell.move(...textAt({ x: F.x, y: F.y - shape.lift }, L.tell.at)); }
+    // the die tumbles over the target during the hold (its faces from the looks dice), then shows the real d20 and the word
+    if (die) {
+      if (a.hold === 0) { die.face.destroy(); die.label.destroy(); die = null; }
+      else if (a.hold > SHOW) {
+        const looks = engine.looks || { int: (n) => Math.floor(Math.random() * n) };
+        die.face.set(String(looks.int(20) + 1));
+      } else {
+        die.face.set(String(die.e.d20));
+        // the word: big over the fight when the game has layouts.arena.word (addendum D), else small over the target
+        if (!die.said) { die.said = true; said(die.e, die.text); }
+        if (!L.word) die.label.set(die.text);
+      }
+    }
+    if (roll) drawRoll();
+    if (word) drawWord();
+    // floating numbers rise and go
+    for (const f of floats) {
+      f.left--;
+      f.handle.move(Math.round(f.x), Math.round(f.y - L.float.rise * (1 - f.left / L.float.life)));
+      if (f.left <= 0) f.handle.destroy();
+    }
+    floats = floats.filter((f) => f.left > 0);
+    // the damage numbers at the panels drop and go
+    for (const d of drops) {
+      d.left--;
+      const dy = Math.round(L.dmg.drop * (1 - d.left / d.life));
+      for (const q of d.parts) q.h.move(q.x, q.y + dy);
+      if (d.left <= 0) d.parts.forEach((q) => q.h.destroy());
+    }
+    drops = drops.filter((d) => d.left > 0);
+    drawBars();
+  }
+
+  /** The roll's beats as parts of its hold when layouts.arena.roll.beats is not given (addendum D). */
+  const BEATS = { land: 0.35, bonus: 0.5, total: 0.65, word: 0.8 };
+
+  /** Addendum D, the roll in full (layouts.arena.roll), drawn each step of its hold over the target, at its beats (roll.beats
+   *  {land, bonus, total, word}: parts of the hold, else BEATS; the percentages below are BEATS'): the die, which tumbles for the
+   *  first 35% of the hold, then lands on the d20 (its number in inks.nat20 for a 20, else inks.number, at roll.face_scale, else
+   *  roll.scale; on a picture, its box's middle and top at the picture's face_at, or nat20_at for a 20; on the box, centred); from 50% the bonus beside it ("+5", inks.text); from 65% the total
+   *  ("= 19", inks.total) and under the die the AC to reach (texts battle.ac, inks.ac); from 80% the result (said). The die is
+   *  roll.picture when the game has one ({sheet, size, tumble, face, nat20?: frames; face_at, nat20_at?: [x, y] in the picture}: frames of the sheet, loaded in open()), else a box of
+   *  roll.size pixels (inks.face, its edge inks.number, corners of 4 px) whose number tumbles (the looks dice). The bonus and total
+   *  at roll.scale; the line moved left or right to stay on the screen. All of it goes when the hold ends. */
+  function drawRoll() {
+    const R = roll, Lr = L.roll, P = Lr.picture, n = a.holdLen, el = n - a.hold;
+    if (a.hold === 0) { clearRoll(); return; }
+    const k = Lr.scale, fk = Lr.face_scale || k;
+    const [dw, dh] = P ? P.size : [Lr.size, Lr.size];
+    const bonusS = (R.bonus < 0 ? '-' : '+') + Math.abs(R.bonus), totalS = '= ' + R.total;
+    const width = dw + FS * k * (2 + bonusS.length + totalS.length);
+    const at = textAt(R.on, Lr.at);
+    const x = Math.max(4, Math.min(engine.screen.w - 4 - width, at[0])), y = Math.max(0, at[1]);
+    const ty = y + Math.round((dh - FS * k) / 2);
+    const B = Lr.beats || BEATS, landed = el >= Math.round(n * B.land), nat = landed && R.e.d20 === 20;
+    if (P) {
+      // the die's picture (roll.picture): its tumble frames in turn, a new one every 3 steps; landed, its face (nat20 for a 20)
+      const list = landed ? (nat && P.nat20 ? P.nat20 : P.face) : P.tumble;
+      if (!R.hs.face) R.hs.face = engine.draw.sprite(L.layer, P.sheet, list[0], x, y);
+      R.hs.face.frame(list[landed ? 0 : Math.floor(el / 3) % list.length]);
+      if (landed && !R.landed) {
+        // the number's box centred on the picture's face spot (face_at, or nat20_at for a 20): [the box's middle x, its top y]
+        const [fx, fy] = (nat && P.nat20_at) || P.face_at, num = String(R.e.d20);
+        R.hs.num = engine.text.write(L.layer, x + fx - Math.round(num.length * FS * fk / 2), y + fy, num, { ink: L.inks[nat ? 'nat20' : 'number'], scale: fk });
+        R.landed = true;
+      }
+    } else {
+      if (!R.hs.face) R.hs.face = engine.draw.box(L.layer, x, y, dw, dh, { fill: ink(L.inks.face), edge: ink(L.inks.number), radius: 4 });
+      if (landed ? !R.landed : el % 3 === 0) {
+        const looks = engine.looks || { int: (m) => Math.floor(Math.random() * m) };
+        const num = String(landed ? R.e.d20 : looks.int(20) + 1);
+        if (R.hs.num) R.hs.num.destroy();
+        R.hs.num = engine.text.write(L.layer, x + Math.round((dw - num.length * FS * fk) / 2), y + Math.round((dh - FS * fk) / 2), num, { ink: L.inks[nat ? 'nat20' : 'number'], scale: fk });
+        R.landed = landed;
+      }
+    }
+    if (el >= Math.round(n * B.bonus) && !R.hs.bonus) R.hs.bonus = engine.text.write(L.layer, x + dw + FS * k, ty, bonusS, { ink: L.inks.text, scale: k });
+    if (el >= Math.round(n * B.total) && !R.hs.total) {
+      R.hs.total = engine.text.write(L.layer, x + dw + FS * k * (2 + bonusS.length), ty, totalS, { ink: L.inks.total, scale: k });
+      R.hs.ac = engine.text.write(L.layer, x, y + dh + 3, T.ac.replace('{ac}', String(R.ac)), { ink: L.inks.ac });
+    }
+    if (el >= Math.round(n * B.word) && !R.done) { R.done = true; said(R.e, R.said); }
+  }
+
+  function clearRoll() {
+    if (!roll) return;
+    for (const t of Object.values(roll.hs)) t.destroy();
+    roll = null;
+  }
+
+  /** Addendum D, the big word (layouts.arena.word): centred on word.at's x with its top at word.at's y, at word.scale times the
+   *  font (fewer when the word would not fit the screen less 16 px), one size larger for its first word.grow s (when that still
+   *  fits), with an edge of inks.edge one half the scale wide on four sides; in the result's ink; gone after word.life s. */
+  function showWord(str, kind) {
+    clearWord();
+    const n = ticks(L.word.life);
+    word = { str, ink: L.inks[kind], n, left: n, g: L.word.grow ? ticks(L.word.grow) : 0, k: 0, hs: [] };
+  }
+
+  function drawWord() {
+    const W = L.word, len = [...word.str].length;
+    const most = Math.max(1, Math.floor(engine.screen.w / (len * FS)));
+    const fit = Math.max(1, Math.min(W.scale, Math.floor((engine.screen.w - 16) / (len * FS))));
+    const k = word.n - word.left < word.g ? Math.min(fit + 1, most) : fit;
+    if (k !== word.k) {
+      for (const t of word.hs) t.destroy();
+      const x = Math.round(W.at[0] - len * FS * k / 2), y = Math.max(0, Math.round(W.at[1] - (k - fit) * FS / 2));
+      word.hs = bigText(word.str, x, y, word.ink, k).map((t) => t.h);
+      word.k = k;
+    }
+    if (--word.left <= 0) clearWord();
+  }
+
+  function clearWord() {
+    if (!word) return;
+    for (const t of word.hs) t.destroy();
+    word = null;
+  }
+
+  /** Addendum D: words at k times the font with an edge of inks.edge one half k wide on four sides: the four edge copies, then the
+   *  words in their ink. [{h, x, y}]: each handle with its place. */
+  function bigText(str, x, y, ink, k) {
+    const o = Math.max(1, Math.round(k / 2));
+    const at = [[x - o, y], [x + o, y], [x, y - o], [x, y + o]];
+    const out = at.map(([tx, ty]) => ({ h: engine.text.write(L.layer, tx, ty, str, { ink: L.inks.edge, scale: k }), x: tx, y: ty }));
+    out.push({ h: engine.text.write(L.layer, x, y, str, { ink, scale: k }), x, y });
+    return out;
+  }
+
+  /**
+   *
+   * Addendum D, the win (layouts.arena.win), after open() has resolved 'won' and before close(): the foe blinks for win.blink s
+   * and fades out over win.fade s; a quiet win.pause s; the win sound; after win.fanfare s the gains float up over Rowan
+   * with the reward sound, one a win.gap s: with win.rewards the arena's own big edged lines over his head (see below), rising
+   * win.rewards.rise px over the hold; without it engine.gains.show at his picture's top middle, on the arena's layer, unstacked; the screen holds win.hold s, then fades to black over win.out s (engine.fx). Resolves true when
+   * done. False at once, showing nothing, when the game has no win look, the fight was not won, or winNow ended it.
+   */
+  async function reward(gains) {
+    if (!a || a.over !== 'won' || !L.win || quick) return false;
+    const W = L.win;
+    clearRoll();
+    const n = Math.max(1, Math.round(W.blink * 15));
+    for (let i = 0; i < n; i++) { h.foe.show(i % 2 === 1); await wait(1 / 15); }
+    clearWord();
+    h.foe.show(true);
+    const m = Math.max(1, Math.round(W.fade * 30));
+    for (let i = 1; i <= m; i++) { if (h.foe.alpha) h.foe.alpha(1 - i / m); await wait(1 / 30); }
+    h.foe.show(false);
+    await wait(W.pause);
+    play('win');
+    await wait(W.fanfare);
+    const list = (gains || []).filter((g) => g && (g.kind === 'item' || g.n > 0));
+    const R = W.rewards;
+    if (list.length && R) {
+      // the arena's own reward lines (win.rewards): texts battle.reward xp, gold, item; big and edged, each centred over Rowan's
+      // body, one under the other, the last win.rewards.dy above his picture's top; one a win.gap s, each with its sound
+      const cx = Math.round(sx(a.hero.x)), k = R.scale, top = heroAt()[1] - R.dy - list.length * R.line;
+      for (let i = 0; i < list.length; i++) {
+        const g = list[i], TR = T.reward;
+        const str = g.kind === 'item' ? TR.item.replace('{name}', (content.items[g.id] && content.items[g.id].name) || g.id) : TR[g.kind].replace('{n}', String(g.n));
+        const w = [...str].length * FS * k, x = Math.max(4, Math.min(engine.screen.w - 4 - w, cx - Math.round(w / 2)));
+        prize.push(...bigText(str, x, top + i * R.line, L.inks[g.kind === 'item' ? 'text' : g.kind], k));
+        play('reward');
+        if (i < list.length - 1) await wait(W.gap);
+      }
+    } else if (list.length && engine.gains) {
+      const top = heroAt()[1];
+      engine.gains.show(list, { at: { x: Math.round(sx(a.hero.x)), y: top }, layer: L.layer, stack: false });
+      for (let i = 0; i < list.length; i++) { play('reward'); if (i < list.length - 1) await wait(W.gap); }
+    }
+    if (prize.length && R.rise) {
+      // they rise win.rewards.rise px over the hold
+      const m = Math.max(1, Math.round(W.hold * 30));
+      for (let j = 1; j <= m; j++) {
+        const r = Math.round(R.rise * j / m);
+        for (const t of prize) t.h.move(t.x, t.y - r);
+        await wait(1 / 30);
+      }
+    } else await wait(W.hold);
+    if (engine.fx && W.out) await engine.fx.fade('out', Math.round(W.out * 1000));
+    return true;
+  }
+
+  /** The HP bars' drain and fill and the panels' flash (addendum B). A draw of its own each step: the light chip over the lost part
+   *  shrinks to the bar's new end; a heal's chip grows from the old end, and the bar takes its new value when it is full. */
+  function drawBars() {
+    for (const who of ['hero', 'foe']) {
+      const key = who === 'hero' ? 'chipHero' : 'chipFoe', fk = who === 'hero' ? 'flashHero' : 'flashFoe';
+      if (h[key]) { h[key].destroy(); h[key] = null; }
+      const g = bars[who];
+      if (g) {
+        g.i++;
+        const [x, y, w, hh] = L.bars[who], fw = (v) => Math.round(w * Math.max(0, Math.min(1, v / g.max)));
+        if (g.kind === 'hit') {
+          const t = Math.max(0, Math.min(1, (g.i - g.wait) / g.n));
+          const cw = Math.round((fw(g.from) - fw(g.to)) * (1 - t));
+          if (cw > 0) h[key] = engine.draw.rect(L.layer, x + fw(g.to), y, cw, hh, ink(L.inks.chip), 1);
+          const lab = who === 'hero' ? h.heroHp : h.foeHp;
+          if (lab && L.dmg && L.dmg.count) lab.set(`${Math.round(g.from - (g.from - g.to) * t)}/${g.max}`);
+        } else {
+          const cw = Math.round((fw(g.to) - fw(g.from)) * Math.min(1, g.i / g.n));
+          if (cw > 0 && g.i < g.n) h[key] = engine.draw.rect(L.layer, x + fw(g.from), y, cw, hh, ink(L.inks.heal), 1);
+          if (g.i >= g.n) (who === 'hero' ? h.heroBar : h.foeBar).set(g.to, g.max);
+        }
+        if (g.i >= g.n + (g.wait || 0)) bars[who] = null;
+      }
+      if (h[fk]) { h[fk].destroy(); h[fk] = null; }
+      const P = L.panels && L.panels[who];
+      if (flash[who] > 0) {
+        flash[who]--;
+        if (P) h[fk] = engine.draw.rect(L.layer, ...P.panel, ink(L.inks.flash), 0.5);
+      }
+    }
+  }
+
+  function view() {
+    if (!a) return null;
+    const side = (s) => ({ x: s.x, y: s.y, hp: s.hp, maxHp: s.maxHp, state: s.state });
+    return { steps: a.steps, hold: a.hold, over: a.over, canPause: canPause(a), boss: a.boss, menu: !!menu, help: helping,
+      bar: menu && menu.bar ? { index: menu.bar.index, ids: [...menu.bar.ids] } : null,
+      hero: { ...side(a.hero), face: a.hero.face }, foe: { ...side(a.foe), bold: a.foe.bold }, log: [...log], lastRoll };
+  }
+
+  /** A test set-up (hook.js actions.winBattle, through systems/battle.js win()): the foe falls at once and the fight ends 'won'.
+   *  False when no fight is open or it is already over. */
+  function winNow() {
+    if (!a || a.over) return false;
+    closeMenu();
+    a.foe.hp = 0; a.foe.state = 'dead'; a.over = 'won'; quick = true;
+    told({ kind: 'over', result: 'won' });
+    if (last) draw();
+    if (done) { const d = done; done = null; d('won'); }
+    return true;
+  }
+
+  /** Take the screen down (the caller ends the fight: card V2AM). */
+  function close() {
+    if (!a) return;
+    closeMenu();
+    for (const k of Object.keys(h)) if (h[k] && typeof h[k].destroy === 'function') h[k].destroy();
+    if (die) { die.face.destroy(); die.label.destroy(); die = null; }
+    clearRoll(); clearWord(); jolt = 0; jx = 0; jy = 0;
+    for (const t of prize) t.h.destroy();
+    prize = [];
+    for (const f of floats) f.handle.destroy();
+    floats = [];
+    for (const d of drops) d.parts.forEach((q) => q.h.destroy());   // the damage numbers at the panels go with the fight
+    drops = [];
+    if (h.chipHero) h.chipHero.destroy();
+    if (h.chipFoe) h.chipFoe.destroy();
+    if (h.flashHero) h.flashHero.destroy();
+    if (h.flashFoe) h.flashFoe.destroy();
+    if (engine.input.top() === h.mode) engine.input.pop(h.mode);
+    h = {}; a = null; done = null;
+  }
+
+  return { open, update, stepN, view, winNow, reward, close, active: () => !!a };
+}
+

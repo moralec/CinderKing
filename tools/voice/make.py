@@ -26,7 +26,9 @@ import sys
 import tempfile
 import urllib.request
 
-MODEL = "Kokoro-82M (hexgrad), Apache 2.0, through voicebox"
+MODEL = "Kokoro-82M (hexgrad), Apache 2.0, through voicebox; voices named gpt-audio:<voice>: OpenAI gpt-audio through OpenRouter"
+HERE = os.path.dirname(os.path.abspath(__file__))
+KEYS = os.path.expanduser("~/Work/localAI/keys.json")
 
 
 def norm(s):
@@ -53,10 +55,47 @@ def texts(content):
             v = (cast["people"].get(who) or {}).get("voice")
             if not v:
                 sys.exit(f"tools/voice: {who} speaks ({os.path.basename(f)} spoken) but has no `voice` in cast.json")
-            for k in ("hello", "again"):
+            for k in ("hello", "again", "help"):
                 if d.get(k):
                     out.append((v, d[k], f"{who} {k}"))
+    # the chapter covers' narrator (play notes 9 Dec #1, the author's pick: the wise woman, "Music, a touch of room"): one file a
+    # chronicle sentence in covers.json `voice`; the engine speaks a page's sentences one after another (card V2CV)
+    cpath = os.path.join(content, "data", "covers.json")
+    for c in (json.load(open(cpath, encoding="utf-8")).get("covers") or []) if os.path.exists(cpath) else []:
+        if c.get("voice"):
+            for s in c.get("chronicle") or []:
+                out.append((c["voice"], s, f"narrator cover-{c['id']}"))
     return out
+
+
+def speak_cloud(voice, text, who):
+    """voice "gpt-audio:<name>": OpenAI gpt-audio through OpenRouter (streamed pcm16, 24 kHz), told the person's direction
+    (directions.json) and to say only the line (play notes #3, 9 Dec). Returns (wav bytes, transcript, cost)."""
+    import base64, io, wave
+    d = json.load(open(os.path.join(HERE, "directions.json"), encoding="utf-8"))["people"].get(who)
+    if not d:
+        sys.exit(f"tools/voice: {who} has a gpt-audio voice but no direction in tools/voice/directions.json")
+    key = json.load(open(KEYS))["OPENROUTER_API_KEY"]
+    body = {"model": "openai/gpt-audio", "modalities": ["text", "audio"], "audio": {"voice": voice.split(":", 1)[1], "format": "pcm16"},
+            "stream": True, "usage": {"include": True},
+            "messages": [{"role": "system", "content": "You are a voice actor for a fantasy video game. Speak ONLY the exact line given, "
+                          "nothing before or after, no extra words. " + d}, {"role": "user", "content": "Line: " + text}]}
+    req = urllib.request.Request("https://openrouter.ai/api/v1/chat/completions", data=json.dumps(body).encode(),
+                                 headers={"Authorization": "Bearer " + key, "Content-Type": "application/json"})
+    pcm, said, cost = b"", "", None
+    for ln in urllib.request.urlopen(req, timeout=180):
+        ln = ln.decode().strip()
+        if not ln.startswith("data:") or ln == "data: [DONE]":
+            continue
+        ev = json.loads(ln[5:])
+        cost = (ev.get("usage") or {}).get("cost", cost)
+        for c in ev.get("choices", []):
+            au = (c.get("delta") or {}).get("audio") or {}
+            pcm += base64.b64decode(au["data"]) if au.get("data") else b""
+            said += au.get("transcript") or ""
+    buf = io.BytesIO()
+    w = wave.open(buf, "wb"); w.setnchannels(1); w.setsampwidth(2); w.setframerate(24000); w.writeframes(pcm); w.close()
+    return buf.getvalue(), norm(said), cost
 
 
 def speak(base, voice, text):
@@ -74,10 +113,13 @@ def words(s):
     return re.sub(r"[^a-z' ]", " ", s.lower().replace("’", "'")).split()
 
 
-def encode(wav, out):
-    """Cut the silence at both ends, even the loudness, then mono 48 kbps Vorbis. Returns seconds."""
+def encode(wav, out, room=False):
+    """Cut the silence at both ends, even the loudness, then mono 48 kbps Vorbis. Returns seconds. room (the narrator): a touch of
+    room (one faint 40 ms echo, the author's pick of five, 9 Dec) and 0.6 s of quiet after, the pause before the next sentence."""
     trim = ("silenceremove=start_periods=1:start_threshold=-45dB:start_silence=0.02,areverse,"
             "silenceremove=start_periods=1:start_threshold=-45dB:start_silence=0.06,areverse")
+    if room:
+        trim += ",aecho=0.8:0.5:40:0.12,apad=pad_dur=0.6"
     with tempfile.NamedTemporaryFile(suffix=".wav") as raw, tempfile.NamedTemporaryFile(suffix=".wav") as t:
         raw.write(wav)
         raw.flush()
@@ -123,8 +165,12 @@ def main():
             if a.check:
                 missing.append(f"{what}: \"{text}\"")
                 continue
-            wav = speak(a.voicebox, voice, text)
-            sec = encode(wav, os.path.join(a.content, file))
+            if voice.startswith("gpt-audio:"):
+                wav, said, cost = speak_cloud(voice, text, what.rsplit(" ", 1)[0])
+                print(f"  (cloud: gpt-audio said \"{said}\", ${cost})")
+            else:
+                wav = speak(a.voicebox, voice, text)
+            sec = encode(wav, os.path.join(a.content, file), room=what.startswith("narrator "))
             heard = hear(a.voicebox, wav)
             print(f"made {vid} {voice} {what}: \"{text}\" -> heard \"{heard}\"")
             row = {"id": vid, "voice": voice, "text": norm(text), "what": what, "file": file, "seconds": sec, "heard": heard}

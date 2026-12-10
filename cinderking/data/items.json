@@ -82,6 +82,65 @@
    "desc": "The stub of a beeswax dawn candle.",
    "use_note": "Smells of honey. A dawn candle belongs in the chapel, lit for a traveller.",
    "story": "The last inch of a beeswax candle, still smelling of honey. Brindlemere lights dawn candles when someone sets out, and lets them burn until they come home."
+  },
+  {
+   "id": "hales-lamp",
+   "name": "Hale's Lamp",
+   "kind": "tool",
+   "icon": "ui:torch",
+   "desc": "A gravedigger's tin lamp with a horn window.",
+   "quest": true,
+   "story": "A tin lamp with a horn window, dented and soot-black at the top. A gravedigger's lamp: it hangs from a spade's handle, and it burns badly but long."
+  },
+  {
+   "id": "captains-key",
+   "name": "The Captain's Key",
+   "kind": "key",
+   "icon": "ui:key",
+   "desc": "A heavy brass key on a rotten chain.",
+   "quest": true,
+   "story": "A heavy brass key on a rotten chain, stamped with a tower and a bell. The captains of Thornreach's Night Watch carried the keys of the city's gates; this one was buried with its keeper, who never gave it up."
+  },
+  {
+   "id": "ash-ring-token",
+   "name": "Ash-ring Token",
+   "kind": "token",
+   "icon": "keepsakes:waystation-token",
+   "desc": "A copper token stamped with a ring of ash.",
+   "quest": true,
+   "story": "A disc of copper the size of a thumbnail, stamped on one side with a ring of ash and on the other with nothing at all. It is too light to be a coin and too plain to be a charm."
+  },
+  {
+   "id": "red-rag",
+   "name": "Red Rag",
+   "kind": "token",
+   "icon": "ui:rope",
+   "desc": "A strip of red wool, knotted as an armband.",
+   "quest": true,
+   "story": "A strip of wool dyed a hard red, knotted as an armband. Highwaymen on the north road wear such rags, and so do the men who pay them."
+  },
+  {
+   "id": "heather",
+   "name": "Wild Heather",
+   "kind": "token",
+   "icon": "keepsakes:heather",
+   "desc": "A sprig of wild heather from Thornwood's wall.",
+   "quest": true,
+   "story": "Ling heather, the small purple kind that grows where nothing else will bother: on walls, on old graves, on the roofs of houses nobody mends. In the villages of the Thornreach road it is the flower for the dead who came from far away."
+  },
+  {
+   "id": "hesk-charm",
+   "name": "Hesk Charm",
+   "kind": "wondrous",
+   "slot": "neck",
+   "effect": {
+    "ac_bonus": 1
+   },
+   "cost_gp": 10,
+   "weight": 0,
+   "icon": "keepsakes:hesk-charm",
+   "desc": "A sheaf of plaited straw on a leather cord.",
+   "story": "Mother Hesk's sheaf, plaited from the last stalks of the harvest and blessed at the Harvest Home. Mothers tie them round children's necks before a journey; gravediggers wear them under their shirts. They are said to turn aside what means you harm, a little, if you let them."
   }
  ]
 }

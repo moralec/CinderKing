@@ -1,0 +1,46 @@
+[
+ {
+  "id": "chunk-983",
+  "file": "chunk-983.md",
+  "feature": "engine-v2",
+  "integration": false,
+  "title": "config.js, input.js, hook.js: the map action, C on the keyboard; the hook's pressMap, visited and worldmap",
+  "touches": [
+   "config.js",
+   "input.js",
+   "hook.js"
+  ],
+  "test": "node plans/v2-map-m1/tests/step-983.mjs"
+ },
+ {
+  "id": "chunk-984",
+  "file": "chunk-984.md",
+  "feature": "engine-v2",
+  "integration": false,
+  "title": "core/state.js, core/store.js, systems/walk.js: visited and the save at version 3; both game.json; r26-store and r4-flow",
+  "touches": [
+   "core/state.js",
+   "core/store.js",
+   "systems/walk.js",
+   "data/game.json",
+   "test/sample-game/data/game.json",
+   "test/review/r26-store.mjs",
+   "test/review/r4-flow.mjs"
+  ],
+  "test": "node plans/v2-map-m1/tests/step-984.mjs"
+ },
+ {
+  "id": "chunk-985",
+  "file": "chunk-985.md",
+  "feature": "engine-v2",
+  "integration": false,
+  "title": "core/content.js, main.js, systems/walk.js, test/data-check.mjs: the world file read and checked; X opens the map page",
+  "touches": [
+   "core/content.js",
+   "main.js",
+   "systems/walk.js",
+   "test/data-check.mjs"
+  ],
+  "test": "node plans/v2-map-m1/tests/step-985.mjs"
+ }
+]

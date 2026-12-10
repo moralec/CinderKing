@@ -1,0 +1,1 @@
+[{"id":"chunk-996","file":"chunk-996.md","feature":"engine-v2","integration":false,"title":"the arena numbers from the D&D stats: core/arena-stats.js, knobs arena.from_stats, a written number wins (addendum G)","touches":["core/arena-stats.js","core/content.js","systems/arena.js","test/data-check.mjs"],"test":"node plans/v2-arena-stats/tests/step-996.mjs"}]

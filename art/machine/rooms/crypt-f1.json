@@ -1,0 +1,288 @@
+{
+ "id": "crypt-f1",
+ "name": "The Hollow Crypt",
+ "size": [
+  20,
+  13
+ ],
+ "anchor": "machine:out/kettle-cellar/p01/result.png",
+ "anchor_what": "the Kettle's cellar as the game paints it (the approved underground style)",
+ "room": "the first hall of an ancient crypt under a forest graveyard, three hundred years old: cold grey-blue stone walls, cracked flagstones, cobwebs, dim light from two iron torches, the burial vault of a burnt kingdom's dead, solemn and eerie but not gory",
+ "walls": {
+  "top": "#6c6a78",
+  "face": "#4e4c5a",
+  "side": "#6c6a78",
+  "floor": "#4a4e58"
+ },
+ "door": null,
+ "blocks": [
+  {
+   "id": "stairs-up",
+   "cells": [
+    9,
+    0,
+    10,
+    2
+   ],
+   "col": "#b8a070",
+   "solid": false,
+   "what": "a stone stairway in the middle of the top wall, its worn steps rising away from the viewer up to daylight"
+  },
+  {
+   "id": "niches-w",
+   "cells": [
+    1,
+    0,
+    4,
+    1
+   ],
+   "col": "#e6e0c8",
+   "solid": true,
+   "what": "burial niches cut into the wall, each holding a clay urn, small bunches of dried flowers and little offering bowls"
+  },
+  {
+   "id": "torch-w",
+   "cells": [
+    6,
+    0,
+    6,
+    1
+   ],
+   "col": "#f0d040",
+   "solid": true,
+   "what": "an iron torch bracket on the wall, burning"
+  },
+  {
+   "id": "torch-e",
+   "cells": [
+    13,
+    0,
+    13,
+    1
+   ],
+   "col": "#f0d040",
+   "solid": true,
+   "what": "an iron torch bracket on the wall, burning"
+  },
+  {
+   "id": "niches-e",
+   "cells": [
+    15,
+    0,
+    18,
+    1
+   ],
+   "col": "#90c8e0",
+   "solid": true,
+   "what": "burial niches cut into the wall, broken open and empty, rubble spilled below them"
+  },
+  {
+   "id": "knight",
+   "cells": [
+    2,
+    5,
+    4,
+    8
+   ],
+   "col": "#808080",
+   "solid": true,
+   "what": "a stone tomb chest with the carved effigy of a knight lying on its lid, head to the top: a woman in plate armour, her stone hands folded on the hilt of a broken sword, and where the blade should be, a short piece of real dull grey iron set into the stone"
+  },
+  {
+   "id": "pillar-nw",
+   "cells": [
+    7,
+    4,
+    7,
+    4
+   ],
+   "col": "#b8a070",
+   "solid": true,
+   "what": "a thick round stone pillar"
+  },
+  {
+   "id": "pillar-ne",
+   "cells": [
+    12,
+    4,
+    12,
+    4
+   ],
+   "col": "#b8a070",
+   "solid": true,
+   "what": "a thick round stone pillar"
+  },
+  {
+   "id": "pillar-sw",
+   "cells": [
+    7,
+    8,
+    7,
+    8
+   ],
+   "col": "#b8a070",
+   "solid": true,
+   "what": "a thick round stone pillar"
+  },
+  {
+   "id": "pillar-se",
+   "cells": [
+    12,
+    8,
+    12,
+    8
+   ],
+   "col": "#b8a070",
+   "solid": true,
+   "what": "a thick round stone pillar"
+  },
+  {
+   "id": "coffin-1",
+   "cells": [
+    15,
+    4,
+    17,
+    5
+   ],
+   "col": "#3c64a0",
+   "solid": true,
+   "what": "a stone coffin lying across, its heavy lid pushed half off from inside, empty"
+  },
+  {
+   "id": "coffin-2",
+   "cells": [
+    15,
+    7,
+    17,
+    8
+   ],
+   "col": "#3c64a0",
+   "solid": true,
+   "what": "a stone coffin lying across, its heavy lid fallen and cracked on the floor beside it, empty"
+  },
+  {
+   "id": "offerings",
+   "cells": [
+    1,
+    10,
+    2,
+    11
+   ],
+   "col": "#e0c070",
+   "solid": true,
+   "what": "a low stone ledge in the corner with burnt-down candles, dried flowers and small clay offering bowls"
+  },
+  {
+   "id": "stairs-down",
+   "cells": [
+    17,
+    10,
+    18,
+    11
+   ],
+   "col": "#202020",
+   "solid": false,
+   "what": "a dark stairway going down through the floor, the steps descending away into blackness"
+  }
+ ],
+ "marks": {
+  "run": "out/crypt-f1/p02",
+  "rows": [
+   "TTTTTTTTTTTTTTTTTTTT",
+   "TTTTTTTTTTTTTTTTTTTT",
+   "TTTTTTTTTTTTTTTTTTTT",
+   "TTTTTTTTT..TTTTTTTTT",
+   "T..................T",
+   "T.TTT..T....T..TTTTT",
+   "T.TTT..T....T..TTTTT",
+   "T.TTT..........TTTTT",
+   "T.TTT..T....T..TTTTT",
+   "TT.....T....T..TTTTT",
+   "TT..............TTTT",
+   "TTTTTT..........TTTT",
+   "TTTTTTTTTTTTTTTTTTTT"
+  ],
+  "door": null,
+  "arrival": null,
+  "counters": [],
+  "over": [],
+  "doors": {
+   "stairs-up": {
+    "at": [
+     9,
+     3
+    ],
+    "out": [
+     9,
+     4
+    ],
+    "dir": "up"
+   },
+   "stairs-up-2": {
+    "at": [
+     10,
+     3
+    ],
+    "out": [
+     10,
+     4
+    ],
+    "dir": "up"
+   },
+   "stairs-down": {
+    "at": [
+     15,
+     10
+    ],
+    "out": [
+     14,
+     10
+    ],
+    "dir": "right"
+   },
+   "stairs-down-2": {
+    "at": [
+     15,
+     11
+    ],
+    "out": [
+     14,
+     11
+    ],
+    "dir": "right"
+   }
+  },
+  "spots": {
+   "knight": [
+    4,
+    6
+   ],
+   "niches-w": [
+    3,
+    3
+   ],
+   "niches-e": [
+    16,
+    3
+   ],
+   "offerings": [
+    3,
+    11
+   ],
+   "coffin-1": [
+    15,
+    5
+   ],
+   "coffin-2": [
+    15,
+    8
+   ],
+   "entry": [
+    9,
+    5
+   ]
+  },
+  "note": "Marked from p02 (5 Dec): the back wall rows 0-3, the stair up 9..10 x 0..3 (its foot 9,3 and 10,3 the door cells, entered with up from row 4); the knight's tomb 2..4 x 5..8; pillars 7 and 12 x 5..6 and 8..9; coffins 15..18 x 5..6 and 7..9; the offering ledge 1 x 9..11 and 1..5 x 11; the stair down 15..18 x 10..11, entered from the west (15,10 and 15,11 the door cells, walking right).",
+  "status": "Chapter 1, marked 5 Dec; awaiting the author's check (story/CHAPTER-1-STEPS.md A12)."
+ }
+}

@@ -1,0 +1,22 @@
+{
+ "layouts": {
+  "gains": {
+   "note": "the gain pop-ups (card V2GP, approved 30 Nov, mock-up https://claude.ai/artifact/VHjzzX8XWgs9VmxmaEQXuE v5): the number next to Rowan, XP on his right, HP on his left at the same height, gold under the XP; an item's icon over him; specks of the effect's colour around his body. Offsets from his cell's top middle, in screen pixels",
+   "layer": "light",
+   "life": 1400,
+   "slide": 170,
+   "slide_px": 6,
+   "rise_px": 4,
+   "hp": {"ink": "#6ad06a", "dx": -11, "dy": -14, "right": true},
+   "xp": {"ink": "#f2c84b", "dx": 11, "dy": -14},
+   "gold": {"ink": "#f2c84b", "dx": 11, "dy": -4, "icon": "ui:coin", "icon_w": 8, "gap": 2},
+   "item": {"dx": -8, "dy": -32},
+   "specks": {"life": 1000, "rise": 6, "area": [-8, -20, 16, 30],
+              "hp": {"ink": "#6ad06a", "n": 12}, "xp": {"ink": "#f2c84b", "n": 5},
+              "magic": [{"ink": "#fff2b0", "n": 22}, {"ink": "#f2c84b", "n": 12}]}
+  }
+ },
+ "texts": {
+  "gains": {"note": "the gain pop-ups' numbers (card V2GP)", "hp": "+{n}", "xp": "+{n} XP", "gold": "+{n}"}
+ }
+}

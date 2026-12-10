@@ -1,0 +1,76 @@
+{
+ "places": 1,
+ "note": "The painted room (out/crypt-f2/p03, art/machine/paint_room.py + mark_room.py, 27 Nov): a whole painted picture, marked afterwards. Marked from p03 (5 Dec; result.png is result-fixed.png, the stair's daylight faded by hand, the painting kept as result-orig.png): the back wall rows 0-2; the stair up 11..12 x 0..4, its foot 11,4 and 12,4 the door cells entered with up from row 5; the bell in its frame 5..8 x 4..7; coffins 1..4 x 7..9 and 10..12 x 7..9; the way to the bell's front runs down column 9. The Gravecaller stands before the bell at 6,8; the kneeling dead at dead-1..4. Chapter 1, marked 5 Dec; awaiting the author's check (story/CHAPTER-1-STEPS.md A12).",
+ "id": "crypt-f2",
+ "name": "The bell chamber",
+ "to": {
+  "stairs-up": "catacombs#down",
+  "stairs-up-2": "catacombs#down"
+ },
+ "doors": {
+  "stairs-up": {
+   "at": [
+    11,
+    4
+   ],
+   "out": [
+    11,
+    5
+   ],
+   "dir": "up"
+  },
+  "stairs-up-2": {
+   "at": [
+    12,
+    4
+   ],
+   "out": [
+    12,
+    5
+   ],
+   "dir": "up"
+  }
+ },
+ "spots": {
+  "bell": [
+   7,
+   7
+  ],
+  "gravecaller": [
+   6,
+   8
+  ],
+  "dead-1": [
+   4,
+   5
+  ],
+  "dead-2": [
+   9,
+   5
+  ],
+  "dead-3": [
+   5,
+   9
+  ],
+  "dead-4": [
+   9,
+   9
+  ],
+  "relief": [
+   2,
+   2
+  ],
+  "candles": [
+   7,
+   2
+  ],
+  "coffin-w": [
+   4,
+   8
+  ],
+  "coffin-e": [
+   10,
+   8
+  ]
+ }
+}

@@ -232,7 +232,11 @@ async function reachableV2(t, D) {
     await t.ev(`T.go(${JSON.stringify(map)})`);
     const m = D.maps[map], p = await t.ev('window.__game.player'), got = await t.ev('window.__game.places');
     const ok = new Set(await t.ev(`[...T.reach(${p.x}, ${p.y})]`)), beside = (x, y) => [[1, 0], [-1, 0], [0, 1], [0, -1]].some(([dx, dy]) => ok.has((x + dx) + ',' + (y + dy)));
-    const things = ((D.pack && D.pack.things) || []).map((th) => ({ th, at: th.at && resolve(D, th.at) })).filter((x) => x.at && x.at.map === map);
+    // a block with its own `until` (a map way, core/passage.js: Chapter 1's iron gate) opens in play: what lies past it counts once it is reached
+    for (const b of m.blocks.filter((q) => q.until)) if (b.cells.some(([x, y]) => ok.has(x + ',' + y) || beside(x, y)))
+      for (const [x, y] of b.cells) for (const k of await t.ev(`[...T.reach(${x}, ${y})]`)) ok.add(k);
+    // the things of every pack (a later chapter's too), not the first pack's alone
+    const things = Object.values(D.packs || {}).flatMap((pk) => pk.things || []).map((th) => ({ th, at: th.at && resolve(D, th.at) })).filter((x) => x.at && x.at.map === map);
     // a person behind a counter (one or two counter cells, A2 amendment of 27 Nov) is reached across it
     const counter = new Set(m.counters.map(([x, y]) => x + ',' + y)), across = (x, y) => [[1, 0], [-1, 0], [0, 1], [0, -1]].some(([dx, dy]) =>
       counter.has((x + dx) + ',' + (y + dy)) && (ok.has((x + 2 * dx) + ',' + (y + 2 * dy)) || (counter.has((x + 2 * dx) + ',' + (y + 2 * dy)) && ok.has((x + 3 * dx) + ',' + (y + 3 * dy)))));

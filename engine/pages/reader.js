@@ -418,6 +418,14 @@ export async function openCover(engine, { id }) {
   const mode = { name: 'page:cover', press(action) { onPress(action); } };
   engine.input.push(mode);
   if (engine.hud) engine.hud.show(false);
+  // The title's tune stops as the cover appears (the author, 10 Dec: "change to the map music the moment the chapter screen appears"):
+  // a cover with its own `music` (the narrator's bed, card V2CV) plays it from here until the cover closes, then the place's tune
+  // (the author agreed, 10 Dec: two changes, not three); a cover without one starts the place's tune now (systems/walk.js placeSounds).
+  let before;                 // the tune playing when the cover opened (undefined: cover.music not started)
+  if (engine.audio && cover.music && typeof engine.audio.music === 'function') {
+    before = engine.audio.playing ? (engine.audio.playing().music || null) : null;
+    engine.audio.music(cover.music);
+  } else if (engine.walk && engine.walk.placeSounds) engine.walk.placeSounds();
 
   const pageGroup = group();
 
@@ -463,6 +471,17 @@ export async function openCover(engine, { id }) {
   let chronicleGroup = null;
   let pageIndex = 0;
   coverDrawn = true;
+
+  // The narrator (play notes 9 Dec #1; the author: "A stops and skips that narration. The next page then starts with narration
+  // until A is hit again"): with cover.voice, each chronicle page speaks its sentences one after another (one file a sentence,
+  // audio.voiceFor(cover.voice, sentence); a sentence with no file is skipped); A cuts it and the next page speaks its own. With
+  // cover.music, that tune plays from the cover's first sight until it closes (see above), then the place's tune.
+  const audio = engine.audio || null;
+  function narrate() {
+    if (!audio || !cover.voice || typeof audio.voice !== 'function') return;
+    const ids = chroniclePages[pageIndex].map((s) => audio.voiceFor(cover.voice, s)).filter(Boolean);
+    audio.voice(ids.length ? ids : null);
+  }
 
   function showChroniclePage() {
     if (chronicleGroup) chronicleGroup.destroy();
@@ -514,10 +533,12 @@ export async function openCover(engine, { id }) {
         coverGroup.destroy();
         black.destroy();
         showChroniclePage();
+        narrate();
       } else if (pageIndex < chroniclePages.length - 1) {
         // Next chronicle page.
         pageIndex++;
         showChroniclePage();
+        narrate();
       } else {
         // Last chronicle page: close.
         close();
@@ -534,6 +555,10 @@ export async function openCover(engine, { id }) {
   });
 
   function close() {
+    if (audio && cover.voice && typeof audio.voice === 'function') audio.voice(null);
+    if (audio && before !== undefined) {
+      if (engine.walk && engine.walk.placeSounds) engine.walk.placeSounds(); else audio.music(before);
+    }
     pageGroup.destroy();
     engine.input.pop(mode);
     if (engine.input.top() && engine.input.top().name === 'walk' && engine.hud) {

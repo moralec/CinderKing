@@ -73,7 +73,7 @@
     "happy",
     "worried"
    ],
-   "voice": "bm_lewis"
+   "voice": "gpt-audio:ash"
   },
   "elder-maren": {
    "name": "Elder Maren",
@@ -84,7 +84,7 @@
     "happy",
     "worried"
    ],
-   "voice": "bf_isabella"
+   "voice": "gpt-audio:sage"
   },
   "pella-thrushcombe": {
    "name": "Pella Thrushcombe",
@@ -96,7 +96,7 @@
     "happy",
     "worried"
    ],
-   "voice": "bf_lily"
+   "voice": "gpt-audio:nova"
   },
   "mabel-fenn": {
    "name": "Mabel Fenn",
@@ -108,7 +108,7 @@
     "happy",
     "worried"
    ],
-   "voice": "bf_emma"
+   "voice": "gpt-audio:marin"
   },
   "old-hollis": {
    "name": "Old Hollis",
@@ -116,9 +116,45 @@
    "sheet": "assets/people/old-hollis.png",
    "portrait": "assets/portraits/old-hollis",
    "moods": [
-    "calm"
+    "calm",
+    "happy",
+    "worried"
    ],
-   "voice": "bm_fable"
+   "voice": "gpt-audio:fable"
+  },
+  "brother-tobin": {
+   "name": "Brother Tobin",
+   "title": "keeper of Thornwood",
+   "sheet": "assets/people/brother-tobin.png",
+   "portrait": "assets/portraits/brother-tobin",
+   "moods": [
+    "calm",
+    "happy",
+    "worried"
+   ],
+   "voice": "gpt-audio:cedar"
+  },
+  "hale": {
+   "name": "Hale",
+   "title": "gravedigger's lad",
+   "sheet": "assets/people/hale.png",
+   "portrait": "assets/portraits/hale",
+   "moods": [
+    "calm",
+    "happy",
+    "worried"
+   ],
+   "voice": "gpt-audio:verse"
+  },
+  "gravecaller": {
+   "name": "The Gravecaller",
+   "sheet": "assets/people/gravecaller.png",
+   "portrait": "assets/portraits/gravecaller",
+   "moods": [
+    "cold",
+    "sneer",
+    "angry"
+   ]
   }
  }
 }

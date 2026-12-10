@@ -31,7 +31,7 @@ export function parseTmj(m, id) {
       if (o.type === 'door') { const os = String(prop(o, 'out') || '').split(',').map(Number);
         out.doors.push({ name: o.name, x, y, out: os.length === 2 && os.every(Number.isFinite) ? { x: os[0], y: os[1] } : null, to: prop(o, 'to') || null, dir: prop(o, 'dir') || null }); }
       else if (o.type === 'exit') out.exits.push({ name: o.name, cells: cells(o) });
-      else if (o.type === 'block') out.blocks.push({ name: o.name, cells: cells(o) });
+      else if (o.type === 'block') out.blocks.push({ name: o.name, cells: cells(o), until: prop(o, 'until') || null });   // until: a map way's own condition (core/passage.js)
       else if (o.type === 'zone') out.zones.push({ name: o.name, cells: cells(o) });
       else if (o.type === 'spot') out.spots[o.name] = { x, y };
       else if (o.type === 'counter') out.counters.push(...cells(o));   // A2 amendment, 27 Nov: talked across

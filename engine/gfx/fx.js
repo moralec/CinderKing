@@ -62,6 +62,8 @@ export function createFx(screen, draw, clock, extras) {
   let overlayHandle = null;
   let overlayId = -1;
   let rainDrops = null;
+  let last = null;      // the last strike: {index, id, at} (design storm-light; read by the test hook)
+  let thunders = [];    // thunders not heard yet: {sound, gone}
 
   // flash(ms, areas, alpha): white over the whole screen, or (areas: a list of screen boxes [x, y, w, h]) only over those boxes; an
   // empty list draws nothing (no window in sight) but still takes its time (step 907: "a flash at the window now and then").
@@ -77,6 +79,90 @@ export function createFx(screen, draw, clock, extras) {
     });
   }
 
+  // Storm light (design storm-light). A strike's level k at t ms from its start: 1 inside each flicker span, 0 between them, then
+  // from 1 to 0 over `fade` ms after the last span.
+  function level(spans, fade, t) {
+    for (const [a, b] of spans) if (t >= a && t < b) return 1;
+    const end = spans[spans.length - 1][1];
+    return fade > 0 && t >= end && t < end + fade ? 1 - (t - end) / fade : 0;
+  }
+
+  // One of the strikes by weight, r from 0 (inclusive) to 1.
+  function pick(list, r) {
+    const total = list.reduce((n, k) => n + k.weight, 0);
+    let x = r * total;
+    for (let i = 0; i < list.length; i++) { x -= list[i].weight; if (x < 0) return i; }
+    return list.length - 1;
+  }
+
+  // The thunder, `ms` after the light, on its own (it never holds the flash loop).
+  function thunder(id, ms) {
+    const sound = extras && extras.sound;
+    if (!id || typeof sound !== 'function') return;
+    const t = { sound: id, gone: false };
+    thunders.push(t);
+    clock.after(ms).then(() => { thunders = thunders.filter((q) => q !== t); if (!t.gone) sound(t.sound); });
+  }
+
+  // One strike of flash f while overlay `id` lasts: its rects made once on "light" (the room or the whole screen, and at a spot
+  // the window, its glow frames and its beam rows), each frame their alpha (strength x level) and their place (the camera may
+  // move); every rect goes at once when the overlay changes. Resolves when its light ends.
+  async function strike(f, id) {
+    const { random = Math.random, mapArea, flashAreas } = extras || {};
+    const i = pick(f.strikes, random()), S = f.strikes[i], t0 = clock.now();
+    last = { index: i, id: S.id === undefined ? null : S.id, at: t0 };
+    thunder(S.sound, S.delay_ms || 0);
+    const colour = parseInt((f.light || '#ffffff').slice(1), 16), fade = f.fade || 0;
+    const atSpot = typeof f.at === 'string';
+    const whole = [0, 0, screen.w, screen.h];
+    const areaNow = () => (atSpot && typeof mapArea === 'function' && mapArea()) || whole;
+    const spotNow = () => { if (!atSpot || typeof flashAreas !== 'function') return null; const b = flashAreas(f); return (b && b[0]) || null; };
+    const parts = [];   // {h, a: strength, from: 'area'|'spot', dx, dy}
+    const add = (from, base, x, y, w, h, a) => parts.push({ h: draw.rect('light', x, y, w, h, colour, 0), a, from, dx: x - base[0], dy: y - base[1] });
+    const A = areaNow();
+    add('area', A, A[0], A[1], A[2], A[3], S.room);
+    const B = spotNow();
+    if (B) {
+      const [bx, by, bw, bh] = B;
+      if (f.glow) {
+        for (let j = 1; j <= f.glow.px; j++) {
+          const a = f.glow.alpha * (1 - j / (f.glow.px + 1));
+          add('spot', B, bx - j, by - j, bw + 2 * j, 1, a);
+          add('spot', B, bx - j, by + bh + j - 1, bw + 2 * j, 1, a);
+          add('spot', B, bx - j, by - j + 1, 1, bh + 2 * j - 2, a);
+          add('spot', B, bx + bw + j - 1, by - j + 1, 1, bh + 2 * j - 2, a);
+        }
+      }
+      if (f.beam && S.beam) {
+        const { length: n, left, right } = f.beam, [ax, ay, aw, ah] = A;
+        for (let r = 0; r < n; r++) {
+          const y = by + bh + r;
+          if (y < ay || y >= ay + ah) continue;
+          const x0 = Math.max(ax, Math.round(bx - left * r / n)), x1 = Math.min(ax + aw, Math.round(bx + bw + right * r / n));
+          if (x1 > x0) add('spot', B, x0, y, x1 - x0, 1, S.beam * (1 - r / n));
+        }
+      }
+      add('spot', B, bx, by, bw, bh, S.window === undefined ? 1 : S.window);
+    }
+    const end = S.flicker[S.flicker.length - 1][1] + fade;
+    try {
+      while (true) {
+        if (id !== overlayId) return;
+        const t = clock.now() - t0;
+        if (t >= end) return;
+        const k = level(S.flicker, fade, t), a = areaNow(), b = spotNow() || B;
+        for (const p of parts) {
+          const o = p.from === 'area' ? a : b;
+          p.h.alpha(Math.max(0, Math.min(1, p.a * k)));
+          p.h.move(o[0] + p.dx, o[1] + p.dy);
+        }
+        await clock.after(0);
+      }
+    } finally {
+      for (const p of parts) p.h.destroy();
+    }
+  }
+
   function destroyRain() {
     if (rainDrops) {
       for (const d of rainDrops) d.handle.destroy();
@@ -87,6 +173,9 @@ export function createFx(screen, draw, clock, extras) {
   function overlay(def) {
     overlayId++;
     const id = overlayId;
+    // a thunder not heard yet is dropped when the light goes to none or to one with no flash (the morning); kept when the next
+    // overlay also flashes (out of the house into the storm, or the same overlay set again after a talk)
+    if (!(def && typeof def === 'object' && def.flash)) { for (const t of thunders) t.gone = true; thunders = []; }
 
     // Destroy the previous overlay (if any)
     if (overlayHandle) {
@@ -145,6 +234,8 @@ export function createFx(screen, draw, clock, extras) {
           const wait = a + random() * (b - a);
           await clock.after(wait);
           if (id !== overlayId) break;
+          // a flash with strikes (design storm-light); the next wait starts when its light ends
+          if (Array.isArray(def.flash.strikes)) { await strike(def.flash, id); continue; }
           if (def.flash.sound && sound) {
             sound(def.flash.sound);
           }
@@ -160,5 +251,5 @@ export function createFx(screen, draw, clock, extras) {
     }
   }
 
-  return { fade, isBlack: () => isBlack, fading: () => fading, overlay, flash };
+  return { fade, isBlack: () => isBlack, fading: () => fading, overlay, flash, lastStrike: () => last };
 }

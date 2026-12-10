@@ -268,7 +268,7 @@ def scenes_of(sh):
 STAGING_KEYS = {
     "title": "text", "start": list, "maps": dict, "places": list, "gates": dict, "spans": dict, "events": dict, "not_data": dict,
     "triggers": list, "scenes": dict, "patches": list, "lights": list, "sounds": list, "doors": dict, "items": dict,
-    "signs": {"at"}, "scenery": {"at"}, "looks": {"at"}, "library": {"at", "shelves"}, "shrine": {"at", "candles"},
+    "signs": {"at"}, "scenery": {"at", "open"}, "looks": {"at"}, "library": {"at", "shelves", "pictures"}, "shrine": {"at", "candles"},
     "cellar": {"map", "while", "backdrop", "id_prefix"},
     "containers": set(), "follow-ups": set(), "observations": set(), "voice": set(), "spoken": set(), "talks": set(), "tips": set(),
     "keepsakes": {"map"}, "prompts": set(),     # things that ask before they act (story/drafts/THING-PROMPTS.md, 2 Dec)
@@ -288,6 +288,10 @@ def validate_staging(st, path="staging"):
     for k, v in st.items():
         P = f"{path}.{k}"
         if k == "//":
+            continue
+        if k == "cellar" and isinstance(v, list):      # a drafts file per map (Chapter 1, 5 Dec): each checked as one cellar
+            for i, one in enumerate(v):
+                errs += [e.replace(f"{path}.cellar", f"{path}.cellar[{i}]", 1) for e in validate_staging({"cellar": one}, path)]
             continue
         if k not in STAGING_KEYS:
             errs.append(f"{path}: unknown key \"{k}\" (the setup's keys: {', '.join(STAGING_KEYS)})")
@@ -353,7 +357,7 @@ STEP_TYPES = {"talk": {"npc"}, "fetch": {"find"}, "defeat": {"monster", "as", "f
 STEP_NEEDS = {"talk": ("npc",), "defeat": ("monster",)}
 # a fetch step's thing and a defeat step's thing: (needed, optional)
 FIND = ({"id", "at", "sprite"}, set())
-FIGHT = ({"id", "at"}, {"monster", "backdrop", "sprite", "search"})
+FIGHT = ({"id", "at"}, {"monster", "backdrop", "sprite", "search", "boss", "pack"})
 
 
 def _id(v):

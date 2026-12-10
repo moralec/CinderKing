@@ -16,6 +16,8 @@ _FORMS = [
     ("stage", re.compile(r'^stage:([a-z0-9.-]+):(\d+)(?:-(\d+))?$')),
     ("has", re.compile(r'^has:([a-z0-9.-]+)$')),
     ("used", re.compile(r'^used:([a-z0-9.-]+)$')),
+    # what the game has shown (state.seen.ids); a book chapter read to its end is book:<book>.<n> (card V2SE, play notes 9 Dec #4)
+    ("seen", re.compile(r'^seen:([a-z0-9][a-z0-9:.-]*)$')),
     ("gold", re.compile(r'^gold:(\d+)$')),
 ]
 # an id may hold dots: a reply's id does (orwyn.wardens), and a later condition may name one (design compiler-any-game, fixed ids)
@@ -47,7 +49,7 @@ def parse(cond):
             return (kind, m.group(1))
     if ':' in s or not _FLAG.match(s):
         raise ValueError(f'"{s}" is not a condition (forms: chapter-N, done:<quest>, active:<quest>, '
-                         f'stage:<quest>:<n>, stage:<quest>:<a>-<b>, not:<condition>, has:<item>, used:<id>, '
+                         f'stage:<quest>:<n>, stage:<quest>:<a>-<b>, not:<condition>, has:<item>, used:<id>, seen:<id>, '
                          f'armed, gold:<n>, or a flag in story/flags.json)')
     return ("flag", s)
 
@@ -162,6 +164,8 @@ def words(cond, quest_names=None, flags=None, hero="the hero"):
         return f"While {hero} has {p[1]} ({cond})"
     if p[0] == "used":
         return f"Once {p[1]} has been used ({cond})"
+    if p[0] == "seen":
+        return f"Once the game has shown {p[1]} ({cond})"
     if p[0] == "armed":
         return f"While {hero} wears a weapon (armed)"
     if p[0] == "hurt":
@@ -219,6 +223,8 @@ def _eval(p, state, quests):
         return state["bag"].get(p[1], 0) > 0 or p[1] in state["hero"]["worn"].values()
     if kind == "used":
         return p[1] in state["used"]
+    if kind == "seen":
+        return p[1] in ((state.get("seen") or {}).get("ids") or [])
     if kind == "armed":
         return bool(state["hero"]["worn"].get("weapon"))
     if kind == "hurt":

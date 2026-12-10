@@ -17,7 +17,7 @@ its paragraphs, one per blank-line-separated block. Lines in *italics* and `---`
 
 ![moonpetal](../../cinderking/assets/books/moonpetal.png)
 
-A small white flower that opens only under a full moon, on the edge of still water. The fen-folk say it is Ysolde's.
+A small white flower that opens at night, and widest under a full moon, on the edge of still water. The fen-folk say it is Ysolde's.
 
 Steeped in clean water it makes a draught for fever and for wounds. Keep it dark, keep it cool, and keep it for the day you need it.
 

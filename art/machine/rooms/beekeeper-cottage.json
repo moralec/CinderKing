@@ -1,0 +1,152 @@
+{
+ "id": "beekeeper-cottage",
+ "name": "The beekeeper's cottage",
+ "size": [
+  10,
+  8
+ ],
+ "anchor": "machine:out/rowan-house/p03/result.png",
+ "anchor_what": "Rowan's house as the game paints it (the approved room style: the same village, the same hand)",
+ "room": "the inside of a beekeeper's thatched cottage in a medieval English village of the 1300s: warm golden light, whitewashed walls, scrubbed pale floor boards, everything smelling of honey and beeswax, tidy but busy with the work of the hives",
+ "walls": {
+  "top": "#8a6a48",
+  "face": "#e6dcc0",
+  "side": "#8a6a48",
+  "floor": "#b08a5a"
+ },
+ "door": {
+  "at": [
+   3,
+   7
+  ],
+  "out": [
+   3,
+   6
+  ]
+ },
+ "blocks": [
+  {
+   "id": "hearth",
+   "cells": [
+    1,
+    0,
+    2,
+    1
+   ],
+   "col": "#808080",
+   "solid": true,
+   "what": "a stone hearth in the top wall with a small fire and a pot of melting wax over it"
+  },
+  {
+   "id": "jars",
+   "cells": [
+    4,
+    0,
+    7,
+    1
+   ],
+   "col": "#f0d040",
+   "solid": true,
+   "what": "long wall shelves lined with rows of golden honey jars sealed with wax and cloth"
+  },
+  {
+   "id": "gear",
+   "cells": [
+    8,
+    0,
+    8,
+    1
+   ],
+   "col": "#e6e0c8",
+   "solid": true,
+   "what": "pegs on the wall with a pale beekeeper's veil, a broad straw hat and a tin smoker hanging from them"
+  },
+  {
+   "id": "table",
+   "cells": [
+    3,
+    3,
+    5,
+    4
+   ],
+   "col": "#c08850",
+   "solid": true,
+   "what": "a long work table covered with honeycomb frames, a knife, a bowl of dripping comb and bundles of beeswax candles"
+  },
+  {
+   "id": "skeps",
+   "cells": [
+    1,
+    4,
+    1,
+    5
+   ],
+   "col": "#d8a040",
+   "solid": true,
+   "what": "a stack of empty straw bee skeps, the woven dome hives, against the left wall"
+  },
+  {
+   "id": "bed",
+   "cells": [
+    8,
+    3,
+    8,
+    5
+   ],
+   "col": "#9050a0",
+   "solid": true,
+   "what": "a neat bed along the right wall with a lavender-coloured blanket and a sprig of dried lavender on the pillow"
+  }
+ ],
+ "marks": {
+  "run": "out/beekeeper-cottage/p01",
+  "rows": [
+   "TTTTTTTTTT",
+   "TTTTTTTTTT",
+   "TTTTTTTTTT",
+   "TTTT....TT",
+   "TT.TTTT.TT",
+   "TT.TTTT.TT",
+   "TT.......T",
+   "TTTT.TTTTT"
+  ],
+  "door": [
+   4,
+   7
+  ],
+  "arrival": [
+   4,
+   6
+  ],
+  "counters": [],
+  "over": [],
+  "spots": {
+   "hearth": [
+    2,
+    3
+   ],
+   "jars": [
+    5,
+    2
+   ],
+   "gear": [
+    7,
+    2
+   ],
+   "table": [
+    4,
+    5
+   ],
+   "skeps": [
+    1,
+    5
+   ],
+   "bed": [
+    8,
+    5
+   ]
+  },
+  "note": "Marked from p01 (10 Dec, --mute 0.7, first try): roof beams and wall rows 0-2; the hearth 1..3 x 1..3; the honey shelves 4..6 x 1..2 (faced from row 3); the veil and hat on pegs 7,2; the work table 3..6 x 4..5; the skeps 1 x 4..6; the bed 8 x 3..5; the painted doorway is 4..5 wide, the door object at 4,7 entered from 4,6.",
+  "status": "Brindlemere's door with no inside (the author, 10 Dec: \"Lets do 1\"); awaiting the author's check."
+ }
+}

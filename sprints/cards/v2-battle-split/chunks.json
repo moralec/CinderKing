@@ -1,0 +1,24 @@
+[
+ {
+  "id": "chunk-958",
+  "file": "chunk-958.md",
+  "feature": "engine-v2",
+  "integration": false,
+  "title": "systems/battle.js: drinkable and potionList exported; the menu battle's Item list uses potionList",
+  "touches": [
+   "systems/battle.js"
+  ],
+  "test": "node plans/v2-battle-split/tests/step-958.mjs"
+ },
+ {
+  "id": "chunk-959",
+  "file": "chunk-959.md",
+  "feature": "engine-v2",
+  "integration": false,
+  "title": "systems/battle.js: the end of a fight as settle() and finish(), shared; the menu battle goes through them",
+  "touches": [
+   "systems/battle.js"
+  ],
+  "test": "node plans/v2-battle-split/tests/step-958.mjs && node plans/v2-battle-split/tests/step-959.mjs"
+ }
+]

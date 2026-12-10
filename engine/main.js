@@ -6,8 +6,9 @@ import { createText } from './gfx/text.js';
 import { createDraw } from './gfx/draw.js';
 import { createFx } from './gfx/fx.js';
 import { createInput } from './input.js';
+import { createTouch, wantsTouch } from './touch.js';
 import { installHook } from './hook.js';
-import { loadContent, resolve } from './core/content.js';
+import { loadContent, resolve, checkWorld } from './core/content.js';
 import { newState, setAt } from './core/state.js';
 import { makeRng } from './core/rng.js';
 import { readSave } from './core/store.js';
@@ -25,6 +26,7 @@ import { createDefeat } from './systems/defeat.js';
 import { createRunner } from './systems/runner.js';
 import { createHud } from './pages/hud.js';
 import { createGains } from './systems/gains.js';
+import { createArena } from './systems/arena.js';
 import { createEmote } from './systems/emote.js';
 import { createVista } from './systems/vista.js';
 import * as parts from './pages/parts.js';
@@ -37,6 +39,7 @@ import { openShop } from './pages/shop.js';
 import { openBag } from './pages/bag.js';
 import { openBuy, openSell } from './pages/trade.js';
 import { openLoot } from './pages/loot.js';
+import { openWorldMap } from './pages/worldmap.js';
 import { openCover, openBook } from './pages/reader.js';
 import { createHint } from './systems/hint.js';
 import { createAnimals } from './systems/animals.js';
@@ -74,8 +77,11 @@ export function buildHandlers(engine) {
     // what Rowan gains shows as pop-ups by him (card V2GP; the author, 30 Nov: "way too many text"), with the HUD moving at once
     if (engine.hud) await engine.hud.refresh();
     if (engine.gains && Array.isArray(r.gains) && r.gains.length) engine.gains.show(r.gains);
+    // the quest-added line goes by itself (layouts.talk.game.auto_ms; play notes 7 Dec #7); the other lines wait for A
+    const autoMs = ((engine.content.layouts.talk || {}).game || {}).auto_ms;
     for (const line of lines) {
-      await engine.talk.say([{ text: line }], null, null);
+      const added = r.questAdded && line === lines[lines.length - 1];
+      await engine.talk.say([{ text: line }], null, null, added ? { auto: autoMs } : {});
     }
   };
   // Rowan placed, walked or turned by a script (the night scene's bed and bedside) is where the game is: the state (a save, the
@@ -227,6 +233,35 @@ export function contentOptions(cfg = SCHEMA_CONFIG) {
   return { schema, check: cfg.SCHEMA_CHECK };
 }
 
+// The page's loading screen, if it has one (#boot): its data-stage follows the start (screen, content, ready) for the page to show.
+function bootStage(stage) {
+  const el = typeof document !== 'undefined' && document.getElementById('boot');
+  if (el) el.dataset.stage = stage;
+}
+
+// With a loading screen, wait for the first tap, key or pad press, then let the audio run and take the screen away. Nothing is
+// pushed on the input yet, so that press reaches no mode.
+function startGate(screen, input) {
+  const el = typeof document !== 'undefined' && document.getElementById('boot');
+  if (!el) return Promise.resolve();
+  bootStage('ready');
+  return new Promise((resolve) => {
+    const padWas = input.onPad;
+    const go = () => {
+      window.removeEventListener('keydown', go, true);
+      window.removeEventListener('pointerdown', go, true);
+      input.onPad = padWas;
+      const sm = screen.scene && screen.scene.sound;
+      if (sm && sm.context && sm.context.state === 'suspended') sm.context.resume().catch(() => {});
+      el.remove();
+      resolve();
+    };
+    window.addEventListener('keydown', go, true);
+    window.addEventListener('pointerdown', go, true);
+    input.onPad = () => { if (padWas) padWas(); go(); };
+  });
+}
+
 /**
  * Start the engine: boot the screen, create subsystems, open the title,
  * and return a ready engine object. Nothing runs when the file is imported —
@@ -236,9 +271,12 @@ export async function start() {
   // 1. Create the clock and input subsystem.
   clock = makeClock();
   input = createInput(config);
+  // on a phone, the controls drawn over the page (touch.js); nowhere else
+  if (wantsTouch()) createTouch(input, config);
 
   // 2. Boot the screen with onFrame as the frame callback.
   screen = await boot(config, onFrame);
+  bootStage('screen');
 
   // 3. Create text and drawing subsystems.
   text = createText(screen);
@@ -248,7 +286,8 @@ export async function start() {
   let engine;
 
   // 5. Create effects subsystem with extras that read engine at call time.
-  fx = createFx(screen, draw, clock, { random: () => engine.rng.next(), sound: (id) => engine.audio.sound(id),
+  // the flashes' timing draws from the looks dice, never the world's (design action-battle, step 955)
+  fx = createFx(screen, draw, clock, { random: () => engine.looks.next(), sound: (id) => engine.audio.sound(id),
     // a flash `at` a spot lights only that spot's box on the screen (step 907; the author, 30 Nov: the storm flashes at the window)
     flashAreas: (f) => {
       const m = engine.map.current(), s = m && m.spots && m.spots[f.at];
@@ -256,10 +295,20 @@ export async function start() {
       const T = engine.config.TILE, [bx, by, bw, bh] = f.box || [0, 0, T, T];
       const p = engine.map.toScreen(s.x * T + bx, s.y * T + by);
       return [[p.x, p.y, bw, bh]];
+    },
+    // the current map's area on the screen, cut to the screen: [x, y, w, h], or null with no map (design storm-light: a strike
+    // `at` a spot lights the room, not the black around a small room)
+    mapArea: () => {
+      const m = engine.map.current();
+      if (!m) return null;
+      const a = engine.map.toScreen(0, 0), b = engine.map.toScreen(m.w * m.tile, m.h * m.tile);
+      const x0 = Math.max(0, a.x), y0 = Math.max(0, a.y), x1 = Math.min(screen.w, b.x), y1 = Math.min(screen.h, b.y);
+      return x1 > x0 && y1 > y0 ? [x0, y0, x1 - x0, y1 - y0] : null;
     } });
 
   // 6. Load content, create state, create RNG.
   content = await loadContent((p) => screen.getJson(p), contentOptions(SCHEMA_CONFIG));
+  bootStage('content');
   // what the schema check found: on the console only, never on the screen (design schema-check D3)
   reportWarnings(content.warnings, (m) => console.warn(m), SCHEMA_CONFIG.SCHEMA_WARN_SHOW);
   state = newState(content.game, content.srd.rules);
@@ -267,9 +316,14 @@ export async function start() {
   // 7. Assemble the full engine (D0).
   engine = {
     config, content, state, clock, rng: makeRng(state.rng), screen, text, draw, fx, input,
+    // the looks dice (design action-battle, step 955): screen flashes and gain specks draw from these, seeded from Math.random at
+    // boot and never saved, so a storm or a pop-up never moves the world's dice (engine.rng) and a seeded play-through repeats
+    looks: makeRng(Math.floor(Math.random() * 2147483647)),
     storage: globalThis.localStorage, ready: false,
     pages: { parts, openTitle, openCredits, openMenu, openJournal, openSave, openItems, openGear,
-      openSheet, openShop, openCover, openBook, openBag, openBuy, openSell, openLoot },
+      openSheet, openShop, openCover, openBook, openBag, openBuy, openSell, openLoot,
+      // the map on X (design map-screen)
+      openWorldMap },
   };
 
   // the `hurt` condition's max HP (card V2HC): asked with the state cond is given, so a loaded save is read as it is
@@ -278,18 +332,21 @@ export async function start() {
   // 8. Create the systems in order: audio, map, actors, talk, runner, triggers, people, walk, battle, defeat, hud.
   engine.audio = createAudio(screen, content.audio);
   // The handheld reads only the pad, and a pad press is not a key to the browser: each one asks the audio to resume, in case the
-  // browser held it until a gesture (Phaser unlocks on the first key or click by itself).
+  // browser held it until a gesture (Phaser unlocks on the first key or click by itself). A touch control press asks too.
   input.onPad = () => { const sm = screen.scene && screen.scene.sound; if (sm && sm.context && sm.context.state === 'suspended') sm.context.resume(); };
-  // Sounds and loops are small: loaded now, before their first use (docs/designs/music: before 2 Dec nothing loaded them, so none
-  // was heard). Not waited for: a sound asked for before its file is in is silence, as a missing file is.
-  engine.audio.ready([...Object.keys(content.audio.sounds || {}), ...Object.keys(content.audio.loops || {})]).catch((e) => console.log(e.message));
-  // Each person's greeting and short line (docs/designs/narration): small and heard often, so kept decoded from the start.
-  const spokenIds = [];
-  for (const [who, d] of Object.entries(content.pack.spoken || {})) {
-    const v = content.cast.people[who] && content.cast.people[who].voice;
-    for (const k of ['hello', 'again']) { const id = engine.audio.voiceFor(v, d[k]); if (id) spokenIds.push(id); }
-  }
-  engine.audio.keepVoices(spokenIds).catch((e) => console.log(e.message));
+  // Sounds and loops are small: loaded before their first use (docs/designs/music: before 2 Dec nothing loaded them, so none was
+  // heard), but once the title is up, not before it: some seventy files fought the title's own for the line, and a phone saw black
+  // for seconds (the author, 10 Dec: "the game takes a few seconds to load"). Not waited for: a sound asked for before its file is in
+  // is silence, as a missing file is. Each person's greeting and short line (docs/designs/narration) is kept decoded likewise.
+  const preloadSounds = () => {
+    engine.audio.ready([...Object.keys(content.audio.sounds || {}), ...Object.keys(content.audio.loops || {})]).catch((e) => console.log(e.message));
+    const spokenIds = [];
+    for (const [who, d] of Object.entries(content.pack.spoken || {})) {
+      const v = content.cast.people[who] && content.cast.people[who].voice;
+      for (const k of ['hello', 'again']) { const id = engine.audio.voiceFor(v, d[k]); if (id) spokenIds.push(id); }
+    }
+    engine.audio.keepVoices(spokenIds).catch((e) => console.log(e.message));
+  };
   engine.map = createMap(engine);
   engine.actors = createActors(engine);
   // a mark over a person's head for a moment (the "!" of someone who has seen the hero; docs/designs/npc-approach/DESIGN.md)
@@ -323,11 +380,31 @@ export async function start() {
     engine.gains = createGains(engine);
     everyFrame.push(() => engine.gains.update());
   }
+  // the arena's screen (design action-battle, step 962): when the game has its look (layouts.json arena), made here and stepped
+  // every frame with the frame's time from the clock; it steps only while a fight is open (systems/battle.js opens it, card V2AM)
+  if (engine.content.layouts && engine.content.layouts.arena) {
+    engine.arena = createArena(engine);
+    let lastFrame = null;
+    everyFrame.push(() => {
+      const now = clock.now();
+      const ms = lastFrame === null ? 0 : now - lastFrame;
+      lastFrame = now;
+      engine.arena.update(ms);
+    });
+  }
   // the gold arrow over what A would use (author 28 Nov, mockup B; card V2HA)
   // (a build without the hint's look or without animals, e.g. an older test stage, simply has none)
   if (engine.content.layouts && engine.content.layouts.hint) {
     engine.hint = createHint(engine);
     everyFrame.push(() => engine.hint.update());
+  }
+  // the world of the map on X (design map-screen): game.json files.world, optional; checked here, as it is read (a broken one stops
+  // the start with the field named, as a broken game.json does)
+  const worldFile = ((engine.content.game || {}).files || {}).world;   // game.json files.world
+  if (worldFile) {
+    const world = await screen.getJson(worldFile);
+    checkWorld(world, engine.content.game, engine.content.layouts, worldFile);
+    engine.content.world = world;
   }
   // the vistas (card V2VS; the author, 30 Nov: "This is awesome and approved"): wordless full-screen pictures at key moments
   const vistaFile = ((engine.content.game || {}).files || {}).vistas;   // game.json files.vistas
@@ -349,7 +426,14 @@ export async function start() {
   // 10. The play starts without start() waiting for it: start() resolves with the engine while the title is up (D37; the page and
   // the review harness read the engine then). The title resolves 'new' or 'continue'; an error is logged, not lost.
   (async () => {
-    const pick = await engine.pages.openTitle(engine);
+    // A page with a loading screen (#boot: the test site's, cinderking/web/index.html) is told the game is ready, and the title waits
+    // for a tap, a key or a pad press there: the browser plays no sound before one, so the title's tune is heard from its start
+    // (the author, 10 Dec: "audio only is starting on the first key press"). The engine's own page and the handheld have no #boot.
+    await startGate(screen, input);
+    const titled = engine.pages.openTitle(engine);
+    for (let i = 0; i < 100 && !(input.top() && input.top().name === 'title'); i++) await new Promise((r) => setTimeout(r, 30));
+    preloadSounds();
+    const pick = await titled;
     if (pick === 'continue') await continueGame(engine);
     else await newGame(engine);
   })().catch((e) => console.error(e));

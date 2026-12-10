@@ -1,0 +1,135 @@
+{
+ "id": "hale-hut",
+ "name": "Hale's hut",
+ "size": [
+  8,
+  7
+ ],
+ "anchor": "machine:out/tobin-lodge/p01/result.png",
+ "anchor_what": "Brother Tobin's lodge as the game paints it (the same graveyard, the approved room style)",
+ "room": "the inside of a young gravedigger's tiny one-room wooden hut with a thatched roof at the edge of a forest graveyard in medieval England: rough plank walls, a low ceiling of dark beams, a packed earth floor with some straw, a small cold fireplace, poor and a bit messy, a young man's home",
+ "walls": {
+  "top": "#8a6a48",
+  "face": "#6e5238",
+  "side": "#8a6a48",
+  "floor": "#6a5a44"
+ },
+ "door": {
+  "at": [
+   4,
+   6
+  ],
+  "out": [
+   4,
+   5
+  ]
+ },
+ "blocks": [
+  {
+   "id": "hearth",
+   "cells": [
+    1,
+    0,
+    2,
+    1
+   ],
+   "col": "#808080",
+   "solid": true,
+   "what": "a small fieldstone fireplace in the top wall, cold grey ash, a blackened kettle on a hook"
+  },
+  {
+   "id": "pegs",
+   "cells": [
+    4,
+    0,
+    5,
+    1
+   ],
+   "col": "#b07840",
+   "solid": true,
+   "what": "wooden pegs on the wall with a patched brown coat and a woollen cap hanging from them"
+  },
+  {
+   "id": "bed",
+   "cells": [
+    6,
+    2,
+    6,
+    4
+   ],
+   "col": "#e0c070",
+   "solid": true,
+   "what": "a straw pallet on the floor along the right wall with a rumpled brown blanket"
+  },
+  {
+   "id": "table",
+   "cells": [
+    2,
+    3,
+    3,
+    3
+   ],
+   "col": "#4a2c18",
+   "solid": true,
+   "what": "a small rough wooden table with a wooden bowl, a spoon and a half loaf of bread"
+  },
+  {
+   "id": "axe",
+   "cells": [
+    1,
+    4,
+    1,
+    5
+   ],
+   "col": "#a06030",
+   "solid": true,
+   "what": "a chopping block with a wood axe stuck in it, and a few split logs beside it"
+  }
+ ],
+ "marks": {
+  "run": "out/hale-hut/p02",
+  "rows": [
+   "TTTTTTTT",
+   "TTTTTTTT",
+   "TTTTTTTT",
+   "T..TT.TT",
+   "T.....TT",
+   "TTT....T",
+   "TTTT.TTT"
+  ],
+  "door": [
+   4,
+   6
+  ],
+  "arrival": [
+   4,
+   5
+  ],
+  "counters": [],
+  "over": [],
+  "spots": {
+   "hearth": [
+    2,
+    2
+   ],
+   "pegs": [
+    5,
+    2
+   ],
+   "table": [
+    3,
+    3
+   ],
+   "bed": [
+    6,
+    4
+   ],
+   "axe": [
+    1,
+    5
+   ]
+  },
+  "note": "Marked from p02 (9 Dec, --mute 0.7; p01's plan colours leaked): wall rows 0-2 (the hearth 1..2 and the pegs on the wall face); table 3..4 x 3 (its legs drawn into row 4, walkable in front); straw bed 6 x 3..4; axe block and logs 1..2 x 5; door 4,6 entered from 4,5.",
+  "status": "Chapter 1, play notes 9 Dec #10 (the author picked B: an inside for the hut); awaiting the author's check."
+ }
+}

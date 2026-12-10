@@ -1,0 +1,31 @@
+{
+ "places": 1,
+ "note": "The painted room (out/hale-hut/p02, art/machine/paint_room.py + mark_room.py, 27 Nov): a whole painted picture, marked afterwards. Marked from p02 (9 Dec, --mute 0.7; p01's plan colours leaked): wall rows 0-2 (the hearth 1..2 and the pegs on the wall face); table 3..4 x 3 (its legs drawn into row 4, walkable in front); straw bed 6 x 3..4; axe block and logs 1..2 x 5; door 4,6 entered from 4,5. Chapter 1, play notes 9 Dec #10 (the author picked B: an inside for the hut); awaiting the author's check.",
+ "id": "hale-hut",
+ "name": "Hale's hut",
+ "to": {
+  "door": "thornwood#hut"
+ },
+ "spots": {
+  "hearth": [
+   2,
+   2
+  ],
+  "pegs": [
+   5,
+   2
+  ],
+  "table": [
+   3,
+   3
+  ],
+  "bed": [
+   6,
+   4
+  ],
+  "axe": [
+   1,
+   5
+  ]
+ }
+}

@@ -1,0 +1,120 @@
+{
+ "id": "cat-1-entry",
+ "name": "the entry hall",
+ "size": [
+  20,
+  13
+ ],
+ "anchor": "machine:out/crypt-f1/p02/result.png",
+ "anchor_what": "the crypt's first floor, the Knight's Hall, as painted (the same crypt)",
+ "room": "the the entry hall of an ancient catacomb under a forest graveyard, three hundred years old: cold grey-blue stone walls, cracked flagstones, cobwebs, dim torchlight, solemn and eerie but not gory",
+ "walls": {
+  "top": "#6c6a78",
+  "face": "#4e4c5a",
+  "side": "#6c6a78",
+  "floor": "#4a4e58"
+ },
+ "door": null,
+ "openings": [
+  {
+   "side": "right",
+   "at": [
+    6,
+    7
+   ]
+  },
+  {
+   "side": "bottom",
+   "at": [
+    9,
+    10
+   ]
+  }
+ ],
+ "blocks": [
+  {
+   "id": "stairs-up",
+   "cells": [
+    9,
+    0,
+    10,
+    2
+   ],
+   "col": "#b8a070",
+   "solid": false,
+   "what": "a stone stairway in the middle of the top wall, its worn steps rising away from the viewer"
+  },
+  {
+   "id": "torch-w",
+   "cells": [
+    6,
+    0,
+    6,
+    1
+   ],
+   "col": "#f0d040",
+   "solid": true,
+   "what": "an iron torch bracket on the wall, burning"
+  },
+  {
+   "id": "torch-e",
+   "cells": [
+    13,
+    0,
+    13,
+    1
+   ],
+   "col": "#f0d040",
+   "solid": true,
+   "what": "an iron torch bracket on the wall, burning"
+  },
+  {
+   "id": "niches",
+   "cells": [
+    1,
+    0,
+    4,
+    1
+   ],
+   "col": "#e6e0c8",
+   "solid": true,
+   "what": "burial niches cut into the wall holding clay urns"
+  },
+  {
+   "id": "bier",
+   "cells": [
+    15,
+    3,
+    17,
+    4
+   ],
+   "col": "#808080",
+   "solid": true,
+   "what": "a toppled stone bier lying on its side"
+  },
+  {
+   "id": "bones",
+   "cells": [
+    1,
+    10,
+    2,
+    11
+   ],
+   "col": "#e0c070",
+   "solid": true,
+   "what": "a heap of old bones and skulls in the corner"
+  },
+  {
+   "id": "rubble",
+   "cells": [
+    14,
+    10,
+    16,
+    10
+   ],
+   "col": "#b8a070",
+   "solid": false,
+   "what": "loose rubble and broken stone on the floor"
+  }
+ ]
+}

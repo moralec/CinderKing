@@ -96,6 +96,7 @@
        "replies": [
         {
          "say": "Sit down",
+         "mood": "happy",
          "leave": true,
          "skip": true,
          "pages": [
@@ -137,6 +138,7 @@
         "not:morning",
         "not:stage:lost-things:1-3"
        ],
+       "mood": "happy",
        "greet": [
         "Back again? Most folk can't sit through it once."
        ],
@@ -184,9 +186,18 @@
     },
     {
      "zone": "brindlemere",
+     "until": "chapter-1-done",
+     "exits": {
+      "north": "The north road. Father took this way, two winters ago. Days of walking, and I've nothing packed."
+     }
+    },
+    {
+     "zone": "brindlemere",
      "until": "chapter-2",
      "exits": {
-      "north": "The north road. Father took this way, two winters ago. Days of walking, and I've nothing packed.",
+      "north": {
+       "new": "The farm road up to Larkspur Fields. Wheat and windmills, and nothing I'm needed for."
+      },
       "south": "Willowfen. Reeds, mud and midges... and worse, people say. No thank you.",
       "west": "The coast road. Wreckers out that way, Pella says. And I'd never be back before dark."
      }
@@ -314,6 +325,7 @@
        "replies": [
         {
          "say": "Sit down",
+         "mood": "happy",
          "leave": true,
          "skip": true,
          "pages": [
@@ -418,7 +430,7 @@
        "pages": [
         "Orwyn's oak shield, half in the reeds. He'll want that back."
        ],
-       "journal": "I found the shield."
+       "journal": null
       },
       "2": {
        "name": {
@@ -430,19 +442,13 @@
        "pages": [
         "A little bottle of moonpetal draught, glinting in the grass. Somebody dropped this."
        ],
-       "journal": {
-        "new": "I found the draught.",
-        "from": "the draught."
-       }
+       "journal": null
       },
       "3": {
        "pages": [
         "A little brass key, tangled in a magpie's nest. Warm from the sun. Thief of a bird."
        ],
-       "journal": {
-        "new": "I found the key.",
-        "from": "the key."
-       }
+       "journal": null
       }
      }
     }
@@ -452,6 +458,45 @@
      "4": "I have all three of Orwyn's things. He is waiting by the pond."
     }
    },
+   "events": [
+    {
+     "//": "the journal reads as one paragraph that updates as things are found (the author, 9 Dec), not a line per find",
+     "event": "journal",
+     "quest": "lost-things",
+     "when": ["stage:lost-things:2", "used:oak-shield"],
+     "text": "Orwyn's oak shield is back in my hands; the wind had dropped it in the reeds. His moonpetal draught and the little brass key are still out there somewhere, and the key was my father's."
+    },
+    {
+     "event": "journal",
+     "quest": "lost-things",
+     "when": ["stage:lost-things:2", "used:moonpetal-bottle"],
+     "text": "I have Orwyn's moonpetal draught, out of the long grass. His oak shield and the little brass key are still lost somewhere in the village, and the key was my father's."
+    },
+    {
+     "event": "journal",
+     "quest": "lost-things",
+     "when": ["stage:lost-things:2", "used:brass-key-nest"],
+     "text": "I have the little brass key, my father's key, back from a magpie's nest. Orwyn's oak shield and his moonpetal draught are still out there."
+    },
+    {
+     "event": "journal",
+     "quest": "lost-things",
+     "when": ["stage:lost-things:3", "not:used:brass-key-nest"],
+     "text": "The shield and the draught are found. Only the little brass key is still missing, and it matters most: it was my father's."
+    },
+    {
+     "event": "journal",
+     "quest": "lost-things",
+     "when": ["stage:lost-things:3", "not:used:moonpetal-bottle"],
+     "text": "I have the oak shield and my father's brass key. Only Orwyn's moonpetal draught is still missing, somewhere in the grass."
+    },
+    {
+     "event": "journal",
+     "quest": "lost-things",
+     "when": ["stage:lost-things:3", "not:used:oak-shield"],
+     "text": "I have the moonpetal draught and my father's brass key. Only Orwyn's oak shield is still missing; the wind could have carried it anywhere near the water."
+    }
+   ],
    "generated": [
     {
      "text": "Two more to find.",
@@ -654,12 +699,6 @@
    },
    "events": [
     {
-     "event": "wear-line",
-     "when": "first time Rowan wears the rapier, the jerkin or the shield",
-     "text": "It fits. Almost.",
-     "how": "a short line over the map, no box"
-    },
-    {
      "event": "journal",
      "when": "chest-opened",
      "text": "My father's gear was in the chest, and a note: \"For the road, when it calls you.\" I should show Orwyn."
@@ -837,9 +876,6 @@
     {
      "event": "night",
      "pages": [
-      {
-       "text": "Rain on the roof. I'm asleep before I know it."
-      },
       {
        "text": "A bell. Far off, towards Thornwood."
       },
@@ -1086,18 +1122,7 @@
      "2": "The Ham Thief is dead: a giant rat. Pella will want to know her cellar is safe.",
      "3": "Pella's cellar is safe. The rat had nested in a crate that is not hers, stamped with a ring of ash."
     }
-   },
-   "gates": [
-    {
-     "zone": "brindlemere",
-     "until": "chapter-2",
-     "exits": {
-      "east": {
-       "new": "The road to Thornwood: Chapter 1. It is still being written, so for now the Prologue ends here."
-      }
-     }
-    }
-   ]
+   }
   }
  ],
  "staging": {
@@ -1213,18 +1238,6 @@
    "night": {
     "scene": "p6-night"
    },
-   "wear-line": {
-    "trigger": {
-     "id": "p4-fits",
-     "on": "wear",
-     "items": [
-      "rapier",
-      "leather-armor",
-      "shield"
-     ],
-     "once": true
-    }
-   },
    "encounters": {
     "//": "CK-126, approved 28 Nov (prologue review): rats common, a fox (SRD Jackal) and a stray dog (SRD Mastiff) now and then",
     "map": "brindlemere",
@@ -1243,7 +1256,7 @@
     "at": {
      "map": "brindlemere",
      "exit": "east",
-     "after": "stage:the-restless-crypt:1-5",
+     "after": "chapter-1",
      "flag": "left-for-thornwood"
     }
    }
@@ -1359,20 +1372,15 @@
    ],
    "p6-night": [
     {
-     "fade": "out"
+     "fade": "out",
+     "ms": 1200
     },
     {
      "loop": "rain"
     },
     {
-     "say": {
-      "ref": {
-       "scene": 6,
-       "event": "night",
-       "lo": 0,
-       "hi": 1
-      }
-     }
+     "//": "Yes goes straight to the storm (play 9 Dec, the author: \"drop the line ... start a bit slowly (longer fade to and from black) but just automatically\"): a slow fade out, the rain on black a moment, then the vista",
+     "wait": 900
     },
     {
      "//": "the storm-night vista (card V2VS; the author, 30 Nov: \"This is awesome and approved\"): no words, the crypt in the distance as the storm breaks, its own three bells; the rain and the flashes fall over it, without the room's tint",
@@ -1393,15 +1401,16 @@
      "pose": "sit"
     },
     {
-     "fade": "in"
+     "fade": "in",
+     "ms": 1200
     },
     {
      "say": {
       "ref": {
        "scene": 6,
        "event": "night",
-       "lo": 1,
-       "hi": 4
+       "lo": 0,
+       "hi": 2
       }
      }
     },
@@ -1516,41 +1525,59 @@
    },
    {
     "map": "brindlemere",
-    "music": "town-streets"
+    "place": "town"
    },
    {
     "map": "brass-kettle",
-    "music": "taverna"
+    "place": "inn"
    },
    {
     "map": "kettle-cellar",
-    "music": "if-my-complaints"
+    "place": "dark"
    },
    {
     "map": "chapel",
-    "music": "the-cloister"
+    "place": "holy"
    },
    {
     "map": "rowan-house",
-    "music": "suonatore-di-liuto"
+    "place": "home"
    },
    {
     "map": "orwyn-house",
-    "music": "classical-medieval-song"
+    "place": "home"
+   },
+   {
+    "map": "old-hollis-hut",
+    "place": "home"
+   },
+   {
+    "map": "beekeeper-cottage",
+    "place": "home"
    },
    {
     "map": "maren-cottage",
-    "music": "minstrel-guild"
+    "place": "home"
    },
    {
     "map": "fenn-store",
-    "music": "minstrel-dance"
+    "place": "shop"
    }
   ],
   "doors": {
    "*": {
     "line": {
      "new": "Nobody home."
+    }
+   },
+   "brindlemere#barn": {
+    "line": {
+     "new": "Barred from the inside. Only hay and the farm cats in there."
+    }
+   },
+   "brindlemere#watermill": {
+    "line": {
+     "new": "Locked. Behind it, the millstones grind away."
     }
    }
   },
@@ -1568,6 +1595,7 @@
   },
   "scenery": {
    "//": "the village's things to look at (the author, 28 Nov: \"the well, the fields, etc ... Same exactly as the signposts\"): read like the signs, from the drafts file",
+   "open": ["wheat-north"],
    "file": "story/drafts/SCENERY.md",
    "at": {
     "well": "brindlemere#well",
@@ -1581,7 +1609,19 @@
     "pond": "brindlemere#pond",
     "mill-wheel": "brindlemere#mill-wheel",
     "waystation-ruin": "brindlemere#waystation-ruin",
-    "woodpile": "brindlemere#woodpile"
+    "ruin-tree": "brindlemere#ruin-tree",
+    "woodpile": "brindlemere#woodpile",
+    "hollis-hearth": "old-hollis-hut#hearth",
+    "hollis-keepsakes": "old-hollis-hut#keepsakes",
+    "hollis-chair": "old-hollis-hut#chair",
+    "hollis-bed": "old-hollis-hut#bed",
+    "hollis-staff": "old-hollis-hut#staff",
+    "bee-hearth": "beekeeper-cottage#hearth",
+    "bee-jars": "beekeeper-cottage#jars",
+    "bee-gear": "beekeeper-cottage#gear",
+    "bee-table": "beekeeper-cottage#table",
+    "bee-skeps": "beekeeper-cottage#skeps",
+    "bee-bed": "beekeeper-cottage#bed"
    }
   },
   "observations": {
@@ -1636,6 +1676,10 @@
     "orwyn-side-shelf": "orwyn-house#side-shelf",
     "orwyn-stack": "orwyn-house#stack",
     "orwyn-stove": "orwyn-house#stove"
+   },
+   "pictures": {
+    "//": "the author, 10 Dec: \"The shield of the old man should be absent before you complete the mission\": cut out of the room's painting (assets/maps/orwyn-shield.png, 48 x 32 from 80,16), back on its hook once the lost things are home",
+    "orwyn-shield-hung": {"at": "orwyn-house#shield-hook", "sprite": "maps:orwyn-shield", "show": "done:lost-things", "solid": false}
    },
    "shelves": {
     "orwyn-shelf-west": [
@@ -1714,7 +1758,6 @@
   "gates: the east road leads to thornwood#west (no such map yet) and its drawn gate is the block east-gate; the other roads have no `to` (closed until chapter-2)",
   "the storm night is [storm-night, not:morning]: used for the hearth, the bed, the house door's lock and the lights",
   "p5-storm and p6-night: the command lists of DESIGN 4.3 (since 29 Nov, three stages: Orwyn at brindlemere#kettle-step facing up, below the Kettle's door; after his lines a fade and Rowan travels to rowan-house#door; the bell three times with waits of 1800 ms; Rowan sits up at rowan-house#bed; the morning at rowan-house#bedside); the quest the-restless-crypt is turned on in the night (APPENDIX-C C2)",
-  "the wear trigger p4-fits fires on the rapier, leather-armor or shield, once",
   "encounters: the wheat zone (the places file's fields) of brindlemere, rate from the sheet's \"about one in 8-10 steps\" (1/9), foes [\"rat\"] as a stand-in: the Prologue's foe list is not decided",
   "Maren's hand-over ends with the cover \"ch1\" (the sheet's cover event, when Rowan takes Maren's mission)",
   "the bookshelf opens the reader's shelf of the sheet's books in order (data/books.json; ids book-aldermoor, book-wardens-greenway, book-hearth): {\"open\": \"book\", \"with\": {\"shelf\": [<id>...]}} (card V2BR)",

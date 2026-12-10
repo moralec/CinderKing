@@ -3,6 +3,8 @@
 //
 // The keys: arrows, Space = A, Escape = B, Enter = START. What a list must look like for these tests to drive it:
 // the row under the cursor starts with '>' (as the Start menu and the shop already do), ArrowUp/ArrowDown move it.
+import fs from 'node:fs';
+import path from 'node:path';
 import { KEY, sleep, sigDist } from './lib/harness.mjs';
 import { offersRest, isSettlement } from './data.mjs';
 import { helpers } from './lib/gate.mjs';
@@ -35,6 +37,30 @@ async function press(t, at) {
   const f = (await t.state()).facing; t.must(f === s.dir, `the arrow key ${s.dir} towards a blocked tile did not turn the hero (facing ${f})`);
   await t.A(150);
 }
+/** the story bosses of the packs: a thing whose talk starts a `battle` with boss: true -> { id, at: {map, x, y}, as } */
+export function bossesV2(D) {
+  const out = [];
+  for (const pk of Object.values(D.packs || {})) for (const th of pk.things || []) for (const s of th.says || [])
+    for (const c of s.do || []) if (c && c.battle && c.boss) out.push({ id: th.id, at: resolveV2(D, th.at), as: c.as || c.battle, battle: c.battle, when: s.when });
+  return out;
+}
+/** v2 (re-pointed, Chapter 1 5 Dec): the kept save before the first story boss (tests/saves-1/C1-boss.json, made by the Chapter 1 play-through),
+ *  A on the boss, Run five times: the fight goes on */
+async function fleeBossV2(t, D) {
+  const b = bossesV2(D)[0]; t.must(b && b.at, 'no story boss in the packs (a `battle` with boss: true on a thing)');
+  const file = path.join(path.dirname(new URL(import.meta.url).pathname), 'saves-1', 'C1-boss.json');
+  t.must(fs.existsSync(file), 'tests/saves-1/C1-boss.json is missing (the save before the Gravecaller)');
+  await t.ev(`localStorage.setItem(${JSON.stringify(D.game.save_key)}, ${JSON.stringify(fs.readFileSync(file, 'utf8'))})`);
+  t.must(await t.ev('window.__game.actions.load()'), 'the hook did not load tests/saves-1/C1-boss.json'); await t.ev('T.idle(4000)'); await t.readAll();
+  await press(t, b.at); await t.readAll();
+  t.must((await t.state()).battle, `set-up: A on ${b.as} at ${b.at.map} ${b.at.x},${b.at.y} started no battle`);
+  await t.ev('TA.setHp(99999)');
+  let runs = 0; for (let i = 0; i < 5; i++) { if (await cmd(t, 'Run', KEY.B)) runs++; await t.readAll(); if (!(await t.state()).battle) break; }
+  const st = await t.state();
+  t.must(runs > 0, 'the battle menu never offered Run');
+  t.must(st.battle, `Run ended the fight with ${b.as} (result ${st.result}): the boss can be walked away from`);
+  return `${b.as}: Run ${runs} times, the fight goes on`;
+}
 /** START, cursor to Items, A: the cursor must now be on a row of the bag */
 async function itemsList(t, names) {
   await t.menu('Items'); await t.A(200);
@@ -61,7 +87,7 @@ async function drink(t, name) {
 }
 /** the things in the bag, counted: on v2 the inventory is rows with a count (two potions are one row), on the old build a list of names */
 const bagCount = (t) => t.ev(t.v2 ? 'T.bagCount()' : 'window.__game.inventory.length');
-/** v2: a wear set-up (actions.equip) fires the pack's `wear` triggers (P: the hint "It fits. Almost."), which wait for the next key
+/** v2: a wear set-up (actions.equip) fires the pack's `wear` triggers (P: the armed tip on the rapier), which wait for the next key
  *  on the map: a B (nothing else on the map) lets them run, then the game is idle again before the test's own keys */
 const settle = async (t) => { if (!t.v2) return; await t.B(80); await t.ev('T.idle(6000)'); await sleep(50); };
 async function openShop(t, id) {
@@ -314,7 +340,7 @@ export default function (suite, { data: D }) {
     const bad = await layout(t, 'battle'); t.must(!bad.length, bad.join(' | '));
     const ok = await drink(t, name), n = await carried(t, name);
     t.must(ok && n === 1, `START in a battle drank no ${name} (still ${n} of 2 in the bag; the bar says: ${JSON.stringify((await strip(t)).filter((s) => /heal|start/i.test(s)))})`);
-  });
+  }, { fight: 'menu' });
 
   suite.test('ui.battle.turn', 'battle: a drink costs the turn: the foe strikes after it', async (t) => {
     await t.play(); await setup(t, `a.addItem('healing-draught'); a.addItem('healing-draught'); a.addItem('potion-of-healing'); a.addItem('potion-of-healing')`);
@@ -330,7 +356,7 @@ export default function (suite, { data: D }) {
     t.must(drunk > 0, 'no drink could be taken with the keys in a battle');
     t.must(acted === drunk, `${drunk} drinks, the foe struck after ${acted} of them: drinking is free, a hero with potions cannot lose`);
     return `${drunk} drinks`;
-  });
+  }, { fight: 'menu' });
 
   suite.test('ui.flee.fails', 'battle: Run can fail: over 30 tries some fail and some get away', async (t) => {
     await t.play(); await setup(t, 'a.setEncounters(false)'); await setup(t, `a.grantXp(${D.rules.level_xp[4]}); T.shut()`);
@@ -345,10 +371,11 @@ export default function (suite, { data: D }) {
     }
     t.must(failed > 0 && fled > 0, `${fled} of ${fled + failed} tries to run got away, ${failed} failed: ${failed ? 'running never works' : 'running always works, so no fight has to be fought'}`);
     return `${fled} away, ${failed} failed`;
-  }, { timeout: 180000 });
+  }, { timeout: 180000, fight: 'menu' });
 
   suite.test('ui.flee.boss', 'battle: there is no running from a story boss (Run five times, the fight goes on)', async (t) => {
     await t.play(); await setup(t, 'a.setEncounters(false)');
+    if (t.v2) return fleeBossV2(t, D);
     const q = W.quests.main[0], k = q.steps.findIndex((s) => s.type === 'defeat');
     await t.ev(`T.hookPlay('main', 0, ${k})`);
     await press(t, await t.ev(`T.quest('main', 0).steps[${k}].at`)); await t.readAll();
@@ -357,7 +384,7 @@ export default function (suite, { data: D }) {
     for (let i = 0; i < 5; i++) { await cmd(t, 'Run', KEY.B); await t.readAll(); if (!(await t.state()).battle) break; }
     const st = await t.state();
     t.must(st.battle, `B ended the fight with ${q.steps[k].as} (result ${st.result}): every boss can be walked away from`);
-  });
+  }, { fight: 'menu' });
 
   suite.test('ui.defeat.price', 'defeat: a lost battle costs something (gold, things or HP) and the hero wakes in a settlement, not where he fell', async (t) => {
     await t.play(); await setup(t, `a.setEncounters(false); a.addGold(100); a.addItem('dagger')`);
@@ -408,7 +435,7 @@ export default function (suite, { data: D }) {
     if (!t.v2) await t.ev('TA.forceDefeat(null)');   // v2: force() fixes the next fall only (systems/defeat.js), nothing to clear
     t.must(!bad.length, `${bad.length} of ${far.length * outcomes.length + (site ? 1 : 0)} defeats: ${bad.slice(0, 3).join('; ')}`);
     return `${far.map((z) => z.name).join(', ')} x ${outcomes.length} outcomes`;
-  }, { timeout: 240000 });
+  }, { timeout: 240000, fight: 'menu' });   // where he wakes is the shared end of a fight (battle.js settle); A alone loses only the menu fight
 
   suite.test('ui.battle.names', 'battle: the last boss\'s name is drawn whole (or the short battle name the data gives), not cut mid-word', async (t) => {
     await t.play(); await setup(t, 'a.setEncounters(false)');
@@ -478,7 +505,7 @@ export default function (suite, { data: D }) {
       if (sh >= 0.25) bad.push(`${m.name}: ${Math.round(100 * sh)} % of the area around the foe is near-black`);
       await setup(t, 'T.shut()'); await t.ev('T.idle()'); }
     t.must(!bad.length, bad.join(' | ') + ': the foe stands on a dark box');
-  });
+  }, { fight: 'menu' });
 
   suite.test('ui.map.foes', 'map: every quest foe standing on a map is drawn with its picture of data/sprites.json (the same one the battle shows)', async (t) => {
     await t.play(); await setup(t, 'a.setEncounters(false)'); const bad = []; let n = 0;
@@ -551,7 +578,7 @@ export default function (suite, { data: D }) {
     await setup(t, 'T.shut()');
     t.must(!bar.length, `in a battle the status bar is still drawn: ${bar.join(' | ')}`);
     t.must(low > 0, 'the battle screen leaves the bottom quarter of the canvas empty: it should use the full height once the bar is gone');
-  });
+  }, { fight: 'menu' });
 
   // The battle screen the author chose (layout A, 22 Nov): a command menu Attack / Item / Run with a cursor; the roll told as a
   // narration line; the foe's portrait (data/portraits.json, 32 x 32 at 2x) on a backdrop strip of the zone's biome; the whole canvas.
@@ -565,7 +592,7 @@ export default function (suite, { data: D }) {
       t.must((await t.ev('T.marked()')).some((l) => row(D.item['potion-of-healing'].name).test(l)), 'Item opens no list of the bag with a cursor');
       await t.B(200); t.must(await hasMenu(t) && (await t.state()).battle, 'B does not go back from the item list to the command menu'); }
     await setup(t, 'T.shut()');
-  });
+  }, { fight: 'menu' });
 
   suite.test('ui.battle.controls', 'battle: only controls that work are shown, in words: no "START: menu", no bare "?", "-" or die label', async (t) => {
     await t.play(); await fight(t, weak.id);
@@ -577,7 +604,7 @@ export default function (suite, { data: D }) {
     if (!['attack', 'run'].every((w) => lines.some((l) => new RegExp('\\b' + w + '\\b', 'i').test(l)))) bad.push('the words Attack and Run are not on the screen');
     await setup(t, 'T.shut()');
     t.must(!bad.length, bad.join('; '));
-  });
+  }, { fight: 'menu' });
 
   suite.test('ui.battle.portrait', 'battle: a foe with a portrait in data/portraits.json is drawn with it (32 x 32 at 2x); a foe without one keeps its old picture', async (t) => {
     const P = D.portraits; t.must(P, 'data/portraits.json is missing: every foe is a 16 x 16 map picture drawn at 3x');
@@ -592,7 +619,7 @@ export default function (suite, { data: D }) {
     if (without && t.v2) t.note(`${without} has no portrait: not fought on v2 (no old picture to keep)`);
     else if (without) { await fight(t, without, 2); if (!(await big())) bad.push(`${without} (no portrait) is not drawn at all`); await setup(t, 'T.shut()'); }
     t.must(!bad.length, bad.join('; '));
-  });
+  }, { fight: 'menu' });
 
   suite.test('ui.battle.backdrop', 'battle: the backdrop behind the fight is the zone\'s biome: the same foe in two biomes stands before two different pictures', async (t) => {
     await t.play(); await setup(t, 'a.setEncounters(false)');
@@ -635,7 +662,7 @@ export default function (suite, { data: D }) {
     if (!ends.flee) bad.push('no flight could be told (B never got away in 30 tries)');
     if (cut.length) bad.push(`${cut.length} lines were cut in the log box, such as ${JSON.stringify(cut[0])}`);
     t.must(!bad.length, bad.join('; '));
-  }, { timeout: 180000 });
+  }, { timeout: 180000, fight: 'menu' });
 
   suite.test('ui.chests.loot', 'chests: every chest in a house (window.__game.chests) gives loot once, from the data\'s loot table, the same after a reload of the save, not the same in every game', async (t) => {
     const table = W.loot || (W.meta && W.meta.loot);
@@ -704,7 +731,7 @@ export default function (suite, { data: D }) {
       bad.push(...(await layout(t, m.name))); await setup(t, 'T.shut()'); await t.ev('T.idle()'); }
     t.must(!bad.length, bad.slice(0, 3).join(' | '));
     return `${1 + long.length} foes`;
-  });
+  }, { fight: 'menu' });
 
   suite.test('ui.layout.shops', 'layout: every merchant\'s shop is drawn clean on every row', async (t) => {
     await t.play(); await setup(t, 'a.addGold(5000); a.setEncounters(false)');

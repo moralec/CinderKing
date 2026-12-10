@@ -1614,6 +1614,7 @@
    ]
   ],
   "cursor_ink": "#e0b030",
+  "target_ink": "#a04020",
   "slot_fill": "#f0f0dc",
   "slot_edge": "#203020",
   "empty_fill": "#e4ead8",
@@ -1854,6 +1855,41 @@
     221
    ],
    "ink": "#a8b0b8"
+  }
+ },
+ "worldmap": {
+  "note": "the map on X (design map-screen): the area page and the world page, screen pixels",
+  "veil": "#0c1420",
+  "title": [
+   160,
+   10
+  ],
+  "title_ink": "#f8f8e8",
+  "area": {
+   "box": [
+    8,
+    26,
+    304,
+    192
+   ],
+   "mark_ink": "#f8d048",
+   "mark": 4,
+   "blink": 0.5,
+   "edge_ink": "#f8f8e8",
+   "edge_back": "#0c1420"
+  },
+  "world": {
+   "at": [
+    48,
+    26
+   ],
+   "frame_ink": "#f8d048",
+   "cursor_ink": "#f8f8e8",
+   "name": [
+    160,
+    228
+   ],
+   "name_ink": "#f8f8e8"
   }
  }
 }

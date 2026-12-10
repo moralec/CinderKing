@@ -1,7 +1,8 @@
 {
  "game": 1,
- "title": "The Cinder King",
- "save": 2,
+ "title": "Ashes of Aldermoor",
+ "battle": "arena",
+ "save": 3,
  "save_key": "cinderking.save",
  "start": {
   "at": "brindlemere#rowan",
@@ -40,7 +41,8 @@
    "monsters": "data/srd/monsters.json"
   },
   "animals": "data/animals.json",
-  "vistas": "data/vistas.json"
+  "vistas": "data/vistas.json",
+  "world": "data/world.json"
  },
  "maps": [
   "brindlemere",
@@ -50,12 +52,25 @@
   "kettle-cellar",
   "maren-cottage",
   "orwyn-house",
-  "chapel"
+  "old-hollis-hut",
+  "beekeeper-cottage",
+  "chapel",
+  "thornwood",
+  "tobin-lodge",
+  "hale-hut",
+  "crypt-f1",
+  "catacombs",
+  "crypt-f2"
  ],
  "packs": [
   {
    "chapter": "P",
    "file": "data/story/P.json"
+  },
+  {
+   "chapter": "1",
+   "file": "data/story/1.json",
+   "begins": "left-for-thornwood"
   }
  ],
  "xp_first": {

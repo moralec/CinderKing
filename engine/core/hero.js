@@ -216,7 +216,8 @@ export function healHero(hero, amount, maxHp) {
   if (amount !== 'full' && (!Number.isInteger(amount) || amount <= 0)) {
     throw new Error(`bad heal: "${amount}"`);
   }
-  const oldHp = hero.hp ?? 0;
+  // hp null means full (the state's convention): a heal then changes nothing (play notes 9 Dec #2: the apple took Rowan to 3 HP)
+  const oldHp = hero.hp ?? maxHp;
   let newHp;
   if (amount === 'full') {
     newHp = maxHp;

@@ -4,7 +4,7 @@
 export function newState(game, rules) {
   const [map, spot] = game.start.at.split('#');
   return {
-    save: 2,
+    save: 3,
     saved: null,
     playtime: 0,
     at: { map, spot, x: null, y: null, facing: game.start.facing },
@@ -27,6 +27,8 @@ export function newState(game, rules) {
     seen: { covers: [], lines: {} },
     chapter: (game.packs && game.packs[0] && game.packs[0].chapter) || 'P',
     rng: 1,
+    // the maps stood on, in the order first entered (design map-screen: the map on X colours the areas visited)
+    visited: [map],
   };
 }
 

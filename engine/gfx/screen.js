@@ -25,18 +25,38 @@ export function boot(config, onFrame) {
     let scale = 1;
 
     // The canvas keeps its W x H pixels; only its shown size changes, so drawing code never sees the scale.
+    // On a phone (touch.js marks the page with data-touch) the picture is placed for the controls: upright it sits at the top, full
+    // width, as an emulator's portrait skin, and leaves the lower part to the controls; held sideways it is centred between them.
+    // There config.TOUCH.FILL may let the step be a fraction (the pixels come out in two widths, hard to see at a phone's 3x).
     function fit() {
       if (!game || !game.canvas) return;
       const dpr = window.devicePixelRatio || 1;
-      scale = wholeStep(W, H, dpr);
+      const touch = document.documentElement.hasAttribute('data-touch');
+      const upright = touch && window.innerHeight > window.innerWidth;
+      const T = config.TOUCH;
+      // the box the picture may fill, in real pixels, and its top edge
+      const top = upright ? safeTop() * dpr : 0;
+      const boxW = window.innerWidth * dpr;
+      const boxH = upright ? (window.innerHeight * T.UPRIGHT_SHARE) * dpr - top : window.innerHeight * dpr;
+      scale = touch && T.FILL ? Math.max(1, Math.min(boxW / W, boxH / H)) : Math.max(1, Math.min(Math.floor(boxW / W), Math.floor(boxH / H)));
       const style = game.canvas.style;
       style.position = 'absolute';
       // Sizes and the corner are worked out in real pixels, then given in CSS pixels, so every game pixel is `scale` real pixels.
-      style.width = `${W * scale / dpr}px`;
-      style.height = `${H * scale / dpr}px`;
+      const w = Math.floor(W * scale), h = Math.floor(H * scale);
+      style.width = `${w / dpr}px`;
+      style.height = `${h / dpr}px`;
       style.imageRendering = 'pixelated';
-      style.left = `${Math.floor((window.innerWidth * dpr - W * scale) / 2) / dpr}px`;
-      style.top = `${Math.floor((window.innerHeight * dpr - H * scale) / 2) / dpr}px`;
+      style.left = `${Math.floor((window.innerWidth * dpr - w) / 2) / dpr}px`;
+      const y = upright ? top : Math.floor((window.innerHeight * dpr - h) / 2);
+      style.top = `${y / dpr}px`;
+      // where the picture ends, for the controls below it (touch.js)
+      document.documentElement.style.setProperty('--game-bottom', `${(y + h) / dpr}px`);
+    }
+
+    // The notch's height at the top (iPhone upright), read from the probe touch.js adds; 0 without one.
+    function safeTop() {
+      const probe = document.getElementById('tc-safe-top');
+      return probe ? probe.offsetHeight : 0;
     }
 
     const scene = {

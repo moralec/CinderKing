@@ -1,1860 +1,2184 @@
 {
-  "layouts": 1,
-  "parts": {
-    "panel": {
-      "fill": "#203020",
-      "alpha": 0.85,
-      "edge": "#587058",
-      "radius": 3
-    },
-    "card": {
-      "fill": "#f8f8e8",
-      "edge": "#203020",
-      "alpha": 1,
-      "radius": 3
-    },
-    "back": "#101810",
-    "ink": "#203020",
-    "soft": "#587058",
-    "row": 12,
-    "cursor": ">",
-    "blank": " ",
-    "more_up": "^",
-    "more_down": "v",
-    "title_ink": "#8a4a1c"
-  },
-  "hud": {
-    "left": {
-      "panel": [
-        4,
-        4,
-        112,
-        34
-      ],
-      "heart": [
-        9,
-        9
-      ],
-      "hp": [
-        20,
-        10,
-        90,
-        6
-      ],
-      "star": [
-        9,
-        23
-      ],
-      "level": [
-        20,
-        22
-      ],
-      "xp": {
-        "y": 25,
-        "h": 4,
-        "gap": 5,
-        "right": 110
-      }
-    },
-    "right": {
-      "right": 4,
-      "y": 4,
-      "h": 34,
-      "pad": 22,
-      "pin": [
-        5,
-        9
-      ],
-      "coin": [
-        5,
-        23
-      ],
-      "name": [
-        16,
-        8
-      ],
-      "gold": [
-        16,
-        22
-      ]
-    },
-    "inks": {
-      "hp": "#58a048",
-      "hp_low": "#c84830",
-      "low": 0.3,
-      "xp": "#58a0d8",
-      "text": "#f8f8e8",
-      "gold": "#f8e070"
-    }
-  },
-  "talk": {
-    "note": "read off board/designs/screen-320/ref-talk.png (the approved box, card CK-161B): box 4..316 with a 2 px edge, bottom 236; face 64 x 64 at x 9, 6 below the box top, on a dark square with a 1 px edge; text 7 below the top, rows 11 apart, at x 80 beside the face and 12 under it or without it; a rule 3 px under the head; replies 14 apart at x 16, the cursor at x 7",
-    "box": {
-      "x": 4,
-      "w": 312,
-      "fill": "#f8f8e8",
-      "edge": "#203020",
-      "radius": 4
-    },
-    "ink": "#203020",
-    "name_ink": "#8a4a1c",
-    "face": {
-      "x": 9,
-      "y": 6,
-      "back": "#3a3430"
-    },
-    "text_x": 80,
-    "wide_x": 12,
-    "text_y": 7,
-    "indent": 8,
-    "rule": {
-      "x": 12,
-      "w": 296,
-      "gap": 3,
-      "ink": "#a8b0a0"
-    },
-    "reply_x": 16,
-    "cursor": {
-      "x": 7,
-      "text": "▶"
-    },
-    "hint": {
-      "y": 196,
-      "pad": 4,
-      "ink": "#f8f8e8",
-      "back": "#101810",
-      "alpha": 0.8
-    },
-    "help": {
-      "note": "The (i) help tab (author, 28 Nov, option B of board/designs/help-popup/): what to press, on a dark tab above the talk box while a say that carries `help` is shown; the same A closes both. x, w: the tab; gap: between its bottom and the box's 2 px edge; pad: above and below its rows; rows `row` apart, at most `cols` letters, at text_x inside the tab; the badge: a gold disc `size` across at badge.x, its letter centred",
-      "x": 40,
-      "w": 240,
-      "gap": 4,
-      "pad": 4,
-      "row": 11,
-      "cols": 26,
-      "text_x": 23,
-      "fill": "#203020",
-      "alpha": 0.9,
-      "edge": "#587058",
-      "radius": 3,
-      "ink": "#f8f8e8",
-      "badge": {
-        "x": 6,
-        "size": 12,
-        "fill": "#f8e070",
-        "edge": "#8a4a1c",
-        "ink": "#203020",
-        "text": "i"
-      }
-    },
-    "measure": {
-      "cols_beside": 28,
-      "cols_wide": 37,
-      "rows_beside": 6,
-      "row": 11,
-      "reply": 14,
-      "replies_max": 4,
-      "reply_cols": 36,
-      "face": 64,
-      "pad_top": 6,
-      "pad_bottom": 8,
-      "pad_replies": 2,
-      "min_height": 44,
-      "bottom": 236,
-      "top_min": 4,
-      "stick_ms": 400,
-      "gap": 5
-    },
-    "game": {
-      "note": "every message with no speaker (how to play, received, quest added, XP, level up): one dark box, white text, words in [brackets] yellow (the author, 29 Nov: \"one consistent look for the system messages ... the yellows as highlights and white text as normal text\"; board/designs/message-looks/)",
-      "fill": "#101810",
-      "edge": "#587058",
-      "alpha": 0.92,
-      "ink": "#f8f8f8",
-      "mark": "#f8d850"
-    },
-    "hero_face": {
-      "note": "Rowan's face is on the right of the same box (the author, 29 Nov: \"the only difference between the two will be the position of the picture\"); his rows start at wide_x",
-      "x": 247
-    }
-  },
-  "menu": {
-    "note": "read off board/designs/screen-320/ref-menu.png: the entries panel top right, rows 14 apart, cursor at x 245 (since 30 Nov 16 px further left, for the entry Character); the help line in a box along the bottom",
-    "panel": [
-      220,
-      3,
-      97,
-      84
-    ],
-    "list": [
-      229,
-      11,
-      80,
-      70
-    ],
-    "gap": 14,
-    "entries": [
-      "sheet",
-      "gear",
-      "bag",
-      "journal",
-      "save"
-    ],
-    "help": {
-      "panel": [
-        3,
-        193,
-        314,
-        44
-      ],
-      "at": [
-        12,
-        202
-      ]
-    }
-  },
-  "title": {
-    "note": "read off board/designs/screen-320/title.png (approved 320x240 title): the box art 160x240 at the left on #101018; the tagline centred on x 240, rows 12 apart from y 24; the entries at x 204 (cursor) from y 96, 12 apart",
-    "back": "#101018",
-    "art": {
-      "icon": "ui:title",
-      "at": [
-        0,
-        0
-      ]
-    },
-    "tagline": {
-      "x": 240,
-      "y": 24,
-      "row": 12,
-      "ink": "#c8c8b8"
-    },
-    "list": {
-      "x": 204,
-      "y": 96,
-      "row": 12,
-      "ink": "#a2a29b"
-    },
-    "sparks": {
-      "count": 12,
-      "area": [
-        8,
-        40,
-        144,
-        180
-      ],
-      "size": 2,
-      "ink": "#f8a040",
-      "speed": 12,
-      "every": 50
-    }
-  },
-  "credits": {
-    "back": "#101018",
-    "ink": "#c8c8b8",
-    "x": 8,
-    "y": 8,
-    "row": 10,
-    "cols": 38,
-    "visible": 22
-  },
-  "journal": {
-    "note": "the journal the author approved (CK-80, docs/designs/menus/quest-suggested-v3.png: the old 256x192 screen at 3x) x1.25 for the 320x240 screen; titles and headings in the approved brown (author, 27 Nov: \"brown is approved\"); the frame round the chosen face in the mock-up's red",
-    "back": "#203020",
-    "panel": [
-      5,
-      5,
-      310,
-      230
-    ],
-    "title": [
-      15,
-      14
-    ],
-    "back_key": {
-      "right": 304,
-      "y": 14
-    },
-    "faces": {
-      "x": 14,
-      "y": 34,
-      "step": 38,
-      "size": 32,
-      "scale": 0.5,
-      "pad": 2,
-      "max": 7,
-      "faded": 0.4
-    },
-    "frame_ink": "#a03028",
-    "rule": [
-      15,
-      75,
-      290,
-      1
-    ],
-    "heading": {
-      "square": [
-        15,
-        87,
-        6,
-        6
-      ],
-      "at": [
-        28,
-        86
-      ]
-    },
-    "title_ink": "#8a4a1c",
-    "x": 15,
-    "y": 106,
-    "row": 12,
-    "cols": 36,
-    "visible": 10,
-    "indent": 8
-  },
-  "sheet": {
-    "note": "read off board/designs/screen-320/ref-party.png (the sheet the author approved, card CK-161B) and b/screenB.py party_sheet",
-    "back": "#203020",
-    "panel": [
-      5,
-      5,
-      310,
-      230
-    ],
-    "portrait": [
-      14,
-      14
-    ],
-    "portrait_back": "#3a3430",
-    "frame": "#203020",
-    "name": [
-      92,
-      16
-    ],
-    "level": [
-      92,
-      30
-    ],
-    "gold": {
-      "right": 14,
-      "y": 30,
-      "coin_dx": 11,
-      "coin_y": 31
-    },
-    "bar_back": "#d0d4c4",
-    "bar_edge": "#203020",
-    "xp": {
-      "label": [
-        92,
-        48
-      ],
-      "bar": [
-        116,
-        49,
-        100,
-        6
-      ],
-      "value": [
-        224,
-        48
-      ],
-      "ink": "#58a0d8"
-    },
-    "hp": {
-      "label": [
-        92,
-        62
-      ],
-      "bar": [
-        116,
-        63,
-        100,
-        6
-      ],
-      "value": [
-        224,
-        62
-      ],
-      "ink": "#58a048",
-      "low_ink": "#c84830",
-      "low": 0.3
-    },
-    "rules": {
-      "x": 14,
-      "w": 292,
-      "ys": [
-        90,
-        192
-      ]
-    },
-    "heads": {
-      "abilities": [
-        14,
-        100
-      ],
-      "attack": [
-        172,
-        100
-      ],
-      "defense": [
-        172,
-        148
-      ]
-    },
-    "abilities": {
-      "x": 14,
-      "y": 116,
-      "gap": 12,
-      "order": [
-        "str",
-        "dex",
-        "con",
-        "int",
-        "wis",
-        "cha"
-      ]
-    },
-    "right": {
-      "x": 172,
-      "attack": 116,
-      "damage": 128,
-      "ac": 164,
-      "speed": 176
-    },
-    "foot": [
-      14,
-      201
-    ]
-  },
-  "items": {
-    "panel": [
-      8,
-      8,
-      304,
-      176
-    ],
-    "title": [
-      20,
-      16
-    ],
-    "list": [
-      20,
-      32,
-      280,
-      144
-    ],
-    "box": [
-      4,
-      190,
-      312,
-      46
-    ],
-    "lines": [
-      [
-        14,
-        197
-      ],
-      [
-        14,
-        209
-      ],
-      [
-        14,
-        221
-      ]
-    ],
-    "cols": 37,
-    "gap": 16,
-    "row_cols": 34,
-    "icon_dx": 8,
-    "icon_dy": -4,
-    "icons": {
-      "potion": "ui:potion",
-      "shield": "ui:shield",
-      "weapon": "ui:weapon",
-      "armor": "ui:armor"
-    }
+ "layouts": 1,
+ "parts": {
+  "panel": {
+   "fill": "#203020",
+   "alpha": 0.85,
+   "edge": "#587058",
+   "radius": 3
   },
   "card": {
-    "note": "the item card the author approved (CK-42, CK-55, CK-121; docs/designs/item-views/C-flow-v2/08-dagger-card.png, the 256x192 screen at 4x): every number of the old card x1.25 for the 320x240 screen",
-    "ground": "#b8d890",
-    "panels": [
-      [
-        5,
-        5,
-        310,
-        48
-      ],
-      [
-        5,
-        58,
-        310,
-        50
-      ],
-      [
-        5,
-        113,
-        310,
-        62
-      ],
-      [
-        5,
-        180,
-        310,
-        55
-      ]
-    ],
-    "icon": [
-      17,
-      13
-    ],
-    "icon_scale": 2,
-    "name": [
-      62,
-      14
-    ],
-    "line": [
-      62,
-      31
-    ],
-    "facts": [
-      15,
-      65
-    ],
-    "gap": 12,
-    "cols": 36,
-    "head_y": 120,
-    "cols_x": [
-      15,
-      95,
-      195
-    ],
-    "rows_y": [
-      133,
-      145,
-      157
-    ],
-    "mark_x": 295,
-    "foot": [
-      [
-        15,
-        188
-      ],
-      [
-        15,
-        203
-      ],
-      [
-        15,
-        218
-      ]
-    ],
-    "up": "#308030",
-    "down": "#c03828"
+   "fill": "#f8f8e8",
+   "edge": "#203020",
+   "alpha": 1,
+   "radius": 3
   },
-  "shop": {
-    "panel": [
-      8,
-      8,
-      304,
-      176
-    ],
-    "title": [
-      20,
-      16
-    ],
-    "gold": {
-      "right": 300,
-      "y": 16
-    },
-    "list": [
-      20,
-      32,
-      280,
-      144
-    ],
-    "cols": 34,
-    "box": [
-      4,
-      190,
-      312,
-      46
-    ],
-    "lines": [
-      [
-        14,
-        197
-      ],
-      [
-        14,
-        209
-      ],
-      [
-        14,
-        221
-      ]
-    ]
+  "back": "#101810",
+  "ink": "#203020",
+  "soft": "#587058",
+  "row": 12,
+  "cursor": ">",
+  "blank": " ",
+  "more_up": "^",
+  "more_down": "v",
+  "title_ink": "#8a4a1c"
+ },
+ "hud": {
+  "left": {
+   "panel": [
+    4,
+    4,
+    112,
+    34
+   ],
+   "heart": [
+    9,
+    9
+   ],
+   "hp": [
+    20,
+    10,
+    90,
+    6
+   ],
+   "star": [
+    9,
+    23
+   ],
+   "level": [
+    20,
+    22
+   ],
+   "xp": {
+    "y": 25,
+    "h": 4,
+    "gap": 5,
+    "right": 110
+   }
   },
-  "book": {
-    "colours": {
-      "table": "#181410",
-      "table_ink": "#a89c84",
-      "paper": "#f8f8e8",
-      "shade": [
-        "#f0eedc",
-        "#e6e2c8",
-        "#d8d2b2"
-      ],
-      "pale": "#f0eedc",
-      "edge": "#d0c8a8",
-      "edge_dark": "#a89c7c",
-      "ink": "#203020",
-      "brown": "#8a4a1c",
-      "grey": "#8c8474",
-      "foot": "#7a6a54",
-      "sheet": "#ece8d2",
-      "sheet_line": "#d4ceb4",
-      "shadow": "#000000",
-      "gilt": "#e8c070"
-    },
-    "shadow_alpha": 0.28,
-    "covers": {
-      "book-aldermoor": [
-        "#7a2e1e",
-        "#4e1a10"
-      ],
-      "book-wardens-greenway": [
-        "#2e5430",
-        "#1a321c"
-      ],
-      "book-hearth": [
-        "#8a5a1e",
-        "#5a3810"
-      ],
-      "book-night-watch": [
-        "#3a4a6a",
-        "#222c42"
-      ],
-      "book-herbs-greenway": [
-        "#5a7a3a",
-        "#364a22"
-      ],
-      "book-wreckers-charts": [
-        "#2a5a6a",
-        "#183842"
-      ],
-      "book-dwarven-grammar": [
-        "#5a5048",
-        "#38302a"
-      ],
-      "book-brindlemere-rolls": [
-        "#7a3b2a",
-        "#4a2218"
-      ]
-    },
-    "shelf": {
-      "frame": [
-        8,
-        8,
-        304,
-        224
-      ],
-      "paper": [
-        10,
-        10,
-        300,
-        220
-      ],
-      "title": [
-        22,
-        22
-      ],
-      "rule": [
-        22,
-        33,
-        104,
-        1
-      ],
-      "cursor_x": 14,
-      "icon_x": 25,
-      "name_x": 40,
-      "top": 50,
-      "row": 24,
-      "about": [
-        24,
-        136
-      ],
-      "about_cols": 34,
-      "hint": [
-        24,
-        212
-      ]
-    },
-    "icon": [
-      [
-        0,
-        0,
-        11,
-        14,
-        "dark"
-      ],
-      [
-        1,
-        0,
-        10,
-        13,
-        "cover"
-      ],
-      [
-        1,
-        12,
-        10,
-        2,
-        "paper"
-      ],
-      [
-        1,
-        13,
-        10,
-        1,
-        "edge"
-      ],
-      [
-        2,
-        0,
-        1,
-        12,
-        "dark"
-      ],
-      [
-        5,
-        3,
-        4,
-        1,
-        "gilt"
-      ]
-    ],
-    "icon_dy": -3,
-    "cover": [
-      1,
-      1,
-      318,
-      226
-    ],
-    "pages": [
-      [
-        5,
-        154
-      ],
-      [
-        161,
-        154
-      ]
-    ],
-    "page_y": 4,
-    "page_h": 218,
-    "text_y": 12,
-    "rows": 19,
-    "gap": 10,
-    "foot_y": 210,
-    "margin": 9,
-    "cols": 17,
-    "cap_cols": 3,
-    "indent": 2,
-    "cap_scale": 2,
-    "shade_w": 2,
-    "edges": [
-      4,
-      315,
-      3
-    ],
-    "spine": [
-      159,
-      2
-    ],
-    "title_y": 70,
-    "ornament_dy": 8,
-    "ornament": [
-      [
-        -24,
-        0,
-        48,
-        1,
-        "brown"
-      ],
-      [
-        -2,
-        -2,
-        4,
-        5,
-        "brown"
-      ],
-      [
-        -1,
-        -1,
-        2,
-        3,
-        "paper"
-      ]
-    ],
-    "pic": {
-      "w": 140,
-      "h": 180,
-      "y": 17,
-      "cols": 15,
-      "frame": [
-        [
-          0,
-          "edge_dark"
-        ],
-        [
-          1,
-          "paper"
-        ],
-        [
-          3,
-          "edge"
-        ],
-        [
-          4,
-          "pale"
-        ]
-      ]
-    },
-    "hint": [
-      6,
-      230
-    ],
-    "turn_ms": 60,
-    "turn_w": [
-      103,
-      51,
-      51,
-      103
-    ],
-    "bookshelf": {
-      "note": "the bookshelf inline (card V2IP, board/designs/inline-all 'The bookshelf'): the item screen's panel and strip, the capitals title, one row a book (cursor, its little cover, its title); the chosen book's line in the strip, up to three rows; no keys line",
-      "ground": "#d0d8c0",
-      "panel": [
-        4,
-        4,
-        312,
-        170
-      ],
-      "strip": [
-        4,
-        178,
-        312,
-        58
-      ],
-      "title": [
-        12,
-        12
-      ],
-      "cursor_x": 12,
-      "icon_x": 24,
-      "name_x": 38,
-      "top": 34,
-      "row": 16,
-      "lines": [
-        [
-          12,
-          186
-        ],
-        [
-          12,
-          198
-        ],
-        [
-          12,
-          210
-        ]
-      ],
-      "about_cols": 37
-    }
+  "right": {
+   "right": 4,
+   "y": 4,
+   "h": 34,
+   "pad": 22,
+   "pin": [
+    5,
+    9
+   ],
+   "coin": [
+    5,
+    23
+   ],
+   "name": [
+    16,
+    8
+   ],
+   "gold": [
+    16,
+    22
+   ]
   },
-  "cover": {
-    "chronicle": {
-      "note": "the chronicle page the author approved (CK-84; docs/designs/menus/ck84-green-cover-and-page.png, right half: the old 256x192 screen at 2x; the author's screenshot board/designs/small-fixes-1/chronicle-style-lost.png): the old js/prologue.js numbers x1.25 for the 320x240 screen; one font size now, so the heading is 8 px",
-      "veil": "#0c1420",
-      "veil_alpha": 0.9,
-      "ribbon": [
-        12,
-        15,
-        18,
-        15
-      ],
-      "ribbon_ink": "#a03028",
-      "notch": [
-        [
-          20,
-          24,
-          2,
-          1
-        ],
-        [
-          19,
-          25,
-          4,
-          1
-        ],
-        [
-          18,
-          26,
-          6,
-          1
-        ],
-        [
-          16,
-          27,
-          10,
-          1
-        ],
-        [
-          15,
-          28,
-          12,
-          1
-        ],
-        [
-          13,
-          29,
-          16,
-          1
-        ]
-      ],
-      "heading": [
-        38,
-        19
-      ],
-      "heading_ink": "#f8f8e8",
-      "rule": [
-        14,
-        42,
-        1,
-        166
-      ],
-      "rule_ink": "#d8d8c8",
-      "text": [
-        25,
-        45
-      ],
-      "row": 12,
-      "gap": 6,
-      "cols": 35,
-      "indent": 0,
-      "bottom": 207,
-      "ink": "#e8e8d8",
-      "prompt": {
-        "circle": [
-          182,
-          219,
-          12,
-          12
-        ],
-        "circle_ink": "#d8d8c8",
-        "a": [
-          184,
-          221
-        ],
-        "a_ink": "#0c1420",
-        "at": [
-          200,
-          221
-        ],
-        "ink": "#a8b0b8"
-      }
-    },
-    "back": "#000000",
-    "image": [
-      32,
-      24
-    ],
-    "band": {
-      "rect": [
-        36,
-        28,
-        248,
-        32
-      ],
-      "fill": "#1a2432",
-      "alpha": 0.75
-    },
-    "label": [
-      46,
-      32
-    ],
-    "label_ink": "#e0b060",
-    "title": [
-      46,
-      46
-    ],
-    "title_ink": "#f8f0e0",
-    "line": {
-      "rect": [
-        4,
-        218,
-        312,
-        20
-      ],
-      "fill": "#0a101a",
-      "at": [
-        14,
-        224
-      ],
-      "ink": "#d8d0c0"
-    },
-    "text": [
-      20,
-      40
-    ],
-    "gap": 12,
-    "cols": 35,
-    "indent": 8,
-    "ink": "#d8d0c0"
+  "inks": {
+   "hp": "#58a048",
+   "hp_low": "#c84830",
+   "low": 0.3,
+   "xp": "#58a0d8",
+   "text": "#f8f8e8",
+   "gold": "#f8e070"
+  }
+ },
+ "talk": {
+  "note": "read off board/designs/screen-320/ref-talk.png (the approved box, card CK-161B): box 4..316 with a 2 px edge, bottom 236; face 64 x 64 at x 9, 6 below the box top, on a dark square with a 1 px edge; text 7 below the top, rows 11 apart, at x 80 beside the face and 12 under it or without it; a rule 3 px under the head; replies 14 apart at x 16, the cursor at x 7",
+  "box": {
+   "x": 4,
+   "w": 312,
+   "fill": "#f8f8e8",
+   "edge": "#203020",
+   "radius": 4
   },
-  "battle": {
-    "note": "read off board/designs/screen-320/ref-battle.png (the approved battle screen, card CK-161B), in game pixels",
-    "bands": {
-      "sky": 32,
-      "near": 104
-    },
-    "foe": {
-      "panel": [
-        3,
-        3,
-        142,
-        30
-      ],
-      "name": [
-        10,
-        8
-      ],
-      "bar": [
-        10,
-        21,
-        84,
-        4
-      ],
-      "ac": [
-        135,
-        18
-      ],
-      "at": [
-        242,
-        28
-      ]
-    },
-    "hero": {
-      "panel": [
-        79,
-        143,
-        110,
-        30
-      ],
-      "name": [
-        86,
-        148
-      ],
-      "bar": [
-        86,
-        161,
-        36,
-        4
-      ],
-      "hp": [
-        181,
-        158
-      ],
-      "feet": [
-        36,
-        160
-      ]
-    },
-    "menu": {
-      "panel": [
-        239,
-        135,
-        78,
-        52
-      ],
-      "list": [
-        245,
-        141,
-        66,
-        42
-      ],
-      "gap": 14
-    },
-    "log": {
-      "panel": [
-        3,
-        189,
-        314,
-        50
-      ],
-      "at": [
-        12,
-        195
-      ],
-      "gap": 10,
-      "rows": 4,
-      "cols": 37
-    },
-    "inks": {
-      "hp": "#58a048",
-      "hp_low": "#c84830",
-      "low": 0.3,
-      "text": "#203020"
-    },
-    "shadows": {
-      "note": "the shadows under Rowan and the foe in ref-battle.png: one rect a row (x, w) from y down, in ink at alpha (the ground darkened by a quarter)",
-      "ink": "#000000",
-      "alpha": 0.25,
-      "hero": {
-        "y": 164,
-        "rows": [
-          [
-            28,
-            16
-          ],
-          [
-            22,
-            28
-          ],
-          [
-            19,
-            34
-          ],
-          [
-            18,
-            36
-          ],
-          [
-            18,
-            36
-          ],
-          [
-            19,
-            34
-          ],
-          [
-            22,
-            28
-          ],
-          [
-            28,
-            16
-          ]
-        ]
-      },
-      "foe": {
-        "y": 100,
-        "rows": [
-          [
-            263,
-            26
-          ],
-          [
-            254,
-            44
-          ],
-          [
-            250,
-            52
-          ],
-          [
-            248,
-            56
-          ],
-          [
-            248,
-            56
-          ],
-          [
-            250,
-            52
-          ],
-          [
-            254,
-            44
-          ],
-          [
-            263,
-            26
-          ]
-        ]
-      }
-    }
+  "ink": "#203020",
+  "name_ink": "#8a4a1c",
+  "face": {
+   "x": 9,
+   "y": 6,
+   "back": "#3a3430"
+  },
+  "text_x": 80,
+  "wide_x": 12,
+  "text_y": 7,
+  "indent": 8,
+  "rule": {
+   "x": 12,
+   "w": 296,
+   "gap": 3,
+   "ink": "#a8b0a0"
+  },
+  "reply_x": 16,
+  "cursor": {
+   "x": 7,
+   "text": "▶"
   },
   "hint": {
-    "note": "The arrow over what A would use (author 28 Nov, mockup B, board/designs/interact-hint/): when Rowan stands still on the walking map facing a person, a thing or a counter, a small gold arrow points down at it. rows: one per pixel row from the top, [dx from the cell's middle, width, 1 = a gold middle inside the dark edge]. thing_dy: the arrow's top from the faced cell's top; person_dy: from the person's feet (the bottom of their cell), above the head. It bobs bob px every bob_ms. near: how many steps from Rowan it looks for something (the author, 29 Nov: \"as you walk close to something\"; card V2AF).",
-    "layer": "hud",
-    "ink": "#203020",
+   "y": 196,
+   "pad": 4,
+   "ink": "#f8f8e8",
+   "back": "#101810",
+   "alpha": 0.8
+  },
+  "help": {
+   "note": "The (i) help tab (author, 28 Nov, option B of board/designs/help-popup/): what to press, on a dark tab above the talk box while a say that carries `help` is shown; the same A closes both. x, w: the tab; gap: between its bottom and the box's 2 px edge; pad: above and below its rows; rows `row` apart, at most `cols` letters, at text_x inside the tab; the badge: a gold disc `size` across at badge.x, its letter centred",
+   "x": 40,
+   "w": 240,
+   "gap": 4,
+   "pad": 4,
+   "row": 11,
+   "cols": 26,
+   "text_x": 23,
+   "fill": "#203020",
+   "alpha": 0.9,
+   "edge": "#587058",
+   "radius": 3,
+   "ink": "#f8f8e8",
+   "badge": {
+    "x": 6,
+    "size": 12,
     "fill": "#f8e070",
-    "rows": [
-      [
-        -5,
-        11,
-        0
-      ],
-      [
-        -4,
-        9,
-        1
-      ],
-      [
-        -3,
-        7,
-        1
-      ],
-      [
-        -2,
-        5,
-        1
-      ],
-      [
-        -1,
-        3,
-        1
-      ],
-      [
-        0,
-        1,
-        0
-      ]
-    ],
-    "thing_dy": -10,
-    "person_dy": -50,
-    "bob": 1,
-    "bob_ms": 400,
-    "near": 2
-  },
-  "itemscreen": {
-    "note": "the one item screen (pages/itemscreen.js, step 881): My bag, On sale, Sell, a barrel or crate; board/designs/item-grid (the author, 29 Nov: \"exactly the same screen 3 times with different titles\"); the 320x240 screen",
-    "ground": "#d0d8c0",
-    "panel": [
-      4,
-      4,
-      312,
-      170
-    ],
-    "strip": [
-      4,
-      178,
-      312,
-      58
-    ],
-    "title": [
-      12,
-      12
-    ],
-    "grid": [
-      16,
-      32
-    ],
-    "cols": 6,
-    "rows": 2,
-    "slot": 26,
-    "pitch": 32,
-    "icon_d": 5,
-    "ring": 2,
-    "more_up": [
-      206,
-      32
-    ],
-    "more_down": [
-      206,
-      82
-    ],
-    "button_gap": 8,
-    "button_h": 20,
-    "button_dy": 6,
-    "side": [
-      216,
-      32
-    ],
-    "gap": 14,
-    "lines": [
-      [
-        12,
-        186
-      ],
-      [
-        12,
-        200
-      ],
-      [
-        12,
-        218
-      ]
-    ],
-    "menu": [
-      196,
-      174,
-      118
-    ],
-    "menu_row": 14,
-    "menu_pad": 4,
-    "menu_indent": 12,
-    "menu_dy": 3,
-    "cursor_ink": "#e0b030",
-    "slot_fill": "#f0f0dc",
-    "slot_edge": "#203020",
-    "empty_fill": "#e4ead8",
-    "empty_edge": "#789070",
-    "ask_cols": 37,
-    "choices": {
-      "note": "the box of choices (step 893): anchored at its bottom right corner (right, bottom), whatever thing it is for; rows `row` apart, as the battle menu (layouts.battle.menu)",
-      "right": 306,
-      "bottom": 166,
-      "pad_x": 6,
-      "pad_top": 6,
-      "pad_bottom": 4,
-      "row": 14
-    }
-  },
-  "character": {
-    "note": "the character sheet inline (card V2IP, board/designs/inline-all 'Character', approved 29 Nov): the item screen's panel and strip (layouts.itemscreen), the capitals title, Rowan's face, level, HP and XP bars, the six scores and the four numbers; the strip says how far the next level is. No keys line (the author: B is universal)",
-    "ground": "#d0d8c0",
-    "panel": [
-      4,
-      4,
-      312,
-      170
-    ],
-    "strip": [
-      4,
-      178,
-      312,
-      58
-    ],
-    "title": [
-      12,
-      12
-    ],
-    "portrait": [
-      14,
-      26
-    ],
-    "portrait_back": "#3a3430",
-    "frame": "#203020",
-    "level": [
-      92,
-      28
-    ],
-    "bar_back": "#d0d4c4",
-    "bar_edge": "#203020",
-    "hp": {
-      "label": [
-        92,
-        44
-      ],
-      "bar": [
-        116,
-        45,
-        90,
-        6
-      ],
-      "value": [
-        214,
-        44
-      ],
-      "ink": "#58a048",
-      "low_ink": "#c84830",
-      "low": 0.3
-    },
-    "xp": {
-      "label": [
-        92,
-        58
-      ],
-      "bar": [
-        116,
-        59,
-        90,
-        6
-      ],
-      "value": [
-        214,
-        58
-      ],
-      "ink": "#e0b030"
-    },
-    "abilities": {
-      "x": 14,
-      "y": 100,
-      "gap": 11,
-      "order": [
-        "str",
-        "dex",
-        "con",
-        "int",
-        "wis",
-        "cha"
-      ]
-    },
-    "right": {
-      "x": 150,
-      "value_x": 246,
-      "y": 100,
-      "gap": 11,
-      "order": [
-        "attack",
-        "damage",
-        "ac",
-        "speed"
-      ]
-    },
-    "lines": [
-      [
-        12,
-        186
-      ],
-      [
-        12,
-        200
-      ]
-    ]
-  },
-  "gear": {
-    "note": "the Gear page (pages/gear.js, card V2GR; board/designs/gear-v2, board/designs/inline-all 'Gear', approved 29 Nov): the inline frame, Rowan at 2x in the middle of twelve places (Exiled Kingdoms' 4 x 4 frame, at = [column, row]), what in the bag fits the place under the cursor on the right, his AC / Hit / Dmg under it; the strip names the place and what is in it. `worn` is the key in state.hero.worn (the items' own slot names), `fits` the slot an item must have",
-    "ground": "#d0d8c0",
-    "panel": [
-      4,
-      4,
-      312,
-      170
-    ],
-    "strip": [
-      4,
-      178,
-      312,
-      58
-    ],
-    "title": [
-      12,
-      12
-    ],
-    "doll": [
-      12,
-      24,
-      134,
-      140
-    ],
-    "doll_fill": "#ece6d0",
-    "cols": [
-      16,
-      49,
-      82,
-      115
-    ],
-    "rows": [
-      28,
-      62,
-      96,
-      130
-    ],
-    "slot": 26,
-    "icon_d": 5,
-    "ring": 2,
-    "hero": [
-      34,
-      44
-    ],
-    "hero_scale": 2,
-    "places": [
-      {
-        "id": "head",
-        "worn": "head",
-        "fits": "head",
-        "at": [
-          0,
-          0
-        ]
-      },
-      {
-        "id": "armor",
-        "worn": "armor",
-        "fits": "armor",
-        "at": [
-          1,
-          0
-        ]
-      },
-      {
-        "id": "gloves",
-        "worn": "hands",
-        "fits": "hands",
-        "at": [
-          2,
-          0
-        ]
-      },
-      {
-        "id": "neck",
-        "worn": "neck",
-        "fits": "neck",
-        "at": [
-          3,
-          0
-        ]
-      },
-      {
-        "id": "left_hand",
-        "worn": "shield",
-        "fits": "shield",
-        "at": [
-          0,
-          1
-        ]
-      },
-      {
-        "id": "right_hand",
-        "worn": "weapon",
-        "fits": "weapon",
-        "at": [
-          3,
-          1
-        ]
-      },
-      {
-        "id": "ring1",
-        "worn": "ring",
-        "fits": "ring",
-        "at": [
-          0,
-          2
-        ]
-      },
-      {
-        "id": "ring2",
-        "worn": "ring2",
-        "fits": "ring",
-        "at": [
-          3,
-          2
-        ]
-      },
-      {
-        "id": "cloak",
-        "worn": "cloak",
-        "fits": "cloak",
-        "at": [
-          0,
-          3
-        ]
-      },
-      {
-        "id": "bracers",
-        "worn": "wrists",
-        "fits": "wrists",
-        "at": [
-          1,
-          3
-        ]
-      },
-      {
-        "id": "boots",
-        "worn": "feet",
-        "fits": "feet",
-        "at": [
-          2,
-          3
-        ]
-      },
-      {
-        "id": "belt",
-        "worn": "waist",
-        "fits": "waist",
-        "at": [
-          3,
-          3
-        ]
-      }
-    ],
-    "fits_title": [
-      158,
-      30
-    ],
-    "grid": [
-      158,
-      44
-    ],
-    "grid_cols": 4,
-    "grid_rows": 2,
-    "pitch": 32,
-    "more_up": [
-      290,
-      44
-    ],
-    "more_down": [
-      290,
-      76
-    ],
-    "stats": [
-      [
-        158,
-        120
-      ],
-      [
-        158,
-        134
-      ]
-    ],
-    "lines": [
-      [
-        12,
-        186
-      ],
-      [
-        12,
-        200
-      ]
-    ],
-    "cursor_ink": "#e0b030",
-    "target_ink": "#a04020",
-    "slot_fill": "#f0f0dc",
-    "slot_edge": "#203020",
-    "empty_fill": "#e4ead8",
-    "empty_edge": "#789070",
-    "choices": {
-      "note": "the box of choices, as the item screen's (layouts.itemscreen.choices): anchored at its bottom right corner",
-      "right": 306,
-      "bottom": 166,
-      "pad_x": 6,
-      "pad_top": 6,
-      "pad_bottom": 4,
-      "row": 14
-    }
-  },
-  "card3": {
-    "note": "item card v3 (pages/itemcard.js, card V2C3; board/designs/item-card-v2, approved 28 Nov): white boxes floating on ochre parchment, the item books' reds for the name and the headings; a header (picture, name, kind), then Story (scrolls), Characteristics, Special features (only when the item has one), stacked from `bottom` up; the money line only in a shop",
-    "ground": "#e3cf9f",
-    "header": [
-      5,
-      5,
-      310,
-      40
-    ],
-    "icon": [
-      13,
-      9
-    ],
-    "icon_scale": 2,
-    "name": [
-      54,
-      13
-    ],
-    "line": [
-      54,
-      27
-    ],
-    "x": 5,
-    "w": 310,
-    "story_y": 49,
-    "bottom": 219,
-    "between": 4,
-    "pad_x": 9,
-    "head_y": 7,
-    "rule_y": 17,
-    "first_row": 22,
-    "row": 11,
-    "box_pad": 26,
-    "foot_pad": 12,
-    "more_x": 298,
-    "money": [
-      14,
-      226
-    ],
-    "cols": 36,
-    "box": {
-      "fill": "#f8f8e8",
-      "edge": "#203020",
-      "alpha": 1,
-      "radius": 0
-    },
-    "name_ink": "#8a2a1c",
-    "head_ink": "#8a2a1c",
-    "rule_ink": "#c0604a",
+    "edge": "#8a4a1c",
     "ink": "#203020",
-    "soft": "#587058",
-    "short_ink": "#c03828"
+    "text": "i"
+   }
   },
-  "gains": {
-    "note": "the gain pop-ups (card V2GP, approved 30 Nov, mock-up https://claude.ai/artifact/VHjzzX8XWgs9VmxmaEQXuE v5): the number next to Rowan, XP on his right, HP on his left at the same height, gold under the XP; an item's icon over him; specks of the effect's colour around his body. Offsets from his cell's top middle, in screen pixels; stack (30 Nov, step 912): a gain while an earlier one still shows stands higher, by `stack` per row in its column (left HP; right XP and gold), by `item.stack` per icon",
-    "layer": "light",
-    "life": 1400,
-    "slide": 170,
-    "slide_px": 6,
-    "rise_px": 4,
-    "hp": {
-      "ink": "#6ad06a",
-      "dx": -11,
-      "dy": -14,
-      "right": true
-    },
-    "xp": {
-      "ink": "#f2c84b",
-      "dx": 11,
-      "dy": -14
-    },
-    "gold": {
-      "ink": "#f2c84b",
-      "dx": 11,
-      "dy": -4,
-      "icon": "ui:coin",
-      "icon_w": 8,
-      "gap": 2
-    },
-    "item": {
-      "dx": -8,
-      "dy": -32,
-      "stack": 18
-    },
-    "specks": {
-      "life": 1000,
-      "rise": 6,
-      "area": [
-        -8,
-        -20,
-        16,
-        30
-      ],
-      "hp": {
-        "ink": "#6ad06a",
-        "n": 12
-      },
-      "xp": {
-        "ink": "#f2c84b",
-        "n": 5
-      },
-      "magic": [
-        {
-          "ink": "#fff2b0",
-          "n": 22
-        },
-        {
-          "ink": "#f2c84b",
-          "n": 12
-        }
-      ]
-    },
-    "stack": 10
+  "measure": {
+   "cols_beside": 28,
+   "cols_wide": 37,
+   "rows_beside": 6,
+   "row": 11,
+   "reply": 14,
+   "replies_max": 4,
+   "reply_cols": 36,
+   "face": 64,
+   "pad_top": 6,
+   "pad_bottom": 8,
+   "pad_replies": 2,
+   "min_height": 44,
+   "bottom": 236,
+   "top_min": 4,
+   "stick_ms": 400,
+   "gap": 5
   },
-  "controls": {
-    "note": "the Controls page (card V2CT, approved 30 Nov: \"The design of the control panel is good\"; mock-up https://claude.ai/artifact/7Y4ucEkz2GfYDabpvyM4jm): the Prologue cover's look (ribbon, heading, rule) and its cream disc; one row per button: its sign, what it does, then its keys as small caps, keyboard first, then the pad",
-    "veil": "#0c1420",
-    "ribbon": [
-      12,
-      15,
-      18,
-      15
-    ],
-    "ribbon_ink": "#a03028",
-    "notch": [
-      [
-        20,
-        24,
-        2,
-        1
-      ],
-      [
-        19,
-        25,
-        4,
-        1
-      ],
-      [
-        18,
-        26,
-        6,
-        1
-      ],
-      [
-        16,
-        27,
-        10,
-        1
-      ],
-      [
-        15,
-        28,
-        12,
-        1
-      ],
-      [
-        13,
-        29,
-        16,
-        1
-      ]
-    ],
-    "heading": [
-      38,
-      19
-    ],
-    "heading_ink": "#f8f8e8",
-    "rule": [
-      14,
-      42,
-      1,
-      166
-    ],
-    "rule_ink": "#d8d8c8",
-    "rows": {
-      "x": 25,
-      "y": 52,
-      "step": 40
-    },
-    "sign": {
-      "ink": "#d8d8c8",
-      "mark_ink": "#0c1420",
-      "size": 14,
-      "mark": [
-        3,
-        3
-      ],
-      "pill_pad": 4,
-      "arm": 4
-    },
-    "what": {
-      "gap": 8,
-      "dy": 3,
-      "ink": "#e8e8d8"
-    },
-    "keys": {
-      "dy": 19,
-      "label_ink": "#a8b0b8",
-      "label_gap": 4,
-      "group_gap": 12,
-      "cap": {
-        "h": 12,
-        "pad": 3,
-        "gap": 3,
-        "fill": "#1c2838",
-        "edge": "#586878",
-        "ink": "#e8e8d8",
-        "text_dy": 2
-      }
-    },
-    "back": {
-      "disc": [
-        250,
-        219,
-        12,
-        12
-      ],
-      "mark": [
-        252,
-        221
-      ],
-      "at": [
-        266,
-        221
-      ],
-      "ink": "#a8b0b8"
-    }
+  "game": {
+   "note": "every message with no speaker (how to play, received, quest added, XP, level up): one dark box, white text, words in [brackets] yellow (the author, 29 Nov: \"one consistent look for the system messages ... the yellows as highlights and white text as normal text\"; board/designs/message-looks/)",
+   "fill": "#101810",
+   "edge": "#587058",
+   "alpha": 0.92,
+   "ink": "#f8f8f8",
+   "mark": "#f8d850",
+   "auto_ms": 1600,
+   "auto_note": "ms a message after an action stays before it goes by itself, A still closes it at once: Game saved., Quest added, level up (play notes 7 Dec #7, the author: should not wait for another A; card V2AU)"
+  },
+  "hero_face": {
+   "note": "Rowan's face is on the right of the same box (the author, 29 Nov: \"the only difference between the two will be the position of the picture\"); his rows start at wide_x",
+   "x": 247
   }
+ },
+ "menu": {
+  "note": "read off board/designs/screen-320/ref-menu.png: the entries panel top right, rows 14 apart, cursor at x 245 (since 30 Nov 16 px further left, for the entry Character); the help line in a box along the bottom",
+  "panel": [
+   220,
+   3,
+   97,
+   84
+  ],
+  "list": [
+   229,
+   11,
+   80,
+   70
+  ],
+  "gap": 14,
+  "entries": [
+   "sheet",
+   "gear",
+   "bag",
+   "journal",
+   "save"
+  ],
+  "help": {
+   "panel": [
+    3,
+    193,
+    314,
+    44
+   ],
+   "at": [
+    12,
+    202
+   ]
+  }
+ },
+ "title": {
+  "note": "read off board/designs/screen-320/title.png (approved 320x240 title): the box art 160x240 at the left on #101018; the tagline centred on x 240, rows 12 apart from y 24; the entries at x 204 (cursor) from y 96, 12 apart",
+  "back": "#101018",
+  "art": {
+   "icon": "ui:title",
+   "at": [
+    0,
+    0
+   ]
+  },
+  "tagline": {
+   "x": 240,
+   "y": 24,
+   "row": 12,
+   "ink": "#c8c8b8"
+  },
+  "list": {
+   "x": 204,
+   "y": 96,
+   "row": 12,
+   "ink": "#a2a29b"
+  },
+  "sparks": {
+   "count": 12,
+   "area": [
+    8,
+    40,
+    144,
+    180
+   ],
+   "size": 2,
+   "ink": "#f8a040",
+   "speed": 12,
+   "every": 50
+  }
+ },
+ "credits": {
+  "back": "#101018",
+  "ink": "#c8c8b8",
+  "x": 8,
+  "y": 8,
+  "row": 10,
+  "cols": 38,
+  "visible": 22
+ },
+ "journal": {
+  "note": "the journal the author approved (CK-80, docs/designs/menus/quest-suggested-v3.png: the old 256x192 screen at 3x) x1.25 for the 320x240 screen; titles and headings in the approved brown (author, 27 Nov: \"brown is approved\"); the frame round the chosen face in the mock-up's red",
+  "back": "#203020",
+  "panel": [
+   5,
+   5,
+   310,
+   230
+  ],
+  "title": [
+   15,
+   14
+  ],
+  "back_key": {
+   "right": 304,
+   "y": 14
+  },
+  "faces": {
+   "x": 14,
+   "y": 34,
+   "step": 38,
+   "size": 32,
+   "scale": 0.5,
+   "pad": 2,
+   "max": 7,
+   "faded": 0.4
+  },
+  "frame_ink": "#a03028",
+  "rule": [
+   15,
+   75,
+   290,
+   1
+  ],
+  "heading": {
+   "square": [
+    15,
+    87,
+    6,
+    6
+   ],
+   "at": [
+    28,
+    86
+   ]
+  },
+  "title_ink": "#8a4a1c",
+  "x": 15,
+  "y": 106,
+  "row": 12,
+  "cols": 36,
+  "visible": 10,
+  "indent": 8
+ },
+ "sheet": {
+  "note": "read off board/designs/screen-320/ref-party.png (the sheet the author approved, card CK-161B) and b/screenB.py party_sheet",
+  "back": "#203020",
+  "panel": [
+   5,
+   5,
+   310,
+   230
+  ],
+  "portrait": [
+   14,
+   14
+  ],
+  "portrait_back": "#3a3430",
+  "frame": "#203020",
+  "name": [
+   92,
+   16
+  ],
+  "level": [
+   92,
+   30
+  ],
+  "gold": {
+   "right": 14,
+   "y": 30,
+   "coin_dx": 11,
+   "coin_y": 31
+  },
+  "bar_back": "#d0d4c4",
+  "bar_edge": "#203020",
+  "xp": {
+   "label": [
+    92,
+    48
+   ],
+   "bar": [
+    116,
+    49,
+    100,
+    6
+   ],
+   "value": [
+    224,
+    48
+   ],
+   "ink": "#58a0d8"
+  },
+  "hp": {
+   "label": [
+    92,
+    62
+   ],
+   "bar": [
+    116,
+    63,
+    100,
+    6
+   ],
+   "value": [
+    224,
+    62
+   ],
+   "ink": "#58a048",
+   "low_ink": "#c84830",
+   "low": 0.3
+  },
+  "rules": {
+   "x": 14,
+   "w": 292,
+   "ys": [
+    90,
+    192
+   ]
+  },
+  "heads": {
+   "abilities": [
+    14,
+    100
+   ],
+   "attack": [
+    172,
+    100
+   ],
+   "defense": [
+    172,
+    148
+   ]
+  },
+  "abilities": {
+   "x": 14,
+   "y": 116,
+   "gap": 12,
+   "order": [
+    "str",
+    "dex",
+    "con",
+    "int",
+    "wis",
+    "cha"
+   ]
+  },
+  "right": {
+   "x": 172,
+   "attack": 116,
+   "damage": 128,
+   "ac": 164,
+   "speed": 176
+  },
+  "foot": [
+   14,
+   201
+  ]
+ },
+ "items": {
+  "panel": [
+   8,
+   8,
+   304,
+   176
+  ],
+  "title": [
+   20,
+   16
+  ],
+  "list": [
+   20,
+   32,
+   280,
+   144
+  ],
+  "box": [
+   4,
+   190,
+   312,
+   46
+  ],
+  "lines": [
+   [
+    14,
+    197
+   ],
+   [
+    14,
+    209
+   ],
+   [
+    14,
+    221
+   ]
+  ],
+  "cols": 37,
+  "gap": 16,
+  "row_cols": 34,
+  "icon_dx": 8,
+  "icon_dy": -4,
+  "icons": {
+   "potion": "ui:potion",
+   "shield": "ui:shield",
+   "weapon": "ui:weapon",
+   "armor": "ui:armor"
+  }
+ },
+ "card": {
+  "note": "the item card the author approved (CK-42, CK-55, CK-121; docs/designs/item-views/C-flow-v2/08-dagger-card.png, the 256x192 screen at 4x): every number of the old card x1.25 for the 320x240 screen",
+  "ground": "#b8d890",
+  "panels": [
+   [
+    5,
+    5,
+    310,
+    48
+   ],
+   [
+    5,
+    58,
+    310,
+    50
+   ],
+   [
+    5,
+    113,
+    310,
+    62
+   ],
+   [
+    5,
+    180,
+    310,
+    55
+   ]
+  ],
+  "icon": [
+   17,
+   13
+  ],
+  "icon_scale": 2,
+  "name": [
+   62,
+   14
+  ],
+  "line": [
+   62,
+   31
+  ],
+  "facts": [
+   15,
+   65
+  ],
+  "gap": 12,
+  "cols": 36,
+  "head_y": 120,
+  "cols_x": [
+   15,
+   95,
+   195
+  ],
+  "rows_y": [
+   133,
+   145,
+   157
+  ],
+  "mark_x": 295,
+  "foot": [
+   [
+    15,
+    188
+   ],
+   [
+    15,
+    203
+   ],
+   [
+    15,
+    218
+   ]
+  ],
+  "up": "#308030",
+  "down": "#c03828"
+ },
+ "shop": {
+  "panel": [
+   8,
+   8,
+   304,
+   176
+  ],
+  "title": [
+   20,
+   16
+  ],
+  "gold": {
+   "right": 300,
+   "y": 16
+  },
+  "list": [
+   20,
+   32,
+   280,
+   144
+  ],
+  "cols": 34,
+  "box": [
+   4,
+   190,
+   312,
+   46
+  ],
+  "lines": [
+   [
+    14,
+    197
+   ],
+   [
+    14,
+    209
+   ],
+   [
+    14,
+    221
+   ]
+  ]
+ },
+ "book": {
+  "colours": {
+   "table": "#181410",
+   "table_ink": "#a89c84",
+   "paper": "#f8f8e8",
+   "shade": [
+    "#f0eedc",
+    "#e6e2c8",
+    "#d8d2b2"
+   ],
+   "pale": "#f0eedc",
+   "edge": "#d0c8a8",
+   "edge_dark": "#a89c7c",
+   "ink": "#203020",
+   "brown": "#8a4a1c",
+   "grey": "#8c8474",
+   "foot": "#7a6a54",
+   "sheet": "#ece8d2",
+   "sheet_line": "#d4ceb4",
+   "shadow": "#000000",
+   "gilt": "#e8c070"
+  },
+  "shadow_alpha": 0.28,
+  "covers": {
+   "book-aldermoor": [
+    "#7a2e1e",
+    "#4e1a10"
+   ],
+   "book-wardens-greenway": [
+    "#2e5430",
+    "#1a321c"
+   ],
+   "book-hearth": [
+    "#8a5a1e",
+    "#5a3810"
+   ],
+   "book-night-watch": [
+    "#3a4a6a",
+    "#222c42"
+   ],
+   "book-herbs-greenway": [
+    "#5a7a3a",
+    "#364a22"
+   ],
+   "book-wreckers-charts": [
+    "#2a5a6a",
+    "#183842"
+   ],
+   "book-dwarven-grammar": [
+    "#5a5048",
+    "#38302a"
+   ],
+   "book-brindlemere-rolls": [
+    "#7a3b2a",
+    "#4a2218"
+   ]
+  },
+  "shelf": {
+   "frame": [
+    8,
+    8,
+    304,
+    224
+   ],
+   "paper": [
+    10,
+    10,
+    300,
+    220
+   ],
+   "title": [
+    22,
+    22
+   ],
+   "rule": [
+    22,
+    33,
+    104,
+    1
+   ],
+   "cursor_x": 14,
+   "icon_x": 25,
+   "name_x": 40,
+   "top": 50,
+   "row": 24,
+   "about": [
+    24,
+    136
+   ],
+   "about_cols": 34,
+   "hint": [
+    24,
+    212
+   ]
+  },
+  "icon": [
+   [
+    0,
+    0,
+    11,
+    14,
+    "dark"
+   ],
+   [
+    1,
+    0,
+    10,
+    13,
+    "cover"
+   ],
+   [
+    1,
+    12,
+    10,
+    2,
+    "paper"
+   ],
+   [
+    1,
+    13,
+    10,
+    1,
+    "edge"
+   ],
+   [
+    2,
+    0,
+    1,
+    12,
+    "dark"
+   ],
+   [
+    5,
+    3,
+    4,
+    1,
+    "gilt"
+   ]
+  ],
+  "icon_dy": -3,
+  "cover": [
+   1,
+   1,
+   318,
+   226
+  ],
+  "pages": [
+   [
+    5,
+    154
+   ],
+   [
+    161,
+    154
+   ]
+  ],
+  "page_y": 4,
+  "page_h": 218,
+  "text_y": 12,
+  "rows": 19,
+  "gap": 10,
+  "foot_y": 210,
+  "margin": 9,
+  "cols": 17,
+  "cap_cols": 3,
+  "indent": 2,
+  "cap_scale": 2,
+  "shade_w": 2,
+  "edges": [
+   4,
+   315,
+   3
+  ],
+  "spine": [
+   159,
+   2
+  ],
+  "title_y": 70,
+  "ornament_dy": 8,
+  "ornament": [
+   [
+    -24,
+    0,
+    48,
+    1,
+    "brown"
+   ],
+   [
+    -2,
+    -2,
+    4,
+    5,
+    "brown"
+   ],
+   [
+    -1,
+    -1,
+    2,
+    3,
+    "paper"
+   ]
+  ],
+  "pic": {
+   "w": 140,
+   "h": 180,
+   "y": 17,
+   "cols": 15,
+   "frame": [
+    [
+     0,
+     "edge_dark"
+    ],
+    [
+     1,
+     "paper"
+    ],
+    [
+     3,
+     "edge"
+    ],
+    [
+     4,
+     "pale"
+    ]
+   ]
+  },
+  "hint": [
+   6,
+   230
+  ],
+  "turn_ms": 60,
+  "turn_w": [
+   103,
+   51,
+   51,
+   103
+  ],
+  "bookshelf": {
+   "note": "the bookshelf inline (card V2IP, board/designs/inline-all 'The bookshelf'): the item screen's panel and strip, the capitals title, one row a book (cursor, its little cover, its title); the chosen book's line in the strip, up to three rows; no keys line",
+   "ground": "#d0d8c0",
+   "panel": [
+    4,
+    4,
+    312,
+    170
+   ],
+   "strip": [
+    4,
+    178,
+    312,
+    58
+   ],
+   "title": [
+    12,
+    12
+   ],
+   "cursor_x": 12,
+   "icon_x": 24,
+   "name_x": 38,
+   "top": 34,
+   "row": 16,
+   "lines": [
+    [
+     12,
+     186
+    ],
+    [
+     12,
+     198
+    ],
+    [
+     12,
+     210
+    ]
+   ],
+   "about_cols": 37
+  }
+ },
+ "cover": {
+  "chronicle": {
+   "note": "the chronicle page the author approved (CK-84; docs/designs/menus/ck84-green-cover-and-page.png, right half: the old 256x192 screen at 2x; the author's screenshot board/designs/small-fixes-1/chronicle-style-lost.png): the old js/prologue.js numbers x1.25 for the 320x240 screen; one font size now, so the heading is 8 px",
+   "veil": "#0c1420",
+   "veil_alpha": 0.9,
+   "ribbon": [
+    12,
+    15,
+    18,
+    15
+   ],
+   "ribbon_ink": "#a03028",
+   "notch": [
+    [
+     20,
+     24,
+     2,
+     1
+    ],
+    [
+     19,
+     25,
+     4,
+     1
+    ],
+    [
+     18,
+     26,
+     6,
+     1
+    ],
+    [
+     16,
+     27,
+     10,
+     1
+    ],
+    [
+     15,
+     28,
+     12,
+     1
+    ],
+    [
+     13,
+     29,
+     16,
+     1
+    ]
+   ],
+   "heading": [
+    38,
+    19
+   ],
+   "heading_ink": "#f8f8e8",
+   "rule": [
+    14,
+    42,
+    1,
+    166
+   ],
+   "rule_ink": "#d8d8c8",
+   "text": [
+    25,
+    45
+   ],
+   "row": 12,
+   "gap": 6,
+   "cols": 35,
+   "indent": 0,
+   "bottom": 207,
+   "ink": "#e8e8d8",
+   "prompt": {
+    "circle": [
+     182,
+     219,
+     12,
+     12
+    ],
+    "circle_ink": "#d8d8c8",
+    "a": [
+     184,
+     221
+    ],
+    "a_ink": "#0c1420",
+    "at": [
+     200,
+     221
+    ],
+    "ink": "#a8b0b8"
+   }
+  },
+  "back": "#000000",
+  "image": [
+   32,
+   24
+  ],
+  "band": {
+   "rect": [
+    36,
+    28,
+    248,
+    32
+   ],
+   "fill": "#1a2432",
+   "alpha": 0.75
+  },
+  "label": [
+   46,
+   32
+  ],
+  "label_ink": "#e0b060",
+  "title": [
+   46,
+   46
+  ],
+  "title_ink": "#f8f0e0",
+  "line": {
+   "rect": [
+    4,
+    216,
+    312,
+    23
+   ],
+   "fill": "#0a101a",
+   "at": [
+    14,
+    218
+   ],
+   "ink": "#d8d0c0"
+  },
+  "text": [
+   20,
+   40
+  ],
+  "gap": 12,
+  "cols": 35,
+  "indent": 8,
+  "ink": "#d8d0c0"
+ },
+ "battle": {
+  "note": "read off board/designs/screen-320/ref-battle.png (the approved battle screen, card CK-161B), in game pixels",
+  "bands": {
+   "sky": 32,
+   "near": 104
+  },
+  "foe": {
+   "panel": [
+    3,
+    3,
+    142,
+    30
+   ],
+   "name": [
+    10,
+    8
+   ],
+   "bar": [
+    10,
+    21,
+    84,
+    4
+   ],
+   "ac": [
+    135,
+    18
+   ],
+   "at": [
+    242,
+    28
+   ]
+  },
+  "hero": {
+   "panel": [
+    79,
+    143,
+    110,
+    30
+   ],
+   "name": [
+    86,
+    148
+   ],
+   "bar": [
+    86,
+    161,
+    36,
+    4
+   ],
+   "hp": [
+    181,
+    158
+   ],
+   "feet": [
+    36,
+    160
+   ]
+  },
+  "menu": {
+   "panel": [
+    239,
+    135,
+    78,
+    52
+   ],
+   "list": [
+    245,
+    141,
+    66,
+    42
+   ],
+   "gap": 14
+  },
+  "log": {
+   "panel": [
+    3,
+    189,
+    314,
+    50
+   ],
+   "at": [
+    12,
+    195
+   ],
+   "gap": 10,
+   "rows": 4,
+   "cols": 37
+  },
+  "inks": {
+   "hp": "#58a048",
+   "hp_low": "#c84830",
+   "low": 0.3,
+   "text": "#203020"
+  },
+  "shadows": {
+   "note": "the shadows under Rowan and the foe in ref-battle.png: one rect a row (x, w) from y down, in ink at alpha (the ground darkened by a quarter)",
+   "ink": "#000000",
+   "alpha": 0.25,
+   "hero": {
+    "y": 164,
+    "rows": [
+     [
+      28,
+      16
+     ],
+     [
+      22,
+      28
+     ],
+     [
+      19,
+      34
+     ],
+     [
+      18,
+      36
+     ],
+     [
+      18,
+      36
+     ],
+     [
+      19,
+      34
+     ],
+     [
+      22,
+      28
+     ],
+     [
+      28,
+      16
+     ]
+    ]
+   },
+   "foe": {
+    "y": 100,
+    "rows": [
+     [
+      263,
+      26
+     ],
+     [
+      254,
+      44
+     ],
+     [
+      250,
+      52
+     ],
+     [
+      248,
+      56
+     ],
+     [
+      248,
+      56
+     ],
+     [
+      250,
+      52
+     ],
+     [
+      254,
+      44
+     ],
+     [
+      263,
+      26
+     ]
+    ]
+   }
+  }
+ },
+ "hint": {
+  "note": "The arrow over what A would use (author 28 Nov, mockup B, board/designs/interact-hint/): when Rowan stands still on the walking map facing a person, a thing or a counter, a small gold arrow points down at it. rows: one per pixel row from the top, [dx from the cell's middle, width, 1 = a gold middle inside the dark edge]. thing_dy: the arrow's top from the faced cell's top; person_dy: from the person's feet (the bottom of their cell), above the head. It bobs bob px every bob_ms. near: how many steps from Rowan it looks for something (the author, 29 Nov: \"as you walk close to something\"; card V2AF).",
+  "layer": "hud",
+  "ink": "#203020",
+  "fill": "#f8e070",
+  "rows": [
+   [
+    -5,
+    11,
+    0
+   ],
+   [
+    -4,
+    9,
+    1
+   ],
+   [
+    -3,
+    7,
+    1
+   ],
+   [
+    -2,
+    5,
+    1
+   ],
+   [
+    -1,
+    3,
+    1
+   ],
+   [
+    0,
+    1,
+    0
+   ]
+  ],
+  "thing_dy": -10,
+  "person_dy": -50,
+  "bob": 1,
+  "bob_ms": 400,
+  "near": 2
+ },
+ "itemscreen": {
+  "note": "the one item screen (pages/itemscreen.js, step 881): My bag, On sale, Sell, a barrel or crate; board/designs/item-grid (the author, 29 Nov: \"exactly the same screen 3 times with different titles\"); the 320x240 screen",
+  "ground": "#d0d8c0",
+  "panel": [
+   4,
+   4,
+   312,
+   170
+  ],
+  "strip": [
+   4,
+   178,
+   312,
+   58
+  ],
+  "title": [
+   12,
+   12
+  ],
+  "grid": [
+   16,
+   32
+  ],
+  "cols": 6,
+  "rows": 2,
+  "slot": 26,
+  "pitch": 32,
+  "icon_d": 5,
+  "ring": 2,
+  "more_up": [
+   206,
+   32
+  ],
+  "more_down": [
+   206,
+   82
+  ],
+  "button_gap": 8,
+  "button_h": 20,
+  "button_dy": 6,
+  "side": [
+   216,
+   32
+  ],
+  "gap": 14,
+  "lines": [
+   [
+    12,
+    186
+   ],
+   [
+    12,
+    200
+   ],
+   [
+    12,
+    218
+   ]
+  ],
+  "menu": [
+   196,
+   174,
+   118
+  ],
+  "menu_row": 14,
+  "menu_pad": 4,
+  "menu_indent": 12,
+  "menu_dy": 3,
+  "cursor_ink": "#e0b030",
+  "slot_fill": "#f0f0dc",
+  "slot_edge": "#203020",
+  "empty_fill": "#e4ead8",
+  "empty_edge": "#789070",
+  "ask_cols": 37,
+  "choices": {
+   "note": "the box of choices (step 893): anchored at its bottom right corner (right, bottom), whatever thing it is for; rows `row` apart, as the battle menu (layouts.battle.menu)",
+   "right": 306,
+   "bottom": 166,
+   "pad_x": 6,
+   "pad_top": 6,
+   "pad_bottom": 4,
+   "row": 14
+  }
+ },
+ "character": {
+  "note": "the character sheet inline (card V2IP, board/designs/inline-all 'Character', approved 29 Nov): the item screen's panel and strip (layouts.itemscreen), the capitals title, Rowan's face, level, HP and XP bars, the six scores and the four numbers; the strip says how far the next level is. No keys line (the author: B is universal)",
+  "ground": "#d0d8c0",
+  "panel": [
+   4,
+   4,
+   312,
+   170
+  ],
+  "strip": [
+   4,
+   178,
+   312,
+   58
+  ],
+  "title": [
+   12,
+   12
+  ],
+  "portrait": [
+   14,
+   26
+  ],
+  "portrait_back": "#3a3430",
+  "frame": "#203020",
+  "level": [
+   92,
+   28
+  ],
+  "bar_back": "#d0d4c4",
+  "bar_edge": "#203020",
+  "hp": {
+   "label": [
+    92,
+    44
+   ],
+   "bar": [
+    116,
+    45,
+    90,
+    6
+   ],
+   "value": [
+    214,
+    44
+   ],
+   "ink": "#58a048",
+   "low_ink": "#c84830",
+   "low": 0.3
+  },
+  "xp": {
+   "label": [
+    92,
+    58
+   ],
+   "bar": [
+    116,
+    59,
+    90,
+    6
+   ],
+   "value": [
+    214,
+    58
+   ],
+   "ink": "#e0b030"
+  },
+  "abilities": {
+   "x": 14,
+   "y": 100,
+   "gap": 11,
+   "order": [
+    "str",
+    "dex",
+    "con",
+    "int",
+    "wis",
+    "cha"
+   ]
+  },
+  "right": {
+   "x": 150,
+   "value_x": 246,
+   "y": 100,
+   "gap": 11,
+   "order": [
+    "attack",
+    "damage",
+    "ac",
+    "speed"
+   ]
+  },
+  "lines": [
+   [
+    12,
+    186
+   ],
+   [
+    12,
+    200
+   ]
+  ]
+ },
+ "gear": {
+  "note": "the Gear page (pages/gear.js, card V2GR; board/designs/gear-v2, board/designs/inline-all 'Gear', approved 29 Nov): the inline frame, Rowan at 2x in the middle of twelve places (Exiled Kingdoms' 4 x 4 frame, at = [column, row]), what in the bag fits the place under the cursor on the right, his AC / Hit / Dmg under it; the strip names the place and what is in it. `worn` is the key in state.hero.worn (the items' own slot names), `fits` the slot an item must have",
+  "ground": "#d0d8c0",
+  "panel": [
+   4,
+   4,
+   312,
+   170
+  ],
+  "strip": [
+   4,
+   178,
+   312,
+   58
+  ],
+  "title": [
+   12,
+   12
+  ],
+  "doll": [
+   12,
+   24,
+   134,
+   140
+  ],
+  "doll_fill": "#ece6d0",
+  "cols": [
+   16,
+   49,
+   82,
+   115
+  ],
+  "rows": [
+   28,
+   62,
+   96,
+   130
+  ],
+  "slot": 26,
+  "icon_d": 5,
+  "ring": 2,
+  "hero": [
+   34,
+   44
+  ],
+  "hero_scale": 2,
+  "places": [
+   {
+    "id": "head",
+    "worn": "head",
+    "fits": "head",
+    "at": [
+     0,
+     0
+    ]
+   },
+   {
+    "id": "armor",
+    "worn": "armor",
+    "fits": "armor",
+    "at": [
+     1,
+     0
+    ]
+   },
+   {
+    "id": "gloves",
+    "worn": "hands",
+    "fits": "hands",
+    "at": [
+     2,
+     0
+    ]
+   },
+   {
+    "id": "neck",
+    "worn": "neck",
+    "fits": "neck",
+    "at": [
+     3,
+     0
+    ]
+   },
+   {
+    "id": "left_hand",
+    "worn": "shield",
+    "fits": "shield",
+    "at": [
+     0,
+     1
+    ]
+   },
+   {
+    "id": "right_hand",
+    "worn": "weapon",
+    "fits": "weapon",
+    "at": [
+     3,
+     1
+    ]
+   },
+   {
+    "id": "ring1",
+    "worn": "ring",
+    "fits": "ring",
+    "at": [
+     0,
+     2
+    ]
+   },
+   {
+    "id": "ring2",
+    "worn": "ring2",
+    "fits": "ring",
+    "at": [
+     3,
+     2
+    ]
+   },
+   {
+    "id": "cloak",
+    "worn": "cloak",
+    "fits": "cloak",
+    "at": [
+     0,
+     3
+    ]
+   },
+   {
+    "id": "bracers",
+    "worn": "wrists",
+    "fits": "wrists",
+    "at": [
+     1,
+     3
+    ]
+   },
+   {
+    "id": "boots",
+    "worn": "feet",
+    "fits": "feet",
+    "at": [
+     2,
+     3
+    ]
+   },
+   {
+    "id": "belt",
+    "worn": "waist",
+    "fits": "waist",
+    "at": [
+     3,
+     3
+    ]
+   }
+  ],
+  "fits_title": [
+   158,
+   30
+  ],
+  "grid": [
+   158,
+   44
+  ],
+  "grid_cols": 4,
+  "grid_rows": 2,
+  "pitch": 32,
+  "more_up": [
+   290,
+   44
+  ],
+  "more_down": [
+   290,
+   76
+  ],
+  "stats": [
+   [
+    158,
+    120
+   ],
+   [
+    158,
+    134
+   ]
+  ],
+  "lines": [
+   [
+    12,
+    186
+   ],
+   [
+    12,
+    200
+   ]
+  ],
+  "cursor_ink": "#e0b030",
+  "target_ink": "#a04020",
+  "slot_fill": "#f0f0dc",
+  "slot_edge": "#203020",
+  "empty_fill": "#e4ead8",
+  "empty_edge": "#789070",
+  "choices": {
+   "note": "the box of choices, as the item screen's (layouts.itemscreen.choices): anchored at its bottom right corner",
+   "right": 306,
+   "bottom": 166,
+   "pad_x": 6,
+   "pad_top": 6,
+   "pad_bottom": 4,
+   "row": 14
+  }
+ },
+ "card3": {
+  "note": "item card v3 (pages/itemcard.js, card V2C3; board/designs/item-card-v2, approved 28 Nov): white boxes floating on ochre parchment, the item books' reds for the name and the headings; a header (picture, name, kind), then Story (scrolls), Characteristics, Special features (only when the item has one), stacked from `bottom` up; the money line only in a shop",
+  "ground": "#e3cf9f",
+  "header": [
+   5,
+   5,
+   310,
+   40
+  ],
+  "icon": [
+   13,
+   9
+  ],
+  "icon_scale": 2,
+  "name": [
+   54,
+   13
+  ],
+  "line": [
+   54,
+   27
+  ],
+  "x": 5,
+  "w": 310,
+  "story_y": 49,
+  "bottom": 219,
+  "between": 4,
+  "pad_x": 9,
+  "head_y": 7,
+  "rule_y": 17,
+  "first_row": 22,
+  "row": 11,
+  "box_pad": 26,
+  "foot_pad": 12,
+  "more_x": 298,
+  "money": [
+   14,
+   226
+  ],
+  "cols": 36,
+  "box": {
+   "fill": "#f8f8e8",
+   "edge": "#203020",
+   "alpha": 1,
+   "radius": 0
+  },
+  "name_ink": "#8a2a1c",
+  "head_ink": "#8a2a1c",
+  "rule_ink": "#c0604a",
+  "ink": "#203020",
+  "soft": "#587058",
+  "short_ink": "#c03828"
+ },
+ "gains": {
+  "note": "the gain pop-ups (card V2GP, approved 30 Nov, mock-up https://claude.ai/artifact/VHjzzX8XWgs9VmxmaEQXuE v5): the number next to Rowan, XP on his right, HP on his left at the same height, gold under the XP; an item's icon over him; specks of the effect's colour around his body. Offsets from his cell's top middle, in screen pixels; stack (30 Nov, step 912): a gain while an earlier one still shows stands higher, by `stack` per row in its column (left HP; right XP and gold), by `item.stack` per icon",
+  "layer": "light",
+  "life": 1400,
+  "slide": 170,
+  "slide_px": 6,
+  "rise_px": 4,
+  "hp": {
+   "ink": "#6ad06a",
+   "dx": -11,
+   "dy": -14,
+   "right": true
+  },
+  "xp": {
+   "ink": "#f2c84b",
+   "dx": 11,
+   "dy": -14
+  },
+  "gold": {
+   "ink": "#f2c84b",
+   "dx": 11,
+   "dy": -4,
+   "icon": "ui:coin",
+   "icon_w": 8,
+   "gap": 2
+  },
+  "item": {
+   "dx": -8,
+   "dy": -32,
+   "stack": 18
+  },
+  "specks": {
+   "life": 1000,
+   "rise": 6,
+   "area": [
+    -8,
+    -20,
+    16,
+    30
+   ],
+   "hp": {
+    "ink": "#6ad06a",
+    "n": 12
+   },
+   "xp": {
+    "ink": "#f2c84b",
+    "n": 5
+   },
+   "magic": [
+    {
+     "ink": "#fff2b0",
+     "n": 22
+    },
+    {
+     "ink": "#f2c84b",
+     "n": 12
+    }
+   ]
+  },
+  "stack": 10
+ },
+ "controls": {
+  "note": "the Controls page (card V2CT, approved 30 Nov: \"The design of the control panel is good\"; mock-up https://claude.ai/artifact/7Y4ucEkz2GfYDabpvyM4jm): the Prologue cover's look (ribbon, heading, rule) and its cream disc; one row per button: its sign, what it does, then its keys as small caps, keyboard first, then the pad",
+  "veil": "#0c1420",
+  "ribbon": [
+   12,
+   15,
+   18,
+   15
+  ],
+  "ribbon_ink": "#a03028",
+  "notch": [
+   [
+    20,
+    24,
+    2,
+    1
+   ],
+   [
+    19,
+    25,
+    4,
+    1
+   ],
+   [
+    18,
+    26,
+    6,
+    1
+   ],
+   [
+    16,
+    27,
+    10,
+    1
+   ],
+   [
+    15,
+    28,
+    12,
+    1
+   ],
+   [
+    13,
+    29,
+    16,
+    1
+   ]
+  ],
+  "heading": [
+   38,
+   19
+  ],
+  "heading_ink": "#f8f8e8",
+  "rule": [
+   14,
+   42,
+   1,
+   166
+  ],
+  "rule_ink": "#d8d8c8",
+  "rows": {
+   "x": 25,
+   "y": 52,
+   "step": 34
+  },
+  "sign": {
+   "ink": "#d8d8c8",
+   "mark_ink": "#0c1420",
+   "size": 14,
+   "mark": [
+    3,
+    3
+   ],
+   "pill_pad": 4,
+   "arm": 4
+  },
+  "what": {
+   "gap": 8,
+   "dy": 3,
+   "ink": "#e8e8d8"
+  },
+  "keys": {
+   "dy": 19,
+   "label_ink": "#a8b0b8",
+   "label_gap": 4,
+   "group_gap": 12,
+   "cap": {
+    "h": 12,
+    "pad": 3,
+    "gap": 3,
+    "fill": "#1c2838",
+    "edge": "#586878",
+    "ink": "#e8e8d8",
+    "text_dy": 2
+   }
+  },
+  "back": {
+   "disc": [
+    250,
+    219,
+    12,
+    12
+   ],
+   "mark": [
+    252,
+    221
+   ],
+   "at": [
+    266,
+    221
+   ],
+   "ink": "#a8b0b8"
+  }
+ },
+ "arena": {
+  "note": "the arena's screen (systems/arena.js): on the talk box's layer, so the (i) help shows over it; the room at `at`, `zoom` screen pixels a room pixel; the picture (320 x 240, the whole screen) at picture_at; text offsets are screen pixels from a body's centre; tint 0 (7 Dec): the tint covers Rowan's whole 48 x 48 frame, a square at 2x, so it is off and the blink alone shows a hit; addendum B (7 Dec): lunge 8 room px, hpbar drain 0.5 s and flash 0.1 s, no slash bar, no floating numbers; addendum D (7 Dec, mock-up https://claude.ai/artifact/3PQWmpf6hCav1BFDzkqV5i): the warning (intro), the sounds by moment, the win's show, the roll in full over the hold, the big word, a critical's shake; 7 Dec after the video: the word lowered to just over the fighters, the die under it, the win's rewards big over Rowan (win.rewards); the roll's beats and battle.json arena.hold 1.55 s measured from the approved mock-up (land 0.40 s, total 0.57 s, word 1.03 s, gone 1.55 s)",
+  "layer": "box",
+  "at": [
+   0,
+   164
+  ],
+  "zoom": 2,
+  "picture_at": [
+   0,
+   0
+  ],
+  "panels": {
+   "hero": {
+    "panel": [
+     4,
+     4,
+     150,
+     24
+    ],
+    "name": [
+     10,
+     8
+    ],
+    "hp": [
+     148,
+     8
+    ],
+    "dmg": [
+     26,
+     31
+    ]
+   },
+   "foe": {
+    "panel": [
+     166,
+     4,
+     150,
+     24
+    ],
+    "name": [
+     172,
+     8
+    ],
+    "hp": [
+     310,
+     8
+    ],
+    "dmg": [
+     294,
+     31
+    ]
+   }
+  },
+  "hero": {
+   "scale": 1
+  },
+  "foe": {
+   "scale": 1
+  },
+  "bars": {
+   "hero": [
+    10,
+    19,
+    138,
+    4
+   ],
+   "foe": [
+    172,
+    19,
+    138,
+    4
+   ]
+  },
+  "die": {
+   "at": [
+    -6,
+    -100
+   ]
+  },
+  "label": {
+   "at": [
+    -20,
+    -112
+   ]
+  },
+  "tell": {
+   "at": [
+    -3,
+    -72
+   ],
+   "text": "!"
+  },
+  "tint": 0,
+  "inks": {
+   "hp": "#58a048",
+   "die": "#f8f8e8",
+   "hit": "#f8f8e8",
+   "miss": "#a0a0a0",
+   "crit": "#f8d048",
+   "dmg": "#f8f8e8",
+   "heal": "#78d058",
+   "slash": "#ffffff",
+   "hurt": "#c84830",
+   "drink": "#4878c8",
+   "tell": "#e83020",
+   "text": "#f8f8e8",
+   "chip": "#f8f8e8",
+   "flash": "#ffffff",
+   "face": "#f8f8e8",
+   "number": "#141810",
+   "nat20": "#a05a00",
+   "total": "#f8d048",
+   "ac": "#c8d0c0",
+   "edge": "#141810",
+   "xp": "#a8d8f8",
+   "gold": "#f8d048",
+   "dmg_hero": "#f86040"
+  },
+  "menu": {
+   "panel": [
+    236,
+    100,
+    76,
+    48
+   ],
+   "list": [
+    244,
+    110,
+    64,
+    32
+   ],
+   "gap": 16,
+   "style": "card",
+   "dim": 0.18,
+   "bar": {
+    "panel": [
+     6,
+     32,
+     308,
+     38
+    ],
+    "slots": 6,
+    "first": [
+     16,
+     37
+    ],
+    "slot": [
+     24,
+     28
+    ],
+    "step": 26,
+    "icon": [
+     4,
+     3
+    ],
+    "count": [
+     22,
+     19
+    ],
+    "name": [
+     182,
+     40
+    ],
+    "line": 10,
+    "more_left": [
+     7,
+     47
+    ],
+    "more_right": [
+     171,
+     47
+    ],
+    "chosen_fill": "#f8f8e8",
+    "frame_ink": "#203020",
+    "slot_fill": "#e6e2c8",
+    "slot_edge": "#a8a48c",
+    "what_ink": "#587058"
+   }
+  },
+  "lunge": 8,
+  "hpbar": {
+   "drain": 0.5,
+   "flash": 0.1
+  },
+  "intro": {
+   "flashes": 3,
+   "flash": 0.08,
+   "bars": 0.3
+  },
+  "sounds": {
+   "alert": "arena-alert",
+   "swing": "arena-swing",
+   "foe": "arena-foe",
+   "dice": "arena-dice",
+   "hit": "arena-hit",
+   "miss": "arena-miss",
+   "crit": "arena-crit",
+   "drink": "arena-drink",
+   "win": "arena-win",
+   "reward": "arena-blip",
+   "lose": "arena-lose",
+   "cursor": "arena-blip",
+   "dodge": "arena-swing"
+  },
+  "win": {
+   "blink": 0.6,
+   "fade": 0.35,
+   "pause": 0.8,
+   "fanfare": 0.7,
+   "gap": 0.35,
+   "hold": 1.8,
+   "out": 0.3,
+   "rewards": {
+    "dy": 6,
+    "scale": 2,
+    "line": 18,
+    "rise": 6
+   }
+  },
+  "roll": {
+   "at": [
+    -25,
+    -118
+   ],
+   "scale": 2,
+   "face_scale": 1,
+   "picture": {
+    "sheet": "assets/arenas/d20.png",
+    "size": [
+     51,
+     52
+    ],
+    "tumble": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "face": [
+     6
+    ],
+    "nat20": [
+     7
+    ],
+    "face_at": [
+     26,
+     23
+    ],
+    "nat20_at": [
+     26,
+     24
+    ]
+   },
+   "beats": {
+    "land": 0.26,
+    "bonus": 0.26,
+    "total": 0.37,
+    "word": 0.67
+   }
+  },
+  "word": {
+   "at": [
+    160,
+    44
+   ],
+   "scale": 5,
+   "life": 0.7,
+   "grow": 0.1
+  },
+  "shake": {
+   "px": 3,
+   "time": 0.3
+  },
+  "dmg": {
+   "scale": 2,
+   "life": 0.8,
+   "drop": 4,
+   "bar": true,
+   "hold": 0.4,
+   "count": true
+  }
+ },
+ "worldmap": {
+  "note": "the map on X (design map-screen, approved 8 Dec 2026): the area page and the world page, screen pixels; the world's 300 x 204 picture at 10,22 (6 x 6 cells of 50 x 34), its cursor's area name under it",
+  "veil": "#0c1420",
+  "title": [
+   160,
+   10
+  ],
+  "title_ink": "#f8f8e8",
+  "area": {
+   "box": [
+    8,
+    26,
+    304,
+    192
+   ],
+   "mark_ink": "#f8d048",
+   "mark": 4,
+   "blink": 0.5,
+   "edge_ink": "#f8f8e8",
+   "edge_back": "#0c1420",
+   "roads": false,
+   "roads_note": "no neighbour names at the roads (the author, 8 Dec: they take too much space; card V2MR)"
+  },
+  "world": {
+   "at": [
+    10,
+    22
+   ],
+   "frame_ink": "#f8d048",
+   "cursor_ink": "#f8f8e8",
+   "name": [
+    160,
+    228
+   ],
+   "name_ink": "#f8f8e8"
+  }
+ }
 }

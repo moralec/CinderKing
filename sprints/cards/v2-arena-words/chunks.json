@@ -1,0 +1,14 @@
+[
+ {
+  "id": "chunk-978",
+  "file": "chunk-978.md",
+  "feature": "engine-v2",
+  "integration": false,
+  "title": "systems/arena.js: the win's rewards as big edged words over Rowan; core/content.js: arena.win.rewards checks; the roll's beats from layouts arena.roll.beats",
+  "touches": [
+   "systems/arena.js",
+   "core/content.js"
+  ],
+  "test": "node plans/v2-arena-words/tests/step-978.mjs"
+ }
+]

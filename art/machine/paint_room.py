@@ -62,6 +62,10 @@ def plan(spec, out1, out4):
     if spec.get('door'):
         x, y = spec['door']['at']
         d += ['-fill', '#2a1a10', '-draw', 'rectangle ' + cell(x, y, x, y)]
+    for o in spec.get('openings', []):   # a passage through a wall: the floor runs on (the Catacombs' halls, 5 Dec)
+        a, b2 = o['at']
+        box = {'top': (a, 0, b2, 1), 'bottom': (a, h - 1, b2, h - 1), 'left': (0, a, 0, b2), 'right': (w - 1, a, w - 1, b2)}[o['side']]
+        d += ['-fill', wl['floor'], '-draw', 'rectangle ' + cell(*box)]
     for b in spec['blocks']:
         col = mix(b['col'], wl['face'] if b.get('wall') else wl['floor'], MUTE) if MUTE else b['col']
         d += ['-fill', col, '-stroke', '#000000', '-strokewidth', '6', '-draw', 'rectangle ' + cell(*b['cells']), '-stroke', 'none']
@@ -78,6 +82,13 @@ def prompt_for(spec):
         parts.append(f"the {name} at the {where(b['cells'], w, h)} (columns {x0}-{x1}, rows {y0}-{y1}, {x1 - x0 + 1} x {y1 - y0 + 1} cells): {b['what']}")
     door = (f"The dark gap in the bottom wall is the room's only doorway, an open door leading out; keep it exactly there and that width. "
             if spec.get('door') else "The bottom wall is solid (an underground room with no outside door). ")
+    if spec.get('openings'):
+        sides = {'top': 'the top (back) wall, a passage leading away north', 'bottom': 'the bottom wall, a passage leading south',
+                 'left': 'the left wall, a passage leading west', 'right': 'the right wall, a passage leading east'}
+        door = ("Where the floor runs through a gap in a wall, that gap is an open stone archway with no door, a passage on to the next "
+                "hall: keep each exactly where it is and that width, and keep every other stretch of wall solid. The gaps: "
+                + '; '.join(f"{sides[o['side']]} ({'columns' if o['side'] in ('top', 'bottom') else 'rows'} {o['at'][0]}-{o['at'][1]})"
+                            for o in spec['openings']) + ". ")
     return ("Two reference images. IMAGE 1 is the block plan of one room, seen from above, for a top-down pixel-art RPG; it is "
             f"{w} cells wide and {h} cells tall (one cell = one 16 px floor tile; the hero is about two cells tall). Every outlined box "
             "is one piece of furniture. Repaint IMAGE 1 as ONE finished picture of the whole room: " + spec['room'] + ". "
@@ -93,12 +104,12 @@ def prompt_for(spec):
             "filling the frame edge to edge, no border, no margin." + (' ' + spec['extra'] if spec.get('extra') else ''))
 
 
-def call(prompt, refs, model, aspect, out):
+def call(prompt, refs, model, aspect, out, size=None):
     key = json.load(open(KEYS))['OPENROUTER_API_KEY']
     b64 = lambda f: 'data:image/png;base64,' + base64.b64encode(open(f, 'rb').read()).decode()
     content = [{'type': 'text', 'text': prompt}] + [{'type': 'image_url', 'image_url': {'url': b64(r)}} for r in refs]
     body = json.dumps({'model': model, 'modalities': ['image', 'text'], 'messages': [{'role': 'user', 'content': content}],
-                       'image_config': {'aspect_ratio': aspect}, 'usage': {'include': True}}).encode()
+                       'image_config': dict({'aspect_ratio': aspect}, **({'image_size': size} if size else {})), 'usage': {'include': True}}).encode()
     req = urllib.request.Request('https://openrouter.ai/api/v1/chat/completions', data=body,
                                  headers={'Authorization': 'Bearer ' + key, 'Content-Type': 'application/json'})
     t = time.time()

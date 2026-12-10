@@ -27,13 +27,13 @@ export function createWalk(engine) {
   // enter forgets it, so Rowan never walks straight back out of a door he has just come through.
   let stepping = false;
   let pending = null;
-  // B held on the map: run (twice the walking speed, WALK_MS / 2). No input or no down(): walking pace. engine.input is optional
+  // Y held on the map: run (twice the walking speed, WALK_MS / 2; B was the run key until 8 Dec, now only back). No input or no down(): walking pace. engine.input is optional
   // here: the walk's own engine contract (map, actors, fx, content, state, runner) does not include it (the step and review fixtures).
   const held = (k) => !!(engine.input && engine.input.down && engine.input.down(k));
   // The hero's id (step 918): the cast's, read when it is used, never a game's name
   const heroId = () => engine.content.cast.hero.id;
   const stepHero = async (dir) => {
-    const isRun = held('b');
+    const isRun = held('y');
     const t = isRun ? engine.config.WALK_MS / 2 : undefined;
     stepping = true;
     try { await engine.actors.step(heroId(), dir, t); return true; } finally { stepping = false; }
@@ -58,12 +58,14 @@ export function createWalk(engine) {
   // The place's tune and loop (docs/designs/music/DESIGN.md, approved 2 Dec): from the story's sound table (core/story.js
   // soundsFor), worked out when Rowan can walk: at the end of entering a map and after each script, never while a script runs (a
   // travel inside a script waits for the script's end), and only once the walk has begun (`begin`, from New game and Continue once
-  // the walking mode is pushed), so the title's tune carries on over New game's cover and chronicle. A test's stand-in engine
-  // without audio: nothing.
+  // the walking mode is pushed). A test's stand-in engine without audio: nothing.
+  // A chapter cover starts the place's tune at once, script or not (placeSounds below; the author, 10 Dec: "change to the map
+  // music the moment the chapter screen appears"), so the title's tune ends at the cover rather than when Rowan can first walk.
   let soundsLive = false;
-  const applySounds = () => {
-    if (!soundsLive || !engine.audio || !engine.audio.music) return;
-    if (engine.runner && engine.runner.running()) return;
+  const applySounds = (now = false) => {
+    if (!engine.audio || !engine.audio.music) return;
+    if (!now && !soundsLive) return;
+    if (!now && engine.runner && engine.runner.running()) return;
     const map = engine.map.current();
     if (!map) return;
     const s = soundsFor(engine.content.pack, map.id, engine.state);
@@ -230,6 +232,9 @@ export function createWalk(engine) {
 
       // Update the game state.
       setAt(engine.state, mapName, p.x, p.y, p.facing);
+      // the map is visited (design map-screen: the map on X colours the areas Rowan has been to)
+      if (!Array.isArray(engine.state.visited)) engine.state.visited = [];
+      if (!engine.state.visited.includes(mapName)) engine.state.visited.push(mapName);
 
       // The HUD shows the new place's name before the screen fades in (author, 27 Nov: "Location titles do not update immediately
       // when entering a new area").
@@ -391,6 +396,18 @@ export function createWalk(engine) {
       return;
     }
 
+    // MAP (design map-screen): the map on X, when the game has a world file and the map page; else nothing
+    if (action === 'map') {
+      if (!engine.content.world || !engine.pages || typeof engine.pages.openWorldMap !== 'function') return;
+      _busy = true;
+      try {
+        await engine.pages.openWorldMap(engine);
+      } finally {
+        _busy = false;
+      }
+      return;
+    }
+
     const dir = ['up', 'down', 'left', 'right'].includes(action) ? action : null;
     if (!dir) return;
 
@@ -525,7 +542,7 @@ export function createWalk(engine) {
       _busy = false;
     }
     // Running on: chain the next step when on a free cell, still running, direction still held, no fight.
-    if (!pending && onFreeCell && !fought && held('b') && held(dir)) {
+    if (!pending && onFreeCell && !fought && held('y') && held(dir)) {
       await press(dir);
     }
     if (pending) {
@@ -558,6 +575,8 @@ export function createWalk(engine) {
 
     /** The walk has begun (the walking mode is pushed): the place's tune and loop play from now on (docs/designs/music). */
     begin: () => { soundsLive = true; applySounds(); },
+    /** The place's tune and loop now, even inside a script and before the walk has begun (a chapter cover, pages/reader.js). */
+    placeSounds: () => applySounds(true),
     /** Whether the walk mode is currently busy (entering or a step in progress). */
     busy: () => _busy,
 

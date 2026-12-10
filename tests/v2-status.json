@@ -3,9 +3,9 @@
  "note": "Every test id of the suite on engine v2 (job T-01, DESIGN 8.1): kept (runs unchanged), re-pointed (same question, asked of the new data: `source`), waiting (`until` the card, milestone or chapter that brings it back), retired (`why`), or new (a v2 test). `needs` names capabilities probed on the running build (a page expression on window.__game, or a data expression on loadData's result): a test whose needs are not all there is WAIT, and it turns on by itself when they are. tests/run.mjs --v2 refuses to run while a registered id is missing here. Enumerated with `node tests/run.mjs --list` on game/ (v0.7), 27 Nov 2026, plus balance.calibration (--calibrate only).",
  "counts": {
   "retired": 25,
-  "re-pointed": 38,
+  "re-pointed": 40,
   "kept": 18,
-  "waiting": 40,
+  "waiting": 38,
   "new": 30
  },
  "capabilities": {
@@ -708,14 +708,14 @@
    "file": "systems/battle.js"
   },
   "ui.flee.boss": {
-   "status": "waiting",
-   "until": "chapter-1",
+   "status": "re-pointed",
    "card": "Chapter 1 rebuilt (a pack `battle` command with boss: true; the Prologue has no boss)",
    "needs": [
     "battle",
     "boss_data"
    ],
-   "file": "systems/battle.js"
+   "file": "systems/battle.js",
+   "source": "the kept save before the Gravecaller (tests/saves-1/C1-boss.json), A on the packs' first story boss, Run five times (5 Dec)"
   },
   "ui.battle.names": {
    "status": "waiting",
@@ -723,7 +723,8 @@
    "card": "the last boss rebuilt in its chapter (the test reads the last boss's name)",
    "needs": [
     "battle",
-    "boss_data"
+    "boss_data",
+    "chapter8"
    ],
    "file": "systems/battle.js"
   },
@@ -985,13 +986,13 @@
    "card": "the ending (DESIGN 8.1: the three ending tests wait)"
   },
   "story.boss.intro": {
-   "status": "waiting",
-   "until": "chapter-1",
+   "status": "re-pointed",
    "needs": [
     "chapter1",
     "boss_data"
    ],
-   "card": "the first boss rebuilt (DESIGN 8.1: boss intro waits)"
+   "card": "the first boss rebuilt (DESIGN 8.1: boss intro waits)",
+   "source": "the packs' data: every `battle` with boss: true has a line of the boss before it, in its own do or in an enter trigger of its map at its stage (5 Dec)"
   },
   "story.rewards": {
    "status": "re-pointed",

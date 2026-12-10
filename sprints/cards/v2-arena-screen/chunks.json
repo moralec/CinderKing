@@ -1,0 +1,35 @@
+[
+ {
+  "id": "chunk-960",
+  "file": "chunk-960.md",
+  "feature": "engine-v2",
+  "integration": false,
+  "title": "systems/arena.js (new): arenaInput from the data; createArena: open draws the picture, Rowan, the foe and the bars; view, close",
+  "touches": [
+   "systems/arena.js"
+  ],
+  "test": "node plans/v2-arena-screen/tests/step-960.mjs"
+ },
+ {
+  "id": "chunk-961",
+  "file": "chunk-961.md",
+  "feature": "engine-v2",
+  "integration": false,
+  "title": "systems/arena.js: update(ms) into fixed steps (at most 4 a frame), the keys, stepN for the hook, the events drawn",
+  "touches": [
+   "systems/arena.js"
+  ],
+  "test": "node plans/v2-arena-screen/tests/step-960.mjs && node plans/v2-arena-screen/tests/step-961.mjs"
+ },
+ {
+  "id": "chunk-962",
+  "file": "chunk-962.md",
+  "feature": "engine-v2",
+  "integration": false,
+  "title": "main.js: engine.arena made when the game has layouts.arena, its update in the frame list with the frame's time",
+  "touches": [
+   "main.js"
+  ],
+  "test": "node plans/v2-arena-screen/tests/step-962.mjs"
+ }
+]

@@ -1,0 +1,35 @@
+[
+ {
+  "id": "chunk-963",
+  "file": "chunk-963.md",
+  "feature": "engine-v2",
+  "integration": false,
+  "title": "systems/arena.js: the B menu (Item, Run; none for a boss; only when canPause), a draught rolled on the fight's dice and taken from the bag, the (i) help once, winNow",
+  "touches": [
+   "systems/arena.js"
+  ],
+  "test": "node plans/v2-arena-menu/tests/step-963.mjs"
+ },
+ {
+  "id": "chunk-964",
+  "file": "chunk-964.md",
+  "feature": "engine-v2",
+  "integration": false,
+  "title": "systems/battle.js: fight() runs the arena when game.battle is \"arena\", the shared end; view().arena",
+  "touches": [
+   "systems/battle.js"
+  ],
+  "test": "node plans/v2-arena-menu/tests/step-964.mjs"
+ },
+ {
+  "id": "chunk-965",
+  "file": "chunk-965.md",
+  "feature": "engine-v2",
+  "integration": false,
+  "title": "hook.js: actions.arenaStep(n, keys) and battle.arena",
+  "touches": [
+   "hook.js"
+  ],
+  "test": "node plans/v2-arena-menu/tests/step-965.mjs"
+ }
+]

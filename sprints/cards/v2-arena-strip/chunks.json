@@ -1,0 +1,35 @@
+[
+ {
+  "id": "chunk-966",
+  "file": "chunk-966.md",
+  "feature": "engine-v2",
+  "integration": false,
+  "title": "gfx/draw.js: a sprite or image can be drawn mirrored (opts.flip, handle flip(on), drawn() flip: true)",
+  "touches": [
+   "gfx/draw.js"
+  ],
+  "test": "node plans/v2-arena-strip/tests/step-966.mjs"
+ },
+ {
+  "id": "chunk-967",
+  "file": "chunk-967.md",
+  "feature": "engine-v2",
+  "integration": false,
+  "title": "core/content.js: layouts.json arena at, zoom, picture_at and panels, and moves.<id>.frames.faces, checked when given",
+  "touches": [
+   "core/content.js"
+  ],
+  "test": "node plans/v2-arena-strip/tests/step-967.mjs"
+ },
+ {
+  "id": "chunk-968",
+  "file": "chunk-968.md",
+  "feature": "engine-v2",
+  "integration": false,
+  "title": "systems/arena.js: the room drawn at layouts.arena.at and zoom, the picture at picture_at, the HP panels, the foe mirrored to face Rowan",
+  "touches": [
+   "systems/arena.js"
+  ],
+  "test": "node plans/v2-arena-strip/tests/step-968.mjs"
+ }
+]

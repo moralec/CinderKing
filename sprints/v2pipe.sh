@@ -8,6 +8,10 @@ grep "END coding-$R-" $L | tail -1 | grep -q " landed" || { echo "$R did not lan
 cd $W && files=$(python3 -c "import json;print(' '.join(sorted({t for c in json.load(open('plans/$F/chunks.json')) for t in c['touches']})))")
 # a card's data/ and assets/ files belong to the game folder (cinderking/), the rest to the engine (design game-folder, D5)
 dest() { case $1 in data/*|assets/*) echo cinderking;; *) echo engine;; esac; }
+# the runner's data/ is its own start build's (a sample game, 8 Dec: V2M1 overwrote cinderking/data/game.json with it): a card's data/
+# files are never copied; they are listed for the game's data to be changed by hand
+skipped=$(for f in $files; do case $f in data/*) echo $f;; esac; done); files=$(for f in $files; do case $f in data/*) ;; *) echo $f;; esac; done)
+[ -n "$skipped" ] && echo "NOT COPIED (apply to cinderking/ by hand): $skipped"
 for f in $files; do d=$(dest $f); mkdir -p $CK/$d/$(dirname $f); cp $W/$f $CK/$d/$f; done
 # the tests run in a laid-out copy: the engine with the game folder's data/ and assets/ over it (the layout build.mjs writes)
 S=$(mktemp -d); cp -r $CK/engine/. $S/; cp -r $CK/cinderking/data $CK/cinderking/assets $S/; mkdir -p $S/plans; for c in $CK/sprints/cards/v2-*; do cp -r $c $S/plans/; done

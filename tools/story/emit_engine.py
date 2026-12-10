@@ -316,7 +316,9 @@ class Emitter:
             setf = dict((k, v) for k, v in qm["set"] if not _is_delete(v))
             fetch = [n for n in sorted(steps) if n < len(bq["steps"]) and bq["steps"][n].get("type") == "fetch"]
             # a defeat step needs no words in the sheet: its object is declared with the step (story/quests.json, `fight`)
-            fights = {i for i, x in enumerate(bq["steps"]) if x.get("type") == "defeat" and x.get("fight")}
+            # its `pack` (Chapter 1, 5 Dec): the pack that writes the fight's object, when it is not the quest record's pack
+            fights = {i for i, x in enumerate(bq["steps"]) if x.get("type") == "defeat" and x.get("fight")
+                      and x["fight"].get("pack", bq.get("pack")) == self.chapter}
             for n in sorted(set(steps) | fights):
                 fields = dict((k, v) for k, v in steps.get(n, []) if not _is_delete(v))
                 bstep = bq["steps"][n] if n < len(bq["steps"]) else {}
@@ -413,7 +415,7 @@ class Emitter:
                     continue
                 spec = st["events"].get(kind, {})
                 need = {"storm": "trigger", "night": "scene", "wear-line": "trigger", "encounters": "map", "cover": "cover"}.get(kind)
-                if need and need not in spec:
+                if need and (any(need not in x for x in spec) if isinstance(spec, list) else need not in spec):
                     self.errors.append(f"{P}: the setup has no `events.{kind}` (with `{need}`) for the sheet's event \"{kind}\"")
                     continue
                 if kind == "storm":
@@ -432,20 +434,25 @@ class Emitter:
                     triggers.append(t)
                     self.became(sn, f"the wear trigger {t['id']} with the hint \"{t['do'][0]['hint']}\"")
                 elif kind == "encounters":
-                    rate = _rate(ev.get("rate"))
-                    zone = next(iter(sorted(self.maps.get(spec["map"], {}).get("zones", set()))), None)
-                    if rate is None or not zone:
-                        self.errors.append(f"{P}: encounters need a rate (\"one in a-b steps\") and the map's fields zone")
-                        continue
-                    # fights while the hero wears a weapon, unless the setup says another condition (`when`; null: always)
-                    enc = {"map": spec["map"], "zone": zone}
-                    if spec.get("when", "armed"):
-                        enc["when"] = spec.get("when", "armed")
-                    enc.update(rate=rate, foes=list(spec["foes"]))
-                    if spec.get("backdrop"):
-                        enc["backdrop"] = spec["backdrop"]
-                    encounters.append(enc)
-                    self.became(sn, f"encounters: {spec['map']} zone {zone}, when {enc.get('when') or 'always'}, rate {rate}, foes {spec['foes']}")
+                    # one spec, or (Chapter 1, 5 Dec: the Catacombs' six wings) a list, each with its own `zone` and `rate`
+                    for sp in (spec if isinstance(spec, list) else [spec]):
+                        rate = sp.get("rate") or _rate(ev.get("rate"))
+                        zone = sp.get("zone") or next(iter(sorted(self.maps.get(sp["map"], {}).get("zones", set()))), None)
+                        if rate is None or not zone:
+                            self.errors.append(f"{P}: encounters need a rate (\"one in a-b steps\") and the map's fields zone")
+                            continue
+                        if zone not in self.maps.get(sp["map"], {}).get("zones", set()):
+                            self.errors.append(f"{P}: {sp['map']} has no zone \"{zone}\"")
+                            continue
+                        # fights while the hero wears a weapon, unless the setup says another condition (`when`; null: always)
+                        enc = {"map": sp["map"], "zone": zone}
+                        if sp.get("when", "armed"):
+                            enc["when"] = sp.get("when", "armed")
+                        enc.update(rate=rate, foes=list(sp["foes"]))
+                        if sp.get("backdrop"):
+                            enc["backdrop"] = sp["backdrop"]
+                        encounters.append(enc)
+                        self.became(sn, f"encounters: {sp['map']} zone {zone}, when {enc.get('when') or 'always'}, rate {rate}, foes {sp['foes']}")
                 elif kind == "cover":
                     self.became(sn, f"the cover \"{spec['cover']}\" at the end of the hand-over talk")
                 elif kind in st["not_data"]:
@@ -547,6 +554,19 @@ class Emitter:
                 if v[sec]:
                     self.errors.append(f"voice: {self.st['voice']['file']} has `## {sec}`, which goes into `start`, but {never}")
             start = []
+        # what follows a story fight (Chapter 1, 5 Dec: the dead lie down after the Gravecaller): a setup trigger {"on": "won",
+        # "fight": <the thing's id>} is not an engine trigger (core/story.js fires `win` after an encounter only, systems/walk.js);
+        # its `do` runs at the end of that fight's `win` branch, after the quest moves on
+        for t in [t for t in triggers if t.get("on") == "won"]:
+            triggers.remove(t)
+            hit = [c for th in things if th.get("id") == t.get("fight") for s in (th.get("says") or []) for c in (s.get("do") or [])
+                   if isinstance(c, dict) and "battle" in c]
+            if not hit:
+                self.errors.append(f"triggers.{t.get('id')}: \"on\": \"won\" names the fight \"{t.get('fight')}\", and no thing of "
+                                   f"this pack with that id starts a battle")
+                continue
+            for c in hit:
+                c.setdefault("win", []).extend(json.loads(json.dumps(t.get("do") or [])))
         self.tips(triggers, things)
 
         self.repeats(talks, things)
@@ -597,7 +617,7 @@ class Emitter:
             "locks": locks,
             "doors": json.loads(json.dumps(st["doors"])),
             "lights": [dict(x) for x in st["lights"]],
-            "sounds": [dict(x) for x in st["sounds"]],   # the tune and loop of a place by condition (docs/designs/music)
+            "sounds": self.sounds_of(st["sounds"]),   # the tune and loop of a place by condition (docs/designs/music; kinds: story/music.json)
             "spoken": spoken,                             # each person's greeting and short line (docs/designs/narration)
             "patches": patches,
             "encounters": encounters,
@@ -647,6 +667,8 @@ class Emitter:
             fight["as"] = ((self.c.declared.get(qid) or {}).get("as") or {}).get(n) or self.text(bstep["as"], f"quests.{qid}.steps.{n}.as")
         if f.get("backdrop"):
             fight["backdrop"] = f["backdrop"]
+        if f.get("boss") == "yes":            # no running (Chapter 1's Gravecaller, 5 Dec)
+            fight["boss"] = True
         fight["win"] = [{"quest": qid, "to": "advance"}]
         e = {"when": f"stage:{qid}:{n}"}
         pages = self.narration(fields.get("pages"), f"quests.{qid}.steps.{n}.pages")
@@ -672,14 +694,23 @@ class Emitter:
                                                       f"{fight['battle']} ({bstep.get('as')}); winning advances {qid}")
         return {"id": f["id"], "at": f["at"], "sprite": f["sprite"], "show": f"stage:{qid}:{n}", "says": [e]}
 
-    def cellar_sections(self):
-        """the setup's "cellar": the drafts file's `## <name>` sections as {name: {key: value, "lines": [...]}} (`- key: value`
-        fields, `> ` lines); {} with no staging. Read once."""
+    def cellars(self):
+        """the setup's "cellar" as a list: one drafts file, or (Chapter 1, 5 Dec: a file per map) a list of them"""
         cs = self.st.get("cellar")
-        if not cs:
-            return {}
-        if getattr(self, "_cellar", None) is not None:
-            return self._cellar
+        return [] if not cs else cs if isinstance(cs, list) else [cs]
+
+    def cellar_sections(self, cs=None):
+        """the setup's "cellar": the drafts file's `## <name>` sections as {name: {key: value, "lines": [...]}} (`- key: value`
+        fields, `> ` lines); {} with no staging. Read once. With no `cs`: every cellar's sections together (a defeat step's
+        `search` names a section of any of them)."""
+        if cs is None:
+            out = {}
+            for c in self.cellars():
+                out.update(self.cellar_sections(c))
+            return out
+        cache = self.__dict__.setdefault("_cellar", {})
+        if cs["file"] in cache:
+            return cache[cs["file"]]
         try:
             with open(os.path.join(self.root, cs["file"]), encoding="utf-8") as fh:
                 text = fh.read()
@@ -697,7 +728,7 @@ class Emitter:
                 elif ln.startswith("> "):
                     sec["lines"].append(ln[2:].strip())
             out[head.strip()] = sec
-        self._cellar = out
+        cache[cs["file"]] = out
         return out
 
     def cellar(self, triggers):
@@ -710,10 +741,14 @@ class Emitter:
           - title: <TITLE> [items: <item> ...]  a painted container on the loot screen (no once; emptied, it is used): Rowan's look
             the first time; with no items his look is all there is (the loot screen marks it used at once)
         `enter`: Rowan's thought on the first step down while the mission is open, once (`- on: enter <map> from <map>`)."""
-        cs = self.st.get("cellar")
-        if not cs:
-            return []
-        secs = self.cellar_sections()
+        out = []
+        for cs in self.cellars():
+            out += self.one_cellar(cs, triggers)
+        return out
+
+    def one_cellar(self, cs, triggers):
+        """one drafts file of the setup's "cellar" (see cellar)"""
+        secs = self.cellar_sections(cs)
         prefix = cs.get("id_prefix", "")            # the ids of the cellar's things and of its trigger start with it
         taken = {st["fight"].get("search") for q in self.b.quests.values() for st in q.get("steps") or [] if st.get("fight")}
         out = []
@@ -739,12 +774,17 @@ class Emitter:
             mood = sec.get("mood", "calm")
             say = [{"if": ["not:" + seen], "do": [{"say": look, "who": self.hero, "mood": mood},
                                                   {"set-flag": seen}]}] if look else []
+            while_ = sec.get("while", cs["while"])      # a section may name its own condition (Chapter 1, 5 Dec)
             if sec.get("foe"):
-                fight = {"battle": sec["foe"], "backdrop": cs["backdrop"], "win": [{"set-flag": beaten}]}
+                fight = {"battle": sec["foe"], "backdrop": sec.get("backdrop", cs["backdrop"]), "win": [{"set-flag": beaten}]}
+                if sec.get("as"):
+                    fight["as"] = sec["as"]
+                if sec.get("boss") == "yes":
+                    fight["boss"] = True
                 th = {"id": tid, "at": at}
                 if sec.get("sprite"):
-                    th.update(sprite=sec["sprite"], show=[cs["while"], "not:" + beaten])
-                th["says"] = [{"when": [cs["while"], "not:" + beaten], "do": say + [fight]}]
+                    th.update(sprite=sec["sprite"], show=[while_, "not:" + beaten])
+                th["says"] = [{"when": [while_, "not:" + beaten], "do": say + [fight]}]
                 self.became(0, f"the object {tid} at {at}: {'in plain sight' if sec.get('sprite') else 'searched'}, the fight "
                                f"with {sec['foe']}; won, {beaten}")
             elif sec.get("title"):
@@ -753,8 +793,29 @@ class Emitter:
                 # a container (behaviour-pieces D1): its look, then the loot screen
                 th = {"id": tid, "at": at, "says": [pieces.container_entry(tid, look, self.hero, mood, sec["title"], items, [])]}
                 self.became(0, f"the object {tid} at {at}: the loot screen {sec['title']} ({', '.join(items) or 'empty'})")
+            elif sec.get("heal"):
+                # a shrine (Chapter 1, 5 Dec: Mother Hesk's in the Catacombs): Rowan's look the first time, then healed on every visit
+                th = {"id": tid, "at": at, "says": [{"when": while_, "do": say + [{"heal": sec["heal"]}]}]}
+                self.became(0, f"the object {tid} at {at}: heals ({sec['heal']}) while {while_}")
+            elif sec.get("gold") or sec.get("items"):
+                # a find (Chapter 1, 5 Dec: loot where the dead fell): Rowan's look, then the gold and items, once
+                got, items = "found-" + tid, sec.get("items", "").split()
+                give = {"give": items}
+                if sec.get("gold"):
+                    give["gold"] = int(sec["gold"])
+                # `- sound: <id>` (Chapter 1's extras, 5 Dec: the stone lid of the Captain's tomb) plays before the look
+                snd = [{"sound": sec["sound"]}] if sec.get("sound") else []
+                th = {"id": tid, "at": at, "says": [{"when": [while_, "not:" + got],
+                      "do": snd + ([{"say": look, "who": self.hero, "mood": mood}] if look else []) + [give, {"set-flag": got}]}]}
+                if sec.get("sprite"):          # lying in plain sight (the Gravecaller's leavings), gone once taken
+                    th.update(sprite=sec["sprite"], show=[while_, "not:" + got])
+                self.became(0, f"the object {tid} at {at}: a find ({sec.get('gold', 0)} gold, {', '.join(items) or 'no items'}), once")
+            elif sec.get("sprite"):
+                # a figure (Chapter 1, 5 Dec: the kneeling dead): a picture shown while its condition holds; Rowan's look the first time
+                th = {"id": tid, "at": at, "sprite": sec["sprite"], "show": while_, "says": [{"when": while_, "do": say}] if say else []}
+                self.became(0, f"the object {tid} at {at}: the picture {sec['sprite']} while {while_}")
             else:
-                self.errors.append(f"{P}: a section needs `- foe:` or `- title:`")
+                self.errors.append(f"{P}: a section needs `- foe:`, `- title:`, `- heal:`, `- gold:`/`- items:` or `- sprite:`")
                 continue
             out.append(th)
         return out
@@ -964,7 +1025,7 @@ class Emitter:
                 cur = None
             if not cur:
                 continue
-            m = re.match(r"^- (in|ask|attach|when|sets|hero|gets|leave|after|takes|gives|quest|opens):\s*(.+)$", ln)
+            m = re.match(r"^- (in|ask|attach|when|sets|hero|gets|leave|after|takes|gives|quest|opens|mood):\s*(.+)$", ln)
             if m:
                 cur[m.group(1)] = m.group(2).strip()
             elif ln.startswith("> "):
@@ -973,7 +1034,7 @@ class Emitter:
                 # a field this reader does not know would be passed over without a word (the hero's line is `- hero:`)
                 self.errors.append(f"talks: {tf['file']}, line {no}, section \"{cur['kind']} {cur['who']} {cur['id']}\": the field "
                                    f"`{ln.split(':')[0]}:` is not one this file has (in, ask, attach, when, sets, hero, gets, leave, "
-                                   f"after, takes, gives, quest, opens); the hero's own line is `- hero: <mood> | <words>`")
+                                   f"after, takes, gives, quest, opens, mood); the hero's own line is `- hero: <mood> | <words>`")
         th = self.st.get("thoughts") or {"who": self.hero, "mood": "calm"}
         def person(w, P):
             pid = w if w in talks else next((k for k in talks if k.startswith(w + "-")), None)
@@ -1057,6 +1118,8 @@ class Emitter:
             self.new.append((f"talks.{pid}.{sec['id']}.say", sec["ask"]))
             if sec.get("when"):
                 r["when"] = conds(sec["when"])
+            if sec.get("mood"):       # the speaker's face for this answer (10 Dec: Hollis's and the Gravecaller's new moods)
+                r["mood"] = sec["mood"]
             if sec.get("opens"):
                 # a reply that opens a screen (29 Nov: "I'd like to buy" / "I'd like to sell"): asked any number of times; the talk ends
                 kind, *rest = sec["opens"].split()
@@ -1171,7 +1234,8 @@ class Emitter:
 
     def spoken_lines(self, talks, things):
         """the setup's "spoken": {person: {hello, again}} from the drafts file (docs/designs/narration): `## <person>` sections with
-        `- hello: <words>` and `- again: <words>`. Every person named is in the cast; each has both; no two people share a line;
+        `- hello: <words>` and `- again: <words>`, and optionally `- help: <words>` (heard instead of the greeting on the talk that gives a
+        quest: play notes #5, 9 Dec). Every person named is in the cast; each has hello and again; no two people share a line;
         no line is also a written page (they are heard on every visit: the author's exception to "never the same line twice")."""
         out = {}
         sf = self.st.get("spoken")
@@ -1189,7 +1253,7 @@ class Emitter:
                 cur = ln[3:].strip()
                 out[cur] = {}
                 continue
-            m = re.match(r"^- (hello|again):\s*(.+)$", ln)
+            m = re.match(r"^- (hello|again|help):\s*(.+)$", ln)
             if m and cur:
                 out[cur][m.group(1)] = m.group(2).strip()
         people = set(self.b._people)
@@ -1212,9 +1276,10 @@ class Emitter:
         for who, d in out.items():
             if people is not None and who not in people:
                 self.errors.append(f"spoken: \"{who}\" is not a person of the cast")
-            for k in ("hello", "again"):
+            for k in ("hello", "again", "help"):
                 if not d.get(k):
-                    self.errors.append(f"spoken: {who} has no `- {k}:` line")
+                    if k != "help":
+                        self.errors.append(f"spoken: {who} has no `- {k}:` line")
                     continue
                 x = " ".join(d[k].split())
                 if x in written:
@@ -1692,6 +1757,18 @@ class Emitter:
             out.append(th)
         return out
 
+    def book_afters(self, shelf):
+        """A book's `after` (play notes 9 Dec #4, the author: "Rowan thinks"; the notes in other hands, "he comments"): once the
+        shelf closes with the book's last chapter read to its end (seen:book:<id>.<n>, card V2SE), the hero's thought, once
+        (flag after-<id>). One step per book of the shelf that has an `after`."""
+        steps = []
+        for b in (self.books or {}).get("list", []):
+            if b.get("after") and b["id"] in shelf:
+                f = "after-" + b["id"]
+                steps.append({"if": [f"seen:book:{b['id']}.{len(b['chapters'])}", f"not:{f}"],
+                              "do": [{"say": [b["after"]], "who": self.hero, "mood": "calm"}, {"set-flag": f}]})
+        return steps
+
     def shelves(self):
         """the setup's "library" shelves: a bookshelf thing per shelf, A opens the book page with its books (as Rowan's shelf)."""
         out = []
@@ -1704,7 +1781,7 @@ class Emitter:
             for b in ids:
                 if b not in known:
                     self.errors.append(f"library.{tid}: no book \"{b}\" in the sheet's books")
-            out.append({"id": tid, "at": at, "says": [{"do": [{"open": "book", "with": {"shelf": list(ids)}}]}]})
+            out.append({"id": tid, "at": at, "says": [{"do": [{"open": "book", "with": {"shelf": list(ids)}}] + self.book_afters(ids)}]})
             self.became(0, f"the shelf {tid} at {at}: {', '.join(ids)}")
         return out
 
@@ -1873,7 +1950,10 @@ class Emitter:
 
     def signs(self, key="signs"):
         """the setup's "signs" (or "looks"): one thing per sign, {id, at, says: [{pages: [{text}]}]}, its pages the `> ` lines under
-        `## <id>` of the drafts file (new text: listed for the author). Lines under any other heading belong to no thing."""
+        `## <id>` of the drafts file (new text: listed for the author). Lines under any other heading belong to no thing.
+        `## <id> when <cond>` (10 Dec, Orwyn's shield: an empty hook until the shield is back) gives the sign a page set said while
+        <cond> holds; those go first, in file order, and the plain `## <id>` is said otherwise. The setup's "pictures"
+        ({<thing id>: {at, sprite, show, solid}}) are things that are only a picture: drawn while `show` holds, nothing to say."""
         sg = self.st.get(key)
         if not sg:
             return []
@@ -1884,20 +1964,20 @@ class Emitter:
         except FileNotFoundError:
             self.errors.append(f"{key}: {sg['file']} does not exist")
             return []
-        words, cur = {}, None
+        words, cur = {}, None          # id -> {cond or None: [pages]}, conds in file order
         for ln in lines:
-            m = re.match(r"^##\s+([a-z0-9-]+)\s*$", ln)
+            m = re.match(r"^##\s+([a-z0-9-]+)(?:\s+when\s+(\S+))?\s*$", ln)
             if m:
-                cur = m.group(1)
-                words.setdefault(cur, [])
+                cur = (m.group(1), m.group(2))
+                words.setdefault(cur[0], {}).setdefault(cur[1], [])
             elif ln.startswith("#"):
                 cur = None
             elif cur and ln.startswith("> ") and ln[2:].strip():
-                words[cur].append(ln[2:].strip())
+                words[cur[0]][cur[1]].append(ln[2:].strip())
         out = []
         for tid, at in sg["at"].items():
-            pages = words.get(tid) or []
-            if not pages:
+            sets = {c: p for c, p in (words.get(tid) or {}).items() if p}
+            if None not in sets:
                 self.errors.append(f"{key}.{tid}: {sg['file']} has no `## {tid}` with `> ` lines")
                 continue
             mid, spot = at.split("#")
@@ -1905,9 +1985,26 @@ class Emitter:
                 # the spot comes with the map (card V2SG step 810 adds it to the installed .tmj): until then no sign, not an error
                 self.gaps.append(f"{key}.{tid}: the map {mid} has no spot \"{spot}\" yet (card V2SG step 810): the sign is not written")
                 continue
-            for i, t in enumerate(pages):
-                self.new.append((f"things.{tid}.says[0].pages[{i}]", t))
-            out.append({"id": tid, "at": self.at(at, f"{key}.{tid}.at"), "says": [{"pages": [{"text": t} for t in pages]}]})
+            says = []
+            for c in [c for c in sets if c is not None] + [None]:
+                e = {"when": c} if c is not None else {}
+                for i, t in enumerate(sets[c]):
+                    self.new.append((f"things.{tid}.says[{len(says)}].pages[{i}]", t))
+                e["pages"] = [{"text": t} for t in sets[c]]
+                says.append(e)
+            th = {"id": tid, "at": self.at(at, f"{key}.{tid}.at"), "says": says}
+            if tid in (sg.get("open") or []):     # a look Rowan can walk over (10 Dec: the wheat under the tree, 44,9)
+                th["solid"] = False
+            out.append(th)
+        for tid, pic in (sg.get("pictures") or {}).items():
+            th = {"id": tid, "at": self.at(pic.get("at"), f"{key}.pictures.{tid}.at"), "sprite": pic.get("sprite"),
+                  "show": pic.get("show"), "says": []}
+            if "solid" in pic:
+                th["solid"] = pic["solid"]
+            if not th["sprite"] or not th["show"]:
+                self.errors.append(f"{key}.pictures.{tid}: needs `sprite` and `show`")
+                continue
+            out.append(th)
         for tid in words:
             if tid not in sg["at"] and not (sg.get("candles") and tid.startswith(str(sg["candles"].get("id")) + "-")):
                 self.warnings.append(f"{key}: {sg['file']} has a sign `{tid}` the setup places nowhere: not written")
@@ -1957,6 +2054,9 @@ class Emitter:
                     e.pop("choice")
                     e["do"] = [{"open": "book", "with": {"shelf": [self.book_by_title[r["say"]] for r in reps
                                                                   if r["say"] in self.book_by_title]}}]
+                    # a book's `after` (play notes 9 Dec #4, the author: "Rowan thinks"): once he closes the shelf having read
+                    # the book's last chapter to its end (seen:book:<id>.<n>, card V2SE), his thought, once (flag after-<id>)
+                    e["do"] += self.book_afters(e["do"][0]["with"]["shelf"])
             do = self.effect(s.get("effect"), PS)
             if do:
                 e["do"] = do
@@ -2028,6 +2128,10 @@ class Emitter:
                 P = f"scenes[{sn}].events[{ei}]"
                 if ev.get("quest") and ev.get("stage") is not None:
                     e = {"when": f"stage:{ev['quest']}:{ev['stage']}", "quest": ev["quest"]}
+                elif ev.get("quest") and ev.get("when") and all(_parses(c) for c in (ev["when"] if isinstance(ev["when"], list) else [ev["when"]])):
+                    # a quest's own page under a finer condition (the author, 9 Dec: the journal "reads like an updated paragraph",
+                    # not "I found this, I found that"): e.g. the stage and which finds are used
+                    e = {"when": ev["when"], "quest": ev["quest"]}
                 elif _parses(ev.get("when")):
                     e = {"when": ev["when"]}
                 else:
@@ -2131,6 +2235,35 @@ class Emitter:
         out = {"books": 1}
         out.update({k: self.books[k] for k in ("ask", "back", "mark") if k in self.books})
         out["list"] = [dict({"id": i}, **b) for i, b in self.reader_books().items()]
+        return out
+
+    def sounds_of(self, rows):
+        """The sheet's `sounds` rows with each `place` (a kind of place, or a mood: the game's story/music.json, the author 9 Dec)
+        written as that kind's `music`. A mood plays its first kind's tune. A row's own `music` (a story moment) stays as it is."""
+        out = []
+        if not any("place" in r for r in rows):
+            return [dict(r) for r in rows]
+        try:
+            with open(os.path.join(self.root, "story", "music.json"), encoding="utf-8") as fh:
+                M = json.load(fh)
+        except (OSError, ValueError) as e:
+            self.errors.append(f"staging.sounds: a row names `place` but story/music.json cannot be read ({e})")
+            return [dict(r) for r in rows]
+        kinds, moods = M.get("kinds") or {}, M.get("moods") or {}
+        for i, r in enumerate(rows):
+            r = dict(r)
+            if "place" in r:
+                k = r.pop("place")
+                if k in moods and moods[k]:
+                    k = moods[k][0]
+                if "music" in r:
+                    self.errors.append(f"staging.sounds[{i}]: both `place` and `music` (one or the other)")
+                elif k not in kinds:
+                    self.errors.append(f"staging.sounds[{i}]: no kind of place \"{k}\" in story/music.json (kinds: "
+                                       f"{', '.join(kinds)}; moods: {', '.join(moods)})")
+                else:
+                    r["music"] = kinds[k]
+            out.append(r)
         return out
 
     def places_note(self, places):
@@ -2828,7 +2961,9 @@ def validate(pack, ctx, items=None):
         if set(m) - {"name", "kind", "chapter", "giver"} or m.get("kind") not in ("main", "side") or not m.get("name"):
             E.append(f"quests.{q}: name, kind (main or side), chapter, giver")
         if m.get("giver"):
-            who(m["giver"], f"quests.{q}.giver", hero_ok=False)
+            # the hero may be the face of a quest he finds himself (play notes 9 Dec #3: the owner's face gave the answer away);
+            # the engine's Quest page draws cast.hero for him
+            who(m["giver"], f"quests.{q}.giver")
     for i, e in enumerate(pack["journal"]):
         if set(e) - {"when", "quest", "text"} or not e.get("text"):
             E.append(f"journal[{i}]: when, quest, text")

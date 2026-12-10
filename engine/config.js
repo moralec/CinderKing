@@ -26,14 +26,23 @@ export const KEYS = Object.freeze({
   Space: 'a',
   KeyX: 'b',
   Escape: 'b',
+  KeyC: 'map',     // the map on X (design map-screen): C on the keyboard, where X is already B
+  ShiftLeft: 'y',  // Y held: run (the author, 8 Dec: "Y run to hold, X map, A act, B back and start options")
+  ShiftRight: 'y',
   Enter: 'start',
 });
 
 // Game pad: the browser's standard button numbers to actions, and how far the stick must be pushed to count.
 export const PAD = Object.freeze({
-  buttons: Object.freeze({0: 'a', 1: 'b', 9: 'start', 12: 'up', 13: 'down', 14: 'left', 15: 'right'}),
+  buttons: Object.freeze({0: 'a', 1: 'b', 2: 'map', 3: 'y', 9: 'start', 12: 'up', 13: 'down', 14: 'left', 15: 'right'}),
   stick: 0.5,
 });
+
+// The touch controls on a phone (touch.js): the pad's and the diamond's size (the smaller of PAD_PX and PAD_VW % of the screen's
+// width upright, PAD_VH % of its height sideways), their distance from the screen's side, and the share of the pad's middle that is
+// no direction. Upright the picture takes at most UPRIGHT_SHARE of the screen's height, from the top; FILL lets it grow by a
+// fraction of a step to fill the width (gfx/screen.js).
+export const TOUCH = Object.freeze({PAD_PX: 170, PAD_VW: 42, PAD_VH: 36, EDGE_PX: 18, DEAD: 0.25, UPRIGHT_SHARE: 0.6, FILL: true});
 
 // 'auto' lets the drawing library choose; the screen may also be told 'canvas' or 'webgl'.
 export const RENDERER = 'auto';

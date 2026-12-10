@@ -7,6 +7,10 @@ shelves open the new books (story/BOOKS.md, books 4-7). The story compiler reads
 each `> ` line one page of narration. Sources: story/drafts/TALKS.md (Orwyn's twenty years in the Highmarrow watch, the Loremistress's
 letters), LORE.md (the Lantern Society), PROLOGUE-SCRIPT.md (his oak shield, his moonpetal draught).
 
+## orwyn-shield when not:done:lost-things
+
+> An empty hook over the desk, and a paler ring on the wall where Orwyn's oak shield always hangs.
+
 ## orwyn-shield
 
 > Orwyn's old oak shield, back on its hook. Highmarrow's watch mark is still on the rim, under the dents.

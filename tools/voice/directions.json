@@ -1,0 +1,13 @@
+{
+ "note": "How each person is spoken, for voices \"gpt-audio:<voice>\" in cast.json (tools/voice/make.py; the author picked these voices 9 Dec, play notes #3, from two takes a line). The direction goes to the model with the line; the model is told to say only the line.",
+ "people": {
+  "orwyn": "An old village scholar and keeper of books, seventies, gruff but fond of the boy, northern English accent, a little gravelly.",
+  "elder-maren": "The village elder, a woman in her seventies, dry and stern but kind underneath, measured, English accent.",
+  "pella-thrushcombe": "A young village woman, about twenty, teasing and flirty with the boy, playful smile in her voice, English accent.",
+  "mabel-fenn": "The village baker, a warm motherly woman in her fifties, cheerful and affectionate, West Country English accent.",
+  "old-hollis": "A very old man and storyteller, creaky and welcoming, slow, rural English accent.",
+  "brother-tobin": "A gentle monk, middle-aged, calm and quiet, kindly, English accent.",
+  "hale": "A young gravedigger's lad, about sixteen, nervous and eager, English accent.",
+  "narrator": "The narrator of the chapter covers, a wise woman reciting history from memory: calm, clear, grave, slow, with a sense of foreboding. (The author's pick of four, 9 Dec.)"
+ }
+}

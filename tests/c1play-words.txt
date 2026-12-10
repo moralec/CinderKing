@@ -1,0 +1,149 @@
+Rowan The trees close in fast out here. Quiet, too. No birds.
+[battle] 12/12 L1 xp266 bag leather-armor,rapier,shield,fathers-note,healing-draught,moonpetal-draught
+[drinks a draught]
+[drinks a draught]
+Rowan I'm getting better at this. Father would laugh to see it.
+Hale Don't come any closer to the graves! They're up. The old ones. They're walking about.
+Hale I'm not coming down. Not till it's light properly. Not till Brother Tobin says. ▶ Who are you? Where's Br
+Hale Hale. I dig for Brother Tobin. Graves, mostly. Well. Only graves.
+Hale I've never had one come back up at me before. ▶ Who are you? Where's Brother Tobin? What happened? Stay t
+Hale Hale. I dig for Brother Tobin. Graves, mostly. Well. Only graves.
+Hale I've never had one come back up at me before. ▶ Who are you? Where's Brother Tobin? What happened? Stay t
+Hale In the lodge. One of them got his arm. He sent me for help and I... climbed a tree instead. ▶ Who are you
+Hale Hale. I dig for Brother Tobin. Graves, mostly. Well. Only graves.
+Hale I've never had one come back up at me before. ▶ Who are you? Where's Brother Tobin? What happened? Stay t
+Hale The bell went, under the crypt. Three times. Then the ground by the old stones started heaving.
+Hale I ran. I had the crypt key on my belt, and now I haven't. It's down there in the grass somewhere, with th
+Hale Hale. I dig for Brother Tobin. Graves, mostly. Well. Only graves.
+Hale I've never had one come back up at me before. ▶ Who are you? Where's Brother Tobin? What happened? Stay t
+Hale I will. I'm good at staying.
+Brother Tobin Elin's boy. Rowan. I'd stand, but one of my old parishioners took a bite out of me last night.
+Brother Tobin Maren sent you, I expect. Good. The dead are up, and I'm not fit to put them down.
+Brother Tobin That bell is the crypt's own. Thornreach's funeral bell. It's rung once a year, on the Night of 
+Brother Tobin Last night was not the Night of Ash. And it was not me.
+Brother Tobin Hale dropped the crypt key among the old graves when he ran. Two of them still walk there. Bring
+Rowan It's wearing livery. Rotten through, but there's a thorn on it, and a bell.
+[battle] 20/20 L2 xp326 bag leather-armor,rapier,shield,fathers-note,healing-draught,moonpetal-draught
+Rowan Another. This one still has a ring on its finger bone.
+[battle] 20/20 L2 xp378 bag leather-armor,rapier,shield,fathers-note,healing-draught,moonpetal-draught
+Black iron, as long as my hand. Hale's crypt key.
+Hale You got it back! And you put two of them down. I saw from up there.
+Hale Here. It's dark under the ground, darker than you'd think. Take my lamp. I'll keep the lodge fire going f
+Rowan Hale's lamp. It's still warm from his hands.
+Hale Rowan? If you see a little sheaf of plaited straw down there, on a red thread... it's mine.
+Hale Brother Tobin made it for me the day I started digging. I had it on when I ran. I didn't have it when I s
+Quest added:  Hale's Charm
+Rowan Heather, growing wild against the wall. Mother liked it better than roses. She said roses gave themselve
+[battle] 16/20 L2 xp484 bag leather-armor,rapier,shield,fathers-note,hales-lamp,healing-draught,moonpetal-draught,heather
+I lay the heather on her stone, where the grass is neatest.
+There. Better than roses, Mother.
+Rowan A narrow cot and a wheat sheaf hung over it. Mother Hesk watches Brother Tobin sleep.
+Rowan Cold. And that sound, under my feet... the bell, slow, one stroke at a time.
+A little sheaf of plaited straw on a red thread, trodden flat. Hale's. He must have come up those stairs at a 
+Hale My charm! You went in there, with them, and you found it.
+Hale Brother Tobin keeps draughts for the bad days. He won't miss two. Well, he will. But he'll know where the
+Rowan received  two Healing Draughts .
+Rowan Tunnels, all the way down. This was never built for one village. It was built for a city.
+[battle] 12/20 L2 xp515 bag leather-armor,rapier,shield,fathers-note,hales-lamp,healing-draught,moonpetal-draught
+Rowan The air round that shadow is colder than the stone.
+[battle] 12/20 L2 xp565 bag leather-armor,rapier,shield,fathers-note,hales-lamp,healing-draught,moonpetal-draught
+Rowan A captain's tomb, the lid ajar. A key on a chain round the bones' neck. Sorry, Captain.
+[battle] 6/20 L2 xp669 bag leather-armor,rapier,shield,fathers-note,hales-lamp,healing-draught,moonpetal-draught,captains-key
+[drinks a draught]
+[battle] 12/20 L2 xp744 bag leather-armor,rapier,shield,fathers-note,hales-lamp,healing-draught,moonpetal-draught,captains-key
+[battle] 12/20 L2 xp744 bag leather-armor,rapier,shield,fathers-note,hales-lamp,healing-draught,moonpetal-draught,captains-key
+Rowan That hurt more than I'd like. There's a draught in my bag, if it comes to it.
+Rowan A cold fire, bedrolls, a stewpot. People have been living down here. Living ones.
+[battle] 9/20 L2 xp821 bag leather-armor,rapier,shield,fathers-note,hales-lamp,healing-draught,moonpetal-draught,captains-key
+Rowan Coins in the mud, as if someone dropped them running.
+[battle] 9/20 L2 xp823 bag leather-armor,rapier,shield,fathers-note,hales-lamp,healing-draught,moonpetal-draught,captains-key
+Rowan A wheat sheaf, carved in stone. Mother Hesk's. It's warmer here.
+[battle] 14/20 L2 xp875 bag leather-armor,rapier,shield,fathers-note,hales-lamp,healing-draught,moonpetal-draught,captains-key
+A bronze badge, green with age: a tower and a bell. Thornreach's Night Watch. Orwyn would know it.
+Quest added:  The Night Watch Badges
+[battle] 28/28 L3 xp927 bag leather-armor,rapier,shield,fathers-note,hales-lamp,healing-draught,moonpetal-draught,captains-key
+A watchman's badge in the silt, the tower and the bell nearly worn away. Somebody stood a cold night in this.
+[battle] 9/28 L3 xp979 bag leather-armor,rapier,shield,fathers-note,hales-lamp,healing-draught,moonpetal-draught,captains-key
+Under the fallen stones, a bronze badge still on its strip of leather. They buried their watchmen with them.
+That's three. Orwyn will want to see these.
+[battle] 4/28 L3 xp1031 bag leather-armor,rapier,shield,fathers-note,hales-lamp,healing-draught,moonpetal-draught,captains-key
+[drinks a draught]
+[drinks a draught]
+[battle] 11/28 L3 xp1106 bag leather-armor,rapier,shield,fathers-note,hales-lamp,healing-draught,moonpetal-draught,captains-key
+[battle] 23/28 L3 xp1106 bag leather-armor,rapier,shield,fathers-note,hales-lamp,healing-draught,moonpetal-draught,captains-key
+[battle] 23/28 L3 xp1131 bag leather-armor,rapier,shield,fathers-note,hales-lamp,healing-draught,moonpetal-draught,captains-key
+[battle] 23/28 L3 xp1181 bag leather-armor,rapier,shield,fathers-note,hales-lamp,healing-draught,moonpetal-draught,captains-key
+[battle] 22/28 L3 xp1206 bag leather-armor,rapier,shield,fathers-note,hales-lamp,healing-draught,moonpetal-draught,captains-key
+[battle] 28/28 L3 xp1231 bag leather-armor,rapier,shield,fathers-note,hales-lamp,healing-draught,moonpetal-draught,captains-key
+[battle] 25/28 L3 xp1256 bag leather-armor,rapier,shield,fathers-note,hales-lamp,healing-draught,moonpetal-draught,captains-key
+[battle] 28/28 L3 xp1306 bag leather-armor,rapier,shield,fathers-note,hales-lamp,healing-draught,moonpetal-draught,captains-key
+[battle] 28/28 L3 xp1356 bag leather-armor,rapier,shield,fathers-note,hales-lamp,healing-draught,moonpetal-draught,captains-key
+Rowan A suit of armour, and no one inside it. It turned its helm when I moved.
+[battle] 23/28 L3 xp1381 bag leather-armor,rapier,shield,fathers-note,hales-lamp,healing-draught,moonpetal-draught,captains-key
+[drinks a draught]
+[battle] 10/28 L3 xp1583 bag leather-armor,rapier,shield,fathers-note,hales-lamp,healing-draught,moonpetal-draught,captains-key
+[battle] 10/28 L3 xp1633 bag leather-armor,rapier,shield,fathers-note,hales-lamp,healing-draught,moonpetal-draught,captains-key
+[battle] 22/28 L3 xp1633 bag leather-armor,rapier,shield,fathers-note,hales-lamp,healing-draught,moonpetal-draught,captains-key
+[battle] 10/28 L3 xp1683 bag leather-armor,rapier,shield,fathers-note,hales-lamp,healing-draught,moonpetal-draught,captains-key
+[battle] 10/28 L3 xp1758 bag leather-armor,rapier,shield,fathers-note,hales-lamp,healing-draught,moonpetal-draught,captains-key
+[battle] 10/28 L3 xp1758 bag leather-armor,rapier,shield,fathers-note,hales-lamp,healing-draught,moonpetal-draught,captains-key
+[drinks a draught]
+[battle] 9/28 L3 xp1833 bag leather-armor,rapier,shield,fathers-note,hales-lamp,moonpetal-draught,captains-key
+[battle] 9/28 L3 xp1858 bag leather-armor,rapier,shield,fathers-note,hales-lamp,moonpetal-draught,captains-key
+[battle] 4/28 L3 xp1858 bag leather-armor,rapier,shield,fathers-note,hales-lamp,moonpetal-draught,captains-key
+Rowan There. A man in a black hood, ringing it from the last stroke to the first. The dead are kneeling to him
+The Gravecaller A village boy. The Choir sends its regards to Thornwood.
+The Gravecaller They are not yours to bury. They never were. Kneel with them, or lie down.
+[battle] 4/28 L3 xp1883 bag leather-armor,rapier,shield,fathers-note,hales-lamp,moonpetal-draught,captains-key
+Your knees give way. The world goes dark.
+Strangers carry you home to Your house and leave you on your bed.
+You wake sore, at half strength. Your 223 gp are gone.
+[battle] 24/28 L3 xp1885 bag leather-armor,rapier,shield,fathers-note,hales-lamp,moonpetal-draught,captains-key
+[battle] 24/28 L3 xp1910 bag leather-armor,rapier,shield,fathers-note,hales-lamp,moonpetal-draught,captains-key
+[battle] 17/28 L3 xp1935 bag leather-armor,rapier,shield,fathers-note,hales-lamp,moonpetal-draught,captains-key
+[battle] 17/28 L3 xp1985 bag leather-armor,rapier,shield,fathers-note,hales-lamp,moonpetal-draught,captains-key
+[battle] 14/28 L3 xp2010 bag leather-armor,rapier,shield,fathers-note,hales-lamp,moonpetal-draught,captains-key
+[battle] 5/28 L3 xp2085 bag leather-armor,rapier,shield,fathers-note,hales-lamp,moonpetal-draught,captains-key
+[battle] 5/28 L3 xp2085 bag leather-armor,rapier,shield,fathers-note,hales-lamp,moonpetal-draught,captains-key
+[battle] 0/28 L3 xp2135 bag leather-armor,rapier,shield,fathers-note,hales-lamp,moonpetal-draught,captains-key
+Your knees give way. The world goes dark.
+A passing tinker finds you and carries you home to Your house.
+You wake in your own bed, rested and whole. The help cost 2 gp.
+[battle] 19/28 L3 xp2135 bag leather-armor,rapier,shield,fathers-note,hales-lamp,moonpetal-draught,captains-key
+[battle] 17/28 L3 xp2185 bag leather-armor,rapier,shield,fathers-note,hales-lamp,moonpetal-draught,captains-key
+[battle] 17/28 L3 xp2195 bag leather-armor,rapier,shield,fathers-note,hales-lamp,moonpetal-draught,captains-key
+[battle] 17/28 L3 xp2205 bag leather-armor,rapier,shield,fathers-note,hales-lamp,moonpetal-draught,captains-key
+[battle] 3/28 L3 xp2255 bag leather-armor,rapier,shield,fathers-note,hales-lamp,moonpetal-draught,captains-key
+[battle] 3/28 L3 xp2330 bag leather-armor,rapier,shield,fathers-note,hales-lamp,moonpetal-draught,captains-key
+[battle] 28/28 L3 xp2355 bag leather-armor,rapier,shield,fathers-note,hales-lamp,moonpetal-draught,captains-key
+[battle] 22/28 L3 xp2355 bag leather-armor,rapier,shield,fathers-note,hales-lamp,moonpetal-draught,captains-key
+[battle] 17/28 L3 xp2405 bag leather-armor,rapier,shield,fathers-note,hales-lamp,moonpetal-draught,captains-key
+[battle] 17/28 L3 xp2430 bag leather-armor,rapier,shield,fathers-note,hales-lamp,moonpetal-draught,captains-key
+[battle] 10/28 L3 xp2480 bag leather-armor,rapier,shield,fathers-note,hales-lamp,moonpetal-draught,captains-key
+Your knees give way. The world goes dark.
+You wake in the dirt. Thieves took 30 gp. Things gone from your bag: 0.
+A passing tinker finds you there and brings you home to Your house, whole again.
+[battle] 22/28 L3 xp2480 bag leather-armor,rapier,shield,fathers-note,hales-lamp,moonpetal-draught,captains-key
+[battle] 28/28 L3 xp2505 bag leather-armor,rapier,shield,fathers-note,hales-lamp,moonpetal-draught,captains-key
+[battle] 22/28 L3 xp2555 bag leather-armor,rapier,shield,fathers-note,hales-lamp,moonpetal-draught,captains-key
+[battle] 15/28 L3 xp2580 bag leather-armor,rapier,shield,fathers-note,hales-lamp,moonpetal-draught,captains-key
+[battle] 8/28 L3 xp2605 bag leather-armor,rapier,shield,fathers-note,hales-lamp,moonpetal-draught,captains-key
+[battle] 1/28 L3 xp2655 bag leather-armor,rapier,shield,fathers-note,hales-lamp,moonpetal-draught,captains-key
+Rowan The bell's stopped. They've lain down, all of them, as if someone had finally said goodnight.
+Rowan A copper token stamped with a ring of ash, like the one poured on the floor in the vaults. And a rag dye
+Brother Tobin It stopped, and I came down as fast as an old man with one arm can. Hesk be thanked. And you, Ro
+Brother Tobin Look at this. On the lip of the bell. A founder's mark. I've rung this bell forty years and neve
+Brother Tobin I can't read it. It's no letter I know. Maren might, or someone with more books than sense.
+Brother Tobin I'll ring it right on the Night of Ash, gently, the way it's meant. Go home, lad. Tell Maren the
+Hale You were down there the whole time with him? I'm never climbing a tree again. Well. Not this week.
+[battle] 31/36 L4 xp3105 bag leather-armor,rapier,shield,ash-ring-token,fathers-note,hales-lamp,moonpetal-draught,red-rag,captains-key
+Elder Maren Rowan! Half the village has been at my door asking after you. Is it done?
+Elder Maren Laid down again. Hesk be thanked, and Tobin, and you. Here. The village owes you, and the village 
+Elder Maren A mark on the bell, you say. Show me the token, too.
+Elder Maren No, I don't know it. Neither of them. And I've read every roll in Brindlemere twice.
+Elder Maren The Loremistress of Highmarrow knows most things. If anyone can read that mark, it's Ilsabet Quill
+Orwyn Thornreach's Night Watch. Lad, where did you... no. I can guess where.
+Orwyn Highmarrow's watch was made from what was left of theirs. The oldest pages of our roll are in their hand
+Orwyn I'll send these up to the watch house. The roll draws a lamp beside every name that's gone. These men ha
+Rowan received  15 gold .
+North to Highmarrow, past the old trees: Chapter 2. It is still being written, so for now the story stops here

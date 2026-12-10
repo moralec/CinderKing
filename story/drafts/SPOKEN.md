@@ -6,21 +6,26 @@ were first the sound-check page's recommendations (3 Dec); after playing, the au
 short voice snippets", so every line is one or two words. Pella teases him (the author, 4 Dec: "We should make Bella a bit more
 flirty. 'Hello trouble'").
 
-`hello` is heard on the first talk with the person on a visit to a map; `again` on every later talk of that visit. They are heard,
+`hello` is heard on the first talk with the person on a visit to a map; `again` on every later talk of that visit. `help` (play notes #5, the
+author, 7 Dec: "special voices for the missions. Like 'Rowan, help me' instead of 'Hello trouble'"; made 9 Dec) is heard instead, on the
+talk that gives the person's quest. They are heard,
 never shown. A deliberate exception to "never the same line twice", made by the author. The compiler checks that no two people share
 a line and that none is also a written page. The voice of each person is cast.json's `voice`; tools/voice makes the files.
 
 ## orwyn
 - hello: Rowan, lad.
 - again: Yes, lad?
+- help: Rowan, a hand?
 
 ## elder-maren
 - hello: Child.
 - again: You again?
+- help: Rowan, I need you.
 
 ## pella-thrushcombe
 - hello: Hello, trouble.
 - again: Missed me?
+- help: Rowan, help me!
 
 ## mabel-fenn
 - hello: Hello, love!

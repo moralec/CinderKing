@@ -1,0 +1,25 @@
+[
+ {
+  "id": "chunk-973",
+  "file": "chunk-973.md",
+  "feature": "engine-v2",
+  "integration": false,
+  "title": "systems/arena.js arenaInput: the foe's lunge shape and Rowan's frames go to the drawing; core/content.js: their checks",
+  "touches": [
+   "systems/arena.js",
+   "core/content.js"
+  ],
+  "test": "node plans/v2-arena-frames/tests/step-973.mjs"
+ },
+ {
+  "id": "chunk-974",
+  "file": "chunk-974.md",
+  "feature": "engine-v2",
+  "integration": false,
+  "title": "systems/arena.js: the foe's strike and recoil frames, its arc and lift; Rowan's own fight frames",
+  "touches": [
+   "systems/arena.js"
+  ],
+  "test": "node plans/v2-arena-frames/tests/step-974.mjs"
+ }
+]

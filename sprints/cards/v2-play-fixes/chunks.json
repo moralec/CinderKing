@@ -1,0 +1,1 @@
+[{"id":"chunk-997","file":"chunk-997.md","feature":"engine-v2","integration":false,"title":"play fixes 9 Dec: a heal on a full hero; no body hidden during a hold; pictures inside the room","touches":["core/hero.js","systems/arena.js"],"test":"node plans/v2-play-fixes/tests/step-997.mjs"}]

@@ -13,7 +13,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { loadContent, loadMap, resolve } from '../core/content.js';
+import { loadContent, loadMap, resolve, checkWorld } from '../core/content.js';
 import { SAVE_VERSION } from '../core/store.js';
 import { SCHEMA_CONFIG } from '../core/schema-check.js';
 
@@ -36,7 +36,7 @@ const ROW = {
 // and the SRD's three.
 const FILES = ['cast', 'items', 'shops', 'texts', 'layouts', 'audio', 'overlays', 'covers', 'backdrops', 'battle', 'defeat'];
 const VERSIONED = ['cast', 'items', 'shops', 'texts', 'layouts', 'audio', 'overlays'];
-const OPTIONAL_FILES = ['animals', 'vistas'];
+const OPTIONAL_FILES = ['animals', 'vistas', 'world'];
 const SRD = ['rules', 'items', 'monsters'];
 // The keys of a pack, as the compiler writes them (tools/story/emit_engine.py:32-33, PACK_KEYS).
 const PACK_KEYS = ['pack', 'chapter', 'title', 'from', 'flags', 'start', 'places', 'talks', 'things', 'scenes', 'triggers',
@@ -197,6 +197,22 @@ for (const id of content.game.maps) {
   }
 }
 console.log('loadMap: ' + content.game.maps.join(', ') + ': done');
+
+// the world of the map on X (design map-screen): its shape (core/content.js checkWorld, as main.js reads it), its two pictures, and
+// each room's door or spot on its area's map (the loader reads no map, so that part is checked here)
+if (F.world !== undefined && inContent(F.world)) {
+  const world = readRaw(F.world);
+  let ok = true;
+  try { checkWorld(world, content.game, content.layouts, F.world); } catch (e) { ok = check(false, `checkWorld: ${e.message}`, ROW.files); }
+  if (ok) {
+    for (const k of ['picture', 'grey']) check(exists(world[k]), `${F.world}: ${k} ${world[k]} missing`, P);
+    for (const [id, a] of Object.entries(world.areas)) for (const [room, where] of Object.entries(a.rooms || {})) {
+      if (where === 'self') continue;
+      const m = content.maps[a.map];
+      check(m && (m.doors[where] || m.spots[where]), `${F.world}: areas.${id}.rooms.${room} is "${where}", not a door or spot of ${a.map}`, ROW.files);
+    }
+  }
+}
 if (mapsMissing()) finish();   // the places below need every map
 function mapsMissing() { return content.game.maps.some((id) => !content.maps[id]); }
 
@@ -406,6 +422,53 @@ await section('the foes', async () => {
   }
   JSON.stringify(content.pack).replace(/"battle":"([a-z-]+)"/g, (_, id) => {
     check(!!content.battle.portraits.monsters[id], `battle foe "${id}" has no portrait`); return _; });
+});
+
+// the arena (design action-battle, step 957), when the game has its fields: core/content.js has checked each number; here the
+// pictures. Listed, not failed: a foe with no frames (its still portrait bobs) and a backdrop with no arena picture (arenas.default).
+// Failed: a frame number outside its sheet (the sheet's frames from the PNG's size), a picture that is missing, and start spots so
+// close that the hero could reach a foe that is still entering (rule 11: farther than twice the longest reach plus the hero's
+// speed times the longest enter).
+await section('the arena', async () => {
+  const B = content.battle, A = B.arena, M = B.moves, AR = content.backdrops.arenas;
+  if (content.game.battle !== 'arena' && A === undefined && M === undefined && AR === undefined) return;
+  const png = (f) => { const b = fs.readFileSync(f); return [b.readUInt32BE(16), b.readUInt32BE(20)]; };
+  const meet = new Set();
+  for (const enc of content.pack.encounters) for (const id of enc.foes) meet.add(id);
+  JSON.stringify(content.pack).replace(/"battle":"([a-z-]+)"/g, (_, id) => { meet.add(id); return _; });
+  const moves = M || {}, frames = (id) => (moves[id] && moves[id].frames) || (moves.default && moves.default.frames);
+  for (const id of [...meet].sort()) if (!frames(id)) notes.push(`foe "${id}" has no frames (battle.json moves.${id}.frames): its still portrait bobs`);
+  for (const [id, m] of Object.entries(moves)) {
+    if (id === 'note' || !m || !m.frames) continue;
+    const F = m.frames, at = `moves.${id}.frames`;
+    if (!check(exists(F.sheet), `${at}.sheet: ${F.sheet} missing`, P)) continue;
+    const [w, h] = png(path.join(inContent(F.sheet) ? CONTENT : ENGINE, F.sheet));
+    if (!check(w % F.size[0] === 0 && h % F.size[1] === 0, `${at}: ${F.sheet} is ${w} x ${h}, not whole frames of ${F.size[0]} x ${F.size[1]}`)) continue;
+    const count = (w / F.size[0]) * (h / F.size[1]);
+    for (const k of ['walk', 'tell', 'hurt']) for (const n of F[k] || []) check(n < count, `${at}.${k}: frame ${n} is outside ${F.sheet} (${count} frames of ${F.size[0]} x ${F.size[1]})`);
+  }
+  const used = new Set(content.pack.encounters.map((e) => e.backdrop).filter((b) => typeof b === 'string'));
+  const arenas = AR || {};
+  for (const b of [...used].sort()) if (!arenas[b]) notes.push(`backdrop "${b}" has no arena picture (backdrops.json arenas.${b}): it uses arenas.default`);
+  for (const [k, v] of Object.entries(arenas)) {
+    if (k === 'note') continue;
+    if (k === 'bosses') { for (const [id, x] of Object.entries(v || {})) check(exists(x.picture), `arenas.bosses.${id}.picture: ${x.picture} missing`, P); continue; }
+    check(exists(v.picture), `arenas.${k}.picture: ${v.picture} missing`, P);
+  }
+  if (A && M) {
+    // addendum G: each foe met with its numbers from its stats (core/arena-stats.js), a number in battle.json over it; the hero
+    // at the start (his stats, no gear), his written speed and reach over them
+    const G = await import('../core/arena-stats.js'), K = G.knobs(A.from_stats);
+    const mons = content.srd.monsters.monsters, st = content.game.start.hero;
+    const all = [...meet].map((id) => mons.find((m) => m.id === id)).filter(Boolean)
+      .map((m) => ({ ...G.foeMoves(m, K), ...(moves.default || {}), ...(moves[m.id] || {}) }));
+    const hm = G.heroMoves({ stats: st.stats, worn: {} }, content.items || {}, A.hero.feet || st.speed || 30, K);
+    const heroReach = isNum(A.hero.reach) ? A.hero.reach : hm.reach, heroSpeed = isNum(A.hero.speed) ? A.hero.speed : hm.speed;
+    const reach = Math.max(heroReach, ...all.map((m) => m.reach).filter(isNum)), enter = Math.max(0, ...all.map((m) => m.enter).filter(isNum));
+    const [hx, hy] = A.room.hero, [fx, fy] = A.room.foe, apart = Math.sqrt((fx - hx) ** 2 + (fy - hy) ** 2), need = 2 * reach + heroSpeed * enter;
+    check(apart > need, `battle.json arena.room: the start spots are ${Math.round(apart)} px apart; the hero could reach a foe still entering (rule 11: more than 2 x ${reach} + ${heroSpeed} x ${enter} = ${Math.round(need)} px)`);
+  }
+  console.log(`arena checked: ${meet.size} foes, ${Object.keys(arenas).filter((k) => k !== 'note').length} arena pictures`);
 });
 
 // every shop opens (core/shop-rules.js wares), and no price it shows is under 1 gp or a fraction (the author, 27 Nov: a shop never

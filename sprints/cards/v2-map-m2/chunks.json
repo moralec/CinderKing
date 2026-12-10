@@ -1,0 +1,27 @@
+[
+ {
+  "id": "chunk-986",
+  "file": "chunk-986.md",
+  "feature": "engine-v2",
+  "integration": false,
+  "title": "pages/worldmap.js: the map page in two zooms",
+  "touches": [
+   "pages/worldmap.js"
+  ],
+  "test": "node plans/v2-map-m2/tests/step-986.mjs"
+ },
+ {
+  "id": "chunk-987",
+  "file": "chunk-987.md",
+  "feature": "engine-v2",
+  "integration": false,
+  "title": "main.js: openWorldMap in engine.pages; the sample game's world",
+  "touches": [
+   "main.js",
+   "test/sample-game/data/game.json",
+   "test/sample-game/data/layouts.json",
+   "test/sample-game/data/world.json"
+  ],
+  "test": "node plans/v2-map-m2/tests/step-987.mjs"
+ }
+]

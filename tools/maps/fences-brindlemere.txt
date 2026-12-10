@@ -1,0 +1,8 @@
+# the wheat fields' own stone fences (play notes 7 Dec #6), map pixels; the tall east fence to the gate (x 852-866) is the town's, kept
+219 26 239 129 west-field-west
+316 26 337 129 west-field-east
+219 124 337 148 west-field-south
+557 26 577 145 east-field-west
+557 143 689 164 east-field-south-a
+690 143 739 164 east-field-south-tree keepgreen
+740 143 838 164 east-field-south-b

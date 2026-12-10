@@ -22,7 +22,8 @@ must(H.healHero(k, 4, 12) === 4 && k.hp === 7, 'heal 4 from 3: 7, restored 4');
 must(H.healHero(k, 10, 12) === 5 && k.hp === 12, 'never above the maximum: restored 5');
 must(H.healHero(k, 'full', 12) === 0 && k.hp === 12, 'already full: restored 0');
 k.hp = 1; must(H.healHero(k, 'full', 12) === 11 && k.hp === 12, "'full' restores to the maximum");
-const fresh = heroAt(1, {}); fresh.hp = null; must(H.healHero(fresh, 'full', 12) === 12 && fresh.hp === 12, 'a null hp counts as 0');
+// since V2PN (play notes 9 Dec #2, the apple took Rowan to 3 HP): a null hp is full, so a heal on it heals 0
+const fresh = heroAt(1, {}); fresh.hp = null; must(H.healHero(fresh, 'full', 12) === 0 && fresh.hp === 12, 'a null hp counts as full');
 must(throws(() => H.healHero(k, 'lots', 12), /bad heal/) && throws(() => H.healHero(k, 0, 12), /bad heal/), 'a heal that is not full or a number above 0 throws "bad heal"');
 must(typeof H.whatIf === 'function' && typeof H.derive === 'function' && typeof H.mod === 'function', 'earlier exports stay');
 } catch (e) { failed++; console.log(`FAIL step-444: ${e && e.message}`); }

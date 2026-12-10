@@ -1,0 +1,31 @@
+{
+ "places": 1,
+ "note": "The painted room (out/old-hollis-hut/p01, art/machine/paint_room.py + mark_room.py, 27 Nov): a whole painted picture, marked afterwards. Marked from p01 (10 Dec, --mute 0.7, first try): wall rows 0-2 (the hearth 2..3 and the keepsake shelf 5..7 on the wall face); the rocking chair 1,3, the stick barrel 1,4..5, the box bed 7 x 3..5; door 4,6 entered from 4,5. Brindlemere's door with no inside (the author, 10 Dec: \"Lets do 1\": real rooms for Hollis's hut and the beekeeper's); awaiting the author's check.",
+ "id": "old-hollis-hut",
+ "name": "Old Hollis's hut",
+ "to": {
+  "door": "brindlemere#hollis"
+ },
+ "spots": {
+  "hearth": [
+   3,
+   2
+  ],
+  "keepsakes": [
+   6,
+   2
+  ],
+  "chair": [
+   1,
+   3
+  ],
+  "bed": [
+   7,
+   4
+  ],
+  "staff": [
+   1,
+   5
+  ]
+ }
+}

@@ -1,0 +1,182 @@
+<title>Chapter 1 Music Picks</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* Layout: one column of places, each a picture beside its tune choices; the picks gathered at the end to copy. Same look as the Prologue's picks page. */
+:root {
+  --bg:#f3efe6; --card:#fdfbf6; --ink:#2a2118; --soft:#6d5f50; --line:#e2d7c4; --accent:#8a4a22; --pick:#f1e2cf; --ok:#2f6b3a; --warn:#94650a;
+  --serif: Georgia, "Iowan Old Style", "Palatino Linotype", serif; --sans: system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg:#1b1713; --card:#25201a; --ink:#efe6d8; --soft:#b3a691; --line:#3b332a; --accent:#e08a4f; --pick:#3a2c1f; --ok:#7fc48b; --warn:#e2b34a; color-scheme:dark; } }
+:root[data-theme="dark"] { --bg:#1b1713; --card:#25201a; --ink:#efe6d8; --soft:#b3a691; --line:#3b332a; --accent:#e08a4f; --pick:#3a2c1f; --ok:#7fc48b; --warn:#e2b34a; color-scheme:dark; }
+* { box-sizing:border-box; }
+body { background:var(--bg); color:var(--ink); font:16px/1.5 var(--serif); }
+main { max-width:900px; margin:0 auto; padding-block:24px 80px; padding-left:max(16px, env(safe-area-inset-left, 0px)); padding-right:max(16px, env(safe-area-inset-right, 0px)); display:grid; gap:14px; }
+h1 { font-size:1.7rem; margin:0; text-wrap:balance; }
+.lede { color:var(--soft); margin:0; max-width:65ch; }
+.how { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:12px 16px; font:.92rem/1.5 var(--sans); display:grid; gap:6px; }
+.how b { color:var(--accent); }
+section { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:14px 16px; display:grid; gap:10px; }
+section h2 { font-size:1.15rem; margin:0; text-wrap:balance; }
+.mood { color:var(--soft); font-size:.93rem; margin:0; }
+.place { display:grid; grid-template-columns:minmax(0,260px) minmax(0,1fr); gap:16px; align-items:start; }
+.place > * { min-width:0; }
+.place img { width:100%; max-width:100%; image-rendering:pixelated; border-radius:6px; border:1px solid var(--line); display:block; }
+.now { font:600 .82rem/1.4 var(--sans); margin:6px 0 0; color:var(--soft); }
+.now span { color:var(--accent); }
+@media (max-width:680px) { .place { grid-template-columns:1fr; } .place img { max-width:340px; } }
+.opts { display:grid; gap:6px; }
+label.opt { display:grid; grid-template-columns:22px minmax(0,1fr); gap:8px; padding:8px 10px; border-radius:8px; cursor:pointer; border:1px solid transparent; }
+label.opt:hover { border-color:var(--line); }
+label.opt:has(input:checked) { background:var(--pick); border-color:var(--accent); }
+label.opt:focus-within { outline:2px solid var(--accent); outline-offset:1px; }
+input[type=radio] { margin-top:5px; accent-color:var(--accent); }
+.t { font-weight:bold; }
+.rec { font:bold .7rem/1 var(--sans); color:var(--accent); border:1px solid var(--accent); border-radius:99px; padding:2px 7px; margin-left:6px; vertical-align:2px; letter-spacing:.03em; }
+.meta { font:.8rem/1.45 var(--sans); color:var(--soft); }
+.why { font-size:.9rem; margin:2px 0 4px; }
+.plays { display:grid; grid-template-columns:repeat(auto-fit, minmax(190px, 1fr)); gap:6px 10px; margin-top:4px; }
+.plays div { display:grid; gap:2px; font:.75rem/1.3 var(--sans); color:var(--soft); }
+.plays b { color:var(--ink); font-weight:600; }
+audio { width:100%; height:34px; }
+.warn { color:var(--warn); font-weight:600; }
+a { color:var(--accent); }
+textarea { width:100%; min-height:170px; font:13px/1.4 ui-monospace, monospace; background:var(--bg); color:var(--ink); border:1px solid var(--line); border-radius:8px; padding:10px; }
+button { font:600 .95rem var(--sans); background:var(--accent); color:var(--card); border:0; border-radius:8px; padding:9px 16px; cursor:pointer; justify-self:start; }
+button:focus-visible { outline:2px solid var(--ink); outline-offset:2px; }
+.note { font:.88rem/1.5 var(--sans); color:var(--soft); }
+.tbl { overflow-x:auto; }
+table { border-collapse:collapse; width:100%; font:.84rem/1.4 var(--sans); }
+td, th { border-bottom:1px solid var(--line); padding:6px 4px; text-align:left; vertical-align:top; }
+</style>
+
+<main>
+<h1>Chapter 1: one tune per place</h1>
+<p class="lede">The Restless Crypt has five places that need music. For each one: a picture of the place, three tunes or so (the first recommended), and what plays there today. Every tune is free for the game (Kevin MacLeod, incompetech.com, CC BY 4.0), cut like the Prologue's to a seamless loop of about a minute at 48 kbps.</p>
+
+<div class="how">
+<div>No place has sounds of its own under the music, as in the Prologue: what you hear is what Rowan hears. <b>Loop</b> is the tune as the game plays it, looping. <b>Joint</b> is the loop's last 8 seconds then its first 8, so you can hear the seam. <b>Whole piece</b> is the original, for reference.</div>
+<div>Tick one per place; ticks stay in this browser. At the end, <b>Copy my picks</b> and paste them to me, or just say "as recommended".</div>
+<div>The new tunes are quieter than the Prologue's (by 4 to 10 dB). Whichever you pick, I'll match its level to the Prologue's tunes so no room jumps out.</div>
+</div>
+
+<div id="places"></div>
+
+<section>
+<h2>The Bell Chamber</h2>
+<p class="mood">No pick here. The Gravecaller's room stays without a tune: the bell rung backwards as Rowan comes in is its only sound. A boss tune comes with battle music, which is in the backlog as an engine improvement for every chapter.</p>
+</section>
+
+<section>
+<h2>Your picks</h2>
+<p class="mood">Copy and paste this to me.</p>
+<button id="copy" type="button">Copy my picks</button>
+<textarea id="out" readonly aria-label="Your picks"></textarea>
+</section>
+
+<section>
+<h2>The tunes</h2>
+<p class="note">All by Kevin MacLeod, incompetech.com, licensed under Creative Commons: By Attribution 4.0 (creativecommons.org/licenses/by/4.0). The credits line for each tune picked goes into the game's music credits. Instruments and feel are from incompetech's own catalogue.</p>
+<div class="tbl"><table id="tuneTable"><thead><tr><th>Tune</th><th>Instruments</th><th>Feel (incompetech)</th><th>Whole</th><th>Loop</th></tr></thead><tbody></tbody></table></div>
+</section>
+</main>
+
+<script>
+const T = {
+  'heavy-heart': { title: 'Heavy Heart', inst: 'Lute, cellos, basses, pennywhistle', feel: 'Dark, Somber, Mystical', full: 297, loop: 69.8 },
+  'angevin': { title: 'Angevin', inst: 'Flute, lute, choir, percussion', feel: 'Calming, Dark, Mystical, Somber', full: 281, loop: 54.9 },
+  'night-of-the-owl': { title: 'Night of the Owl', inst: 'Drums, flute', feel: 'Dark, Mystical', full: 233, loop: 70.6 },
+  'morning': { title: 'Morning', inst: 'Classical guitar, harp, flutes', feel: 'Bright, Calming, Relaxed', full: 153, loop: 48.3 },
+  'enchanted-journey': { title: 'Enchanted Journey', inst: 'Harp', feel: 'Bright, Calming, Mystical, Uplifting', full: 270, loop: 50.3 },
+  'ghost-processional': { title: 'Ghost Processional', inst: 'Double bass, cello, violin, celesta, bells', feel: 'Somber, Unnerving, Eerie, Mystical', full: 104, loop: 57.6 },
+  'ossuary-6-air': { title: 'Ossuary 6 - Air', inst: 'Synths', feel: 'Dark, Eerie, Mysterious, Unnerving', full: 250, loop: 54.9 },
+  'evening-fall-harp': { title: 'Evening Fall (Harp)', inst: 'Harp', feel: 'Dark, Calming, Eerie', full: 145, loop: 58.6 },
+  'midnight-tale': { title: 'Midnight Tale', inst: 'Guitar, lute', feel: 'Calming, Relaxed', full: 162, loop: 52.2 },
+  'teller-of-the-tales': { title: 'Teller of the Tales', inst: 'Lute, guitar', feel: 'Calming, Mysterious, Relaxed, Somber', full: 212, loop: 42.5 },
+  'virtutes-instrumenti': { title: 'Virtutes Instrumenti', inst: 'Viol, drone', feel: 'Calming, Mystical, Somber, Uplifting', full: 262, loop: 64.3 },
+  'lamentation': { title: 'Lamentation', inst: 'Harp', feel: 'Somber', full: 198, loop: 46.6 },
+};
+// [id, title, mood, picture, what plays now, the sound mixed in, options]; option: [value, label, why, mix file, tune id or null]
+const PLACES = [
+  ['thornwood', 'Thornwood, while the dead walk', 'The old graveyard in the wood: bare trees, the dead walking. Rowan walks here a lot, so it must not tire.',
+   'thornwood', 'A Meeting in the Forest (the title tune)', '', [
+    ['heavy-heart', 'Heavy Heart', 'Lute like the Prologue, with low strings and a whistle: grief more than fright. Rowan\'s mother lies here.', null, 'heavy-heart'],
+    ['angevin', 'Angevin', 'Slow lute and flute with a far choir: old, churchly, a little dark.', null, 'angevin'],
+    ['night-of-the-owl', 'Night of the Owl', 'A lone flute over soft drums: night in the woods, uneasy.', null, 'night-of-the-owl'],
+    ['as-now', 'Keep the title tune (as now)', 'A Meeting in the Forest: warmer, but it is also the title screen\'s tune.', 'a-meeting-in-the-forest-loop48', null]]],
+  ['thornwood-after', 'Thornwood, after the Gravecaller', 'The dead lie down. The same wood in morning light.',
+   'thornwood', 'the same tune as before', '', [
+    ['morning', 'Morning', 'Guitar, harp and flutes, bright and calm: the night is over.', null, 'morning'],
+    ['enchanted-journey', 'Enchanted Journey', 'Solo harp, light and hopeful.', null, 'enchanted-journey'],
+    ['same', 'Keep the same tune as while the dead walk', 'The wood keeps the tune it had before.', null, null]]],
+  ['crypt', 'The Knight\'s Hall and the Catacombs, while the dead walk', 'Under the ground: tombs, bones, the dead risen. Fights and searching; the longest stretch of the chapter.',
+   'catacombs', 'no tune (silence)', '', [
+    ['ghost-processional', 'Ghost Processional', 'Low strings, celesta and bells, a slow procession of the dead. Its bells echo the chapter\'s bell.', null, 'ghost-processional'],
+    ['ossuary-6-air', 'Ossuary 6 - Air', 'A slow dark drone and no melody: closer to silence than to a tune.', null, 'ossuary-6-air'],
+    ['evening-fall-harp', 'Evening Fall (Harp)', 'Solo harp, dark and calm: keeps the Prologue\'s plucked sound underground.', null, 'evening-fall-harp'],
+    ['silence', 'Keep it without a tune (as now)', 'No music at all. The silence makes it feel unsafe; the risk is that the long Catacombs get dull.', null, null]]],
+  ['lodge', 'Brother Tobin\'s lodge', 'A monk\'s lodge by the graveyard: a small fire, his books, a safe place to rest between the crypt\'s halls.',
+   'tobin-lodge', 'The Cloister (the Prologue\'s chapel)', '', [
+    ['midnight-tale', 'Midnight Tale', 'Guitar and lute, calm, a tale by the fire. Close in sound to the Prologue\'s homes.', null, 'midnight-tale'],
+    ['teller-of-the-tales', 'Teller of the Tales', 'A plucked duet, calm and a little sad. <span class="warn">Its loop joint is the weakest here; listen to the Joint.</span>', null, 'teller-of-the-tales'],
+    ['as-now', 'Keep The Cloister (as now)', 'The chapel\'s tune: it ties Tobin to the Church, but the chapel has it already.', 'the-cloister-loop48', null]]],
+  ['after', 'The Knight\'s Hall and the Catacombs, after the Gravecaller', 'The dead are at rest. Rowan walks back out through the empty halls.',
+   'crypt-f1', 'The Cloister (the Prologue\'s chapel)', '', [
+    ['virtutes-instrumenti', 'Virtutes Instrumenti', 'A viol over a drone, old and sacred: the rite is done, the halls are holy again.', null, 'virtutes-instrumenti'],
+    ['lamentation', 'Lamentation', 'Solo harp, somber: a quiet mourning for the dead laid down.', null, 'lamentation'],
+    ['as-now', 'Keep The Cloister (as now)', 'The chapel\'s tune, warm and known.', 'the-cloister-loop48', null]]],
+];
+const KEY = 'ck-ch1-music-picks';
+let saved = {}; try { saved = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { saved = {}; }
+const esc = (s) => String(s).replace(/&(?!amp;)/g, '&amp;');
+const root = document.getElementById('places');
+for (const [id, title, mood, pic, now, sfx, opts] of PLACES) {
+  const sec = document.createElement('section');
+  const pick = saved[id] || opts[0][0];
+  sec.innerHTML = `<h2>${title}</h2><p class="mood">${mood}</p>
+    <div class="place"><div><img src="pics/${pic}.png" alt="${title}, as it looks in the game"><p class="now">Plays now: <span>${now}</span></p></div>
+    <div class="opts">${opts.map(([v, label, why, mix, tune], i) => {
+      const t = tune && T[tune];
+      return `<label class="opt"><input type="radio" id="${id}-${v}" name="${id}" value="${v}" ${v === pick ? 'checked' : ''}>
+        <span><span class="t">${label}</span>${i === 0 ? '<span class="rec">recommended</span>' : ''}
+        ${t ? `<div class="meta">${t.inst} · ${t.feel}</div>` : ''}
+        <p class="why">${why}</p>
+        <span class="plays">
+          ${mix ? `<div><b>Loop</b><audio controls loop preload="none" src="loops/${mix}.ogg"></audio></div>` : ''}
+          ${t ? `<div><b>Loop</b> ${t.loop} s<audio controls loop preload="none" src="loops/${tune}-loop48.ogg"></audio></div>
+          <div><b>Joint</b><audio controls preload="none" src="loops/${tune}-seam.ogg"></audio></div>
+          <div><b>Whole piece</b> ${Math.floor(t.full / 60)}:${String(t.full % 60).padStart(2, '0')}<audio controls preload="none" src="loops/${tune}-full.ogg"></audio></div>` : ''}
+        </span></span></label>`;
+    }).join('')}</div></div>`;
+  root.appendChild(sec);
+}
+// one player at a time
+document.addEventListener('play', (e) => { for (const a of document.querySelectorAll('audio')) if (a !== e.target) a.pause(); }, true);
+const out = document.getElementById('out');
+function render() {
+  const lines = ['Chapter 1 music picks:'];
+  for (const [id, title, , , , , opts] of PLACES) {
+    const v = (document.querySelector(`input[name="${id}"]:checked`) || {}).value;
+    const o = opts.find((x) => x[0] === v);
+    lines.push(`- ${title}: ${o ? o[1] : '?'}${o === opts[0] ? ' (recommended)' : ''}`);
+  }
+  out.value = lines.join('\n');
+}
+document.addEventListener('change', (e) => {
+  if (e.target.type !== 'radio') return;
+  saved[e.target.name] = e.target.value;
+  try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch (err) {}
+  render();
+});
+document.getElementById('copy').addEventListener('click', () => {
+  render();
+  const done = () => { document.getElementById('copy').textContent = 'Copied'; };
+  try { navigator.clipboard.writeText(out.value).then(done, () => { out.select(); }); } catch (err) { out.select(); }
+});
+render();
+const tb = document.querySelector('#tuneTable tbody');
+for (const [id, t] of Object.entries(T)) {
+  const tr = document.createElement('tr');
+  tr.innerHTML = `<td><b>${t.title}</b></td><td>${t.inst}</td><td>${t.feel}</td><td>${Math.floor(t.full / 60)}:${String(t.full % 60).padStart(2, '0')}</td><td>${t.loop} s</td>`;
+  tb.appendChild(tr);
+}
+</script>

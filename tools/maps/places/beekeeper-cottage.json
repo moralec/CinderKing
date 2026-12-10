@@ -1,0 +1,35 @@
+{
+ "places": 1,
+ "note": "The painted room (out/beekeeper-cottage/p01, art/machine/paint_room.py + mark_room.py, 27 Nov): a whole painted picture, marked afterwards. Marked from p01 (10 Dec, --mute 0.7, first try): roof beams and wall rows 0-2; the hearth 1..3 x 1..3; the honey shelves 4..6 x 1..2 (faced from row 3); the veil and hat on pegs 7,2; the work table 3..6 x 4..5; the skeps 1 x 4..6; the bed 8 x 3..5; the painted doorway is 4..5 wide, the door object at 4,7 entered from 4,6. Brindlemere's door with no inside (the author, 10 Dec: \"Lets do 1\"); awaiting the author's check.",
+ "id": "beekeeper-cottage",
+ "name": "The beekeeper's cottage",
+ "to": {
+  "door": "brindlemere#beekeeper"
+ },
+ "spots": {
+  "hearth": [
+   2,
+   3
+  ],
+  "jars": [
+   5,
+   2
+  ],
+  "gear": [
+   7,
+   2
+  ],
+  "table": [
+   4,
+   5
+  ],
+  "skeps": [
+   1,
+   5
+  ],
+  "bed": [
+   8,
+   5
+  ]
+ }
+}

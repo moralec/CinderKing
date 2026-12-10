@@ -1,0 +1,6 @@
+# crowns Rowan walks behind (Thornwood p04, 5 Dec): x0 x1 y0 y1 name. The crown's cells are walkable in the marks; the row
+# below each crown (the trunk's row) is solid across the crown's width, so Rowan is never in front of a crown he is drawn under.
+22 29 0 4 oak-north
+0 5 6 11 oak-west
+11 14 12 14 tree-meadow 24 fill e=213,221,24,22
+18 24 19 23 yew
