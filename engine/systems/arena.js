@@ -103,6 +103,7 @@ export function createArena(engine) {
   let bars = {};          // {hero, foe}: {kind: 'hit' | 'heal', from, to, max, i, n} while a bar drains or fills
   let flash = {};         // {hero, foe}: steps left of the panel's flash
   let tray = null;        // the dice tray's roll (layouts.arena.tray; 10/12 review note 6): {e, t, name, foe, need, colour, hs}, until the next roll
+  let anim = 0;           // the frames' clock: it stops while a roll freezes the fight (tray.freeze)
   let trayColour = null;  // {hero, foe}: the dice colours of this fight
   let roll = null;        // addendum D: the roll in full while its hold lasts: {e, on, bonus, ac, total, said, hs: {...}}
   let word = null;        // addendum D: the big word: {str, ink, left, n, g, k, hs: [handles]}
@@ -158,7 +159,7 @@ export function createArena(engine) {
     units = 0; press = false; pressY = false; manual = false; die = null; floats = []; drops = []; drinking = false; moved = 0; last = { x: a.hero.x, y: a.hero.y };
     dice = spec.dice; pending = {}; menu = null; helping = false;
     lunge = {}; off = { hero: [0, 0], foe: [0, 0] }; shown = { hero: a.hero.hp, foe: a.foe.hp }; bars = {}; flash = {};
-    roll = null; tray = null; word = null; jolt = 0; jx = 0; jy = 0; quick = false; prize = [];
+    roll = null; tray = null; word = null; jolt = 0; anim = 0; jx = 0; jy = 0; quick = false; prize = [];
     // addendum D: the warning before the fight (layouts.arena.intro): its sound, the screen flashing white, black bars closing
     // from the top and the bottom; the fight is drawn behind them, and they open on it before the first step
     const curtain = L.intro ? await introClose() : null;
@@ -585,6 +586,11 @@ export function createArena(engine) {
   /** The screen as the state is: positions, frames, blinks, the tell, the tints, the die and the floating numbers. */
   function draw() {
     const H = a.hero, F = a.foe;
+    // the freeze (tray.freeze; the author, 10 Dec: "the play should freeze and you see what happens and then unfreezes"): while a
+    // roll holds the fight, once the lunges are done, the frames stop and the scene dims; the hit at the hold's end unfreezes it
+    const FZ = L.tray && L.tray.freeze, frozen = !!(FZ && a.hold > 0 && !lunge.foe && !lunge.hero);
+    if (!frozen) anim++;
+    if (h.trayDim) h.trayDim.show(!!(FZ && a.hold > 0));
     // addendum D: a critical's shake moves the room and its picture a few pixels, the other way each step; the panels stay. It
     // stops when the fight is over (no step follows to bring the picture back)
     if (jolt > 0) jolt--;
@@ -619,7 +625,7 @@ export function createArena(engine) {
       } else {
       const list = H.state === 'swing' ? (H.left > n - Math.ceil(n * WIND) ? HF.wind : HF.strike)
         : drinking && H.state === 'still' ? HF.drink : H.blink > 0 ? HF.hurt : walking ? HF.walk : HF.stand;
-      h.hero.frame(list[Math.floor((list === HF.walk ? moved : a.steps) / WALK_EVERY) % list.length]);
+      h.hero.frame(list[Math.floor((list === HF.walk ? moved : anim) / WALK_EVERY) % list.length]);
       if (h.hero.flip) h.hero.flip(heroFlip());
       }
     } else {
@@ -644,7 +650,7 @@ export function createArena(engine) {
       // addendum C: its strike frames while its picture lunges, its recoil frames just after (each when it has them)
       const list = F.state === 'tell' ? frames.tell : lunge.foe && frames.strike ? frames.strike
         : recoil > 0 && frames.recoil ? frames.recoil : F.blink > 0 ? frames.hurt : frames.walk;
-      h.foe.frame(list[Math.floor(a.steps / WALK_EVERY) % list.length]);
+      h.foe.frame(list[Math.floor(anim / WALK_EVERY) % list.length]);
       if (frames.faces && h.foe.flip) h.foe.flip(foeFlip());
     }
     h.foe.move(...foeAt());
@@ -706,6 +712,8 @@ export function createArena(engine) {
         await engine.screen.loadSheet(key, key, D.size, D.size);
       }
     }
+    // the dim over the scene while a roll freezes it (tray.freeze {dim: [x, y, w, h], ink, alpha}), under the tray and the words
+    if (T2.freeze) { h.trayDim = engine.draw.rect(L.layer, ...T2.freeze.dim, ink(T2.freeze.ink), T2.freeze.alpha); h.trayDim.show(false); }
     h.trayBoxes = T2.boxes.map(([x, y, w, hh, k]) => engine.draw.rect(L.layer, x, y, w, hh, ink(T2.inks[k]), 1));
   }
 

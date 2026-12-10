@@ -45,6 +45,7 @@ try {
     L.tray = JSON.parse(J(GL));
     Object.assign(e.content.texts.battle, T);
     e.content.battle.moves.rat = { ...e.content.battle.moves.rat, tell: 0.5, speed: 0 };
+    e.content.battle.arena.hold = 2.3;
     e.content.battle.arena.room = { ...e.content.battle.arena.room, foe: [100, 140] };
     const rat = e.content.srd.monsters.monsters.find((m) => m.id === 'rat');
     const ar = Ar.createArena(e);
@@ -60,10 +61,17 @@ try {
     must(!loads.some((k) => k.includes('oxblood')), 'and not the red the rat does not use');
     must(e.draw.live().filter((d) => d.kind === 'rect' && d.y >= 194).length >= GL.boxes.length, 'the tray\'s wood and felt are drawn');
     let roll = null;
-    for (let i = 0; i < 2000 && !roll; i++) { const v = ar.view(); const ev = ar.stepN(1, { dx: v.foe.x - v.hero.x > 30 ? 1 : 0, a: true }); await flush(); roll = ev.find((x) => x.kind === 'roll' && x.by === 'hero' && x.hit); }
+    for (let i = 0; i < 8000 && !roll && !ar.view().over; i++) { const v = ar.view(); const ev = ar.stepN(1, { dx: v.foe.x - v.hero.x > 30 ? 1 : 0, a: true }); await flush(); roll = ev.find((x) => x.kind === 'roll' && x.by === 'hero' && x.hit); }
     must(roll, 'set-up: Rowan hits the rat');
     if (roll) {
       must(live(e).some((t) => t.str === 'ROWAN'), 'the plaque names Rowan');
+      // the freeze: past the lunge, the bodies' frames stay put and the dim shows; after the hold it goes
+      const dim = () => e.draw.live().find((d) => d.kind === 'rect' && J([d.x, d.y, d.w, d.h]) === J(GL.freeze.dim));
+      for (let i = 0; i < 25; i++) { ar.stepN(1, {}); await flush(); }
+      const body = () => e.draw.live().filter((d) => d.kind === 'sprite' && !String(d.key).includes('/dice/')).map((d) => d.fr).join();
+      const f0 = body(); let still = true; for (let i = 0; i < 20; i++) { ar.stepN(1, {}); await flush(); if (body() !== f0) still = false; }
+      must(still, 'frozen: the bodies hold their frames while the roll holds the fight');
+      must(dim() && dim().visible, 'frozen: the scene is dimmed (tray.freeze)');
       must(live(e).some((t) => t.str === 'needs 2+' && t.x === GL.needs[0] && t.y === GL.needs[1]), 'needs 2+ (AC 1 less +20, never below 2) at tray.needs');
       const at = (sec) => Math.max(1, Math.round(sec * 60));
       const all = at(GL.beats.drop + (roll.faces.length - 1) * GL.beats.next + GL.beats.rest) + 2;
@@ -79,6 +87,8 @@ try {
       must(roll.faces.every((f) => live(e).some((t) => t.str === String(f.value))), 'each damage die shows its own face');
       must(live(e).some((t) => t.str === '= ' + roll.dmg), `then "= ${roll.dmg}" (2d6, nothing fixed)`);
     }
+    for (let i = 0; i < 200 && ar.view().hold > 0; i++) { ar.stepN(1, {}); await flush(); }
+    must(!e.draw.live().some((d) => d.kind === 'rect' && J([d.x, d.y, d.w, d.h]) === J(GL.freeze.dim) && d.visible), 'the hold over, the dim goes');
     // the rat's roll: teal, its plaque
     let fr = null;
     for (let i = 0; i < 3000 && !fr && !ar.view().over; i++) { const ev = ar.stepN(1, {}); await flush(); fr = ev.find((x) => x.kind === 'roll' && x.by === 'foe'); }

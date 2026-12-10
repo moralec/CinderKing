@@ -2144,7 +2144,7 @@
    "count": true
   },
   "tray": {
-   "note": "the dice tray (10/12 review note 6, approved 10 Dec): wood and felt along the foot of the screen, the plaque names who rolls, needs N+, the d20, the word, the damage dice and the total; dice blue for Rowan, red (oxblood) for the bad foes, teal for nature",
+   "note": "the dice tray (10/12 review note 6, approved 10 Dec): wood and felt along the foot of the screen, the plaque names who rolls, needs N+, the d20, the word, the damage dice and the total; dice blue for Rowan, red (oxblood) for the bad foes, teal for nature; slower 10 Dec night (the author: \"slightly too fast, bring some anticipation\"): the d20 tumbles 0.85 s, a beat before the word, the damage dice one by one, the hold 2.3 s so the HP drops after the total; the freeze (the author: \"the play should freeze and you see what happens and then unfreezes\"): during the hold the frames stop and the scene dims",
    "boxes": [
     [
      0,
@@ -2242,11 +2242,11 @@
     }
    },
    "beats": {
-    "land": 0.4,
-    "word": 0.5,
-    "drop": 0.62,
-    "next": 0.12,
-    "rest": 0.3
+    "land": 0.85,
+    "word": 1.1,
+    "drop": 1.35,
+    "next": 0.22,
+    "rest": 0.4
    },
    "inks": {
     "wood_dark": "#4a2a14",
@@ -2265,6 +2265,16 @@
     "hit": "#9be36a",
     "miss": "#e86a5a",
     "crit": "#ffd25a"
+   },
+   "freeze": {
+    "dim": [
+     0,
+     30,
+     320,
+     164
+    ],
+    "ink": "#000000",
+    "alpha": 0.28
    }
   }
  },

@@ -424,6 +424,12 @@ function _checkArenaLayout(layouts, file, audio, texts) {
     object(R.colours, 'arena.tray.colours');
     for (const k of ['hero', 'foe']) if (typeof R.colours[k] !== 'string' || !R.colours[k]) throw bad('arena.tray.colours.' + k, R.colours[k], 'must be a colour name of the dice sheets');
     if (R.colours.types !== undefined) object(R.colours.types, 'arena.tray.colours.types');
+    if (R.freeze !== undefined) {
+      object(R.freeze, 'arena.tray.freeze');
+      if (!Array.isArray(R.freeze.dim) || R.freeze.dim.length !== 4 || !R.freeze.dim.every(Number.isInteger)) throw bad('arena.tray.freeze.dim', R.freeze.dim, 'must be [x, y, w, h]');
+      hex(R.freeze.ink, 'arena.tray.freeze.ink');
+      if (!(typeof R.freeze.alpha === 'number' && R.freeze.alpha >= 0 && R.freeze.alpha <= 1)) throw bad('arena.tray.freeze.alpha', R.freeze.alpha, 'must be from 0 to 1');
+    }
     object(R.beats, 'arena.tray.beats');
     for (const k of ['land', 'word', 'drop', 'next', 'rest']) secs(R.beats[k], 'arena.tray.beats.' + k, 0);
     const needs = texts && texts.battle && texts.battle.needs;

@@ -15,6 +15,7 @@ after a few seconds".
 * `systems/arena.js`: with `layouts.arena.tray`, the roll is drawn in the tray instead of over the target (see drawTray's comment);
   the dice sheets of both sides' colours load in open(); `fadeAll()` and `idle()`: the floats, damage numbers, big word and bars go
   on while the fight is over, the help or the B menu open (not while a test steps it by hand).
+* `systems/arena.js`, the freeze (tray.freeze; the author: "the play should freeze and you see what happens and then unfreezes"): during the hold, once the lunges end, the frames stop (`anim`) and a dim covers the scene.
 * `core/content.js`: the tray's check; `picture_at` may be negative (the scene lifted over the tray); texts battle.needs and tray.
 
 **Test:** `node plans/v2-dice-tray/tests/step-1002.mjs`
@@ -22,9 +23,9 @@ after a few seconds".
 ## Reference diff
 
 ```diff
-diff --git i/engine/core/arena.js w/engine/core/arena.js
+diff --git c/engine/core/arena.js w/engine/core/arena.js
 index 4ee617f..71bd5ce 100644
---- i/engine/core/arena.js
+--- c/engine/core/arena.js
 +++ w/engine/core/arena.js
 @@ -127,7 +127,7 @@ function roll(a, by, ev) {
    a.pending = { by, hit: r.hit, crit: r.crit, dmg: r.dmg };
@@ -35,9 +36,9 @@ index 4ee617f..71bd5ce 100644
  }
  
  function land(a, ev) {
-diff --git i/engine/core/battle-rules.js w/engine/core/battle-rules.js
+diff --git c/engine/core/battle-rules.js w/engine/core/battle-rules.js
 index 1fca59c..d65110c 100644
---- i/engine/core/battle-rules.js
+--- c/engine/core/battle-rules.js
 +++ w/engine/core/battle-rules.js
 @@ -64,6 +64,34 @@ function damageWithCrit(damage, rng) {
    return total;
@@ -111,9 +112,9 @@ index 1fca59c..d65110c 100644
  }
  
  /**
-diff --git i/engine/core/content.js w/engine/core/content.js
-index bd1e092..272221e 100644
---- i/engine/core/content.js
+diff --git c/engine/core/content.js w/engine/core/content.js
+index bd1e092..b3faa13 100644
+--- c/engine/core/content.js
 +++ w/engine/core/content.js
 @@ -237,7 +237,8 @@ function _checkArenaLayout(layouts, file, audio, texts) {
      if (!Array.isArray(v) || v.length !== 4 || !v.every((n) => typeof n === 'number' && Number.isFinite(n) && n >= 0) || v[2] < 1 || v[3] < 1) throw bad(field, v, 'must be [x, y, w, h] in screen pixels, w and h at least 1');
@@ -125,7 +126,7 @@ index bd1e092..272221e 100644
    if (L.zoom !== undefined && !(Number.isInteger(L.zoom) && L.zoom >= 1 && L.zoom <= 4)) throw bad('arena.zoom', L.zoom, 'must be a whole number from 1 to 4');
    if (L.lunge !== undefined && !(typeof L.lunge === 'number' && Number.isFinite(L.lunge) && L.lunge > 0)) throw bad('arena.lunge', L.lunge, 'must be a number of room pixels, more than 0');
    if (L.hpbar !== undefined) {
-@@ -401,6 +402,35 @@ function _checkArenaLayout(layouts, file, audio, texts) {
+@@ -401,6 +402,41 @@ function _checkArenaLayout(layouts, file, audio, texts) {
      if (L.dmg.hold !== undefined) secs(L.dmg.hold, 'arena.dmg.hold', 0);
      if ((L.dmg.bar || L.dmg.count || L.dmg.hold) && L.hpbar === undefined) throw bad('arena.dmg', L.dmg, 'bar, count and hold need arena.hpbar');
    }
@@ -151,6 +152,12 @@ index bd1e092..272221e 100644
 +    object(R.colours, 'arena.tray.colours');
 +    for (const k of ['hero', 'foe']) if (typeof R.colours[k] !== 'string' || !R.colours[k]) throw bad('arena.tray.colours.' + k, R.colours[k], 'must be a colour name of the dice sheets');
 +    if (R.colours.types !== undefined) object(R.colours.types, 'arena.tray.colours.types');
++    if (R.freeze !== undefined) {
++      object(R.freeze, 'arena.tray.freeze');
++      if (!Array.isArray(R.freeze.dim) || R.freeze.dim.length !== 4 || !R.freeze.dim.every(Number.isInteger)) throw bad('arena.tray.freeze.dim', R.freeze.dim, 'must be [x, y, w, h]');
++      hex(R.freeze.ink, 'arena.tray.freeze.ink');
++      if (!(typeof R.freeze.alpha === 'number' && R.freeze.alpha >= 0 && R.freeze.alpha <= 1)) throw bad('arena.tray.freeze.alpha', R.freeze.alpha, 'must be from 0 to 1');
++    }
 +    object(R.beats, 'arena.tray.beats');
 +    for (const k of ['land', 'word', 'drop', 'next', 'rest']) secs(R.beats[k], 'arena.tray.beats.' + k, 0);
 +    const needs = texts && texts.battle && texts.battle.needs;
@@ -161,29 +168,30 @@ index bd1e092..272221e 100644
  }
  
  function _checkCovers(covers, file, audio) {
-diff --git i/engine/systems/arena.js w/engine/systems/arena.js
-index bdc1438..32a87a1 100644
---- i/engine/systems/arena.js
+diff --git c/engine/systems/arena.js w/engine/systems/arena.js
+index bdc1438..8e26c6c 100644
+--- c/engine/systems/arena.js
 +++ w/engine/systems/arena.js
-@@ -102,6 +102,8 @@ export function createArena(engine) {
+@@ -102,6 +102,9 @@ export function createArena(engine) {
    let shown = {};         // {hero, foe}: the HP each bar shows
    let bars = {};          // {hero, foe}: {kind: 'hit' | 'heal', from, to, max, i, n} while a bar drains or fills
    let flash = {};         // {hero, foe}: steps left of the panel's flash
 +  let tray = null;        // the dice tray's roll (layouts.arena.tray; 10/12 review note 6): {e, t, name, foe, need, colour, hs}, until the next roll
++  let anim = 0;           // the frames' clock: it stops while a roll freezes the fight (tray.freeze)
 +  let trayColour = null;  // {hero, foe}: the dice colours of this fight
    let roll = null;        // addendum D: the roll in full while its hold lasts: {e, on, bonus, ac, total, said, hs: {...}}
    let word = null;        // addendum D: the big word: {str, ink, left, n, g, k, hs: [handles]}
    let jolt = 0;           // addendum D: steps left of a critical's shake
-@@ -156,7 +158,7 @@ export function createArena(engine) {
+@@ -156,7 +159,7 @@ export function createArena(engine) {
      units = 0; press = false; pressY = false; manual = false; die = null; floats = []; drops = []; drinking = false; moved = 0; last = { x: a.hero.x, y: a.hero.y };
      dice = spec.dice; pending = {}; menu = null; helping = false;
      lunge = {}; off = { hero: [0, 0], foe: [0, 0] }; shown = { hero: a.hero.hp, foe: a.foe.hp }; bars = {}; flash = {};
 -    roll = null; word = null; jolt = 0; jx = 0; jy = 0; quick = false; prize = [];
-+    roll = null; tray = null; word = null; jolt = 0; jx = 0; jy = 0; quick = false; prize = [];
++    roll = null; tray = null; word = null; jolt = 0; anim = 0; jx = 0; jy = 0; quick = false; prize = [];
      // addendum D: the warning before the fight (layouts.arena.intro): its sound, the screen flashing white, black bars closing
      // from the top and the bottom; the fight is drawn behind them, and they open on it before the first step
      const curtain = L.intro ? await introClose() : null;
-@@ -203,6 +205,8 @@ export function createArena(engine) {
+@@ -203,6 +206,8 @@ export function createArena(engine) {
      }
      h.heroBar = parts.bar(engine, L.bars.hero, a.hero.hp, a.hero.maxHp, L.inks.hp, { layer });
      h.foeBar = parts.bar(engine, L.bars.foe, a.foe.hp, a.foe.maxHp, L.inks.hp, { layer });
@@ -192,7 +200,7 @@ index bdc1438..32a87a1 100644
      // addendum D: the die's picture, when the game has one
      if (L.roll && L.roll.picture) await engine.screen.loadSheet(L.roll.picture.sheet, L.roll.picture.sheet, ...L.roll.picture.size);
      if (curtain) await introOpen(curtain);
-@@ -392,6 +396,7 @@ export function createArena(engine) {
+@@ -392,6 +397,7 @@ export function createArena(engine) {
  
    function update(ms) {
      // nothing steps until open() has drawn the fight (h.mode is pushed last): its pictures load over several frames
@@ -200,7 +208,7 @@ index bdc1438..32a87a1 100644
      if (!a || !h.mode || a.over || manual || helping || menu) return;
      if (!Number.isFinite(ms) || ms < 0) throw new Error('bad frame time: ' + JSON.stringify(ms));
      units += Math.round(ms * 60000);
-@@ -402,6 +407,19 @@ export function createArena(engine) {
+@@ -402,6 +408,19 @@ export function createArena(engine) {
      if (units >= STEP_UNITS) units %= STEP_UNITS;
    }
  
@@ -220,7 +228,7 @@ index bdc1438..32a87a1 100644
    /** The test hook's stepping (design: actions.arenaStep): from the first call on, the frames no longer step this fight. dx and dy
     *  hold for all n steps; a, drink and run apply to the first step only. drink is an item id from the bag: as in the B menu, its
     *  heal is rolled on the fight's dice and it leaves the bag. drink and run throw, taking no step, when the rules allow no pause;
-@@ -472,7 +490,14 @@ export function createArena(engine) {
+@@ -472,7 +491,14 @@ export function createArena(engine) {
        if (e.by === 'foe') play('foe');
        if (die) { die.face.destroy(); die.label.destroy(); die = null; }
        clearRoll();
@@ -236,7 +244,37 @@ index bdc1438..32a87a1 100644
          // addendum D: the roll in full, drawn by draw() over the hold: the die, its bonus, the total and the AC to reach
          const bonus = e.by === 'hero' ? a.hero.attack : a.foe.attack.bonus, ac = e.by === 'hero' ? a.foe.ac : a.hero.ac;
          roll = { e, on, said, bonus, ac, total: e.d20 + bonus, done: false, hs: {} };
-@@ -640,7 +665,16 @@ export function createArena(engine) {
+@@ -560,6 +586,11 @@ export function createArena(engine) {
+   /** The screen as the state is: positions, frames, blinks, the tell, the tints, the die and the floating numbers. */
+   function draw() {
+     const H = a.hero, F = a.foe;
++    // the freeze (tray.freeze; the author, 10 Dec: "the play should freeze and you see what happens and then unfreezes"): while a
++    // roll holds the fight, once the lunges are done, the frames stop and the scene dims; the hit at the hold's end unfreezes it
++    const FZ = L.tray && L.tray.freeze, frozen = !!(FZ && a.hold > 0 && !lunge.foe && !lunge.hero);
++    if (!frozen) anim++;
++    if (h.trayDim) h.trayDim.show(!!(FZ && a.hold > 0));
+     // addendum D: a critical's shake moves the room and its picture a few pixels, the other way each step; the panels stay. It
+     // stops when the fight is over (no step follows to bring the picture back)
+     if (jolt > 0) jolt--;
+@@ -594,7 +625,7 @@ export function createArena(engine) {
+       } else {
+       const list = H.state === 'swing' ? (H.left > n - Math.ceil(n * WIND) ? HF.wind : HF.strike)
+         : drinking && H.state === 'still' ? HF.drink : H.blink > 0 ? HF.hurt : walking ? HF.walk : HF.stand;
+-      h.hero.frame(list[Math.floor((list === HF.walk ? moved : a.steps) / WALK_EVERY) % list.length]);
++      h.hero.frame(list[Math.floor((list === HF.walk ? moved : anim) / WALK_EVERY) % list.length]);
+       if (h.hero.flip) h.hero.flip(heroFlip());
+       }
+     } else {
+@@ -619,7 +650,7 @@ export function createArena(engine) {
+       // addendum C: its strike frames while its picture lunges, its recoil frames just after (each when it has them)
+       const list = F.state === 'tell' ? frames.tell : lunge.foe && frames.strike ? frames.strike
+         : recoil > 0 && frames.recoil ? frames.recoil : F.blink > 0 ? frames.hurt : frames.walk;
+-      h.foe.frame(list[Math.floor(a.steps / WALK_EVERY) % list.length]);
++      h.foe.frame(list[Math.floor(anim / WALK_EVERY) % list.length]);
+       if (frames.faces && h.foe.flip) h.foe.flip(foeFlip());
+     }
+     h.foe.move(...foeAt());
+@@ -640,7 +671,16 @@ export function createArena(engine) {
        }
      }
      if (roll) drawRoll();
@@ -253,7 +291,7 @@ index bdc1438..32a87a1 100644
      // floating numbers rise and go
      for (const f of floats) {
        f.left--;
-@@ -656,7 +690,98 @@ export function createArena(engine) {
+@@ -656,7 +696,100 @@ export function createArena(engine) {
        if (d.left <= 0) d.parts.forEach((q) => q.h.destroy());
      }
      drops = drops.filter((d) => d.left > 0);
@@ -274,6 +312,8 @@ index bdc1438..32a87a1 100644
 +        await engine.screen.loadSheet(key, key, D.size, D.size);
 +      }
 +    }
++    // the dim over the scene while a roll freezes it (tray.freeze {dim: [x, y, w, h], ink, alpha}), under the tray and the words
++    if (T2.freeze) { h.trayDim = engine.draw.rect(L.layer, ...T2.freeze.dim, ink(T2.freeze.ink), T2.freeze.alpha); h.trayDim.show(false); }
 +    h.trayBoxes = T2.boxes.map(([x, y, w, hh, k]) => engine.draw.rect(L.layer, x, y, w, hh, ink(T2.inks[k]), 1));
 +  }
 +
@@ -353,7 +393,7 @@ index bdc1438..32a87a1 100644
    }
  
    /** The roll's beats as parts of its hold when layouts.arena.roll.beats is not given (addendum D). */
-@@ -766,7 +891,7 @@ export function createArena(engine) {
+@@ -766,7 +899,7 @@ export function createArena(engine) {
    async function reward(gains) {
      if (!a || a.over !== 'won' || !L.win || quick) return false;
      const W = L.win;
@@ -362,7 +402,7 @@ index bdc1438..32a87a1 100644
      const n = Math.max(1, Math.round(W.blink * 15));
      for (let i = 0; i < n; i++) { h.foe.show(i % 2 === 1); await wait(1 / 15); }
      clearWord();
-@@ -866,8 +991,9 @@ export function createArena(engine) {
+@@ -866,8 +999,9 @@ export function createArena(engine) {
      if (!a) return;
      closeMenu();
      for (const k of Object.keys(h)) if (h[k] && typeof h[k].destroy === 'function') h[k].destroy();
