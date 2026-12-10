@@ -39,14 +39,11 @@ author's approvals are quoted in the card overviews, PROVENANCE.md and the play 
 - **Brindlemere 43-46,9:** walkable on the map; the wheat look at 44,9 is a thing and blocks its square (shown to the author on a
   map, 10 Dec). Move the look one square up into the field, or make it not solid, if he wants that square open.
 
-## 3. Art still standing in (PROVENANCE.md, STAND-IN rows)
+## 3. Art still standing in
 
-Use the 9 Dec people recipe (memory: art pipeline): Nano Banana through OpenRouter, the face with Rowan, Orwyn and Pella as style
-references, and the walk sheet with Orwyn's sheet as the layout plus the new face, cut by cut48.py. Show prices and picks first.
-
-- **Old Hollis:** walk sheet and face (one mood only). He's in the Prologue, so this is the most visible one.
-- **The Gravecaller:** face, map sprite and foe picture (a recoloured cultist today).
-- **Heather** (Elin's grave) and the two keepsake pictures that Chapter 1's side missions reuse.
+None left (10 Dec): Old Hollis, the Gravecaller (faces, walk sheet, arena strip), the heather and the side missions' own items are
+made and approved (the author: "This is aweosme! Approved"; artifact https://claude.ai/artifact/1BUT1t58xmCct68e2QqsHs). The
+recipe is a script now: art/characters/nbpeople.py.
 
 ## 4. Chapter 1 (the pilot; memory: chapter process)
 

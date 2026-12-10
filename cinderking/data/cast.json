@@ -116,7 +116,9 @@
    "sheet": "assets/people/old-hollis.png",
    "portrait": "assets/portraits/old-hollis",
    "moods": [
-    "calm"
+    "calm",
+    "happy",
+    "worried"
    ],
    "voice": "gpt-audio:fable"
   },
@@ -149,7 +151,9 @@
    "sheet": "assets/people/gravecaller.png",
    "portrait": "assets/portraits/gravecaller",
    "moods": [
-    "cold"
+    "cold",
+    "sneer",
+    "angry"
    ]
   }
  }

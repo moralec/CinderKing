@@ -162,7 +162,7 @@
      "find": {
       "id": "hales-charm",
       "at": "crypt-f1#charm",
-      "sprite": "keepsakes:corn-dolly"
+      "sprite": "keepsakes:hales-charm"
      }
     },
     {
@@ -190,7 +190,7 @@
      "find": {
       "id": "watch-badge-1",
       "at": "catacombs#badge-1",
-      "sprite": "keepsakes:thornreach-penny"
+      "sprite": "keepsakes:watch-badge"
      }
     },
     {
@@ -198,7 +198,7 @@
      "find": {
       "id": "watch-badge-2",
       "at": "catacombs#badge-2",
-      "sprite": "keepsakes:thornreach-penny"
+      "sprite": "keepsakes:watch-badge"
      }
     },
     {
@@ -206,7 +206,7 @@
      "find": {
       "id": "watch-badge-3",
       "at": "catacombs#badge-3",
-      "sprite": "keepsakes:thornreach-penny"
+      "sprite": "keepsakes:watch-badge"
      }
     },
     {
