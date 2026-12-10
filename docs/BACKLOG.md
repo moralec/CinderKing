@@ -3,41 +3,37 @@
 What comes next, in order. Each line says who does it and what it waits on. Standing rules are in CLAUDE.md and memory; the
 author's approvals are quoted in the card overviews, PROVENANCE.md and the play notes. The 30 Nov backlog is in git history.
 
-## Where things stand (10 Dec)
+## Where things stand (10 Dec, evening)
 
-- Branch `prologue-polish` pushed to GitHub 10 Dec at 8611095 (the author: "push the commit"). Ask before each push.
-- Test site https://aoa.ag-insights.co.uk deployed 9 Dec late at a2a8835. cacbd57 (unreachable squares closed) is not on it yet;
-  nothing visible changes, so it can wait for the next deploy. Ask before each deploy.
-- Handheld: cacbd57 installed (backup game.bak-9dec-f); the Ports list shows the box cover (the author's pick).
-- Runner: **stopped** (`localai-coding-sprints`). localAI holds all three GPUs for its big-MoE night, with no end time.
+- `main` on GitHub has everything (PR #1 merged 10 Dec); PR #2 (README: no Prologue motto, three GPUs) waits for the author's
+  merge. `prologue-polish` carries the same README fix locally. Ask before each push.
+- Test site https://aoa.ag-insights.co.uk and the handheld: ce4e8ad (backup game.bak-10dec-c). Ask before each deploy.
 
 ## Done 10 Dec
 
-- **The web version on phones** (logs/2026-12-10.md): touch controls, upright Game Boy layout in Delta GBC colours, fill scaling,
-  loading screen with "Tap to start" (title tune from its start), sounds after the title; the cover starts the place's tune. Deployed
-  at af1ce9d; not pushed. The author: "this is great. We can mark it as done".
+- The web version on phones (touch controls, upright Game Boy layout, loading screen, "Tap to start").
+- The narrator card V2CV landed; chapter covers speak and play their own tune from the moment they appear.
+- Orwyn's shield is off the wall until the lost things are home.
+- Brindlemere's doors: Old Hollis's hut and the beekeeper's cottage are rooms; the barn and the watermill say their locked lines.
+  The ruined chapel's doorway in Thornwood stays shut ("2 Closed").
+- All stand-in art replaced and approved: Old Hollis, the Gravecaller (with his arena strip), the heather, Hale's charm, Mabel's
+  Hesk charm, the Night Watch badge. Hollis and the Gravecaller use their new moods in talk.
+- The wheat look at Brindlemere 44,9 no longer blocks its square.
+- The quest-giver help lines ("Rowan, a hand?") were already in the game since 9 Dec (c048080, card V2HL); the author has heard
+  them.
+- README rewritten.
 
-- **Brindlemere's doors** (the author, 10 Dec: "Lets do 1"): Old Hollis's hut and the beekeeper's cottage are painted rooms with
-  looks (new text in story/drafts/SCENERY.md, to review); the barn and the watermill say their own locked lines.
-- **The ruined chapel's doorway** in Thornwood stays shut (the author, 10 Dec: "2 Closed").
+## 1. Next
 
-## 1. Next session, first
-
-1. **Restart the runner for the narrator card V2CV** (play notes 9 Dec #1), once the GPUs are free (read :9980/gpu-queue/status).
-   V2DC was done by hand (690ad30) and has no DONE marker in localAI's runner. Make sure the runner won't pick V2DC again: the
-   queue entry says `done_by_hand`, but feed_chunks only skips a card with a DONE/SKIPPED marker (bench/q1/runs/CODING-V2DC-*).
-   That folder is localAI's: ask localAI through its inbox, or ask the author. Then start the runner, land V2CV
-   (sprints/v2pipe.sh V2CV v2-cover-voice) and check the suite.
-2. **After V2CV lands:** wire covers.json `voice`/`music` (the clips are already in the game data), listen in the browser, then
-   send the author a clip of the Chapter 1 opening ("At first light...") and of the new damage bar.
-3. Push new work on the author's go (last push 10 Dec, 8611095).
+1. **The author plays the new build** (Chapter 1 complete with its art): expect a new notes round.
+2. **Chapter 2, "The Bell's Maker"**: the beat sheet first, for approval (memory: chapter process; outline in story/CHAPTERS.md).
 
 ## 2. Waiting on the author
 
-- **7 Dec #5: quest-giver voices** ("Rowan, help me"): help lines were made 9 Dec, two takes each. They wait on his words and
-  picks; wiring them is small once picked.
-- **Brindlemere 43-46,9:** walkable on the map; the wheat look at 44,9 is a thing and blocks its square (shown to the author on a
-  map, 10 Dec). Move the look one square up into the field, or make it not solid, if he wants that square open.
+- **New words to read while playing:** the 11 looks in the two new rooms (story/drafts/SCENERY.md), the barn and watermill lines,
+  Orwyn's empty-hook line (story/drafts/ORWYN-HOUSE.md).
+- **PROVENANCE.md's claim** ("every line of code ... local") no longer holds: 18 of 49 engine commits since 27 Nov were made by
+  Claude sessions. Reword it, or route engine changes through cards again.
 
 ## 3. Art still standing in
 
@@ -60,10 +56,16 @@ recipe is a script now: art/characters/nbpeople.py.
 - 7 Dec #8: the arena's red "!" warning design ("8 we can ignore for now").
 - 7 Dec #9: simpler arena backgrounds ("and 9 also").
 
+## 6. Housekeeping (no input needed)
+
+- Clear the stale tests (old battle screen r31/33/34/35/37, data.placed, r54 Fenn tune, r15 door counts, older card tests) and
+  look at r37's page error ("reading 'id'").
+- CREDITS.md still lists Phaser and the old art packs.
+- A sitting picture for Hollis on his bench (the Prologue's 6 compiler gaps include pose "sit").
+- Rowan's head overlaps the work table in the beekeeper's cottage.
+
 ## 6. Known gaps to keep in mind
 
 - The kie.ai key refuses this machine (its IP list). Image work goes through OpenRouter (art/machine/paint_room.py `call`).
-- The Prologue compiles with 6 gaps: pose "sit" has no picture in cast.json. These are old and harmless, but worth a picture
-  some day.
 - The shop test `ui.shop.buy` showed as "waiting" in the last run; story.play.P (which talks across both counters) passed.
   Run the shop tests once after the closed counter rows.
