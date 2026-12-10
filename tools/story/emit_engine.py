@@ -1025,7 +1025,7 @@ class Emitter:
                 cur = None
             if not cur:
                 continue
-            m = re.match(r"^- (in|ask|attach|when|sets|hero|gets|leave|after|takes|gives|quest|opens):\s*(.+)$", ln)
+            m = re.match(r"^- (in|ask|attach|when|sets|hero|gets|leave|after|takes|gives|quest|opens|mood):\s*(.+)$", ln)
             if m:
                 cur[m.group(1)] = m.group(2).strip()
             elif ln.startswith("> "):
@@ -1034,7 +1034,7 @@ class Emitter:
                 # a field this reader does not know would be passed over without a word (the hero's line is `- hero:`)
                 self.errors.append(f"talks: {tf['file']}, line {no}, section \"{cur['kind']} {cur['who']} {cur['id']}\": the field "
                                    f"`{ln.split(':')[0]}:` is not one this file has (in, ask, attach, when, sets, hero, gets, leave, "
-                                   f"after, takes, gives, quest, opens); the hero's own line is `- hero: <mood> | <words>`")
+                                   f"after, takes, gives, quest, opens, mood); the hero's own line is `- hero: <mood> | <words>`")
         th = self.st.get("thoughts") or {"who": self.hero, "mood": "calm"}
         def person(w, P):
             pid = w if w in talks else next((k for k in talks if k.startswith(w + "-")), None)
@@ -1118,6 +1118,8 @@ class Emitter:
             self.new.append((f"talks.{pid}.{sec['id']}.say", sec["ask"]))
             if sec.get("when"):
                 r["when"] = conds(sec["when"])
+            if sec.get("mood"):       # the speaker's face for this answer (10 Dec: Hollis's and the Gravecaller's new moods)
+                r["mood"] = sec["mood"]
             if sec.get("opens"):
                 # a reply that opens a screen (29 Nov: "I'd like to buy" / "I'd like to sell"): asked any number of times; the talk ends
                 kind, *rest = sec["opens"].split()
@@ -1990,7 +1992,10 @@ class Emitter:
                     self.new.append((f"things.{tid}.says[{len(says)}].pages[{i}]", t))
                 e["pages"] = [{"text": t} for t in sets[c]]
                 says.append(e)
-            out.append({"id": tid, "at": self.at(at, f"{key}.{tid}.at"), "says": says})
+            th = {"id": tid, "at": self.at(at, f"{key}.{tid}.at"), "says": says}
+            if tid in (sg.get("open") or []):     # a look Rowan can walk over (10 Dec: the wheat under the tree, 44,9)
+                th["solid"] = False
+            out.append(th)
         for tid, pic in (sg.get("pictures") or {}).items():
             th = {"id": tid, "at": self.at(pic.get("at"), f"{key}.pictures.{tid}.at"), "sprite": pic.get("sprite"),
                   "show": pic.get("show"), "says": []}

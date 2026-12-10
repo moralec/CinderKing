@@ -1187,6 +1187,7 @@
        "Paid for their bread with pennies like this one. Some of that bread was never paid for at all, mind. Keep it. Mabel will give you a couple of coins for it, the old magpie."
       ],
       "when": "has:thornreach-penny",
+      "mood": "happy",
       "once": true,
       "id": "old-hollis.penny",
       "do": [
@@ -1208,6 +1209,7 @@
        "has:carved-knight",
        "stage:pellas-knight:1"
       ],
+      "mood": "worried",
       "once": true,
       "id": "old-hollis.knight",
       "do": [
@@ -1222,6 +1224,7 @@
      },
      {
       "say": "Sit down",
+      "mood": "happy",
       "pages": [
        "Three hundred years ago, give or take a winter, there was a kingdom called Thornreach, and a dragon called the Cinder King, and the dragon ate the kingdom in a night. You know that bit. Everyone knows that bit.",
        "What they don't know is Sir Cador.",
@@ -1274,6 +1277,7 @@
        "Paid for their bread with pennies like this one. Some of that bread was never paid for at all, mind. Keep it. Mabel will give you a couple of coins for it, the old magpie."
       ],
       "when": "has:thornreach-penny",
+      "mood": "happy",
       "once": true,
       "id": "old-hollis.penny",
       "do": [
@@ -1295,6 +1299,7 @@
        "has:carved-knight",
        "stage:pellas-knight:1"
       ],
+      "mood": "worried",
       "once": true,
       "id": "old-hollis.knight",
       "do": [
@@ -1309,6 +1314,7 @@
      },
      {
       "say": "Sit down",
+      "mood": "happy",
       "pages": [
        "Three hundred years ago, give or take a winter, there was a kingdom called Thornreach, and a dragon called the Cinder King, and the dragon ate the kingdom in a night. You know that bit. Everyone knows that bit.",
        "What they don't know is Sir Cador.",
@@ -1348,6 +1354,7 @@
      "not:morning",
      "not:stage:lost-things:1-3"
     ],
+    "mood": "happy",
     "greet": [
      "Back again? Most folk can't sit through it once."
     ],
@@ -1359,6 +1366,7 @@
        "Paid for their bread with pennies like this one. Some of that bread was never paid for at all, mind. Keep it. Mabel will give you a couple of coins for it, the old magpie."
       ],
       "when": "has:thornreach-penny",
+      "mood": "happy",
       "once": true,
       "id": "old-hollis.penny",
       "do": [
@@ -1380,6 +1388,7 @@
        "has:carved-knight",
        "stage:pellas-knight:1"
       ],
+      "mood": "worried",
       "once": true,
       "id": "old-hollis.knight",
       "do": [
@@ -3460,7 +3469,8 @@
       }
      ]
     }
-   ]
+   ],
+   "solid": false
   },
   {
    "id": "wheat-west",

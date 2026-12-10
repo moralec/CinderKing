@@ -2477,11 +2477,17 @@
     },
     {
      "say": [
-      "A village boy. The Choir sends its regards to Thornwood.",
+      "A village boy. The Choir sends its regards to Thornwood."
+     ],
+     "who": "gravecaller",
+     "mood": "sneer"
+    },
+    {
+     "say": [
       "They are not yours to bury. They never were. Kneel with them, or lie down."
      ],
      "who": "gravecaller",
-     "mood": "cold"
+     "mood": "angry"
     }
    ]
   }

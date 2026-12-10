@@ -96,6 +96,7 @@
        "replies": [
         {
          "say": "Sit down",
+         "mood": "happy",
          "leave": true,
          "skip": true,
          "pages": [
@@ -137,6 +138,7 @@
         "not:morning",
         "not:stage:lost-things:1-3"
        ],
+       "mood": "happy",
        "greet": [
         "Back again? Most folk can't sit through it once."
        ],
@@ -323,6 +325,7 @@
        "replies": [
         {
          "say": "Sit down",
+         "mood": "happy",
          "leave": true,
          "skip": true,
          "pages": [
@@ -1592,6 +1595,7 @@
   },
   "scenery": {
    "//": "the village's things to look at (the author, 28 Nov: \"the well, the fields, etc ... Same exactly as the signposts\"): read like the signs, from the drafts file",
+   "open": ["wheat-north"],
    "file": "story/drafts/SCENERY.md",
    "at": {
     "well": "brindlemere#well",
