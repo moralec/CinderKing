@@ -1644,6 +1644,10 @@
     "orwyn-stack": "orwyn-house#stack",
     "orwyn-stove": "orwyn-house#stove"
    },
+   "pictures": {
+    "//": "the author, 10 Dec: \"The shield of the old man should be absent before you complete the mission\": cut out of the room's painting (assets/maps/orwyn-shield.png, 48 x 32 from 80,16), back on its hook once the lost things are home",
+    "orwyn-shield-hung": {"at": "orwyn-house#shield-hook", "sprite": "maps:orwyn-shield", "show": "done:lost-things", "solid": false}
+   },
    "shelves": {
     "orwyn-shelf-west": [
      "orwyn-house#shelf-west",

@@ -2903,6 +2903,18 @@
    "at": "orwyn-house#shield",
    "says": [
     {
+     "when": "not:done:lost-things",
+     "do": [
+      {
+       "say": [
+        "An empty hook over the desk, and a paler ring on the wall where Orwyn's oak shield always hangs."
+       ],
+       "who": "rowan",
+       "mood": "calm"
+      }
+     ]
+    },
+    {
      "do": [
       {
        "say": [
@@ -3037,6 +3049,14 @@
      ]
     }
    ]
+  },
+  {
+   "id": "orwyn-shield-hung",
+   "at": "orwyn-house#shield-hook",
+   "sprite": "maps:orwyn-shield",
+   "show": "done:lost-things",
+   "says": [],
+   "solid": false
   },
   {
    "id": "chapel-altar",

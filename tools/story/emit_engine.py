@@ -1948,7 +1948,10 @@ class Emitter:
 
     def signs(self, key="signs"):
         """the setup's "signs" (or "looks"): one thing per sign, {id, at, says: [{pages: [{text}]}]}, its pages the `> ` lines under
-        `## <id>` of the drafts file (new text: listed for the author). Lines under any other heading belong to no thing."""
+        `## <id>` of the drafts file (new text: listed for the author). Lines under any other heading belong to no thing.
+        `## <id> when <cond>` (10 Dec, Orwyn's shield: an empty hook until the shield is back) gives the sign a page set said while
+        <cond> holds; those go first, in file order, and the plain `## <id>` is said otherwise. The setup's "pictures"
+        ({<thing id>: {at, sprite, show, solid}}) are things that are only a picture: drawn while `show` holds, nothing to say."""
         sg = self.st.get(key)
         if not sg:
             return []
@@ -1959,20 +1962,20 @@ class Emitter:
         except FileNotFoundError:
             self.errors.append(f"{key}: {sg['file']} does not exist")
             return []
-        words, cur = {}, None
+        words, cur = {}, None          # id -> {cond or None: [pages]}, conds in file order
         for ln in lines:
-            m = re.match(r"^##\s+([a-z0-9-]+)\s*$", ln)
+            m = re.match(r"^##\s+([a-z0-9-]+)(?:\s+when\s+(\S+))?\s*$", ln)
             if m:
-                cur = m.group(1)
-                words.setdefault(cur, [])
+                cur = (m.group(1), m.group(2))
+                words.setdefault(cur[0], {}).setdefault(cur[1], [])
             elif ln.startswith("#"):
                 cur = None
             elif cur and ln.startswith("> ") and ln[2:].strip():
-                words[cur].append(ln[2:].strip())
+                words[cur[0]][cur[1]].append(ln[2:].strip())
         out = []
         for tid, at in sg["at"].items():
-            pages = words.get(tid) or []
-            if not pages:
+            sets = {c: p for c, p in (words.get(tid) or {}).items() if p}
+            if None not in sets:
                 self.errors.append(f"{key}.{tid}: {sg['file']} has no `## {tid}` with `> ` lines")
                 continue
             mid, spot = at.split("#")
@@ -1980,9 +1983,23 @@ class Emitter:
                 # the spot comes with the map (card V2SG step 810 adds it to the installed .tmj): until then no sign, not an error
                 self.gaps.append(f"{key}.{tid}: the map {mid} has no spot \"{spot}\" yet (card V2SG step 810): the sign is not written")
                 continue
-            for i, t in enumerate(pages):
-                self.new.append((f"things.{tid}.says[0].pages[{i}]", t))
-            out.append({"id": tid, "at": self.at(at, f"{key}.{tid}.at"), "says": [{"pages": [{"text": t} for t in pages]}]})
+            says = []
+            for c in [c for c in sets if c is not None] + [None]:
+                e = {"when": c} if c is not None else {}
+                for i, t in enumerate(sets[c]):
+                    self.new.append((f"things.{tid}.says[{len(says)}].pages[{i}]", t))
+                e["pages"] = [{"text": t} for t in sets[c]]
+                says.append(e)
+            out.append({"id": tid, "at": self.at(at, f"{key}.{tid}.at"), "says": says})
+        for tid, pic in (sg.get("pictures") or {}).items():
+            th = {"id": tid, "at": self.at(pic.get("at"), f"{key}.pictures.{tid}.at"), "sprite": pic.get("sprite"),
+                  "show": pic.get("show"), "says": []}
+            if "solid" in pic:
+                th["solid"] = pic["solid"]
+            if not th["sprite"] or not th["show"]:
+                self.errors.append(f"{key}.pictures.{tid}: needs `sprite` and `show`")
+                continue
+            out.append(th)
         for tid in words:
             if tid not in sg["at"] and not (sg.get("candles") and tid.startswith(str(sg["candles"].get("id")) + "-")):
                 self.warnings.append(f"{key}: {sg['file']} has a sign `{tid}` the setup places nowhere: not written")

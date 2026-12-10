@@ -6,7 +6,7 @@
 - Map exports: brass-kettle: data/maps/brass-kettle.tmj; brindlemere: data/maps/brindlemere.tmj; catacombs: data/maps/catacombs.tmj; chapel: data/maps/chapel.tmj; crypt-f1: data/maps/crypt-f1.tmj; crypt-f2: data/maps/crypt-f2.tmj; fenn-store: data/maps/fenn-store.tmj; hale-hut: data/maps/hale-hut.tmj; kettle-cellar: data/maps/kettle-cellar.tmj; maren-cottage: data/maps/maren-cottage.tmj; orwyn-house: data/maps/orwyn-house.tmj; rowan-house: data/maps/rowan-house.tmj; thornwood: data/maps/thornwood.tmj; tobin-lodge: data/maps/tobin-lodge.tmj
 - Outputs: `P.json` (the pack, A4), `items.P.json` (the chapter's new items, A5)
 
-**Result: emitted.** flags 72, start 4, places 9, talks 5, things 61, scenes 2, triggers 13, quests 4, journal 20, gates 6, locks 1, doors 1, lights 4, sounds 10, spoken 5, patches 1, encounters 1, texts 8; books 8, chapters 61; 1116 player strings, every one a quote (of the script or story/BOOKS.md, story/drafts/BOOK-1-childs-history.md, story/drafts/BOOK-2-wardens-book.md, story/TALES.md, story/drafts/BOOK-3-hearth-book.md, story/drafts/BOOK-4-night-watch-of-highmarrow.md, story/drafts/BOOK-5-herbs-of-the-greenway.md, story/drafts/BOOK-6-charts-of-the-wreckers-coast.md, story/drafts/BOOK-7-grammar-of-the-dwarven-tongue.md, story/drafts/BOOK-8-brindlemere-rolls.md, story/drafts/FROM-THE-OLD-GAME.md, story/drafts/PLAYTHROUGH-FIXES.md, story/drafts/NARRATION-TO-THOUGHTS.md, story/drafts/KEEPSAKES-V2.md) or declared new.
+**Result: emitted.** flags 72, start 4, places 9, talks 5, things 62, scenes 2, triggers 13, quests 4, journal 20, gates 6, locks 1, doors 1, lights 4, sounds 10, spoken 5, patches 1, encounters 1, texts 8; books 8, chapters 61; 1117 player strings, every one a quote (of the script or story/BOOKS.md, story/drafts/BOOK-1-childs-history.md, story/drafts/BOOK-2-wardens-book.md, story/TALES.md, story/drafts/BOOK-3-hearth-book.md, story/drafts/BOOK-4-night-watch-of-highmarrow.md, story/drafts/BOOK-5-herbs-of-the-greenway.md, story/drafts/BOOK-6-charts-of-the-wreckers-coast.md, story/drafts/BOOK-7-grammar-of-the-dwarven-tongue.md, story/drafts/BOOK-8-brindlemere-rolls.md, story/drafts/FROM-THE-OLD-GAME.md, story/drafts/PLAYTHROUGH-FIXES.md, story/drafts/NARRATION-TO-THOUGHTS.md, story/drafts/KEEPSAKES-V2.md) or declared new.
 
 ## Errors
 
@@ -82,7 +82,7 @@
 - people.pella-thrushcombe.talk[5](no when).replies[2](Seen anything of Orwyn's?).pages[0]: by the old game's box it fits only without the face: "A little bottle? There was something glinting in the grass across the road this morning. North side."
 - people.orwyn.talk[2](active:lost-things).replies[2](Hollis told me about the dragon).pages[0]: by the old game's box it fits only without the face: "Hollis and his dragon. Every child in Brindlemere's had that one. I'll tell you a thing he gets wrong, though. Sir Cador? My grandmother always said the champion was a woman. And that she came through here once, on her way south."
 - talks.pella-thrushcombe[12].replies[2].then.pages[0]: by the old game's box it fits only without the face: "Across the road, north side. In the grass. Honestly, Rowan."
-- things[60].says[0].do[0].say[0]: by the old game's box it fits only without the face: "Notices, pinned three deep. HARVEST HOME at the chapel, first dawn after the wheat is in: bring a dish, bring a bench. LOST: a brown goose called Duchess; ask at the Kettle. HONEY at the beekeeper's door. Knock gently."
+- things[61].says[0].do[0].say[0]: by the old game's box it fits only without the face: "Notices, pinned three deep. HARVEST HOME at the chapel, first dawn after the wheat is in: bring a dish, bring a bench. LOST: a brown goose called Duchess; ask at the Kettle. HONEY at the beekeeper's door. Knock gently."
 
 ## New text (for the author)
 
@@ -141,7 +141,8 @@
 - things.ks-candle-stub.says[0].pages[0]: "The stub of a beeswax dawn candle. Its place is the chapel's candle rack, lit for someone on the road."
 - things.ks-candle-stub.loot.title: "THE HONEY JAR"
 - things.ks-candle-stub.teach: "Barrels, crates and chests often hold things. Search them with [A]."
-- things.orwyn-shield.says[0].pages[0]: "Orwyn's old oak shield, back on its hook. Highmarrow's watch mark is still on the rim, under the dents."
+- things.orwyn-shield.says[0].pages[0]: "An empty hook over the desk, and a paler ring on the wall where Orwyn's oak shield always hangs."
+- things.orwyn-shield.says[1].pages[0]: "Orwyn's old oak shield, back on its hook. Highmarrow's watch mark is still on the rim, under the dents."
 - things.orwyn-desk.says[0].pages[0]: "An open book, and a page of notes in Orwyn's square hand beside it."
 - things.orwyn-desk.says[0].pages[1]: "Two letters with red seals, one stamped with a little lantern. I don't read other people's letters. Probably."
 - things.orwyn-charts.says[0].pages[0]: "Sea charts weighed down with stones, a brass compass on top."
