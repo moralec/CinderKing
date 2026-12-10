@@ -59,11 +59,12 @@ function faceOf(dx, dy) {
  * @param {{room: {w: number, h: number, wall: number, hero: number[], foe: number[]},
  *   hero: {hp: number, maxHp: number, ac: number, attack: number, damage: string, moves: {speed: number, reach: number, swing: number, round: number, strike?: number}},
  *   foe: {hp: number, ac: number, attacks: Array<{bonus: number, damage: string}>, moves: {speed: number, reach: number, enter: number, tell: number, recover: number, round: number, bold: number, chase?: boolean, overreach?: number}},
- *   dice: {int: Function, roll: Function, next: Function}, boss?: boolean, flee?: number, space?: number, hold?: number,
+ *   dice: {int: Function, roll: Function, next: Function}, boss?: boolean, flee?: number, space?: number, hold?: number, settle?: number,
  *   dodge?: {px: number, time: number, wait?: number}}} o
  *   dodge: the roll (addendum F): pixels moved over seconds, then seconds before the next roll (left out, 0); left out, Y does nothing.
  *   space: the least distance between the two bodies' centres, in pixels (addendum B); left out, BODY.
  *   hold: the steps a roll holds the fight still, a whole number, at least HOLD (addendum D); left out, HOLD.
+ *   settle: the steps after a hit in which the fight moves but nobody starts an attack (the dice tray's damage dice); left out, 0.
  */
 export function newArena(o) {
   const room = o && o.room;
@@ -92,6 +93,10 @@ export function newArena(o) {
   if (!Number.isFinite(flee) || flee < 0 || flee > 1) throw new Error('bad flee: ' + JSON.stringify(flee));
   const space = o.space === undefined ? BODY : o.space;
   if (!Number.isFinite(space) || space < BODY) throw new Error('bad space: ' + JSON.stringify(o.space));
+  // settle (10 Dec, the dice tray: "while it says hit or miss, the other dice roll and then is the result"): steps after a hit
+  // lands in which the fight moves (the swing ends, the knockback, Rowan walks) but nobody starts an attack; left out, 0
+  const settle = o.settle === undefined ? 0 : o.settle;
+  if (!Number.isInteger(settle) || settle < 0) throw new Error('bad settle: ' + JSON.stringify(o.settle));
   // the hold (addendum D): a whole number of steps, at least HOLD; left out, HOLD
   const hold = o.hold === undefined ? HOLD : o.hold;
   if (!Number.isInteger(hold) || hold < HOLD) throw new Error('bad hold: ' + JSON.stringify(o.hold));
@@ -114,12 +119,12 @@ export function newArena(o) {
     x: fp.x, y: fp.y, state: 'enter', hp: F.hp, maxHp: F.hp, ac: F.ac, attack: { bonus: atk.bonus, damage: atk.damage },
     moves: { ...F.moves, reach, chase: !!F.moves.chase, overreach: F.moves.overreach || 0 }, round: 0, left: ticks(F.moves.enter), bold: false, blink: 0, push: null
   };
-  return { room: { ...room }, hero, foe, dice, boss: !!o.boss, flee, space, holdLen: hold, dodge, steps: 0, hold: 0, quiet: 0, pending: null, over: null };
+  return { room: { ...room }, hero, foe, dice, boss: !!o.boss, flee, space, holdLen: hold, settleLen: settle, settle: 0, dodge, steps: 0, hold: 0, quiet: 0, pending: null, over: null };
 }
 
 /** Whether the B menu may open now: not during a foe's tell, a hold, Rowan's swing or drink, or after the end. */
 export function canPause(a) {
-  return a.over === null && a.hold === 0 && a.foe.state !== 'tell' && a.hero.state === 'free';
+  return a.over === null && a.hold === 0 && a.settle === 0 && a.foe.state !== 'tell' && a.hero.state === 'free';
 }
 
 function roll(a, by, ev) {
@@ -289,11 +294,14 @@ export function step(a, keys) {
   const ev = [];
   a.steps++;
   if (a.hold > 0) {
-    if (--a.hold === 0) land(a, ev);
+    if (--a.hold === 0) { if (a.pending.hit) a.settle = a.settleLen; land(a, ev); }
     return ev;
   }
-  heroStep(a, keys, ev);
-  if (a.hold === 0 && a.over === null) foeStep(a, ev);
+  // settling after a hit: Rowan may walk and his swing ends, but he starts nothing (no A, Y, drink or run); the foe waits
+  const settling = a.settle > 0;
+  if (settling) a.settle--;
+  heroStep(a, settling ? { dx: keys.dx, dy: keys.dy } : keys, ev);
+  if (a.hold === 0 && a.over === null && !settling) foeStep(a, ev);
   drift(a.hero, a.room);
   drift(a.foe, a.room);
   a.quiet++;

@@ -521,6 +521,7 @@ function _checkArena(game, battle, battlePath, backdrops, backdropsPath) {
     }
     // the roll's hold (addendum D): seconds, at least HOLD's 0.32 and at most 3
     if (A.hold !== undefined) num(A.hold, battlePath, 'arena.hold', 0.32, 6, 'must be a number of seconds from 0.32 to 6');   // 6: the dice tray's freeze (10 Dec)
+    if (A.settle !== undefined) num(A.settle, battlePath, 'arena.settle', 0, 6, 'must be a number of seconds from 0 to 6');   // after a hit: the damage dice (10 Dec)
     if (A.space !== undefined && (num(A.space, battlePath, 'arena.space', 12, Infinity, 'must be a number of pixels, at least 12') >= heroReach)) {
       throw bad(battlePath, 'arena.space', A.space, `must be less than the hero's reach (${heroReach}), so the hero can reach a foe that has come up to him`);
     }

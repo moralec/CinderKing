@@ -4,7 +4,8 @@
 //    string rolled one by one). 2. layouts.arena.tray: the plaque, "needs N+", the d20 at rest with its number, the word, the damage
 //    dice and the total, in the roller's colour (Rowan's tray.colours.hero; a beast's tray.colours.types.beast). 3. after the fight
 //    is won, the "-N" still fades (update() with the fight over). 4. the content check names a bad tray.
-//    1b. arena.hero.strike (10/12 review, "freezing AFTER the hit"): Rowan's roll mid-swing, so the freeze comes before the blow.
+//    1b. arena.hero.strike (10/12 review, "freezing AFTER the hit"): Rowan's roll mid-swing, so the freeze comes before the blow;
+//    settle: after a hit the fight moves on but no attack starts while the damage dice roll; the "-N" waits for their total.
 import path from 'node:path'; import fs from 'node:fs'; import os from 'node:os'; import { pathToFileURL } from 'node:url';
 const CARDS = process.env.CINDER_CARDS || '/home/moralec/Work/CinderKing/sprints/cards';
 const GAME = process.env.CINDER_GAME || '/home/moralec/Work/CinderKing/cinderking';
@@ -52,6 +53,22 @@ try {
     must(at === 15 && a.hero.state === 'free', `strike left out: the roll as the swing ends (got ${at}, ${a.hero.state})`);
     let bad = null; try { make(1.5); } catch (x) { bad = x; }
     must(bad && /strike/.test(bad.message), 'a strike above 1 is refused');
+    // settle (10 Dec, later: "then it's hit or miss and the animation continues; while it says hit or miss, the other dice roll and
+    // then is the result"): after a hit lands the fight moves for settle steps but nobody starts an attack; a miss has none
+    const mk2 = (attack, settle) => AR.newArena({ room: { w: 200, h: 100, wall: 4, hero: [80, 50], foe: [100, 50] }, hold: 30, settle,
+      hero: { hp: 10, maxHp: 10, ac: 30, attack, damage: '1d6', moves: { speed: 60, reach: 30, swing: 0.25, round: 0.1, strike: 0.4 } },
+      foe: { hp: 50, ac: 10, attacks: [{ bonus: 1, damage: '1d4' }], moves: { speed: 0, reach: 30, enter: 0.05, tell: 0.1, recover: 0.1, round: 0.2, bold: 100 } },
+      dice: makeRng(3) });
+    let b = mk2(40, 90); when(b); for (let i = 0; i < 30; i++) AR.step(b, {});
+    must(b.settle === 90 && b.foe.hp < 50, `a hit lands and the settle starts (got settle ${b.settle}, foe hp ${b.foe.hp})`);
+    let started = []; for (let i = 0; i < 89; i++) started.push(...AR.step(b, { a: true }).filter((e) => ['swing', 'short', 'roll', 'tell'].includes(e.kind)).map((e) => e.kind));
+    must(started.length === 0 && b.settle === 1 && !AR.canPause(b), `while it settles nobody starts an attack, and no pause (got ${J(started)}, settle ${b.settle})`);
+    AR.step(b, {}); const ev2 = AR.step(b, { a: true });
+    must(b.settle === 0 && ev2.some((e) => e.kind === 'swing'), `once settled Rowan swings again (got ${J(ev2.map((e) => e.kind))})`);
+    b = mk2(-40, 90); when(b); for (let i = 0; i < 30; i++) AR.step(b, {});
+    must(b.settle === 0, `a miss has no settle (got ${b.settle})`);
+    bad = null; try { mk2(0, -1); } catch (x) { bad = x; }
+    must(bad && /settle/.test(bad.message), 'a settle below 0 is refused');
   }
   // 2. the tray on the arena cards' stage
   const { F, stage, spec } = await import(pathToFileURL(path.join(pick('v2-arena-words/tests'), '_stage.mjs')).href);
@@ -133,7 +150,11 @@ try {
     }
     must(ar.view() && ar.view().over === 'won', 'set-up: Rowan wins on the frames');
     const minus = () => live(e).filter((t) => /^-\d+$/.test(t.str)).length;
-    must(minus() > 0, 'set-up: the "-9" is on the screen when the fight ends');
+    // (10 Dec, later: the fight goes on at the word, the damage dice roll after it, "and then is the result") the "-9" waits for
+    // the tray's total, which the frames go on drawing with the fight over; the fight's end waits for it too
+    must(minus() === 0 && ar.view().tray && ar.view().tray.held, `at the blow the "-9" waits for the damage dice (got ${minus()} on screen, tray ${J(ar.view().tray)})`);
+    let k = 0; for (; k < 400 && minus() === 0; k++) { ar.update(1000 / 60); await flush(); }
+    must(minus() > 0 && ar.view().tray.total, `the "-9" comes with the tray's total (after ${k} frames)`);
     for (let i = 0; i < 90; i++) { ar.update(1000 / 60); await flush(); }
     must(minus() === 0, `1.5 s later it has faded though the fight no longer steps (got ${minus()} left)`);
     ar.close();

@@ -62,6 +62,8 @@ export function arenaInput(content, spec, hero) {
   if (A.space !== undefined) input.space = A.space;
   // the roll's hold (addendum D): battle.json arena.hold, seconds, as steps; never shorter than the rules' own HOLD
   if (A.hold !== undefined) input.hold = Math.max(HOLD, Math.round(A.hold * 60));
+  // the settle after a hit (battle.json arena.settle, seconds; the dice tray's damage dice roll in it): as steps
+  if (A.settle !== undefined) input.settle = Math.round(A.settle * 60);
   // the dodge roll (addendum F): battle.json arena.dodge {px, time, wait}; left out, Y does nothing
   if (A.dodge !== undefined) input.dodge = { ...A.dodge };
   else if (mine) input.dodge = { ...mine.dodge };
@@ -415,8 +417,10 @@ export function createArena(engine) {
     units += Math.round(ms * 60000);
     for (let n = 0; n < MAX_STEPS && units >= STEP_UNITS; n++) {
       units -= STEP_UNITS;
+      if (tray) drawTray();
       if (floats.length || drops.length || word) { if (word) drawWord(); fadeAll(); }
       drawBars();
+      if (a.over && done && !trayBusy()) { trayHurt(); const d = done; done = null; d(a.over); }
     }
     if (units >= STEP_UNITS) units %= STEP_UNITS;
   }
@@ -462,7 +466,8 @@ export function createArena(engine) {
     const ev = step(a, keys);
     for (const e of ev) told(e);
     draw();
-    if (a.over && done) { const d = done; done = null; d(a.over); }
+    // the fight's end waits for the tray's total (frames only; a test stepping by hand gets it at once)
+    if (a.over && done && (manual || !trayBusy())) { trayHurt(); const d = done; done = null; d(a.over); }
     return ev;
   }
 
@@ -482,7 +487,13 @@ export function createArena(engine) {
     drops.push({ spot, parts: bigText(text, x, y, ink, k), left: life, life });
   }
 
-  function told(e) {
+  /** A tray roll that hit and has not shown its total yet (10/12 review, later: "first die roll, then it's hit or miss and the
+   *  animation continues; while it says hit or miss, the other dice roll and then is the result"). */
+  const trayBusy = () => !!(tray && tray.e.hit && !tray.hs.total);
+  /** The hurt held back for the tray's total (the bar, the "-N", the flash), now. */
+  function trayHurt() { if (tray && tray.hurt) { const x = tray.hurt; tray.hurt = null; told(x, true); } }
+
+  function told(e, now) {
     if (e.kind === 'roll') {
       lastRoll = e;
       log.push(`${e.by} d20 ${e.d20} ${e.crit ? 'crit' : e.hit ? 'hit' : 'miss'}${e.hit ? ' ' + e.dmg : ''}`);
@@ -495,6 +506,7 @@ export function createArena(engine) {
         // the tray: who rolls, the number to reach (the AC less the bonus: "needs N+", THAC0's spirit), then the d20, the word and
         // the damage dice; it stays until the next roll
         const bonus = e.by === 'hero' ? a.hero.attack : a.foe.attack.bonus, ac = e.by === 'hero' ? a.foe.ac : a.hero.ac;
+        trayHurt();   // a new roll before the last one's total: its hurt shows now
         clearTray();
         tray = { e, t: 0, foe: e.by === 'foe', name: (e.by === 'hero' ? cast.hero.name : foeName).toUpperCase(),
           need: Math.max(2, Math.min(20, ac - bonus)), colour: e.by === 'hero' ? trayColour.hero : trayColour.foe, said, hs: {}, dmg: [] };
@@ -513,6 +525,8 @@ export function createArena(engine) {
         lunge.foe = { dx: (a.hero.x - a.foe.x) / d, dy: (a.hero.y - a.foe.y) / d, px: Math.max(L.lunge, d - a.space), i: 0, n: HOLD - SHOW };
       }
     } else if (e.kind === 'hurt') {
+      // with the tray the fight goes on at the word, and the hurt side's bar and number wait for the damage dice's total
+      if (!now && trayBusy() && e.who === (tray.e.by === 'hero' ? 'foe' : 'hero')) { tray.hurt = e; return; }
       const on = e.who === 'hero' ? a.hero : a.foe;
       const spotDmg = L.dmg && L.panels && L.panels[e.who] && L.panels[e.who].dmg;
       // play notes 9 Dec, the author's pick "Both": with dmg.bar the number sits under the lost part of the hurt side's bar (3 px
@@ -789,6 +803,7 @@ export function createArena(engine) {
     if (R.t >= all && !R.hs.total) {
       const p = R.e.plus, str = F.length === 0 ? '= ' + R.e.dmg : (p ? (p > 0 ? '+' : '-') + Math.abs(p) + ' ' : '') + '= ' + R.e.dmg;
       R.hs.total = engine.text.write(L.layer, T2.dmg[0] + F.length * T2.step + 2, T2.word[1], str, { ink: I.text });
+      trayHurt();
     }
   }
 
@@ -986,7 +1001,8 @@ export function createArena(engine) {
     const side = (s) => ({ x: s.x, y: s.y, hp: s.hp, maxHp: s.maxHp, state: s.state });
     return { steps: a.steps, hold: a.hold, over: a.over, canPause: canPause(a), boss: a.boss, menu: !!menu, help: helping,
       bar: menu && menu.bar ? { index: menu.bar.index, ids: [...menu.bar.ids] } : null,
-      hero: { ...side(a.hero), face: a.hero.face }, foe: { ...side(a.foe), bold: a.foe.bold }, log: [...log], lastRoll };
+      hero: { ...side(a.hero), face: a.hero.face }, foe: { ...side(a.foe), bold: a.foe.bold }, log: [...log], lastRoll,
+      shown: { ...shown }, tray: tray ? { t: tray.t, by: tray.e.by, word: !!tray.hs.word, total: !!tray.hs.total, held: !!tray.hurt } : null };
   }
 
   /** A test set-up (hook.js actions.winBattle, through systems/battle.js win()): the foe falls at once and the fight ends 'won'.

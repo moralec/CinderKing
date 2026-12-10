@@ -19,6 +19,9 @@ after a few seconds".
 * `core/arena.js`, moves.strike (the author, 10 Dec: "it's freezing AFTER the hit, not before"): Rowan's roll falls that part
   of the way into his swing (left out, 1: its end), so the hold catches him mid-swing and the rest of the swing plays after it;
   `core/content.js` checks battle.json arena.hero.strike (more than 0, at most 1).
+* `core/arena.js`, settle (the author, 10 Dec: "first die roll, then it's hit or miss and the animation continues; while it says
+  hit or miss, the other dice roll and then is the result"): after a hit lands, settle steps in which the fight moves but nobody
+  starts an attack; `systems/arena.js` holds the hurt side's bar and "-N" for the tray's total, and the fight's end waits for it.
 * `core/content.js`: the tray's check; `picture_at` may be negative (the scene lifted over the tray); texts battle.needs and tray.
 
 **Test:** `node plans/v2-dice-tray/tests/step-1002.mjs`
@@ -27,19 +30,27 @@ after a few seconds".
 
 ```diff
 diff --git c/engine/core/arena.js w/engine/core/arena.js
-index 4ee617f..9261772 100644
+index 4ee617f..222a668 100644
 --- c/engine/core/arena.js
 +++ w/engine/core/arena.js
-@@ -57,7 +57,7 @@ function faceOf(dx, dy) {
+@@ -57,13 +57,14 @@ function faceOf(dx, dy) {
  /**
   * A new arena.
   * @param {{room: {w: number, h: number, wall: number, hero: number[], foe: number[]},
 - *   hero: {hp: number, maxHp: number, ac: number, attack: number, damage: string, moves: {speed: number, reach: number, swing: number, round: number}},
 + *   hero: {hp: number, maxHp: number, ac: number, attack: number, damage: string, moves: {speed: number, reach: number, swing: number, round: number, strike?: number}},
   *   foe: {hp: number, ac: number, attacks: Array<{bonus: number, damage: string}>, moves: {speed: number, reach: number, enter: number, tell: number, recover: number, round: number, bold: number, chase?: boolean, overreach?: number}},
-  *   dice: {int: Function, roll: Function, next: Function}, boss?: boolean, flee?: number, space?: number, hold?: number,
+- *   dice: {int: Function, roll: Function, next: Function}, boss?: boolean, flee?: number, space?: number, hold?: number,
++ *   dice: {int: Function, roll: Function, next: Function}, boss?: boolean, flee?: number, space?: number, hold?: number, settle?: number,
   *   dodge?: {px: number, time: number, wait?: number}}} o
-@@ -75,6 +75,7 @@ export function newArena(o) {
+  *   dodge: the roll (addendum F): pixels moved over seconds, then seconds before the next roll (left out, 0); left out, Y does nothing.
+  *   space: the least distance between the two bodies' centres, in pixels (addendum B); left out, BODY.
+  *   hold: the steps a roll holds the fight still, a whole number, at least HOLD (addendum D); left out, HOLD.
++ *   settle: the steps after a hit in which the fight moves but nobody starts an attack (the dice tray's damage dice); left out, 0.
+  */
+ export function newArena(o) {
+   const room = o && o.room;
+@@ -75,6 +76,7 @@ export function newArena(o) {
    num(H.hp, 'hero hp', 1); num(H.maxHp, 'hero maxHp', 1); num(H.ac, 'hero ac', 0); num(H.attack, 'hero attack', -99);
    if (typeof H.damage !== 'string') throw new Error('bad hero damage: ' + JSON.stringify(H.damage));
    for (const k of ['speed', 'reach', 'swing', 'round']) num(H.moves[k], 'hero moves ' + k, Number.MIN_VALUE);
@@ -47,7 +58,18 @@ index 4ee617f..9261772 100644
    num(F.hp, 'foe hp', 1); num(F.ac, 'foe ac', 0);
    const atk = F.attacks && F.attacks[0];
    if (!atk || !Number.isFinite(atk.bonus) || typeof atk.damage !== 'string') throw new Error('bad foe attack: ' + JSON.stringify(atk));
-@@ -106,7 +107,7 @@ export function newArena(o) {
+@@ -91,6 +93,10 @@ export function newArena(o) {
+   if (!Number.isFinite(flee) || flee < 0 || flee > 1) throw new Error('bad flee: ' + JSON.stringify(flee));
+   const space = o.space === undefined ? BODY : o.space;
+   if (!Number.isFinite(space) || space < BODY) throw new Error('bad space: ' + JSON.stringify(o.space));
++  // settle (10 Dec, the dice tray: "while it says hit or miss, the other dice roll and then is the result"): steps after a hit
++  // lands in which the fight moves (the swing ends, the knockback, Rowan walks) but nobody starts an attack; left out, 0
++  const settle = o.settle === undefined ? 0 : o.settle;
++  if (!Number.isInteger(settle) || settle < 0) throw new Error('bad settle: ' + JSON.stringify(o.settle));
+   // the hold (addendum D): a whole number of steps, at least HOLD; left out, HOLD
+   const hold = o.hold === undefined ? HOLD : o.hold;
+   if (!Number.isInteger(hold) || hold < HOLD) throw new Error('bad hold: ' + JSON.stringify(o.hold));
+@@ -106,19 +112,19 @@ export function newArena(o) {
    const reach = Math.max(H.moves.reach, F.moves.reach);
    const hero = {
      x: hp.x, y: hp.y, face: 'down', state: 'free', hp: H.hp, maxHp: H.maxHp, ac: H.ac, attack: H.attack, damage: H.damage,
@@ -56,7 +78,21 @@ index 4ee617f..9261772 100644
    };
    hero.face = faceOf(Math.abs(fp.x - hp.x) >= Math.abs(fp.y - hp.y) ? Math.sign(fp.x - hp.x) : 0, Math.sign(fp.y - hp.y));
    const foe = {
-@@ -127,7 +128,7 @@ function roll(a, by, ev) {
+     x: fp.x, y: fp.y, state: 'enter', hp: F.hp, maxHp: F.hp, ac: F.ac, attack: { bonus: atk.bonus, damage: atk.damage },
+     moves: { ...F.moves, reach, chase: !!F.moves.chase, overreach: F.moves.overreach || 0 }, round: 0, left: ticks(F.moves.enter), bold: false, blink: 0, push: null
+   };
+-  return { room: { ...room }, hero, foe, dice, boss: !!o.boss, flee, space, holdLen: hold, dodge, steps: 0, hold: 0, quiet: 0, pending: null, over: null };
++  return { room: { ...room }, hero, foe, dice, boss: !!o.boss, flee, space, holdLen: hold, settleLen: settle, settle: 0, dodge, steps: 0, hold: 0, quiet: 0, pending: null, over: null };
+ }
+ 
+ /** Whether the B menu may open now: not during a foe's tell, a hold, Rowan's swing or drink, or after the end. */
+ export function canPause(a) {
+-  return a.over === null && a.hold === 0 && a.foe.state !== 'tell' && a.hero.state === 'free';
++  return a.over === null && a.hold === 0 && a.settle === 0 && a.foe.state !== 'tell' && a.hero.state === 'free';
+ }
+ 
+ function roll(a, by, ev) {
+@@ -127,7 +133,7 @@ function roll(a, by, ev) {
    a.pending = { by, hit: r.hit, crit: r.crit, dmg: r.dmg };
    a.hold = a.holdLen;
    a.quiet = 0;
@@ -65,7 +101,7 @@ index 4ee617f..9261772 100644
  }
  
  function land(a, ev) {
-@@ -151,9 +152,12 @@ function heroStep(a, keys, ev) {
+@@ -151,9 +157,12 @@ function heroStep(a, keys, ev) {
    if (h.round > 0) h.round--;
    if (h.rollWait > 0) h.rollWait--;
    if (h.state === 'swing') {
@@ -81,7 +117,7 @@ index 4ee617f..9261772 100644
        if (f.state !== 'dead' && dist(h, f) <= h.moves.reach) roll(a, 'hero', ev);
        else ev.push({ kind: 'miss', by: 'hero' });
      }
-@@ -202,6 +206,7 @@ function heroStep(a, keys, ev) {
+@@ -202,6 +211,7 @@ function heroStep(a, keys, ev) {
    if (keys.a && h.round === 0) {
      h.aim = f.state !== 'dead' && dist(h, f) <= h.moves.reach;
      h.state = 'swing'; h.left = ticks(h.moves.swing); h.round = ticks(h.moves.round);
@@ -89,6 +125,24 @@ index 4ee617f..9261772 100644
      ev.push({ kind: h.aim ? 'swing' : 'short' });
      return;
    }
+@@ -284,11 +294,14 @@ export function step(a, keys) {
+   const ev = [];
+   a.steps++;
+   if (a.hold > 0) {
+-    if (--a.hold === 0) land(a, ev);
++    if (--a.hold === 0) { if (a.pending.hit) a.settle = a.settleLen; land(a, ev); }
+     return ev;
+   }
+-  heroStep(a, keys, ev);
+-  if (a.hold === 0 && a.over === null) foeStep(a, ev);
++  // settling after a hit: Rowan may walk and his swing ends, but he starts nothing (no A, Y, drink or run); the foe waits
++  const settling = a.settle > 0;
++  if (settling) a.settle--;
++  heroStep(a, settling ? { dx: keys.dx, dy: keys.dy } : keys, ev);
++  if (a.hold === 0 && a.over === null && !settling) foeStep(a, ev);
+   drift(a.hero, a.room);
+   drift(a.foe, a.room);
+   a.quiet++;
 diff --git c/engine/core/battle-rules.js w/engine/core/battle-rules.js
 index 1fca59c..d65110c 100644
 --- c/engine/core/battle-rules.js
@@ -166,7 +220,7 @@ index 1fca59c..d65110c 100644
  
  /**
 diff --git c/engine/core/content.js w/engine/core/content.js
-index bd1e092..77799a1 100644
+index bd1e092..5ab38fe 100644
 --- c/engine/core/content.js
 +++ w/engine/core/content.js
 @@ -237,7 +237,8 @@ function _checkArenaLayout(layouts, file, audio, texts) {
@@ -232,20 +286,30 @@ index bd1e092..77799a1 100644
      // addendum B: Rowan's speed rating (feet), which sets each foe's pace; the least distance between the two bodies
      if (H.feet !== undefined) num(H.feet, battlePath, 'arena.hero.feet', Number.MIN_VALUE, Infinity, 'must be a speed in feet, more than 0');
      // Rowan's own fight frames (addendum C): ready, walk, wind-up, slash, hurt, drink
-@@ -480,7 +520,7 @@ function _checkArena(game, battle, battlePath, backdrops, backdropsPath) {
+@@ -480,7 +520,8 @@ function _checkArena(game, battle, battlePath, backdrops, backdropsPath) {
        if (DG.wait !== undefined) num(DG.wait, battlePath, 'arena.dodge.wait', 0, 10, 'must be a number of seconds, 0 to 10');
      }
      // the roll's hold (addendum D): seconds, at least HOLD's 0.32 and at most 3
 -    if (A.hold !== undefined) num(A.hold, battlePath, 'arena.hold', 0.32, 3, 'must be a number of seconds from 0.32 to 3');
 +    if (A.hold !== undefined) num(A.hold, battlePath, 'arena.hold', 0.32, 6, 'must be a number of seconds from 0.32 to 6');   // 6: the dice tray's freeze (10 Dec)
++    if (A.settle !== undefined) num(A.settle, battlePath, 'arena.settle', 0, 6, 'must be a number of seconds from 0 to 6');   // after a hit: the damage dice (10 Dec)
      if (A.space !== undefined && (num(A.space, battlePath, 'arena.space', 12, Infinity, 'must be a number of pixels, at least 12') >= heroReach)) {
        throw bad(battlePath, 'arena.space', A.space, `must be less than the hero's reach (${heroReach}), so the hero can reach a foe that has come up to him`);
      }
 diff --git c/engine/systems/arena.js w/engine/systems/arena.js
-index bdc1438..bccdb17 100644
+index bdc1438..53233e6 100644
 --- c/engine/systems/arena.js
 +++ w/engine/systems/arena.js
-@@ -102,6 +102,9 @@ export function createArena(engine) {
+@@ -62,6 +62,8 @@ export function arenaInput(content, spec, hero) {
+   if (A.space !== undefined) input.space = A.space;
+   // the roll's hold (addendum D): battle.json arena.hold, seconds, as steps; never shorter than the rules' own HOLD
+   if (A.hold !== undefined) input.hold = Math.max(HOLD, Math.round(A.hold * 60));
++  // the settle after a hit (battle.json arena.settle, seconds; the dice tray's damage dice roll in it): as steps
++  if (A.settle !== undefined) input.settle = Math.round(A.settle * 60);
+   // the dodge roll (addendum F): battle.json arena.dodge {px, time, wait}; left out, Y does nothing
+   if (A.dodge !== undefined) input.dodge = { ...A.dodge };
+   else if (mine) input.dodge = { ...mine.dodge };
+@@ -102,6 +104,9 @@ export function createArena(engine) {
    let shown = {};         // {hero, foe}: the HP each bar shows
    let bars = {};          // {hero, foe}: {kind: 'hit' | 'heal', from, to, max, i, n} while a bar drains or fills
    let flash = {};         // {hero, foe}: steps left of the panel's flash
@@ -255,7 +319,7 @@ index bdc1438..bccdb17 100644
    let roll = null;        // addendum D: the roll in full while its hold lasts: {e, on, bonus, ac, total, said, hs: {...}}
    let word = null;        // addendum D: the big word: {str, ink, left, n, g, k, hs: [handles]}
    let jolt = 0;           // addendum D: steps left of a critical's shake
-@@ -156,7 +159,7 @@ export function createArena(engine) {
+@@ -156,7 +161,7 @@ export function createArena(engine) {
      units = 0; press = false; pressY = false; manual = false; die = null; floats = []; drops = []; drinking = false; moved = 0; last = { x: a.hero.x, y: a.hero.y };
      dice = spec.dice; pending = {}; menu = null; helping = false;
      lunge = {}; off = { hero: [0, 0], foe: [0, 0] }; shown = { hero: a.hero.hp, foe: a.foe.hp }; bars = {}; flash = {};
@@ -264,7 +328,7 @@ index bdc1438..bccdb17 100644
      // addendum D: the warning before the fight (layouts.arena.intro): its sound, the screen flashing white, black bars closing
      // from the top and the bottom; the fight is drawn behind them, and they open on it before the first step
      const curtain = L.intro ? await introClose() : null;
-@@ -203,6 +206,8 @@ export function createArena(engine) {
+@@ -203,6 +208,8 @@ export function createArena(engine) {
      }
      h.heroBar = parts.bar(engine, L.bars.hero, a.hero.hp, a.hero.maxHp, L.inks.hp, { layer });
      h.foeBar = parts.bar(engine, L.bars.foe, a.foe.hp, a.foe.maxHp, L.inks.hp, { layer });
@@ -273,7 +337,7 @@ index bdc1438..bccdb17 100644
      // addendum D: the die's picture, when the game has one
      if (L.roll && L.roll.picture) await engine.screen.loadSheet(L.roll.picture.sheet, L.roll.picture.sheet, ...L.roll.picture.size);
      if (curtain) await introOpen(curtain);
-@@ -392,6 +397,7 @@ export function createArena(engine) {
+@@ -392,6 +399,7 @@ export function createArena(engine) {
  
    function update(ms) {
      // nothing steps until open() has drawn the fight (h.mode is pushed last): its pictures load over several frames
@@ -281,7 +345,7 @@ index bdc1438..bccdb17 100644
      if (!a || !h.mode || a.over || manual || helping || menu) return;
      if (!Number.isFinite(ms) || ms < 0) throw new Error('bad frame time: ' + JSON.stringify(ms));
      units += Math.round(ms * 60000);
-@@ -402,6 +408,19 @@ export function createArena(engine) {
+@@ -402,6 +410,21 @@ export function createArena(engine) {
      if (units >= STEP_UNITS) units %= STEP_UNITS;
    }
  
@@ -292,8 +356,10 @@ index bdc1438..bccdb17 100644
 +    units += Math.round(ms * 60000);
 +    for (let n = 0; n < MAX_STEPS && units >= STEP_UNITS; n++) {
 +      units -= STEP_UNITS;
++      if (tray) drawTray();
 +      if (floats.length || drops.length || word) { if (word) drawWord(); fadeAll(); }
 +      drawBars();
++      if (a.over && done && !trayBusy()) { trayHurt(); const d = done; done = null; d(a.over); }
 +    }
 +    if (units >= STEP_UNITS) units %= STEP_UNITS;
 +  }
@@ -301,7 +367,32 @@ index bdc1438..bccdb17 100644
    /** The test hook's stepping (design: actions.arenaStep): from the first call on, the frames no longer step this fight. dx and dy
     *  hold for all n steps; a, drink and run apply to the first step only. drink is an item id from the bag: as in the B menu, its
     *  heal is rolled on the fight's dice and it leaves the bag. drink and run throw, taking no step, when the rules allow no pause;
-@@ -472,7 +491,14 @@ export function createArena(engine) {
+@@ -443,7 +466,8 @@ export function createArena(engine) {
+     const ev = step(a, keys);
+     for (const e of ev) told(e);
+     draw();
+-    if (a.over && done) { const d = done; done = null; d(a.over); }
++    // the fight's end waits for the tray's total (frames only; a test stepping by hand gets it at once)
++    if (a.over && done && (manual || !trayBusy())) { trayHurt(); const d = done; done = null; d(a.over); }
+     return ev;
+   }
+ 
+@@ -463,7 +487,13 @@ export function createArena(engine) {
+     drops.push({ spot, parts: bigText(text, x, y, ink, k), left: life, life });
+   }
+ 
+-  function told(e) {
++  /** A tray roll that hit and has not shown its total yet (10/12 review, later: "first die roll, then it's hit or miss and the
++   *  animation continues; while it says hit or miss, the other dice roll and then is the result"). */
++  const trayBusy = () => !!(tray && tray.e.hit && !tray.hs.total);
++  /** The hurt held back for the tray's total (the bar, the "-N", the flash), now. */
++  function trayHurt() { if (tray && tray.hurt) { const x = tray.hurt; tray.hurt = null; told(x, true); } }
++
++  function told(e, now) {
+     if (e.kind === 'roll') {
+       lastRoll = e;
+       log.push(`${e.by} d20 ${e.d20} ${e.crit ? 'crit' : e.hit ? 'hit' : 'miss'}${e.hit ? ' ' + e.dmg : ''}`);
+@@ -472,7 +502,15 @@ export function createArena(engine) {
        if (e.by === 'foe') play('foe');
        if (die) { die.face.destroy(); die.label.destroy(); die = null; }
        clearRoll();
@@ -310,6 +401,7 @@ index bdc1438..bccdb17 100644
 +        // the tray: who rolls, the number to reach (the AC less the bonus: "needs N+", THAC0's spirit), then the d20, the word and
 +        // the damage dice; it stays until the next roll
 +        const bonus = e.by === 'hero' ? a.hero.attack : a.foe.attack.bonus, ac = e.by === 'hero' ? a.foe.ac : a.hero.ac;
++        trayHurt();   // a new roll before the last one's total: its hurt shows now
 +        clearTray();
 +        tray = { e, t: 0, foe: e.by === 'foe', name: (e.by === 'hero' ? cast.hero.name : foeName).toUpperCase(),
 +          need: Math.max(2, Math.min(20, ac - bonus)), colour: e.by === 'hero' ? trayColour.hero : trayColour.foe, said, hs: {}, dmg: [] };
@@ -317,7 +409,16 @@ index bdc1438..bccdb17 100644
          // addendum D: the roll in full, drawn by draw() over the hold: the die, its bonus, the total and the AC to reach
          const bonus = e.by === 'hero' ? a.hero.attack : a.foe.attack.bonus, ac = e.by === 'hero' ? a.foe.ac : a.hero.ac;
          roll = { e, on, said, bonus, ac, total: e.d20 + bonus, done: false, hs: {} };
-@@ -560,6 +586,16 @@ export function createArena(engine) {
+@@ -487,6 +525,8 @@ export function createArena(engine) {
+         lunge.foe = { dx: (a.hero.x - a.foe.x) / d, dy: (a.hero.y - a.foe.y) / d, px: Math.max(L.lunge, d - a.space), i: 0, n: HOLD - SHOW };
+       }
+     } else if (e.kind === 'hurt') {
++      // with the tray the fight goes on at the word, and the hurt side's bar and number wait for the damage dice's total
++      if (!now && trayBusy() && e.who === (tray.e.by === 'hero' ? 'foe' : 'hero')) { tray.hurt = e; return; }
+       const on = e.who === 'hero' ? a.hero : a.foe;
+       const spotDmg = L.dmg && L.panels && L.panels[e.who] && L.panels[e.who].dmg;
+       // play notes 9 Dec, the author's pick "Both": with dmg.bar the number sits under the lost part of the hurt side's bar (3 px
+@@ -560,6 +600,16 @@ export function createArena(engine) {
    /** The screen as the state is: positions, frames, blinks, the tell, the tints, the die and the floating numbers. */
    function draw() {
      const H = a.hero, F = a.foe;
@@ -334,7 +435,7 @@ index bdc1438..bccdb17 100644
      // addendum D: a critical's shake moves the room and its picture a few pixels, the other way each step; the panels stay. It
      // stops when the fight is over (no step follows to bring the picture back)
      if (jolt > 0) jolt--;
-@@ -573,7 +609,8 @@ export function createArena(engine) {
+@@ -573,7 +623,8 @@ export function createArena(engine) {
      for (const who of ['hero', 'foe']) {
        const g = lunge[who];
        if (!g) { off[who] = [0, 0]; continue; }
@@ -344,7 +445,7 @@ index bdc1438..bccdb17 100644
        const k = g.i >= g.n ? 0 : Math.sin(Math.PI * g.i / g.n);
        off[who] = [g.dx * g.px * k, g.dy * g.px * k];
        if (who === 'foe' && shape.arc) off.foe[1] -= shape.arc > 0 ? shape.arc * Math.sin(Math.PI * k) : shape.arc * k;
-@@ -592,9 +629,10 @@ export function createArena(engine) {
+@@ -592,9 +643,10 @@ export function createArena(engine) {
          const k = Math.min(HF.roll.length - 1, Math.floor((a.dodge.n - H.left) * HF.roll.length / a.dodge.n));
          h.hero.frame(HF.roll[k]);
        } else {
@@ -357,7 +458,7 @@ index bdc1438..bccdb17 100644
        if (h.hero.flip) h.hero.flip(heroFlip());
        }
      } else {
-@@ -619,7 +657,7 @@ export function createArena(engine) {
+@@ -619,7 +671,7 @@ export function createArena(engine) {
        // addendum C: its strike frames while its picture lunges, its recoil frames just after (each when it has them)
        const list = F.state === 'tell' ? frames.tell : lunge.foe && frames.strike ? frames.strike
          : recoil > 0 && frames.recoil ? frames.recoil : F.blink > 0 ? frames.hurt : frames.walk;
@@ -366,7 +467,7 @@ index bdc1438..bccdb17 100644
        if (frames.faces && h.foe.flip) h.foe.flip(foeFlip());
      }
      h.foe.move(...foeAt());
-@@ -640,7 +678,16 @@ export function createArena(engine) {
+@@ -640,7 +692,16 @@ export function createArena(engine) {
        }
      }
      if (roll) drawRoll();
@@ -383,7 +484,7 @@ index bdc1438..bccdb17 100644
      // floating numbers rise and go
      for (const f of floats) {
        f.left--;
-@@ -656,7 +703,100 @@ export function createArena(engine) {
+@@ -656,7 +717,101 @@ export function createArena(engine) {
        if (d.left <= 0) d.parts.forEach((q) => q.h.destroy());
      }
      drops = drops.filter((d) => d.left > 0);
@@ -474,6 +575,7 @@ index bdc1438..bccdb17 100644
 +    if (R.t >= all && !R.hs.total) {
 +      const p = R.e.plus, str = F.length === 0 ? '= ' + R.e.dmg : (p ? (p > 0 ? '+' : '-') + Math.abs(p) + ' ' : '') + '= ' + R.e.dmg;
 +      R.hs.total = engine.text.write(L.layer, T2.dmg[0] + F.length * T2.step + 2, T2.word[1], str, { ink: I.text });
++      trayHurt();
 +    }
 +  }
 +
@@ -485,7 +587,7 @@ index bdc1438..bccdb17 100644
    }
  
    /** The roll's beats as parts of its hold when layouts.arena.roll.beats is not given (addendum D). */
-@@ -766,7 +906,7 @@ export function createArena(engine) {
+@@ -766,7 +921,7 @@ export function createArena(engine) {
    async function reward(gains) {
      if (!a || a.over !== 'won' || !L.win || quick) return false;
      const W = L.win;
@@ -494,7 +596,17 @@ index bdc1438..bccdb17 100644
      const n = Math.max(1, Math.round(W.blink * 15));
      for (let i = 0; i < n; i++) { h.foe.show(i % 2 === 1); await wait(1 / 15); }
      clearWord();
-@@ -866,8 +1006,9 @@ export function createArena(engine) {
+@@ -846,7 +1001,8 @@ export function createArena(engine) {
+     const side = (s) => ({ x: s.x, y: s.y, hp: s.hp, maxHp: s.maxHp, state: s.state });
+     return { steps: a.steps, hold: a.hold, over: a.over, canPause: canPause(a), boss: a.boss, menu: !!menu, help: helping,
+       bar: menu && menu.bar ? { index: menu.bar.index, ids: [...menu.bar.ids] } : null,
+-      hero: { ...side(a.hero), face: a.hero.face }, foe: { ...side(a.foe), bold: a.foe.bold }, log: [...log], lastRoll };
++      hero: { ...side(a.hero), face: a.hero.face }, foe: { ...side(a.foe), bold: a.foe.bold }, log: [...log], lastRoll,
++      shown: { ...shown }, tray: tray ? { t: tray.t, by: tray.e.by, word: !!tray.hs.word, total: !!tray.hs.total, held: !!tray.hurt } : null };
+   }
+ 
+   /** A test set-up (hook.js actions.winBattle, through systems/battle.js win()): the foe falls at once and the fight ends 'won'.
+@@ -866,8 +1022,9 @@ export function createArena(engine) {
      if (!a) return;
      closeMenu();
      for (const k of Object.keys(h)) if (h[k] && typeof h[k].destroy === 'function') h[k].destroy();
