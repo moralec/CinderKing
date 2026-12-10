@@ -2,7 +2,7 @@
 
 <p align="center"><img src="story/art/ashes-of-aldermoor-cover.png" alt="Ashes of Aldermoor cover" width="320"></p>
 
-A pixel-art RPG across Aldermoor: a trail of ash, a broken sword, a king who sleeps under Cindermaw. Classic d20 battles, drawn
+A pixel-art RPG across Aldermoor: a trail of ash, a broken sword, a dragon asleep under Cindermaw. Classic d20 battles, drawn
 from the SRD 5.1 rules. I'm building it with a hybrid team of AI agents: a model running on a home server in my office writes
 the engine, cloud models plan and review the work, and I play each build and say what is wrong.
 
