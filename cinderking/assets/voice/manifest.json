@@ -237,31 +237,58 @@
    "heard": "Old Hollis tells of a red dragon that burnt a kingdom long ago. It is only a tale. So everyone says."
   },
   {
-   "id": "b3bfea6e",
+   "id": "0816462a",
    "voice": "gpt-audio:sage",
-   "text": "The bell rang three times in the dark, and every door in Brindlemere opened.",
+   "text": "Under the Thornwood graveyard hangs a bell older than Brindlemere.",
    "what": "narrator cover-ch1",
-   "file": "assets/voice/b3bfea6e.ogg",
-   "seconds": 8.63,
-   "heard": "The bell rang three times in the dark, and every door in Brindlemere opened"
+   "file": "assets/voice/0816462a.ogg",
+   "seconds": 6.84,
+   "heard": "Under the Thornwood Graveyard. Hangs a bell older than Brindlemere"
   },
   {
-   "id": "c50fa8b9",
+   "id": "f8edf1e8",
    "voice": "gpt-audio:sage",
-   "text": "It came from the graveyard. Nobody was up there.",
+   "text": "It was saved from the fire that took Thornreach. The dead it mourns lie all around it.",
    "what": "narrator cover-ch1",
-   "file": "assets/voice/c50fa8b9.ogg",
-   "seconds": 5.79,
-   "heard": "from the graveyard. Nobody was up there."
+   "file": "assets/voice/f8edf1e8.ogg",
+   "seconds": 10.12,
+   "heard": "was saved from the fire that took Thornreach. Dead it mourns lie all around it."
   },
   {
-   "id": "c2c0451f",
+   "id": "60c6e3b2",
    "voice": "gpt-audio:sage",
-   "text": "At first light Elder Maren sent for you.",
+   "text": "Brother Tobin keeps the graveyard, and the bell, and his own counsel.",
    "what": "narrator cover-ch1",
-   "file": "assets/voice/c2c0451f.ogg",
-   "seconds": 4.62,
-   "heard": "First Light, Elder Marin sent for you."
+   "file": "assets/voice/60c6e3b2.ogg",
+   "seconds": 7.81,
+   "heard": "Brother Tobin keeps the graveyard and the bell. and his own counsel."
+  },
+  {
+   "id": "ac46dabc",
+   "voice": "gpt-audio:sage",
+   "text": "Last night, after the storm, it rang three times. Nobody in the village rang it.",
+   "what": "narrator cover-ch1",
+   "file": "assets/voice/ac46dabc.ogg",
+   "seconds": 8.04,
+   "heard": "Last night, after the storm, it rang three times. Nobody in the village rang it."
+  },
+  {
+   "id": "623a30cc",
+   "voice": "gpt-audio:sage",
+   "text": "You heard it from your bed. Sleep was a long time coming after.",
+   "what": "narrator cover-ch1",
+   "file": "assets/voice/623a30cc.ogg",
+   "seconds": 7.06,
+   "heard": "You heard it from your bed. Sleep was a long time coming after."
+  },
+  {
+   "id": "e244698c",
+   "voice": "gpt-audio:sage",
+   "text": "By morning, half of Brindlemere was asking the same question.",
+   "what": "narrator cover-ch1",
+   "file": "assets/voice/e244698c.ogg",
+   "seconds": 5.92,
+   "heard": "By morning, half of Brindlemere was asking the same question"
   }
  ]
 }

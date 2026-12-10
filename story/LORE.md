@@ -94,7 +94,7 @@ the eight chapters (CHAPTERS.md), the twist (the Pale Lady), the 36 areas (data/
 - **c. 270 AB:** the Saltmere Combine buys out the old harbour guilds.
 - **298 AB:** goblins take the Hollowhorn Hills; the Greenway's rangers are called; Rowan's father goes.
 - **300 AB:** his letters stop in the spring. A countess is said to hold court at the crater.
-- **301 AB, now:** a bell tolls beneath Brindlemere's graveyard.
+- **301 AB, now:** a bell tolls beneath the Thornwood graveyard, east of Brindlemere.
 
 ## The author's answers (25 Nov)
 

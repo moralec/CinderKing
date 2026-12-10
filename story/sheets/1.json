@@ -847,12 +847,16 @@
   "not_data": {},
   "triggers": [
    {
+    "//": "the Chapter 1 cover plays here, on first entering the Thornwood (10/12 review note 8, the author: \"the chapter 1 should start once you enter the new map, not before\"); the Prologue sets left-for-thornwood as Rowan nears the road's end",
     "id": "ch1-thornwood",
     "on": "enter",
     "map": "thornwood",
     "when": "chapter-1",
     "once": true,
     "do": [
+     {
+      "cover": "ch1"
+     },
      {
       "say": [
        "The trees close in fast out here. Quiet, too. No birds."

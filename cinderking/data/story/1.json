@@ -2279,7 +2279,7 @@
    "once": true,
    "do": [
     {
-     "fade": "in"
+     "cover": "ch1"
     },
     {
      "say": [

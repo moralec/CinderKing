@@ -140,12 +140,12 @@ class ScratchTools(unittest.TestCase):
         self.assertFalse(os.path.exists(os.path.join(self.out, "P.json")))
 
     def test_a_gate_do(self):
-        """schema.gate-do (design schema-check, review 1.2): a gate's `do` is a script too. With `cover` taken out of a scratch copy,
-        the compile fails and names the east gate's `do` (the Prologue's one gate with a script)."""
+        """schema.gate-do (design schema-check, review 1.2): a script is checked wherever it is. With `cover` taken out of a scratch
+        copy, the compile fails and names the opening's `start` script, which plays the Prologue's cover."""
         self.change(lambda d: d["commands"].pop("cover"))
         r, said = self.compile()
         self.assertEqual(r.returncode, 1, said)
-        self.assertRegex(said, r'gates\[\d+\]\.do\[0\]: "cover" needs an engine change: not a command of the schema file')
+        self.assertRegex(said, r'start\[\d+\]: "cover" needs an engine change: not a command of the schema file')
         self.assertFalse(os.path.exists(os.path.join(self.out, "P.json")))
 
     def test_a_condition_form_a_trigger_kind_and_a_page(self):

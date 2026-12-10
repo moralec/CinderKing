@@ -11,7 +11,7 @@
   "mouse": {"sheet": "assets/animals/mouse.png", "w": 10, "h": 8, "feet": 6, "frames": {"right": {"idle": 0, "step": 1, "eat": 3}, "left": {"idle": 4, "step": 5, "eat": 7}},
           "on": "walk", "speed": 40, "step_ms": 70, "rest": [600, 2500], "eat": 0.4, "flee": 3, "flee_speed": 90},
   "sheep": {"sheet": "assets/animals/sheep.png", "w": 19, "h": 18, "feet": 17, "frames": {"right": {"idle": 0, "step": 1, "eat": 3}, "left": {"idle": 4, "step": 5, "eat": 7}},
-          "on": "walk", "speed": 7, "step_ms": 250, "rest": [3000, 8000], "eat": 0.8}
+          "on": "walk", "speed": 7, "step_ms": 250, "rest": [3000, 8000], "eat": 0.8, "flee": 2, "flee_speed": 40}
  },
  "herds": [
   {"map": "brindlemere", "kind": "duck", "count": 3, "area": [11, 25, 27, 33], "seed": 11},

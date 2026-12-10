@@ -1257,6 +1257,8 @@
      "map": "brindlemere",
      "exit": "east",
      "after": "chapter-1",
+     "enter": "thornwood",
+     "near": "east-road",
      "flag": "left-for-thornwood"
     }
    }

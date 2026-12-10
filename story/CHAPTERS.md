@@ -36,10 +36,13 @@ not grim. Nothing in the main story depends on it.
 
 - **Cover:** the crypt gate in the Thornwood cemetery; the Gravecaller behind it.
 - **Premise:** A bell tolls beneath the graveyard. Nobody rings it.
-- **Chronicle (after the bell, in the night):**
-  - The bell rang three times in the dark, and every door in Brindlemere opened.
-  - It came from the graveyard. Nobody was up there.
-  - At first light Elder Maren sent for you.
+- **Chronicle (after the bell, in the night; rewritten 10 Dec, the author: "more in line with the lore", "B is good but a bit short compared to the prologue"):**
+  - Under the Thornwood graveyard hangs a bell older than Brindlemere.
+  - It was saved from the fire that took Thornreach. The dead it mourns lie all around it.
+  - Brother Tobin keeps the graveyard, and the bell, and his own counsel.
+  - Last night, after the storm, it rang three times. Nobody in the village rang it.
+  - You heard it from your bed. Sleep was a long time coming after.
+  - By morning, half of Brindlemere was asking the same question.
 
 ## Chapter 2: The Bell's Maker
 

@@ -197,13 +197,15 @@ class Pack(unittest.TestCase):
                          ["What's that noise downstairs?", "Anything to eat?", "See you, Pella"])
         maren = self.pack["talks"]["elder-maren"][-1]
         self.assertTrue(maren["turn"] and "when" not in maren)
-        self.assertEqual(sorted(g["exit"] for g in self.pack["gates"]), ["east", "east", "north", "north", "south", "west"])
-        # the east road: the first gate (Scene 0, until chapter-1) owns the road's end and the drawn gate; the second shows the
-        # Chapter 1 cover (the Prologue's honest end, until chapter-2, went when Chapter 1's pack was listed, 5 Dec)
+        self.assertEqual(sorted(g["exit"] for g in self.pack["gates"]), ["east", "north", "north", "south", "west"])
+        # the east road: one gate (Scene 0, until chapter-1) owns the road's end and the drawn gate; the Chapter 1 cover plays on
+        # first entering the Thornwood (10/12 review note 8, the author: "the chapter 1 should start once you enter the new map")
         east = [g for g in self.pack["gates"] if g["exit"] == "east"]
-        self.assertEqual([(g["until"], "to" in g, "block" in g) for g in east], [("chapter-1", True, True), ("left-for-thornwood", False, False)])
-        # the author, 30 Nov: the cover is the milestone of leaving by the east road, not the end of Maren's talk (card V2GD)
-        self.assertEqual(east[1]["do"], [{"cover": "ch1"}, {"set-flag": "left-for-thornwood"}])
+        self.assertEqual([(g["until"], "to" in g, "block" in g) for g in east], [("chapter-1", True, True)])
+        cov = [t for t in self.pack["triggers"] if t["id"] == "leaving-brindlemere-east"]
+        self.assertEqual([(t["on"], t["map"], t["near"], t["when"], t["do"]) for t in cov],
+                         [("reach", "brindlemere", "east-road", ["chapter-1", "not:left-for-thornwood"], [{"set-flag": "left-for-thornwood"}])])
+        self.assertFalse(any(t.get("map") == "thornwood" for t in self.pack["triggers"]))   # the cover is Chapter 1's (its ch1-thornwood)
         self.assertEqual(self.pack["doors"]["*"]["line"], {"new": "Nobody home."})
         self.assertEqual(self.pack["encounters"][0]["when"], "armed")
 
@@ -505,9 +507,12 @@ class Pack(unittest.TestCase):
         self.assertEqual(r.gate("east"), self.pack["gates"][0]["line"])
         r.talk("elder-maren")                                    # the hand-over of The Restless Crypt
         self.assertEqual(r.covers, ["prologue"])                 # the mission alone does not end the Prologue
-        self.assertEqual(r.gate("east"), "ran")                  # leaving by the east road: the Chapter 1 cover
-        self.assertEqual(r.covers, ["prologue", "ch1"])
-        self.assertIsNone(r.gate("east"))                       # then the road is open: Chapter 1 is listed (5 Dec), no honest end
+        self.assertIsNone(r.gate("east"))                       # the road is open (10/12 review note 8: no cover at the edge)
+        self.assertEqual(r.covers, ["prologue"])
+        r.trigger("reach", lambda t: t["map"] == "brindlemere" and t.get("near") == "east-road")   # nearing the road's end
+        self.assertIn("left-for-thornwood", r.state["flags"])
+        self.assertEqual(r.covers, ["prologue"])
+        # the Chapter 1 cover plays on entering the Thornwood: Chapter 1's own trigger (ch1-thornwood), not this pack's
         self.assertIsNotNone(r.gate("north"))
         self.assertTrue(r.journal_now().startswith("The Thornwood bell rang last night."))
         self.assertEqual(r.talk("pella-thrushcombe")[0], "Back behind my own bar, thanks to you. That ham is avenged.")   # her done talk

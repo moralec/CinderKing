@@ -4412,6 +4412,23 @@
    "run": "p5-storm"
   },
   {
+   "id": "leaving-brindlemere-east",
+   "on": "reach",
+   "map": "brindlemere",
+   "near": "east-road",
+   "within": 3,
+   "when": [
+    "chapter-1",
+    "not:left-for-thornwood"
+   ],
+   "once": true,
+   "do": [
+    {
+     "set-flag": "left-for-thornwood"
+    }
+   ]
+  },
+  {
    "id": "tip-gear",
    "on": "enter",
    "map": "brindlemere",
@@ -4732,19 +4749,6 @@
    "line": "Hmm... the Thornwood road. Brother Tobin's graveyard is in there, and the old crypt. Not a place to wander on my own.",
    "who": "rowan",
    "mood": "calm"
-  },
-  {
-   "map": "brindlemere",
-   "exit": "east",
-   "until": "left-for-thornwood",
-   "do": [
-    {
-     "cover": "ch1"
-    },
-    {
-     "set-flag": "left-for-thornwood"
-    }
-   ]
   },
   {
    "map": "brindlemere",

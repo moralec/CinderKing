@@ -519,9 +519,20 @@ class Emitter:
                 self.errors.append(f"cover.at: no gate on {cat['map']}#{cat['exit']}")
             else:
                 gates[idx[0]]["until"] = cat["after"]
-                gates.insert(idx[0] + 1, {"map": cat["map"], "exit": cat["exit"], "until": cat["flag"],
-                                          "do": [{"cover": st["events"]["cover"]["cover"]}, {"set-flag": cat["flag"]}]})
-                self.became(0, f"the cover \"{st['events']['cover']['cover']}\" on leaving {cat['map']} by the {cat['exit']} road, after {cat['after']}")
+                if cat.get("enter"):
+                    # (10/12 review note 8, the author: "the chapter 1 should start once you enter the new map, not before") the road
+                    # just opens. The flag (the next chapter's `begins`) is set without a word as he nears the road's end (`near`, a
+                    # spot of the map), as the gate set it; the cover itself is the next pack's: its first trigger on `enter` plays it
+                    if not cat.get("near"):
+                        self.errors.append("cover.at: `enter` needs `near`, the spot by the road's end where the chapter's flag is set")
+                    triggers.append({"id": f"leaving-{cat['map']}-{cat['exit']}", "on": "reach", "map": cat["map"], "near": cat.get("near"),
+                                     "within": 3, "when": [cat["after"], "not:" + cat["flag"]], "once": True,
+                                     "do": [{"set-flag": cat["flag"]}]})
+                    self.became(0, f"leaving {cat['map']} by the {cat['exit']} road sets {cat['flag']}; the cover \"{st['events']['cover']['cover']}\" is the next chapter's, on entering {cat['enter']}")
+                else:
+                    gates.insert(idx[0] + 1, {"map": cat["map"], "exit": cat["exit"], "until": cat["flag"],
+                                              "do": [{"cover": st["events"]["cover"]["cover"]}, {"set-flag": cat["flag"]}]})
+                    self.became(0, f"the cover \"{st['events']['cover']['cover']}\" on leaving {cat['map']} by the {cat['exit']} road, after {cat['after']}")
         if gates:
             self.became(0, f"gates: {', '.join(g['exit'] + ' until ' + g['until'] for g in gates)}")
         locks = []
