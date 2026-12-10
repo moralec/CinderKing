@@ -38,6 +38,10 @@ export const PAD = Object.freeze({
   stick: 0.5,
 });
 
+// The touch controls on a phone (touch.js): the pad's and the diamond's size (the smaller of PAD_PX and PAD_VH % of the screen's
+// height), their distance from the screen's side, and the share of the pad's middle that is no direction.
+export const TOUCH = Object.freeze({PAD_PX: 170, PAD_VH: 48, EDGE_PX: 18, DEAD: 0.25});
+
 // 'auto' lets the drawing library choose; the screen may also be told 'canvas' or 'webgl'.
 export const RENDERER = 'auto';
 

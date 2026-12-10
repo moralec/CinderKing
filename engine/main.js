@@ -6,6 +6,7 @@ import { createText } from './gfx/text.js';
 import { createDraw } from './gfx/draw.js';
 import { createFx } from './gfx/fx.js';
 import { createInput } from './input.js';
+import { createTouch, wantsTouch } from './touch.js';
 import { installHook } from './hook.js';
 import { loadContent, resolve, checkWorld } from './core/content.js';
 import { newState, setAt } from './core/state.js';
@@ -241,6 +242,8 @@ export async function start() {
   // 1. Create the clock and input subsystem.
   clock = makeClock();
   input = createInput(config);
+  // on a phone, the controls drawn over the page (touch.js); nowhere else
+  if (wantsTouch()) createTouch(input, config);
 
   // 2. Boot the screen with onFrame as the frame callback.
   screen = await boot(config, onFrame);
@@ -298,7 +301,7 @@ export async function start() {
   // 8. Create the systems in order: audio, map, actors, talk, runner, triggers, people, walk, battle, defeat, hud.
   engine.audio = createAudio(screen, content.audio);
   // The handheld reads only the pad, and a pad press is not a key to the browser: each one asks the audio to resume, in case the
-  // browser held it until a gesture (Phaser unlocks on the first key or click by itself).
+  // browser held it until a gesture (Phaser unlocks on the first key or click by itself). A touch control press asks too.
   input.onPad = () => { const sm = screen.scene && screen.scene.sound; if (sm && sm.context && sm.context.state === 'suspended') sm.context.resume(); };
   // Sounds and loops are small: loaded now, before their first use (docs/designs/music: before 2 Dec nothing loaded them, so none
   // was heard). Not waited for: a sound asked for before its file is in is silence, as a missing file is.

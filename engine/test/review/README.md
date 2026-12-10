@@ -1,9 +1,9 @@
 # The review tests
 
-The 52 files `r*.mjs` are the review tests: the card pipeline (`sprints/v2pipe.sh`) runs all of them after every card. This list marks
+The 53 files `r*.mjs` are the review tests: the card pipeline (`sprints/v2pipe.sh`) runs all of them after every card. This list marks
 each as **engine** (it runs on stand-ins, or on the engine's own files) or **game** (it reads CinderKing's data (run in a laid-out copy: the engine with `cinderking/data` and `cinderking/assets` copied over it, as `sprints/v2pipe.sh` makes), or runs
 the real game on it). Design docs/designs/engine-rework/design.md, "Tests during the rework": none moves, CinderKing's data stays in
-place; a review test a card breaks is edited, never retired. Counts: 23 engine, 29 game.
+place; a review test a card breaks is edited, never retired. Counts: 24 engine, 29 game.
 
 | Test | Mark | What it reads | What it checks (its first line) |
 |---|---|---|---|
@@ -59,6 +59,7 @@ place; a review test a card breaks is edited, never retired. Counts: 23 engine, 
 | `r50-animals-real.mjs` | game | the real game on CinderKing's data | the animals of Brindlemere move (CK-90; card V2AN). Real game from New game: on ... |
 | `r51-library-real.mjs` | game | the real game on CinderKing's data | Orwyn's house, the library, and the deeper talks (the author, 28 Nov: "Big library ... |
 | `r52-containers-real.mjs` | game | the real game on CinderKing's data | keepsakes in barrels, crates and boxes, and Pella's Knight (story/drafts/KEEPSAKES-V2.md, approved 29 Nov: "most ... |
+| `r57-touch.mjs` | engine | stand-ins or the engine's own files | the touch controls on a phone (the author, 10 Dec): input.js's touch source and touch.js's pad. A touch press reaches ... |
 
 The helpers `_lib.mjs`, `_browser.mjs` (the cards' own test page), `_game.mjs` (the real game on CinderKing's data) and `_battle.mjs`
 (the battle stand-ins on the real data) are not tests.
