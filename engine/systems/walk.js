@@ -155,6 +155,20 @@ export function createWalk(engine) {
     await refresh();
     if (engine.hud) await engine.hud.refresh();
     if (engine.fx.isBlack() && !engine.runner.running()) await engine.fx.fade('in');
+    await levelSheet();
+  };
+
+  // After a level-up the character sheet opens by itself, once, with what rose marked (the author, 11 Dec: "The +N works if the
+  // character sheet opens after a level up"; copies Pokémon's and Fire Emblem's level-up boxes). state.seen.level is the level the
+  // sheet last showed, set from the hero's on entering a map when a save has none (enter).
+  const levelSheet = async () => {
+    const s = engine.state;
+    const seen = s.seen || (s.seen = { covers: [], lines: {} });
+    if (seen.level === undefined) { seen.level = s.hero.level; return; }
+    if (s.hero.level <= seen.level || engine.runner.running() || !(engine.pages && engine.pages.openSheet)) return;
+    const from = seen.level;
+    seen.level = s.hero.level;
+    await engine.pages.openSheet(engine, { from });
   };
 
   // A person who has seen the hero comes to him (docs/designs/npc-approach/DESIGN.md, approved 2 Dec; a trigger's `approach`, played
@@ -195,6 +209,9 @@ export function createWalk(engine) {
    */
   const enter = async (ref, from) => {
     _busy = true;
+    // the level the sheet last showed starts at the hero's own, on a new game and on every load (levelSheet)
+    const seen0 = engine.state.seen || (engine.state.seen = { covers: [], lines: {} });
+    if (seen0.level === undefined) seen0.level = engine.state.hero.level;
     pending = null;
     try {
       // Validate: must be a string or a place object {map, x, y, facing}.

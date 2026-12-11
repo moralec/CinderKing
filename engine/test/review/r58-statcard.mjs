@@ -1,4 +1,4 @@
-// The character sheet's cards (the author, 11 Dec: "In the character menu it would be good to know where those +- come from. A deep
+// The character sheet's line words (the author, 11 Dec, first as cards, then in the strip: "In the character menu it would be good to know where those +- come from. A deep
 // dive per line (INT STR) just like we have on items"): core/statcard.js explain() must add up to what core/hero.js derive() puts on
 // the sheet, for every outfit worth telling apart (bare hands, a finesse blade, a bow, a plain weapon; no armour, light, medium past
 // its DEX cap, heavy; a shield; a ring of +1), and every piece must have its words in texts.sheet.cards.rows.
@@ -36,8 +36,10 @@ for (const worn of outfits) for (const level of [1, 3]) for (const dex of [14, 1
   const tag = `${JSON.stringify(worn)} level ${level} dex ${dex}`;
   for (const key of S.LINES) {
     const ex = S.explain(key, h, items, rules, 30);
-    for (const p of ex.pieces) T.must(typeof texts.rows[p.k] === 'string', `${key}: piece "${p.k}" has its words`);
-    T.must(typeof texts.titles[key] === 'string' && typeof texts.what[key] === 'string', `${key} has a title and a "what it is"`);
+    // the strip says the other lines' pieces (texts.sheet.cards.parts) and an ability's band, what it does, and a worn thing that raises it
+    const ability = Object.prototype.hasOwnProperty.call(texts.bands, key);
+    for (const p of ex.pieces) if (!ability ? p.k !== 'total' : p.k === 'score_item') T.must(typeof texts.parts[p.k] === 'string', `${key}: piece "${p.k}" has its words`);
+    T.must(ability ? typeof texts.does[key] === 'string' && texts.bands[key].length > 0 : typeof texts.short[key] === 'string', `${key} has its words`);
     const total = ex.pieces.find((p) => p.k === 'total');
     if (key === 'attack') {
       T.must(total.v === (d.attack >= 0 ? '+' : '') + d.attack && S.sum(key, ex.pieces) === d.attack, `attack adds up to the sheet's ${d.attack} (${tag})`);

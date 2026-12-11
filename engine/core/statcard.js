@@ -48,8 +48,8 @@ export function explain(key, hero, items, rules, speed) {
     if (e.by) P.push({ k: 'score_item', item: e.by.data.name, n: e.n });
     else P.push({ k: 'no_item' });
     P.push({ k: 'modifier', m: signed(m), n });
-    P.push({ k: 'used_' + key });
-    return { value: `${String(n)} ${signed(m)}`, pieces: P };
+    // what it is used for is in the card's words now (pages/sheet.js about(), texts.sheet.cards.does; 11 Dec)
+    return { value: `${String(n)} (${signed(m)})`, pieces: P };
   }
 
   if (key === 'hp') {

@@ -14,7 +14,10 @@ function tpl(s, v) {
  * openSheet(engine) — open the character sheet page.
  * Returns a promise resolved when the page closes (on 'b').
  */
-export async function openSheet(engine) {
+/**
+ * opts.from (11 Dec): the level before a level-up; the sheet then marks what rose (+N in the gain ink) and its strip says so.
+ */
+export async function openSheet(engine, opts = {}) {
   const L = engine.content.layouts.character;
   const T = engine.content.texts.sheet;
   const hero = engine.state.hero;
@@ -27,34 +30,32 @@ export async function openSheet(engine) {
 
   let drawn = false;
   // The line cursor (11 Dec): up/down walk the lines (HP, the six scores, then the four numbers), left/right jump between the
-  // two columns at the same row, A opens that line's card (openStatCard below).
+  // two columns at the same row; the strip under them says what the line is and where its number comes from (11 Dec: the card page
+  // is gone, the author: "I will add weapon modifiers in the same place and that prevents the need for a second page").
   const LINES = ['hp', ...engine.content.layouts.character.abilities.order, ...engine.content.layouts.character.right.order];
   let at = 1;
   let cursorG = null;
-  let busy = false;
   const mode = {
     name: 'page:sheet',
     press(action) {
-      if (!drawn || busy) return;
+      if (!drawn) return;
       const nA = engine.content.layouts.character.abilities.order.length;
       if (action === 'up' || action === 'down') {
         at = (at + (action === 'down' ? 1 : LINES.length - 1)) % LINES.length;
         drawCursor();
+        drawWhat();
         return;
       }
       if (action === 'left' || action === 'right') {
         if (at >= 1 && at <= nA && action === 'right') at = Math.min(LINES.length - 1, nA + at);
         else if (at > nA && action === 'left') at = Math.min(nA, at - nA);
         drawCursor();
-        return;
-      }
-      if (action === 'a') {
-        busy = true;
-        openStatCard(engine, LINES[at]).finally(() => { busy = false; });
+        drawWhat();
         return;
       }
       if (action === 'b') {
         if (cursorG) cursorG.destroy();
+        if (whatG) whatG.destroy();
         g.destroy();
         engine.input.pop(mode);
         if (engine.input.top() && engine.input.top().name === 'walk' && engine.hud) {
@@ -120,6 +121,10 @@ export async function openSheet(engine) {
   g.add(label(engine, L.hp.label, T.hp));
   drawBar(L.hp, Math.max(0, Math.min(1, hpPart)), hpInk);
   g.add(label(engine, L.hp.value, hp + '/' + d.maxHp));
+  // what rose since opts.from: the same hero a level lower (a level changes only HP and proficiency in these rules)
+  const before = opts.from ? derive({ ...hero, level: opts.from }, engine.content.items, engine.content.srd.rules) : null;
+  const gain = (n, x, y) => { if (n > 0) g.add(label(engine, [x, y], '+' + n, { ink: L.gain.ink })); };
+  if (before) gain(d.maxHp - before.maxHp, L.hp.value[0] + L.gain.hp_dx, L.hp.value[1]);
 
   // XP bar.
   const rules = engine.content.srd.rules;
@@ -138,7 +143,7 @@ export async function openSheet(engine) {
     const sign = m >= 0 ? '+' : '';
     const scoreStr = String(score).padStart(2, ' ');
     g.add(label(engine, [L.abilities.x, L.abilities.y + j * L.abilities.gap],
-      `${T.stats[k]} ${scoreStr} ${sign}${m}`));
+      tpl(T.ability_row, { ab: T.stats[k], score: scoreStr, mod: sign + m })));
   });
 
   // 7. Right column: attack, damage, ac, speed.
@@ -149,6 +154,7 @@ export async function openSheet(engine) {
     g.add(label(engine, [L.right.x, y], T.labels[k], { ink: parts.soft }));
     if (k === 'attack') {
       g.add(label(engine, [L.right.value_x, y], signed(d.attack)));
+      if (before) gain(d.attack - before.attack, L.right.value_x + L.gain.attack_dx, y);
     } else if (k === 'damage') {
       g.add(label(engine, [L.right.value_x, y], String(d.damage)));
     } else if (k === 'ac') {
@@ -158,12 +164,30 @@ export async function openSheet(engine) {
     }
   });
 
-  // 8. Strip text.
-  const isMaxLevel = next === null;
-  const stripText = isMaxLevel
-    ? tpl(T.strip_max, { level: hero.level })
-    : tpl(T.strip, { level: hero.level, left: next - hero.xp, next: hero.level + 1 });
-  g.add(label(engine, L.lines[0], stripText));
+  // 8. The strip.
+  // The strip (11 Dec): what the line under the arrow is, in SRD 5.1's words (texts.sheet.cards.what, the card's "What it is"), with
+  // the whole strip for it (the XP bar already says how far the next level is). After a level-up it first says what rose, in the
+  // gain ink, until the arrow moves.
+  let levelLine = null;
+  if (before) {
+    const ups = [];
+    if (d.maxHp > before.maxHp) ups.push(tpl(T.gain_hp, { n: d.maxHp - before.maxHp }));
+    if (d.attack > before.attack) ups.push(tpl(T.gain_attack, { n: d.attack - before.attack }));
+    levelLine = label(engine, L.lines[0], tpl(T.strip_level_up, { level: hero.level, ups: ups.join(' ') }), { ink: L.gain.ink });
+    g.add(levelLine);
+  }
+  // under it, what the line under the arrow is (texts.sheet.cards.what, the card's "What it is"; the author, 11 Dec: "DND voice")
+  let whatG = null;
+  function drawWhat(first) {
+    if (whatG) whatG.destroy();
+    whatG = group();
+    if (first && levelLine) return;
+    if (levelLine) { levelLine.destroy(); levelLine = null; }
+    // the words in the soft ink, what it does in the ink, on its own row
+    const [words, does] = about(engine, LINES[at]);
+    const rows = wrap(words, L.what.cols).map((r) => [r, parts.soft]).concat(does ? wrap(does, L.what.cols).map((r) => [r, null]) : []);
+    rows.forEach(([r, ink], i) => whatG.add(label(engine, [L.what.x, L.what.y + i * L.what.row], r, ink ? { ink } : {})));
+  }
 
   // 9. The line cursor: the menus' arrow before the chosen line.
   function lineBox(key) {
@@ -182,9 +206,39 @@ export async function openSheet(engine) {
     cursorG.add(label(engine, [x - L.cursor.gap, y], parts.cursor));
   }
   drawCursor();
+  drawWhat(true);
 
   drawn = true;
   return closed;
+}
+
+/**
+ * about(engine, key) -> [words, rest]: what a sheet line is, in words: an ability in plain words for its score (texts.sheet.cards.bands, the
+ * first band whose top is at or over the score) and what its modifier does (cards.does); any other line, cards.short and its parts
+ * (core/statcard.js explain(), each said by cards.parts).
+ * The author, 11 Dec: "instead of a definition we should make a description in words".
+ */
+function about(engine, key) {
+  const C = engine.content.texts.sheet.cards;
+  const hero = engine.state.hero;
+  const ex = explain(key, hero, engine.content.items, engine.content.srd.rules, engine.content.game.start.hero.speed);
+  const part = (p) => {
+    const t = C.parts[p.k];
+    if (t === undefined) throw new Error(`texts.sheet.cards.parts has no "${p.k}"`);
+    return tpl(t, p);
+  };
+  const bands = C.bands && C.bands[key];
+  if (!bands) {
+    // the other lines: a short line, then its parts as one sentence ("Rapier 1d8, STR +3.")
+    const parts = ex.pieces.filter((p) => p.k !== 'total').map(part);
+    return [C.short[key], parts.join(', ') + '.'];
+  }
+  const score = hero.stats[key];
+  const m = mod(score);
+  const band = bands.find(([top]) => score <= top) || bands[bands.length - 1];
+  // a worn thing that raises the score is said after what it does (core/statcard.js score_item)
+  const raised = ex.pieces.filter((p) => p.k === 'score_item').map(part);
+  return [band[1], [tpl(C.does[key], { m: (m >= 0 ? '+' : '') + m }), ...raised].join(' ')];
 }
 
 /** Wrap text into rows of at most `cols` letters (as pages/itemcard.js). */
@@ -198,54 +252,4 @@ function wrap(text, cols) {
   }
   if (row) out.push(row);
   return out;
-}
-
-/**
- * openStatCard(engine, key) -> Promise: one sheet line's card (the author, 11 Dec: "A deep dive per line (INT STR) just like we
- * have on items"). Built like the item card (layouts.card3): a header with the line's name and value, then "What it is" and
- * "Where it comes from" (core/statcard.js explain(), each piece said by texts.sheet.cards.rows). A or B closes it.
- */
-export async function openStatCard(engine, key) {
-  const L = engine.content.layouts.card3;
-  const T = engine.content.texts.sheet.cards;
-  const W = engine.config.SCREEN.W;
-  const H = engine.config.SCREEN.H;
-  const hero = engine.state.hero;
-  const ex = explain(key, hero, engine.content.items, engine.content.srd.rules, engine.content.game.start.hero.speed);
-  const fromRows = ex.pieces.flatMap((p) => {
-    const t = T.rows[p.k];
-    if (t === undefined) throw new Error(`texts.sheet.cards.rows has no "${p.k}"`);
-    return wrap(tpl(t, p), L.cols);
-  });
-  const whatRows = wrap(T.what[key], L.cols);
-  const value = key === 'speed' ? tpl(engine.content.texts.sheet.speed_value, { speed: ex.value }) : ex.value;
-
-  const mode = { name: 'page:statcard', press() {} };
-  engine.input.push(mode);
-  const g = group();
-  g.add(engine.draw.rect('page', 0, 0, W, H, parseInt(L.ground.slice(1), 16), 1));
-  g.add(panel(engine, L.header, { style: L.box }));
-  g.add(label(engine, [L.x + L.pad_x, L.name[1]], T.titles[key], { ink: L.name_ink }));
-  g.add(label(engine, [L.x + L.pad_x, L.line[1]], value, { ink: L.soft }));
-
-  function drawBox(y, h, heading, rows) {
-    g.add(panel(engine, [L.x, y, L.w, h], { style: L.box }));
-    g.add(label(engine, [L.x + L.pad_x, y + L.head_y], heading, { ink: L.head_ink }));
-    g.add(engine.draw.rect('page', L.x + L.pad_x, y + L.rule_y, L.w - 2 * L.pad_x, 1, parseInt(L.rule_ink.slice(1), 16), 1));
-    rows.forEach((r, i) => g.add(label(engine, [L.x + L.pad_x, y + L.first_row + i * L.row], r)));
-  }
-  const fromH = L.box_pad + fromRows.length * L.row;
-  const fromY = L.bottom - fromH;
-  drawBox(fromY, fromH, T.from_head, fromRows);
-  drawBox(L.story_y, fromY - L.between - L.story_y, T.what_head, whatRows);
-
-  return new Promise((resolve) => {
-    mode.press = (action) => {
-      if (action === 'a' || action === 'b') {
-        g.destroy();
-        engine.input.pop(mode);
-        resolve();
-      }
-    };
-  });
 }

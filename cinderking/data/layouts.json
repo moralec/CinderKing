@@ -1426,6 +1426,19 @@
   "cursor": {
    "//": "the line cursor (11 Dec): the menus' arrow (parts.cursor), `gap` pixels left of the line",
    "gap": 9
+  },
+  "gain": {
+   "//": "after a level-up (11 Dec): the +N beside what rose, and the strip's first line, in this ink",
+   "ink": "#2e8b3a",
+   "hp_dx": 46,
+   "attack_dx": 26
+  },
+  "what": {
+   "//": "the strip (11 Dec): what the line under the arrow is, SRD 5.1's words, from the strip's first row",
+   "x": 12,
+   "y": 186,
+   "row": 11,
+   "cols": 36
   }
  },
  "gear": {
