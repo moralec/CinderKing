@@ -60,7 +60,7 @@ export function createFx(screen, draw, clock, extras) {
   }
 
   let overlayHandle = null;
-  let glowHandles = [];   // the overlay's steady glows (a fire, a window at night), made when it is set
+  let glowHandles = [];   // the overlay's light map (a fire, a window at night), made when it is set
   let overlayId = -1;
   let rainDrops = null;
   let last = null;      // the last strike: {index, id, at} (design storm-light; read by the test hook)
@@ -195,17 +195,48 @@ export function createFx(screen, draw, clock, extras) {
     if (def.tint) {
       overlayHandle = draw.rect('light', 0, 0, screen.w, screen.h, parseInt(def.tint.slice(1), 16), def.alpha ?? 1);
     }
-    // glows (11 Dec, the author: "a very dark overlay and some minimal light in the fire and by the window"): [{at, box, light,
-    // alpha, px}], each a steady patch of `light` over the tint at a spot of the current map (box: [x, y, w, h] in pixels from the
-    // spot's cell, as a flash's), with `px` rings fading out round it; placed once, when the overlay is set (a scene's still room)
-    if (Array.isArray(def.glows) && extras && typeof extras.flashAreas === 'function') {
-      for (const g of def.glows) {
-        const b = extras.flashAreas({ at: g.at, box: g.box })[0];
-        if (!b) continue;
-        const [bx, by, bw, bh] = b, c = parseInt((g.light || '#ffffff').slice(1), 16), a0 = g.alpha ?? 0.3, n = g.px ?? 0;
-        for (let j = n; j >= 1; j--) glowHandles.push(draw.rect('light', bx - j, by - j, bw + 2 * j, bh + 2 * j, c, a0 * 0.35 * (1 - j / (n + 1))));
-        glowHandles.push(draw.rect('light', bx, by, bw, bh, c, a0));
+    // lights (11 Dec, the author picked "deep night: the fire and the window carry the room" after "that does not look natural"):
+    // a light map, as 2D games light a night scene (Phaser devlogs, Innkeep): the room is multiplied by a dark `ambient`, and each
+    // light adds its colour back, soft and round, fading to nothing; dark places are only where no light reaches, never painted.
+    // {ambient, list: [{at, x, y, r, colour, k}] a round light at a spot's cell + (x, y) px, radius r, falloff (1 - d/r)^2;
+    // {at, beam: [[x, y] x4], blur, colour, k} a ray (a window's moonlight): the four corners from the spot's cell, top two
+    // first, its edges soft over `blur` px and fading down its length}. Placed once when the overlay is set (a scene's still room).
+    if (def.lights && extras && typeof extras.flashAreas === 'function') {
+      const L = def.lights, W = screen.w, H = screen.h, rgb = (c) => { const n = parseInt(c.slice(1), 16); return [n >> 16 & 255, n >> 8 & 255, n & 255]; };
+      const amb = rgb(L.ambient || '#000000'), px = new Float32Array(W * H * 3);
+      for (let i = 0; i < W * H; i++) { px[3 * i] = amb[0]; px[3 * i + 1] = amb[1]; px[3 * i + 2] = amb[2]; }
+      const at = (id) => { const b = extras.flashAreas({ at: id, box: [0, 0, 1, 1] })[0]; return b ? [b[0], b[1]] : null; };
+      for (const l of L.list || []) {
+        const o = at(l.at), c = rgb(l.colour || '#ffffff'), k = l.k ?? 1;
+        if (!o) continue;
+        if (l.beam) {
+          const P = l.beam.map(([x, y]) => [o[0] + x, o[1] + y]), top = P[0][1], bot = P[2][1], s2 = Math.max(1, (l.blur ?? 4) * 2.5);
+          const ramp = (d) => Math.min(1, Math.max(0, 0.5 + d / s2));
+          for (let y = Math.max(0, Math.floor(top - s2)); y < Math.min(H, Math.ceil(bot + s2)); y++) {
+            const t = Math.min(1, Math.max(0, (y - top) / (bot - top)));
+            const xl = P[0][0] + (P[3][0] - P[0][0]) * t, xr = P[1][0] + (P[2][0] - P[1][0]) * t;
+            const f = k * Math.pow(1 - t, 1.2) * ramp(y - top) * ramp(bot - y);
+            if (f <= 0) continue;
+            for (let x = Math.max(0, Math.floor(xl - s2)); x < Math.min(W, Math.ceil(xr + s2)); x++) {
+              const a = f * ramp(x - xl) * ramp(xr - x), i = 3 * (y * W + x);
+              px[i] += c[0] * a; px[i + 1] += c[1] * a; px[i + 2] += c[2] * a;
+            }
+          }
+        } else {
+          const cx = o[0] + (l.x || 0), cy = o[1] + (l.y || 0), r = l.r || 16;
+          for (let y = Math.max(0, Math.floor(cy - r)); y < Math.min(H, Math.ceil(cy + r)); y++) {
+            for (let x = Math.max(0, Math.floor(cx - r)); x < Math.min(W, Math.ceil(cx + r)); x++) {
+              const d = Math.hypot(x - cx, y - cy) / r;
+              if (d >= 1) continue;
+              const a = k * (1 - d) * (1 - d), i = 3 * (y * W + x);
+              px[i] += c[0] * a; px[i + 1] += c[1] * a; px[i + 2] += c[2] * a;
+            }
+          }
+        }
       }
+      const out = new Uint8ClampedArray(W * H * 4);
+      for (let i = 0; i < W * H; i++) { out[4 * i] = px[3 * i]; out[4 * i + 1] = px[3 * i + 1]; out[4 * i + 2] = px[3 * i + 2]; out[4 * i + 3] = 255; }
+      glowHandles.push(draw.lightmap('light', 0, 0, W, H, out));
     }
 
     // Rain pool: fixed drops, drawn once

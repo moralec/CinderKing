@@ -97,6 +97,29 @@ export function createDraw(screen) {
     return add(lay, item);
   }
 
+  // A light map (11 Dec, the author picked it: "deep night: the fire and the window carry the room"): w x h pixels of light,
+  // RGBA bytes, put over the layer with MULTIPLY so what is under it is dimmed to the light's colour (white leaves it as it is,
+  // dark blue is night). Made once per call on its own canvas texture, which goes when the part is destroyed.
+  let lightKeys = 0;
+  function lightmap(layer, x, y, w, h, pixels) {
+    const lay = screen.layer(layer);
+    const key = `__lightmap${++lightKeys}`;
+    const tex = screen.scene.textures.createCanvas(key, w, h);
+    const ctx = tex.getContext(), img = ctx.createImageData(w, h);
+    img.data.set(pixels);
+    ctx.putImageData(img, 0, 0);
+    tex.refresh();
+    const g = screen.scene.add.image(x, y, key);
+    g.setOrigin(0, 0);
+    g.setBlendMode(Phaser.BlendModes.MULTIPLY);
+    const item = {kind: 'lightmap', id: key, g, layer, x, y, w, h, alpha: 1, scale: 1, shown: true, dead: false, depth: undefined,
+      crop: null, flip: false};
+    const handle = add(lay, item);
+    const gone = handle.destroy;
+    handle.destroy = () => { gone(); if (screen.scene.textures.exists(key)) screen.scene.textures.remove(key); };
+    return handle;
+  }
+
   // A sheet's frames are numbered; a number it does not have would show the whole sheet with no word, so it throws.
   function checkFrame(key, frame) {
     if (!screen.scene.textures.get(key).has(frame)) throw new Error(`unknown frame: ${JSON.stringify(frame)} of "${key}"`);
@@ -157,5 +180,5 @@ export function createDraw(screen) {
     lay.list.sort((a, b) => ((a._item && a._item.depth) ?? 0) - ((b._item && b._item.depth) ?? 0));
   }
 
-  return {rect, box, image, sprite, drawn};
+  return {rect, box, image, sprite, lightmap, drawn};
 }
