@@ -35,7 +35,7 @@ not grim. Nothing in the main story depends on it.
 ## Chapter 1: The Restless Crypt
 
 - **Cover:** the crypt gate in the Thornwood cemetery; the Gravecaller behind it.
-- **Premise:** A bell tolls beneath the graveyard. Nobody rings it.
+- **Premise:** A bell tolls beneath the graveyard. Nobody knows who rings it. (11 Dec, the author: was "Nobody rings it"; a living man of the Choir does)
 - **Chronicle (after the bell, in the night; rewritten 10 Dec, the author: "more in line with the lore", "B is good but a bit short compared to the prologue"):**
   - Under the Thornwood graveyard hangs a bell older than Brindlemere.
   - It was saved from the fire that took Thornreach. The dead it mourns lie all around it.

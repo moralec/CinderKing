@@ -37,7 +37,7 @@
    "id": "healing-draught",
    "name": "Healing Draught",
    "kind": "potion",
-   "icon": "ui:potion",
+   "icon": "ui:healing-draught",
    "effect": {
     "heal": "2d4+2"
    },

@@ -70,8 +70,9 @@ recipe is a script now: art/characters/nbpeople.py.
 
 ### From the checklist audits (11 Dec; the board: story/checklist, artifact 5YKmWPoFzGzp88fmDHDPto)
 
-- Icons: the seven borrowed ones replaced 11 Dec (approved). Open: the healing draught shares ui:potion with the potion of healing.
-- Journal: rewritten 11 Dec (approved). One `note` line left in Chapter 1's end (Tobin and the founder's mark).
+- Icons: the seven borrowed ones and the healing draught replaced 11 Dec (approved).
+- Journal: rewritten 11 Dec (approved), Tobin's founder's mark folded into the stage-5 paragraph.
+- story/BACK-COVER.md (on GitHub): "Nobody alive, anyway" and other lines out of step with the story; a rewrite to approve.
 - After-reading thoughts missing for Books 1, 2, 5 and 8; Books 9-10 still drafts, not on the shelf.
 
 ## 6. Known gaps to keep in mind
