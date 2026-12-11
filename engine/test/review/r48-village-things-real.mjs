@@ -10,7 +10,9 @@ const g = await openReal();
 const squash = (s) => String(s).toLowerCase().replace(/[^a-z0-9]/g, '');
 // [thing, the cell Rowan stands on, facing]. The honey jar is left out since 29 Nov: it holds the candle (a container, story/drafts/
 // KEEPSAKES-V2.md), so its first A finds that; r52 checks it.
-const AT = [['well', 37, 27, 'up'], ['wheat-north', 44, 10, 'up'], ['wheat-west', 21, 5, 'left'], ['hay', 6, 9, 'left'],
+// The two wheat fields are left out since 11 Dec: they lost their looks (the author: "nothing special on it and will be visited
+// frequently for battles").
+const AT = [['well', 37, 27, 'up'], ['hay', 6, 9, 'left'],
   ['kettle-cart', 36, 21, 'up'], ['fenn-barrow', 50, 21, 'up'], ['garden-bed', 47, 28, 'right'],
   ['pond', 14, 25, 'down'], ['mill-wheel', 25, 41, 'up'], ['waystation-ruin', 54, 41, 'up'], ['woodpile', 4, 32, 'down']];
 try {
