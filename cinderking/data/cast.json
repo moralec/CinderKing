@@ -217,7 +217,9 @@
    "title": "of the Choir",
    "sheet": "assets/people/choir-acolyte.png",
    "moods": [
-    "calm"
+    "calm",
+    "happy",
+    "worried"
    ],
    "portrait": "assets/portraits/choir-acolyte"
   },
@@ -226,7 +228,9 @@
    "title": "of the Choir",
    "sheet": "assets/people/choir-acolyte.png",
    "moods": [
-    "calm"
+    "calm",
+    "happy",
+    "worried"
    ],
    "portrait": "assets/portraits/choir-acolyte"
   },
@@ -235,7 +239,9 @@
    "title": "of the Choir",
    "sheet": "assets/people/choir-acolyte.png",
    "moods": [
-    "calm"
+    "calm",
+    "happy",
+    "worried"
    ],
    "portrait": "assets/portraits/choir-acolyte"
   }
