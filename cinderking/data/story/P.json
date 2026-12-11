@@ -1892,7 +1892,7 @@
   {
    "id": "brass-key-nest",
    "at": "brindlemere#magpie-nest",
-   "sprite": "ui:key",
+   "sprite": "ui:brass-key",
    "show": [
     "stage:lost-things:1-3",
     "not:used:brass-key-nest"

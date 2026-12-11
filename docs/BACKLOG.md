@@ -70,10 +70,8 @@ recipe is a script now: art/characters/nbpeople.py.
 
 ### From the checklist audits (11 Dec; the board: story/checklist, artifact 5YKmWPoFzGzp88fmDHDPto)
 
-- Icons still borrowed: the brass key (a silver key, shared with the Captain's Key and the crypt key), the rapier (generic
-  ui:weapon), Hale's Lamp (ui:torch), the Ash-ring Token (the Prologue's waystation token), the Red Rag (ui:rope). The healing
-  draught shares ui:potion with the potion of healing (to decide).
-- Journal lines still "I found ...": the Wooden Knight (P), Hale's charm, the three watch badges, the crypt key (1).
+- Icons: the seven borrowed ones replaced 11 Dec (approved). Open: the healing draught shares ui:potion with the potion of healing.
+- Journal: rewritten 11 Dec (approved). One `note` line left in Chapter 1's end (Tobin and the founder's mark).
 - After-reading thoughts missing for Books 1, 2, 5 and 8; Books 9-10 still drafts, not on the shelf.
 
 ## 6. Known gaps to keep in mind

@@ -130,7 +130,7 @@ Stepping within one cell of either starts its fight (a `reach`); A on it does th
 - Second Risen, before the fight: *Another. This one still has a ring on its finger bone.*
 - Battle: **the Risen**.
 
-The key (spot `key`, picture `ui:key`), shown at stage 2: *Black iron, as long as my hand. Hale's crypt key.* (Rowan receives
+The key (spot `key`, picture `ui:crypt-key`), shown at stage 2: *Black iron, as long as my hand. Hale's crypt key.* (Rowan receives
 **the crypt key**; stage 3.) The key can be picked up before the Risen are beaten; they still stand where they are.
 
 **Journal:** *Hale's crypt key is in my pack, black iron and as long as my hand. The crypt door is at the east end of the graveyard.*

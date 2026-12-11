@@ -1255,22 +1255,22 @@
   "items": {
    "hales-lamp": {
     "kind": "tool",
-    "icon": "ui:torch",
+    "icon": "ui:hales-lamp",
     "quest": true
    },
    "captains-key": {
     "kind": "key",
-    "icon": "ui:key",
+    "icon": "ui:captains-key",
     "quest": true
    },
    "ash-ring-token": {
     "kind": "token",
-    "icon": "keepsakes:waystation-token",
+    "icon": "ui:ash-ring-token",
     "quest": true
    },
    "red-rag": {
     "kind": "token",
-    "icon": "ui:rope",
+    "icon": "ui:red-rag",
     "quest": true
    },
    "heather": {

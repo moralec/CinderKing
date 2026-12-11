@@ -602,7 +602,7 @@
   {
    "id": "crypt-key",
    "at": "thornwood#key",
-   "sprite": "ui:key",
+   "sprite": "ui:crypt-key",
    "show": [
     "left-for-thornwood",
     "stage:the-restless-crypt:2-2",
