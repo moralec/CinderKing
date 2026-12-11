@@ -34,7 +34,7 @@ In autumn, when the harvest is in, every village lights a candle for its dead. I
 
 ![hearth-bell](../../cinderking/assets/books/hearth-bell.png)
 
-In the old graveyard of Thornwood hangs a bell that came out of a great burning long ago. Once a year, on the Day of the Dead, its keeper rings it at dusk, so that those who died in the fire stay asleep.
+In the old graveyard of Thornwood hangs a bell that came out of a great burning long ago. Once a year, on the Night of Ash, its keeper rings it at midnight, so that those who died in the fire stay asleep.
 
 ## 4. The Fire on the Hearth
 

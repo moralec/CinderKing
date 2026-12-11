@@ -41,7 +41,7 @@ One line stands alone: a woman in armour rested three days, asked for nothing, a
 
 ![harvest-homes](../../cinderking/assets/books/harvest-homes.png)
 
-The later pages are lighter. The year the honey was so good that Mother Hesk sold it by the spoonful. The duck that walked into the chapel at midsummer and would not leave till the harvest was in.
+The later pages are lighter. The year the honey was so good it was sold by the spoonful at the Harvest Home. The duck that walked into the chapel at midsummer and would not leave till the harvest was in.
 
 The year the bell rang for a wedding twice, because the groom ran off after the first ringing and was fetched back for the second.
 

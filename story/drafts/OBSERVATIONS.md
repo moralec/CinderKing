@@ -35,7 +35,7 @@ longer most of the Prologue's XP; the cellar fights carry it.
 - look: waystation-ruin
 - thinks: A house that fed travellers. Old Hollis would know whose.
 - talk: old-hollis
-- says: The old stone house? That was the waystation, when the road was busy. | Every cart from Thornreach to the sea stopped there for bread and a bed. | My grandmother poured the soup there, after the Night of Ash. For the ones who came walking out of the smoke.
+- says: The old stone house? That was the waystation, when the road was busy. | Every cart from Thornreach to the sea stopped there for bread and a bed. | My gran's gran poured the soup there, after the Night of Ash. For the ones who came walking out of the smoke.
 - gets: xp 5
 
 ## honey
@@ -59,7 +59,7 @@ The talk map's proposal (approved 28 Nov): Maren tells the well's story from the
 - look: well
 - thinks: The old well. The stones at the bottom look older than the ones at the top.
 - talk: elder-maren
-- says: Admiring my well? The rolls say it was dug the year the survivors came, after the Night of Ash. | Three hundred and forty fed at this village's doors, and forty-one buried by the road. | The village has forgotten. The rolls have not.
+- says: Admiring my well? The rolls say it was dug deeper the year the survivors came, after the Night of Ash. | Three hundred and forty fed at this village's doors, and forty-one buried by the road. | The village has forgotten. The rolls have not.
 - gets: xp 5
 
 ## barrels

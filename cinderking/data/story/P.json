@@ -167,7 +167,7 @@
      "not:stage:the-restless-crypt:0"
     ],
     "greet": [
-     "Admiring my well? The rolls say it was dug the year the survivors came, after the Night of Ash.",
+     "Admiring my well? The rolls say it was dug deeper the year the survivors came, after the Night of Ash.",
      "Three hundred and forty fed at this village's doors, and forty-one buried by the road.",
      "The village has forgotten. The rolls have not."
     ],
@@ -1371,7 +1371,7 @@
     "greet": [
      "The old stone house? That was the waystation, when the road was busy.",
      "Every cart from Thornreach to the sea stopped there for bread and a bed.",
-     "My grandmother poured the soup there, after the Night of Ash. For the ones who came walking out of the smoke."
+     "My gran's gran poured the soup there, after the Night of Ash. For the ones who came walking out of the smoke."
     ],
     "do": [
      {
@@ -3472,7 +3472,7 @@
      "do": [
       {
        "say": [
-        "The bell rope, looped on its hook. You ring it for weddings, for fires, and for nothing else, or Maren hears about it."
+        "The bell rope, looped on its hook. You ring it for harvest, for weddings, for fires, and for nothing else, or Maren hears about it."
        ],
        "who": "rowan",
        "mood": "calm"
@@ -5712,7 +5712,7 @@
     {
      "title": "The Bell of Thornwood",
      "paras": [
-      "In the old graveyard of Thornwood hangs a bell that came out of a great burning long ago. Once a year, on the Day of the Dead, its keeper rings it at dusk, so that those who died in the fire stay asleep."
+      "In the old graveyard of Thornwood hangs a bell that came out of a great burning long ago. Once a year, on the Night of Ash, its keeper rings it at midnight, so that those who died in the fire stay asleep."
      ],
      "pic": {
       "src": "assets/books/hearth-bell.png",
@@ -6144,7 +6144,7 @@
     {
      "title": "Harvest Homes",
      "paras": [
-      "The later pages are lighter. The year the honey was so good that Mother Hesk sold it by the spoonful. The duck that walked into the chapel at midsummer and would not leave till the harvest was in.",
+      "The later pages are lighter. The year the honey was so good it was sold by the spoonful at the Harvest Home. The duck that walked into the chapel at midsummer and would not leave till the harvest was in.",
       "The year the bell rang for a wedding twice, because the groom ran off after the first ringing and was fetched back for the second.",
       "The rolls note that he was happy enough, in the end. They note it twice."
      ],
