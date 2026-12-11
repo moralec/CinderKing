@@ -72,7 +72,7 @@ recipe is a script now: art/characters/nbpeople.py.
 
 - Icons: the seven borrowed ones and the healing draught replaced 11 Dec (approved).
 - Journal: rewritten 11 Dec (approved), Tobin's founder's mark folded into the stage-5 paragraph.
-- story/BACK-COVER.md (on GitHub): "Nobody alive, anyway" and other lines out of step with the story; a rewrite to approve.
+- story/BACK-COVER.md rewritten for the whole saga 11 Dec (approved). Waiting for a go: the short version as the handheld's Ports description.
 - After-reading thoughts missing for Books 1, 2, 5 and 8; Books 9-10 still drafts, not on the shelf.
 
 ## 6. Known gaps to keep in mind
