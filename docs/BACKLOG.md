@@ -37,7 +37,7 @@ author's approvals are quoted in the card overviews, PROVENANCE.md and the play 
 
 ## 3. Art still standing in
 
-None left (10 Dec): Old Hollis, the Gravecaller (faces, walk sheet, arena strip), the heather and the side missions' own items are
+None left among people and side-mission items (10 Dec; but see the borrowed icons under 6, found 11 Dec): Old Hollis, the Gravecaller (faces, walk sheet, arena strip), the heather and the side missions' own items are
 made and approved (the author: "This is aweosme! Approved"; artifact https://claude.ai/artifact/1BUT1t58xmCct68e2QqsHs). The
 recipe is a script now: art/characters/nbpeople.py.
 
@@ -64,8 +64,17 @@ recipe is a script now: art/characters/nbpeople.py.
 - A sitting picture for Hollis on his bench (the Prologue's 6 compiler gaps include pose "sit").
 - Rowan's head overlaps the work table in the beekeeper's cottage.
 
-- The suite's data.placed and data.reachable fail (seen 10 Dec night, not from the dice tray): Pella stands on brass-kettle 9,3 and
-  Mabel on fenn-store 8,3, both solid cells; orwyn-shield-hung at orwyn-house 5,1 cannot be walked to.
+- Fixed 11 Dec: data.placed and data.reachable (and reach_check.py) now allow a keeper on the closed square behind a counter and
+  skip picture-only things (Orwyn's shield on its hook); both pass.
+- The stale review tests in engine/test/review (r15, r31, r33-37, r54) are engine files: retire or repoint them with the author's OK.
+
+### From the checklist audits (11 Dec; the board: story/checklist, artifact 5YKmWPoFzGzp88fmDHDPto)
+
+- Icons still borrowed: the brass key (a silver key, shared with the Captain's Key and the crypt key), the rapier (generic
+  ui:weapon), Hale's Lamp (ui:torch), the Ash-ring Token (the Prologue's waystation token), the Red Rag (ui:rope). The healing
+  draught shares ui:potion with the potion of healing (to decide).
+- Journal lines still "I found ...": the Wooden Knight (P), Hale's charm, the three watch badges, the crypt key (1).
+- After-reading thoughts missing for Books 1, 2, 5 and 8; Books 9-10 still drafts, not on the shelf.
 
 ## 6. Known gaps to keep in mind
 

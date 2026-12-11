@@ -102,6 +102,7 @@ earned (spent or not) plus the items he has found.
 
 | By the end of | Gold earned so far (about) | Magic items so far |
 |---|---|---|
+| The Prologue (level 1) | about 40, and his father's kit | none |
 | Chapter 1 (level 3-4) | 100-150 | 1 Common (a potion counts) |
 | Chapter 2 (level 5) | 650 | + 1 Uncommon |
 | Chapter 4 (level 7) | 2,500 | + 1 Uncommon |
@@ -126,6 +127,19 @@ Every chapter's plan (CHAPTER-N-PLAN.md) gets one table filled in before its map
 | Rests | the cot, the shrine; 3 healing draughts |
 | Gold | ~79 + Maren's 25 = ~104: at the bottom of the band |
 | Magic items | potions of healing only: in the band (Common) |
+
+**The Prologue's sheet** (measured 11 Dec from cinderking/data/story/P.json and the kept save tests/saves/P-8-end.json):
+
+| Field | The Prologue |
+|---|---|
+| Level band | 1 -> 1 (266 XP at the end; level 2 is at 300) |
+| XP: fights / looks and talks / quests | the wheat field and the cellar rats (10-25 each), the Ham Thief 50; the rest from firsts, talks and the four quests: 266 in all |
+| Wandering foes (XP each) and the Low budget | rat 10, fox 10, stray dog 25, at rate 0.11 in the wheat, vs Low 50 at level 1: in budget |
+| Named fights | the Ham Thief (a giant rat, 50 XP, 12 HP) in the Kettle's cellar: Low at level 1 (50), under Moderate (75), a gentle first named fight |
+| Boss | none (a prologue) |
+| Rests | home, the Brass Kettle |
+| Gold | 40 at the end, with his father's rapier, leather and the oak shield |
+| Magic items | none; healing draughts only |
 
 ## The fan methods we borrow (11 Dec)
 

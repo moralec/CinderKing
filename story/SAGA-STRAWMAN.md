@@ -30,8 +30,8 @@ object, a book Rowan has read), and one new piece of the lore, told by someone i
 | Thread | Planted | Paid off |
 |---|---|---|
 | The bell | P (the night), 1 (the crypt) | 2 (its maker), 8 (rings for the living) |
-| The champion and her blade | P (Hollis's wrong tale), 1 (the stone knight) | 3/4 (Moon Stone), 5 (back to the crypt), 6 (whole), 8 |
-| The Choir's marks: ash-ring, pale silver | 1 (the Gravecaller's token, Pella's crate) | 2 (ledger), 3 (Combine), 7 (the twist) |
+| The champion and her blade | P (Hollis's wrong tale; Pella's gran's carved lady knight with a braid, "so nobody forgets she was a woman", who slept at the old waystation on her way south), 1 (the stone knight) | 3/4 (Moon Stone), 5 (back to the crypt), 6 (whole), 8 |
+| The Choir's marks: ash-ring, pale silver | P (Pella's cellar crate, "stamped with a ring of ash"), 1 (the Gravecaller's token) | 2 (ledger), 3 (Combine), 7 (the twist) |
 | The Pale Lady (five clues) | 2 (pale silver; the unsinged woman) | 4 (breathless voice), 7 (Seti, Aldric, the note) |
 | Rowan's father and the Wardens | P (chest, letters stopped) | 2 (Brakenridge in reach), side quest in the Hollowhorn Hills, 8 |
 | Orwyn's library | P (the books on his shelves) | Book 4 in 2, Book 6 in 3, Book 5 in 4, Book 7 in 5 |

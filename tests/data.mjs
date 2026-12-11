@@ -215,7 +215,9 @@ async function placedV2(t, D) {
       else if (g.x !== w.x || g.y !== w.y) bad.push(`${w.who} stands on ${map} at ${g.x},${g.y}, the pack says ${w.x},${w.y}`); }
     for (const g of got) { people++;
       if (!want.some((w) => w.who === g.who)) bad.push(`${g.who} stands on ${map}, but the pack places them elsewhere now`);
-      const k = kindAt(m, g.x, g.y); if (k !== WALK.walk) bad.push(`${g.who} stands on ${map} ${g.x},${g.y}, a ${Object.keys(WALK).find((n) => WALK[n] === k) || 'off-map'} cell`);
+      // a keeper behind a counter stands on a closed square beside it (the back-of-counter rows were closed on 9 Dec, cacbd57)
+      const keeper = [[1, 0], [-1, 0], [0, 1], [0, -1]].some(([dx, dy]) => m.counters.some(([x, y]) => x === g.x + dx && y === g.y + dy));
+      const k = kindAt(m, g.x, g.y); if (k !== WALK.walk && !(keeper && k === WALK.solid)) bad.push(`${g.who} stands on ${map} ${g.x},${g.y}, a ${Object.keys(WALK).find((n) => WALK[n] === k) || 'off-map'} cell`);
       if (m.doors.some((d) => d.x === g.x && d.y === g.y)) bad.push(`${g.who} stands on the door at ${map} ${g.x},${g.y}`);
       const key = g.x + ',' + g.y; if (seen.has(key)) bad.push(`${g.who} and ${seen.get(key)} share ${map} ${key}`); seen.set(key, g.who); }
   }
@@ -244,7 +246,8 @@ async function reachableV2(t, D) {
     // an exit closed by a gate with a block (the pack's gates; until its `until` holds) is walked to as far as the block
     const S = await S_OF(t), shut = Object.fromEntries(((D.pack && D.pack.gates) || []).filter((q) => q.map === map && q.block && !cond(q.until, S))
       .map((q) => [q.exit, m.blocks.find((b) => b.name === q.block)]).filter(([, b]) => b));
-    for (const { th, at } of things) if (!ok.has(at.x + ',' + at.y) && !beside(at.x, at.y)) bad.push(`thing ${th.id} at ${map} ${at.x},${at.y} cannot be walked to`);
+    // a thing with nothing to say is a picture only (Orwyn's shield back on its hook): it is looked at, not walked to
+    for (const { th, at } of things) if ((th.says || []).length && !ok.has(at.x + ',' + at.y) && !beside(at.x, at.y)) bad.push(`thing ${th.id} at ${map} ${at.x},${at.y} cannot be walked to`);
     for (const d of m.doors) { const c = d.out || d; if (!ok.has(c.x + ',' + c.y) && !beside(d.x, d.y)) bad.push(`door ${d.name} at ${map} ${d.x},${d.y} cannot be walked to`); }
     for (const e of m.exits) { const b = shut[e.name], cells = b ? b.cells : e.cells;
       if (!cells.some(([x, y]) => ok.has(x + ',' + y) || beside(x, y))) bad.push(b ? `the gate ${b.name} before exit ${e.name} of ${map} cannot be walked to` : `exit ${e.name} of ${map} cannot be walked to`); }

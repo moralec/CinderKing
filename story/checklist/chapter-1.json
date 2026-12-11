@@ -185,8 +185,8 @@
    "Tree crown, tower, bridge wall fixed 6 Dec after the video."
   ],
   "D10": [
-   "open",
-   "data.placed and data.reachable fail: Pella, Mabel, Orwyn's hung shield."
+   "late",
+   "Fixed 11 Dec: the shared Prologue maps (Pella, Mabel, the shield) now pass; reach_check 1 clean."
   ],
   "D11": [
    "late",
@@ -390,7 +390,7 @@
   ],
   "T1": [
    "part",
-   "70 pass; data.placed and data.reachable fail; stale review tests (r15, r31, r33-37, r54); ui.shop.buy waiting."
+   "data.placed and data.reachable pass (11 Dec); stale review tests and ui.shop.buy waiting remain."
   ],
   "T2": [
    "open",
@@ -425,8 +425,8 @@
    "Rewritten 10 Dec against play."
   ],
   "Z2": [
-   "part",
-   "BACKLOG rewritten by hand 10 Dec; it calls the icons done."
+   "late",
+   "BACKLOG corrected 11 Dec: the borrowed icons were wrongly listed as none left."
   ],
   "Z3": [
    "late",
@@ -461,8 +461,8 @@
    "After-reading thoughts wait for Books 9-10."
   ],
   "Z6": [
-   "open",
-   "Only the bell fix (10 Dec); COMPENDIUM and the threads table not updated for Chapter 1."
+   "late",
+   "11 Dec: clue ledger in LORE.md (Tale 4, the stone knight, the token, the red rag, the founder's mark); threads table fixed."
   ]
  }
 }

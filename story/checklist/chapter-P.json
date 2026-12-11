@@ -197,8 +197,8 @@
    "Reeds over Rowan 27 Nov, roofs 29 Nov, signposts 8 Dec, gate rails 10 Dec: all found in play."
   ],
   "D10": [
-   "part",
-   "reach_check.py P (11 Dec): every walkable square reachable; Pella brass-kettle 9,3, Mabel fenn-store 8,3, shield hook 5,1 fail."
+   "late",
+   "Fixed 11 Dec: keepers behind counters and the picture-only shield allowed in reach_check, data.placed, data.reachable; all pass."
   ],
   "D11": [
    "late",
@@ -245,8 +245,8 @@
    "Prologue review page, 48 items, 'This is ALL approved' 28 Nov; Hollis's new art approved 10 Dec."
   ],
   "F1": [
-   "part",
-   "Picked by simulation 28 Nov, not budget; all under Low (50) at level 1, but the named Ham Thief (25 XP) is below Moderate."
+   "late",
+   "Checked 11 Dec: wandering rat 10, fox 10, dog 25 under Low (50); the Ham Thief 50 at Low, under Moderate."
   ],
   "F2": [
    "done",
@@ -397,12 +397,12 @@
    "Ham Thief 96.8% full kit, 88% bare (28 Nov); arena odds equal the menu's (7 Dec)."
   ],
   "L4": [
-   "part",
-   "Ends with 40 gp + father's kit (P-8-end.json); the recipe's wealth table has no Prologue row to check against."
+   "late",
+   "40 gp and his father's kit; the Prologue row added to the wealth table 11 Dec."
   ],
   "L5": [
-   "open",
-   "CAMPAIGN-RECIPE.md Step 5 table filled only for Chapter 1 (11 Dec)."
+   "late",
+   "The Prologue's sheet added to CAMPAIGN-RECIPE.md 11 Dec."
   ],
   "L6": [
    "done",
@@ -410,7 +410,7 @@
   ],
   "T1": [
    "part",
-   "70 pass; data.placed and data.reachable fail on Prologue maps; stale review tests r15, r31-37, r54."
+   "data.placed and data.reachable pass (11 Dec); stale review tests r15, r31, r33-37, r54 wait for an OK to touch engine/test."
   ],
   "T2": [
    "done",
@@ -445,8 +445,8 @@
    "Never logged; checked in this audit 11 Dec: all six chronicle lines agree with P.json and lead into Ch1's bell."
   ],
   "Z2": [
-   "part",
-   "BACKLOG 10 Dec lists Prologue items, but not the key/rapier icons or the missing book afters."
+   "late",
+   "BACKLOG updated 11 Dec from the audit (icons, journal lines, book afters, review tests)."
   ],
   "Z3": [
    "late",
@@ -457,8 +457,8 @@
    "Ch1 assumed level 2/600 XP; measured from P-8-end.json only 5 Dec (level 1, 266 XP)."
   ],
   "Z6": [
-   "part",
-   "LORE 10 Dec; the threads table credits Pella's ash crate to Ch1 though it is in P; the carved knight's 'woman' clue unrecorded."
+   "late",
+   "11 Dec: threads table fixed (the ash-ring crate is planted in P); the lady-knight clue in LORE and COMPENDIUM; clue ledger in LORE."
   ],
   "Z5": [
    "open",

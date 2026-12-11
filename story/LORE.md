@@ -123,8 +123,23 @@ Cindergate's key -> Chapter 8: Rowan opens the gate himself and faces the king w
 
 ## Brindlemere and Thornwood in the past (author, 25 Nov: the tomb holds one piece of the blade; Rowan sees it in passing and comes back for it later)
 
-- **Brindlemere** was a waystation on the Thornreach road. After the Night of Ash the survivors came through it; the village fed them and buried those who died on the way. The champion rested here on her way south (the seed of Hollis's tale). The village has forgotten; only the chapel's records and Hollis remember, muddled.
+- **Brindlemere** was a waystation on the Thornreach road. After the Night of Ash the survivors came through it; the village fed them and buried those who died on the way. The champion rested here on her way south (the seed of Hollis's tale). The village has forgotten; only the chapel's records and Hollis remember, muddled. Pella's grandmother remembered better: she carved the champion as a little wooden knight with a braid down her back, "so nobody forgets she was a woman", and told Pella a lady knight slept at the old waystation the year after the fire (the Prologue's Wooden Knight; Pella says the same of Hollis's tale).
 - **Thornwood's graveyard:** Mother Hesk's priests carried Thornreach's dead here, the oldest consecrated ground near the road: why the graveyard is so big for so small a village.
 - **The crypt's bell** was Thornreach's funeral bell, saved from the fire and rung once a year to keep the dead of the Burning at rest (Chapter 8's last line: "a bell is silent at last"). The Gravecaller rings it backwards to wake them: the dead remember the city and lead him to the champion's tomb.
 - **The champion's tomb** is in the crypt, unmarked by name: a stone effigy of a woman in armour, her stone hands closed on the hilt of a broken sword, with a real blade-piece of grey star-iron set into the stone where the blade should be. In Chapter 1 Rowan passes it on the way to the Gravecaller and sees it as decoration: one line ("A stone knight. Someone has set real iron in her hands.").
 - **Chapter 5 callback:** Rowan has to start collecting the three pieces. It is a woman who points him back home: Brakka Ironvein, the dwarf smith, says the old songs put the champion in the ground "with her own people, in some little graveyard on the Thornreach road, with a bit of the blade still in her hands". Rowan: "...That rings a bell." He returns to the Thornwood crypt (floor 1, the dead quiet now) and frees the piece from the stone knight's hands: a short, eerie revisit. Velda wanted that piece destroyed: the Gravecaller was trying to reach this tomb all along.
+
+## Clues already in play (a record, 11 Dec: what the player has been shown, so later chapters pay it off)
+
+| Clue | Where it is met | What it points to |
+|---|---|---|
+| Hollis's tale of "Sir Cador" and the three pieces | Prologue, Hollis | The champion; Hollis has her name and her sex wrong |
+| The carved lady knight with a braid, "so nobody forgets she was a woman"; she slept at the old waystation on her way south | Prologue, the Wooden Knight (Pella, Hollis) | The champion passed through Brindlemere; her tomb is near |
+| A crate in the Kettle's cellar "stamped with a ring of ash" | Prologue, Rats in the Kettle (journal) | The Choir's mark (Chapter 2's ledger, Chapter 3's Combine) |
+| The bell rung three times on the night of the storm | Prologue, the night | Thornreach's funeral bell under the Thornwood graveyard |
+| The Brindlemere Rolls: the village fed and buried the Burning's survivors | Prologue and Chapter 1 | Brindlemere's tie to Thornreach |
+| Tale 4, *Why the Dead Go to Thornwood* (Tobin's sermon) | Chapter 1, Tobin's lodge | The dead of the Burning lie here; the bell keeps them at rest |
+| "A stone knight. Someone has set real iron in her hands." | Chapter 1, the Knight's Hall | The champion's tomb and a piece of the blade (Chapter 5) |
+| The Gravecaller ringing the bell backwards; an ash-ring token on him | Chapter 1, the Bell Chamber | The Choir woke the dead to reach the tomb |
+| A Redcap's red rag on the Gravecaller | Chapter 1, the Bell Chamber | Garrick Redcap's gang, Gallows Heath (Chapter 2) |
+| A founder's mark on the bell's lip that Tobin cannot read | Chapter 1, the end | The bell's maker: the Loremistress of Highmarrow (Chapter 2) |
