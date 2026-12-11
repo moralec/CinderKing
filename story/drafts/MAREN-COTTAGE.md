@@ -35,12 +35,23 @@ Each chapter about 150 words, drafted after you agree the outline.
 The story compiler reads the sections below (STAGING "looks" in tools/story/emit_engine.py): a section `## <thing id>` is one thing at
 its spot in the room, each `> ` line one page of narration. Change the words here and recompile.
 
+## maren-painting when asked-knight
+
+The same, once Rowan has Pella's story of the lady knight (the author, 11 Dec: "this is awesome"; page G3Rv3mwY9kZRRg2jMJPKCp).
+
+- vista: maren-painting
+> The old waystation, back when it had a roof. A woman in armour is sitting on the well.
+> In the corner, in faded paint: "The Waystation, the year of the Ash." Is that Pella's lady knight?
+
 ## maren-painting
 
-The painting on the top wall (maren-cottage#painting, faced from 5,2).
+The painting on the top wall (maren-cottage#painting, faced from 5,2): shown full screen (data/vistas.json `maren-painting`,
+until A), then Rowan's lines. The woman in armour on the well is the champion of the Rolls and Pella's carving (11 Dec; it was
+"A small painting: a stone house by a long road, under a dawn sky." / "The Waystation, before the Ash.").
 
-> A small painting: a stone house by a long road, under a dawn sky.
-> In the corner, in faded paint: "The Waystation, before the Ash."
+- vista: maren-painting
+> The old waystation, back when it had a roof. A woman in armour is sitting on the well.
+> In the corner, in faded paint: "The Waystation, the year of the Ash."
 
 ## maren-hearth
 

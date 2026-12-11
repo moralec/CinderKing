@@ -1470,7 +1470,7 @@ class Emitter:
                         else:
                             steps.append({"say": [t], "who": th["who"], "mood": th["mood"]} if his else {"say": [t]})
                     del e["pages"]
-                    e["do"] = steps + list(e.get("do") or [])
+                    e["do"] = list(e.pop("pre", [])) + steps + list(e.get("do") or [])
                 elif e.get("choice") and all(txt(p) in mine for p in pg) and (e.get("ask") is None or e["ask"] in mine):
                     # a thing's question (the bed's "Sleep now?") is Rowan's too: his pages, then the choice asked by him
                     lines = [txt(p) for p in pg]
@@ -2002,6 +2002,7 @@ class Emitter:
             self.errors.append(f"{key}: {sg['file']} does not exist")
             return []
         words, cur = {}, None          # id -> {cond or None: [pages]}, conds in file order
+        vistas = {}                    # (id, cond) -> a vista shown before the lines (`- vista: <id>`; Maren's painting, 11 Dec)
         for ln in lines:
             m = re.match(r"^##\s+([a-z0-9-]+)(?:\s+when\s+(\S+))?\s*$", ln)
             if m:
@@ -2011,6 +2012,8 @@ class Emitter:
                 cur = None
             elif cur and ln.startswith("> ") and ln[2:].strip():
                 words[cur[0]][cur[1]].append(ln[2:].strip())
+            elif cur and re.match(r"^- vista:\s*\S", ln):
+                vistas[cur] = ln.split(":", 1)[1].strip()          # its id is checked with every vista step (data/vistas.json)
         out = []
         for tid, at in sg["at"].items():
             sets = {c: p for c, p in (words.get(tid) or {}).items() if p}
@@ -2028,6 +2031,9 @@ class Emitter:
                 for i, t in enumerate(sets[c]):
                     self.new.append((f"things.{tid}.says[{len(says)}].pages[{i}]", t))
                 e["pages"] = [{"text": t} for t in sets[c]]
+                if (tid, c) in vistas:
+                    # the picture first, full screen until A; it ends on black, so the room fades back in before the lines
+                    e["pre"] = [{"vista": vistas[(tid, c)]}, {"fade": "in"}]
                 says.append(e)
             th = {"id": tid, "at": self.at(at, f"{key}.{tid}.at"), "says": says}
             if tid in (sg.get("open") or []):     # a look Rowan can walk over (10 Dec: the wheat under the tree, 44,9)

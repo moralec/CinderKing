@@ -3550,11 +3550,36 @@
    "at": "maren-cottage#painting",
    "says": [
     {
+     "when": "asked-knight",
      "do": [
       {
+       "vista": "maren-painting"
+      },
+      {
+       "fade": "in"
+      },
+      {
        "say": [
-        "A small painting: a stone house by a long road, under a dawn sky.",
-        "In the corner, in faded paint: \"The Waystation, before the Ash.\""
+        "The old waystation, back when it had a roof. A woman in armour is sitting on the well.",
+        "In the corner, in faded paint: \"The Waystation, the year of the Ash.\" Is that Pella's lady knight?"
+       ],
+       "who": "rowan",
+       "mood": "calm"
+      }
+     ]
+    },
+    {
+     "do": [
+      {
+       "vista": "maren-painting"
+      },
+      {
+       "fade": "in"
+      },
+      {
+       "say": [
+        "The old waystation, back when it had a roof. A woman in armour is sitting on the well.",
+        "In the corner, in faded paint: \"The Waystation, the year of the Ash.\""
        ],
        "who": "rowan",
        "mood": "calm"
