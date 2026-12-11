@@ -12,6 +12,7 @@ import { loadContent, resolve, checkWorld } from './core/content.js';
 import { newState, setAt } from './core/state.js';
 import { makeRng } from './core/rng.js';
 import { readSave } from './core/store.js';
+import { patchesOn } from './core/story.js';
 import { cond, setHeroMax } from './core/cond.js';
 import { outfit, derive } from './core/hero.js';
 import { createAudio } from './audio.js';
@@ -70,6 +71,10 @@ export function buildHandlers(engine) {
   // then each line it gives (a received line, "Quest added") as narration, one A each.
   const effect = async (step) => {
     const r = applyEffect(step, engine.state, engine.content);
+    // a flag can show or hide a map patch at once, mid-scene (the author, 11 Dec: Rowan asleep in his bed on the storm night)
+    if (step['set-flag'] && engine.map && engine.map.current() && typeof engine.map.setPatches === 'function') {
+      await engine.map.setPatches(patchesOn(engine.content.pack, engine.map.current().id, engine.state));
+    }
     const lines = r.lines.slice();
     if (r.questAdded) {
       lines.push(engine.content.texts.quest_added.replace('{name}', r.questAdded));

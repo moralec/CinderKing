@@ -2264,6 +2264,11 @@ class Emitter:
         """The map patches (card V2MP): each patch of the setup with `when` = the until of the gate whose block it names."""
         out = []
         for p in st.get("patches") or []:
+            # a patch shown by the story's own condition (the author, 11 Dec: Rowan asleep in his bed on the storm night)
+            if "when" in p and "gate" not in p:
+                out.append({"map": p["map"], "id": p["id"], "image": p["image"], "at": list(p["at"]), "when": p["when"]})
+                self.became(0, f"the patch {p['id']} on {p['map']} shows while {p['when']}")
+                continue
             g = next((g for g in gates if g["map"] == p["map"] and g.get("block") == p["gate"]), None)
             if not g:
                 self.errors.append(f"patches.{p['id']}: no gate with block {p['gate']} on {p['map']}")

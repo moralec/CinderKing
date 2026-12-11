@@ -12,6 +12,7 @@
   "chest-opened",
   "storm-night",
   "morning",
+  "storm-night-bed",
   "looked-apples",
   "got-apples",
   "looked-pond",
@@ -4399,6 +4400,9 @@
     "at": null
    },
    {
+    "set-flag": "storm-night-bed"
+   },
+   {
     "fade": "in",
     "ms": 1200
    },
@@ -5049,6 +5053,19 @@
   }
  },
  "patches": [
+  {
+   "map": "rowan-house",
+   "id": "rowan-asleep",
+   "image": "assets/patches/rowan-house-rowan-asleep.png",
+   "at": [
+    16,
+    28
+   ],
+   "when": [
+    "storm-night-bed",
+    "not:morning"
+   ]
+  },
   {
    "map": "brindlemere",
    "id": "east-gate-open",

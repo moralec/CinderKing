@@ -1416,6 +1416,10 @@
      "at": null
     },
     {
+     "//": "Rowan asleep in his bed (the author, 11 Dec: 'C. Asleep in his bed'): the patch rowan-asleep shows while this flag holds and the morning has not come",
+     "set-flag": "storm-night-bed"
+    },
+    {
      "fade": "in",
      "ms": 1200
     },
@@ -1473,6 +1477,14 @@
    ]
   },
   "patches": [
+   {
+    "//": "Rowan asleep in his bed on the storm night (the author, 11 Dec: 'C. Asleep in his bed'): his head from his own walking sheet on the pillow, the blanket up to his chin, drawn over the bed's top half (tools/art/rowan_bed_patch.py)",
+    "map": "rowan-house",
+    "id": "rowan-asleep",
+    "image": "assets/patches/rowan-house-rowan-asleep.png",
+    "at": [16, 28],
+    "when": ["storm-night-bed", "not:morning"]
+   },
    {
     "//": "map patches (card V2MP): a picture over the map's ground while its gate is open. The east gate open, hidden behind the stone (the author, 30 Nov: \"This is approved\"); `gate` names the gate's block, and the patch shows while that gate's until holds",
     "map": "brindlemere",

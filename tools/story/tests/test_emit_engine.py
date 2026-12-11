@@ -314,9 +314,13 @@ class Pack(unittest.TestCase):
         self.assertEqual((bed["when"], bed["do"][-1]["ask"], bed["do"][-1]["choice"][0]["do"]), (night, "Sleep now?", [{"run": "p6-night"}]))
 
     def test_patches_the_east_gate_open(self):
-        # card V2MP (the author, 30 Nov: "This is approved"): the open gate shows while the east gate's own until holds
+        # card V2MP (the author, 30 Nov: "This is approved"): the open gate shows while the east gate's own until holds; a patch
+        # with its own `when` is shown by that condition, no gate needed (the author, 11 Dec: Rowan asleep in his bed)
         gate = next(g for g in self.pack["gates"] if g.get("block") == "east-gate")
-        self.assertEqual(self.pack["patches"], [{"map": "brindlemere", "id": "east-gate-open",
+        self.assertEqual(self.pack["patches"], [{"map": "rowan-house", "id": "rowan-asleep",
+                                                 "image": "assets/patches/rowan-house-rowan-asleep.png", "at": [16, 28],
+                                                 "when": ["storm-night-bed", "not:morning"]},
+                                                {"map": "brindlemere", "id": "east-gate-open",
                                                  "image": "assets/patches/brindlemere-east-gate-open.png", "at": [910, 158],
                                                  "when": gate["until"]}])
 

@@ -25,6 +25,12 @@
    },
    "what": "the morning after the bell (the Prologue's last scene)"
   },
+  "storm-night-bed": {
+   "set_by": {
+    "sheet": "P scene 6: night"
+   },
+   "what": "Rowan is asleep in his bed on the storm night (shows the patch rowan-asleep until the morning)"
+  },
   "looked-apples": {
    "set_by": {
     "staging": "observations.apples: A on fenn-barrow (story/drafts/OBSERVATIONS.md)"
