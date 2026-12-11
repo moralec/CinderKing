@@ -337,6 +337,8 @@
    "feet": 30,
    "frames": {
     "sheet": "assets/people/rowan-arena.png",
+    "kinds": {"blunt": "assets/people/rowan-arena-blunt.png", "axe": "assets/people/rowan-arena-axe.png"},
+    "weapons": {"club": "blunt", "mace": "blunt", "light-hammer": "blunt", "handaxe": "axe", "battleaxe": "axe"},
     "size": [
      56,
      46

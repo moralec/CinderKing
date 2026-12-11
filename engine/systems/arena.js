@@ -44,7 +44,12 @@ export function arenaInput(content, spec, hero) {
   const K = knobs(A.from_stats);
   const { frames, lunge, ...set } = { ...(M.default || {}), ...(M[spec.foeId] || {}) };
   const moves = { ...(spec.foe && spec.foe.abilities ? foeMoves(spec.foe, K) : {}), ...set };
-  const { frames: heroFrames, ...heroSet } = A.hero;
+  const { frames: heroFrames0, ...heroSet } = A.hero;
+  // Rowan's frames by the kind of weapon he wears (the author, 10 Dec: "just broad categories"): arena.hero.frames.weapons names a
+  // weapon's kind (a magic one by its base), frames.kinds that kind's sheet (the same frames and size); else the frames' own sheet
+  const wid = hero && hero.worn && hero.worn.weapon, HF0 = heroFrames0 || {}, W8 = HF0.weapons || {};
+  const kind = wid ? (W8[wid] || (content.items && content.items[wid] && W8[content.items[wid].base])) : null;
+  const heroFrames = kind && HF0.kinds && HF0.kinds[kind] ? { ...heroFrames0, sheet: HF0.kinds[kind] } : heroFrames0;
   const feet = (spec.hero && spec.hero.feet) || A.hero.feet || (content.game && content.game.start && content.game.start.hero && content.game.start.hero.speed);
   const mine = hero && hero.stats && feet ? heroMoves(hero, content.items || {}, feet, K) : null;
   const sp = spec.foe && spec.foe.speed ? Math.max(0, ...Object.values(spec.foe.speed).filter((v) => Number.isFinite(v))) : 0;

@@ -515,6 +515,12 @@ function _checkArena(game, battle, battlePath, backdrops, backdropsPath) {
     if (H.feet !== undefined) num(H.feet, battlePath, 'arena.hero.feet', Number.MIN_VALUE, Infinity, 'must be a speed in feet, more than 0');
     // Rowan's own fight frames (addendum C): ready, walk, wind-up, slash, hurt, drink
     if (H.frames !== undefined) frameSet(H.frames, 'arena.hero.frames', ['stand', 'walk', 'wind', 'strike', 'hurt', 'drink'], ['roll']);
+    // his frames by weapon kind (10 Dec): kinds {kind: sheet}, weapons {item id: a kind of kinds}
+    if (H.frames !== undefined && (H.frames.kinds !== undefined || H.frames.weapons !== undefined)) {
+      const KD = obj(H.frames.kinds, battlePath, 'arena.hero.frames.kinds'), WP = obj(H.frames.weapons, battlePath, 'arena.hero.frames.weapons');
+      for (const [k, v] of Object.entries(KD)) if (typeof v !== 'string' || !/\.png$/.test(v)) throw bad(battlePath, 'arena.hero.frames.kinds.' + k, v, 'must be a picture path');
+      for (const [id, k] of Object.entries(WP)) if (!KD[k]) throw bad(battlePath, 'arena.hero.frames.weapons.' + id, k, 'must be one of frames.kinds');
+    }
     // the dodge roll (addendum F): pixels and seconds, both more than 0; wait, seconds before the next roll, 0 or more
     if (A.dodge !== undefined) {
       const DG = obj(A.dodge, battlePath, 'arena.dodge');
