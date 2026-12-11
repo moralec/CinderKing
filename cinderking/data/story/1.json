@@ -38,7 +38,10 @@
   "searched-lodge-cot",
   "found-tw-heather",
   "laid-heather",
-  "asked-heather"
+  "asked-badge-one",
+  "asked-badge-two",
+  "asked-heather",
+  "after-book-rites-of-the-night-of-ash"
  ],
  "start": [],
  "places": [
@@ -86,6 +89,17 @@
  ],
  "talks": {
   "hale": [
+   {
+    "when": [
+     "left-for-thornwood",
+     "stage:hales-charm:1"
+    ],
+    "greet": [
+     "Did you see it down there? The straw sheaf, on a red thread.",
+     "I'm not going back for it. Not ever. But I'd like it back."
+    ],
+    "replies": []
+   },
    {
     "when": [
      "left-for-thornwood",
@@ -333,6 +347,39 @@
    }
   ],
   "orwyn": [
+   {
+    "when": [
+     "left-for-thornwood",
+     "stage:watch-badges:2",
+     "not:asked-badge-two",
+     "not:stage:watch-badges:3"
+    ],
+    "greet": [
+     "Two of them now. There's one more of that patrol somewhere, lad."
+    ],
+    "do": [
+     {
+      "set-flag": "asked-badge-two"
+     }
+    ]
+   },
+   {
+    "when": [
+     "left-for-thornwood",
+     "stage:watch-badges:1",
+     "not:asked-badge-one",
+     "not:stage:watch-badges:3"
+    ],
+    "greet": [
+     "A badge with a lamp on it. I wore one like that, once. Not that one. That one is far older.",
+     "The watch walked in threes, lad. Where you found one, the other two won't be far."
+    ],
+    "do": [
+     {
+      "set-flag": "asked-badge-one"
+     }
+    ]
+   },
    {
     "when": [
      "left-for-thornwood",
@@ -1445,6 +1492,63 @@
    "says": []
   },
   {
+   "id": "lodge-shelf",
+   "at": "tobin-lodge#shelf",
+   "show": "left-for-thornwood",
+   "says": [
+    {
+     "when": "left-for-thornwood",
+     "do": [
+      {
+       "open": "book",
+       "with": {
+        "shelf": [
+         "book-rites-of-the-night-of-ash"
+        ]
+       }
+      },
+      {
+       "if": [
+        "seen:book:book-rites-of-the-night-of-ash.4",
+        "not:after-book-rites-of-the-night-of-ash",
+        "stage:the-restless-crypt:5"
+       ],
+       "do": [
+        {
+         "say": [
+          "Backwards, to call them back. That's what he was doing."
+         ],
+         "who": "rowan",
+         "mood": "calm"
+        },
+        {
+         "set-flag": "after-book-rites-of-the-night-of-ash"
+        }
+       ]
+      },
+      {
+       "if": [
+        "seen:book:book-rites-of-the-night-of-ash.4",
+        "not:after-book-rites-of-the-night-of-ash"
+       ],
+       "do": [
+        {
+         "say": [
+          "Never rung backwards. Good."
+         ],
+         "who": "rowan",
+         "mood": "calm"
+        },
+        {
+         "set-flag": "after-book-rites-of-the-night-of-ash"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
    "id": "tw-pond",
    "at": "thornwood#pond",
    "show": "left-for-thornwood",
@@ -1549,26 +1653,8 @@
      "do": [
       {
        "say": [
-        "The graveyard ledger, open at today. \"Night of the bell. Seven up. Arm bitten.\" Brother Tobin keeps very short records."
-       ],
-       "who": "rowan",
-       "mood": "calm"
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "id": "lodge-shelf",
-   "at": "tobin-lodge#shelf",
-   "show": "left-for-thornwood",
-   "says": [
-    {
-     "when": "left-for-thornwood",
-     "do": [
-      {
-       "say": [
-        "Jars of salt, jars of herbs, and three books on Mother Hesk, all falling apart from use."
+        "The graveyard ledger, open at today. \"Night of the bell. Seven up. Arm bitten.\" Brother Tobin keeps very short records.",
+        "I turned back a few years. Mum's in here too. \"Elin, of Brindlemere. A fever.\""
        ],
        "who": "rowan",
        "mood": "calm"
@@ -2879,5 +2965,68 @@
    "backdrop": "forest"
   }
  ],
- "texts": {}
+ "texts": {
+  "book-rites-of-the-night-of-ash": {
+   "title": "Rites of the Night of Ash",
+   "blurb": "The only copy, written for Thornwood's keepers and passed from one to the next; the cover mended with string.",
+   "chapters": [
+    {
+     "title": "The Night",
+     "paras": [
+      "On the Night of Ash the priests of Aurelan hold their dawn service in the ruins of Thornreach, and Highmarrow's watch stands bareheaded at its gate. At Thornwood, the keeper goes down to the bell alone.",
+      "He goes at midnight, with no lamp. On that night the dead must see nothing that the city did not see.",
+      "He eats nothing from noon until the last stroke.",
+      "He goes in rain and he goes in snow. The carts came in all weathers."
+     ],
+     "pic": {
+      "src": "assets/books/rites-no-lamp.png",
+      "w": 122,
+      "h": 180
+     }
+    },
+    {
+     "title": "Forty Strokes",
+     "paras": [
+      "The bell is rung forty times, once for each day the carts came out of the smoke. The clapper is bound in undyed wool, so that the sound is low and round and carries no further than the wall.",
+      "Between the strokes the keeper says the names he knows. When the names run out, he says \"and the rest\", and rings again.",
+      "He counts the strokes on his fingers, not aloud. If he loses count, he starts again from the first stroke, however cold it is.",
+      "When the fortieth stroke has died away, he waits until the bell is quite still. Then he goes up, closes the door behind him, and says nothing to anyone until morning."
+     ],
+     "pic": {
+      "src": "assets/books/rites-wool.png",
+      "w": 131,
+      "h": 180
+     }
+    },
+    {
+     "title": "What Must Not Be Done",
+     "paras": [
+      "The bell is never rung for the living, nor in anger, nor to call a crowd. It is never rung on any other night.",
+      "No child rings it, however they ask, and nobody rings it to try the sound. The wool goes on in the morning and comes off the next day, and between those times only the keeper touches the rope.",
+      "If the bell is heard ringing by itself, it is the wind in the stair. The keeper goes down and sees. It is always the wind in the stair.",
+      "And it is never rung from the last stroke back to the first. The old priests wrote that a bell rung backwards calls back what it once sent to sleep. They did not write how they knew."
+     ],
+     "pic": {
+      "src": "assets/books/rites-warning.png",
+      "w": 131,
+      "h": 180
+     }
+    },
+    {
+     "title": "The Bell Itself",
+     "paras": [
+      "The bell came from Thornreach with the dead. Who cast it is not known, and the first keepers did not write it down.",
+      "It is heavier than a bell its size should be. It took six men to carry it down to where it hangs, and the beam it hangs from has been changed three times since.",
+      "The keeper does not climb up to it, nor clean it, nor look under it. The priests who brought it hung it, and since then nothing has touched it but the rope.",
+      "When the beam is changed, the bell is held in ropes the whole time and never lowered to the floor."
+     ],
+     "pic": {
+      "src": "assets/books/rites-mark.png",
+      "w": 133,
+      "h": 180
+     }
+    }
+   ]
+  }
+ }
 }

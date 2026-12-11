@@ -62,16 +62,6 @@ The talk map's proposal (approved 28 Nov): Maren tells the well's story from the
 - says: Admiring my well? The rolls say it was dug the year the survivors came, after the Night of Ash. | Three hundred and forty fed at this village's doors, and forty-one buried by the road. | The village has forgotten. The rolls have not.
 - gets: xp 5
 
-## wheat
-
-The talk map's proposal (approved 28 Nov): the wheat opens Mabel's memory of her sister Greta.
-
-- look: wheat-north
-- thinks: Good wheat this year. Somebody will be busy come harvest.
-- talk: mabel-fenn
-- says: Been out by the north wheat? Greta and I gleaned those fields as girls. | She always found more than me, and let me carry it home so I'd look the clever one. That's sisters.
-- gets: xp 5
-
 ## barrels
 
 The talk map's proposal (approved 28 Nov): the kettle cart, and a barrel nobody ordered (the crate thread).

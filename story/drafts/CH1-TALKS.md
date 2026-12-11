@@ -36,3 +36,29 @@ Not an answer to pick: a remark, the next time Rowan talks to him after the heat
 - when: laid-heather
 > Did you, now. She'd have liked that. She picked it on the way up, and left half of it on strangers' graves.
 > Said nobody should lie under bare grass just because their people were far away.
+
+## Follow-ons while a mission is under way (the author, 11 Dec: "talking to the elder during her mission is not giving anything relevant. She should remind of the mission or something. It's important for all missions to have follow ons. Like in the first one")
+
+Lost Things (Orwyn: "How are you getting on, lad?") and Rats in the Kettle (Pella, a line for each stage) already have them;
+these are the other three: Elder Maren between giving The Restless Crypt and its end (in story/drafts/TALKS.md: this file's talks wait for
+left-for-thornwood, and her answers are there), Hale while his charm is still down there,
+Orwyn while Rowan carries one or two of the Watch's badges (a remark each, so his usual answers stay).
+
+## talk hale charm-still
+
+- when: left-for-thornwood stage:hales-charm:1
+> Did you see it down there? The straw sheaf, on a red thread.
+> I'm not going back for it. Not ever. But I'd like it back.
+
+## reply orwyn badge-one
+
+- in: notice
+- when: stage:watch-badges:1
+> A badge with a lamp on it. I wore one like that, once. Not that one. That one is far older.
+> The watch walked in threes, lad. Where you found one, the other two won't be far.
+
+## reply orwyn badge-two
+
+- in: notice
+- when: stage:watch-badges:2
+> Two of them now. There's one more of that patrol somewhere, lad.

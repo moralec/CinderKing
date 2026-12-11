@@ -15,20 +15,6 @@ The village well with its little shingled roof (cell 37, 26; from 37, 27, facing
 > The village well, under its little shingle roof.
 > The rope is new. The bucket isn't.
 
-## wheat-north
-
-The big wheat field behind its stone wall, north of the Kettle (the wall at 44, 9; from 44, 10, facing up).
-
-> Wheat, almost ready, from the wall to the trees.
-> Once it's in, the chapel holds the Harvest Home.
-
-## wheat-west
-
-The small wheat field by the chapel (its fence at 20, 5; from 21, 5, facing left).
-
-> A small field of wheat, fenced against the sheep.
-> Somebody's left a scythe leaning on the fence, and a hat on the scythe.
-
 ## hay
 
 The round bales by the barn (cell 5, 9; from 6, 9, facing left).
@@ -154,3 +140,5 @@ the author's check.
 ## bee-bed
 
 > A lavender blanket, and a dried sprig of it on the pillow. Even the bed smells sweet.
+
+*11 Dec: the two wheat fields lost their looks (the author: "There is nothing special on it and will be visited frequently for battles"); Mabel's gleaning memory is a remark of hers now (TALKS.md, reply mabel-fenn gleaning).*

@@ -13,7 +13,7 @@ Grammar: tools/story/bookdraft.py. Not built until the status reads "approved"; 
 - id: book-thornwood-register
 - title: The Thornwood Register
 - note: The graveyard's book of burials, kept by every keeper of Thornwood in turn.
-- status: draft 2026-12-05 (unsupervised; waiting for the author)
+- status: set aside 2026-12-11 (the author: no book, a look line; Rowan notices his mother in Tobin's ledger, story/drafts/CH1-LOOKS.md lodge-ledger)
 - after: Mother.
 
 ---

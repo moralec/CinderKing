@@ -1,0 +1,309 @@
+# A book chapter's thought on the page of its paragraph ("> think:" in a book draft; pages/reader.js says it over the open book in
+# Rowan's box once the paragraph has been read). Built and tested 11 Dec (review test r58, 58/58 pass), then set aside: the author
+# chose a look line over Book 9. Apply with `git apply docs/patches/book-page-thought.patch` when a book wants it.
+diff --git i/engine/core/bookpages.js w/engine/core/bookpages.js
+index 1dcb47c..4b4a364 100644
+--- i/engine/core/bookpages.js
++++ w/engine/core/bookpages.js
+@@ -75,6 +75,7 @@ function chapterRows(ch, L) {
+       col: i < 2 ? L.cap_cols : 0,
+       title: false,
+       cap: i === 0 ? cap : null,
++      para: 0,   // which paragraph the row is of (a chapter's thought waits for its paragraph's page; pages/reader.js)
+     });
+   }
+ 
+@@ -89,6 +90,7 @@ function chapterRows(ch, L) {
+         col: i === 0 ? L.indent : 0,
+         title: false,
+         cap: null,
++        para: pi,
+       });
+     }
+   }
+diff --git i/engine/pages/reader.js w/engine/pages/reader.js
+index 45d80b1..dd7c6e8 100644
+--- i/engine/pages/reader.js
++++ w/engine/pages/reader.js
+@@ -161,6 +161,37 @@ export async function openBook(engine, { shelf, text }) {
+     }
+   }
+ 
++  // A chapter's `think` ({say, who, mood, para}): Rowan's thought on the page of that paragraph (the author, 11 Dec: "in the right
++  // page there is like the character thinking ... oh, here's my mom"). It waits until the paragraph has been read: the first key
++  // pressed on the spread where the paragraph ends (an arrow, or B) says the thought instead of turning or closing, over the open
++  // book (on the top layer: the pages are drawn over the box layer), once a game (seen id think:<book>.<chapter>); the next press
++  // does what it does.
++  function thinkHere() {
++    if (!engine.talk || turning) return null;
++    for (const pi of [page, page + 1]) {
++      const pg = pages[pi];
++      if (!pg || pg.kind !== 'text' || pg.ch === null || pg.ch === undefined) continue;
++      const ch = pack[bookId].chapters[pg.ch];
++      if (!ch || !ch.think) continue;
++      const id = 'think:' + bookId + '.' + (pg.ch + 1);
++      if ((engine.state.seen.ids || []).includes(id)) continue;
++      const p = typeof ch.think.para === 'number' ? ch.think.para : null;
++      if (p !== null) {
++        if (!pg.rows.some((r) => r.para === p)) continue;
++        // the paragraph ends on this page: the next page is not the same chapter's going on with it
++        const next = pages[pi + 1];
++        if (next && next.ch === pg.ch && next.kind === 'text' && next.rows.length && next.rows[0].para === p) continue;
++      }
++      return { id, think: ch.think };
++    }
++    return null;
++  }
++
++  function thinkNow(t) {
++    markSeen(engine.state, t.id);
++    engine.talk.say([t.think.say], t.think.who, t.think.mood || null, { layer: 'fade' });
++  }
++
+   function drawPageContent(i, isLeft) {
+     if (i < 0 || i >= total) return;
+     const pg = pages[i];
+@@ -322,6 +353,10 @@ export async function openBook(engine, { shelf, text }) {
+         }
+       } else {
+         // ---- book mode ----
++        if (action === 'right' || action === 'left' || action === 'b') {
++          const t = thinkHere();
++          if (t) { thinkNow(t); return; }
++        }
+         if (action === 'right') {
+           if (turning) return;
+           const to = page + 2;
+diff --git i/engine/systems/talk.js w/engine/systems/talk.js
+index ce8f5ba..76d767b 100644
+--- i/engine/systems/talk.js
++++ w/engine/systems/talk.js
+@@ -8,6 +8,7 @@ function hex(s) {
+ }
+ 
+ export function createTalk(engine) {
++  let layer = 'box';   // the layer the open say draws on (say's opts.layer)
+   const layout = engine.content.layouts.talk;
+   const measure = layout.measure;
+   const cast = engine.content.cast;
+@@ -113,12 +114,12 @@ export function createTalk(engine) {
+     // Draw the box (and the game-message box if applicable).
+     if (isGame && G) {
+       const styleG = { fill: hex(G.fill), edge: hex(G.edge), alpha: G.alpha, radius: layout.box.radius };
+-      handles.push(engine.draw.box('box', layout.box.x - 1, top - 1, layout.box.w + 2, h + 2, styleG));
+-      handles.push(engine.draw.box('box', layout.box.x, top, layout.box.w, h, styleG));
++      handles.push(engine.draw.box(layer, layout.box.x - 1, top - 1, layout.box.w + 2, h + 2, styleG));
++      handles.push(engine.draw.box(layer, layout.box.x, top, layout.box.w, h, styleG));
+     } else {
+       const style = { fill: hex(layout.box.fill), edge: hex(layout.box.edge), radius: layout.box.radius };
+-      handles.push(engine.draw.box('box', layout.box.x - 1, top - 1, layout.box.w + 2, h + 2, style));
+-      handles.push(engine.draw.box('box', layout.box.x, top, layout.box.w, h, style));
++      handles.push(engine.draw.box(layer, layout.box.x - 1, top - 1, layout.box.w + 2, h + 2, style));
++      handles.push(engine.draw.box(layer, layout.box.x, top, layout.box.w, h, style));
+     }
+ 
+     if (help) drawHelp(help, top);
+@@ -135,9 +136,9 @@ export function createTalk(engine) {
+     if (fit.face && !isGame) {
+       const fx = faceX;
+       const fy = top + layout.face.y;
+-      handles.push(engine.draw.rect('box', fx - 1, fy - 1, measure.face + 2, measure.face + 2, ink));
+-      handles.push(engine.draw.rect('box', fx, fy, measure.face, measure.face, hex(layout.face.back)));
+-      handles.push(engine.draw.image('box', faceKey, fx, fy));
++      handles.push(engine.draw.rect(layer, fx - 1, fy - 1, measure.face + 2, measure.face + 2, ink));
++      handles.push(engine.draw.rect(layer, fx, fy, measure.face, measure.face, hex(layout.face.back)));
++      handles.push(engine.draw.image(layer, faceKey, fx, fy));
+     }
+ 
+     // Rows beside the face start at text_x; the rest, or all of them with no face, at wide_x.
+@@ -181,7 +182,7 @@ export function createTalk(engine) {
+           const ch = rowText[c];
+           if (ch === '[') {
+             if (seg) {
+-              handles.push(engine.text.write('box', cx, y, seg, { ink: segType === 'mark' ? mark : ink }));
++              handles.push(engine.text.write(layer, cx, y, seg, { ink: segType === 'mark' ? mark : ink }));
+               cx += seg.length * 8;
+             }
+             seg = '';
+@@ -189,7 +190,7 @@ export function createTalk(engine) {
+             inBracket = true;
+           } else if (ch === ']') {
+             if (seg) {
+-              handles.push(engine.text.write('box', cx, y, seg, { ink: segType === 'mark' ? mark : ink }));
++              handles.push(engine.text.write(layer, cx, y, seg, { ink: segType === 'mark' ? mark : ink }));
+               cx += seg.length * 8;
+             }
+             seg = '';
+@@ -200,7 +201,7 @@ export function createTalk(engine) {
+           }
+         }
+         if (seg) {
+-          handles.push(engine.text.write('box', cx, y, seg, { ink: segType === 'mark' ? mark : ink }));
++          handles.push(engine.text.write(layer, cx, y, seg, { ink: segType === 'mark' ? mark : ink }));
+           cx += seg.length * 8;
+         }
+       });
+@@ -208,7 +209,7 @@ export function createTalk(engine) {
+       fit.rows.forEach((row, i) => {
+         // For hero (Rowan) with face, rows beside face start at wide_x; others at text_x.
+         const x = fit.face && i < measure.rows_beside && !isHero ? layout.text_x : layout.wide_x;
+-        handles.push(engine.text.write('box', x, rowY[i], row.text, { ink: i === 0 && name != null ? nameInk : ink }));
++        handles.push(engine.text.write(layer, x, rowY[i], row.text, { ink: i === 0 && name != null ? nameInk : ink }));
+       });
+     }
+ 
+@@ -218,13 +219,13 @@ export function createTalk(engine) {
+     const head = Math.max(fit.face ? measure.face : 0, fit.rows.length * measure.row + fit.rows.filter((r) => r.gap).length * gapPx);
+     const base = top + measure.pad_top + head;
+     const replyInk = isGame && G ? hex(G.ink) : hex(layout.rule.ink);
+-    handles.push(engine.draw.rect('box', layout.rule.x, base + layout.rule.gap, layout.rule.w, 1, isGame && G ? hex(G.ink) : hex(layout.rule.ink)));
++    handles.push(engine.draw.rect(layer, layout.rule.x, base + layout.rule.gap, layout.rule.w, 1, isGame && G ? hex(G.ink) : hex(layout.rule.ink)));
+     const replyY = (i) => base + measure.pad_bottom + i * measure.reply;
+     replies.forEach((r, i) => {
+-      handles.push(engine.text.write('box', layout.reply_x, replyY(i), r, { ink: isGame && G ? hex(G.ink) : ink }));
++      handles.push(engine.text.write(layer, layout.reply_x, replyY(i), r, { ink: isGame && G ? hex(G.ink) : ink }));
+     });
+     const cursorInk = isGame && G ? hex(G.ink) : ink;
+-    const cursor = engine.text.write('box', layout.cursor.x, replyY(0), layout.cursor.text, { ink: cursorInk });
++    const cursor = engine.text.write(layer, layout.cursor.x, replyY(0), layout.cursor.text, { ink: cursorInk });
+     handles.push(cursor);
+     return { cursor, replyY };
+   }
+@@ -235,6 +236,9 @@ export function createTalk(engine) {
+       itself once that long has passed on the game's clock; A still turns it at once. No number, or no clock: A only. */
+   async function say(pages, who, mood, opts = {}) {
+     claim();
++    // opts.layer: the layer the box is drawn on, 'box' when not given; a thought over the book reader (pages/reader.js, drawn on
++    // 'page', above 'box') asks for 'fade', the top one
++    layer = opts.layer || 'box';
+     // A string here would be shown one letter a page.
+     if (!Array.isArray(pages)) throw new Error('pages is not a list: ' + JSON.stringify(pages));
+     if (pages.length === 0) return true;
+@@ -294,6 +298,7 @@ export function createTalk(engine) {
+       destroyAll();
+       engine.input.pop(mode);
+       openFlag = false;
++      layer = 'box';
+       closed();
+     }
+     return picked;
+diff --git i/tools/story/bookdraft.py w/tools/story/bookdraft.py
+index 8904f28..a73726d 100644
+--- i/tools/story/bookdraft.py
++++ w/tools/story/bookdraft.py
+@@ -70,6 +70,16 @@ def read(path):
+         if s == '' or s == '---' or (len(s) > 1 and s.startswith('*') and s.endswith('*')):
+             flush()
+             continue
++        if s.startswith('> think:'):
++            # Rowan's thought on the page of the paragraph just above, the first time it opens (the author, 11 Dec: "in the right
++            # page there is like the character thinking ... oh, here's my mom"); one a chapter
++            flush()
++            if cur is None or not cur['paras']:
++                raise BookDraftError(f'{path}:{n}: "> think:" goes after the paragraph it belongs to')
++            if 'think' in cur:
++                raise BookDraftError(f'{path}:{n}: a chapter has one "> think:"')
++            cur['think'] = {'text': s[len('> think:'):].strip(), 'para': len(cur['paras']) - 1}
++            continue
+         p = _PIC.match(s)
+         if p:
+             flush()
+@@ -102,6 +112,7 @@ def read(path):
+             raise BookDraftError(f'{path}: after-if lines need a plain "- after:" too, said when none of them is true')
+         out['after_if'] = book['after_if']
+     # the key order the sheet's books had: title, paras, pic
+-    out['chapters'] = [{'title': c['title'], 'paras': c['paras'], **({'pic': c['pic']} if 'pic' in c else {})} for c in chapters]
++    out['chapters'] = [{'title': c['title'], 'paras': c['paras'], **({'pic': c['pic']} if 'pic' in c else {}),
++                        **({'think': c['think']['text'], 'think_para': c['think']['para']} if 'think' in c else {})} for c in chapters]
+     out['lines'] = where
+     return out
+diff --git i/tools/story/compile.py w/tools/story/compile.py
+index 49076a4..a98461d 100644
+--- i/tools/story/compile.py
++++ w/tools/story/compile.py
+@@ -326,6 +326,9 @@ class Compiler:
+                      "paras": [self.text(x, PC + ".text" if "text" in ch else f"{PC}.paras[{k}]") for k, x in enumerate(paras)]}
+                 if "pic" in ch:
+                     c["pic"] = ch["pic"]
++                if ch.get("think"):
++                    c["think"] = self.text(ch["think"], PC + ".think")
++                    c["think_para"] = ch.get("think_para", 0)
+                 book["chapters"].append(c)
+             out["list"].append(book)
+         return out
+diff --git i/tools/story/emit_engine.py w/tools/story/emit_engine.py
+index 989a47a..858d91f 100644
+--- i/tools/story/emit_engine.py
++++ w/tools/story/emit_engine.py
+@@ -2266,6 +2266,9 @@ class Emitter:
+                 c = {"title": ch["title"], "paras": list(ch["paras"])}
+                 if pics:
+                     c["pic"] = self.book_pic(ch["pic"], f"books.{b['id']}.chapters[{ci}]") if ch.get("pic") else None
++                if ch.get("think"):
++                    # Rowan's thought the first time the chapter's page opens (pages/reader.js), said by the game's hero
++                    c["think"] = {"say": ch["think"], "who": self.hero, "mood": "calm", "para": ch.get("think_para", 0)}
+                 book["chapters"].append(c)
+             out[b["id"]] = book
+         return out
+@@ -2564,6 +2567,9 @@ def player_strings(pack, items=None, books=None):
+             out.append((f"{P}.chapters[{j}].title", ch["title"]))
+             for k, pg in enumerate(ch["paras"]):
+                 out.append((f"{P}.chapters[{j}].paras[{k}]", pg))
++            if ch.get("think"):     # the sheet's string, or the pack's {say, who, mood}
++                t = ch["think"]
++                out.append((f"{P}.chapters[{j}].think", t["say"] if isinstance(t, dict) else t))
+ 
+     for i, b in enumerate((books or {}).get("list") or []):
+         book(b, f"books.list[{i}]")
+diff --git i/engine/test/review/r58-book-think-real.mjs w/engine/test/review/r58-book-think-real.mjs
+new file mode 100644
+index 0000000..855d417
+--- /dev/null
++++ w/engine/test/review/r58-book-think-real.mjs
+@@ -0,0 +1,46 @@
++// r58: a book chapter's thought (the author, 11 Dec: "in the right page there is like the character thinking ... oh, here's my
++// mom"). Real game, headless Chromium: Chapter 1's Thornwood Register (data/story/1.json's texts, put into the running pack) opened
++// in the reader; the arrows turn to its fourth chapter, "The Last Pages": on the spread where Elin's line ends, the next arrow says
++// "That's Mum." in Rowan's box over the open book instead of turning; A closes it and the book takes the arrows again; turning
++// away and back does not say it a second time.
++// Run from the laid-out build folder: node test/review/r58-book-think-real.mjs
++import { harness } from './_lib.mjs';
++import { openReal } from './_game.mjs';
++const T = harness('review-r58-book-think-real');
++const dog = setTimeout(() => { console.log('FAIL review-r58-book-think-real: no answer in 120 s'); process.exit(1); }, 120000);
++const g = await openReal();
++const BOOK = 'book-thornwood-register';
++const box = () => g.ev(`return __main.engine.text.drawn().filter((t) => t.layer === 'box' || t.layer === 'fade').map((t) => t.text).join(' ');`);
++const top = () => g.ev(`const t = __main.engine.input.top(); return t && t.name;`);
++try {
++  const think = await g.ev(`const e = __main.engine; const r = await fetch('/data/story/1.json'); const c1 = await r.json();
++    const b = (c1.texts || {})['${BOOK}']; if (!b) return null; e.content.pack.texts['${BOOK}'] = b;
++    const ch = b.chapters.findIndex((c) => c.think); if (ch < 0) return null;
++    window.__read = 'open'; e.pages.openBook(e, {text: '${BOOK}'}).then(() => { window.__read = 'closed'; }, (x) => { window.__read = 'threw ' + x.message; });
++    return {ch, say: b.chapters[ch].think.say};`);
++  T.must(!!think && think.say === "That's Mum." && think.ch === 3, `Chapter 1's register has the thought on its fourth chapter (${JSON.stringify(think)})`);
++  await g.wait(600);
++  let said = '';
++  for (let i = 0; i < 12 && !said; i++) {
++    if (await top() === 'talk') { said = await box(); break; }
++    await g.press('ArrowRight'); await g.wait(700);
++  }
++  T.must(said.includes("That's Mum."), `turning the pages, Rowan's box says "That's Mum." (box ${JSON.stringify(said.slice(0, 80))})`);
++  const page = await g.ev(`return __main.engine.text.drawn().filter((t) => t.layer === 'page').map((t) => t.text).join(' ');`);
++  T.must(/Daveth\. A fever\./.test(page), `over the open book, on the spread where Elin's line ends (page ${JSON.stringify(page.slice(-90))})`);
++  const cream = await g.ev(`return __main.engine.text.drawn().some((t) => t.layer === 'fade' && /Rowan/.test(t.text));`);
++  T.must(cream, "in Rowan's own box (his name on it), not a game message");
++  const onTop = await g.ev(`return __main.engine.text.drawn().some((t) => t.layer === 'fade' && /Mum/.test(t.text));`);
++  T.must(onTop, 'the thought is drawn on the top layer, over the book');
++  if (process.env.SHOT) await g.D.screenshot(g.page, `${process.env.SHOT}-think.png`);
++  await g.press('Space'); await g.wait(500);
++  T.must(await top() === 'page:book', `A closes the box, the book is on top again (top ${await top()})`);
++  await g.press('ArrowLeft'); await g.wait(1200); await g.press('ArrowRight'); await g.wait(1200);
++  T.must(await top() === 'page:book', `back and forth again: no second thought (top ${await top()}, box ${JSON.stringify((await box()).slice(0, 60))})`);
++  const seen = await g.ev(`return (__main.engine.state.seen.ids || []).filter((x) => x.startsWith('think:'));`);
++  T.must(seen.length === 1 && seen[0] === `think:${BOOK}.4`, `seen once as think:${BOOK}.4 (${JSON.stringify(seen)})`);
++  await g.press('Escape'); await g.wait(600);
++  T.must(await g.ev('return window.__read;') === 'closed', `B closes the book (${await g.ev('return window.__read;')})`);
++  T.must(g.errors.length === 0, `no page errors (${g.errors.slice(0, 2).join('; ')})`);
++} catch (x) { T.must(false, 'threw: ' + (x && x.stack || x)); }
++clearTimeout(dog); await g.close(); T.end();

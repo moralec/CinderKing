@@ -622,6 +622,10 @@
   },
   "shadow_alpha": 0.28,
   "covers": {
+   "book-rites-of-the-night-of-ash": [
+    "#3c3b42",
+    "#222126"
+   ],
    "book-aldermoor": [
     "#7a2e1e",
     "#4e1a10"

@@ -71,6 +71,7 @@ story/CHAPTER-1-SCRIPT.md's looks (Scenes 1, 3, 6, 7, 8). None repeats a line sa
 ## lodge-ledger
 
 > The graveyard ledger, open at today. "Night of the bell. Seven up. Arm bitten." Brother Tobin keeps very short records.
+> I turned back a few years. Mum's in here too. "Elin, of Brindlemere. A fever."
 
 ## lodge-shelf
 

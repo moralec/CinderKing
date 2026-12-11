@@ -1610,12 +1610,9 @@
   },
   "scenery": {
    "//": "the village's things to look at (the author, 28 Nov: \"the well, the fields, etc ... Same exactly as the signposts\"): read like the signs, from the drafts file",
-   "open": ["wheat-north"],
    "file": "story/drafts/SCENERY.md",
    "at": {
     "well": "brindlemere#well",
-    "wheat-north": "brindlemere#wheat-north",
-    "wheat-west": "brindlemere#wheat-west",
     "hay": "brindlemere#hay",
     "honey-jars": "brindlemere#honey-jars",
     "kettle-cart": "brindlemere#kettle-cart",

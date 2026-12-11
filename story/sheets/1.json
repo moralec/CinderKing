@@ -714,6 +714,14 @@
   "Written unsupervised on 5 Dec (the author: \"Continue in a loop unsupervised\"): every word is for his review (story/CHAPTER-1-STEPS.md, For the author)."
  ],
  "staging": {
+  "library": {
+   "//": "Brother Tobin's shelf in the lodge (story/CHAPTER-1-EXTRAS.md part 2; Book 10, approved by the author 11 Dec; Book 9 set aside for a look line on the ledger)",
+   "file": "story/drafts/CH1-LOOKS.md",
+   "at": {},
+   "shelves": {
+    "lodge-shelf": ["tobin-lodge#shelf", ["book-rites-of-the-night-of-ash"]]
+   }
+  },
   "title": "The Restless Crypt",
   "start": [],
   "maps": {},
@@ -1226,7 +1234,6 @@
     "tw-yew": "thornwood#yew",
     "lodge-hearth": "tobin-lodge#hearth",
     "lodge-ledger": "tobin-lodge#ledger",
-    "lodge-shelf": "tobin-lodge#shelf",
     "lodge-spades": "tobin-lodge#spades",
     "f1-knight": "crypt-f1#knight",
     "f1-niches-w": "crypt-f1#niches-w",
@@ -1300,6 +1307,15 @@
   }
  },
  "quotable": [
-  "story/PROLOGUE-SCRIPT.md"
- ]
+  "story/PROLOGUE-SCRIPT.md",
+  "story/drafts/BOOK-10-rites-of-the-night-of-ash.md"
+ ],
+ "books": {
+  "list": [
+   {
+    "id": "book-rites-of-the-night-of-ash",
+    "draft": "story/drafts/BOOK-10-rites-of-the-night-of-ash.md"
+   }
+  ]
+ }
 }

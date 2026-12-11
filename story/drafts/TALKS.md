@@ -192,7 +192,7 @@ On every talk with answers (29 Nov: the morning talk has the store now, and B ta
 
 ## reply elder-maren father
 
-- in: when done:lost-things
+- in: when done:lost-things ; when stage:the-restless-crypt:1 ; when stage:the-restless-crypt:2-4
 - ask: Why did Father have to go?
 - hero: worried | She signed it. Somebody had to.
 > The Wardens asked for him by name. The letter came to me, as elder, and I signed it.
@@ -209,7 +209,7 @@ On every talk with answers (29 Nov: the morning talk has the store now, and B ta
 
 ## reply elder-maren bye
 
-- in: when done:lost-things
+- in: when done:lost-things ; when stage:the-restless-crypt:1 ; when stage:the-restless-crypt:2-4
 - ask: Goodbye, Elder
 - leave: yes
 > I'm in my cottage most evenings, if you want a cup of something.
@@ -276,3 +276,30 @@ chest-opened says "I should show Orwyn"; since the storm moved after the cellar 
 > Is that... my knight! I lost her behind the barn when I was seven. I cried for a week. Gran carved her. She said a lady knight slept at the old waystation once, on her way south, the year of the fire.
 > Gran always carved her with a braid down her back. "So nobody forgets she was a woman," she said. She's going on the shelf behind the bar. Here. For bringing her home.
 
+## talk elder-maren crypt-go
+
+The Restless Crypt given, Tobin not yet seen (the author, 11 Dec: "talking to the elder during her mission is not giving anything
+relevant. She should remind of the mission"). In this file, not CH1-TALKS.md, so it is said before Rowan has left for Thornwood.
+
+- when: stage:the-restless-crypt:1
+> Still here? Thornwood is east, through the gate. Brother Tobin will be at the lodge by the graves.
+> Go on, Rowan. I'd sooner know tonight than tomorrow.
+
+## talk elder-maren crypt-under-way
+
+Tobin seen, the bell not yet quiet.
+
+- when: stage:the-restless-crypt:2-4
+> You've seen Tobin, then. How bad is it?
+> No, don't tell me. Come back when that bell is quiet.
+
+## reply mabel-fenn gleaning
+
+Her memory of gleaning with Greta, once the night of the bell is over (the author, 11 Dec: the wheat fields lose their looks, they
+are only for fights; "Greta talk stays"). It was opened by looking at the north wheat (OBSERVATIONS.md, 28 Nov).
+
+- in: notice
+- when: morning
+- gets: xp 5
+> Greta and I gleaned the north wheat as girls. She always found more than me, and let me carry it home so I'd look the clever one.
+> That's sisters.
