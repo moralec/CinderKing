@@ -658,10 +658,6 @@
       {
        "quest": "hales-charm",
        "to": "advance"
-      },
-      {
-       "note": "I found Hale's charm in the Knight's Hall.",
-       "quest": "hales-charm"
       }
      ]
     }
@@ -694,10 +690,6 @@
       {
        "quest": "watch-badges",
        "to": "advance"
-      },
-      {
-       "note": "I found a watch badge in the north galleries.",
-       "quest": "watch-badges"
       },
       {
        "if": "stage:watch-badges:3",
@@ -744,10 +736,6 @@
        "to": "advance"
       },
       {
-       "note": "I found a watch badge in the flooded hall.",
-       "quest": "watch-badges"
-      },
-      {
        "if": "stage:watch-badges:3",
        "do": [
         {
@@ -790,10 +778,6 @@
       {
        "quest": "watch-badges",
        "to": "advance"
-      },
-      {
-       "note": "I found a watch badge under the fallen stones.",
-       "quest": "watch-badges"
       },
       {
        "if": "stage:watch-badges:3",
@@ -2542,10 +2526,18 @@
   {
    "when": [
     "left-for-thornwood",
-    "stage:watch-badges:1-2"
+    "stage:watch-badges:2"
    ],
    "quest": "watch-badges",
-   "text": "Bronze badges of Thornreach's Night Watch lie in the Catacombs. Orwyn kept a gate for the Highmarrow watch; he should see them."
+   "text": "Two Night Watch badges now, a tower and a bell on each. One more would make three, and Orwyn should see them."
+  },
+  {
+   "when": [
+    "left-for-thornwood",
+    "stage:watch-badges:1"
+   ],
+   "quest": "watch-badges",
+   "text": "A bronze badge of Thornreach's Night Watch, a tower and a bell, out of the Catacombs. There may be more down there. Orwyn kept a gate for the Highmarrow watch; he should see them."
   },
   {
    "when": [
@@ -2561,7 +2553,7 @@
     "stage:hales-charm:2"
    ],
    "quest": "hales-charm",
-   "text": "I have Hale's charm. He'll be glad of it."
+   "text": "I have Hale's charm, trodden flat on the Knight's Hall floor. He'll be glad of it."
   },
   {
    "when": [
@@ -2585,7 +2577,7 @@
     "stage:the-restless-crypt:3"
    ],
    "quest": "the-restless-crypt",
-   "text": "I found the crypt key in the grass. The crypt door is at the east end of the graveyard."
+   "text": "Hale's crypt key is in my pack, black iron and as long as my hand. The crypt door is at the east end of the graveyard."
   },
   {
    "when": [

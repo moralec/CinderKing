@@ -4731,7 +4731,7 @@
   {
    "when": "stage:pellas-knight:1",
    "quest": "pellas-knight",
-   "text": "I found a little wooden knight in a feed sack by the barn. Somebody lost it, a long time ago."
+   "text": "A little wooden knight from a feed sack by the barn, her sword snapped off. Someone carved her with care, and lost her a long time ago."
   },
   {
    "when": "stage:pellas-knight:2",

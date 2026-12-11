@@ -42,7 +42,7 @@ After the first container Rowan searches, once, in the game-message box (dark, [
 
 - name: The Wooden Knight
 - giver: rowan
-- journal: I found a little wooden knight in a feed sack by the barn. Somebody lost it, a long time ago.
+- journal: A little wooden knight from a feed sack by the barn, her sword snapped off. Someone carved her with care, and lost her a long time ago.
 - asked: The knight might be Pella's. Her gran carved things like it.
 - done: I gave Pella her knight back. Her gran said the knight who stayed here was a woman.
 

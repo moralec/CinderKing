@@ -133,7 +133,7 @@ Stepping within one cell of either starts its fight (a `reach`); A on it does th
 The key (spot `key`, picture `ui:key`), shown at stage 2: *Black iron, as long as my hand. Hale's crypt key.* (Rowan receives
 **the crypt key**; stage 3.) The key can be picked up before the Risen are beaten; they still stand where they are.
 
-**Journal:** *I found the crypt key in the grass. The crypt door is at the east end of the graveyard.*
+**Journal:** *Hale's crypt key is in my pack, black iron and as long as my hand. The crypt door is at the east end of the graveyard.*
 
 ---
 
@@ -331,7 +331,7 @@ Hale turns it on when he hands over his lamp; his next talk asks.
 - **Hale:** Rowan? If you see a little sheaf of plaited straw down there, on a red thread... it's mine. / Brother Tobin made it for me the day I started digging. I had it on when I ran. I didn't have it when I stopped.
 - **The charm (the Knight's Hall, east end):** *A little sheaf of plaited straw on a red thread, trodden flat. Hale's. He must have come up those stairs at a gallop.*
 - **Hale, given it:** My charm! You went in there, with them, and you found it. / Brother Tobin keeps draughts for the bad days. He won't miss two. Well, he will. But he'll know where they went. *(Rowan received [two Healing Draughts].)*
-- Journal: Hale lost his charm, a little Hesk sheaf on a red thread, when he ran from the crypt. It must still be down there. / I found Hale's charm in the Knight's Hall. / I have Hale's charm. He'll be glad of it. / I gave Hale his charm back. Tobin made it for him the day he started digging.
+- Journal: Hale lost his charm, a little Hesk sheaf on a red thread, when he ran from the crypt. It must still be down there. / I have Hale's charm, trodden flat on the Knight's Hall floor. He'll be glad of it. / I gave Hale his charm back. Tobin made it for him the day he started digging.
 
 ### The Night Watch Badges
 
@@ -342,7 +342,7 @@ On from Rowan's first step into the Catacombs; "Quest added" with the first badg
 - **A badge (under the fallen stones):** *Under the fallen stones, a bronze badge still on its strip of leather. They buried their watchmen with them.*
 - **All three:** *That's three. Orwyn will want to see these.*
 - **Orwyn, given them:** Thornreach's Night Watch. Lad, where did you... no. I can guess where. / Highmarrow's watch was made from what was left of theirs. The oldest pages of our roll are in their hand, and nobody can read them now. / I'll send these up to the watch house. The roll draws a lamp beside every name that's gone. These men have waited long enough for theirs. *(Rowan received [15 gold].)*
-- Journal: I found a watch badge in the north galleries. / I found a watch badge in the flooded hall. / I found a watch badge under the fallen stones. / Bronze badges of Thornreach's Night Watch lie in the Catacombs. Orwyn kept a gate for the Highmarrow watch; he should see them. / I have three of the Night Watch badges. Orwyn is by the pond in Brindlemere. / I gave Orwyn the three badges. The Highmarrow watch will draw a lamp for each of them.
+- Journal: A bronze badge of Thornreach's Night Watch, a tower and a bell, out of the Catacombs. There may be more down there. Orwyn kept a gate for the Highmarrow watch; he should see them. / Two Night Watch badges now, a tower and a bell on each. One more would make three, and Orwyn should see them. / I have three of the Night Watch badges. Orwyn is by the pond in Brindlemere. / I gave Orwyn the three badges. The Highmarrow watch will draw a lamp for each of them.
 
 ### Mabel's new stock
 

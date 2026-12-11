@@ -317,7 +317,7 @@
    },
    "journal": {
     "the-restless-crypt": {
-     "3": "I found the crypt key in the grass. The crypt door is at the east end of the graveyard."
+     "3": "Hale's crypt key is in my pack, black iron and as long as my hand. The crypt door is at the east end of the graveyard."
     }
    },
    "omit": [
@@ -341,7 +341,7 @@
     "hales-charm": {
      "0": "",
      "1": "Hale lost his charm, a little Hesk sheaf on a red thread, when he ran from the crypt. It must still be down there.",
-     "2": "I have Hale's charm. He'll be glad of it.",
+     "2": "I have Hale's charm, trodden flat on the Knight's Hall floor. He'll be glad of it.",
      "3": "I gave Hale his charm back. Tobin made it for him the day he started digging."
     }
    },
@@ -380,9 +380,7 @@
        "pages": [
         "A little sheaf of plaited straw on a red thread, trodden flat. Hale's. He must have come up those stairs at a gallop."
        ],
-       "journal": {
-        "new": "I found Hale's charm in the Knight's Hall."
-       }
+       "journal": null
       },
       "2": {
        "gives": [
@@ -510,25 +508,19 @@
        "pages": [
         "A bronze badge, green with age: a tower and a bell. Thornreach's Night Watch. Orwyn would know it."
        ],
-       "journal": {
-        "new": "I found a watch badge in the north galleries."
-       }
+       "journal": null
       },
       "1": {
        "pages": [
         "A watchman's badge in the silt, the tower and the bell nearly worn away. Somebody stood a cold night in this."
        ],
-       "journal": {
-        "new": "I found a watch badge in the flooded hall."
-       }
+       "journal": null
       },
       "2": {
        "pages": [
         "Under the fallen stones, a bronze badge still on its strip of leather. They buried their watchmen with them."
        ],
-       "journal": {
-        "new": "I found a watch badge under the fallen stones."
-       }
+       "journal": null
       }
      }
     }
@@ -536,7 +528,8 @@
    "journal": {
     "watch-badges": {
      "0": "",
-     "1-2": "Bronze badges of Thornreach's Night Watch lie in the Catacombs. Orwyn kept a gate for the Highmarrow watch; he should see them.",
+     "1": "A bronze badge of Thornreach's Night Watch, a tower and a bell, out of the Catacombs. There may be more down there. Orwyn kept a gate for the Highmarrow watch; he should see them.",
+     "2": "Two Night Watch badges now, a tower and a bell on each. One more would make three, and Orwyn should see them.",
      "3": "I have three of the Night Watch badges. Orwyn is by the pond in Brindlemere.",
      "4": "I gave Orwyn the three badges. The Highmarrow watch will draw a lamp for each of them."
     }
