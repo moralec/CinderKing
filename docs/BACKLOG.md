@@ -60,7 +60,7 @@ recipe is a script now: art/characters/nbpeople.py.
 
 - Clear the stale tests (old battle screen r31/33/34/35/37, data.placed, r54 Fenn tune, r15 door counts, older card tests) and
   look at r37's page error ("reading 'id'").
-- CREDITS.md still lists Phaser and the old art packs.
+- ~~CREDITS.md still lists Phaser and the old art packs~~ cleaned up 11 Dec (approved).
 - A sitting picture for Hollis on his bench (the Prologue's 6 compiler gaps include pose "sit").
 - Rowan's head overlaps the work table in the beekeeper's cottage.
 
