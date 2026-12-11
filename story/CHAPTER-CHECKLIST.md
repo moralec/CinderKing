@@ -221,7 +221,7 @@ On the PC, the phone and the handheld; every note goes back through its step.
 | **P1** Deploy to the test site and the handheld (ok) | Backups kept, files checked. | [x] Done: Netlify and handheld at ce4e8ad with backups (10 Dec); 19 local commits since not deployed. | [x] Done: Handheld current: c738c82 installed 11 Dec (backup game.bak-11dec-c); the test site behind. |
 | **P2** The author plays (ok) | PC, phone, handheld; notes kept word for word. | [x] Done: PC 27-28 Nov, handheld 7 Dec, web/phone 9-10 Dec; notes in PLAY-NOTES-*.md word for word. | [ ] Open: Three rounds of notes; the final play of the whole chapter is next. |
 | **P3** Notes back through their steps | Each note fixed at its step, then a small-fixes round. *Why: The waystation ruin was flagged on 27 Nov and replaced on 9 Dec.* | [x] Done: Notes 7, 9, 10 Dec worked; 7 Dec #8 (arena warning) and #9 (backgrounds) closed by the author 11 Dec (today's warning and simple backgrounds stay). | [x] Done: 7, 9, 10 Dec notes worked; arena notes 8 and 9 closed by the author 11 Dec. |
-| **P4** Gate C (ok) | No stand-ins, the play-through passes, the author has played. | [ ] Open: No Gate C sign-off for the Prologue; placement tests still fail. | [ ] Open |
+| **P4** Gate C (ok) | No stand-ins, the play-through passes, the author has played. | [x] Done: The author, 11 Dec: "Prologue closed" (placement tests pass, 58/58 review tests). | [ ] Open |
 
 **Gate C: no stand-ins, the play-through passes, the author has played**
 
@@ -236,6 +236,6 @@ The chapter joined to the next, the records complete, pushed on the go.
 | **Z3** Commit at each gate, push on the go (ok) | Small commits, never one big one at the end. *Why: Chapter 1 was committed three days late in one commit (8 Dec).* | [x] Done late: Big commit 8 Dec; last push 10 Dec (776eb0d); 19 commits on prologue-polish not pushed. | [x] Done late: Pushed 11 Dec up to the checklist update; commits now pushed at each go. |
 | **Z4** Next chapter's start written | Rowan's end state from a kept save becomes the next chapter's A1. | [x] Done late: Ch1 assumed level 2/600 XP; measured from P-8-end.json only 5 Dec (level 1, 266 XP). | [ ] Open |
 | **Z6** Lore records updated | LORE.md, COMPENDIUM.md, the threads table and OPEN-QUESTIONS.md updated with what the chapter revealed; clashes fixed in the books. | [x] Done late: 11 Dec: threads table fixed (the ash-ring crate is planted in P); the lady-knight clue in LORE and COMPENDIUM; clue ledger in LORE. | [x] Done late: 11 Dec: clue ledger in LORE.md (Tale 4, the stone knight, the token, the red rag, the founder's mark); threads table fixed. |
-| **Z5** Gate D (ok) | The author closes the chapter. | [ ] Open: The author has not closed the Prologue. | [ ] Open |
+| **Z5** Gate D (ok) | The author closes the chapter. | [x] Done: The author, 11 Dec: "Prologue closed". | [ ] Open |
 
 **Gate D: the author closes the chapter**
