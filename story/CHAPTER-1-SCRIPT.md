@@ -18,9 +18,7 @@ the Bell Chamber). The format is the Prologue's (story/PROLOGUE-SCRIPT.md):
 
 *The trees close in fast out here. Quiet, too. No birds.*
 
-Walking east, near the lych-gate (a `reach` on `thornwood#lych-gate`, once):
-
-*The lych-gate's roof has half fallen in. And the graves past it... the earth's been turned. From underneath.*
+Walking east, near the lych-gate (a `reach` on `thornwood#lych-gate`, once): Hale runs up in a panic (Scene 2). Rowan's thought here was taken out 11 Dec and merged into Hale's warning (the author).
 
 **Looks (Rowan's thoughts, once each):**
 - **The pond:** *Black water, and not a ripple. Even the frogs are keeping their heads down.*
@@ -35,12 +33,12 @@ Walking east, near the lych-gate (a `reach` on `thornwood#lych-gate`, once):
 
 ## Scene 2. Hale up the yew (beat 2)
 
-[PLAY] Hale stands in the yew's shadow (spot `hale`), up in the branches as the picture allows; talk opens on A.
+[PLAY] Hale stands in the yew's shadow (spot `hale`). As Rowan reaches the lych-gate he sees him, a "!" over his head, and runs up in a panic; his talk opens; then he goes back to the yew (the author, 11 Dec). Rowan's old thought at the gate ("the earth's been turned. From underneath.") is merged into Hale's warning.
 
 Before Tobin's talk (stage 1):
 
-**Hale:** Don't come any closer to the graves! They're up. The old ones. They're walking about.
-**Hale:** I'm not coming down. Not till it's light properly. Not till Brother Tobin says.
+**Hale:** Don't go in there! They're up. The old ones. Look at the graves, the earth's turned over from underneath.
+**Hale:** They're coming this way. I'm going back up the yew till it's light.
 
 Replies (each asked once):
 - **[Who are you?]** **Hale:** Hale. I dig for Brother Tobin. Graves, mostly. Well. Only graves.

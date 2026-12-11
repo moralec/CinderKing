@@ -14,8 +14,8 @@
        "when": "stage:the-restless-crypt:1",
        "mood": "worried",
        "greet": [
-        "Don't come any closer to the graves! They're up. The old ones. They're walking about.",
-        "I'm not coming down. Not till it's light properly. Not till Brother Tobin says."
+        "Don't go in there! They're up. The old ones. Look at the graves, the earth's turned over from underneath.",
+        "They're coming this way. I'm going back up the yew till it's light."
        ],
        "replies": [
         {
@@ -892,22 +892,17 @@
     ]
    },
    {
-    "id": "ch1-lych-gate",
+    "//": "people who spot Rowan and come to him (docs/designs/npc-approach/DESIGN.md): Hale, in a panic, as Rowan reaches the lych-gate; his warning takes in what Rowan used to think there (the author, 11 Dec: 'approach him in panic once you arrive to the graveyard. Saying that things are coming ... remove the comment (reflection) from the main character and merge both'); afterwards he goes back up the yew",
+    "id": "approach-hale",
     "on": "reach",
     "map": "thornwood",
     "near": "lych-gate",
-    "within": 2,
-    "when": "chapter-1",
+    "within": 0,
+    "when": "stage:the-restless-crypt:1-2",
     "once": true,
-    "do": [
-     {
-      "say": [
-       "The lych-gate's roof has half fallen in. And the graves past it... the earth's been turned. From underneath."
-      ],
-      "who": "rowan",
-      "mood": "worried"
-     }
-    ]
+    "approach": "hale",
+    "then": "thornwood#hale",
+    "do": []
    },
    {
     "id": "ch1-hale-lamp",
