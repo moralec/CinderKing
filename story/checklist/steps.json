@@ -240,6 +240,14 @@
    "ok": true
   },
   {
+   "id": "A13",
+   "t": "Paintings that connect",
+   "d": "Next to the books, paintings bring the world to life: a picture on a wall, in a book or on a carving that Rowan can look at full screen. Which ones this chapter has, where they hang, what they show (a past moment of a place the player can walk), and the line Rowan thinks when he sees it.",
+   "f": "story/drafts/ (a look with '- vista: <id>'), cinderking/data/vistas.json",
+   "ok": true,
+   "why": "The author, 11 Dec: \"lets add paintings next to books in our process, as a way to bring the world to life\" (after Maren's painting of the waystation)."
+  },
+  {
    "id": "A9",
    "t": "Per-chapter files copied from the last chapter",
    "d": "Follow-ups file, sheet settings (thoughts), stand-in register, step list: diff against the last chapter.",
@@ -577,6 +585,15 @@
    "ok": true,
    "cost": true,
    "why": "Books 9-10 got 25 pictures before their text was approved, and are still not in the game."
+  },
+  {
+   "id": "I7",
+   "t": "Paintings: a 3D model of the place, a shot, then the painting",
+   "d": "For a painting of a real place: build a small 3D model from the map (only what the picture needs, the land beyond the edges from the world map), pick the camera so the facing and the sun match the world, and paint from that shot with the style reference; words approved first; seen full screen as a vista.",
+   "f": "art/library/paintings/model_waystation.py (the pattern), art/library/vistas/paint_vista.py, cinderking/data/vistas.json",
+   "ok": true,
+   "cost": true,
+   "why": "Maren's painting and the Rolls' picture faced the wrong way twice (mountains to the south, the house on the wrong side) until a 3D model of the map set the view, 11 Dec."
   },
   {
    "id": "I6",
