@@ -166,9 +166,17 @@
    "why": "The 9 Dec journal rule was never applied to Chapter 1."
   },
   {
+   "id": "G12",
+   "t": "Foes in sight; random fights only where something pops up",
+   "d": "In a place you can see across, foes stand, wander their patch and come at Rowan with a '!'. Random fights only in small patches where a creature could jump out: tall grass, bone piles, the water's edge, open graves, webs, holes in walls.",
+   "f": "story/drafts/<cellar>.md `- walks:`, the sheet's encounters",
+   "ok": true,
+   "why": "The Catacombs had six hall-wide random wings; the author, 11 Dec: 'make the dungeons the same (a la exiled kingdoms)', 'limit the random fights further ... as in something pops up'."
+  },
+  {
    "id": "A1",
    "t": "Rowan's start, measured",
-   "d": "Level, XP, HP, gear, gold and potions from a kept save at the end of the last chapter, not estimated.",
+   "d": "Level, XP, HP, gear, gold and potions from a kept save at the end of the last chapter, not estimated. The six scores are the rules' standard set plus the human's +1 (16, 15, 14, 13, 11, 9); settled 11 Dec, not to reopen.",
    "f": "tests/saves*/, story/CAMPAIGN-RECIPE.md Step 5",
    "why": "Balance assumed level 2 and 600 XP; he arrives at level 1 with 266 (5 Dec)."
   },
@@ -419,9 +427,9 @@
   {
    "id": "D9",
    "t": "Over layer",
-   "d": "Roofs, crowns and signs over Rowan; nothing hides him or a find.",
+   "d": "The over picture holds only the object (roof, crown, wall top), never the grass or path round it; walk Rowan beside every piece, on every side, and behind it.",
    "f": "tools/maps/treemask.py, signmask.py",
-   "why": "Reeds over Rowan, a shield under reeds (27 Nov); overlays wrong in the 5 Dec video."
+   "why": "Reeds over Rowan, a shield under reeds (27 Nov); overlays wrong in the 5 Dec video; 11 Dec: rectangles of grass round the lych-gate, the lodge, the tower, the chapel, the bridge and Brindlemere's waystation hid half of Rowan."
   },
   {
    "id": "D10",
@@ -526,6 +534,14 @@
    "t": "Battle portrait and map sprite",
    "d": "For each foe, and any scene-only figures.",
    "f": "cinderking/assets/foes/"
+  },
+  {
+   "id": "F7",
+   "t": "Foes that walk",
+   "d": "Each foe in sight: a walk sheet, its spot and wander patch, how near before it sees Rowan (`- sees:`), Rowan's first look; a living foe says one line (`- says:`) and has a face.",
+   "f": "art/characters/nbpeople.py sheet, cast.json, the map's zones",
+   "cost": true,
+   "why": "The Risen and the Catacombs' nine foes (11 Dec); the acolytes' stand-in face had to be replaced."
   },
   {
    "id": "F4",
@@ -724,7 +740,7 @@
   {
    "id": "K2",
    "t": "Encounter tables",
-   "d": "Map, zone, rate, weighted foes, backdrop.",
+   "d": "Pop-up patches only (G12): map, zone, rate (about 1 in 8 steps in a patch), the foes that fit the spot, backdrop.",
    "f": "sheet encounters",
    "ok": true
   },
@@ -798,6 +814,13 @@
    "t": "Retune from the keys play-through",
    "d": "Losses in T2 go back into the numbers.",
    "f": "story/CHAPTER-N-PLAN.md"
+  },
+  {
+   "id": "L7",
+   "t": "The XP road for a player who sneaks past",
+   "d": "His level at each boss if he avoids every foe he can; the bosses still in the band, or one foe set on the route.",
+   "f": "story/CHAPTER-N-PLAN.md Balance",
+   "why": "11 Dec: with foes in sight, a player who sneaks past them all could reach the Gate Warden at level 2 (28%)."
   },
   {
    "id": "T1",

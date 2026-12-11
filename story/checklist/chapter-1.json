@@ -58,7 +58,7 @@
   ],
   "A1": [
    "late",
-   "Assumed level 2, 600 XP; measured level 1, 266 XP; bosses retuned (5 Dec)."
+   "Assumed level 2, 600 XP; measured level 1, 266 XP; bosses retuned (5 Dec). Scores checked 11 Dec: the standard set plus human."
   ],
   "A2": [
    "open",
@@ -190,7 +190,7 @@
   ],
   "D9": [
    "late",
-   "Tree crown, tower, bridge wall fixed 6 Dec after the video."
+   "11 Dec: both over pictures cut to their objects after the author's photo (lych-gate, lodge, tower, chapel, bridge; Brindlemere's waystation, gate, roof fringes)."
   ],
   "D10": [
    "late",
@@ -349,8 +349,8 @@
    "Sheet 1, quests, flags, nine triggers."
   ],
   "K2": [
-   "done",
-   "Six wings, 0.06-0.08."
+   "late",
+   "11 Dec: the six wings (0.06-0.08) replaced by nine pop-up patches at 0.12; Thornwood's wild at 0.05 unchanged."
   ],
   "K3": [
    "late",
@@ -373,16 +373,16 @@
    "PROVENANCE rows done; CREDITS.md still lists Phaser and the old packs."
   ],
   "L1": [
-   "done",
-   "Layer 6 table, about 1,900 XP at the Gravecaller."
+   "late",
+   "Redone 11 Dec: about 1,200 XP at the Gate Warden (level 3), about 2,690 at the chapter's end (level 4 at 2,700)."
   ],
   "L2": [
-   "done",
-   "About 20 fights on the crossing, three draughts, the cot and the shrine."
+   "late",
+   "Redone 11 Dec: about 12 fights in the Catacombs (9 in sight, about 3 pop-ups), three draughts, the cot and the shrine."
   ],
   "L3": [
-   "done",
-   "Warden 85%, Gravecaller 74% at level 3, full HP."
+   "late",
+   "Redone 11 Dec with the data's numbers (Warden 45 HP, 700 XP): Warden 54% (62% in studded leather), Gravecaller 74-79% at level 3."
   ],
   "L4": [
    "part",
@@ -414,7 +414,7 @@
   ],
   "P1": [
    "done",
-   "About 20 installs 7-10 Dec; the handheld is behind (736213c)."
+   "Handheld current: c738c82 installed 11 Dec (backup game.bak-11dec-c); the test site behind."
   ],
   "P2": [
    "open",
@@ -438,7 +438,7 @@
   ],
   "Z3": [
    "late",
-   "One big commit 8 Dec (11f6486); later commits not pushed."
+   "Pushed 11 Dec up to the checklist update; commits now pushed at each go."
   ],
   "Z4": [
    "open",
@@ -475,6 +475,18 @@
   "W13": [
    "done",
    "Hale for his charm, Orwyn for the badges; Tobin covers the crypt (11 Dec)."
+  ],
+  "G12": [
+   "late",
+   "Set 11 Dec after the chapter was built: the Catacombs' wings replaced by nine foes in sight and eleven pop-up patches; the Risen walk the graveyard."
+  ],
+  "F7": [
+   "late",
+   "11 Dec: walk sheets for the Risen, Thornreach dead and Choir acolytes ($0.21 with the acolytes' face); nine spots and eight patches."
+  ],
+  "L7": [
+   "part",
+   "11 Dec: sneaking past every foe gives about 800 XP at the Warden, level 2, 28%; the foes come at Rowan, so it is hard to do. Not fixed."
   ]
  }
 }
