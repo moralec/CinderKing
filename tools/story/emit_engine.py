@@ -2830,7 +2830,11 @@ def validate(pack, ctx, items=None):
                 E.append(f"{P}: no overlay \"{cmd['overlay']}\" (the game's data/overlays.json)")
             elif word == "place":
                 who(cmd["place"], P + ".place")
-                place(cmd["at"], P + ".at", null_ok=cmd["place"] != ctx.hero)
+                # the hero may leave the map (at: null) only when the same script puts him back later (the storm night: in the bed,
+                # off the map, until the morning places him at the bedside; the author, 11 Dec)
+                back = cmd["place"] == ctx.hero and any(isinstance(c2, dict) and c2.get("place") == ctx.hero and c2.get("at") is not None
+                                                         for c2 in s[i + 1:])
+                place(cmd["at"], P + ".at", null_ok=cmd["place"] != ctx.hero or back)
                 if cmd.get("facing") and cmd["facing"] not in DIRS:
                     E.append(f"{P}: facing {cmd['facing']}")
             elif word == "move":

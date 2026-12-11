@@ -55,7 +55,7 @@ class Calls(unittest.TestCase):
         self.assertEqual(s.covers(), ["prologue", "ch1"])
         arena = {"arena-" + k for k in ("alert", "swing", "foe", "dice", "hit", "miss", "crit", "drink", "win", "blip", "lose")}   # action-battle addendum D, 7 Dec
         self.assertEqual((s.sounds, s.loops), ({"thunder", "thunder-near", "thunder-far", "bell", "door", "gate", "stone", "bell-back"} | arena, {"rain", "birdsong"}))
-        self.assertEqual(s.overlays, {"storm", "storm-indoor", "storm-vista", "night", "morning", "crypt"})
+        self.assertEqual(s.overlays, {"storm", "storm-indoor", "storm-vista", "night", "night-room", "morning", "crypt"})
         self.assertIn("Pella", s.speakers())
         self.assertIn("Rowan", s.speakers())
         self.assertEqual([p["chapter"] for p in s.packs], ["P", "1"])

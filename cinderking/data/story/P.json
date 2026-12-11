@@ -4582,12 +4582,11 @@
     "loop": null
    },
    {
-    "overlay": "night"
+    "overlay": "night-room"
    },
    {
     "place": "rowan",
-    "at": "rowan-house#bed",
-    "pose": "sit"
+    "at": null
    },
    {
     "fade": "in",

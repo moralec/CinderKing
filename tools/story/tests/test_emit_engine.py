@@ -326,7 +326,9 @@ class Pack(unittest.TestCase):
         self.assertEqual(sum(1 for c in s if c.get("sound") == "bell"), 0)
         self.assertIn({"vista": "storm-crypt"}, s)
         self.assertLess(s.index({"overlay": "storm-vista"}), s.index({"vista": "storm-crypt"}))
-        self.assertIn({"place": "rowan", "at": "rowan-house#bed", "pose": "sit"}, s)
+        # the night in the room (the author, 11 Dec): very dark, the fire and the window glowing; Rowan in the bed, off the map
+        self.assertLess(s.index({"overlay": "night-room"}), s.index({"place": "rowan", "at": None}))
+        self.assertLess(s.index({"place": "rowan", "at": None}), s.index({"place": "rowan", "at": "rowan-house#bedside", "facing": "down"}))
         self.assertIn({"set-flag": "morning"}, s)
         self.assertNotIn({"quest": "cellar-rats", "to": "on"}, s)        # the night no longer starts Rats (three stages, 29 Nov)
         lines = [p for c in s if "say" in c and c.get("who") == "rowan" for p in c["say"]]

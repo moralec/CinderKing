@@ -160,6 +160,37 @@
   "tint": "#101a40",
   "alpha": 0.6
  },
+ "night-room": {
+  "note": "the storm night in Rowan's room, after the bell (the author, 11 Dec): very dark, a low fire in the hearth and moonlight at the window",
+  "tint": "#04060f",
+  "alpha": 0.82,
+  "glows": [
+   {
+    "at": "hearth",
+    "box": [
+     3,
+     6,
+     10,
+     7
+    ],
+    "light": "#ff9a3c",
+    "alpha": 0.16,
+    "px": 12
+   },
+   {
+    "at": "window",
+    "box": [
+     2,
+     2,
+     28,
+     13
+    ],
+    "light": "#9fb4e8",
+    "alpha": 0.12,
+    "px": 6
+   }
+  ]
+ },
  "crypt": {
   "note": "Chapter 1's crypt maps (the Knight's Hall, the Catacombs, the Bell Chamber): dim, Rowan carries Hale's lamp (5 Dec)",
   "tint": "#0c1018",

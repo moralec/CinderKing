@@ -1408,12 +1408,12 @@
      "loop": null
     },
     {
-     "overlay": "night"
+     "//": "the night in the room (the author, 11 Dec: 'a very dark overlay and some minimal light in the fire and by the window'): Rowan is in the bed, so he is off the map until the morning places him at the bedside",
+     "overlay": "night-room"
     },
     {
      "place": "rowan",
-     "at": "rowan-house#bed",
-     "pose": "sit"
+     "at": null
     },
     {
      "fade": "in",

@@ -60,6 +60,7 @@ export function createFx(screen, draw, clock, extras) {
   }
 
   let overlayHandle = null;
+  let glowHandles = [];   // the overlay's steady glows (a fire, a window at night), made when it is set
   let overlayId = -1;
   let rainDrops = null;
   let last = null;      // the last strike: {index, id, at} (design storm-light; read by the test hook)
@@ -182,6 +183,8 @@ export function createFx(screen, draw, clock, extras) {
       overlayHandle.destroy();
       overlayHandle = null;
     }
+    for (const h of glowHandles) h.destroy();
+    glowHandles = [];
     destroyRain();
     // null: no light
     if (def === null) return;
@@ -191,6 +194,18 @@ export function createFx(screen, draw, clock, extras) {
     }
     if (def.tint) {
       overlayHandle = draw.rect('light', 0, 0, screen.w, screen.h, parseInt(def.tint.slice(1), 16), def.alpha ?? 1);
+    }
+    // glows (11 Dec, the author: "a very dark overlay and some minimal light in the fire and by the window"): [{at, box, light,
+    // alpha, px}], each a steady patch of `light` over the tint at a spot of the current map (box: [x, y, w, h] in pixels from the
+    // spot's cell, as a flash's), with `px` rings fading out round it; placed once, when the overlay is set (a scene's still room)
+    if (Array.isArray(def.glows) && extras && typeof extras.flashAreas === 'function') {
+      for (const g of def.glows) {
+        const b = extras.flashAreas({ at: g.at, box: g.box })[0];
+        if (!b) continue;
+        const [bx, by, bw, bh] = b, c = parseInt((g.light || '#ffffff').slice(1), 16), a0 = g.alpha ?? 0.3, n = g.px ?? 0;
+        for (let j = n; j >= 1; j--) glowHandles.push(draw.rect('light', bx - j, by - j, bw + 2 * j, bh + 2 * j, c, a0 * 0.35 * (1 - j / (n + 1))));
+        glowHandles.push(draw.rect('light', bx, by, bw, bh, c, a0));
+      }
     }
 
     // Rain pool: fixed drops, drawn once
