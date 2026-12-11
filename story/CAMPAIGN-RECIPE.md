@@ -127,6 +127,34 @@ Every chapter's plan (CHAPTER-N-PLAN.md) gets one table filled in before its map
 | Gold | ~79 + Maren's 25 = ~104: at the bottom of the band |
 | Magic items | potions of healing only: in the band (Common) |
 
+## The fan methods we borrow (11 Dec)
+
+The SRD's gaps, filled from well-known community writing. **Licences:** Sly Flourish's site is CC BY-NC 4.0 (not for a game that is
+sold); the others are copyrighted. So we take the **ideas** and re-derive our own numbers; no fan text goes into the game. The one
+table we could reuse word for word is the White Box SRD's (CC BY-SA 4.0), and we don't need it.
+
+| Method | Who, where | What we take |
+|---|---|---|
+| **The Lazy DM's 8 steps** | Mike Shea (Sly Flourish), slyflourish.com/eight_steps_2023.html | The prep order: the hero, a strong start, possible scenes, secrets and clues, fantastic locations (1-3 features where a set fight happens), people, foes, treasure. It is the spine of the checklist |
+| **Ten secrets and clues** | the same | Each chapter hides about ten secrets (lore, a past link, a hint at the next chapter), each one findable in more than one place |
+| **The Three Clue Rule** | Justin Alexander (The Alexandrian), thealexandrian.net/wordpress/1118 | Anything Rowan *must* work out has at least three clues: a look, a talk, a book or a find. A missed look never stalls the story |
+| **Node-based design** | the same, parts 1 and 3 | Places, people and events are nodes; clues point between them. A chapter opens two or three leads, not one corridor |
+| **Jaquaying (loops)** | the same, thealexandrian.net/wordpress/13085 | Dungeons have loops, a second way round and a shortcut back to the rest spot; no long dead-end corridors |
+| **The 5 Room Dungeon** | Johnn Four, roleplayingtips.com/5-room-dungeons | A dungeon's five beats: guardian at the entrance; a puzzle or a talk; a setback that drains him; the climax; the reward or a twist. Chapter 1's Catacombs already fit (Gate Warden, the stone knight, the Ash Shade, the Gravecaller, the founder's mark) |
+| **The shape of an adventure** | The Angry GM, theangrygm.com/the-shape-of-adventure | A motivation at the start, an end with at least two possible outcomes (even small: who keeps the token, who is told) |
+| **One-on-one combat** | Sly Flourish, slyflourish.com/balancing_combat_for_one_on_one.html | For one hero: at levels 2-4, one foe of CR about a quarter of his level; at 5 and up, one foe of CR about half his level (or two foes of a quarter). Trim a big foe's HP and its hit so it can't drop him in two blows; strip legendary and lair actions; soften "lose your turn" effects; cover his gaps with potions. **This agrees with the SRD budget above** |
+| **Encounters per rest** | Sly Flourish, how_many_encounters_per_day and handling_rests | The old "6-8 a day" is what a party *can* take, not a target. Rests are havens set by the story, "like the sparkly save point in a Final Fantasy game": the cot, the shrine, the inn |
+| **Treasure parcels** | Sly Flourish, lazy_treasure_parcels.html | Treasure comes in parcels: tier 1 about 400 gp of coin and valuables, two consumables and one uncommon item, for a whole party, every session or two. A sanity check on Step 4, not our table |
+| **Wealth by level** | EN World, "Deconstructing 5e: typical wealth by level" (2015) | The 2014 guide's hoards per character, without magic: about 420 gp by level 4, 560 by 5, 4,500 by 6. Our Step 4 table sits close to it |
+| **Boss-first pacing** | R. DellaFave, "Balancing turn-based RPGs" (Envato Tuts+, 2013) | Fix each boss's fight length and the expected level at its door first; size the wandering fights to fit; quests and hard foes give more XP than trash so nobody needs to grind |
+| **Level curves** | M. Han-Tani, Angeline Era devlog 003 | Fights under level are much harder, over level only a little easier; grinding is "a strategy, but not the strategy" |
+| **Shop prices from a curve** | M. Yaney, "Actually build a game economy" part 2 | Price targets by level first, then gold per drop = gold needed in the level / drops in the level. Mabel and later shops follow Step 4 this way |
+
+**Chapter 1 by the one-on-one guide:** wandering foes CR 1/8-1/4 at level 2-3 (in it); the Gate Warden CR 1 at level 3 (a little over
+0.75: right for a named fight); the Gravecaller CR 2 (over: the finale, already trimmed to 26 HP on 5 Dec, as the guide advises).
+
+The step-by-step checklist that uses all of this: `story/CHAPTER-CHECKLIST.md`.
+
 ## Next, if the author agrees
 
 1. The author sets the level bands (Step 1).
