@@ -116,7 +116,8 @@
           "Orwyn's been hollering for you, lad. Go on."
          ],
          "effect": {
-          "set-flag": "hollis-tale"
+          "set-flag": "hollis-tale",
+          "event": "hollis-thought"
          }
         },
         {
@@ -176,6 +177,15 @@
      ]
     }
    },
+   "events": [
+    {
+     "//": "Rowan's thought after Hollis's tale: the staging scene p-hollis-thought says it (the author, 11 Dec: \"This is all approved\", Rowan figures it out)",
+     "event": "thought",
+     "when": "after Hollis's tale (the reply's effect, hollis-tale)",
+     "who": "rowan",
+     "pages": [{"new": "I wonder if those three pieces really exist."}]
+    }
+   ],
    "gates": [
     {
      "zone": "brindlemere",
@@ -345,7 +355,8 @@
           "Orwyn's things? Wind like that, lad, everything ends up where it shouldn't. Look where nobody looks."
          ],
          "effect": {
-          "set-flag": "hollis-tale"
+          "set-flag": "hollis-tale",
+          "event": "hollis-thought"
          }
         },
         {
@@ -1238,6 +1249,7 @@
    "night": {
     "scene": "p6-night"
    },
+   "hollis-thought": {"//": "Rowan's thought after Hollis's tale (the author, 11 Dec: \"This is all approved\", Rowan figures it out)", "scene": "p-hollis-thought"},
    "encounters": {
     "//": "CK-126, approved 28 Nov (prologue review): rats common, a fox (SRD Jackal) and a stray dog (SRD Mastiff) now and then",
     "map": "brindlemere",
@@ -1372,6 +1384,7 @@
      "travel": "rowan-house#door"
     }
    ],
+   "p-hollis-thought": [{"say": {"ref": {"scene": 0, "event": "thought"}}, "who": "rowan", "mood": "calm"}],
    "p6-night": [
     {
      "fade": "out",

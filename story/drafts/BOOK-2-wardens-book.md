@@ -29,6 +29,8 @@ text the book prints. The note lines are not book text.
 - title: The Warden's Book of the Greenway
 - note: Your father's old warden's book. Green leather, dusty along the top. You have never really opened it.
 - status: approved 2026-11-28 (prologue review: "wire it")
+- after: Come home along it. He hasn't yet.
+*11 Dec, the author: "This is all approved" (Rowan figures it out, https://claude.ai/artifact/3HTdHDR4iGzrXAHVVZhfXM).*
 
 ---
 

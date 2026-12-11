@@ -76,6 +76,10 @@
   "drew-well",
   "skipped-stone",
   "chapter-1-done",
+  "after-book-aldermoor",
+  "after-book-wardens-greenway",
+  "after-book-herbs-greenway",
+  "after-book-brindlemere-rolls",
   "after-book-hearth",
   "after-book-night-watch",
   "after-book-wreckers-charts",
@@ -670,7 +674,7 @@
      {
       "say": "I found something of yours",
       "pages": [
-       "Is that... my knight! I lost her behind the barn when I was seven. I cried for a week. Gran carved her. She said a lady knight slept at the old waystation once, on her way south, the year after the fire.",
+       "Is that... my knight! I lost her behind the barn when I was seven. I cried for a week. Gran carved her. She said a lady knight slept at the old waystation once, on her way south, the year of the fire.",
        "Gran always carved her with a braid down her back. \"So nobody forgets she was a woman,\" she said. She's going on the shelf behind the bar. Here. For bringing her home."
       ],
       "when": "has:carved-knight",
@@ -680,6 +684,29 @@
        {
         "take": [
          "carved-knight"
+        ]
+       },
+       {
+        "if": [
+         "hollis-tale"
+        ],
+        "do": [
+         {
+          "say": [
+           "A lady knight? Hollis said the champion was a man."
+          ],
+          "who": "rowan",
+          "mood": "calm"
+         }
+        ],
+        "else": [
+         {
+          "say": [
+           "A lady knight slept here? I never heard that."
+          ],
+          "who": "rowan",
+          "mood": "calm"
+         }
         ]
        },
        {
@@ -731,7 +758,7 @@
      {
       "say": "I found something of yours",
       "pages": [
-       "Is that... my knight! I lost her behind the barn when I was seven. I cried for a week. Gran carved her. She said a lady knight slept at the old waystation once, on her way south, the year after the fire.",
+       "Is that... my knight! I lost her behind the barn when I was seven. I cried for a week. Gran carved her. She said a lady knight slept at the old waystation once, on her way south, the year of the fire.",
        "Gran always carved her with a braid down her back. \"So nobody forgets she was a woman,\" she said. She's going on the shelf behind the bar. Here. For bringing her home."
       ],
       "when": "has:carved-knight",
@@ -741,6 +768,29 @@
        {
         "take": [
          "carved-knight"
+        ]
+       },
+       {
+        "if": [
+         "hollis-tale"
+        ],
+        "do": [
+         {
+          "say": [
+           "A lady knight? Hollis said the champion was a man."
+          ],
+          "who": "rowan",
+          "mood": "calm"
+         }
+        ],
+        "else": [
+         {
+          "say": [
+           "A lady knight slept here? I never heard that."
+          ],
+          "who": "rowan",
+          "mood": "calm"
+         }
         ]
        },
        {
@@ -787,7 +837,7 @@
      {
       "say": "I found something of yours",
       "pages": [
-       "Is that... my knight! I lost her behind the barn when I was seven. I cried for a week. Gran carved her. She said a lady knight slept at the old waystation once, on her way south, the year after the fire.",
+       "Is that... my knight! I lost her behind the barn when I was seven. I cried for a week. Gran carved her. She said a lady knight slept at the old waystation once, on her way south, the year of the fire.",
        "Gran always carved her with a braid down her back. \"So nobody forgets she was a woman,\" she said. She's going on the shelf behind the bar. Here. For bringing her home."
       ],
       "when": "has:carved-knight",
@@ -797,6 +847,29 @@
        {
         "take": [
          "carved-knight"
+        ]
+       },
+       {
+        "if": [
+         "hollis-tale"
+        ],
+        "do": [
+         {
+          "say": [
+           "A lady knight? Hollis said the champion was a man."
+          ],
+          "who": "rowan",
+          "mood": "calm"
+         }
+        ],
+        "else": [
+         {
+          "say": [
+           "A lady knight slept here? I never heard that."
+          ],
+          "who": "rowan",
+          "mood": "calm"
+         }
         ]
        },
        {
@@ -909,7 +982,7 @@
      {
       "say": "I found something of yours",
       "pages": [
-       "Is that... my knight! I lost her behind the barn when I was seven. I cried for a week. Gran carved her. She said a lady knight slept at the old waystation once, on her way south, the year after the fire.",
+       "Is that... my knight! I lost her behind the barn when I was seven. I cried for a week. Gran carved her. She said a lady knight slept at the old waystation once, on her way south, the year of the fire.",
        "Gran always carved her with a braid down her back. \"So nobody forgets she was a woman,\" she said. She's going on the shelf behind the bar. Here. For bringing her home."
       ],
       "when": "has:carved-knight",
@@ -919,6 +992,29 @@
        {
         "take": [
          "carved-knight"
+        ]
+       },
+       {
+        "if": [
+         "hollis-tale"
+        ],
+        "do": [
+         {
+          "say": [
+           "A lady knight? Hollis said the champion was a man."
+          ],
+          "who": "rowan",
+          "mood": "calm"
+         }
+        ],
+        "else": [
+         {
+          "say": [
+           "A lady knight slept here? I never heard that."
+          ],
+          "who": "rowan",
+          "mood": "calm"
+         }
         ]
        },
        {
@@ -1020,7 +1116,7 @@
      {
       "say": "I found something of yours",
       "pages": [
-       "Is that... my knight! I lost her behind the barn when I was seven. I cried for a week. Gran carved her. She said a lady knight slept at the old waystation once, on her way south, the year after the fire.",
+       "Is that... my knight! I lost her behind the barn when I was seven. I cried for a week. Gran carved her. She said a lady knight slept at the old waystation once, on her way south, the year of the fire.",
        "Gran always carved her with a braid down her back. \"So nobody forgets she was a woman,\" she said. She's going on the shelf behind the bar. Here. For bringing her home."
       ],
       "when": "has:carved-knight",
@@ -1030,6 +1126,29 @@
        {
         "take": [
          "carved-knight"
+        ]
+       },
+       {
+        "if": [
+         "hollis-tale"
+        ],
+        "do": [
+         {
+          "say": [
+           "A lady knight? Hollis said the champion was a man."
+          ],
+          "who": "rowan",
+          "mood": "calm"
+         }
+        ],
+        "else": [
+         {
+          "say": [
+           "A lady knight slept here? I never heard that."
+          ],
+          "who": "rowan",
+          "mood": "calm"
+         }
         ]
        },
        {
@@ -1110,7 +1229,7 @@
      {
       "say": "I found something of yours",
       "pages": [
-       "Is that... my knight! I lost her behind the barn when I was seven. I cried for a week. Gran carved her. She said a lady knight slept at the old waystation once, on her way south, the year after the fire.",
+       "Is that... my knight! I lost her behind the barn when I was seven. I cried for a week. Gran carved her. She said a lady knight slept at the old waystation once, on her way south, the year of the fire.",
        "Gran always carved her with a braid down her back. \"So nobody forgets she was a woman,\" she said. She's going on the shelf behind the bar. Here. For bringing her home."
       ],
       "when": "has:carved-knight",
@@ -1120,6 +1239,29 @@
        {
         "take": [
          "carved-knight"
+        ]
+       },
+       {
+        "if": [
+         "hollis-tale"
+        ],
+        "do": [
+         {
+          "say": [
+           "A lady knight? Hollis said the champion was a man."
+          ],
+          "who": "rowan",
+          "mood": "calm"
+         }
+        ],
+        "else": [
+         {
+          "say": [
+           "A lady knight slept here? I never heard that."
+          ],
+          "who": "rowan",
+          "mood": "calm"
+         }
         ]
        },
        {
@@ -1246,6 +1388,9 @@
       "do": [
        {
         "set-flag": "hollis-tale"
+       },
+       {
+        "run": "p-hollis-thought"
        }
       ]
      },
@@ -1336,6 +1481,9 @@
       "do": [
        {
         "set-flag": "hollis-tale"
+       },
+       {
+        "run": "p-hollis-thought"
        }
       ]
      },
@@ -2190,6 +2338,42 @@
       },
       {
        "if": [
+        "seen:book:book-aldermoor.12",
+        "not:after-book-aldermoor"
+       ],
+       "do": [
+        {
+         "say": [
+          "My name's inside the cover. I always stopped reading at the dragon."
+         ],
+         "who": "rowan",
+         "mood": "calm"
+        },
+        {
+         "set-flag": "after-book-aldermoor"
+        }
+       ]
+      },
+      {
+       "if": [
+        "seen:book:book-wardens-greenway.12",
+        "not:after-book-wardens-greenway"
+       ],
+       "do": [
+        {
+         "say": [
+          "Come home along it. He hasn't yet."
+         ],
+         "who": "rowan",
+         "mood": "calm"
+        },
+        {
+         "set-flag": "after-book-wardens-greenway"
+        }
+       ]
+      },
+      {
+       "if": [
         "seen:book:book-hearth.8",
         "not:after-book-hearth"
        ],
@@ -2829,6 +3013,24 @@
          "set-flag": "after-book-night-watch"
         }
        ]
+      },
+      {
+       "if": [
+        "seen:book:book-herbs-greenway.8",
+        "not:after-book-herbs-greenway"
+       ],
+       "do": [
+        {
+         "say": [
+          "There's still a pressed moonpetal in here."
+         ],
+         "who": "rowan",
+         "mood": "calm"
+        },
+        {
+         "set-flag": "after-book-herbs-greenway"
+        }
+       ]
       }
      ]
     }
@@ -2902,6 +3104,62 @@
          "book-brindlemere-rolls"
         ]
        }
+      },
+      {
+       "if": [
+        "seen:book:book-brindlemere-rolls.3",
+        "not:after-book-brindlemere-rolls",
+        "asked-knight"
+       ],
+       "do": [
+        {
+         "say": [
+          "A woman in armour. So Pella's gran was right."
+         ],
+         "who": "rowan",
+         "mood": "calm"
+        },
+        {
+         "set-flag": "after-book-brindlemere-rolls"
+        }
+       ]
+      },
+      {
+       "if": [
+        "seen:book:book-brindlemere-rolls.3",
+        "not:after-book-brindlemere-rolls",
+        "hollis-tale"
+       ],
+       "do": [
+        {
+         "say": [
+          "A woman in armour. Hollis never said anything about her."
+         ],
+         "who": "rowan",
+         "mood": "calm"
+        },
+        {
+         "set-flag": "after-book-brindlemere-rolls"
+        }
+       ]
+      },
+      {
+       "if": [
+        "seen:book:book-brindlemere-rolls.3",
+        "not:after-book-brindlemere-rolls"
+       ],
+       "do": [
+        {
+         "say": [
+          "A woman in armour who paid with stars. Who was she?"
+         ],
+         "who": "rowan",
+         "mood": "calm"
+        },
+        {
+         "set-flag": "after-book-brindlemere-rolls"
+        }
+       ]
       }
      ]
     }
@@ -4246,6 +4504,15 @@
    },
    {
     "travel": "rowan-house#door"
+   }
+  ],
+  "p-hollis-thought": [
+   {
+    "say": [
+     "I wonder if those three pieces really exist."
+    ],
+    "who": "rowan",
+    "mood": "calm"
    }
   ],
   "p6-night": [

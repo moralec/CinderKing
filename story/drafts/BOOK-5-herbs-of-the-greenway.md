@@ -10,6 +10,8 @@ its paragraphs, one per blank-line-separated block. Lines in *italics* and `---`
 - title: Herbs of the Greenway
 - note: A herbal, with pressed flowers still between its pages.
 - status: approved 2026-11-28 (prologue review: "This is ALL approved"); pages and pictures extended 30 Nov (ORWYN-BOOKS-PROPOSAL.md; the split "that split is srihg", the pages "go ahead")
+- after: There's still a pressed moonpetal in here.
+*11 Dec, the author: "This is all approved" (Rowan figures it out, https://claude.ai/artifact/3HTdHDR4iGzrXAHVVZhfXM).*
 
 ---
 

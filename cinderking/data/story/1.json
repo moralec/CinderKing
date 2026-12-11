@@ -10,6 +10,8 @@
   }
  },
  "flags": [
+  "asked-knight",
+  "searched-ham-thief",
   "left-for-thornwood",
   "crypt-open",
   "dead-laid",
@@ -550,11 +552,25 @@
          "mood": "calm"
         },
         {
-         "say": [
-          "A copper token stamped with a ring of ash, like the one poured on the floor in the vaults. And a rag dyed red, knotted like a band."
+         "if": "searched-ham-thief",
+         "do": [
+          {
+           "say": [
+            "A copper token with a ring of ash. Same as on Pella's crate. And a red rag, tied like a band."
+           ],
+           "who": "rowan",
+           "mood": "worried"
+          }
          ],
-         "who": "rowan",
-         "mood": "worried"
+         "else": [
+          {
+           "say": [
+            "A copper token stamped with a ring of ash, like the one poured on the floor in the vaults. And a rag dyed red, knotted like a band."
+           ],
+           "who": "rowan",
+           "mood": "worried"
+          }
+         ]
         },
         {
          "give": [
@@ -1585,6 +1601,21 @@
    "at": "crypt-f1#knight",
    "show": "left-for-thornwood",
    "says": [
+    {
+     "when": [
+      "left-for-thornwood",
+      "asked-knight"
+     ],
+     "do": [
+      {
+       "say": [
+        "She has a braid, like Pella's carving. And a broken sword in her hands."
+       ],
+       "who": "rowan",
+       "mood": "calm"
+      }
+     ]
+    },
     {
      "when": "left-for-thornwood",
      "do": [

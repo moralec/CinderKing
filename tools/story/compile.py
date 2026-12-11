@@ -315,6 +315,9 @@ class Compiler:
                 book["note"] = self.text(b["note"], PB + ".note")
             if b.get("after"):
                 book["after"] = self.text(b["after"], PB + ".after")
+            for ai, v in enumerate(b.get("after_if") or []):
+                book.setdefault("after_if", []).append({"if": [self.cond(c, f"{PB}.after_if[{ai}]") for c in v["if"]],
+                                                        "text": self.text(v["text"], f"{PB}.after_if[{ai}]")})
             book["chapters"] = []
             for ci, ch in enumerate(b["chapters"]):
                 PC = f"{PB}.chapters[{ci}]"
@@ -338,9 +341,9 @@ class Compiler:
         out["pages"] = [self.page(p, f"{PR}.pages[{k}]") for k, p in enumerate(r["pages"])]
         # what picking it does once its pages are read (Old Hollis's tale sets hollis-tale): the things' effect words
         if r.get("effect"):
-            bad = sorted(set(r["effect"]) - {"take", "give", "set-flag", "heal"})
+            bad = sorted(set(r["effect"]) - {"take", "give", "set-flag", "heal", "event"})
             if bad:
-                self.errors.append(f"{PR}.effect: unknown effect {bad} (take, give, set-flag, heal)")
+                self.errors.append(f"{PR}.effect: unknown effect {bad} (take, give, set-flag, heal, event)")
             if r["effect"].get("set-flag") and r["effect"]["set-flag"] not in self.flags:
                 self.errors.append(f'{PR}.effect.set-flag: "{r["effect"]["set-flag"]}" is not a flag in story/flags.json')
             out["effect"] = dict(r["effect"])

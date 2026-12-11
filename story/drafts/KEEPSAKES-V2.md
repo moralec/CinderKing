@@ -46,7 +46,7 @@ it was Pella's.*
 At the Brass Kettle, Pella has a new reply while Rowan carries it: **"I found something of yours"**
 
 > **Pella:** Is that... my knight! I lost her behind the barn when I was seven. I cried for a week.
-> **Pella:** Gran carved her. She said a lady knight slept at the old waystation once, on her way south, the year after the fire.
+> **Pella:** Gran carved her. She said a lady knight slept at the old waystation once, on her way south, the year of the fire.
 > **Pella:** Gran always carved her with a braid down her back. 'So nobody forgets she was a woman,' she said.
 > **Pella:** She's going on the shelf behind the bar. Here. For bringing her home.
 

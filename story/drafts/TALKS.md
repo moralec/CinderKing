@@ -271,6 +271,8 @@ chest-opened says "I should show Orwyn"; since the storm moved after the cellar 
 - gives: healing-draught
 - gets: xp 25
 - quest: pellas-knight done
-> Is that... my knight! I lost her behind the barn when I was seven. I cried for a week. Gran carved her. She said a lady knight slept at the old waystation once, on her way south, the year after the fire.
+- hero-if: hollis-tale | calm | A lady knight? Hollis said the champion was a man.
+- hero: calm | A lady knight slept here? I never heard that.
+> Is that... my knight! I lost her behind the barn when I was seven. I cried for a week. Gran carved her. She said a lady knight slept at the old waystation once, on her way south, the year of the fire.
 > Gran always carved her with a braid down her back. "So nobody forgets she was a woman," she said. She's going on the shelf behind the bar. Here. For bringing her home.
 

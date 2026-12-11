@@ -595,6 +595,30 @@
    },
    "what": "Rowan told Brother Tobin about the heather on his mother's grave (Chapter 1)"
   },
+  "after-book-aldermoor": {
+   "set_by": {
+    "sheet": "P: the bookshelf, after the book is read to its end (its draft's `after`; the author, 11 Dec)"
+   },
+   "what": "Rowan has thought of his old schoolbook after reading A Child's History"
+  },
+  "after-book-wardens-greenway": {
+   "set_by": {
+    "sheet": "P: the bookshelf, after the book is read to its end (its draft's `after`; the author, 11 Dec)"
+   },
+   "what": "Rowan has thought of his father after reading the Warden's Book"
+  },
+  "after-book-herbs-greenway": {
+   "set_by": {
+    "sheet": "P: the bookshelf, after the book is read to its end (its draft's `after`; the author, 11 Dec)"
+   },
+   "what": "Rowan has noticed the pressed moonpetal after reading Herbs of the Greenway"
+  },
+  "after-book-brindlemere-rolls": {
+   "set_by": {
+    "sheet": "P: the bookshelf, after the book is read to its end (its draft's `after`; the author, 11 Dec)"
+   },
+   "what": "Rowan has thought of the woman in armour after reading the Brindlemere Rolls (11 Dec: three variants, by asked-knight and hollis-tale)"
+  },
   "after-book-hearth": {
    "set_by": {
     "sheet": "P scene 5: the bookshelf, after the Hearth Book is read to its end (its draft's `after`)"

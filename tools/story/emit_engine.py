@@ -455,6 +455,9 @@ class Emitter:
                         self.became(sn, f"encounters: {sp['map']} zone {zone}, when {enc.get('when') or 'always'}, rate {rate}, foes {sp['foes']}")
                 elif kind == "cover":
                     self.became(sn, f"the cover \"{spec['cover']}\" at the end of the hand-over talk")
+                elif kind == "thought":
+                    # the hero's words a setup scene says by reference (Hollis's tale, 11 Dec): placed there, nothing else to make
+                    self.became(sn, "a thought said by a setup scene (its pages, by reference)")
                 elif kind in st["not_data"]:
                     self.gaps.append(f"Scene {sn}, event {kind}: {st['not_data'][kind]}")
                 else:
@@ -835,7 +838,8 @@ class Emitter:
         """The things of a fetch group: one object per find, any order, a count line after each (A4.3). declared: the quest's
         declared steps (story/quests.json); a fetch step's `find` says which thing it is, where it lies and its picture."""
         a, z = fetch[0], fetch[-1]
-        gen = [g for sc in self.sh["scenes"] for g in sc.get("generated") or []]
+        # only the count lines: other generated words (a thought, 11 Dec) are not counts
+        gen = [g for sc in self.sh["scenes"] for g in sc.get("generated") or [] if g.get("by") == "fetch-counter-words"]
         counts = {}                                   # finds left -> page
         for i, g in enumerate(gen):
             counts[len(gen) - i] = {"text": self.text(g["text"], "generated")}
@@ -1036,17 +1040,41 @@ class Emitter:
                 cur = None
             if not cur:
                 continue
-            m = re.match(r"^- (in|ask|attach|when|sets|hero|gets|leave|after|takes|gives|quest|opens|mood):\s*(.+)$", ln)
-            if m:
+            m = re.match(r"^- (in|ask|attach|when|sets|hero-if|hero|gets|leave|after|takes|gives|quest|opens|mood):\s*(.+)$", ln)
+            if m and m.group(1) == "hero-if":
+                # the hero's thought by what he already knows (the author, 11 Dec, "Rowan figures it out"):
+                # `- hero-if: <condition> [<condition> ...] | <mood> | <words>`, the first true one, else `- hero:`
+                cur.setdefault("hero_if", []).append(m.group(2).strip())
+            elif m:
                 cur[m.group(1)] = m.group(2).strip()
             elif ln.startswith("> "):
                 cur["pages"].append(ln[2:].strip())
             elif re.match(r"^- [a-z][a-z-]*:\s*\S", ln):
                 # a field this reader does not know would be passed over without a word (the hero's line is `- hero:`)
                 self.errors.append(f"talks: {tf['file']}, line {no}, section \"{cur['kind']} {cur['who']} {cur['id']}\": the field "
-                                   f"`{ln.split(':')[0]}:` is not one this file has (in, ask, attach, when, sets, hero, gets, leave, "
+                                   f"`{ln.split(':')[0]}:` is not one this file has (in, ask, attach, when, sets, hero, hero-if, gets, leave, "
                                    f"after, takes, gives, quest, opens, mood); the hero's own line is `- hero: <mood> | <words>`")
         th = self.st.get("thoughts") or {"who": self.hero, "mood": "calm"}
+        def hero_steps(sec, P):
+            """`- hero:` and its `- hero-if:` variants as steps: an if/else chain, the plain line last (or nothing)."""
+            plain = []
+            if sec.get("hero"):
+                mood, _, text = sec["hero"].partition("|")
+                plain = [{"say": [text.strip()], "who": th["who"], "mood": mood.strip()}]
+                self.new.append((f"{P}.hero", text.strip()))
+            out = plain
+            for v in reversed(sec.get("hero_if") or []):
+                parts = [x.strip() for x in v.split("|")]
+                if len(parts) != 3:
+                    self.errors.append(f"{P}: hero-if wants \"<conditions> | <mood> | <words>\", got \"{v}\"")
+                    continue
+                cs, mood, text = parts
+                self.new.append((f"{P}.hero-if", text))
+                step = {"if": cs.split(), "do": [{"say": [text], "who": th["who"], "mood": mood}]}
+                if out:
+                    step["else"] = out
+                out = [step]
+            return out
         def person(w, P):
             pid = w if w in talks else next((k for k in talks if k.startswith(w + "-")), None)
             if not pid:
@@ -1086,10 +1114,7 @@ class Emitter:
                 flag = sec.get("sets") or f"asked-{sec['id']}"
                 busy = ["not:" + t["when"] for t in talks[pid] if isinstance(t.get("when"), str) and any("quest" in x for x in t.get("do") or [])]
                 w = ([sec["when"]] if " " not in sec.get("when", "") else sec["when"].split()) if sec.get("when") else []
-                do = []
-                if sec.get("hero"):
-                    mood, _, text = sec["hero"].partition("|")
-                    do.append({"say": [text.strip()], "who": th["who"], "mood": mood.strip()})
+                do = hero_steps(sec, f"talks.{pid}.{sec['id']}")
                 if sec.get("gets"):
                     g = {"give": []}
                     for part in [x.strip() for x in sec["gets"].split(",") if x.strip()]:
@@ -1144,11 +1169,7 @@ class Emitter:
                 r["leave"] = True
             else:
                 r["once"], r["id"] = True, f"{pid}.{sec['id']}"
-                do = []
-                if sec.get("hero"):
-                    mood, _, text = sec["hero"].partition("|")
-                    do.append({"say": [text.strip()], "who": th["who"], "mood": mood.strip()})
-                    self.new.append((f"talks.{pid}.{sec['id']}.hero", text.strip()))
+                do = hero_steps(sec, f"talks.{pid}.{sec['id']}")
                 if sec.get("gets"):
                     g = {"give": []}
                     for part in [x.strip() for x in sec["gets"].split(",") if x.strip()]:
@@ -1776,7 +1797,12 @@ class Emitter:
         for b in (self.books or {}).get("list", []):
             if b.get("after") and b["id"] in shelf:
                 f = "after-" + b["id"]
-                steps.append({"if": [f"seen:book:{b['id']}.{len(b['chapters'])}", f"not:{f}"],
+                seen = f"seen:book:{b['id']}.{len(b['chapters'])}"
+                # its variants first (`after-if`, the first true one), then the plain thought; each sets the flag, so one is said
+                for v in b.get("after_if") or []:
+                    steps.append({"if": [seen, f"not:{f}"] + list(v["if"]),
+                                  "do": [{"say": [v["text"]], "who": self.hero, "mood": "calm"}, {"set-flag": f}]})
+                steps.append({"if": [seen, f"not:{f}"],
                               "do": [{"say": [b["after"]], "who": self.hero, "mood": "calm"}, {"set-flag": f}]})
         return steps
 

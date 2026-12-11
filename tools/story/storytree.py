@@ -140,6 +140,9 @@ class Tree:
             if "if" in d:
                 out.append({"who": "If", "text": "only " + self.phrase(d["if"])})
                 self.lines(d.get("do"), speaker, out, eff)
+                if d.get("else"):
+                    out.append({"who": "If", "text": "otherwise"})
+                    self.lines(d.get("else"), speaker, out, eff)
             elif "do" in d and "choice" not in d and "battle" not in d:
                 self.lines(d.get("do"), speaker, out, eff)
         return out, eff

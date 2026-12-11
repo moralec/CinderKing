@@ -80,6 +80,10 @@ story/CHAPTER-1-SCRIPT.md's looks (Scenes 1, 3, 6, 7, 8). None repeats a line sa
 
 > Spades, worn shiny at the grip. One of them is half Hale's height.
 
+## f1-knight when asked-knight
+
+> She has a braid, like Pella's carving. And a broken sword in her hands.
+
 ## f1-knight
 
 > A stone knight on her tomb. Someone has set real iron in her hands, a broken blade.
