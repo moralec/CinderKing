@@ -260,7 +260,7 @@ After this, at Thornwood: Tobin back in his lodge, Hale by the lych-gate.
 - **Brother Tobin** (any time after): **Brother Tobin:** Come back for the Night of Ash, Rowan. You can hold the rope.
 - **Hale** (any time after): **Hale:** I filled in three graves this morning. They stayed filled. Best day's work I've ever done.
 
-**Journal:** *Brother Tobin found a founder's mark on the bell's lip. He can't read it. Elder Maren might.*
+**Journal** (the stage-5 paragraph, updated): *The Gravecaller is dead and the bell is still. Brother Tobin found a founder's mark on its lip, in no letter he knows; Elder Maren might read it. I should go home and tell her, and show her the ash-ring token and the red rag.*
 
 ---
 

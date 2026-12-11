@@ -588,10 +588,6 @@
         },
         {
          "set-flag": "tobin-at-bell"
-        },
-        {
-         "note": "Brother Tobin found a founder's mark on the bell's lip. He can't read it. Elder Maren might.",
-         "quest": "the-restless-crypt"
         }
        ]
       }
@@ -2498,6 +2494,15 @@
    ],
    "quest": "the-restless-crypt",
    "text": "The dead of Thornwood sleep again. The bell carries a founder's mark nobody here can read. Elder Maren says the Loremistress of Highmarrow, Ilsabet Quill, knows most things."
+  },
+  {
+   "when": [
+    "left-for-thornwood",
+    "stage:the-restless-crypt:5",
+    "tobin-at-bell"
+   ],
+   "quest": "the-restless-crypt",
+   "text": "The Gravecaller is dead and the bell is still. Brother Tobin found a founder's mark on its lip, in no letter he knows; Elder Maren might read it. I should go home and tell her, and show her the ash-ring token and the red rag."
   },
   {
    "when": [
