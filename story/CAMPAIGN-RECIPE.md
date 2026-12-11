@@ -121,11 +121,12 @@ Every chapter's plan (CHAPTER-N-PLAN.md) gets one table filled in before its map
 |---|---|
 | Level band | 1 -> 3 (about 2,300 XP; level 4 is at 2,700) |
 | XP: fights / looks and talks / quests | ~1,650 / ~60 / 300 |
-| Wandering foes (XP each) and the Low budget | 25-50 vs Low 50 (level 1) to 150 (level 3): in budget |
-| Named fights | Ash Shade 100 (under Low at level 3); Gate Warden 200 (Moderate at level 3: 225) |
-| Boss | Gravecaller 450 vs High 400 at level 3: **a little over**, as a finale may be; simulate 74% |
+| Wandering foes (XP each) and the Low budget | pop-ups 25-50 (giant rat, crypt leech, tomb spider, Thornreach dead) and Thornwood's wild 10-50, vs Low 50 at level 1: in budget. Foes in sight 25-50 (acolyte, Thornreach dead, Risen) vs Low 100 at level 2: in budget (checked 11 Dec) |
+| Named fights | Ash Shade 100 (Low at level 2-3); the Gate Warden 700, 45 HP: **over High** at level 3 (400) by XP, so he is the chapter's first boss and judged by `simulate`: 54%, 62% in studded leather, inside the 40-85% band |
+| Boss | Gravecaller 450 vs High 400 at level 3: **a little over**, as a finale may be; simulate 74-79% |
+| The sneak road (L7) | a player who slips past every foe he can still meets the two Thornreach dead at the Warden's door (100 XP; the door is one cell wide and they come at him): about 900 XP, level 3, for the Warden (54%) |
 | Rests | the cot, the shrine; 3 healing draughts |
-| Gold | ~79 + Maren's 25 = ~104: at the bottom of the band |
+| Gold | ~99 + Maren's 25 = ~124: inside the band (100-150); two bone-pile finds in the Catacombs, 10 each, added 11 Dec (L4) |
 | Magic items | potions of healing only: in the band (Common) |
 
 **The Prologue's sheet** (measured 11 Dec from cinderking/data/story/P.json and the kept save tests/saves/P-8-end.json):

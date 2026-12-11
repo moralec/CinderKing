@@ -1416,7 +1416,24 @@
     12,
     200
    ]
-  ]
+  ],
+  "cursor": {
+   "//": "the line cursor (11 Dec): the menus' arrow (parts.cursor), `gap` pixels left of the line",
+   "gap": 9
+  },
+  "gain": {
+   "//": "after a level-up (11 Dec): the +N beside what rose, and the strip's first line, in this ink",
+   "ink": "#2e8b3a",
+   "hp_dx": 46,
+   "attack_dx": 26
+  },
+  "what": {
+   "//": "the strip (11 Dec): what the line under the arrow is, SRD 5.1's words, from the strip's first row",
+   "x": 12,
+   "y": 186,
+   "row": 11,
+   "cols": 36
+  }
  },
  "gear": {
   "note": "the Gear page (pages/gear.js, card V2GR; board/designs/gear-v2, board/designs/inline-all 'Gear', approved 29 Nov): the inline frame, Rowan at 2x in the middle of twelve places (Exiled Kingdoms' 4 x 4 frame, at = [column, row]), what in the bag fits the place under the cursor on the right, his AC / Hit / Dmg under it; the strip names the place and what is in it. `worn` is the key in state.hero.worn (the items' own slot names), `fits` the slot an item must have",

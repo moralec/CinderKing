@@ -386,7 +386,8 @@ export async function playPrologue(t, D, { wait, shared, args = {}, out }) {
     await step('the bed, the night and the morning line', async () => { const { pages } = await useThing('bed', { pick: 'Yes' }); await readScene('p6-night', pages);
       need((await S()).flags.includes('morning'), 'the night did not end in the morning'); });
     await step('Orwyn in the morning', async () => { await talk('orwyn', { expectWhen: 'morning' }); });
-    await step('Mabel in the morning', async () => { await talk('mabel-fenn', { expectWhen: 'morning' }); });
+    // 11 Dec (b14595a, approved): her gleaning memory comes first in the morning, then the bell
+    await step('Mabel in the morning', async () => { await talk('mabel-fenn', { expectWhen: ['morning', 'not:asked-gleaning'] }); await talk('mabel-fenn', { expectWhen: 'morning' }); });
     if (HOLLIS) await step('Old Hollis in the morning', async () => { await talk('old-hollis', { expectWhen: 'morning' }); });
     await step('Pella in the morning', async () => { await talk('pella-thrushcombe', { expectWhen: 'done:cellar-rats' }); });
     await step('Maren\'s hand-over', async () => { await t.ev('true'); const tk = talkOf(D, 'elder-maren', await S()); need(tk && /restless-crypt/.test(JSON.stringify(tk.when)), `Maren's talk now is ${JSON.stringify(tk && tk.when)}, not the hand-over`);

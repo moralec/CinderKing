@@ -111,7 +111,259 @@
   },
   "speed_value": "{speed} ft",
   "strip": "Level {level}. {left} XP to level {next}.",
-  "strip_max": "Level {level}."
+  "strip_max": "Level {level}.",
+  "cards": {
+   "//": "the sheet's strip (11 Dec): for the line under the arrow, the abilities' bands and does; the other lines' short words and parts (core/statcard.js pieces), all in one place, no second page",
+   "//bands": "each ability in plain words by its score (the author, 11 Dec: 'instead of a definition we should make a description in words. \"You are strong and athletic. +3 damage to every attack\" or \"you are weak as a bunny\"'): [highest score, words], the first that fits; then `does` with the modifier",
+   "bands": {
+    "str": [
+     [
+      5,
+      "You are as weak as a bunny."
+     ],
+     [
+      7,
+      "You are weak. Heavy doors are a problem."
+     ],
+     [
+      9,
+      "You are a bit weak."
+     ],
+     [
+      11,
+      "You are as strong as most people."
+     ],
+     [
+      13,
+      "You are fairly strong."
+     ],
+     [
+      15,
+      "You are strong. Farm work has paid off."
+     ],
+     [
+      17,
+      "You are strong and athletic."
+     ],
+     [
+      99,
+      "You are as strong as an ox."
+     ]
+    ],
+    "dex": [
+     [
+      5,
+      "You trip over your own feet."
+     ],
+     [
+      7,
+      "You are clumsy."
+     ],
+     [
+      9,
+      "You are a bit slow on your feet."
+     ],
+     [
+      11,
+      "You are as quick as most people."
+     ],
+     [
+      13,
+      "You are fairly quick."
+     ],
+     [
+      15,
+      "You are quick and sure-footed."
+     ],
+     [
+      17,
+      "You are fast, with a steady hand."
+     ],
+     [
+      99,
+      "You move like a cat."
+     ]
+    ],
+    "con": [
+     [
+      5,
+      "You are sickly. A cold could finish you."
+     ],
+     [
+      7,
+      "You tire quickly."
+     ],
+     [
+      9,
+      "You are a little frail."
+     ],
+     [
+      11,
+      "You are as hardy as most people."
+     ],
+     [
+      13,
+      "You are fairly tough."
+     ],
+     [
+      15,
+      "You are tough. You rarely get ill."
+     ],
+     [
+      17,
+      "You are very tough and can go all day."
+     ],
+     [
+      99,
+      "You are as tough as old boots."
+     ]
+    ],
+    "int": [
+     [
+      5,
+      "Letters and numbers are a mystery to you."
+     ],
+     [
+      7,
+      "You are slow to work things out."
+     ],
+     [
+      9,
+      "Books are not your thing."
+     ],
+     [
+      11,
+      "You are as sharp as most people."
+     ],
+     [
+      13,
+      "You are fairly clever."
+     ],
+     [
+      15,
+      "You are clever and remember things well."
+     ],
+     [
+      17,
+      "You are very clever. Books come easily."
+     ],
+     [
+      99,
+      "You are a genius."
+     ]
+    ],
+    "wis": [
+     [
+      5,
+      "You notice almost nothing."
+     ],
+     [
+      7,
+      "You are easily fooled."
+     ],
+     [
+      9,
+      "You miss things now and then."
+     ],
+     [
+      11,
+      "You notice as much as most people."
+     ],
+     [
+      13,
+      "You notice things others miss."
+     ],
+     [
+      15,
+      "You are watchful and good at reading people."
+     ],
+     [
+      17,
+      "Very little gets past you."
+     ],
+     [
+      99,
+      "You see right through people."
+     ]
+    ],
+    "cha": [
+     [
+      5,
+      "People avoid you."
+     ],
+     [
+      7,
+      "You are awkward with people."
+     ],
+     [
+      9,
+      "You are a little shy."
+     ],
+     [
+      11,
+      "People take to you well enough."
+     ],
+     [
+      13,
+      "People like you."
+     ],
+     [
+      15,
+      "You are easy to like and hard to say no to."
+     ],
+     [
+      17,
+      "You are charming. People listen to you."
+     ],
+     [
+      99,
+      "You light up a room."
+     ]
+    ]
+   },
+   "does": {
+    "str": "{m} to hit and damage with melee weapons.",
+    "dex": "{m} to Armor Class, and to hit and damage with bows and finesse weapons.",
+    "con": "{m} hit points every level.",
+    "int": "No effect in fights yet.",
+    "wis": "No effect in fights yet.",
+    "cha": "No effect in fights yet."
+   },
+   "short": {
+    "hp": "How much harm you can take before you fall.",
+    "attack": "Added to your d20 when you attack. Meet the foe's Armor Class to hit.",
+    "damage": "What a hit takes off the foe.",
+    "ac": "A foe must roll this or more to hit you.",
+    "speed": "How far you move on your turn."
+   },
+   "parts": {
+    "hp_die": "{cls} {die}",
+    "hp_con": "CON {m}",
+    "hp_levels": "+{n} a level after the first",
+    "hp_next": "next level +{n}",
+    "ab_bare": "STR {m} (bare hands)",
+    "ab_melee": "STR {m}",
+    "ab_ranged": "DEX {m} ({item})",
+    "ab_finesse": "{ab} {m} (finesse: the better of STR and DEX)",
+    "ab_same": "{ab} {m}",
+    "prof": "proficiency {m}",
+    "item_bonus": "{item} {m}",
+    "dice": "{item} {dice}",
+    "bare": "bare hands 1",
+    "ac_none": "no armour 10",
+    "ac_armor": "{item} {n}",
+    "ac_dex": "DEX {m}",
+    "ac_dex_max": "DEX {m} (the armour's most)",
+    "ac_dex_heavy": "no DEX in heavy armour",
+    "speed": "{n} ft for someone your size",
+    "score_item": "{item} raises it to {n}."
+   }
+  },
+  "strip_level_up": "Level {level}! {ups}",
+  "gain_hp": "HP +{n}.",
+  "gain_attack": "Attack +{n}.",
+  "ability_row": "{ab} {score} ({mod})",
+  "//ability_row": "the six scores as SRD 5.1's stat blocks write them, 'STR 16 (+3)': the modifier in brackets after the score (the author, 11 Dec: 'the +3 +2 next to STR and DEX are unclear')"
  },
  "items": {
   "worn": "Worn",

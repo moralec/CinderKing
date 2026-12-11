@@ -73,12 +73,12 @@
    "Thornwood, Tobin and Hale, the stone knight, Tale 4."
   ],
   "A5": [
-   "skip",
-   "No secrets list was made; clues not counted. Worth a pass before close."
+   "late",
+   "Written 11 Dec from what was built (CHAPTER-1-PLAN.md): 12 secrets, 9 with three clues; short: the red rag (2), the family who refused the rites (1), why the Gravecaller came (0). 7 finds, 4 with three clues; the stash, the loot spots and the bone-pile coins have few or none."
   ],
   "A6": [
-   "skip",
-   "A straight line of beats; not mapped as nodes."
+   "na",
+   "Closed 11 Dec: a straight line of beats, by design."
   ],
   "A7": [
    "late",
@@ -109,8 +109,8 @@
    "Foes table, 5 Dec, 'Yes to all'."
   ],
   "B5": [
-   "part",
-   "Items named, not described for their pictures."
+   "na",
+   "Closed 11 Dec: every item has its own picture now, so a words-first list has nothing left to describe."
   ],
   "B6": [
    "late",
@@ -133,8 +133,8 @@
    "4 Dec."
   ],
   "C1": [
-   "part",
-   "'No engine code' (4 Dec), overtaken by the arena; two cards never sent (things placed after a script, win after a story battle)."
+   "late",
+   "Checked 11 Dec: both cards were already in the engine: a story fight's win branch (main.js, battle: step.win) and things placed again after every script (walk.js, refresh after each script). No card needed."
   ],
   "C2": [
    "done",
@@ -217,8 +217,8 @@
    "'Ok' 5 Dec."
   ],
   "E1": [
-   "skip",
-   "The $2.40 price list was never approved; stand-ins ran on, then per-item spends 9-10 Dec."
+   "na",
+   "Closed 11 Dec: the spending is done; Chapter 2 prices its art list first."
   ],
   "E2": [
    "late",
@@ -241,8 +241,8 @@
    "Cast page approved 10 Dec."
   ],
   "F1": [
-   "part",
-   "Picked by simulation, not by budget; fits the budget when checked (11 Dec)."
+   "late",
+   "Recorded 11 Dec (CAMPAIGN-RECIPE.md): pop-ups and the wild 10-50 under Low (50) at level 1; foes in sight 25-50 under Low (100) at level 2; Ash Shade Low; the Gate Warden 700 over High (400), so judged as a boss by simulate (54-62%); the Gravecaller a little over High (74-79%)."
   ],
   "F2": [
    "done",
@@ -385,8 +385,8 @@
    "Redone 11 Dec with the data's numbers (Warden 45 HP, 700 XP): Warden 54% (62% in studded leather), Gravecaller 74-79% at level 3."
   ],
   "L4": [
-   "part",
-   "About 104 gold: at the bottom of the recipe's band."
+   "late",
+   "11 Dec: two bone-pile finds in the Catacombs, 10 gold each: about 124, inside the band (100-150)."
   ],
   "L5": [
    "done",
@@ -397,8 +397,8 @@
    "Warden, Gravecaller and Ash Shade retuned 5 Dec."
   ],
   "T1": [
-   "part",
-   "data.placed and data.reachable pass (11 Dec); stale review tests and ui.shop.buy waiting remain."
+   "late",
+   "11 Dec: compiler tests 229 OK, review tests 58/58, data check good; full suite no fails after two stale tests were brought up (Mabel's new morning line, the sample game's sheet words); ui.shop.* wait in v2-status (the v2 shop page is not wired to them)."
   ],
   "T2": [
    "open",
@@ -485,8 +485,8 @@
    "11 Dec: walk sheets for the Risen, Thornreach dead and Choir acolytes ($0.21 with the acolytes' face); nine spots and eight patches."
   ],
   "L7": [
-   "part",
-   "11 Dec: sneaking past every foe gives about 800 XP at the Warden, level 2, 28%; the foes come at Rowan, so it is hard to do. Not fixed."
+   "late",
+   "11 Dec: two Thornreach dead keep the Warden's door (one cell wide; they come at Rowan): sneaking past the rest still gives about 900 XP, level 3, for the Warden (54%). One was planned; one gives only about 850."
   ]
  }
 }

@@ -136,6 +136,50 @@ from each painting; the Thornwood plan for the author.
 Layer 1 (this beat sheet), layer 3 (each map), layer 5 (the words), layer 6 (balance), layer 8 (play). Layers 3-6 run side by side
 once layer 1 is locked.
 
+## Secrets and clues (A5, written 11 Dec from what was built)
+
+Checklist step A5: about ten things to find; each one the story needs has three clues in three places. The chapter was built
+before this list, so this is a record of what is in the game now, checked line by line against the compiled pack
+(`cinderking/data/story/1.json`, and the Prologue's `P.json` for clues planted there); nothing here is new. A clue is a line the
+player can actually see. Places are `map#spot` (or a person and where they stand); sources, shortened: LOOKS, CAT, TALKS, THORN =
+`story/drafts/CH1-LOOKS.md`, `CH1-CATACOMBS.md`, `CH1-TALKS.md`, `CH1-THORNWOOD.md`; SCRIPT = `story/CHAPTER-1-SCRIPT.md`; Book 1,
+2, 3, 8 = the Prologue's books (`story/BOOKS.md`); Book 10 = *Rites of the Night of Ash* on Tobin's shelf (`tobin-lodge#shelf`,
+`story/drafts/BOOK-10-rites-of-the-night-of-ash.md`). Book 9, *The Thornwood Register*, is drafted but not on the shelf, so it
+counts for nothing.
+
+**Secrets (what the player can work out)**
+
+| # | Secret | Clues in the game (where; source) | Count | Verdict |
+|---|---|---|---|---|
+| S1 | Somebody rang the bell on purpose, backwards, to wake the dead | Hollis after the night: "Bells don't ring themselves, lad. Not that one." (Brindlemere, Hollis; P.json); Hale: "The bell went, under the crypt. Three times." (`thornwood#hale`; SCRIPT sc. 2); Tobin: "Last night was not the Night of Ash. And it was not me." and his reply *The bell*: backwards "calls them instead of resting them" (`tobin-lodge#tobin`; SCRIPT sc. 3); Book 10 ch. 3, "never rung from the last stroke back to the first", and Rowan's line after it (`tobin-lodge#shelf`); entering the Knight's Hall: "the bell, slow, one stroke at a time" (`crypt-f1`, trigger `ch1-knights-hall`; SCRIPT sc. 6). Paid off on entering the Bell Chamber (trigger `ch1-bell-chamber`) | 6 | 3+ clues |
+| S2 | The dead climbed out by themselves; nobody dug them up | The lych-gate: "the earth's been turned. From underneath." (`thornwood`, trigger `ch1-lych-gate`); `thornwood#open-graves` "These weren't dug. They were climbed out of."; Hale: "the ground by the old stones started heaving" (`thornwood#hale`); `crypt-f1#coffin-1` "Not prised. Pushed.", `crypt-f1#coffin-2` "Nail marks on the inside of the lid", `crypt-f1#niches-e` "Broken open from the inside"; `crypt-f2#coffin-w`, `crypt-f2#coffin-e` (LOOKS) | 8 | 3+ clues |
+| S3 | The Ashen Choir is behind it, and the ash-ring is its sign | Pella's crate "stamped with a ring of ash" (Prologue, `kettle-cellar#crates`, and its journal line; P.json); `catacombs#ash-ring` "Not a fire. A sign." (robbed vaults; LOOKS); `catacombs#stash` "People have been living down here. Living ones." (CAT); the acolytes: "The Choir is singing", "He hears every step you take" (`catacombs#aco-1`, `#aco-2`; CAT); `crypt-f2#candles` "Nobody lights black candles for Mother Hesk." (LOOKS); the Gravecaller: "The Choir sends its regards" (trigger `ch1-bell-chamber`); the ash-ring token on him, Rowan's line tying it to Pella's crate or the vaults' floor, and its item card (`crypt-f2#gravecaller`; SCRIPT sc. 8, `items.1.json`) | 8 | 3+ clues |
+| S4 | The red rag points to the Redcaps of Gallows Heath (Chapter 2) | The red rag on the Gravecaller, "knotted like a band" (`crypt-f2#gravecaller`; SCRIPT sc. 8); its item card: "Highwaymen on the north road wear such rags, and so do the men who pay them." (`items.1.json`); Book 1 ch. 11 names the Redcaps of Gallows Heath, but says nothing of red (Prologue, `rowan-house#bookshelf`) | 2 | short: 2 (both in one place; Book 1 is a link by name only) |
+| S5 | The founder's mark on the bell: its maker is unknown, and Highmarrow may know | `catacombs#plaques` "a glover, a bell-founder, a captain of the Night Watch" (LOOKS); Book 10 ch. 4: "Who cast it is not known" (`tobin-lodge#shelf`); Tobin at the bell after the fight: "A founder's mark" (`crypt-f2`, the Gravecaller's win; SCRIPT sc. 9); Maren: "If anyone can read that mark, it's Ilsabet Quill." (Brindlemere, Maren; SCRIPT sc. 10); two journal lines; Orwyn in the Prologue: the Loremistress of Highmarrow writes to him (P.json) | 6 | 3+ clues |
+| S6 | The stone knight is the champion, a woman, with a piece of Winter's Tooth in her hands | Hollis's *Sir Cador*, the blade "snapped clean in three", and Rowan's thought "I wonder if those three pieces really exist" (Prologue, Hollis; P.json); Orwyn: "the champion was a woman" (Prologue, Orwyn); Pella's gran's carved knight "with a braid down her back" (Prologue, the Kettle); Maren's painting of the Waystation, a woman in armour on the well (Prologue, `maren-cottage#painting`); Book 1 ch. 6-7, the champion carried the sword out and it broke in three (`rowan-house#bookshelf`); Book 8 ch. 2, "a woman in armour rested three days" (`maren-cottage#bookshelf`); `crypt-f1#knight` "real iron in her hands, a broken blade", or, once the carving is known, "She has a braid, like Pella's carving." (LOOKS) | 8 | 3+ clues (all but the last planted in the Prologue) |
+| S7 | Why Thornreach's dead lie at Thornwood: Hesk's carts, forty days; Brindlemere fed the survivors | Tobin's sermon, Tale 4, reply *Why are Thornreach's dead here?* (`tobin-lodge#tobin`; SCRIPT sc. 3, `story/TALES.md`); Book 1 ch. 8 and Book 2 ch. 10, the priests carried the dead to Thornwood (`rowan-house#bookshelf`); Book 8 ch. 2, "Fed at the village's doors: three hundred and forty" (`maren-cottage#bookshelf`); Book 10 ch. 2, forty strokes "once for each day the carts came" (`tobin-lodge#shelf`); entering the Catacombs: "It was built for a city." (trigger `ch1-catacombs`); `catacombs#niches-entry` "More of Thornreach", `catacombs#plaques` "All of the same year" (LOOKS) | 8 | 3+ clues |
+| S8 | The bell, and the thorn-and-bell mark, are Thornreach's | `thornwood#old-headstone` "Only a bell is still sharp" and `catacombs#relief-bell` "The same bell as on the old headstone" (LOOKS); the first Risen's livery, "a thorn on it, and a bell" (`thornwood#risen-1`; THORN); the badges' "a tower and a bell" (`catacombs#badge-1..3`) and the Captain's Key card; Tobin: "Thornreach's funeral bell" (`tobin-lodge#tobin`); Book 10 ch. 4: "The bell came from Thornreach with the dead"; Book 3 ch. 3, *The Bell of Thornwood* (Prologue, `rowan-house#bookshelf`); `crypt-f2#bell` "Thornreach's bell, green with age" | 8 | 3+ clues |
+| S9 | One family refused Hesk's rites (planted for Chapter 7, the Pale Lady's house) | Tobin's sermon: "Every family but one, and that one we do not name in Hesk's house." (`tobin-lodge#tobin`; SCRIPT sc. 3) | 1 | short: 1 |
+| S10 | The Gravecaller woke the dead to reach the champion's tomb (story/LORE.md; Chapter 5 tells it) | Nothing in the game says so. The knight's tomb is on his road (`crypt-f1#knight`), and his "They are not yours to bury. They never were." (trigger `ch1-bell-chamber`) does not point at it | 0 | short: 0 |
+| S11 | Rowan's father's wardens walked this road: their marks are still on it | `thornwood#notch-west` "Father cuts them just like that", `thornwood#notch-two`, `thornwood#three-stones` "Father's sign for water close by", `thornwood#road-grave` (one notch, head to the sunrise), `thornwood#waystone` (an eight) (LOOKS); Book 2 ch. 3, *Marks on the Road* (Prologue, `rowan-house#bookshelf`) | 6 | 3+ clues |
+| S12 | Rowan's mother lies here, and the bell has no hold on her | `thornwood#mother-grave` "Whatever woke last night, it left her alone."; Tobin's reply *My mother's grave* (`tobin-lodge#tobin`; SCRIPT sc. 3); `tobin-lodge#ledger` "Elin, of Brindlemere. A fever." (LOOKS); the heather (`thornwood#heather`; THORN) and Tobin's word on it (TALKS) | 4 | 3+ clues |
+
+**Things to find**
+
+| # | Find | Clues in the game (where; source) | Count | Verdict |
+|---|---|---|---|---|
+| F1 | The crypt key (`thornwood#key`) | Hale: "It's down there in the grass somewhere, with them." (`thornwood#hale`); Tobin: "Hale dropped the crypt key among the old graves" and "Among the oldest stones, south of the path." (`tobin-lodge#tobin`); the journal line for stage 2 | 4 | 3+ clues |
+| F2 | Hale's charm (`crypt-f1#charm`) | Hale's ask after the lamp and his follow-on "Did you see it down there?" (Hale; SCRIPT, TALKS); the journal line for stage 1 | 3 | 3+ clues (two places: Hale and the journal) |
+| F3 | The Captain's Key (`catacombs#captains-tomb`, behind the Ash Shade at `#shade-n`) | The iron gate: "Locked. A captain's lock, the plaque says." (`catacombs` block `iron-gate`; `data/texts.json`); `catacombs#plaques` "a captain of the Night Watch"; the Ash Shade guarding the tomb, "colder than the stone" (CAT) | 3 | 3+ clues |
+| F4 | The three Night Watch badges (`catacombs#badge-1`, `#badge-2`, `#badge-3`) | Orwyn: "The watch walked in threes" and "There's one more of that patrol somewhere" (Brindlemere, Orwyn; TALKS); the journal lines for stages 1-3. All come after the first badge; nothing points to the first | 4 | 3+ clues (none before the first) |
+| F5 | The acolytes' stash (`catacombs#stash`: 15 gold, a draught) | The third acolyte: "Get away from our things!" (`catacombs#aco-3`; CAT) | 1 | short: 1 |
+| F6 | Catacombs loot: `#loot-ossuary` (8 gold), `#loot-galleries` (5), `#loot-vaults` (studded leather), `#loot-flooded` (a draught), `#loot-collapsed` (6 gold, a draught) | None point to them | 0 | short: 0 |
+| F7 | Bone-pile coins: `catacombs#bones-entry`, `#bones-ossuary` (10 gold each) | None point to them | 0 | short: 0 |
+
+**Summary.** Twelve secrets, nine with three clues or more; short: S4 the red rag (2), S9 the family that refused (1), S10
+why the Gravecaller came (0). Seven finds, four with three clues or more; short: F5 the stash (1), F6 the loot and F7 the
+bone-pile coins (0); these are suggestions for the author, not changes made here.
+
 ## Open questions
 
 Kept in one place: story/OPEN-QUESTIONS.md.

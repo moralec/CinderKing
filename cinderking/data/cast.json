@@ -205,6 +205,20 @@
    "portrait": "assets/portraits/risen",
    "moods": []
   },
+  "cat-dead-hall": {
+   "name": "Thornreach Dead",
+   "title": "a soldier of the old kingdom, risen",
+   "sheet": "assets/people/thornreach-dead.png",
+   "portrait": "assets/portraits/risen",
+   "moods": []
+  },
+  "cat-dead-hall-2": {
+   "name": "Thornreach Dead",
+   "title": "a soldier of the old kingdom, risen",
+   "sheet": "assets/people/thornreach-dead.png",
+   "portrait": "assets/portraits/risen",
+   "moods": []
+  },
   "cat-risen-col": {
    "name": "Risen",
    "title": "dead of the old graves",

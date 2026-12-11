@@ -63,6 +63,16 @@ own condition. The words are story/CHAPTER-1-SCRIPT.md's, Scene 7; the loot is s
 - items: healing-draught
 > Coins in the mud, as if someone dropped them running.
 
+## bones-entry
+
+- gold: 10
+> Something shines in the bone pile. Old coins. Nobody's coming back for them.
+
+## bones-ossuary
+
+- gold: 10
+> A rats' nest in the skulls. There's money in it, all chewed round the edges.
+
 *The foes in sight (the author, 11 Dec, approved: "if you can see it, it can see you"; random fights only where something pops up, in
 the sheet's encounters). Each walks its patch (`- walks:`) and comes at Rowan with a ! within `- sees:` steps; `- says:` is the
 foe's own line before the fight (the acolytes are living people).*
@@ -135,3 +145,19 @@ foe's own line before the fight (the acolytes are living people).*
 - walks: walk-stash
 - sees: 3
 - says: Get away from our things!
+
+## dead-hall
+
+- foe: thornreach-dead
+- walks: walk-hall
+- sees: 3
+- mood: worried
+> One more, right by the door. Like it's keeping watch.
+
+## dead-hall-2
+
+- foe: thornreach-dead
+- walks: walk-hall
+- sees: 3
+- mood: worried
+> Two of them. Whatever's in there, they're guarding it.

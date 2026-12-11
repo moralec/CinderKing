@@ -744,6 +744,42 @@
     "sheet": "Chapter 1 sheet: the setup's cellar, thing cat-aco-3"
    },
    "what": "the fight has been won: cat-aco-3 (Chapter 1)"
+  },
+  "beaten-cat-dead-hall": {
+   "set_by": {
+    "sheet": "Chapter 1 sheet: the setup's cellar, thing cat-dead-hall"
+   },
+   "what": "the fight has been won: cat-dead-hall (Chapter 1)"
+  },
+  "searched-cat-dead-hall": {
+   "set_by": {
+    "sheet": "Chapter 1 sheet: the setup's cellar, thing cat-dead-hall"
+   },
+   "what": "Rowan's first look at cat-dead-hall (Chapter 1)"
+  },
+  "found-cat-bones-entry": {
+   "set_by": {
+    "sheet": "Chapter 1 sheet: the setup's cellar, thing cat-bones-entry"
+   },
+   "what": "the find has been taken: cat-bones-entry (Chapter 1)"
+  },
+  "found-cat-bones-ossuary": {
+   "set_by": {
+    "sheet": "Chapter 1 sheet: the setup's cellar, thing cat-bones-ossuary"
+   },
+   "what": "the find has been taken: cat-bones-ossuary (Chapter 1)"
+  },
+  "beaten-cat-dead-hall-2": {
+   "set_by": {
+    "sheet": "Chapter 1 sheet: the setup's cellar, thing cat-dead-hall-2"
+   },
+   "what": "the fight has been won: cat-dead-hall-2 (Chapter 1)"
+  },
+  "searched-cat-dead-hall-2": {
+   "set_by": {
+    "sheet": "Chapter 1 sheet: the setup's cellar, thing cat-dead-hall-2"
+   },
+   "what": "Rowan's first look at cat-dead-hall-2 (Chapter 1)"
   }
  }
 }

@@ -56,7 +56,13 @@
   "searched-cat-risen-col",
   "beaten-cat-aco-1",
   "beaten-cat-aco-2",
-  "beaten-cat-aco-3"
+  "beaten-cat-aco-3",
+  "beaten-cat-dead-hall",
+  "searched-cat-dead-hall",
+  "found-cat-bones-entry",
+  "found-cat-bones-ossuary",
+  "beaten-cat-dead-hall-2",
+  "searched-cat-dead-hall-2"
  ],
  "start": [],
  "places": [
@@ -201,6 +207,32 @@
    "facing": "down",
    "walk": {
     "wander": "walk-stash"
+   }
+  },
+  {
+   "who": "cat-dead-hall",
+   "when": [
+    "left-for-thornwood",
+    "chapter-1",
+    "not:beaten-cat-dead-hall"
+   ],
+   "at": "catacombs#dead-hall",
+   "facing": "down",
+   "walk": {
+    "wander": "walk-hall"
+   }
+  },
+  {
+   "who": "cat-dead-hall-2",
+   "when": [
+    "left-for-thornwood",
+    "chapter-1",
+    "not:beaten-cat-dead-hall-2"
+   ],
+   "at": "catacombs#dead-hall-2",
+   "facing": "down",
+   "walk": {
+    "wander": "walk-hall"
    }
   },
   {
@@ -1100,6 +1132,82 @@
      }
     ]
    }
+  ],
+  "cat-dead-hall": [
+   {
+    "when": [
+     "left-for-thornwood",
+     "chapter-1",
+     "not:beaten-cat-dead-hall"
+    ],
+    "greet": [],
+    "do": [
+     {
+      "if": [
+       "not:searched-cat-dead-hall"
+      ],
+      "do": [
+       {
+        "say": [
+         "One more, right by the door. Like it's keeping watch."
+        ],
+        "who": "rowan",
+        "mood": "worried"
+       },
+       {
+        "set-flag": "searched-cat-dead-hall"
+       }
+      ]
+     },
+     {
+      "battle": "thornreach-dead",
+      "backdrop": "crypt",
+      "win": [
+       {
+        "set-flag": "beaten-cat-dead-hall"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "cat-dead-hall-2": [
+   {
+    "when": [
+     "left-for-thornwood",
+     "chapter-1",
+     "not:beaten-cat-dead-hall-2"
+    ],
+    "greet": [],
+    "do": [
+     {
+      "if": [
+       "not:searched-cat-dead-hall-2"
+      ],
+      "do": [
+       {
+        "say": [
+         "Two of them. Whatever's in there, they're guarding it."
+        ],
+        "who": "rowan",
+        "mood": "worried"
+       },
+       {
+        "set-flag": "searched-cat-dead-hall-2"
+       }
+      ]
+     },
+     {
+      "battle": "thornreach-dead",
+      "backdrop": "crypt",
+      "win": [
+       {
+        "set-flag": "beaten-cat-dead-hall-2"
+       }
+      ]
+     }
+    ]
+   }
   ]
  },
  "things": [
@@ -1872,6 +1980,66 @@
       },
       {
        "set-flag": "found-cat-loot-collapsed"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cat-bones-entry",
+   "at": "catacombs#bones-entry",
+   "show": "left-for-thornwood",
+   "says": [
+    {
+     "when": [
+      "left-for-thornwood",
+      "chapter-1",
+      "not:found-cat-bones-entry"
+     ],
+     "do": [
+      {
+       "say": [
+        "Something shines in the bone pile. Old coins. Nobody's coming back for them."
+       ],
+       "who": "rowan",
+       "mood": "calm"
+      },
+      {
+       "give": [],
+       "gold": 10
+      },
+      {
+       "set-flag": "found-cat-bones-entry"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cat-bones-ossuary",
+   "at": "catacombs#bones-ossuary",
+   "show": "left-for-thornwood",
+   "says": [
+    {
+     "when": [
+      "left-for-thornwood",
+      "chapter-1",
+      "not:found-cat-bones-ossuary"
+     ],
+     "do": [
+      {
+       "say": [
+        "A rats' nest in the skulls. There's money in it, all chewed round the edges."
+       ],
+       "who": "rowan",
+       "mood": "calm"
+      },
+      {
+       "give": [],
+       "gold": 10
+      },
+      {
+       "set-flag": "found-cat-bones-ossuary"
       }
      ]
     }
@@ -3203,6 +3371,36 @@
    ],
    "once": true,
    "approach": "cat-aco-3",
+   "do": []
+  },
+  {
+   "id": "cat-dead-hall-sees",
+   "on": "reach",
+   "map": "catacombs",
+   "near": "dead-hall",
+   "within": 3,
+   "when": [
+    "left-for-thornwood",
+    "chapter-1",
+    "not:beaten-cat-dead-hall"
+   ],
+   "once": true,
+   "approach": "cat-dead-hall",
+   "do": []
+  },
+  {
+   "id": "cat-dead-hall-2-sees",
+   "on": "reach",
+   "map": "catacombs",
+   "near": "dead-hall-2",
+   "within": 3,
+   "when": [
+    "left-for-thornwood",
+    "chapter-1",
+    "not:beaten-cat-dead-hall-2"
+   ],
+   "once": true,
+   "approach": "cat-dead-hall-2",
    "do": []
   }
  ],

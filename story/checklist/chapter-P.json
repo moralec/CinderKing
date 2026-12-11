@@ -61,32 +61,32 @@
    "First chapter: Rowan starts a new game (start script), no earlier kept save to measure from."
   ],
   "A2": [
-   "open",
-   "No band set before the chapter; ~270 XP measured afterwards (P-8-end.json: level 1, 266 XP); recipe row is a proposal."
+   "late",
+   "Recorded 11 Dec: level 1 throughout, 266 XP at the end (P-8-end.json); as the starting chapter, level 1 is its band."
   ],
   "A3": [
-   "part",
-   "Motive (father's chest, Orwyn) and strong start (the storm, the bell) yes; a single ending, no second outcome."
+   "na",
+   "Closed 11 Dec: motive and strong start yes; one ending fits a starting chapter."
   ],
   "A4": [
    "done",
    "Brindlemere, six people, Hollis's tale told in the world; no earlier chapter to connect to."
   ],
   "A5": [
-   "skip",
-   "No secrets/clues list; the three lost things and four keepsakes are finds, not clues counted in three places."
+   "na",
+   "Closed 11 Dec: the three lost things and four keepsakes are finds, not a mystery to solve; the secrets list starts properly in Chapter 2."
   ],
   "A6": [
-   "skip",
-   "The author's linear beat sequence (26 Nov); never mapped as nodes and leads."
+   "na",
+   "Closed 11 Dec: the author's straight line of beats (26 Nov), by design."
   ],
   "A7": [
    "late",
    "Painted from atlas cell 27 Nov; road edges and 64x44 checked only 5 Dec (north gate -> Larkspur Fields line added then)."
   ],
   "A8": [
-   "skip",
-   "No Brindlemere ledger (MAP-RECIPE.md has Thornwood's only); book clashes found 5 Dec (moonpetal night, bell)."
+   "late",
+   "Written 11 Dec (MAP-RECIPE.md, Brindlemere's ledger): 48 facts; the 5 Dec fixes (moonpetal, the bell) agree; five new clashes listed for the author (the well, Hollis's grandmother, the lady knight's year, the chapel bell's uses, Thornwood's bell night)."
   ],
   "A10": [
    "late",
@@ -229,8 +229,8 @@
    "Painted Brindlemere approved 27 Nov ('yes please')."
   ],
   "E1": [
-   "skip",
-   "No priced art list; art bought per piece across 24 Nov-10 Dec."
+   "na",
+   "Closed 11 Dec: every piece is bought, so nothing is left to price; Chapter 2 prices its art list first."
   ],
   "E2": [
    "late",

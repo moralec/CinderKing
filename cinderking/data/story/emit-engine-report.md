@@ -6,7 +6,7 @@
 - Map exports: beekeeper-cottage: data/maps/beekeeper-cottage.tmj; brass-kettle: data/maps/brass-kettle.tmj; brindlemere: data/maps/brindlemere.tmj; catacombs: data/maps/catacombs.tmj; chapel: data/maps/chapel.tmj; crypt-f1: data/maps/crypt-f1.tmj; crypt-f2: data/maps/crypt-f2.tmj; fenn-store: data/maps/fenn-store.tmj; hale-hut: data/maps/hale-hut.tmj; kettle-cellar: data/maps/kettle-cellar.tmj; maren-cottage: data/maps/maren-cottage.tmj; old-hollis-hut: data/maps/old-hollis-hut.tmj; orwyn-house: data/maps/orwyn-house.tmj; rowan-house: data/maps/rowan-house.tmj; thornwood: data/maps/thornwood.tmj; tobin-lodge: data/maps/tobin-lodge.tmj
 - Outputs: `1.json` (the pack, A4), `items.1.json` (the chapter's new items, A5)
 
-**Result: emitted.** flags 27, start 0, places 5, talks 7, things 68, scenes 0, triggers 8, quests 2, journal 12, gates 5, locks 0, doors 0, lights 3, sounds 9, spoken 2, patches 0, encounters 7, texts 0; 201 player strings, every one a quote (of the script or story/PROLOGUE-SCRIPT.md) or declared new.
+**Result: emitted.** flags 53, start 0, places 18, talks 20, things 68, scenes 0, triggers 21, quests 2, journal 14, gates 5, locks 0, doors 0, lights 3, sounds 9, spoken 2, patches 0, encounters 10, texts 1; books 1, chapters 4; 264 player strings, every one a quote (of the script or story/PROLOGUE-SCRIPT.md, story/drafts/BOOK-10-rites-of-the-night-of-ash.md) or declared new.
 
 ## Errors
 
@@ -14,12 +14,13 @@
 
 ## What each scene became
 
-- **Scene 0**: the object lodge-cot at tobin-lodge#cot: heals (full) while chapter-1; the object tw-risen-1 at thornwood#risen-1: in plain sight, the fight with risen; won, beaten-tw-risen-1; the object tw-risen-2 at thornwood#risen-2: in plain sight, the fight with risen; won, beaten-tw-risen-2; the object tw-heather at thornwood#heather: a find (0 gold, heather), once; the object cat-shade-n at catacombs#shade-n: in plain sight, the fight with ash-shade; won, beaten-cat-shade-n; the object cat-captains-tomb at catacombs#captains-tomb: a find (0 gold, captains-key), once; the object cat-warden at catacombs#warden: in plain sight, the fight with gate-warden; won, beaten-cat-warden; the object cat-shrine at catacombs#shrine: heals (full) while chapter-1; the object cat-stash at catacombs#stash: a find (15 gold, healing-draught), once; the object cat-loot-ossuary at catacombs#loot-ossuary: a find (8 gold, no items), once; the object cat-loot-galleries at catacombs#loot-galleries: a find (5 gold, no items), once; the object cat-loot-vaults at catacombs#loot-vaults: a find (0 gold, studded-leather-armor), once; the object cat-loot-flooded at catacombs#loot-flooded: a find (0 gold, healing-draught), once; the object cat-loot-collapsed at catacombs#loot-collapsed: a find (6 gold, healing-draught), once; the object bell-dead-1 at crypt-f2#dead-1: the picture foes:kneeling-dead while stage:the-restless-crypt:4; the object bell-dead-2 at crypt-f2#dead-2: the picture foes:kneeling-dead while stage:the-restless-crypt:4; the object bell-dead-3 at crypt-f2#dead-3: the picture foes:kneeling-dead while stage:the-restless-crypt:4; the object bell-dead-4 at crypt-f2#dead-4: the picture foes:kneeling-dead while stage:the-restless-crypt:4; the trigger ch1-thornwood (enter thornwood from None, when chapter-1); the trigger ch1-lych-gate (reach thornwood from None, when chapter-1); the trigger ch1-hale-lamp (reach thornwood from None, when ['stage:the-restless-crypt:3', 'not:hale-lamp']); the trigger ch1-crypt-dark (reach thornwood from None, when ['stage:the-restless-crypt:3', 'not:hale-lamp']); the trigger ch1-crypt-open (reach thornwood from None, when ['stage:the-restless-crypt:3', 'hale-lamp']); the trigger ch1-knights-hall (enter crypt-f1 from None, when chapter-1); the trigger ch1-catacombs (enter catacombs from None, when chapter-1); the trigger ch1-bell-chamber (enter crypt-f2 from None, when stage:the-restless-crypt:4); the trigger ch1-dead-laid (won None from None, when None); gates: road-west until chapter-1, road-north until chapter-1-done, road-north until chapter-2, road-east until chapter-2, road-south until chapter-2; mabel-fenn: the answer [Let me see your wares]; mabel-fenn: the answer [I've things to sell]; mabel-fenn: the answer [Bye, Mabel]; brother-tobin: notices laid-heather; the pack's start script: []
+- **Scene 0**: the object lodge-cot at tobin-lodge#cot: heals (full) while chapter-1; the person tw-risen-1 at thornwood#risen-1: wanders risen-graves-1, comes at the hero within 3 steps, the fight with risen; won, beaten-tw-risen-1; the person tw-risen-2 at thornwood#risen-2: wanders risen-graves-2, comes at the hero within 3 steps, the fight with risen; won, beaten-tw-risen-2; the object tw-heather at thornwood#heather: a find (0 gold, heather), once; the object cat-shade-n at catacombs#shade-n: in plain sight, the fight with ash-shade; won, beaten-cat-shade-n; the object cat-captains-tomb at catacombs#captains-tomb: a find (0 gold, captains-key), once; the object cat-warden at catacombs#warden: in plain sight, the fight with gate-warden; won, beaten-cat-warden; the object cat-shrine at catacombs#shrine: heals (full) while chapter-1; the object cat-stash at catacombs#stash: a find (15 gold, healing-draught), once; the object cat-loot-ossuary at catacombs#loot-ossuary: a find (8 gold, no items), once; the object cat-loot-galleries at catacombs#loot-galleries: a find (5 gold, no items), once; the object cat-loot-vaults at catacombs#loot-vaults: a find (0 gold, studded-leather-armor), once; the object cat-loot-flooded at catacombs#loot-flooded: a find (0 gold, healing-draught), once; the object cat-loot-collapsed at catacombs#loot-collapsed: a find (6 gold, healing-draught), once; the object cat-bones-entry at catacombs#bones-entry: a find (10 gold, no items), once; the object cat-bones-ossuary at catacombs#bones-ossuary: a find (10 gold, no items), once; the person cat-dead-oss-w at catacombs#dead-oss-w: wanders walk-oss-w, comes at the hero within 3 steps, the fight with thornreach-dead; won, beaten-cat-dead-oss-w; the person cat-dead-oss-e at catacombs#dead-oss-e: wanders walk-oss-e, comes at the hero within 3 steps, the fight with thornreach-dead; won, beaten-cat-dead-oss-e; the person cat-dead-gn at catacombs#dead-gn: wanders walk-gn, comes at the hero within 3 steps, the fight with thornreach-dead; won, beaten-cat-dead-gn; the person cat-dead-gs-e at catacombs#dead-gs-e: wanders walk-gs-e, comes at the hero within 3 steps, the fight with thornreach-dead; won, beaten-cat-dead-gs-e; the person cat-dead-gs-w at catacombs#dead-gs-w: wanders walk-gs-w, comes at the hero within 3 steps, the fight with thornreach-dead; won, beaten-cat-dead-gs-w; the person cat-risen-col at catacombs#risen-col: wanders walk-col, comes at the hero within 3 steps, the fight with risen; won, beaten-cat-risen-col; the person cat-aco-1 at catacombs#aco-1: wanders walk-camp, comes at the hero within 3 steps, the fight with choir-acolyte; won, beaten-cat-aco-1; the person cat-aco-2 at catacombs#aco-2: wanders walk-camp, comes at the hero within 3 steps, the fight with choir-acolyte; won, beaten-cat-aco-2; the person cat-aco-3 at catacombs#aco-3: wanders walk-stash, comes at the hero within 3 steps, the fight with choir-acolyte; won, beaten-cat-aco-3; the person cat-dead-hall at catacombs#dead-hall: wanders walk-hall, comes at the hero within 3 steps, the fight with thornreach-dead; won, beaten-cat-dead-hall; the person cat-dead-hall-2 at catacombs#dead-hall-2: wanders walk-hall, comes at the hero within 3 steps, the fight with thornreach-dead; won, beaten-cat-dead-hall-2; the object bell-dead-1 at crypt-f2#dead-1: the picture foes:kneeling-dead while stage:the-restless-crypt:4; the object bell-dead-2 at crypt-f2#dead-2: the picture foes:kneeling-dead while stage:the-restless-crypt:4; the object bell-dead-3 at crypt-f2#dead-3: the picture foes:kneeling-dead while stage:the-restless-crypt:4; the object bell-dead-4 at crypt-f2#dead-4: the picture foes:kneeling-dead while stage:the-restless-crypt:4; the shelf lodge-shelf at tobin-lodge#shelf: book-rites-of-the-night-of-ash; the trigger ch1-thornwood (enter thornwood from None, when chapter-1); the trigger ch1-lych-gate (reach thornwood from None, when chapter-1); the trigger ch1-hale-lamp (reach thornwood from None, when ['stage:the-restless-crypt:3', 'not:hale-lamp']); the trigger ch1-crypt-dark (reach thornwood from None, when ['stage:the-restless-crypt:3', 'not:hale-lamp']); the trigger ch1-crypt-open (reach thornwood from None, when ['stage:the-restless-crypt:3', 'hale-lamp']); the trigger ch1-knights-hall (enter crypt-f1 from None, when chapter-1); the trigger ch1-catacombs (enter catacombs from None, when chapter-1); the trigger ch1-bell-chamber (enter crypt-f2 from None, when stage:the-restless-crypt:4); the trigger ch1-dead-laid (won None from None, when None); gates: road-west until chapter-1, road-north until chapter-1-done, road-north until chapter-2, road-east until chapter-2, road-south until chapter-2; mabel-fenn: the answer [Let me see your wares]; mabel-fenn: the answer [I've things to sell]; mabel-fenn: the answer [Bye, Mabel]; brother-tobin: notices laid-heather; orwyn: notices stage:watch-badges:1; orwyn: notices stage:watch-badges:2; the pack's start script: []
 - **Scene 2**: the object tw-mother-grave (3 states; it needs heather) at thornwood#mother-grave
 - **Scene 3**: brother-tobin's talk at stage:the-restless-crypt:1 (advance); the object gravecaller at crypt-f2#gravecaller: A starts the fight with gravecaller ({'new': 'the Gravecaller'}); winning advances the-restless-crypt
 - **Scene 4**: the object crypt-key at thornwood#key (advance, note, count line)
 - **Scene 5**: hale's talk at stage:hales-charm:0 (advance); hale's talk at stage:hales-charm:2 (done); the object hales-charm at crypt-f1#charm (advance, note, count line)
-- **Scene 7**: the object watch-badge-1 at catacombs#badge-1 (advance, note, count line); the object watch-badge-2 at catacombs#badge-2 (advance, note, count line); the object watch-badge-3 at catacombs#badge-3 (advance, note, count line); encounters: catacombs zone ossuary, when armed, rate 0.07, foes ['thornreach-dead', 'thornreach-dead', 'thornreach-dead', 'crypt-leech', 'crypt-leech']; encounters: catacombs zone galleries-n, when armed, rate 0.07, foes ['thornreach-dead', 'thornreach-dead', 'thornreach-dead', 'crypt-leech']; encounters: catacombs zone flooded, when armed, rate 0.08, foes ['risen', 'risen', 'giant-rat', 'giant-rat', 'giant-rat', 'crypt-leech']; encounters: catacombs zone galleries-s, when armed, rate 0.06, foes ['crypt-leech', 'crypt-leech', 'crypt-leech', 'thornreach-dead']; encounters: catacombs zone vaults, when armed, rate 0.07, foes ['choir-acolyte', 'choir-acolyte', 'choir-acolyte', 'tomb-spider', 'tomb-spider']; encounters: catacombs zone collapsed, when armed, rate 0.07, foes ['tomb-spider', 'tomb-spider', 'crypt-leech', 'crypt-leech']; encounters: thornwood zone wild, when armed, rate 0.05, foes ['wolf', 'wolf', 'giant-wolf-spider', 'stirge', 'fox']
+- **Scene 7**: the object watch-badge-1 at catacombs#badge-1 (advance, note, count line); the object watch-badge-2 at catacombs#badge-2 (advance, note, count line); the object watch-badge-3 at catacombs#badge-3 (advance, note, count line); encounters: catacombs zone pop-bones-entry, when armed, rate 0.12, foes ['giant-rat']; encounters: catacombs zone pop-bones-ossuary, when armed, rate 0.12, foes ['giant-rat']; encounters: catacombs zone pop-hole, when armed, rate 0.12, foes ['giant-rat']; encounters: catacombs zone pop-water, when armed, rate 0.12, foes ['crypt-leech']; encounters: catacombs zone pop-grave-flooded, when armed, rate 0.12, foes ['thornreach-dead']; encounters: catacombs zone pop-grave-vaults, when armed, rate 0.12, foes ['thornreach-dead']; encounters: catacombs zone pop-grave-gs, when armed, rate 0.12, foes ['thornreach-dead']; encounters: catacombs zone pop-web-sw, when armed, rate 0.12, foes ['tomb-spider']; encounters: catacombs zone pop-web-ne, when armed, rate 0.12, foes ['tomb-spider']; encounters: thornwood zone wild, when armed, rate 0.05, foes ['wolf', 'wolf', 'giant-wolf-spider', 'stirge', 'fox']
+- **Scene 8**: the journal line when ['stage:the-restless-crypt:5', 'tobin-at-bell']
 - **Scene 10**: elder-maren's talk at stage:the-restless-crypt:5 (done); orwyn's talk at stage:watch-badges:3 (done)
 
 ## Notes (the sheet's `notes`: what its setup assumes, and what the pack cannot carry yet)
@@ -36,7 +37,50 @@
 
 ## Warnings
 
-(none)
+- library: story/drafts/CH1-LOOKS.md has a sign `tw-pond` the setup places nowhere: not written
+- library: story/drafts/CH1-LOOKS.md has a sign `tw-open-graves` the setup places nowhere: not written
+- library: story/drafts/CH1-LOOKS.md has a sign `tw-old-headstone` the setup places nowhere: not written
+- library: story/drafts/CH1-LOOKS.md has a sign `tw-yew` the setup places nowhere: not written
+- library: story/drafts/CH1-LOOKS.md has a sign `tw-waystone` the setup places nowhere: not written
+- library: story/drafts/CH1-LOOKS.md has a sign `tw-road-grave` the setup places nowhere: not written
+- library: story/drafts/CH1-LOOKS.md has a sign `tw-three-stones` the setup places nowhere: not written
+- library: story/drafts/CH1-LOOKS.md has a sign `tw-notch-west` the setup places nowhere: not written
+- library: story/drafts/CH1-LOOKS.md has a sign `tw-notch-two` the setup places nowhere: not written
+- library: story/drafts/CH1-LOOKS.md has a sign `tw-lych-sheaf` the setup places nowhere: not written
+- library: story/drafts/CH1-LOOKS.md has a sign `tw-crypt-sheaf` the setup places nowhere: not written
+- library: story/drafts/CH1-LOOKS.md has a sign `tw-ruined-chapel` the setup places nowhere: not written
+- library: story/drafts/CH1-LOOKS.md has a sign `tw-chapel-window` the setup places nowhere: not written
+- library: story/drafts/CH1-LOOKS.md has a sign `tw-chapel-side-window` the setup places nowhere: not written
+- library: story/drafts/CH1-LOOKS.md has a sign `tw-chapel-stone` the setup places nowhere: not written
+- library: story/drafts/CH1-LOOKS.md has a sign `lodge-hearth` the setup places nowhere: not written
+- library: story/drafts/CH1-LOOKS.md has a sign `lodge-ledger` the setup places nowhere: not written
+- library: story/drafts/CH1-LOOKS.md has a sign `lodge-shelf` the setup places nowhere: not written
+- library: story/drafts/CH1-LOOKS.md has a sign `lodge-spades` the setup places nowhere: not written
+- library: story/drafts/CH1-LOOKS.md has a sign `f1-knight` the setup places nowhere: not written
+- library: story/drafts/CH1-LOOKS.md has a sign `f1-niches-w` the setup places nowhere: not written
+- library: story/drafts/CH1-LOOKS.md has a sign `f1-niches-e` the setup places nowhere: not written
+- library: story/drafts/CH1-LOOKS.md has a sign `f1-offerings` the setup places nowhere: not written
+- library: story/drafts/CH1-LOOKS.md has a sign `f1-coffin-1` the setup places nowhere: not written
+- library: story/drafts/CH1-LOOKS.md has a sign `f1-coffin-2` the setup places nowhere: not written
+- library: story/drafts/CH1-LOOKS.md has a sign `cat-niches-entry` the setup places nowhere: not written
+- library: story/drafts/CH1-LOOKS.md has a sign `cat-ossuary-wall` the setup places nowhere: not written
+- library: story/drafts/CH1-LOOKS.md has a sign `cat-relief-bell` the setup places nowhere: not written
+- library: story/drafts/CH1-LOOKS.md has a sign `cat-pool-edge` the setup places nowhere: not written
+- library: story/drafts/CH1-LOOKS.md has a sign `cat-plaques` the setup places nowhere: not written
+- library: story/drafts/CH1-LOOKS.md has a sign `cat-plinth` the setup places nowhere: not written
+- library: story/drafts/CH1-LOOKS.md has a sign `cat-panel` the setup places nowhere: not written
+- library: story/drafts/CH1-LOOKS.md has a sign `cat-ash-ring` the setup places nowhere: not written
+- library: story/drafts/CH1-LOOKS.md has a sign `f2-relief` the setup places nowhere: not written
+- library: story/drafts/CH1-LOOKS.md has a sign `f2-candles` the setup places nowhere: not written
+- library: story/drafts/CH1-LOOKS.md has a sign `f2-coffin-w` the setup places nowhere: not written
+- library: story/drafts/CH1-LOOKS.md has a sign `f2-coffin-e` the setup places nowhere: not written
+- library: story/drafts/CH1-LOOKS.md has a sign `f2-bell` the setup places nowhere: not written
+- library: story/drafts/CH1-LOOKS.md has a sign `hale-hearth` the setup places nowhere: not written
+- library: story/drafts/CH1-LOOKS.md has a sign `hale-pegs` the setup places nowhere: not written
+- library: story/drafts/CH1-LOOKS.md has a sign `hale-table` the setup places nowhere: not written
+- library: story/drafts/CH1-LOOKS.md has a sign `hale-bed` the setup places nowhere: not written
+- library: story/drafts/CH1-LOOKS.md has a sign `hale-axe` the setup places nowhere: not written
+- looks: story/drafts/CH1-LOOKS.md has a sign `lodge-shelf` the setup places nowhere: not written
 
 ## By the old game's box (warnings only: the engine's box is wider; design compiler-any-game, RD4)
 
@@ -56,14 +100,11 @@
 - scenes[0].gates[2].exits.road-north: "North to Highmarrow, past the old trees: Chapter 2. It is still being written, so for now the story stops here."
 - scenes[0].gates[2].exits.road-east: "The old road runs on east, out to the open downs. Too far for one day."
 - scenes[0].gates[2].exits.road-south: "Down there the leaves are already turning. Autumn Hollow. Another day."
-- scenes[3].quests.hales-charm.steps.1.journal: "I found Hale's charm in the Knight's Hall."
 - scenes[3].items.hales-lamp.name: "Hale's Lamp"
-- scenes[4].quests.watch-badges.steps.0.journal: "I found a watch badge in the north galleries."
-- scenes[4].quests.watch-badges.steps.1.journal: "I found a watch badge in the flooded hall."
-- scenes[4].quests.watch-badges.steps.2.journal: "I found a watch badge under the fallen stones."
 - scenes[4].items.captains-key.name: "The Captain's Key"
 - scenes[5].items.ash-ring-token.name: "Ash-ring Token"
 - scenes[5].items.red-rag.name: "Red Rag"
+- scenes[5].generated[0]: "A copper token with a ring of ash. Same as on Pella's crate. And a red rag, tied like a band."
 - story/quests.json: hales-charm.name: "Hale's Charm"
 - story/quests.json: watch-badges.name: "The Night Watch Badges"
 - things.lodge-cot.look[0]: "A narrow cot and a wheat sheaf hung over it. Mother Hesk watches Brother Tobin sleep."
@@ -80,6 +121,19 @@
 - things.cat-loot-vaults.look[0]: "A soldier's kit. The buckles are good brass."
 - things.cat-loot-flooded.look[0]: "A little bottle in a bony fist."
 - things.cat-loot-collapsed.look[0]: "Coins in the mud, as if someone dropped them running."
+- things.cat-bones-entry.look[0]: "Something shines in the bone pile. Old coins. Nobody's coming back for them."
+- things.cat-bones-ossuary.look[0]: "A rats' nest in the skulls. There's money in it, all chewed round the edges."
+- things.cat-dead-oss-w.look[0]: "Bones, walking. There's Thornreach red on the rags."
+- things.cat-dead-oss-e.look[0]: "Another one. It drags its foot like it still hurts."
+- things.cat-dead-gn.look[0]: "This one still has a soldier's belt on."
+- things.cat-dead-gs-e.look[0]: "Its jaw keeps moving. Nothing comes out."
+- things.cat-dead-gs-w.look[0]: "They don't stop, do they."
+- things.cat-risen-col.look[0]: "A Risen, down here too. It smells of wet earth."
+- talks.cat-aco-1.says: "You've no business down here, boy. The Choir is singing."
+- talks.cat-aco-2.says: "He hears every step you take. So do we."
+- talks.cat-aco-3.says: "Get away from our things!"
+- things.cat-dead-hall.look[0]: "One more, right by the door. Like it's keeping watch."
+- things.cat-dead-hall-2.look[0]: "Two of them. Whatever's in there, they're guarding it."
 - things.bell-dead-1.look[0]: "Kneeling, with its skull bowed to the bell."
 - things.tw-pond.says[0].pages[0]: "Black water, and not a ripple. Even the frogs are keeping their heads down."
 - things.tw-open-graves.says[0].pages[0]: "These weren't dug. They were climbed out of."
@@ -87,9 +141,10 @@
 - things.tw-yew.says[0].pages[0]: "The oldest yew I've ever seen. Its roots have lifted half the wall."
 - things.lodge-hearth.says[0].pages[0]: "A low fire, and a pot of something that smells like it was soup yesterday."
 - things.lodge-ledger.says[0].pages[0]: "The graveyard ledger, open at today. "Night of the bell. Seven up. Arm bitten." Brother Tobin keeps very short records."
-- things.lodge-shelf.says[0].pages[0]: "Jars of salt, jars of herbs, and three books on Mother Hesk, all falling apart from use."
+- things.lodge-ledger.says[0].pages[1]: "I turned back a few years. Mum's in here too. "Elin, of Brindlemere. A fever.""
 - things.lodge-spades.says[0].pages[0]: "Spades, worn shiny at the grip. One of them is half Hale's height."
-- things.f1-knight.says[0].pages[0]: "A stone knight on her tomb. Someone has set real iron in her hands, a broken blade."
+- things.f1-knight.says[0].pages[0]: "She has a braid, like Pella's carving. And a broken sword in her hands."
+- things.f1-knight.says[1].pages[0]: "A stone knight on her tomb. Someone has set real iron in her hands, a broken blade."
 - things.f1-niches-w.says[0].pages[0]: "Urns, rows of them. Somebody still brings flowers; these are only a week old."
 - things.f1-niches-e.says[0].pages[0]: "Broken open from the inside. Whoever lay here has gone for a walk."
 - things.f1-offerings.says[0].pages[0]: "Coins, a comb, a wooden horse. Gifts for the dead. They stay where they are."
@@ -119,15 +174,20 @@
 - things.tw-chapel-window.says[0].pages[0]: "Three tall windows, and not a scrap of glass left in any of them. The dawn must pour straight in."
 - things.tw-chapel-side-window.says[0].pages[0]: "This stone's far more worn than the graveyard wall. Folk were praying out here long before Thornwood buried anyone, I'd guess."
 - things.tw-chapel-stone.says[0].pages[0]: "A chip of carved stone, lying in the grass. Whatever it showed once, the rain has worn it smooth."
-- things.hale-hearth.says[0].pages[0]: "Cold ash, and a kettle nobody has filled today."
-- things.hale-pegs.says[0].pages[0]: "Hale's coat, patched at both elbows. He ran without it."
-- things.hale-table.says[0].pages[0]: "A bowl of porridge gone hard, and half a loaf. He never finished his supper."
-- things.hale-bed.says[0].pages[0]: "A straw bed and one thin blanket, a stone's throw from the graves. He's braver than he looks."
+- things.hale-hearth.says[0].pages[0]: "A small hearth, swept clean. The kettle hangs ready on its hook."
+- things.hale-pegs.says[0].pages[0]: "A work coat on the peg, patched at both elbows, and a cap beside it."
+- things.hale-table.says[0].pages[0]: "One bowl, one spoon, one cup. Somebody lives here on his own."
+- things.hale-bed.says[0].pages[0]: "A straw bed, made up neat, a stone's throw from the graves."
 - things.hale-axe.says[0].pages[0]: "The axe is sharp and the logs are split neat. Somebody here takes care of his tools."
 - talks.mabel-fenn.crypt.greet[0]: "Going down into Tobin's crypt, are you? Then you'll want a lantern that won't blow out, and Mother Hesk's sheaf round your neck. I've put out both."
+- talks.hale.charm-still.greet[0]: "Did you see it down there? The straw sheaf, on a red thread."
+- talks.hale.charm-still.greet[1]: "I'm not going back for it. Not ever. But I'd like it back."
 - talks.mabel-fenn.buy.say: "Let me see your wares"
 - talks.mabel-fenn.sell.say: "I've things to sell"
 - talks.mabel-fenn.bye.say: "Bye, Mabel"
 - talks.mabel-fenn.bye[0]: "Bring my lantern back in one piece, dear. And yourself."
 - talks.brother-tobin.heather[0]: "Did you, now. She'd have liked that. She picked it on the way up, and left half of it on strangers' graves."
 - talks.brother-tobin.heather[1]: "Said nobody should lie under bare grass just because their people were far away."
+- talks.orwyn.badge-one[0]: "A badge with a lamp on it. I wore one like that, once. Not that one. That one is far older."
+- talks.orwyn.badge-one[1]: "The watch walked in threes, lad. Where you found one, the other two won't be far."
+- talks.orwyn.badge-two[0]: "Two of them now. There's one more of that patrol somewhere, lad."
