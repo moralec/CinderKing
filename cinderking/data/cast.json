@@ -155,6 +155,21 @@
     "sneer",
     "angry"
    ]
+  },
+  "tw-risen-1": {
+   "name": "Risen",
+   "title": "dead of the old graves",
+   "sheet": "assets/people/risen.png",
+   "portrait": "assets/portraits/risen",
+   "moods": []
+  },
+  "tw-risen-2": {
+   "name": "Risen",
+   "title": "dead of the old graves",
+   "sheet": "assets/people/risen.png",
+   "portrait": "assets/portraits/risen",
+   "moods": []
   }
- }
+ },
+ "wander": {"pause_ms": [1500, 4000]}
 }

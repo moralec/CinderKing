@@ -50,7 +50,7 @@ class Calls(unittest.TestCase):
         s = helpers.sources()
         self.assertEqual(s.hero, {"id": "rowan", "name": "Rowan"})
         self.assertEqual(s.npc("pella-thrushcombe"), {"id": "pella-thrushcombe", "name": "Pella Thrushcombe", "short": "Pella", "face": True})
-        self.assertEqual(len(s.people()), 8)     # the Prologue's five, and Chapter 1's Tobin, Hale and the Gravecaller (5 Dec)
+        self.assertEqual(len(s.people()), 10)    # the Prologue's five, and Chapter 1's Tobin, Hale and the Gravecaller (5 Dec), and the two Risen who walk (11 Dec)
         self.assertEqual(s.quest_lengths(), {"lost-things": 5, "the-restless-crypt": 6, "cellar-rats": 3, "hales-charm": 3, "watch-badges": 4})   # pellas-knight has no steps
         self.assertEqual(s.covers(), ["prologue", "ch1"])
         arena = {"arena-" + k for k in ("alert", "swing", "foe", "dice", "hit", "miss", "crit", "drink", "win", "blip", "lose")}   # action-battle addendum D, 7 Dec

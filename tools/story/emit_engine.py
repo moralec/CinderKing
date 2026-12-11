@@ -398,7 +398,9 @@ class Emitter:
             for tid, th in (sc.get("things") or {}).items():
                 things.append(self.thing(sc["scene"], tid, th))
         # the setup's draft readers (the signs' words from their drafts file, and the rest)
+        self.walkers = {"places": [], "talks": {}}
         things += self.cellar(triggers_early) + self.keepsakes() + self.shelves() + self.signs("library") + self.signs("shrine") + self.shrine_candles() + self.signs("looks") + self.signs("scenery") + self.containers() + self.signs()      # the signs stay last (card V2SG step 811)
+        talks.update(self.walkers["talks"])          # the cellar's foes that walk (`- walks:`): a person each
 
         # events: triggers, scenes, journal lines, encounters (the staged triggers first, then the cellar's)
         triggers, scenes, encounters = [json.loads(json.dumps(t)) for t in st.get("triggers", [])], {}, []
@@ -595,7 +597,7 @@ class Emitter:
 
         flags_used = set()
         patches = self.patches(st, gates)
-        pack_tmp = {"places": st["places"], "talks": talks, "things": things, "scenes": scenes, "triggers": triggers,
+        pack_tmp = {"places": self.walkers["places"] + st["places"], "talks": talks, "things": things, "scenes": scenes, "triggers": triggers,
                     "journal": journal, "gates": gates, "locks": locks, "lights": st["lights"], "sounds": st["sounds"], "encounters": encounters,
                     "start": start, "patches": patches}
         if self.later:
@@ -620,7 +622,7 @@ class Emitter:
             "from": self.from_of({"sheet": f"story/sheets/{self.chapter}.json", "script": self.sh["script"], "vocab": 1}),
             "flags": flags,
             "start": [dict(x) for x in start],
-            "places": [dict(x) for x in st["places"]],
+            "places": self.walkers["places"] + [dict(x) for x in st["places"]],
             "talks": talks,
             "things": things,
             "scenes": scenes,
@@ -795,6 +797,21 @@ class Emitter:
                     fight["as"] = sec["as"]
                 if sec.get("boss") == "yes":
                     fight["boss"] = True
+                if sec.get("walks"):
+                    # a foe that walks (the author, 11 Dec: the Risen "should appear in the game as other character (and approach
+                    # with the exclamation mark to fight when in reach)"): a person of cast.json named like the thing would be (tid),
+                    # put on the spot while the fight is open and wandering its zone (`- walks: <zone>`); within `- sees: <n>` steps
+                    # of the spot (default 3) it shows a !, walks up and its talk is the fight (an empty greeting: Rowan's look,
+                    # then the battle). A on it is the same. Copies Pokémon's trainers, as the people's approach does.
+                    when = [while_, "not:" + beaten]
+                    self.walkers["places"].append({"who": tid, "when": when, "at": at, "facing": "down",
+                                                   "walk": {"wander": sec["walks"]}})
+                    self.walkers["talks"][tid] = [{"when": when, "greet": [], "do": say + [fight]}]
+                    triggers.append({"id": tid + "-sees", "on": "reach", "map": cs["map"], "near": name,
+                                     "within": int(sec.get("sees", 3)), "when": when, "once": True, "approach": tid, "do": []})
+                    self.became(0, f"the person {tid} at {at}: wanders {sec['walks']}, comes at the hero within "
+                                   f"{sec.get('sees', 3)} steps, the fight with {sec['foe']}; won, {beaten}")
+                    continue
                 th = {"id": tid, "at": at}
                 if sec.get("sprite"):
                     th.update(sprite=sec["sprite"], show=[while_, "not:" + beaten])
@@ -2907,7 +2924,8 @@ def validate(pack, ctx, items=None):
             if set(t) - {"when", "turn", "mood", "greet", "replies", "do"} or "greet" not in t:
                 E.append(f"{P}: a talk is when, turn, mood, greet, replies, do")
             cond(t.get("when"), P + ".when")
-            pages(t.get("greet"), P + ".greet")
+            # an empty greeting only before steps and with no replies (11 Dec: a foe that walks up; its talk is the fight)
+            pages(t.get("greet"), P + ".greet", allow_empty=bool(t.get("do")) and not t.get("replies"))
             if t.get("turn") and t.get("replies"):
                 E.append(f"{P}: plain lines (turn) have no replies")
             if t.get("turn") and len(t.get("greet") or []) < 2:

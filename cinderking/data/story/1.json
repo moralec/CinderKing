@@ -46,6 +46,32 @@
  "start": [],
  "places": [
   {
+   "who": "tw-risen-1",
+   "when": [
+    "left-for-thornwood",
+    "stage:the-restless-crypt:1-4",
+    "not:beaten-tw-risen-1"
+   ],
+   "at": "thornwood#risen-1",
+   "facing": "down",
+   "walk": {
+    "wander": "risen-graves-1"
+   }
+  },
+  {
+   "who": "tw-risen-2",
+   "when": [
+    "left-for-thornwood",
+    "stage:the-restless-crypt:1-4",
+    "not:beaten-tw-risen-2"
+   ],
+   "at": "thornwood#risen-2",
+   "facing": "down",
+   "walk": {
+    "wander": "risen-graves-2"
+   }
+  },
+  {
    "who": "brother-tobin",
    "when": [
     "left-for-thornwood",
@@ -554,6 +580,82 @@
      }
     ]
    }
+  ],
+  "tw-risen-1": [
+   {
+    "when": [
+     "left-for-thornwood",
+     "stage:the-restless-crypt:1-4",
+     "not:beaten-tw-risen-1"
+    ],
+    "greet": [],
+    "do": [
+     {
+      "if": [
+       "not:searched-tw-risen-1"
+      ],
+      "do": [
+       {
+        "say": [
+         "It's wearing livery. Rotten through, but there's a thorn on it, and a bell."
+        ],
+        "who": "rowan",
+        "mood": "worried"
+       },
+       {
+        "set-flag": "searched-tw-risen-1"
+       }
+      ]
+     },
+     {
+      "battle": "risen",
+      "backdrop": "graveyard",
+      "win": [
+       {
+        "set-flag": "beaten-tw-risen-1"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "tw-risen-2": [
+   {
+    "when": [
+     "left-for-thornwood",
+     "stage:the-restless-crypt:1-4",
+     "not:beaten-tw-risen-2"
+    ],
+    "greet": [],
+    "do": [
+     {
+      "if": [
+       "not:searched-tw-risen-2"
+      ],
+      "do": [
+       {
+        "say": [
+         "Another. This one still has a ring on its finger bone."
+        ],
+        "who": "rowan",
+        "mood": "worried"
+       },
+       {
+        "set-flag": "searched-tw-risen-2"
+       }
+      ]
+     },
+     {
+      "battle": "risen",
+      "backdrop": "graveyard",
+      "win": [
+       {
+        "set-flag": "beaten-tw-risen-2"
+       }
+      ]
+     }
+    ]
+   }
   ]
  },
  "things": [
@@ -942,100 +1044,6 @@
       },
       {
        "heal": "full"
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "id": "tw-risen-1",
-   "at": "thornwood#risen-1",
-   "sprite": "foes:risen",
-   "show": [
-    "left-for-thornwood",
-    "stage:the-restless-crypt:1-4",
-    "not:beaten-tw-risen-1"
-   ],
-   "says": [
-    {
-     "when": [
-      "left-for-thornwood",
-      "stage:the-restless-crypt:1-4",
-      "not:beaten-tw-risen-1"
-     ],
-     "do": [
-      {
-       "if": [
-        "not:searched-tw-risen-1"
-       ],
-       "do": [
-        {
-         "say": [
-          "It's wearing livery. Rotten through, but there's a thorn on it, and a bell."
-         ],
-         "who": "rowan",
-         "mood": "worried"
-        },
-        {
-         "set-flag": "searched-tw-risen-1"
-        }
-       ]
-      },
-      {
-       "battle": "risen",
-       "backdrop": "graveyard",
-       "win": [
-        {
-         "set-flag": "beaten-tw-risen-1"
-        }
-       ]
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "id": "tw-risen-2",
-   "at": "thornwood#risen-2",
-   "sprite": "foes:risen",
-   "show": [
-    "left-for-thornwood",
-    "stage:the-restless-crypt:1-4",
-    "not:beaten-tw-risen-2"
-   ],
-   "says": [
-    {
-     "when": [
-      "left-for-thornwood",
-      "stage:the-restless-crypt:1-4",
-      "not:beaten-tw-risen-2"
-     ],
-     "do": [
-      {
-       "if": [
-        "not:searched-tw-risen-2"
-       ],
-       "do": [
-        {
-         "say": [
-          "Another. This one still has a ring on its finger bone."
-         ],
-         "who": "rowan",
-         "mood": "worried"
-        },
-        {
-         "set-flag": "searched-tw-risen-2"
-        }
-       ]
-      },
-      {
-       "battle": "risen",
-       "backdrop": "graveyard",
-       "win": [
-        {
-         "set-flag": "beaten-tw-risen-2"
-        }
-       ]
       }
      ]
     }
@@ -2587,6 +2595,36 @@
      "mood": "angry"
     }
    ]
+  },
+  {
+   "id": "tw-risen-1-sees",
+   "on": "reach",
+   "map": "thornwood",
+   "near": "risen-1",
+   "within": 3,
+   "when": [
+    "left-for-thornwood",
+    "stage:the-restless-crypt:1-4",
+    "not:beaten-tw-risen-1"
+   ],
+   "once": true,
+   "approach": "tw-risen-1",
+   "do": []
+  },
+  {
+   "id": "tw-risen-2-sees",
+   "on": "reach",
+   "map": "thornwood",
+   "near": "risen-2",
+   "within": 3,
+   "when": [
+    "left-for-thornwood",
+    "stage:the-restless-crypt:1-4",
+    "not:beaten-tw-risen-2"
+   ],
+   "once": true,
+   "approach": "tw-risen-2",
+   "do": []
   }
  ],
  "quests": {

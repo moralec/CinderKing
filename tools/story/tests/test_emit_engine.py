@@ -842,3 +842,33 @@ class Rates(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class Walkers(unittest.TestCase):
+    """A cellar foe that walks (11 Dec, Thornwood's two Risen; the author: "appear in the game as other character (and approach with
+    the exclamation mark to fight when in reach)"): `- walks: <zone>` makes a person (no thing) wandering the zone while the fight is
+    open, a talk with no greeting whose steps are Rowan's look and the fight, and a reach trigger that brings them to him."""
+
+    @classmethod
+    def setUpClass(cls):
+        import subprocess
+        cls.tmp = tempfile.mkdtemp()
+        r = subprocess.run(["python3", os.path.join(helpers.ROOT, "tools", "story", "compile.py"), "1", "--content", helpers.CONTENT,
+                            "--out", cls.tmp], capture_output=True, text=True, cwd=helpers.ROOT)
+        assert r.returncode == 0, r.stdout + r.stderr
+        cls.pack = load(os.path.join(cls.tmp, "1.json"))
+
+    def test_the_risen_walk(self):
+        when = ["left-for-thornwood", "stage:the-restless-crypt:1-4", "not:beaten-tw-risen-1"]
+        self.assertNotIn("tw-risen-1", [t["id"] for t in self.pack["things"]])
+        place = next(p for p in self.pack["places"] if p["who"] == "tw-risen-1")
+        self.assertEqual((place["at"], place["when"], place["walk"]), ("thornwood#risen-1", when, {"wander": "risen-graves-1"}))
+        talk = self.pack["talks"]["tw-risen-1"]
+        self.assertEqual(len(talk), 1)
+        self.assertEqual((talk[0]["when"], talk[0]["greet"]), (when, []))
+        fight = talk[0]["do"][-1]
+        self.assertEqual((fight["battle"], fight["win"]), ("risen", [{"set-flag": "beaten-tw-risen-1"}]))
+        self.assertEqual(talk[0]["do"][0]["do"][0]["say"], ["It's wearing livery. Rotten through, but there's a thorn on it, and a bell."])
+        sees = next(t for t in self.pack["triggers"] if t["id"] == "tw-risen-1-sees")
+        self.assertEqual((sees["on"], sees["map"], sees["near"], sees["within"], sees["approach"], sees["once"], sees["when"]),
+                         ("reach", "thornwood", "risen-1", 3, "tw-risen-1", True, when))
