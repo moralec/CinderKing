@@ -1,5 +1,10 @@
 # Building a chapter (version 2, draft for the author, 10 Dec)
 
+> **11 Dec:** the checklists below are merged into one ordered list of 109 steps in `story/checklist/steps.json`, with each
+> chapter's status beside it (`chapter-1.json`). `python3 tools/checklist/build.py` builds the board page
+> (`board/checklist/index.html`, published as the "Chapter checklist board" artifact) and `story/CHAPTER-CHECKLIST.md`.
+> This file keeps the reasons and the rule on stand-ins.
+
 Version 1 (agreed in shape 30 Nov) gave the layers. Chapter 1, the pilot, showed where they leak. The author, 10 Dec: "For Chapter 2
 we need a stronger process because this time for example we had placeholder things all the way to the end. We should do a
 checklist."

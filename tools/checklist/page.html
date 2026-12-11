@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter checklist board</title>
+<meta name="claude:search" content="An ordered checklist board for building one chapter of a pixel RPG, from the game-wide rules through maps, cast, foes, words, sound, balance, testing and close. Every step shows its status for the chosen chapter as a coloured square in one long strip, with filters for open steps, sign-offs and paid work. It reads like a production tracker or a quest log.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;700&display=swap">
+<style>
+/* VOICE work: a production tracker the author and Claude follow step by step
+   IDEA a planning office's ruled job sheet, with the whole job as one strip of squares like a pixel quest bar
+   PICTURE the strip: every step a square in order, grouped by stage, coloured by status; gates as posts
+   COLOUR stone ground, black ink, brick for open work, a deep blue for done, amber for partly
+   TYPE Schibsted Grotesk throughout, weights for contrast
+   LAYOUT title and chapter tabs on top, the strip full width under them with the next step beside the counts; stages below as ruled tables; one column on a phone */
+:root{color-scheme:light dark;--bg:light-dark(#e7e4df,#171513);--panel:light-dark(#fbfaf8,#211e1b);--ink:light-dark(#141210,#ece8e2);--mute:light-dark(#5d5650,#a89f96);--rule:light-dark(#cfc9c1,#3a3530);--done:light-dark(#24527d,#6fa3d6);--late:light-dark(#8eacc9,#3f6283);--part:light-dark(#d99a1e,#e0a93a);--open:light-dark(#c8371e,#ec5a3e);--skip:light-dark(#3d3631,#8a8078);--todo:light-dark(#fbfaf8,#211e1b)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:1240px;margin:0 auto;padding:clamp(20px,3vw,40px) max(4vw,16px)}
+header{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px 24px}
+h1{font-size:clamp(30px,4.2vw,46px);line-height:1.05;letter-spacing:-.02em;margin:0;font-weight:700;text-wrap:balance}
+.sub{color:var(--mute);margin:6px 0 0;max-width:62ch}
+.tabs{display:flex;flex-wrap:wrap;gap:6px}
+.tabs button,.filters button{font:inherit;font-size:15px;min-height:44px;padding:0 16px;border:1px solid var(--rule);background:var(--panel);color:var(--ink);border-radius:6px;cursor:pointer}
+.tabs button[aria-pressed=true],.filters button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--open);outline-offset:2px}
+.board{margin-top:22px;background:var(--panel);border:1px solid var(--rule);border-radius:10px;padding:18px}
+.strip{display:flex;flex-wrap:wrap;gap:10px 6px;align-items:flex-end}
+.stg{display:flex;flex-direction:column;gap:5px}
+.stg b{font-size:13px;color:var(--mute);font-weight:600}
+.sq{display:flex;flex-wrap:wrap;gap:3px;max-width:calc(6 * 19px)}
+.sq a{width:16px;height:16px;border-radius:2px;display:block;border:1.5px solid var(--skip)}
+.gate{width:4px;align-self:stretch;background:var(--ink);border-radius:2px;margin:0 4px}
+.st-done{background:var(--done);border-color:var(--done)!important}
+.st-late{background:var(--late);border-color:var(--late)!important}
+.st-part{background:var(--part);border-color:var(--part)!important}
+.st-open{background:var(--open);border-color:var(--open)!important}
+.st-skip{background:repeating-linear-gradient(45deg,var(--skip) 0 3px,transparent 3px 6px);border-color:var(--skip)!important}
+.st-na{background:var(--rule);border-color:var(--rule)!important}
+.st-todo{background:var(--todo)}
+.sum{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:18px;margin-top:18px;padding-top:16px;border-top:1px solid var(--rule)}
+.counts{display:flex;flex-wrap:wrap;gap:8px 18px;align-content:flex-start}
+.counts span{display:flex;align-items:center;gap:7px;white-space:nowrap;font-size:15px}
+.counts i{width:14px;height:14px;border-radius:2px;display:inline-block;border:1.5px solid var(--skip)}
+.counts strong{font-size:22px;font-variant-numeric:tabular-nums}
+.next{border-left:4px solid var(--open);padding:2px 0 2px 14px}
+.next small{color:var(--mute);font-size:13px;display:block}
+.next a{color:var(--ink);font-weight:700;font-size:19px;text-decoration:none}
+.next p{margin:4px 0 0;color:var(--mute)}
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin:26px 0 8px}
+.filters{display:flex;flex-wrap:wrap;gap:6px}
+input[type=search]{font:inherit;font-size:16px;min-height:44px;padding:0 12px;border:1px solid var(--rule);border-radius:6px;background:var(--panel);color:var(--ink);width:min(100%,280px)}
+section{margin-top:26px}
+section h2{font-size:22px;margin:0;display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline}
+section h2 em{font-style:normal;color:var(--mute);font-size:15px;font-weight:400}
+section>p{margin:2px 0 8px;color:var(--mute)}
+.rows{background:var(--panel);border:1px solid var(--rule);border-radius:8px;overflow:hidden}
+details{border-top:1px solid var(--rule)}
+details:first-child{border-top:0}
+summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:3.2em minmax(0,1fr) auto;gap:10px;align-items:start;padding:11px 14px;min-height:44px}
+summary::-webkit-details-marker{display:none}
+.id{font-weight:700;font-variant-numeric:tabular-nums;color:var(--mute)}
+.ttl{font-weight:600}
+.ttl .note{display:block;font-weight:400;color:var(--mute);font-size:15px}
+.tags{display:flex;gap:6px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
+.tag{font-size:13px;border:1px solid var(--rule);border-radius:999px;padding:1px 8px;white-space:nowrap;color:var(--mute)}
+.pill{font-size:13px;font-weight:600;border-radius:999px;padding:2px 10px;white-space:nowrap;border:1.5px solid var(--skip);color:var(--ink)}
+.pill.st-done,.pill.st-open,.pill.st-skip{color:#fff}
+.pill.st-skip{background:var(--skip)}
+.body{padding:0 14px 14px calc(3.2em + 24px);color:var(--ink)}
+.body p{margin:0 0 6px;max-width:72ch}
+.body .why{color:var(--open)}
+.body code{font-size:14px;overflow-wrap:anywhere;color:var(--mute)}
+.gaterow{padding:10px 14px;border-top:2px solid var(--ink);font-weight:700;display:flex;gap:10px;align-items:center}
+.gaterow::before{content:"";width:4px;height:20px;background:var(--ink);border-radius:2px}
+.empty{padding:14px;color:var(--mute)}
+.foot{margin-top:30px;color:var(--mute);font-size:14px;max-width:80ch}
+@media(max-width:700px){.sum{grid-template-columns:minmax(0,1fr)}summary{grid-template-columns:2.6em minmax(0,1fr)}.tags{grid-column:2;justify-content:flex-start}.body{padding-left:14px}}
+@media(prefers-reduced-motion:no-preference){.flash{animation:fl 1.2s ease-out}@keyframes fl{from{background:color-mix(in srgb,var(--open) 22%,transparent)}to{background:transparent}}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <h1>Building a chapter</h1>
+      <p class="sub" id="sub">Every step in order, from the game-wide rules to the close.</p>
+    </div>
+    <div class="tabs" id="tabs" role="group" aria-label="Chapter"></div>
+  </header>
+
+  <div class="board">
+    <div class="strip" id="strip" aria-label="Every step in order, by status"></div>
+    <div class="sum">
+      <div class="counts" id="counts"></div>
+      <div class="next" id="next"></div>
+    </div>
+  </div>
+
+  <div class="tools">
+    <div class="filters" id="filters" role="group" aria-label="Show">
+      <button data-f="all" aria-pressed="true">All steps</button>
+      <button data-f="todo" aria-pressed="false">Not finished</button>
+      <button data-f="ok" aria-pressed="false">Author signs off</button>
+      <button data-f="cost" aria-pressed="false">Paid</button>
+      <button data-f="why" aria-pressed="false">Lessons</button>
+    </div>
+    <input type="search" id="q" placeholder="Search steps" aria-label="Search steps">
+  </div>
+
+  <div id="stages"></div>
+  <p class="foot" id="foot"></p>
+</div>
+<script>
+{
+const DATA = /*DATA*/null;
+const LABEL = {done:"Done",late:"Done late",part:"Partly",open:"Open",skip:"Never done",na:"Not needed",todo:"To do"};
+const ORDER = ["done","late","part","open","skip","na","todo"];
+const FINISHED = new Set(["done","late","na"]);
+const esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const stageOf = id => id.replace(/[0-9]+$/, "");
+const steps = DATA.steps.steps, stages = DATA.steps.stages;
+const chapters = DATA.chapters.length ? DATA.chapters : [];
+const tabs = chapters.map(c => ({key:c.chapter, title:c.title, s:c.s, as_of:c.as_of})).concat([{key:"next", title:"The next chapter (not started)", s:{}, as_of:""}]);
+let cur = 0, filt = "all", q = "";
+try { const k = localStorage.getItem("ck-checklist-tab"); const i = tabs.findIndex(t => t.key === k); if (i >= 0) cur = i; } catch (e) {}
+
+const status = id => (tabs[cur].s[id] || ["todo",""]);
+
+function renderTabs(){
+  document.getElementById("tabs").innerHTML = tabs.map((t,i) =>
+    `<button aria-pressed="${i===cur}" data-i="${i}">${t.key==="next" ? "Next chapter" : "Chapter " + esc(t.key)}</button>`).join("");
+}
+
+function renderStrip(){
+  document.getElementById("strip").innerHTML = stages.map(g => {
+    const own = steps.filter(s => stageOf(s.id) === g.id);
+    const sq = own.map(s => { const st = status(s.id)[0]; return `<a href="#${esc(s.id)}" class="st-${st}" title="${esc(s.id)} ${esc(s.t)}: ${LABEL[st]}" aria-label="${esc(s.id)} ${esc(s.t)}: ${LABEL[st]}"></a>`; }).join("");
+    return `<div class="stg"><b>${esc(g.id)}</b><div class="sq">${sq}</div></div>` + (g.gate ? `<span class="gate" title="${esc(g.gate)}"></span>` : "");
+  }).join("");
+}
+
+function renderSummary(){
+  const n = {};
+  steps.forEach(s => { const st = status(s.id)[0]; n[st] = (n[st]||0) + 1; });
+  document.getElementById("counts").innerHTML = ORDER.filter(k => n[k]).map(k =>
+    `<span><i class="st-${k}"></i><strong>${n[k]}</strong> ${LABEL[k]}</span>`).join("");
+  const nx = steps.find(s => !FINISHED.has(status(s.id)[0]));
+  const el = document.getElementById("next");
+  if (!nx) { el.innerHTML = `<small>Next step</small><a>All steps finished</a>`; return; }
+  const [st, note] = status(nx.id);
+  el.innerHTML = `<small>Next step in order · ${LABEL[st]}</small><a href="#${esc(nx.id)}">${esc(nx.id)} ${esc(nx.t)}</a><p>${esc(note || nx.d)}</p>`;
+  const t = tabs[cur];
+  document.getElementById("sub").textContent = t.key === "next"
+    ? "A fresh chapter: every step still to do, in order."
+    : `${t.title}, as of ${t.as_of}. Every step in order, from the game-wide rules to the close.`;
+}
+
+function show(s){
+  const [st] = status(s.id);
+  if (filt === "todo" && FINISHED.has(st)) return false;
+  if (filt === "ok" && !s.ok) return false;
+  if (filt === "cost" && !s.cost) return false;
+  if (filt === "why" && !s.why) return false;
+  if (q && !(s.id + " " + s.t + " " + s.d + " " + (s.f||"") + " " + (s.why||"") + " " + status(s.id)[1]).toLowerCase().includes(q)) return false;
+  return true;
+}
+
+function renderStages(){
+  const open = new Set([...document.querySelectorAll("details[open]")].map(d => d.id));
+  document.getElementById("stages").innerHTML = stages.map(g => {
+    const own = steps.filter(s => stageOf(s.id) === g.id);
+    const vis = own.filter(show);
+    const fin = own.filter(s => FINISHED.has(status(s.id)[0])).length;
+    if (!vis.length && filt !== "all") return "";
+    const rows = vis.map(s => {
+      const [st, note] = status(s.id);
+      return `<details id="${esc(s.id)}"${open.has(s.id) ? " open" : ""}><summary>
+        <span class="id">${esc(s.id)}</span>
+        <span class="ttl">${esc(s.t)}${note ? `<span class="note">${esc(note)}</span>` : ""}</span>
+        <span class="tags">${s.ok ? '<span class="tag">Author signs off</span>' : ""}${s.cost ? '<span class="tag">Paid</span>' : ""}<span class="pill st-${st}">${LABEL[st]}</span></span>
+      </summary><div class="body"><p>${esc(s.d)}</p>${s.why ? `<p class="why">Why it is here: ${esc(s.why)}</p>` : ""}${s.f ? `<p><code>${esc(s.f)}</code></p>` : ""}</div></details>`;
+    }).join("");
+    return `<section><h2>${esc(g.id)}. ${esc(g.title)} <em>${fin} of ${own.length} finished</em></h2><p>${esc(g.blurb)}</p>
+      <div class="rows">${rows || '<div class="empty">Nothing here matches.</div>'}${g.gate ? `<div class="gaterow">${esc(g.gate)}</div>` : ""}</div></section>`;
+  }).join("") || '<p class="empty">Nothing matches this filter.</p>';
+}
+
+function render(){ renderTabs(); renderStrip(); renderSummary(); renderStages(); }
+
+document.getElementById("tabs").addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b) return;
+  cur = +b.dataset.i; try { localStorage.setItem("ck-checklist-tab", tabs[cur].key); } catch (er) {}
+  render();
+});
+document.getElementById("filters").addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b) return;
+  filt = b.dataset.f;
+  document.querySelectorAll("#filters button").forEach(x => x.setAttribute("aria-pressed", x === b));
+  renderStages();
+});
+document.getElementById("q").addEventListener("input", e => { q = e.target.value.trim().toLowerCase(); renderStages(); });
+function jump(){
+  const id = location.hash.slice(1); if (!id) return;
+  let d = document.getElementById(id);
+  if (!d && (filt !== "all" || q)) { filt = "all"; q = ""; document.getElementById("q").value = ""; document.querySelectorAll("#filters button").forEach(x => x.setAttribute("aria-pressed", x.dataset.f === "all")); renderStages(); d = document.getElementById(id); }
+  if (d && d.tagName === "DETAILS") { d.open = true; d.scrollIntoView({block:"center"}); d.classList.remove("flash"); void d.offsetWidth; d.classList.add("flash"); }
+}
+window.addEventListener("hashchange", jump);
+document.getElementById("foot").textContent = DATA.steps.note + " The board is built by tools/checklist/build.py from story/checklist/; statuses change there, not on this page.";
+render(); jump();
+}
+</script>
+</body>
+</html>
