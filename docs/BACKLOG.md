@@ -43,7 +43,7 @@ recipe is a script now: art/characters/nbpeople.py.
 
 ## 4. Chapter 1 (the pilot; memory: chapter process)
 - **Hale's second spot (the author, 11 Dec):** once he is out, Hale waits outside the graveyard, not by the lych-gate door. **Done 11 Dec:** spot `thornwood#hale-out` (24,14), on the grass beside the path outside the wall; the lamp hand-over fires there.
-- **The catacombs lit by a light map (the author, 11 Dec: "worth trying this for the dungeon too"):** the same light map as Rowan's room at night: dark everywhere, light only from torches, candles and Rowan's own light. His light moves with him, so the map is remade as he walks (or a light sprite follows him). Try it on a mockup first.
+- **The catacombs lit by a light map (the author, 11 Dec: "worth trying this for the dungeon too"):** the same light map as Rowan's room at night: dark everywhere, light only from torches, candles and Rowan's own light. His light moves with him, so the map is remade as he walks (or a light sprite follows him). Try it on a mockup first. **Done 11 Dec:** the author picked A (torchlit); in the engine since this commit.
 
 - The 9 Dec round of Chapter 1 notes is done (1-9 to 1-14: cover line, Hale's hut, replies once, Rowan's looks box, Tobin and
   Hale art). The author plays it next on the test site or the handheld: expect a new notes round.

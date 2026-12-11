@@ -247,6 +247,13 @@ export function createActors(engine) {
     return { x: p.x, y: p.y, facing: p.facing };
   }
 
+  // Where who is drawn now, in map pixels (the centre of their cell, part way through a step): a carried light follows it (the crypt)
+  function pixelOf(who) {
+    if (!people.has(who)) return null;
+    const p = people.get(who);
+    return { x: p.x * TILE + TILE / 2 + (p.ox || 0), y: p.y * TILE + TILE / 2 + (p.oy || 0) };
+  }
+
   // Is cell (nx, ny) free for movement?
   function isFree(nx, ny, by) {
     if (nx < 0 || ny < 0) return false;
@@ -359,6 +366,7 @@ export function createActors(engine) {
   }
 
   return {
+    pixelOf,
     setPlaces,
     setThings,
     put,

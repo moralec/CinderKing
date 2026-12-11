@@ -201,7 +201,54 @@ export function createFx(screen, draw, clock, extras) {
     // {ambient, list: [{at, x, y, r, colour, k}] a round light at a spot's cell + (x, y) px, radius r, falloff (1 - d/r)^2;
     // {at, beam: [[x, y] x4], blur, colour, k} a ray (a window's moonlight): the four corners from the spot's cell, top two
     // first, its edges soft over `blur` px and fading down its length}. Placed once when the overlay is set (a scene's still room).
-    if (def.lights && extras && typeof extras.flashAreas === 'function') {
+    // A moving light (11 Dec, the author picked A for the crypt: "torchlit: dim, the room still reads"): lights with `map` and `px`
+    // ([x, y] map pixels) are the current map's own (its painted torches and candles), drawn once on a map-sized texture that scrolls
+    // with the map; `lamp` ({r, colour, k}) is the light Rowan carries, added where he stands every frame. Repainted only when the
+    // map or Rowan has moved.
+    const moving = def.lights && (def.lights.lamp || (def.lights.list || []).some((l) => l.map));
+    if (moving && extras && typeof extras.mapOrigin === 'function') {
+      const L = def.lights, m = extras.mapSize ? extras.mapSize() : null;
+      const rgb = (c) => { const n = parseInt(c.slice(1), 16); return [n >> 16 & 255, n >> 8 & 255, n & 255]; };
+      const bake = (w, h, lights) => {
+        const px = new Float32Array(w * h * 3);
+        for (const l of lights) {
+          const c = rgb(l.colour || '#ffffff'), k = l.k ?? 1, r = l.r || 16, [cx, cy] = l.px;
+          for (let y = Math.max(0, Math.floor(cy - r)); y < Math.min(h, Math.ceil(cy + r)); y++) {
+            for (let x = Math.max(0, Math.floor(cx - r)); x < Math.min(w, Math.ceil(cx + r)); x++) {
+              const d = Math.hypot(x - cx, y - cy) / r;
+              if (d >= 1) continue;
+              const a = k * (1 - d) * (1 - d), i = 3 * (y * w + x);
+              px[i] += c[0] * a; px[i + 1] += c[1] * a; px[i + 2] += c[2] * a;
+            }
+          }
+        }
+        const out = new Uint8ClampedArray(w * h * 4);
+        for (let i = 0; i < w * h; i++) { out[4 * i] = px[3 * i]; out[4 * i + 1] = px[3 * i + 1]; out[4 * i + 2] = px[3 * i + 2]; out[4 * i + 3] = 255; }
+        return out;
+      };
+      const field = draw.lightfield('light', screen.w, screen.h);
+      glowHandles.push(field);
+      const ambient = parseInt((L.ambient || '#000000').slice(1), 16);
+      const mine = m ? (L.list || []).filter((l) => l.map === m.id && Array.isArray(l.px)) : [];
+      const room = m && mine.length ? field.texture(m.w, m.h, bake(m.w, m.h, mine)) : null;
+      let lamp = null, lr = 0;
+      if (L.lamp) { lr = L.lamp.r || 48; lamp = field.texture(2 * lr, 2 * lr, bake(2 * lr, 2 * lr, [{...L.lamp, px: [lr, lr]}])); }
+      let last = '';
+      (async () => {
+        while (id === overlayId) {
+          const o = extras.mapOrigin(), h = lamp && extras.heroAt ? extras.heroAt() : null;
+          const now = o ? `${o.x},${o.y},${h ? h.x + ',' + h.y : ''}` : '';
+          if (o && now !== last) {
+            last = now;
+            const stamps = [];
+            if (room) stamps.push({key: room, x: o.x, y: o.y});
+            if (lamp && h) stamps.push({key: lamp, x: Math.round(h.x - lr), y: Math.round(h.y - lr)});
+            field.paint(ambient, stamps);
+          }
+          await clock.after(0);
+        }
+      })();
+    } else if (def.lights && extras && typeof extras.flashAreas === 'function') {
       const L = def.lights, W = screen.w, H = screen.h, rgb = (c) => { const n = parseInt(c.slice(1), 16); return [n >> 16 & 255, n >> 8 & 255, n & 255]; };
       const amb = rgb(L.ambient || '#000000'), px = new Float32Array(W * H * 3);
       for (let i = 0; i < W * H; i++) { px[3 * i] = amb[0]; px[3 * i + 1] = amb[1]; px[3 * i + 2] = amb[2]; }

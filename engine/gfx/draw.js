@@ -120,6 +120,41 @@ export function createDraw(screen) {
     return handle;
   }
 
+  // A moving light field (11 Dec, the author picked A for the crypt: "torchlit: dim, the room still reads"): a w x h render texture
+  // put over the layer with MULTIPLY, repainted by paint(ambient, stamps): filled with the dark ambient colour, then each stamp (a
+  // texture of light made by texture()) added on at its place. A room's lights are one map-sized texture that scrolls with the map;
+  // a carried lamp is a small one that follows its bearer.
+  function lightfield(layer, w, h) {
+    const lay = screen.layer(layer);
+    const rt = screen.scene.add.renderTexture(0, 0, w, h);
+    rt.setOrigin(0, 0);
+    rt.setBlendMode(Phaser.BlendModes.MULTIPLY);
+    const keys = [];
+    const item = {kind: 'lightmap', id: '__lightfield', g: rt, layer, x: 0, y: 0, w, h, alpha: 1, scale: 1, shown: true, dead: false,
+      depth: undefined, crop: null, flip: false};
+    const handle = add(lay, item, {
+      paint(ambient, stamps) {
+        rt.clear();
+        rt.fill(ambient, 1);
+        for (const st of stamps) rt.stamp(st.key, undefined, st.x, st.y, {blendMode: Phaser.BlendModes.ADD, originX: 0, originY: 0});
+      },
+    });
+    // a texture of light from RGBA bytes (w2 x h2), for paint's stamps; it goes with the field
+    handle.texture = (w2, h2, pixels) => {
+      const key = `__lightmap${++lightKeys}`;
+      const tex = screen.scene.textures.createCanvas(key, w2, h2);
+      const ctx = tex.getContext(), img = ctx.createImageData(w2, h2);
+      img.data.set(pixels);
+      ctx.putImageData(img, 0, 0);
+      tex.refresh();
+      keys.push(key);
+      return key;
+    };
+    const gone = handle.destroy;
+    handle.destroy = () => { gone(); for (const k of keys) if (screen.scene.textures.exists(k)) screen.scene.textures.remove(k); };
+    return handle;
+  }
+
   // A sheet's frames are numbered; a number it does not have would show the whole sheet with no word, so it throws.
   function checkFrame(key, frame) {
     if (!screen.scene.textures.get(key).has(frame)) throw new Error(`unknown frame: ${JSON.stringify(frame)} of "${key}"`);
@@ -180,5 +215,5 @@ export function createDraw(screen) {
     lay.list.sort((a, b) => ((a._item && a._item.depth) ?? 0) - ((b._item && b._item.depth) ?? 0));
   }
 
-  return {rect, box, image, sprite, lightmap, drawn};
+  return {rect, box, image, sprite, lightmap, lightfield, drawn};
 }

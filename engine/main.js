@@ -296,6 +296,10 @@ export async function start() {
       const p = engine.map.toScreen(s.x * T + bx, s.y * T + by);
       return [[p.x, p.y, bw, bh]];
     },
+    // the current map's top-left on the screen, its id and size in pixels, and where Rowan is drawn (a moving light, the crypt)
+    mapOrigin: () => (engine.map.current() ? engine.map.toScreen(0, 0) : null),
+    mapSize: () => { const m = engine.map.current(); return m ? { id: m.id, w: m.w * m.tile, h: m.h * m.tile } : null; },
+    heroAt: () => { const p = engine.actors && engine.actors.pixelOf(engine.content.cast.hero.id); return p ? engine.map.toScreen(p.x, p.y) : null; },
     // the current map's area on the screen, cut to the screen: [x, y, w, h], or null with no map (design storm-light: a strike
     // `at` a spot lights the room, not the black around a small room)
     mapArea: () => {
