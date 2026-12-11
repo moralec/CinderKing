@@ -483,6 +483,11 @@ export function createBattle(engine) {
     activeFlag = true;
     arenaView = null;
     winNow = () => engine.arena.winNow();
+    // the fight's tune (11 Dec, the author: "your recommended tune"): audio.json `battle`, while the arena is open; the place's tune
+    // after (asking for the tune that plays carries it on, docs/designs/music)
+    const AU = engine.audio, tune = content.audio && content.audio.battle;
+    const before = tune && AU && AU.playing ? AU.playing().music : null;
+    if (tune && AU) AU.music(tune);
     const result = await engine.arena.open({ foeId, foe, hero: heroNums, dice, boss: !!opts.boss, backdrop: opts.backdrop });
     arenaView = engine.arena.view();
     resultValue = result;
@@ -493,6 +498,7 @@ export function createBattle(engine) {
     const shown = result === 'won' && engine.arena.reward ? await engine.arena.reward(end.gains) : false;
     engine.arena.close();
     activeFlag = false;
+    if (tune && AU) AU.music(before);
     winNow = null;
     if (shown && engine.fx && engine.fx.isBlack()) await engine.fx.fade('in');
     const r = await finish(engine, result, shown ? null : end.gains);
