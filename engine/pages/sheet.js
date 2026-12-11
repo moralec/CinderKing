@@ -165,27 +165,21 @@ export async function openSheet(engine) {
     : tpl(T.strip, { level: hero.level, left: next - hero.xp, next: hero.level + 1 });
   g.add(label(engine, L.lines[0], stripText));
 
-  // 9. The line cursor: an outline round the chosen line.
+  // 9. The line cursor: the menus' arrow before the chosen line.
   function lineBox(key) {
-    const C = L.cursor;
-    const order = L.abilities.order;
-    const row = 11;
-    if (key === 'hp') return [L.hp.label[0], L.hp.label[1], C.hp_w, row];
-    const j = order.indexOf(key);
-    if (j >= 0) return [L.abilities.x, L.abilities.y + j * L.abilities.gap, C.ability_w, row];
+    if (key === 'hp') return L.hp.label;
+    const j = L.abilities.order.indexOf(key);
+    if (j >= 0) return [L.abilities.x, L.abilities.y + j * L.abilities.gap];
     const k = L.right.order.indexOf(key);
-    return [L.right.x, L.right.y + k * L.right.gap, C.right_w, row];
+    return [L.right.x, L.right.y + k * L.right.gap];
   }
   function drawCursor() {
+    // The text arrow, as every list and menu uses (layouts.parts.cursor; the author, 11 Dec: "be consistent with the way we select
+    // text (arrow). Red box is to select objects").
     if (cursorG) cursorG.destroy();
     cursorG = group();
-    const [x0, y0, w0, h0] = lineBox(LINES[at]);
-    const [px, py] = L.cursor.pad;
-    const x = x0 - px, y = y0 - py, w = w0 + 2 * px, h = h0 + py;
-    const ink = parseInt(L.cursor.ink.slice(1), 16);
-    for (const [rx, ry, rw, rh] of [[x, y, w, 1], [x, y + h - 1, w, 1], [x, y, 1, h], [x + w - 1, y, 1, h]]) {
-      cursorG.add(engine.draw.rect('page', rx, ry, rw, rh, ink, 1));
-    }
+    const [x, y] = lineBox(LINES[at]);
+    cursorG.add(label(engine, [x - L.cursor.gap, y], parts.cursor));
   }
   drawCursor();
 

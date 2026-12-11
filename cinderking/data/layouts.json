@@ -1389,7 +1389,7 @@
    "ink": "#e0b030"
   },
   "abilities": {
-   "x": 14,
+   "x": 22,
    "y": 100,
    "gap": 11,
    "order": [
@@ -1424,15 +1424,8 @@
    ]
   ],
   "cursor": {
-   "//": "the line cursor (11 Dec): an outline round the line, its width from the column",
-   "ink": "#c03828",
-   "pad": [
-    3,
-    2
-   ],
-   "ability_w": 100,
-   "right_w": 150,
-   "hp_w": 160
+   "//": "the line cursor (11 Dec): the menus' arrow (parts.cursor), `gap` pixels left of the line",
+   "gap": 9
   }
  },
  "gear": {

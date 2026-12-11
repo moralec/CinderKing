@@ -54,7 +54,7 @@ And it is never rung from the last stroke back to the first. The old priests wro
 
 ## 4. The Bell Itself
 
-![rites-mark](../../cinderking/assets/books/rites-mark.png)
+![rites-bell-ropes](../../cinderking/assets/books/rites-bell-ropes.png)
 
 The bell came from Thornreach with the dead. Who cast it is not known, and the first keepers did not write it down.
 

@@ -632,6 +632,13 @@
    "f": "story/quests.json, sheet journal"
   },
   {
+   "id": "W13",
+   "t": "Every mission speaks while under way",
+   "d": "For each quest stage between giving and hand-in, the giver (and the people where it happens) has a line about it; their usual answers stay.",
+   "f": "story/drafts/TALKS.md, CH<N>-TALKS.md; memory mission-follow-ons",
+   "why": "Maren had nothing to say about the crypt once she sent Rowan there (play-test, 11 Dec)."
+  },
+  {
    "id": "W6",
    "t": "Closed roads, locked doors, chapter end",
    "d": "A line for every gate from B2 and B9.",
