@@ -165,8 +165,8 @@
    "Landed with data switches by hand; sprints/v2-superseded.txt kept (30 Nov)."
   ],
   "C6": [
-   "open",
-   "PROVENANCE's 'every line of code local' claim still unreworded (BACKLOG: 18 of 49 engine commits by Claude sessions)."
+   "late",
+   "PROVENANCE reworded 11 Dec (1de7791): 'almost all' code local, each cloud change listed; direct engine changes since carry an OK and a row."
   ],
   "D1": [
    "late",
@@ -361,8 +361,8 @@
    "Loops cut and levelled, listening page 2-4 Dec; sounds checked by spectrogram before."
   ],
   "S4": [
-   "part",
-   "17/17 tunes in music CREDITS.md, voice CREDITS.md; root CREDITS.md lacks music, voices, DCSS."
+   "late",
+   "Root CREDITS.md lists the music and the generated pictures and voices (ad289e4, 11 Dec)."
   ],
   "K1": [
    "done",
@@ -389,8 +389,8 @@
    "No register kept; Hollis and heather stand-ins replaced 10 Dec, no STAND-IN rows left in PROVENANCE; kind icons slipped."
   ],
   "K7": [
-   "part",
-   "PROVENANCE rows done; CREDITS.md still lists rexUI, Kenney, 'DawnLike once wired in', game/ paths."
+   "late",
+   "CREDITS.md cleaned 11 Dec (ad289e4, approved): the game's name, Phaser's path, old packs gone, music and generated parts listed."
   ],
   "L1": [
    "late",
@@ -417,8 +417,8 @@
    "Ham Thief to 12 HP 29 Nov; second wheat encounter handled 6 Dec."
   ],
   "T1": [
-   "part",
-   "data.placed and data.reachable pass (11 Dec); stale review tests r15, r31, r33-37, r54 wait for an OK to touch engine/test."
+   "late",
+   "Stale review tests brought up to date 11 Dec (1de7791); 58/58 review tests pass, data check good."
   ],
   "T2": [
    "done",

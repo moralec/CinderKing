@@ -61,8 +61,8 @@
    "Assumed level 2, 600 XP; measured level 1, 266 XP; bosses retuned (5 Dec). Scores checked 11 Dec: the standard set plus human."
   ],
   "A2": [
-   "open",
-   "No band set before the chapter; the plan reaches level 3, about 2,300 XP."
+   "late",
+   "Band set by the author 11 Dec (G2: level 1->3, about 2,300 XP); the chapter ends at level 4 within a few XP (L1)."
   ],
   "A3": [
    "done",
@@ -153,8 +153,8 @@
    "Landed and switched on; known failures listed."
   ],
   "C6": [
-   "open",
-   "PROVENANCE's 'all code local' line still to be reworded."
+   "late",
+   "PROVENANCE reworded 11 Dec (1de7791): 'almost all' code local, each cloud change listed; direct engine changes since carry an OK and a row."
   ],
   "D1": [
    "done",
@@ -229,8 +229,8 @@
    "Walk sheets done; Hollis's sitting pose open."
   ],
   "E4": [
-   "part",
-   "cast.json done; mood coverage never checked."
+   "done",
+   "11 Dec: every mood a line asks for has a face, and every listed mood has its picture (a check over the packs and cast.json)."
   ],
   "E5": [
    "late",
@@ -281,8 +281,8 @@
    "Mabel's store fixed 5 Dec; mace and handaxe 11 Dec."
   ],
   "I5": [
-   "open",
-   "Books 9-10 still drafts; 25 woodcuts made; the shelf not wired."
+   "late",
+   "Book 10 (the keepers' rite book) written, illustrated and on Tobin's shelf 11 Dec; Book 9 set aside for the ledger line."
   ],
   "I6": [
    "late",
@@ -365,12 +365,12 @@
    "tests/saves-1/C1-boss.json."
   ],
   "K6": [
-   "skip",
-   "No register was made; borrowed icons slipped through."
+   "late",
+   "11 Dec: register checked; the one stand-in left is the arena backdrops cut from the maps (F6). The acolytes' stand-in face was replaced."
   ],
   "K7": [
-   "part",
-   "PROVENANCE rows done; CREDITS.md still lists Phaser and the old packs."
+   "late",
+   "CREDITS.md cleaned 11 Dec (ad289e4, approved): the game's name, Phaser's path, old packs gone, music and generated parts listed."
   ],
   "L1": [
    "late",
@@ -457,16 +457,16 @@
    "Tale 4, the stone knight, chapel and tomb lore in play; LORE.md corrected about the bell 10 Dec."
   ],
   "A12": [
-   "open",
-   "No earlier book is linked in play by design (Orwyn's library pays off from Chapter 2); Books 9-10 still drafts and not on the shelf."
+   "part",
+   "Book 10 links the rite to the bell; earlier books link from Chapter 2 (Orwyn's library)."
   ],
   "W11": [
    "done",
    "Tobin's sermon, Tale 4, nine pages (5 Dec)."
   ],
   "W12": [
-   "open",
-   "After-reading thoughts wait for Books 9-10."
+   "late",
+   "Book 10's after-reading thought is in play (after-book-rites-of-the-night-of-ash)."
   ],
   "Z6": [
    "late",
