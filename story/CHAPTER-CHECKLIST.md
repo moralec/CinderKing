@@ -38,6 +38,9 @@ Where Rowan stands, what the chapter must give him, what he will find out.
 | **A6** Nodes and leads | Places, people and events, and which clue points where: two or three open leads, not one corridor. | [ ] Never done: A straight line of beats; not mapped as nodes. |
 | **A7** The world painting read first | Each place's cell and its eight neighbours; roads meet at the same edge and row. *Why: Thornwood's first plan ignored the approved world painting and was redone at 64 x 44 (5 Dec).* | [x] Done late: The world painting was found after plan v1; Thornwood repainted at 64 x 44 (5 Dec). |
 | **A8** Lore ledger per place | Every fact about the place from all the books and lore files, clashes fixed first. *Why: Clashes between books found on 5 Dec (the moonpetal, the bell).* | [x] Done: Thornwood lore ledger, 62 blocks (5 Dec); clashes fixed. |
+| **A10** Threads: what this chapter pays off and plants (ok) | From the straw man's threads table: each payoff points to where it was planted (a person, an object, a book Rowan read); each new plant has a planned payoff in a later chapter. | [x] Done: Planned in the straw man (the bell, Hollis's line, the Brindlemere Rolls, his mother's grave, Pella's ash-ring crate) and all found in the game data (11 Dec check). |
+| **A11** Lore to discover (ok) | The chapter's new lore pieces: what, told by whom or what (a person, a book, a carving, a grave), never the whole truth; checked against LORE.md so nothing contradicts or reveals too early. *Why: LORE.md was wrong about the bell, found 10 Dec.* | [x] Done late: Tale 4, the stone knight, chapel and tomb lore in play; LORE.md corrected about the bell 10 Dec. |
+| **A12** Books that connect (ok) | Which earlier books pay off here (Orwyn's library), which new books appear and where they sit; each link has a line in play (a look, a talk, Rowan's thought) so a reader of the book is rewarded. | [ ] Open: No earlier book is linked in play by design (Orwyn's library pays off from Chapter 2); Books 9-10 still drafts and not on the shelf. |
 | **A9** Per-chapter files copied from the last chapter | Follow-ups file, sheet settings (thoughts), stand-in register, step list: diff against the last chapter. *Why: No FOLLOW-UPS-CH1.md and no thoughts setting: replies repeated and thoughts went to the wrong box (9 Dec).* | [x] Done late: FOLLOW-UPS-CH1.md and the thoughts setting added 9 Dec. |
 
 ## B. The beat sheet
@@ -146,6 +149,8 @@ Script, talks, looks, journal and the cover, under the house rules.
 | **W5** Journal paragraphs | One updating paragraph per quest state. | [ ] Open: Still 'I found …' for Hale's charm, the three badges and the crypt key. |
 | **W6** Closed roads, locked doors, chapter end | A line for every gate from B2 and B9. | [x] Done: Five closed roads approved 5 Dec. |
 | **W7** The village moves on | New lines for returning people and places. | [x] Done: Maren, Orwyn, Pella, Mabel, Hollis. |
+| **W11** Tales and sermons told in the world (ok) | Lore spoken by someone inside the world, paged and in their voice. | [x] Done: Tobin's sermon, Tale 4, nine pages (5 Dec). |
+| **W12** Lore and book links in the words | Looks, talks and thoughts that recall earlier books and chapters; after-reading thoughts for new books; every link from A10-A12 is in a line the player can find. | [ ] Open: After-reading thoughts wait for Books 9-10. |
 | **W8** Cover line and chronicle (ok) | Second person, true to what the player will see. | [x] Done late: Rewritten 10 Dec (option B) after three lines disagreed with play. |
 | **W9** House-rules and fit check | Compiler checks, every line in every quest state it can show in. *Why: After-search lines asked for keys already used (30 Nov).* | [x] Done: Compiler checks; 23 thoughts, none instructs. |
 | **W10** Gate B (ok) | The author reads every new line on the story-tree page. *Why: Chapter 1's words gate passed unsupervised; the new-text list is still unread.* | [ ] Open: Passed unsupervised; the new-text list has no sign-off. |
@@ -224,6 +229,7 @@ The chapter joined to the next, the records complete, pushed on the go.
 | **Z2** Records | Backlog from this checklist, logs, memory. | [ ] Partly: BACKLOG rewritten by hand 10 Dec; it calls the icons done. |
 | **Z3** Commit at each gate, push on the go (ok) | Small commits, never one big one at the end. *Why: Chapter 1 was committed three days late in one commit (8 Dec).* | [x] Done late: One big commit 8 Dec (11f6486); later commits not pushed. |
 | **Z4** Next chapter's start written | Rowan's end state from a kept save becomes the next chapter's A1. | [ ] Open |
+| **Z6** Lore records updated | LORE.md, COMPENDIUM.md, the threads table and OPEN-QUESTIONS.md updated with what the chapter revealed; clashes fixed in the books. | [ ] Open: Only the bell fix (10 Dec); COMPENDIUM and the threads table not updated for Chapter 1. |
 | **Z5** Gate D (ok) | The author closes the chapter. | [ ] Open |
 
 **Gate D: the author closes the chapter**

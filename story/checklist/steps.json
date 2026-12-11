@@ -1,146 +1,871 @@
 {
-  "title": "Building a chapter: the checklist",
-  "note": "One list, in order, for every chapter. Built 11 Dec from the logs of the Prologue (24 Nov-10 Dec) and Chapter 1 (4-11 Dec), docs/CHAPTER-PROCESS.md v2 and story/CAMPAIGN-RECIPE.md. ok = the author signs off; $ = paid generation, price shown first. 'why' is the lesson from the logs that put the step here.",
-  "stages": [
-    {"id": "G", "title": "Game-wide, before any chapter", "blurb": "Settled once for the whole game; each chapter checks they still hold."},
-    {"id": "A", "title": "The frame", "blurb": "Where Rowan stands, what the chapter must give him, what he will find out."},
-    {"id": "B", "title": "The beat sheet", "blurb": "The chapter on one page, with every place, person, foe, item and change listed.", "gate": "Gate A: the author locks the order"},
-    {"id": "C", "title": "Engine and systems", "blurb": "Anything the engine can't do yet goes out first: it takes longest."},
-    {"id": "D", "title": "World: maps and rooms", "blurb": "Every map and room painted, marked, checked and walked."},
-    {"id": "E", "title": "Cast: people", "blurb": "Faces, walk sheets, poses and voices for everyone in the beat sheet."},
-    {"id": "F", "title": "Foes", "blurb": "Chosen by budget, named, drawn for the map and the arena."},
-    {"id": "I", "title": "Items and books", "blurb": "Every item its own picture and story; books approved before their pictures."},
-    {"id": "W", "title": "Words", "blurb": "Script, talks, looks, journal and the cover, under the house rules.", "gate": "Gate B: the author has read every new line"},
-    {"id": "S", "title": "Sound", "blurb": "Music by kind of place, story sounds, battle sounds, credits."},
-    {"id": "K", "title": "Assemble", "blurb": "The sheet compiled into the chapter's pack and checked."},
-    {"id": "L", "title": "Balance", "blurb": "XP, fights, healing and gold against the campaign recipe."},
-    {"id": "T", "title": "Test", "blurb": "Automatic checks and a keys-only play-through, before the author plays."},
-    {"id": "P", "title": "The author plays", "blurb": "On the PC, the phone and the handheld; every note goes back through its step.", "gate": "Gate C: no stand-ins, the play-through passes, the author has played"},
-    {"id": "Z", "title": "Close", "blurb": "The chapter joined to the next, the records complete, pushed on the go.", "gate": "Gate D: the author closes the chapter"}
-  ],
-  "steps": [
-    {"id": "G1", "t": "Saga outline and open questions current", "d": "The chapter's row in the straw man still fits; questions it depends on are answered or not blocking.", "f": "story/SAGA-STRAWMAN.md, story/CHAPTERS.md, story/OPEN-QUESTIONS.md", "ok": true},
-    {"id": "G2", "t": "Level band set for every chapter", "d": "Start and end level per chapter (the campaign recipe, Step 1).", "f": "story/CAMPAIGN-RECIPE.md", "ok": true, "why": "The XP and wealth budget was only drafted on 11 Dec, after two parts were built."},
-    {"id": "G3", "t": "The hero's look locked", "d": "One Rowan on the map, in menus, in portraits and in the arena, at the agreed size.", "f": "art/characters/, cinderking/assets/people/", "ok": true, "why": "Rowan was redone about eight times; Gemini sheets slipped into the game on 27 Nov."},
-    {"id": "G4", "t": "Size rule: people and buildings against the hero", "d": "The scale every map, room and sprite is made to.", "f": "memory small-rooms, map-size-and-roads", "ok": true, "why": "The size rule came after the maps; Thornwood and the castle went back to design."},
-    {"id": "G5", "t": "Art method fixed on a pilot", "d": "One model call per piece from the original, never chained edits; maps and rooms painted whole.", "f": "art/machine/paint_area.py, paint_room.py; memory art-pipeline", "why": "Brindlemere was redone about eight ways between 24 and 27 Nov."},
-    {"id": "G6", "t": "Battle look and feel approved on the device", "d": "The fight system settled before any chapter is balanced or tested.", "f": "docs/designs/action-battle/, cinderking/data/battle.json", "ok": true, "why": "Menu fights became the arena and the dice tray after Chapter 1 was 'done' (6-11 Dec): about 30 cards and a rebalance."},
-    {"id": "G7", "t": "Controls mapped on the device", "d": "Buttons read on the handheld and set in the engine.", "f": "engine/config.js PAD", "ok": true, "why": "Run moved from B to Y, the map to X (8 Dec)."},
-    {"id": "G8", "t": "House rules for words", "d": "Two paragraphs a page, no line twice, thoughts never instruct, no key hints, replies once, game messages never say 'I', a line with no speaker is Rowan's, journal one paragraph per quest state, every text fits its box.", "f": "memory no-repeated-lines, tips-and-help, talk-layout, journal-paragraph", "why": "76 narration lines rewritten (29 Nov); item stories trimmed (30 Nov)."},
-    {"id": "G9", "t": "Music and sound rules", "d": "Music chosen by kind of place; no ambient loops; recorded, open-licence sounds.", "f": "story/music.json, memory sound-and-voices", "why": "Per-place music picks were replaced by kinds (9 Dec); five ambient loops were made and deleted (5 Dec)."},
-    {"id": "G10", "t": "Money and item rules", "d": "Gold rounding, sub-1 gp prices, story items quest:true, item prices by rarity, one-handed weapons only.", "f": "cinderking/data/srd/rules.json, shops.json, engine/test/data-check.mjs", "why": "Defeat could take the brass key (27 Nov); the quarterstaff and the shortbow had no fight frames (11 Dec)."},
-    {"id": "G11", "t": "Rule sweep", "d": "When a rule changes, every finished chapter is swept for it the same day.", "f": "docs/BACKLOG.md", "why": "The 9 Dec journal rule was never applied to Chapter 1."},
-
-    {"id": "A1", "t": "Rowan's start, measured", "d": "Level, XP, HP, gear, gold and potions from a kept save at the end of the last chapter, not estimated.", "f": "tests/saves*/, story/CAMPAIGN-RECIPE.md Step 5", "why": "Balance assumed level 2 and 600 XP; he arrives at level 1 with 266 (5 Dec)."},
-    {"id": "A2", "t": "The chapter's level band and XP to earn", "d": "End level's XP minus his XP now.", "f": "story/CAMPAIGN-RECIPE.md Step 1", "ok": true},
-    {"id": "A3", "t": "Motivation, strong start, two endings", "d": "Why Rowan goes; something happens on arrival; at least two possible outcomes, even small.", "f": "story/CHAPTER-N-PLAN.md"},
-    {"id": "A4", "t": "Connections", "d": "A new place, new people, one thing from an earlier chapter, one new piece of lore told from inside the world.", "f": "story/SAGA-STRAWMAN.md (the rule)"},
-    {"id": "A5", "t": "Ten secrets and clues", "d": "About ten things to find; each one the story needs has three clues in three places.", "f": "story/CHAPTER-N-PLAN.md"},
-    {"id": "A6", "t": "Nodes and leads", "d": "Places, people and events, and which clue points where: two or three open leads, not one corridor.", "f": "story/CHAPTER-N-PLAN.md"},
-    {"id": "A7", "t": "The world painting read first", "d": "Each place's cell and its eight neighbours; roads meet at the same edge and row.", "f": "board/designs/world-roads/ref/, story/WORLD-ROADS.md, memory world-inspiration", "why": "Thornwood's first plan ignored the approved world painting and was redone at 64 x 44 (5 Dec)."},
-    {"id": "A8", "t": "Lore ledger per place", "d": "Every fact about the place from all the books and lore files, clashes fixed first.", "f": "story/LORE.md, TALES.md, COMPENDIUM.md, BOOKS.md; story/MAP-RECIPE.md", "why": "Clashes between books found on 5 Dec (the moonpetal, the bell)."},
-    {"id": "A9", "t": "Per-chapter files copied from the last chapter", "d": "Follow-ups file, sheet settings (thoughts), stand-in register, step list: diff against the last chapter.", "f": "story/drafts/FOLLOW-UPS-*.md, story/sheets/N.json", "why": "No FOLLOW-UPS-CH1.md and no thoughts setting: replies repeated and thoughts went to the wrong box (9 Dec)."},
-
-    {"id": "B1", "t": "The beat sheet", "d": "Scenes in order: place, people, what happens, the flag it sets.", "f": "story/CHAPTER-N-PLAN.md Layer 1", "ok": true},
-    {"id": "B2", "t": "Every place, every door", "d": "Each door leads to a room or has its locked line.", "f": "story/CHAPTER-N-PLAN.md", "why": "Doors that led nowhere were found in play (9-10 Dec)."},
-    {"id": "B3", "t": "Every person, with moods and poses", "d": "New or returning; the moods their lines use; any pose (sit, kneel).", "f": "story/CHAPTER-N-PLAN.md"},
-    {"id": "B4", "t": "Every foe and fight", "d": "Which foe, where, wandering or named, alone or a group, the boss.", "f": "story/CHAPTER-N-PLAN.md"},
-    {"id": "B5", "t": "Every item and keepsake in words", "d": "What it looks like, so its picture can be checked against the words.", "f": "story/CHAPTER-N-PLAN.md"},
-    {"id": "B6", "t": "What changes in the world", "d": "Each change (a shield back on its hook, a gate open) becomes a state picture or a placement with a condition.", "f": "story/CHAPTER-N-PLAN.md", "why": "Orwyn's shield hung on the wall before its quest; the gate rails stayed on the over layer (10 Dec)."},
-    {"id": "B7", "t": "Music and sound per place", "d": "Kind of place for each map; the cover's tune; one-off story sounds.", "f": "story/music.json"},
-    {"id": "B8", "t": "Where the cover plays", "d": "On entering a place, not on a talk.", "f": "story/sheets/N.json cover", "why": "The Chapter 1 cover moved twice (30 Nov, 10 Dec)."},
-    {"id": "B9", "t": "Honest ends", "d": "Every exit to unbuilt content has a gate and a line.", "f": "story/sheets/N.json gates", "why": "The east road opened onto a map that did not exist: a crash at the Prologue's end (28 Nov)."},
-    {"id": "B10", "t": "Gate A", "d": "The author locks the order.", "ok": true},
-
-    {"id": "C1", "t": "Every beat against the engine", "d": "'Already there' or a card; know the engine's limits (placement, win after a story battle).", "f": "story/CHAPTER-N-PLAN.md Layer 2", "why": "The Gravecaller's loot had to become a gift: things are placed only on entering a map (5 Dec)."},
-    {"id": "C2", "t": "Mock-up for any new feel", "d": "A playable page at game size, approved before the design.", "f": "claude.ai artifacts", "ok": true},
-    {"id": "C3", "t": "Design record for a new system", "d": "Draft, fresh review, record, approval.", "f": "docs/designs/, docs/design-records/", "ok": true},
-    {"id": "C4", "t": "Cards written and queued early", "d": "One behaviour per step, a failing-then-passing test each; no step touches data/ or another card's plans.", "f": "sprints/cards/, memory runner-build-engine-only", "why": "A card's build overwrote game.json (8 Dec)."},
-    {"id": "C5", "t": "Landed, switched on, suite run", "d": "After landing: data switch, superseded tests, suite.", "f": "sprints/v2-superseded.txt"},
-    {"id": "C6", "t": "Direct engine changes only with an OK", "d": "A hand fix needs the author's OK and a PROVENANCE row.", "f": "PROVENANCE.md", "ok": true, "why": "18 of 49 engine commits were Claude's, not cards (to 10 Dec)."},
-
-    {"id": "D1", "t": "Map briefs", "d": "Size (outdoor 64 x 44), contents, style picture, matched edges.", "f": "story/CHAPTER-N-PLAN.md Layer 3, story/MAP-RECIPE.md", "ok": true},
-    {"id": "D2", "t": "Block plan", "d": "Drawn beside the world cell.", "f": "art/machine/areas/<id>-plan.json, tools/maps/draw_plan.py", "ok": true},
-    {"id": "D3", "t": "Paint each outdoor map whole", "d": "One call from the plan.", "f": "art/machine/paint_area.py", "ok": true, "cost": true},
-    {"id": "D4", "t": "Paint rooms whole; join dungeon halls", "d": "Rooms with their openings; halls stitched into one map.", "f": "art/machine/paint_room.py, rooms/<id>.json", "cost": true},
-    {"id": "D5", "t": "Dungeon in five beats, with loops and havens", "d": "Guardian, puzzle or talk, setback, climax, reward; a loop and a shortcut back; a haven before the boss.", "f": "story/CAMPAIGN-RECIPE.md"},
-    {"id": "D6", "t": "Fantastic features and Easter eggs", "d": "One to three things to see per key room; clone edits.", "f": "tools/maps/clone_edit.py"},
-    {"id": "D7", "t": "Painting checked against the plan", "d": "Item by item, at game scale.", "f": "story/MAP-RECIPE.md", "ok": true, "why": "A washing line looked like a hanged body at game scale (27 Nov)."},
-    {"id": "D8", "t": "Mark walk grid, doors, stairs, spots, zones", "d": "From the painting, with encounter zones and blocks.", "f": "art/machine/mark_room.py, tools/maps/places/"},
-    {"id": "D9", "t": "Over layer", "d": "Roofs, crowns and signs over Rowan; nothing hides him or a find.", "f": "tools/maps/treemask.py, signmask.py", "why": "Reeds over Rowan, a shield under reeds (27 Nov); overlays wrong in the 5 Dec video."},
-    {"id": "D10", "t": "Reach and placement checks", "d": "Every walkable square reachable, everything placed on a walkable square.", "f": "tools/maps/reach_check.py N; tests data.reachable, data.placed", "why": "The lodge shelf and cot were shut in (5 Dec); 225 squares opened by hand (9 Dec)."},
-    {"id": "D11", "t": "Door audit and look-square audit", "d": "Every door opens or says why; every look solid or open on purpose.", "f": "maps + sheet", "why": "Four doors to nowhere and the wheat look on 44,9 (10 Dec)."},
-    {"id": "D12", "t": "State pictures painted and placed", "d": "Before and after of each change in B6, shown with a condition.", "f": "cinderking/assets/patches, sheet things show/when"},
-    {"id": "D13", "t": "Export and install", "d": ".tmj files, game.json, exits on neighbour maps, lights and tints, animals.", "f": "tools/maps/export_tmj.py, add_spots.py, data/overlays.json, animals.json"},
-    {"id": "D14", "t": "The author walks the maps", "d": "Walk-map page and a short video of each map.", "f": "tools/maps/walkmap_build.py, :9988/walk-map/", "ok": true},
-    {"id": "D15", "t": "Maps gate", "d": "One in-game screenshot of each map, approved.", "f": "board/designs/", "ok": true},
-
-    {"id": "E1", "t": "Art list priced and approved", "d": "Every picture the chapter needs, its source and price, approved before the words are final.", "f": "story/CHAPTER-N-ART.md", "ok": true, "cost": true, "why": "Chapter 1's price list was never approved, so stand-ins lasted to the last day (5-10 Dec)."},
-    {"id": "E2", "t": "Faces in every mood", "d": "64 x 64 portraits, one per mood the words use.", "f": "art/characters/nbpeople.py", "ok": true, "cost": true},
-    {"id": "E3", "t": "Walk sheets and poses", "d": "Four directions; sit or kneel where the words ask.", "f": "nbpeople.py, cut48.py", "ok": true, "cost": true},
-    {"id": "E4", "t": "Cast entries and mood coverage", "d": "cast.json; every mood a line asks for exists.", "f": "cinderking/data/cast.json"},
-    {"id": "E5", "t": "Voices", "d": "A voice per person from a page of takes; snippet files; a listening check.", "f": "tools/voice/make.py, assets/voice", "ok": true},
-    {"id": "E6", "t": "Cast page approved", "d": "All the chapter's people and items on one page.", "f": "claude.ai artifact", "ok": true},
-
-    {"id": "F1", "t": "Foes chosen by budget", "d": "Wandering under Low, named Moderate, boss High for Rowan's level there; the one-on-one guide.", "f": "story/CAMPAIGN-RECIPE.md Step 2", "ok": true},
-    {"id": "F2", "t": "Named SRD variants", "d": "The chapter's names and looks; any change to SRD stats written with why.", "f": "cinderking/data/srd/monsters.json"},
-    {"id": "F3", "t": "Battle portrait and map sprite", "d": "For each foe, and any scene-only figures.", "f": "cinderking/assets/foes/"},
-    {"id": "F4", "t": "Arena strip, shadow, attack shape", "d": "Walk, wind-up, lunge, recoil at Rowan's proportions; keyed clean.", "f": "art/arenas/frames/, cinderking/assets/foes/arena", "ok": true, "cost": true, "why": "A rat seemed to hover: a shared shadow (28 Nov)."},
-    {"id": "F5", "t": "Arena numbers and dice", "d": "From the SRD stats; dice colour by kind.", "f": "cinderking/data/battle.json, tools/arena/stats.mjs"},
-    {"id": "F6", "t": "Arena backdrop per zone", "d": "Sky, a silhouette, ground.", "f": "art/arenas/make_simple.py, backdrops.json", "ok": true},
-
-    {"id": "I1", "t": "Item data and stories", "d": "Kind, flags, story within 6 rows of 36; story items quest:true.", "f": "story/drafts/ITEM-STORIES.md, tools/story/item_stories.py"},
-    {"id": "I2", "t": "Every item its own icon", "d": "Checked against B5's words; no borrowed picture.", "f": "cinderking/assets/ui/, keepsakes/", "ok": true, "why": "Five missing icons broke boot (27 Nov); Chapter 1 still borrows five icons."},
-    {"id": "I3", "t": "Loot and containers", "d": "Finds, stashes, bone piles with their sounds.", "f": "sheet cellar finds"},
-    {"id": "I4", "t": "Shop stock and prices", "d": "By rarity; every weapon sold has fight frames; returning shopkeepers still sell.", "f": "cinderking/data/shops.json", "ok": true, "why": "Mabel's after-chapter talk replaced her store (5 Dec)."},
-    {"id": "I5", "t": "Books: words, then pictures, then the shelf", "d": "Text approved, woodcuts, wired to a shelf.", "f": "story/drafts/BOOK-N/, tools/story/bookdraft.py", "ok": true, "cost": true, "why": "Books 9-10 got 25 pictures before their text was approved, and are still not in the game."},
-    {"id": "I6", "t": "Keepsakes and side-quest tokens", "d": "Words, icon, where found.", "f": "story/drafts/KEEPSAKES.md"},
-
-    {"id": "W1", "t": "The script", "d": "Every scene, the boss's words, the end.", "f": "story/CHAPTER-N-SCRIPT.md"},
-    {"id": "W2", "t": "Talks and follow-ups", "d": "Chained topics, look-then-ask, replies once.", "f": "story/drafts/, FOLLOW-UPS-N.md"},
-    {"id": "W3", "t": "Looks, signs, containers", "d": "Lines for every look, signs that change with the story.", "f": "story/drafts/CHN-LOOKS.md"},
-    {"id": "W4", "t": "Thoughts, help lines, spoken snippets", "d": "On entering places; 'Rowan, a hand?'; one-or-two-word greetings.", "f": "story/drafts/SPOKEN-N.md"},
-    {"id": "W5", "t": "Journal paragraphs", "d": "One updating paragraph per quest state.", "f": "story/quests.json, sheet journal"},
-    {"id": "W6", "t": "Closed roads, locked doors, chapter end", "d": "A line for every gate from B2 and B9.", "f": "sheet gates"},
-    {"id": "W7", "t": "The village moves on", "d": "New lines for returning people and places.", "f": "story/drafts/CHN-TALKS.md"},
-    {"id": "W8", "t": "Cover line and chronicle", "d": "Second person, true to what the player will see.", "f": "cinderking/data/covers.json, story/CHAPTERS.md", "ok": true},
-    {"id": "W9", "t": "House-rules and fit check", "d": "Compiler checks, every line in every quest state it can show in.", "f": "tools/story compiler", "why": "After-search lines asked for keys already used (30 Nov)."},
-    {"id": "W10", "t": "Gate B", "d": "The author reads every new line on the story-tree page.", "f": "data/story/story-tree-N.html", "ok": true, "why": "Chapter 1's words gate passed unsupervised; the new-text list is still unread."},
-
-    {"id": "S1", "t": "Music placed", "d": "Each map's kind; the cover's tune.", "f": "story/music.json, sheet staging", "ok": true},
-    {"id": "S2", "t": "Story and battle sounds", "d": "One-off story sounds; arena sounds recorded, open-licence.", "f": "tools/sfx/, cinderking/assets/sfx", "ok": true, "why": "The arena sounds were judged 'too arcade' (10 Dec)."},
-    {"id": "S3", "t": "Loudness and listening page", "d": "About -14.5 LUFS, one-minute loops; the author hears them.", "f": "ffmpeg; claude.ai artifact", "ok": true, "why": "No sound effect had ever loaded, and nobody had heard them (2-4 Dec)."},
-    {"id": "S4", "t": "Sound list, load test, credits", "d": "audio.json, every file loads, credits for every third-party file.", "f": "data/audio.json, assets/music/CREDITS.md, texts.json", "why": "Music credits forgotten: a suite failure (6 Dec)."},
-
-    {"id": "K1", "t": "The sheet and the pack", "d": "Quests, flags, triggers, gates, scenes, begins.", "f": "story/sheets/N.json, story/quests.json, story/flags.json"},
-    {"id": "K2", "t": "Encounter tables", "d": "Map, zone, rate, weighted foes, backdrop.", "f": "sheet encounters", "ok": true},
-    {"id": "K3", "t": "Compile and install", "d": "Compile to scratch with 0 errors; install only between runs.", "f": "tools/story compiler, emit-engine-report.md", "why": "A compile with --out wrote stray files into the data (5 Dec)."},
-    {"id": "K4", "t": "Data check and earlier packs", "d": "Strict data check; earlier chapters' gates and shopkeepers still right.", "f": "engine/test/data-check.mjs"},
-    {"id": "K5", "t": "Kept saves", "d": "Saves at the chapter's start, before the boss and at the end.", "f": "tests/saves-N/"},
-    {"id": "K6", "t": "Stand-in register empty", "d": "Every placeholder had a row; all rows closed.", "f": "story/CHAPTER-N-STANDINS.md", "ok": true, "why": "Stand-ins carried on until the last day in both parts."},
-    {"id": "K7", "t": "Provenance and credits", "d": "A row for every made or installed piece; credits for third parties.", "f": "PROVENANCE.md, CREDITS.md"},
-
-    {"id": "L1", "t": "The XP road", "d": "Fights, looks, talks and quests adding up to the band; his level at each named fight and the boss.", "f": "story/CHAPTER-N-PLAN.md Balance", "ok": true},
-    {"id": "L2", "t": "Fights between havens", "d": "About 6-10 wandering fights on the route between havens, one healing draught at least.", "f": "story/CAMPAIGN-RECIPE.md Step 3"},
-    {"id": "L3", "t": "Simulate named fights and the boss", "d": "Full HP and worn down; the boss won 40-85% without potions.", "f": "tools/arena/sim.mjs, core/battle-rules.js"},
-    {"id": "L4", "t": "Loot and gold against the wealth row", "d": "Gold and items to the chapter's end-level row; the boss carries the best find.", "f": "story/CAMPAIGN-RECIPE.md Step 4"},
-    {"id": "L5", "t": "The chapter sheet", "d": "The recipe's Step 5 table filled in.", "f": "story/CAMPAIGN-RECIPE.md Step 5", "ok": true},
-    {"id": "L6", "t": "Retune from the keys play-through", "d": "Losses in T2 go back into the numbers.", "f": "story/CHAPTER-N-PLAN.md"},
-
-    {"id": "T1", "t": "Compiler tests, data tests, full suite", "d": "Green, or failures written down as known.", "f": "tools/story/tests, node tests/run.mjs --v2"},
-    {"id": "T2", "t": "Keys-only play-through", "d": "From the chapter's first talk to its last; earlier chapters still pass.", "f": "tests/chapterN-play.mjs, tests/play.mjs"},
-    {"id": "T3", "t": "Screenshots and a video", "d": "Every cover and long line on screen; a recorded run for the author.", "f": "rec/record.mjs", "why": "The cover line was cut off the screen (9 Dec)."},
-    {"id": "T4", "t": "Browser, phone and saves", "d": "No console errors; touch layout; Save and Continue.", "f": "engine build, CDP"},
-
-    {"id": "P1", "t": "Deploy to the test site and the handheld", "d": "Backups kept, files checked.", "f": "memory rg40xxv-device, netlify-test-site", "ok": true},
-    {"id": "P2", "t": "The author plays", "d": "PC, phone, handheld; notes kept word for word.", "f": "story/PLAY-NOTES-<date>.md", "ok": true},
-    {"id": "P3", "t": "Notes back through their steps", "d": "Each note fixed at its step, then a small-fixes round.", "f": "story/PLAY-NOTES-<date>.md", "why": "The waystation ruin was flagged on 27 Nov and replaced on 9 Dec."},
-    {"id": "P4", "t": "Gate C", "d": "No stand-ins, the play-through passes, the author has played.", "ok": true},
-
-    {"id": "Z1", "t": "Chronicle checked against play", "d": "And joined to the next chapter's flash.", "f": "story/CHAPTERS.md", "ok": true, "why": "Three chronicle lines disagreed with the game (10 Dec)."},
-    {"id": "Z2", "t": "Records", "d": "Backlog from this checklist, logs, memory.", "f": "docs/BACKLOG.md, logs/"},
-    {"id": "Z3", "t": "Commit at each gate, push on the go", "d": "Small commits, never one big one at the end.", "f": "git", "ok": true, "why": "Chapter 1 was committed three days late in one commit (8 Dec)."},
-    {"id": "Z4", "t": "Next chapter's start written", "d": "Rowan's end state from a kept save becomes the next chapter's A1.", "f": "story/CAMPAIGN-RECIPE.md"},
-    {"id": "Z5", "t": "Gate D", "d": "The author closes the chapter.", "ok": true}
-  ]
+ "title": "Building a chapter: the checklist",
+ "note": "One list, in order, for every chapter. Built 11 Dec from the logs of the Prologue (24 Nov-10 Dec) and Chapter 1 (4-11 Dec), docs/CHAPTER-PROCESS.md v2 and story/CAMPAIGN-RECIPE.md. ok = the author signs off; $ = paid generation, price shown first. 'why' is the lesson from the logs that put the step here.",
+ "stages": [
+  {
+   "id": "G",
+   "title": "Game-wide, before any chapter",
+   "blurb": "Settled once for the whole game; each chapter checks they still hold."
+  },
+  {
+   "id": "A",
+   "title": "The frame",
+   "blurb": "Where Rowan stands, what the chapter must give him, what he will find out."
+  },
+  {
+   "id": "B",
+   "title": "The beat sheet",
+   "blurb": "The chapter on one page, with every place, person, foe, item and change listed.",
+   "gate": "Gate A: the author locks the order"
+  },
+  {
+   "id": "C",
+   "title": "Engine and systems",
+   "blurb": "Anything the engine can't do yet goes out first: it takes longest."
+  },
+  {
+   "id": "D",
+   "title": "World: maps and rooms",
+   "blurb": "Every map and room painted, marked, checked and walked."
+  },
+  {
+   "id": "E",
+   "title": "Cast: people",
+   "blurb": "Faces, walk sheets, poses and voices for everyone in the beat sheet."
+  },
+  {
+   "id": "F",
+   "title": "Foes",
+   "blurb": "Chosen by budget, named, drawn for the map and the arena."
+  },
+  {
+   "id": "I",
+   "title": "Items and books",
+   "blurb": "Every item its own picture and story; books approved before their pictures."
+  },
+  {
+   "id": "W",
+   "title": "Words",
+   "blurb": "Script, talks, looks, journal and the cover, under the house rules.",
+   "gate": "Gate B: the author has read every new line"
+  },
+  {
+   "id": "S",
+   "title": "Sound",
+   "blurb": "Music by kind of place, story sounds, battle sounds, credits."
+  },
+  {
+   "id": "K",
+   "title": "Assemble",
+   "blurb": "The sheet compiled into the chapter's pack and checked."
+  },
+  {
+   "id": "L",
+   "title": "Balance",
+   "blurb": "XP, fights, healing and gold against the campaign recipe."
+  },
+  {
+   "id": "T",
+   "title": "Test",
+   "blurb": "Automatic checks and a keys-only play-through, before the author plays."
+  },
+  {
+   "id": "P",
+   "title": "The author plays",
+   "blurb": "On the PC, the phone and the handheld; every note goes back through its step.",
+   "gate": "Gate C: no stand-ins, the play-through passes, the author has played"
+  },
+  {
+   "id": "Z",
+   "title": "Close",
+   "blurb": "The chapter joined to the next, the records complete, pushed on the go.",
+   "gate": "Gate D: the author closes the chapter"
+  }
+ ],
+ "steps": [
+  {
+   "id": "G1",
+   "t": "Saga outline and open questions current",
+   "d": "The chapter's row in the straw man still fits; questions it depends on are answered or not blocking.",
+   "f": "story/SAGA-STRAWMAN.md, story/CHAPTERS.md, story/OPEN-QUESTIONS.md",
+   "ok": true
+  },
+  {
+   "id": "G2",
+   "t": "Level band set for every chapter",
+   "d": "Start and end level per chapter (the campaign recipe, Step 1).",
+   "f": "story/CAMPAIGN-RECIPE.md",
+   "ok": true,
+   "why": "The XP and wealth budget was only drafted on 11 Dec, after two parts were built."
+  },
+  {
+   "id": "G3",
+   "t": "The hero's look locked",
+   "d": "One Rowan on the map, in menus, in portraits and in the arena, at the agreed size.",
+   "f": "art/characters/, cinderking/assets/people/",
+   "ok": true,
+   "why": "Rowan was redone about eight times; Gemini sheets slipped into the game on 27 Nov."
+  },
+  {
+   "id": "G4",
+   "t": "Size rule: people and buildings against the hero",
+   "d": "The scale every map, room and sprite is made to.",
+   "f": "memory small-rooms, map-size-and-roads",
+   "ok": true,
+   "why": "The size rule came after the maps; Thornwood and the castle went back to design."
+  },
+  {
+   "id": "G5",
+   "t": "Art method fixed on a pilot",
+   "d": "One model call per piece from the original, never chained edits; maps and rooms painted whole.",
+   "f": "art/machine/paint_area.py, paint_room.py; memory art-pipeline",
+   "why": "Brindlemere was redone about eight ways between 24 and 27 Nov."
+  },
+  {
+   "id": "G6",
+   "t": "Battle look and feel approved on the device",
+   "d": "The fight system settled before any chapter is balanced or tested.",
+   "f": "docs/designs/action-battle/, cinderking/data/battle.json",
+   "ok": true,
+   "why": "Menu fights became the arena and the dice tray after Chapter 1 was 'done' (6-11 Dec): about 30 cards and a rebalance."
+  },
+  {
+   "id": "G7",
+   "t": "Controls mapped on the device",
+   "d": "Buttons read on the handheld and set in the engine.",
+   "f": "engine/config.js PAD",
+   "ok": true,
+   "why": "Run moved from B to Y, the map to X (8 Dec)."
+  },
+  {
+   "id": "G8",
+   "t": "House rules for words",
+   "d": "Two paragraphs a page, no line twice, thoughts never instruct, no key hints, replies once, game messages never say 'I', a line with no speaker is Rowan's, journal one paragraph per quest state, every text fits its box.",
+   "f": "memory no-repeated-lines, tips-and-help, talk-layout, journal-paragraph",
+   "why": "76 narration lines rewritten (29 Nov); item stories trimmed (30 Nov)."
+  },
+  {
+   "id": "G9",
+   "t": "Music and sound rules",
+   "d": "Music chosen by kind of place; no ambient loops; recorded, open-licence sounds.",
+   "f": "story/music.json, memory sound-and-voices",
+   "why": "Per-place music picks were replaced by kinds (9 Dec); five ambient loops were made and deleted (5 Dec)."
+  },
+  {
+   "id": "G10",
+   "t": "Money and item rules",
+   "d": "Gold rounding, sub-1 gp prices, story items quest:true, item prices by rarity, one-handed weapons only.",
+   "f": "cinderking/data/srd/rules.json, shops.json, engine/test/data-check.mjs",
+   "why": "Defeat could take the brass key (27 Nov); the quarterstaff and the shortbow had no fight frames (11 Dec)."
+  },
+  {
+   "id": "G11",
+   "t": "Rule sweep",
+   "d": "When a rule changes, every finished chapter is swept for it the same day.",
+   "f": "docs/BACKLOG.md",
+   "why": "The 9 Dec journal rule was never applied to Chapter 1."
+  },
+  {
+   "id": "A1",
+   "t": "Rowan's start, measured",
+   "d": "Level, XP, HP, gear, gold and potions from a kept save at the end of the last chapter, not estimated.",
+   "f": "tests/saves*/, story/CAMPAIGN-RECIPE.md Step 5",
+   "why": "Balance assumed level 2 and 600 XP; he arrives at level 1 with 266 (5 Dec)."
+  },
+  {
+   "id": "A2",
+   "t": "The chapter's level band and XP to earn",
+   "d": "End level's XP minus his XP now.",
+   "f": "story/CAMPAIGN-RECIPE.md Step 1",
+   "ok": true
+  },
+  {
+   "id": "A3",
+   "t": "Motivation, strong start, two endings",
+   "d": "Why Rowan goes; something happens on arrival; at least two possible outcomes, even small.",
+   "f": "story/CHAPTER-N-PLAN.md"
+  },
+  {
+   "id": "A4",
+   "t": "Connections",
+   "d": "A new place, new people, one thing from an earlier chapter, one new piece of lore told from inside the world.",
+   "f": "story/SAGA-STRAWMAN.md (the rule)"
+  },
+  {
+   "id": "A5",
+   "t": "Ten secrets and clues",
+   "d": "About ten things to find; each one the story needs has three clues in three places.",
+   "f": "story/CHAPTER-N-PLAN.md"
+  },
+  {
+   "id": "A6",
+   "t": "Nodes and leads",
+   "d": "Places, people and events, and which clue points where: two or three open leads, not one corridor.",
+   "f": "story/CHAPTER-N-PLAN.md"
+  },
+  {
+   "id": "A7",
+   "t": "The world painting read first",
+   "d": "Each place's cell and its eight neighbours; roads meet at the same edge and row.",
+   "f": "board/designs/world-roads/ref/, story/WORLD-ROADS.md, memory world-inspiration",
+   "why": "Thornwood's first plan ignored the approved world painting and was redone at 64 x 44 (5 Dec)."
+  },
+  {
+   "id": "A8",
+   "t": "Lore ledger per place",
+   "d": "Every fact about the place from all the books and lore files, clashes fixed first.",
+   "f": "story/LORE.md, TALES.md, COMPENDIUM.md, BOOKS.md; story/MAP-RECIPE.md",
+   "why": "Clashes between books found on 5 Dec (the moonpetal, the bell)."
+  },
+  {
+   "id": "A10",
+   "t": "Threads: what this chapter pays off and plants",
+   "d": "From the straw man's threads table: each payoff points to where it was planted (a person, an object, a book Rowan read); each new plant has a planned payoff in a later chapter.",
+   "f": "story/SAGA-STRAWMAN.md (threads), story/CHAPTERS.md",
+   "ok": true
+  },
+  {
+   "id": "A11",
+   "t": "Lore to discover",
+   "d": "The chapter's new lore pieces: what, told by whom or what (a person, a book, a carving, a grave), never the whole truth; checked against LORE.md so nothing contradicts or reveals too early.",
+   "f": "story/LORE.md, TALES.md, COMPENDIUM.md, OPEN-QUESTIONS.md",
+   "ok": true,
+   "why": "LORE.md was wrong about the bell, found 10 Dec."
+  },
+  {
+   "id": "A12",
+   "t": "Books that connect",
+   "d": "Which earlier books pay off here (Orwyn's library), which new books appear and where they sit; each link has a line in play (a look, a talk, Rowan's thought) so a reader of the book is rewarded.",
+   "f": "story/BOOKS.md, story/drafts/BOOK-N/",
+   "ok": true
+  },
+  {
+   "id": "A9",
+   "t": "Per-chapter files copied from the last chapter",
+   "d": "Follow-ups file, sheet settings (thoughts), stand-in register, step list: diff against the last chapter.",
+   "f": "story/drafts/FOLLOW-UPS-*.md, story/sheets/N.json",
+   "why": "No FOLLOW-UPS-CH1.md and no thoughts setting: replies repeated and thoughts went to the wrong box (9 Dec)."
+  },
+  {
+   "id": "B1",
+   "t": "The beat sheet",
+   "d": "Scenes in order: place, people, what happens, the flag it sets.",
+   "f": "story/CHAPTER-N-PLAN.md Layer 1",
+   "ok": true
+  },
+  {
+   "id": "B2",
+   "t": "Every place, every door",
+   "d": "Each door leads to a room or has its locked line.",
+   "f": "story/CHAPTER-N-PLAN.md",
+   "why": "Doors that led nowhere were found in play (9-10 Dec)."
+  },
+  {
+   "id": "B3",
+   "t": "Every person, with moods and poses",
+   "d": "New or returning; the moods their lines use; any pose (sit, kneel).",
+   "f": "story/CHAPTER-N-PLAN.md"
+  },
+  {
+   "id": "B4",
+   "t": "Every foe and fight",
+   "d": "Which foe, where, wandering or named, alone or a group, the boss.",
+   "f": "story/CHAPTER-N-PLAN.md"
+  },
+  {
+   "id": "B5",
+   "t": "Every item and keepsake in words",
+   "d": "What it looks like, so its picture can be checked against the words.",
+   "f": "story/CHAPTER-N-PLAN.md"
+  },
+  {
+   "id": "B6",
+   "t": "What changes in the world",
+   "d": "Each change (a shield back on its hook, a gate open) becomes a state picture or a placement with a condition.",
+   "f": "story/CHAPTER-N-PLAN.md",
+   "why": "Orwyn's shield hung on the wall before its quest; the gate rails stayed on the over layer (10 Dec)."
+  },
+  {
+   "id": "B7",
+   "t": "Music and sound per place",
+   "d": "Kind of place for each map; the cover's tune; one-off story sounds.",
+   "f": "story/music.json"
+  },
+  {
+   "id": "B8",
+   "t": "Where the cover plays",
+   "d": "On entering a place, not on a talk.",
+   "f": "story/sheets/N.json cover",
+   "why": "The Chapter 1 cover moved twice (30 Nov, 10 Dec)."
+  },
+  {
+   "id": "B9",
+   "t": "Honest ends",
+   "d": "Every exit to unbuilt content has a gate and a line.",
+   "f": "story/sheets/N.json gates",
+   "why": "The east road opened onto a map that did not exist: a crash at the Prologue's end (28 Nov)."
+  },
+  {
+   "id": "B10",
+   "t": "Gate A",
+   "d": "The author locks the order.",
+   "ok": true
+  },
+  {
+   "id": "C1",
+   "t": "Every beat against the engine",
+   "d": "'Already there' or a card; know the engine's limits (placement, win after a story battle).",
+   "f": "story/CHAPTER-N-PLAN.md Layer 2",
+   "why": "The Gravecaller's loot had to become a gift: things are placed only on entering a map (5 Dec)."
+  },
+  {
+   "id": "C2",
+   "t": "Mock-up for any new feel",
+   "d": "A playable page at game size, approved before the design.",
+   "f": "claude.ai artifacts",
+   "ok": true
+  },
+  {
+   "id": "C3",
+   "t": "Design record for a new system",
+   "d": "Draft, fresh review, record, approval.",
+   "f": "docs/designs/, docs/design-records/",
+   "ok": true
+  },
+  {
+   "id": "C4",
+   "t": "Cards written and queued early",
+   "d": "One behaviour per step, a failing-then-passing test each; no step touches data/ or another card's plans.",
+   "f": "sprints/cards/, memory runner-build-engine-only",
+   "why": "A card's build overwrote game.json (8 Dec)."
+  },
+  {
+   "id": "C5",
+   "t": "Landed, switched on, suite run",
+   "d": "After landing: data switch, superseded tests, suite.",
+   "f": "sprints/v2-superseded.txt"
+  },
+  {
+   "id": "C6",
+   "t": "Direct engine changes only with an OK",
+   "d": "A hand fix needs the author's OK and a PROVENANCE row.",
+   "f": "PROVENANCE.md",
+   "ok": true,
+   "why": "18 of 49 engine commits were Claude's, not cards (to 10 Dec)."
+  },
+  {
+   "id": "D1",
+   "t": "Map briefs",
+   "d": "Size (outdoor 64 x 44), contents, style picture, matched edges.",
+   "f": "story/CHAPTER-N-PLAN.md Layer 3, story/MAP-RECIPE.md",
+   "ok": true
+  },
+  {
+   "id": "D2",
+   "t": "Block plan",
+   "d": "Drawn beside the world cell.",
+   "f": "art/machine/areas/<id>-plan.json, tools/maps/draw_plan.py",
+   "ok": true
+  },
+  {
+   "id": "D3",
+   "t": "Paint each outdoor map whole",
+   "d": "One call from the plan.",
+   "f": "art/machine/paint_area.py",
+   "ok": true,
+   "cost": true
+  },
+  {
+   "id": "D4",
+   "t": "Paint rooms whole; join dungeon halls",
+   "d": "Rooms with their openings; halls stitched into one map.",
+   "f": "art/machine/paint_room.py, rooms/<id>.json",
+   "cost": true
+  },
+  {
+   "id": "D5",
+   "t": "Dungeon in five beats, with loops and havens",
+   "d": "Guardian, puzzle or talk, setback, climax, reward; a loop and a shortcut back; a haven before the boss.",
+   "f": "story/CAMPAIGN-RECIPE.md"
+  },
+  {
+   "id": "D6",
+   "t": "Fantastic features and Easter eggs",
+   "d": "One to three things to see per key room; clone edits.",
+   "f": "tools/maps/clone_edit.py"
+  },
+  {
+   "id": "D7",
+   "t": "Painting checked against the plan",
+   "d": "Item by item, at game scale.",
+   "f": "story/MAP-RECIPE.md",
+   "ok": true,
+   "why": "A washing line looked like a hanged body at game scale (27 Nov)."
+  },
+  {
+   "id": "D8",
+   "t": "Mark walk grid, doors, stairs, spots, zones",
+   "d": "From the painting, with encounter zones and blocks.",
+   "f": "art/machine/mark_room.py, tools/maps/places/"
+  },
+  {
+   "id": "D9",
+   "t": "Over layer",
+   "d": "Roofs, crowns and signs over Rowan; nothing hides him or a find.",
+   "f": "tools/maps/treemask.py, signmask.py",
+   "why": "Reeds over Rowan, a shield under reeds (27 Nov); overlays wrong in the 5 Dec video."
+  },
+  {
+   "id": "D10",
+   "t": "Reach and placement checks",
+   "d": "Every walkable square reachable, everything placed on a walkable square.",
+   "f": "tools/maps/reach_check.py N; tests data.reachable, data.placed",
+   "why": "The lodge shelf and cot were shut in (5 Dec); 225 squares opened by hand (9 Dec)."
+  },
+  {
+   "id": "D11",
+   "t": "Door audit and look-square audit",
+   "d": "Every door opens or says why; every look solid or open on purpose.",
+   "f": "maps + sheet",
+   "why": "Four doors to nowhere and the wheat look on 44,9 (10 Dec)."
+  },
+  {
+   "id": "D12",
+   "t": "State pictures painted and placed",
+   "d": "Before and after of each change in B6, shown with a condition.",
+   "f": "cinderking/assets/patches, sheet things show/when"
+  },
+  {
+   "id": "D13",
+   "t": "Export and install",
+   "d": ".tmj files, game.json, exits on neighbour maps, lights and tints, animals.",
+   "f": "tools/maps/export_tmj.py, add_spots.py, data/overlays.json, animals.json"
+  },
+  {
+   "id": "D14",
+   "t": "The author walks the maps",
+   "d": "Walk-map page and a short video of each map.",
+   "f": "tools/maps/walkmap_build.py, :9988/walk-map/",
+   "ok": true
+  },
+  {
+   "id": "D15",
+   "t": "Maps gate",
+   "d": "One in-game screenshot of each map, approved.",
+   "f": "board/designs/",
+   "ok": true
+  },
+  {
+   "id": "E1",
+   "t": "Art list priced and approved",
+   "d": "Every picture the chapter needs, its source and price, approved before the words are final.",
+   "f": "story/CHAPTER-N-ART.md",
+   "ok": true,
+   "cost": true,
+   "why": "Chapter 1's price list was never approved, so stand-ins lasted to the last day (5-10 Dec)."
+  },
+  {
+   "id": "E2",
+   "t": "Faces in every mood",
+   "d": "64 x 64 portraits, one per mood the words use.",
+   "f": "art/characters/nbpeople.py",
+   "ok": true,
+   "cost": true
+  },
+  {
+   "id": "E3",
+   "t": "Walk sheets and poses",
+   "d": "Four directions; sit or kneel where the words ask.",
+   "f": "nbpeople.py, cut48.py",
+   "ok": true,
+   "cost": true
+  },
+  {
+   "id": "E4",
+   "t": "Cast entries and mood coverage",
+   "d": "cast.json; every mood a line asks for exists.",
+   "f": "cinderking/data/cast.json"
+  },
+  {
+   "id": "E5",
+   "t": "Voices",
+   "d": "A voice per person from a page of takes; snippet files; a listening check.",
+   "f": "tools/voice/make.py, assets/voice",
+   "ok": true
+  },
+  {
+   "id": "E6",
+   "t": "Cast page approved",
+   "d": "All the chapter's people and items on one page.",
+   "f": "claude.ai artifact",
+   "ok": true
+  },
+  {
+   "id": "F1",
+   "t": "Foes chosen by budget",
+   "d": "Wandering under Low, named Moderate, boss High for Rowan's level there; the one-on-one guide.",
+   "f": "story/CAMPAIGN-RECIPE.md Step 2",
+   "ok": true
+  },
+  {
+   "id": "F2",
+   "t": "Named SRD variants",
+   "d": "The chapter's names and looks; any change to SRD stats written with why.",
+   "f": "cinderking/data/srd/monsters.json"
+  },
+  {
+   "id": "F3",
+   "t": "Battle portrait and map sprite",
+   "d": "For each foe, and any scene-only figures.",
+   "f": "cinderking/assets/foes/"
+  },
+  {
+   "id": "F4",
+   "t": "Arena strip, shadow, attack shape",
+   "d": "Walk, wind-up, lunge, recoil at Rowan's proportions; keyed clean.",
+   "f": "art/arenas/frames/, cinderking/assets/foes/arena",
+   "ok": true,
+   "cost": true,
+   "why": "A rat seemed to hover: a shared shadow (28 Nov)."
+  },
+  {
+   "id": "F5",
+   "t": "Arena numbers and dice",
+   "d": "From the SRD stats; dice colour by kind.",
+   "f": "cinderking/data/battle.json, tools/arena/stats.mjs"
+  },
+  {
+   "id": "F6",
+   "t": "Arena backdrop per zone",
+   "d": "Sky, a silhouette, ground.",
+   "f": "art/arenas/make_simple.py, backdrops.json",
+   "ok": true
+  },
+  {
+   "id": "I1",
+   "t": "Item data and stories",
+   "d": "Kind, flags, story within 6 rows of 36; story items quest:true.",
+   "f": "story/drafts/ITEM-STORIES.md, tools/story/item_stories.py"
+  },
+  {
+   "id": "I2",
+   "t": "Every item its own icon",
+   "d": "Checked against B5's words; no borrowed picture.",
+   "f": "cinderking/assets/ui/, keepsakes/",
+   "ok": true,
+   "why": "Five missing icons broke boot (27 Nov); Chapter 1 still borrows five icons."
+  },
+  {
+   "id": "I3",
+   "t": "Loot and containers",
+   "d": "Finds, stashes, bone piles with their sounds.",
+   "f": "sheet cellar finds"
+  },
+  {
+   "id": "I4",
+   "t": "Shop stock and prices",
+   "d": "By rarity; every weapon sold has fight frames; returning shopkeepers still sell.",
+   "f": "cinderking/data/shops.json",
+   "ok": true,
+   "why": "Mabel's after-chapter talk replaced her store (5 Dec)."
+  },
+  {
+   "id": "I5",
+   "t": "Books: words, then pictures, then the shelf",
+   "d": "Text approved, woodcuts, wired to a shelf.",
+   "f": "story/drafts/BOOK-N/, tools/story/bookdraft.py",
+   "ok": true,
+   "cost": true,
+   "why": "Books 9-10 got 25 pictures before their text was approved, and are still not in the game."
+  },
+  {
+   "id": "I6",
+   "t": "Keepsakes and side-quest tokens",
+   "d": "Words, icon, where found.",
+   "f": "story/drafts/KEEPSAKES.md"
+  },
+  {
+   "id": "W1",
+   "t": "The script",
+   "d": "Every scene, the boss's words, the end.",
+   "f": "story/CHAPTER-N-SCRIPT.md"
+  },
+  {
+   "id": "W2",
+   "t": "Talks and follow-ups",
+   "d": "Chained topics, look-then-ask, replies once.",
+   "f": "story/drafts/, FOLLOW-UPS-N.md"
+  },
+  {
+   "id": "W3",
+   "t": "Looks, signs, containers",
+   "d": "Lines for every look, signs that change with the story.",
+   "f": "story/drafts/CHN-LOOKS.md"
+  },
+  {
+   "id": "W4",
+   "t": "Thoughts, help lines, spoken snippets",
+   "d": "On entering places; 'Rowan, a hand?'; one-or-two-word greetings.",
+   "f": "story/drafts/SPOKEN-N.md"
+  },
+  {
+   "id": "W5",
+   "t": "Journal paragraphs",
+   "d": "One updating paragraph per quest state.",
+   "f": "story/quests.json, sheet journal"
+  },
+  {
+   "id": "W6",
+   "t": "Closed roads, locked doors, chapter end",
+   "d": "A line for every gate from B2 and B9.",
+   "f": "sheet gates"
+  },
+  {
+   "id": "W7",
+   "t": "The village moves on",
+   "d": "New lines for returning people and places.",
+   "f": "story/drafts/CHN-TALKS.md"
+  },
+  {
+   "id": "W11",
+   "t": "Tales and sermons told in the world",
+   "d": "Lore spoken by someone inside the world, paged and in their voice.",
+   "f": "story/TALES.md, CHAPTER-N-SCRIPT.md",
+   "ok": true
+  },
+  {
+   "id": "W12",
+   "t": "Lore and book links in the words",
+   "d": "Looks, talks and thoughts that recall earlier books and chapters; after-reading thoughts for new books; every link from A10-A12 is in a line the player can find.",
+   "f": "story/drafts/, book 'after' notes"
+  },
+  {
+   "id": "W8",
+   "t": "Cover line and chronicle",
+   "d": "Second person, true to what the player will see.",
+   "f": "cinderking/data/covers.json, story/CHAPTERS.md",
+   "ok": true
+  },
+  {
+   "id": "W9",
+   "t": "House-rules and fit check",
+   "d": "Compiler checks, every line in every quest state it can show in.",
+   "f": "tools/story compiler",
+   "why": "After-search lines asked for keys already used (30 Nov)."
+  },
+  {
+   "id": "W10",
+   "t": "Gate B",
+   "d": "The author reads every new line on the story-tree page.",
+   "f": "data/story/story-tree-N.html",
+   "ok": true,
+   "why": "Chapter 1's words gate passed unsupervised; the new-text list is still unread."
+  },
+  {
+   "id": "S1",
+   "t": "Music placed",
+   "d": "Each map's kind; the cover's tune.",
+   "f": "story/music.json, sheet staging",
+   "ok": true
+  },
+  {
+   "id": "S2",
+   "t": "Story and battle sounds",
+   "d": "One-off story sounds; arena sounds recorded, open-licence.",
+   "f": "tools/sfx/, cinderking/assets/sfx",
+   "ok": true,
+   "why": "The arena sounds were judged 'too arcade' (10 Dec)."
+  },
+  {
+   "id": "S3",
+   "t": "Loudness and listening page",
+   "d": "About -14.5 LUFS, one-minute loops; the author hears them.",
+   "f": "ffmpeg; claude.ai artifact",
+   "ok": true,
+   "why": "No sound effect had ever loaded, and nobody had heard them (2-4 Dec)."
+  },
+  {
+   "id": "S4",
+   "t": "Sound list, load test, credits",
+   "d": "audio.json, every file loads, credits for every third-party file.",
+   "f": "data/audio.json, assets/music/CREDITS.md, texts.json",
+   "why": "Music credits forgotten: a suite failure (6 Dec)."
+  },
+  {
+   "id": "K1",
+   "t": "The sheet and the pack",
+   "d": "Quests, flags, triggers, gates, scenes, begins.",
+   "f": "story/sheets/N.json, story/quests.json, story/flags.json"
+  },
+  {
+   "id": "K2",
+   "t": "Encounter tables",
+   "d": "Map, zone, rate, weighted foes, backdrop.",
+   "f": "sheet encounters",
+   "ok": true
+  },
+  {
+   "id": "K3",
+   "t": "Compile and install",
+   "d": "Compile to scratch with 0 errors; install only between runs.",
+   "f": "tools/story compiler, emit-engine-report.md",
+   "why": "A compile with --out wrote stray files into the data (5 Dec)."
+  },
+  {
+   "id": "K4",
+   "t": "Data check and earlier packs",
+   "d": "Strict data check; earlier chapters' gates and shopkeepers still right.",
+   "f": "engine/test/data-check.mjs"
+  },
+  {
+   "id": "K5",
+   "t": "Kept saves",
+   "d": "Saves at the chapter's start, before the boss and at the end.",
+   "f": "tests/saves-N/"
+  },
+  {
+   "id": "K6",
+   "t": "Stand-in register empty",
+   "d": "Every placeholder had a row; all rows closed.",
+   "f": "story/CHAPTER-N-STANDINS.md",
+   "ok": true,
+   "why": "Stand-ins carried on until the last day in both parts."
+  },
+  {
+   "id": "K7",
+   "t": "Provenance and credits",
+   "d": "A row for every made or installed piece; credits for third parties.",
+   "f": "PROVENANCE.md, CREDITS.md"
+  },
+  {
+   "id": "L1",
+   "t": "The XP road",
+   "d": "Fights, looks, talks and quests adding up to the band; his level at each named fight and the boss.",
+   "f": "story/CHAPTER-N-PLAN.md Balance",
+   "ok": true
+  },
+  {
+   "id": "L2",
+   "t": "Fights between havens",
+   "d": "About 6-10 wandering fights on the route between havens, one healing draught at least.",
+   "f": "story/CAMPAIGN-RECIPE.md Step 3"
+  },
+  {
+   "id": "L3",
+   "t": "Simulate named fights and the boss",
+   "d": "Full HP and worn down; the boss won 40-85% without potions.",
+   "f": "tools/arena/sim.mjs, core/battle-rules.js"
+  },
+  {
+   "id": "L4",
+   "t": "Loot and gold against the wealth row",
+   "d": "Gold and items to the chapter's end-level row; the boss carries the best find.",
+   "f": "story/CAMPAIGN-RECIPE.md Step 4"
+  },
+  {
+   "id": "L5",
+   "t": "The chapter sheet",
+   "d": "The recipe's Step 5 table filled in.",
+   "f": "story/CAMPAIGN-RECIPE.md Step 5",
+   "ok": true
+  },
+  {
+   "id": "L6",
+   "t": "Retune from the keys play-through",
+   "d": "Losses in T2 go back into the numbers.",
+   "f": "story/CHAPTER-N-PLAN.md"
+  },
+  {
+   "id": "T1",
+   "t": "Compiler tests, data tests, full suite",
+   "d": "Green, or failures written down as known.",
+   "f": "tools/story/tests, node tests/run.mjs --v2"
+  },
+  {
+   "id": "T2",
+   "t": "Keys-only play-through",
+   "d": "From the chapter's first talk to its last; earlier chapters still pass.",
+   "f": "tests/chapterN-play.mjs, tests/play.mjs"
+  },
+  {
+   "id": "T3",
+   "t": "Screenshots and a video",
+   "d": "Every cover and long line on screen; a recorded run for the author.",
+   "f": "rec/record.mjs",
+   "why": "The cover line was cut off the screen (9 Dec)."
+  },
+  {
+   "id": "T4",
+   "t": "Browser, phone and saves",
+   "d": "No console errors; touch layout; Save and Continue.",
+   "f": "engine build, CDP"
+  },
+  {
+   "id": "P1",
+   "t": "Deploy to the test site and the handheld",
+   "d": "Backups kept, files checked.",
+   "f": "memory rg40xxv-device, netlify-test-site",
+   "ok": true
+  },
+  {
+   "id": "P2",
+   "t": "The author plays",
+   "d": "PC, phone, handheld; notes kept word for word.",
+   "f": "story/PLAY-NOTES-<date>.md",
+   "ok": true
+  },
+  {
+   "id": "P3",
+   "t": "Notes back through their steps",
+   "d": "Each note fixed at its step, then a small-fixes round.",
+   "f": "story/PLAY-NOTES-<date>.md",
+   "why": "The waystation ruin was flagged on 27 Nov and replaced on 9 Dec."
+  },
+  {
+   "id": "P4",
+   "t": "Gate C",
+   "d": "No stand-ins, the play-through passes, the author has played.",
+   "ok": true
+  },
+  {
+   "id": "Z1",
+   "t": "Chronicle checked against play",
+   "d": "And joined to the next chapter's flash.",
+   "f": "story/CHAPTERS.md",
+   "ok": true,
+   "why": "Three chronicle lines disagreed with the game (10 Dec)."
+  },
+  {
+   "id": "Z2",
+   "t": "Records",
+   "d": "Backlog from this checklist, logs, memory.",
+   "f": "docs/BACKLOG.md, logs/"
+  },
+  {
+   "id": "Z3",
+   "t": "Commit at each gate, push on the go",
+   "d": "Small commits, never one big one at the end.",
+   "f": "git",
+   "ok": true,
+   "why": "Chapter 1 was committed three days late in one commit (8 Dec)."
+  },
+  {
+   "id": "Z4",
+   "t": "Next chapter's start written",
+   "d": "Rowan's end state from a kept save becomes the next chapter's A1.",
+   "f": "story/CAMPAIGN-RECIPE.md"
+  },
+  {
+   "id": "Z6",
+   "t": "Lore records updated",
+   "d": "LORE.md, COMPENDIUM.md, the threads table and OPEN-QUESTIONS.md updated with what the chapter revealed; clashes fixed in the books.",
+   "f": "story/LORE.md, COMPENDIUM.md, SAGA-STRAWMAN.md, OPEN-QUESTIONS.md"
+  },
+  {
+   "id": "Z5",
+   "t": "Gate D",
+   "d": "The author closes the chapter.",
+   "ok": true
+  }
+ ]
 }
