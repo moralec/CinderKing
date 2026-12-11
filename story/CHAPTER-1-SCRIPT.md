@@ -53,13 +53,13 @@ Replies (each asked once):
 After Tobin's talk, before the key (stage 2):
 **Hale:** The key's big, black iron. Brother Tobin will skin me for losing it. If those things don't first.
 
-After the key, before the crypt is open (stage 3), Hale has come down (he stands at `thornwood#lych-gate`):
+After the key, before the crypt is open (stage 3), Hale has come down and stands outside the graveyard wall, beside the path a few steps from the lych-gate (`thornwood#hale-out`; the author, 11 Dec: "Outside the cementary not by the door"):
 **Hale:** You got it back! And you put two of them down. I saw from up there.
 **Hale:** Here. It's dark under the ground, darker than you'd think. Take my lamp. I'll keep the lodge fire going for when you're back.
 
 Rowan receives Hale's lamp, and thinks: *Hale's lamp. It's still warm from his hands.*
 
-While Rowan is below (stage 4): **Hale:** I'm watching the door. If anything comes up that isn't you, I'm going back up the yew.
+While Rowan is below (stage 4): **Hale** (outside the graveyard wall, the author 11 Dec): I'm staying this side of the wall. If anything comes out that isn't you, I'm off up the road.
 
 After the chapter (stage 5 or done): see Scene 9.
 
@@ -256,7 +256,7 @@ down when the bell stopped.
 
 Hale (once): **Hale:** You were down there the whole time with him? I'm never climbing a tree again. Well. Not this week.
 
-After this, at Thornwood: Tobin back in his lodge, Hale by the lych-gate.
+After this, at Thornwood: Tobin back in his lodge, Hale outside the graveyard wall.
 - **Brother Tobin** (any time after): **Brother Tobin:** Come back for the Night of Ash, Rowan. You can hold the rope.
 - **Hale** (any time after): **Hale:** I filled in three graves this morning. They stayed filled. Best day's work I've ever done.
 

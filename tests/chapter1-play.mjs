@@ -40,6 +40,7 @@ async function drain(max = 400) {
       if (/▶\s*\S/.test(b)) { const k = b.slice(b.indexOf('▶') - 40), c = (lists[k] = (lists[k] || 0) + 1) - 1;   // replies: each in turn, then the last
         if (c > 7) { await t.B(150); continue; } for (let j = 0; j < c; j++) await t.arrow('down', 60); await t.A(120); continue; }
       await t.A(90); continue; }
+    if (/^page:cover/.test(m)) { await t.A(300); continue; }   // a chapter cover closes on A only (reader.js)
     if (/^page:/.test(m)) { await t.B(150); continue; }
     if (await ev('!!window.__game.idle')) { await sleep(120); if ((await mode()) !== 'battle' && !(await ev('!!window.__game.dialogueOpen')) && (await ev('!!window.__game.idle'))) return; }
     await sleep(60);
@@ -99,15 +100,15 @@ await step('out of the lodge', async () => { await through('tobin-lodge', 'door'
 await step('the first Risen', async () => { await use('thornwood', 'risen-1'); need((await flags()).includes('beaten-tw-risen-1'), 'beaten-tw-risen-1 not set'); });
 await step('the second Risen', async () => { await use('thornwood', 'risen-2'); need((await flags()).includes('beaten-tw-risen-2'), 'beaten-tw-risen-2 not set'); });
 await step('the crypt key', async () => { await use('thornwood', 'key'); const q = await quest(); need(q.stage === 3, `the quest is at stage ${q.stage}, not 3`); });
-await step('Hale\'s lamp', async () => { const g = spot('thornwood', 'lych-gate'); await walk(g.x, g.y + 1); await drain(); need((await bag()).includes('hales-lamp'), `no lamp in the bag: ${await bag()}`); });
-await step('Hale asks for his charm', async () => { await use('thornwood', 'lych-gate'); const q = await qs('hales-charm'); need(q && q.stage === 1, `hales-charm is ${JSON.stringify(q)}, not stage 1`); });
+await step('Hale\'s lamp', async () => { const g = spot('thornwood', 'hale-out'); await walk(g.x, g.y + 1); await drain(); need((await bag()).includes('hales-lamp'), `no lamp in the bag: ${await bag()}`); });
+await step('Hale asks for his charm', async () => { await use('thornwood', 'hale-out'); const q = await qs('hales-charm'); need(q && q.stage === 1, `hales-charm is ${JSON.stringify(q)}, not stage 1`); });
 await step('the heather by the wall', async () => { await use('thornwood', 'heather'); need((await bag()).includes('heather'), `no heather in the bag: ${await bag()}`); });
 await step('heather on Elin\'s grave', async () => { await use('thornwood', 'mother-grave'); need((await flags()).includes('laid-heather'), 'laid-heather not set'); need(!(await bag()).includes('heather'), 'the heather is still in the bag'); });
 await step('a rest on Tobin\'s cot', async () => { await through('thornwood', 'lodge', 'tobin-lodge'); await use('tobin-lodge', 'cot'); need((await hpPart()) === 1, 'the cot did not heal'); await through('tobin-lodge', 'door', 'thornwood'); });
 await step('the crypt door opens', async () => { const c = spot('thornwood', 'crypt-step'); await walk(c.x, c.y); await drain(); const q = await quest(); need(q.stage === 4, `the quest is at stage ${q.stage}, not 4`); });
 await step('down into the Knight\'s Hall', async () => { await through('thornwood', 'crypt', 'crypt-f1'); });
 await step('Hale\'s charm in the Knight\'s Hall', async () => { await use('crypt-f1', 'charm'); const q = await qs('hales-charm'); need(q && q.stage === 2, `hales-charm is ${JSON.stringify(q)}, not stage 2`); });
-await step('the charm back to Hale', async () => { const before = await count('healing-draught'); await through('crypt-f1', 'stairs-up', 'thornwood'); await use('thornwood', 'lych-gate');
+await step('the charm back to Hale', async () => { const before = await count('healing-draught'); await through('crypt-f1', 'stairs-up', 'thornwood'); await use('thornwood', 'hale-out');
   const q = await qs('hales-charm'); need(q && q.done, `hales-charm is ${JSON.stringify(q)}, not done`); const now = await count('healing-draught'); need(now === before + 2, `Hale gave ${now - before} draughts, not 2`); await through('thornwood', 'crypt', 'crypt-f1'); return `draughts ${before} -> ${now}`; });
 await step('down into the Catacombs', async () => { await through('crypt-f1', 'stairs-down', 'catacombs'); });
 await step('the Ash Shade', async () => { const k = await boss('catacombs', 'shade-n', 'beaten-cat-shade-n'); return k ? `won after ${k} losses` : undefined; });

@@ -273,7 +273,7 @@
   {
    "when": "left-for-thornwood",
    "who": "hale",
-   "at": "thornwood#lych-gate",
+   "at": "thornwood#hale-out",
    "facing": "down"
   }
  ],
@@ -402,7 +402,7 @@
      "hale-lamp"
     ],
     "greet": [
-     "I'm watching the door. If anything comes up that isn't you, I'm going back up the yew."
+     "I'm staying this side of the wall. If anything comes out that isn't you, I'm off up the road."
     ]
    }
   ],
@@ -3032,7 +3032,7 @@
    "id": "ch1-hale-lamp",
    "on": "reach",
    "map": "thornwood",
-   "near": "lych-gate",
+   "near": "hale-out",
    "within": 3,
    "when": [
     "left-for-thornwood",
