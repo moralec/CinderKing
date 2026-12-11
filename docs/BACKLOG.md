@@ -42,6 +42,7 @@ made and approved (the author: "This is aweosme! Approved"; artifact https://cla
 recipe is a script now: art/characters/nbpeople.py.
 
 ## 4. Chapter 1 (the pilot; memory: chapter process)
+- **Hale's second spot (the author, 11 Dec):** once he is out, Hale waits outside the graveyard, not by the lych-gate door. Do after the Prologue is closed.
 
 - The 9 Dec round of Chapter 1 notes is done (1-9 to 1-14: cover line, Hale's hut, replies once, Rowan's looks box, Tobin and
   Hale art). The author plays it next on the test site or the handheld: expect a new notes round.
