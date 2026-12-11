@@ -471,6 +471,10 @@ export async function openCover(engine, { id }) {
   let chronicleGroup = null;
   let pageIndex = 0;
   coverDrawn = true;
+  // A cover opened by a map's enter script comes up while the screen is still black from the road's fade out (nothing fades in
+  // while a script runs), so the fade layer hid it and only the narrator was heard (the author, 11 Dec: "the chapter 1 image does
+  // not appear, or the text. However the narration does sound"). The cover has its own black under it, so the fade goes at once.
+  if (engine.fx && typeof engine.fx.isBlack === 'function' && engine.fx.isBlack()) engine.fx.fade('in', 0);
 
   // The narrator (play notes 9 Dec #1; the author: "A stops and skips that narration. The next page then starts with narration
   // until A is hit again"): with cover.voice, each chronicle page speaks its sentences one after another (one file a sentence,
