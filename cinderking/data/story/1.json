@@ -41,7 +41,6 @@
   "asked-badge-one",
   "asked-badge-two",
   "asked-heather",
-  "after-book-rites-of-the-night-of-ash",
   "beaten-cat-dead-oss-w",
   "searched-cat-dead-oss-w",
   "beaten-cat-dead-oss-e",
@@ -2126,43 +2125,6 @@
          "book-rites-of-the-night-of-ash"
         ]
        }
-      },
-      {
-       "if": [
-        "seen:book:book-rites-of-the-night-of-ash.4",
-        "not:after-book-rites-of-the-night-of-ash",
-        "stage:the-restless-crypt:5"
-       ],
-       "do": [
-        {
-         "say": [
-          "Backwards, to call them back. That's what he was doing."
-         ],
-         "who": "rowan",
-         "mood": "calm"
-        },
-        {
-         "set-flag": "after-book-rites-of-the-night-of-ash"
-        }
-       ]
-      },
-      {
-       "if": [
-        "seen:book:book-rites-of-the-night-of-ash.4",
-        "not:after-book-rites-of-the-night-of-ash"
-       ],
-       "do": [
-        {
-         "say": [
-          "Never rung backwards. Good."
-         ],
-         "who": "rowan",
-         "mood": "calm"
-        },
-        {
-         "set-flag": "after-book-rites-of-the-night-of-ash"
-        }
-       ]
       }
      ]
     }

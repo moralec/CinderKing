@@ -6,7 +6,7 @@
 - Map exports: beekeeper-cottage: data/maps/beekeeper-cottage.tmj; brass-kettle: data/maps/brass-kettle.tmj; brindlemere: data/maps/brindlemere.tmj; catacombs: data/maps/catacombs.tmj; chapel: data/maps/chapel.tmj; crypt-f1: data/maps/crypt-f1.tmj; crypt-f2: data/maps/crypt-f2.tmj; fenn-store: data/maps/fenn-store.tmj; hale-hut: data/maps/hale-hut.tmj; kettle-cellar: data/maps/kettle-cellar.tmj; maren-cottage: data/maps/maren-cottage.tmj; old-hollis-hut: data/maps/old-hollis-hut.tmj; orwyn-house: data/maps/orwyn-house.tmj; rowan-house: data/maps/rowan-house.tmj; thornwood: data/maps/thornwood.tmj; tobin-lodge: data/maps/tobin-lodge.tmj
 - Outputs: `1.json` (the pack, A4), `items.1.json` (the chapter's new items, A5)
 
-**Result: emitted.** flags 53, start 0, places 18, talks 20, things 68, scenes 0, triggers 21, quests 2, journal 14, gates 5, locks 0, doors 0, lights 3, sounds 9, spoken 2, patches 0, encounters 10, texts 1; books 1, chapters 4; 264 player strings, every one a quote (of the script or story/PROLOGUE-SCRIPT.md, story/drafts/BOOK-10-rites-of-the-night-of-ash.md) or declared new.
+**Result: emitted.** flags 52, start 0, places 18, talks 20, things 68, scenes 0, triggers 21, quests 2, journal 14, gates 5, locks 0, doors 0, lights 3, sounds 9, spoken 2, patches 0, encounters 10, texts 1; books 1, chapters 4; 262 player strings, every one a quote (of the script or story/PROLOGUE-SCRIPT.md, story/drafts/BOOK-10-rites-of-the-night-of-ash.md) or declared new.
 
 ## Errors
 

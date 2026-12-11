@@ -12,7 +12,6 @@ its paragraphs, one per blank-line-separated block. Lines in *italics* and `---`
 - title: The Night Watch of Highmarrow
 - note: A watchman's handbook, its corners worn round.
 - status: approved 2026-11-28 (prologue review: "This is ALL approved"); pages and pictures extended 30 Nov (ORWYN-BOOKS-PROPOSAL.md; the split "that split is srihg", the pages "go ahead")
-- after: Orwyn's pencil in the margins. "Always say good evening." "Read them all. Twice."
 
 ---
 

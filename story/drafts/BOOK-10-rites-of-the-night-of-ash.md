@@ -11,8 +11,6 @@ champion.
 - title: Rites of the Night of Ash
 - note: The only copy, written for Thornwood's keepers and passed from one to the next; the cover mended with string.
 - status: approved 2026-12-11
-- after-if: stage:the-restless-crypt:5 | Backwards, to call them back. That's what he was doing.
-- after: Never rung backwards. Good.
 
 ---
 

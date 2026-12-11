@@ -691,23 +691,13 @@ class Pack(unittest.TestCase):
         shelf = self.thing("bookshelf")
         self.assertEqual(shelf["at"], "rowan-house#bookshelf")
         ids = [b["id"] for b in self.res["books"]["list"]][:3]     # Rowan's three (Orwyn's are on his shelves, 28 Nov)
-        # card V2BR: the reader's own shelf page picks the book; no choice box
-        # then each book's thought, once, when its last chapter has been read (play notes 9 Dec #4, card V2SE; all eight, 11 Dec)
+        # card V2BR: the reader's own shelf page picks the book; no choice box. No thought after a book: the author took them out
+        # 11 Dec ("remove the comments at the end of the book ... Its just extra text to read"), so the shelf only opens the reader
         do = shelf["says"][0]["do"]
-        self.assertEqual(do[0], {"open": "book", "with": {"shelf": ids}})
-        self.assertIn({"if": ["seen:book:book-hearth.8", "not:after-book-hearth"],
-                       "do": [{"say": ['Mother\'s hand. "For Daveth, every night."'], "who": "rowan", "mood": "calm"},
-                              {"set-flag": "after-book-hearth"}]}, do)
-        self.assertEqual([s["if"][0] for s in do[1:]], ["seen:book:book-aldermoor.12", "seen:book:book-wardens-greenway.12", "seen:book:book-hearth.8"])
-        afters = {t["id"]: [s["if"][0] for s in t["says"][0]["do"][1:] if "if" in s] for t in self.pack["things"] if t["id"] in ("orwyn-shelf-west", "orwyn-shelf-east", "maren-shelf")}
-        self.assertEqual(afters.get("orwyn-shelf-west"), ["seen:book:book-night-watch.8", "seen:book:book-herbs-greenway.8"])
-        self.assertEqual(afters.get("orwyn-shelf-east"), ["seen:book:book-wreckers-charts.6", "seen:book:book-dwarven-grammar.4"])
-        # the Rolls: its two variants by what Rowan has heard (Pella's story, Hollis's tale), then the plain thought (11 Dec)
-        rolls = [s for t in self.pack["things"] if t["id"] == "maren-shelf" for s in t["says"][0]["do"][1:]]
-        self.assertEqual([s["if"][2:] for s in rolls], [["asked-knight"], ["hollis-tale"], []])
-        self.assertEqual([s["do"][0]["say"][0] for s in rolls], ["A woman in armour. So Pella's gran was right.",
-                                                                  "A woman in armour. Hollis never said anything about her.",
-                                                                  "A woman in armour who paid with stars. Who was she?"])
+        self.assertEqual(do, [{"open": "book", "with": {"shelf": ids}}])
+        for t in self.pack["things"]:
+            if t["id"] in ("orwyn-shelf-west", "orwyn-shelf-east", "maren-shelf"):
+                self.assertEqual([s for s in t["says"][0]["do"] if "if" in s], [], t["id"])
         p = copy.deepcopy(self.pack)
         next(t for t in p["things"] if t["id"] == "bookshelf")["says"][0]["do"][0]["with"]["shelf"][1] = "book-x"
         errs, _ = EE.validate(p, self.ctx(), self.items)

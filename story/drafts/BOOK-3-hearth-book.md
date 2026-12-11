@@ -14,7 +14,6 @@ having read the book to its end.*
 - title: The Hearth Book
 - note: Sayings of Mother Hesk, the Hearth. Every house in the village has a copy.
 - status: approved 2026-11-26 (BOOKS.md: "approved 26 Nov, plain: the lore stands apart from the story"); "the book says" dropped 29 Nov ("Keep both"); chapters 4-8 added 9 Dec (the author: "is too short" ... "lets do the book now")
-- after: Mother's hand. "For Daveth, every night."
 
 ---
 

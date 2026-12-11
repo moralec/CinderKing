@@ -10,9 +10,6 @@ its paragraphs, one per blank-line-separated block. Lines in *italics* and `---`
 - title: The Brindlemere Rolls
 - note: Maren's copy of the village records, the oldest pages in another hand.
 - status: approved 2026-11-28 (prologue review: "This is ALL approved")
-- after-if: asked-knight | A woman in armour. So Pella's gran was right.
-- after-if: hollis-tale | A woman in armour. Hollis never said anything about her.
-- after: A woman in armour who paid with stars. Who was she?
 *11 Dec, the author: "This is all approved" (Rowan figures it out, https://claude.ai/artifact/3HTdHDR4iGzrXAHVVZhfXM).*
 
 ---

@@ -20,7 +20,6 @@ book prints. The note lines are not book text.
 - title: A Child's History of Aldermoor
 - note: A small schoolbook with a cracked spine.
 - status: approved 2026-11-27 (CK-164: "this mockup is approved"; the draft approved with its pictures)
-- after: My name's inside the cover. I always stopped reading at the dragon.
 *11 Dec, the author: "This is all approved" (Rowan figures it out, https://claude.ai/artifact/3HTdHDR4iGzrXAHVVZhfXM).*
 
 ---

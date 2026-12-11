@@ -74,15 +74,7 @@
   "drew-well",
   "skipped-stone",
   "chapter-1-done",
-  "asked-gleaning",
-  "after-book-aldermoor",
-  "after-book-wardens-greenway",
-  "after-book-herbs-greenway",
-  "after-book-brindlemere-rolls",
-  "after-book-hearth",
-  "after-book-night-watch",
-  "after-book-wreckers-charts",
-  "after-book-dwarven-grammar"
+  "asked-gleaning"
  ],
  "start": [
   {
@@ -2408,60 +2400,6 @@
          "book-hearth"
         ]
        }
-      },
-      {
-       "if": [
-        "seen:book:book-aldermoor.12",
-        "not:after-book-aldermoor"
-       ],
-       "do": [
-        {
-         "say": [
-          "My name's inside the cover. I always stopped reading at the dragon."
-         ],
-         "who": "rowan",
-         "mood": "calm"
-        },
-        {
-         "set-flag": "after-book-aldermoor"
-        }
-       ]
-      },
-      {
-       "if": [
-        "seen:book:book-wardens-greenway.12",
-        "not:after-book-wardens-greenway"
-       ],
-       "do": [
-        {
-         "say": [
-          "Come home along it. He hasn't yet."
-         ],
-         "who": "rowan",
-         "mood": "calm"
-        },
-        {
-         "set-flag": "after-book-wardens-greenway"
-        }
-       ]
-      },
-      {
-       "if": [
-        "seen:book:book-hearth.8",
-        "not:after-book-hearth"
-       ],
-       "do": [
-        {
-         "say": [
-          "Mother's hand. \"For Daveth, every night.\""
-         ],
-         "who": "rowan",
-         "mood": "calm"
-        },
-        {
-         "set-flag": "after-book-hearth"
-        }
-       ]
       }
      ]
     }
@@ -3068,42 +3006,6 @@
          "book-herbs-greenway"
         ]
        }
-      },
-      {
-       "if": [
-        "seen:book:book-night-watch.8",
-        "not:after-book-night-watch"
-       ],
-       "do": [
-        {
-         "say": [
-          "Orwyn's pencil in the margins. \"Always say good evening.\" \"Read them all. Twice.\""
-         ],
-         "who": "rowan",
-         "mood": "calm"
-        },
-        {
-         "set-flag": "after-book-night-watch"
-        }
-       ]
-      },
-      {
-       "if": [
-        "seen:book:book-herbs-greenway.8",
-        "not:after-book-herbs-greenway"
-       ],
-       "do": [
-        {
-         "say": [
-          "There's still a pressed moonpetal in here."
-         ],
-         "who": "rowan",
-         "mood": "calm"
-        },
-        {
-         "set-flag": "after-book-herbs-greenway"
-        }
-       ]
       }
      ]
     }
@@ -3123,42 +3025,6 @@
          "book-dwarven-grammar"
         ]
        }
-      },
-      {
-       "if": [
-        "seen:book:book-wreckers-charts.6",
-        "not:after-book-wreckers-charts"
-       ],
-       "do": [
-        {
-         "say": [
-          "Someone wrote on these charts. \"Pay the harbour-master first.\" And at the empty edge: \"So far.\""
-         ],
-         "who": "rowan",
-         "mood": "calm"
-        },
-        {
-         "set-flag": "after-book-wreckers-charts"
-        }
-       ]
-      },
-      {
-       "if": [
-        "seen:book:book-dwarven-grammar.4",
-        "not:after-book-dwarven-grammar"
-       ],
-       "do": [
-        {
-         "say": [
-          "Orwyn's pencil gives up after one row of runes. \"Got this far.\""
-         ],
-         "who": "rowan",
-         "mood": "calm"
-        },
-        {
-         "set-flag": "after-book-dwarven-grammar"
-        }
-       ]
       }
      ]
     }
@@ -3177,62 +3043,6 @@
          "book-brindlemere-rolls"
         ]
        }
-      },
-      {
-       "if": [
-        "seen:book:book-brindlemere-rolls.3",
-        "not:after-book-brindlemere-rolls",
-        "asked-knight"
-       ],
-       "do": [
-        {
-         "say": [
-          "A woman in armour. So Pella's gran was right."
-         ],
-         "who": "rowan",
-         "mood": "calm"
-        },
-        {
-         "set-flag": "after-book-brindlemere-rolls"
-        }
-       ]
-      },
-      {
-       "if": [
-        "seen:book:book-brindlemere-rolls.3",
-        "not:after-book-brindlemere-rolls",
-        "hollis-tale"
-       ],
-       "do": [
-        {
-         "say": [
-          "A woman in armour. Hollis never said anything about her."
-         ],
-         "who": "rowan",
-         "mood": "calm"
-        },
-        {
-         "set-flag": "after-book-brindlemere-rolls"
-        }
-       ]
-      },
-      {
-       "if": [
-        "seen:book:book-brindlemere-rolls.3",
-        "not:after-book-brindlemere-rolls"
-       ],
-       "do": [
-        {
-         "say": [
-          "A woman in armour who paid with stars. Who was she?"
-         ],
-         "who": "rowan",
-         "mood": "calm"
-        },
-        {
-         "set-flag": "after-book-brindlemere-rolls"
-        }
-       ]
       }
      ]
     }
