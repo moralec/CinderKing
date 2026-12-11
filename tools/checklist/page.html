@@ -133,7 +133,7 @@ const status = id => (tabs[cur].s[id] || ["todo",""]);
 
 function renderTabs(){
   document.getElementById("tabs").innerHTML = tabs.map((t,i) =>
-    `<button aria-pressed="${i===cur}" data-i="${i}">${t.key==="next" ? "Next chapter" : "Chapter " + esc(t.key)}</button>`).join("");
+    `<button aria-pressed="${i===cur}" data-i="${i}">${t.key==="next" ? "Next chapter" : t.key==="P" ? "Prologue" : "Chapter " + esc(t.key)}</button>`).join("");
 }
 
 function renderStrip(){

@@ -10,55 +10,55 @@ Status: `done` Done, `late` Done late, `part` Partly, `open` Open, `skip` Never 
 
 Settled once for the whole game; each chapter checks they still hold.
 
-| Step | What | Ch 1 |
-|---|---|---|
-| **G1** Saga outline and open questions current (ok) | The chapter's row in the straw man still fits; questions it depends on are answered or not blocking. | [x] Done: Straw man 4-5 Dec; S2 and S3 open but block Chapters 4-7 only. |
-| **G2** Level band set for every chapter (ok) | Start and end level per chapter (the campaign recipe, Step 1). *Why: The XP and wealth budget was only drafted on 11 Dec, after two parts were built.* | [ ] Open: Bands proposed in CAMPAIGN-RECIPE.md on 11 Dec, not set by the author. |
-| **G3** The hero's look locked (ok) | One Rowan on the map, in menus, in portraits and in the arena, at the agreed size. *Why: Rowan was redone about eight times; Gemini sheets slipped into the game on 27 Nov.* | [x] Done late: Settled in the Prologue after about eight redos; the arena frames per weapon kind came 11 Dec. |
-| **G4** Size rule: people and buildings against the hero (ok) | The scale every map, room and sprite is made to. *Why: The size rule came after the maps; Thornwood and the castle went back to design.* | [x] Done late: Set during the Prologue, after the first maps. |
-| **G5** Art method fixed on a pilot | One model call per piece from the original, never chained edits; maps and rooms painted whole. *Why: Brindlemere was redone about eight ways between 24 and 27 Nov.* | [x] Done: Maps and rooms painted whole from plans (5 Dec). |
-| **G6** Battle look and feel approved on the device (ok) | The fight system settled before any chapter is balanced or tested. *Why: Menu fights became the arena and the dice tray after Chapter 1 was 'done' (6-11 Dec): about 30 cards and a rebalance.* | [x] Done late: Menu fights to the arena and the dice tray, 6-11 Dec, after the chapter was assembled; now approved. |
-| **G7** Controls mapped on the device (ok) | Buttons read on the handheld and set in the engine. *Why: Run moved from B to Y, the map to X (8 Dec).* | [x] Done late: Run to Y, map on X (8 Dec). |
-| **G8** House rules for words | Two paragraphs a page, no line twice, thoughts never instruct, no key hints, replies once, game messages never say 'I', a line with no speaker is Rowan's, journal one paragraph per quest state, every text fits its box. *Why: 76 narration lines rewritten (29 Nov); item stories trimmed (30 Nov).* | [x] Done late: Journal rule (9 Dec) came after the chapter's words. |
-| **G9** Music and sound rules | Music chosen by kind of place; no ambient loops; recorded, open-licence sounds. *Why: Per-place music picks were replaced by kinds (9 Dec); five ambient loops were made and deleted (5 Dec).* | [x] Done late: Music by kind of place from 9 Dec; ambient loops made and deleted 5 Dec. |
-| **G10** Money and item rules | Gold rounding, sub-1 gp prices, story items quest:true, item prices by rarity, one-handed weapons only. *Why: Defeat could take the brass key (27 Nov); the quarterstaff and the shortbow had no fight frames (11 Dec).* | [x] Done late: One-handed weapons only from 11 Dec (mace and handaxe). |
-| **G11** Rule sweep | When a rule changes, every finished chapter is swept for it the same day. *Why: The 9 Dec journal rule was never applied to Chapter 1.* | [ ] Open: The journal rule has not been swept into Chapter 1. |
+| Step | What | Ch P | Ch 1 |
+|---|---|---|---|
+| **G1** Saga outline and open questions current (ok) | The chapter's row in the straw man still fits; questions it depends on are answered or not blocking. | [x] Done late: Straw man row P and threads table written 4-5 Dec, a week after the Prologue was built (24-28 Nov); S2/S3 open, block Ch4-7 only. | [x] Done: Straw man 4-5 Dec; S2 and S3 open but block Chapters 4-7 only. |
+| **G2** Level band set for every chapter (ok) | Start and end level per chapter (the campaign recipe, Step 1). *Why: The XP and wealth budget was only drafted on 11 Dec, after two parts were built.* | [ ] Open: Bands only proposed in CAMPAIGN-RECIPE.md 11 Dec (Prologue 1->1, ~270 XP as played); not set by the author. | [ ] Open: Bands proposed in CAMPAIGN-RECIPE.md on 11 Dec, not set by the author. |
+| **G3** The hero's look locked (ok) | One Rowan on the map, in menus, in portraits and in the arena, at the agreed size. *Why: Rowan was redone about eight times; Gemini sheets slipped into the game on 27 Nov.* | [x] Done late: Rowan redone ~8 times 24-27 Nov (CK-13..142); Gemini sheets slipped in 27 Nov; arena frames per weapon kind 11 Dec. | [x] Done late: Settled in the Prologue after about eight redos; the arena frames per weapon kind came 11 Dec. |
+| **G4** Size rule: people and buildings against the hero (ok) | The scale every map, room and sprite is made to. *Why: The size rule came after the maps; Thornwood and the castle went back to design.* | [x] Done late: Size rule v2 26 Nov, world at 1.5x 27 Nov, after the first Brindlemere maps and buildings. | [x] Done late: Set during the Prologue, after the first maps. |
+| **G5** Art method fixed on a pilot | One model call per piece from the original, never chained edits; maps and rooms painted whole. *Why: Brindlemere was redone about eight ways between 24 and 27 Nov.* | [x] Done late: Brindlemere made ~8 ways 24-27 Nov before one whole painting (w1, 27 Nov); rooms composed then machine then painted. | [x] Done: Maps and rooms painted whole from plans (5 Dec). |
+| **G6** Battle look and feel approved on the device (ok) | The fight system settled before any chapter is balanced or tested. *Why: Menu fights became the arena and the dice tray after Chapter 1 was 'done' (6-11 Dec): about 30 cards and a rebalance.* | [x] Done late: Menu battle in the Prologue; arena 6-8 Dec and dice tray 10 Dec, after the chapter was built; now approved on the handheld. | [x] Done late: Menu fights to the arena and the dice tray, 6-11 Dec, after the chapter was assembled; now approved. |
+| **G7** Controls mapped on the device (ok) | Buttons read on the handheld and set in the engine. *Why: Run moved from B to Y, the map to X (8 Dec).* | [x] Done late: Run on hold B 27 Nov, moved to Y; X = map 8 Dec; doubled presses 30 Nov. | [x] Done late: Run to Y, map on X (8 Dec). |
+| **G8** House rules for words | Two paragraphs a page, no line twice, thoughts never instruct, no key hints, replies once, game messages never say 'I', a line with no speaker is Rowan's, journal one paragraph per quest state, every text fits its box. *Why: 76 narration lines rewritten (29 Nov); item stories trimmed (30 Nov).* | [x] Done late: Rules came from play: replies once 27 Nov, no key hints/tips 28-29 Nov, 76 lines to thoughts 29 Nov, journal 9 Dec. | [x] Done late: Journal rule (9 Dec) came after the chapter's words. |
+| **G9** Music and sound rules | Music chosen by kind of place; no ambient loops; recorded, open-licence sounds. *Why: Per-place music picks were replaced by kinds (9 Dec); five ambient loops were made and deleted (5 Dec).* | [x] Done late: Sounds 28 Nov unheard; music 2-4 Dec after the Prologue was 'done'; by kind of place 9 Dec; loops deleted 5 Dec. | [x] Done late: Music by kind of place from 9 Dec; ambient loops made and deleted 5 Dec. |
+| **G10** Money and item rules | Gold rounding, sub-1 gp prices, story items quest:true, item prices by rarity, one-handed weapons only. *Why: Defeat could take the brass key (27 Nov); the quarterstaff and the shortbow had no fight frames (11 Dec).* | [x] Done late: Gold rounding and sub-1 gp 27 Nov mid-build; quest:true after the brass key could be lost 27 Nov; one-handed 11 Dec. | [x] Done late: One-handed weapons only from 11 Dec (mace and handaxe). |
+| **G11** Rule sweep | When a rule changes, every finished chapter is swept for it the same day. *Why: The 9 Dec journal rule was never applied to Chapter 1.* | [x] Done late: Prologue swept for the journal rule 9 Dec (Lost Things) and the help/thought rules; Wooden Knight stage 1 still opens 'I found'. | [ ] Open: The journal rule has not been swept into Chapter 1. |
 
 ## A. The frame
 
 Where Rowan stands, what the chapter must give him, what he will find out.
 
-| Step | What | Ch 1 |
-|---|---|---|
-| **A1** Rowan's start, measured | Level, XP, HP, gear, gold and potions from a kept save at the end of the last chapter, not estimated. *Why: Balance assumed level 2 and 600 XP; he arrives at level 1 with 266 (5 Dec).* | [x] Done late: Assumed level 2, 600 XP; measured level 1, 266 XP; bosses retuned (5 Dec). |
-| **A2** The chapter's level band and XP to earn (ok) | End level's XP minus his XP now. | [ ] Open: No band set before the chapter; the plan reaches level 3, about 2,300 XP. |
-| **A3** Motivation, strong start, two endings | Why Rowan goes; something happens on arrival; at least two possible outcomes, even small. | [x] Done: The bell in the night; Hale up the yew on arrival. |
-| **A4** Connections | A new place, new people, one thing from an earlier chapter, one new piece of lore told from inside the world. | [x] Done: Thornwood, Tobin and Hale, the stone knight, Tale 4. |
-| **A5** Ten secrets and clues | About ten things to find; each one the story needs has three clues in three places. | [ ] Never done: No secrets list was made; clues not counted. Worth a pass before close. |
-| **A6** Nodes and leads | Places, people and events, and which clue points where: two or three open leads, not one corridor. | [ ] Never done: A straight line of beats; not mapped as nodes. |
-| **A7** The world painting read first | Each place's cell and its eight neighbours; roads meet at the same edge and row. *Why: Thornwood's first plan ignored the approved world painting and was redone at 64 x 44 (5 Dec).* | [x] Done late: The world painting was found after plan v1; Thornwood repainted at 64 x 44 (5 Dec). |
-| **A8** Lore ledger per place | Every fact about the place from all the books and lore files, clashes fixed first. *Why: Clashes between books found on 5 Dec (the moonpetal, the bell).* | [x] Done: Thornwood lore ledger, 62 blocks (5 Dec); clashes fixed. |
-| **A10** Threads: what this chapter pays off and plants (ok) | From the straw man's threads table: each payoff points to where it was planted (a person, an object, a book Rowan read); each new plant has a planned payoff in a later chapter. | [x] Done: Planned in the straw man (the bell, Hollis's line, the Brindlemere Rolls, his mother's grave, Pella's ash-ring crate) and all found in the game data (11 Dec check). |
-| **A11** Lore to discover (ok) | The chapter's new lore pieces: what, told by whom or what (a person, a book, a carving, a grave), never the whole truth; checked against LORE.md so nothing contradicts or reveals too early. *Why: LORE.md was wrong about the bell, found 10 Dec.* | [x] Done late: Tale 4, the stone knight, chapel and tomb lore in play; LORE.md corrected about the bell 10 Dec. |
-| **A12** Books that connect (ok) | Which earlier books pay off here (Orwyn's library), which new books appear and where they sit; each link has a line in play (a look, a talk, Rowan's thought) so a reader of the book is rewarded. | [ ] Open: No earlier book is linked in play by design (Orwyn's library pays off from Chapter 2); Books 9-10 still drafts and not on the shelf. |
-| **A9** Per-chapter files copied from the last chapter | Follow-ups file, sheet settings (thoughts), stand-in register, step list: diff against the last chapter. *Why: No FOLLOW-UPS-CH1.md and no thoughts setting: replies repeated and thoughts went to the wrong box (9 Dec).* | [x] Done late: FOLLOW-UPS-CH1.md and the thoughts setting added 9 Dec. |
+| Step | What | Ch P | Ch 1 |
+|---|---|---|---|
+| **A1** Rowan's start, measured | Level, XP, HP, gear, gold and potions from a kept save at the end of the last chapter, not estimated. *Why: Balance assumed level 2 and 600 XP; he arrives at level 1 with 266 (5 Dec).* | [-] Not needed: First chapter: Rowan starts a new game (start script), no earlier kept save to measure from. | [x] Done late: Assumed level 2, 600 XP; measured level 1, 266 XP; bosses retuned (5 Dec). |
+| **A2** The chapter's level band and XP to earn (ok) | End level's XP minus his XP now. | [ ] Open: No band set before the chapter; ~270 XP measured afterwards (P-8-end.json: level 1, 266 XP); recipe row is a proposal. | [ ] Open: No band set before the chapter; the plan reaches level 3, about 2,300 XP. |
+| **A3** Motivation, strong start, two endings | Why Rowan goes; something happens on arrival; at least two possible outcomes, even small. | [ ] Partly: Motive (father's chest, Orwyn) and strong start (the storm, the bell) yes; a single ending, no second outcome. | [x] Done: The bell in the night; Hale up the yew on arrival. |
+| **A4** Connections | A new place, new people, one thing from an earlier chapter, one new piece of lore told from inside the world. | [x] Done: Brindlemere, six people, Hollis's tale told in the world; no earlier chapter to connect to. | [x] Done: Thornwood, Tobin and Hale, the stone knight, Tale 4. |
+| **A5** Ten secrets and clues | About ten things to find; each one the story needs has three clues in three places. | [ ] Never done: No secrets/clues list; the three lost things and four keepsakes are finds, not clues counted in three places. | [ ] Never done: No secrets list was made; clues not counted. Worth a pass before close. |
+| **A6** Nodes and leads | Places, people and events, and which clue points where: two or three open leads, not one corridor. | [ ] Never done: The author's linear beat sequence (26 Nov); never mapped as nodes and leads. | [ ] Never done: A straight line of beats; not mapped as nodes. |
+| **A7** The world painting read first | Each place's cell and its eight neighbours; roads meet at the same edge and row. *Why: Thornwood's first plan ignored the approved world painting and was redone at 64 x 44 (5 Dec).* | [x] Done late: Painted from atlas cell 27 Nov; road edges and 64x44 checked only 5 Dec (north gate -> Larkspur Fields line added then). | [x] Done late: The world painting was found after plan v1; Thornwood repainted at 64 x 44 (5 Dec). |
+| **A8** Lore ledger per place | Every fact about the place from all the books and lore files, clashes fixed first. *Why: Clashes between books found on 5 Dec (the moonpetal, the bell).* | [ ] Never done: No Brindlemere ledger (MAP-RECIPE.md has Thornwood's only); book clashes found 5 Dec (moonpetal night, bell). | [x] Done: Thornwood lore ledger, 62 blocks (5 Dec); clashes fixed. |
+| **A10** Threads: what this chapter pays off and plants (ok) | From the straw man's threads table: each payoff points to where it was planted (a person, an object, a book Rowan read); each new plant has a planned payoff in a later chapter. | [x] Done late: Threads table written 4-5 Dec after the build; all P plants in P.json (bell 22, Cador 19, letters stopped, Aurelan 8, ash crate). | [x] Done: Planned in the straw man (the bell, Hollis's line, the Brindlemere Rolls, his mother's grave, Pella's ash-ring crate) and all found in the game data (11 Dec check). |
+| **A11** Lore to discover (ok) | The chapter's new lore pieces: what, told by whom or what (a person, a book, a carving, a grave), never the whole truth; checked against LORE.md so nothing contradicts or reveals too early. *Why: LORE.md was wrong about the bell, found 10 Dec.* | [x] Done late: Hollis's tale, Child's History, Hearth Book in play; clashes between books found and fixed 5 Dec, after wiring. | [x] Done late: Tale 4, the stone knight, chapel and tomb lore in play; LORE.md corrected about the bell 10 Dec. |
+| **A12** Books that connect (ok) | Which earlier books pay off here (Orwyn's library), which new books appear and where they sit; each link has a line in play (a look, a talk, Rowan's thought) so a reader of the book is rewarded. | [ ] Partly: Books 1-8 on shelves; after-reading thoughts only for 3,4,6,7 (drafts' '- after:'); no planned book links in talks. | [ ] Open: No earlier book is linked in play by design (Orwyn's library pays off from Chapter 2); Books 9-10 still drafts and not on the shelf. |
+| **A9** Per-chapter files copied from the last chapter | Follow-ups file, sheet settings (thoughts), stand-in register, step list: diff against the last chapter. *Why: No FOLLOW-UPS-CH1.md and no thoughts setting: replies repeated and thoughts went to the wrong box (9 Dec).* | [-] Not needed: First chapter: it is the source the later chapters copy (FOLLOW-UPS.md, sheet thoughts setting). | [x] Done late: FOLLOW-UPS-CH1.md and the thoughts setting added 9 Dec. |
 
 ## B. The beat sheet
 
 The chapter on one page, with every place, person, foe, item and change listed.
 
-| Step | What | Ch 1 |
-|---|---|---|
-| **B1** The beat sheet (ok) | Scenes in order: place, people, what happens, the flag it sets. | [x] Done: Locked by the author 4 Dec. |
-| **B2** Every place, every door | Each door leads to a room or has its locked line. *Why: Doors that led nowhere were found in play (9-10 Dec).* | [x] Done late: Not listed; doors found in play 9-10 Dec. |
-| **B3** Every person, with moods and poses | New or returning; the moods their lines use; any pose (sit, kneel). | [ ] Partly: People listed; moods and poses not (Hollis's sitting pose still open). |
-| **B4** Every foe and fight | Which foe, where, wandering or named, alone or a group, the boss. | [x] Done: Foes table, 5 Dec, 'Yes to all'. |
-| **B5** Every item and keepsake in words | What it looks like, so its picture can be checked against the words. | [ ] Partly: Items named, not described for their pictures. |
-| **B6** What changes in the world | Each change (a shield back on its hook, a gate open) becomes a state picture or a placement with a condition. *Why: Orwyn's shield hung on the wall before its quest; the gate rails stayed on the over layer (10 Dec).* | [x] Done late: Not listed; the shield and the rails found 10 Dec. |
-| **B7** Music and sound per place | Kind of place for each map; the cover's tune; one-off story sounds. | [x] Done: Music picks 5 Dec, then by kind of place 9 Dec. |
-| **B8** Where the cover plays | On entering a place, not on a talk. *Why: The Chapter 1 cover moved twice (30 Nov, 10 Dec).* | [x] Done late: Moved twice; now inside Thornwood (10 Dec). |
-| **B9** Honest ends | Every exit to unbuilt content has a gate and a line. *Why: The east road opened onto a map that did not exist: a crash at the Prologue's end (28 Nov).* | [x] Done: The 'Chapter 2 is being written' stop on the Thornwood north road. |
-| **B10** Gate A (ok) | The author locks the order. | [x] Done: 4 Dec. |
+| Step | What | Ch P | Ch 1 |
+|---|---|---|---|
+| **B1** The beat sheet (ok) | Scenes in order: place, people, what happens, the flag it sets. | [x] Done: The author's beat sequence 26 Nov; script scenes 0-7 approved one by one 26 Nov. | [x] Done: Locked by the author 4 Dec. |
+| **B2** Every place, every door | Each door leads to a room or has its locked line. *Why: Doors that led nowhere were found in play (9-10 Dec).* | [x] Done late: Beekeeper and Hollis rooms painted 10 Dec; barn and watermill locked lines 10 Dec; all 10 Brindlemere doors now covered. | [x] Done late: Not listed; doors found in play 9-10 Dec. |
+| **B3** Every person, with moods and poses | New or returning; the moods their lines use; any pose (sit, kneel). | [ ] Partly: Six people with three moods each (verified vs portraits 11 Dec); Hollis's 'sit' pose in P.json has no picture. | [ ] Partly: People listed; moods and poses not (Hollis's sitting pose still open). |
+| **B4** Every foe and fight | Which foe, where, wandering or named, alone or a group, the boss. | [x] Done late: Fox, stray dog, Ham Thief picked 28-29 Nov after the build; rats from the old game. | [x] Done: Foes table, 5 Dec, 'Yes to all'. |
+| **B5** Every item and keepsake in words | What it looks like, so its picture can be checked against the words. | [x] Done late: No item list in words before art; looks described only in item stories 30 Nov (icons were cut 27 Nov). | [ ] Partly: Items named, not described for their pictures. |
+| **B6** What changes in the world | Each change (a shield back on its hook, a gate open) becomes a state picture or a placement with a condition. *Why: Orwyn's shield hung on the wall before its quest; the gate rails stayed on the over layer (10 Dec).* | [x] Done late: East gate open patch 30 Nov, rails cleared 10 Dec, Orwyn's shield off the wall until done 10 Dec: found in play. | [x] Done late: Not listed; the shield and the rails found 10 Dec. |
+| **B7** Music and sound per place | Kind of place for each map; the cover's tune; one-off story sounds. | [x] Done late: Music picked 2-4 Dec after the chapter; by kind of place 9 Dec; storm sounds heard 8 Dec. | [x] Done: Music picks 5 Dec, then by kind of place 9 Dec. |
+| **B8** Where the cover plays | On entering a place, not on a talk. *Why: The Chapter 1 cover moved twice (30 Nov, 10 Dec).* | [x] Done late: Opening order fixed 28 Nov (cover before the village); Ch1 cover moved from Maren's talk to the east road 30 Nov. | [x] Done late: Moved twice; now inside Thornwood (10 Dec). |
+| **B9** Honest ends | Every exit to unbuilt content has a gate and a line. *Why: The east road opened onto a map that did not exist: a crash at the Prologue's end (28 Nov).* | [x] Done late: East gate onto an unbuilt map crashed at the end 28 Nov; gates on all four exits since (P.json gates). | [x] Done: The 'Chapter 2 is being written' stop on the Thornwood north road. |
+| **B10** Gate A (ok) | The author locks the order. | [x] Done: Author's sequence 26 Nov; scenes approved 26 Nov ('yes this is perfect'). | [x] Done: 4 Dec. |
 
 **Gate A: the author locks the order**
 
@@ -66,94 +66,94 @@ The chapter on one page, with every place, person, foe, item and change listed.
 
 Anything the engine can't do yet goes out first: it takes longest.
 
-| Step | What | Ch 1 |
-|---|---|---|
-| **C1** Every beat against the engine | 'Already there' or a card; know the engine's limits (placement, win after a story battle). *Why: The Gravecaller's loot had to become a gift: things are placed only on entering a map (5 Dec).* | [ ] Partly: 'No engine code' (4 Dec), overtaken by the arena; two cards never sent (things placed after a script, win after a story battle). |
-| **C2** Mock-up for any new feel (ok) | A playable page at game size, approved before the design. | [x] Done: Arena and dice mock-ups. |
-| **C3** Design record for a new system (ok) | Draft, fresh review, record, approval. | [x] Done: Action battle design and addenda A-G approved. |
-| **C4** Cards written and queued early | One behaviour per step, a failing-then-passing test each; no step touches data/ or another card's plans. *Why: A card's build overwrote game.json (8 Dec).* | [x] Done: About 30 cards 6-10 Dec. |
-| **C5** Landed, switched on, suite run | After landing: data switch, superseded tests, suite. | [x] Done: Landed and switched on; known failures listed. |
-| **C6** Direct engine changes only with an OK (ok) | A hand fix needs the author's OK and a PROVENANCE row. *Why: 18 of 49 engine commits were Claude's, not cards (to 10 Dec).* | [ ] Open: PROVENANCE's 'all code local' line still to be reworded. |
+| Step | What | Ch P | Ch 1 |
+|---|---|---|---|
+| **C1** Every beat against the engine | 'Already there' or a card; know the engine's limits (placement, win after a story battle). *Why: The Gravecaller's loot had to become a gift: things are placed only on entering a map (5 Dec).* | [x] Done late: Audit CK-144 26 Nov; Rats in the Kettle missing from the pack and no cellar map found 27 Nov 06:00. | [ ] Partly: 'No engine code' (4 Dec), overtaken by the arena; two cards never sent (things placed after a script, win after a story battle). |
+| **C2** Mock-up for any new feel (ok) | A playable page at game size, approved before the design. | [x] Done: Menus, talk box, choices, help popup, item card mock-ups approved 24-29 Nov. | [x] Done: Arena and dice mock-ups. |
+| **C3** Design record for a new system (ok) | Draft, fresh review, record, approval. | [x] Done: engine-v2 design approved 27 Nov; action battle 6 Dec, addenda A-G. | [x] Done: Action battle design and addenda A-G approved. |
+| **C4** Cards written and queued early | One behaviour per step, a failing-then-passing test each; no step touches data/ or another card's plans. *Why: A card's build overwrote game.json (8 Dec).* | [x] Done late: Cards 27-30 Nov; steps too big (90-min cap 27 Nov); a card copied sample data over game.json 8 Dec. | [x] Done: About 30 cards 6-10 Dec. |
+| **C5** Landed, switched on, suite run | After landing: data switch, superseded tests, suite. | [x] Done: Landed with data switches by hand; sprints/v2-superseded.txt kept (30 Nov). | [x] Done: Landed and switched on; known failures listed. |
+| **C6** Direct engine changes only with an OK (ok) | A hand fix needs the author's OK and a PROVENANCE row. *Why: 18 of 49 engine commits were Claude's, not cards (to 10 Dec).* | [ ] Open: PROVENANCE's 'every line of code local' claim still unreworded (BACKLOG: 18 of 49 engine commits by Claude sessions). | [ ] Open: PROVENANCE's 'all code local' line still to be reworded. |
 
 ## D. World: maps and rooms
 
 Every map and room painted, marked, checked and walked.
 
-| Step | What | Ch 1 |
-|---|---|---|
-| **D1** Map briefs (ok) | Size (outdoor 64 x 44), contents, style picture, matched edges. | [x] Done: Briefs for four maps, 4 Dec. |
-| **D2** Block plan (ok) | Drawn beside the world cell. | [x] Done: Thornwood plan v2 approved 5 Dec. |
-| **D3** Paint each outdoor map whole (ok) ($) | One call from the plan. | [x] Done late: Thornwood painted twice ($0.07, then $0.46 at 64 x 44). |
-| **D4** Paint rooms whole; join dungeon halls ($) | Rooms with their openings; halls stitched into one map. | [x] Done: 18 room calls $1.24; the Catacombs joined from nine halls. |
-| **D5** Dungeon in five beats, with loops and havens | Guardian, puzzle or talk, setback, climax, reward; a loop and a shortcut back; a haven before the boss. | [x] Done: The Catacombs fit the five beats; the chapel is the haven. Question open: a rest spot before the Bell Chamber. |
-| **D6** Fantastic features and Easter eggs | One to three things to see per key room; clone edits. | [x] Done: Fallen waystone, notched oaks, 12 clone edits. |
-| **D7** Painting checked against the plan (ok) | Item by item, at game scale. *Why: A washing line looked like a hanged body at game scale (27 Nov).* | [x] Done: 'Approved' 5 Dec. |
-| **D8** Mark walk grid, doors, stairs, spots, zones | From the painting, with encounter zones and blocks. | [x] Done: Marked 5 Dec; six zones, the iron-gate block. |
-| **D9** Over layer | Roofs, crowns and signs over Rowan; nothing hides him or a find. *Why: Reeds over Rowan, a shield under reeds (27 Nov); overlays wrong in the 5 Dec video.* | [x] Done late: Tree crown, tower, bridge wall fixed 6 Dec after the video. |
-| **D10** Reach and placement checks | Every walkable square reachable, everything placed on a walkable square. *Why: The lodge shelf and cot were shut in (5 Dec); 225 squares opened by hand (9 Dec).* | [ ] Open: data.placed and data.reachable fail: Pella, Mabel, Orwyn's hung shield. |
-| **D11** Door audit and look-square audit | Every door opens or says why; every look solid or open on purpose. *Why: Four doors to nowhere and the wheat look on 44,9 (10 Dec).* | [x] Done late: Doors and the wheat look fixed 9-10 Dec, in play. |
-| **D12** State pictures painted and placed | Before and after of each change in B6, shown with a condition. | [x] Done late: Shield and rails 10 Dec. |
-| **D13** Export and install | .tmj files, game.json, exits on neighbour maps, lights and tints, animals. | [x] Done: Five maps exported, the crypt tint. |
-| **D14** The author walks the maps (ok) | Walk-map page and a short video of each map. | [x] Done: 225 Thornwood squares from the author's walk-map (9 Dec); recheck after the next play. |
-| **D15** Maps gate (ok) | One in-game screenshot of each map, approved. | [x] Done: 'Ok' 5 Dec. |
+| Step | What | Ch P | Ch 1 |
+|---|---|---|---|
+| **D1** Map briefs (ok) | Size (outdoor 64 x 44), contents, style picture, matched edges. | [x] Done late: Refs and layouts 24-27 Nov; 64x44 and matched edges only as a rule 5 Dec (Brindlemere already fit). | [x] Done: Briefs for four maps, 4 Dec. |
+| **D2** Block plan (ok) | Drawn beside the world cell. | [x] Done: Brindlemere layout 1 -> 2 around the cover's pond, approved 27 Nov. | [x] Done: Thornwood plan v2 approved 5 Dec. |
+| **D3** Paint each outdoor map whole (ok) ($) | One call from the plan. | [x] Done late: One 4K painting (w1) 27 Nov after ~8 methods; masked patches $0.21. | [x] Done late: Thornwood painted twice ($0.07, then $0.46 at 64 x 44). |
+| **D4** Paint rooms whole; join dungeon halls ($) | Rooms with their openings; halls stitched into one map. | [x] Done late: Rooms painted whole 27-28 Nov after two methods; chapel 30 Nov; Hollis's hut and beekeeper 10 Dec. | [x] Done: 18 room calls $1.24; the Catacombs joined from nine halls. |
+| **D5** Dungeon in five beats, with loops and havens | Guardian, puzzle or talk, setback, climax, reward; a loop and a shortcut back; a haven before the boss. | [-] Not needed: No dungeon in the Prologue; the Kettle cellar is one room. | [x] Done: The Catacombs fit the five beats; the chapel is the haven. Question open: a rest spot before the Bell Chamber. |
+| **D6** Fantastic features and Easter eggs | One to three things to see per key room; clone edits. | [x] Done late: Waystation ruin flagged 27 Nov, replaced 9 Dec (ruin-tree lines); washing line looked hanged 27 Nov. | [x] Done: Fallen waystone, notched oaks, 12 clone edits. |
+| **D7** Painting checked against the plan (ok) | Item by item, at game scale. *Why: A washing line looked like a hanged body at game scale (27 Nov).* | [x] Done late: Sectioned vision inspection 27 Nov; walls, cow, chapel roof found by the author in play 27 Nov. | [x] Done: 'Approved' 5 Dec. |
+| **D8** Mark walk grid, doors, stairs, spots, zones | From the painting, with encounter zones and blocks. | [x] Done late: Lane blocked, chapel roof walkable 27 Nov; Hollis on a solid cell 28 Nov; wheat look 44,9 fixed 10 Dec. | [x] Done: Marked 5 Dec; six zones, the iron-gate block. |
+| **D9** Over layer | Roofs, crowns and signs over Rowan; nothing hides him or a find. *Why: Reeds over Rowan, a shield under reeds (27 Nov); overlays wrong in the 5 Dec video.* | [x] Done late: Reeds over Rowan 27 Nov, roofs 29 Nov, signposts 8 Dec, gate rails 10 Dec: all found in play. | [x] Done late: Tree crown, tower, bridge wall fixed 6 Dec after the video. |
+| **D10** Reach and placement checks | Every walkable square reachable, everything placed on a walkable square. *Why: The lodge shelf and cot were shut in (5 Dec); 225 squares opened by hand (9 Dec).* | [ ] Partly: reach_check.py P (11 Dec): every walkable square reachable; Pella brass-kettle 9,3, Mabel fenn-store 8,3, shield hook 5,1 fail. | [ ] Open: data.placed and data.reachable fail: Pella, Mabel, Orwyn's hung shield. |
+| **D11** Door audit and look-square audit | Every door opens or says why; every look solid or open on purpose. *Why: Four doors to nowhere and the wheat look on 44,9 (10 Dec).* | [x] Done late: Doors and looks audited in play 9-10 Dec (barn, watermill, two new rooms). | [x] Done late: Doors and the wheat look fixed 9-10 Dec, in play. |
+| **D12** State pictures painted and placed | Before and after of each change in B6, shown with a condition. | [x] Done late: East gate patch 30 Nov; shield and rails 10 Dec. | [x] Done late: Shield and rails 10 Dec. |
+| **D13** Export and install | .tmj files, game.json, exits on neighbour maps, lights and tints, animals. | [x] Done: Prologue maps exported 27 Nov; storm/morning overlays 26-28 Nov; animals 28 Nov; data-check loads all 11 Dec. | [x] Done: Five maps exported, the crypt tint. |
+| **D14** The author walks the maps (ok) | Walk-map page and a short video of each map. | [x] Done: The author walked Brindlemere in many play rounds (27 Nov-10 Dec); walk-map page covers it (marks used on Thornwood). | [x] Done: 225 Thornwood squares from the author's walk-map (9 Dec); recheck after the next play. |
+| **D15** Maps gate (ok) | One in-game screenshot of each map, approved. | [x] Done: Painted Brindlemere approved 27 Nov ('yes please'). | [x] Done: 'Ok' 5 Dec. |
 
 ## E. Cast: people
 
 Faces, walk sheets, poses and voices for everyone in the beat sheet.
 
-| Step | What | Ch 1 |
-|---|---|---|
-| **E1** Art list priced and approved (ok) ($) | Every picture the chapter needs, its source and price, approved before the words are final. *Why: Chapter 1's price list was never approved, so stand-ins lasted to the last day (5-10 Dec).* | [ ] Never done: The $2.40 price list was never approved; stand-ins ran on, then per-item spends 9-10 Dec. |
-| **E2** Faces in every mood (ok) ($) | 64 x 64 portraits, one per mood the words use. | [x] Done late: Tobin and Hale 9 Dec; Hollis and the Gravecaller 10 Dec. Approved. |
-| **E3** Walk sheets and poses (ok) ($) | Four directions; sit or kneel where the words ask. | [ ] Partly: Walk sheets done; Hollis's sitting pose open. |
-| **E4** Cast entries and mood coverage | cast.json; every mood a line asks for exists. | [ ] Partly: cast.json done; mood coverage never checked. |
-| **E5** Voices (ok) | A voice per person from a page of takes; snippet files; a listening check. | [x] Done late: First voices failed the listening check; all redone 9 Dec. |
-| **E6** Cast page approved (ok) | All the chapter's people and items on one page. | [x] Done: Cast page approved 10 Dec. |
+| Step | What | Ch P | Ch 1 |
+|---|---|---|---|
+| **E1** Art list priced and approved (ok) ($) | Every picture the chapter needs, its source and price, approved before the words are final. *Why: Chapter 1's price list was never approved, so stand-ins lasted to the last day (5-10 Dec).* | [ ] Never done: No priced art list; art bought per piece across 24 Nov-10 Dec. | [ ] Never done: The $2.40 price list was never approved; stand-ins ran on, then per-item spends 9-10 Dec. |
+| **E2** Faces in every mood (ok) ($) | 64 x 64 portraits, one per mood the words use. | [x] Done late: RD portraits 26 Nov (recut, coats eaten); Hollis's three moods only 10 Dec, approved. | [x] Done late: Tobin and Hale 9 Dec; Hollis and the Gravecaller 10 Dec. Approved. |
+| **E3** Walk sheets and poses (ok) ($) | Four directions; sit or kneel where the words ask. | [ ] Partly: Walk sheets done (Hollis 10 Dec); his 'sit' pose on the bench has no picture (data-check gap 11 Dec). | [ ] Partly: Walk sheets done; Hollis's sitting pose open. |
+| **E4** Cast entries and mood coverage | cast.json; every mood a line asks for exists. | [x] Done late: cast.json done; every mood the pack uses (calm/happy/worried) has a portrait (checked 11 Dec); Hollis's moods 10 Dec. | [ ] Partly: cast.json done; mood coverage never checked. |
+| **E5** Voices (ok) | A voice per person from a page of takes; snippet files; a listening check. | [x] Done late: Kokoro voices 2-4 Dec failed; gpt-audio redone 9 Dec, author's picks per person; cover narrator 10 Dec. | [x] Done late: First voices failed the listening check; all redone 9 Dec. |
+| **E6** Cast page approved (ok) | All the chapter's people and items on one page. | [x] Done: Prologue review page, 48 items, 'This is ALL approved' 28 Nov; Hollis's new art approved 10 Dec. | [x] Done: Cast page approved 10 Dec. |
 
 ## F. Foes
 
 Chosen by budget, named, drawn for the map and the arena.
 
-| Step | What | Ch 1 |
-|---|---|---|
-| **F1** Foes chosen by budget (ok) | Wandering under Low, named Moderate, boss High for Rowan's level there; the one-on-one guide. | [ ] Partly: Picked by simulation, not by budget; fits the budget when checked (11 Dec). |
-| **F2** Named SRD variants | The chapter's names and looks; any change to SRD stats written with why. | [x] Done: Eight named foes, 5 Dec. |
-| **F3** Battle portrait and map sprite | For each foe, and any scene-only figures. | [x] Done: CC0 portraits and map sprites; the Gravecaller's own 10 Dec. |
-| **F4** Arena strip, shadow, attack shape (ok) ($) | Walk, wind-up, lunge, recoil at Rowan's proportions; keyed clean. *Why: A rat seemed to hover: a shared shadow (28 Nov).* | [x] Done: 13 strips for 16 foes, 7 Dec ($1.53). |
-| **F5** Arena numbers and dice | From the SRD stats; dice colour by kind. | [x] Done: From SRD stats (addendum G); dice colours 10 Dec. |
-| **F6** Arena backdrop per zone (ok) | Sky, a silhouette, ground. | [ ] Open: Six simple backgrounds; the author's note 9 was set aside. |
+| Step | What | Ch P | Ch 1 |
+|---|---|---|---|
+| **F1** Foes chosen by budget (ok) | Wandering under Low, named Moderate, boss High for Rowan's level there; the one-on-one guide. | [ ] Partly: Picked by simulation 28 Nov, not budget; all under Low (50) at level 1, but the named Ham Thief (25 XP) is below Moderate. | [ ] Partly: Picked by simulation, not by budget; fits the budget when checked (11 Dec). |
+| **F2** Named SRD variants | The chapter's names and looks; any change to SRD stats written with why. | [x] Done: Fox = Jackal, stray dog = Mastiff, Ham Thief = Giant Rat at 12 HP, written 28-29 Nov. | [x] Done: Eight named foes, 5 Dec. |
+| **F3** Battle portrait and map sprite | For each foe, and any scene-only figures. | [x] Done: DCSS CC0 portraits and map sprites 27-29 Nov. | [x] Done: CC0 portraits and map sprites; the Gravecaller's own 10 Dec. |
+| **F4** Arena strip, shadow, attack shape (ok) ($) | Walk, wind-up, lunge, recoil at Rowan's proportions; keyed clean. *Why: A rat seemed to hover: a shared shadow (28 Nov).* | [x] Done late: Arena strips for rat, giant rat, fox, dog 7 Dec, after the chapter. | [x] Done: 13 strips for 16 foes, 7 Dec ($1.53). |
+| **F5** Arena numbers and dice | From the SRD stats; dice colour by kind. | [x] Done late: Arena numbers from SRD (addendum G) 7 Dec; dice colours 10 Dec. | [x] Done: From SRD stats (addendum G); dice colours 10 Dec. |
+| **F6** Arena backdrop per zone (ok) | Sky, a silhouette, ground. | [x] Done late: Wheat fights show the town arena (now a wheat field), cellar has its own; first one showed a house front (7 Dec #9). | [ ] Open: Six simple backgrounds; the author's note 9 was set aside. |
 
 ## I. Items and books
 
 Every item its own picture and story; books approved before their pictures.
 
-| Step | What | Ch 1 |
-|---|---|---|
-| **I1** Item data and stories | Kind, flags, story within 6 rows of 36; story items quest:true. | [x] Done: Five stories, 5 Dec. |
-| **I2** Every item its own icon (ok) | Checked against B5's words; no borrowed picture. *Why: Five missing icons broke boot (27 Nov); Chapter 1 still borrows five icons.* | [ ] Open: Borrowed: Hale's Lamp (torch), the Captain's Key and the crypt key (key), the Ash-ring Token (waystation token), the Red Rag (rope). |
-| **I3** Loot and containers | Finds, stashes, bone piles with their sounds. | [x] Done: Bone piles, the stash, sounds. |
-| **I4** Shop stock and prices (ok) | By rarity; every weapon sold has fight frames; returning shopkeepers still sell. *Why: Mabel's after-chapter talk replaced her store (5 Dec).* | [x] Done late: Mabel's store fixed 5 Dec; mace and handaxe 11 Dec. |
-| **I5** Books: words, then pictures, then the shelf (ok) ($) | Text approved, woodcuts, wired to a shelf. *Why: Books 9-10 got 25 pictures before their text was approved, and are still not in the game.* | [ ] Open: Books 9-10 still drafts; 25 woodcuts made; the shelf not wired. |
-| **I6** Keepsakes and side-quest tokens | Words, icon, where found. | [x] Done late: Charm, badges, heather got their own pictures 10 Dec. |
+| Step | What | Ch P | Ch 1 |
+|---|---|---|---|
+| **I1** Item data and stories | Kind, flags, story within 6 rows of 36; story items quest:true. | [x] Done late: All 6 Prologue items + SRD wares have stories; quest:true on note/key/draught; stories trimmed to 6x36 on 30 Nov. | [x] Done: Five stories, 5 Dec. |
+| **I2** Every item its own icon (ok) | Checked against B5's words; no borrowed picture. *Why: Five missing icons broke boot (27 Nov); Chapter 1 still borrows five icons.* | [ ] Partly: Keepsakes own icons; brass key is a silver DawnLike key shared with Ch1's captain's key; rapier shows generic ui:weapon (broadsword). | [ ] Open: Borrowed: Hale's Lamp (torch), the Captain's Key and the crypt key (key), the Ash-ring Token (waystation token), the Red Rag (rope). |
+| **I3** Loot and containers | Finds, stashes, bone piles with their sounds. | [x] Done: Nine container groups on four maps 29-30 Nov, with words and XP. | [x] Done: Bone piles, the stash, sounds. |
+| **I4** Shop stock and prices (ok) | By rarity; every weapon sold has fight frames; returning shopkeepers still sell. *Why: Mabel's after-chapter talk replaced her store (5 Dec).* | [x] Done late: Fenn store 27 Nov; mace and handaxe 11 Dec; every weapon sold (dagger, club, mace, handaxe) has frames (blade/blunt/axe). | [x] Done late: Mabel's store fixed 5 Dec; mace and handaxe 11 Dec. |
+| **I5** Books: words, then pictures, then the shelf (ok) ($) | Text approved, woodcuts, wired to a shelf. *Why: Books 9-10 got 25 pictures before their text was approved, and are still not in the game.* | [x] Done late: Books 1-8 approved 26-28 Nov, extended 30 Nov, Book 3 grown 9 Dec; all pictures present; data-check 'books checked: 8'. | [ ] Open: Books 9-10 still drafts; 25 woodcuts made; the shelf not wired. |
+| **I6** Keepsakes and side-quest tokens | Words, icon, where found. | [x] Done: Four keepsakes (horseshoe, penny, carved knight, candle stub), own icons, words and places 28-29 Nov. | [x] Done late: Charm, badges, heather got their own pictures 10 Dec. |
 
 ## W. Words
 
 Script, talks, looks, journal and the cover, under the house rules.
 
-| Step | What | Ch 1 |
-|---|---|---|
-| **W1** The script | Every scene, the boss's words, the end. | [ ] Partly: Written unsupervised 5 Dec; the author's full read not recorded. |
-| **W2** Talks and follow-ups | Chained topics, look-then-ask, replies once. | [x] Done late: Follow-ups added 9 Dec. |
-| **W3** Looks, signs, containers | Lines for every look, signs that change with the story. | [ ] Partly: Thornwood looks approved; 11 looks in SCENERY.md and the barn, mill and hook lines unread. |
-| **W4** Thoughts, help lines, spoken snippets | On entering places; 'Rowan, a hand?'; one-or-two-word greetings. | [x] Done: Thoughts on entering, help lines, snippets. |
-| **W5** Journal paragraphs | One updating paragraph per quest state. | [ ] Open: Still 'I found …' for Hale's charm, the three badges and the crypt key. |
-| **W6** Closed roads, locked doors, chapter end | A line for every gate from B2 and B9. | [x] Done: Five closed roads approved 5 Dec. |
-| **W7** The village moves on | New lines for returning people and places. | [x] Done: Maren, Orwyn, Pella, Mabel, Hollis. |
-| **W11** Tales and sermons told in the world (ok) | Lore spoken by someone inside the world, paged and in their voice. | [x] Done: Tobin's sermon, Tale 4, nine pages (5 Dec). |
-| **W12** Lore and book links in the words | Looks, talks and thoughts that recall earlier books and chapters; after-reading thoughts for new books; every link from A10-A12 is in a line the player can find. | [ ] Open: After-reading thoughts wait for Books 9-10. |
-| **W8** Cover line and chronicle (ok) | Second person, true to what the player will see. | [x] Done late: Rewritten 10 Dec (option B) after three lines disagreed with play. |
-| **W9** House-rules and fit check | Compiler checks, every line in every quest state it can show in. *Why: After-search lines asked for keys already used (30 Nov).* | [x] Done: Compiler checks; 23 thoughts, none instructs. |
-| **W10** Gate B (ok) | The author reads every new line on the story-tree page. *Why: Chapter 1's words gate passed unsupervised; the new-text list is still unread.* | [ ] Open: Passed unsupervised; the new-text list has no sign-off. |
+| Step | What | Ch P | Ch 1 |
+|---|---|---|---|
+| **W1** The script | Every scene, the boss's words, the end. | [x] Done: PROLOGUE-SCRIPT.md approved scene by scene 26 Nov. | [ ] Partly: Written unsupervised 5 Dec; the author's full read not recorded. |
+| **W2** Talks and follow-ups | Chained topics, look-then-ask, replies once. | [x] Done late: Chained topics 28 Nov; replies-once rule from play 27 Nov; FOLLOW-UPS.md 28 Nov (V2RA2). | [x] Done late: Follow-ups added 9 Dec. |
+| **W3** Looks, signs, containers | Lines for every look, signs that change with the story. | [ ] Partly: Village looks and signs approved 28 Nov; 11 looks in the two new rooms, barn/watermill and Orwyn's empty-hook line unread. | [ ] Partly: Thornwood looks approved; 11 looks in SCENERY.md and the barn, mill and hook lines unread. |
+| **W4** Thoughts, help lines, spoken snippets | On entering places; 'Rowan, a hand?'; one-or-two-word greetings. | [x] Done late: Narration -> thoughts 29 Nov (76 lines); help lines 9 Dec (V2HL), heard by the author; snippets 9 Dec. | [x] Done: Thoughts on entering, help lines, snippets. |
+| **W5** Journal paragraphs | One updating paragraph per quest state. | [ ] Partly: Lost Things one paragraph per state (9 Dec); Wooden Knight stage 1 still reads 'I found a little wooden knight...'. | [ ] Open: Still 'I found …' for Hale's charm, the three badges and the crypt key. |
+| **W6** Closed roads, locked doors, chapter end | A line for every gate from B2 and B9. | [x] Done: Four exit gates, storm-night lock, barn/watermill lines, 'Nobody home.' default (P.json). | [x] Done: Five closed roads approved 5 Dec. |
+| **W7** The village moves on | New lines for returning people and places. | [-] Not needed: First chapter: nobody returns; the morning lines are part of the chapter itself. | [x] Done: Maren, Orwyn, Pella, Mabel, Hollis. |
+| **W11** Tales and sermons told in the world (ok) | Lore spoken by someone inside the world, paged and in their voice. | [x] Done: Hollis's tale (the champion, Sir Cador) in play; Pella's gran's knight. | [x] Done: Tobin's sermon, Tale 4, nine pages (5 Dec). |
+| **W12** Lore and book links in the words | Looks, talks and thoughts that recall earlier books and chapters; after-reading thoughts for new books; every link from A10-A12 is in a line the player can find. | [ ] Partly: Book afters only for Books 3, 4, 6, 7; Books 1, 2, 5, 8 have no after-reading thought. | [ ] Open: After-reading thoughts wait for Books 9-10. |
+| **W8** Cover line and chronicle (ok) | Second person, true to what the player will see. | [x] Done late: Chronicle approved 24 Nov, line changed 26 Nov and stale in the build; narrator voice 10 Dec. | [x] Done late: Rewritten 10 Dec (option B) after three lines disagreed with play. |
+| **W9** House-rules and fit check | Compiler checks, every line in every quest state it can show in. *Why: After-search lines asked for keys already used (30 Nov).* | [x] Done: Compiler repeats/fit/thoughts checks since 28-29 Nov; P compiled clean. | [x] Done: Compiler checks; 23 thoughts, none instructs. |
+| **W10** Gate B (ok) | The author reads every new line on the story-tree page. *Why: Chapter 1's words gate passed unsupervised; the new-text list is still unread.* | [ ] Partly: Prologue review 28 Nov 'This is ALL approved'; lines added since (two rooms, barn, watermill, empty hook) not signed off. | [ ] Open: Passed unsupervised; the new-text list has no sign-off. |
 
 **Gate B: the author has read every new line**
 
@@ -161,61 +161,61 @@ Script, talks, looks, journal and the cover, under the house rules.
 
 Music by kind of place, story sounds, battle sounds, credits.
 
-| Step | What | Ch 1 |
-|---|---|---|
-| **S1** Music placed (ok) | Each map's kind; the cover's tune. | [x] Done: By kind of place; cover music. |
-| **S2** Story and battle sounds (ok) | One-off story sounds; arena sounds recorded, open-licence. *Why: The arena sounds were judged 'too arcade' (10 Dec).* | [ ] Open: Arena sounds 'too arcade' (10 Dec); no battle music. |
-| **S3** Loudness and listening page (ok) | About -14.5 LUFS, one-minute loops; the author hears them. *Why: No sound effect had ever loaded, and nobody had heard them (2-4 Dec).* | [x] Done: Gain pass and listening pages. |
-| **S4** Sound list, load test, credits | audio.json, every file loads, credits for every third-party file. *Why: Music credits forgotten: a suite failure (6 Dec).* | [x] Done late: Music credits added after a suite failure (6 Dec). |
+| Step | What | Ch P | Ch 1 |
+|---|---|---|---|
+| **S1** Music placed (ok) | Each map's kind; the cover's tune. | [x] Done late: Music per place 2-4 Dec, by kind 9 Dec; Prologue cover bed 10 Dec. | [x] Done: By kind of place; cover music. |
+| **S2** Story and battle sounds (ok) | One-off story sounds; arena sounds recorded, open-licence. *Why: The arena sounds were judged 'too arcade' (10 Dec).* | [ ] Partly: Storm sounds heard and approved 8 Dec; arena sounds 'too arcade' (10 Dec #3), no battle music. | [ ] Open: Arena sounds 'too arcade' (10 Dec); no battle music. |
+| **S3** Loudness and listening page (ok) | About -14.5 LUFS, one-minute loops; the author hears them. *Why: No sound effect had ever loaded, and nobody had heard them (2-4 Dec).* | [x] Done late: Loops cut and levelled, listening page 2-4 Dec; sounds checked by spectrogram before. | [x] Done: Gain pass and listening pages. |
+| **S4** Sound list, load test, credits | audio.json, every file loads, credits for every third-party file. *Why: Music credits forgotten: a suite failure (6 Dec).* | [ ] Partly: 17/17 tunes in music CREDITS.md, voice CREDITS.md; root CREDITS.md lacks music, voices, DCSS. | [x] Done late: Music credits added after a suite failure (6 Dec). |
 
 ## K. Assemble
 
 The sheet compiled into the chapter's pack and checked.
 
-| Step | What | Ch 1 |
-|---|---|---|
-| **K1** The sheet and the pack | Quests, flags, triggers, gates, scenes, begins. | [x] Done: Sheet 1, quests, flags, nine triggers. |
-| **K2** Encounter tables (ok) | Map, zone, rate, weighted foes, backdrop. | [x] Done: Six wings, 0.06-0.08. |
-| **K3** Compile and install | Compile to scratch with 0 errors; install only between runs. *Why: A compile with --out wrote stray files into the data (5 Dec).* | [x] Done late: Stray files from --out (5 Dec); now compiled to scratch. |
-| **K4** Data check and earlier packs | Strict data check; earlier chapters' gates and shopkeepers still right. | [x] Done: Strict check good. |
-| **K5** Kept saves | Saves at the chapter's start, before the boss and at the end. | [x] Done: tests/saves-1/C1-boss.json. |
-| **K6** Stand-in register empty (ok) | Every placeholder had a row; all rows closed. *Why: Stand-ins carried on until the last day in both parts.* | [ ] Never done: No register was made; borrowed icons slipped through. |
-| **K7** Provenance and credits | A row for every made or installed piece; credits for third parties. | [ ] Partly: PROVENANCE rows done; CREDITS.md still lists Phaser and the old packs. |
+| Step | What | Ch P | Ch 1 |
+|---|---|---|---|
+| **K1** The sheet and the pack | Quests, flags, triggers, gates, scenes, begins. | [x] Done: Sheet P, quests (4), 72 flags, 14 triggers, 5 gates in P.json. | [x] Done: Sheet 1, quests, flags, nine triggers. |
+| **K2** Encounter tables (ok) | Map, zone, rate, weighted foes, backdrop. | [x] Done: Wheat zone, rate 0.11 when armed, rats/fox/dog, town backdrop. | [x] Done: Six wings, 0.06-0.08. |
+| **K3** Compile and install | Compile to scratch with 0 errors; install only between runs. *Why: A compile with --out wrote stray files into the data (5 Dec).* | [x] Done late: Compiled clean; stray files from --out 5 Dec; now to scratch. | [x] Done late: Stray files from --out (5 Dec); now compiled to scratch. |
+| **K4** Data check and earlier packs | Strict data check; earlier chapters' gates and shopkeepers still right. | [x] Done: node engine/test/data-check.mjs --strict 11 Dec: all good (one gap: pose 'sit'). | [x] Done: Strict check good. |
+| **K5** Kept saves | Saves at the chapter's start, before the boss and at the end. | [x] Done: tests/saves/P-1-start .. P-8-end (8 saves); lost-id check 0 lost. | [x] Done: tests/saves-1/C1-boss.json. |
+| **K6** Stand-in register empty (ok) | Every placeholder had a row; all rows closed. *Why: Stand-ins carried on until the last day in both parts.* | [x] Done late: No register kept; Hollis and heather stand-ins replaced 10 Dec, no STAND-IN rows left in PROVENANCE; kind icons slipped. | [ ] Never done: No register was made; borrowed icons slipped through. |
+| **K7** Provenance and credits | A row for every made or installed piece; credits for third parties. | [ ] Partly: PROVENANCE rows done; CREDITS.md still lists rexUI, Kenney, 'DawnLike once wired in', game/ paths. | [ ] Partly: PROVENANCE rows done; CREDITS.md still lists Phaser and the old packs. |
 
 ## L. Balance
 
 XP, fights, healing and gold against the campaign recipe.
 
-| Step | What | Ch 1 |
-|---|---|---|
-| **L1** The XP road (ok) | Fights, looks, talks and quests adding up to the band; his level at each named fight and the boss. | [x] Done: Layer 6 table, about 1,900 XP at the Gravecaller. |
-| **L2** Fights between havens | About 6-10 wandering fights on the route between havens, one healing draught at least. | [x] Done: About 20 fights on the crossing, three draughts, the cot and the shrine. |
-| **L3** Simulate named fights and the boss | Full HP and worn down; the boss won 40-85% without potions. | [x] Done: Warden 85%, Gravecaller 74% at level 3, full HP. |
-| **L4** Loot and gold against the wealth row | Gold and items to the chapter's end-level row; the boss carries the best find. | [ ] Partly: About 104 gold: at the bottom of the recipe's band. |
-| **L5** The chapter sheet (ok) | The recipe's Step 5 table filled in. | [x] Done: Filled in as the recipe's example (11 Dec). |
-| **L6** Retune from the keys play-through | Losses in T2 go back into the numbers. | [x] Done: Warden, Gravecaller and Ash Shade retuned 5 Dec. |
+| Step | What | Ch P | Ch 1 |
+|---|---|---|---|
+| **L1** The XP road (ok) | Fights, looks, talks and quests adding up to the band; his level at each named fight and the boss. | [x] Done late: No XP road planned; measured from the kept save 5 Dec (level 1, 266 XP). | [x] Done: Layer 6 table, about 1,900 XP at the Gravecaller. |
+| **L2** Fights between havens | About 6-10 wandering fights on the route between havens, one healing draught at least. | [x] Done: Wheat fights between home and pond; stew, sleep, cider and two draughts heal. | [x] Done: About 20 fights on the crossing, three draughts, the cot and the shrine. |
+| **L3** Simulate named fights and the boss | Full HP and worn down; the boss won 40-85% without potions. | [x] Done: Ham Thief 96.8% full kit, 88% bare (28 Nov); arena odds equal the menu's (7 Dec). | [x] Done: Warden 85%, Gravecaller 74% at level 3, full HP. |
+| **L4** Loot and gold against the wealth row | Gold and items to the chapter's end-level row; the boss carries the best find. | [ ] Partly: Ends with 40 gp + father's kit (P-8-end.json); the recipe's wealth table has no Prologue row to check against. | [ ] Partly: About 104 gold: at the bottom of the recipe's band. |
+| **L5** The chapter sheet (ok) | The recipe's Step 5 table filled in. | [ ] Open: CAMPAIGN-RECIPE.md Step 5 table filled only for Chapter 1 (11 Dec). | [x] Done: Filled in as the recipe's example (11 Dec). |
+| **L6** Retune from the keys play-through | Losses in T2 go back into the numbers. | [x] Done: Ham Thief to 12 HP 29 Nov; second wheat encounter handled 6 Dec. | [x] Done: Warden, Gravecaller and Ash Shade retuned 5 Dec. |
 
 ## T. Test
 
 Automatic checks and a keys-only play-through, before the author plays.
 
-| Step | What | Ch 1 |
-|---|---|---|
-| **T1** Compiler tests, data tests, full suite | Green, or failures written down as known. | [ ] Partly: 70 pass; data.placed and data.reachable fail; stale review tests (r15, r31, r33-37, r54); ui.shop.buy waiting. |
-| **T2** Keys-only play-through | From the chapter's first talk to its last; earlier chapters still pass. | [ ] Open: No Chapter 1 pass logged since the arena came back (9 Dec). |
-| **T3** Screenshots and a video | Every cover and long line on screen; a recorded run for the author. *Why: The cover line was cut off the screen (9 Dec).* | [x] Done: Video 5 Dec; cover screenshots after the 9 Dec cut-off. |
-| **T4** Browser, phone and saves | No console errors; touch layout; Save and Continue. | [x] Done: Web saves and phone layout 10 Dec. |
+| Step | What | Ch P | Ch 1 |
+|---|---|---|---|
+| **T1** Compiler tests, data tests, full suite | Green, or failures written down as known. | [ ] Partly: 70 pass; data.placed and data.reachable fail on Prologue maps; stale review tests r15, r31-37, r54. | [ ] Partly: 70 pass; data.placed and data.reachable fail; stale review tests (r15, r31, r33-37, r54); ui.shop.buy waiting. |
+| **T2** Keys-only play-through | From the chapter's first talk to its last; earlier chapters still pass. | [x] Done: story.play.P ran to step 48 (Chapter 1 cover) 11 Dec 04:33 (tests/out/v2-chapters). | [ ] Open: No Chapter 1 pass logged since the arena came back (9 Dec). |
+| **T3** Screenshots and a video | Every cover and long line on screen; a recorded run for the author. *Why: The cover line was cut off the screen (9 Dec).* | [x] Done: Play screenshots every step 11 Dec; walk GIFs 24 Nov, real-key video 7 Dec. | [x] Done: Video 5 Dec; cover screenshots after the 9 Dec cut-off. |
+| **T4** Browser, phone and saves | No console errors; touch layout; Save and Continue. | [x] Done: Phone layout, touch, browser Save/Continue checked 10 Dec. | [x] Done: Web saves and phone layout 10 Dec. |
 
 ## P. The author plays
 
 On the PC, the phone and the handheld; every note goes back through its step.
 
-| Step | What | Ch 1 |
-|---|---|---|
-| **P1** Deploy to the test site and the handheld (ok) | Backups kept, files checked. | [x] Done: About 20 installs 7-10 Dec; the handheld is behind (736213c). |
-| **P2** The author plays (ok) | PC, phone, handheld; notes kept word for word. | [ ] Open: Three rounds of notes; the final play of the whole chapter is next. |
-| **P3** Notes back through their steps | Each note fixed at its step, then a small-fixes round. *Why: The waystation ruin was flagged on 27 Nov and replaced on 9 Dec.* | [ ] Partly: 7, 9, 10 Dec notes worked; arena notes 8 and 9 set aside. |
-| **P4** Gate C (ok) | No stand-ins, the play-through passes, the author has played. | [ ] Open |
+| Step | What | Ch P | Ch 1 |
+|---|---|---|---|
+| **P1** Deploy to the test site and the handheld (ok) | Backups kept, files checked. | [x] Done: Netlify and handheld at ce4e8ad with backups (10 Dec); 19 local commits since not deployed. | [x] Done: About 20 installs 7-10 Dec; the handheld is behind (736213c). |
+| **P2** The author plays (ok) | PC, phone, handheld; notes kept word for word. | [x] Done: PC 27-28 Nov, handheld 7 Dec, web/phone 9-10 Dec; notes in PLAY-NOTES-*.md word for word. | [ ] Open: Three rounds of notes; the final play of the whole chapter is next. |
+| **P3** Notes back through their steps | Each note fixed at its step, then a small-fixes round. *Why: The waystation ruin was flagged on 27 Nov and replaced on 9 Dec.* | [ ] Partly: Notes 7, 9, 10 Dec worked; 7 Dec #8 (arena warning) and #9 (backgrounds) set aside by the author. | [ ] Partly: 7, 9, 10 Dec notes worked; arena notes 8 and 9 set aside. |
+| **P4** Gate C (ok) | No stand-ins, the play-through passes, the author has played. | [ ] Open: No Gate C sign-off for the Prologue; placement tests still fail. | [ ] Open |
 
 **Gate C: no stand-ins, the play-through passes, the author has played**
 
@@ -223,13 +223,13 @@ On the PC, the phone and the handheld; every note goes back through its step.
 
 The chapter joined to the next, the records complete, pushed on the go.
 
-| Step | What | Ch 1 |
-|---|---|---|
-| **Z1** Chronicle checked against play (ok) | And joined to the next chapter's flash. *Why: Three chronicle lines disagreed with the game (10 Dec).* | [x] Done: Rewritten 10 Dec against play. |
-| **Z2** Records | Backlog from this checklist, logs, memory. | [ ] Partly: BACKLOG rewritten by hand 10 Dec; it calls the icons done. |
-| **Z3** Commit at each gate, push on the go (ok) | Small commits, never one big one at the end. *Why: Chapter 1 was committed three days late in one commit (8 Dec).* | [x] Done late: One big commit 8 Dec (11f6486); later commits not pushed. |
-| **Z4** Next chapter's start written | Rowan's end state from a kept save becomes the next chapter's A1. | [ ] Open |
-| **Z6** Lore records updated | LORE.md, COMPENDIUM.md, the threads table and OPEN-QUESTIONS.md updated with what the chapter revealed; clashes fixed in the books. | [ ] Open: Only the bell fix (10 Dec); COMPENDIUM and the threads table not updated for Chapter 1. |
-| **Z5** Gate D (ok) | The author closes the chapter. | [ ] Open |
+| Step | What | Ch P | Ch 1 |
+|---|---|---|---|
+| **Z1** Chronicle checked against play (ok) | And joined to the next chapter's flash. *Why: Three chronicle lines disagreed with the game (10 Dec).* | [x] Done late: Never logged; checked in this audit 11 Dec: all six chronicle lines agree with P.json and lead into Ch1's bell. | [x] Done: Rewritten 10 Dec against play. |
+| **Z2** Records | Backlog from this checklist, logs, memory. | [ ] Partly: BACKLOG 10 Dec lists Prologue items, but not the key/rapier icons or the missing book afters. | [ ] Partly: BACKLOG rewritten by hand 10 Dec; it calls the icons done. |
+| **Z3** Commit at each gate, push on the go (ok) | Small commits, never one big one at the end. *Why: Chapter 1 was committed three days late in one commit (8 Dec).* | [x] Done late: Big commit 8 Dec; last push 10 Dec (776eb0d); 19 commits on prologue-polish not pushed. | [x] Done late: One big commit 8 Dec (11f6486); later commits not pushed. |
+| **Z4** Next chapter's start written | Rowan's end state from a kept save becomes the next chapter's A1. | [x] Done late: Ch1 assumed level 2/600 XP; measured from P-8-end.json only 5 Dec (level 1, 266 XP). | [ ] Open |
+| **Z6** Lore records updated | LORE.md, COMPENDIUM.md, the threads table and OPEN-QUESTIONS.md updated with what the chapter revealed; clashes fixed in the books. | [ ] Partly: LORE 10 Dec; the threads table credits Pella's ash crate to Ch1 though it is in P; the carved knight's 'woman' clue unrecorded. | [ ] Open: Only the bell fix (10 Dec); COMPENDIUM and the threads table not updated for Chapter 1. |
+| **Z5** Gate D (ok) | The author closes the chapter. | [ ] Open: The author has not closed the Prologue. | [ ] Open |
 
 **Gate D: the author closes the chapter**

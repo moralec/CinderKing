@@ -20,7 +20,11 @@ MARK = {"done": "x", "late": "x", "na": "-"}
 def load():
     steps = json.loads((SRC / "steps.json").read_text())
     chapters = []
-    for p in sorted(SRC.glob("chapter-*.json")):
+    def order(p):
+        k = p.stem.split("-", 1)[1]
+        return (0, 0) if k == "P" else (1, int(k)) if k.isdigit() else (2, k)
+
+    for p in sorted(SRC.glob("chapter-*.json"), key=order):
         c = json.loads(p.read_text())
         unknown = set(c["s"]) - {s["id"] for s in steps["steps"]}
         if unknown:

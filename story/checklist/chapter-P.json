@@ -1,0 +1,468 @@
+{
+ "chapter": "P",
+ "title": "Prologue: A Small Place",
+ "as_of": "2026-12-11",
+ "source": "Inventory of logs 24 Nov-10 Dec, play notes, BACKLOG, PROVENANCE; checks on P.json, items*.json, icons, books, reach_check P, data-check --strict (11 Dec).",
+ "s": {
+  "G1": [
+   "late",
+   "Straw man row P and threads table written 4-5 Dec, a week after the Prologue was built (24-28 Nov); S2/S3 open, block Ch4-7 only."
+  ],
+  "G2": [
+   "open",
+   "Bands only proposed in CAMPAIGN-RECIPE.md 11 Dec (Prologue 1->1, ~270 XP as played); not set by the author."
+  ],
+  "G3": [
+   "late",
+   "Rowan redone ~8 times 24-27 Nov (CK-13..142); Gemini sheets slipped in 27 Nov; arena frames per weapon kind 11 Dec."
+  ],
+  "G4": [
+   "late",
+   "Size rule v2 26 Nov, world at 1.5x 27 Nov, after the first Brindlemere maps and buildings."
+  ],
+  "G5": [
+   "late",
+   "Brindlemere made ~8 ways 24-27 Nov before one whole painting (w1, 27 Nov); rooms composed then machine then painted."
+  ],
+  "G6": [
+   "late",
+   "Menu battle in the Prologue; arena 6-8 Dec and dice tray 10 Dec, after the chapter was built; now approved on the handheld."
+  ],
+  "G7": [
+   "late",
+   "Run on hold B 27 Nov, moved to Y; X = map 8 Dec; doubled presses 30 Nov."
+  ],
+  "G8": [
+   "late",
+   "Rules came from play: replies once 27 Nov, no key hints/tips 28-29 Nov, 76 lines to thoughts 29 Nov, journal 9 Dec."
+  ],
+  "G9": [
+   "late",
+   "Sounds 28 Nov unheard; music 2-4 Dec after the Prologue was 'done'; by kind of place 9 Dec; loops deleted 5 Dec."
+  ],
+  "G10": [
+   "late",
+   "Gold rounding and sub-1 gp 27 Nov mid-build; quest:true after the brass key could be lost 27 Nov; one-handed 11 Dec."
+  ],
+  "G11": [
+   "late",
+   "Prologue swept for the journal rule 9 Dec (Lost Things) and the help/thought rules; Wooden Knight stage 1 still opens 'I found'."
+  ],
+  "A1": [
+   "na",
+   "First chapter: Rowan starts a new game (start script), no earlier kept save to measure from."
+  ],
+  "A2": [
+   "open",
+   "No band set before the chapter; ~270 XP measured afterwards (P-8-end.json: level 1, 266 XP); recipe row is a proposal."
+  ],
+  "A3": [
+   "part",
+   "Motive (father's chest, Orwyn) and strong start (the storm, the bell) yes; a single ending, no second outcome."
+  ],
+  "A4": [
+   "done",
+   "Brindlemere, six people, Hollis's tale told in the world; no earlier chapter to connect to."
+  ],
+  "A5": [
+   "skip",
+   "No secrets/clues list; the three lost things and four keepsakes are finds, not clues counted in three places."
+  ],
+  "A6": [
+   "skip",
+   "The author's linear beat sequence (26 Nov); never mapped as nodes and leads."
+  ],
+  "A7": [
+   "late",
+   "Painted from atlas cell 27 Nov; road edges and 64x44 checked only 5 Dec (north gate -> Larkspur Fields line added then)."
+  ],
+  "A8": [
+   "skip",
+   "No Brindlemere ledger (MAP-RECIPE.md has Thornwood's only); book clashes found 5 Dec (moonpetal night, bell)."
+  ],
+  "A10": [
+   "late",
+   "Threads table written 4-5 Dec after the build; all P plants in P.json (bell 22, Cador 19, letters stopped, Aurelan 8, ash crate)."
+  ],
+  "A11": [
+   "late",
+   "Hollis's tale, Child's History, Hearth Book in play; clashes between books found and fixed 5 Dec, after wiring."
+  ],
+  "A12": [
+   "part",
+   "Books 1-8 on shelves; after-reading thoughts only for 3,4,6,7 (drafts' '- after:'); no planned book links in talks."
+  ],
+  "A9": [
+   "na",
+   "First chapter: it is the source the later chapters copy (FOLLOW-UPS.md, sheet thoughts setting)."
+  ],
+  "B1": [
+   "done",
+   "The author's beat sequence 26 Nov; script scenes 0-7 approved one by one 26 Nov."
+  ],
+  "B2": [
+   "late",
+   "Beekeeper and Hollis rooms painted 10 Dec; barn and watermill locked lines 10 Dec; all 10 Brindlemere doors now covered."
+  ],
+  "B3": [
+   "part",
+   "Six people with three moods each (verified vs portraits 11 Dec); Hollis's 'sit' pose in P.json has no picture."
+  ],
+  "B4": [
+   "late",
+   "Fox, stray dog, Ham Thief picked 28-29 Nov after the build; rats from the old game."
+  ],
+  "B5": [
+   "late",
+   "No item list in words before art; looks described only in item stories 30 Nov (icons were cut 27 Nov)."
+  ],
+  "B6": [
+   "late",
+   "East gate open patch 30 Nov, rails cleared 10 Dec, Orwyn's shield off the wall until done 10 Dec: found in play."
+  ],
+  "B7": [
+   "late",
+   "Music picked 2-4 Dec after the chapter; by kind of place 9 Dec; storm sounds heard 8 Dec."
+  ],
+  "B8": [
+   "late",
+   "Opening order fixed 28 Nov (cover before the village); Ch1 cover moved from Maren's talk to the east road 30 Nov."
+  ],
+  "B9": [
+   "late",
+   "East gate onto an unbuilt map crashed at the end 28 Nov; gates on all four exits since (P.json gates)."
+  ],
+  "B10": [
+   "done",
+   "Author's sequence 26 Nov; scenes approved 26 Nov ('yes this is perfect')."
+  ],
+  "C1": [
+   "late",
+   "Audit CK-144 26 Nov; Rats in the Kettle missing from the pack and no cellar map found 27 Nov 06:00."
+  ],
+  "C2": [
+   "done",
+   "Menus, talk box, choices, help popup, item card mock-ups approved 24-29 Nov."
+  ],
+  "C3": [
+   "done",
+   "engine-v2 design approved 27 Nov; action battle 6 Dec, addenda A-G."
+  ],
+  "C4": [
+   "late",
+   "Cards 27-30 Nov; steps too big (90-min cap 27 Nov); a card copied sample data over game.json 8 Dec."
+  ],
+  "C5": [
+   "done",
+   "Landed with data switches by hand; sprints/v2-superseded.txt kept (30 Nov)."
+  ],
+  "C6": [
+   "open",
+   "PROVENANCE's 'every line of code local' claim still unreworded (BACKLOG: 18 of 49 engine commits by Claude sessions)."
+  ],
+  "D1": [
+   "late",
+   "Refs and layouts 24-27 Nov; 64x44 and matched edges only as a rule 5 Dec (Brindlemere already fit)."
+  ],
+  "D2": [
+   "done",
+   "Brindlemere layout 1 -> 2 around the cover's pond, approved 27 Nov."
+  ],
+  "D3": [
+   "late",
+   "One 4K painting (w1) 27 Nov after ~8 methods; masked patches $0.21."
+  ],
+  "D4": [
+   "late",
+   "Rooms painted whole 27-28 Nov after two methods; chapel 30 Nov; Hollis's hut and beekeeper 10 Dec."
+  ],
+  "D5": [
+   "na",
+   "No dungeon in the Prologue; the Kettle cellar is one room."
+  ],
+  "D6": [
+   "late",
+   "Waystation ruin flagged 27 Nov, replaced 9 Dec (ruin-tree lines); washing line looked hanged 27 Nov."
+  ],
+  "D7": [
+   "late",
+   "Sectioned vision inspection 27 Nov; walls, cow, chapel roof found by the author in play 27 Nov."
+  ],
+  "D8": [
+   "late",
+   "Lane blocked, chapel roof walkable 27 Nov; Hollis on a solid cell 28 Nov; wheat look 44,9 fixed 10 Dec."
+  ],
+  "D9": [
+   "late",
+   "Reeds over Rowan 27 Nov, roofs 29 Nov, signposts 8 Dec, gate rails 10 Dec: all found in play."
+  ],
+  "D10": [
+   "part",
+   "reach_check.py P (11 Dec): every walkable square reachable; Pella brass-kettle 9,3, Mabel fenn-store 8,3, shield hook 5,1 fail."
+  ],
+  "D11": [
+   "late",
+   "Doors and looks audited in play 9-10 Dec (barn, watermill, two new rooms)."
+  ],
+  "D12": [
+   "late",
+   "East gate patch 30 Nov; shield and rails 10 Dec."
+  ],
+  "D13": [
+   "done",
+   "Prologue maps exported 27 Nov; storm/morning overlays 26-28 Nov; animals 28 Nov; data-check loads all 11 Dec."
+  ],
+  "D14": [
+   "done",
+   "The author walked Brindlemere in many play rounds (27 Nov-10 Dec); walk-map page covers it (marks used on Thornwood)."
+  ],
+  "D15": [
+   "done",
+   "Painted Brindlemere approved 27 Nov ('yes please')."
+  ],
+  "E1": [
+   "skip",
+   "No priced art list; art bought per piece across 24 Nov-10 Dec."
+  ],
+  "E2": [
+   "late",
+   "RD portraits 26 Nov (recut, coats eaten); Hollis's three moods only 10 Dec, approved."
+  ],
+  "E3": [
+   "part",
+   "Walk sheets done (Hollis 10 Dec); his 'sit' pose on the bench has no picture (data-check gap 11 Dec)."
+  ],
+  "E4": [
+   "late",
+   "cast.json done; every mood the pack uses (calm/happy/worried) has a portrait (checked 11 Dec); Hollis's moods 10 Dec."
+  ],
+  "E5": [
+   "late",
+   "Kokoro voices 2-4 Dec failed; gpt-audio redone 9 Dec, author's picks per person; cover narrator 10 Dec."
+  ],
+  "E6": [
+   "done",
+   "Prologue review page, 48 items, 'This is ALL approved' 28 Nov; Hollis's new art approved 10 Dec."
+  ],
+  "F1": [
+   "part",
+   "Picked by simulation 28 Nov, not budget; all under Low (50) at level 1, but the named Ham Thief (25 XP) is below Moderate."
+  ],
+  "F2": [
+   "done",
+   "Fox = Jackal, stray dog = Mastiff, Ham Thief = Giant Rat at 12 HP, written 28-29 Nov."
+  ],
+  "F3": [
+   "done",
+   "DCSS CC0 portraits and map sprites 27-29 Nov."
+  ],
+  "F4": [
+   "late",
+   "Arena strips for rat, giant rat, fox, dog 7 Dec, after the chapter."
+  ],
+  "F5": [
+   "late",
+   "Arena numbers from SRD (addendum G) 7 Dec; dice colours 10 Dec."
+  ],
+  "F6": [
+   "late",
+   "Wheat fights show the town arena (now a wheat field), cellar has its own; first one showed a house front (7 Dec #9)."
+  ],
+  "I1": [
+   "late",
+   "All 6 Prologue items + SRD wares have stories; quest:true on note/key/draught; stories trimmed to 6x36 on 30 Nov."
+  ],
+  "I2": [
+   "part",
+   "Keepsakes own icons; brass key is a silver DawnLike key shared with Ch1's captain's key; rapier shows generic ui:weapon (broadsword)."
+  ],
+  "I3": [
+   "done",
+   "Nine container groups on four maps 29-30 Nov, with words and XP."
+  ],
+  "I4": [
+   "late",
+   "Fenn store 27 Nov; mace and handaxe 11 Dec; every weapon sold (dagger, club, mace, handaxe) has frames (blade/blunt/axe)."
+  ],
+  "I5": [
+   "late",
+   "Books 1-8 approved 26-28 Nov, extended 30 Nov, Book 3 grown 9 Dec; all pictures present; data-check 'books checked: 8'."
+  ],
+  "I6": [
+   "done",
+   "Four keepsakes (horseshoe, penny, carved knight, candle stub), own icons, words and places 28-29 Nov."
+  ],
+  "W1": [
+   "done",
+   "PROLOGUE-SCRIPT.md approved scene by scene 26 Nov."
+  ],
+  "W2": [
+   "late",
+   "Chained topics 28 Nov; replies-once rule from play 27 Nov; FOLLOW-UPS.md 28 Nov (V2RA2)."
+  ],
+  "W3": [
+   "part",
+   "Village looks and signs approved 28 Nov; 11 looks in the two new rooms, barn/watermill and Orwyn's empty-hook line unread."
+  ],
+  "W4": [
+   "late",
+   "Narration -> thoughts 29 Nov (76 lines); help lines 9 Dec (V2HL), heard by the author; snippets 9 Dec."
+  ],
+  "W5": [
+   "part",
+   "Lost Things one paragraph per state (9 Dec); Wooden Knight stage 1 still reads 'I found a little wooden knight...'."
+  ],
+  "W6": [
+   "done",
+   "Four exit gates, storm-night lock, barn/watermill lines, 'Nobody home.' default (P.json)."
+  ],
+  "W7": [
+   "na",
+   "First chapter: nobody returns; the morning lines are part of the chapter itself."
+  ],
+  "W11": [
+   "done",
+   "Hollis's tale (the champion, Sir Cador) in play; Pella's gran's knight."
+  ],
+  "W12": [
+   "part",
+   "Book afters only for Books 3, 4, 6, 7; Books 1, 2, 5, 8 have no after-reading thought."
+  ],
+  "W8": [
+   "late",
+   "Chronicle approved 24 Nov, line changed 26 Nov and stale in the build; narrator voice 10 Dec."
+  ],
+  "W9": [
+   "done",
+   "Compiler repeats/fit/thoughts checks since 28-29 Nov; P compiled clean."
+  ],
+  "W10": [
+   "part",
+   "Prologue review 28 Nov 'This is ALL approved'; lines added since (two rooms, barn, watermill, empty hook) not signed off."
+  ],
+  "S1": [
+   "late",
+   "Music per place 2-4 Dec, by kind 9 Dec; Prologue cover bed 10 Dec."
+  ],
+  "S2": [
+   "part",
+   "Storm sounds heard and approved 8 Dec; arena sounds 'too arcade' (10 Dec #3), no battle music."
+  ],
+  "S3": [
+   "late",
+   "Loops cut and levelled, listening page 2-4 Dec; sounds checked by spectrogram before."
+  ],
+  "S4": [
+   "part",
+   "17/17 tunes in music CREDITS.md, voice CREDITS.md; root CREDITS.md lacks music, voices, DCSS."
+  ],
+  "K1": [
+   "done",
+   "Sheet P, quests (4), 72 flags, 14 triggers, 5 gates in P.json."
+  ],
+  "K2": [
+   "done",
+   "Wheat zone, rate 0.11 when armed, rats/fox/dog, town backdrop."
+  ],
+  "K3": [
+   "late",
+   "Compiled clean; stray files from --out 5 Dec; now to scratch."
+  ],
+  "K4": [
+   "done",
+   "node engine/test/data-check.mjs --strict 11 Dec: all good (one gap: pose 'sit')."
+  ],
+  "K5": [
+   "done",
+   "tests/saves/P-1-start .. P-8-end (8 saves); lost-id check 0 lost."
+  ],
+  "K6": [
+   "late",
+   "No register kept; Hollis and heather stand-ins replaced 10 Dec, no STAND-IN rows left in PROVENANCE; kind icons slipped."
+  ],
+  "K7": [
+   "part",
+   "PROVENANCE rows done; CREDITS.md still lists rexUI, Kenney, 'DawnLike once wired in', game/ paths."
+  ],
+  "L1": [
+   "late",
+   "No XP road planned; measured from the kept save 5 Dec (level 1, 266 XP)."
+  ],
+  "L2": [
+   "done",
+   "Wheat fights between home and pond; stew, sleep, cider and two draughts heal."
+  ],
+  "L3": [
+   "done",
+   "Ham Thief 96.8% full kit, 88% bare (28 Nov); arena odds equal the menu's (7 Dec)."
+  ],
+  "L4": [
+   "part",
+   "Ends with 40 gp + father's kit (P-8-end.json); the recipe's wealth table has no Prologue row to check against."
+  ],
+  "L5": [
+   "open",
+   "CAMPAIGN-RECIPE.md Step 5 table filled only for Chapter 1 (11 Dec)."
+  ],
+  "L6": [
+   "done",
+   "Ham Thief to 12 HP 29 Nov; second wheat encounter handled 6 Dec."
+  ],
+  "T1": [
+   "part",
+   "70 pass; data.placed and data.reachable fail on Prologue maps; stale review tests r15, r31-37, r54."
+  ],
+  "T2": [
+   "done",
+   "story.play.P ran to step 48 (Chapter 1 cover) 11 Dec 04:33 (tests/out/v2-chapters)."
+  ],
+  "T3": [
+   "done",
+   "Play screenshots every step 11 Dec; walk GIFs 24 Nov, real-key video 7 Dec."
+  ],
+  "T4": [
+   "done",
+   "Phone layout, touch, browser Save/Continue checked 10 Dec."
+  ],
+  "P1": [
+   "done",
+   "Netlify and handheld at ce4e8ad with backups (10 Dec); 19 local commits since not deployed."
+  ],
+  "P2": [
+   "done",
+   "PC 27-28 Nov, handheld 7 Dec, web/phone 9-10 Dec; notes in PLAY-NOTES-*.md word for word."
+  ],
+  "P3": [
+   "part",
+   "Notes 7, 9, 10 Dec worked; 7 Dec #8 (arena warning) and #9 (backgrounds) set aside by the author."
+  ],
+  "P4": [
+   "open",
+   "No Gate C sign-off for the Prologue; placement tests still fail."
+  ],
+  "Z1": [
+   "late",
+   "Never logged; checked in this audit 11 Dec: all six chronicle lines agree with P.json and lead into Ch1's bell."
+  ],
+  "Z2": [
+   "part",
+   "BACKLOG 10 Dec lists Prologue items, but not the key/rapier icons or the missing book afters."
+  ],
+  "Z3": [
+   "late",
+   "Big commit 8 Dec; last push 10 Dec (776eb0d); 19 commits on prologue-polish not pushed."
+  ],
+  "Z4": [
+   "late",
+   "Ch1 assumed level 2/600 XP; measured from P-8-end.json only 5 Dec (level 1, 266 XP)."
+  ],
+  "Z6": [
+   "part",
+   "LORE 10 Dec; the threads table credits Pella's ash crate to Ch1 though it is in P; the carved knight's 'woman' clue unrecorded."
+  ],
+  "Z5": [
+   "open",
+   "The author has not closed the Prologue."
+  ]
+ }
+}
