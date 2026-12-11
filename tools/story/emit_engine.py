@@ -806,7 +806,12 @@ class Emitter:
                     when = [while_, "not:" + beaten]
                     self.walkers["places"].append({"who": tid, "when": when, "at": at, "facing": "down",
                                                    "walk": {"wander": sec["walks"]}})
-                    self.walkers["talks"][tid] = [{"when": when, "greet": [], "do": say + [fight]}]
+                    # `- says: <line>` (the Catacombs' acolytes, 11 Dec: the living ones say one short line before the fight)
+                    speak = []
+                    if sec.get("says"):
+                        self.new.append((f"talks.{tid}.says", sec["says"]))
+                        speak = [{"say": [sec["says"]], "who": tid, "mood": None}]
+                    self.walkers["talks"][tid] = [{"when": when, "greet": [], "do": say + speak + [fight]}]
                     triggers.append({"id": tid + "-sees", "on": "reach", "map": cs["map"], "near": name,
                                      "within": int(sec.get("sees", 3)), "when": when, "once": True, "approach": tid, "do": []})
                     self.became(0, f"the person {tid} at {at}: wanders {sec['walks']}, comes at the hero within "

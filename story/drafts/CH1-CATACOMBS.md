@@ -62,3 +62,76 @@ own condition. The words are story/CHAPTER-1-SCRIPT.md's, Scene 7; the loot is s
 - gold: 6
 - items: healing-draught
 > Coins in the mud, as if someone dropped them running.
+
+*The foes in sight (the author, 11 Dec, approved: "if you can see it, it can see you"; random fights only where something pops up, in
+the sheet's encounters). Each walks its patch (`- walks:`) and comes at Rowan with a ! within `- sees:` steps; `- says:` is the
+foe's own line before the fight (the acolytes are living people).*
+
+## dead-oss-w
+
+- foe: thornreach-dead
+- walks: walk-oss-w
+- sees: 3
+- mood: worried
+> Bones, walking. There's Thornreach red on the rags.
+
+## dead-oss-e
+
+- foe: thornreach-dead
+- walks: walk-oss-e
+- sees: 3
+- mood: worried
+> Another one. It drags its foot like it still hurts.
+
+## dead-gn
+
+- foe: thornreach-dead
+- walks: walk-gn
+- sees: 3
+- mood: worried
+> This one still has a soldier's belt on.
+
+## dead-gs-e
+
+- foe: thornreach-dead
+- walks: walk-gs-e
+- sees: 3
+- mood: worried
+> Its jaw keeps moving. Nothing comes out.
+
+## dead-gs-w
+
+- foe: thornreach-dead
+- walks: walk-gs-w
+- sees: 3
+- mood: worried
+> They don't stop, do they.
+
+## risen-col
+
+- foe: risen
+- walks: walk-col
+- sees: 3
+- mood: worried
+> A Risen, down here too. It smells of wet earth.
+
+## aco-1
+
+- foe: choir-acolyte
+- walks: walk-camp
+- sees: 3
+- says: You've no business down here, boy. The Choir is singing.
+
+## aco-2
+
+- foe: choir-acolyte
+- walks: walk-camp
+- sees: 3
+- says: He hears every step you take. So do we.
+
+## aco-3
+
+- foe: choir-acolyte
+- walks: walk-stash
+- sees: 3
+- says: Get away from our things!

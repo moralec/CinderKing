@@ -41,7 +41,22 @@
   "asked-badge-one",
   "asked-badge-two",
   "asked-heather",
-  "after-book-rites-of-the-night-of-ash"
+  "after-book-rites-of-the-night-of-ash",
+  "beaten-cat-dead-oss-w",
+  "searched-cat-dead-oss-w",
+  "beaten-cat-dead-oss-e",
+  "searched-cat-dead-oss-e",
+  "beaten-cat-dead-gn",
+  "searched-cat-dead-gn",
+  "beaten-cat-dead-gs-e",
+  "searched-cat-dead-gs-e",
+  "beaten-cat-dead-gs-w",
+  "searched-cat-dead-gs-w",
+  "beaten-cat-risen-col",
+  "searched-cat-risen-col",
+  "beaten-cat-aco-1",
+  "beaten-cat-aco-2",
+  "beaten-cat-aco-3"
  ],
  "start": [],
  "places": [
@@ -69,6 +84,123 @@
    "facing": "down",
    "walk": {
     "wander": "risen-graves-2"
+   }
+  },
+  {
+   "who": "cat-dead-oss-w",
+   "when": [
+    "left-for-thornwood",
+    "chapter-1",
+    "not:beaten-cat-dead-oss-w"
+   ],
+   "at": "catacombs#dead-oss-w",
+   "facing": "down",
+   "walk": {
+    "wander": "walk-oss-w"
+   }
+  },
+  {
+   "who": "cat-dead-oss-e",
+   "when": [
+    "left-for-thornwood",
+    "chapter-1",
+    "not:beaten-cat-dead-oss-e"
+   ],
+   "at": "catacombs#dead-oss-e",
+   "facing": "down",
+   "walk": {
+    "wander": "walk-oss-e"
+   }
+  },
+  {
+   "who": "cat-dead-gn",
+   "when": [
+    "left-for-thornwood",
+    "chapter-1",
+    "not:beaten-cat-dead-gn"
+   ],
+   "at": "catacombs#dead-gn",
+   "facing": "down",
+   "walk": {
+    "wander": "walk-gn"
+   }
+  },
+  {
+   "who": "cat-dead-gs-e",
+   "when": [
+    "left-for-thornwood",
+    "chapter-1",
+    "not:beaten-cat-dead-gs-e"
+   ],
+   "at": "catacombs#dead-gs-e",
+   "facing": "down",
+   "walk": {
+    "wander": "walk-gs-e"
+   }
+  },
+  {
+   "who": "cat-dead-gs-w",
+   "when": [
+    "left-for-thornwood",
+    "chapter-1",
+    "not:beaten-cat-dead-gs-w"
+   ],
+   "at": "catacombs#dead-gs-w",
+   "facing": "down",
+   "walk": {
+    "wander": "walk-gs-w"
+   }
+  },
+  {
+   "who": "cat-risen-col",
+   "when": [
+    "left-for-thornwood",
+    "chapter-1",
+    "not:beaten-cat-risen-col"
+   ],
+   "at": "catacombs#risen-col",
+   "facing": "down",
+   "walk": {
+    "wander": "walk-col"
+   }
+  },
+  {
+   "who": "cat-aco-1",
+   "when": [
+    "left-for-thornwood",
+    "chapter-1",
+    "not:beaten-cat-aco-1"
+   ],
+   "at": "catacombs#aco-1",
+   "facing": "down",
+   "walk": {
+    "wander": "walk-camp"
+   }
+  },
+  {
+   "who": "cat-aco-2",
+   "when": [
+    "left-for-thornwood",
+    "chapter-1",
+    "not:beaten-cat-aco-2"
+   ],
+   "at": "catacombs#aco-2",
+   "facing": "down",
+   "walk": {
+    "wander": "walk-camp"
+   }
+  },
+  {
+   "who": "cat-aco-3",
+   "when": [
+    "left-for-thornwood",
+    "chapter-1",
+    "not:beaten-cat-aco-3"
+   ],
+   "at": "catacombs#aco-3",
+   "facing": "down",
+   "walk": {
+    "wander": "walk-stash"
    }
   },
   {
@@ -651,6 +783,318 @@
       "win": [
        {
         "set-flag": "beaten-tw-risen-2"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "cat-dead-oss-w": [
+   {
+    "when": [
+     "left-for-thornwood",
+     "chapter-1",
+     "not:beaten-cat-dead-oss-w"
+    ],
+    "greet": [],
+    "do": [
+     {
+      "if": [
+       "not:searched-cat-dead-oss-w"
+      ],
+      "do": [
+       {
+        "say": [
+         "Bones, walking. There's Thornreach red on the rags."
+        ],
+        "who": "rowan",
+        "mood": "worried"
+       },
+       {
+        "set-flag": "searched-cat-dead-oss-w"
+       }
+      ]
+     },
+     {
+      "battle": "thornreach-dead",
+      "backdrop": "crypt",
+      "win": [
+       {
+        "set-flag": "beaten-cat-dead-oss-w"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "cat-dead-oss-e": [
+   {
+    "when": [
+     "left-for-thornwood",
+     "chapter-1",
+     "not:beaten-cat-dead-oss-e"
+    ],
+    "greet": [],
+    "do": [
+     {
+      "if": [
+       "not:searched-cat-dead-oss-e"
+      ],
+      "do": [
+       {
+        "say": [
+         "Another one. It drags its foot like it still hurts."
+        ],
+        "who": "rowan",
+        "mood": "worried"
+       },
+       {
+        "set-flag": "searched-cat-dead-oss-e"
+       }
+      ]
+     },
+     {
+      "battle": "thornreach-dead",
+      "backdrop": "crypt",
+      "win": [
+       {
+        "set-flag": "beaten-cat-dead-oss-e"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "cat-dead-gn": [
+   {
+    "when": [
+     "left-for-thornwood",
+     "chapter-1",
+     "not:beaten-cat-dead-gn"
+    ],
+    "greet": [],
+    "do": [
+     {
+      "if": [
+       "not:searched-cat-dead-gn"
+      ],
+      "do": [
+       {
+        "say": [
+         "This one still has a soldier's belt on."
+        ],
+        "who": "rowan",
+        "mood": "worried"
+       },
+       {
+        "set-flag": "searched-cat-dead-gn"
+       }
+      ]
+     },
+     {
+      "battle": "thornreach-dead",
+      "backdrop": "crypt",
+      "win": [
+       {
+        "set-flag": "beaten-cat-dead-gn"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "cat-dead-gs-e": [
+   {
+    "when": [
+     "left-for-thornwood",
+     "chapter-1",
+     "not:beaten-cat-dead-gs-e"
+    ],
+    "greet": [],
+    "do": [
+     {
+      "if": [
+       "not:searched-cat-dead-gs-e"
+      ],
+      "do": [
+       {
+        "say": [
+         "Its jaw keeps moving. Nothing comes out."
+        ],
+        "who": "rowan",
+        "mood": "worried"
+       },
+       {
+        "set-flag": "searched-cat-dead-gs-e"
+       }
+      ]
+     },
+     {
+      "battle": "thornreach-dead",
+      "backdrop": "crypt",
+      "win": [
+       {
+        "set-flag": "beaten-cat-dead-gs-e"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "cat-dead-gs-w": [
+   {
+    "when": [
+     "left-for-thornwood",
+     "chapter-1",
+     "not:beaten-cat-dead-gs-w"
+    ],
+    "greet": [],
+    "do": [
+     {
+      "if": [
+       "not:searched-cat-dead-gs-w"
+      ],
+      "do": [
+       {
+        "say": [
+         "They don't stop, do they."
+        ],
+        "who": "rowan",
+        "mood": "worried"
+       },
+       {
+        "set-flag": "searched-cat-dead-gs-w"
+       }
+      ]
+     },
+     {
+      "battle": "thornreach-dead",
+      "backdrop": "crypt",
+      "win": [
+       {
+        "set-flag": "beaten-cat-dead-gs-w"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "cat-risen-col": [
+   {
+    "when": [
+     "left-for-thornwood",
+     "chapter-1",
+     "not:beaten-cat-risen-col"
+    ],
+    "greet": [],
+    "do": [
+     {
+      "if": [
+       "not:searched-cat-risen-col"
+      ],
+      "do": [
+       {
+        "say": [
+         "A Risen, down here too. It smells of wet earth."
+        ],
+        "who": "rowan",
+        "mood": "worried"
+       },
+       {
+        "set-flag": "searched-cat-risen-col"
+       }
+      ]
+     },
+     {
+      "battle": "risen",
+      "backdrop": "crypt",
+      "win": [
+       {
+        "set-flag": "beaten-cat-risen-col"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "cat-aco-1": [
+   {
+    "when": [
+     "left-for-thornwood",
+     "chapter-1",
+     "not:beaten-cat-aco-1"
+    ],
+    "greet": [],
+    "do": [
+     {
+      "say": [
+       "You've no business down here, boy. The Choir is singing."
+      ],
+      "who": "cat-aco-1",
+      "mood": null
+     },
+     {
+      "battle": "choir-acolyte",
+      "backdrop": "crypt",
+      "win": [
+       {
+        "set-flag": "beaten-cat-aco-1"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "cat-aco-2": [
+   {
+    "when": [
+     "left-for-thornwood",
+     "chapter-1",
+     "not:beaten-cat-aco-2"
+    ],
+    "greet": [],
+    "do": [
+     {
+      "say": [
+       "He hears every step you take. So do we."
+      ],
+      "who": "cat-aco-2",
+      "mood": null
+     },
+     {
+      "battle": "choir-acolyte",
+      "backdrop": "crypt",
+      "win": [
+       {
+        "set-flag": "beaten-cat-aco-2"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "cat-aco-3": [
+   {
+    "when": [
+     "left-for-thornwood",
+     "chapter-1",
+     "not:beaten-cat-aco-3"
+    ],
+    "greet": [],
+    "do": [
+     {
+      "say": [
+       "Get away from our things!"
+      ],
+      "who": "cat-aco-3",
+      "mood": null
+     },
+     {
+      "battle": "choir-acolyte",
+      "backdrop": "crypt",
+      "win": [
+       {
+        "set-flag": "beaten-cat-aco-3"
        }
       ]
      }
@@ -2625,6 +3069,141 @@
    "once": true,
    "approach": "tw-risen-2",
    "do": []
+  },
+  {
+   "id": "cat-dead-oss-w-sees",
+   "on": "reach",
+   "map": "catacombs",
+   "near": "dead-oss-w",
+   "within": 3,
+   "when": [
+    "left-for-thornwood",
+    "chapter-1",
+    "not:beaten-cat-dead-oss-w"
+   ],
+   "once": true,
+   "approach": "cat-dead-oss-w",
+   "do": []
+  },
+  {
+   "id": "cat-dead-oss-e-sees",
+   "on": "reach",
+   "map": "catacombs",
+   "near": "dead-oss-e",
+   "within": 3,
+   "when": [
+    "left-for-thornwood",
+    "chapter-1",
+    "not:beaten-cat-dead-oss-e"
+   ],
+   "once": true,
+   "approach": "cat-dead-oss-e",
+   "do": []
+  },
+  {
+   "id": "cat-dead-gn-sees",
+   "on": "reach",
+   "map": "catacombs",
+   "near": "dead-gn",
+   "within": 3,
+   "when": [
+    "left-for-thornwood",
+    "chapter-1",
+    "not:beaten-cat-dead-gn"
+   ],
+   "once": true,
+   "approach": "cat-dead-gn",
+   "do": []
+  },
+  {
+   "id": "cat-dead-gs-e-sees",
+   "on": "reach",
+   "map": "catacombs",
+   "near": "dead-gs-e",
+   "within": 3,
+   "when": [
+    "left-for-thornwood",
+    "chapter-1",
+    "not:beaten-cat-dead-gs-e"
+   ],
+   "once": true,
+   "approach": "cat-dead-gs-e",
+   "do": []
+  },
+  {
+   "id": "cat-dead-gs-w-sees",
+   "on": "reach",
+   "map": "catacombs",
+   "near": "dead-gs-w",
+   "within": 3,
+   "when": [
+    "left-for-thornwood",
+    "chapter-1",
+    "not:beaten-cat-dead-gs-w"
+   ],
+   "once": true,
+   "approach": "cat-dead-gs-w",
+   "do": []
+  },
+  {
+   "id": "cat-risen-col-sees",
+   "on": "reach",
+   "map": "catacombs",
+   "near": "risen-col",
+   "within": 3,
+   "when": [
+    "left-for-thornwood",
+    "chapter-1",
+    "not:beaten-cat-risen-col"
+   ],
+   "once": true,
+   "approach": "cat-risen-col",
+   "do": []
+  },
+  {
+   "id": "cat-aco-1-sees",
+   "on": "reach",
+   "map": "catacombs",
+   "near": "aco-1",
+   "within": 3,
+   "when": [
+    "left-for-thornwood",
+    "chapter-1",
+    "not:beaten-cat-aco-1"
+   ],
+   "once": true,
+   "approach": "cat-aco-1",
+   "do": []
+  },
+  {
+   "id": "cat-aco-2-sees",
+   "on": "reach",
+   "map": "catacombs",
+   "near": "aco-2",
+   "within": 3,
+   "when": [
+    "left-for-thornwood",
+    "chapter-1",
+    "not:beaten-cat-aco-2"
+   ],
+   "once": true,
+   "approach": "cat-aco-2",
+   "do": []
+  },
+  {
+   "id": "cat-aco-3-sees",
+   "on": "reach",
+   "map": "catacombs",
+   "near": "aco-3",
+   "within": 3,
+   "when": [
+    "left-for-thornwood",
+    "chapter-1",
+    "not:beaten-cat-aco-3"
+   ],
+   "once": true,
+   "approach": "cat-aco-3",
+   "do": []
   }
  ],
  "quests": {
@@ -2887,101 +3466,118 @@
  "encounters": [
   {
    "map": "catacombs",
-   "zone": "ossuary",
+   "zone": "pop-bones-entry",
    "when": [
     "left-for-thornwood",
     "armed"
    ],
-   "rate": 0.07,
+   "rate": 0.12,
    "foes": [
-    "thornreach-dead",
-    "thornreach-dead",
-    "thornreach-dead",
-    "crypt-leech",
+    "giant-rat"
+   ],
+   "backdrop": "crypt"
+  },
+  {
+   "map": "catacombs",
+   "zone": "pop-bones-ossuary",
+   "when": [
+    "left-for-thornwood",
+    "armed"
+   ],
+   "rate": 0.12,
+   "foes": [
+    "giant-rat"
+   ],
+   "backdrop": "crypt"
+  },
+  {
+   "map": "catacombs",
+   "zone": "pop-hole",
+   "when": [
+    "left-for-thornwood",
+    "armed"
+   ],
+   "rate": 0.12,
+   "foes": [
+    "giant-rat"
+   ],
+   "backdrop": "crypt"
+  },
+  {
+   "map": "catacombs",
+   "zone": "pop-water",
+   "when": [
+    "left-for-thornwood",
+    "armed"
+   ],
+   "rate": 0.12,
+   "foes": [
     "crypt-leech"
    ],
    "backdrop": "crypt"
   },
   {
    "map": "catacombs",
-   "zone": "galleries-n",
+   "zone": "pop-grave-flooded",
    "when": [
     "left-for-thornwood",
     "armed"
    ],
-   "rate": 0.07,
+   "rate": 0.12,
    "foes": [
-    "thornreach-dead",
-    "thornreach-dead",
-    "thornreach-dead",
-    "crypt-leech"
-   ],
-   "backdrop": "crypt"
-  },
-  {
-   "map": "catacombs",
-   "zone": "flooded",
-   "when": [
-    "left-for-thornwood",
-    "armed"
-   ],
-   "rate": 0.08,
-   "foes": [
-    "risen",
-    "risen",
-    "giant-rat",
-    "giant-rat",
-    "giant-rat",
-    "crypt-leech"
-   ],
-   "backdrop": "crypt"
-  },
-  {
-   "map": "catacombs",
-   "zone": "galleries-s",
-   "when": [
-    "left-for-thornwood",
-    "armed"
-   ],
-   "rate": 0.06,
-   "foes": [
-    "crypt-leech",
-    "crypt-leech",
-    "crypt-leech",
     "thornreach-dead"
    ],
    "backdrop": "crypt"
   },
   {
    "map": "catacombs",
-   "zone": "vaults",
+   "zone": "pop-grave-vaults",
    "when": [
     "left-for-thornwood",
     "armed"
    ],
-   "rate": 0.07,
+   "rate": 0.12,
    "foes": [
-    "choir-acolyte",
-    "choir-acolyte",
-    "choir-acolyte",
-    "tomb-spider",
+    "thornreach-dead"
+   ],
+   "backdrop": "crypt"
+  },
+  {
+   "map": "catacombs",
+   "zone": "pop-grave-gs",
+   "when": [
+    "left-for-thornwood",
+    "armed"
+   ],
+   "rate": 0.12,
+   "foes": [
+    "thornreach-dead"
+   ],
+   "backdrop": "crypt"
+  },
+  {
+   "map": "catacombs",
+   "zone": "pop-web-sw",
+   "when": [
+    "left-for-thornwood",
+    "armed"
+   ],
+   "rate": 0.12,
+   "foes": [
     "tomb-spider"
    ],
    "backdrop": "crypt"
   },
   {
    "map": "catacombs",
-   "zone": "collapsed",
+   "zone": "pop-web-ne",
    "when": [
     "left-for-thornwood",
     "armed"
    ],
-   "rate": 0.07,
+   "rate": 0.12,
    "foes": [
-    "tomb-spider",
-    "tomb-spider",
-    "crypt-leech",
-    "crypt-leech"
+    "tomb-spider"
    ],
    "backdrop": "crypt"
   },

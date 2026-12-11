@@ -169,7 +169,81 @@
    "sheet": "assets/people/risen.png",
    "portrait": "assets/portraits/risen",
    "moods": []
+  },
+  "cat-dead-oss-w": {
+   "name": "Thornreach Dead",
+   "title": "a soldier of the old kingdom, risen",
+   "sheet": "assets/people/thornreach-dead.png",
+   "portrait": "assets/portraits/risen",
+   "moods": []
+  },
+  "cat-dead-oss-e": {
+   "name": "Thornreach Dead",
+   "title": "a soldier of the old kingdom, risen",
+   "sheet": "assets/people/thornreach-dead.png",
+   "portrait": "assets/portraits/risen",
+   "moods": []
+  },
+  "cat-dead-gn": {
+   "name": "Thornreach Dead",
+   "title": "a soldier of the old kingdom, risen",
+   "sheet": "assets/people/thornreach-dead.png",
+   "portrait": "assets/portraits/risen",
+   "moods": []
+  },
+  "cat-dead-gs-e": {
+   "name": "Thornreach Dead",
+   "title": "a soldier of the old kingdom, risen",
+   "sheet": "assets/people/thornreach-dead.png",
+   "portrait": "assets/portraits/risen",
+   "moods": []
+  },
+  "cat-dead-gs-w": {
+   "name": "Thornreach Dead",
+   "title": "a soldier of the old kingdom, risen",
+   "sheet": "assets/people/thornreach-dead.png",
+   "portrait": "assets/portraits/risen",
+   "moods": []
+  },
+  "cat-risen-col": {
+   "name": "Risen",
+   "title": "dead of the old graves",
+   "sheet": "assets/people/risen.png",
+   "portrait": "assets/portraits/risen",
+   "moods": []
+  },
+  "cat-aco-1": {
+   "name": "Choir Acolyte",
+   "title": "of the Choir",
+   "sheet": "assets/people/choir-acolyte.png",
+   "moods": [
+    "calm"
+   ],
+   "portrait": "assets/portraits/choir-acolyte"
+  },
+  "cat-aco-2": {
+   "name": "Choir Acolyte",
+   "title": "of the Choir",
+   "sheet": "assets/people/choir-acolyte.png",
+   "moods": [
+    "calm"
+   ],
+   "portrait": "assets/portraits/choir-acolyte"
+  },
+  "cat-aco-3": {
+   "name": "Choir Acolyte",
+   "title": "of the Choir",
+   "sheet": "assets/people/choir-acolyte.png",
+   "moods": [
+    "calm"
+   ],
+   "portrait": "assets/portraits/choir-acolyte"
   }
  },
- "wander": {"pause_ms": [1500, 4000]}
+ "wander": {
+  "pause_ms": [
+   1500,
+   4000
+  ]
+ }
 }

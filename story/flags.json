@@ -654,6 +654,96 @@
     "sheet": "P library: the shelf orwyn-shelf-east, after the Grammar of the Dwarven Tongue is read to its end (its draft's `after`)"
    },
    "what": "Rowan has thought of the notes in other hands after reading the Grammar of the Dwarven Tongue"
+  },
+  "beaten-cat-dead-oss-w": {
+   "set_by": {
+    "sheet": "Chapter 1 sheet: the setup's cellar, thing cat-dead-oss-w"
+   },
+   "what": "the fight has been won: cat-dead-oss-w (Chapter 1)"
+  },
+  "searched-cat-dead-oss-w": {
+   "set_by": {
+    "sheet": "Chapter 1 sheet: the setup's cellar, thing cat-dead-oss-w"
+   },
+   "what": "Rowan's first look at cat-dead-oss-w (Chapter 1)"
+  },
+  "beaten-cat-dead-oss-e": {
+   "set_by": {
+    "sheet": "Chapter 1 sheet: the setup's cellar, thing cat-dead-oss-e"
+   },
+   "what": "the fight has been won: cat-dead-oss-e (Chapter 1)"
+  },
+  "searched-cat-dead-oss-e": {
+   "set_by": {
+    "sheet": "Chapter 1 sheet: the setup's cellar, thing cat-dead-oss-e"
+   },
+   "what": "Rowan's first look at cat-dead-oss-e (Chapter 1)"
+  },
+  "beaten-cat-dead-gn": {
+   "set_by": {
+    "sheet": "Chapter 1 sheet: the setup's cellar, thing cat-dead-gn"
+   },
+   "what": "the fight has been won: cat-dead-gn (Chapter 1)"
+  },
+  "searched-cat-dead-gn": {
+   "set_by": {
+    "sheet": "Chapter 1 sheet: the setup's cellar, thing cat-dead-gn"
+   },
+   "what": "Rowan's first look at cat-dead-gn (Chapter 1)"
+  },
+  "beaten-cat-dead-gs-e": {
+   "set_by": {
+    "sheet": "Chapter 1 sheet: the setup's cellar, thing cat-dead-gs-e"
+   },
+   "what": "the fight has been won: cat-dead-gs-e (Chapter 1)"
+  },
+  "searched-cat-dead-gs-e": {
+   "set_by": {
+    "sheet": "Chapter 1 sheet: the setup's cellar, thing cat-dead-gs-e"
+   },
+   "what": "Rowan's first look at cat-dead-gs-e (Chapter 1)"
+  },
+  "beaten-cat-dead-gs-w": {
+   "set_by": {
+    "sheet": "Chapter 1 sheet: the setup's cellar, thing cat-dead-gs-w"
+   },
+   "what": "the fight has been won: cat-dead-gs-w (Chapter 1)"
+  },
+  "searched-cat-dead-gs-w": {
+   "set_by": {
+    "sheet": "Chapter 1 sheet: the setup's cellar, thing cat-dead-gs-w"
+   },
+   "what": "Rowan's first look at cat-dead-gs-w (Chapter 1)"
+  },
+  "beaten-cat-risen-col": {
+   "set_by": {
+    "sheet": "Chapter 1 sheet: the setup's cellar, thing cat-risen-col"
+   },
+   "what": "the fight has been won: cat-risen-col (Chapter 1)"
+  },
+  "searched-cat-risen-col": {
+   "set_by": {
+    "sheet": "Chapter 1 sheet: the setup's cellar, thing cat-risen-col"
+   },
+   "what": "Rowan's first look at cat-risen-col (Chapter 1)"
+  },
+  "beaten-cat-aco-1": {
+   "set_by": {
+    "sheet": "Chapter 1 sheet: the setup's cellar, thing cat-aco-1"
+   },
+   "what": "the fight has been won: cat-aco-1 (Chapter 1)"
+  },
+  "beaten-cat-aco-2": {
+   "set_by": {
+    "sheet": "Chapter 1 sheet: the setup's cellar, thing cat-aco-2"
+   },
+   "what": "the fight has been won: cat-aco-2 (Chapter 1)"
+  },
+  "beaten-cat-aco-3": {
+   "set_by": {
+    "sheet": "Chapter 1 sheet: the setup's cellar, thing cat-aco-3"
+   },
+   "what": "the fight has been won: cat-aco-3 (Chapter 1)"
   }
  }
 }
