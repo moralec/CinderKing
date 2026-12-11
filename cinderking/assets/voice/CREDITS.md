@@ -10,3 +10,8 @@ No voice is cloned from a recording of a real person. The players are told so in
   AI-generated, which the credits do.
 - Before 9 Dec: Kokoro-82M by hexgrad (Apache 2.0) through voicebox, the speech service on the Mac Pro; no Kokoro file is left.
 - Which file says what, and which take: manifest.json.
+
+- **The narrator, 11 Dec 2026:** the twelve cover lines (manifest rows "narrator cover-prologue" and "narrator cover-ch1") were made
+  quicker from the picked takes, with no new speech: pauses over 0.2 s cut to 0.18 s, 0.3 s of silence at the end, then 10% faster
+  with the pitch kept. The author picked this from four versions ("C. Shorter pauses and a little faster"). ffmpeg filter:
+  `silenceremove=stop_periods=-1:stop_duration=0.2:stop_threshold=-30dB:stop_silence=0.18,apad=pad_dur=0.3,atempo=1.1`
