@@ -60,8 +60,8 @@ try {
   let after = await count();
   T.must(after.drawn === base.drawn && after.texts === base.texts, `nothing left drawn after the pages (drawn ${base.drawn} -> ${after.drawn}, texts ${base.texts} -> ${after.texts})`);
 
-  // Mabel's shop (opened as the keeper opens it), Buy list in her order: Dagger, Club, Quarterstaff, Shortbow, Leather Armor, Shield,
-  // Rope, Torch (x10), Rations (1 day) (x2), Potion of Healing
+  // Mabel's shop (opened as the keeper opens it), Buy list in her order: Dagger, Club, Mace, Handaxe, Leather Armor, Shield,
+  // Rope, Torch (x10), Rations (1 day) (x2), Potion of Healing (one-handed weapons only since 10 Dec, 946ad93)
   await g.ev(`window.__shop = 'open'; __main.engine.pages.openShop(__main.engine, {shop: 'fenn-store'}).then(() => { window.__shop = 'closed'; }, (x) => { window.__shop = 'threw ' + x.message; }); return 1;`);
   await g.wait(400);
   await keys(...Array(7).fill('ArrowDown'), 'Space'); await g.wait(300); tx = await texts();
@@ -70,12 +70,13 @@ try {
   await onScreen('the torches card'); await shot('torch-buy');
   await keys('Space'); await g.wait(300); s = await st();
   T.must(s.bag.torch === 10 && Math.abs(s.gold - 14.37) < 1e-9, `Space buys the pack: ten torches, 1 gp (bag ${JSON.stringify(s.bag)}, gold ${s.gold})`);
-  // the Shortbow at 25 gp: too little gold, in red; Space does nothing; Escape goes back
-  await keys('ArrowUp', 'ArrowUp', 'ArrowUp', 'ArrowUp', 'Space'); await g.wait(300); tx = await texts();
-  T.must(tx.includes('Shortbow') && tx.some((t) => /short\.$/.test(t)) && !tx.includes(C.keys_poor), `the shortbow's card says how many gp short, and no keys line (item card v3, card V2C3) (${JSON.stringify(tx.slice(-3))})`);
-  await shot('shortbow-poor');
+  // the Potion of Healing at 50 gp (the shortbow, 25 gp, left the shop on 10 Dec): too little gold, in red; Space does nothing; Escape goes back
+  const before_potions = (await st()).bag['potion-of-healing'] || 0;
+  await keys('ArrowDown', 'ArrowDown', 'Space'); await g.wait(300); tx = await texts();
+  T.must(tx.includes('Potion of Healing') && tx.some((t) => /short\.$/.test(t)) && !tx.includes(C.keys_poor), `the potion's card says how many gp short, and no keys line (item card v3, card V2C3) (${JSON.stringify(tx.slice(-3))})`);
+  await shot('potion-poor');
   await keys('Space'); s = await st();
-  T.must(await top() === 'page:card' && !s.bag.shortbow && Math.abs(s.gold - 14.37) < 1e-9, 'Space does nothing with too little gold');
+  T.must(await top() === 'page:card' && (s.bag['potion-of-healing'] || 0) === before_potions && Math.abs(s.gold - 14.37) < 1e-9, 'Space does nothing with too little gold');
   await keys('Escape'); T.must(await top() === 'page:shop', 'Escape goes back to the list');
   // Sell: Right, the first row is the Brass Key (a quest thing: not for sale), down to the Dagger, its card sells it for 1 gp
   await keys('ArrowRight', 'Space'); await g.wait(300); tx = await texts();

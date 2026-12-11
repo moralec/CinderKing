@@ -14,6 +14,9 @@ const { makeRng } = await import(here('core/rng.js'));
 export async function mkReal({ seed = 5 } = {}) {
   const e = await M.mkEngine({ seed, parts });
   e.content = F.loadGame(process.cwd());
+  // these tests check the menu battle (the engine's default); CinderKing's game.json picks the arena since 7 Dec, which has its own
+  // tests, so the menu battle is chosen here
+  e.content.game.battle = 'menu';
   e.state = newState(e.content.game, e.content.srd.rules);
   e.rng = makeRng(seed);
   return e;

@@ -5,10 +5,10 @@ history column of an old row (append a new row when a part is replaced). **Local
 **Cloud** = produced by a cloud model. **Human** = the operator. **Third party** = existing licensed work.
 
 ## The claim
-"Every line of the game's code was written by a local model on a home server. Cloud models played the senior developers:
+"Almost all of the game's code was written by a local model on a home server; the few changes a cloud model made directly are each listed below. Cloud models played the senior developers:
 they wrote the plans, reviewed the builds and drafted the story outline and cover." (Hybrid approach, decided by the author on
 22 Nov 2026 after blind reviews showed local plans far weaker than a frontier model's; local planning to be revisited with a
-bigger GPU.) Rows marked *code* must all be Local.
+bigger GPU.) Rows marked *code* are Local, except the direct changes the author approved, each with its own row (wording set by the author on 11 Dec 2026).
 
 ## Production (what ends up in the game)
 
@@ -248,3 +248,4 @@ bigger GPU.) Rows marked *code* must all be Local.
 | cinderking/assets/people/rowan-arena-blunt.png and rowan-arena-axe.png (Rowan's fight strips with a mace and with a handaxe, the frames of rowan-arena.png; 11 Dec, the author: "we do the art for those ... just broad categories") | Gemini 3.1 Flash Image via OpenRouter, the 7 Dec blade sheets (art/arenas/frames/sheets/rowan-a, -b) as the only reference, the weapon swapped; four 2K sheets ($0.40); cut at the blade sheets' scale by process2.py, laid out by make_weapon_strips.py | **Cloud** | 2026-12-11 | art/arenas/frames/gen4.py, sheets/rowan-{blunt,axe}-{a,b}-sheet.png, px/rowan-{blunt,axe}-{a,b}/ |
 | cinderking/assets/ui/mace.png and handaxe.png (the shop icons, 16 x 16; 11 Dec) | drawn pixel by pixel in a script in the palette of the club and dagger icons, with their outline | Claude (this session), local | 2026-12-11 | art/ui/icons/draw_mace_handaxe.py |
 | cinderking/assets/ui/brass-key.png, rapier.png, hales-lamp.png, captains-key.png, crypt-key.png, ash-ring-token.png, red-rag.png, healing-draught.png (eight story items' own icons, 16 x 16, in place of borrowed pictures; 11 Dec, the author: "this is approved", the draught "Both approved", page https://claude.ai/artifact/VZh4zHTPjqqmTwwrmVLjqt) | drawn pixel by pixel in a script from each item's words, in the palette and outline of the club, dagger and mace icons | Claude (this session), local | 2026-12-11 | art/ui/icons/draw_story_items.py |
+| Review tests brought up to date (engine/test/review: r15 Brindlemere's door and spot counts after 10 Dec; r45 the too-dear item is the potion since the shortbow left the shop on 10 Dec; r47 skips Maren's painting before her words; r54 the shop tune by kind of place, 9 Dec; _battle.mjs, r31, r37 choose the menu battle they check, since the game plays the arena) | Claude (a session agent), direct test edits, no game behaviour changed; all 57 review tests pass in the laid-out copy | **Cloud** (*code*, tests) | 2026-12-11 | The author's OK, 11 Dec: "Update them" |

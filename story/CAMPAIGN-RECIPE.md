@@ -30,7 +30,7 @@ world"). Our story climbs the same way: a village crypt, then a city and the coa
 **XP per level (SRD, = our rules.json):** 2: 300, 3: 900, 4: 2,700, 5: 6,500, 6: 14,000, 7: 23,000, 8: 34,000, 9: 48,000,
 10: 64,000, 11: 85,000, 12: 100,000.
 
-**Proposed bands (for the author to set):**
+**The bands (set by the author on 11 Dec 2026, as proposed):**
 
 | Part | Start | End | Tier | XP to earn in the chapter |
 |---|---|---|---|---|
@@ -171,7 +171,7 @@ The step-by-step checklist that uses all of this: `story/CHAPTER-CHECKLIST.md`.
 
 ## Next, if the author agrees
 
-1. The author sets the level bands (Step 1).
+1. The author sets the level bands (Step 1). Done 11 Dec 2026.
 2. A check in `engine/test/data-check.mjs`: for each chapter, sum the XP and gold its data gives and compare each fight's foes with
    the budget for the chapter's level band. Out of budget fails, unless the fight is marked as the finale.
 3. The credit below goes into `cinderking/data/srd/ATTRIBUTION.md` and the game's credits when the first SRD 5.2.1 number enters the

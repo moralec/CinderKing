@@ -46,13 +46,13 @@ try {
   await enter('rowan-house#door');
   T.must((await now()).music === 'suonatore-di-liuto', `Rowan's house: Suonatore di Liuto (${JSON.stringify(await now())})`);
   await enter('fenn-store#door');
-  T.must((await now()).music === 'minstrel-dance', `Fenn's store: Minstrel Dance (${JSON.stringify(await now())})`);
-  for (let i = 0; i < 40 && !(await tunesHeld()).playing.includes('music:minstrel-dance'); i++) await g.wait(100);
-  T.must((await tunesHeld()).playing.includes('music:minstrel-dance'), `its file loads and plays (${JSON.stringify(await tunesHeld())})`);
+  T.must((await now()).music === 'pippin-the-hunchback', `Fenn's store: Pippin the Hunchback, the shop tune by kind of place (9 Dec, c21203d) (${JSON.stringify(await now())})`);
+  for (let i = 0; i < 40 && !(await tunesHeld()).playing.includes('music:pippin-the-hunchback'); i++) await g.wait(100);
+  T.must((await tunesHeld()).playing.includes('music:pippin-the-hunchback'), `its file loads and plays (${JSON.stringify(await tunesHeld())})`);
 
   // 4. the same tune asked again carries on (one sound, not a second)
-  await g.ev(`__main.engine.audio.music('minstrel-dance'); return 1;`); await g.wait(400);
-  const same = (await tunesHeld()).playing.filter((k) => k === 'music:minstrel-dance').length;
+  await g.ev(`__main.engine.audio.music('pippin-the-hunchback'); return 1;`); await g.wait(400);
+  const same = (await tunesHeld()).playing.filter((k) => k === 'music:pippin-the-hunchback').length;
   T.must(same === 1, `asking for the tune that plays does not restart it (${same} playing)`);
 
   // 5. a tune replaced before it loaded never plays

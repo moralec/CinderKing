@@ -16,7 +16,8 @@ try {
   await g.ev(`const e = __main.engine;
     const P = {}; for (const f of ['parts', 'items']) Object.assign(P, await import('/pages/' + f + '.js'));
     Object.assign(e.pages, {parts: await import('/pages/parts.js')});
-    e.battle = e.battle || (await import('/systems/battle.js')).createBattle(e);
+    // the menu battle, which this test checks (the engine's default; CinderKing's game.json picks the arena since 7 Dec)
+    e.content.game.battle = 'menu'; e.battle = (await import('/systems/battle.js')).createBattle(e);
     e.defeat = e.defeat || (await import('/systems/defeat.js')).createDefeat(e);
     const s = e.state; s.bag = {'healing-draught': 2, 'moonpetal-draught': 1, 'fathers-note': 1};
     s.hero.worn = {weapon: 'rapier'}; s.hero.hp = 12; s.gold = 15.37;`);

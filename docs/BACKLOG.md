@@ -66,7 +66,7 @@ recipe is a script now: art/characters/nbpeople.py.
 
 - Fixed 11 Dec: data.placed and data.reachable (and reach_check.py) now allow a keeper on the closed square behind a counter and
   skip picture-only things (Orwyn's shield on its hook); both pass.
-- The stale review tests in engine/test/review (r15, r31, r33-37, r54) are engine files: retire or repoint them with the author's OK.
+- ~~The stale review tests (r15, r31, r33-37, r54)~~ brought up to date 11 Dec with the author's OK (also r45, r47); 57/57 pass.
 
 ### From the checklist audits (11 Dec; the board: story/checklist, artifact 5YKmWPoFzGzp88fmDHDPto)
 

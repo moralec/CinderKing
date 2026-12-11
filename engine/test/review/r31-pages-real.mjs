@@ -19,7 +19,8 @@ try {
     P.parts = await import('/pages/parts.js');
     Object.assign(e.pages, P); window.__P = P;
     e.storage = { m: {}, getItem(k) { return this.m[k] ?? null; }, setItem(k, v) { this.m[k] = String(v); } };
-    e.battle = e.battle || (await import('/systems/battle.js')).createBattle(e);
+    // the menu battle, which this test checks (the engine's default; CinderKing's game.json picks the arena since 7 Dec)
+    e.content.game.battle = 'menu'; e.battle = (await import('/systems/battle.js')).createBattle(e);
     e.defeat = e.defeat || (await import('/systems/defeat.js')).createDefeat(e);
     // Rowan after the chest (Scene 4), hurt, with the Prologue's things
     const s = e.state; s.bag = {'healing-draught': 2, 'moonpetal-draught': 1, 'fathers-note': 1, rapier: 1, 'leather-armor': 1, shield: 1, dagger: 1};
