@@ -3462,36 +3462,32 @@
      "when": "asked-knight",
      "do": [
       {
-       "vista": "maren-painting"
-      },
-      {
-       "fade": "in"
-      },
-      {
+       "vista": "maren-painting",
        "say": [
         "The old waystation, back when it had a roof. A woman in armour is sitting on the well.",
         "In the corner, in faded paint: \"The Waystation, the year of the Ash.\" Is that Pella's lady knight?"
        ],
        "who": "rowan",
        "mood": "calm"
+      },
+      {
+       "fade": "in"
       }
      ]
     },
     {
      "do": [
       {
-       "vista": "maren-painting"
-      },
-      {
-       "fade": "in"
-      },
-      {
+       "vista": "maren-painting",
        "say": [
         "The old waystation, back when it had a roof. A woman in armour is sitting on the well.",
         "In the corner, in faded paint: \"The Waystation, the year of the Ash.\""
        ],
        "who": "rowan",
        "mood": "calm"
+      },
+      {
+       "fade": "in"
       }
      ]
     }

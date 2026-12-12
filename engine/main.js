@@ -195,7 +195,12 @@ export function buildHandlers(engine) {
     },
     // cover, open: a page pushes its own mode and resolves when it is closed; the script waits for it (every command waits for the
     // one before, D20), so the walk does not come back under a shop or a book, and New game enters the map only after the cover.
-    vista: async (step) => { if (engine.vista) await engine.vista.play(step.vista); },
+    // a vista with words (the author, 12 Dec): the picture stays while the lines show over it, then fades
+    vista: async (step) => {
+      if (!engine.vista) return;
+      const during = step.say ? () => engine.talk.say(step.say, step.who ?? null, step.mood ?? null) : null;
+      await engine.vista.play(step.vista, { during });
+    },
     cover: async (step) => {
       await engine.pages.openCover(engine, { id: step.cover });
     },

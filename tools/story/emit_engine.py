@@ -1492,7 +1492,13 @@ class Emitter:
                         else:
                             steps.append({"say": [t], "who": th["who"], "mood": th["mood"]} if his else {"say": [t]})
                     del e["pages"]
-                    e["do"] = list(e.pop("pre", [])) + steps + list(e.get("do") or [])
+                    pre = list(e.pop("pre", []))
+                    if pre and "vista" in pre[0] and steps and "say" in steps[0]:
+                        # the words over the picture (the author, 12 Dec: "his reflection has to overlap the painting, not shown
+                        # after"): the first lines ride in the vista step, which fades out only after them
+                        pre[0] = {**pre[0], **steps[0]}
+                        steps = steps[1:]
+                    e["do"] = pre + steps + list(e.get("do") or [])
                 elif e.get("choice") and all(txt(p) in mine for p in pg) and (e.get("ask") is None or e["ask"] in mine):
                     # a thing's question (the bed's "Sleep now?") is Rowan's too: his pages, then the choice asked by him
                     lines = [txt(p) for p in pg]
@@ -2061,7 +2067,7 @@ class Emitter:
                     self.new.append((f"things.{tid}.says[{len(says)}].pages[{i}]", t))
                 e["pages"] = [{"text": t} for t in sets[c]]
                 if (tid, c) in vistas:
-                    # the picture first, full screen until A; it ends on black, so the room fades back in before the lines
+                    # the picture full screen with the first lines over it (12 Dec); it ends on black, so the room fades back in
                     e["pre"] = [{"vista": vistas[(tid, c)]}, {"fade": "in"}]
                 says.append(e)
             th = {"id": tid, "at": self.at(at, f"{key}.{tid}.at"), "says": says}

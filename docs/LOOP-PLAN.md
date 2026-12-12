@@ -24,10 +24,11 @@ Each round of `/loop` takes the **first round below that is not ticked**, does o
 - [x] **2. Rowan's head overlaps the work table in the beekeeper's cottage** (BACKLOG, housekeeping). Find the cause: the table's
       over-layer cut, or the walk grid lets him stand inside it. Fix it, then take a screenshot with the real-game harness.
       **Done 12 Dec, no code change:** the table fits its squares; Rowan stands in front of it on the only walkway, so his head is drawn over its front (correct order). Options A leave / B lower table / C smaller Rowan on https://claude.ai/artifact/DFEeWWS7TSzAKhGYJEhaNT, waiting.
-- [ ] **2a. Words over a picture** (the author, 12 Dec: "his reflection has to overlap the painting, not shown after"). Engine:
+- [x] **2a. Words over a picture** (the author, 12 Dec: "his reflection has to overlap the painting, not shown after"). Engine:
       a look with a vista keeps the picture on screen while Rowan's thought shows over it in the talk box, and the picture fades only
       after the last page (today the vista closes first and the words follow). Try it on Maren's painting; screenshots; PROVENANCE row
       (the author asked for it, so it counts as his OK).
+      **Done 12 Dec:** Maren's painting shows Rowan's two lines over it, then the room fades back; story.play.P, compiler gate and unit tests pass.
 - [ ] **2b. Which looks get a picture** (the author, 12 Dec: "I would not overdo it. Most things will and should be text only. However
       some important things (like the hero tomb) would be nice to show and it's a clue of 'this is important'"). A short list of looks
       for Prologue and Chapter 1: the stone knight's tomb first, then only clues and lore that matter (a handful at most). For each: why

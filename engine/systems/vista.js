@@ -7,12 +7,14 @@ const ease = (k) => (k < 0.5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2);
 
 /**
  * createVista(engine) -> {play(id): Promise<void>, active(): boolean}
- * play(id) throws on an unknown id; it resolves when the picture is gone (the screen is then black).
+ * play(id, {during}) throws on an unknown id; it resolves when the picture is gone (the screen is then black). With `during` (an
+ * async function: the look's lines, the author 12 Dec: "his reflection has to overlap the painting, not shown after") the picture
+ * fades in, stays still while `during` runs (the talk box is on the 'box' layer, above 'over'), then fades out.
  */
 export function createVista(engine) {
   let showing = false;
 
-  async function play(id) {
+  async function play(id, { during = null } = {}) {
     const V = engine.content.vistas && engine.content.vistas.vistas && engine.content.vistas.vistas[id];
     if (!V) throw new Error('vista "' + id + '" not found');
     const key = 'vista:' + id;
@@ -26,6 +28,17 @@ export function createVista(engine) {
     const hudWasShown = !!engine.hud;
     if (engine.hud) engine.hud.show(false);
 
+    if (during) {
+      await engine.fx.fade('in', V.fade_in);
+      engine.input.pop(mode);
+      await during();
+      await engine.fx.fade('out', V.fade_out);
+      img.destroy();
+      engine.screen.free(key);
+      if (hudWasShown && engine.input.top() && engine.input.top().name === 'walk') engine.hud.show(true);
+      showing = false;
+      return;
+    }
     const t0 = engine.clock.now();
     const played = new Set();
     const fadeIn = engine.fx.fade('in', V.fade_in);
