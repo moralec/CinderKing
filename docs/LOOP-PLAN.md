@@ -67,8 +67,9 @@ Each round of `/loop` takes the **first round below that is not ticked**, does o
       torches and the hooded lantern have no use. Propose a use for each in Chapter 1's places (or cut it from the stock) on an
       artifact page, with where it lands in the maps and the words it needs; record the page here and move on.
       **Done 12 Dec:** proposed on https://claude.ai/artifact/52g9NJRW4wY7kXiNNv1akz (the rope down a shaft in the collapsed wing; three dark alcoves, a torch each; the lantern a lasting light and Hale takes his lamp back at the end), waiting.
-- [ ] **8. One reading page for the words still unread** (checklist 1 W1, W3, W10): the 11 looks in SCENERY.md, the barn, mill and
+- [x] **8. One reading page for the words still unread** (checklist 1 W1, W3, W10): the 11 looks in SCENERY.md, the barn, mill and
       hook lines, Chapter 1's new-text list, and the healing lines of 11 Dec. Publish it as an artifact and record the link here.
+      **Done 12 Dec:** https://claude.ai/artifact/7MHBT9VXxRA2ct2eJK7niC (the 11 village looks and the two rooms' lines, the well/barrels/mill looks and their talks, the healing lines), linking the whole Chapter 1 story tree https://claude.ai/artifact/TiT6iZoiiMxxsuWbLni1Dg; waiting for the author's read.
 - [ ] **9. Chapter 2's starting point** (checklist 1 Z4): from the play test's last save, Rowan's level, XP, HP, gold, gear and
       keepsakes at the end of Chapter 1. Write them into story/CAMPAIGN-RECIPE.md as Chapter 2's start.
 - [ ] **10. Paintings for Chapter 1** (checklist 1 A13, I7; memory: paintings): which places get a painting, from a 3D-model shot of
