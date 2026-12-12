@@ -54,7 +54,11 @@ story/CHAPTER-1-SCRIPT.md's looks (Scenes 1, 3, 6, 7, 8). None repeats a line sa
 
 ## tw-chapel-window
 
-> Three tall windows, and not a scrap of glass left in any of them. The dawn must pour straight in.
+Shown close up first (data/vistas.json `chapel-window`; the author, 12 Dec: "this is approved. Let's do both", plan page
+Qjkdyxg1qdjEXn4gMgWqgF). It was "Three tall windows, and not a scrap of glass left in any of them. The dawn must pour straight in."
+
+- vista: chapel-window
+> Half the glass is gone. The wheat sheaf is still there.
 
 ## tw-chapel-side-window
 
@@ -67,6 +71,14 @@ story/CHAPTER-1-SCRIPT.md's looks (Scenes 1, 3, 6, 7, 8). None repeats a line sa
 ## lodge-hearth
 
 > A low fire, and a pot of something that smells like it was soup yesterday.
+
+## lodge-painting
+
+The small painting under Tobin's shelf (tobin-lodge#painting, faced from 6,3): Thornreach before the Ash, shown full screen
+(data/vistas.json `thornreach-painting`), then Rowan's thought. Same approval and plan as the chapel window.
+
+- vista: thornreach-painting
+> A town, where the graves are now. The bell tower is the crypt.
 
 ## lodge-ledger
 
