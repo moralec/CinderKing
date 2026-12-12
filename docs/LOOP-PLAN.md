@@ -28,7 +28,7 @@ Each round of `/loop` takes the **first round below that is not ticked**, does o
       a look with a vista keeps the picture on screen while Rowan's thought shows over it in the talk box, and the picture fades only
       after the last page (today the vista closes first and the words follow). Try it on Maren's painting; screenshots; PROVENANCE row
       (the author asked for it, so it counts as his OK).
-      **Done 12 Dec:** Maren's painting shows Rowan's two lines over it, then the room fades back; story.play.P, compiler gate and unit tests pass.
+      **Done 12 Dec:** Maren's painting shows Rowan's two lines over it, then the room fades back; story.play.P, compiler gate and unit tests pass. Approved 12 Dec with a change: the picture alone first, A for the words, A or B to close (done).
 - [x] **2b. Which looks get a picture** (the author, 12 Dec: "I would not overdo it. Most things will and should be text only. However
       some important things (like the hero tomb) would be nice to show and it's a clue of 'this is important'"). A short list of looks
       for Prologue and Chapter 1: the stone knight's tomb first, then only clues and lore that matter (a handful at most). For each: why

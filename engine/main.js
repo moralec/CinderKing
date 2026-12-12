@@ -198,7 +198,7 @@ export function buildHandlers(engine) {
     // a vista with words (the author, 12 Dec): the picture stays while the lines show over it, then fades
     vista: async (step) => {
       if (!engine.vista) return;
-      const during = step.say ? () => engine.talk.say(step.say, step.who ?? null, step.mood ?? null) : null;
+      const during = step.say ? () => engine.talk.say(step.say, step.who ?? null, step.mood ?? null, { skip: true }) : null;
       await engine.vista.play(step.vista, { during });
     },
     cover: async (step) => {

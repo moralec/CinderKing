@@ -9,7 +9,8 @@ const ease = (k) => (k < 0.5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2);
  * createVista(engine) -> {play(id): Promise<void>, active(): boolean}
  * play(id, {during}) throws on an unknown id; it resolves when the picture is gone (the screen is then black). With `during` (an
  * async function: the look's lines, the author 12 Dec: "his reflection has to overlap the painting, not shown after") the picture
- * fades in, stays still while `during` runs (the talk box is on the 'box' layer, above 'over'), then fades out.
+ * fades in and is shown alone until A or B, stays still while `during` runs (the talk box is on the 'box' layer, above 'over'),
+ * then fades out.
  */
 export function createVista(engine) {
   let showing = false;
@@ -29,8 +30,14 @@ export function createVista(engine) {
     if (engine.hud) engine.hud.show(false);
 
     if (during) {
+      // the author, 12 Dec: "you should look with full picture, then A the comment, and A or B to dismiss": the picture alone
+      // first, until A (or B); then the words over it, A turning the pages and B closing them; then the fade
       await engine.fx.fade('in', V.fade_in);
       engine.input.pop(mode);
+      await new Promise((resolve) => {
+        const wait = { name: 'vista', press(action) { if (action === 'a' || action === 'b') { engine.input.pop(wait); resolve(); } } };
+        engine.input.push(wait);
+      });
       await during();
       await engine.fx.fade('out', V.fade_out);
       img.destroy();
