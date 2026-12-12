@@ -39,7 +39,7 @@ async function drain(max = 400) {
         const before = await count('healing-draught'); await t.B(120); await sleep(150); await t.A(120); await sleep(150); await t.A(120); await sleep(300);
         if ((await count('healing-draught')) < before) said.push('[drinks a draught]'); else { noDrink = 12; for (let j = 0; j < 4 && (await ev('!!(window.__game.battle.arena && window.__game.battle.arena.menu)')); j++) await t.B(120); }   // the menu would not give one (the dice tray up, 12 Dec): close it and swing a while
         continue; }
-      await t.A(120); if (!fights++) said.push(`[battle] ${await hp()} bag ${(await bag()).join(',')}`); continue; }
+      await t.A(120); if (!fights++) said.push(`[battle] ${await ev("T.texts().map(x => x.text).filter(x => x && !/Rowan|^\\d/.test(x)).slice(0, 2).join('/')")} ${await hp()} bag ${(await bag()).join(',')}`); continue; }
     if (/^page:loot/.test(m)) { said.push(`[loot] ${(await box(t)).slice(0, 60)}`); await t.B(150); continue; }
     if (/gameover|game-over|dead/i.test(m)) throw new Fail(`game over (${m}) at ${JSON.stringify(await pos(t))}`);
     if (await ev('!!window.__game.dialogueOpen')) { const b = await box(t); if (b && said[said.length - 1] !== b) said.push(b.replace(/\n/g, ' ').slice(0, 110));
@@ -134,7 +134,7 @@ async function meet(map, name, who, flag) {
 }
 const step = async (name, fn) => {
   n++;
-  try { const note = await fn(); log.push(`ok ${n} ${name}${note ? ': ' + note : ''}  [${await hp()}]`); console.log(log[log.length - 1]); await snap(name); }
+  try { const note = await fn(); log.push(`ok ${n} ${name}${note ? ': ' + note : ''}  [${await hp()}]`); console.log(log[log.length - 1]); await snap(name);  }
   catch (e) { await snap('FAILED-' + name); console.log(`FAILED at step ${n}, ${name}: ${e.message}`); console.log('last words:\n  ' + said.slice(-40).join('\n  ')); await s.close(); process.exit(1); }
 };
 
@@ -158,6 +158,19 @@ await step('Hale\'s lamp', async () => { const g = spot('thornwood', 'hale-out')
 await step('Hale asks for his charm', async () => { await use('thornwood', 'hale-out'); const q = await qs('hales-charm'); need(q && q.stage === 1, `hales-charm is ${JSON.stringify(q)}, not stage 1`); });
 await step('the heather by the wall', async () => { await use('thornwood', 'heather'); need((await bag()).includes('heather'), `no heather in the bag: ${await bag()}`); });
 await step('heather on Elin\'s grave', async () => { await use('thornwood', 'mother-grave'); need((await flags()).includes('laid-heather'), 'laid-heather not set'); need(!(await bag()).includes('heather'), 'the heather is still in the bag'); });
+// the tall grass by the lodge (12 Dec, the author: "They need to accumulate XP before venturing down. Spending some time in the grass is
+// the right approach"; XP stays the SRD's): walk up and down the patch until the level, a rest on Tobin's cot when hurt
+const level = () => ev('(() => { const p = (window.__game.party || [])[0]; return p ? p.level : 0; })()');
+async function grind(want, rounds = 160) {
+  const ends = [[30, 12], [33, 15], [31, 16], [32, 11]];
+  for (let i = 0; i < rounds; i++) {
+    if ((await level()) >= want) return i;
+    if ((await hpPart()) < 0.5) { await through('thornwood', 'lodge', 'tobin-lodge'); await use('tobin-lodge', 'cot'); await through('tobin-lodge', 'door', 'thornwood'); }
+    const [x, y] = ends[i % ends.length]; await walk(x, y); await drain();
+  }
+  throw new Fail(`still level ${await level()} after ${rounds} walks in the grass`);
+}
+await step('the tall grass by the lodge, to level 3', async () => { const n = await grind(3); return `${n} walks`; });
 await step('a rest on Tobin\'s cot', async () => { await through('thornwood', 'lodge', 'tobin-lodge'); await use('tobin-lodge', 'cot'); need((await hpPart()) === 1, 'the cot did not heal'); await through('tobin-lodge', 'door', 'thornwood'); });
 await step('the crypt door opens', async () => { const c = spot('thornwood', 'crypt-step'); await walk(c.x, c.y); await drain(); const q = await quest(); need(q.stage === 4, `the quest is at stage ${q.stage}, not 4`); });
 await step('down into the Knight\'s Hall', async () => { await through('thornwood', 'crypt', 'crypt-f1'); });
@@ -207,7 +220,8 @@ async function backDown(to) {
 async function boss(map, name, flag, heal) {
   for (let k = 0; k < 4; k++) {
     if (heal) await ready(map, name, heal);
-    await use(map, name); await drain();
+    // a fight on the way to it (a foe in sight, the bones) can be lost too: he wakes at home, and the walk to the spot fails there
+    try { await use(map, name); await drain(); } catch (e) { if (!HOME.includes((await pos(t)).map)) throw e; }
     if ((await flags()).includes(flag)) return k;
     losses.push(name); need((await pos(t)).map !== map, `${name}: not won, and Rowan is still on ${map}`); await backDown(map);
   }

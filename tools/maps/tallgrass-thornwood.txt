@@ -5,3 +5,6 @@
 52 29 59 36 C-east-meadow-south
 14 40 40 41 D-south-of-the-wall
 31 34 40 39 E-below-the-crypt
+30 11 33 16 F-north-meadow-by-the-lodge
+28 11 29 13 F-north-meadow-west
+8 11 10 17 G-by-the-stream

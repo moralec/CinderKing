@@ -129,7 +129,10 @@
     [50, 23, 56, 28],
     [52, 29, 59, 36],
     [14, 40, 40, 41],
-    [31, 34, 40, 39]
+    [31, 34, 40, 39],
+    [30, 11, 33, 16],
+    [28, 11, 29, 13],
+    [8, 11, 10, 17]
   ]
  },
  "walk_note": "The author, 9 Dec, from the walk map: these squares made walkable in data/maps/thornwood.tmj (they were solid). The lodge roof (34-41, 13-14), the west tower top (15-17, 14-16) and the ruined chapel's back wall (55-62, 10-14) copied from thornwood.png onto thornwood-over.png, so Rowan walks behind them (as Brindlemere's roofs). 8,0 and 8,1 closed again: they could not be reached (the author: \"if tings cant bre eached they should be closed\")",
