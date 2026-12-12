@@ -32,6 +32,27 @@ here, the side quest later). The rope and the torches can get a second use here 
 **Thornreach's story, told properly for the first time:** Highmarrow stands on the last fortress's stones and keeps the largest
 library about the Burning. Quill's Tale 3 and the library's books are where the player learns what Thornreach was and how it fell.
 
+## The seasons: time has passed (the author, 12 Dec)
+
+The author: "do some changes, like seasonal changes, to the map of the initial town, so it doesn't look exactly the same. Maybe it's
+more autumnish. Then we can transition towards winter as we go ... clear that ... time has passed, we are in a different stage."
+
+- **The arc:** the Prologue and Chapter 1 are late summer (the hay "rolled tight for the winter", the wheat standing). Chapter 2 is
+  autumn; the chapters after move towards winter (Chapter 6 is on the glacier anyway); Chapter 8's homecoming is deep winter, or the
+  first thaw if the ending wants hope.
+- **Brindlemere in autumn (Chapter 2):** the same map, repainted: amber and russet trees, the wheat fields cut to stubble with
+  stooks, leaves on the roads, the garden bed bare but for cabbages, smoke from more chimneys. The walk grid stays the same. Two
+  ways to make it: a procedural recolour of the existing picture (free; greens to ambers, the fields redrawn by hand), or one
+  repaint from the existing map with autumn asked for (about $0.07 a try), then checked against the grid. Thornwood gets the same
+  treatment when Rowan passes through.
+- **How the game shows it (layer 2 to check):** the map's picture swapped on the chapter's flag; the engine's `patches` already draw
+  pictures over the ground on conditions (the east gate), so a whole-map patch may be enough; the over layer (tree tops) would need
+  the same.
+- **Other signs of a later stage:** Brindlemere's people say new things (the harvest in, the bell talk, Rowan's name now known); the
+  pond with fallen leaves; Pella's cellar restocked for winter; the beekeeper's hives wrapped; Rowan's own thoughts at home noticing
+  the change once ("The leaves are turning. I've been gone longer than I thought."); and the chapter's cover and title card in autumn
+  colours.
+
 ## Questions for the author
 
 1. Gibbet Jack: who is he? (A proposal: an old hermit who cuts the gallows tree's rope every year so nobody hangs from it again;
@@ -40,3 +61,4 @@ library about the Burning. Quill's Tale 3 and the library's books are where the 
 3. The Goblin Toll in this chapter, or later?
 4. Tobin's token: give it here (beat 2), or at the end of Chapter 1?
 5. Does the chapter end at Quill, or back home at Maren, as Chapter 1 did?
+6. The seasons: recolour Brindlemere (free) or repaint it (about $0.07 a try)? And which other places change with the season?
