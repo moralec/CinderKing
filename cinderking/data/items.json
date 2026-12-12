@@ -163,12 +163,12 @@
    "id": "votive-candle",
    "name": "Votive Candle",
    "kind": "gear",
-   "icon": "keepsakes:candle-stub",
+   "icon": "keepsakes:votive-candle",
    "cost_gp": 5,
    "weight": 0.5,
    "desc": "A tall votive candle of good white wax.",
    "story": "A tall candle of good white wax, the kind the priests of every god set out in rows. Lit at a holy place, it carries a prayer up with its smoke, and the old saying holds that a prayer carried that way is heard. Chapels sell them at the door, and the money keeps the roof on.",
-   "//": "holy sites take it once each (the author, 11 Dec: candles found in Chapter 1, sold from later chapters at 5 gp); the icon is the candle stub's until its own is painted"
+   "//": "holy sites take it once each (the author, 11 Dec: candles found in Chapter 1, sold from later chapters at 5 gp); its icon is hand pixels, tools/art/votive_candle_icon.py"
   }
  ]
 }

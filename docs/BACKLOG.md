@@ -27,7 +27,7 @@ author's approvals are quoted in the card overviews, PROVENANCE.md and the play 
 
 1. **The author plays the new build** (Chapter 1 complete with its art): expect a new notes round.
 2. **Chapter 2, "The Bell's Maker"**: the beat sheet first, for approval (memory: chapter process; outline in story/CHAPTERS.md).
-3. **Healing in Chapter 2** (the author, 11 Dec): votive candles on sale (5 gp, data/items.json votive-candle), an inn (1 gp a night, full rest), campsites on the road; every holy site takes one candle, once. The votive candle still borrows the candle stub's icon.
+3. **Healing in Chapter 2** (the author, 11 Dec): votive candles on sale (5 gp, data/items.json votive-candle), an inn (1 gp a night, full rest), campsites on the road; every holy site takes one candle, once. The votive candle has its own icon (hand pixels, tools/art/votive_candle_icon.py).
 
 ## 2. Waiting on the author
 
@@ -64,7 +64,7 @@ recipe is a script now: art/characters/nbpeople.py.
 - Clear the stale tests (old battle screen r31/33/34/35/37, data.placed, r54 Fenn tune, r15 door counts, older card tests) and
   look at r37's page error ("reading 'id'").
 - ~~CREDITS.md still lists Phaser and the old art packs~~ cleaned up 11 Dec (approved).
-- A sitting picture for Hollis on his bench (the Prologue's 6 compiler gaps include pose "sit").
+- ~~A sitting picture for Hollis~~ dropped by the author 11 Dec ("lets not do either"; checklist P B3/E3).
 - Rowan's head overlaps the work table in the beekeeper's cottage.
 
 - Fixed 11 Dec: data.placed and data.reachable (and reach_check.py) now allow a keeper on the closed square behind a counter and
@@ -75,8 +75,8 @@ recipe is a script now: art/characters/nbpeople.py.
 
 - Icons: the seven borrowed ones and the healing draught replaced 11 Dec (approved).
 - Journal: rewritten 11 Dec (approved), Tobin's founder's mark folded into the stage-5 paragraph.
-- story/BACK-COVER.md rewritten for the whole saga 11 Dec (approved). Waiting for a go: the short version as the handheld's Ports description.
-- After-reading thoughts missing for Books 1, 2, 5 and 8; Books 9-10 still drafts, not on the shelf.
+- story/BACK-COVER.md rewritten for the whole saga 11 Dec (approved); its short version is the handheld's Ports description since 11 Dec (gamelist.xml; the port's gameinfo.xml still to change when the handheld is back on Wi-Fi).
+- Books 9-10 still drafts, not on the shelf. (The after-reading thoughts were taken out of every book 11 Dec, the author.)
 
 ## 6. Known gaps to keep in mind
 
