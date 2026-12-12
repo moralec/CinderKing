@@ -72,8 +72,9 @@ Each round of `/loop` takes the **first round below that is not ticked**, does o
       **Done 12 Dec:** https://claude.ai/artifact/7MHBT9VXxRA2ct2eJK7niC (the 11 village looks and the two rooms' lines, the well/barrels/mill looks and their talks, the healing lines), linking the whole Chapter 1 story tree https://claude.ai/artifact/TiT6iZoiiMxxsuWbLni1Dg; waiting for the author's read.
 - [ ] **9. Chapter 2's starting point** (checklist 1 Z4): from the play test's last save, Rowan's level, XP, HP, gold, gear and
       keepsakes at the end of Chapter 1. Write them into story/CAMPAIGN-RECIPE.md as Chapter 2's start.
-- [ ] **10. Paintings for Chapter 1** (checklist 1 A13, I7; memory: paintings): which places get a painting, from a 3D-model shot of
+- [x] **10. Paintings for Chapter 1** (checklist 1 A13, I7; memory: paintings): which places get a painting, from a 3D-model shot of
       the map, and the cost of each. A plan page for approval; nothing is generated.
+      **Done 12 Dec:** plan on https://claude.ai/artifact/Qjkdyxg1qdjEXn4gMgWqgF (Thornreach before the Ash over Tobin's hearth, from a 3D model of Thornwood; the ruined chapel's window, optional; nothing for Hale's hut; about $0.34), waiting.
 - [ ] **11. Chapter 2's beat sheet** (BACKLOG "Next"; memory: chapter process): the first layer only, from story/CHAPTERS.md and the
       saga straw man, with the healing of 11 Dec built in (candles on sale, an inn, campsites). An approval page. **Then stop the loop:**
       everything after it waits for the author.
