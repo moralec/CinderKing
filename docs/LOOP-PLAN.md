@@ -1,0 +1,48 @@
+# The unsupervised loop: one change per round (the author, 12 Dec)
+
+The author: "give me a plan of new tasks you can do in a loop command. One round per change, so you can continue unsupervised."
+Each round of `/loop` takes the **first round below that is not ticked**, does only that one change, and ends.
+
+## Rules for every round
+
+1. **One change.** Do the round's task and nothing else. If it turns out bigger than a round, split it: do the first part, and
+   write the rest in as a new round straight after this one.
+2. **Check before committing:** `node engine/test/data-check.mjs --content cinderking --strict`; when story files change, compile to
+   scratch and copy in (memory: chapter loop), then `python3 -m unittest discover -s tools/story/tests -q`; the suite's tests for
+   what changed (`node tests/run.mjs --v2 --content cinderking --only "<prefix>"`). Red: fix it in the round, or undo the change.
+3. **Commit locally** with the author's words in the message. **No push, no install, no Netlify deploy, no paid generation.** These
+   wait for the author's go at the end.
+4. **Engine changes** get a PROVENANCE row; anything new the author must judge (words, pictures, a design) goes on an artifact page.
+   The round **records** the page in this file and moves on. It does not wait (memory: chapter loop unsupervised).
+5. **Tick the round here** (`- [x]`, the commit and one line on the result), and update docs/BACKLOG.md and the checklist row it
+   touches.
+6. When every round is ticked, or the next round needs the author, **stop the loop** and say what is waiting.
+
+## Rounds (smallest first)
+
+- [x] **1. The votive candle's own icon.** f4778b6: hand pixels, a tall white candle with a flame.
+- [ ] **2. Rowan's head overlaps the work table in the beekeeper's cottage** (BACKLOG, housekeeping). Find the cause: the table's
+      over-layer cut, or the walk grid lets him stand inside it. Fix it, then take a screenshot with the real-game harness.
+- [ ] **3. The handheld's own description** (gameinfo.xml still has the old line). Only if the handheld answers on Wi-Fi; the author
+      asked for this on 11 Dec ("Worth updating the wording on the metadata on the device"). Otherwise leave it unticked and go on.
+- [ ] **4. Chapter 1's fights: music and sounds** (checklist 1 S2, open: "no battle music"). Check that Chapter 1's fights use the fights'
+      tune and sound set A as the Prologue's do. Wire them in if not. Nothing new is made.
+- [ ] **5. Fix the Chapter 1 play test** (tests/chapter1-play.mjs): it loses a level-1 fight on the road. Give the test's player the
+      kit and HP a real player has at that point, or let it use draughts and rations (the healing rules of 11 Dec). Do not make the fight easier.
+- [ ] **6. Keys-only play-through of Chapter 1** (checklist 1 T2): the fixed test from end to end and the full suite. Log the
+      result in the checklist and the BACKLOG.
+- [ ] **7. The healing in play:** with the real-game harness, eat a ration (and again with no Hit Die left), sleep in Rowan's bed,
+      light the candle at the catacombs shrine. Screenshots, and fix anything that reads wrong.
+- [ ] **8. One reading page for the words still unread** (checklist 1 W1, W3, W10): the 11 looks in SCENERY.md, the barn, mill and
+      hook lines, Chapter 1's new-text list, and the healing lines of 11 Dec. Publish it as an artifact and record the link here.
+- [ ] **9. Chapter 2's starting point** (checklist 1 Z4): from the play test's last save, Rowan's level, XP, HP, gold, gear and
+      keepsakes at the end of Chapter 1. Write them into story/CAMPAIGN-RECIPE.md as Chapter 2's start.
+- [ ] **10. Paintings for Chapter 1** (checklist 1 A13, I7; memory: paintings): which places get a painting, from a 3D-model shot of
+      the map, and the cost of each. A plan page for approval; nothing is generated.
+- [ ] **11. Chapter 2's beat sheet** (BACKLOG "Next"; memory: chapter process): the first layer only, from story/CHAPTERS.md and the
+      saga straw man, with the healing of 11 Dec built in (candles on sale, an inn, campsites). An approval page. **Then stop the loop:**
+      everything after it waits for the author.
+
+## Waiting for the author at the end
+
+The push and the install (ask first), and the pages from rounds 8, 10 and 11.
