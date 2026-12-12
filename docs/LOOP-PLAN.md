@@ -29,10 +29,11 @@ Each round of `/loop` takes the **first round below that is not ticked**, does o
       after the last page (today the vista closes first and the words follow). Try it on Maren's painting; screenshots; PROVENANCE row
       (the author asked for it, so it counts as his OK).
       **Done 12 Dec:** Maren's painting shows Rowan's two lines over it, then the room fades back; story.play.P, compiler gate and unit tests pass.
-- [ ] **2b. Which looks get a picture** (the author, 12 Dec: "I would not overdo it. Most things will and should be text only. However
+- [x] **2b. Which looks get a picture** (the author, 12 Dec: "I would not overdo it. Most things will and should be text only. However
       some important things (like the hero tomb) would be nice to show and it's a clue of 'this is important'"). A short list of looks
       for Prologue and Chapter 1: the stone knight's tomb first, then only clues and lore that matter (a handful at most). For each: why
       it matters, how it would be made (from the place's own art, memory: paintings) and the cost. An approval page; nothing paid.
+      **Done 12 Dec:** three proposed (the stone knight's tomb, Thornreach's bell, the founder's mark at the end), about $0.50, cap $1; the map's knight holds a whole sword while the line says broken (to retouch). Page https://claude.ai/artifact/GVKP2w8yWy4JjEDZd7Zr4m, waiting.
 - [ ] **2c. Make the approved pictures** and wire them to their looks (the thought over each). Only once the page of 2b is approved,
       with its cost; otherwise leave it unticked and go on.
 - [x] **3. The handheld's own description** (gameinfo.xml still has the old line). Only if the handheld answers on Wi-Fi; the author
