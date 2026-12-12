@@ -30,7 +30,6 @@ author's approvals are quoted in the card overviews, PROVENANCE.md and the play 
 3. **Healing in Chapter 2** (the author, 11 Dec): votive candles on sale (5 gp, data/items.json votive-candle), an inn (1 gp a night, full rest), campsites on the road; every holy site takes one candle, once. The votive candle has its own icon (hand pixels, tools/art/votive_candle_icon.py).
 
 ## 2. Waiting on the author
-- **Thornwood's tall grass** (the author, 12 Dec: "areas that are explicitly areas of fight... some tall grass... place them strategically"): placement A/B/C proposed on https://claude.ai/artifact/77CRY1QS1E6vi5cw6yKr6x; on a yes, hand-drawn grass in the painting's greens, Rowan's legs hidden, the wild zone moved onto the grass.
 
 - **New words to read while playing:** the 11 looks in the two new rooms (story/drafts/SCENERY.md), the barn and watermill lines,
   Orwyn's empty-hook line (story/drafts/ORWYN-HOUSE.md).
@@ -61,6 +60,7 @@ recipe is a script now: art/characters/nbpeople.py.
 - 7 Dec #9: simpler arena backgrounds ("and 9 also").
 
 ## 6. Housekeeping (no input needed)
+- **Rowan's legs in tall grass** (Thornwood's grass, 12 Dec): a static over layer cannot hide them (grass over one cell's legs covers the head of Rowan standing in the cell below); needs the engine to clip his sprite while he stands in grass. Engine change: ask first.
 - **The arena's foe header: a long name runs into the HP** (seen 12 Dec in the play test: "Thornreach Dead" and "13/13" overprint). Engine (systems/arena.js header): shrink or cut the name to fit; needs the author's OK as an engine change.
 - **Fewer random fights in Thornwood means less XP on the way** (12 Dec, the cut to two meadows): the play test reached the Catacombs at level 2 (xp 421) instead of level 3 before. Check the XP road (checklist L1, L7) and whether the Catacombs still suit level 2.
 
