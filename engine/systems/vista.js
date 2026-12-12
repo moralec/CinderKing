@@ -21,7 +21,9 @@ export function createVista(engine) {
     const key = 'vista:' + id;
     await engine.screen.loadImage(key, V.image);
     const [fx, fy] = V.from, [tx, ty] = V.to;
-    const img = engine.draw.image('over', key, -fx, -fy);
+    // a picture with words is what Rowan sees up close (12 Dec): above the room's light map ('light'), on 'hud' (the HUD is hidden
+    // while it shows); a wordless vista stays on 'over', under the scene's overlay (the storm's rain)
+    const img = engine.draw.image(during ? 'hud' : 'over', key, -fx, -fy);
     showing = true;
     let skip = false;
     const mode = { name: 'vista', press(action) { if (action === 'a') skip = true; } };

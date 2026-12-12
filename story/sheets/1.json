@@ -1101,15 +1101,26 @@
      },
      {
       "say": [
-       "It stopped, and I came down as fast as an old man with one arm can. Hesk be thanked. And you, Rowan.",
-       "Look at this. On the lip of the bell. A founder's mark. I've rung this bell forty years and never once looked under it."
+       "It stopped, and I came down as fast as an old man with one arm can. Hesk be thanked. And you, Rowan."
       ],
       "who": "brother-tobin",
       "mood": "happy"
      },
      {
+      "//": "the founder's mark seen (the author, 12 Dec: the pictures for a few important looks): the close-up alone, then Tobin's lines over it",
+      "vista": "bell-mark",
       "say": [
-       "I can't read it. It's no letter I know. Maren might, or someone with more books than sense.",
+       "Look at this. On the lip of the bell. A founder's mark. I've rung this bell forty years and never once looked under it.",
+       "I can't read it. It's no letter I know. Maren might, or someone with more books than sense."
+      ],
+      "who": "brother-tobin",
+      "mood": "happy"
+     },
+     {
+      "fade": "in"
+     },
+     {
+      "say": [
        "I'll ring it right on the Night of Ash, gently, the way it's meant. Go home, lad. Tell Maren the dead are sleeping."
       ],
       "who": "brother-tobin",

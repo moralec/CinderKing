@@ -14,6 +14,45 @@
    "fade_out": 400,
    "sounds": []
   },
+  "knight-tomb": {
+   "//": "the stone knight's tomb in the Knight's Hall, a look (the author, 12 Dec: \"approve making the pictures for those\"; art/library/looks/knight-v2.png): the picture alone, then the words over it (vista.js)",
+   "image": "assets/vistas/knight-tomb.png",
+   "w": 320,
+   "h": 240,
+   "from": [0, 0],
+   "to": [0, 0],
+   "pan": 1,
+   "len": 30000,
+   "fade_in": 500,
+   "fade_out": 400,
+   "sounds": []
+  },
+  "thornreach-bell": {
+   "//": "Thornreach's bell in the Bell Chamber, a look (12 Dec; art/library/looks/bell-v1.png): the picture alone, then the words over it (vista.js)",
+   "image": "assets/vistas/thornreach-bell.png",
+   "w": 320,
+   "h": 240,
+   "from": [0, 0],
+   "to": [0, 0],
+   "pan": 1,
+   "len": 30000,
+   "fade_in": 500,
+   "fade_out": 400,
+   "sounds": []
+  },
+  "bell-mark": {
+   "//": "the founder's mark on the bell's lip, behind Tobin's lines at the end (12 Dec; art/library/looks/mark-v2.png): the picture alone, then the words over it (vista.js)",
+   "image": "assets/vistas/bell-mark.png",
+   "w": 320,
+   "h": 240,
+   "from": [0, 0],
+   "to": [0, 0],
+   "pan": 1,
+   "len": 30000,
+   "fade_in": 500,
+   "fade_out": 400,
+   "sounds": []
+  },
     "storm-crypt": {
       "image": "assets/vistas/storm-crypt.png",
       "w": 427,

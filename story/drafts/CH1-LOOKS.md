@@ -83,9 +83,13 @@ story/CHAPTER-1-SCRIPT.md's looks (Scenes 1, 3, 6, 7, 8). None repeats a line sa
 
 ## f1-knight when asked-knight
 
+- vista: knight-tomb
+
 > She has a braid, like Pella's carving. And a broken sword in her hands.
 
 ## f1-knight
+
+- vista: knight-tomb
 
 > A stone knight on her tomb. Someone has set real iron in her hands, a broken blade.
 
@@ -158,6 +162,8 @@ story/CHAPTER-1-SCRIPT.md's looks (Scenes 1, 3, 6, 7, 8). None repeats a line sa
 > This one held two. Both gone up.
 
 ## f2-bell
+
+- vista: thornreach-bell
 
 > Thornreach's bell, green with age. Up close it hums, even now it's still.
 

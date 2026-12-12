@@ -34,8 +34,9 @@ Each round of `/loop` takes the **first round below that is not ticked**, does o
       for Prologue and Chapter 1: the stone knight's tomb first, then only clues and lore that matter (a handful at most). For each: why
       it matters, how it would be made (from the place's own art, memory: paintings) and the cost. An approval page; nothing paid.
       **Done 12 Dec:** three proposed (the stone knight's tomb, Thornreach's bell, the founder's mark at the end), about $0.50, cap $1; the map's knight holds a whole sword while the line says broken (to retouch). Page https://claude.ai/artifact/GVKP2w8yWy4JjEDZd7Zr4m, waiting.
-- [ ] **2c. Make the approved pictures** and wire them to their looks (the thought over each). Only once the page of 2b is approved,
+- [x] **2c. Make the approved pictures** and wire them to their looks (the thought over each). Only once the page of 2b is approved,
       with its cost; otherwise leave it unticked and go on.
+      **Done 12 Dec** (approved: "approve making the pictures for those"): the knight's tomb, the bell and the founder's mark, $0.34; drawn above the crypt's light map; the map's knight now holds a broken blade.
 - [x] **3. The handheld's own description** (gameinfo.xml still has the old line). Only if the handheld answers on Wi-Fi; the author
       asked for this on 11 Dec ("Worth updating the wording on the metadata on the device"). Otherwise leave it unticked and go on.
       **Done 12 Dec:** gameinfo.xml has the approved short back cover, as gamelist.xml (backup gameinfo.xml.bak-11dec).

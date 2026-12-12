@@ -1281,15 +1281,25 @@
         },
         {
          "say": [
-          "It stopped, and I came down as fast as an old man with one arm can. Hesk be thanked. And you, Rowan.",
-          "Look at this. On the lip of the bell. A founder's mark. I've rung this bell forty years and never once looked under it."
+          "It stopped, and I came down as fast as an old man with one arm can. Hesk be thanked. And you, Rowan."
          ],
          "who": "brother-tobin",
          "mood": "happy"
         },
         {
+         "vista": "bell-mark",
          "say": [
-          "I can't read it. It's no letter I know. Maren might, or someone with more books than sense.",
+          "Look at this. On the lip of the bell. A founder's mark. I've rung this bell forty years and never once looked under it.",
+          "I can't read it. It's no letter I know. Maren might, or someone with more books than sense."
+         ],
+         "who": "brother-tobin",
+         "mood": "happy"
+        },
+        {
+         "fade": "in"
+        },
+        {
+         "say": [
           "I'll ring it right on the Night of Ash, gently, the way it's meant. Go home, lad. Tell Maren the dead are sleeping."
          ],
          "who": "brother-tobin",
@@ -2309,11 +2319,15 @@
      ],
      "do": [
       {
+       "vista": "knight-tomb",
        "say": [
         "She has a braid, like Pella's carving. And a broken sword in her hands."
        ],
        "who": "rowan",
        "mood": "calm"
+      },
+      {
+       "fade": "in"
       }
      ]
     },
@@ -2321,11 +2335,15 @@
      "when": "left-for-thornwood",
      "do": [
       {
+       "vista": "knight-tomb",
        "say": [
         "A stone knight on her tomb. Someone has set real iron in her hands, a broken blade."
        ],
        "who": "rowan",
        "mood": "calm"
+      },
+      {
+       "fade": "in"
       }
      ]
     }
@@ -2663,11 +2681,15 @@
      "when": "left-for-thornwood",
      "do": [
       {
+       "vista": "thornreach-bell",
        "say": [
         "Thornreach's bell, green with age. Up close it hums, even now it's still."
        ],
        "who": "rowan",
        "mood": "calm"
+      },
+      {
+       "fade": "in"
       }
      ]
     }
