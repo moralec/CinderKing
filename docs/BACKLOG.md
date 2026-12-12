@@ -75,7 +75,7 @@ recipe is a script now: art/characters/nbpeople.py.
 
 - Icons: the seven borrowed ones and the healing draught replaced 11 Dec (approved).
 - Journal: rewritten 11 Dec (approved), Tobin's founder's mark folded into the stage-5 paragraph.
-- story/BACK-COVER.md rewritten for the whole saga 11 Dec (approved); its short version is the handheld's Ports description since 11 Dec (gamelist.xml; the port's gameinfo.xml still to change when the handheld is back on Wi-Fi).
+- story/BACK-COVER.md rewritten for the whole saga 11 Dec (approved); its short version is the handheld's Ports description since 11 Dec (gamelist.xml and the port's gameinfo.xml, 12 Dec).
 - Books 9-10 still drafts, not on the shelf. (The after-reading thoughts were taken out of every book 11 Dec, the author.)
 
 ## 6. Known gaps to keep in mind
