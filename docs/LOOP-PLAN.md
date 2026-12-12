@@ -43,8 +43,15 @@ Each round of `/loop` takes the **first round below that is not ticked**, does o
 - [x] **4. Chapter 1's fights: music and sounds** (checklist 1 S2, open: "no battle music"). Check that Chapter 1's fights use the fights'
       tune and sound set A as the Prologue's do. Wire them in if not. Nothing new is made.
       **Done 12 Dec:** nothing to wire: the tune and set A are game-wide (audio.json `battle`); checklist 1 S2 closed.
-- [ ] **5. Fix the Chapter 1 play test** (tests/chapter1-play.mjs): it loses a level-1 fight on the road. Give the test's player the
+- [x] **5. Fix the Chapter 1 play test** (tests/chapter1-play.mjs): it loses a level-1 fight on the road. Give the test's player the
       kit and HP a real player has at that point, or let it use draughts and rations (the healing rules of 11 Dec). Do not make the fight easier.
+      **Done 12 Dec, first part:** the test now drinks draughts in the arena (B, Items) at half HP, walks home-and-back after a loss,
+      fights out random fights that start mid-walk, waits for walking foes, and meets the foes in sight where they stand; it gets
+      through 22 steps (to the Captain's tomb, Rowan level 3). The fights are unchanged.
+- [ ] **5b. The trek back down to the Catacombs after a loss** (split from 5): at step 23 (the stash) Rowan, level 3, full HP and
+      no draughts left, was beaten four times running on the way from home back down to the Catacombs, and the test gave up. Find out
+      which fights beat him (the walkers in the Catacombs? random fights on the way?) and whether a real player would have more
+      (gold for draughts at 50 gp; the shrine candle). Do not make the fights easier: if it is balance, put the numbers on a page for the author.
 - [ ] **6. Keys-only play-through of Chapter 1** (checklist 1 T2): the fixed test from end to end and the full suite. Log the
       result in the checklist and the BACKLOG.
 - [ ] **7. The healing in play:** with the real-game harness, eat a ration (and again with no Hit Die left), sleep in Rowan's bed,
