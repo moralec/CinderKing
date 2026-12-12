@@ -225,7 +225,27 @@ export function healHero(hero, amount, maxHp) {
     newHp = Math.min(oldHp + amount, maxHp);
   }
   hero.hp = newHp;
+  if (amount === 'full') hero.hd_used = 0;   // a full heal (sleep, a holy site) gives the Hit Dice back (the author, 11 Dec)
   return newHp - oldHp;
+}
+
+// Hit Dice (the author, 11 Dec, the D&D short rest: "a ration is the same of short rest (hit dice to get back HP) ... the dice rolls
+// (hidden) and you get a random hit points back"): the hero has as many as his level; eating (a ration, a free meal) spends one
+// and heals its roll plus the CON modifier; sleeping or a holy site gives them all back (healHero 'full'). `hero.hd_used` counts the
+// spent ones (left out: none, so older saves start with all of them).
+export function hitDiceLeft(hero) {
+  return Math.max(0, hero.level - (hero.hd_used || 0));
+}
+
+/** Eat: spend one Hit Die and heal its roll (dice.roll) + CON mod, at least 1. Returns HP healed, 0 when already whole (nothing is
+ *  spent), or null when no Hit Die is left. */
+export function eatHitDie(hero, rules, dice, maxHp) {
+  if ((hero.hp ?? maxHp) >= maxHp) return 0;
+  if (hitDiceLeft(hero) < 1) return null;
+  const die = rules.hit_die[hero.cls];
+  if (die === undefined) throw new Error(`unknown class: "${hero.cls}"`);
+  hero.hd_used = (hero.hd_used || 0) + 1;
+  return healHero(hero, Math.max(1, dice.roll('1d' + die) + mod(hero.stats.con)), maxHp);
 }
 
 /** Which of Rowan's sprite sheets to draw for the current outfit. */

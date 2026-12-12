@@ -1,7 +1,7 @@
 # The Catacombs: foes in sight, finds, the shrine (Chapter 1, Scene 7; draft 5 Dec, unsupervised)
 
 One of Chapter 1's cellars (the form of story/drafts/KETTLE-CELLAR.md, with three forms added 5 Dec: `- gold:`/`- items:` a find, given
-once; `- heal:` a shrine; `- sprite:` with no foe, a figure). `## <spot>` is a thing at catacombs#<spot>. A section's `- while:` is its
+once; `- heal:` a place to rest (the shrine became a holy site on 11 Dec: story/drafts/CH1-SHRINE.md); `- sprite:` with no foe, a figure). `## <spot>` is a thing at catacombs#<spot>. A section's `- while:` is its
 own condition. The words are story/CHAPTER-1-SCRIPT.md's, Scene 7; the loot is story/CHAPTER-1-PLAN.md layer 6.
 
 ## shade-n
@@ -26,15 +26,10 @@ own condition. The words are story/CHAPTER-1-SCRIPT.md's, Scene 7; the loot is s
 - mood: worried
 > A suit of armour, and no one inside it. It turned its helm when I moved.
 
-## shrine
-
-- heal: full
-> A wheat sheaf, carved in stone. Mother Hesk's. It's warmer here.
-
 ## stash
 
 - gold: 15
-- items: healing-draught
+- items: healing-draught votive-candle
 > A cold fire, bedrolls, a stewpot. People have been living down here. Living ones.
 
 ## loot-ossuary

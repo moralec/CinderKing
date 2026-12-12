@@ -25,6 +25,12 @@
    },
    "what": "the morning after the bell (the Prologue's last scene)"
   },
+  "shrine-lit": {
+   "set_by": {
+    "sheet": "1 staging.shrine: the votive candle lit at Mother Hesk's shrine in the Catacombs"
+   },
+   "what": "Rowan has lit a candle at the wheat-sheaf shrine in the Catacombs (healed once; the after line from then on)"
+  },
   "storm-night-bed": {
    "set_by": {
     "sheet": "P scene 6: night"

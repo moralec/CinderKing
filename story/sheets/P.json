@@ -66,7 +66,7 @@
           "Bread and a heel of cheese. On the house... this once."
          ],
          "effect": {
-          "heal": "full"
+          "heal": "hit-die"
          }
         },
         {
@@ -585,7 +585,7 @@
           "Bread and a heel of cheese. On the house... this once."
          ],
          "effect": {
-          "heal": "full"
+          "heal": "hit-die"
          }
         },
         {
@@ -780,7 +780,7 @@
            "I eat by the fire. That's better."
           ],
           "effect": {
-           "heal": "full"
+           "heal": "hit-die"
           }
          },
          {
@@ -805,7 +805,7 @@
            "Another bowl by the fire. I feel better for it."
           ],
           "effect": {
-           "heal": "full"
+           "heal": "hit-die"
           }
          },
          {
@@ -872,9 +872,30 @@
        }
       },
       {
+       "//": "sleep at any time: a long rest, all HP and the Hit Dice back (the author, 11 Dec: \"the bed and inns, full HP\")",
        "pages": [
-        "My bed. Made, more or less."
-       ]
+        "My bed. Made, more or less.",
+        "Sleep a while?"
+       ],
+       "choice": {
+        "replies": [
+         {
+          "say": "Yes",
+          "pages": [
+           "A good long sleep. I feel like new."
+          ],
+          "effect": {
+           "heal": "full"
+          }
+         },
+         {
+          "say": {
+           "new": "No"
+          },
+          "pages": []
+         }
+        ]
+       }
       }
      ]
     }
@@ -980,7 +1001,7 @@
           "Bread and a heel of cheese. On the house... this once."
          ],
          "effect": {
-          "heal": "full"
+          "heal": "hit-die"
          }
         },
         {
@@ -1012,7 +1033,7 @@
           "Bread and a heel of cheese. On the house... this once."
          ],
          "effect": {
-          "heal": "full"
+          "heal": "hit-die"
          }
         },
         {
@@ -1037,7 +1058,7 @@
           "Bread and a heel of cheese. On the house... this once."
          ],
          "effect": {
-          "heal": "full"
+          "heal": "hit-die"
          }
         },
         {

@@ -1965,6 +1965,13 @@ class Emitter:
         c = sg.get("candles")
         if not c:
             return []
+        # several holy sites in one chapter (the author, 11 Dec: Chapter 1's wheat-sheaf shrine takes a candle too): a list of racks
+        if isinstance(c, list):
+            return [t for one in c for t in self.shrine_candles_one(sg, one)]
+        return self.shrine_candles_one(sg, c)
+
+    def shrine_candles_one(self, sg, c):
+        """one candle rack of the setup's "shrine" (shrine_candles)."""
         cid = c.get("id")
         if not cid:
             self.errors.append("shrine.candles: the setup gives the candle rack no `id` (the thing's id, and the start of its three headings)")
@@ -2071,7 +2078,9 @@ class Emitter:
                 continue
             out.append(th)
         for tid in words:
-            if tid not in sg["at"] and not (sg.get("candles") and tid.startswith(str(sg["candles"].get("id")) + "-")):
+            racks = sg.get("candles") or []
+            racks = racks if isinstance(racks, list) else [racks]
+            if tid not in sg["at"] and not any(tid.startswith(str(r.get("id")) + "-") for r in racks):
                 self.warnings.append(f"{key}: {sg['file']} has a sign `{tid}` the setup places nowhere: not written")
         return out
 
@@ -2820,8 +2829,8 @@ def validate(pack, ctx, items=None):
                 for it in cmd[word]:
                     if it not in all_items:
                         E.append(f"{P}: no item \"{it}\"")
-            elif word == "heal" and not (cmd["heal"] == "full" or isinstance(cmd["heal"], int)):
-                E.append(f"{P}: heal is \"full\" or a number")
+            elif word == "heal" and not (cmd["heal"] in ("full", "hit-die") or isinstance(cmd["heal"], int)):
+                E.append(f"{P}: heal is \"full\", \"hit-die\" (a meal, the author 11 Dec) or a number")
             elif word == "if":
                 cond(cmd["if"], P + ".if")
                 script(cmd["do"], P + ".do")

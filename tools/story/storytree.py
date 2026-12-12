@@ -110,7 +110,7 @@ class Tree:
             if d.get("gold"):
                 out.append({"who": "Reward", "text": f"+{d['gold']} gp"})
             if d.get("heal"):
-                out.append({"who": "Reward", "text": "heals " + ("to full" if d["heal"] == "full" else f"{d['heal']} HP")})
+                out.append({"who": "Reward", "text": "heals " + ("to full" if d["heal"] == "full" else "one Hit Die (a meal)" if d["heal"] == "hit-die" else f"{d['heal']} HP")})
             if "take" in d:
                 out.append({"who": "Quest", "text": f"{self.hero} gives " + ", ".join(self.item(i) for i in d["take"])})
             if "set-flag" in d:

@@ -7,7 +7,7 @@ import { openItemScreen } from './itemscreen.js';
 import { openItemCard } from './itemcard.js';
 import { rows as bagRows, wear, remove as bagRemove } from '../core/bag.js';
 import { facts } from '../core/itemfacts.js';
-import { healHero, outfit, derive } from '../core/hero.js';
+import { healHero, eatHitDie, outfit, derive } from '../core/hero.js';
 
 const fill = (s, v) => s.replace(/\{(\w+)\}/g, (_, k) => (v[k] !== undefined ? String(v[k]) : ''));
 
@@ -48,6 +48,19 @@ export async function openBag(engine) {
         bagRemove(S, t.id, 1);
         said = { id: t.id, text: fill(T.drank, { hp: S.hero.hp, max: d.maxHp }) };
         // the next thing under the cursor, when the last one is gone, shows what happened too
+        if (!S.bag[t.id]) said = null;
+      } };
+    }
+    // a ration (the author, 11 Dec): a short rest, one Hit Die rolled out of sight; with none left it stays in the bag and Rowan
+    // says he is tired; with HP full nothing happens (the card's A is off then, as for a draught)
+    if (f.act === 'eat') {
+      return { verb: T.verbs.eat, run() {
+        const d = derive(S.hero, items, C.srd.rules);
+        if (S.hero.hp === null) S.hero.hp = d.maxHp;
+        const healed = eatHitDie(S.hero, C.srd.rules, engine.rng, d.maxHp);
+        if (healed === null) { said = { id: t.id, text: C.texts.rest.tired }; return; }
+        if (healed > 0) bagRemove(S, t.id, 1);
+        said = { id: t.id, text: fill(T.ate, { hp: S.hero.hp, max: d.maxHp }) };
         if (!S.bag[t.id]) said = null;
       } };
     }

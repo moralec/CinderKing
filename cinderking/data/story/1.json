@@ -10,6 +10,7 @@
   }
  },
  "flags": [
+  "shrine-lit",
   "asked-knight",
   "searched-ham-thief",
   "left-for-thornwood",
@@ -18,7 +19,6 @@
   "chapter-1-done",
   "hale-lamp",
   "tobin-at-bell",
-  "searched-cat-shrine",
   "searched-tw-risen-1",
   "searched-cat-shade-n",
   "found-cat-loot-vaults",
@@ -1764,41 +1764,6 @@
    ]
   },
   {
-   "id": "cat-shrine",
-   "at": "catacombs#shrine",
-   "show": "left-for-thornwood",
-   "says": [
-    {
-     "when": [
-      "left-for-thornwood",
-      "chapter-1"
-     ],
-     "do": [
-      {
-       "if": [
-        "not:searched-cat-shrine"
-       ],
-       "do": [
-        {
-         "say": [
-          "A wheat sheaf, carved in stone. Mother Hesk's. It's warmer here."
-         ],
-         "who": "rowan",
-         "mood": "calm"
-        },
-        {
-         "set-flag": "searched-cat-shrine"
-        }
-       ]
-      },
-      {
-       "heal": "full"
-      }
-     ]
-    }
-   ]
-  },
-  {
    "id": "cat-stash",
    "at": "catacombs#stash",
    "show": "left-for-thornwood",
@@ -1819,7 +1784,8 @@
       },
       {
        "give": [
-        "healing-draught"
+        "healing-draught",
+        "votive-candle"
        ],
        "gold": 15
       },
@@ -2125,6 +2091,73 @@
          "book-rites-of-the-night-of-ash"
         ]
        }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cat-shrine",
+   "at": "catacombs#shrine",
+   "show": "left-for-thornwood",
+   "says": [
+    {
+     "when": [
+      "left-for-thornwood",
+      "shrine-lit"
+     ],
+     "do": [
+      {
+       "say": [
+        "My candle, still burning under the wheat sheaf."
+       ],
+       "who": "rowan",
+       "mood": "calm"
+      }
+     ]
+    },
+    {
+     "when": [
+      "left-for-thornwood",
+      "has:votive-candle"
+     ],
+     "do": [
+      {
+       "say": [
+        "I set the candle in Mother Hesk's cup and light it.",
+        "It's warmer here. My legs stop shaking."
+       ],
+       "who": "rowan",
+       "mood": "calm"
+      },
+      {
+       "take": [
+        "votive-candle"
+       ]
+      },
+      {
+       "heal": "full",
+       "magic": true
+      },
+      {
+       "give": [],
+       "xp": 50
+      },
+      {
+       "set-flag": "shrine-lit"
+      }
+     ]
+    },
+    {
+     "when": "left-for-thornwood",
+     "do": [
+      {
+       "say": [
+        "A wheat sheaf, carved in stone. Mother Hesk's.",
+        "There's a little stone cup in front of it, black with old smoke. Nothing in it now."
+       ],
+       "who": "rowan",
+       "mood": "calm"
       }
      ]
     }

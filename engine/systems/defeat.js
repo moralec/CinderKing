@@ -33,7 +33,7 @@ export function createDefeat(engine) {
     if (outcome === 'hand') {
       fee = Math.round(g * defeat.fee * 100) / 100;
       addGold(engine.state, -fee);
-      engine.state.hero.hp = maxHp;
+      engine.state.hero.hp = maxHp; engine.state.hero.hd_used = 0;   // woken at home: a long rest, Hit Dice back (the author, 11 Dec)
     } else if (outcome === 'robbed') {
       goldTaken = Math.round(g * 50) / 100;
       addGold(engine.state, -goldTaken);
@@ -48,7 +48,7 @@ export function createDefeat(engine) {
         remove(engine.state, ids[idx], 1);
         n = 1;
       }
-      engine.state.hero.hp = maxHp;
+      engine.state.hero.hp = maxHp; engine.state.hero.hd_used = 0;   // woken at home: a long rest, Hit Dice back (the author, 11 Dec)
     } else if (outcome === 'town') {
       goldTaken = g;
       addGold(engine.state, -g);

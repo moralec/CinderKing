@@ -2,7 +2,7 @@
 
 import {setFlag, moveQuest, addNote} from './state.js';
 import {add, remove, addGold, count} from './bag.js';
-import {grantXp, healHero, derive} from './hero.js';
+import {grantXp, healHero, eatHitDie, derive} from './hero.js';
 
 /** The six effect words. */
 export const EFFECTS = ['set-flag', 'quest', 'note', 'give', 'take', 'heal'];
@@ -15,8 +15,8 @@ function joinList(parts) {
   return parts.slice(0, -1).join(', ') + ' and ' + parts[parts.length - 1];
 }
 
-/** Apply a single effect step. Returns {lines, questAdded, levels}. */
-export function applyEffect(step, state, content) {
+/** Apply a single effect step. Returns {lines, questAdded, levels}. `dice` ({roll}) rolls a meal's Hit Die (heal 'hit-die'). */
+export function applyEffect(step, state, content, dice) {
   const word = Object.keys(step)[0];
   if (!EFFECTS.includes(word)) {
     throw new Error(`not an effect: "${word}"`);
@@ -121,7 +121,13 @@ export function applyEffect(step, state, content) {
     const amount = step.heal;
     const maxHp = derive(state.hero, content.items, content.srd.rules).maxHp;
     const before = typeof state.hero.hp === 'number' ? state.hero.hp : maxHp;
-    healHero(state.hero, amount, maxHp);
+    // a meal (heal 'hit-die', the author 11 Dec): one Hit Die; none left: `tired`, and the caller says so in the hero's words
+    if (amount === 'hit-die') {
+      if (!dice) throw new Error('heal "hit-die" needs dice');
+      if (eatHitDie(state.hero, content.srd.rules, dice, maxHp) === null) return {lines: [], questAdded: null, levels: 0, gains: [], tired: true};
+    } else {
+      healHero(state.hero, amount, maxHp);
+    }
     const after = typeof state.hero.hp === 'number' ? state.hero.hp : maxHp;
     // the HP gained as a pop-up (step 909); `magic: true` adds the magic specks (a blessing)
     const gains = [];

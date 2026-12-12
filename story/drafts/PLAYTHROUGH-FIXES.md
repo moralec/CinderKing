@@ -45,6 +45,9 @@ These had lines only for the storm night; on any other day they showed an arrow 
 - **The hearth** (any time but the storm night; the author: "The stew should be available to eat at any time to heal. That is the
   easiest and free way to heal"): *A pot of stew keeps warm at the edge of the fire.* **[Eat]** **[Not now]**, and Eat heals fully.
 - **The bed** (any time but the storm night): *Your bed. Made, more or less.*
+- **Rest and meals** (the author, 11 Dec: "the bed and inns, full HP"; "a ration is the same of short rest"): the stew, like every
+  free meal, heals one Hit Die, not fully. The bed offers sleep at any time, a long rest: *Sleep a while?* **[Yes]** **[No]**, and Yes
+  heals fully and gives the Hit Dice back: *A good long sleep. I feel like new.*
 
 ## 5. Orwyn's shield appears on the wall only once returned
 

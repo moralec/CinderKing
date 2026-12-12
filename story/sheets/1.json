@@ -1226,6 +1226,20 @@
     "id_prefix": "bell-"
    }
   ],
+  "shrine": {
+   "//": "the holy sites (the author, 11 Dec: \"the other thing that gives health is to put a candle in a church or other holy sites\"): Mother Hesk's wheat sheaf in the Catacombs takes a votive candle, once; all HP, the Hit Dice and XP, as the chapel's rack in the Prologue",
+   "file": "story/drafts/CH1-SHRINE.md",
+   "at": {},
+   "candles": [
+    {
+     "id": "cat-shrine",
+     "at": "catacombs#shrine",
+     "item": "votive-candle",
+     "flag": "shrine-lit",
+     "xp": 50
+    }
+   ]
+  },
   "looks": {
    "file": "story/drafts/CH1-LOOKS.md",
    "at": {

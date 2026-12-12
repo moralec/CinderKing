@@ -379,6 +379,7 @@
    "none": "Nothing to do with it."
   },
   "drank": "You drink it. HP {hp}/{max}.",
+  "ate": "You eat. HP {hp}/{max}.",
   "compare": "{what} {now} -> {then}",
   "ac": "AC",
   "atk": "Attack",
@@ -467,6 +468,7 @@
   "keys_sell": "",
   "keys_back": "",
   "acts": {
+   "eat": "eat",
    "drink": "drink",
    "wield": "wield",
    "wear": "wear",
@@ -526,7 +528,9 @@
   "one": "1 thing",
   "many": "{name} x{n}",
   "drank": "HP {hp}/{max}.",
+  "ate": "HP {hp}/{max}.",
   "verbs": {
+   "eat": "eat",
    "drink": "drink",
    "read": "read",
    "wear": "wear",
@@ -686,5 +690,8 @@
  "shut": {
   "see-keeper": "I should hear what the keeper wants before I go out.",
   "lamp-stairs": "The lamp room is the keeper's. I have no business up there."
+ },
+ "rest": {
+  "tired": "Not hungry. Just tired."
  }
 }

@@ -27,6 +27,7 @@ author's approvals are quoted in the card overviews, PROVENANCE.md and the play 
 
 1. **The author plays the new build** (Chapter 1 complete with its art): expect a new notes round.
 2. **Chapter 2, "The Bell's Maker"**: the beat sheet first, for approval (memory: chapter process; outline in story/CHAPTERS.md).
+3. **Healing in Chapter 2** (the author, 11 Dec): votive candles on sale (5 gp, data/items.json votive-candle), an inn (1 gp a night, full rest), campsites on the road; every holy site takes one candle, once. The votive candle still borrows the candle stub's icon.
 
 ## 2. Waiting on the author
 

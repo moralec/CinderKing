@@ -44,6 +44,8 @@ export function facts(id, state, content) {
     act = 'wear';
   } else if (item.kind === 'potion' && item.effect?.heal) {
     act = 'drink';
+  } else if (item.effect?.heal === 'hit-die') {
+    act = 'eat';   // a ration: a short rest, one Hit Die (the author, 11 Dec)
   } else if (typeof item.read === 'string') {
     act = 'read';
   }
@@ -437,7 +439,7 @@ export function foot(id, state, content, ctx = 'bag', price) {
     }
     // can: act !== null, except drink when HP is full
     can = act !== null;
-    if (act === 'drink') {
+    if (act === 'drink' || act === 'eat') {
       const d = derive(state.hero, content.items, content.srd.rules);
       const max = d.maxHp;
       const hp = state.hero.hp ?? max;

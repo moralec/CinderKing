@@ -70,7 +70,9 @@ export function buildHandlers(engine) {
   // The six state words (EFFECTS: set-flag, quest, note, give, take, heal) share one handler: the change through core/effects.js,
   // then each line it gives (a received line, "Quest added") as narration, one A each.
   const effect = async (step) => {
-    const r = applyEffect(step, engine.state, engine.content);
+    const r = applyEffect(step, engine.state, engine.content, engine.rng);
+    // a meal with no Hit Die left: the hero says he is tired, in his own words (texts.rest.tired; the author, 11 Dec)
+    if (r.tired) await handlers.say({ say: [engine.content.texts.rest.tired], who: engine.content.cast.hero.id, mood: 'calm' });
     // a flag can show or hide a map patch at once, mid-scene (the author, 11 Dec: Rowan asleep in his bed on the storm night)
     if (step['set-flag'] && engine.map && engine.map.current() && typeof engine.map.setPatches === 'function') {
       await engine.map.setPatches(patchesOn(engine.content.pack, engine.map.current().id, engine.state));

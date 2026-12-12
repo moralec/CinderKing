@@ -409,6 +409,7 @@
    "none": "Nothing to do with it."
   },
   "drank": "You drink it. HP {hp}/{max}.",
+  "ate": "You eat. HP {hp}/{max}.",
   "compare": "{what} {now} -> {then}",
   "ac": "AC",
   "atk": "Attack",
@@ -498,6 +499,7 @@
   "keys_back": "",
   "acts": {
    "drink": "drink",
+   "eat": "eat",
    "wield": "wield",
    "wear": "wear",
    "off": "take off",
@@ -578,8 +580,10 @@
   "one": "1 thing",
   "many": "{name} x{n}",
   "drank": "HP {hp}/{max}.",
+  "ate": "HP {hp}/{max}.",
   "verbs": {
    "drink": "drink",
+   "eat": "eat",
    "read": "read",
    "wear": "wear",
    "wield": "wear"
@@ -751,5 +755,11 @@
  "shut": {
   "crypt-door": "Locked. Iron, and new rust on old rust.",
   "iron-gate": "Locked. A captain's lock, the plaque says."
+ },
+ "rest": {
+  "//": "healing (the author, 11 Dec): a meal with no Hit Die left; Rowan's own words, never an instruction",
+  "tired": "Not hungry. Just tired.",
+  "sleep_ask": "Sleep a while?",
+  "slept": "I sleep a while. I feel better for it."
  }
 }

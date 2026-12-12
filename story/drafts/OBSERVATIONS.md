@@ -20,7 +20,7 @@ longer most of the Prologue's XP; the cellar fights carry it.
 - talk: mabel-fenn
 - says: You've been eyeing my apples, dear. I saw you. | Go on, take one. Greta would never forgive me for letting a boy go hungry.
 - then: Crisp and sweet. I eat it right there on the step.
-- gets: heal 3, xp 5
+- gets: heal hit-die, xp 5
 
 ## pond
 
@@ -45,12 +45,12 @@ longer most of the Prologue's XP; the cellar fights carry it.
 - talk: pella-thrushcombe
 - says: You smell of the beekeeper's yard. Been at the honey jars? | Here. A spoonful on bread, on the house. Don't tell Mabel.
 - then: Best thing I've eaten all week.
-- gets: heal 1, xp 5
+- gets: heal hit-die, xp 5
 
 ---
 
 **Open points for you:** these four, or others (the well rope and Mabel, the mill wheel and the miller, the scythe and its owner)?
-The rewards are small on purpose: 5 to 15 XP (the first level is 300), a little healing.
+The rewards are small on purpose: 5 to 15 XP (the first level is 300); food is a meal, one Hit Die (the author, 11 Dec).
 
 ## well
 

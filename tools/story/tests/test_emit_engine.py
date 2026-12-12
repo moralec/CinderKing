@@ -393,11 +393,11 @@ class Pack(unittest.TestCase):
         self.assertEqual(r.press_thing("cellar-rack"), [])
         self.assertEqual(r.press_thing("cellar-shelf"), ["Jars and rounds, all sealed tight. Nothing has got at these yet."])
         self.assertEqual(r.press_thing("cellar-shelf"), [])
-        # Pella's "Anything to eat?" heals to full (the plan: "today it only shows its line")
+        # Pella's "Anything to eat?" is a meal: one Hit Die (the author, 11 Dec; it healed to full before)
         for t in self.pack["talks"]["pella-thrushcombe"]:
             for x in t.get("replies") or []:
                 if x["say"] == "Anything to eat?":
-                    self.assertEqual(x["do"], [{"heal": "full"}])
+                    self.assertEqual(x["do"], [{"heal": "hit-die"}])
         # the Ham Thief: Run works (not a boss); the named variant
         fight = self.thing("ham-thief")["says"][0]["do"][-1]["choice"][0]["do"][-1]          # on Yes to its question (2 Dec)
         self.assertEqual((fight["battle"], fight.get("as"), fight.get("boss")), ("ham-thief", "the Ham Thief", None))

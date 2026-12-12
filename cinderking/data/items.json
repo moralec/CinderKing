@@ -141,6 +141,34 @@
    "icon": "keepsakes:hesk-charm",
    "desc": "A sheaf of plaited straw on a leather cord.",
    "story": "Mother Hesk's sheaf, plaited from the last stalks of the harvest and blessed at the Harvest Home. Mothers tie them round children's necks before a journey; gravediggers wear them under their shirts. They are said to turn aside what means you harm, a little, if you let them."
+  },
+  {
+   "id": "rations-1-day",
+   "icon": "ui:rations",
+   "name": "Rations (1 day)",
+   "kind": "gear",
+   "cost_gp": 0.5,
+   "weight": 2,
+   "sprite": {
+    "sheet": "town",
+    "frame": 107
+   },
+   "story": "A day's food in waxed cloth: hard biscuit, dried apple, salt cheese and smoked mutton. Nobody calls it a feast. Nobody on a long road turns it down.",
+   "effect": {
+    "heal": "hit-die"
+   },
+   "//": "a ration is a short rest: one Hit Die, rolled out of sight (the author, 11 Dec); the SRD's item with the game's effect"
+  },
+  {
+   "id": "votive-candle",
+   "name": "Votive Candle",
+   "kind": "gear",
+   "icon": "keepsakes:candle-stub",
+   "cost_gp": 5,
+   "weight": 0.5,
+   "desc": "A tall votive candle of good white wax.",
+   "story": "A tall candle of good white wax, the kind the priests of every god set out in rows. Lit at a holy place, it carries a prayer up with its smoke, and the old saying holds that a prayer carried that way is heard. Chapels sell them at the door, and the money keeps the roof on.",
+   "//": "holy sites take it once each (the author, 11 Dec: candles found in Chapter 1, sold from later chapters at 5 gp); the icon is the candle stub's until its own is painted"
   }
  ]
 }

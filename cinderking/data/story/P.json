@@ -358,7 +358,7 @@
       "mood": "calm"
      },
      {
-      "heal": 3
+      "heal": "hit-die"
      },
      {
       "give": [],
@@ -603,7 +603,7 @@
       "mood": "calm"
      },
      {
-      "heal": 1
+      "heal": "hit-die"
      },
      {
       "give": [],
@@ -731,7 +731,7 @@
       ],
       "do": [
        {
-        "heal": "full"
+        "heal": "hit-die"
        }
       ],
       "id": "pella-thrushcombe.anything-to-eat",
@@ -815,7 +815,7 @@
       ],
       "do": [
        {
-        "heal": "full"
+        "heal": "hit-die"
        }
       ],
       "id": "pella-thrushcombe.anything-to-eat",
@@ -894,7 +894,7 @@
       ],
       "do": [
        {
-        "heal": "full"
+        "heal": "hit-die"
        }
       ],
       "id": "pella-thrushcombe.anything-to-eat",
@@ -1130,7 +1130,7 @@
       ],
       "do": [
        {
-        "heal": "full"
+        "heal": "hit-die"
        }
       ],
       "id": "pella-thrushcombe.anything-to-eat",
@@ -1263,7 +1263,7 @@
       ],
       "do": [
        {
-        "heal": "full"
+        "heal": "hit-die"
        }
       ],
       "id": "pella-thrushcombe.anything-to-eat",
@@ -2334,7 +2334,7 @@
            "mood": "calm"
           },
           {
-           "heal": "full"
+           "heal": "hit-die"
           }
          ]
         },
@@ -2370,7 +2370,7 @@
            "mood": "calm"
           },
           {
-           "heal": "full"
+           "heal": "hit-die"
           }
          ]
         },
@@ -2442,6 +2442,31 @@
        "say": [
         "My bed. Made, more or less."
        ],
+       "who": "rowan",
+       "mood": "calm"
+      },
+      {
+       "choice": [
+        {
+         "say": "Yes",
+         "do": [
+          {
+           "say": [
+            "A good long sleep. I feel like new."
+           ],
+           "who": "rowan",
+           "mood": "calm"
+          },
+          {
+           "heal": "full"
+          }
+         ]
+        },
+        {
+         "say": "No"
+        }
+       ],
+       "ask": "Sleep a while?",
        "who": "rowan",
        "mood": "calm"
       }
