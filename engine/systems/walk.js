@@ -147,9 +147,12 @@ export function createWalk(engine) {
     await engine.runner.run([{ give: [], xp: per }]);
   };
 
-  const afterScript = async () => {
+  // drain: false from approach(), which is itself played by triggers.drain(): draining again there would await the drain it runs
+  // inside, and never return (two foes in sight queued on one step, the first fight lost: a black screen at home, the keys dead;
+  // the author, 12 Dec, "Let's fix it"). The outer drain plays what is still queued.
+  const afterScript = async ({ drain = true } = {}) => {
     await firstXp();
-    if (engine.triggers && !engine.runner.running() && engine.triggers.waiting() > 0) {
+    if (drain && engine.triggers && !engine.runner.running() && engine.triggers.waiting() > 0) {
       await engine.triggers.drain();
     }
     await refresh();
@@ -198,7 +201,7 @@ export function createWalk(engine) {
         }
       }
     }
-    await afterScript();
+    await afterScript({ drain: false });
   };
 
   /**

@@ -58,6 +58,9 @@ export function createDefeat(engine) {
     // 4. Wake at home
     await engine.walk.enter(engine.content.game.start.home, null);
 
+    // 5. Tell the outcome pages as narration, on a screen that can be seen: inside a script (a boss, a foe in sight) enter() leaves
+    // the fade to the script, and the pages were told over black (12 Dec)
+    if (engine.fx.isBlack()) await engine.fx.fade('in');
     // 5. Tell the outcome pages as narration
     const mapName = engine.map.current().name;
     const pages = defeat[outcome].map((s) =>

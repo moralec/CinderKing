@@ -58,6 +58,7 @@ Each round of `/loop` takes the **first round below that is not ticked**, does o
       Two runs then ended with the screen **black at home** after a loss deep down (mode walk, Rowan on his bedside square, the test
       unable to walk out): suspected engine bug in the fade after a lost fight (systems/defeat.js wakes him with walk.enter while a
       script may still be running, so enter skips its fade-in). Not reproduced by hand yet; an engine fix needs the author's OK.
+      **12 Dec, after the black-screen fix (walk.js, defeat.js; the author: "Let's fix it"):** the play test now passes 22 steps and every loss wakes at home with the screen visible; it stops at step 23, the camp's second acolyte beats a level-2 Rowan (20 HP) four times. Balance, not a bug: in BACKLOG, waiting on the author.
 - [ ] **6. Keys-only play-through of Chapter 1** (checklist 1 T2): the fixed test from end to end and the full suite. Log the
       result in the checklist and the BACKLOG.
 - [x] **7. The healing in play:** with the real-game harness, eat a ration (and again with no Hit Die left), sleep in Rowan's bed,
