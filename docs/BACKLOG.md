@@ -30,6 +30,8 @@ author's approvals are quoted in the card overviews, PROVENANCE.md and the play 
 3. **Healing in Chapter 2** (the author, 11 Dec): votive candles on sale (5 gp, data/items.json votive-candle), an inn (1 gp a night, full rest), campsites on the road; every holy site takes one candle, once. The votive candle has its own icon (hand pixels, tools/art/votive_candle_icon.py).
 
 ## 2. Waiting on the author
+- **Uses for the rope, the torches and the lantern** (checklist I8): proposal on https://claude.ai/artifact/52g9NJRW4wY7kXiNNv1akz.
+- **The black screen after a loss** (two foes in sight at once leave the trigger queue waiting on itself, walk.js approach): the fix in walk.js waits for the go (engine change).
 
 - **New words to read while playing:** the 11 looks in the two new rooms (story/drafts/SCENERY.md), the barn and watermill lines,
   Orwyn's empty-hook line (story/drafts/ORWYN-HOUSE.md).

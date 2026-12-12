@@ -63,9 +63,10 @@ Each round of `/loop` takes the **first round below that is not ticked**, does o
 - [x] **7. The healing in play:** with the real-game harness, eat a ration (and again with no Hit Die left), sleep in Rowan's bed,
       light the candle at the catacombs shrine. Screenshots, and fix anything that reads wrong.
       **Done 12 Dec, no change needed:** in the real game, a ration at 4/12 HP heals one Hit Die (4 -> 12, "HP 12/12."); with no die left it says "Not hungry. Just tired." and the ration stays; the bed's "Sleep a while?" Yes heals fully and gives the dice back (3 -> 12); the candle at the catacombs shrine: "It's warmer here. My legs stop shaking.", full HP and 50 XP (a level, the sheet opens).
-- [ ] **7b. Uses for what Mabel sells** (the author, 12 Dec; checklist I8, reopens the Prologue): the 50 feet of hempen rope, the
+- [x] **7b. Uses for what Mabel sells** (the author, 12 Dec; checklist I8, reopens the Prologue): the 50 feet of hempen rope, the
       torches and the hooded lantern have no use. Propose a use for each in Chapter 1's places (or cut it from the stock) on an
       artifact page, with where it lands in the maps and the words it needs; record the page here and move on.
+      **Done 12 Dec:** proposed on https://claude.ai/artifact/52g9NJRW4wY7kXiNNv1akz (the rope down a shaft in the collapsed wing; three dark alcoves, a torch each; the lantern a lasting light and Hale takes his lamp back at the end), waiting.
 - [ ] **8. One reading page for the words still unread** (checklist 1 W1, W3, W10): the 11 looks in SCENERY.md, the barn, mill and
       hook lines, Chapter 1's new-text list, and the healing lines of 11 Dec. Publish it as an artifact and record the link here.
 - [ ] **9. Chapter 2's starting point** (checklist 1 Z4): from the play test's last save, Rowan's level, XP, HP, gold, gear and
