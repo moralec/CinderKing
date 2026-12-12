@@ -24,6 +24,16 @@ Each round of `/loop` takes the **first round below that is not ticked**, does o
 - [x] **2. Rowan's head overlaps the work table in the beekeeper's cottage** (BACKLOG, housekeeping). Find the cause: the table's
       over-layer cut, or the walk grid lets him stand inside it. Fix it, then take a screenshot with the real-game harness.
       **Done 12 Dec, no code change:** the table fits its squares; Rowan stands in front of it on the only walkway, so his head is drawn over its front (correct order). Options A leave / B lower table / C smaller Rowan on https://claude.ai/artifact/DFEeWWS7TSzAKhGYJEhaNT, waiting.
+- [ ] **2a. Words over a picture** (the author, 12 Dec: "his reflection has to overlap the painting, not shown after"). Engine:
+      a look with a vista keeps the picture on screen while Rowan's thought shows over it in the talk box, and the picture fades only
+      after the last page (today the vista closes first and the words follow). Try it on Maren's painting; screenshots; PROVENANCE row
+      (the author asked for it, so it counts as his OK).
+- [ ] **2b. Which looks get a picture** (the author, 12 Dec: "I would not overdo it. Most things will and should be text only. However
+      some important things (like the hero tomb) would be nice to show and it's a clue of 'this is important'"). A short list of looks
+      for Prologue and Chapter 1: the stone knight's tomb first, then only clues and lore that matter (a handful at most). For each: why
+      it matters, how it would be made (from the place's own art, memory: paintings) and the cost. An approval page; nothing paid.
+- [ ] **2c. Make the approved pictures** and wire them to their looks (the thought over each). Only once the page of 2b is approved,
+      with its cost; otherwise leave it unticked and go on.
 - [ ] **3. The handheld's own description** (gameinfo.xml still has the old line). Only if the handheld answers on Wi-Fi; the author
       asked for this on 11 Dec ("Worth updating the wording on the metadata on the device"). Otherwise leave it unticked and go on.
 - [ ] **4. Chapter 1's fights: music and sounds** (checklist 1 S2, open: "no battle music"). Check that Chapter 1's fights use the fights'
@@ -46,4 +56,4 @@ Each round of `/loop` takes the **first round below that is not ticked**, does o
 
 ## Waiting for the author at the end
 
-The push and the install (ask first), and the pages from rounds 2 (the table, A/B/C), 8, 10 and 11.
+The push and the install (ask first), and the pages from rounds 2 (the table, A/B/C), 2b (which looks get a picture), 8, 10 and 11.
