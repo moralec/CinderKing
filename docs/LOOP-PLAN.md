@@ -21,8 +21,9 @@ Each round of `/loop` takes the **first round below that is not ticked**, does o
 ## Rounds (smallest first)
 
 - [x] **1. The votive candle's own icon.** f4778b6: hand pixels, a tall white candle with a flame.
-- [ ] **2. Rowan's head overlaps the work table in the beekeeper's cottage** (BACKLOG, housekeeping). Find the cause: the table's
+- [x] **2. Rowan's head overlaps the work table in the beekeeper's cottage** (BACKLOG, housekeeping). Find the cause: the table's
       over-layer cut, or the walk grid lets him stand inside it. Fix it, then take a screenshot with the real-game harness.
+      **Done 12 Dec, no code change:** the table fits its squares; Rowan stands in front of it on the only walkway, so his head is drawn over its front (correct order). Options A leave / B lower table / C smaller Rowan on https://claude.ai/artifact/DFEeWWS7TSzAKhGYJEhaNT, waiting.
 - [ ] **3. The handheld's own description** (gameinfo.xml still has the old line). Only if the handheld answers on Wi-Fi; the author
       asked for this on 11 Dec ("Worth updating the wording on the metadata on the device"). Otherwise leave it unticked and go on.
 - [ ] **4. Chapter 1's fights: music and sounds** (checklist 1 S2, open: "no battle music"). Check that Chapter 1's fights use the fights'
@@ -45,4 +46,4 @@ Each round of `/loop` takes the **first round below that is not ticked**, does o
 
 ## Waiting for the author at the end
 
-The push and the install (ask first), and the pages from rounds 8, 10 and 11.
+The push and the install (ask first), and the pages from rounds 2 (the table, A/B/C), 8, 10 and 11.

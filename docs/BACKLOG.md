@@ -65,7 +65,7 @@ recipe is a script now: art/characters/nbpeople.py.
   look at r37's page error ("reading 'id'").
 - ~~CREDITS.md still lists Phaser and the old art packs~~ cleaned up 11 Dec (approved).
 - ~~A sitting picture for Hollis~~ dropped by the author 11 Dec ("lets not do either"; checklist P B3/E3).
-- Rowan's head overlaps the work table in the beekeeper's cottage.
+- Rowan's head overlaps the work table in the beekeeper's cottage: correct drawing order (he stands in front); options on https://claude.ai/artifact/DFEeWWS7TSzAKhGYJEhaNT, waiting for the author (12 Dec).
 
 - Fixed 11 Dec: data.placed and data.reachable (and reach_check.py) now allow a keeper on the closed square behind a counter and
   skip picture-only things (Orwyn's shield on its hook); both pass.
