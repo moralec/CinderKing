@@ -594,6 +594,13 @@
    "why": "Mabel's after-chapter talk replaced her store (5 Dec)."
   },
   {
+   "id": "I8",
+   "t": "Every item on sale has a use",
+   "d": "Each thing a shop sells in this chapter does something in play (wear, eat, drink, light, climb, open...) or is cut from the stock; a use that lands in a later chapter is written down there. Earlier chapters' stock is checked again when this chapter adds uses.",
+   "f": "cinderking/data/shops.json, cinderking/data/items.json, the sheet",
+   "why": "The author, 12 Dec: \"make sure that every item that is on sale is usable. Right now there is no use for the rope, there is no use for the torch\" (Mabel sells the rope, the torches and, from Chapter 1, the hooded lantern with nothing to do)."
+  },
+  {
    "id": "I5",
    "t": "Books: words, then pictures, then the shelf",
    "d": "Text approved, woodcuts, wired to a shelf.",
