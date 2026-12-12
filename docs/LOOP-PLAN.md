@@ -39,8 +39,9 @@ Each round of `/loop` takes the **first round below that is not ticked**, does o
 - [x] **3. The handheld's own description** (gameinfo.xml still has the old line). Only if the handheld answers on Wi-Fi; the author
       asked for this on 11 Dec ("Worth updating the wording on the metadata on the device"). Otherwise leave it unticked and go on.
       **Done 12 Dec:** gameinfo.xml has the approved short back cover, as gamelist.xml (backup gameinfo.xml.bak-11dec).
-- [ ] **4. Chapter 1's fights: music and sounds** (checklist 1 S2, open: "no battle music"). Check that Chapter 1's fights use the fights'
+- [x] **4. Chapter 1's fights: music and sounds** (checklist 1 S2, open: "no battle music"). Check that Chapter 1's fights use the fights'
       tune and sound set A as the Prologue's do. Wire them in if not. Nothing new is made.
+      **Done 12 Dec:** nothing to wire: the tune and set A are game-wide (audio.json `battle`); checklist 1 S2 closed.
 - [ ] **5. Fix the Chapter 1 play test** (tests/chapter1-play.mjs): it loses a level-1 fight on the road. Give the test's player the
       kit and HP a real player has at that point, or let it use draughts and rations (the healing rules of 11 Dec). Do not make the fight easier.
 - [ ] **6. Keys-only play-through of Chapter 1** (checklist 1 T2): the fixed test from end to end and the full suite. Log the
