@@ -2,7 +2,7 @@
 
 The keeper's book of the one rite Thornwood keeps, on Brother Tobin's shelf (story/CHAPTER-1-EXTRAS.md, part 2; the author's pick,
 5 Dec). It sets up beat 9 (Tobin will ring the bell right on the Night of Ash) and, by saying nobody ever looks under the bell, why
-Tobin only finds the founder's mark after the fight ("I've rung this bell forty years and never once looked under it"). Sources: Tale 4, story/LORE.md (the dawn service in Thornreach's roofless throne room; the bell saved from the fire; rung
+(until 12 Dec) why Tobin only found a founder's mark after the fight; the mark is gone, the token is the lead, and "who cast it is not known" stays as lore. Sources: Tale 4, story/LORE.md (the dawn service in Thornreach's roofless throne room; the bell saved from the fire; rung
 once a year to keep the dead of the Burning at rest), Book 4 (Highmarrow's watch bareheaded at the gate that night). New for the
 author to check: forty strokes, one for each day of the carts; the muffled clapper. Nothing about the priests of Mourn or the
 champion.

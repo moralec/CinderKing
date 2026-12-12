@@ -12,12 +12,12 @@
  "flags": [
   "shrine-lit",
   "asked-knight",
-  "searched-ham-thief",
   "left-for-thornwood",
   "crypt-open",
   "dead-laid",
   "chapter-1-done",
   "hale-lamp",
+  "tobin-came-down",
   "tobin-at-bell",
   "searched-tw-risen-1",
   "searched-cat-shade-n",
@@ -238,7 +238,7 @@
    "who": "brother-tobin",
    "when": [
     "left-for-thornwood",
-    "dead-laid",
+    "tobin-came-down",
     "not:tobin-at-bell"
    ],
    "at": "crypt-f2#candles",
@@ -254,7 +254,7 @@
    "who": "hale",
    "when": [
     "left-for-thornwood",
-    "dead-laid",
+    "tobin-came-down",
     "not:tobin-at-bell"
    ],
    "at": "crypt-f2#relief",
@@ -724,9 +724,9 @@
     "greet": [
      "Rowan! Half the village has been at my door asking after you. Is it done?",
      "Laid down again. Hesk be thanked, and Tobin, and you. Here. The village owes you, and the village pays.",
-     "A mark on the bell, you say. Show me the token, too.",
-     "No, I don't know it. Neither of them. And I've read every roll in Brindlemere twice.",
-     "The Loremistress of Highmarrow knows most things. If anyone can read that mark, it's Ilsabet Quill."
+     "He was carrying these? Let me see.",
+     "A ring of ash, and a red rag. No, I don't know either of them. And I've read every roll in Brindlemere twice.",
+     "The Loremistress of Highmarrow knows most things. If anyone knows who carries these, it's Ilsabet Quill."
     ],
     "do": [
      {
@@ -1252,32 +1252,28 @@
          "mood": "calm"
         },
         {
-         "if": "searched-ham-thief",
-         "do": [
-          {
-           "say": [
-            "A copper token with a ring of ash. Same as on Pella's crate. And a red rag, tied like a band."
-           ],
-           "who": "rowan",
-           "mood": "worried"
-          }
-         ],
-         "else": [
-          {
-           "say": [
-            "A copper token stamped with a ring of ash, like the one poured on the floor in the vaults. And a rag dyed red, knotted like a band."
-           ],
-           "who": "rowan",
-           "mood": "worried"
-          }
-         ]
-        },
-        {
          "give": [
           "ash-ring-token",
           "red-rag"
          ],
          "gold": 20
+        },
+        {
+         "vista": "ash-ring-token",
+         "say": [
+          "A copper token with a ring of ash. Same as on Pella's crate. And a red rag, tied like a band."
+         ],
+         "who": "rowan",
+         "mood": "worried"
+        },
+        {
+         "fade": "out"
+        },
+        {
+         "set-flag": "tobin-came-down"
+        },
+        {
+         "fade": "in"
         },
         {
          "say": [
@@ -1287,16 +1283,12 @@
          "mood": "happy"
         },
         {
-         "vista": "bell-mark",
          "say": [
-          "Look at this. On the lip of the bell. A founder's mark. I've rung this bell forty years and never once looked under it.",
-          "I can't read it. It's no letter I know. Maren might, or someone with more books than sense."
+          "He had this in his fist when he fell. A ring of ash, on Hesk's own ground.",
+          "I don't know it, and I don't like it. Maren might, or someone with more books than sense."
          ],
          "who": "brother-tobin",
-         "mood": "happy"
-        },
-        {
-         "fade": "in"
+         "mood": "worried"
         },
         {
          "say": [
@@ -3440,7 +3432,7 @@
     "done:the-restless-crypt"
    ],
    "quest": "the-restless-crypt",
-   "text": "The dead of Thornwood sleep again. The bell carries a founder's mark nobody here can read. Elder Maren says the Loremistress of Highmarrow, Ilsabet Quill, knows most things."
+   "text": "The dead of Thornwood sleep again. Nobody here knows the ash-ring token or the red rag. Elder Maren says the Loremistress of Highmarrow, Ilsabet Quill, knows most things."
   },
   {
    "when": [
@@ -3449,7 +3441,7 @@
     "tobin-at-bell"
    ],
    "quest": "the-restless-crypt",
-   "text": "The Gravecaller is dead and the bell is still. Brother Tobin found a founder's mark on its lip, in no letter he knows; Elder Maren might read it. I should go home and tell her, and show her the ash-ring token and the red rag."
+   "text": "The Gravecaller is dead and the bell is still. Brother Tobin didn't know the ash-ring token, and it troubled him. I should go home and show it to Elder Maren, with the red rag."
   },
   {
    "when": [

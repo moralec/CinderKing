@@ -543,12 +543,6 @@
      "5": "The Gravecaller is dead and the bell is still. He carried an ash-ring token and a red rag. I should tell Brother Tobin, then Elder Maren."
     }
    },
-   "generated": [
-    {
-     "text": {"new": "A copper token with a ring of ash. Same as on Pella's crate. And a red rag, tied like a band."},
-     "by": "Rowan remembers Pella's crate at the Gravecaller's token (trigger ch1-dead-laid; the author, 11 Dec: \"This is all approved\")"
-    }
-   ],
    "items": {
     "ash-ring-token": {
      "name": {
@@ -581,8 +575,8 @@
      "why": "placed by the setup's trigger ch1-dead-laid"
     },
     {
-     "quote": "A copper token stamped with a ring of ash, like the one poured on the floor in the vaults. And a rag dyed red, knotted like a band.",
-     "why": "placed by the setup's trigger ch1-dead-laid (folded into the Gravecaller fight's win)"
+     "quote": "A copper token with a ring of ash. Same as on Pella's crate. And a red rag, tied like a band.",
+     "why": "placed by the setup's trigger ch1-dead-laid (over the token's picture, 12 Dec)"
     },
     {
      "quote": "A city of towers, and over it a dragon with its wings wide. The towers are on fire.",
@@ -610,7 +604,7 @@
       "stage:the-restless-crypt:5",
       "tobin-at-bell"
      ],
-     "text": "The Gravecaller is dead and the bell is still. Brother Tobin found a founder's mark on its lip, in no letter he knows; Elder Maren might read it. I should go home and tell her, and show her the ash-ring token and the red rag."
+     "text": "The Gravecaller is dead and the bell is still. Brother Tobin didn't know the ash-ring token, and it troubled him. I should go home and show it to Elder Maren, with the red rag."
     }
    ]
   },
@@ -624,9 +618,9 @@
        "pages": [
         "Rowan! Half the village has been at my door asking after you. Is it done?",
         "Laid down again. Hesk be thanked, and Tobin, and you. Here. The village owes you, and the village pays.",
-        "A mark on the bell, you say. Show me the token, too.",
-        "No, I don't know it. Neither of them. And I've read every roll in Brindlemere twice.",
-        "The Loremistress of Highmarrow knows most things. If anyone can read that mark, it's Ilsabet Quill."
+        "He was carrying these? Let me see.",
+        "A ring of ash, and a red rag. No, I don't know either of them. And I've read every roll in Brindlemere twice.",
+        "The Loremistress of Highmarrow knows most things. If anyone knows who carries these, it's Ilsabet Quill."
        ],
        "gives": [],
        "sets": "chapter-1-done"
@@ -691,7 +685,7 @@
    },
    "journal": {
     "the-restless-crypt": {
-     "6": "The dead of Thornwood sleep again. The bell carries a founder's mark nobody here can read. Elder Maren says the Loremistress of Highmarrow, Ilsabet Quill, knows most things."
+     "6": "The dead of Thornwood sleep again. Nobody here knows the ash-ring token or the red rag. Elder Maren says the Loremistress of Highmarrow, Ilsabet Quill, knows most things."
     }
    },
    "omit": [
@@ -729,7 +723,7 @@
    {
     "who": "brother-tobin",
     "when": [
-     "dead-laid",
+     "tobin-came-down",
      "not:tobin-at-bell"
     ],
     "at": "crypt-f2#candles",
@@ -743,7 +737,7 @@
    {
     "who": "hale",
     "when": [
-     "dead-laid",
+     "tobin-came-down",
      "not:tobin-at-bell"
     ],
     "at": "crypt-f2#relief",
@@ -1087,17 +1081,30 @@
       "mood": "calm"
      },
      {
-      "//": "the author, 11 Dec (\"This is all approved\", Rowan figures it out): with Pella's crate seen, he remembers it",
-      "if": "searched-ham-thief",
-      "do": [{"say": ["A copper token with a ring of ash. Same as on Pella's crate. And a red rag, tied like a band."], "who": "rowan", "mood": "worried"}],
-      "else": [{"say": ["A copper token stamped with a ring of ash, like the one poured on the floor in the vaults. And a rag dyed red, knotted like a band."], "who": "rowan", "mood": "worried"}]
-     },
-     {
       "give": [
        "ash-ring-token",
        "red-rag"
       ],
       "gold": 20
+     },
+     {
+      "//": "an important find, seen through Rowan's eyes (the author, 12 Dec: \"a point of view image of our hero holding it\"; \"a picture when an important thing is found\"); every player has seen Pella's crate by now (the fight starts only from it), so one line (the trail of ash is a must-see)",
+      "vista": "ash-ring-token",
+      "say": [
+       "A copper token with a ring of ash. Same as on Pella's crate. And a red rag, tied like a band."
+      ],
+      "who": "rowan",
+      "mood": "worried"
+     },
+     {
+      "fade": "out"
+     },
+     {
+      "//": "Tobin and Hale come down only now (the author, 12 Dec: \"This is the right new order\")",
+      "set-flag": "tobin-came-down"
+     },
+     {
+      "fade": "in"
      },
      {
       "say": [
@@ -1107,17 +1114,12 @@
       "mood": "happy"
      },
      {
-      "//": "the founder's mark seen (the author, 12 Dec: the pictures for a few important looks): the close-up alone, then Tobin's lines over it",
-      "vista": "bell-mark",
       "say": [
-       "Look at this. On the lip of the bell. A founder's mark. I've rung this bell forty years and never once looked under it.",
-       "I can't read it. It's no letter I know. Maren might, or someone with more books than sense."
+       "He had this in his fist when he fell. A ring of ash, on Hesk's own ground.",
+       "I don't know it, and I don't like it. Maren might, or someone with more books than sense."
       ],
       "who": "brother-tobin",
-      "mood": "happy"
-     },
-     {
-      "fade": "in"
+      "mood": "worried"
      },
      {
       "say": [

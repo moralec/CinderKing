@@ -44,13 +44,14 @@ not grim. Nothing in the main story depends on it.
   - You heard it from your bed. Sleep was a long time coming after.
   - By morning, half of Brindlemere was asking the same question.
 
-## Chapter 2: The Bell's Maker
+## Chapter 2: The Ash-Ring Trail
 
 - **Cover:** Highmarrow's walls and gate; Garrick Redcap in the shadow.
-- **Premise:** A maker's mark is on the bell. Who made it?
+- **Premise:** The man who rang the bell carried a ring of ash. Who sent him? (12 Dec, the author: the token replaces the bell's founder's mark as the lead, "a mark cast on the bell existed when the bell was created")
 - **Chronicle:**
-  - The bell from the crypt is no village bell.
-  - A founder's mark is cast into its lip, and Elder Maren does not know it.
+  - The dead of Thornwood sleep again.
+  - The man who woke them carried a copper token stamped with a ring of ash, and a red rag tied like a band.
+  - Nobody in Brindlemere knows either.
   - The Loremistress of Highmarrow knows most things. Highmarrow lies north, past the Thornwood.
 
 ## Chapter 3: Salt and Shadow

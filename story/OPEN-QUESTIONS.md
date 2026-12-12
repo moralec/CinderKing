@@ -14,7 +14,7 @@ Answered with the date and the answer, and the doc it changes is updated.
 
 | # | Answered | Question | Answer |
 |---|---|---|---|
-| S1 | 4 Dec | The bell's maker | Thornreach's royal founders' mark; only the Loremistress can read it |
+| S1 | 4 Dec | The bell's maker | Dropped 12 Dec: the lead is the Gravecaller's ash-ring token, not a mark on the bell (the author: a mark cast on the bell is not new). Who cast the bell stays unknown (Book 10) |
 | S4 | 4 Dec | Rowan's mother's grave at Thornwood | Yes: her grave is quiet; the bell wakes only Thornreach's dead |
 | C1-1 | 4 Dec | Hale | Yes: Tobin's young digger, Rowan's age, scared then brave |
 | C1-2 | 4 Dec | Crypt floors | Two: the bell chamber below |

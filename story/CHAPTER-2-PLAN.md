@@ -1,4 +1,4 @@
-# Chapter 2, The Bell's Maker: the plan (draft, 12 Dec; layer 1 only, for the author)
+# Chapter 2, The Ash-Ring Trail: the plan (draft, 12 Dec; layer 1 only, for the author)
 
 Loop round 11 (docs/LOOP-PLAN.md). Built only from what is agreed or drafted: story/CHAPTERS.md (cover, premise, chronicle),
 story/SAGA-STRAWMAN.md (row 2 and the threads), story/STORY-RESEARCH.md (the drafted quest steps), story/LORE.md, story/WORLD-ROADS.md
@@ -7,7 +7,7 @@ story/SAGA-STRAWMAN.md (row 2 and the threads), story/STORY-RESEARCH.md (the dra
 
 ## Where it starts (already in Chapter 1)
 
-Chapter 1 ends at Maren: she does not know the founder's mark; "The Loremistress of Highmarrow knows most things." Chapter 2's flash
+Chapter 1 ends at Maren: she does not know the Gravecaller's ash-ring token or his red rag (since 12 Dec the lead, in place of a founder's mark on the bell); "The Loremistress of Highmarrow knows most things." Chapter 2's flash
 and chronicle play after that talk, and Thornwood's north road opens (WORLD-ROADS: "closed until Chapter 2").
 
 ## Layer 1: the beat sheet (proposed)
@@ -19,7 +19,7 @@ and chronicle play after that talk, and Thornwood's north road opens (WORLD-ROAD
 | 3 | **The north road.** Tall-grass stretches (the fights you choose); a **campsite** to rest (full rest, once a night); a **roadside shrine** that takes one candle | Highmarrow's south half | road foes | - |
 | 4 | **Highmarrow's gate.** The Night Watch stop strangers since the Redcaps grew bold; the old watchman knows Orwyn's name and lets Rowan in | Highmarrow, the gate | an old watchman | The town opens |
 | 5 | **Highmarrow:** a hill town built on the stones of Thornreach's last fortress; the market at the crossroads; **the inn** (1 gp a night, full rest); a shop with candles and road gear | Highmarrow | townsfolk | - |
-| 6 | **The Lantern Society's library. Ilsabet Quill** reads the mark: Thornreach's royal founders. The bell came out of the burning city, through Brindlemere, to Thornwood. She tells **Tale 3, The Night of Ash** (the beacons, the gates opened from within, the unsinged young noblewoman). She knows the ash-ring and the red rag: **the Redcaps of Gallows Heath**, paid by hooded ones | the library | Ilsabet Quill | quest: to Gallows Heath |
+| 6 | **The Lantern Society's library. Ilsabet Quill** reads the token: the mark of a choir that sings for the dead, older than Highmarrow. She tells **Tale 3, The Night of Ash** (the beacons, the gates opened from within, the unsinged young noblewoman): the library is where Thornreach's story is told. The red rag: **the Redcaps of Gallows Heath**, paid by hooded ones | the library | Ilsabet Quill | quest: to Gallows Heath |
 | 7 | **Gallows Heath.** The king's road where Thornreach hanged traitors; the gallows tree is the Redcaps' sign. **Gibbet Jack**: "Garrick keeps his ledger in his coat. Hooded ones pay him." | Gallows Heath | Gibbet Jack, Redcaps | - |
 | 8 | **Defeat Garrick Redcap** (the bandit captain) at his camp. On him: **the Ashen Ledger** | Gallows Heath | Garrick Redcap | quest step; the heath calmer |
 | 9 | **Back to Quill.** "Payments every month. Cargo by sea." "And look at the coin. Pale silver, Thornreach mint." (clue 1 to the Pale Lady) | the library | Quill | Chapter 3's hook (Saltmere) |
@@ -52,6 +52,23 @@ more autumnish. Then we can transition towards winter as we go ... clear that ..
   pond with fallen leaves; Pella's cellar restocked for winter; the beekeeper's hives wrapped; Rowan's own thoughts at home noticing
   the change once ("The leaves are turning. I've been gone longer than I thought."); and the chapter's cover and title card in autumn
   colours.
+
+## The back cover (draft, 12 Dec)
+
+The dead of Thornwood sleep again. But the man who woke them died with a copper token in his fist, a ring of ash stamped into it,
+and nobody in Brindlemere has seen its like.
+
+The harvest is in and the leaves are turning when you take the north road, past the graves you have already walked once. At the top
+of the hill stands Highmarrow, built from the stones of Thornreach's last fortress. Its Night Watch still remembers Orwyn's name. Its
+Lantern Society keeps every book written about the night the kingdom burned.
+
+The Loremistress knows the ring of ash, and she does not like what it means. The red rag points to the Redcaps of Gallows Heath,
+where Thornreach once hanged its traitors, and where someone in a hood now pays in coin no mint has struck for three hundred years.
+
+## Must-see beats (memory: must-see beats)
+
+The trail of ash: Quill reading the token (beat 6), Garrick's ledger and its pale silver (beats 8-9), the ash on the north fields
+(beat 10). Each is on the required path.
 
 ## Questions for the author
 

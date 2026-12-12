@@ -53,9 +53,9 @@
    "fade_out": 400,
    "sounds": []
   },
-  "bell-mark": {
-   "//": "the founder's mark on the bell's lip, behind Tobin's lines at the end (12 Dec; art/library/looks/mark-v2.png): the picture alone, then the words over it (vista.js)",
-   "image": "assets/vistas/bell-mark.png",
+  "ash-ring-token": {
+   "//": "the ash-ring token in Rowan's hand, through his eyes, the bell behind (the author, 12 Dec: \"a point of view image of our hero holding it\"; art/library/looks/token-v2.png): the picture alone, then his thought over it; it replaces the founder's mark on the bell (the author: a mark cast on the bell is not a new lead)",
+   "image": "assets/vistas/ash-ring-token.png",
    "w": 320,
    "h": 240,
    "from": [0, 0],

@@ -230,7 +230,7 @@ Battle: **the Gravecaller** (a named Cult Fanatic; the boss; no running; backdro
 
 [SCENE] The fade. The bell stops. The kneeling dead are gone; the Gravecaller is gone.
 *The bell's stopped. They've lain down, all of them, as if someone had finally said goodnight.*
-On the floor where he stood (given once): an **ash-ring token**, a **red rag** and 20 gold. Rowan: *A copper token stamped with a ring of ash, like the one poured on the floor in the vaults. And a rag dyed red, knotted like a band.*
+On the floor where he stood (given once, as gains over Rowan): an **ash-ring token**, a **red rag** and 20 gold. Then the token through Rowan's eyes (vista `ash-ring-token`, the author 12 Dec: "a picture when an important thing is found"), and over it: *A copper token with a ring of ash. Same as on Pella's crate. And a red rag, tied like a band.* (Every player has seen Pella's crate: the cellar fight starts only from it.)
 
 **Journal:** *The Gravecaller is dead and the bell is still. He carried an ash-ring token and a red rag. I should tell Brother Tobin, then Elder Maren.*
 
@@ -242,14 +242,16 @@ On the floor where he stood (given once): an **ash-ring token**, a **red rag** a
 
 ---
 
-## Scene 9. The bell's mark (beat 9)
+## Scene 9. Tobin sees the token (beat 9)
 
-[PLAY] When Rowan turns from the fight, Tobin and Hale are in the Bell Chamber (Tobin at `candles`, Hale at `relief`); they came
-down when the bell stopped.
+[PLAY] After the token, a short fade: Tobin and Hale have come down the stairs (Tobin at `candles`, Hale at `relief`; flag
+`tobin-came-down`). The order and the token in place of the bell's founder's mark: the author, 12 Dec ("This is the right new order";
+"super approved"; page LGB58M5eejce97xbvXfL5F).
 
 **Brother Tobin:** It stopped, and I came down as fast as an old man with one arm can. Hesk be thanked. And you, Rowan.
-**Brother Tobin:** Look at this. On the lip of the bell. A founder's mark. I've rung this bell forty years and never once looked under it.
-**Brother Tobin:** I can't read it. It's no letter I know. Maren might, or someone with more books than sense.
+Rowan shows him the token.
+**Brother Tobin:** He had this in his fist when he fell. A ring of ash, on Hesk's own ground.
+**Brother Tobin:** I don't know it, and I don't like it. Maren might, or someone with more books than sense.
 **Brother Tobin:** I'll ring it right on the Night of Ash, gently, the way it's meant. Go home, lad. Tell Maren the dead are sleeping.
 
 Hale (once): **Hale:** You were down there the whole time with him? I'm never climbing a tree again. Well. Not this week.
@@ -258,7 +260,7 @@ After this, at Thornwood: Tobin back in his lodge, Hale outside the graveyard wa
 - **Brother Tobin** (any time after): **Brother Tobin:** Come back for the Night of Ash, Rowan. You can hold the rope.
 - **Hale** (any time after): **Hale:** I filled in three graves this morning. They stayed filled. Best day's work I've ever done.
 
-**Journal** (the stage-5 paragraph, updated): *The Gravecaller is dead and the bell is still. Brother Tobin found a founder's mark on its lip, in no letter he knows; Elder Maren might read it. I should go home and tell her, and show her the ash-ring token and the red rag.*
+**Journal** (the stage-5 paragraph, updated): *The Gravecaller is dead and the bell is still. Brother Tobin didn't know the ash-ring token, and it troubled him. I should go home and show it to Elder Maren, with the red rag.*
 
 ---
 
@@ -269,11 +271,11 @@ After this, at Thornwood: Tobin back in his lodge, Hale outside the graveyard wa
 **Elder Maren:** Rowan! Half the village has been at my door asking after you. Is it done?
 **Elder Maren:** Laid down again. Hesk be thanked, and Tobin, and you. Here. The village owes you, and the village pays.
 (Reward: 300 XP, 25 gold; the quest is done.)
-**Elder Maren:** A mark on the bell, you say. Show me the token, too.
-**Elder Maren:** No, I don't know it. Neither of them. And I've read every roll in Brindlemere twice.
-**Elder Maren:** The Loremistress of Highmarrow knows most things. If anyone can read that mark, it's Ilsabet Quill.
+**Elder Maren:** He was carrying these? Let me see.
+**Elder Maren:** A ring of ash, and a red rag. No, I don't know either of them. And I've read every roll in Brindlemere twice.
+**Elder Maren:** The Loremistress of Highmarrow knows most things. If anyone knows who carries these, it's Ilsabet Quill.
 
-**Journal:** *The dead of Thornwood sleep again. The bell carries a founder's mark nobody here can read. Elder Maren says the Loremistress of Highmarrow, Ilsabet Quill, knows most things.*
+**Journal:** *The dead of Thornwood sleep again. Nobody here knows the ash-ring token or the red rag. Elder Maren says the Loremistress of Highmarrow, Ilsabet Quill, knows most things.*
 
 The chapter's end flag is set (`chapter-1-done`); Chapter 2's opening joins here (F3).
 

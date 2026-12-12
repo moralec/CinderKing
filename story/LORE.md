@@ -142,4 +142,4 @@ Cindergate's key -> Chapter 8: Rowan opens the gate himself and faces the king w
 | "A stone knight. Someone has set real iron in her hands." | Chapter 1, the Knight's Hall | The champion's tomb and a piece of the blade (Chapter 5) |
 | The Gravecaller ringing the bell backwards; an ash-ring token on him | Chapter 1, the Bell Chamber | The Choir woke the dead to reach the tomb |
 | A Redcap's red rag on the Gravecaller | Chapter 1, the Bell Chamber | Garrick Redcap's gang, Gallows Heath (Chapter 2) |
-| A founder's mark on the bell's lip that Tobin cannot read | Chapter 1, the end | The bell's maker: the Loremistress of Highmarrow (Chapter 2) |
+| Nobody at home knows the ash-ring token (Tobin, Maren) | Chapter 1, the end | The Loremistress of Highmarrow reads it (Chapter 2, The Ash-Ring Trail); the founder's mark on the bell was dropped 12 Dec |

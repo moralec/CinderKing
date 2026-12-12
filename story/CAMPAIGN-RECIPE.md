@@ -36,7 +36,7 @@ world"). Our story climbs the same way: a village crypt, then a city and the coa
 |---|---|---|---|---|
 | Prologue | 1 | 1 (about 270 XP) | 1 | ~270 (as played) |
 | 1 The Restless Crypt | 1 | 3 (about 2,300 XP) | 1 | ~2,000 (as planned) |
-| 2 The Bell's Maker | 3 | 5 | 1 -> 2 | ~4,200 |
+| 2 The Ash-Ring Trail | 3 | 5 | 1 -> 2 | ~4,200 |
 | 3 Salt and Shadow | 5 | 6 | 2 | ~7,500 |
 | 4 The Drowned Shrine | 6 | 7 | 2 | ~9,000 |
 | 5 The Dwarven Road | 7 | 8 | 2 | ~11,000 |
@@ -155,7 +155,7 @@ table we could reuse word for word is the White Box SRD's (CC BY-SA 4.0), and we
 | **The Three Clue Rule** | Justin Alexander (The Alexandrian), thealexandrian.net/wordpress/1118 | Anything Rowan *must* work out has at least three clues: a look, a talk, a book or a find. A missed look never stalls the story |
 | **Node-based design** | the same, parts 1 and 3 | Places, people and events are nodes; clues point between them. A chapter opens two or three leads, not one corridor |
 | **Jaquaying (loops)** | the same, thealexandrian.net/wordpress/13085 | Dungeons have loops, a second way round and a shortcut back to the rest spot; no long dead-end corridors |
-| **The 5 Room Dungeon** | Johnn Four, roleplayingtips.com/5-room-dungeons | A dungeon's five beats: guardian at the entrance; a puzzle or a talk; a setback that drains him; the climax; the reward or a twist. Chapter 1's Catacombs already fit (Gate Warden, the stone knight, the Ash Shade, the Gravecaller, the founder's mark) |
+| **The 5 Room Dungeon** | Johnn Four, roleplayingtips.com/5-room-dungeons | A dungeon's five beats: guardian at the entrance; a puzzle or a talk; a setback that drains him; the climax; the reward or a twist. Chapter 1's Catacombs already fit (Gate Warden, the stone knight, the Ash Shade, the Gravecaller, the ash-ring token) |
 | **The shape of an adventure** | The Angry GM, theangrygm.com/the-shape-of-adventure | A motivation at the start, an end with at least two possible outcomes (even small: who keeps the token, who is told) |
 | **One-on-one combat** | Sly Flourish, slyflourish.com/balancing_combat_for_one_on_one.html | For one hero: at levels 2-4, one foe of CR about a quarter of his level; at 5 and up, one foe of CR about half his level (or two foes of a quarter). Trim a big foe's HP and its hit so it can't drop him in two blows; strip legendary and lair actions; soften "lose your turn" effects; cover his gaps with potions. **This agrees with the SRD budget above** |
 | **Encounters per rest** | Sly Flourish, how_many_encounters_per_day and handling_rests | The old "6-8 a day" is what a party *can* take, not a target. Rests are havens set by the story, "like the sparkly save point in a Final Fantasy game": the cot, the shrine, the inn |

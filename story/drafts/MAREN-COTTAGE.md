@@ -7,8 +7,8 @@ walk grid and spots, data/maps/maren-cottage.tmj), and the three things below an
 
 Sources: story/LORE.md (Brindlemere was a waystation on the Thornreach road; after the Night of Ash the village fed the survivors and
 buried those who died on the way; the champion rested here; only the chapel's records and Hollis remember, muddled), COMPENDIUM.md
-(the honey, the duck pond, Mother Hesk's Harvest Home), CHAPTERS.md (Maren sends Rowan east; the bell's founder's mark she does not
-know). Nothing about the crypt's secret. Each line is narration (no face) unless it says Maren; each sentence a row.
+(the honey, the duck pond, Mother Hesk's Harvest Home), CHAPTERS.md (Maren sends Rowan east; the ash-ring token she does not
+know; it was the bell's founder's mark until 12 Dec). Nothing about the crypt's secret. Each line is narration (no face) unless it says Maren; each sentence a row.
 
 ## When Maren is home
 

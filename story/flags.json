@@ -463,11 +463,17 @@
    },
    "what": "Hale has given Rowan his lamp"
   },
+  "tobin-came-down": {
+   "set_by": {
+    "sheet": "Chapter 1 sheet: the trigger ch1-dead-laid, after Rowan finds the token (Tobin and Hale come down)"
+   },
+   "what": "Tobin and Hale are in the bell chamber, after the Gravecaller's fall"
+  },
   "tobin-at-bell": {
    "set_by": {
     "sheet": "Chapter 1 sheet: the trigger ch1-tobin-bell (Tobin's words at the bell)"
    },
-   "what": "Tobin has shown Rowan the founder's mark"
+   "what": "Tobin has seen the ash-ring token and sent Rowan home (it was the founder's mark until 12 Dec)"
   },
   "searched-cat-shrine": {
    "set_by": {
