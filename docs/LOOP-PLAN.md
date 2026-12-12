@@ -52,6 +52,12 @@ Each round of `/loop` takes the **first round below that is not ticked**, does o
       no draughts left, was beaten four times running on the way from home back down to the Catacombs, and the test gave up. Find out
       which fights beat him (the walkers in the Catacombs? random fights on the way?) and whether a real player would have more
       (gold for draughts at 50 gp; the shrine candle). Do not make the fights easier: if it is balance, put the numbers on a page for the author.
+      **12 Dec, where it stands (not ticked):** the test now rests on Tobin's cot on the way back down, stops retrying a draught
+      the arena menu will not give, and meets the camp's acolytes before the stash. With Thornwood's random fights cut to two
+      meadows it reaches the Catacombs at level 2 (xp 421, was level 3) and wins the Ash Shade and the Captain's tomb (22 steps).
+      Two runs then ended with the screen **black at home** after a loss deep down (mode walk, Rowan on his bedside square, the test
+      unable to walk out): suspected engine bug in the fade after a lost fight (systems/defeat.js wakes him with walk.enter while a
+      script may still be running, so enter skips its fade-in). Not reproduced by hand yet; an engine fix needs the author's OK.
 - [ ] **6. Keys-only play-through of Chapter 1** (checklist 1 T2): the fixed test from end to end and the full suite. Log the
       result in the checklist and the BACKLOG.
 - [ ] **7. The healing in play:** with the real-game harness, eat a ration (and again with no Hit Die left), sleep in Rowan's bed,

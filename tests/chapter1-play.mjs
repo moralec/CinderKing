@@ -28,16 +28,17 @@ const snap = async (name) => { if (SHOTS) { fs.mkdirSync(SHOTS, { recursive: tru
 /** play out whatever is up: pages (A), replies (A, each asked once until only leaving is left), battles (A), the loot screen (B) */
 const lists = {}, losses = [];
 async function drain(max = 400) {
-  let fights = 0, quiet = 0; const seen = {}, trail = [];
+  let fights = 0, quiet = 0, noDrink = 0; const seen = {}, trail = [];
   for (let i = 0; i < max; i++) {
     const m = await mode(); trail.push(m + (await ev('window.__game.dialogueOpen ? "+box" : ""')) + (await ev('window.__game.idle ? "+idle" : ""'))); if (trail.length > 30) trail.shift();
     if (m === 'battle') { if (/[>▶]\s*Healing Draught/.test(await ev("T.texts().map(x => x.text).join('\\n')"))) { await t.A(150); await sleep(300); continue; }
       if (/[>▶]\s*(Item|Run)\b/.test(await ev("T.texts().map(x => x.text).join('\\n')"))) { await t.arrow('up', 60); continue; }
       if ((await ev('(window.__game.party || [{}])[0].hp')) < 8 && (await bag()).includes('healing-draught') && /[>▶]\s*Attack\b/.test(await ev("T.texts().map(x => x.text).join('\\n')"))) { await t.arrow('down', 60); await t.A(150); said.push('[drinks a draught]'); await sleep(400); continue; }
       // the arena (since 6 Dec): a draught from the B menu when hurt, as a player would (B, Items, the first draught; 12 Dec)
-      if ((await ev('(() => { const b = window.__game.battle, v = b && b.arena; return !!(v && v.hero && v.hero.hp > 0 && v.hero.hp <= v.hero.maxHp / 2); })()')) && (await bag()).includes('healing-draught')) {
+      if ((await ev('(() => { const b = window.__game.battle, v = b && b.arena; return !!(v && v.hero && v.hero.hp > 0 && v.hero.hp <= v.hero.maxHp / 2); })()')) && (await bag()).includes('healing-draught') && (noDrink = Math.max(0, noDrink - 1)) === 0) {
         const before = await count('healing-draught'); await t.B(120); await sleep(150); await t.A(120); await sleep(150); await t.A(120); await sleep(300);
-        if ((await count('healing-draught')) < before) said.push('[drinks a draught]'); continue; }
+        if ((await count('healing-draught')) < before) said.push('[drinks a draught]'); else { noDrink = 12; for (let j = 0; j < 4 && (await ev('!!(window.__game.battle.arena && window.__game.battle.arena.menu)')); j++) await t.B(120); }   // the menu would not give one (the dice tray up, 12 Dec): close it and swing a while
+        continue; }
       await t.A(120); if (!fights++) said.push(`[battle] ${await hp()} bag ${(await bag()).join(',')}`); continue; }
     if (/^page:loot/.test(m)) { said.push(`[loot] ${(await box(t)).slice(0, 60)}`); await t.B(150); continue; }
     if (/gameover|game-over|dead/i.test(m)) throw new Fail(`game over (${m}) at ${JSON.stringify(await pos(t))}`);
@@ -166,6 +167,9 @@ await step('the charm back to Hale', async () => { const before = await count('h
 await step('down into the Catacombs', async () => { await through('crypt-f1', 'stairs-down', 'catacombs'); });
 await step('the Ash Shade', async () => { const k = await boss('catacombs', 'shade-n', 'beaten-cat-shade-n'); return k ? `won after ${k} losses` : undefined; });
 await step('the Captain\'s tomb', async () => { await use('catacombs', 'captains-tomb'); need((await bag()).includes('captains-key'), 'no captain\'s key'); });
+// the camp's three acolytes walk a patch round the stash (walk-camp, walk-stash) and come with a "!": meet them first, or one stands
+// in the stash's only way (12 Dec: "no way ... to 17,31")
+await step('the camp\'s acolytes', async () => { for (const k of ['1', '2', '3']) if (!(await flags()).includes('beaten-cat-aco-' + k)) await meet('catacombs', 'aco-' + k, 'cat-aco-' + k, 'beaten-cat-aco-' + k); });
 await step('the stash', async () => { await use('catacombs', 'stash'); });
 await step('the bone pile in the collapsed wing', async () => { await use('catacombs', 'loot-collapsed'); });
 await step('the shrine', async () => { await use('catacombs', 'shrine'); });
@@ -180,18 +184,25 @@ async function climbToCot() {
 /** after a lost fight Rowan wakes at home: walk back down, as a player would (the dice move on with the walk) */
 // a fight lost on the way back down wakes him at home again: start the walk over (four tries)
 async function backDown(to) {
+  let last = '';
   for (let k = 0; k < 4; k++) {
     try {
       if ((await pos(t)).map === 'rowan-house') await through('rowan-house', 'door', 'brindlemere');
-      await exitBy('brindlemere', 'east', 'thornwood'); await through('thornwood', 'crypt', 'crypt-f1'); await through('crypt-f1', 'stairs-down', 'catacombs');
+      await exitBy('brindlemere', 'east', 'thornwood');
+      // hurt on the way (the Thornwood road's fights, 5b): a rest on Tobin's cot before the crypt, and again from the Knight's Hall,
+      // as a player who has no draughts left would
+      if ((await hpPart()) < 0.8) { await through('thornwood', 'lodge', 'tobin-lodge'); await use('tobin-lodge', 'cot'); await through('tobin-lodge', 'door', 'thornwood'); }
+      await through('thornwood', 'crypt', 'crypt-f1');
+      if ((await hpPart()) < 0.6) { await climbToCot(); await through('thornwood', 'crypt', 'crypt-f1'); }
+      await through('crypt-f1', 'stairs-down', 'catacombs');
       if (to === 'crypt-f2') { await use('catacombs', 'shrine'); await through('catacombs', 'down', 'crypt-f2'); }
       return;
     } catch (e) {
       if (!['rowan-house', 'brindlemere'].includes((await pos(t)).map)) throw e;
-      losses.push(`a fight on the way back down to ${to} (woke at home)`);
+      losses.push(`a fight on the way back down to ${to} (woke at home)`); last = `${e.message} (at ${JSON.stringify(await pos(t))}, mode ${await mode()})`;
     }
   }
-  throw new Fail(`back down to ${to}: woke at home four times`);
+  throw new Fail(`back down to ${to}: woke at home four times; the last try: ${last}`);
 }
 async function boss(map, name, flag, heal) {
   for (let k = 0; k < 4; k++) {
