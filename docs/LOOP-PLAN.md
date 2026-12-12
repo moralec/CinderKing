@@ -75,9 +75,10 @@ Each round of `/loop` takes the **first round below that is not ticked**, does o
 - [x] **10. Paintings for Chapter 1** (checklist 1 A13, I7; memory: paintings): which places get a painting, from a 3D-model shot of
       the map, and the cost of each. A plan page for approval; nothing is generated.
       **Done 12 Dec:** plan on https://claude.ai/artifact/Qjkdyxg1qdjEXn4gMgWqgF (Thornreach before the Ash over Tobin's hearth, from a 3D model of Thornwood; the ruined chapel's window, optional; nothing for Hale's hut; about $0.34), approved ("Let's do both") and made the same day: both in the game, $0.14; the frame hangs under Tobin's shelf (the chimney fills the wall over the hearth).
-- [ ] **11. Chapter 2's beat sheet** (BACKLOG "Next"; memory: chapter process): the first layer only, from story/CHAPTERS.md and the
+- [x] **11. Chapter 2's beat sheet** (BACKLOG "Next"; memory: chapter process): the first layer only, from story/CHAPTERS.md and the
       saga straw man, with the healing of 11 Dec built in (candles on sale, an inn, campsites). An approval page. **Then stop the loop:**
       everything after it waits for the author.
+      **Done 12 Dec:** story/CHAPTER-2-PLAN.md, page https://claude.ai/artifact/1uu1BUzrxoUPrcKykokmYF (10 beats, 5 questions); waiting. The loop stops here.
 
 ## Waiting for the author at the end
 
