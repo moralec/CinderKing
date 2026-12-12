@@ -72,14 +72,6 @@ Qjkdyxg1qdjEXn4gMgWqgF). It was "Three tall windows, and not a scrap of glass le
 
 > A low fire, and a pot of something that smells like it was soup yesterday.
 
-## lodge-painting
-
-The small painting under Tobin's shelf (tobin-lodge#painting, faced from 6,3): Thornreach before the Ash, shown full screen
-(data/vistas.json `thornreach-painting`), then Rowan's thought. Same approval and plan as the chapel window.
-
-- vista: thornreach-painting
-> A town, where the graves are now. The bell tower is the crypt.
-
 ## lodge-ledger
 
 > The graveyard ledger, open at today. "Night of the bell. Seven up. Arm bitten." Brother Tobin keeps very short records.

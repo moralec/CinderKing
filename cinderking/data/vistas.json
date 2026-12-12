@@ -1,19 +1,6 @@
 {
   "note": "the vistas (card V2VS, approved 30 Nov: \"This is awesome and approved\"; mock-up https://claude.ai/artifact/XpdrZmgk47tz3dME1fnCzq): a full-screen picture wider than the screen, panned slowly from `from` to `to` (its top-left corner, in picture pixels) over `pan` ms, no words; sounds at their times; the scene's overlay (rain, flashes) falls over it; A skips; it fades in from black and out to black",
   "vistas": {
-  "thornreach-painting": {
-   "//": "Thornreach before the Ash, the small painting on Tobin's wall (the author, 12 Dec: \"this is approved. Let's do both\"; plan Qjkdyxg1qdjEXn4gMgWqgF; from art/library/paintings/thornreach-v1.png, painted from the model shot of model_thornreach.py)",
-   "image": "assets/vistas/thornreach-painting.png",
-   "w": 320,
-   "h": 240,
-   "from": [0, 0],
-   "to": [0, 0],
-   "pan": 1,
-   "len": 30000,
-   "fade_in": 500,
-   "fade_out": 400,
-   "sounds": []
-  },
   "chapel-window": {
    "//": "the ruined chapel's window close up, what is left of its glass and Mother Hesk's wheat sheaf (the author, 12 Dec, same plan; from art/library/paintings/chapel-window-v1.png)",
    "image": "assets/vistas/chapel-window.png",

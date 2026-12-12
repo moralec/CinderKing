@@ -2289,29 +2289,6 @@
    ]
   },
   {
-   "id": "lodge-painting",
-   "at": "tobin-lodge#painting",
-   "show": "left-for-thornwood",
-   "says": [
-    {
-     "when": "left-for-thornwood",
-     "do": [
-      {
-       "vista": "thornreach-painting",
-       "say": [
-        "A town, where the graves are now. The bell tower is the crypt."
-       ],
-       "who": "rowan",
-       "mood": "calm"
-      },
-      {
-       "fade": "in"
-      }
-     ]
-    }
-   ]
-  },
-  {
    "id": "lodge-spades",
    "at": "tobin-lodge#spades",
    "show": "left-for-thornwood",
