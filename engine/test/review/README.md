@@ -64,6 +64,7 @@ place; a review test a card breaks is edited, never retired. Counts: 24 engine, 
 | `r61-ship-no-cheats.mjs` | game | engine/build.mjs on cinderking/, the module page, in headless Chromium | engine audit A2: a shipped build offers the hook's actions only with ?test; the read-only hook stays; the module page and the --bundle-only bundle keep them. Run from anywhere. |
 | `r62-ship-minified.mjs` | game | engine/build.mjs on cinderking/, the shipped folders in headless Chromium | engine audit A3: the ship bundle is minified, no source map, and still plays to the walk; --no-minify is readable; --web puts web/index.html in as index.html, the default keeps the handheld's bundle page. Run from anywhere. |
 | `r63-bundle-fresh.mjs` | game | tests/run.mjs --bundle with a stale engine/dist/game.js planted; npm run ship from engine/ | engine audit A4: --bundle builds today's engine every time; GAME_DIR=<game> npm run ship works from engine/. Run from anywhere (~1 min). |
+| `r64-busy-nests.mjs` | game | the real game on CinderKing's data | engine audit B1: the rope down the Catacombs' shaft with an arrow held: walk.busy() on every frame of the press's script (enter restores the busy it found), and the held arrow no faster than a cell a step. |
 
 The helpers `_lib.mjs`, `_browser.mjs` (the cards' own test page), `_game.mjs` (the real game on CinderKing's data) and `_battle.mjs`
 (the battle stand-ins on the real data) are not tests.

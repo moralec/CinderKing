@@ -211,6 +211,10 @@ export function createWalk(engine) {
    * @returns {Promise<void>}
    */
   const enter = async (ref, from) => {
+    // busy nests (engine audit B1, 13 Dec): run inside a press's script (the rope down the shaft, travel, a fall, a storm scene),
+    // enter gives back the busy it found instead of clearing it, or the rest of that script and its fade-in took held arrows as
+    // steps, and steps then started inside steps for as long as the arrow was held
+    const wasBusy = _busy;
     _busy = true;
     // the level the sheet last showed starts at the hero's own, on a new game and on every load (levelSheet)
     const seen0 = engine.state.seen || (engine.state.seen = { covers: [], lines: {} });
@@ -275,7 +279,7 @@ export function createWalk(engine) {
         await engine.fx.fade('in');
       }
     } finally {
-      _busy = false;
+      _busy = wasBusy;
     }
   };
 

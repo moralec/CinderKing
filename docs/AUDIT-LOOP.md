@@ -138,13 +138,18 @@ Review tests are numbered from r60 up, in round order. Use the next free number.
 
 ## Batch B: the walk and scripts (bugs a player can feel)
 
-- [ ] **B1 Busy must nest (high).** systems/walk.js enter() ~214 `_busy = true` ... ~277-279 `finally { _busy = false; }`. When
+- [x] **B1 Busy must nest (high).** systems/walk.js enter() ~214 `_busy = true` ... ~277-279 `finally { _busy = false; }`. When
       enter runs inside a script (the rope `cat-shaft` travels to sunken-room#foot; main.js `travel` ~175; defeat.fall
       defeat.js ~59; scene p5-storm), it clears the outer press's busy: during afterScript's fade-in a held arrow starts steps, and
       from then on 150 ms repeats start new steps inside 180 ms steps, so steps overlap for as long as the arrow is held (jerky,
       faster walk; A and Start accepted mid-step). Reproduced by the audit with real walk/runner/triggers/input and stub map/fx.
       Fix: a depth counter (`busy = () => depth > 0`) or save and restore in enter. Test (r60): travel from a script with an arrow
       held; no two steps overlap.
+      *Done 13 Dec (the B1 commit after ee0cb27).* enter() saves `_busy` on entry and restores it in its finally (save and restore
+      rather than a depth counter: enter is the only nested setter). Test r64 (the real game, the rope down catacombs#shaft, Yes,
+      ArrowDown held, the sunken room's arrival thought read through): **failed on the old code** (40 of 180 frames of the press's
+      script with walk.busy() false), **passes** (0 frames; the held arrow at most a cell a step). r17, r19, r21, r22, r38, r53,
+      r59 PASS; data-check good; suite ui+story 29 pass, 0 fail.
 - [ ] **B2 No step after a fight.** walk.js ~292-294 keeps an arrow pressed mid-step in `pending`; ~568-572 replays it at the end
       of press with no look at `fought`. In the tall grass nearly every step has a pending arrow (repeat 150 ms < step 180 ms), so
       after a fight from that step Rowan takes one more step himself and can roll another fight. Same after an approach talk. Fix:
