@@ -61,6 +61,7 @@ place; a review test a card breaks is edited, never retired. Counts: 24 engine, 
 | `r52-containers-real.mjs` | game | the real game on CinderKing's data | keepsakes in barrels, crates and boxes, and Pella's Knight (story/drafts/KEEPSAKES-V2.md, approved 29 Nov: "most ... |
 | `r57-touch.mjs` | engine | stand-ins or the engine's own files | the touch controls on a phone (the author, 10 Dec): input.js's touch source and touch.js's pad. A touch press reaches ... |
 | `r60-ship-only-used.mjs` | game | engine/build.mjs on cinderking/, the shipped folder in headless Chromium | engine audit A1: the build leaves out the story trees, reports, item drafts and voice manifest, keeps the credits, and the shipped build boots to the title. Run from anywhere. |
+| `r61-ship-no-cheats.mjs` | game | engine/build.mjs on cinderking/, the module page, in headless Chromium | engine audit A2: a shipped build offers the hook's actions only with ?test; the read-only hook stays; the module page and the --bundle-only bundle keep them. Run from anywhere. |
 
 The helpers `_lib.mjs`, `_browser.mjs` (the cards' own test page), `_game.mjs` (the real game on CinderKing's data) and `_battle.mjs`
 (the battle stand-ins on the real data) are not tests.

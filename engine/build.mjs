@@ -40,10 +40,12 @@ function esbuild() {
   return f;
 }
 
-function bundle(outFile) {
+// ship: a build for players (engine audit A2): ENGINE_SHIP is defined true, and hook.js then offers the test set-ups (actions) only
+// to a page opened with ?test. --bundle-only (tests/run.mjs --bundle, the dev page) is a test build and keeps them.
+function bundle(outFile, { ship = false } = {}) {
   fs.mkdirSync(path.dirname(outFile), { recursive: true });
   execFileSync(esbuild(), [path.join(ENGINE, 'main.js'), '--bundle', '--format=iife', `--global-name=${GLOBAL}`,
-    `--outfile=${outFile}`, '--log-level=warning'], { stdio: 'inherit', cwd: path.dirname(ENGINE) });   // a fixed folder: the bundle's path
+    `--outfile=${outFile}`, '--log-level=warning', ...(ship ? ['--define:ENGINE_SHIP=true'] : [])], { stdio: 'inherit', cwd: path.dirname(ENGINE) });   // a fixed folder: the bundle's path
   // comments (// engine/main.js) are the same wherever the build is run from
 }
 
@@ -96,7 +98,7 @@ function main() {
 
   fs.rmSync(out, { recursive: true, force: true });
   fs.mkdirSync(out, { recursive: true });
-  bundle(path.join(out, 'dist', 'game.js'));
+  bundle(path.join(out, 'dist', 'game.js'), { ship: true });
   fs.cpSync(path.join(ENGINE, 'vendor'), path.join(out, 'vendor'), { recursive: true });
   for (const rel of ENGINE_ASSETS) {
     const from = path.join(ENGINE, rel);

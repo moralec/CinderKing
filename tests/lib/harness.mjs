@@ -267,7 +267,8 @@ export class Session {
       /** (re)load the page and wait until the game runs. clear = empty localStorage first (a new game).
        *  The title stays as the game shows it: nothing here reads window.__game. */
       async open({ clear = true, query = '' } = {}) {
-        const url = s.server.url + (query ? '?' + query : '');
+        // ?test always: a shipped build offers the hook's set-ups (actions) only to a page that asks (engine audit A2, 13 Dec)
+        const url = s.server.url + '?' + ['test', query].filter(Boolean).join('&');
         if (!s.page) s.page = await D.openPage(s.browser, url, { timeout: 20000 }); else await D.navigate(s.page, url, 20000);
         if (clear) { await D.tryEval(s.page, 'localStorage.clear()'); await D.navigate(s.page, url, 20000); }
         if (s.v2) {   // engine v2: ready through the hook; the helpers answer from the hook only

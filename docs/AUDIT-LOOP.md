@@ -100,11 +100,18 @@ Review tests are numbered from r60 up, in round order. Use the next free number.
       the old build** (8 checks: the 6 files shipped, other notes under data/, a report), **passes** now (also every voice of
       audio.json still shipped; the build boots to the title, no page errors). r13 PASS (laid-out copy with plans/), data-check all
       good, suite credits+data 9 pass, lift 23 pass. Shipped data/story/ now holds only P.json and 1.json.
-- [ ] **A2 The test hook's cheat actions out of shipped builds.** main.js ~10 and ~438 install the hook always; hook.js ~303-478
+- [x] **A2 The test hook's cheat actions out of shipped builds.** main.js ~10 and ~438 install the hook always; hook.js ~303-478
       offers addGold, addItem, grantXp, setFlag, setQuest, travel, winBattle, forceDefeat, save, load to anyone with the console.
       Keep the read-only getters; install `actions` only in test and dev builds (an esbuild define, true for tests/run.mjs --bundle
       and the dev page, false in ship) or with `?test` in the URL. Every harness (tests/*.mjs, _game.mjs, chapter1-play.mjs) must
       still get actions: run a sample of each. Test: the ship bundle has no `actions` on window.__game.
+      *Done 13 Dec (the A2 commit after fd9664c).* build.mjs bundle(..., {ship: true}) adds `--define:ENGINE_SHIP=true` for the
+      full build only (--bundle-only stays a test build); hook.js returns before `actions` when ENGINE_SHIP and no `?test`;
+      tests/lib/harness.mjs Session.open always adds `?test` (lift's tests drive built folders); tools/perf already did. Test r61:
+      **failed on the old build** ("typeof __game.actions is object"), **passes** (ship: none, reads kept; ship?test: actions;
+      module page: actions). Harness samples: r59 and r22 (_game.mjs / review page), r13, lift+credits+data 32 pass. The `--bundle`
+      sample could not run: tests/run.mjs --bundle serves the stale engine/dist/game.js of 2 Dec and every test WAITs on missing
+      capabilities, the same on the old code: that is A4's finding, checked again there.
 - [ ] **A3 Minify, and the site's own page.** build.mjs ~44 has no `--minify` (504 KB -> 264 KB measured). Minify ship builds,
       keep an unminified option, no source maps. Let build.mjs use the game's web/index.html (cinderking/web/index.html, the test
       site's page) when present, so a deploy needs no hand copy; keep whatever page the handheld uses (check its launcher). Update
