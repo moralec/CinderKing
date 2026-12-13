@@ -1,6 +1,6 @@
 {
  "places": 1,
- "note": "The painted room (out/catacombs/joined, art/machine/paint_room.py + mark_room.py, 27 Nov): a whole painted picture, marked afterwards. Marked from the joined picture (5 Dec): every hall's back wall rows 0-3, floor rows 4-11, cols 1-18; the furniture solid as painted; the ten carved passages walkable (horizontal at rows 5-7, 19-20, 31-33; vertical through the lower hall's back-wall arch); the stair up 9..10,3 (entered up); the stair down 57..58,32 (entered going down), behind the iron bars (col 53, rows 30-37) whose gate cell 53,33 is the block `iron-gate`; the pool in hall 4 solid. Encounter zones per wing; halls 1, 5 and 9 have none. Chapter 1, marked 5 Dec; awaiting the author's check (story/CHAPTER-1-STEPS.md A12).",
+ "note": "The painted room (out/catacombs/joined, art/machine/paint_room.py + mark_room.py, 27 Nov): a whole painted picture, marked afterwards. Marked from the joined picture (5 Dec): every hall's back wall rows 0-3, floor rows 4-11, cols 1-18; the furniture solid as painted; the ten carved passages walkable (horizontal at rows 5-7, 19-20, 31-33; vertical through the lower hall's back-wall arch); the stair up 9..10,3 (entered up); the stair down 57..58,32 (entered going down), behind the iron bars (col 53, rows 30-37) whose gate cell 53,33 is the block `iron-gate`; the pool in hall 4 solid. Encounter zones per wing; halls 1, 5 and 9 have none. Chapter 1, marked 5 Dec; awaiting the author's check (story/CHAPTER-1-STEPS.md A12). 13 Dec (checklist I8): the shaft where the floor fell in, 34..35 x 31..32, made solid (tools/maps/catacombs_extras.py); A on it from shaft-top (34,33) facing up; three dark alcoves in the walls, faced from the floor below them: alcove-flooded 4,16, alcove-vaults 4,29, alcove-ossuary 28,3.",
  "id": "catacombs",
  "name": "The Catacombs",
  "to": {
@@ -195,6 +195,26 @@
   "dead-hall-2": [
    44,
    31
+  ],
+  "shaft": [
+   34,
+   32
+  ],
+  "shaft-top": [
+   34,
+   33
+  ],
+  "alcove-flooded": [
+   4,
+   16
+  ],
+  "alcove-vaults": [
+   4,
+   29
+  ],
+  "alcove-ossuary": [
+   28,
+   3
   ]
  },
  "ways": {

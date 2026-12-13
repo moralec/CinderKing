@@ -61,7 +61,11 @@
   "found-cat-bones-entry",
   "found-cat-bones-ossuary",
   "beaten-cat-dead-hall-2",
-  "searched-cat-dead-hall-2"
+  "searched-cat-dead-hall-2",
+  "found-cat-alcove-flooded",
+  "found-cat-alcove-vaults",
+  "found-cat-alcove-ossuary",
+  "found-sunk-coffin"
  ],
  "start": [],
  "places": [
@@ -2013,6 +2017,386 @@
    ]
   },
   {
+   "id": "cat-shaft",
+   "at": "catacombs#shaft",
+   "show": "left-for-thornwood",
+   "says": [
+    {
+     "when": [
+      "left-for-thornwood",
+      "chapter-1",
+      "has:rope-hempen-50-feet"
+     ],
+     "do": [
+      {
+       "choice": [
+        {
+         "say": "Yes",
+         "do": [
+          {
+           "fade": "out"
+          },
+          {
+           "travel": "sunken-room#foot",
+           "facing": "down"
+          },
+          {
+           "fade": "in"
+          }
+         ]
+        },
+        {
+         "say": "No"
+        }
+       ],
+       "ask": "Tie the rope and climb down?",
+       "who": "rowan",
+       "mood": "calm"
+      }
+     ]
+    },
+    {
+     "when": [
+      "left-for-thornwood",
+      "chapter-1"
+     ],
+     "do": [
+      {
+       "say": [
+        "Too far down to jump. Something shines at the bottom."
+       ],
+       "who": "rowan",
+       "mood": "calm"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cat-alcove-flooded",
+   "at": "catacombs#alcove-flooded",
+   "show": "left-for-thornwood",
+   "says": [
+    {
+     "when": [
+      "left-for-thornwood",
+      "chapter-1",
+      "not:found-cat-alcove-flooded",
+      "has:lantern-hooded"
+     ],
+     "do": [
+      {
+       "choice": [
+        {
+         "say": "Yes",
+         "do": [
+          {
+           "say": [
+            "A dry shelf above the water. Someone hid a purse up here."
+           ],
+           "who": "rowan",
+           "mood": "calm"
+          },
+          {
+           "give": [],
+           "gold": 12
+          },
+          {
+           "set-flag": "found-cat-alcove-flooded"
+          }
+         ]
+        },
+        {
+         "say": "No"
+        }
+       ],
+       "ask": "Hold the lantern up to it?",
+       "who": "rowan",
+       "mood": "calm"
+      }
+     ]
+    },
+    {
+     "when": [
+      "left-for-thornwood",
+      "chapter-1",
+      "not:found-cat-alcove-flooded",
+      "has:torch"
+     ],
+     "do": [
+      {
+       "choice": [
+        {
+         "say": "Yes",
+         "do": [
+          {
+           "take": [
+            "torch"
+           ]
+          },
+          {
+           "say": [
+            "A dry shelf above the water. Someone hid a purse up here."
+           ],
+           "who": "rowan",
+           "mood": "calm"
+          },
+          {
+           "give": [],
+           "gold": 12
+          },
+          {
+           "set-flag": "found-cat-alcove-flooded"
+          }
+         ]
+        },
+        {
+         "say": "No"
+        }
+       ],
+       "ask": "Light a torch?",
+       "who": "rowan",
+       "mood": "calm"
+      }
+     ]
+    },
+    {
+     "when": [
+      "left-for-thornwood",
+      "chapter-1",
+      "not:found-cat-alcove-flooded"
+     ],
+     "do": [
+      {
+       "say": [
+        "Black as pitch in there. The lamp doesn't reach."
+       ],
+       "who": "rowan",
+       "mood": "calm"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cat-alcove-vaults",
+   "at": "catacombs#alcove-vaults",
+   "show": "left-for-thornwood",
+   "says": [
+    {
+     "when": [
+      "left-for-thornwood",
+      "chapter-1",
+      "not:found-cat-alcove-vaults",
+      "has:lantern-hooded"
+     ],
+     "do": [
+      {
+       "choice": [
+        {
+         "say": "Yes",
+         "do": [
+          {
+           "say": [
+            "Old wine jars, and a potion behind them. Still sealed."
+           ],
+           "who": "rowan",
+           "mood": "calm"
+          },
+          {
+           "give": [
+            "potion-of-healing"
+           ]
+          },
+          {
+           "set-flag": "found-cat-alcove-vaults"
+          }
+         ]
+        },
+        {
+         "say": "No"
+        }
+       ],
+       "ask": "Shine the lantern in?",
+       "who": "rowan",
+       "mood": "calm"
+      }
+     ]
+    },
+    {
+     "when": [
+      "left-for-thornwood",
+      "chapter-1",
+      "not:found-cat-alcove-vaults",
+      "has:torch"
+     ],
+     "do": [
+      {
+       "choice": [
+        {
+         "say": "Yes",
+         "do": [
+          {
+           "take": [
+            "torch"
+           ]
+          },
+          {
+           "say": [
+            "Old wine jars, and a potion behind them. Still sealed."
+           ],
+           "who": "rowan",
+           "mood": "calm"
+          },
+          {
+           "give": [
+            "potion-of-healing"
+           ]
+          },
+          {
+           "set-flag": "found-cat-alcove-vaults"
+          }
+         ]
+        },
+        {
+         "say": "No"
+        }
+       ],
+       "ask": "Light a torch and look in?",
+       "who": "rowan",
+       "mood": "calm"
+      }
+     ]
+    },
+    {
+     "when": [
+      "left-for-thornwood",
+      "chapter-1",
+      "not:found-cat-alcove-vaults"
+     ],
+     "do": [
+      {
+       "say": [
+        "This one goes back further than the others. I can't see the end."
+       ],
+       "who": "rowan",
+       "mood": "calm"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cat-alcove-ossuary",
+   "at": "catacombs#alcove-ossuary",
+   "show": "left-for-thornwood",
+   "says": [
+    {
+     "when": [
+      "left-for-thornwood",
+      "chapter-1",
+      "not:found-cat-alcove-ossuary",
+      "has:lantern-hooded"
+     ],
+     "do": [
+      {
+       "choice": [
+        {
+         "say": "Yes",
+         "do": [
+          {
+           "say": [
+            "Someone's hiding place. A purse, and a good candle nobody lit."
+           ],
+           "who": "rowan",
+           "mood": "calm"
+          },
+          {
+           "give": [
+            "votive-candle"
+           ],
+           "gold": 15
+          },
+          {
+           "set-flag": "found-cat-alcove-ossuary"
+          }
+         ]
+        },
+        {
+         "say": "No"
+        }
+       ],
+       "ask": "Hold the lantern to the gap?",
+       "who": "rowan",
+       "mood": "calm"
+      }
+     ]
+    },
+    {
+     "when": [
+      "left-for-thornwood",
+      "chapter-1",
+      "not:found-cat-alcove-ossuary",
+      "has:torch"
+     ],
+     "do": [
+      {
+       "choice": [
+        {
+         "say": "Yes",
+         "do": [
+          {
+           "take": [
+            "torch"
+           ]
+          },
+          {
+           "say": [
+            "Someone's hiding place. A purse, and a good candle nobody lit."
+           ],
+           "who": "rowan",
+           "mood": "calm"
+          },
+          {
+           "give": [
+            "votive-candle"
+           ],
+           "gold": 15
+          },
+          {
+           "set-flag": "found-cat-alcove-ossuary"
+          }
+         ]
+        },
+        {
+         "say": "No"
+        }
+       ],
+       "ask": "Light a torch and reach in?",
+       "who": "rowan",
+       "mood": "calm"
+      }
+     ]
+    },
+    {
+     "when": [
+      "left-for-thornwood",
+      "chapter-1",
+      "not:found-cat-alcove-ossuary"
+     ],
+     "do": [
+      {
+       "say": [
+        "A gap in the bones. Nothing but dark behind it."
+       ],
+       "who": "rowan",
+       "mood": "calm"
+      }
+     ]
+    }
+   ]
+  },
+  {
    "id": "bell-dead-1",
    "at": "crypt-f2#dead-1",
    "sprite": "foes:kneeling-dead",
@@ -2077,6 +2461,38 @@
     "stage:the-restless-crypt:4"
    ],
    "says": []
+  },
+  {
+   "id": "sunk-coffin",
+   "at": "sunken-room#coffin",
+   "show": "left-for-thornwood",
+   "says": [
+    {
+     "when": [
+      "left-for-thornwood",
+      "chapter-1",
+      "not:found-sunk-coffin"
+     ],
+     "do": [
+      {
+       "say": [
+        "Thornreach coins, gone black. Somebody was buried with their fare."
+       ],
+       "who": "rowan",
+       "mood": "calm"
+      },
+      {
+       "give": [
+        "thornreach-penny"
+       ],
+       "gold": 20
+      },
+      {
+       "set-flag": "found-sunk-coffin"
+      }
+     ]
+    }
+   ]
   },
   {
    "id": "lodge-shelf",
@@ -3216,6 +3632,35 @@
    ]
   },
   {
+   "id": "ch1-hale-lamp-back",
+   "on": "reach",
+   "map": "thornwood",
+   "near": "crypt-step",
+   "within": 1,
+   "when": [
+    "left-for-thornwood",
+    "tobin-at-bell",
+    "has:hales-lamp"
+   ],
+   "once": true,
+   "approach": "hale",
+   "then": "thornwood#hale-out",
+   "do": [
+    {
+     "say": [
+      "Can I have my lamp? The lodge is dark without it."
+     ],
+     "who": "hale",
+     "mood": "calm"
+    },
+    {
+     "take": [
+      "hales-lamp"
+     ]
+    }
+   ]
+  },
+  {
    "id": "tw-risen-1-sees",
    "on": "reach",
    "map": "thornwood",
@@ -3409,6 +3854,29 @@
    "once": true,
    "approach": "cat-dead-hall-2",
    "do": []
+  },
+  {
+   "id": "sunk-enter",
+   "on": "enter",
+   "map": "sunken-room",
+   "from": "catacombs",
+   "when": [
+    "left-for-thornwood",
+    "chapter-1"
+   ],
+   "once": true,
+   "do": [
+    {
+     "fade": "in"
+    },
+    {
+     "say": [
+      "Graves under the graves. Nobody's been down here in a long time."
+     ],
+     "who": "rowan",
+     "mood": "calm"
+    }
+   ]
   }
  ],
  "quests": {
@@ -3598,6 +4066,11 @@
    "when": "left-for-thornwood",
    "map": "crypt-f2",
    "overlay": "crypt"
+  },
+  {
+   "when": "left-for-thornwood",
+   "map": "sunken-room",
+   "overlay": "crypt"
   }
  ],
  "sounds": [
@@ -3651,6 +4124,19 @@
    "music": "virtutes-instrumenti"
   },
   {
+   "map": "sunken-room",
+   "when": [
+    "left-for-thornwood",
+    "not:dead-laid"
+   ],
+   "music": "ghost-processional"
+  },
+  {
+   "when": "left-for-thornwood",
+   "map": "sunken-room",
+   "music": "virtutes-instrumenti"
+  },
+  {
    "when": "left-for-thornwood",
    "map": "crypt-f2",
    "music": "none"
@@ -3667,7 +4153,47 @@
    "help": "Please, help us!"
   }
  },
- "patches": [],
+ "patches": [
+  {
+   "map": "catacombs",
+   "id": "alcove-flooded-lit",
+   "image": "assets/patches/catacombs-alcove-flooded.png",
+   "at": [
+    63,
+    235
+   ],
+   "when": [
+    "left-for-thornwood",
+    "found-cat-alcove-flooded"
+   ]
+  },
+  {
+   "map": "catacombs",
+   "id": "alcove-vaults-lit",
+   "image": "assets/patches/catacombs-alcove-vaults.png",
+   "at": [
+    58,
+    454
+   ],
+   "when": [
+    "left-for-thornwood",
+    "found-cat-alcove-vaults"
+   ]
+  },
+  {
+   "map": "catacombs",
+   "id": "alcove-ossuary-lit",
+   "image": "assets/patches/catacombs-alcove-ossuary.png",
+   "at": [
+    447,
+    30
+   ],
+   "when": [
+    "left-for-thornwood",
+    "found-cat-alcove-ossuary"
+   ]
+  }
+ ],
  "encounters": [
   {
    "map": "catacombs",

@@ -202,6 +202,14 @@ The stash (spot `stash`): gold and a healing draught, given once (D2); Rowan's l
 4. *A little bottle in a bony fist.*
 5. *Coins in the mud, as if someone dropped them running.*
 
+**The rope and the dark places** (checklist I8, the author 13 Dec: "Build all three before your play"): optional finds for what Mabel sells; the story's way never needs them.
+- The shaft in the collapsed wing (spot `shaft`): without a rope, *Too far down to jump. Something shines at the bottom.* With the rope, *Tie the rope and climb down?* [Yes] [No]; Yes: the sunken room (map `sunken-room`). The rope stays in the bag.
+- The sunken room, on the first step down: *Graves under the graves. Nobody's been down here in a long time.* The coffin (spot `coffin`): *Thornreach coins, gone black. Somebody was buried with their fare.* (20 gold and a Thornreach Penny.) Walking up into the rope climbs back.
+- Three dark alcoves the lamp does not reach, painted black; with the hooded lantern Rowan's question for it (never used up), else with a torch his question for that (one torch burns away); found, the alcove shows lit.
+  1. The flooded wing's arch (`alcove-flooded`): *Black as pitch in there. The lamp doesn't reach.* *Light a torch?* / *Hold the lantern up to it?* Then *A dry shelf above the water. Someone hid a purse up here.* (12 gold)
+  2. The vaults' niche (`alcove-vaults`): *This one goes back further than the others. I can't see the end.* *Light a torch and look in?* / *Shine the lantern in?* Then *Old wine jars, and a potion behind them. Still sealed.* (a potion of healing)
+  3. The ossuary's gap (`alcove-ossuary`): *A gap in the bones. Nothing but dark behind it.* *Light a torch and reach in?* / *Hold the lantern to the gap?* Then *Someone's hiding place. A purse, and a good candle nobody lit.* (15 gold and a votive candle)
+
 **The Captain's key (hall 3).** An Ash Shade stands before the Captain's tomb (spot `shade-n`, picture `foes:ash-shade`), visible,
 until beaten. Before the fight: *The air round that shadow is colder than the stone.* Battle: **Ash Shade**.
 The Captain's tomb (spot `captains-tomb`): *A captain's tomb, the lid ajar. A key on a chain round the bones' neck. Sorry, Captain.*
@@ -257,6 +265,7 @@ Rowan shows him the token.
 Hale (once): **Hale:** You were down there the whole time with him? I'm never climbing a tree again. Well. Not this week.
 
 After this, at Thornwood: Tobin back in his lodge, Hale outside the graveyard wall.
+- **Hale's lamp back** (as Rowan comes up out of the crypt with the lamp still in his bag; checklist I8, the author 13 Dec: the hooded lantern is the light that lasts): Hale comes to him. **Hale:** Can I have my lamp? The lodge is dark without it. (Hale's lamp leaves the bag.)
 - **Brother Tobin** (any time after): **Brother Tobin:** Come back for the Night of Ash, Rowan. You can hold the rope.
 - **Hale** (any time after): **Hale:** I filled in three graves this morning. They stayed filled. Best day's work I've ever done.
 

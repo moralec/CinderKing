@@ -156,3 +156,39 @@ foe's own line before the fight (the acolytes are living people).*
 - sees: 3
 - mood: worried
 > Two of them. Whatever's in there, they're guarding it.
+
+*The rope and the dark places (checklist I8, the author 13 Dec: "Build all three before your play"; page 52g9NJRW4wY7kXiNNv1akz):
+what Mabel sells has a use down here, each for an optional find; the story's way never needs them. `- climb:` with `- needs:` and
+`- to:` a rope down; `- dark:` with `- torch:` and `- lantern:` a find the lamp cannot reach (tools/story/emit_engine.py).*
+
+## shaft
+
+- climb: Tie the rope and climb down?
+- needs: rope-hempen-50-feet
+- to: sunken-room#foot
+- dark: Too far down to jump. Something shines at the bottom.
+
+## alcove-flooded
+
+- dark: Black as pitch in there. The lamp doesn't reach.
+- torch: Light a torch?
+- lantern: Hold the lantern up to it?
+- gold: 12
+> A dry shelf above the water. Someone hid a purse up here.
+
+## alcove-vaults
+
+- dark: This one goes back further than the others. I can't see the end.
+- torch: Light a torch and look in?
+- lantern: Shine the lantern in?
+- items: potion-of-healing
+> Old wine jars, and a potion behind them. Still sealed.
+
+## alcove-ossuary
+
+- dark: A gap in the bones. Nothing but dark behind it.
+- torch: Light a torch and reach in?
+- lantern: Hold the lantern to the gap?
+- gold: 15
+- items: votive-candle
+> Someone's hiding place. A purse, and a good candle nobody lit.

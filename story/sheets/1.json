@@ -496,6 +496,70 @@
     {
      "quote": "Locked. A captain's lock, the plaque says.",
      "why": "placed in data/texts.json shut (catacombs.tmj's iron-gate block: its own shut line)"
+    },
+    {
+     "quote": "Too far down to jump. Something shines at the bottom.",
+     "why": "placed by the setup's draft story/drafts/CH1-CATACOMBS.md (the rope and the dark places, 13 Dec)"
+    },
+    {
+     "quote": "Tie the rope and climb down?",
+     "why": "placed by the setup's draft story/drafts/CH1-CATACOMBS.md (the rope and the dark places, 13 Dec)"
+    },
+    {
+     "quote": "Black as pitch in there. The lamp doesn't reach.",
+     "why": "placed by the setup's draft story/drafts/CH1-CATACOMBS.md (the rope and the dark places, 13 Dec)"
+    },
+    {
+     "quote": "Light a torch?",
+     "why": "placed by the setup's draft story/drafts/CH1-CATACOMBS.md (the rope and the dark places, 13 Dec)"
+    },
+    {
+     "quote": "Hold the lantern up to it?",
+     "why": "placed by the setup's draft story/drafts/CH1-CATACOMBS.md (the rope and the dark places, 13 Dec)"
+    },
+    {
+     "quote": "A dry shelf above the water. Someone hid a purse up here.",
+     "why": "placed by the setup's draft story/drafts/CH1-CATACOMBS.md (the rope and the dark places, 13 Dec)"
+    },
+    {
+     "quote": "This one goes back further than the others. I can't see the end.",
+     "why": "placed by the setup's draft story/drafts/CH1-CATACOMBS.md (the rope and the dark places, 13 Dec)"
+    },
+    {
+     "quote": "Light a torch and look in?",
+     "why": "placed by the setup's draft story/drafts/CH1-CATACOMBS.md (the rope and the dark places, 13 Dec)"
+    },
+    {
+     "quote": "Shine the lantern in?",
+     "why": "placed by the setup's draft story/drafts/CH1-CATACOMBS.md (the rope and the dark places, 13 Dec)"
+    },
+    {
+     "quote": "Old wine jars, and a potion behind them. Still sealed.",
+     "why": "placed by the setup's draft story/drafts/CH1-CATACOMBS.md (the rope and the dark places, 13 Dec)"
+    },
+    {
+     "quote": "A gap in the bones. Nothing but dark behind it.",
+     "why": "placed by the setup's draft story/drafts/CH1-CATACOMBS.md (the rope and the dark places, 13 Dec)"
+    },
+    {
+     "quote": "Light a torch and reach in?",
+     "why": "placed by the setup's draft story/drafts/CH1-CATACOMBS.md (the rope and the dark places, 13 Dec)"
+    },
+    {
+     "quote": "Hold the lantern to the gap?",
+     "why": "placed by the setup's draft story/drafts/CH1-CATACOMBS.md (the rope and the dark places, 13 Dec)"
+    },
+    {
+     "quote": "Someone's hiding place. A purse, and a good candle nobody lit.",
+     "why": "placed by the setup's draft story/drafts/CH1-CATACOMBS.md (the rope and the dark places, 13 Dec)"
+    },
+    {
+     "quote": "Graves under the graves. Nobody's been down here in a long time.",
+     "why": "placed by the setup's draft story/drafts/CH1-SUNKEN.md (the sunken room, 13 Dec)"
+    },
+    {
+     "quote": "Thornreach coins, gone black. Somebody was buried with their fare.",
+     "why": "placed by the setup's draft story/drafts/CH1-SUNKEN.md (the sunken room, 13 Dec)"
     }
    ],
    "quests": {
@@ -713,7 +777,12 @@
    "file": "story/drafts/CH1-LOOKS.md",
    "at": {},
    "shelves": {
-    "lodge-shelf": ["tobin-lodge#shelf", ["book-rites-of-the-night-of-ash"]]
+    "lodge-shelf": [
+     "tobin-lodge#shelf",
+     [
+      "book-rites-of-the-night-of-ash"
+     ]
+    ]
    }
   },
   "title": "The Restless Crypt",
@@ -1140,10 +1209,70 @@
      }
     ],
     "fight": "gravecaller"
+   },
+   {
+    "//": "Hale's lamp back (checklist I8, the author 13 Dec: the hooded lantern is a light that lasts, and Hale takes his lamp back at the chapter's end; page 52g9NJRW4wY7kXiNNv1akz): as Rowan comes up out of the crypt with the bell quiet, Hale comes to him for it",
+    "id": "ch1-hale-lamp-back",
+    "on": "reach",
+    "map": "thornwood",
+    "near": "crypt-step",
+    "within": 1,
+    "when": [
+     "tobin-at-bell",
+     "has:hales-lamp"
+    ],
+    "once": true,
+    "approach": "hale",
+    "then": "thornwood#hale-out",
+    "do": [
+     {
+      "say": [
+       "Can I have my lamp? The lodge is dark without it."
+      ],
+      "who": "hale",
+      "mood": "calm"
+     },
+     {
+      "take": [
+       "hales-lamp"
+      ]
+     }
+    ]
    }
   ],
   "scenes": {},
-  "patches": [],
+  "patches": [
+   {
+    "map": "catacombs",
+    "id": "alcove-flooded-lit",
+    "image": "assets/patches/catacombs-alcove-flooded.png",
+    "at": [
+     63,
+     235
+    ],
+    "when": "found-cat-alcove-flooded"
+   },
+   {
+    "map": "catacombs",
+    "id": "alcove-vaults-lit",
+    "image": "assets/patches/catacombs-alcove-vaults.png",
+    "at": [
+     58,
+     454
+    ],
+    "when": "found-cat-alcove-vaults"
+   },
+   {
+    "map": "catacombs",
+    "id": "alcove-ossuary-lit",
+    "image": "assets/patches/catacombs-alcove-ossuary.png",
+    "at": [
+     447,
+     30
+    ],
+    "when": "found-cat-alcove-ossuary"
+   }
+  ],
   "lights": [
    {
     "map": "crypt-f1",
@@ -1155,6 +1284,10 @@
    },
    {
     "map": "crypt-f2",
+    "overlay": "crypt"
+   },
+   {
+    "map": "sunken-room",
     "overlay": "crypt"
    }
   ],
@@ -1204,6 +1337,15 @@
     "music": "virtutes-instrumenti"
    },
    {
+    "map": "sunken-room",
+    "when": "not:dead-laid",
+    "place": "dark"
+   },
+   {
+    "map": "sunken-room",
+    "music": "virtutes-instrumenti"
+   },
+   {
     "map": "crypt-f2",
     "music": "none"
    }
@@ -1237,6 +1379,13 @@
     "while": "stage:the-restless-crypt:4",
     "backdrop": "crypt",
     "id_prefix": "bell-"
+   },
+   {
+    "file": "story/drafts/CH1-SUNKEN.md",
+    "map": "sunken-room",
+    "while": "chapter-1",
+    "backdrop": "crypt",
+    "id_prefix": "sunk-"
    }
   ],
   "shrine": {

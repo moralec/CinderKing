@@ -833,6 +833,39 @@ class Emitter:
                 # a shrine (Chapter 1, 5 Dec: Mother Hesk's in the Catacombs): Rowan's look the first time, then healed on every visit
                 th = {"id": tid, "at": at, "says": [{"when": while_, "do": say + [{"heal": sec["heal"]}]}]}
                 self.became(0, f"the object {tid} at {at}: heals ({sec['heal']}) while {while_}")
+            elif sec.get("climb"):
+                # a rope down (checklist I8, the author 13 Dec: "Build all three"): with `- needs:` in the bag Rowan's question
+                # `- climb:`, and Yes takes him to `- to:` (map#spot) behind a fade; without it his `- dark:` line. Used, not used up.
+                need = sec.get("needs")
+                ask = {"choice": [{"say": "Yes", "do": [{"fade": "out"}, {"travel": sec["to"], "facing": sec.get("facing", "down")},
+                                                        {"fade": "in"}]}, {"say": "No"}],
+                       "ask": sec["climb"], "who": self.hero, "mood": mood}
+                self.new.append((f"things.{tid}.ask", sec["climb"]))
+                says = [{"when": [while_] + (["has:" + need] if need else []), "do": [ask]}]
+                if need and sec.get("dark"):
+                    self.new.append((f"things.{tid}.dark", sec["dark"]))
+                    says.append({"when": while_, "do": [{"say": [sec["dark"]], "who": self.hero, "mood": mood}]})
+                th = {"id": tid, "at": at, "says": says}
+                self.became(0, f"the object {tid} at {at}: climbs to {sec['to']}" + (f" with {need}" if need else ""))
+            elif (sec.get("gold") or sec.get("items")) and sec.get("dark"):
+                # a find in the dark (checklist I8, 13 Dec): `- dark:` Rowan's line while he has no light; with the hooded lantern
+                # (`- lantern:` his question) the find, the lantern never used up; else with a torch (`- torch:` his question) the
+                # find, and one torch burns away. Found, `found-<id>` (the lit picture is a patch shown while it).
+                got, items = "found-" + tid, sec.get("items", "").split()
+                give = {"give": items}
+                if sec.get("gold"):
+                    give["gold"] = int(sec["gold"])
+                find = [{"say": look, "who": self.hero, "mood": mood}, give, {"set-flag": got}]
+                self.new += [(f"things.{tid}.dark", sec["dark"]), (f"things.{tid}.torch", sec["torch"]),
+                             (f"things.{tid}.lantern", sec["lantern"])]
+                lit = lambda q, first: {"choice": [{"say": "Yes", "do": first + find}, {"say": "No"}], "ask": q, "who": self.hero,
+                                        "mood": mood}
+                th = {"id": tid, "at": at, "says": [
+                    {"when": [while_, "not:" + got, "has:lantern-hooded"], "do": [lit(sec["lantern"], [])]},
+                    {"when": [while_, "not:" + got, "has:torch"], "do": [lit(sec["torch"], [{"take": ["torch"]}])]},
+                    {"when": [while_, "not:" + got], "do": [{"say": [sec["dark"]], "who": self.hero, "mood": mood}]}]}
+                self.became(0, f"the object {tid} at {at}: a find in the dark ({sec.get('gold', 0)} gold, {', '.join(items) or 'no items'}),"
+                               f" with the lantern or a torch")
             elif sec.get("gold") or sec.get("items"):
                 # a find (Chapter 1, 5 Dec: loot where the dead fell): Rowan's look, then the gold and items, once
                 got, items = "found-" + tid, sec.get("items", "").split()

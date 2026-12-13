@@ -2,6 +2,8 @@
 // Draws the hero, the people and the things. Never decides what anyone says or steps.
 // Uses only engine.map, engine.screen, engine.draw, engine.content.cast, engine.config.TILE.
 
+import { zonesAt } from '../core/tiled.js';
+
 export function createActors(engine) {
   const cast = engine.content.cast;
   const TILE = engine.config.TILE;
@@ -63,6 +65,23 @@ export function createActors(engine) {
     };
   }
 
+  // Tall grass (game.json tall_grass, 12 Dec; Pokémon's tall grass): while the hero's feet are in one of its zones, the bottom of
+  // his sprite is cut off and the grass painted on the ground shows where his legs would be. A fixed over layer cannot do it: grass
+  // over one square's legs would cover the head of the hero standing in the square below.
+  const tall = (engine.content.game || {}).tall_grass || null;
+  let cropped = false;
+  function grassAt(x, y) {
+    if (!tall) return false;
+    const m = engine.map.current && engine.map.current();
+    if (!m || !m.zones) return false;
+    return zonesAt(m, x, y).some((z) => tall.zones.includes(z));
+  }
+  function legsIn(sprite, on) {
+    if (on === cropped) return;
+    cropped = on;
+    sprite.crop(0, 0, frame.w, on ? frame.feet - tall.hide : frame.h);
+  }
+
   // Reposition all sprites and things on screen
   function repositionAll() {
     for (const [id, p] of people) {
@@ -112,6 +131,7 @@ export function createActors(engine) {
     }
 
     people.set(who, { x, y, facing, pose, sprite, ox: 0, oy: 0 });
+    if (who === heroId) { cropped = false; if (grassAt(x, y)) legsIn(sprite, true); }
 
     // When the hero is put or moves, look at his tile centre then reposition all
     if (who === heroId) {
@@ -204,6 +224,8 @@ export function createActors(engine) {
     const drawAt = (k) => {
       const back = Math.round(k * TILE) - TILE;
       p.ox = ux * back; p.oy = uy * back;
+      // his feet count as in the square he is mostly on: the one he left until half way, then the new one
+      if (who === heroId && tall) legsIn(p.sprite, grassAt(k < 0.5 ? p.x - ux : p.x, k < 0.5 ? p.y - uy : p.y));
       if (who === heroId) {
         engine.map.lookAt(p.x * TILE + TILE / 2 + p.ox, p.y * TILE + TILE / 2 + p.oy);
         repositionAll();
@@ -362,6 +384,7 @@ export function createActors(engine) {
       const standingFrame = getStandingFrame(p.facing);
       p.sprite = engine.draw.sprite('actors', getSheetKey(heroId), standingFrame, pos.x, pos.y);
       p.sprite.depth(pos.depth);
+      cropped = false; if (grassAt(p.x, p.y)) legsIn(p.sprite, true);
     }
   }
 

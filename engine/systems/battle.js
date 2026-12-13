@@ -490,6 +490,12 @@ export function createBattle(engine) {
     if (tune && AU) AU.music(tune);
     const result = await engine.arena.open({ foeId, foe, hero: heroNums, dice, boss: !!opts.boss, backdrop: opts.backdrop });
     arenaView = engine.arena.view();
+    // the fight could not open (systems/arena.js open(), its safety net, 12 Dec): nothing was fought; back to the map as after a run
+    if (!arenaView) {
+      resultValue = result; activeFlag = false; winNow = null;
+      if (tune && AU) AU.music(before);
+      return finish(engine, result, null);
+    }
     resultValue = result;
     toldLines = arenaView.log;
     lastRoll = arenaView.lastRoll;

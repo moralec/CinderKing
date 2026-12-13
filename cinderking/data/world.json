@@ -177,7 +177,8 @@
     "hale-hut": "hut",
     "crypt-f1": "crypt",
     "catacombs": "self",
-    "crypt-f2": "self"
+    "crypt-f2": "self",
+    "sunken-room": "self"
    }
   },
   "mistral-downs": {

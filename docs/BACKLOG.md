@@ -62,15 +62,13 @@ recipe is a script now: art/characters/nbpeople.py.
 - 7 Dec #9: simpler arena backgrounds ("and 9 also").
 
 ## 6. Housekeeping (no input needed)
-- **Rowan's legs in tall grass** (Thornwood's grass, 12 Dec): a static over layer cannot hide them (grass over one cell's legs covers the head of Rowan standing in the cell below); needs the engine to clip his sprite while he stands in grass. Engine change: ask first.
-- **The arena's foe header: a long name runs into the HP** (seen 12 Dec in the play test: "Thornreach Dead" and "13/13" overprint). Engine (systems/arena.js header): shrink or cut the name to fit; needs the author's OK as an engine change.
-- **Fewer random fights in Thornwood means less XP on the way** (12 Dec, the cut to two meadows): the play test reached the Catacombs at level 2 (xp 421) instead of level 3 before. Check the XP road (checklist L1, L7) and whether the Catacombs still suit level 2.
+- **Fewer random fights in Thornwood means less XP on the way** (12 Dec, the cut to two meadows; 12 Dec later: three more grass patches by the lodge and the stream, the play test grinds to level 3 in 53-60 walks; the author plays to judge): the play test reached the Catacombs at level 2 (xp 421) instead of level 3 before. Check the XP road (checklist L1, L7) and whether the Catacombs still suit level 2.
 
 - Clear the stale tests (old battle screen r31/33/34/35/37, data.placed, r54 Fenn tune, r15 door counts, older card tests) and
   look at r37's page error ("reading 'id'").
 - ~~CREDITS.md still lists Phaser and the old art packs~~ cleaned up 11 Dec (approved).
 - ~~A sitting picture for Hollis~~ dropped by the author 11 Dec ("lets not do either"; checklist P B3/E3).
-- Rowan's head overlaps the work table in the beekeeper's cottage: correct drawing order (he stands in front); options on https://claude.ai/artifact/DFEeWWS7TSzAKhGYJEhaNT, waiting for the author (12 Dec).
+- Rowan's head overlaps the work table in the beekeeper's cottage: the author, 13 Dec, chose A (leave it; the drawing order is right). Closed.
 
 - Fixed 11 Dec: data.placed and data.reachable (and reach_check.py) now allow a keeper on the closed square behind a counter and
   skip picture-only things (Orwyn's shield on its hook); both pass.

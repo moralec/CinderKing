@@ -798,6 +798,30 @@
     "sheet": "Chapter 1 sheet: the setup's cellar, thing cat-dead-hall-2"
    },
    "what": "Rowan's first look at cat-dead-hall-2 (Chapter 1)"
+  },
+  "found-cat-alcove-flooded": {
+   "set_by": {
+    "sheet": "Chapter 1 sheet: the setup's cellar, thing cat-alcove-flooded"
+   },
+   "what": "the find has been taken: cat-alcove-flooded, lit with a torch or the lantern (Chapter 1; its lit picture shows while it)"
+  },
+  "found-cat-alcove-vaults": {
+   "set_by": {
+    "sheet": "Chapter 1 sheet: the setup's cellar, thing cat-alcove-vaults"
+   },
+   "what": "the find has been taken: cat-alcove-vaults, lit with a torch or the lantern (Chapter 1; its lit picture shows while it)"
+  },
+  "found-cat-alcove-ossuary": {
+   "set_by": {
+    "sheet": "Chapter 1 sheet: the setup's cellar, thing cat-alcove-ossuary"
+   },
+   "what": "the find has been taken: cat-alcove-ossuary, lit with a torch or the lantern (Chapter 1; its lit picture shows while it)"
+  },
+  "found-sunk-coffin": {
+   "set_by": {
+    "sheet": "Chapter 1 sheet: the setup's cellar, thing sunk-coffin"
+   },
+   "what": "the find has been taken: sunk-coffin, in the sunken room the rope leads down to (Chapter 1)"
   }
  }
 }

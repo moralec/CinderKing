@@ -158,8 +158,22 @@ export function createArena(engine) {
     return (a.foe.x < a.hero.x ? 'left' : 'right') !== heroFrames.faces;
   }
 
+  // A safety net (12 Dec; the cause found by a code review, the author: "All approved"): if the fight cannot be drawn after the black
+  // bars have closed (a picture that will not load, say), the bars came off nowhere and the screen stayed shut. Now what was drawn is
+  // taken away, the bars open, and the fight ends as if Rowan had run: he is back on the map. The error is still logged.
+  let opening = null;
   async function open(spec) {
     if (a) throw new Error('an arena fight is already open');
+    try { return await openFight(spec); }
+    catch (e) {
+      console.error('the fight could not open:', e);
+      if (opening) { opening.shut(0); opening = null; }
+      close();
+      return 'fled';
+    }
+  }
+
+  async function openFight(spec) {
     const built = arenaInput(content, spec, engine.state && engine.state.hero);
     a = newArena(built.input);
     frames = built.frames; heroFrames = built.heroFrames; shape = built.lunge; recoil = 0; log = []; lastRoll = null;
@@ -170,6 +184,7 @@ export function createArena(engine) {
     // addendum D: the warning before the fight (layouts.arena.intro): its sound, the screen flashing white, black bars closing
     // from the top and the bottom; the fight is drawn behind them, and they open on it before the first step
     const curtain = L.intro ? await introClose() : null;
+    opening = curtain;
     const layer = L.layer;
     await engine.screen.loadImage(built.picture, built.picture);
     h.picture = engine.draw.image(layer, built.picture, PIC[0], PIC[1]);
@@ -207,7 +222,13 @@ export function createArena(engine) {
     }
     if (PN.foe) {
       h.foePanel = parts.panel(engine, PN.foe.panel, { layer });
-      h.foeName = parts.label(engine, PN.foe.name, foeName, { layer, ink: L.inks.text });
+      // a long name is cut, ending in ".", before the HP numbers (12 Dec: "Thornreach Dead" ran into "13/13"; the author: "All approved")
+      let fitName = foeName;
+      if (PN.foe.hp) {
+        const room = PN.foe.hp[0] - engine.text.width(`${a.foe.maxHp}/${a.foe.maxHp}`) - 4 - PN.foe.name[0];
+        if (engine.text.width(fitName) > room) { while (fitName.length > 1 && engine.text.width(fitName + '.') > room) fitName = fitName.slice(0, -1).trimEnd(); fitName += '.'; }
+      }
+      h.foeName = parts.label(engine, PN.foe.name, fitName, { layer, ink: L.inks.text });
       // play notes 9 Dec #8: the foe's HP numbers too, when panels.foe.hp is given
       if (PN.foe.hp) h.foeHp = parts.label(engine, PN.foe.hp, `${a.foe.hp}/${a.foe.maxHp}`, { layer, right: true, ink: L.inks.text });
     }
@@ -218,6 +239,7 @@ export function createArena(engine) {
     // addendum D: the die's picture, when the game has one
     if (L.roll && L.roll.picture) await engine.screen.loadSheet(L.roll.picture.sheet, L.roll.picture.sheet, ...L.roll.picture.size);
     if (curtain) await introOpen(curtain);
+    opening = null;
     // named 'battle', as the menu battle's mode is, so what looks for that name keeps working
     h.mode = { name: 'battle', press(action) {
       if (menu) return menuKey(action);
