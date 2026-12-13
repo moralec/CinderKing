@@ -18,14 +18,16 @@ export function createTriggers(engine) {
       const state = engine.state;
       const matches = triggersFor(pack, kind, detail, state);
       for (const trigger of matches) {
+        let script = trigger.do;
+        // a person who comes to the hero (`approach`, docs/designs/npc-approach/DESIGN.md): the walk plays it after the script. It is
+        // used up when it plays, with the person there (drain), not here (engine audit B3, 13 Dec: two foes in sight queued on one
+        // step, the first fight lost, Rowan home: the second found nobody and was spent for good). Queued once at a time.
+        if (trigger.approach) {
+          if (!queue.some((q) => q && q.approach && q.approach.id === trigger.id)) queue.push({ script: script || [], approach: trigger });
+          continue;
+        }
         if (trigger.once) {
           markUsed(state, trigger.id);
-        }
-        let script = trigger.do;
-        // a person who comes to the hero (`approach`, docs/designs/npc-approach/DESIGN.md): the walk plays it after the script
-        if (trigger.approach) {
-          queue.push({ script: script || [], approach: trigger });
-          continue;
         }
         if (!script) {
           script = pack.scenes[trigger.run];
@@ -48,6 +50,9 @@ export function createTriggers(engine) {
           while (queue.length > 0) {
             const item = queue.shift();
             if (item && item.approach) {
+              // not on this map now (he woke at home after the first one's fight): kept for when he meets them
+              if (!engine.actors.where(item.approach.approach)) continue;
+              if (item.approach.once) markUsed(engine.state, item.approach.id);
               if (item.script.length) await engine.runner.run(item.script);
               await engine.walk.approach(item.approach);
             } else {

@@ -161,12 +161,18 @@ Review tests are numbered from r60 up, in round order. Use the next free number.
       fight begun at 3,13), **passes**. r17, r19, r21, r53, r59, r64 PASS; data-check good; suite ui+story 29 pass, 0 fail.
       Noticed, not fixed here: the hook's winBattle during a fight's intro leaves the fight open (the test waits for the intro);
       battle.arena stays in the hook after a fight (read battle.active).
-- [ ] **B3 A foe in sight that never came is not used up.** systems/triggers.js ~21-23 marks a `once` trigger used when it is
+- [x] **B3 A foe in sight that never came is not used up.** systems/triggers.js ~21-23 marks a `once` trigger used when it is
       queued; approach (walk.js ~185) returns early if the person is not there. Two foes in sight queued on one step, the first
       wins: Rowan wakes at home, the second finds nobody and is lost for good (Chapter 1 has 13 such triggers, within 3). Also
       walkBeside (~189) has no try/catch: no path beside Rowan -> "no path" thrown through drain, afterScript and press; the trigger
       used, refresh/HUD/fade-in skipped; on an `enter` approach (approach-maren) the screen stays black. Fix: mark approach triggers
       used when they play; no path -> the talk or fight plays from where they stand. Tests for both.
+      *Done 13 Dec (the B3 commit after 5e4aba5).* triggers.js fire: approach triggers are no longer marked used when queued and are
+      not queued twice; drain: one whose person is not on this map is skipped (kept), else marked used (if `once`) and played.
+      walk.approach: walkBeside in try/catch (console.warn), the talk plays where they stand. Test r66 (real game): (b) approach-maren
+      on entering the cottage with walkBeside made to throw "no path"; (a) r59's two acolytes, the first fight lost. **Failed on the
+      old code** (4 checks: no talk, enter threw "no path", both cat-aco-*-sees used, the second never queued again), **passes**.
+      r4, r17, r20, r21, r47, r53, r59, r64, r65 PASS; data-check good; suite ui+story 29 pass, 0 fail.
 - [ ] **B4 A fight inside a fight's win or lose branch** deadlocks: main.js ~226-232 `if (!inner) inner = createRunner(...);
       await inner.run(branch);` and runner.js ~95-106 queues when running. Latent (no content does it yet). Give the runner a way
       to run steps in place (runner.sub / runInPlace) and use it. Test with a two-phase battle script.

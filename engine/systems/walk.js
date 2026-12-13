@@ -186,7 +186,13 @@ export function createWalk(engine) {
     if (engine.fx.isBlack() && !engine.runner.running()) await engine.fx.fade('in');
     if (engine.people) await engine.people.settle(who);
     if (engine.emote) await engine.emote.show(who, '!');
-    await engine.actors.walkBeside(who, heroId());
+    // no way to his side (engine audit B3, 13 Dec: "no path" was thrown through the drain, afterScript and press, and an `enter`
+    // approach left the screen black): the talk plays from where they stand
+    try {
+      await engine.actors.walkBeside(who, heroId());
+    } catch (e) {
+      console.warn('approach "' + t.id + '": ' + e.message + '; the talk plays from where they stand');
+    }
     const h = engine.actors.where(heroId());
     setAt(engine.state, engine.map.current().id, h.x, h.y, h.facing);
     const light = async () => { await firstXp(); if (engine.hud) await engine.hud.refresh(); };

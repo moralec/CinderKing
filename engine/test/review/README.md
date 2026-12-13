@@ -66,6 +66,7 @@ place; a review test a card breaks is edited, never retired. Counts: 24 engine, 
 | `r63-bundle-fresh.mjs` | game | tests/run.mjs --bundle with a stale engine/dist/game.js planted; npm run ship from engine/ | engine audit A4: --bundle builds today's engine every time; GAME_DIR=<game> npm run ship works from engine/. Run from anywhere (~1 min). |
 | `r64-busy-nests.mjs` | game | the real game on CinderKing's data | engine audit B1: the rope down the Catacombs' shaft with an arrow held: walk.busy() on every frame of the press's script (enter restores the busy it found), and the held arrow no faster than a cell a step. |
 | `r65-no-step-after-fight.mjs` | game | the real game on CinderKing's data | engine audit B2: in Thornwood's tall grass, an arrow held through the step that rolls a fight (the roll forced, the fight won): he does not step on by himself after it. |
+| `r66-sighters-kept.mjs` | game | the real game on CinderKing's data | engine audit B3: (b) Maren's enter approach with no path beside Rowan: her talk plays, no throw, the screen not black; (a) two acolytes on one step, the first fight lost: only the one who came is used up, the other sees him again. |
 
 The helpers `_lib.mjs`, `_browser.mjs` (the cards' own test page), `_game.mjs` (the real game on CinderKing's data) and `_battle.mjs`
 (the battle stand-ins on the real data) are not tests.
