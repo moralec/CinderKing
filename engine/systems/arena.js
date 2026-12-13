@@ -41,7 +41,7 @@ export function createArena(engine) {
   let a = null, done = null, frames = null, foeSize = null, portrait = null;
   let h = {};             // the handles
   let log = [], lastRoll = null;
-  let units = 0, manual = false;
+  let units = 0, manual = false, broken = false;
   const latch = makeLatch();   // A, Y and B kept until a step can use them (engine audit C7; core/arena-input.js)
   let die = null;         // {e: the roll, text: its word, face and label: the two texts}; shown while the roll's hold lasts
   let floats = [];        // {handle, left, x, y}
@@ -115,7 +115,9 @@ export function createArena(engine) {
   // taken away, the bars open, and the fight ends as if Rowan had run: he is back on the map. The error is still logged.
   let opening = null;
   async function open(spec) {
-    if (a) throw new Error('an arena fight is already open');
+    // engine audit C8: a fight left open (nothing should leave one: systems/battle.js closes in a finally) is closed, not refused
+    if (a) { console.warn('an arena fight was still open: closed before the new one'); close(); }
+    broken = false;
     try { return await openFight(spec); }
     catch (e) {
       console.error('the fight could not open:', e);
@@ -378,7 +380,22 @@ export function createArena(engine) {
     return keys;
   }
 
+  /** Every frame (main.js). Engine audit C8: a throw in a step ends the fight through the same net as open()'s (fled, unless it
+   *  was over already), with a console warning; the frames after it do nothing until the fight is closed. */
   function update(ms) {
+    if (broken) return;
+    try { updateNow(ms); } catch (e) { fail(e); }
+  }
+
+  function fail(e) {
+    broken = true;
+    console.warn('the fight stopped on an error and ends as fled:', e);
+    if (!a) return;
+    if (!a.over) a.over = 'fled';
+    if (done) { const d = done; done = null; d(a.over); }
+  }
+
+  function updateNow(ms) {
     // nothing steps until open() has drawn the fight (h.mode is pushed last): its pictures load over several frames
     if (a && h.mode && !manual && (a.over || helping || menu)) { idle(ms); return; }
     if (!a || !h.mode || a.over || manual || helping || menu) return;

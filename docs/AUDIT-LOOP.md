@@ -431,11 +431,22 @@ Review tests are numbered from r60 up, in round order. Use the next free number.
       the heal lost, the fight without a latch), **passes**. r7, r33-r35, r37, r69, r72-r76 PASS (r72 caught "screen" in the
       latch's comment: reworded); data-check good; suite ui+story+balance+engine+data 35 pass; screenshots as the baseline
       (fight-tray 16008 px, its known noise).
-- [ ] **C8 A fight that throws later still ends cleanly.** battle.js ~491-514 arenaFight: try/finally so close(), the music
+- [x] **C8 A fight that throws later still ends cleanly.** battle.js ~491-514 arenaFight: try/finally so close(), the music
       restore, activeFlag and winNow always reset (a throw in reward() leaves every later fight "already open"). arena.js open()'s
       `if (a) throw` is outside its try. Validate each foe's frame lists (walk, tell, hurt... indexed by draw() ~673-701) once in
       arenaInput so a bad foe fails at open where the safety net is. Wrap the per-step update so a throw ends the fight through the
       same net, with a clear console warning. Tests forcing each throw.
+      *Done 13 Dec (the C8 commit after bcc30c6).* battle.js arenaFight: open, view, settle and the win's show in a try; the finally
+      closes the arena (a close that throws is warned), resets activeFlag and winNow, puts the place's tune back and, after a
+      throw, fades in from black; the throw still reaches the caller. arena.js: update() runs updateNow() in a try; fail() warns
+      ("the fight stopped on an error and ends as fled"), sets over = 'fled' unless over, resolves open(), and the frames after do
+      nothing (broken, reset at open). open(): a fight still open is closed with a warning instead of refused (moved inside the
+      net's reach: nothing is left for it now). arena-input.js checkFrames(foeId, frames) at arenaInput: sheet, size, walk, tell
+      and hurt (strike, recoil when given) non-empty lists of frame numbers, faces left/right; every Chapter 1 foe passes (r72's
+      table builds them all). Test r78 (real game): **failed on the old code** (6 checks: the empty tell accepted, the battle left
+      active, the next two fights "already open", no warning), **passes**. r7, r33-r35, r37, r65, r67, r69, r72-r77 PASS;
+      data-check good; suite ui+story+balance+engine+data 35 pass. Screenshots: catacombs-dark differed once (10160 px) and was
+      identical in two reruns (a one-off, noted); the rest as the baseline.
 - [ ] **C9 Fight shows take their real time.** arena.js ~131, ~280, ~286, ~966, ~970, ~997-1002: `await wait(1/30)` per frame of
       the intro bars, blink, fade and the rewards' rise; each wait misses a frame, so they run 1.5x long at 60 fps and 2x at 30.
       One small tween(seconds, fn) driven by clock time. Test with a fake clock at 30 and 60 fps. **End of batch C: full suite,

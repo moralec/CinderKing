@@ -60,6 +60,7 @@ export function arenaInput(content, spec, hero) {
   if (A.dodge !== undefined) input.dodge = { ...A.dodge };
   else if (mine) input.dodge = { ...mine.dodge };
   const shape = { arc: (lunge && lunge.arc) || 0, lift: (lunge && lunge.lift) || 0 };
+  if (frames) checkFrames(spec.foeId, frames);
   return { input, picture: picture.picture, frames: frames || null, lunge: shape, heroFrames: heroFrames || null };
 }
 
@@ -111,4 +112,24 @@ export function makeLatch(life = LATCH) {
       return true;
     },
   };
+}
+
+/**
+ * A foe's frames (battle.json moves.<foe>.frames), checked once when the fight is built (engine audit C8), so a bad one fails at
+ * open(), inside its safety net, and not in the middle of the fight: sheet, size [w, h], and the lists the fight draws from: walk,
+ * tell and hurt (strike and recoil when given), each a non-empty list of frame numbers; faces 'left' or 'right' when given.
+ */
+export function checkFrames(foeId, F) {
+  const bad = (what) => { throw new Error('foe "' + foeId + '" frames: ' + what); };
+  if (typeof F !== 'object' || Array.isArray(F)) bad('not an object');
+  if (typeof F.sheet !== 'string' || !F.sheet) bad('no sheet');
+  if (!Array.isArray(F.size) || F.size.length !== 2 || !F.size.every((n) => Number.isInteger(n) && n > 0)) bad('bad size ' + JSON.stringify(F.size));
+  const list = (k, need) => {
+    const v = F[k];
+    if (v === undefined && !need) return;
+    if (!Array.isArray(v) || v.length === 0 || !v.every((n) => Number.isInteger(n) && n >= 0)) bad(k + ' must be a non-empty list of frame numbers (' + JSON.stringify(v) + ')');
+  };
+  for (const k of ['walk', 'tell', 'hurt']) list(k, true);
+  for (const k of ['strike', 'recoil']) list(k, false);
+  if (F.faces !== undefined && F.faces !== 'left' && F.faces !== 'right') bad('faces ' + JSON.stringify(F.faces));
 }

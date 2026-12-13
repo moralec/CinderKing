@@ -506,24 +506,30 @@ export function createBattle(engine) {
     const AU = engine.audio, tune = content.audio && content.audio.battle;
     const before = tune && AU && AU.playing ? AU.playing().music : null;
     if (tune && AU) AU.music(tune);
-    const result = await engine.arena.open({ foeId, foe, hero: heroNums, dice, boss: !!opts.boss, backdrop: opts.backdrop });
-    arenaView = engine.arena.view();
-    // the fight could not open (systems/arena.js open(), its safety net, 12 Dec): nothing was fought; back to the map as after a run
-    if (!arenaView) {
-      resultValue = result; activeFlag = false; winNow = null;
+    // engine audit C8: whatever throws between the open and the close (the win's show, the settle), the arena is closed and the
+    // battle's state, the hook's winNow and the place's tune are put back, so the next fight opens; the throw still reaches the caller
+    let result, end = null, shown = false, ok = false;
+    try {
+      result = await engine.arena.open({ foeId, foe, hero: heroNums, dice, boss: !!opts.boss, backdrop: opts.backdrop });
+      arenaView = engine.arena.view();
+      resultValue = result;
+      if (arenaView) {
+        toldLines = arenaView.log;
+        lastRoll = arenaView.lastRoll;
+        end = settle(engine, { foe, result, hp: arenaView.hero.hp, dice, seen: 'fight:' + (opts.id || foeId) });
+        // addendum D: a win's show in the arena (the gains over Rowan there, then a fade to black); the gains are not shown again
+        shown = result === 'won' && engine.arena.reward ? await engine.arena.reward(end.gains) : false;
+      }
+      ok = true;
+    } finally {
+      try { engine.arena.close(); } catch (e) { console.warn('the fight did not close cleanly:', e); }
+      activeFlag = false;
+      winNow = null;
       if (tune && AU) AU.music(before);
-      return finish(engine, result, null);
+      if (!ok && engine.fx && engine.fx.isBlack && engine.fx.isBlack()) await engine.fx.fade('in');
     }
-    resultValue = result;
-    toldLines = arenaView.log;
-    lastRoll = arenaView.lastRoll;
-    const end = settle(engine, { foe, result, hp: arenaView.hero.hp, dice, seen: 'fight:' + (opts.id || foeId) });
-    // addendum D: a win's show in the arena (the gains over Rowan there, then a fade to black); the gains are not shown again
-    const shown = result === 'won' && engine.arena.reward ? await engine.arena.reward(end.gains) : false;
-    engine.arena.close();
-    activeFlag = false;
-    if (tune && AU) AU.music(before);
-    winNow = null;
+    // the fight could not open (systems/arena.js open(), its safety net, 12 Dec): nothing was fought; back to the map as after a run
+    if (!arenaView) return finish(engine, result, null);
     if (shown && engine.fx && engine.fx.isBlack()) await engine.fx.fade('in');
     const r = await finish(engine, result, shown ? null : end.gains);
     // the level-up line goes by itself (layouts.talk.game.auto_ms; play notes 7 Dec #7)
