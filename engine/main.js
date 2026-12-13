@@ -533,7 +533,7 @@ export async function continueGame(engine) {
   if (engine.actors.setOutfit) await engine.actors.setOutfit(outfit(engine.state.hero, engine.content.items, engine.content.cast));
 
   // Enter the saved place.
-  await engine.walk.enter(engine.state.at, null);
+  await engine.walk.enterSaved(engine.state.at);
 
   // Show the HUD.
   await engine.hud.show(true);

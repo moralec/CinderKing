@@ -1,8 +1,8 @@
 /** systems/walk.js – the walking mode (step 540: enter, refresh, busy, mode). */
 
 import { placesOn, thingsOn, patchesOn, lightFor, entryFor, encounterFor, soundsFor } from '../core/story.js';
-import { doorAt, exitAt, zonesAt, counterAt } from '../core/tiled.js';
-import { resolve } from '../core/content.js';
+import { doorAt, exitAt, zonesAt, counterAt, kindAt } from '../core/tiled.js';
+import { resolve, loadMap } from '../core/content.js';
 import { shutBy, closedOn, exitTo } from '../core/passage.js';
 import { reachTarget, facingToward } from './reach.js';
 import { talkTo } from './converse.js';
@@ -596,12 +596,31 @@ export function createWalk(engine) {
    */
   const encounters = (on) => { encountersOn = !!on; };
 
+  // Enter the place a save holds (main.js continueGame, the hook's load; engine audit B8, 13 Dec): a save whose map the game no longer
+  // has comes back from readSave as the start's {map, spot, x: null} and is entered as `map#spot` (enter threw "not a place" and the
+  // player was stuck after the title); a saved cell that is no longer walkable (the map redrawn) falls back to the start spot.
+  const enterSaved = async (at) => {
+    const startAt = engine.content.game.start.at;
+    if (!at || typeof at.map !== 'string') return enter(startAt, null);
+    if (!Number.isInteger(at.x) || !Number.isInteger(at.y)) return enter(at.spot ? at.map + '#' + at.spot : startAt, null);
+    const m = await loadMap(engine.content, at.map, engine.screen.getJson);
+    const k = kindAt(m, at.x, at.y);
+    if (k === 'solid' || k === 'water') {
+      console.warn('the saved cell ' + at.map + ' ' + at.x + ',' + at.y + ' is not walkable now: the start spot');
+      return enter(startAt, null);
+    }
+    return enter(at, null);
+  };
+
   return {
     /** Input stack entry: arrow keys / actions. */
     mode: { name: 'walk', press: press, busy: () => _busy, resumed: () => { if (engine.hud) engine.hud.show(true); } },
 
     /** Re-evaluate what the story says for the current map. */
     refresh: refresh,
+
+    /** Enter the place a save holds (a dropped map or a cell no longer walkable: the start). */
+    enterSaved: enterSaved,
 
     /**
      * Enter a map by reference 'map#name'.

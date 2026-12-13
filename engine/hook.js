@@ -477,7 +477,7 @@ export function installHook(engine) {
       engine.rng = makeRng(r.state.rng);
       // the saved gear's sheet (as continueGame does): the actors keep the outfit, the state does not
       if (engine.actors.setOutfit) await engine.actors.setOutfit(outfit(engine.state.hero, engine.content.items, engine.content.cast));
-      await engine.walk.enter(engine.state.at, null);
+      await engine.walk.enterSaved(engine.state.at);
       if (engine.hud) await engine.hud.refresh();
       return true;
     },

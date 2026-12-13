@@ -215,10 +215,16 @@ Review tests are numbered from r60 up, in round order. Use the next free number.
       running, a later run stuck, left black after enter), **passes**. r4, r12, r17, r19-r22, r47, r53, r57, r64-r69 PASS;
       data-check good; suite ui+story 29 pass. Left: when the runner's pop throws, its mode stays in the input stack (input has no
       remove); not in this round's scope (no content does it; a pop that throws is itself a bug elsewhere).
-- [ ] **B8 Continue survives a changed map.** store.js readSave ~158-164 resets a dropped map to `{map, spot, x:null, y:null}`, but
+- [x] **B8 Continue survives a changed map.** store.js readSave ~158-164 resets a dropped map to `{map, spot, x:null, y:null}`, but
       main.js continueGame ~529 passes it to walk.enter (~223), which throws "not a place" for null x/y: the player is stuck after
       the title. Enter `map#spot` when x is null (also hook.js ~474). After loading, a saved cell that is no longer walkable (map
       redrawn) falls back to the start spot. Tests: a save on a dropped map; a save on a cell made solid. **End of batch B: full suite.**
+      *Done 13 Dec (the B8 commit after be53168).* walk.enterSaved(at): no map -> the start; no cell -> `map#spot`; a cell whose
+      kind (the map read with loadMap, not drawn) is solid or water -> the start spot (console.warn); else enter(at). main.js
+      continueGame and hook.js load use it. Test r71 (real game; the save edited in storage; Continue via main.js continueGame
+      and the hook's load): **failed on the old code** (3 checks: both threw "not a place", he stood in a wall at 0,0), **passes**.
+      r4, r17, r19, r21, r22, r26, r28, r64, r70 PASS; data-check good. **End of batch B:** the full fast suite (module page)
+      72 pass, 0 fail, 46 waiting, 33 retired, 1235 s (logs/audit/suite-B.txt), as the baseline (72 pass). Nothing newly red.
 
 ## Batch C: fights and the D&D rules (changes balance: the author decided)
 
