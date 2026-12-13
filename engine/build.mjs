@@ -47,6 +47,20 @@ function bundle(outFile) {
   // comments (// engine/main.js) are the same wherever the build is run from
 }
 
+// What the game folder holds for its makers, not its players (engine audit A1, 13 Dec: the test site served the whole story): the
+// story compiler's trees and reports, the item drafts, the voice manifest (every line as text). The story and voice tools read them
+// where they are (tools/story/compile.py, item_stories.py, tools/voice/make.py), so the build leaves them out instead of moving them.
+// Credits stay: CREDITS.md and the SRD's ATTRIBUTION.md. `rel` is a path inside the game folder (data/... or assets/...).
+function leftOut(rel) {
+  const p = rel.split(path.sep).join('/'), name = p.split('/').pop();
+  if (/\.html?$/i.test(name)) return true;
+  if (/\.md$/i.test(name)) return !/^(CREDITS|ATTRIBUTION)\.md$/.test(name);
+  if (/report/i.test(name)) return true;
+  if (name === 'manifest.json') return true;
+  if (/^data\/story\/items\.[^/]+\.json$/.test(p)) return true;
+  return false;
+}
+
 const escapeHtml = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
 function main() {
@@ -89,8 +103,9 @@ function main() {
     if (!fs.existsSync(from)) fail(`the engine's own picture ${rel} is missing in ${ENGINE}`);
     fs.cpSync(from, path.join(out, rel), { recursive: true });
   }
-  if (fs.existsSync(path.join(content, 'assets'))) fs.cpSync(path.join(content, 'assets'), path.join(out, 'assets'), { recursive: true });
-  fs.cpSync(path.join(content, 'data'), path.join(out, 'data'), { recursive: true });
+  const ship = (from) => (f) => !leftOut(path.relative(from, f));
+  if (fs.existsSync(path.join(content, 'assets'))) fs.cpSync(path.join(content, 'assets'), path.join(out, 'assets'), { recursive: true, filter: ship(content) });
+  fs.cpSync(path.join(content, 'data'), path.join(out, 'data'), { recursive: true, filter: ship(content) });
 
   const page = fs.readFileSync(path.join(ENGINE, 'index-bundle.html'), 'utf8');
   if (!/<title>[^<]*<\/title>/.test(page)) fail(`${ENGINE}/index-bundle.html has no <title>`);

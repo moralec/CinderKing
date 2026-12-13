@@ -87,13 +87,19 @@ Review tests are numbered from r60 up, in round order. Use the next free number.
 
 ## Batch A: what ships (build and test site)
 
-- [ ] **A1 Ship only what the game uses.** engine/build.mjs ~92-93 copies the whole `data/` and `assets/` (`fs.cpSync(content/data,
+- [x] **A1 Ship only what the game uses.** engine/build.mjs ~92-93 copies the whole `data/` and `assets/` (`fs.cpSync(content/data,
       out/data, {recursive})`), so the site served data/story/story-tree-1.html and -P.html (the whole story), data/story/
       emit-engine-report.md (local paths), data/story/items.P.json, items.1.json and assets/voice/manifest.json. Copy from what
       game.json names (files, packs, maps -> data/maps/<id>.tmj and their images, srd, overlays, world/vistas/animals...) or a deny
       list (*.html, *.md except CREDITS.md and ATTRIBUTION.md, manifest.json, items.*.json, *report*). Test: build to a temp folder,
       assert none of those files is there, and boot the shipped build headless to the title. Also consider tools/story/compile.py
       (~584, ~614) writing its reports outside cinderking/data, only if the author's tools do not read them there (check docs/WHERE.md).
+      *Done 13 Dec (the A1 commit after 04bbf03).* A deny list in engine/build.mjs (leftOut, used as cpSync's filter): *.html,
+      *.md except CREDITS.md/ATTRIBUTION.md, *report*, manifest.json, data/story/items.*.json. compile.py left as it is: its reports
+      and trees are read in place by tools/story (compile.py, item_stories.py, tests) and tools/voice/make.py. Test r60: **failed on
+      the old build** (8 checks: the 6 files shipped, other notes under data/, a report), **passes** now (also every voice of
+      audio.json still shipped; the build boots to the title, no page errors). r13 PASS (laid-out copy with plans/), data-check all
+      good, suite credits+data 9 pass, lift 23 pass. Shipped data/story/ now holds only P.json and 1.json.
 - [ ] **A2 The test hook's cheat actions out of shipped builds.** main.js ~10 and ~438 install the hook always; hook.js ~303-478
       offers addGold, addItem, grantXp, setFlag, setQuest, travel, winBattle, forceDefeat, save, load to anyone with the console.
       Keep the read-only getters; install `actions` only in test and dev builds (an esbuild define, true for tests/run.mjs --bundle
