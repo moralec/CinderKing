@@ -112,10 +112,16 @@ Review tests are numbered from r60 up, in round order. Use the next free number.
       module page: actions). Harness samples: r59 and r22 (_game.mjs / review page), r13, lift+credits+data 32 pass. The `--bundle`
       sample could not run: tests/run.mjs --bundle serves the stale engine/dist/game.js of 2 Dec and every test WAITs on missing
       capabilities, the same on the old code: that is A4's finding, checked again there.
-- [ ] **A3 Minify, and the site's own page.** build.mjs ~44 has no `--minify` (504 KB -> 264 KB measured). Minify ship builds,
+- [x] **A3 Minify, and the site's own page.** build.mjs ~44 has no `--minify` (504 KB -> 264 KB measured). Minify ship builds,
       keep an unminified option, no source maps. Let build.mjs use the game's web/index.html (cinderking/web/index.html, the test
       site's page) when present, so a deploy needs no hand copy; keep whatever page the handheld uses (check its launcher). Update
       cinderking/web/README.md and memory netlify-test-site.md's redeploy steps.
+      *Done 13 Dec (the A3 commit after aa16a30).* build.mjs: `--minify` on the full build (dist/game.js 503,731 -> 264,387
+      bytes), `--no-minify` to keep it readable, no source map; `--web` writes <game>/web/index.html as index.html (the handheld's
+      page, the bundle page, stays the default: Powerboat opens ship/index.html); cinderking/package.json `npm run web` ->
+      engine/ship-web (ignored). Test r62: **failed on the old build** (unknown --no-minify), **passes** (minified < 70 %, no
+      .map, plays to the walk, --web page = web/index.html and reaches the title). r60, r61, r13, lift 23 pass. cinderking/web/
+      README.md and memory netlify-test-site.md now say `npm run web` + `netlify deploy --dir engine/ship-web`.
 - [ ] **A4 Tests run today's engine.** tests/run.mjs ~61-67 builds a bundle only when engine/dist/game.js is missing; that file is
       from 2 Dec, so `--bundle` tests ran an 11-day-old engine. Always build fresh (call build.mjs's bundle step; one esbuild line,
       not two). Delete engine/dist/. engine/package.json `"ship": "node build.mjs --content . --out ship"` cannot work (no data/ in

@@ -4,6 +4,7 @@
 //   node engine/build.mjs --content <game folder> --out <dir>   (or tools/build.mjs, the same)  a folder that runs from any static server:
 //        <dir>/index.html, <dir>/index-bundle.html (the bundle page, titled from the game's data/game.json),
 //        <dir>/dist/game.js (the engine, one IIFE, global name "Game"), <dir>/vendor/, <dir>/assets/, <dir>/data/
+//        --no-minify: a readable bundle (the ship build is minified, engine audit A3); --web: index.html is <game folder>/web/index.html
 //   node engine/build.mjs [--content <game folder>] --bundle-only [--out <dir>]   (no game folder needed with --out)
 //        writes only <dir>/dist/game.js (<dir> defaults to the game folder)
 //
@@ -28,8 +29,10 @@ function args(argv) {
     const a = argv[i];
     if (a === '--content' || a === '--out') o[a.slice(2)] = argv[++i];
     else if (a === '--bundle-only') o.bundleOnly = true;
+    else if (a === '--no-minify') o.noMinify = true;
+    else if (a === '--web') o.web = true;
     else if (a === '--help' || a === '-h') o.help = true;
-    else fail(`unknown argument ${a} (use --content <game folder> --out <dir>, or --bundle-only)`);
+    else fail(`unknown argument ${a} (use --content <game folder> --out <dir> [--no-minify] [--web], or --bundle-only)`);
   }
   return o;
 }
@@ -42,10 +45,11 @@ function esbuild() {
 
 // ship: a build for players (engine audit A2): ENGINE_SHIP is defined true, and hook.js then offers the test set-ups (actions) only
 // to a page opened with ?test. --bundle-only (tests/run.mjs --bundle, the dev page) is a test build and keeps them.
-function bundle(outFile, { ship = false } = {}) {
+// minify (engine audit A3): the ship build is minified (504 KB -> about 270 KB), no source map; --no-minify keeps it readable.
+function bundle(outFile, { ship = false, minify = false } = {}) {
   fs.mkdirSync(path.dirname(outFile), { recursive: true });
   execFileSync(esbuild(), [path.join(ENGINE, 'main.js'), '--bundle', '--format=iife', `--global-name=${GLOBAL}`,
-    `--outfile=${outFile}`, '--log-level=warning', ...(ship ? ['--define:ENGINE_SHIP=true'] : [])], { stdio: 'inherit', cwd: path.dirname(ENGINE) });   // a fixed folder: the bundle's path
+    `--outfile=${outFile}`, '--log-level=warning', ...(ship ? ['--define:ENGINE_SHIP=true'] : []), ...(minify ? ['--minify'] : [])], { stdio: 'inherit', cwd: path.dirname(ENGINE) });   // a fixed folder: the bundle's path
   // comments (// engine/main.js) are the same wherever the build is run from
 }
 
@@ -98,7 +102,7 @@ function main() {
 
   fs.rmSync(out, { recursive: true, force: true });
   fs.mkdirSync(out, { recursive: true });
-  bundle(path.join(out, 'dist', 'game.js'), { ship: true });
+  bundle(path.join(out, 'dist', 'game.js'), { ship: true, minify: !o.noMinify });
   fs.cpSync(path.join(ENGINE, 'vendor'), path.join(out, 'vendor'), { recursive: true });
   for (const rel of ENGINE_ASSETS) {
     const from = path.join(ENGINE, rel);
@@ -112,8 +116,12 @@ function main() {
   const page = fs.readFileSync(path.join(ENGINE, 'index-bundle.html'), 'utf8');
   if (!/<title>[^<]*<\/title>/.test(page)) fail(`${ENGINE}/index-bundle.html has no <title>`);
   const titled = page.replace(/<title>[^<]*<\/title>/, `<title>${escapeHtml(game.title || 'Game')}</title>`);
-  fs.writeFileSync(path.join(out, 'index.html'), titled);
   fs.writeFileSync(path.join(out, 'index-bundle.html'), titled);
+  // --web (engine audit A3): the game folder's web/index.html (a site's own page: the test site's noindex and #boot loading screen) is
+  // index.html, so a deploy needs no hand copy. Without it index.html is the bundle page, which the handheld (Powerboat) opens.
+  const webPage = path.join(content, 'web', 'index.html');
+  if (o.web && !fs.existsSync(webPage)) fail(`--web: ${webPage} does not exist`);
+  fs.writeFileSync(path.join(out, 'index.html'), o.web ? fs.readFileSync(webPage, 'utf8') : titled);
   console.log(`build: ${game.title || 'game'} -> ${out}`);
 }
 

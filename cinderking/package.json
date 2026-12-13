@@ -4,6 +4,7 @@
   "private": true,
   "description": "Ashes of Aldermoor's game folder: data/ and assets/, built with the engine in ../engine (design game-folder)",
   "scripts": {
-    "ship": "node ../engine/build.mjs --content . --out ../engine/ship"
+    "ship": "node ../engine/build.mjs --content . --out ../engine/ship",
+    "web": "node ../engine/build.mjs --content . --out ../engine/ship-web --web"
   }
 }
