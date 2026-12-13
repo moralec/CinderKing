@@ -62,7 +62,7 @@ Review tests are numbered from r60 up, in round order. Use the next free number.
       Brindlemere and in the Catacombs (performance.now around the frame loop, averaged over 300 frames); (iii) the time of the frame
       after a talk closes in the Catacombs; (iv) objects allocated per frame where the browser allows (or Graphics commands per
       frame); (v) the ship folder's size. Prints a table and writes JSON. Commit the tools.
-      *Done 13 Dec (commit: see git log, "round 0.1").* tools/perf/lib.mjs (the real game served as the suite serves it, engine with
+      *Done 13 Dec, 33a9b7a.* tools/perf/lib.mjs (the real game served as the suite serves it, engine with
       cinderking/ over it; Math.random seeded before any page script), shots.mjs (14 screens: title, walk-brindlemere, talk-face,
       start-menu, bag, gear, sheet, journal, bookshelf, book-open, worldmap, fight-tray, catacombs-dark, sunken-room; `--compare`,
       `--compare-only`, `--only`), probe.mjs. No test to fail: tools only. Checked: two runs of shots.mjs, 10 screens identical,
@@ -71,9 +71,19 @@ Review tests are numbered from r60 up, in round order. Use the next free number.
       1.0-1.4 ms a frame on this PC (headless, no GPU: rendering is mostly off the clock, so F2/F8 are judged by (iv) and shots);
       (iii) walk.refresh after a talk in the Catacombs 37.5 ms; (iv) heap rise ~410-430 KB a frame walking (17 KB on the idle
       title), 266-272 Graphics commands a frame; (v) ship 379 files, 13 MB, bundle 492 KB.
-- [ ] **0.2 The baseline.** Run the whole fast suite, the screenshots, the probe and `node tests/chapter1-play.mjs`, all on the
+- [x] **0.2 The baseline.** Run the whole fast suite, the screenshots, the probe and `node tests/chapter1-play.mjs`, all on the
       current code. Save them in logs/audit/baseline/ (logs/ is ignored by git; also copy the summary numbers into this tick so
       they survive). Known before: fast suite 72 pass, 0 fail (with the content); chapter1-play stops at step 22, the Ash Shade.
+      *Done 13 Dec at 33a9b7a, in logs/audit/baseline/.* **Fast suite:** 72 pass, 0 fail, 46 waiting, 33 retired, 1236 s.
+      **chapter1-play:** now passes steps 1-23 (the grass to level 3 in 54 walks; the Ash Shade won at 20/28 HP, L3 xp1223; the
+      Captain's tomb) and stops at **step 24, the camp's acolytes**: "still busy after 400 presses (mode battle)" at catacombs
+      10,31, after the second Choir Acolyte's line; 4 losses on the way (26 min). **Shots:** 14 screens; a second run against the
+      first: 11 identical, start-menu 56 px, sunken-room 144 px, fight-tray 3.6 % (shots-noise.txt). **Probe** (probe.json,
+      probe-talk.json): (i) dev 133 requests / 4878 ms to the title at 100 ms per request, ship 67 / 3626 ms; (ii) Brindlemere
+      update 0.18 ms, step 1.58 ms, worst 3.4; Catacombs 0.10 / 1.09 / 1.7; (iii) after a talk in the Catacombs: refresh 49.8 ms of
+      which **fx.overlay 47.4 ms** (median of 5; the refresh alone is two-humped, 37 or ~200 ms, as it waits for walkers' steps,
+      so the probe now times the overlay on its own); (iv) heap rise 418 / 417 KB a frame walking (17 KB on the idle title), 266 /
+      272 Graphics commands a frame; (v) ship 379 files, 13 MB, bundle 492 KB.
 
 ## Batch A: what ships (build and test site)
 

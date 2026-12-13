@@ -99,14 +99,18 @@ if (only.some((k) => ['walk', 'talk', 'alloc'].includes(k))) {
         await D.wait(600); await g.press('Space');
         await g.waitFor('!window.__game.dialogueOpen', 5000);
         await g.ev(`Object.assign(window.__probe, { upd: [], step: [], heap: [], gfx: [], countGfx: false, on: true }); return 1;`);
-        const refresh = await g.ev(`const t = performance.now(); await __main.engine.walk.refresh(); return performance.now() - t;`);
+        // the refresh as a whole also waits for a walker's step (people.apply), so its time is two-humped; the darkness's rebuild
+        // (fx.overlay, what F1 keeps) is timed on its own inside it
+        const [refresh, overlay] = await g.ev(`const fx = __main.engine.fx, o = fx.overlay; let spent = 0;
+          fx.overlay = function (...a) { const t = performance.now(); try { return o.apply(this, a); } finally { spent += performance.now() - t; } };
+          const t = performance.now(); try { await __main.engine.walk.refresh(); } finally { fx.overlay = o; } return [performance.now() - t, spent];`);
         await g.waitFor('window.__probe.step.length >= 30', 10000);
         const steps = await g.ev(`window.__probe.on = false; return window.__probe.step.slice(0, 30);`);
-        runs.push({ refreshMs: ms(refresh), worstStepMs: ms(Math.max(...steps)) });
+        runs.push({ refreshMs: ms(refresh), overlayMs: ms(overlay), worstStepMs: ms(Math.max(...steps)) });
         await D.wait(300);
       }
       const med = (k) => ms(runs.map((x) => x[k]).sort((a, b) => a - b)[2]);
-      out.talkInCatacombs = { refreshMsMedian: med('refreshMs'), worstStepMsMedian: med('worstStepMs'), runs };
+      out.talkInCatacombs = { refreshMsMedian: med('refreshMs'), overlayMsMedian: med('overlayMs'), worstStepMsMedian: med('worstStepMs'), runs };
     }
     out.pageErrors = [...new Set(g.errors)];
   } finally { await g.close(); }
@@ -133,7 +137,7 @@ for (const k of ['brindlemere', 'catacombs']) if (out[k]) {
   row(`(ii) ${k}: update / step / worst step ms`, `${s.updateMs} / ${s.stepMs} / ${s.worstStepMs}  (${s.frames} frames)`);
   if (s.gfxCommandsPerFrame != null) row(`(iv) ${k}: heap rise KB/frame, gfx commands`, `${s.heapRiseKbPerFrame} / ${s.gfxCommandsPerFrame}`);
 }
-if (out.talkInCatacombs) row('(iii) talk closed in the Catacombs: refresh / worst', `${out.talkInCatacombs.refreshMsMedian} / ${out.talkInCatacombs.worstStepMsMedian} ms (median of 5)`);
+if (out.talkInCatacombs) row('(iii) talk closed, Catacombs: refresh / overlay / worst', `${out.talkInCatacombs.refreshMsMedian} / ${out.talkInCatacombs.overlayMsMedian} / ${out.talkInCatacombs.worstStepMsMedian} ms (median of 5)`);
 if (out.ship) row('(v) ship: files / MB / bundle KB', `${out.ship.files} / ${out.ship.mb} / ${out.ship.bundleKb}`);
 if (out.pageErrors && out.pageErrors.length) console.log('page errors: ' + out.pageErrors.join(' | '));
 const file = opt('--out');
