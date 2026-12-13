@@ -5,6 +5,7 @@
 // What it copies: Solarus's hero and enemy states (free, sword swinging; walk to the hero, attack, recover) as core/arena.js
 // already does; nothing of Solarus's or Tuxemon's code (both GPLv3; the engine is MIT).
 import { newArena, step, canPause, BODY, HOLD } from '../core/arena.js';
+import { makeLatch } from '../core/arena-input.js';
 import { arenaInput } from '../core/arena-input.js';
 import { outfit } from '../core/hero.js';
 import { remove } from '../core/bag.js';
@@ -40,7 +41,8 @@ export function createArena(engine) {
   let a = null, done = null, frames = null, foeSize = null, portrait = null;
   let h = {};             // the handles
   let log = [], lastRoll = null;
-  let units = 0, press = false, pressY = false, manual = false;
+  let units = 0, manual = false;
+  const latch = makeLatch();   // A, Y and B kept until a step can use them (engine audit C7; core/arena-input.js)
   let die = null;         // {e: the roll, text: its word, face and label: the two texts}; shown while the roll's hold lasts
   let floats = [];        // {handle, left, x, y}
   let drops = [];         // the damage numbers at the panels (layouts.arena.dmg): {parts: [{h, x, y}], left, life}
@@ -127,7 +129,7 @@ export function createArena(engine) {
     const built = arenaInput(content, spec, engine.state && engine.state.hero);
     a = newArena(built.input);
     frames = built.frames; heroFrames = built.heroFrames; shape = built.lunge; recoil = 0; log = []; lastRoll = null;
-    units = 0; press = false; pressY = false; manual = false; die = null; floats = []; drops = []; drinking = false; moved = 0; last = { x: a.hero.x, y: a.hero.y };
+    units = 0; latch.clear(); manual = false; die = null; floats = []; drops = []; drinking = false; moved = 0; last = { x: a.hero.x, y: a.hero.y };
     dice = spec.dice; pending = {}; menu = null; helping = false;
     lunge = {}; off = { hero: [0, 0], foe: [0, 0] }; shown = { hero: a.hero.hp, foe: a.foe.hp }; bars = {}; flash = {};
     roll = null; tray = null; word = null; jolt = 0; anim = 0; jx = 0; jy = 0; quick = false; prize = [];
@@ -193,9 +195,9 @@ export function createArena(engine) {
     // named 'battle', as the menu battle's mode is, so what looks for that name keeps working
     h.mode = { name: 'battle', press(action) {
       if (menu) return menuKey(action);
-      if (action === 'a') press = true;
-      else if (action === 'y') pressY = true;
-      else if (action === 'b') openMenu();
+      if (action === 'a' || action === 'y') latch.press(action);
+      // B when no pause is allowed: kept, and the menu opens when one is (engine audit C7)
+      else if (action === 'b' && !openMenu() && a && !a.over && !helping) latch.press('b');
     } };
     engine.input.push(h.mode);
     const ended = new Promise((resolve) => { done = resolve; });
@@ -241,11 +243,13 @@ export function createArena(engine) {
    *  cream card), the fight dimmed under it (menu.dim), Items (texts battle.items, else battle.item); with menu.bar, Items opens
    *  the bar of things to use in place of the draughts' list. */
   function openMenu() {
-    if (!a || a.over || helping || !canPause(a)) return;
+    if (!a || a.over || helping || !canPause(a)) return false;
+    latch.clear();
     const M = L.menu, rows = a.boss ? [T.items || T.item] : [T.items || T.item, T.run];
     const dim = M.dim > 0 ? engine.draw.rect(L.layer, 0, 0, engine.config.SCREEN.W, engine.config.SCREEN.H, 0x000000, M.dim) : null;
     menu = { panel: null, list: null, rows, potions: null, note: null, dim, bar: null };
     showBox();
+    return true;
   }
 
   /** Addendum E: the menu's style, a layouts.parts panel style, or the default panel when menu.style is not given. */
@@ -364,13 +368,13 @@ export function createArena(engine) {
     menu.potions = { ids, list: parts.list(engine, M.potions, rows, { gap: M.gap, layer: L.layer }) };
   }
 
-  /** The keys of the step that runs now: the arrows held, and A when it was pressed since the last step that ran. */
+  /** The keys of the step that runs now: the arrows held, a drink or a run from the B menu; A and Y come from the latch (C7). */
   function keysNow() {
     const d = (k) => !!(engine.input.down && engine.input.down(k));
-    const keys = { dx: (d('right') ? 1 : 0) - (d('left') ? 1 : 0), dy: (d('down') ? 1 : 0) - (d('up') ? 1 : 0), a: press, y: pressY };
+    const keys = { dx: (d('right') ? 1 : 0) - (d('left') ? 1 : 0), dy: (d('down') ? 1 : 0) - (d('up') ? 1 : 0) };
     if (pending.drink !== undefined) keys.drink = pending.drink;
     if (pending.run) keys.run = true;
-    press = false; pressY = false; pending = {};
+    pending = {};
     return keys;
   }
 
@@ -382,7 +386,9 @@ export function createArena(engine) {
     units += Math.round(ms * 60000);
     for (let n = 0; n < MAX_STEPS && units >= STEP_UNITS && !a.over; n++) {
       units -= STEP_UNITS;
-      one(keysNow());
+      one(keysNow(), true);
+      // a B kept through a hold: the menu as soon as the rules allow a pause (engine audit C7)
+      if (!a.over && latch.menu(a)) { openMenu(); break; }
     }
     if (units >= STEP_UNITS) units %= STEP_UNITS;
   }
@@ -439,8 +445,8 @@ export function createArena(engine) {
   }
 
   /** One step: the rules move, then the screen follows the state and the events. */
-  function one(keys) {
-    const ev = step(a, keys);
+  function one(keys, kept) {
+    const ev = kept ? latch.step(a, step, keys) : step(a, keys);
     for (const e of ev) told(e);
     draw();
     // the fight's end waits for the tray's total (frames only; a test stepping by hand gets it at once)

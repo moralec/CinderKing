@@ -199,6 +199,15 @@ function heroStep(a, keys, ev) {
     h.state = 'still'; h.left = ticks(h.moves.round);
     return;
   }
+  // a drink (and a run, above) before Y (engine audit C7): a draught chosen with Y pressed is drunk, not used up with its heal lost
+  if (keys.drink !== undefined && keys.drink !== null && f.state !== 'tell') {
+    if (!Number.isInteger(keys.drink) || keys.drink < 0) throw new Error('bad drink: ' + JSON.stringify(keys.drink));
+    const healed = Math.max(0, Math.min(keys.drink, h.maxHp - h.hp));
+    h.hp += healed;
+    h.state = 'still'; h.left = ticks(h.moves.round);
+    ev.push({ kind: 'drink', heal: healed, hp: h.hp });
+    return;
+  }
   if (keys.y && a.dodge && h.rollWait === 0) {
     // the dodge roll (addendum F): the way held, else straight away from the foe; his round is left alone
     let dx = keys.dx || 0, dy = keys.dy || 0;
@@ -209,14 +218,6 @@ function heroStep(a, keys, ev) {
     h.state = 'roll'; h.left = a.dodge.n; h.roll = { dx, dy };
     if (keys.dx || keys.dy) h.face = faceOf(keys.dx || 0, keys.dy || 0);
     ev.push({ kind: 'dodge' });
-    return;
-  }
-  if (keys.drink !== undefined && keys.drink !== null && f.state !== 'tell') {
-    if (!Number.isInteger(keys.drink) || keys.drink < 0) throw new Error('bad drink: ' + JSON.stringify(keys.drink));
-    const healed = Math.max(0, Math.min(keys.drink, h.maxHp - h.hp));
-    h.hp += healed;
-    h.state = 'still'; h.left = ticks(h.moves.round);
-    ev.push({ kind: 'drink', heal: healed, hp: h.hp });
     return;
   }
   if (keys.a && h.round === 0) {

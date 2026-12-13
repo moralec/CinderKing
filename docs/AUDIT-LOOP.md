@@ -413,13 +413,24 @@ Review tests are numbered from r60 up, in round order. Use the next free number.
       r72-r76 PASS; data-check good; suite ui+story+balance+engine+data 35 pass.
 - [ ] **C6b Swap the Gate-Warden's stat block** (waits for the author's letter on the C6 page). Copy the chosen SRD block into
       srd/monsters.json's gate-warden (name, picture and `ours` note kept; its own XP), rerun the table and chapter1-play.
-- [ ] **C7 Presses in a fight are kept, not thrown away.** systems/arena.js ~244-249 keysNow() clears `press`, `pressY`, `pending`
+- [x] **C7 Presses in a fight are kept, not thrown away.** systems/arena.js ~244-249 keysNow() clears `press`, `pressY`, `pending`
       every step; core/arena.js ~296-303 returns during the hold and strips A, Y, drink and run while settling; openMenu (~293)
       returns silently unless canPause. With hold 2.2 s and settle 2.1 s, about 4.3 s after each hit ignore every press, B for a
       draught included, with no sound. Latch A, Y and B until a step can use them (expiry about 0.3 s, but B wanted during the hold
       opens the menu when it ends), or play a short "not now" sound if one exists in audio.json. Clear press/pressY in openMenu();
       in heroStep test drink and run before Y (Y+B in one step: the draught is used and its heal dropped). **Mind C2's rule:**
       latching A must not make mashing beat timing; rerun the table. Tests.
+      *Done 13 Dec (the C7 commit after 44b9eaa).* core/arena-input.js makeLatch (pure; LATCH 18 steps, 0.3 s): press('a'|'y'|'b'),
+      step(a, stepFn, keys) adds a kept A or Y and drops it on a swing or dodge; the steps of a hold or a settle do not count, any
+      other counts down; menu(a) is true once when a kept B meets canPause; clear(). systems/arena.js: A and Y go to the latch, B
+      that cannot open the menu is kept and the menu opens at the first step that allows a pause; openMenu clears the latch (and
+      returns whether it opened). heroStep: a drink before Y (run already was). No "not now" sound in audio.json, so none. The
+      simulator steps every player through the latch. Table (logs/audit/balance-C7.md): stand and step unchanged in every cell;
+      mash9 now plays as mash (a press every 0.15 s is kept until used), e.g. the wolf kit L1 82 -> 61, Ash Shade kit L3 88 -> 72;
+      **mash <= stand in every cell**. Test r77: **failed on the old code** (3 checks: no makeLatch, Y and a drink rolled with
+      the heal lost, the fight without a latch), **passes**. r7, r33-r35, r37, r69, r72-r76 PASS (r72 caught "screen" in the
+      latch's comment: reworded); data-check good; suite ui+story+balance+engine+data 35 pass; screenshots as the baseline
+      (fight-tray 16008 px, its known noise).
 - [ ] **C8 A fight that throws later still ends cleanly.** battle.js ~491-514 arenaFight: try/finally so close(), the music
       restore, activeFlag and winNow always reset (a throw in reward() leaves every later fight "already open"). arena.js open()'s
       `if (a) throw` is outside its try. Validate each foe's frame lists (walk, tell, hurt... indexed by draw() ~673-701) once in

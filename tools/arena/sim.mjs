@@ -18,7 +18,7 @@ const has = (k) => process.argv.includes(k);
 const GAME = path.resolve(arg('--content', 'cinderking')), ENG = path.resolve(arg('--engine', 'engine'));
 const N = Number(arg('--n', 300)), LVL = Number(arg('--level', 1)), BLVL = Number(arg('--boss-level', 3));
 const imp = (p) => import(pathToFileURL(path.join(ENG, p)).href);
-const A = await imp('core/arena.js'), { arenaInput } = await imp('core/arena-input.js'), { loadContent } = await imp('core/content.js');
+const A = await imp('core/arena.js'), { arenaInput, makeLatch } = await imp('core/arena-input.js'), { loadContent } = await imp('core/content.js');
 const { derive, grantXp } = await imp('core/hero.js'), { newState } = await imp('core/state.js'), { makeRng } = await imp('core/rng.js');
 const content = await loadContent(async (p) => JSON.parse(fs.readFileSync(path.join(GAME, p), 'utf8')));
 const rules = content.srd.rules, mons = content.srd.monsters.monsters;
@@ -43,17 +43,19 @@ function fight(id, bot, seed, lvl, boss, gear) {
   const foe = mons.find((m) => m.id === id), hero = heroAt(lvl, gear);
   const { input } = arenaInput(content, { foeId: id, foe, hero: hero.nums, dice: makeRng(seed), boss }, hero.state);
   const a = A.newArena(input), R = a.hero.moves.reach, roll = a.dodge ? a.dodge.n : 18;
+  // engine audit C7: presses go through the latch the screen keeps them with (core/arena-input.js makeLatch)
+  const L = makeLatch(), go = (k) => { if (k.a) L.press('a'); if (k.y) L.press('y'); L.step(a, A.step, { dx: k.dx || 0, dy: k.dy || 0 }); };
   for (let i = 0; i < 60 * 300 && !a.over; i++) {
     const h = a.hero, f = a.foe, ex = f.x - h.x, ey = f.y - h.y, d = Math.hypot(ex, ey), k = {};
-    if (bot === 'mash') { A.step(a, { a: true }); continue; }
-    if (bot === 'mash9') { A.step(a, i % 9 === 0 ? { a: true } : {}); continue; }
+    if (bot === 'mash') { go({ a: true }); continue; }
+    if (bot === 'mash9') { go(i % 9 === 0 ? { a: true } : {}); continue; }
     const tell = f.state === 'tell';
     if (bot === 'step' && tell && d <= R + 2) k.dx = -Math.sign(ex) || -1;
     else if (bot === 'roll' && tell && d <= R + 12 && h.state === 'free' && f.left <= roll + 2) k.y = true;
     else if (bot === 'roll' && tell) { /* waits for the moment */ }
     else if (d > R - 3) { k.dx = Math.sign(ex); k.dy = Math.abs(ey) > 3 ? Math.sign(ey) : 0; }
     if (!k.y && !(bot === 'step' && tell) && d <= R - 1 && f.state !== 'recover' && h.round === 0) k.a = true;
-    A.step(a, k);
+    go(k);
   }
   return a.over === 'won';
 }

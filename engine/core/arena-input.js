@@ -1,7 +1,7 @@
 // core/arena-input.js — the newArena input for a fight, from the game's data (design action-battle, piece 5). Pure: no screen, no
 // engine. Moved out of systems/arena.js (engine audit C1, 13 Dec) so the balance simulator (tools/arena/sim.mjs) runs the same
 // input the game builds without importing the screen.
-import { HOLD } from './arena.js';
+import { HOLD, canPause } from './arena.js';
 import { knobs, foeMoves, heroMoves } from './arena-stats.js';
 import { turnAttacks } from './battle-rules.js';
 
@@ -69,5 +69,46 @@ export function rangedIn(content) {
   return (name) => {
     const it = items[String(name || '').toLowerCase().replace(/\s+/g, '-')];
     return !!(it && /ranged/.test(it.category || ''));
+  };
+}
+
+/** Steps a press of A or Y is kept while a step could use it (engine audit C7): about 0.3 s. */
+export const LATCH = 18;
+
+/**
+ * Presses kept, not thrown away (engine audit C7, 13 Dec; page 6LJmPULdJrrxx4UPEszkzP: "4+ let's fix all"). Pure; the fight
+ * (systems/arena.js) and the balance simulator (tools/arena/sim.mjs) step through it. A and Y are kept until a step uses them (a
+ * swing, a dodge); the steps of a roll's hold and of the settle after a hit, which take neither, do not count, and any other step
+ * counts towards LATCH, after which the press is gone. B pressed when no pause is allowed is kept until one is (menu()).
+ */
+export function makeLatch(life = LATCH) {
+  const S = { a: 0, y: 0, b: false };
+  return {
+    /** A press: 'a', 'y' or 'b'. */
+    press(k) {
+      if (k === 'a' || k === 'y') S[k] = life;
+      else if (k === 'b') S.b = true;
+      else throw new Error('bad press: ' + JSON.stringify(k));
+    },
+    /** Everything dropped (the B menu opening, a fight starting). */
+    clear() { S.a = 0; S.y = 0; S.b = false; },
+    /** One step: base keys (arrows, a drink, a run) with the kept A and Y; returns the step's events. */
+    step(a, stepFn, base) {
+      const frozen = a.hold > 0 || a.settle > 0;
+      const k = { ...(base || {}) };
+      if (S.a > 0) k.a = true;
+      if (S.y > 0) k.y = true;
+      const ev = stepFn(a, k);
+      if (ev.some((e) => e.kind === 'swing' || e.kind === 'short')) S.a = 0; else if (!frozen && S.a > 0) S.a--;
+      if (ev.some((e) => e.kind === 'dodge')) S.y = 0; else if (!frozen && S.y > 0) S.y--;
+      if (a.over) this.clear();
+      return ev;
+    },
+    /** Whether a kept B opens the menu now (the rules allow a pause); true once. */
+    menu(a) {
+      if (!S.b || a.over || !canPause(a)) return false;
+      S.b = false;
+      return true;
+    },
   };
 }
