@@ -150,10 +150,17 @@ Review tests are numbered from r60 up, in round order. Use the next free number.
       ArrowDown held, the sunken room's arrival thought read through): **failed on the old code** (40 of 180 frames of the press's
       script with walk.busy() false), **passes** (0 frames; the held arrow at most a cell a step). r17, r19, r21, r22, r38, r53,
       r59 PASS; data-check good; suite ui+story 29 pass, 0 fail.
-- [ ] **B2 No step after a fight.** walk.js ~292-294 keeps an arrow pressed mid-step in `pending`; ~568-572 replays it at the end
+- [x] **B2 No step after a fight.** walk.js ~292-294 keeps an arrow pressed mid-step in `pending`; ~568-572 replays it at the end
       of press with no look at `fought`. In the tall grass nearly every step has a pending arrow (repeat 150 ms < step 180 ms), so
       after a fight from that step Rowan takes one more step himself and can roll another fight. Same after an approach talk. Fix:
       clear pending when a fight, approach or script ran in the press. Test.
+      *Done 13 Dec (the B2 commit after ffdc400).* press: the kept arrow is taken only `if (!fought)`; `fought` is set by an
+      encounter and by a reach trigger (a foe in sight's approach), so both drop it; scripts run by closed gates/exits return before
+      a step and keep nothing (pending is only set mid-step). Test r65 (real game, Thornwood `wild`, ArrowRight held 240 ms, the roll
+      forced once, the fight won after its intro, the first fight's (i) help read): **failed on the old code** (at 4,13 after a
+      fight begun at 3,13), **passes**. r17, r19, r21, r53, r59, r64 PASS; data-check good; suite ui+story 29 pass, 0 fail.
+      Noticed, not fixed here: the hook's winBattle during a fight's intro leaves the fight open (the test waits for the intro);
+      battle.arena stays in the hook after a fight (read battle.active).
 - [ ] **B3 A foe in sight that never came is not used up.** systems/triggers.js ~21-23 marks a `once` trigger used when it is
       queued; approach (walk.js ~185) returns early if the person is not there. Two foes in sight queued on one step, the first
       wins: Rowan wakes at home, the second finds nobody and is lost for good (Chapter 1 has 13 such triggers, within 3). Also

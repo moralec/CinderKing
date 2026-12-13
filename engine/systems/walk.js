@@ -569,10 +569,13 @@ export function createWalk(engine) {
     if (!pending && onFreeCell && !fought && held('y') && held(dir)) {
       await press(dir);
     }
+    // The arrow kept mid-step is taken only when the step was a plain step: after a fight or a foe in sight who came (fought) it is
+    // dropped (engine audit B2, 13 Dec: in the tall grass nearly every step keeps one, so he stepped on by himself after each fight
+    // and could roll another).
     if (pending) {
       const next = pending;
       pending = null;
-      await press(next);
+      if (!fought) await press(next);
     }
   };
 

@@ -65,7 +65,7 @@ export async function backToWalk(g, max = 30) {
     if (await D.tryEval(g.page, 'window.__game.mode === "walk" && window.__game.idle && !window.__game.dialogueOpen', false)) return;
     // a foe in sight that came (they walk in the Catacombs): won at once, the fight is not what the tools look at
     if (await D.tryEval(g.page, 'window.__game.mode === "battle"', false)) { await D.tryEval(g.page, 'window.__game.actions.winBattle()'); await D.wait(800); }
-    const talk = await D.tryEval(g.page, '!!window.__game.dialogueOpen', false);
+    const talk = await D.tryEval(g.page, '!!window.__game.dialogueOpen || /^page:cover/.test(window.__game.mode || "")', false);   // a cover closes on A only
     await g.press(talk ? 'Space' : 'Escape'); await D.wait(400);
   }
   throw new Error('could not get back to the walk (mode ' + (await D.tryEval(g.page, 'window.__game.mode', '?')) + ')');
