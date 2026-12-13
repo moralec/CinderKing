@@ -386,6 +386,11 @@ export async function start() {
     };
   }
   engine.runner = createRunner(buildHandlers(engine), (when) => cond(when, engine.state, engine.content.pack.quests), input);
+  // A key press whose script failed (input.js press, engine audit B7): logged, and the screen not left black once nothing runs.
+  input.onFail = (e, action) => {
+    console.error('a key press (' + action + ') failed: ' + ((e && e.message) || e));
+    if (engine.fx.isBlack() && !engine.runner.running()) engine.fx.fade('in').catch(() => {});
+  };
   engine.triggers = createTriggers(engine);
   // the people of the map (step 945, design behaviour-pieces D7): made before the walk, whose refresh hands them the places
   engine.people = createPeople(engine);

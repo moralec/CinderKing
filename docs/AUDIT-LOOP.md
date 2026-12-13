@@ -203,10 +203,18 @@ Review tests are numbered from r60 up, in round order. Use the next free number.
       fight one XP short of level 2, then a second at 1 HP, the level sheet closed between): **failed on the old code** (no tip),
       **passes** (each once, win, level, hurt). r4, r20, r22, r33-r35, r37, r53, r59, r65-r67 PASS; data-check good; suite
       ui+story 29 pass. Seen on the way: the level-up heals to full (hurt cannot follow a fight that levels): that is C5.
-- [ ] **B7 Errors do not vanish or lock.** input.js ~74-77 `t.press(action);` drops the walk press's promise (every script error is
+- [x] **B7 Errors do not vanish or lock.** input.js ~74-77 `t.press(action);` drops the walk press's promise (every script error is
       an unhandled rejection, invisible on the handheld): catch, log, fade in if black. runner.js ~84-88: set `running_ = false`
       before `input.pop(mode)` (a throwing pop would lock every later run). walk.js enter ~235-240: a throw after fade('out') fades
       back in before rethrowing. Tests that force each throw.
+      *Done 13 Dec (the B7 commit after c77049d).* input.js press: a mode's press promise that rejects goes to `input.onFail(e,
+      action)` (main.js: console.error, and fade in when black and no script runs), else console.error. runner.js: running_ =
+      false before input.pop. walk.enter: catch -> fade in when black and no script runs, rethrow. Test r70 (real game; each throw
+      forced: A on a thing whose script fades out then has an unknown command; a mode pushed over the runner's during a run;
+      entering brindlemere#r70-no-such-spot): **failed on the old code** (5 checks: unhandled rejection, left black, runner left
+      running, a later run stuck, left black after enter), **passes**. r4, r12, r17, r19-r22, r47, r53, r57, r64-r69 PASS;
+      data-check good; suite ui+story 29 pass. Left: when the runner's pop throws, its mode stays in the input stack (input has no
+      remove); not in this round's scope (no content does it; a pop that throws is itself a bug elsewhere).
 - [ ] **B8 Continue survives a changed map.** store.js readSave ~158-164 resets a dropped map to `{map, spot, x:null, y:null}`, but
       main.js continueGame ~529 passes it to walk.enter (~223), which throws "not a place" for null x/y: the player is stuck after
       the title. Enter `map#spot` when x is null (also hook.js ~474). After loading, a saved cell that is no longer walkable (map

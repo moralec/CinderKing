@@ -84,8 +84,9 @@ export function createRunner(handlers, cond, input) {
       item.reject(e);
     } finally {
       if (queue_.length === 0) {
-        if (input) input.pop(mode);
+        // not running first: a pop that throws must not leave running_ true and every later run queued for ever (engine audit B7)
         running_ = false;
+        if (input) input.pop(mode);
       }
       if (queue_.length > 0) {
         runNext();

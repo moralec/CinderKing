@@ -70,6 +70,7 @@ place; a review test a card breaks is edited, never retired. Counts: 24 engine, 
 | `r67-fight-in-fight.mjs` | game | the real game on CinderKing's data | engine audit B4: a fight in a fight's win branch plays, then the rest of the script (runner.inPlace); the script ends and the runner is idle. |
 | `r68-gate-after-work.mjs` | game | the real game on CinderKing's data | engine audit B5: a gate on Brindlemere's north exit that gives 7 gold and fades out: the gold is given, the HUD refreshed and the screen fades back in (walk.runScript). |
 | `r69-script-fight-tips.mjs` | game | the real game on CinderKing's data | engine audit B6: two fights run by a `reach` trigger's script (one XP short of level 2, then at 1 HP): Rowan's win, level and hurt tips each play once, in that order (battle.told). |
+| `r70-errors-no-lock.mjs` | game | the real game on CinderKing's data | engine audit B7: (a) A on a thing whose script fades out then fails: logged, no unhandled rejection, the screen faded back in, the walk takes keys; (b) a run whose pop throws: the runner is not left running and a later run runs; (c) entering a missing spot throws and the screen is not left black. |
 
 The helpers `_lib.mjs`, `_browser.mjs` (the cards' own test page), `_game.mjs` (the real game on CinderKing's data) and `_battle.mjs`
 (the battle stand-ins on the real data) are not tests.

@@ -291,6 +291,11 @@ export function createWalk(engine) {
       if (engine.fx.isBlack() && !engine.runner.running()) {
         await engine.fx.fade('in');
       }
+    } catch (e) {
+      // a throw after the fade-out (a spot the map does not have) does not leave the screen black (engine audit B7); inside a script
+      // the script's own failure is handled where it was started (input.js press)
+      if (engine.fx.isBlack() && !engine.runner.running()) await engine.fx.fade('in').catch(() => {});
+      throw e;
     } finally {
       _busy = wasBusy;
     }

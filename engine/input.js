@@ -73,7 +73,16 @@ export function createInput(config) {
     }
     const t = stack[stack.length - 1];
     if (t) {
-      t.press(action);
+      // a mode's press may be async (the walk's runs scripts): its error is caught and handed to api.onFail (main.js: logged, the
+      // screen faded back in), never dropped as an unhandled rejection (engine audit B7, 13 Dec: invisible on the handheld, and a
+      // script that had faded out left the screen black)
+      const r = t.press(action);
+      if (r && typeof r.then === 'function') {
+        r.then(null, (e) => {
+          if (typeof api.onFail === 'function') api.onFail(e, action);
+          else console.error('a key press failed: ' + ((e && e.message) || e));
+        });
+      }
     }
   }
 
@@ -229,6 +238,6 @@ export function createInput(config) {
     release('touch');
   }
 
-  const api = {push, pop, top, press, poll, down, touchDown, touchUp, touchClear, onPad: null};
+  const api = {push, pop, top, press, poll, down, touchDown, touchUp, touchClear, onPad: null, onFail: null};
   return api;
 }
