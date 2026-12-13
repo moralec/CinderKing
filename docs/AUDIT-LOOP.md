@@ -53,7 +53,7 @@ Review tests are numbered from r60 up, in round order. Use the next free number.
 
 ## Round 0: the baseline (before any fix)
 
-- [ ] **0.1 The tools.** tools/perf/: (a) `shots.mjs`: opens the real game (as _game.mjs does) and saves screenshots of a fixed
+- [x] **0.1 The tools.** tools/perf/: (a) `shots.mjs`: opens the real game (as _game.mjs does) and saves screenshots of a fixed
       list of screens into a folder: the title; walking in Brindlemere (HUD on); a talk box with a face; the Start menu; the bag;
       Gear; the sheet; the journal; the bookshelf and an open book; the map on X outdoors; a fight with the dice tray; the
       Catacombs with its darkness; the sunken room. `--compare <dir>` reports differing pixels per screen (and saves a diff image).
@@ -62,6 +62,15 @@ Review tests are numbered from r60 up, in round order. Use the next free number.
       Brindlemere and in the Catacombs (performance.now around the frame loop, averaged over 300 frames); (iii) the time of the frame
       after a talk closes in the Catacombs; (iv) objects allocated per frame where the browser allows (or Graphics commands per
       frame); (v) the ship folder's size. Prints a table and writes JSON. Commit the tools.
+      *Done 13 Dec (commit: see git log, "round 0.1").* tools/perf/lib.mjs (the real game served as the suite serves it, engine with
+      cinderking/ over it; Math.random seeded before any page script), shots.mjs (14 screens: title, walk-brindlemere, talk-face,
+      start-menu, bag, gear, sheet, journal, bookshelf, book-open, worldmap, fight-tray, catacombs-dark, sunken-room; `--compare`,
+      `--compare-only`, `--only`), probe.mjs. No test to fail: tools only. Checked: two runs of shots.mjs, 10 screens identical,
+      start-menu 64 px, walk-brindlemere 256 px, sunken-room 144 px, fight-tray 3.6 % (dice rolling): that is the noise to beat.
+      First probe on b8b749d+: (i) dev 133 requests / 4.9 s to the title at 100 ms, ship 67 / 3.6 s; (ii) update 0.1-0.2 ms, step
+      1.0-1.4 ms a frame on this PC (headless, no GPU: rendering is mostly off the clock, so F2/F8 are judged by (iv) and shots);
+      (iii) walk.refresh after a talk in the Catacombs 37.5 ms; (iv) heap rise ~410-430 KB a frame walking (17 KB on the idle
+      title), 266-272 Graphics commands a frame; (v) ship 379 files, 13 MB, bundle 492 KB.
 - [ ] **0.2 The baseline.** Run the whole fast suite, the screenshots, the probe and `node tests/chapter1-play.mjs`, all on the
       current code. Save them in logs/audit/baseline/ (logs/ is ignored by git; also copy the summary numbers into this tick so
       they survive). Known before: fast suite 72 pass, 0 fail (with the content); chapter1-play stops at step 22, the Ash Shade.
