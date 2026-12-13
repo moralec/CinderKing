@@ -394,11 +394,25 @@ Review tests are numbered from r60 up, in round order. Use the next free number.
       listing the bracers, a bare shield +0), **passes**. r3, r4, r7, r28, r58, r69, r72-r75 PASS; both data-checks good; suite
       ui+story+balance+engine+data 35 pass. The table (logs/audit/balance-C5.md) is C4's to the cell: the simulator starts
       every fight at full HP and no Chapter 1 kit has bracers.
-- [ ] **C6 Balance after the rules, and the bosses** (the author: "reduce the levels of the bosses if needed"). Rerun C1's table
+- [x] **C6 Balance after the rules, and the bosses** (the author: "reduce the levels of the bosses if needed"). Rerun C1's table
       with C2-C5 in. Rerun chapter1-play. If a boss (Ash Shade, Gravecaller, Gate-Warden) or regular is now beyond what a player at
       the level the story expects can do (the grind is in the tall grass: memory difficulty.md; never change XP; never soften the
       numbers), propose for each a lower-CR SRD stat block that fits the story, with the before/after win rates, on a page.
       **Record the page here and move on.** A round C6b (swap the stat blocks) waits for the answer.
+      *Done 13 Dec (the C6 commit after 59b4df0); the page waits.* **Page: https://claude.ai/artifact/EfJY9xZtECF4nAh2hCiBch**
+      ("Chapter 1 bosses after the rules"; this session could not watch it: watch limit). The table with C2-C5 in is
+      logs/audit/balance-C5.md (C4's to the cell). With the kit, the timing player, L3 / L4: Gate-Warden (the Wight) 18 / 29,
+      out of the band (40-85); Gravecaller 82 / 89, Ash Shade 95 / 98, every regular 84-100 from L2: keep. Candidates for the
+      Gate-Warden (sim --as gate-warden=X --gear): **A Specter 45 / 58 (proposed; CR 1, 200 XP, the plan's XP road)**,
+      B Ghast 55 / 69 (450 XP), C Ghoul 80 / 89, D the Wight 18 / 29, E Animated Armor 8 / 13. Gravecaller: keep its two
+      Bell-hammer blows (one blow, as its note had it for the one-attack battle, was 96%). chapter1-play
+      (logs/audit/chapter1-play-C6.txt): steps 1-28 ok (L3, 1,597 XP at the badges), **FAILED at step 29, the Gate Warden: lost
+      four times**, as the table says; it waits for C6b. **Engine:** to measure the candidates, turnAttacks reads the named lists
+      ("one with its bite and two with its claws", plurals, "one attack with its X", the first choice it has); r75 gains 8
+      foes: **failed on the old code** (5 checks: bandit-captain, troll, manticore, werewolf, giant-scorpion), **passes**.
+      r72-r76 PASS; data-check good; suite ui+story+balance+engine+data 35 pass.
+- [ ] **C6b Swap the Gate-Warden's stat block** (waits for the author's letter on the C6 page). Copy the chosen SRD block into
+      srd/monsters.json's gate-warden (name, picture and `ours` note kept; its own XP), rerun the table and chapter1-play.
 - [ ] **C7 Presses in a fight are kept, not thrown away.** systems/arena.js ~244-249 keysNow() clears `press`, `pressY`, `pending`
       every step; core/arena.js ~296-303 returns during the hold and strips A, Y, drink and run while settling; openMenu (~293)
       returns silently unless canPause. With hold 2.2 s and settle 2.1 s, about 4.3 s after each hit ignore every press, B for a

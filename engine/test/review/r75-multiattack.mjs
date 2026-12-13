@@ -25,7 +25,10 @@ for (const id of ['wight', 'gate-warden']) {
 must(typeof R.turnAttacks === 'function', 'battle-rules exports turnAttacks');
 const names = (id) => (typeof R.turnAttacks === 'function' ? R.turnAttacks(mon(id), ranged) : []).map((x) => x.name).join(' + ');
 const want = { 'gate-warden': 'Life Drain + Longsword', wight: 'Life Drain + Longsword', gravecaller: 'Bell-hammer + Bell-hammer',
-  'thornreach-dead': 'Shortsword', wolf: 'Bite', 'cult-fanatic': 'Dagger + Dagger' };
+  'thornreach-dead': 'Shortsword', wolf: 'Bite', 'cult-fanatic': 'Dagger + Dagger',
+  // C6 (13 Dec): the lists "one with its X and one with its Y", plural names, "one attack with its X", the first choice it can make
+  gargoyle: 'Bite + Claws', harpy: 'Claws + Club', 'bandit-captain': 'Scimitar + Scimitar + Dagger', troll: 'Bite + Claw + Claw',
+  manticore: 'Bite + Claw + Claw', werewolf: 'Bite + Claws', mummy: 'Rotting Fist', 'giant-scorpion': 'Claw + Claw + Sting' };
 for (const [id, w] of Object.entries(want)) must(names(id) === w, id + ': one turn is ' + w + ' (' + names(id) + ')');
 
 // the arena: the Gate-Warden's strike makes two rolls, each with its own hold

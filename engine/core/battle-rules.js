@@ -142,7 +142,8 @@ var COUNT = { one: 1, two: 2, three: 3, four: 4 };
  * The attacks a foe makes in one turn of a melee fight (engine audit C4, 13 Dec; the D&D rules: "Follow them"), from its SRD
  * `multiattack` line: "makes two melee attacks" (its first melee attack, twice); "makes two longsword attacks or two longbow
  * attacks" (the first choice with a melee attack of that name); "can use its Life Drain in place of one longsword attack" (one
- * swapped for it, made first). No multiattack, or a line this cannot read: its first melee attack, once. A ranged attack (isRanged
+ * swapped for it, made first); "makes three attacks: one with its bite and two with its claws" (each named, the first choice
+ * whose attacks it has); "makes one attack with its rotting fist". No multiattack, or a line this cannot read: its first melee attack, once. A ranged attack (isRanged
  * by its name: a bow) is never chosen while a melee one is there. Pure.
  * @param {{attacks: Array<{name?: string, bonus: number, damage: string}>, multiattack?: string}} monster
  * @param {(name: string) => boolean} [isRanged]
@@ -154,18 +155,38 @@ export function turnAttacks(monster, isRanged) {
   var far = typeof isRanged === 'function' ? isRanged : function () { return false; };
   var melee = all.filter(function (x) { return !far(x.name || ''); });
   var first = melee[0] || all[0];
+  // a name as the line says it ("claws", "tail spikes") against the attack's own ("Claw", "Tail Spike"): case and a plural s aside
+  var same = function (a, b) { var f = function (t) { return String(t).toLowerCase().trim().replace(/s$/, ''); }; return f(a) === f(b); };
   var named = function (word) {
-    word = word.toLowerCase();
+    word = word.toLowerCase().trim();
     if (word === 'melee') return first;
-    return melee.find(function (x) { return String(x.name || '').toLowerCase() === word; }) || null;
+    return melee.find(function (x) { return same(x.name || '', word); }) || null;
   };
   var text = String((monster && monster.multiattack) || '').toLowerCase();
-  var m = text.match(/makes (one|two|three|four) (.+?)\./);
+  var m = text.match(/makes (one|two|three|four) (.+?)\.(?:\s|$)/);
   if (!m) return [first];
-  var n = COUNT[m[1]], pick = null;
-  var choices = m[2].split(/ or /);
+  var n = COUNT[m[1]], rest = m[2];
+  // "two attacks: one with its bite and one with its claws" (or a choice of such lists: the first whose attacks it has)
+  var colon = rest.search(/:|--/);
+  if (colon >= 0) {
+    var alts = rest.slice(colon + (rest[colon] === ':' ? 1 : 2)).split(/ or /);
+    for (var j = 0; j < alts.length; j++) {
+      var parts = [], ok = true, re = /(one|two|three|four) with its ([a-z' -]+?)(?=,| and |\(|$)/g, p;
+      while ((p = re.exec(alts[j].trim())) !== null) {
+        var x = named(p[2]);
+        if (!x) { ok = false; break; }
+        for (var q = 0; q < COUNT[p[1]]; q++) parts.push(x);
+      }
+      if (ok && parts.length > 0) return parts;
+    }
+    return Array(n).fill(first);
+  }
+  // "one attack with its rotting fist"
+  var w = rest.match(/attacks? with its ([a-z' -]+)/);
+  var pick = w ? named(w[1]) : null;
+  var choices = rest.split(/ or /);
   for (var i = 0; i < choices.length && !pick; i++) {
-    var c = choices[i].replace(/^(one|two|three|four) /, '').replace(/ attacks?$/, '').trim();
+    var c = choices[i].replace(/^(one|two|three|four) /, '').replace(/ attacks?.*$/, '').trim();
     pick = named(c);
   }
   if (!pick) pick = first;
@@ -173,8 +194,8 @@ export function turnAttacks(monster, isRanged) {
   for (var k = 0; k < n; k++) turn.push(pick);
   var swap = text.match(/use its (.+?) in place of one (.+?) attack/);
   if (swap) {
-    var instead = melee.find(function (x) { return String(x.name || '').toLowerCase() === swap[1].trim(); });
-    if (instead && named(swap[2].trim()) === pick) turn[0] = instead;
+    var instead = melee.find(function (x) { return same(x.name || '', swap[1]); });
+    if (instead && named(swap[2]) === pick) turn[0] = instead;
   }
   return turn;
 }
