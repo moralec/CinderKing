@@ -114,11 +114,13 @@ export function newArena(o) {
   const reach = Math.max(H.moves.reach, F.moves.reach);
   const hero = {
     x: hp.x, y: hp.y, face: 'down', state: 'free', hp: H.hp, maxHp: H.maxHp, ac: H.ac, attack: H.attack, damage: H.damage,
+    damageType: H.damageType || null, magical: !!H.magical,   // his weapon's damage type, magic or not (engine audit C3)
     moves: { ...H.moves, reach, strike: H.moves.strike === undefined ? 1 : H.moves.strike, overreach: H.moves.overreach || 0 }, strikeAt: 0, round: 0, left: 0, aim: false, blink: 0, push: null, roll: null, rollWait: 0
   };
   hero.face = faceOf(Math.abs(fp.x - hp.x) >= Math.abs(fp.y - hp.y) ? Math.sign(fp.x - hp.x) : 0, Math.sign(fp.y - hp.y));
   const foe = {
     x: fp.x, y: fp.y, state: 'enter', hp: F.hp, maxHp: F.hp, ac: F.ac, attack: { bonus: atk.bonus, damage: atk.damage },
+    immune: F.immune || [], resist: F.resist || [], vulnerable: F.vulnerable || [],   // its SRD damage traits (engine audit C3)
     moves: { ...F.moves, reach, chase: !!F.moves.chase, overreach: F.moves.overreach || 0 }, round: 0, left: ticks(F.moves.enter), bold: false, blink: 0, push: null
   };
   return { room: { ...room }, hero, foe, dice, boss: !!o.boss, flee, space, holdLen: hold, settleLen: settle, settle: 0, dodge, steps: 0, hold: 0, quiet: 0, pending: null, over: null };
@@ -131,7 +133,7 @@ export function canPause(a) {
 
 function roll(a, by, ev) {
   const h = a.hero, f = a.foe;
-  const r = by === 'hero' ? strike({ bonus: h.attack, damage: h.damage }, f, a.dice) : strike(f.attack, h, a.dice);
+  const r = by === 'hero' ? strike({ bonus: h.attack, damage: h.damage, type: h.damageType, magical: h.magical }, f, a.dice) : strike(f.attack, h, a.dice);
   a.pending = { by, hit: r.hit, crit: r.crit, dmg: r.dmg };
   a.hold = a.holdLen;
   a.quiet = 0;

@@ -105,11 +105,43 @@ function checkHit(d20, bonus, ac) {
   return { hit: d20 + bonus >= ac, crit: false };
 }
 
+/** The three weapon types the SRD's "from nonmagical weapons" covers. */
+var WEAPON_TYPES = ['bludgeoning', 'piercing', 'slashing'];
+
+/** Whether one SRD trait entry ("fire", or "bludgeoning, piercing, and slashing from nonmagical weapons[ that aren't silvered]")
+ * covers damage of `type` from a weapon that is `magical` or not. The game has no silvered or adamantine weapon, so the "that
+ * aren't ..." tail always holds. */
+function covers(entry, type, magical) {
+  if (typeof entry !== 'string') return false;
+  if (/from nonmagical/.test(entry)) return !magical && WEAPON_TYPES.indexOf(type) >= 0 && entry.indexOf(type) >= 0;
+  return entry === type;
+}
+
+/**
+ * The SRD's damage traits (engine audit C3, 13 Dec; the author: "Follow them"): how much of a hit of `type` the defender takes:
+ * 0 when immune, else 0.5 when it resists, 2 when it is vulnerable (both: 1, the SRD halves then doubles). `magical`: the weapon is
+ * a magic one (it beats "from nonmagical weapons"). No type: 1. Pure.
+ * @param {{immune?: string[], resist?: string[], vulnerable?: string[]}} defender
+ * @param {string|null|undefined} type
+ * @param {boolean} magical
+ * @returns {number}
+ */
+export function damageFactor(defender, type, magical) {
+  if (!type || !defender) return 1;
+  var has = function (list) { return Array.isArray(list) && list.some(function (e) { return covers(e, type, !!magical); }); };
+  if (has(defender.immune)) return 0;
+  var f = 1;
+  if (has(defender.resist)) f *= 0.5;
+  if (has(defender.vulnerable)) f *= 2;
+  return f;
+}
+
 /**
  * One attack, d20 against AC (step 949, design action-battle): the one rule every attack goes through, the menu battle's and the
  * arena's. Pure: it reads the attacker and the defender, and draws from the dice it is given (int(20), then the damage on a hit).
- * @param {{bonus: number, damage: string}} attacker
- * @param {{ac: number}} defender
+ * @param {{bonus: number, damage: string, type?: string, magical?: boolean}} attacker type: the damage type (engine audit C3); magical:
+ *   the weapon is a magic one
+ * @param {{ac: number, immune?: string[], resist?: string[], vulnerable?: string[]}} defender
  * @param {{int: (n: number) => number, roll: (d: string) => number}} dice
  * @returns {{d20: number, hit: boolean, crit: boolean, dmg: number, faces: {sides: number, value: number}[], plus: number}}
  */
@@ -137,7 +169,10 @@ export function strike(attacker, defender, dice) {
   } else if (r.hit) {
     dmg = Math.max(1, damageOnce(attacker.damage, seen));
   }
-  return { d20: d20, hit: r.hit, crit: r.crit, dmg: dmg, faces: faces(rolls), plus: plusOf(attacker.damage) };
+  // the defender's traits (engine audit C3): x2, x0.5 (rounded down) or x0 by the attack's type; the tray's total shows the result
+  var mult = damageFactor(defender, attacker.type, attacker.magical);
+  if (dmg > 0 && mult !== 1) dmg = Math.floor(dmg * mult);
+  return { d20: d20, hit: r.hit, crit: r.crit, dmg: dmg, faces: faces(rolls), plus: plusOf(attacker.damage), mult: mult };
 }
 
 /**
@@ -238,7 +273,7 @@ function doAttack(fight) {
   var rng = fight._rng;
 
   // Hero attacks
-  var h = strike({ bonus: hero.attack, damage: hero.damage }, foe, rng);
+  var h = strike({ bonus: hero.attack, damage: hero.damage, type: hero.damageType, magical: hero.magical }, foe, rng);
   var d20h = h.d20;
   var hKind = h.crit ? 'hero_crit' : h.hit ? 'hero_hit' : 'hero_miss';
   var hDmg = h.dmg;

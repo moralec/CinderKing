@@ -334,11 +334,30 @@ Review tests are numbered from r60 up, in round order. Use the next free number.
       thornreach-dead 0% -> 85%); timing is the same or a little better (gate-warden kit L1 52 -> 54). mash9 equals stand in some
       saturated cells and is one point over it in one row (giant-wolf-spider and tomb-spider, the same block, kit L2: 100 vs
       99): within 300-fight noise; the rule names mash.
-- [ ] **C3 Weakness, resistance and immunity** (the author: "Follow them"). core/battle-rules.js ~116-140 strike() takes no
+- [x] **C3 Weakness, resistance and immunity** (the author: "Follow them"). core/battle-rules.js ~116-140 strike() takes no
       damage type; nothing reads vulnerable/resistant/immune (grep finds none). From srd/monsters.json: thornreach-dead vulnerable
       to bludgeoning; ash-shade resists bludgeoning, piercing and slashing from nonmagical attacks. Pass the weapon's damage type
       (from srd/items.json; magic weapons count as magical) and apply x2, x0.5 (round down), x0. The dice tray shows the result
       (a word such as "weak!" or "resists" only if the layout already has a place; otherwise just the number). Core tests per case.
+      *Done 13 Dec (the C3 commit after a698f09).* battle-rules.js damageFactor(defender, type, magical): immune 0, else resist
+      x0.5 and vulnerable x2 (both: 1); "bludgeoning, piercing, and slashing from nonmagical weapons[ that aren't silvered or
+      adamantine]" covers those three types from a weapon that is not `kind: magic` (the game has no silvered or adamantine
+      weapon). strike() applies it (floor) when the attacker has a type and returns `mult`; the menu battle and the arena pass
+      Rowan's damageType/magical (derive: the weapon's damage_type, bare hands bludgeoning; magical = kind magic); newArena keeps
+      the foe's immune/resist/vulnerable (arenaInput passes them). The tray ends "= dmg": the number shows the result; no layout
+      place for a word, so none. Foes' attacks on Rowan unchanged (he has no traits). Test r74: **failed on the old code** (19
+      checks), **passes**. r4, r7, r33-r35, r37, r58, r69, r72, r73 PASS; data-check good; suite ui+story+balance+engine 33 pass.
+      Table (300 a cell; logs/audit/balance-C3.md), the rows that moved (others as C2):
+      No gear:
+        | ash-shade | 26 / 0 / 4 / 9 | 53 / 0 / 9 / 21 | 74 / 0 / 16 / 36 | 86 / 2 / 26 / 50 |
+        | gate-warden (B) | 0 / 0 / 0 / 0 | 1 / 0 / 0 / 0 | 3 / 0 / 0 / 0 | 10 / 2 / 0 / 0 |
+        | thornreach-dead | 88 / 73 / 62 / 64 | 98 / 94 / 95 / 89 | 100 / 100 / 99 / 98 | 100 / 100 / 100 / 100 |
+      The Chapter 1 kit:
+        | ash-shade | 61 / 4 / 33 / 52 | 84 / 15 / 49 / 75 | 95 / 40 / 72 / 88 | 98 / 58 / 84 / 94 |
+        | gate-warden (B) | 14 / 8 / 1 / 1 | 42 / 23 / 3 / 7 | 69 / 51 / 7 / 21 | 83 / 78 / 16 / 36 |
+        | thornreach-dead | 94 / 83 / 68 / 70 | 99 / 97 / 93 / 90 | 100 / 100 / 99 / 99 | 100 / 100 / 100 / 100 |
+      Read: the rapier is halved by the Ash Shade (kit L1 84 -> 61) and the Gate-Warden (kit L3 93 -> 69); bare hands bludgeon
+      thornreach-dead (no gear L1 71 -> 88). For C6.
 - [ ] **C4 Multiattack and the right attack.** core/arena.js ~81, ~119, ~132 and battle-rules use `F.attacks[0]` only, one attack
       per round. Gate-warden (wight, CR 3): multiattack, two attacks; its attacks[0] is Life Drain, not the longsword. Gravecaller
       (CR 2): multiattack. Read each monster's multiattack text, make the named attacks per tell (each its own roll, each shown in the

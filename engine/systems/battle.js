@@ -169,9 +169,9 @@ export function createBattle(engine) {
     // fight, the world's dice move by one, so what follows it repeats.
     dice = fightDice(engine.rng);
     // The arena (step 964): the same checks, numbers and dice, then systems/arena.js instead of the menu
-    if (kind === 'arena') return arenaFight(foe, foeId, opts, { hp, maxHp: d.maxHp, ac: d.ac, attack: d.attack, damage: d.damage });
+    if (kind === 'arena') return arenaFight(foe, foeId, opts, { hp, maxHp: d.maxHp, ac: d.ac, attack: d.attack, damage: d.damage, damageType: d.damageType, magical: d.magical });
     const f = newFight(
-      { hp, maxHp: d.maxHp, ac: d.ac, attack: d.attack, damage: d.damage },
+      { hp, maxHp: d.maxHp, ac: d.ac, attack: d.attack, damage: d.damage, damageType: d.damageType, magical: d.magical },
       foe,
       dice,
       { boss: !!opts.boss, as: opts.as }

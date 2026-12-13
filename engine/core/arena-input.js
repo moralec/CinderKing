@@ -45,7 +45,7 @@ export function arenaInput(content, spec, hero) {
   const input = {
     room: { ...A.room },
     hero: { ...spec.hero, moves: { ...(mine ? { speed: mine.speed, reach: mine.reach } : {}), ...(overreach !== undefined ? { overreach } : {}), ...heroSet, round: A.round } },
-    foe: { hp: spec.foe.hp, ac: spec.foe.ac, attacks: spec.foe.attacks, moves: { ...moves, round } },
+    foe: { hp: spec.foe.hp, ac: spec.foe.ac, attacks: spec.foe.attacks, immune: spec.foe.immune, resist: spec.foe.resist, vulnerable: spec.foe.vulnerable, moves: { ...moves, round } },
     dice: spec.dice,
     boss: !!spec.boss,
   };

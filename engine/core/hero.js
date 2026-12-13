@@ -151,7 +151,11 @@ export function derive(hero, items, rules) {
     damage = String(Math.max(1, total));
   }
 
-  return { maxHp, ac, attack, damage, xpNext, proficiency };
+  // the weapon's damage type and whether it is magic (engine audit C3: monsters' resistances and weaknesses); bare hands bludgeon
+  const wData = weaponId ? itemData(weaponId, items) : null;
+  const damageType = (wData && wData.damage_type) || 'bludgeoning';
+  const magical = !!(wData && wData.kind === 'magic');
+  return { maxHp, ac, attack, damage, damageType, magical, xpNext, proficiency };
 }
 
 /** Average of a damage expression: NdM+k → N*(M+1)/2+k; plain number → itself. */

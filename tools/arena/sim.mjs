@@ -38,7 +38,7 @@ for (const id of Object.values(KIT(3)).concat(Object.values(KIT(1)))) if (!conte
 const heroAt = (lvl, gear) => { const st = newState(content.game, rules); const h = st.hero;
   for (let i = 0; i < 400 && (h.level || 1) < lvl; i++) grantXp(h, 50, rules);
   if (gear) h.worn = KIT(lvl);
-  const d = derive(h, content.items, rules); return { state: h, nums: { hp: d.maxHp, maxHp: d.maxHp, ac: d.ac, attack: d.attack, damage: d.damage } }; };
+  const d = derive(h, content.items, rules); return { state: h, nums: { hp: d.maxHp, maxHp: d.maxHp, ac: d.ac, attack: d.attack, damage: d.damage, damageType: d.damageType, magical: d.magical } }; };
 function fight(id, bot, seed, lvl, boss, gear) {
   const foe = mons.find((m) => m.id === id), hero = heroAt(lvl, gear);
   const { input } = arenaInput(content, { foeId: id, foe, hero: hero.nums, dice: makeRng(seed), boss }, hero.state);
