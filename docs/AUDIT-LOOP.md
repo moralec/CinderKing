@@ -1,0 +1,363 @@
+# The engine-audit loop: fix and test every finding (the author, 13 Dec)
+
+The author, 13 Dec, on the audit page https://claude.ai/artifact/6LJmPULdJrrxx4UPEszkzP:
+"1. I like this. We don't want to reward people hitting A all the time but if there is unbalance we should addressed.
+2. Follow them and reduce the levels of the bosses if needed. 3. Follow the rules. 4+ let's fix all", then
+"Let's plan a long loop to rigorously address and test all."
+
+Start it with: `/loop Do the next open round of docs/AUDIT-LOOP.md, following its rules`
+
+Each wake-up takes the **first round below that is not ticked**, does that one round, and ends. This file is the whole memory of
+the audit: the six audit reports are not saved anywhere else, so every finding is written out here with its place in the code.
+Line numbers are from commit b8b749d; they drift, so search for the quoted code.
+
+## Rules for every round
+
+1. **One round, one finding (or one tight group).** If it is bigger than a round, do the first part and write the rest in as a new
+   round straight after it.
+2. **Test first.** Write the regression test, run it on the old code and **see it fail** (or, for a speed round, record the number
+   before). Then fix, and see it pass. Note both results in the tick. A round whose bug cannot be made to fail in a test says so
+   and explains why (e.g. timing on the device only).
+3. **Tests in every round:** the new test; the review tests of the files touched; `node engine/test/data-check.mjs --content
+   cinderking --strict`; `node tests/run.mjs --v2 --content cinderking --fast --only "<prefixes touched>"`.
+   **At the end of each batch** (the last round of A, B, C...): the whole fast suite `node tests/run.mjs --v2 --fast` (~20 min,
+   save its output to logs/audit/suite-<batch>.txt) and compare with the baseline of round 0.2. Anything newly red is fixed
+   before the next batch starts.
+4. **No visible change unless the round says so.** A round marked *visual-neutral* takes the baseline screenshots of round 0.3
+   again and compares them pixel for pixel (`tools/perf/shots.mjs --compare`). Any difference is explained in the tick or undone.
+5. **Real game, not only fakes:** a round touching walking, fights, talks or pages also checks it in the real game with the
+   harness (engine/test/review/_game.mjs, `openReal`), as r59 does.
+6. **Records:** every engine change gets a row at the end of PROVENANCE.md's Production table: Part | Claude (a session agent);
+   found by the engine audit (Fable agents, 13 Dec) | **Cloud** (*code*) | date | The author, 13 Dec, page 6LJmPULdJrrxx4UPEszkzP:
+   "4+ let's fix all" (or the decision quoted above for C rounds); the tests. New review tests are listed in
+   engine/test/review/README.md.
+7. **Commit locally**, one commit per round, the author's words in the message, ending with the two attribution lines.
+   **No push, no install on the handheld, no Netlify deploy, no paid generation.** These wait for the author's go at the end.
+8. **Tick the round** (`- [x]`, the commit, the test's fail-then-pass, one line on the result).
+9. **Pages for the author** (memory: review in artifacts): a round that needs the author's judgement publishes a page, records
+   its link in the tick, and the loop **moves on** without waiting. The rounds that depend on the answer stay unticked and are
+   skipped until the answer comes.
+10. **Red you cannot fix in the round:** undo the round's change, write what happened under the round, and go on to the next.
+11. **Stop the loop** when every round is ticked or skipped-waiting, after round Z. Say what is waiting.
+12. Agents: a round may hand work to a Fable agent, but only one at a time and in this working tree (no parallel worktrees: they
+    collided with the loop's own rounds on 13 Dec). Read its diff before committing.
+
+Review tests are numbered from r60 up, in round order. Use the next free number.
+
+## Already done (before the loop)
+
+- The test site no longer serves the story trees, the compiler report or the voice manifest (removed by hand from the deploy
+  folder and redeployed 13 Dec; checked: 404). The build itself is fixed in A1.
+- 55cf80f: four map pictures losslessly smaller (2 MB), tools/maps/squeeze_png.py, run by export_tmj.py.
+- Memory difficulty.md holds the rules decisions (SRD rules, no level-up heal, lower-CR bosses if needed, mashing never beats timing).
+
+## Round 0: the baseline (before any fix)
+
+- [ ] **0.1 The tools.** tools/perf/: (a) `shots.mjs`: opens the real game (as _game.mjs does) and saves screenshots of a fixed
+      list of screens into a folder: the title; walking in Brindlemere (HUD on); a talk box with a face; the Start menu; the bag;
+      Gear; the sheet; the journal; the bookshelf and an open book; the map on X outdoors; a fight with the dice tray; the
+      Catacombs with its darkness; the sunken room. `--compare <dir>` reports differing pixels per screen (and saves a diff image).
+      (b) `probe.mjs`: in the real game, measures (i) the number and order of requests before the title, and the time to the title
+      with 100 ms of added latency per request (Playwright route delay); (ii) the time spent in one frame's update while walking in
+      Brindlemere and in the Catacombs (performance.now around the frame loop, averaged over 300 frames); (iii) the time of the frame
+      after a talk closes in the Catacombs; (iv) objects allocated per frame where the browser allows (or Graphics commands per
+      frame); (v) the ship folder's size. Prints a table and writes JSON. Commit the tools.
+- [ ] **0.2 The baseline.** Run the whole fast suite, the screenshots, the probe and `node tests/chapter1-play.mjs`, all on the
+      current code. Save them in logs/audit/baseline/ (logs/ is ignored by git; also copy the summary numbers into this tick so
+      they survive). Known before: fast suite 72 pass, 0 fail (with the content); chapter1-play stops at step 22, the Ash Shade.
+
+## Batch A: what ships (build and test site)
+
+- [ ] **A1 Ship only what the game uses.** engine/build.mjs ~92-93 copies the whole `data/` and `assets/` (`fs.cpSync(content/data,
+      out/data, {recursive})`), so the site served data/story/story-tree-1.html and -P.html (the whole story), data/story/
+      emit-engine-report.md (local paths), data/story/items.P.json, items.1.json and assets/voice/manifest.json. Copy from what
+      game.json names (files, packs, maps -> data/maps/<id>.tmj and their images, srd, overlays, world/vistas/animals...) or a deny
+      list (*.html, *.md except CREDITS.md and ATTRIBUTION.md, manifest.json, items.*.json, *report*). Test: build to a temp folder,
+      assert none of those files is there, and boot the shipped build headless to the title. Also consider tools/story/compile.py
+      (~584, ~614) writing its reports outside cinderking/data, only if the author's tools do not read them there (check docs/WHERE.md).
+- [ ] **A2 The test hook's cheat actions out of shipped builds.** main.js ~10 and ~438 install the hook always; hook.js ~303-478
+      offers addGold, addItem, grantXp, setFlag, setQuest, travel, winBattle, forceDefeat, save, load to anyone with the console.
+      Keep the read-only getters; install `actions` only in test and dev builds (an esbuild define, true for tests/run.mjs --bundle
+      and the dev page, false in ship) or with `?test` in the URL. Every harness (tests/*.mjs, _game.mjs, chapter1-play.mjs) must
+      still get actions: run a sample of each. Test: the ship bundle has no `actions` on window.__game.
+- [ ] **A3 Minify, and the site's own page.** build.mjs ~44 has no `--minify` (504 KB -> 264 KB measured). Minify ship builds,
+      keep an unminified option, no source maps. Let build.mjs use the game's web/index.html (cinderking/web/index.html, the test
+      site's page) when present, so a deploy needs no hand copy; keep whatever page the handheld uses (check its launcher). Update
+      cinderking/web/README.md and memory netlify-test-site.md's redeploy steps.
+- [ ] **A4 Tests run today's engine.** tests/run.mjs ~61-67 builds a bundle only when engine/dist/game.js is missing; that file is
+      from 2 Dec, so `--bundle` tests ran an 11-day-old engine. Always build fresh (call build.mjs's bundle step; one esbuild line,
+      not two). Delete engine/dist/. engine/package.json `"ship": "node build.mjs --content . --out ship"` cannot work (no data/ in
+      engine/): fix or remove. Then run the suite with --bundle once and record it. **End of batch A: full suite.**
+
+## Batch B: the walk and scripts (bugs a player can feel)
+
+- [ ] **B1 Busy must nest (high).** systems/walk.js enter() ~214 `_busy = true` ... ~277-279 `finally { _busy = false; }`. When
+      enter runs inside a script (the rope `cat-shaft` travels to sunken-room#foot; main.js `travel` ~175; defeat.fall
+      defeat.js ~59; scene p5-storm), it clears the outer press's busy: during afterScript's fade-in a held arrow starts steps, and
+      from then on 150 ms repeats start new steps inside 180 ms steps, so steps overlap for as long as the arrow is held (jerky,
+      faster walk; A and Start accepted mid-step). Reproduced by the audit with real walk/runner/triggers/input and stub map/fx.
+      Fix: a depth counter (`busy = () => depth > 0`) or save and restore in enter. Test (r60): travel from a script with an arrow
+      held; no two steps overlap.
+- [ ] **B2 No step after a fight.** walk.js ~292-294 keeps an arrow pressed mid-step in `pending`; ~568-572 replays it at the end
+      of press with no look at `fought`. In the tall grass nearly every step has a pending arrow (repeat 150 ms < step 180 ms), so
+      after a fight from that step Rowan takes one more step himself and can roll another fight. Same after an approach talk. Fix:
+      clear pending when a fight, approach or script ran in the press. Test.
+- [ ] **B3 A foe in sight that never came is not used up.** systems/triggers.js ~21-23 marks a `once` trigger used when it is
+      queued; approach (walk.js ~185) returns early if the person is not there. Two foes in sight queued on one step, the first
+      wins: Rowan wakes at home, the second finds nobody and is lost for good (Chapter 1 has 13 such triggers, within 3). Also
+      walkBeside (~189) has no try/catch: no path beside Rowan -> "no path" thrown through drain, afterScript and press; the trigger
+      used, refresh/HUD/fade-in skipped; on an `enter` approach (approach-maren) the screen stays black. Fix: mark approach triggers
+      used when they play; no path -> the talk or fight plays from where they stand. Tests for both.
+- [ ] **B4 A fight inside a fight's win or lose branch** deadlocks: main.js ~226-232 `if (!inner) inner = createRunner(...);
+      await inner.run(branch);` and runner.js ~95-106 queues when running. Latent (no content does it yet). Give the runner a way
+      to run steps in place (runner.sub / runInPlace) and use it. Test with a two-phase battle script.
+- [ ] **B5 One helper to run a script and its after-work.** Gate, lock, exit, block and door scripts run without afterScript
+      (walk.js ~49, ~460, ~478-479, ~508-509; the thing branch ~394-398): no HUD refresh, people or light refresh, level sheet,
+      fade-in or drain. Latent today. runScript(steps) = run + afterScript, used at every call site. Test with a gate that gives an
+      item and fades.
+- [ ] **B6 Script fights fire the tips.** walk.js ~550-555 fires `win`, `level`, `hurt` only for random fights; foes in sight,
+      bosses and the cellar rats do not, so tip-first-win, tip-level, tip-hurt wait for a later random fight. One function used by
+      both paths (in a script they queue and afterScript drains). Check in the real game that each tip plays once, in order, after
+      the first fight of any kind. Story text unchanged.
+- [ ] **B7 Errors do not vanish or lock.** input.js ~74-77 `t.press(action);` drops the walk press's promise (every script error is
+      an unhandled rejection, invisible on the handheld): catch, log, fade in if black. runner.js ~84-88: set `running_ = false`
+      before `input.pop(mode)` (a throwing pop would lock every later run). walk.js enter ~235-240: a throw after fade('out') fades
+      back in before rethrowing. Tests that force each throw.
+- [ ] **B8 Continue survives a changed map.** store.js readSave ~158-164 resets a dropped map to `{map, spot, x:null, y:null}`, but
+      main.js continueGame ~529 passes it to walk.enter (~223), which throws "not a place" for null x/y: the player is stuck after
+      the title. Enter `map#spot` when x is null (also hook.js ~474). After loading, a saved cell that is no longer walkable (map
+      redrawn) falls back to the start spot. Tests: a save on a dropped map; a save on a cell made solid. **End of batch B: full suite.**
+
+## Batch C: fights and the D&D rules (changes balance: the author decided)
+
+- [ ] **C1 The simulator sees every kind of player.** tools/arena/sim.mjs ~41 only has bots that withhold A while the foe
+      recovers. Add `mash` (A every step, no walking, no withholding, like tests/chapter1-play.mjs ~42 `t.A(120)`) and `mash9`
+      (A every 9 steps). Its hero is unarmed and unarmoured (worn {}, damage "4", AC 12): add `--gear` with the kit a player really
+      has at each level in Chapter 1 (from the shops and loot in cinderking/data/story/P.json and 1.json). Move the pure
+      `arenaInput` out of systems/arena.js (~37-77) to core/ so the sim no longer imports the screen. Write the table: every
+      Chapter 1 foe (thornreach-dead, giant-rat, choir-acolyte, wolf, tomb-spider, stirge, rat, risen, ash-shade, gravecaller,
+      gate-warden...) x bots (stand, step, mash, mash9) x levels 1-4, with and without gear, 300 fights each. Save it as
+      logs/audit/balance-before.md and its numbers in this tick. Audit's numbers at level 3, no gear: thornreach-dead stand 97%,
+      mash 0%, mash9 1%; giant-rat 100/0/3; choir-acolyte 100/0/4; wolf 96/19/16; tomb-spider 100/22/35; stirge 100/24/39; rat and
+      risen (20 ft) 100% all.
+- [ ] **C2 Rowan's lunge** (the author: "I like this. We don't want to reward people hitting A all the time"). core/arena.js ~165:
+      the hero's swing lands only if `dist(h, f) <= h.moves.reach`; the foe's strike gets `f.moves.reach + f.moves.overreach`
+      (~255); after striking the foe recovers back to reach + BACK (~260-266) and the round clocks lock in step, so mashing never
+      lands. Give the hero an overreach equal to the lunge the screen already draws (layouts.arena.lunge, 8 px; or a battle.json
+      knob). **Must hold:** for every foe and level, mash <= stand (timing is never worse than mashing). Audit's measurement with
+      +9 px: thornreach-dead mash 84%, stand 97%; wolf 72/96. Rerun C1's table; if mashing ever beats timing, reduce the allowance
+      or add a short recover-hold to the foe, and say which. Test: a core test that a hero within reach + overreach at the strike
+      frame rolls.
+- [ ] **C3 Weakness, resistance and immunity** (the author: "Follow them"). core/battle-rules.js ~116-140 strike() takes no
+      damage type; nothing reads vulnerable/resistant/immune (grep finds none). From srd/monsters.json: thornreach-dead vulnerable
+      to bludgeoning; ash-shade resists bludgeoning, piercing and slashing from nonmagical attacks. Pass the weapon's damage type
+      (from srd/items.json; magic weapons count as magical) and apply x2, x0.5 (round down), x0. The dice tray shows the result
+      (a word such as "weak!" or "resists" only if the layout already has a place; otherwise just the number). Core tests per case.
+- [ ] **C4 Multiattack and the right attack.** core/arena.js ~81, ~119, ~132 and battle-rules use `F.attacks[0]` only, one attack
+      per round. Gate-warden (wight, CR 3): multiattack, two attacks; its attacks[0] is Life Drain, not the longsword. Gravecaller
+      (CR 2): multiattack. Read each monster's multiattack text, make the named attacks per tell (each its own roll, each shown in the
+      tray), and choose the right attack when there is no multiattack. Life Drain's max-HP reduction only if the engine has a place
+      for it; otherwise its damage only, and say so. Core tests.
+- [ ] **C5 Level-up HP by the rules** (the author: "Follow the rules"). core/hero.js ~208 grantXp sets `hero.hp = _maxHp(...)`.
+      SRD: the maximum rises by the gain; current HP rises by the same amount; no full heal. Also hero.js ~77-80 adds Bracers of
+      Defense's ac_bonus always; srd/items.json says `only_if: "no armor and no shield"` (plate + shield + bracers gives 22, SRD 20):
+      make only_if structured and honour it in derive and statcard. A shield without ac_bonus: hero.js ~73 gives +0, itemfacts ~168
+      prints +2: make them agree (+2). Update tests that expected the full heal, and say which.
+- [ ] **C6 Balance after the rules, and the bosses** (the author: "reduce the levels of the bosses if needed"). Rerun C1's table
+      with C2-C5 in. Rerun chapter1-play. If a boss (Ash Shade, Gravecaller, Gate-Warden) or regular is now beyond what a player at
+      the level the story expects can do (the grind is in the tall grass: memory difficulty.md; never change XP; never soften the
+      numbers), propose for each a lower-CR SRD stat block that fits the story, with the before/after win rates, on a page.
+      **Record the page here and move on.** A round C6b (swap the stat blocks) waits for the answer.
+- [ ] **C7 Presses in a fight are kept, not thrown away.** systems/arena.js ~244-249 keysNow() clears `press`, `pressY`, `pending`
+      every step; core/arena.js ~296-303 returns during the hold and strips A, Y, drink and run while settling; openMenu (~293)
+      returns silently unless canPause. With hold 2.2 s and settle 2.1 s, about 4.3 s after each hit ignore every press, B for a
+      draught included, with no sound. Latch A, Y and B until a step can use them (expiry about 0.3 s, but B wanted during the hold
+      opens the menu when it ends), or play a short "not now" sound if one exists in audio.json. Clear press/pressY in openMenu();
+      in heroStep test drink and run before Y (Y+B in one step: the draught is used and its heal dropped). **Mind C2's rule:**
+      latching A must not make mashing beat timing; rerun the table. Tests.
+- [ ] **C8 A fight that throws later still ends cleanly.** battle.js ~491-514 arenaFight: try/finally so close(), the music
+      restore, activeFlag and winNow always reset (a throw in reward() leaves every later fight "already open"). arena.js open()'s
+      `if (a) throw` is outside its try. Validate each foe's frame lists (walk, tell, hurt... indexed by draw() ~673-701) once in
+      arenaInput so a bad foe fails at open where the safety net is. Wrap the per-step update so a throw ends the fight through the
+      same net, with a clear console warning. Tests forcing each throw.
+- [ ] **C9 Fight shows take their real time.** arena.js ~131, ~280, ~286, ~966, ~970, ~997-1002: `await wait(1/30)` per frame of
+      the intro bars, blink, fade and the rewards' rise; each wait misses a frame, so they run 1.5x long at 60 fps and 2x at 30.
+      One small tween(seconds, fn) driven by clock time. Test with a fake clock at 30 and 60 fps. **End of batch C: full suite,
+      and chapter1-play.**
+
+## Batch D: data, saves and conditions
+
+- [ ] **D1 One bad value no longer loses a save.** triggers.js ~21-22 `markUsed(state, trigger.id)` with no id pushes undefined;
+      JSON writes null; store.js broken() then rejects the whole save (hasSave false, the next save overwrites it). Require an id
+      on every `once` trigger (schema-check checkPack ~128); in store.js repair instead of reject (drop non-strings from flags,
+      used, asked, visited; list them in `dropped`). game.json `save: 4` makes hasSave true but readSave throw: check game.save
+      against SAVE_VERSION in loadContent; newState (state.js ~7) uses SAVE_VERSION, not 3. Tests.
+- [ ] **D2 Content can rename things without breaking saves.** Optional game.json `renames: {flags, used, items, quests, maps}`
+      applied in readSave (engine only; no data change now). Clamp a saved quest stage to the quest's stages. Tests.
+- [ ] **D3 give is all or nothing.** core/effects.js ~59-86 adds items and gold before grantXp throws on a bad xp; `gold: "5"`
+      concatenates (15 + "5" = 155). Validate gold and xp as non-negative integers before the first change. Tests.
+- [ ] **D4 Conditions at the edges.** core/cond.js: memoise parse (~90) in a Map; `chapter:<id>` (~121) can never be true after
+      the first pack (state.chapter is only set from packs[0]; game.json pack 1 has `begins: left-for-thornwood`, nothing reads
+      it): compute it in cond from game.packs and flags; `chapter-N` (~130) compares strictly (quest 1 vs pack '1'): compare as
+      strings. schema-check: reject a reversed stage range (stage:q:3-1), reject set-flag values that are reserved words (armed,
+      hurt), and warn on has:/done:/active:/stage:/flag names not in the merged items, quests and flags. Run on cinderking and
+      put what it finds in the tick (fix data only through the story compiler, as a separate round if needed). Tests.
+- [ ] **D5 The stat card for items with a base.** core/statcard.js ~13-17 has its own unmerged itemData; with chain-mail-plus-1
+      explain('ac') throws; longsword-plus-1 shows no dice; shortbow-plus-1 says STR. Use hero.js's merged itemData; add based
+      armour and weapons to r58.
+- [ ] **D6 Startup loads at once.** core/content.js ~42, ~67-73 awaits each of ~17 files in turn; main.js ~417-431 awaits world,
+      vistas, animals in turn; systems/animals.js ~9-12 loads 5 sheets one by one before engine.ready. Promise.all per group
+      (errors still name their file); animal sheets after the title or on the first map with animals. Measure with probe (i):
+      requests in sequence and time to title at 100 ms latency, before and after. **End of batch D: full suite.**
+
+## Batch E: screens that can stick
+
+- [ ] **E1 A picture with words cannot stick.** systems/vista.js ~30-50 (words) and ~54-69 (no words) have no try/finally: if
+      talk.say rejects (a face that fails to load, talk.js ~92/~98; a page that does not fit) the full-screen picture stays on the
+      HUD layer and showing stays true; in the wordless path an unknown sound id (audio.js ~85) leaves the vista mode on top (keys
+      dead). try/finally: destroy, free, pop if still there, showing false. And talk.js: a face that fails to load is left out
+      (as the journal does, pages/menu.js ~215-218) instead of aborting the say. Tests forcing each failure.
+- [ ] **E2 The bookshelf while a book loads.** pages/reader.js ~315-319: `isShelf = false; page = 0;
+      loadBookPictures(bookId).then(drawBook);` no loading flag, no catch: B before the pictures arrive draws the open book over
+      shelf keys; a failed picture leaves book keys on the shelf. A loading flag that drops keys until drawBook has run; .catch back
+      to the shelf; push the mode before the first await (as openCover ~415-419); one batch for a book's pictures. Test.
+- [ ] **E3 The small dead ends.** pages/title.js ~238-251: Credits/Controls `.then(() => { active = true })` -> `.finally` (a
+      failed open leaves A dead on the title). pages/menu.js ~271-273: Down on an empty journal throws (guard sorted.length).
+      reader.js ~402: a cover without a chronicle throws before the no-chronicle branch. Tests.
+- [ ] **E4 Strips that can overflow.** pages/sheet.js ~187-189 has room for 4 rows and today's data already needs 4; a fifth runs
+      past the strip. pages/itemscreen.js ~121 holds 37 letters; "Sold the Potion of Healing for 25 gp." is 37 exactly. Clamp the
+      sheet's rows; wrap the strip with the existing twoLines (~20-23); also trade.js ~100. Add both limits to data-check. Tests.
+- [ ] **E5 The map on X uses what is loaded.** pages/worldmap.js ~41-44, ~71-73, ~157 loads 'worldmap:'+id pictures the walk
+      already holds as 'map:'+id (1.1 MB + 297 KB decoded and uploaded on each X outdoors) and frees them on close; keys are
+      ignored while it loads; a failed first load leaves the mode pushed with nothing drawn. Draw the walk's textures when
+      shown === here; keep world pictures after first use; a failed first step closes the page. Test (no load on the second open).
+      **End of batch E: full suite.**
+
+## Batch F: speed on the handheld and the phone (all visual-neutral: screenshots compared)
+
+- [ ] **F1 The Catacombs' darkness is kept, not rebuilt (high).** walk.js ~113-123 calls engine.fx.overlay(def) on every refresh
+      (after every talk, look, chest); gfx/fx.js ~174-188 destroys the overlay, glows and rain, ~208-235 bakes again (a
+      Float32Array of w*h*3; 960x624 with 46 lights: 20-24 ms measured on this PC, ~12 MB garbage, a 2.4 MB texture upload; the
+      handheld maybe 80-150 ms; the storm's rain and lightning restart). Return early when the same def and map are shown and
+      alive; cache the baked room per map id. Test: same overlay twice -> no rebuild; another map -> rebuild. Probe (iii) before/after.
+- [ ] **F2 Rounded boxes drawn once (high).** gfx/draw.js ~44, ~47 fillRoundedRect/strokeRoundedRect: Phaser 3.90 rebuilds the
+      arcs every frame (about 800 points, an earcut of ~400 vertices per box), and the two HUD panels are always on screen, plus
+      talk boxes and every page panel. Draw the 3-4 px corners from fillRect runs (a pixel staircase) or bake each distinct box to
+      a texture once. Must be pixel-identical (or explained): screenshots of HUD, talk box, Start menu, item screen, sheet, fight.
+      drawn() output for tests unchanged. Probe (ii) before/after.
+- [ ] **F3 Sort the layer once a frame.** draw.js ~63 `depth(n) { item.depth = n; sortLayer(lay); }` sorts the whole layer on
+      every call; actors.repositionAll (~86-98) calls it for every person and thing each frame of a step, animals.draw (~25) for
+      every animal every frame. Return when unchanged; else mark dirty and sort once per frame.
+- [ ] **F4 The gold arrow only when something moved.** systems/hint.js ~15-67 runs reachTarget (systems/reach.js ~17-69: ~13
+      cells, Object.entries(m.doors) per cell, things.find, entryFor) and repaints 10 rects every frame. Recompute when Rowan's
+      cell or facing changes, after walk.refresh, or when a wanderer's step ends; move/show only on change of position or bob
+      phase. A per-map door-cell table built once (also for core/tiled.js doorAt/exitAt/zonesAt ~178-212). Index triggers by `on`
+      and map at load for story.js triggersFor (~377-404).
+- [ ] **F5 Sprites kept between refreshes.** actors.js put (~102-133) destroys and remakes every person and thing sprite on every
+      refresh (~11 sprites and up to 27 images per talk in the Catacombs); repositionAll re-sets things' depth every frame and
+      repositions even when the camera did not move; personSpritePos/toScreen allocate per sprite per frame; animals.draw touches
+      every animal every frame. Keep a sprite when its sheet key is unchanged; diff things by id/cell/sprite; skip unchanged.
+- [ ] **F6 Tunes kept between a fight and the map.** audio.js ~117-127 letGo evicts the previous tune, so every fight fetches and
+      decodes the battle tune and then the place's tune again (each ~10 MB decoded; grinding pays it 50-60 times). A small LRU (3-4
+      tunes) with audio.json's battle tune pinned; fix the stale header (~11-12: tunes are mono, ~1 min).
+- [ ] **F7 Pictures load together.** gfx/screen.js ~101-108 chains every load on one queue, one Phaser loader batch per file
+      (entering a map on a phone: ~15 files in a row). Coalesce loads queued before a batch starts into one scene.load batch, each
+      promise resolved or rejected per key. Probe: time to enter Brindlemere at 100 ms latency, before/after.
+- [ ] **F8 The light field in one pass.** draw.js ~136-140 `rt.clear(); rt.fill(ambient, 1); for (...) rt.stamp(...)`: four
+      framebuffer switches per repaint. Drop clear() (the fill covers it); batch the stamps (beginDraw/batchDraw/endDraw).
+- [ ] **F9 Fight effects without churn.** arena.js ~688-693 makes and destroys a tint rect every step for 30 steps of a blink even
+      with layouts.arena.tint 0; drawBars (~1013-1035) the drain chip (~54 steps a hit) and flash; frame() called every step
+      unchanged; trayDie rebuilds sheet keys per die per step; fadeAll filters empty lists; draw() allocates arrays per step;
+      openTray awaits 12 dice sheets one by one (Promise.all); L.roll.picture loaded every fight though L.tray replaces it.
+      gains.update() (systems/gains.js ~201-218) works every frame with nothing showing: early return.
+- [ ] **F10 Less garbage every frame.** core/clock.js ~21-26 tick() builds three arrays per frame: early return when nothing is
+      due, compact in place. input.js ~138, ~148: a new Set and Object.entries per pad per frame: reuse. fx.js ~240 a key string
+      per frame. Probe (iv) before/after.
+- [ ] **F11 Pages redraw only what changed.** pages/reader.js ~85-89, ~149-161: each of the 5 frames of a page turn paginates the
+      whole book again (up to 13,879 letters) and rebuilds ~75 objects: paginate once per book; keep the static spread. Item screen
+      (itemscreen.js ~87-123, ~217) and Gear (gear.js ~123-152, ~260-271) rebuild everything on every arrow press: keep slots and
+      icons, move the ring and set the strip. Journal (menu.js ~168-246) reloads faces per scrolled row. Start menu (menu.js ~46-48)
+      restores the cursor by looping move(1): setIndex.
+- [ ] **F12 The two 256-colour maps** (author's eye). brindlemere.png 1,104 -> 360 KB (31,000 px change, at most 27/765);
+      catacombs.png 708 -> 320 KB (about half the pixels, mean 0.3%, worst 8%, mostly dark stone). Make with ImageMagick
+      `-dither None -colors 256 PNG8:`; the worst 160x120 area of each, 3x, side by side, on a page with options A both / B
+      Brindlemere only / C neither. **Record the page here and move on**; F12b (apply) waits for the answer. (A page was being
+      published when the loop was planned; check list_artifacts for "Two maps in 256 colours" before making another.)
+      **End of batch F: full suite, the probe compared with round 0.2, the screenshots compared.**
+
+## Batch G: input on every device
+
+- [ ] **G1 An earlier held arrow keeps repeating.** input.js ~27-30 hold() deactivates every other held direction and nothing
+      reactivates it: hold Down, tap Up, and Down stops repeating in menus. On release, reactivate the most recent still-held one. Test.
+- [ ] **G2 Key and pad do not double.** input.js ~91 (keydown) and ~168 (poll) both press. If both paths are live (a launcher
+      change, Steam Input), every press counts twice. Count one press per action from any source within ~30 ms. Test.
+- [ ] **G3 Touch after a blur, and squarish screens.** touch.js ~126-131 keeps padDir and fingers after input's blur clears
+      touchSet: a thumb on the same direction does nothing until it moves. Reset touch.js's own state on blur and
+      visibilitychange. touch.js ~43 (pad 43vw), ~54 (face 50vw x 54vw) against screen.js ~40-41: on a 768x1024 tablet about 40 px
+      of the buttons sit over the picture, an open foldable over 100 px. Cap their sizes by the height left under the picture.
+      Dead config.TOUCH.PAD_VW (config.js ~41-45) and the unread --pad-px/--pad-vw (touch.js ~94-95): remove. Screenshot phone
+      sizes 375x667, 375x548, 768x1024, 768x884 before/after. **End of batch G: full suite.**
+
+## Batch H: tidying (no visible change; screenshots compared)
+
+- [ ] **H1 Remove the two dead pages.** pages/items.js (288 lines, also a shadowed openGear ~28-30) and pages/shop.js (204):
+      nothing opens them (menu entries sheet, gear, bag, journal, save; all 8 shop steps in P.json and 1.json have mode buy/sell).
+      Remove them, main.js wiring (~36, ~39, ~213-214, ~339-340), layouts.items / layouts.shop if unread, their review tests (r27,
+      r29, parts of r30/r31) and tests/ui.mjs entries; README updated.
+- [ ] **H2 The HUD rebuilt once on close.** input.js pop() (~60-61) already shows the HUD through the walk mode's resumed
+      (walk.js ~583); 19 page-side copies of `if (engine.input.top() && engine.input.top().name === 'walk' && engine.hud)
+      engine.hud.show(true)` rebuild it again (menu.js ~93-96, sheet.js ~60-63, itemscreen.js ~157-158, reader.js ~371-374...).
+      Remove them where resumed covers it (check vista and anything not over the walk).
+- [ ] **H3 One colour reader.** ~35 bare `parseInt(x.slice(1), 16)` (gear.js ~17, itemscreen.js ~16, controls.js ~13, worldmap.js
+      ~19, reader.js ~395, gains.js ~23, arena.js ~122, emote.js ~13, hint.js ~5, fx.js ~116/196/211/252...) beside
+      pages/parts.js hexToNum (~428), which validates ('red' was once read as 0xed). One exported helper everywhere.
+- [ ] **H4 One page kit.** itemscreen.js and gear.js repeat ring() (64-69 / 78-83), drawChoices (126-136 / 155-162), choice keys
+      (204-215 / 248-255), slot box + icon (99-102 / 85-92), look() (172-178 / 173-179), grid move and scroll (180-193 / 234-244);
+      the frame (ground, panel, strip, title) is drawn 4 times (itemscreen ~43-46, gear ~40-43, sheet ~75-80, reader ~46-49);
+      fill/tpl 7 times; wrap 3 times. Add frame(), slotGrid(), choices(), fill and wrap to parts.js; optionally an openPage helper
+      owning push, hide HUD, close. Split in two rounds if large.
+- [ ] **H5 Dead code.** talk.js drawPage ~164-175 (bracketState computed then overwritten), rowXForIndex ~129-133 (same value in
+      all branches), unused offset/pos/faceW, `seg.length * 8` (~185/193/204: measure instead); parts.js textBlock ~327-384 if
+      unused; parts.bar fill width computed twice (~82-103); fx.js/draw.js duplicated light baking; fx.js stale header ("part 1 of
+      2"); empty keys labels drawn (menu.js ~179, reader.js ~144-146); loot.js ~44 `back: T.close` unread; group() children piling
+      up (itemscreen ~88, gear ~124, reader ~493, title ~184); gear.js ~98-100 loads Rowan's sheet under a second key and draws
+      without a busy check; core/textfit.js unused `limit` ~55 and duplicated sentence pattern ~17/~100; itemfacts avg ~229 vs hero
+      avgDamage ~158; the slot rule written four times; derive resolving each worn item six times and _maxHp repeating it; herd.js
+      `T = 16`; state.js unused rules param; effects.js quest-added path without gains; story.js gateFor unused; walk.js door code
+      ~452-470 duplicating throughDoor ~45-56; the seen default written 3 times; direction tables written ~7 times; walk.js ~524
+      redundant fought=false; animals.js ~73 hard-coded 16; actors.js ~373 oldOutfit unused; `pose` carried but never drawn
+      (check the hook). Split into rounds by file group.
+- [ ] **H6 The engine's tests run from the engine.** ~20 review tests import fakes from plans/v2-*/tests/ (exists only in the
+      pipeline's temp copy; _battle.mjs ~5-6, _browser.mjs ~3, r16, r17, r28...); r8-shop.mjs reads the old ../game/data/srd. Move
+      the shared fakes to engine/test/lib/, point engine-only tests at a sample game, move game tests to tests/; one engine/test/
+      run.mjs printing time and result per test; README lists every test (r53-r59 missing). sprints/v2pipe.sh ~20-23 hides test
+      output and commits on FAIL: report it, do not change the pipeline without asking.
+- [ ] **H7 The suite without ghosts.** tests/v2-status.json: 34 retired and 46 waiting ids, many for the old game (greymaw,
+      the-dark-lighthouse, goblin-toll, balance.boss.1-8: check each); expected-failures.json's 58 entries apply only to the old
+      mode. Remove what belongs to game/ only, keep what Chapter 2 will need; --json writes ms per test. engine/dev/walk.*,
+      dev/book-mock.* (temporary, superseded): delete; dev/shots stays (ignored).
+- [ ] **H8 main.js holds wiring only.** The 190-line script-command table (~66-235) to systems/handlers.js; the Powerboat Quit
+      entry (~374-386, mutates layouts.menu) and the #boot contract (~249-276) to platform.js. effects.js EFFECTS (~8), story.js
+      trigger kinds (~378), tiled.js object kinds (~99-146), main.js pages (~209-222) read from schema.json, with a test that the
+      handler keys equal schema.commands. content.js's ~370 lines of arena layout checks (~229-598) into a table in schema.json if
+      it stays simple; otherwise leave and say so.
+- [ ] **H9 systems/arena.js in parts** (1085 lines): the B menu and bar (~293-415) to arena-menu.js; the dice tray (~755-852) to
+      arena-tray.js; the intro and win show (~267-287, ~959-1006) with C9's tween to arena-show.js. The roll displays this game
+      does not use (small die ~530/545-547/711-722, roll in full ~855-909, float ~501-504, slash bar ~606-611) behind one
+      interface, or noted as kept for other games. battle.js's menu battle (~123-468, unused here) and arenaFight into two files.
+      **End of batch H: full suite, screenshots.**
+
+## Round Z: the end
+
+- [ ] **Z1 Everything together.** The whole fast suite; `--bundle` once; chapter1-play end to end; the probe and screenshots
+      against round 0.2; `npm run ship` in cinderking and the shipped folder's file list and size against the baseline; boot the
+      shipped build headless. Save in logs/audit/final/.
+- [ ] **Z2 The report page.** One page for the author: what changed per finding (with the audit page's numbering), the tests
+      added, fail-then-pass for each, the suite before/after, the probe numbers (startup at 100 ms latency, frame cost walking,
+      the hitch after a talk), the balance table before/after with the bosses, and what still waits (C6b, F12b, the handheld
+      measurement when the Mac Neo is back, the deploy, the install, the push). Then **stop the loop**.
+
+## Waiting for the author at the end
+
+The pages of C6 (boss levels) and F12 (256 colours); measuring frame times on the handheld (through the Mac Neo, offline 13 Dec);
+the Netlify redeploy, the handheld install and the push (ask first, each).
