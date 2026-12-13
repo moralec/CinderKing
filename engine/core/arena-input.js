@@ -1,0 +1,59 @@
+// core/arena-input.js — the newArena input for a fight, from the game's data (design action-battle, piece 5). Pure: no screen, no
+// engine. Moved out of systems/arena.js (engine audit C1, 13 Dec) so the balance simulator (tools/arena/sim.mjs) runs the same
+// input the game builds without importing the screen.
+import { HOLD } from './arena.js';
+import { knobs, foeMoves, heroMoves } from './arena-stats.js';
+
+/**
+ * The newArena input for a fight, from the game's data (design action-battle, piece 5). Pure.
+ * spec: {foeId, foe (the SRD monster), hero: {hp, maxHp, ac, attack, damage}, dice, boss, backdrop}.
+ * Rowan takes battle.json arena.round; the foe's moves are moves.default with moves[foeId] over it, field by field, without
+ * `frames` and `lunge`; the picture is arenas.bosses[foeId], else arenas[backdrop], else arenas.default.
+ * Addendum C: the foe's lunge shape {arc, lift} (moves lunge, each 0 when left out) and Rowan's frames (arena.hero.frames, else
+ * null) go to the drawing, not to the rules.
+ * The foe's pace (addendum B): its own moves round when set; else arena.round x Rowan's feet / the foe's fastest SRD speed, when
+ * both are known (Rowan's feet: spec.hero.feet, else arena.hero.feet); else arena.round. arena.space goes to the rules, and
+ * arena.hold (addendum D, seconds) as steps, never fewer than HOLD.
+ * @returns {{input: object, picture: string, frames: object|null, lunge: {arc: number, lift: number}, heroFrames: object|null}}
+ */
+export function arenaInput(content, spec, hero) {
+  const A = content.battle.arena, M = content.battle.moves || {}, AR = content.backdrops.arenas;
+  if (!A || !AR || !AR.default) {
+    throw new Error('no arena data: battle.json arena, backdrops.json arenas.default');
+  }
+  // addendum G: the numbers from the D&D stats (core/arena-stats.js, knobs battle.json arena.from_stats); a number written in
+  // battle.json (moves.default, moves.<foe>, arena.hero, arena.dodge) wins over the rule
+  const K = knobs(A.from_stats);
+  const { frames, lunge, ...set } = { ...(M.default || {}), ...(M[spec.foeId] || {}) };
+  const moves = { ...(spec.foe && spec.foe.abilities ? foeMoves(spec.foe, K) : {}), ...set };
+  const { frames: heroFrames0, ...heroSet } = A.hero;
+  // Rowan's frames by the kind of weapon he wears (the author, 10 Dec: "just broad categories"): arena.hero.frames.weapons names a
+  // weapon's kind (a magic one by its base), frames.kinds that kind's sheet (the same frames and size); else the frames' own sheet
+  const wid = hero && hero.worn && hero.worn.weapon, HF0 = heroFrames0 || {}, W8 = HF0.weapons || {};
+  const kind = wid ? (W8[wid] || (content.items && content.items[wid] && W8[content.items[wid].base])) : null;
+  const heroFrames = kind && HF0.kinds && HF0.kinds[kind] ? { ...heroFrames0, sheet: HF0.kinds[kind] } : heroFrames0;
+  const feet = (spec.hero && spec.hero.feet) || A.hero.feet || (content.game && content.game.start && content.game.start.hero && content.game.start.hero.speed);
+  const mine = hero && hero.stats && feet ? heroMoves(hero, content.items || {}, feet, K) : null;
+  const sp = spec.foe && spec.foe.speed ? Math.max(0, ...Object.values(spec.foe.speed).filter((v) => Number.isFinite(v))) : 0;
+  const round = moves.round !== undefined ? moves.round : feet && sp > 0 ? A.round * feet / sp : A.round;
+  const own = (k) => k && k !== 'bosses' && k !== 'note' && AR[k] ? AR[k] : null;
+  const picture = (AR.bosses && AR.bosses[spec.foeId]) || own(spec.backdrop) || AR.default;
+  const input = {
+    room: { ...A.room },
+    hero: { ...spec.hero, moves: { ...(mine ? { speed: mine.speed, reach: mine.reach } : {}), ...heroSet, round: A.round } },
+    foe: { hp: spec.foe.hp, ac: spec.foe.ac, attacks: spec.foe.attacks, moves: { ...moves, round } },
+    dice: spec.dice,
+    boss: !!spec.boss,
+  };
+  if (A.flee !== undefined) input.flee = A.flee;
+  if (A.space !== undefined) input.space = A.space;
+  // the roll's hold (addendum D): battle.json arena.hold, seconds, as steps; never shorter than the rules' own HOLD
+  if (A.hold !== undefined) input.hold = Math.max(HOLD, Math.round(A.hold * 60));
+  // the settle after a hit (battle.json arena.settle, seconds; the dice tray's damage dice roll in it): as steps
+  if (A.settle !== undefined) input.settle = Math.round(A.settle * 60);
+  // the dodge roll (addendum F): battle.json arena.dodge {px, time, wait}; left out, Y does nothing
+  if (A.dodge !== undefined) input.dodge = { ...A.dodge };
+  else if (mine) input.dodge = { ...mine.dodge };
+  const shape = { arc: (lunge && lunge.arc) || 0, lift: (lunge && lunge.lift) || 0 };
+  return { input, picture: picture.picture, frames: frames || null, lunge: shape, heroFrames: heroFrames || null };
+}

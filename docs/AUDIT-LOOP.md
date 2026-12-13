@@ -228,7 +228,7 @@ Review tests are numbered from r60 up, in round order. Use the next free number.
 
 ## Batch C: fights and the D&D rules (changes balance: the author decided)
 
-- [ ] **C1 The simulator sees every kind of player.** tools/arena/sim.mjs ~41 only has bots that withhold A while the foe
+- [x] **C1 The simulator sees every kind of player.** tools/arena/sim.mjs ~41 only has bots that withhold A while the foe
       recovers. Add `mash` (A every step, no walking, no withholding, like tests/chapter1-play.mjs ~42 `t.A(120)`) and `mash9`
       (A every 9 steps). Its hero is unarmed and unarmoured (worn {}, damage "4", AC 12): add `--gear` with the kit a player really
       has at each level in Chapter 1 (from the shops and loot in cinderking/data/story/P.json and 1.json). Move the pure
@@ -238,6 +238,49 @@ Review tests are numbered from r60 up, in round order. Use the next free number.
       logs/audit/balance-before.md and its numbers in this tick. Audit's numbers at level 3, no gear: thornreach-dead stand 97%,
       mash 0%, mash9 1%; giant-rat 100/0/3; choir-acolyte 100/0/4; wolf 96/19/16; tomb-spider 100/22/35; stirge 100/24/39; rat and
       risen (20 ft) 100% all.
+      *Done 13 Dec (the C1 commit after 4eacf43).* engine/core/arena-input.js holds arenaInput (pure; systems/arena.js re-exports
+      it). sim.mjs: players stand, roll, step, mash (A every step, no walking), mash9 (A every 9 steps); --gear: the Chapter 1 kit
+      from the story's gives (the Prologue chest: rapier, leather-armor, shield; studded-leather-armor from level 3, the Catacombs
+      vaults; the shop sells nothing better); --table. Test r72: **failed on the old code** (5 checks), **passes**. r33-r35, r37,
+      r67, r69 PASS; fight-tray shot as the baseline (16008 px, its own noise); data-check good; suite ui+story+balance 32 pass.
+      The table (300 fights a cell, 43 s; logs/audit/balance-before.md), each cell stand / step / mash / mash9 % won, L1 L2 L3 L4:
+      No gear:
+        | ash-shade | 71 / 1 / 13 / 2 | 84 / 4 / 13 / 4 | 93 / 14 / 13 / 6 | 97 / 36 / 13 / 9 |
+        | choir-acolyte | 91 / 72 / 0 / 4 | 99 / 96 / 0 / 4 | 100 / 100 / 0 / 4 | 100 / 100 / 0 / 4 |
+        | crypt-leech | 95 / 42 / 23 / 29 | 99 / 78 / 24 / 33 | 100 / 95 / 24 / 39 | 100 / 99 / 25 / 43 |
+        | fox | 100 / 97 / 50 / 70 | 100 / 100 / 54 / 78 | 100 / 100 / 56 / 85 | 100 / 100 / 61 / 91 |
+        | gate-warden (B) | 4 / 3 / 0 / 0 | 23 / 11 / 0 / 0 | 46 / 32 / 0 / 0 | 63 / 49 / 0 / 0 |
+        | giant-rat | 96 / 91 / 0 / 3 | 100 / 100 / 0 / 3 | 100 / 100 / 0 / 3 | 100 / 100 / 0 / 3 |
+        | giant-wolf-spider | 81 / 16 / 18 / 12 | 97 / 49 / 20 / 25 | 100 / 78 / 22 / 35 | 100 / 93 / 22 / 42 |
+        | gravecaller (B) | 27 / 7 / 0 / 0 | 53 / 24 / 0 / 0 | 73 / 49 / 0 / 0 | 85 / 66 / 0 / 0 |
+        | ham-thief | 92 / 83 / 0 / 2 | 99 / 98 / 0 / 2 | 100 / 100 / 0 / 2 | 100 / 100 / 0 / 2 |
+        | rat | 100 / 100 / 100 / 100 | 100 / 100 / 100 / 100 | 100 / 100 / 100 / 100 | 100 / 100 / 100 / 100 |
+        | risen | 98 / 90 / 91 / 84 | 100 / 99 / 100 / 99 | 100 / 100 / 100 / 100 | 100 / 100 / 100 / 100 |
+        | stirge | 95 / 42 / 23 / 29 | 99 / 78 / 24 / 33 | 100 / 95 / 24 / 39 | 100 / 99 / 25 / 43 |
+        | stray-dog | 95 / 22 / 29 / 35 | 100 / 64 / 29 / 40 | 100 / 88 / 30 / 44 | 100 / 98 / 31 / 48 |
+        | thornreach-dead | 71 / 41 / 0 / 1 | 90 / 79 / 0 / 1 | 97 / 93 / 0 / 1 | 100 / 99 / 0 / 1 |
+        | tomb-spider | 81 / 16 / 18 / 12 | 97 / 49 / 20 / 25 | 100 / 78 / 22 / 35 | 100 / 93 / 22 / 42 |
+        | wolf | 71 / 2 / 18 / 10 | 89 / 12 / 18 / 14 | 96 / 33 / 19 / 16 | 99 / 51 / 19 / 18 |
+      The Chapter 1 kit:
+        | ash-shade | 84 / 19 / 33 / 28 | 94 / 48 / 35 / 38 | 99 / 72 / 43 / 50 | 99 / 86 / 45 / 59 |
+        | choir-acolyte | 98 / 95 / 0 / 16 | 100 / 100 / 0 / 18 | 100 / 100 / 0 / 31 | 100 / 100 / 0 / 38 |
+        | crypt-leech | 97 / 58 / 39 / 50 | 99 / 85 / 42 / 57 | 100 / 98 / 52 / 75 | 100 / 99 / 57 / 79 |
+        | fox | 100 / 98 / 76 / 89 | 100 / 100 / 82 / 95 | 100 / 100 / 91 / 98 | 100 / 100 / 95 / 100 |
+        | gate-warden (B) | 52 / 39 / 0 / 1 | 79 / 67 / 0 / 1 | 93 / 89 / 0 / 2 | 96 / 96 / 0 / 3 |
+        | giant-rat | 99 / 96 / 0 / 13 | 100 / 100 / 0 / 14 | 100 / 100 / 0 / 24 | 100 / 100 / 0 / 29 |
+        | giant-wolf-spider | 95 / 54 / 43 / 55 | 99 / 80 / 49 / 66 | 100 / 98 / 62 / 81 | 100 / 100 / 68 / 89 |
+        | gravecaller (B) | 69 / 43 / 0 / 7 | 91 / 71 / 0 / 7 | 96 / 88 / 0 / 11 | 99 / 95 / 0 / 12 |
+        | ham-thief | 97 / 95 / 0 / 10 | 100 / 99 / 0 / 12 | 100 / 100 / 0 / 22 | 100 / 100 / 0 / 25 |
+        | rat | 100 / 100 / 100 / 100 | 100 / 100 / 100 / 100 | 100 / 100 / 100 / 100 | 100 / 100 / 100 / 100 |
+        | risen | 100 / 97 / 99 / 98 | 100 / 100 / 100 / 100 | 100 / 100 / 100 / 100 | 100 / 100 / 100 / 100 |
+        | stirge | 97 / 58 / 39 / 50 | 99 / 85 / 42 / 57 | 100 / 98 / 52 / 75 | 100 / 99 / 57 / 79 |
+        | stray-dog | 99 / 55 / 52 / 60 | 100 / 89 / 56 / 70 | 100 / 99 / 67 / 84 | 100 / 100 / 70 / 87 |
+        | thornreach-dead | 94 / 83 / 0 / 9 | 99 / 97 / 0 / 11 | 100 / 100 / 0 / 19 | 100 / 100 / 0 / 21 |
+        | tomb-spider | 95 / 54 / 43 / 55 | 99 / 80 / 49 / 66 | 100 / 98 / 62 / 81 | 100 / 100 / 68 / 89 |
+        | wolf | 86 / 24 / 35 / 38 | 96 / 56 / 37 / 47 | 99 / 82 / 45 / 58 | 100 / 93 / 48 / 65 |
+      Read: mashing never beats standing in any cell; it loses outright to most foes with a recover (0% against thornreach-dead,
+      giant-rat, choir-acolyte, ham-thief, both bosses); with the kit the bosses are 52/79/93/96 (gate-warden) and 69/91/96/99
+      (gravecaller) for timing.
 - [ ] **C2 Rowan's lunge** (the author: "I like this. We don't want to reward people hitting A all the time"). core/arena.js ~165:
       the hero's swing lands only if `dist(h, f) <= h.moves.reach`; the foe's strike gets `f.moves.reach + f.moves.overreach`
       (~255); after striking the foe recovers back to reach + BACK (~260-266) and the round clocks lock in step, so mashing never
