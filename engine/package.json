@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "bundle": "node build.mjs --bundle-only --out .",
-    "ship": "node build.mjs --content . --out ship"
+    "ship": "node build.mjs --content ${GAME_DIR:-.} --out ship"
   },
   "devDependencies": {
     "esbuild": "0.28.2"

@@ -25,7 +25,7 @@
 //   --game      the build folder (same as the positional game dir)
 //   --content   the game folder (data/ and assets/) served over the engine folder and read as the data the suite checks (design
 //               game-folder, D4); default ../cinderking beside this folder
-//   --bundle    open index-bundle.html (dist/game.js; built by `npm run bundle`, or here into a temp folder when esbuild is found)
+//   --bundle    open index-bundle.html with a bundle of today's engine, built here every time (engine/build.mjs --bundle-only)
 //   --save-at   a folder: story.play.P writes the kept saves there (tests/saves/, design engine-rework "Guards"): after each of its
 //               eight steps it saves through the hook and writes the stored text of the game's save, as it is, to P-<n>-<name>.json
 //
@@ -56,13 +56,20 @@ if (V2 && !fs.existsSync(path.join(CONTENT, 'data', 'game.json'))) { console.err
 const ONLY = csv(opt.only), SKIP = csv(opt.skip), MUST = csv(opt.must);
 if (opt.help || opt.h) { console.log(fs.readFileSync(fileURLToPath(import.meta.url), 'utf8').split('\n').filter((l) => l.startsWith('//')).map((l) => l.slice(3)).join('\n')); process.exit(0); }
 if (!fs.existsSync(path.join(GAME, PAGE))) { console.error(`no ${PAGE} in ${GAME}\nusage: node tests/run.mjs <game dir> [--only story,ui,...]`); process.exit(2); }
-// --bundle: the folder's own dist/game.js, or one built here (into a temp folder: nothing is written in the build) when esbuild is found
+// --bundle: a bundle of today's engine, built here every time into a temp folder (nothing is written in the build). Before 13 Dec
+// (engine audit A4) the folder's own dist/game.js was used when present, and engine/dist/game.js was from 2 Dec: --bundle tested an
+// 11-day-old engine. The engine's own build makes it (build.mjs --bundle-only, a test build: the hook keeps its actions); an engine
+// folder without build.mjs is bundled with esbuild directly, as before.
 const OVERLAY = {};
-if (V2 && opt.bundle && !fs.existsSync(path.join(GAME, 'dist', 'game.js'))) {
-  const esb = [process.env.ESBUILD, path.join(GAME, 'node_modules', '.bin', 'esbuild')].find((f) => f && fs.existsSync(f));
-  if (!esb) { console.error(`no dist/game.js in ${GAME}: run \`npm run bundle\` there first (or set ESBUILD to an esbuild binary)`); process.exit(2); }
-  const out = path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'ck-bundle-')), 'game.js');
-  execFileSync(esb, [path.join(GAME, 'main.js'), '--bundle', '--format=iife', '--global-name=Game', `--outfile=${out}`, '--log-level=warning'], { stdio: 'inherit' });
+if (V2 && opt.bundle) {
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'ck-bundle-')), out = path.join(tmp, 'dist', 'game.js');
+  if (fs.existsSync(path.join(GAME, 'build.mjs'))) execFileSync(process.execPath, [path.join(GAME, 'build.mjs'), '--bundle-only', '--out', tmp], { stdio: ['ignore', 'ignore', 'inherit'] });
+  else {
+    const esb = [process.env.ESBUILD, path.join(GAME, 'node_modules', '.bin', 'esbuild')].find((f) => f && fs.existsSync(f));
+    if (!esb) { console.error(`--bundle: no build.mjs and no esbuild in ${GAME} (run npm install there, or set ESBUILD)`); process.exit(2); }
+    fs.mkdirSync(path.dirname(out), { recursive: true });
+    execFileSync(esb, [path.join(GAME, 'main.js'), '--bundle', '--format=iife', '--global-name=Game', `--outfile=${out}`, '--log-level=warning'], { stdio: 'inherit' });
+  }
   OVERLAY['/dist/game.js'] = out;
 }
 

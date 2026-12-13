@@ -122,10 +122,19 @@ Review tests are numbered from r60 up, in round order. Use the next free number.
       engine/ship-web (ignored). Test r62: **failed on the old build** (unknown --no-minify), **passes** (minified < 70 %, no
       .map, plays to the walk, --web page = web/index.html and reaches the title). r60, r61, r13, lift 23 pass. cinderking/web/
       README.md and memory netlify-test-site.md now say `npm run web` + `netlify deploy --dir engine/ship-web`.
-- [ ] **A4 Tests run today's engine.** tests/run.mjs ~61-67 builds a bundle only when engine/dist/game.js is missing; that file is
+- [x] **A4 Tests run today's engine.** tests/run.mjs ~61-67 builds a bundle only when engine/dist/game.js is missing; that file is
       from 2 Dec, so `--bundle` tests ran an 11-day-old engine. Always build fresh (call build.mjs's bundle step; one esbuild line,
       not two). Delete engine/dist/. engine/package.json `"ship": "node build.mjs --content . --out ship"` cannot work (no data/ in
       engine/): fix or remove. Then run the suite with --bundle once and record it. **End of batch A: full suite.**
+      *Done 13 Dec (the A4 commit after e6467c1).* tests/run.mjs --bundle always builds into a temp folder with the engine's
+      build.mjs --bundle-only (a test build; esbuild directly only for an engine without build.mjs); engine/dist/ deleted (ignored;
+      `npm run bundle` may write it again for the dev page, nothing in the tests reads it). engine/package.json ship:
+      `--content ${GAME_DIR:-.}` (the laid-out copy still uses ., from engine/: GAME_DIR=../cinderking; a first try named
+      ../cinderking in the script and lift.boundary caught it). Test r63: **failed on the old code** (ui.title.new WAITed on the
+      planted stale bundle; npm run ship: "engine is not a game folder"), **passes**. **Batch A end:** full fast suite
+      (logs/audit/suite-A.txt) 71 pass, 1 fail = lift.boundary on the first package.json, fixed and rerun PASS -> 72 as the
+      baseline; **--bundle** (suite-A-bundle.txt), for the first time on today's engine: the same 71 + lift.boundary (run began
+      before the fix) -> 72 pass, 0 fail, 46 waiting (before: every test WAITed on the 2 Dec bundle). r13 PASS, data-check good.
 
 ## Batch B: the walk and scripts (bugs a player can feel)
 
