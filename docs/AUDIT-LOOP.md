@@ -281,7 +281,7 @@ Review tests are numbered from r60 up, in round order. Use the next free number.
       Read: mashing never beats standing in any cell; it loses outright to most foes with a recover (0% against thornreach-dead,
       giant-rat, choir-acolyte, ham-thief, both bosses); with the kit the bosses are 52/79/93/96 (gate-warden) and 69/91/96/99
       (gravecaller) for timing.
-- [ ] **C2 Rowan's lunge** (the author: "I like this. We don't want to reward people hitting A all the time"). core/arena.js ~165:
+- [x] **C2 Rowan's lunge** (the author: "I like this. We don't want to reward people hitting A all the time"). core/arena.js ~165:
       the hero's swing lands only if `dist(h, f) <= h.moves.reach`; the foe's strike gets `f.moves.reach + f.moves.overreach`
       (~255); after striking the foe recovers back to reach + BACK (~260-266) and the round clocks lock in step, so mashing never
       lands. Give the hero an overreach equal to the lunge the screen already draws (layouts.arena.lunge, 8 px; or a battle.json
@@ -289,6 +289,51 @@ Review tests are numbered from r60 up, in round order. Use the next free number.
       +9 px: thornreach-dead mash 84%, stand 97%; wolf 72/96. Rerun C1's table; if mashing ever beats timing, reduce the allowance
       or add a short recover-hold to the foe, and say which. Test: a core test that a hero within reach + overreach at the strike
       frame rolls.
+      *Done 13 Dec (the C2 commit after 957683d).* core/arena.js: hero moves.overreach (checked, left out 0); the swing lands, and
+      `aim` is set, within reach + overreach. core/arena-input.js: the hero's overreach is layouts.json arena.lunge (8 room px,
+      what the screen draws), battle.json arena.hero.overreach over it when written (it is not). No recover-hold or smaller
+      allowance was needed. Test r73 (node: a swing landing lunge-2 px beyond his reach rolls, lunge+4 misses; the table at 100
+      a cell has mash <= stand): **failed on the old code** (the swing within the lunge missed), **passes**. r33-r35, r37, r65,
+      r67, r69, r72 PASS; suite ui+story+balance+engine 33 pass. Table rerun (300 a cell; logs/audit/balance-C2.md), stand / step /
+      mash / mash9, L1 L2 L3 L4:
+      No gear:
+        | ash-shade | 71 / 1 / 23 / 52 | 84 / 4 / 38 / 70 | 93 / 14 / 56 / 82 | 97 / 36 / 74 / 89 |
+        | choir-acolyte | 91 / 72 / 52 / 51 | 99 / 96 / 92 / 89 | 100 / 100 / 100 / 98 | 100 / 100 / 100 / 100 |
+        | crypt-leech | 95 / 42 / 87 / 95 | 99 / 78 / 97 / 99 | 100 / 95 / 100 / 100 | 100 / 99 / 100 / 100 |
+        | fox | 100 / 97 / 100 / 100 | 100 / 100 / 100 / 100 | 100 / 100 / 100 / 100 | 100 / 100 / 100 / 100 |
+        | gate-warden (B) | 8 / 3 / 0 / 0 | 24 / 11 / 1 / 0 | 48 / 32 / 1 / 3 | 64 / 49 / 2 / 7 |
+        | giant-rat | 96 / 91 / 84 / 83 | 100 / 100 / 100 / 97 | 100 / 100 / 100 / 100 | 100 / 100 / 100 / 100 |
+        | giant-wolf-spider | 81 / 16 / 52 / 71 | 97 / 49 / 85 / 90 | 100 / 78 / 96 / 98 | 100 / 93 / 100 / 100 |
+        | gravecaller (B) | 27 / 7 / 2 / 3 | 53 / 24 / 2 / 9 | 73 / 49 / 7 / 16 | 85 / 66 / 19 / 23 |
+        | ham-thief | 92 / 83 / 47 / 54 | 99 / 98 / 94 / 87 | 100 / 100 / 100 / 99 | 100 / 100 / 100 / 100 |
+        | rat | 100 / 100 / 100 / 100 | 100 / 100 / 100 / 100 | 100 / 100 / 100 / 100 | 100 / 100 / 100 / 100 |
+        | risen | 98 / 90 / 98 / 86 | 100 / 99 / 100 / 99 | 100 / 100 / 100 / 100 | 100 / 100 / 100 / 100 |
+        | stirge | 95 / 42 / 87 / 95 | 99 / 78 / 97 / 99 | 100 / 95 / 100 / 100 | 100 / 99 / 100 / 100 |
+        | stray-dog | 95 / 22 / 82 / 90 | 100 / 64 / 97 / 98 | 100 / 88 / 100 / 100 | 100 / 98 / 100 / 100 |
+        | thornreach-dead | 71 / 41 / 11 / 29 | 90 / 79 / 46 / 51 | 97 / 93 / 85 / 77 | 100 / 99 / 98 / 90 |
+        | tomb-spider | 81 / 16 / 52 / 71 | 97 / 49 / 85 / 90 | 100 / 78 / 96 / 98 | 100 / 93 / 100 / 100 |
+        | wolf | 71 / 2 / 27 / 56 | 89 / 12 / 50 / 76 | 96 / 33 / 72 / 88 | 99 / 51 / 87 / 94 |
+      The Chapter 1 kit:
+        | ash-shade | 84 / 19 / 52 / 79 | 94 / 48 / 78 / 90 | 99 / 72 / 93 / 96 | 99 / 86 / 97 / 98 |
+        | choir-acolyte | 98 / 95 / 90 / 88 | 100 / 100 / 99 / 99 | 100 / 100 / 100 / 100 | 100 / 100 / 100 / 100 |
+        | crypt-leech | 97 / 58 / 91 / 97 | 99 / 85 / 98 / 99 | 100 / 98 / 100 / 100 | 100 / 99 / 100 / 100 |
+        | fox | 100 / 98 / 100 / 100 | 100 / 100 / 100 / 100 | 100 / 100 / 100 / 100 | 100 / 100 / 100 / 100 |
+        | gate-warden (B) | 54 / 39 / 10 / 21 | 79 / 67 / 30 / 43 | 93 / 89 / 66 / 70 | 96 / 96 / 84 / 82 |
+        | giant-rat | 99 / 96 / 94 / 93 | 100 / 100 / 100 / 100 | 100 / 100 / 100 / 100 | 100 / 100 / 100 / 100 |
+        | giant-wolf-spider | 95 / 54 / 83 / 94 | 99 / 80 / 97 / 100 | 100 / 98 / 100 / 100 | 100 / 100 / 100 / 100 |
+        | gravecaller (B) | 69 / 43 / 19 / 30 | 91 / 71 / 40 / 51 | 96 / 88 / 72 / 77 | 99 / 95 / 89 / 89 |
+        | ham-thief | 97 / 95 / 86 / 84 | 100 / 99 / 99 / 98 | 100 / 100 / 100 / 100 | 100 / 100 / 100 / 100 |
+        | rat | 100 / 100 / 100 / 100 | 100 / 100 / 100 / 100 | 100 / 100 / 100 / 100 | 100 / 100 / 100 / 100 |
+        | risen | 100 / 97 / 100 / 99 | 100 / 100 / 100 / 100 | 100 / 100 / 100 / 100 | 100 / 100 / 100 / 100 |
+        | stirge | 97 / 58 / 91 / 97 | 99 / 85 / 98 / 99 | 100 / 98 / 100 / 100 | 100 / 99 / 100 / 100 |
+        | stray-dog | 99 / 55 / 94 / 99 | 100 / 89 / 100 / 100 | 100 / 99 / 100 / 100 | 100 / 100 / 100 / 100 |
+        | thornreach-dead | 94 / 83 / 68 / 70 | 99 / 97 / 93 / 90 | 100 / 100 / 99 / 99 | 100 / 100 / 100 / 100 |
+        | tomb-spider | 95 / 54 / 83 / 94 | 99 / 80 / 97 / 100 | 100 / 98 / 100 / 100 | 100 / 100 / 100 / 100 |
+        | wolf | 86 / 24 / 61 / 82 | 96 / 56 / 86 / 92 | 99 / 82 / 96 / 97 | 100 / 93 / 100 / 100 |
+      Read: **mash <= stand in every cell** (the rule). Mashing now lands (wolf L3 no gear 19% -> 72%, stand 96% as before;
+      thornreach-dead 0% -> 85%); timing is the same or a little better (gate-warden kit L1 52 -> 54). mash9 equals stand in some
+      saturated cells and is one point over it in one row (giant-wolf-spider and tomb-spider, the same block, kit L2: 100 vs
+      99): within 300-fight noise; the rule names mash.
 - [ ] **C3 Weakness, resistance and immunity** (the author: "Follow them"). core/battle-rules.js ~116-140 strike() takes no
       damage type; nothing reads vulnerable/resistant/immune (grep finds none). From srd/monsters.json: thornreach-dead vulnerable
       to bludgeoning; ash-shade resists bludgeoning, piercing and slashing from nonmagical attacks. Pass the weapon's damage type

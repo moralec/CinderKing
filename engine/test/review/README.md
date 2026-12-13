@@ -73,6 +73,7 @@ place; a review test a card breaks is edited, never retired. Counts: 24 engine, 
 | `r70-errors-no-lock.mjs` | game | the real game on CinderKing's data | engine audit B7: (a) A on a thing whose script fades out then fails: logged, no unhandled rejection, the screen faded back in, the walk takes keys; (b) a run whose pop throws: the runner is not left running and a later run runs; (c) entering a missing spot throws and the screen is not left black. |
 | `r71-continue-changed-map.mjs` | game | the real game on CinderKing's data | engine audit B8: a save on a map the game no longer has, loaded with the title's Continue and with the hook's load, enters the start; a save on a cell now solid falls back to the start spot (walk.enterSaved). |
 | `r72-sim-every-player.mjs` | node | the repo (CINDER_ROOT) | engine audit C1: arenaInput is in core/arena-input.js (no system, no screen); tools/arena/sim.mjs does not import systems/arena.js, has the mash and mash9 players and --gear (the Chapter 1 kit wins more than bare hands). |
+| `r73-hero-lunge.mjs` | node | the repo (CINDER_ROOT) | engine audit C2: Rowan's swing landing within the screen's lunge beyond his reach rolls, beyond it misses; on the simulator's table (100 a cell) mashing never beats timing (mash <= stand). |
 
 The helpers `_lib.mjs`, `_browser.mjs` (the cards' own test page), `_game.mjs` (the real game on CinderKing's data) and `_battle.mjs`
 (the battle stand-ins on the real data) are not tests.

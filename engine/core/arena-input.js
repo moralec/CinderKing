@@ -36,11 +36,15 @@ export function arenaInput(content, spec, hero) {
   const mine = hero && hero.stats && feet ? heroMoves(hero, content.items || {}, feet, K) : null;
   const sp = spec.foe && spec.foe.speed ? Math.max(0, ...Object.values(spec.foe.speed).filter((v) => Number.isFinite(v))) : 0;
   const round = moves.round !== undefined ? moves.round : feet && sp > 0 ? A.round * feet / sp : A.round;
+  // Rowan's overreach (engine audit C2, 13 Dec): battle.json arena.hero.overreach when written (heroSet), else the lunge the screen
+  // draws (layouts.json arena.lunge, room pixels), so his swing lands where it is seen to land
+  const LA = content.layouts && content.layouts.arena;
+  const overreach = LA && Number.isFinite(LA.lunge) ? LA.lunge : undefined;
   const own = (k) => k && k !== 'bosses' && k !== 'note' && AR[k] ? AR[k] : null;
   const picture = (AR.bosses && AR.bosses[spec.foeId]) || own(spec.backdrop) || AR.default;
   const input = {
     room: { ...A.room },
-    hero: { ...spec.hero, moves: { ...(mine ? { speed: mine.speed, reach: mine.reach } : {}), ...heroSet, round: A.round } },
+    hero: { ...spec.hero, moves: { ...(mine ? { speed: mine.speed, reach: mine.reach } : {}), ...(overreach !== undefined ? { overreach } : {}), ...heroSet, round: A.round } },
     foe: { hp: spec.foe.hp, ac: spec.foe.ac, attacks: spec.foe.attacks, moves: { ...moves, round } },
     dice: spec.dice,
     boss: !!spec.boss,
