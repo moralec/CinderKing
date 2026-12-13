@@ -3,6 +3,7 @@
 // input the game builds without importing the screen.
 import { HOLD } from './arena.js';
 import { knobs, foeMoves, heroMoves } from './arena-stats.js';
+import { turnAttacks } from './battle-rules.js';
 
 /**
  * The newArena input for a fight, from the game's data (design action-battle, piece 5). Pure.
@@ -45,7 +46,7 @@ export function arenaInput(content, spec, hero) {
   const input = {
     room: { ...A.room },
     hero: { ...spec.hero, moves: { ...(mine ? { speed: mine.speed, reach: mine.reach } : {}), ...(overreach !== undefined ? { overreach } : {}), ...heroSet, round: A.round } },
-    foe: { hp: spec.foe.hp, ac: spec.foe.ac, attacks: spec.foe.attacks, immune: spec.foe.immune, resist: spec.foe.resist, vulnerable: spec.foe.vulnerable, moves: { ...moves, round } },
+    foe: { hp: spec.foe.hp, ac: spec.foe.ac, attacks: spec.foe.attacks, immune: spec.foe.immune, resist: spec.foe.resist, vulnerable: spec.foe.vulnerable, turn: turnAttacks(spec.foe, rangedIn(content)), moves: { ...moves, round } },
     dice: spec.dice,
     boss: !!spec.boss,
   };
@@ -60,4 +61,13 @@ export function arenaInput(content, spec, hero) {
   else if (mine) input.dodge = { ...mine.dodge };
   const shape = { arc: (lunge && lunge.arc) || 0, lift: (lunge && lunge.lift) || 0 };
   return { input, picture: picture.picture, frames: frames || null, lunge: shape, heroFrames: heroFrames || null };
+}
+
+/** Whether an attack's name is a ranged weapon of the game's items (a bow): its SRD category says ranged (engine audit C4). */
+export function rangedIn(content) {
+  const items = (content && content.items) || {};
+  return (name) => {
+    const it = items[String(name || '').toLowerCase().replace(/\s+/g, '-')];
+    return !!(it && /ranged/.test(it.category || ''));
+  };
 }

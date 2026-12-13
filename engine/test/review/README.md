@@ -75,6 +75,7 @@ place; a review test a card breaks is edited, never retired. Counts: 24 engine, 
 | `r72-sim-every-player.mjs` | node | the repo (CINDER_ROOT) | engine audit C1: arenaInput is in core/arena-input.js (no system, no screen); tools/arena/sim.mjs does not import systems/arena.js, has the mash and mash9 players and --gear (the Chapter 1 kit wins more than bare hands). |
 | `r73-hero-lunge.mjs` | node | the repo (CINDER_ROOT) | engine audit C2: Rowan's swing landing within the screen's lunge beyond his reach rolls, beyond it misses; on the simulator's table (100 a cell) mashing never beats timing (mash <= stand). |
 | `r74-damage-types.mjs` | node | the repo (CINDER_ROOT) | engine audit C3: damageFactor case by case (thornreach-dead, Ash Shade, Gate-Warden, giant rat); strike() halves (round down), doubles, zeroes by type; derive gives the weapon's damage type and magic; a mace hit on thornreach-dead doubles in the arena. |
+| `r75-multiattack.mjs` | node | the repo (CINDER_ROOT) | engine audit C4: the Wight's Longsword in the data; turnAttacks per foe (Gate-Warden Life Drain + Longsword, Gravecaller two hammers, thornreach-dead its sword not its bow); the Gate-Warden's second attack rolls after the first's hold in the arena; two answers a round in the menu battle. |
 
 The helpers `_lib.mjs`, `_browser.mjs` (the cards' own test page), `_game.mjs` (the real game on CinderKing's data) and `_battle.mjs`
 (the battle stand-ins on the real data) are not tests.

@@ -10,7 +10,8 @@ function markSeen(state, id) {
   if (!state.seen.ids.includes(id)) state.seen.ids.push(id);
 }
 
-import { newFight, act, spoils, fightDice } from '../core/battle-rules.js';
+import { newFight, act, spoils, fightDice, turnAttacks } from '../core/battle-rules.js';
+import { rangedIn } from '../core/arena-input.js';
 import { derive, grantXp, outfit } from '../core/hero.js';
 import { add, remove, addGold } from '../core/bag.js';
 
@@ -174,7 +175,7 @@ export function createBattle(engine) {
       { hp, maxHp: d.maxHp, ac: d.ac, attack: d.attack, damage: d.damage, damageType: d.damageType, magical: d.magical },
       foe,
       dice,
-      { boss: !!opts.boss, as: opts.as }
+      { boss: !!opts.boss, as: opts.as, turn: turnAttacks(foe, rangedIn(content)) }   // its whole turn (engine audit C4)
     );
     const heroName = hero.name || content.cast.hero.name;
 

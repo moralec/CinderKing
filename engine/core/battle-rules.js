@@ -136,6 +136,49 @@ export function damageFactor(defender, type, magical) {
   return f;
 }
 
+var COUNT = { one: 1, two: 2, three: 3, four: 4 };
+
+/**
+ * The attacks a foe makes in one turn of a melee fight (engine audit C4, 13 Dec; the D&D rules: "Follow them"), from its SRD
+ * `multiattack` line: "makes two melee attacks" (its first melee attack, twice); "makes two longsword attacks or two longbow
+ * attacks" (the first choice with a melee attack of that name); "can use its Life Drain in place of one longsword attack" (one
+ * swapped for it, made first). No multiattack, or a line this cannot read: its first melee attack, once. A ranged attack (isRanged
+ * by its name: a bow) is never chosen while a melee one is there. Pure.
+ * @param {{attacks: Array<{name?: string, bonus: number, damage: string}>, multiattack?: string}} monster
+ * @param {(name: string) => boolean} [isRanged]
+ * @returns {Array<{name?: string, bonus: number, damage: string, type?: string}>}
+ */
+export function turnAttacks(monster, isRanged) {
+  var all = (monster && monster.attacks) || [];
+  if (all.length === 0) return [];
+  var far = typeof isRanged === 'function' ? isRanged : function () { return false; };
+  var melee = all.filter(function (x) { return !far(x.name || ''); });
+  var first = melee[0] || all[0];
+  var named = function (word) {
+    word = word.toLowerCase();
+    if (word === 'melee') return first;
+    return melee.find(function (x) { return String(x.name || '').toLowerCase() === word; }) || null;
+  };
+  var text = String((monster && monster.multiattack) || '').toLowerCase();
+  var m = text.match(/makes (one|two|three|four) (.+?)\./);
+  if (!m) return [first];
+  var n = COUNT[m[1]], pick = null;
+  var choices = m[2].split(/ or /);
+  for (var i = 0; i < choices.length && !pick; i++) {
+    var c = choices[i].replace(/^(one|two|three|four) /, '').replace(/ attacks?$/, '').trim();
+    pick = named(c);
+  }
+  if (!pick) pick = first;
+  var turn = [];
+  for (var k = 0; k < n; k++) turn.push(pick);
+  var swap = text.match(/use its (.+?) in place of one (.+?) attack/);
+  if (swap) {
+    var instead = melee.find(function (x) { return String(x.name || '').toLowerCase() === swap[1].trim(); });
+    if (instead && named(swap[2].trim()) === pick) turn[0] = instead;
+  }
+  return turn;
+}
+
 /**
  * One attack, d20 against AC (step 949, design action-battle): the one rule every attack goes through, the menu battle's and the
  * arena's. Pure: it reads the attacker and the defender, and draws from the dice it is given (int(20), then the damage on a hit).
@@ -191,7 +234,7 @@ export function fightDice(world) {
  * @param {{hp: number, maxHp: number, ac: number, attack: number, damage: string}} heroNow
  * @param {{hp: number, ac: number, attacks: Array<{bonus: number, damage: string}>}} foe
  * @param {{int: (n: number) => number, roll: (d: string) => number, next: () => number}} rng
- * @param {{boss?: boolean, as?: string, flee?: number}} [opts]
+ * @param {{boss?: boolean, as?: string, flee?: number, turn?: Array<object>}} [opts] turn: the foe's attacks in one turn (turnAttacks)
  * @returns {{heroHp: number, foeHp: number, round: number, over: string|null, boss: boolean, log: Array, _hero: object, _foe: object, _rng: object, as: string, flee: number}}
  */
 export function newFight(heroNow, foe, rng, opts) {
@@ -223,8 +266,12 @@ export function newFight(heroNow, foe, rng, opts) {
   fight._hero = {
     ac: heroNow.ac,
     attack: heroNow.attack,
-    damage: heroNow.damage
+    damage: heroNow.damage,
+    damageType: heroNow.damageType,   // engine audit C3: his weapon's type reaches the menu battle's strike too
+    magical: heroNow.magical
   };
+  // the foe's attacks in one turn (engine audit C4: opts.turn from turnAttacks; left out, its first attack once)
+  fight._turn = Array.isArray(opts.turn) && opts.turn.length > 0 ? opts.turn : [atk];
   fight._foe = foe;
   fight._rng = rng;
   // `as` (the name the screen words the foe by) and `flee` are public, as the card names them.
@@ -289,22 +336,24 @@ function doAttack(fight) {
     return events;
   }
 
-  // Foe attacks back
-  var f = strike(foe.attacks[0], hero, rng);
-  var d20f = f.d20;
-  var fKind = f.crit ? 'foe_crit' : f.hit ? 'foe_hit' : 'foe_miss';
-  var fDmg = f.dmg;
-
-  fight.heroHp = Math.max(0, fight.heroHp - fDmg);
-  var fEvent = { kind: fKind, roll: d20f, dmg: fDmg, hp: fight.heroHp };
-  events.push(fEvent);
-  fight.log.push(fEvent);
-
-  if (fight.heroHp <= 0) {
-    fight.over = 'lost';
-  }
-
+  // Foe attacks back: each attack of its turn (engine audit C4)
+  foeTurn(fight, events);
   return events;
+}
+
+/** The foe's turn (engine audit C4): each attack of fight._turn, its own roll and event, until Rowan falls. */
+function foeTurn(fight, events) {
+  var turn = fight._turn || [fight._foe.attacks[0]];
+  for (var i = 0; i < turn.length && fight.heroHp > 0; i++) {
+    var f = strike(turn[i], fight._hero, fight._rng);
+    var fKind = f.crit ? 'foe_crit' : f.hit ? 'foe_hit' : 'foe_miss';
+    fight.heroHp = Math.max(0, fight.heroHp - f.dmg);
+    var fEvent = { kind: fKind, roll: f.d20, dmg: f.dmg, hp: fight.heroHp };
+    if (turn[i].name) fEvent.attack = turn[i].name;
+    events.push(fEvent);
+    fight.log.push(fEvent);
+  }
+  if (fight.heroHp <= 0) fight.over = 'lost';
 }
 
 /**
@@ -364,23 +413,7 @@ function doRun(fight) {
  * @returns {Array}
  */
 function foeAnswer(fight, events) {
-  var foe = fight._foe;
-  var hero = fight._hero;
-  var rng = fight._rng;
-  var f = strike(foe.attacks[0], hero, rng);
-  var d20f = f.d20;
-  var fKind = f.crit ? 'foe_crit' : f.hit ? 'foe_hit' : 'foe_miss';
-  var fDmg = f.dmg;
-
-  fight.heroHp = Math.max(0, fight.heroHp - fDmg);
-  var fEvent = { kind: fKind, roll: d20f, dmg: fDmg, hp: fight.heroHp };
-  events.push(fEvent);
-  fight.log.push(fEvent);
-
-  if (fight.heroHp <= 0) {
-    fight.over = 'lost';
-  }
-
+  foeTurn(fight, events);
   fight.round += 1;
   return events;
 }

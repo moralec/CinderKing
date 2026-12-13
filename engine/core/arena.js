@@ -121,9 +121,11 @@ export function newArena(o) {
   const foe = {
     x: fp.x, y: fp.y, state: 'enter', hp: F.hp, maxHp: F.hp, ac: F.ac, attack: { bonus: atk.bonus, damage: atk.damage },
     immune: F.immune || [], resist: F.resist || [], vulnerable: F.vulnerable || [],   // its SRD damage traits (engine audit C3)
+    // the attacks of one turn (engine audit C4: core/battle-rules.js turnAttacks, from arenaInput); left out, its first attack once
+    turn: Array.isArray(F.turn) && F.turn.length > 0 ? F.turn.map((x) => ({ name: x.name, bonus: x.bonus, damage: x.damage, type: x.type })) : [{ bonus: atk.bonus, damage: atk.damage }],
     moves: { ...F.moves, reach, chase: !!F.moves.chase, overreach: F.moves.overreach || 0 }, round: 0, left: ticks(F.moves.enter), bold: false, blink: 0, push: null
   };
-  return { room: { ...room }, hero, foe, dice, boss: !!o.boss, flee, space, holdLen: hold, settleLen: settle, settle: 0, dodge, steps: 0, hold: 0, quiet: 0, pending: null, over: null };
+  return { room: { ...room }, hero, foe, dice, boss: !!o.boss, flee, space, holdLen: hold, settleLen: settle, settle: 0, dodge, steps: 0, hold: 0, quiet: 0, pending: null, next: [], over: null };
 }
 
 /** Whether the B menu may open now: not during a foe's tell, a hold, Rowan's swing or drink, or after the end. */
@@ -131,13 +133,16 @@ export function canPause(a) {
   return a.over === null && a.hold === 0 && a.settle === 0 && a.foe.state !== 'tell' && a.hero.state === 'free';
 }
 
-function roll(a, by, ev) {
+function roll(a, by, ev, attack) {
   const h = a.hero, f = a.foe;
-  const r = by === 'hero' ? strike({ bonus: h.attack, damage: h.damage, type: h.damageType, magical: h.magical }, f, a.dice) : strike(f.attack, h, a.dice);
+  const atk = attack || f.attack;
+  const r = by === 'hero' ? strike({ bonus: h.attack, damage: h.damage, type: h.damageType, magical: h.magical }, f, a.dice) : strike(atk, h, a.dice);
   a.pending = { by, hit: r.hit, crit: r.crit, dmg: r.dmg };
   a.hold = a.holdLen;
   a.quiet = 0;
-  ev.push({ kind: 'roll', by, d20: r.d20, hit: r.hit, crit: r.crit, dmg: r.dmg, faces: r.faces, plus: r.plus });
+  const e = { kind: 'roll', by, d20: r.d20, hit: r.hit, crit: r.crit, dmg: r.dmg, faces: r.faces, plus: r.plus };
+  if (by === 'foe' && atk.name) e.attack = atk.name;
+  ev.push(e);
 }
 
 function land(a, ev) {
@@ -258,7 +263,8 @@ function foeStep(a, ev) {
       // the strike: the body stays where it is; the screen draws the lunge (addendum B). Addendum F: decided now, as it lands:
       // Rowan within reach and its overreach, it rolls; else a miss with no die. Either way the foe recovers.
       f.state = 'recover'; f.left = ticks(f.moves.recover); f.bold = false;
-      if (dist(f, h) <= f.moves.reach + f.moves.overreach) roll(a, 'foe', ev);
+      // engine audit C4: its whole turn (a multiattack): the first rolls now, each other right after the hold before it (step)
+      if (dist(f, h) <= f.moves.reach + f.moves.overreach) { a.next = f.turn.slice(1); roll(a, 'foe', ev, f.turn[0]); }
       else ev.push({ kind: 'miss', by: 'foe' });
     }
     return;
@@ -300,7 +306,13 @@ export function step(a, keys) {
   const ev = [];
   a.steps++;
   if (a.hold > 0) {
-    if (--a.hold === 0) { if (a.pending.hit) a.settle = a.settleLen; land(a, ev); }
+    if (--a.hold === 0) {
+      if (a.pending.hit) a.settle = a.settleLen;
+      land(a, ev);
+      // the foe's next attack of the same turn (engine audit C4): its own roll and hold, the dice tray showing each
+      if (a.over === null && a.next.length > 0) roll(a, 'foe', ev, a.next.shift());
+      else a.next = [];
+    }
     return ev;
   }
   // settling after a hit: Rowan may walk and his swing ends, but he starts nothing (no A, Y, drink or run); the foe waits

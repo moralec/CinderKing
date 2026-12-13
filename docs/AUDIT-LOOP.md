@@ -358,11 +358,28 @@ Review tests are numbered from r60 up, in round order. Use the next free number.
         | thornreach-dead | 94 / 83 / 68 / 70 | 99 / 97 / 93 / 90 | 100 / 100 / 99 / 99 | 100 / 100 / 100 / 100 |
       Read: the rapier is halved by the Ash Shade (kit L1 84 -> 61) and the Gate-Warden (kit L3 93 -> 69); bare hands bludgeon
       thornreach-dead (no gear L1 71 -> 88). For C6.
-- [ ] **C4 Multiattack and the right attack.** core/arena.js ~81, ~119, ~132 and battle-rules use `F.attacks[0]` only, one attack
+- [x] **C4 Multiattack and the right attack.** core/arena.js ~81, ~119, ~132 and battle-rules use `F.attacks[0]` only, one attack
       per round. Gate-warden (wight, CR 3): multiattack, two attacks; its attacks[0] is Life Drain, not the longsword. Gravecaller
       (CR 2): multiattack. Read each monster's multiattack text, make the named attacks per tell (each its own roll, each shown in the
       tray), and choose the right attack when there is no multiattack. Life Drain's max-HP reduction only if the engine has a place
       for it; otherwise its damage only, and say so. Core tests.
+      *Done 13 Dec (the C4 commit after 77f7452).* battle-rules.js turnAttacks(monster, isRanged): "makes N <name|melee> attacks
+      [or ...]" -> the first choice with a melee attack of that name, N times; "use its X in place of one Y attack" -> X first;
+      else the first melee attack once; a bow (rangedIn: the item's SRD category says ranged) is never chosen beside a melee one.
+      Arena: foe.turn from arenaInput; at the strike the first rolls, each next one right after the hold before it (its own roll
+      event, `attack` named, so the tray shows each). Menu battle: opts.turn, foeTurn makes each until he falls; its _hero now
+      carries damageType/magical (C3 had missed the menu battle). **Data:** srd/monsters.json's wight and gate-warden (the Wight
+      copied) lacked the SRD Longsword (+4, 1d8+2 slashing): restored. Life Drain's max-HP drop: no place in the engine, its
+      damage only. Test r75: **failed on the old code** (12 checks), **passes**; the Gate-Warden in the real game rolls one after
+      another, no page errors. r7, r33-r35, r37, r69, r72-r74 PASS; data-check good; suite ui+story+balance+engine+data 35 pass.
+      Table (300 a cell; logs/audit/balance-C4.md), the rows that moved:
+      No gear:
+        | gate-warden (B) | 0 / 0 / 0 / 0 | 0 / 0 / 0 / 0 | 0 / 0 / 0 / 0 | 0 / 0 / 0 / 0 |
+        | gravecaller (B) | 7 / 1 / 0 / 0 | 22 / 2 / 0 / 0 | 36 / 7 / 0 / 0 | 54 / 15 / 0 / 1 |
+      The Chapter 1 kit:
+        | gate-warden (B) | 3 / 0 / 0 / 0 | 7 / 0 / 0 / 0 | 18 / 5 / 1 / 0 | 29 / 14 / 1 / 1 |
+        | gravecaller (B) | 41 / 19 / 2 / 9 | 64 / 38 / 9 / 14 | 82 / 62 / 25 / 29 | 89 / 77 / 46 / 44 |
+      Read: two attacks a turn make the bosses much harder (Gate-Warden kit L3 69 -> 18, Gravecaller kit L3 96 -> 82). For C6.
 - [ ] **C5 Level-up HP by the rules** (the author: "Follow the rules"). core/hero.js ~208 grantXp sets `hero.hp = _maxHp(...)`.
       SRD: the maximum rises by the gain; current HP rises by the same amount; no full heal. Also hero.js ~77-80 adds Bracers of
       Defense's ac_bonus always; srd/items.json says `only_if: "no armor and no shield"` (plate + shield + bracers gives 22, SRD 20):
