@@ -4,7 +4,8 @@
  * Create a runner. `handlers` maps command words to async (step) => ... functions.
  * `cond` is a predicate on the when-object (used from step 581).
  * `input` is optional (used from step 582).
- * Returns {run, running, mode}.
+ * Returns {run, running, mode, inPlace}. inPlace(steps) runs steps with this table and conditions at once, in whatever run is
+ * going on (a command's branch: main.js battle), never queued (engine audit B4).
  */
 export function createRunner(handlers, cond, input) {
   let running_ = false;
@@ -105,5 +106,5 @@ export function createRunner(handlers, cond, input) {
     });
   }
 
-  return { run, running, mode };
+  return { run, running, mode, inPlace: runInPlace };
 }

@@ -98,7 +98,6 @@ export function buildHandlers(engine) {
     const w = engine.actors.where(who);
     if (w) setAt(engine.state, engine.map.current().id, w.x, w.y, w.facing);
   };
-  let inner = null;
   const handlers = {
     // say: show pages through the talk box.
     say: async (step) => {
@@ -221,14 +220,15 @@ export function buildHandlers(engine) {
         throw new Error('unknown page: "' + step.open + '"');
       }
     },
-    // battle: the win/lose branch runs in place, before this handler resolves (waiting on engine.runner.run would queue it behind
-    // the script running this handler), through one inner runner of the same table, made the first time, with no input.
+    // battle: the win/lose branch runs in place, inside the script running this handler, before the handler resolves (waiting on
+    // engine.runner.run would queue it behind that script). runner.inPlace runs steps with the runner's table and conditions and no
+    // queue, so a fight in the branch runs its own branch the same way (engine audit B4, 13 Dec: through one inner runner, a second
+    // fight's branch queued behind the first and the script never ended).
     battle: async (step) => {
       const r = await engine.battle.fight(step.battle, { boss: !!step.boss, as: step.as ?? null, ...(step.backdrop ? { backdrop: step.backdrop } : {}) });
       const branch = r === 'won' ? step.win : r === 'lost' ? step.lose : null;
       if (!branch) return;
-      if (!inner) inner = createRunner(handlers, (when) => cond(when, engine.state, engine.content.pack.quests));
-      await inner.run(branch);
+      await engine.runner.inPlace(branch);
     },
   };
   for (const word of EFFECTS) handlers[word] = effect;

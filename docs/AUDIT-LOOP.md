@@ -173,9 +173,16 @@ Review tests are numbered from r60 up, in round order. Use the next free number.
       on entering the cottage with walkBeside made to throw "no path"; (a) r59's two acolytes, the first fight lost. **Failed on the
       old code** (4 checks: no talk, enter threw "no path", both cat-aco-*-sees used, the second never queued again), **passes**.
       r4, r17, r20, r21, r47, r53, r59, r64, r65 PASS; data-check good; suite ui+story 29 pass, 0 fail.
-- [ ] **B4 A fight inside a fight's win or lose branch** deadlocks: main.js ~226-232 `if (!inner) inner = createRunner(...);
+- [x] **B4 A fight inside a fight's win or lose branch** deadlocks: main.js ~226-232 `if (!inner) inner = createRunner(...);
       await inner.run(branch);` and runner.js ~95-106 queues when running. Latent (no content does it yet). Give the runner a way
       to run steps in place (runner.sub / runInPlace) and use it. Test with a two-phase battle script.
+      *Done 13 Dec (the B4 commit after 48345c5).* runner.js returns `inPlace` (its runInPlace: the table and conditions, no queue);
+      main.js's battle handler runs the branch with engine.runner.inPlace; the inner runner is gone. Test r67 (real game: {battle,
+      win: [{battle, win: [set-flag]}]}, both fights won after their intros): **failed on the old code** (both fights won, the script
+      never ended, the runner stayed running), **passes**. r4, r20, r22, r33, r34, r35, r37, r59, r66 PASS; data-check good; suite
+      ui+story 29 pass. **Found red, not from this round:** r36-defeat-robbed fails the same at 9622b7b (before the loop): "Cannot
+      read properties of undefined (reading 'isBlack')": its battle stand-in engine has no fx, which defeat.js reads since 79ee597
+      (12 Dec). Not in the suite (the pipeline runs review tests). Fixed in H6 with the stand-ins (noted there).
 - [ ] **B5 One helper to run a script and its after-work.** Gate, lock, exit, block and door scripts run without afterScript
       (walk.js ~49, ~460, ~478-479, ~508-509; the thing branch ~394-398): no HUD refresh, people or light refresh, level sheet,
       fade-in or drain. Latent today. runScript(steps) = run + afterScript, used at every call site. Test with a gate that gives an
@@ -392,7 +399,7 @@ Review tests are numbered from r60 up, in round order. Use the next free number.
       ~452-470 duplicating throughDoor ~45-56; the seen default written 3 times; direction tables written ~7 times; walk.js ~524
       redundant fought=false; animals.js ~73 hard-coded 16; actors.js ~373 oldOutfit unused; `pose` carried but never drawn
       (check the hook). Split into rounds by file group.
-- [ ] **H6 The engine's tests run from the engine.** ~20 review tests import fakes from plans/v2-*/tests/ (exists only in the
+- [ ] **H6 The engine's tests run from the engine.** (Also: r36-defeat-robbed's stand-in engine needs an fx, red since 79ee597; see B4.) ~20 review tests import fakes from plans/v2-*/tests/ (exists only in the
       pipeline's temp copy; _battle.mjs ~5-6, _browser.mjs ~3, r16, r17, r28...); r8-shop.mjs reads the old ../game/data/srd. Move
       the shared fakes to engine/test/lib/, point engine-only tests at a sample game, move game tests to tests/; one engine/test/
       run.mjs printing time and result per test; README lists every test (r53-r59 missing). sprints/v2pipe.sh ~20-23 hides test
