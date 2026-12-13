@@ -380,11 +380,20 @@ Review tests are numbered from r60 up, in round order. Use the next free number.
         | gate-warden (B) | 3 / 0 / 0 / 0 | 7 / 0 / 0 / 0 | 18 / 5 / 1 / 0 | 29 / 14 / 1 / 1 |
         | gravecaller (B) | 41 / 19 / 2 / 9 | 64 / 38 / 9 / 14 | 82 / 62 / 25 / 29 | 89 / 77 / 46 / 44 |
       Read: two attacks a turn make the bosses much harder (Gate-Warden kit L3 69 -> 18, Gravecaller kit L3 96 -> 82). For C6.
-- [ ] **C5 Level-up HP by the rules** (the author: "Follow the rules"). core/hero.js ~208 grantXp sets `hero.hp = _maxHp(...)`.
+- [x] **C5 Level-up HP by the rules** (the author: "Follow the rules"). core/hero.js ~208 grantXp sets `hero.hp = _maxHp(...)`.
       SRD: the maximum rises by the gain; current HP rises by the same amount; no full heal. Also hero.js ~77-80 adds Bracers of
       Defense's ac_bonus always; srd/items.json says `only_if: "no armor and no shield"` (plate + shield + bracers gives 22, SRD 20):
       make only_if structured and honour it in derive and statcard. A shield without ac_bonus: hero.js ~73 gives +0, itemfacts ~168
       prints +2: make them agree (+2). Update tests that expected the full heal, and say which.
+      *Done 13 Dec (the C5 commit after e1449af).* hero.js grantXp: current HP += the new maximum - the old (null, full, stays
+      null). hero.js effectHolds(effect, hero): only_if {slot: false|true} (an object, else refused); derive and statcard.js use
+      it; Bracers of Defense's only_if is `{"armor": false, "shield": false}` in srd/items.json (and the sample game's). A shield's
+      `ac_bonus ?? 2` in derive and the stat card, as itemfacts. Tests that expected the full heal: none failed; r69's comment said
+      a level-up heals (its second fight sets 1 HP itself): reworded. balance.hero.hp still holds (a hero at full stays full).
+      Test r76: **failed on the old code** (7 checks: 20 of 20 HP after the level from 3, plate+shield+bracers 22, the card
+      listing the bracers, a bare shield +0), **passes**. r3, r4, r7, r28, r58, r69, r72-r75 PASS; both data-checks good; suite
+      ui+story+balance+engine+data 35 pass. The table (logs/audit/balance-C5.md) is C4's to the cell: the simulator starts
+      every fight at full HP and no Chapter 1 kit has bracers.
 - [ ] **C6 Balance after the rules, and the bosses** (the author: "reduce the levels of the bosses if needed"). Rerun C1's table
       with C2-C5 in. Rerun chapter1-play. If a boss (Ash Shade, Gravecaller, Gate-Warden) or regular is now beyond what a player at
       the level the story expects can do (the grind is in the tall grass: memory difficulty.md; never change XP; never soften the

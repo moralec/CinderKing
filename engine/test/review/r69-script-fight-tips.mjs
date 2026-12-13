@@ -2,7 +2,7 @@
 // in sight, a boss, the cellar rats) fires the `win`, `level` and `hurt` triggers as a random fight does, so Rowan's first-win,
 // level and hurt tips come after the first fight of any kind. Before, walk.js fired them only after a random fight.
 // The real game (_game.mjs): Rowan's tips for win, level and hurt not yet said; one XP short of level 2 and at 1 HP; a `reach`
-// trigger on Brindlemere whose script is a fight; he steps, the fight is won (win, level: a level-up heals him, hero.js grantXp);
+// trigger on Brindlemere whose script is a fight; he steps, the fight is won (win, level);
 // then at 1 HP a second such fight (hurt). Each tip plays once, in the order win, level, hurt.
 import { openReal } from './_game.mjs';
 const g = await openReal();

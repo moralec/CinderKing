@@ -20,6 +20,22 @@ function itemData(id, items) {
   return item;
 }
 
+/**
+ * Whether a worn item's effect holds now (engine audit C5, 13 Dec; the author: "Follow the rules"): its `only_if`, when it has one,
+ * names worn slots that must be empty (false) or filled (true): Bracers of Defense {armor: false, shield: false}, the SRD's "if you
+ * are wearing no armor and using no shield". No only_if: it holds. An only_if that is not an object is refused.
+ */
+export function effectHolds(effect, hero) {
+  const w = effect && effect.only_if;
+  if (w === undefined || w === null) return true;
+  if (typeof w !== 'object' || Array.isArray(w)) throw new Error('bad only_if: ' + JSON.stringify(w));
+  for (const [slot, want] of Object.entries(w)) {
+    if (typeof want !== 'boolean') throw new Error('bad only_if ' + slot + ': ' + JSON.stringify(want));
+    if (!!(hero.worn && hero.worn[slot]) !== want) return false;
+  }
+  return true;
+}
+
 /** Derive the hero's combat numbers from hero data, items, and rules. */
 export function derive(hero, items, rules) {
   // maxHp: hit die + CON mod at level 1; each later level adds
@@ -67,16 +83,16 @@ export function derive(hero, items, rules) {
     ac = 10 + mod(effDex);
   }
 
-  // Shield adds its ac_bonus.
+  // Shield adds its ac_bonus; a shield with none gives the SRD's +2, as its card says (engine audit C5).
   if (hero.worn.shield) {
     const shield = itemData(hero.worn.shield, items);
-    ac += shield.ac_bonus ?? 0;
+    ac += shield.ac_bonus ?? 2;
   }
 
-  // Every worn item's effect.ac_bonus adds to AC.
+  // Every worn item's effect.ac_bonus adds to AC, when its only_if holds (Bracers of Defense: no armour, no shield; C5).
   for (const slot of Object.keys(hero.worn)) {
     const data = itemData(hero.worn[slot], items);
-    ac += data.effect?.ac_bonus ?? 0;
+    if (effectHolds(data.effect, hero)) ac += data.effect?.ac_bonus ?? 0;
   }
 
   // attack: ability modifier + proficiency + worn effect.attack_bonus.
@@ -208,8 +224,11 @@ export function grantXp(hero, n, rules) {
   hero.xp += n;
   let gained = 0;
   while (rules.level_xp[hero.level] !== undefined && hero.xp >= rules.level_xp[hero.level]) {
+    // the SRD (engine audit C5; the author: "Follow the rules"): the maximum rises by the level's gain and current HP by the same,
+    // no full heal; HP left null (full, the state's convention) stays full
+    const before = _maxHp(hero, rules);
     hero.level++;
-    hero.hp = _maxHp(hero, rules);
+    if (hero.hp !== null && hero.hp !== undefined) hero.hp += _maxHp(hero, rules) - before;
     gained++;
   }
   return gained;

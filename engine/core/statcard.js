@@ -3,7 +3,7 @@
 // explain(key, ...) gives the line's value and its pieces in order, each {k, ...values}; pages/sheet.js turns each piece into a row
 // with texts.sheet.cards.rows[k]. The sums follow core/hero.js derive() rule for rule, and the review test r58 checks that every
 // total here equals derive()'s for several outfits, so a card can never disagree with the sheet.
-import { derive, mod } from './hero.js';
+import { derive, mod, effectHolds } from './hero.js';
 
 const ABILITIES = ['str', 'dex', 'con', 'int', 'wis', 'cha'];
 export const LINES = ['hp', ...ABILITIES, 'attack', 'damage', 'ac', 'speed'];
@@ -127,10 +127,11 @@ export function explain(key, hero, items, rules, speed) {
     }
     if (hero.worn.shield) {
       const sh = itemData(hero.worn.shield, items);
-      if (sh.ac_bonus) P.push({ k: 'item_bonus', item: sh.name, m: signed(sh.ac_bonus) });
+      const b = sh.ac_bonus ?? 2;   // as derive and the shield's card (engine audit C5)
+      if (b) P.push({ k: 'item_bonus', item: sh.name, m: signed(b) });
     }
     for (const w of worn(hero, items)) {
-      if (w.data.effect?.ac_bonus) P.push({ k: 'item_bonus', item: w.data.name, m: signed(w.data.effect.ac_bonus) });
+      if (w.data.effect?.ac_bonus && effectHolds(w.data.effect, hero)) P.push({ k: 'item_bonus', item: w.data.name, m: signed(w.data.effect.ac_bonus) });
     }
     P.push({ k: 'total', v: String(d.ac) });
     return { value: String(d.ac), pieces: P };
