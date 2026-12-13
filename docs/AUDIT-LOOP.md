@@ -193,10 +193,16 @@ Review tests are numbered from r60 up, in round order. Use the next free number.
       returns `refresh` (no reader now). Test r68 (real game: a gate on Brindlemere's north exit, do: give 7 gold, fade out):
       **failed on the old code** (the screen left black), **passes**. r4, r17, r19, r21, r47, r53, r64, r65, r66 PASS; data-check
       good; suite ui+story 29 pass, 0 fail.
-- [ ] **B6 Script fights fire the tips.** walk.js ~550-555 fires `win`, `level`, `hurt` only for random fights; foes in sight,
+- [x] **B6 Script fights fire the tips.** walk.js ~550-555 fires `win`, `level`, `hurt` only for random fights; foes in sight,
       bosses and the cellar rats do not, so tip-first-win, tip-level, tip-hurt wait for a later random fight. One function used by
       both paths (in a script they queue and afterScript drains). Check in the real game that each tip plays once, in order, after
       the first fight of any kind. Story text unchanged.
+      *Done 13 Dec (the B6 commit after d5bd6f3).* systems/battle.js `told(engine, {foe, result, levelBefore})` fires win, level,
+      hurt; walk.js's encounter and main.js's battle handler (before its win/lose branch) both call it; they queue and the walk's
+      afterScript, or the drain a foe in sight's fight runs inside, plays them. Test r69 (real game: a `reach` trigger's script
+      fight one XP short of level 2, then a second at 1 HP, the level sheet closed between): **failed on the old code** (no tip),
+      **passes** (each once, win, level, hurt). r4, r20, r22, r33-r35, r37, r53, r59, r65-r67 PASS; data-check good; suite
+      ui+story 29 pass. Seen on the way: the level-up heals to full (hurt cannot follow a fight that levels): that is C5.
 - [ ] **B7 Errors do not vanish or lock.** input.js ~74-77 `t.press(action);` drops the walk press's promise (every script error is
       an unhandled rejection, invisible on the handheld): catch, log, fade in if black. runner.js ~84-88: set `running_ = false`
       before `input.pop(mode)` (a throwing pop would lock every later run). walk.js enter ~235-240: a throw after fade('out') fades

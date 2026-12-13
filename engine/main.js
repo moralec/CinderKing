@@ -22,7 +22,7 @@ import { createTalk } from './systems/talk.js';
 import { createTriggers } from './systems/triggers.js';
 import { createWalk } from './systems/walk.js';
 import { createPeople } from './systems/people.js';
-import { createBattle } from './systems/battle.js';
+import { createBattle, told } from './systems/battle.js';
 import { createDefeat } from './systems/defeat.js';
 import { createRunner } from './systems/runner.js';
 import { createHud } from './pages/hud.js';
@@ -225,7 +225,9 @@ export function buildHandlers(engine) {
     // queue, so a fight in the branch runs its own branch the same way (engine audit B4, 13 Dec: through one inner runner, a second
     // fight's branch queued behind the first and the script never ended).
     battle: async (step) => {
+      const levelBefore = engine.state.hero.level;
       const r = await engine.battle.fight(step.battle, { boss: !!step.boss, as: step.as ?? null, ...(step.backdrop ? { backdrop: step.backdrop } : {}) });
+      told(engine, { foe: step.battle, result: r, levelBefore });   // the tips a random fight gives (engine audit B6)
       const branch = r === 'won' ? step.win : r === 'lost' ? step.lose : null;
       if (!branch) return;
       await engine.runner.inPlace(branch);

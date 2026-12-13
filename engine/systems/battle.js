@@ -44,6 +44,23 @@ export function finish(engine, result, gains) {
   return Promise.resolve(result);
 }
 
+/**
+ * What a fight tells the story once it is over, for every fight (a random one in the walk, a script's `battle`: a foe in sight, a
+ * boss, the cellar rats; engine audit B6, 13 Dec: only random fights did, so the first-win, level and hurt tips waited for one):
+ * `win` on a win, `level` when it gave a level, `hurt` when he is left at half his HP or less. They queue; the walk's afterScript
+ * (or the drain the fight runs inside) plays them once the script is over.
+ */
+export function told(engine, { foe, result, levelBefore }) {
+  const state = engine.state;
+  if (!engine.triggers) return;
+  if (result === 'won') engine.triggers.fire('win', { foe });
+  if (state.hero.level > levelBefore) engine.triggers.fire('level', { level: state.hero.level });
+  if (result !== 'lost') {
+    const maxHp = derive(state.hero, engine.content.items, engine.content.srd.rules).maxHp;
+    if ((state.hero.hp ?? maxHp) * 2 <= maxHp) engine.triggers.fire('hurt', {});
+  }
+}
+
 /** Fill a wording's names and numbers. */
 function fill(src, evt) {
   return src

@@ -1,12 +1,12 @@
 /** systems/walk.js – the walking mode (step 540: enter, refresh, busy, mode). */
 
 import { placesOn, thingsOn, patchesOn, lightFor, entryFor, encounterFor, soundsFor } from '../core/story.js';
-import { derive } from '../core/hero.js';
 import { doorAt, exitAt, zonesAt, counterAt } from '../core/tiled.js';
 import { resolve } from '../core/content.js';
 import { shutBy, closedOn, exitTo } from '../core/passage.js';
 import { reachTarget, facingToward } from './reach.js';
 import { talkTo } from './converse.js';
+import { told } from './battle.js';
 import { setAt, markUsed } from '../core/state.js';
 
 // Whether a door, an exit or a block lets the hero through, and what is said when it does not, is core/passage.js's (step 939, design
@@ -562,12 +562,7 @@ export function createWalk(engine) {
             fought = true;
             const levelBefore = state.hero.level;
             const result = await engine.battle.fight(foe, { backdrop: enc.backdrop ?? null });
-            if (result === 'won') engine.triggers.fire('win', { foe });
-            if (state.hero.level > levelBefore) engine.triggers.fire('level', { level: state.hero.level });
-            if (result !== 'lost') {
-              const maxHp = derive(state.hero, engine.content.items, engine.content.srd.rules).maxHp;
-              if ((state.hero.hp ?? maxHp) * 2 <= maxHp) engine.triggers.fire('hurt', {});
-            }
+            told(engine, { foe, result, levelBefore });
             // a lost fight may have moved him home: work the map out again, refresh the HUD (gold, XP), fade in if left black
             await afterScript();
           }
