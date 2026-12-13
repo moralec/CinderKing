@@ -46,7 +46,7 @@ export function createWalk(engine) {
     const d = m.doors[doorName];
     const shut = shutBy(m, 'door', doorName, engine.state, engine.content);
     if (shut) {
-      if (shut.steps.length > 0) await engine.runner.run(shut.steps);
+      if (shut.steps.length > 0) await runScript(shut.steps);
       return;
     }
     if (d.to) {
@@ -159,6 +159,13 @@ export function createWalk(engine) {
     if (engine.hud) await engine.hud.refresh();
     if (engine.fx.isBlack() && !engine.runner.running()) await engine.fx.fade('in');
     await levelSheet();
+  };
+
+  // A script the walk runs on a press (a gate's, a lock's, a shut door's or exit's or block's line) and its after-work, together (engine
+  // audit B5, 13 Dec: these ran with engine.runner.run alone: no HUD refresh, places or light, fade-in, drain or level sheet).
+  const runScript = async (steps) => {
+    await engine.runner.run(steps);
+    await afterScript();
   };
 
   // After a level-up the character sheet opens by itself, once, with what rose marked (the author, 11 Dec: "The +N works if the
@@ -467,7 +474,7 @@ export function createWalk(engine) {
         // Shut (step 939): the pack's lock line (noRoom = !d.to), or the door's own `until`, with its `shut` line if any.
         const shut = shutBy(m, 'door', doorName, state, engine.content);
         if (shut) {
-          if (shut.steps.length > 0) await engine.runner.run(shut.steps);
+          if (shut.steps.length > 0) await runScript(shut.steps);
           return;
         }
         // Door has a to: step onto it, then travel.
@@ -485,8 +492,7 @@ export function createWalk(engine) {
         // Shut (step 939): the story's gate, then the exit's own `until`.
         const closed = shutBy(m, 'exit', exitName, state, engine.content);
         if (closed) {
-          if (closed.steps.length > 0) await engine.runner.run(closed.steps);
-          if (closed.refresh) await refresh();
+          if (closed.steps.length > 0) await runScript(closed.steps);
           return;
         }
         // Where it leads: the story's gate's `to`, else the exit's own (step 939); neither: "exit leads nowhere".
@@ -515,8 +521,7 @@ export function createWalk(engine) {
           if (cells.some((c) => c.x === tx && c.y === ty)) {
             const closed = shutBy(m, 'block', bname, state, engine.content);
             if (closed) {
-              if (closed.steps.length > 0) await engine.runner.run(closed.steps);
-              if (closed.refresh) await refresh();
+              if (closed.steps.length > 0) await runScript(closed.steps);
             }
             return;
           }

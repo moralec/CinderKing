@@ -68,6 +68,7 @@ place; a review test a card breaks is edited, never retired. Counts: 24 engine, 
 | `r65-no-step-after-fight.mjs` | game | the real game on CinderKing's data | engine audit B2: in Thornwood's tall grass, an arrow held through the step that rolls a fight (the roll forced, the fight won): he does not step on by himself after it. |
 | `r66-sighters-kept.mjs` | game | the real game on CinderKing's data | engine audit B3: (b) Maren's enter approach with no path beside Rowan: her talk plays, no throw, the screen not black; (a) two acolytes on one step, the first fight lost: only the one who came is used up, the other sees him again. |
 | `r67-fight-in-fight.mjs` | game | the real game on CinderKing's data | engine audit B4: a fight in a fight's win branch plays, then the rest of the script (runner.inPlace); the script ends and the runner is idle. |
+| `r68-gate-after-work.mjs` | game | the real game on CinderKing's data | engine audit B5: a gate on Brindlemere's north exit that gives 7 gold and fades out: the gold is given, the HUD refreshed and the screen fades back in (walk.runScript). |
 
 The helpers `_lib.mjs`, `_browser.mjs` (the cards' own test page), `_game.mjs` (the real game on CinderKing's data) and `_battle.mjs`
 (the battle stand-ins on the real data) are not tests.

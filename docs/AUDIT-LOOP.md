@@ -183,10 +183,16 @@ Review tests are numbered from r60 up, in round order. Use the next free number.
       ui+story 29 pass. **Found red, not from this round:** r36-defeat-robbed fails the same at 9622b7b (before the loop): "Cannot
       read properties of undefined (reading 'isBlack')": its battle stand-in engine has no fx, which defeat.js reads since 79ee597
       (12 Dec). Not in the suite (the pipeline runs review tests). Fixed in H6 with the stand-ins (noted there).
-- [ ] **B5 One helper to run a script and its after-work.** Gate, lock, exit, block and door scripts run without afterScript
+- [x] **B5 One helper to run a script and its after-work.** Gate, lock, exit, block and door scripts run without afterScript
       (walk.js ~49, ~460, ~478-479, ~508-509; the thing branch ~394-398): no HUD refresh, people or light refresh, level sheet,
       fade-in or drain. Latent today. runScript(steps) = run + afterScript, used at every call site. Test with a gate that gives an
       item and fades.
+      *Done 13 Dec (the B5 commit after 9196134).* walk.js runScript(steps) = runner.run + afterScript, used by throughDoor's lock,
+      the step's shut door, closed exit and closed block (their `if (closed.refresh) await refresh()` folded in: afterScript
+      refreshes). The thing branch already ran afterScript (it marks `once` between, so left as it was). passage.js shutBy still
+      returns `refresh` (no reader now). Test r68 (real game: a gate on Brindlemere's north exit, do: give 7 gold, fade out):
+      **failed on the old code** (the screen left black), **passes**. r4, r17, r19, r21, r47, r53, r64, r65, r66 PASS; data-check
+      good; suite ui+story 29 pass, 0 fail.
 - [ ] **B6 Script fights fire the tips.** walk.js ~550-555 fires `win`, `level`, `hurt` only for random fights; foes in sight,
       bosses and the cellar rats do not, so tip-first-win, tip-level, tip-hurt wait for a later random fight. One function used by
       both paths (in a script they queue and afterScript drains). Check in the real game that each tip plays once, in order, after
