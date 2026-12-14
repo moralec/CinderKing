@@ -106,6 +106,7 @@ place; a review test a card breaks is edited, never retired. Counts: 24 engine, 
 | `r102-pages-redraw-less.mjs` | node | the card's stand-ins (as r86), the game's clock on a hand-moved time | engine audit F11: (a) a page turn draws the sheet, not the whole spread, every frame, and the book is not paginated again; (b) five arrows on the item screen make no slot again; (c) the list part's setIndex goes straight to a row, written once. |
 | `r103-held-arrow-back.mjs` | game | the real game on CinderKing's data | engine audit G1: Down held, Up tapped and let go: Down repeats again, Up does not, and nothing repeats once Down is let go; no page errors. |
 | `r104-key-pad-once.mjs` | game | the real game on CinderKing's data, a stand-in game pad | engine audit G2: A by the key and the pad in the same frame counts once; by the key, then the pad 200 ms later, twice; no page errors. |
+| `r105-touch-blur-sizes.mjs` | game | the real game on CinderKing's data, a finger as the main pointer (matchMedia), the mouse as the finger | engine audit G3: (a) a thumb on the pad's right through a window blur presses right again as it moves, and lifting lets go; (b) upright at 375x667, 375x548, 768x1024 and 768x884 the pad and the diamond sit under the picture, and a phone's pad is 43% of the width as before; no page errors. |
 
 The helpers `_lib.mjs`, `_browser.mjs` (the cards' own test page), `_game.mjs` (the real game on CinderKing's data) and `_battle.mjs`
 (the battle stand-ins on the real data) are not tests.

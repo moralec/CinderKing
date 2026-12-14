@@ -51,6 +51,8 @@ export function boot(config, onFrame) {
       style.top = `${y / dpr}px`;
       // where the picture ends, for the controls below it (touch.js)
       document.documentElement.style.setProperty('--game-bottom', `${(y + h) / dpr}px`);
+      // and the room left under it, which caps the controls' size there (engine audit G3)
+      document.documentElement.style.setProperty('--game-room', `${Math.max(0, window.innerHeight - (y + h) / dpr)}px`);
     }
 
     // The notch's height at the top (iPhone upright), read from the probe touch.js adds; 0 without one.

@@ -792,12 +792,20 @@ Review tests are numbered from r60 up, in round order. Use the next free number.
       touchDown go through it; a press of an action another source pressed under 30 ms ago is dropped (held repeats are not
       affected). Review test r104 **failed on the old code** (A counted 2 times), **passes**; r12, r57, r77, r103 pass;
       data-check good; suite ui+story+balance+engine+data 35 pass.
-- [ ] **G3 Touch after a blur, and squarish screens.** touch.js ~126-131 keeps padDir and fingers after input's blur clears
+- [x] **G3 Touch after a blur, and squarish screens.** touch.js ~126-131 keeps padDir and fingers after input's blur clears
       touchSet: a thumb on the same direction does nothing until it moves. Reset touch.js's own state on blur and
       visibilitychange. touch.js ~43 (pad 43vw), ~54 (face 50vw x 54vw) against screen.js ~40-41: on a 768x1024 tablet about 40 px
       of the buttons sit over the picture, an open foldable over 100 px. Cap their sizes by the height left under the picture.
       Dead config.TOUCH.PAD_VW (config.js ~41-45) and the unread --pad-px/--pad-vw (touch.js ~94-95): remove. Screenshot phone
       sizes 375x667, 375x548, 768x1024, 768x884 before/after. **End of batch G: full suite.**
+      *Done 14 Dec (the G3 commit after cce4259).* touch.js: on blur and on the page hidden it lets go of its own pad finger and
+      direction and every button's finger; a finger still down (buttons or pressure) takes the pad again as it moves. Upright,
+      the pad and the diamond are sized in a unit --u = min(1vw, (room under the picture - 84 px - the safe area) / 54), the room
+      set by gfx/screen.js as --game-room. Removed: config.TOUCH.PAD_VW and touch.js's --pad-px/--pad-vw. _game.mjs openReal
+      takes a preload script. Review test r105 **failed on the old code** (the thumb did nothing after the blur; 375x548,
+      768x1024 and 768x884 had the diamond over the picture by 9, 41 and 135 px), **passes**; r12, r57, r103, r104 pass;
+      data-check good; screenshots old/new in logs/audit/G3-touch/ (375x667 differs by 85 px, the animals; the others by the
+      smaller controls, X no longer over the picture); suite ui+story+balance+engine+data 35 pass.
 
 ## Batch H: tidying (no visible change; screenshots compared)
 

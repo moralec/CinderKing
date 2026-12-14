@@ -40,7 +40,10 @@ const CSS = `
      bottom where the thumbs rest. Sizes in vw follow Delta's skin on a 390 pt iPhone (pad 161 pt, A and B 78 pt). */
   #tc .body { display: block; position: absolute; left: 0; right: 0; top: var(--game-bottom, 60%); bottom: 0; pointer-events: none;
     background: linear-gradient(#8525F0, #6110C4); box-shadow: inset 0 7px 0 #7220CD; }
-  #tc .pad { top: auto; transform: none; left: 3vw; bottom: calc(env(safe-area-inset-bottom, 0px) + 74px); width: 43vw; height: 43vw; }
+  /* one unit: 1vw, or less where the room under the picture is short (a tablet, an open foldable: engine audit G3), so the
+     diamond's 54 units fit between the picture and the bottom row (screen.js sets --game-room) */
+  #tc { --u: min(1vw, calc((var(--game-room, 100vh) - 84px - env(safe-area-inset-bottom, 0px)) / 54)); }
+  #tc .pad { top: auto; transform: none; left: 3vw; bottom: calc(env(safe-area-inset-bottom, 0px) + 74px); width: calc(43 * var(--u)); height: calc(43 * var(--u)); }
   #tc .pad i { background: #1b1b1b; border: 3px solid #000; box-shadow: 0 3px 6px rgba(0,0,0,.35); }
   #tc .pad .h { left: 2%; right: 2%; top: 33%; bottom: 33%; border-radius: 14px; }
   #tc .pad .v { top: 2%; bottom: 2%; left: 33%; right: 33%; border-radius: 14px; }
@@ -51,16 +54,16 @@ const CSS = `
   #tc .pad .left { border-right-color: #0b0b0b; top: calc(50% - 11px); } #tc .pad .right { border-left-color: #0b0b0b; top: calc(50% - 11px); }
   #tc .pad .up.on { border-bottom-color: #5a5a5a; } #tc .pad .down.on { border-top-color: #5a5a5a; }
   #tc .pad .left.on { border-right-color: #5a5a5a; } #tc .pad .right.on { border-left-color: #5a5a5a; }
-  #tc .face { top: auto; transform: none; right: 3vw; bottom: calc(env(safe-area-inset-bottom, 0px) + 74px); width: 50vw; height: 54vw; }
+  #tc .face { top: auto; transform: none; right: 3vw; bottom: calc(env(safe-area-inset-bottom, 0px) + 74px); width: calc(50 * var(--u)); height: calc(54 * var(--u)); }
   #tc .btn { background: #1c1c1c; border: 3px solid #000; color: #6e6e6e; text-shadow: 0 -1px 0 #000; font-family: system-ui, sans-serif;
     font-weight: 800; box-shadow: 0 3px 6px rgba(0,0,0,.35); }
   #tc .btn.on { background: #3a3a3a; }
-  #tc .a, #tc .b { width: 21vw; height: 21vw; font-size: 8vw; }
-  #tc .a { right: 0; top: 14vw; left: auto; bottom: auto; }
-  #tc .b { left: 8.5vw; top: 32vw; right: auto; bottom: auto; }
-  #tc .x, #tc .y { width: 13vw; height: 13vw; font-size: 5vw; }
-  #tc .x { right: 4vw; top: 0; left: auto; bottom: auto; }
-  #tc .y { left: 12.5vw; top: 17vw; right: auto; bottom: auto; }
+  #tc .a, #tc .b { width: calc(21 * var(--u)); height: calc(21 * var(--u)); font-size: calc(8 * var(--u)); }
+  #tc .a { right: 0; top: calc(14 * var(--u)); left: auto; bottom: auto; }
+  #tc .b { left: calc(8.5 * var(--u)); top: calc(32 * var(--u)); right: auto; bottom: auto; }
+  #tc .x, #tc .y { width: calc(13 * var(--u)); height: calc(13 * var(--u)); font-size: calc(5 * var(--u)); }
+  #tc .x { right: calc(4 * var(--u)); top: 0; left: auto; bottom: auto; }
+  #tc .y { left: calc(12.5 * var(--u)); top: calc(17 * var(--u)); right: auto; bottom: auto; }
   #tc .start { right: auto; left: calc(50% - 6vw); width: 12vw; height: 22px; padding: 0; bottom: calc(env(safe-area-inset-bottom, 0px) + 40px);
     background: #1c1c1c; border: 3px solid #000; border-radius: 11px; color: transparent; font-size: 0; }
   #tc .start.on { background: #3a3a3a; }
@@ -91,8 +94,6 @@ export function createTouch(input, config, doc = globalThis.document) {
   root.id = 'tc';
   // The pad's size: as large as the thumb wants, never taller than the screen allows.
   root.style.setProperty('--pad', `min(${T.PAD_PX}px, ${T.PAD_VH}vh)`);
-  root.style.setProperty('--pad-px', `${T.PAD_PX}px`);
-  root.style.setProperty('--pad-vw', `${T.PAD_VW}vw`);
   root.style.setProperty('--edge', `${T.EDGE_PX}px`);
   root.innerHTML = `<div class="body"></div><div class="pad"><i class="h"></i><i class="v"></i><b class="up"></b><b class="down"></b><b class="left"></b><b class="right"></b></div>
 <div class="face"><div class="btn x" data-a="map">X</div><div class="btn y" data-a="y">Y</div><div class="btn a" data-a="a">A</div><div class="btn b" data-a="b">B</div></div>
@@ -140,16 +141,22 @@ export function createTouch(input, config, doc = globalThis.document) {
     pad.setPointerCapture(e.pointerId);
     padAt(e);
   });
-  pad.addEventListener('pointermove', (e) => { if (e.pointerId === padFinger) padAt(e); });
+  // a finger still down after the window was left (its state let go on blur) takes the pad again as it moves
+  pad.addEventListener('pointermove', (e) => {
+    if (padFinger === null && (e.buttons > 0 || e.pressure > 0)) padFinger = e.pointerId;
+    if (e.pointerId === padFinger) padAt(e);
+  });
   const padEnd = (e) => { if (e.pointerId !== padFinger) return; padFinger = null; setDir(null); };
   pad.addEventListener('pointerup', padEnd);
   pad.addEventListener('pointercancel', padEnd);
   pad.addEventListener('lostpointercapture', padEnd);
 
   // The buttons: each held while its finger stays down.
+  const resets = [];
   for (const el of root.querySelectorAll('[data-a]')) {
     const action = el.dataset.a;
     let finger = null;
+    resets.push(() => { finger = null; el.classList.remove('on'); });
     el.addEventListener('pointerdown', (e) => {
       e.preventDefault();
       if (finger !== null) return;
@@ -163,6 +170,18 @@ export function createTouch(input, config, doc = globalThis.document) {
     el.addEventListener('pointercancel', end);
     el.addEventListener('lostpointercapture', end);
   }
+
+  // Leaving the window lets go of every touch in input (touchClear); touch.js lets go of its own too, so a thumb still on a
+  // direction presses it again as it moves, and the pad or a button is not kept by a finger whose lift was never seen (engine
+  // audit G3, 14 Dec).
+  function letGo() {
+    padFinger = null;
+    if (padDir) { arrows[padDir].classList.remove('on'); padDir = null; }
+    for (const r of resets) r();
+  }
+  const win = doc.defaultView;
+  if (win) win.addEventListener('blur', letGo);
+  doc.addEventListener('visibilitychange', () => { if (doc.hidden) letGo(); });
 
   // No long-press menu, no double-tap zoom, no page scroll anywhere on the page.
   doc.addEventListener('contextmenu', (e) => e.preventDefault());
