@@ -413,6 +413,11 @@ Review tests are numbered from r60 up, in round order. Use the next free number.
       r72-r76 PASS; data-check good; suite ui+story+balance+engine+data 35 pass.
 - [ ] **C6b Swap the Gate-Warden's stat block** (waits for the author's letter on the C6 page). Copy the chosen SRD block into
       srd/monsters.json's gate-warden (name, picture and `ours` note kept; its own XP), rerun the table and chapter1-play.
+- [ ] **C6c Mashing beats timing against the Gate-Warden** (the author, 14 Dec: "Keep E, look into it"). With the Animated Armor
+      (C6b: AC 18, speed 25, two Slams) mashing A wins more than the timing player: 1,000 fights with the kit, 48% to 41% at L3,
+      65% to 56% at L4, the one cell where C7's rule (mash <= stand) fails; r73 skips the warden until this round. Find out why
+      in the fight engine (the slow foe's reach and overreach, its two holds, the latch), fix it there with no change to any
+      stat block (memory difficulty.md), take the exception out of r73, rerun the table. Test first.
 - [x] **C7 Presses in a fight are kept, not thrown away.** systems/arena.js ~244-249 keysNow() clears `press`, `pressY`, `pending`
       every step; core/arena.js ~296-303 returns during the hold and strips A, Y, drink and run while settling; openMenu (~293)
       returns silently unless canPause. With hold 2.2 s and settle 2.1 s, about 4.3 s after each hit ignore every press, B for a
@@ -612,6 +617,12 @@ Review tests are numbered from r60 up, in round order. Use the next free number.
       walk-brindlemere 228 once, identical on two reruns: the known noise. Suite ui+story+balance+engine+data: 34 pass and
       ui.battle.potion failed once (a fight's potion; no fight sets the overlay); it passed alone three times and the whole ui
       part passed on a rerun (23 pass): taken as a flake, noted.
+- [x] **F1b The walk stayed busy for good (a fix to B1; found 14 Dec while measuring F2).** B1 made walk.enter give back the busy
+      it found; when enter started during a step that was not its caller (the probe moving Rowan, a fight or a fall ending in
+      travel while a step runs) and the step ended first, every key was dropped from then on. The walk now counts who holds it
+      busy (walk.js `_busyN`). *Done 14 Dec (the busy-fix commit after 738bc93).* Review test r91 **failed on the old code**,
+      **passes**; r17, r19, r21, r22, r38, r53, r59, r64 pass; the suite ui+story+balance+engine+data 35 pass (shared with C6b);
+      the Chapter 1 play-through got past the Gate Warden for the first time (C6b).
 - [ ] **F2 Rounded boxes drawn once (high).** gfx/draw.js ~44, ~47 fillRoundedRect/strokeRoundedRect: Phaser 3.90 rebuilds the
       arcs every frame (about 800 points, an earcut of ~400 vertices per box), and the two HUD panels are always on screen, plus
       talk boxes and every page panel. Draw the 3-4 px corners from fillRect runs (a pixel staircase) or bake each distinct box to

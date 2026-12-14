@@ -92,6 +92,7 @@ place; a review test a card breaks is edited, never retired. Counts: 24 engine, 
 | `r88-strips-overflow.mjs` | node | the repo (CINDER_ROOT) | engine audit E4: the sheet's strip has room for 4 rows and a long text keeps to them (the words soft, what it does in the ink); the item screen's fitStrip wraps a sold line too long over both lines and leaves lines that fit; the data-check says the strips fit. |
 | `r89-worldmap-loaded.mjs` | game | the real game on CinderKing's data | engine audit E5: the map on X in Brindlemere draws the walk's own map pictures (no worldmap:<id> loaded) and frees none of them; a second open loads no map picture; B while the world's pictures load closes it and nothing comes back; a first view that fails to load closes the page. |
 | `r90-darkness-kept.mjs` | game | the real game on CinderKing's data | engine audit F1: the crypt's moving light is built once and kept when set again on the same map, built again on another map; a room's still light kept; the storm's rain kept when set again, set up again after no light; no page errors. |
+| `r91-busy-race.mjs` | game | the real game on CinderKing's data | a fix to engine audit B1 (found 14 Dec while measuring F2): a travel that starts during a step and ends after it no longer leaves the walk busy for good; Rowan walks again; B1's hold through a script still kept. |
 
 The helpers `_lib.mjs`, `_browser.mjs` (the cards' own test page), `_game.mjs` (the real game on CinderKing's data) and `_battle.mjs`
 (the battle stand-ins on the real data) are not tests.

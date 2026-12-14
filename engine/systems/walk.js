@@ -19,7 +19,10 @@ import { setAt, markUsed } from '../core/state.js';
  * @returns {{mode, enter, refresh, busy}}
  */
 export function createWalk(engine) {
-  let _busy = false;
+  // who holds the walk busy, counted (14 Dec, a fix to engine audit B1): a press, a script it runs, an enter; each lets go of its own
+  // hold, in any order. B1 had enter give back the busy it found; an enter that began during a step it was not called by, which
+  // ended first, gave back "busy" with no one left to clear it, and every key was dropped for good (found measuring for F2)
+  let _busyN = 0;
   let encountersOn = true;
   // A held arrow repeats every REPEAT_MS, which is shorter than a step (WALK_MS), so its repeats arrive while Rowan is still walking.
   // Dropping them made him stop on every tile until the next repeat; the last arrow pressed during a step is kept and taken as soon
@@ -227,8 +230,7 @@ export function createWalk(engine) {
     // busy nests (engine audit B1, 13 Dec): run inside a press's script (the rope down the shaft, travel, a fall, a storm scene),
     // enter gives back the busy it found instead of clearing it, or the rest of that script and its fade-in took held arrows as
     // steps, and steps then started inside steps for as long as the arrow was held
-    const wasBusy = _busy;
-    _busy = true;
+    _busyN++;
     // the level the sheet last showed starts at the hero's own, on a new game and on every load (levelSheet)
     const seen0 = engine.state.seen || (engine.state.seen = { covers: [], lines: {} });
     if (seen0.level === undefined) seen0.level = engine.state.hero.level;
@@ -297,7 +299,7 @@ export function createWalk(engine) {
       if (engine.fx.isBlack() && !engine.runner.running()) await engine.fx.fade('in').catch(() => {});
       throw e;
     } finally {
-      _busy = wasBusy;
+      _busyN--;
     }
   };
 
@@ -311,22 +313,22 @@ export function createWalk(engine) {
     let fought = false; // a fight started on this step: running stops (V2SF used the test fixture's engine.ran, which the real engine lacks)
     // While busy nothing else starts (a drain here would run a script under a step or a fade); an arrow is kept only if Rowan is
     // mid-step (see `pending`).
-    if (_busy) {
+    if (_busyN > 0) {
       if (stepping && ['up', 'down', 'left', 'right'].includes(action)) pending = action;
       return;
     }
 
     // A press while triggers wait: drain them and do nothing else.
     if (engine.triggers && engine.triggers.waiting() > 0 && !engine.runner.running()) {
-      _busy = true;
-      try { await afterScript(); } finally { _busy = false; }
+      _busyN++;
+      try { await afterScript(); } finally { _busyN--; }
       return;
     }
 
     // A on what the yellow arrow points at (step 890: systems/reach.js): a person, a thing with something to say (its first true entry,
     // step 601), a counter's keeper, or a door into a room (step 891).
     if (action === 'a') {
-      _busy = true;
+      _busyN++;
       try {
         const hero = engine.actors.where(heroId());
         if (!hero) return;
@@ -419,21 +421,21 @@ export function createWalk(engine) {
         }
         await afterScript();
       } finally {
-        _busy = false;
+        _busyN--;
       }
       return;
     }
 
     // START: open the Start menu.
     if (action === 'start') {
-      _busy = true;
+      _busyN++;
       try {
         await engine.pages.openMenu(engine);
         // a wear trigger fired on the Gear page runs now, back on the map; then places, things and light, and the HUD (an item used
         // in the menu changes HP; the review-5 rule: every way back to the map refreshes it)
         await afterScript();
       } finally {
-        _busy = false;
+        _busyN--;
       }
       return;
     }
@@ -441,11 +443,11 @@ export function createWalk(engine) {
     // MAP (design map-screen): the map on X, when the game has a world file and the map page; else nothing
     if (action === 'map') {
       if (!engine.content.world || !engine.pages || typeof engine.pages.openWorldMap !== 'function') return;
-      _busy = true;
+      _busyN++;
       try {
         await engine.pages.openWorldMap(engine);
       } finally {
-        _busy = false;
+        _busyN--;
       }
       return;
     }
@@ -453,7 +455,7 @@ export function createWalk(engine) {
     const dir = ['up', 'down', 'left', 'right'].includes(action) ? action : null;
     if (!dir) return;
 
-    _busy = true;
+    _busyN++;
     try {
       const m = engine.map.current();
       const pack = engine.content.pack;
@@ -574,7 +576,7 @@ export function createWalk(engine) {
         }
       }
     } finally {
-      _busy = false;
+      _busyN--;
     }
     // Running on: chain the next step when on a free cell, still running, direction still held, no fight.
     if (!pending && onFreeCell && !fought && held('y') && held(dir)) {
@@ -614,7 +616,7 @@ export function createWalk(engine) {
 
   return {
     /** Input stack entry: arrow keys / actions. */
-    mode: { name: 'walk', press: press, busy: () => _busy, resumed: () => { if (engine.hud) engine.hud.show(true); } },
+    mode: { name: 'walk', press: press, busy: () => _busyN > 0, resumed: () => { if (engine.hud) engine.hud.show(true); } },
 
     /** Re-evaluate what the story says for the current map. */
     refresh: refresh,
@@ -635,7 +637,7 @@ export function createWalk(engine) {
     /** The place's tune and loop now, even inside a script and before the walk has begun (a chapter cover, pages/reader.js). */
     placeSounds: () => applySounds(true),
     /** Whether the walk mode is currently busy (entering or a step in progress). */
-    busy: () => _busy,
+    busy: () => _busyN > 0,
 
     /** Enable or disable encounter checks after a step. */
     encounters: encounters,
