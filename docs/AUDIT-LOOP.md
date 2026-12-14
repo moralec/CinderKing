@@ -558,9 +558,14 @@ Review tests are numbered from r60 up, in round order. Use the next free number.
       in one Promise.all. Test r86: **failed on the old code** (5 checks: the walk got Down while the shelf loaded, pictures one
       at a time, a failed picture left the book's keys on the shelf), **passes**. r29, r30, r31 PASS; shots bookshelf and
       book-open identical; suite ui+story+balance+engine+data 35 pass.
-- [ ] **E3 The small dead ends.** pages/title.js ~238-251: Credits/Controls `.then(() => { active = true })` -> `.finally` (a
+- [x] **E3 The small dead ends.** pages/title.js ~238-251: Credits/Controls `.then(() => { active = true })` -> `.finally` (a
       failed open leaves A dead on the title). pages/menu.js ~271-273: Down on an empty journal throws (guard sorted.length).
       reader.js ~402: a cover without a chronicle throws before the no-chronicle branch. Tests.
+      *Done 14 Dec (the E3 commit after 3ebd298).* title.js: Credits and Controls `.catch(warn).finally(back to the title)`;
+      menu.js: Down only when the journal has a page; reader.js: `cover.chronicle || []`. Test r87: **failed on the old code**
+      (3 checks: A dead after Credits failed, "reading 'words'" on Down, "cover.chronicle is not iterable"), **passes** (its
+      first version moved Up onto Controls, which fails in the stand-in game too: it now moves to New game). r28, r29, r46 PASS;
+      suite ui+story+balance+engine+data 35 pass.
 - [ ] **E4 Strips that can overflow.** pages/sheet.js ~187-189 has room for 4 rows and today's data already needs 4; a fifth runs
       past the strip. pages/itemscreen.js ~121 holds 37 letters; "Sold the Potion of Healing for 25 gp." is 37 exactly. Clamp the
       sheet's rows; wrap the strip with the existing twoLines (~20-23); also trade.js ~100. Add both limits to data-check. Tests.

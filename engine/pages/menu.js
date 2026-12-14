@@ -268,7 +268,8 @@ export async function openJournal(engine) {
       } else if (action === 'up' && top > 0) {
         top--;
         await redraw();
-      } else if (action === 'down') {
+      } else if (action === 'down' && sorted[sel]) {
+        // engine audit E3: on a journal with no page there is nothing to scroll (it read sorted[sel] of an empty list)
         const selPage = sorted[sel];
         const entryRows = selPage.words !== null ? rows(selPage.words, L.cols, L.cols, 0) : [];
         const combinedRows = [...entryRows];

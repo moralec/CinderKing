@@ -413,7 +413,7 @@ export async function openCover(engine, { id }) {
   const chroniclePages = [];
   {
     let page = [], y = C.text[1];
-    for (const s of cover.chronicle) {
+    for (const s of cover.chronicle || []) {   // engine audit E3: a cover with no chronicle (it threw here)
       const h = rows(s, C.cols, C.cols, 0).length * C.row;
       if (page.length && y + h > C.bottom) {
         chroniclePages.push(page);

@@ -237,14 +237,16 @@ export async function openTitle(engine) {
     const word = entries[cursor];
     if (word === 'credits') {
       active = false;
-      engine.pages.openCredits(engine, 'credits').then(() => {
+      engine.pages.openCredits(engine, 'credits').catch((e) => console.warn('title: a page did not open: ' + (e && e.message))).finally(() => {
+        // engine audit E3: back to the title whether the page opened or failed (it left A dead on the title)
         active = true;
         running = true;
         drawEntries();
       });
     } else if (word === 'controls') {
       active = false;
-      openControls(engine).then(() => {
+      openControls(engine).catch((e) => console.warn('title: a page did not open: ' + (e && e.message))).finally(() => {
+        // engine audit E3: back to the title whether the page opened or failed (it left A dead on the title)
         active = true;
         running = true;
         drawEntries();
