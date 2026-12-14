@@ -774,6 +774,12 @@ Review tests are numbered from r60 up, in round order. Use the next free number.
       -> 325,209 bytes, 380,920 px of 599,040 (64%), mean 0.19%, worst 64/765 (8.4%). Worst 160x120 areas: Brindlemere at
       178,29 (wheat and grass), Catacombs at 399,13 (skull walls, torches); work in logs/audit/F12-maps/. Options A both
       (recommended) / B Brindlemere only / C neither. **F12b (apply) waits for the author's answer.**
+      **End of batch F (14 Dec, on b8cbe5d):** full fast suite **72 pass**, 0 fail (logs/audit/suite-F.txt, 1196 s, the baseline
+      72). Chapter 1 play-through (logs/audit/chapter1-play-F.txt, 4800 s limit, about 50 min): steps 1-30 ok, the Gate Warden
+      won after one loss (step 29), the shrine again (step 30); **failed at step 31**: on the way to the iron gate at 15/28 HP a
+      Thornreach fight was lost and Rowan woke at home, so the bot was not at crypt-f2. A lost fight by the bot (it went down
+      without resting), not an engine fault: no error, the defeat played as written. Further than batch E (timed out after
+      step 30). Left for H (the play bot should rest or drink before the descent).
 - [ ] **G1 An earlier held arrow keeps repeating.** input.js ~27-30 hold() deactivates every other held direction and nothing
       reactivates it: hold Down, tap Up, and Down stops repeating in menus. On release, reactivate the most recent still-held one. Test.
 - [ ] **G2 Key and pad do not double.** input.js ~91 (keydown) and ~168 (poll) both press. If both paths are live (a launcher
