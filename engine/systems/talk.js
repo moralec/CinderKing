@@ -128,14 +128,7 @@ export function createTalk(engine) {
 
     if (help) drawHelp(help, top);
 
-    // Row x position helpers.
     const faceX = isGame ? null : (hasFace && who === cast.hero.id && layout.hero_face ? layout.hero_face.x : layout.face.x);
-    const faceW = faceX != null ? measure.face : 0;
-    const rowXForIndex = (i) => {
-      if (isGame) return layout.wide_x;
-      if (faceX != null && i < measure.rows_beside) return layout.wide_x;
-      return layout.wide_x;
-    };
 
     if (fit.face && !isGame) {
       const fx = faceX;
@@ -157,27 +150,13 @@ export function createTalk(engine) {
       // Game message: process all rows together so brackets spanning rows work correctly.
       const ink = hex(G.ink);
       const mark = hex(G.mark);
-      // Build the full text and figure out which chars belong to which row.
-      let offset = 0;
+      // The bracket state carries from row to row, so a [word] broken across rows stays marked.
       let inBracket = false;
       fit.rows.forEach((row, i) => {
-        const x = rowXForIndex(i);
+        const x = layout.wide_x;
         const y = rowY[i];
         const rowText = row.text;
-        // Determine bracket state at start of this row.
-        // Walk the full text up to this row's start to find bracket state.
-        let bracketState = false;
-        let pos = 0;
-        for (let r = 0; r < i; r++) {
-          const prevText = fit.rows[r].text;
-          for (let c = 0; c < prevText.length; c++) {
-            const ch = prevText[c];
-            if (ch === '[') bracketState = true;
-            else if (ch === ']') bracketState = false;
-          }
-          pos += prevText.length;
-        }
-        bracketState = inBracket;
+        const bracketState = inBracket;
         // Now process this row's text.
         let cx = x;
         let seg = '';
@@ -187,7 +166,7 @@ export function createTalk(engine) {
           if (ch === '[') {
             if (seg) {
               handles.push(engine.text.write('box', cx, y, seg, { ink: segType === 'mark' ? mark : ink }));
-              cx += seg.length * 8;
+              cx += engine.text.width(seg);
             }
             seg = '';
             segType = 'mark';
@@ -195,7 +174,7 @@ export function createTalk(engine) {
           } else if (ch === ']') {
             if (seg) {
               handles.push(engine.text.write('box', cx, y, seg, { ink: segType === 'mark' ? mark : ink }));
-              cx += seg.length * 8;
+              cx += engine.text.width(seg);
             }
             seg = '';
             segType = 'normal';
@@ -206,7 +185,7 @@ export function createTalk(engine) {
         }
         if (seg) {
           handles.push(engine.text.write('box', cx, y, seg, { ink: segType === 'mark' ? mark : ink }));
-          cx += seg.length * 8;
+          cx += engine.text.width(seg);
         }
       });
     } else {

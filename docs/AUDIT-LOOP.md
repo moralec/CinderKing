@@ -874,6 +874,13 @@ Review tests are numbered from r60 up, in round order. Use the next free number.
       ~452-470 duplicating throughDoor ~45-56; the seen default written 3 times; direction tables written ~7 times; walk.js ~524
       redundant fought=false; animals.js ~73 hard-coded 16; actors.js ~373 oldOutfit unused; `pose` carried but never drawn
       (check the hook). Split into rounds by file group.
+      *H5a done 14 Dec (the H5a commit after 03cdeb0): the text drawing.* talk.js: the bracket walk over earlier rows (its result
+      was overwritten), rowXForIndex (wide_x in every branch) and faceW removed; words placed by engine.text.width instead of
+      8 px a letter. textfit.js: the unused row limit removed; one SENTENCE pattern for rows and paragraphRows. parts.js: textBlock
+      (nothing calls it) removed; bar works out its fill once. Review test r113 **failed on the old code** (6 checks), **passes**;
+      r6, r23, r28, r41, r42, r44, r56, r93, r110, r111 pass; a game message with [marked] words across rows pixel-identical to
+      the old code's; data-check good; shots identical but the known noise; suite ui+story+balance+engine+data 35 pass.
+      *Open: the rest of H5, by file group (pages, gfx/fx+draw, core, walk/actors/animals).*
 - [ ] **H6 The engine's tests run from the engine.** (Also: r36-defeat-robbed's stand-in engine needs an fx, red since 79ee597; see B4.) ~20 review tests import fakes from plans/v2-*/tests/ (exists only in the
       pipeline's temp copy; _battle.mjs ~5-6, _browser.mjs ~3, r16, r17, r28...); r8-shop.mjs reads the old ../game/data/srd. Move
       the shared fakes to engine/test/lib/, point engine-only tests at a sample game, move game tests to tests/; one engine/test/
