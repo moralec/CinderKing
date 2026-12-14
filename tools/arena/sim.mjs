@@ -1,6 +1,6 @@
 // Arena win rates (design action-battle, addenda F and G): N fights per foe through the engine's own rules (core/arena-input.js
 // arenaInput, core/arena.js), Rowan at a level, full HP, no draughts. The players:
-//   stand  walks up and swings whenever he can, except at a foe backing off (a swing then lands out of reach);
+//   stand  walks up and swings whenever the foe is in reach, recovering or not (C6c, 14 Dec);
 //   roll   the same, and rolls (Y) at the last moment of every "!";
 //   step   the same, and walks back during every "!";
 //   mash   A every step, no walking, no withholding (a player who holds A down, as tests/chapter1-play.mjs t.A(120));
@@ -57,7 +57,9 @@ function fight(id, bot, seed, lvl, boss, gear) {
     else if (bot === 'roll' && tell && d <= R + 12 && h.state === 'free' && f.left <= roll + 2) k.y = true;
     else if (bot === 'roll' && tell) { /* waits for the moment */ }
     else if (d > R - 3) { k.dx = Math.sign(ex); k.dy = Math.abs(ey) > 3 ? Math.sign(ey) : 0; }
-    if (!k.y && !(bot === 'step' && tell) && d <= R - 1 && f.state !== 'recover' && h.round === 0) k.a = true;
+    // in reach, he swings, the foe recovering or not (engine audit C6c, 14 Dec: holding back while it recovered let a slow foe, the
+    // Animated Armor at 25 ft, take its whole recovery unhit; swinging then wins as much or more against every foe)
+    if (!k.y && !(bot === 'step' && tell) && d <= R - 1 && h.round === 0) k.a = true;
     go(k);
   }
   return a.over === 'won';

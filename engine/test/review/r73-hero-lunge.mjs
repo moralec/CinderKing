@@ -41,10 +41,6 @@ const bad = [];
 let cells = 0;
 for (const row of table.split('\n').filter((l) => /^\| [a-z]/.test(l) && !l.startsWith('| foe'))) {
   const [foeId, ...lv] = row.split('|').map((x) => x.trim()).filter(Boolean);
-  // the one known exception (the author, 14 Dec, C6b: "Keep E, look into it"): the Gate-Warden is now the Animated Armor (AC 18, slow,
-  // two slams) and mashing beats timing against it (1,000 fights with the kit: 48% to 41% at L3); round C6c finds out why and fixes
-  // the fight engine, then this exception goes
-  if (/^gate-warden/.test(foeId)) continue;
   lv.forEach((c, i) => { const [stand, , mash] = c.split('/').map((x) => Number(x)); cells++; if (mash > stand) bad.push(`${foeId} L${i + 1}: mash ${mash} > stand ${stand}`); });
 }
 must(cells > 0, 'the simulator wrote its table');

@@ -434,11 +434,19 @@ Review tests are numbered from r60 up, in round order. Use the next free number.
       r91 pass; data-check good; suite ui+story+balance+engine+data 35 pass. Also asked: "a freeze after defeating the first
       acolyte" (the handheld, 695fe78, map stuck): not reproduced on 695fe78, b8b749d or today's code; the handheld's log
       (cinderking/log.txt) waits for the handheld to be on.
-- [ ] **C6c Mashing beats timing against the Gate-Warden** (the author, 14 Dec: "Keep E, look into it"). With the Animated Armor
+- [x] **C6c Mashing beats timing against the Gate-Warden** (the author, 14 Dec: "Keep E, look into it"). With the Animated Armor
       (C6b: AC 18, speed 25, two Slams) mashing A wins more than the timing player: 1,000 fights with the kit, 48% to 41% at L3,
       65% to 56% at L4, the one cell where C7's rule (mash <= stand) fails; r73 skips the warden until this round. Find out why
       in the fight engine (the slow foe's reach and overreach, its two holds, the latch), fix it there with no change to any
       stat block (memory difficulty.md), take the exception out of r73, rerun the table. Test first.
+      *Done 14 Dec (the C6c commit after 55aeda9).* Not the fight engine: the simulator's timing player held back A while the foe
+      recovered, which against a slow foe (25 ft) left its whole recovery unhit. A player who swings in reach, recovering or not
+      (stand2), measured with the kit, 1,000 fights: **67% at L3, 80% at L4** (old stand 41/56, mash 48/65); at L1 and L3 against
+      every foe stand2 >= stand (within a point). sim.mjs's stand now swings whenever in reach. No stat changed. r73 without the
+      warden exception **failed on the old simulator** (mash 41 > stand 40 at L3), **passes**; r72, r74, r75, r76 pass; suite
+      balance+engine+data 6 pass. Table logs/audit/balance-C6c.md: the warden with the kit 68/34/46/46 at L3, 80/47/61/61 at L4
+      (stand/step/mash/mash9). For the author: a timing player now wins the warden about two times in three at L3, not the 43%
+      E was chosen on.
 - [x] **C7 Presses in a fight are kept, not thrown away.** systems/arena.js ~244-249 keysNow() clears `press`, `pressY`, `pending`
       every step; core/arena.js ~296-303 returns during the hold and strips A, Y, drink and run while settling; openMenu (~293)
       returns silently unless canPause. With hold 2.2 s and settle 2.1 s, about 4.3 s after each hit ignore every press, B for a
