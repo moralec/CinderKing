@@ -1,7 +1,7 @@
 // r54: music (docs/designs/music/DESIGN.md, approved 2 Dec). Real game, headless Chromium (muted: the test reads the tune and the
 // loop the engine plays, audio.playing(), and the sounds Phaser holds, not the sound itself). The title plays its tune until New game's
 // cover appears, where the village tune takes over (the author, 10 Dec); the village tune once Rowan walks; a door changes it; the same tune asked again is not restarted; a tune
-// replaced before it loaded never plays; no more than two tunes are cached; the storm night in Rowan's house is the rain only, and so
+// replaced before it loaded never plays; no more than five tunes are cached (F6: two before 14 Dec); the storm night in Rowan's house is the rain only, and so
 // is a Continue from a save made then; the morning has birdsong in the village and none in the Kettle; sounds and loops are loaded at
 // boot (before 2 Dec none ever was).
 // Run from engine/ (or a laid-out copy): node test/review/r54-music-real.mjs
@@ -62,7 +62,8 @@ try {
   const held = await tunesHeld();
   T.must(held.playing.includes('music:minstrel-guild') && !held.playing.includes('music:if-my-complaints'),
     `only the last tune asked for plays (${JSON.stringify(held.playing)})`);
-  T.must(held.cached.length <= 2, `no more than two tunes are cached (${JSON.stringify(held.cached)})`);
+  // engine audit F6 (14 Dec): the one playing, the last three let go and the battle tune (r97); before, two
+  T.must(held.cached.length <= 5, `no more than five tunes are cached (${JSON.stringify(held.cached)})`);
 
   // 6. the storm night: Rowan's house is the rain only
   await g.ev(`const s = __main.engine.state; if (!s.flags.includes('storm-night')) s.flags.push('storm-night'); s.flags = s.flags.filter((f) => f !== 'morning'); return 1;`);

@@ -696,9 +696,14 @@ Review tests are numbered from r60 up, in round order. Use the next free number.
       changed. Review test r96 **failed on the old code** (3 made and 10 of 13 kept on a refresh with nothing changed),
       **passes**; r17, r19, r21, r53, r59, r64, r84, r90, r91, r92, r95 pass; shots identical but the known noise; probe (iii)
       refresh after a talk in the Catacombs 1.9 -> 0.8 ms, (ii) step 0.31/0.3 ms; suite ui+story+balance+engine+data 35 pass.
-- [ ] **F6 Tunes kept between a fight and the map.** audio.js ~117-127 letGo evicts the previous tune, so every fight fetches and
+- [x] **F6 Tunes kept between a fight and the map.** audio.js ~117-127 letGo evicts the previous tune, so every fight fetches and
       decodes the battle tune and then the place's tune again (each ~10 MB decoded; grinding pays it 50-60 times). A small LRU (3-4
       tunes) with audio.json's battle tune pinned; fix the stale header (~11-12: tunes are mono, ~1 min).
+      *Done 14 Dec (the F6 commit after 5f1e38f).* audio.js: a tune let go stays decoded among the last three (KEEP), the battle
+      tune (audio.json `battle`) always; an older one leaves the cache; a tune that loads after a newer ask is kept the same way.
+      The head's note now says the tunes are mono and about a minute. r54's "no more than two tunes are cached" is now five (the
+      one playing, three let go, the battle tune). Review test r97 **failed on the old code** (two fights and back fetched four
+      tunes; the battle tune gone after four others), **passes**; r40, r54 pass; suite ui+story+balance+engine+data 35 pass.
 - [ ] **F7 Pictures load together.** gfx/screen.js ~101-108 chains every load on one queue, one Phaser loader batch per file
       (entering a map on a phone: ~15 files in a row). Coalesce loads queued before a batch starts into one scene.load batch, each
       promise resolved or rejected per key. Probe: time to enter Brindlemere at 100 ms latency, before/after.

@@ -8,8 +8,10 @@
 // log line.
 //
 // Tunes copy Solarus's sol.audio.play_music (asking for the tune that plays: it carries on, not restarted) and Pokémon's fade between
-// rooms (the old tune fades out with the screen, the new one fades in). At most two tunes are decoded at a time (Web Audio keeps a
-// decoded tune as raw samples, about 60 MB for 3 minutes of stereo): the old one is taken out of the cache once its fade has ended.
+// rooms (the old tune fades out with the screen, the new one fades in). Web Audio keeps a decoded tune as raw samples (the game's
+// tunes are mono and about a minute: some 10 MB each), so few are kept: the one playing, the last KEEP let go, and the battle tune
+// (audio.json `battle`), which a fight asks for again and again (engine audit F6, 14 Dec: every fight fetched and decoded it, and
+// the place's tune after it, once each; grinding paid that 50-60 times). A tune let go longer ago leaves the cache.
 //
 // A fourth channel, the voice (docs/designs/narration/DESIGN.md): one spoken file at a time, found by voiceId(voice, text) in
 // audio.json's `voices` (tools/voice makes them), loaded when asked like a tune and dropped after it plays (greetings, kept with
@@ -113,17 +115,29 @@ export function createAudio(screen, audioData) {
     else if (!_loaded.has(id) && !_failed.has(id)) ready([id]);
   }
 
-  /** The old tune fades out and leaves the cache (unless it is asked for again meanwhile). */
+  /** The old tune fades out; it stays decoded among the last KEEP let go (keep), the oldest beyond them leaves the cache. */
   function letGo(s, id) {
     fadeTo(s, 0, FADE_MS, () => {
       s.stop();
       s.destroy();
-      if (id !== _musicId && scene.cache.audio.exists(tuneKey(id))) {
-        if (scene.sound.removeByKey) scene.sound.removeByKey(tuneKey(id));
-        scene.cache.audio.remove(tuneKey(id));
-        _loaded.delete(id);
-      }
+      keep(id);
     });
+  }
+  const KEEP = 3;
+  const _recent = [];         // tunes let go, oldest first, still decoded
+  function keep(id) {
+    const i = _recent.indexOf(id);
+    if (i >= 0) _recent.splice(i, 1);
+    if (id !== null && id !== undefined) _recent.push(id);
+    while (_recent.filter((t) => t !== _musicId && t !== A.battle).length > KEEP) {
+      const old = _recent.find((t) => t !== _musicId && t !== A.battle);
+      _recent.splice(_recent.indexOf(old), 1);
+      if (scene.cache.audio.exists(tuneKey(old))) {
+        if (scene.sound.removeByKey) scene.sound.removeByKey(tuneKey(old));
+        scene.cache.audio.remove(tuneKey(old));
+        _loaded.delete(old);
+      }
+    }
   }
 
   /**
@@ -155,7 +169,7 @@ export function createAudio(screen, audioData) {
     if (_failed.has(id)) return;
     fetchOne(id, key, A.music[id]).then(() => {
       if (ask === _musicAsk) start();
-      else if (id !== _musicId && scene.cache.audio.exists(key)) { scene.cache.audio.remove(key); _loaded.delete(id); }   // came too late
+      else if (id !== _musicId && scene.cache.audio.exists(key)) keep(id);   // came too late: kept like one let go
     });
   }
 
