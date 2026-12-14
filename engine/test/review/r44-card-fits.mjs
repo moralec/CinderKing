@@ -5,7 +5,7 @@
 // Run from the build folder: node test/review/r44-card-fits.mjs
 import path from 'node:path'; import {pathToFileURL} from 'node:url'; import {load, harness} from './_lib.mjs';
 const T = harness('review-r44-card-fits');
-const E = await import(pathToFileURL(path.resolve('plans/v2-items-card/tests/engine.mjs')).href);
+const E = await import(pathToFileURL(path.resolve('test/fixtures/v2-items-card/tests/engine.mjs')).href);
 const IF = await load('core/itemfacts.js');
 const e = await E.mkEngine(); const c = e.content, L = c.layouts.card, s = e.state;
 const LETTER = 8;                                                   // Press Start 2P: every letter 8 px (gfx/text.js)

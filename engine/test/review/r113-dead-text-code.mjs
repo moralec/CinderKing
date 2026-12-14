@@ -14,7 +14,7 @@ T.must(!/const limit = isFirstWord/.test(fit), 'textfit.js: no row limit worked 
 T.must(!/textBlock/.test(parts), 'parts.js: no textBlock');
 T.must((parts.match(/Math\.round\(w \* p(art)?\)/g) || []).length === 1, "parts.js: bar's fill worked out once");
 const PA = await load('pages/parts.js');
-const E = await import(pathToFileURL(path.resolve('plans/v2-items-card/tests/engine.mjs')).href);
+const E = await import(pathToFileURL(path.resolve('test/fixtures/v2-items-card/tests/engine.mjs')).href);
 const e = await E.mkEngine();
 const before = e.draw.drawn().length;
 const b = PA.bar(e, [10, 10, 40, 4], 5, 10, '#ff0000');

@@ -1,0 +1,18 @@
+{
+ "shops": 1,
+ "fenn-store": {
+  "keeper": "mabel-fenn",
+  "wares": [
+   "dagger",
+   "club",
+   "quarterstaff",
+   "shortbow",
+   "leather-armor",
+   "shield",
+   "rope-hempen-50-feet",
+   "torch",
+   "rations-1-day",
+   "potion-of-healing"
+  ]
+ }
+}

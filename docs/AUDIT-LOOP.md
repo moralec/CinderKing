@@ -917,6 +917,17 @@ Review tests are numbered from r60 up, in round order. Use the next free number.
       the shared fakes to engine/test/lib/, point engine-only tests at a sample game, move game tests to tests/; one engine/test/
       run.mjs printing time and result per test; README lists every test (r53-r59 missing). sprints/v2pipe.sh ~20-23 hides test
       output and commits on FAIL: report it, do not change the pipeline without asking.
+      *H6a done 15 Dec (the H6a commit after 03e6ad3): the stand-ins in the engine.* The helpers (fakes, mk, engine, browser,
+      talkfix, walkfix, pics) and small test games of twelve cards (base-b, battle-a, items-card, pages-a, pages-b, talk-a, talk-b,
+      walk-a, walk-b, core-e, core-c, journal-faces) copied from sprints/cards to engine/test/fixtures/<card>/ (5.1 MB, the same
+      blobs git already holds; step tests left out), their plans/ paths rewritten (base-b's page one folder deeper); 24 review
+      tests point there; r9's in-page import goes from the server's root; r8 reads the sample game's SRD items (was
+      /…/game/data/srd); _battle's stand-in has a still fx, so r36 (B4, red since 79ee597) passes. The harness and driver still
+      come from the repo's tests/lib (test machinery, not a card). Review test r118 **failed on the old code** (25 checks),
+      **passes**; the 32 affected review tests pass in a laid copy **with no plans/**; data-check good; suite
+      ui+story+balance+engine+data 35 pass. Found: r60-r63 (ship and bundle) need the repo's own layout and fail in any laid copy,
+      the same on the old code: for H6b's game tests.
+      *Open: H6b (game tests to tests/, engine/test/run.mjs, the README's missing rows, the pipeline report).*
 - [ ] **H7 The suite without ghosts.** tests/v2-status.json: 34 retired and 46 waiting ids, many for the old game (greymaw,
       the-dark-lighthouse, goblin-toll, balance.boss.1-8: check each); expected-failures.json's 58 entries apply only to the old
       mode. Remove what belongs to game/ only, keep what Chapter 2 will need; --json writes ms per test. engine/dev/walk.*,

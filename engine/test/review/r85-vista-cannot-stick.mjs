@@ -48,7 +48,7 @@ const base = { image: 'v.png', from: [0, 0], to: [10, 0], pan: 100, len: 400, fa
 }
 // (c) talk: a face that fails to load is left out, the page still shown
 {
-  const {talkEngine, settle} = await import(pathToFileURL(path.resolve('plans/v2-talk-a/tests/talkfix.mjs')).href);
+  const {talkEngine, settle} = await import(pathToFileURL(path.resolve('test/fixtures/v2-talk-a/tests/talkfix.mjs')).href);
   const Tk = await load('systems/talk.js');
   const {engine} = await talkEngine();
   const load0 = engine.screen.loadImage.bind(engine.screen);

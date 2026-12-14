@@ -16,7 +16,7 @@ if (typeof PA.choiceKey === 'function' && typeof PA.ring === 'function') {
   const c = {at: 0, opts: [{text: 'Look'}, {text: 'Wear'}]};
   T.must(PA.choiceKey(c, 'down') === 'moved' && c.at === 1 && PA.choiceKey(c, 'down') === 'moved' && c.at === 1, 'choiceKey: down moves, and stops at the last');
   T.must(PA.choiceKey(c, 'a').pick === c.opts[1] && PA.choiceKey(c, 'b') === 'closed' && PA.choiceKey(c, 'left') === null, 'choiceKey: A picks, B closes, left does nothing');
-  const E = await import(pathToFileURL(path.resolve('plans/v2-items-card/tests/engine.mjs')).href);
+  const E = await import(pathToFileURL(path.resolve('test/fixtures/v2-items-card/tests/engine.mjs')).href);
   const e = await E.mkEngine(); const rects = [];
   const into = {add: (h) => rects.push(h)};
   PA.ring(e, into, 10, 20, 26, 26, '#ffcc00', 2);

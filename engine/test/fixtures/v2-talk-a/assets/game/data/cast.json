@@ -1,0 +1,7 @@
+{"cast": 1, "frame": {"w": 48, "h": 48, "count": 10, "feet": 44, "stand": {"down": 0, "left": 3, "right": 5, "up": 7}, "walk": {"down": [1, 2], "left": [4], "right": [6], "up": [8, 9]}},
+ "hero": {"id": "rowan", "name": "Rowan", "portrait": "assets/portraits/rowan", "moods": ["calm", "happy", "worried"], "sheets": {"rowan-0": "assets/people/rowan-0.png"}},
+ "people": {
+  "orwyn": {"name": "Orwyn", "title": "warden of the pond", "sheet": "assets/people/orwyn.png", "portrait": "assets/portraits/orwyn", "moods": ["calm", "happy", "worried"]},
+  "elder-maren": {"name": "Elder Maren", "sheet": "assets/people/elder-maren.png", "portrait": "assets/portraits/elder-maren", "moods": ["calm", "happy", "worried"]},
+  "pella-thrushcombe": {"name": "Pella Thrushcombe", "short": "Pella", "sheet": "assets/people/pella-thrushcombe.png", "portrait": "assets/portraits/pella-thrushcombe", "moods": ["calm", "happy", "worried"]},
+  "mabel-fenn": {"name": "Mabel Fenn", "short": "Mabel", "sheet": "assets/people/mabel-fenn.png", "moods": ["calm"]}}}

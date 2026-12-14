@@ -2,7 +2,7 @@
 // against textfit.js. Run from the build folder: node review-tests/r6-textfit.mjs
 import fs from 'node:fs'; import {load, harness} from './_lib.mjs';
 const T = harness('review-r6-textfit'); const X = await load('core/textfit.js');
-const K = JSON.parse(fs.readFileSync('plans/v2-core-c/assets/measure.json', 'utf8'));
+const K = JSON.parse(fs.readFileSync('test/fixtures/v2-core-c/assets/measure.json', 'utf8'));
 const texts = (p) => p.rows.map(r => r.text);
 const eq = (a, b) => JSON.stringify(a) === JSON.stringify(b);
 // F2: text the sentence pattern cannot read is one piece (step 420; fit.py: findall(...) or [said]).

@@ -4,7 +4,7 @@
 import path from 'node:path'; import {pathToFileURL} from 'node:url';
 import {harness} from './_lib.mjs';
 const T = harness('r19-walk-browser');
-const Bw = await import(pathToFileURL(path.resolve('plans/v2-walk-b/tests/browser.mjs')).href);
+const Bw = await import(pathToFileURL(path.resolve('test/fixtures/v2-walk-b/tests/browser.mjs')).href);
 const dog = setTimeout(() => { console.log('FAIL r19-walk-browser: took too long'); process.exit(1); }, 60000);
 let st = null;
 try {

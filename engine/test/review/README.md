@@ -119,6 +119,7 @@ place; a review test a card breaks is edited, never retired. Counts: 24 engine, 
 | `r115-light-bake-once.mjs` | node | gfx/fx.js and gfx/draw.js | engine audit H5c: the round light's falloff, the colour split and the bytes conversion written once in fx.js; one canvas texture from bytes in draw.js; fx.js's header no longer "part 1 of 2". |
 | `r116-dead-core-code.mjs` | node | the core files | engine audit H5d: hero.js slotOf and avgDamage are the only copies; max HP worked out once; no gateFor; makeHerd needs the tile size and animals.js uses it; newState takes the game only; the quest-added effect returns gains; the walk does not make "seen" again. |
 | `r117-dead-walk-code.mjs` | node | walk, actors, people, reach, converse, arena, worldmap, Gear | engine audit H5e: core/dirs.js holds the direction steps and opposites, no file keeps its own; a person's pose is gone (schema, story, main, people, actors); setOutfit keeps no oldOutfit; the walk sets fought false once. |
+| `r118-tests-from-engine.mjs` | node | the review tests and engine/test/fixtures | engine audit H6a: no review test names a plans/ card or the old game/ folder; every fixture a test names is in engine/test/fixtures/<card>/, and the fixtures name no plans/ path; in-page imports go from the server's root; the battle stand-in has an fx. |
 
 The helpers `_lib.mjs`, `_browser.mjs` (the cards' own test page), `_game.mjs` (the real game on CinderKing's data) and `_battle.mjs`
 (the battle stand-ins on the real data) are not tests.

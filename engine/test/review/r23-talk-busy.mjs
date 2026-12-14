@@ -4,7 +4,7 @@
 import path from 'node:path'; import {pathToFileURL} from 'node:url';
 import {harness, load} from './_lib.mjs';
 const T = harness('r23-talk-busy');
-const {talkEngine, settle} = await import(pathToFileURL(path.resolve('plans/v2-talk-a/tests/talkfix.mjs')).href);
+const {talkEngine, settle} = await import(pathToFileURL(path.resolve('test/fixtures/v2-talk-a/tests/talkfix.mjs')).href);
 const Tk = await load('systems/talk.js');
 const {engine} = await talkEngine();
 const load0 = engine.screen.loadImage.bind(engine.screen); let release = null;

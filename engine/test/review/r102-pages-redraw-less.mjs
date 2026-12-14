@@ -5,7 +5,7 @@
 // game's own clock on a hand-moved time. Run from the build folder.
 import path from 'node:path'; import {pathToFileURL} from 'node:url'; import {load, harness} from './_lib.mjs';
 const T = harness('r102-pages-redraw-less');
-const E = await import(pathToFileURL(path.resolve('plans/v2-items-card/tests/engine.mjs')).href); const F = E.F;
+const E = await import(pathToFileURL(path.resolve('test/fixtures/v2-items-card/tests/engine.mjs')).href); const F = E.F;
 const R = await load('pages/reader.js');
 const {makeClock} = await load('core/clock.js');
 const e = await E.mkEngine();

@@ -1,0 +1,51 @@
+{
+ "game": 1,
+ "title": "The Cinder King",
+ "save": 2,
+ "start": {
+  "at": "brindlemere#rowan",
+  "facing": "down",
+  "home": "rowan-house#bedside",
+  "gold": 15,
+  "hero": {
+   "name": "Rowan",
+   "cls": "Ranger",
+   "stats": {
+    "str": 16,
+    "dex": 14,
+    "con": 15,
+    "int": 9,
+    "wis": 13,
+    "cha": 11
+   }
+  }
+ },
+ "files": {
+  "cast": "data/cast.json",
+  "items": "data/items.json",
+  "texts": "data/texts.json",
+  "layouts": "data/layouts.json",
+  "overlays": "data/overlays.json",
+  "srd": {
+   "rules": "data/srd/rules.json",
+   "items": "data/srd/items.json",
+   "monsters": "data/srd/monsters.json"
+  },
+  "shops": "data/shops.json",
+  "audio": "data/audio.json",
+  "covers": "data/covers.json",
+  "backdrops": "data/backdrops.json",
+  "battle": "data/battle.json",
+  "defeat": "data/defeat.json"
+ },
+ "maps": [
+  "brindlemere",
+  "rowan-house"
+ ],
+ "packs": [
+  {
+   "chapter": "P",
+   "file": "data/story/P.json"
+  }
+ ]
+}

@@ -26,12 +26,12 @@ await withBrowser(T, async (ctx) => {
     T.must(/"red"/.test(e2), `${r}: a colour that is not a number throws naming it (got ${e2})`);
     const e3 = await ev(`try { G.box('hud', 0, 0, 5, 5, {edge: '#fff'}); return 'no error'; } catch (e) { return e.message; }`);
     T.must(/#fff/.test(e3), `${r}: a box edge that is not a number throws naming it (got ${e3})`);
-    const e4 = await ev(`await __t.screen.loadSheet('sh', 'plans/v2-base-b/assets/pictures/test-sheet.png', 16, 16);
+    const e4 = await ev(`await __t.screen.loadSheet('sh', 'test/fixtures/v2-base-b/assets/pictures/test-sheet.png', 16, 16);
       const out = []; try { G.sprite('hud', 'sh', 99, 0, 0); out.push('no error'); } catch (e) { out.push(e.message); }
       const s = G.sprite('hud', 'sh', 1, 0, 0); try { s.frame(42); out.push('no error'); } catch (e) { out.push(e.message); } return out;`);
     T.must(/99/.test(e4[0]) && /sh/.test(e4[0]), `${r}: a sprite of a frame the sheet does not have throws naming it (got ${e4[0]})`);
     T.must(/42/.test(e4[1]), `${r}: frame(n) of a frame the sheet does not have throws naming it (got ${e4[1]})`);
-    const two = await ev(`const {createDraw} = await import(new URL('../../../gfx/draw.js', location.href).href);
+    const two = await ev(`const {createDraw} = await import(new URL('/gfx/draw.js', location.href).href);
       const a = G.drawn().length, other = createDraw(__t.screen); return [a, other.drawn().length];`);
     T.must(two[0] > 0 && two[1] === 0, `${r}: a second drawer starts with an empty list (got ${JSON.stringify(two)})`);
     T.must(f.page.errors.length === 0, `${r}: no page errors (${f.page.errors.slice(0, 2).join(' | ')})`);

@@ -8,7 +8,7 @@ await withBrowser(T, async (ctx) => {
     const f = await fixture(ctx, 'use=draw&renderer=' + r, {width: 640, height: 480});
     T.must(f.ok, `${r}: boot (${f.error})`); if (!f.ok) continue;
     const ev = (js) => D.evaluate(f.page, `(async () => { const G = __t.draw; ${js} })()`);
-    const got = await ev(`await __t.screen.loadSheet('sh', 'plans/v2-base-b/assets/pictures/test-sheet.png', 16, 16);
+    const got = await ev(`await __t.screen.loadSheet('sh', 'test/fixtures/v2-base-b/assets/pictures/test-sheet.png', 16, 16);
       const a = G.sprite('hud', 'sh', 1, 10, 10);
       const b = G.sprite('hud', 'sh', 1, 40, 10, {scale: 2});
       const c = G.sprite('hud', 'sh', 1, 80, 10, {scale: 2, crop: {x: 0, y: 0, w: 8, h: 8}});

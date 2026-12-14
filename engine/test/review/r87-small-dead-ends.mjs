@@ -5,15 +5,15 @@
 // Run from the build folder.
 import path from 'node:path'; import fs from 'node:fs'; import {pathToFileURL} from 'node:url'; import {load, harness} from './_lib.mjs';
 const T = harness('r87-small-dead-ends');
-const E = await import(pathToFileURL(path.resolve('plans/v2-pages-b/tests/engine.mjs')).href); const F = E.F;
-const FA = await import(pathToFileURL(path.resolve('plans/v2-pages-a/tests/fakes.mjs')).href);
+const E = await import(pathToFileURL(path.resolve('test/fixtures/v2-pages-b/tests/engine.mjs')).href); const F = E.F;
+const FA = await import(pathToFileURL(path.resolve('test/fixtures/v2-pages-a/tests/fakes.mjs')).href);
 const Ti = await load('pages/title.js'), Me = await load('pages/menu.js'), R = await load('pages/reader.js'), {makeClock} = await load('core/clock.js');
 const settle = async () => { for (let i = 0; i < 8; i++) await F.flush(); };
-const contentA = FA.loadGame(path.resolve('plans/v2-pages-a/assets/game'));
-const J778 = JSON.parse(fs.readFileSync(path.resolve('plans/v2-journal-faces/assets/data-778.json'), 'utf8'));
+const contentA = FA.loadGame(path.resolve('test/fixtures/v2-pages-a/assets/game'));
+const J778 = JSON.parse(fs.readFileSync(path.resolve('test/fixtures/v2-journal-faces/assets/data-778.json'), 'utf8'));
 contentA.layouts.journal = J778['layouts.journal']; contentA.texts.journal = {...contentA.texts.journal, ...J778['texts.journal+']};
 const mkA = () => { const input = FA.fakeInput(); input.push({name: 'walk', press() {}}); const clk = FA.handClock(makeClock);
-  return {config: {SCREEN: {W: 320, H: 240}}, content: contentA, screen: FA.fakeScreen(path.resolve('plans/v2-pages-a/assets/game')), draw: FA.fakeDraw(),
+  return {config: {SCREEN: {W: 320, H: 240}}, content: contentA, screen: FA.fakeScreen(path.resolve('test/fixtures/v2-pages-a/assets/game')), draw: FA.fakeDraw(),
     text: FA.fakeText(), input, hud: FA.fakeHud(), clock: clk.clock, storage: FA.fakeStorage(), pages: {}, talk: FA.fakeTalk(), clk}; };
 const errs = []; const onErr = (x) => errs.push(x && x.message); process.on('unhandledRejection', onErr);
 // (a) the title: Credits fails to open, A still answers
@@ -45,7 +45,7 @@ const errs = []; const onErr = (x) => errs.push(x && x.message); process.on('unh
 }
 // (c) a cover with no chronicle: opens and closes with A
 {
-  const E2 = await import(pathToFileURL(path.resolve('plans/v2-items-card/tests/engine.mjs')).href);
+  const E2 = await import(pathToFileURL(path.resolve('test/fixtures/v2-items-card/tests/engine.mjs')).href);
   const e = await E2.mkEngine();
   const c0 = e.content.covers.covers[0];
   e.content.covers.covers.push({...c0, id: 'r87-bare', chronicle: undefined, voice: undefined});

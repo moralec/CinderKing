@@ -3,11 +3,11 @@
 // Reader: B in a chapter goes back with the cursor on that chapter; the cover pushes its mode before its picture loads (the map's walk
 // mode got the arrows meanwhile).
 // Updated for card V2IC (27 Nov): the shop's second line no longer says what a ware changes (the item card does), and A on a ware
-// opens the item card, A on the card buys; on the build folder's own data (plans/v2-items-card/tests/engine.mjs).
+// opens the item card, A on the card buys; on the build folder's own data (test/fixtures/v2-items-card/tests/engine.mjs).
 // Run from the build folder: node test/review/r29-shop-reader.mjs
 import path from 'node:path'; import {pathToFileURL} from 'node:url'; import {load, harness} from './_lib.mjs';
 const T = harness('review-r29-shop-reader');
-const E = await import(pathToFileURL(path.resolve('plans/v2-items-card/tests/engine.mjs')).href); const F = E.F;
+const E = await import(pathToFileURL(path.resolve('test/fixtures/v2-items-card/tests/engine.mjs')).href); const F = E.F;
 const R = await load('pages/reader.js');
 const settle = async () => { for (let i = 0; i < 12; i++) await F.flush(); };
 

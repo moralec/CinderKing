@@ -1,0 +1,80 @@
+{
+ "texts": 1,
+ "received": "Rowan received {items}.",
+ "quest_added": "Quest added: {name}",
+ "level_up": "Rowan is now level {level}.",
+ "saved": "Game saved.",
+ "save": {
+  "failed": "The game could not be saved."
+ },
+ "menu": {
+  "sheet": "Party",
+  "gear": "Gear",
+  "items": "Items",
+  "journal": "Quest",
+  "save": "Save"
+ },
+ "menu_help": {
+  "sheet": "Your character sheet.",
+  "gear": "What you wear.",
+  "items": "What you carry.",
+  "journal": "Where you are in your quests.",
+  "save": "Save the game."
+ },
+ "journal": {
+  "title": "Quest",
+  "none": "Nothing to note yet."
+ },
+ "title": {
+  "new": "New game",
+  "continue": "Continue",
+  "credits": "Credits",
+  "tagline": [
+   "A tale",
+   "of",
+   "Aldermoor"
+  ],
+  "controls": "Controls"
+ },
+ "credits": [
+  "The Cinder King",
+  "",
+  "Game by Carlos Morales.",
+  "",
+  "This work includes material taken from",
+  "the System Reference Document 5.1",
+  "(\"SRD 5.1\") by Wizards of the Coast",
+  "LLC and available at",
+  "https://dnd.wizards.com/resources/",
+  "systems-reference-document.",
+  "The SRD 5.1 is licensed under the",
+  "Creative Commons Attribution 4.0",
+  "International License available at",
+  "https://creativecommons.org/licenses/",
+  "by/4.0/legalcode.",
+  "",
+  "The Cinder King is not affiliated",
+  "with Wizards of the Coast.",
+  "",
+  "Font: Press Start 2P by CodeMan38,",
+  "SIL Open Font License (OFL).",
+  "Drawing: Phaser 3, MIT licence.",
+  "Tiles: DawnLike by DragonDePlatino,",
+  "palette by DawnBringer, CC-BY 4.0.",
+  "Kenney tiles, CC0."
+ ],
+ "controls": [
+  "Controls",
+  "",
+  "          Keyboard     Game pad",
+  "",
+  "Move      Arrow keys   D-pad",
+  "A         Z or Space   A",
+  "B         X or Esc     B",
+  "START     Enter        Start",
+  "",
+  "A      talk, look, pick up, choose",
+  "B      back, close",
+  "START  the menu"
+ ]
+}

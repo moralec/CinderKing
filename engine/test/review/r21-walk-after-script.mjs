@@ -5,7 +5,7 @@
 import path from 'node:path'; import {pathToFileURL} from 'node:url';
 import {harness, load} from './_lib.mjs';
 const T = harness('r21-walk-after-script');
-const {walkEngine} = await import(pathToFileURL(path.resolve('plans/v2-talk-b/tests/walkfix.mjs')).href);
+const {walkEngine} = await import(pathToFileURL(path.resolve('test/fixtures/v2-talk-b/tests/walkfix.mjs')).href);
 const W = await load('systems/walk.js');
 const {e, log} = await walkEngine();
 const walk = e.walk = W.createWalk(e);

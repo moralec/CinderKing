@@ -1,0 +1,12 @@
+{"pack": 1, "chapter": "P", "title": "A Small Place",
+ "flags": ["chest-opened", "storm-night", "morning"],
+ "start": [], "places": [], "talks": {}, "things": [], "scenes": {}, "triggers": [],
+ "quests": {
+  "lost-things": {"name": "Lost Things", "kind": "side", "chapter": "P", "giver": "orwyn"},
+  "the-restless-crypt": {"name": "The Restless Crypt", "kind": "main", "chapter": 1, "giver": "elder-maren"}},
+ "journal": [
+  {"when": "morning", "text": "I heard a bell in the night, from Thornwood. Orwyn said we would go fishing this morning."},
+  {"when": "chest-opened", "text": "My father's gear was in the chest, and a note: \"For the road. Come home when you can.\" I should show Orwyn."},
+  {"when": "stage:lost-things:4", "quest": "lost-things", "text": "I have all three of Orwyn's things. He is waiting by the pond."},
+  {"when": "stage:lost-things:1-3", "quest": "lost-things", "text": "The wind scattered three of Orwyn's things across the village: his oak shield, a moonpetal draught and a little brass key. The key was my father's."}],
+ "gates": [], "locks": [], "doors": {}, "lights": [], "encounters": [], "texts": {}}

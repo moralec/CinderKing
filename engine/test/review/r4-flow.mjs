@@ -4,7 +4,7 @@ import {load, harness, SRD, RULES} from './_lib.mjs';
 const T = harness('review-r4-flow');
 const S = await load('core/state.js'); const E = await load('core/effects.js'); const B = await load('core/bag.js');
 const H = await load('core/hero.js'); const St = await load('core/story.js');
-const pack = JSON.parse(fs.readFileSync(path.resolve(process.cwd(), 'plans/v2-core-e/assets/prologue-pack.json'), 'utf8'));
+const pack = JSON.parse(fs.readFileSync(path.resolve(process.cwd(), 'test/fixtures/v2-core-e/assets/prologue-pack.json'), 'utf8'));
 const game = {start: {at: 'rowan-house#bed', facing: 'down', gold: 0, hero: {name: 'Rowan', cls: 'Ranger', stats: {str: 16, dex: 14, con: 15, int: 9, wis: 13, cha: 11}}}};
 const items = {...SRD, 'brass-key': {name: 'Brass Key', kind: 'key'}, 'fathers-note': {name: "Father's Note", kind: 'note'}};
 const content = {items, texts: {received: 'Rowan received {items}.', level_up: 'Rowan is now level {level}.'}, pack, srd: {rules: RULES}};
