@@ -1,0 +1,20 @@
+{
+  "audit": 1,
+  "chapter": "1",
+  "after": "P",
+  "note": "Chapter 1's spine for the talk audit (tools/story/audit.mjs; the author, 14 Dec: 'Both designs are approved', page UtwyjnU6VRdTMAhXvZTqen). It starts where the Prologue's spine ends (after: P). Drafted from the setters and guards of data/story/1.json; C1-boss (tests/saves-1) is the kept save at the Gravecaller. Everything not here (Hale's charm, the watch badges, the heather, the catacombs' finds and fights, the shop's lantern) is tried as a thread.",
+  "moments": [
+    {"id": "thornwood", "label": "Into Thornwood (the chapter's cover)", "run": "trigger:ch1-thornwood"},
+    {"id": "hale-meets", "label": "Hale runs up at the lych gate", "run": ["trigger:approach-hale", "talk:hale@left-for-thornwood,stage:the-restless-crypt:1"]},
+    {"id": "tobin", "label": "Brother Tobin at the lodge: the key is lost", "run": "talk:brother-tobin@left-for-thornwood,stage:the-restless-crypt:1"},
+    {"id": "crypt-key", "label": "The crypt key in the graveyard grass", "run": "thing:crypt-key"},
+    {"id": "hale-lamp", "label": "Hale gives his lamp (Hale's Charm on)", "run": "trigger:ch1-hale-lamp"},
+    {"id": "crypt-open", "label": "The crypt door opened", "run": "trigger:ch1-crypt-open"},
+    {"id": "knights-hall", "label": "Down into the knights' hall", "run": "trigger:ch1-knights-hall"},
+    {"id": "catacombs", "label": "Into the catacombs (the watch badges on)", "run": "trigger:ch1-catacombs"},
+    {"id": "bell-chamber", "label": "The bell chamber: the Gravecaller", "run": "trigger:ch1-bell-chamber", "save": "C1-boss"},
+    {"id": "gravecaller", "label": "The Gravecaller beaten: the dead lie down", "run": "thing:gravecaller"},
+    {"id": "lamp-back", "label": "Back past Hale: the lamp goes home", "run": "trigger:ch1-hale-lamp-back"},
+    {"id": "maren-rewards", "label": "Elder Maren: The Restless Crypt done, Chapter 1 ends", "run": "talk:elder-maren@left-for-thornwood,stage:the-restless-crypt:5"}
+  ]
+}

@@ -113,6 +113,7 @@ place; a review test a card breaks is edited, never retired. Counts: 24 engine, 
 | `r109-page-kit.mjs` | node | the card's stand-in engine | engine audit H4a: pages/parts.js exports ring, slotBox, choicesBox and choiceKey; the item screen and Gear keep no copy of their own; choiceKey moves, stops, picks and closes; ring draws its four rects where the old one did. |
 | `r110-replies-fit.mjs` | game | the real game on CinderKing's data | the handheld's log of 13 Dec: a choice of 6 replies opens (no "too many replies"), shows 4 rows with v, scrolls to the sixth with ^, A picks it, B picks the last. |
 | `r111-page-kit-2.mjs` | node | the page files | engine audit H4b: pages/parts.js frame and gridStep, core/words.js fill and wrap; their behaviour; no page keeps its own frame, fill/tpl, wrap or grid move. |
+| `r112-chapter-audit.mjs` | game | tools/story/audit.mjs and story/audit/P.json in the repository (found above the test, or $CK_ROOT, or ~/Work/CinderKing), on cinderking/ | the chapter talk audit (the author, 14 Dec, page UtwyjnU6VRdTMAhXvZTqen): the tool runs on the Prologue and exits 0, the spine is unbroken, it writes report.md, report.html (self-contained, light and dark) and report.json, and after Lost Things Mabel opens with 5 replies, listed under check 1 (replies_max 4). |
 
 The helpers `_lib.mjs`, `_browser.mjs` (the cards' own test page), `_game.mjs` (the real game on CinderKing's data) and `_battle.mjs`
 (the battle stand-ins on the real data) are not tests.
