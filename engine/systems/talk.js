@@ -93,9 +93,13 @@ export function createTalk(engine) {
 
     // The portrait must be loaded before draw.image can use its key.
     let faceKey = null;
+    let faceOk = false;
     if (fit.face) {
       faceKey = 'face:' + who + ':' + moodVal;
-      await engine.screen.loadImage(faceKey, speaker.portrait + '-' + moodVal + '.png');
+      // engine audit E1: a face that fails to load is left out (as the journal does), the page still shown: before, the say
+      // was aborted and a picture shown with these words stayed up
+      try { await engine.screen.loadImage(faceKey, speaker.portrait + '-' + moodVal + '.png'); faceOk = true; }
+      catch (e) { console.warn('talk: the face ' + faceKey + ' did not load: ' + (e && e.message)); }
     }
 
     // With stick_ms, the box keeps the conversation's top (or grows taller): its bottom stays at measure.bottom.
@@ -137,7 +141,7 @@ export function createTalk(engine) {
       const fy = top + layout.face.y;
       handles.push(engine.draw.rect('box', fx - 1, fy - 1, measure.face + 2, measure.face + 2, ink));
       handles.push(engine.draw.rect('box', fx, fy, measure.face, measure.face, hex(layout.face.back)));
-      handles.push(engine.draw.image('box', faceKey, fx, fy));
+      if (faceOk) handles.push(engine.draw.image('box', faceKey, fx, fy));
     }
 
     // Rows beside the face start at text_x; the rest, or all of them with no face, at wide_x.

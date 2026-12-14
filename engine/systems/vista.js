@@ -27,48 +27,50 @@ export function createVista(engine) {
     showing = true;
     let skip = false;
     const mode = { name: 'vista', press(action) { if (action === 'a') skip = true; } };
+    let wait = null;
     engine.input.push(mode);
     const hudWasShown = !!engine.hud;
     if (engine.hud) engine.hud.show(false);
-
-    if (during) {
-      // the author, 12 Dec: "you should look with full picture, then A the comment, and A or B to dismiss": the picture alone
-      // first, until A (or B); then the words over it, A turning the pages and B closing them; then the fade
-      await engine.fx.fade('in', V.fade_in);
-      engine.input.pop(mode);
-      await new Promise((resolve) => {
-        const wait = { name: 'vista', press(action) { if (action === 'a' || action === 'b') { engine.input.pop(wait); resolve(); } } };
-        engine.input.push(wait);
-      });
-      await during();
+    // engine audit E1: whatever fails (the words over the picture, a sound), the picture goes, its modes are popped and the HUD
+    // comes back: before, a failure left the full-screen picture up, or the vista's mode on top with every key dead
+    try {
+      if (during) {
+        // the author, 12 Dec: "you should look with full picture, then A the comment, and A or B to dismiss": the picture alone
+        // first, until A (or B); then the words over it, A turning the pages and B closing them; then the fade
+        await engine.fx.fade('in', V.fade_in);
+        engine.input.pop(mode);
+        await new Promise((resolve) => {
+          wait = { name: 'vista', press(action) { if (action === 'a' || action === 'b') { engine.input.pop(wait); resolve(); } } };
+          engine.input.push(wait);
+        });
+        await during();
+        await engine.fx.fade('out', V.fade_out);
+        return;
+      }
+      const t0 = engine.clock.now();
+      const played = new Set();
+      const fadeIn = engine.fx.fade('in', V.fade_in);
+      while (!skip) {
+        const t = engine.clock.now() - t0;
+        if (t >= V.len - V.fade_out) break;
+        const k = ease(Math.min(1, t / V.pan));
+        img.move(-Math.round(fx + (tx - fx) * k), -Math.round(fy + (ty - fy) * k));
+        for (let i = 0; i < (V.sounds || []).length; i++) {
+          const s = V.sounds[i];
+          if (t >= s.at && !played.has(i)) { played.add(i); engine.audio.sound(s.id); }
+        }
+        await engine.clock.after(16);
+      }
+      await fadeIn;
       await engine.fx.fade('out', V.fade_out);
+    } finally {
       img.destroy();
       engine.screen.free(key);
+      // each only while it is on top (input.pop throws otherwise): the picture's first mode is gone once it was looked at
+      for (const m of [wait, mode]) if (m && engine.input.top() === m) engine.input.pop(m);
       if (hudWasShown && engine.input.top() && engine.input.top().name === 'walk') engine.hud.show(true);
       showing = false;
-      return;
     }
-    const t0 = engine.clock.now();
-    const played = new Set();
-    const fadeIn = engine.fx.fade('in', V.fade_in);
-    while (!skip) {
-      const t = engine.clock.now() - t0;
-      if (t >= V.len - V.fade_out) break;
-      const k = ease(Math.min(1, t / V.pan));
-      img.move(-Math.round(fx + (tx - fx) * k), -Math.round(fy + (ty - fy) * k));
-      for (let i = 0; i < (V.sounds || []).length; i++) {
-        const s = V.sounds[i];
-        if (t >= s.at && !played.has(i)) { played.add(i); engine.audio.sound(s.id); }
-      }
-      await engine.clock.after(16);
-    }
-    await fadeIn;
-    await engine.fx.fade('out', V.fade_out);
-    img.destroy();
-    engine.screen.free(key);
-    engine.input.pop(mode);
-    if (hudWasShown && engine.input.top() && engine.input.top().name === 'walk') engine.hud.show(true);
-    showing = false;
   }
 
   return { play, active: () => showing };

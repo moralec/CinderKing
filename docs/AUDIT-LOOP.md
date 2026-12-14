@@ -536,11 +536,18 @@ Review tests are numbered from r60 up, in round order. Use the next free number.
 
 ## Batch E: screens that can stick
 
-- [ ] **E1 A picture with words cannot stick.** systems/vista.js ~30-50 (words) and ~54-69 (no words) have no try/finally: if
+- [x] **E1 A picture with words cannot stick.** systems/vista.js ~30-50 (words) and ~54-69 (no words) have no try/finally: if
       talk.say rejects (a face that fails to load, talk.js ~92/~98; a page that does not fit) the full-screen picture stays on the
       HUD layer and showing stays true; in the wordless path an unknown sound id (audio.js ~85) leaves the vista mode on top (keys
       dead). try/finally: destroy, free, pop if still there, showing false. And talk.js: a face that fails to load is left out
       (as the journal does, pages/menu.js ~215-218) instead of aborting the say. Tests forcing each failure.
+      *Done 14 Dec (the E1 commit after d345279).* vista.js: both paths in one try/finally: the picture destroyed and freed, the
+      look's wait mode and the vista mode popped each only while on top (input.pop throws on any other), the HUD back on the
+      walk, showing false; the failure still reaches the caller. talk.js: a face that fails to load is warned and left out, the
+      page drawn and closed as any. Test r85 forces each failure (words that throw over a picture, an unknown sound, a face that
+      does not load): **failed on the old code** (7 checks), **passes**; its stand-in pop was first lenient and hid a throw
+      in the new finally (the look's first mode is already gone): made strict as input.js, fixed. r23 (talk), r47 (Maren's
+      cottage, real game, its picture) PASS; suite ui+story+balance+engine+data 35 pass.
 - [ ] **E2 The bookshelf while a book loads.** pages/reader.js ~315-319: `isShelf = false; page = 0;
       loadBookPictures(bookId).then(drawBook);` no loading flag, no catch: B before the pictures arrive draws the open book over
       shelf keys; a failed picture leaves book keys on the shelf. A loading flag that drops keys until drawBook has run; .catch back
