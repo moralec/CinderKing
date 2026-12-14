@@ -217,6 +217,8 @@ export function createActors(engine) {
     const ux = dir === 'left' ? -1 : dir === 'right' ? 1 : 0;
     const uy = dir === 'up' ? -1 : dir === 'down' ? 1 : 0;
     p.x += ux; p.y += uy; p.facing = dir;
+    // the offset goes with the cell (r92, 14 Dec): until the first frame below he was a whole cell ahead to anyone who read him
+    p.ox = -ux * TILE; p.oy = -uy * TILE;
     steps.set(who, (steps.get(who) || 0) + 1);
     const t0 = engine.clock.now();
     const WALK_MS = stepMs;

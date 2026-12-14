@@ -423,6 +423,17 @@ Review tests are numbered from r60 up, in round order. Use the next free number.
       kit: 40/34/46/46 at L3, 59/47/61/61 at L4); r72-r76 PASS; data-check good; suite ui+story+balance+engine+data 35 pass
       (shared with F1b); **the Chapter 1 play-through passed the Gate Warden** (step 29, "won after 3 losses") and step 30; it
       was then stopped by its 40-minute time limit, not a failure (logs/audit/chapter1-play-C6b.txt).
+- [x] **C6d Hale jumps after the key; a one-frame jump on every step (the author, 14 Dec, playing the handheld: "position jumping
+      after finding the key (not walking)", then: Hale teleported).** The key's quest step put Hale on the path at once (his
+      place for stage 3), a jump from the yew. Now he stays up the yew at stage 3 until the lamp, and the lamp trigger walks him
+      down first (story/sheets/1.json: a place; ch1-hale-lamp's move; compiled, only those two changes in data/story/1.json).
+      Found while recording him: actors.step moved a person to the new cell a frame before its offset, so anything reading them
+      then (pixelOf, the crypt's carried light, Rowan's step redrawing walkers) put them a cell ahead; the offset now goes with
+      the cell. *Done 14 Dec (the C6d commit after b446a7d).* Hale recorded frame by frame: he walks every cell, no jump. Review
+      test r92 **failed on the old code** (680 against 696 as the step starts), **passes**; r17, r19, r21, r53, r59, r64, r90,
+      r91 pass; data-check good; suite ui+story+balance+engine+data 35 pass. Also asked: "a freeze after defeating the first
+      acolyte" (the handheld, 695fe78, map stuck): not reproduced on 695fe78, b8b749d or today's code; the handheld's log
+      (cinderking/log.txt) waits for the handheld to be on.
 - [ ] **C6c Mashing beats timing against the Gate-Warden** (the author, 14 Dec: "Keep E, look into it"). With the Animated Armor
       (C6b: AC 18, speed 25, two Slams) mashing A wins more than the timing player: 1,000 fights with the kit, 48% to 41% at L3,
       65% to 56% at L4, the one cell where C7's rule (mash <= stand) fails; r73 skips the warden until this round. Find out why

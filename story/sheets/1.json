@@ -819,6 +819,16 @@
     "facing": "down"
    },
    {
+    "//": "after the key Hale stays up the yew until Rowan comes for the lamp, then climbs down and walks to the path (ch1-hale-lamp's move): before, the key's quest step put him on the path at once, a jump (the author, 14 Dec, playing: \"position jumping after finding the key\": Hale)",
+    "who": "hale",
+    "when": [
+     "stage:the-restless-crypt:3",
+     "not:hale-lamp"
+    ],
+    "at": "thornwood#hale",
+    "facing": "down"
+   },
+   {
     "who": "hale",
     "at": "thornwood#hale-out",
     "facing": "down"
@@ -979,6 +989,10 @@
     ],
     "once": true,
     "do": [
+     {
+      "move": "hale",
+      "to": "thornwood#hale-out"
+     },
      {
       "say": [
        "You got it back! And you put two of them down. I saw from up there.",

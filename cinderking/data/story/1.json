@@ -274,6 +274,16 @@
    "facing": "down"
   },
   {
+   "who": "hale",
+   "when": [
+    "left-for-thornwood",
+    "stage:the-restless-crypt:3",
+    "not:hale-lamp"
+   ],
+   "at": "thornwood#hale",
+   "facing": "down"
+  },
+  {
    "when": "left-for-thornwood",
    "who": "hale",
    "at": "thornwood#hale-out",
@@ -3464,6 +3474,10 @@
    ],
    "once": true,
    "do": [
+    {
+     "move": "hale",
+     "to": "thornwood#hale-out"
+    },
     {
      "say": [
       "You got it back! And you put two of them down. I saw from up there.",
