@@ -576,10 +576,20 @@ Review tests are numbered from r60 up, in round order. Use the next free number.
       thing a shop sells within two lines of ask_cols: CinderKing's 11 lines and 12 items fit; the sample game's 11 lines (no
       shop). Test r88: **failed on the old code** (3 checks), **passes**. r28, r29, r58 PASS; shots sheet, bag, gear identical;
       suite ui+story+balance+engine+data 35 pass.
-- [ ] **E5 The map on X uses what is loaded.** pages/worldmap.js ~41-44, ~71-73, ~157 loads 'worldmap:'+id pictures the walk
+- [x] **E5 The map on X uses what is loaded.** pages/worldmap.js ~41-44, ~71-73, ~157 loads 'worldmap:'+id pictures the walk
       already holds as 'map:'+id (1.1 MB + 297 KB decoded and uploaded on each X outdoors) and frees them on close; keys are
       ignored while it loads; a failed first load leaves the mode pushed with nothing drawn. Draw the walk's textures when
       shown === here; keep world pictures after first use; a failed first step closes the page. Test (no load on the second open).
+      *Done 14 Dec (the E5 commit after 10d5b64).* worldmap.js: the area that is the map Rowan walks is drawn from the walk's
+      'map:<id>' and 'map:<id>:over' (loaded by systems/map.js, never freed here); another area (from a room) still loads
+      'worldmap:<id>' and frees it on close; the world's grey and colour pictures load together once and are kept; B closes even
+      while a view loads; the world's failure is warned; a first view that fails warns and closes. Test r89 (real game):
+      **failed on the old code** (5 checks: worldmap:brindlemere and -over loaded on each open, both world pictures again on the
+      second, B ignored while loading, a failed first view left the page up), **passes**. Shots: walk-brindlemere identical,
+      worldmap 64 px, all of them Rowan's blinking mark (diff picture checked: the page opens with nothing to load, so the blink is
+      at another phase when the shot is taken). Suite ui+story+balance+engine+data 35 pass. Noted: shots.mjs takes its first
+      argument as its folder, so `--only ...` with no folder writes into ./--only/ (the untracked --only/ and --compare/ at the
+      root); the tool is not changed here.
       **End of batch E: full suite.**
 
 ## Batch F: speed on the handheld and the phone (all visual-neutral: screenshots compared)
