@@ -63,6 +63,9 @@ async function loadContent(getJson, opts) {
   if (typeof game.save_key !== 'string' || !game.save_key) throw ContentError(`${GAME}: save_key is missing or empty (the name the save is stored under)`, GAME, 'save_key');
   // engine audit D1: the save version is the store's; another made Continue show and the load throw
   if (game.save !== SAVE_VERSION) throw ContentError(`${GAME}: save is ${JSON.stringify(game.save)}, the engine's saves are version ${SAVE_VERSION}`, GAME, 'save');
+  // engine audit D2: renames between versions (core/store.js applies them to old saves)
+  const badR = badRenames(game.renames);
+  if (badR) throw ContentError(`${GAME}: renames: ${badR}`, GAME, 'renames');
 
   // 3. Read the files, the SRD's three, and every pack
   const got = {};
@@ -737,7 +740,7 @@ function _checkVersion(data, path, key) {
 
 import { parseMap, placeOf } from './tiled.js';
 import { checkPack } from './schema-check.js';
-import { SAVE_VERSION } from './store.js';
+import { SAVE_VERSION, badRenames } from './store.js';
 import { knobs as statKnobs } from './arena-stats.js';
 
 /**

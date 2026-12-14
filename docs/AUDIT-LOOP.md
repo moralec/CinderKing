@@ -478,8 +478,16 @@ Review tests are numbered from r60 up, in round order. Use the next free number.
       then broken() checks as before (a save broken where the game relies on it is still refused). content.js: game.json save must
       be SAVE_VERSION (a ContentError at load). Test r80: **failed on the old code** (6 checks), **passes**. r3, r26, r66, r70,
       r71 PASS; suite ui+story+balance+engine+data 35 pass.
-- [ ] **D2 Content can rename things without breaking saves.** Optional game.json `renames: {flags, used, items, quests, maps}`
+- [x] **D2 Content can rename things without breaking saves.** Optional game.json `renames: {flags, used, items, quests, maps}`
       applied in readSave (engine only; no data change now). Clamp a saved quest stage to the quest's stages. Tests.
+      *Done 14 Dec (the D2 commit after 17f2597).* store.js: RENAME_KINDS, badRenames (loadContent refuses a bad one: an unknown
+      kind, not an object, a value that is not a name); readSave applies them before dropping: flags and used (deduped), items in
+      the bag (counts merged) and worn, quests and notes (two saved quests made one keep the further on; notes merged), the map the
+      hero is on and visited. The stage: a quest's last stage is the larger of its highest stage:<quest>:N in the packs and its
+      number of advance commands (pellas-knight is advanced 7 times and names stages only to 2: the named stage alone would have
+      pulled a real save back and woken its stage-2 lines); a saved stage beyond it, or not a whole number, is brought to it and
+      listed (`stage:<quest>:50->4`). No data changed. Test r81: **failed on the old code** (12 checks), **passes**. r26, r71, r80
+      PASS; data-check good; suite ui+story+balance+engine+data+lift 58 pass (lift.saves.load: the eight kept saves).
 - [ ] **D3 give is all or nothing.** core/effects.js ~59-86 adds items and gold before grantXp throws on a bad xp; `gold: "5"`
       concatenates (15 + "5" = 155). Validate gold and xp as non-negative integers before the first change. Tests.
 - [ ] **D4 Conditions at the edges.** core/cond.js: memoise parse (~90) in a Map; `chapter:<id>` (~121) can never be true after
