@@ -759,7 +759,7 @@ Review tests are numbered from r60 up, in round order. Use the next free number.
       old code; Gear after arrows differs by 23 px: Rowan's feet over the bottom-row slot stay over it, as on opening (the old
       code put them under it after the first press, since every press made the slots again on top; logs/audit/F11-gear-feet.png);
       suite ui+story+balance+engine+data 35 pass.
-- [ ] **F12 The two 256-colour maps** (author's eye). brindlemere.png 1,104 -> 360 KB (31,000 px change, at most 27/765);
+- [x] **F12 The two 256-colour maps** (author's eye). brindlemere.png 1,104 -> 360 KB (31,000 px change, at most 27/765);
       catacombs.png 708 -> 320 KB (about half the pixels, mean 0.3%, worst 8%, mostly dark stone). Make with ImageMagick
       `-dither None -colors 256 PNG8:`; the worst 160x120 area of each, 3x, side by side, on a page with options A both / B
       Brindlemere only / C neither. **Record the page here and move on**; F12b (apply) waits for the answer. (A page was being
@@ -768,6 +768,12 @@ Review tests are numbered from r60 up, in round order. Use the next free number.
 
 ## Batch G: input on every device
 
+      *Page made 14 Dec (the F12 commit after 0c8e347; no game file changed).* "Two maps in 256 colours",
+      https://claude.ai/artifact/Cp1hnFvAvFSbUb5KTeZyAf (slug 5fa4ea6e-fad0-4033-822e-ffab6c62a720; none had been published before).
+      Measured: Brindlemere 1,128,890 -> 365,198 bytes, 31,375 px of 720,896 change (4%), worst 27/765 (3.5%); Catacombs 721,443
+      -> 325,209 bytes, 380,920 px of 599,040 (64%), mean 0.19%, worst 64/765 (8.4%). Worst 160x120 areas: Brindlemere at
+      178,29 (wheat and grass), Catacombs at 399,13 (skull walls, torches); work in logs/audit/F12-maps/. Options A both
+      (recommended) / B Brindlemere only / C neither. **F12b (apply) waits for the author's answer.**
 - [ ] **G1 An earlier held arrow keeps repeating.** input.js ~27-30 hold() deactivates every other held direction and nothing
       reactivates it: hold Down, tap Up, and Down stops repeating in menus. On release, reactivate the most recent still-held one. Test.
 - [ ] **G2 Key and pad do not double.** input.js ~91 (keydown) and ~168 (poll) both press. If both paths are live (a launcher
