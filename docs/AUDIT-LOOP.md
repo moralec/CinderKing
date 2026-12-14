@@ -494,12 +494,22 @@ Review tests are numbered from r60 up, in round order. Use the next free number.
       checked with the items before the first change; a bad step throws and changes nothing. Every give in CinderKing and the sample
       game has whole gold and xp (both data-checks good). Test r82: **failed on the old code** (11 checks: gold 15 -> 155, the items
       and gold given before xp threw), **passes**. r2, r3 PASS; suite ui+story+balance+engine+data 35 pass.
-- [ ] **D4 Conditions at the edges.** core/cond.js: memoise parse (~90) in a Map; `chapter:<id>` (~121) can never be true after
+- [x] **D4 Conditions at the edges.** core/cond.js: memoise parse (~90) in a Map; `chapter:<id>` (~121) can never be true after
       the first pack (state.chapter is only set from packs[0]; game.json pack 1 has `begins: left-for-thornwood`, nothing reads
       it): compute it in cond from game.packs and flags; `chapter-N` (~130) compares strictly (quest 1 vs pack '1'): compare as
       strings. schema-check: reject a reversed stage range (stage:q:3-1), reject set-flag values that are reserved words (armed,
       hurt), and warn on has:/done:/active:/stage:/flag names not in the merged items, quests and flags. Run on cinderking and
       put what it finds in the tick (fix data only through the story compiler, as a separate round if needed). Tests.
+      *Done 14 Dec (the D4 commit after 03164ab).* cond.js: `parsed(text)` keeps each parse in a Map (cond uses it);
+      setChapters(game.packs) at load and chapterNow(state): the last pack whose `begins` flag is set, else the first (state.chapter
+      until set); chapter-N compares as text. The merged pack already makes a quest's chapter a number, so the 72 chapter-N
+      conditions in the data were true when they should be and stay so; no data reads chapter:<id> yet: nothing in play changes.
+      schema-check: a reversed stage range and a set-flag of a condition word (armed, hurt) are warnings (the strict data-check
+      refuses them); unknownNames(pack, items, game): has:, done:/active:/stage: and flag names nothing knows (flags: every
+      set-flag and every pack's begins), content.unknownNames, printed by the data-check as notes, not refused. **Found in
+      CinderKing: nothing** (it read 506 flag, 148 stage, 72 chapter, 32 used, 31 has, 21 done, 2 active conditions; every name
+      known); the sample game: nothing; no data round needed. Test r83: **failed on the old code** (6 checks), **passes**. r3, r80
+      PASS; both data-checks good; suite ui+story+balance+engine+data 35 pass.
 - [ ] **D5 The stat card for items with a base.** core/statcard.js ~13-17 has its own unmerged itemData; with chain-mail-plus-1
       explain('ac') throws; longsword-plus-1 shows no dice; shortbow-plus-1 says STR. Use hero.js's merged itemData; add based
       armour and weapons to r58.

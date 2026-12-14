@@ -105,6 +105,8 @@ async function loadContent(getJson, opts) {
 
   // 5. Merge every pack into one
   const pack = _mergePacks(packs, game.packs);
+  // engine audit D4: chapter:<id> follows the packs' begins; the names the conditions read that nothing knows (for the data-check)
+  setChapters(game.packs);
   const chapters = game.packs.map((p) => p.chapter);
 
   // 6. The start map must be one of the maps
@@ -136,7 +138,10 @@ async function loadContent(getJson, opts) {
     chapters,
     maps: {},
   };
-  if (warnings) content.warnings = warnings;
+  if (warnings) {
+    content.warnings = warnings;
+    content.unknownNames = unknownNames(pack, content.items, game);
+  }
   return content;
 }
 
@@ -739,7 +744,8 @@ function _checkVersion(data, path, key) {
 }
 
 import { parseMap, placeOf } from './tiled.js';
-import { checkPack } from './schema-check.js';
+import { checkPack, unknownNames } from './schema-check.js';
+import { setChapters } from './cond.js';
 import { SAVE_VERSION, badRenames } from './store.js';
 import { knobs as statKnobs } from './arena-stats.js';
 

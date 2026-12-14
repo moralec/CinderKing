@@ -75,6 +75,33 @@ export function setHeroMax(fn) {
   heroMax = typeof fn === 'function' ? fn : null;
 }
 
+// Engine audit D4: the game's chapters, game.json packs [{chapter, begins}] in order (core/content.js loadContent sets them): the
+// chapter a game is in is the last pack whose `begins` flag is set, else the first. Until they are set, state.chapter (else 'P').
+let packs = null;
+
+/** Set (or clear, with null) the game's packs, for chapter:<id>. */
+export function setChapters(list) {
+  packs = Array.isArray(list) && list.length > 0 ? list.map((p) => ({ chapter: String(p.chapter), begins: p.begins })) : null;
+}
+
+/** The chapter the game is in now (see setChapters). */
+export function chapterNow(state) {
+  if (!packs) return state.chapter ?? 'P';
+  let c = packs[0].chapter;
+  for (let i = 1; i < packs.length; i++) if (packs[i].begins && state.flags.includes(packs[i].begins)) c = packs[i].chapter;
+  return c;
+}
+
+// Engine audit D4: each condition text parsed once (a parse is a plain object, read and never changed)
+const kept = new Map();
+
+/** The parse of a condition text, kept: the same text gives the same object. */
+export function parsed(text) {
+  let p = kept.get(text);
+  if (p === undefined) { p = parse(text); kept.set(text, p); }
+  return p;
+}
+
 export function cond(when, state, quests) {
   // null or undefined → true; an empty list is true too, through the list branch below (every condition of no conditions holds)
   if (when == null) return true;
@@ -87,7 +114,7 @@ export function cond(when, state, quests) {
   }
 
   // single string → parse and evaluate
-  const p = parse(when);
+  const p = parsed(when);
   return evaluate(p, state, quests);
 }
 
@@ -119,7 +146,7 @@ function evaluate(p, state, quests) {
 
     // ── chapter:<id> ──────────────────────────────────────────
     case 'in-chapter':
-      return (state.chapter ?? 'P') === p.id;
+      return chapterNow(state) === p.id;
 
     // ── chapter-N ─────────────────────────────────────────────
     case 'chapter': {
@@ -127,7 +154,8 @@ function evaluate(p, state, quests) {
       if (!quests) throw new Error('condition "chapter-' + p.a + '" needs the pack\'s quests');
       for (const qid of Object.keys(quests)) {
         const qdef = quests[qid];
-        if (qdef.kind === 'main' && qdef.chapter === p.a) {
+        // as text (engine audit D4): a quest's chapter "1" against chapter-1
+        if (qdef.kind === 'main' && String(qdef.chapter) === String(p.a)) {
           const q = state.quests[qid];
           if (q && (q.stage > 0 || q.done)) return true;
         }

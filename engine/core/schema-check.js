@@ -53,6 +53,8 @@ export function checkPack(pack, schema, file, counts) {
       try { q = parse(c); } catch (e) { warn(p, `"${c}" is not a condition the engine reads`); return; }
       while (q) {
         if (!forms.includes(q.form)) warn(p, `"${c}": the form ${q.form} is not in the schema's conditions`);
+        // engine audit D4: a reversed range is never true
+        if (q.form === 'stage' && q.a > q.b) warn(p, `"${c}": the stage range ${q.a}-${q.b} is reversed, never true`);
         q = q.form === 'not' ? q.inner : null;
       }
     });
@@ -73,6 +75,11 @@ export function checkPack(pack, schema, file, counts) {
         if (!needs.includes(f) && !may.includes(f)) warn(p, `the command ${word} has the field "${f}", which the schema does not list for it`);
       }
       for (const f of needs) if (!(f in cmd)) warn(p, `the command ${word} lacks its needed field "${f}"`);
+      // engine audit D4: a flag named as a condition word is read as that word (armed, hurt), never as the flag
+      if (word === 'set-flag' && typeof cmd['set-flag'] === 'string') {
+        let f = null; try { f = parse(cmd['set-flag']); } catch { /* not a condition at all: the flag check elsewhere */ }
+        if (f && f.form !== 'flag') warn(p, `set-flag "${cmd['set-flag']}": a reserved word (the condition ${f.form}), never read as the flag`);
+      }
       if (word === 'open' && !pages.includes(cmd.open)) warn(p, `the page "${cmd.open}" is not in the schema's pages`);
       if ('if' in cmd) conditions(cmd.if, `${p}.if`);
       for (const b of BRANCHES) if (Array.isArray(cmd[b])) script(cmd[b], `${p}.${b}`);
@@ -154,4 +161,43 @@ export function reportWarnings(list, log, show) {
   log(`schema check: ${list.length} warning(s) in the game's packs against core/schema.json` +
     (shown.length < list.length ? `; the first ${shown.length} (all of them: window.__game.warnings):` : ':'));
   for (const w of shown) log(`  ${w.file}: ${w.path}: ${w.what}`);
+}
+
+/**
+ * Engine audit D4: the names the conditions of the merged pack read that nothing in the game knows: has:<item> not in the items,
+ * done:/active:/stage:<quest> not in the quests, a flag no set-flag, no pack's begins and no trigger or thing id sets. A list for
+ * the data-check to print, not a refusal (the engine sets some flags itself: those are listed by `known`).
+ * @returns {{name: string, where: string}[]}
+ */
+export function unknownNames(pack, items, game, known) {
+  const flags = new Set(known || []), out = [], seen = new Set();
+  for (const p of (game && game.packs) || []) if (p.begins) flags.add(p.begins);
+  (function walk(o) {
+    if (Array.isArray(o)) { o.forEach(walk); return; }
+    if (!isObj(o)) return;
+    if (typeof o['set-flag'] === 'string') flags.add(o['set-flag']);
+    Object.values(o).forEach(walk);
+  })(pack);
+  const quests = (pack && pack.quests) || {};
+  const look = (c, where) => {
+    if (typeof c !== 'string') return;
+    let q; try { q = parse(c); } catch { return; }
+    while (q && q.form === 'not') q = q.inner;
+    if (!q) return;
+    let bad = false;
+    if (q.form === 'has') bad = !items[q.id];
+    else if (q.form === 'done' || q.form === 'active' || q.form === 'stage') bad = !quests[q.id];
+    else if (q.form === 'flag') bad = !flags.has(q.id);
+    const name = q.form === 'flag' ? q.id : `${q.form}:${q.id}`;
+    if (bad && !seen.has(name)) { seen.add(name); out.push({ name, where }); }
+  };
+  (function walk(o, at) {
+    if (Array.isArray(o)) { o.forEach((x, i) => walk(x, `${at}[${i}]`)); return; }
+    if (!isObj(o)) return;
+    for (const [k, v] of Object.entries(o)) {
+      if (['when', 'show', 'until', 'if'].includes(k)) (typeof v === 'string' ? [v] : Array.isArray(v) ? v : []).forEach((c) => look(c, `${at}.${k}`));
+      else walk(v, `${at}.${k}`);
+    }
+  })(pack, 'pack');
+  return out;
 }

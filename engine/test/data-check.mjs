@@ -168,6 +168,8 @@ for (const w of content.warnings || []) {
   console.log(`warn: ${w.file}: ${w.path}: ${w.what}`);
   if (STRICT) check(false, `${w.file}: ${w.path}: ${w.what} (against core/schema.json; the engine refuses to load it)`, ROW.pack);
 }
+// engine audit D4: names the conditions read that nothing in the game knows (printed, not refused)
+for (const u of content.unknownNames || []) console.log(`note: a condition reads ${u.name}, which nothing in the game knows (${u.where})`);
 const HERO = content.cast.hero.id;
 
 // pictures
