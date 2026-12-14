@@ -41,7 +41,6 @@ export async function openLoot(engine, { id, title, items }) {
   await openItemScreen(engine, {
     mode: 'page:loot',
     title,
-    back: T.close,
     things: () => lootLeft(S, id, items).map((e) => ({ id: e.id, icon: facts(e.id, S, C).icon, count: e.count })),
     side: () => {
       const n = Object.values(S.bag).reduce((s, x) => s + x, 0);

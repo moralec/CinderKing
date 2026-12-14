@@ -179,8 +179,7 @@ export async function openTitle(engine) {
       const word = texts.title[entries[i]];
       const prefix = i === cursor ? layouts.parts.cursor : layouts.parts.blank;
       const h = label(engine, [title.list.x, title.list.y + i * title.list.row], prefix + word, { ink: title.list.ink });
-      g.add(h);
-      entryHandles.push(h);
+      entryHandles.push(h);   // not in g as well: drawn again on every move (engine audit H5b); close() destroys them
     }
   }
   drawEntries();
@@ -222,6 +221,8 @@ export async function openTitle(engine) {
   // Cleanup: destroy group, pop mode, show HUD if walking is on top
   function close() {
     running = false;
+    for (const h of entryHandles) h.destroy();
+    entryHandles.length = 0;
     g.destroy();
     engine.input.pop(mode);   // its HUD comes back through the walk's resumed (engine audit H2)
   }

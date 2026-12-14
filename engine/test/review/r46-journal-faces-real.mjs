@@ -48,7 +48,7 @@ try {
   T.must(await heading() === quest('cellar-rats').name, `it opens on the quest in hand, "${quest('cellar-rats').name}" (got "${await heading()}")`);
   T.must(await framedAt() === L.faces.x + L.faces.step, `the chosen face (the second) is framed (frame at ${await framedAt()})`);
   let tx = await texts();
-  T.must(tx.includes(TX.title) && tx.includes(TX.back), `the title "${TX.title}" and "${TX.back}" are there`);
+  T.must(tx.includes(TX.title) && !tx.includes(''), `the title "${TX.title}" is there, and no empty back-key label (engine audit H5b)`);
   const rats1 = textOf('cellar-rats', 'stage:cellar-rats:1');
   T.must(tx.join(' ').includes(rats1.split(' ').slice(0, 5).join(' ')), `the rats' page says the quest in Rowan's words (${JSON.stringify(tx)})`);
   const out = (await drawn()).filter((t) => t.x < L.panel[0] || t.x + t.w > L.panel[0] + L.panel[2] - 2 || t.y + 8 > L.panel[1] + L.panel[3]);

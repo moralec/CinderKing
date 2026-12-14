@@ -880,7 +880,14 @@ Review tests are numbered from r60 up, in round order. Use the next free number.
       (nothing calls it) removed; bar works out its fill once. Review test r113 **failed on the old code** (6 checks), **passes**;
       r6, r23, r28, r41, r42, r44, r56, r93, r110, r111 pass; a game message with [marked] words across rows pixel-identical to
       the old code's; data-check good; shots identical but the known noise; suite ui+story+balance+engine+data 35 pass.
-      *Open: the rest of H5, by file group (pages, gfx/fx+draw, core, walk/actors/animals).*
+      *H5b done 14 Dec (the H5b commit after 161a98b): the pages.* parts.js group() drops destroyed subgroups when a new one is
+      added (the item screen, Gear and the reader's redraws piled them up) and can say its size; the title's rows only in their
+      own list (close() destroys them); the journal's empty back-key label and loot's unread `back: T.close` removed; Gear draws
+      Rowan under the walk's sheet name (parts.sprite opts.key), one texture. layouts.journal.back_key and texts.journal.back
+      stay in the data, unread. Review test r114 **failed on the old code** (5 checks), **passes**; r46 now checks no empty label;
+      r28, r29, r31, r39, r45, r46, r56, r86, r87, r102, r109, r111 pass; the bag, its box and Gear pixel-identical; data-check good;
+      shots identical but the known noise; suite ui+story+balance+engine+data 35 pass.
+      *Open: the rest of H5 (gfx/fx+draw, core, walk/actors/animals).*
 - [ ] **H6 The engine's tests run from the engine.** (Also: r36-defeat-robbed's stand-in engine needs an fx, red since 79ee597; see B4.) ~20 review tests import fakes from plans/v2-*/tests/ (exists only in the
       pipeline's temp copy; _battle.mjs ~5-6, _browser.mjs ~3, r16, r17, r28...); r8-shop.mjs reads the old ../game/data/srd. Move
       the shared fakes to engine/test/lib/, point engine-only tests at a sample game, move game tests to tests/; one engine/test/

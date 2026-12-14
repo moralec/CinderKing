@@ -89,8 +89,8 @@ export async function openGear(engine) {
   function drawMan() {
     man.destroy(); man = group(); g.add(man);
     const id = ++manId;
-    const sheet = C.cast.hero.sheets[outfit(S.hero, items, C.cast)];
-    sprite(engine, L.hero, sheet, C.cast.frame.stand.down, L.hero_scale)
+    const dress = outfit(S.hero, items, C.cast), sheet = C.cast.hero.sheets[dress];
+    sprite(engine, L.hero, sheet, C.cast.frame.stand.down, L.hero_scale, { key: 'sheet:' + dress })   // the walk's name: one texture
       .then((h) => { if (id === manId && !shut) man.add(h); else h.destroy(); }).catch(() => {});
   }
 

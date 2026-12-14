@@ -7,13 +7,25 @@
 import { colour } from '../core/colour.js';
 export function group() {
   const handles = [];
-  return {
-    add(handle) { handles.push(handle); return handle; },
+  const self = {
+    // A page that redraws a part replaces it with a new group each time (old.destroy(); fresh = group(); g.add(fresh)): the
+    // destroyed ones are dropped here so the page's group does not pile them up (engine audit H5b).
+    add(handle) {
+      if (handle && handle.isGroup) for (let i = handles.length - 1; i >= 0; i--) if (handles[i] && handles[i].isGroup && handles[i].gone) handles.splice(i, 1);
+      handles.push(handle);
+      self.gone = false;
+      return handle;
+    },
     destroy() {
       for (const h of handles) { if (h.destroy) h.destroy(); }
       handles.length = 0;
+      self.gone = true;
     },
+    isGroup: true,
+    gone: false,
+    size() { return handles.length; },
   };
+  return self;
 }
 
 /**
@@ -154,7 +166,8 @@ export async function portrait(engine, at, who, mood, opts) {
 /**
  * sprite(engine, at, sheet, frame, scale, opts) — load a sheet and draw a frame.
  * at is [x, y]; sheet is the path of the sheet; frame is the frame index;
- * scale defaults to 1; opts has {layer}.
+ * scale defaults to 1; opts has {layer, key}: key is the name the sheet is kept under (default its path); the walk's names
+ * ('sheet:<outfit>') share the texture the walk already holds (engine audit H5b).
  */
 export async function sprite(engine, at, sheet, frame, scale, opts) {
   const [x, y] = at;
@@ -162,8 +175,9 @@ export async function sprite(engine, at, sheet, frame, scale, opts) {
   const s = scale === undefined ? 1 : scale;
   const fw = engine.content.cast.frame.w;
   const fh = engine.content.cast.frame.h;
-  await engine.screen.loadSheet(sheet, sheet, fw, fh);
-  const handle = engine.draw.sprite(layer, sheet, frame, x, y, {scale: s});
+  const key = opts && opts.key ? opts.key : sheet;
+  await engine.screen.loadSheet(key, sheet, fw, fh);
+  const handle = engine.draw.sprite(layer, key, frame, x, y, {scale: s});
   return {
     destroy() { handle.destroy(); },
   };

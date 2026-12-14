@@ -182,9 +182,8 @@ export async function openJournal(engine) {
     // Panel.
     g.add(panel(engine, L.panel, { style: layouts.parts.card }));
 
-    // Title and back key.
+    // Title (no key hint: A selects and B goes back everywhere).
     g.add(label(engine, L.title, T.title, { ink: L.title_ink }));
-    g.add(label(engine, [L.back_key.right, L.back_key.y], T.back, { ink: layouts.parts.soft, right: true }));
 
     if (sorted.length === 0) {
       g.add(label(engine, [L.x, L.y], T.none, { ink: layouts.parts.ink }));
