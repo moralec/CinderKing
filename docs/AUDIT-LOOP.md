@@ -672,11 +672,20 @@ Review tests are numbered from r60 up, in round order. Use the next free number.
       before). Review test r94 **failed on the old code** (1,020 sorts in 108 frames of walking), **passes**; r17, r32, r53,
       r84, r93 pass; shots identical but the known noise (fight-tray, start-menu, sunken-room, worldmap); probe (ii) step
       brindlemere 0.36 ms, catacombs 0.32 ms (logs/audit/probe-F3-after.json); suite ui+story+balance+engine+data 35 pass.
-- [ ] **F4 The gold arrow only when something moved.** systems/hint.js ~15-67 runs reachTarget (systems/reach.js ~17-69: ~13
+- [x] **F4 The gold arrow only when something moved.** systems/hint.js ~15-67 runs reachTarget (systems/reach.js ~17-69: ~13
       cells, Object.entries(m.doors) per cell, things.find, entryFor) and repaints 10 rects every frame. Recompute when Rowan's
       cell or facing changes, after walk.refresh, or when a wanderer's step ends; move/show only on change of position or bob
       phase. A per-map door-cell table built once (also for core/tiled.js doorAt/exitAt/zonesAt ~178-212). Index triggers by `on`
       and map at load for story.js triggersFor (~377-404).
+      *Done 14 Dec (the F4 commit after bacae71).* hint.js: the target again only when its key changes (map, Rowan's cell and
+      facing, actors.version(), the flags, used marks and quest stages) or a quarter second has gone by; the rects move only when
+      their place changes, show and hide only on a change; hint.stats() and shown() for tests. actors.js: version() counts puts,
+      removals, turns, steps and things set. core/tiled.js: doorAt, exitAt, counterAt from a per-map cell table made once;
+      reach.js's door from doorAt. core/story.js: triggersFor reads the pack's triggers by kind, indexed once. Review test r95
+      **failed on the old code** (no stats: the arrow did its work every frame), **passes**; r20, r21, r27, r41, r44, r49, r53,
+      r59, r64, r91, r92 pass; r15 throws on the old code as on the new (its data has no save version: stale, for H6/H7);
+      data-check good; shots identical but the known noise; probe (ii) step brindlemere 0.32 ms, catacombs 0.35 ms; suite
+      ui+story+balance+engine+data 35 pass.
 - [ ] **F5 Sprites kept between refreshes.** actors.js put (~102-133) destroys and remakes every person and thing sprite on every
       refresh (~11 sprites and up to 27 images per talk in the Catacombs); repositionAll re-sets things' depth every frame and
       repositions even when the camera did not move; personSpritePos/toScreen allocate per sprite per frame; animals.draw touches

@@ -374,6 +374,18 @@ export function encounterFor(pack, mapId, zoneNames, state) {
  * A trigger is included when its `when` is true and it is not
  * (`once` and `isUsed(state, trigger.id)`).
  */
+// A pack's triggers by kind, in their order, made once per list (engine audit F4, 14 Dec: every step asked of all of them).
+const triggerIndex = new WeakMap();
+function byKind(trigs) {
+  let ix = triggerIndex.get(trigs);
+  if (!ix) {
+    ix = new Map();
+    for (const t of trigs) { if (!ix.has(t.on)) ix.set(t.on, []); ix.get(t.on).push(t); }
+    triggerIndex.set(trigs, ix);
+  }
+  return ix;
+}
+
 export function triggersFor(pack, kind, detail, state) {
   if (!['enter', 'wear', 'win', 'level', 'hurt', 'reach'].includes(kind)) {
     throw new Error('unknown trigger kind: "' + kind + '"');
@@ -381,9 +393,7 @@ export function triggersFor(pack, kind, detail, state) {
   const trigs = pack.triggers;
   if (!trigs) return [];
   const out = [];
-  for (const t of trigs) {
-    // Match on kind
-    if (t.on !== kind) continue;
+  for (const t of byKind(trigs).get(kind) || []) {
     // Match on map/from (enter) or items (wear)
     if (kind === 'enter') {
       if (t.map !== detail.map) continue;

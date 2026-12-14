@@ -174,27 +174,34 @@ export function kindAt(map, x, y) {
   return KIND[map.walk[y * map.w + x]];
 }
 
+// Each map's doors, exits and counters by cell, built once per map object (engine audit F4, 14 Dec: a walk of every door and exit
+// for every cell asked, many times a frame). The first of a cell wins, as the walk through them did. A map's lists are read once,
+// when the map is first asked about: they are not changed after loading.
+const cellTables = new WeakMap();
+function cells(map) {
+  let t = cellTables.get(map);
+  if (t) return t;
+  t = { doors: new Map(), exits: new Map(), counters: new Set() };
+  for (const [name, door] of Object.entries(map.doors || {})) { const k = door.x + ',' + door.y; if (!t.doors.has(k)) t.doors.set(k, name); }
+  for (const [name, exit] of Object.entries(map.exits || {})) for (const c of exit.cells) { const k = c.x + ',' + c.y; if (!t.exits.has(k)) t.exits.set(k, name); }
+  for (const c of map.counters || []) t.counters.add(c.x + ',' + c.y);
+  cellTables.set(map, t);
+  return t;
+}
+
 /** Door name on that cell, or null. */
 export function doorAt(map, x, y) {
-  for (const [name, door] of Object.entries(map.doors)) {
-    if (door.x === x && door.y === y) return name;
-  }
-  return null;
+  return cells(map).doors.get(x + ',' + y) ?? null;
 }
 
 /** Exit name whose cells include that cell, or null. */
 export function exitAt(map, x, y) {
-  for (const [name, exit] of Object.entries(map.exits)) {
-    for (const cell of exit.cells) {
-      if (cell.x === x && cell.y === y) return name;
-    }
-  }
-  return null;
+  return cells(map).exits.get(x + ',' + y) ?? null;
 }
 
 /** Whether that cell is a counter cell (A facing it talks to the person on its far side). */
 export function counterAt(map, x, y) {
-  return (map.counters || []).some((c) => c.x === x && c.y === y);
+  return cells(map).counters.has(x + ',' + y);
 }
 
 /** Zone names whose rectangles hold the cell, each once, in map.zones order. */

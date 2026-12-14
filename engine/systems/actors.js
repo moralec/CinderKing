@@ -98,12 +98,16 @@ export function createActors(engine) {
     }
   }
 
+  // a count that changes whenever anyone or anything is put, taken off, turned or steps (systems/hint.js: engine audit F4)
+  let ver = 0;
+
   // Put who on cell x, y (or x===null to remove)
   async function put(who, x, y, facing, pose) {
     if (x === null) {
       if (people.has(who)) {
         people.get(who).sprite.destroy();
         people.delete(who);
+        ver++;
       }
       return;
     }
@@ -131,6 +135,7 @@ export function createActors(engine) {
     }
 
     people.set(who, { x, y, facing, pose, sprite, ox: 0, oy: 0 });
+    ver++;
     if (who === heroId) { cropped = false; if (grassAt(x, y)) legsIn(sprite, true); }
 
     // When the hero is put or moves, look at his tile centre then reposition all
@@ -149,6 +154,7 @@ export function createActors(engine) {
       if (!inList) {
         p.sprite.destroy();
         people.delete(id);
+        ver++;
       }
     }
 
@@ -177,6 +183,7 @@ export function createActors(engine) {
       }
       things.set(entry.id, { x: entry.x, y: entry.y, sprite: entry.sprite || null, solid: entry.solid, handle });
     }
+    ver++;
   }
 
   // "folder:name" -> assets/folder/name.png
@@ -191,6 +198,7 @@ export function createActors(engine) {
     if (!people.has(who)) return;
     const p = people.get(who);
     p.facing = dir;
+    ver++;
     p.sprite.frame(getStandingFrame(dir));
   }
 
@@ -217,6 +225,7 @@ export function createActors(engine) {
     const ux = dir === 'left' ? -1 : dir === 'right' ? 1 : 0;
     const uy = dir === 'up' ? -1 : dir === 'down' ? 1 : 0;
     p.x += ux; p.y += uy; p.facing = dir;
+    ver++;
     // the offset goes with the cell (r92, 14 Dec): until the first frame below he was a whole cell ahead to anyone who read him
     p.ox = -ux * TILE; p.oy = -uy * TILE;
     steps.set(who, (steps.get(who) || 0) + 1);
@@ -391,6 +400,7 @@ export function createActors(engine) {
   }
 
   return {
+    version: () => ver,
     pixelOf,
     setPlaces,
     setThings,

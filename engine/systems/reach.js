@@ -8,7 +8,7 @@
 // Returns {kind: 'person' | 'thing' | 'counter' | 'door', x, y, id (person, thing), name (door)} or null.
 // facingToward(from, x, y): the way Rowan turns to face a cell: the larger axis; on a diagonal he keeps his facing when it points
 // along one of the two, else up or down. Named exports only. Pure engine code: reads the engine object only.
-import { counterAt } from '../core/tiled.js';
+import { counterAt, doorAt } from '../core/tiled.js';
 import { entryFor } from '../core/story.js';
 
 const STEP = { up: [0, -1], right: [1, 0], down: [0, 1], left: [-1, 0] };
@@ -44,10 +44,9 @@ export function reachTarget(engine) {
   };
   const rooms = (C.game && C.game.maps) || [];
   const door = (x, y) => {
-    for (const [name, d] of Object.entries(m.doors || {})) {
-      if (d.x === x && d.y === y && d.to && rooms.includes(d.to.split('#')[0])) return { kind: 'door', name, x, y };
-    }
-    return null;
+    const name = doorAt(m, x, y);   // the map's door table (core/tiled.js, engine audit F4)
+    const d = name && m.doors[name];
+    return d && d.to && rooms.includes(d.to.split('#')[0]) ? { kind: 'door', name, x, y } : null;
   };
   const [fdx, fdy] = STEP[p.facing] || [0, 0];
   const fx = p.x + fdx, fy = p.y + fdy;
