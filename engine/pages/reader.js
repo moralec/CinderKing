@@ -27,10 +27,17 @@ export async function openBook(engine, { shelf, text }) {
   function destroyAll() {
     for (const h of handles) { h.destroy(); }
     handles.length = 0;
+    destroySheet();
   }
 
+  // where drawRect puts its handle: the view's list, or the turning sheet's own (engine audit F11: a turn's middle frames redraw
+  // only the sheet and the spine)
+  let into = handles;
+  const sheetHandles = [];
+  function destroySheet() { for (const h of sheetHandles) h.destroy(); sheetHandles.length = 0; }
+
   function drawRect(x, y, w, h, colour, alpha) {
-    handles.push(engine.draw.rect('page', x, y, w, h, parseInt(colour.slice(1), 16), alpha || 1));
+    into.push(engine.draw.rect('page', x, y, w, h, parseInt(colour.slice(1), 16), alpha || 1));
   }
 
   function drawText(x, y, str, opts) {
@@ -82,10 +89,21 @@ export async function openBook(engine, { shelf, text }) {
   let pages = [];
   let total = 0;
 
+  let pagesOf = null;   // the book `pages` was made for: a book is paginated once (engine audit F11, 14 Dec)
+
   function drawBook(turn, spread) {
+    // a turn's later frames: the spread under the sheet is as it was, so only the sheet and the spine are drawn again
+    if (turn && turn.frame > 0) {
+      destroySheet();
+      drawSheet(turn);
+      advanceTurn(turn);
+      return;
+    }
     destroyAll();
-    const book = pack[bookId];
-    pages = paginate(book, L);
+    if (pagesOf !== bookId) {
+      pages = paginate(pack[bookId], L);
+      pagesOf = bookId;
+    }
     total = pages.length;
 
     // 1. Table + cover.
@@ -122,43 +140,50 @@ export async function openBook(engine, { shelf, text }) {
       }
     }
 
-    // 6. Sheet (turn animation): drawn after pages but before spine.
-    if (turn) {
-      const w = L.turn_w[turn.frame];
-      const right = (turn.dir === 1 && turn.frame < 2) || (turn.dir === -1 && turn.frame >= 2);
-      const x = right ? 161 : 5 + 154 - w;
-      drawRect(x, L.page_y - 1, w, L.page_h + 2, K.sheet);
-      for (let n = 0; n < L.rows; n++) {
-        drawRect(x + 3, L.text_y + 3 + n * L.gap, w - 6, 1, K.sheet_line);
-      }
-      // Free edge (dark line on the outer side of the sheet).
-      drawRect(right ? x + w - 1 : x, L.page_y - 1, 1, L.page_h + 2, K.edge_dark);
-      // Shadow beyond the free edge.
-      drawRect(right ? x + w : x - 3, L.page_y, 3, L.page_h, K.shadow, L.shadow_alpha);
-    }
-
-    // 6. Spine (drawn over the sheet).
-    drawRect(L.spine[0], L.page_y - 1, L.spine[1], L.page_h + 2, K.edge_dark);
+    // 6. Sheet (turn animation) and the spine over it, in the sheet's own list.
+    if (turn) drawSheet(turn);
+    else drawRect(L.spine[0], L.page_y - 1, L.spine[1], L.page_h + 2, K.edge_dark);
 
     // 7. Hint on the first spread only.
     if (page === 0 && !turn) {
       drawText(...L.hint, T.hint, { ink: K.table_ink });
     }
 
-    // Advance the turn animation.
-    if (turn) {
-      engine.clock.after(L.turn_ms).then(() => {
-        if (turn.frame >= 3) {
-          page = turn.to;
-          turning = null;
-          drawBook();
-        } else {
-          turn.frame++;
-          const spread = turn.dir === 1 ? [page, turn.to + 1] : [turn.to, page + 1];
-          drawBook(turn, spread);
-        }
-      });
+    if (turn) advanceTurn(turn);
+  }
+
+  // The turning sheet at its frame, then the spine over it: in sheetHandles, so a later frame replaces only these.
+  function drawSheet(turn) {
+    into = sheetHandles;
+    const w = L.turn_w[turn.frame];
+    const right = (turn.dir === 1 && turn.frame < 2) || (turn.dir === -1 && turn.frame >= 2);
+    const x = right ? 161 : 5 + 154 - w;
+    drawRect(x, L.page_y - 1, w, L.page_h + 2, K.sheet);
+    for (let n = 0; n < L.rows; n++) {
+      drawRect(x + 3, L.text_y + 3 + n * L.gap, w - 6, 1, K.sheet_line);
     }
+    // Free edge (dark line on the outer side of the sheet).
+    drawRect(right ? x + w - 1 : x, L.page_y - 1, 1, L.page_h + 2, K.edge_dark);
+    // Shadow beyond the free edge.
+    drawRect(right ? x + w : x - 3, L.page_y, 3, L.page_h, K.shadow, L.shadow_alpha);
+    // Spine (drawn over the sheet).
+    drawRect(L.spine[0], L.page_y - 1, L.spine[1], L.page_h + 2, K.edge_dark);
+    into = handles;
+  }
+
+  // Advance the turn animation.
+  function advanceTurn(turn) {
+    engine.clock.after(L.turn_ms).then(() => {
+      if (turn.frame >= 3) {
+        page = turn.to;
+        turning = null;
+        drawBook();
+      } else {
+        turn.frame++;
+        const spread = turn.dir === 1 ? [page, turn.to + 1] : [turn.to, page + 1];
+        drawBook(turn, spread);
+      }
+    });
   }
 
   function drawPageContent(i, isLeft) {

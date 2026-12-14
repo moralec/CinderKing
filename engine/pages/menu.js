@@ -43,9 +43,7 @@ export async function openMenu(engine) {
 
       // Set the cursor index on the new list.
       const idx = restoreIdx !== undefined ? restoreIdx : 0;
-      for (let i = 0; i < idx; i++) {
-        l.move(1);
-      }
+      if (idx) l.setIndex(idx);
 
       // Set the help text for the entry under the cursor.
       const entry = menu.entries[l.index()];
@@ -166,6 +164,18 @@ export async function openJournal(engine) {
 
   // Draw everything into one group.
   async function drawPage() {
+    // the faces in the row, asked for together before anything is drawn (engine audit F11, 14 Dec: each was awaited in turn on
+    // every redraw, a scrolled line too); a face that fails to load is left out
+    const faces = new Map();
+    if (sorted.length) {
+      const first = Math.max(0, sel - F.max + 1);
+      await Promise.all(sorted.slice(first, first + F.max).map((page) => {
+        const who = page.who;
+        const portrait = who === cast.hero.id ? cast.hero.portrait : cast.people[who].portrait;
+        const key = 'portrait:' + who + ':calm';
+        return engine.screen.loadImage(key, portrait + '-calm.png').then(() => faces.set(who, key), () => {});
+      }));
+    }
     if (currentGroup) currentGroup.destroy();
     const g = group();
 
@@ -208,14 +218,9 @@ export async function openJournal(engine) {
         }));
       }
 
-      // Portrait.
-      const who = page.who;
-      const portrait = who === cast.hero.id ? cast.hero.portrait : cast.people[who].portrait;
-      const key = 'portrait:' + who + ':calm';
-      // a face that fails to load is left out: the page is pushed already and must still close with B
-      let loaded = true;
-      try { await engine.screen.loadImage(key, portrait + '-calm.png'); } catch (e) { loaded = false; }
-      if (loaded) g.add(engine.draw.image('page', key, x, y, { scale: F.scale, alpha: page.done ? F.faded : 1 }));
+      // Portrait (loaded above; a face that failed is left out: the page is pushed already and must still close with B).
+      const key = faces.get(page.who);
+      if (key) g.add(engine.draw.image('page', key, x, y, { scale: F.scale, alpha: page.done ? F.faded : 1 }));
     }
 
     // Rule.

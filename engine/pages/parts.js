@@ -183,7 +183,7 @@ export async function sprite(engine, at, sheet, frame, scale, opts) {
  * rect is [x, y, w, h]; rows is an array of strings;
  * opts has {visible, gap, layer}. gap defaults to layouts.parts.row,
  * visible to Math.floor(h / gap).
- * Returns {index(), move(d), setRows(rows), destroy()}.
+ * Returns {index(), move(d), setIndex(i), setRows(rows), destroy()}.
  */
 export function list(engine, rect, rows, opts) {
   const [x, y, w, h] = rect;
@@ -265,6 +265,13 @@ export function list(engine, rect, rows, opts) {
       // Wrap
       if (cursor < 0) cursor = rows.length - 1;
       if (cursor >= rows.length) cursor = 0;
+      adjustTop();
+      writeLines();
+    },
+    // straight to row i (wrapped as move would), drawn once (engine audit F11: the start menu moved one row at a time)
+    setIndex(i) {
+      if (rows.length === 0) return;
+      cursor = ((i % rows.length) + rows.length) % rows.length;
       adjustTop();
       writeLines();
     },

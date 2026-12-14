@@ -59,7 +59,9 @@ export async function openItemScreen(engine, spec) {
   const lines = L.lines.map((at, k) => g.add(label(engine, at, '', k === 2 ? { ink: P.soft } : undefined)));
   let dyn = group();
   let pics = group();
-  g.add(dyn); g.add(pics);
+  let curs = group();   // the ring and the box of choices: drawn again on every press (engine audit F11)
+  let gridKey = null;   // what the grid, the side and the icons were drawn for: the same again keeps them
+  g.add(dyn); g.add(pics); g.add(curs);
 
   const cols = L.cols, rows = L.rows, per = cols * rows;
   let things = [];
@@ -76,7 +78,7 @@ export async function openItemScreen(engine, spec) {
   function ring(x, y, w, h) {
     const k = hex(L.cursor_ink), t = L.ring;
     for (const r of [[x - t - 1, y - t - 1, w + 2 * t + 2, t], [x - t - 1, y + h + 1, w + 2 * t + 2, t], [x - t - 1, y - 1, t, h + 2], [x + w + 1, y - 1, t, h + 2]]) {
-      dyn.add(engine.draw.rect('page', r[0], r[1], r[2], r[3], k, 1));
+      curs.add(engine.draw.rect('page', r[0], r[1], r[2], r[3], k, 1));
     }
   }
 
@@ -97,31 +99,41 @@ export async function openItemScreen(engine, spec) {
   }
 
   function draw() {
-    dyn.destroy(); dyn = group(); g.add(dyn);
-    pics.destroy(); pics = group(); g.add(pics);
-    const id = ++drawId;
-    call(spec.side).forEach((s, k) => {
-      const o = typeof s === 'string' ? { text: s } : s;
-      dyn.add(label(engine, [L.side[0], L.side[1] + k * L.gap], o.text, o.soft ? { ink: P.soft } : undefined));
-    });
-    for (let k = 0; k < per; k++) {
-      const n = top * cols + k;
-      const t = things[n];
-      const [x, y] = cellAt(k);
-      dyn.add(engine.draw.box('page', x, y, L.slot, L.slot, { fill: hex(t ? L.slot_fill : L.empty_fill), edge: hex(t ? L.slot_edge : L.empty_edge), alpha: 1, radius: 0 }));
-      if (!t) continue;
-      if (t.count > 1) dyn.add(label(engine, [x + L.slot - 1, y + L.slot - 9], String(t.count), { right: true }));
-      if (t.icon) icon(engine, [x + L.icon_d, y + L.icon_d], t.icon).then((h) => { if (id === drawId && !busy && !shut) pics.add(h); else h.destroy(); }).catch(() => {});
-      if (n === cur) ring(x, y, L.slot, L.slot);
+    curs.destroy(); curs = group(); g.add(curs);
+    const side = call(spec.side);
+    const key = JSON.stringify([top, things.length, things.slice(top * cols, top * cols + per).map((t) => [t.id, t.icon, t.count]), side]);
+    // the grid, the side, the counts and the icons as they were: kept, only the ring moves (engine audit F11, 14 Dec: every arrow
+    // press made them all again and loaded every icon again)
+    if (key !== gridKey) {
+      gridKey = key;
+      dyn.destroy(); dyn = group(); g.add(dyn);
+      pics.destroy(); pics = group(); g.add(pics);
+      const id = ++drawId;
+      side.forEach((s, k) => {
+        const o = typeof s === 'string' ? { text: s } : s;
+        dyn.add(label(engine, [L.side[0], L.side[1] + k * L.gap], o.text, o.soft ? { ink: P.soft } : undefined));
+      });
+      for (let k = 0; k < per; k++) {
+        const t = things[top * cols + k];
+        const [x, y] = cellAt(k);
+        dyn.add(engine.draw.box('page', x, y, L.slot, L.slot, { fill: hex(t ? L.slot_fill : L.empty_fill), edge: hex(t ? L.slot_edge : L.empty_edge), alpha: 1, radius: 0 }));
+        if (!t) continue;
+        if (t.count > 1) dyn.add(label(engine, [x + L.slot - 1, y + L.slot - 9], String(t.count), { right: true }));
+        if (t.icon) icon(engine, [x + L.icon_d, y + L.icon_d], t.icon).then((h) => { if (id === drawId && !busy && !shut) pics.add(h); else { h.destroy(); if (id === drawId) gridKey = null; } }).catch(() => {});
+      }
+      if (top > 0) dyn.add(label(engine, L.more_up, P.more_up));
+      if ((top + rows) * cols < things.length) dyn.add(label(engine, L.more_down, P.more_down));
+      if (spec.button) {
+        const [x, y, w, h] = buttonRect();
+        dyn.add(engine.draw.box('page', x, y, w, h, { fill: hex(L.slot_fill), edge: hex(L.slot_edge), alpha: 1, radius: 0 }));
+        dyn.add(label(engine, [x + Math.floor((w - engine.text.width(spec.button.label)) / 2), y + L.button_dy], spec.button.label));
+      }
     }
-    if (top > 0) dyn.add(label(engine, L.more_up, P.more_up));
-    if ((top + rows) * cols < things.length) dyn.add(label(engine, L.more_down, P.more_down));
-    if (spec.button) {
-      const [x, y, w, h] = buttonRect();
-      dyn.add(engine.draw.box('page', x, y, w, h, { fill: hex(L.slot_fill), edge: hex(L.slot_edge), alpha: 1, radius: 0 }));
-      dyn.add(label(engine, [x + Math.floor((w - engine.text.width(spec.button.label)) / 2), y + L.button_dy], spec.button.label));
-      if (cur === -1) ring(x, y, w, h);
+    if (cur !== null && cur >= 0 && Math.floor(cur / cols) >= top && Math.floor(cur / cols) < top + rows) {
+      const [x, y] = cellAt(cur - top * cols);
+      ring(x, y, L.slot, L.slot);
     }
+    if (spec.button && cur === -1) { const [x, y, w, h] = buttonRect(); ring(x, y, w, h); }
     // the strip: two lines, no keys line (A and B need no words)
     let s;
     if (asking) s = twoLines(asking.ask, L.ask_cols);
@@ -140,10 +152,10 @@ export async function openItemScreen(engine, spec) {
     const wide = Math.max(...choosing.opts.map((o) => o.text.length)) + 1;
     const w = B.pad_x * 2 + wide * 8, h = B.pad_top + choosing.opts.length * B.row + B.pad_bottom;
     const x = B.right - w, y = B.bottom - h;
-    dyn.add(panel(engine, [x, y, w, h], { style: P.card }));
+    curs.add(panel(engine, [x, y, w, h], { style: P.card }));
     choosing.opts.forEach((o, k) => {
       const ink = o.grey ? P.soft : undefined;
-      dyn.add(label(engine, [x + B.pad_x, y + B.pad_top + k * B.row], (k === choosing.at ? P.cursor : P.blank) + o.text, ink ? { ink } : undefined));
+      curs.add(label(engine, [x + B.pad_x, y + B.pad_top + k * B.row], (k === choosing.at ? P.cursor : P.blank) + o.text, ink ? { ink } : undefined));
     });
   }
 
@@ -184,6 +196,7 @@ export async function openItemScreen(engine, spec) {
   async function look(t) {
     busy = true;
     pics.destroy();
+    gridKey = null;   // the icons are gone under the card: the next draw makes them again
     try { await openItemCard(engine, { id: t.id, ctx: 'look' }); } catch (e) { /* a card that cannot open leaves the screen as it was */ }
     busy = false;
     if (!shut) draw();

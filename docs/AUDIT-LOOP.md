@@ -744,11 +744,21 @@ Review tests are numbered from r60 up, in round order. Use the next free number.
       the known noise (walk-brindlemere 308 px, start-menu 80 px: the animal spot at the bottom, checked); probe (iv) heap rise
       KB/frame: Brindlemere **22.15 -> 18.11**, Catacombs **17.57 -> 17.23** (logs/audit/probe-F10-before/after.json); suite
       ui+story+balance+engine+data 35 pass.
-- [ ] **F11 Pages redraw only what changed.** pages/reader.js ~85-89, ~149-161: each of the 5 frames of a page turn paginates the
+- [x] **F11 Pages redraw only what changed.** pages/reader.js ~85-89, ~149-161: each of the 5 frames of a page turn paginates the
       whole book again (up to 13,879 letters) and rebuilds ~75 objects: paginate once per book; keep the static spread. Item screen
       (itemscreen.js ~87-123, ~217) and Gear (gear.js ~123-152, ~260-271) rebuild everything on every arrow press: keep slots and
       icons, move the ring and set the strip. Journal (menu.js ~168-246) reloads faces per scrolled row. Start menu (menu.js ~46-48)
       restores the cursor by looping move(1): setIndex.
+      *Done 14 Dec (the F11 commit after 90c04ec).* reader.js: a book paginated once (pagesOf); a turn's later frames draw only the
+      sheet and the spine (sheetHandles). itemscreen.js and gear.js: the slots, counts, icons, side and numbers are kept while
+      what they show is the same (gridKey); the rings and the box of choices are drawn again on each press (curs); a look or an
+      icon dropped while busy makes them again. menu.js: the journal's faces asked for together before drawing; the start menu
+      uses the list's new setIndex (parts.js). Review test r102 **failed on the old code** (229 draws after a turn's first frame,
+      the book read 115 times, 60 slot boxes for five arrows, no setIndex), **passes** (124, 0, 0); r27-r29, r39, r45, r46, r56,
+      r86 pass; data-check good; shots identical but the known noise; the bag after arrows and with its box open identical to the
+      old code; Gear after arrows differs by 23 px: Rowan's feet over the bottom-row slot stay over it, as on opening (the old
+      code put them under it after the first press, since every press made the slots again on top; logs/audit/F11-gear-feet.png);
+      suite ui+story+balance+engine+data 35 pass.
 - [ ] **F12 The two 256-colour maps** (author's eye). brindlemere.png 1,104 -> 360 KB (31,000 px change, at most 27/765);
       catacombs.png 708 -> 320 KB (about half the pixels, mean 0.3%, worst 8%, mostly dark stone). Make with ImageMagick
       `-dither None -colors 256 PNG8:`; the worst 160x120 area of each, 3x, side by side, on a page with options A both / B
