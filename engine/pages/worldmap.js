@@ -4,6 +4,7 @@
 // place in the world). Draws only through the engine object it receives.
 import { group, label } from './parts.js';
 import { loadMap } from '../core/content.js';
+import { colour } from '../core/colour.js';
 
 /** The scales the area page may shrink a map by, largest first: the largest that fits the map box is used. */
 const SCALES = [2, 1.5, 1, 0.5, 0.25, 0.125];
@@ -16,7 +17,7 @@ const SCALES = [2, 1.5, 1, 0.5, 0.25, 0.125];
  */
 export async function openWorldMap(engine) {
   const C = engine.content, W = C.world, L = C.layouts.worldmap, S = engine.config.SCREEN, T = engine.config.TILE;
-  const hex = (h) => parseInt(String(h).slice(1), 16);
+  const hex = (h) => colour(h);
   const width = (s) => engine.text.width(s);
   const at = engine.state.at, here = at.map;
   const startMap = C.game.start.at.split('#')[0];

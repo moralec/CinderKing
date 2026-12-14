@@ -1,6 +1,7 @@
 import { group, panel, label, list } from './parts.js';
 import { rows } from '../core/textfit.js';
 import { centred, paginate } from '../core/bookpages.js';
+import { colour } from '../core/colour.js';
 
 /**
  * Add an id to state.seen.ids, once.
@@ -36,8 +37,8 @@ export async function openBook(engine, { shelf, text }) {
   const sheetHandles = [];
   function destroySheet() { for (const h of sheetHandles) h.destroy(); sheetHandles.length = 0; }
 
-  function drawRect(x, y, w, h, colour, alpha) {
-    into.push(engine.draw.rect('page', x, y, w, h, parseInt(colour.slice(1), 16), alpha || 1));
+  function drawRect(x, y, w, h, ink, alpha) {
+    into.push(engine.draw.rect('page', x, y, w, h, colour(ink), alpha || 1));
   }
 
   function drawText(x, y, str, opts) {
@@ -428,7 +429,7 @@ export async function openCover(engine, { id }) {
   const H = engine.config.SCREEN.H;
 
   // Helper: hex string to number.
-  const hex = (s) => parseInt(s.slice(1), 16);
+  const hex = (s) => colour(s);
   const T = engine.content.texts;
 
   // Pre-compute chronicle pages from sentences using the packing rule.

@@ -835,9 +835,17 @@ Review tests are numbered from r60 up, in round order. Use the next free number.
       catch that pops only if its mode is on top. Review test r107 **failed on the old code** (the HUD shown 2 times on closing
       each of menu, sheet, bag, Gear, journal), **passes** (once); r28, r29, r31, r39, r45, r46, r56, r86, r87, r89, r102 pass;
       data-check good; shots identical but the known noise; suite ui+story+balance+engine+data 35 pass.
-- [ ] **H3 One colour reader.** ~35 bare `parseInt(x.slice(1), 16)` (gear.js ~17, itemscreen.js ~16, controls.js ~13, worldmap.js
+- [x] **H3 One colour reader.** ~35 bare `parseInt(x.slice(1), 16)` (gear.js ~17, itemscreen.js ~16, controls.js ~13, worldmap.js
       ~19, reader.js ~395, gains.js ~23, arena.js ~122, emote.js ~13, hint.js ~5, fx.js ~116/196/211/252...) beside
       pages/parts.js hexToNum (~428), which validates ('red' was once read as 0xed). One exported helper everywhere.
+      *Done 14 Dec (the H3 commit after 66b14cf).* New core/colour.js colour() (a number, or #rrggbb; else throws "unknown
+      colour"); parts.js's hexToNum is it; 41 bare parseInt(x.slice(1), 16) in 17 files (dev/walk, gfx/fx, pages controls,
+      worldmap, gear, itemcard, menu, reader, sheet, itemscreen, title, systems gains, hint, battle, talk, arena, emote) use it;
+      gfx/text.js keeps its own checked reader. Two names that would have shadowed it renamed (fx.js's local, reader.js's
+      drawRect parameter). Also mends H1: r37 imported the removed pages/items.js into a table it never used; the import is gone.
+      Review test r108 **failed on the old code** (no colour.js; the sheet opened with its ground 'red'), **passes**; r28, r29,
+      r31, r37, r45, r46, r56, r90, r95, r99, r100, r102, r107 pass; data-check good; shots identical but the known noise; suite
+      ui+story+balance+engine+data 35 pass.
 - [ ] **H4 One page kit.** itemscreen.js and gear.js repeat ring() (64-69 / 78-83), drawChoices (126-136 / 155-162), choice keys
       (204-215 / 248-255), slot box + icon (99-102 / 85-92), look() (172-178 / 173-179), grid move and scroll (180-193 / 234-244);
       the frame (ground, panel, strip, title) is drawn 4 times (itemscreen ~43-46, gear ~40-43, sheet ~75-80, reader ~46-49);

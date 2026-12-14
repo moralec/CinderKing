@@ -5,6 +5,7 @@ import { group, panel, label, list } from './parts.js';
 import { journal } from '../core/story.js';
 import { rows } from '../core/textfit.js';
 import { writeSave } from '../core/store.js';
+import { colour } from '../core/colour.js';
 
 /**
  * openMenu(engine) — the Start menu (mode name 'page:menu').
@@ -177,7 +178,7 @@ export async function openJournal(engine) {
     const g = group();
 
     // Background.
-    g.add(engine.draw.rect('page', 0, 0, engine.config.SCREEN.W, engine.config.SCREEN.H, parseInt(L.back.slice(1), 16), 1));
+    g.add(engine.draw.rect('page', 0, 0, engine.config.SCREEN.W, engine.config.SCREEN.H, colour(L.back), 1));
     // Panel.
     g.add(panel(engine, L.panel, { style: layouts.parts.card }));
 
@@ -202,14 +203,14 @@ export async function openJournal(engine) {
       // Frame for the selected page.
       if (first + i === sel) {
         g.add(engine.draw.box('page', x - F.pad, y - F.pad, F.size + 2 * F.pad, F.size + 2 * F.pad, {
-          fill: parseInt(layouts.parts.card.fill.slice(1), 16),
-          edge: parseInt(L.frame_ink.slice(1), 16),
+          fill: colour(layouts.parts.card.fill),
+          edge: colour(L.frame_ink),
           alpha: 1,
           radius: 0,
         }));
         g.add(engine.draw.box('page', x - F.pad + 1, y - F.pad + 1, F.size + 2 * F.pad - 2, F.size + 2 * F.pad - 2, {
-          fill: parseInt(layouts.parts.card.fill.slice(1), 16),
-          edge: parseInt(L.frame_ink.slice(1), 16),
+          fill: colour(layouts.parts.card.fill),
+          edge: colour(L.frame_ink),
           alpha: 1,
           radius: 0,
         }));
@@ -221,11 +222,11 @@ export async function openJournal(engine) {
     }
 
     // Rule.
-    g.add(engine.draw.rect('page', L.rule[0], L.rule[1], L.rule[2], L.rule[3], parseInt(layouts.parts.ink.slice(1), 16), 1));
+    g.add(engine.draw.rect('page', L.rule[0], L.rule[1], L.rule[2], L.rule[3], colour(layouts.parts.ink), 1));
 
     // Heading of selected page.
     const selPage = sorted[sel];
-    g.add(engine.draw.rect('page', L.heading.square[0], L.heading.square[1], L.heading.square[2], L.heading.square[3], parseInt(L.title_ink.slice(1), 16), 1));
+    g.add(engine.draw.rect('page', L.heading.square[0], L.heading.square[1], L.heading.square[2], L.heading.square[3], colour(L.title_ink), 1));
     g.add(label(engine, L.heading.at, selPage.heading, { ink: L.title_ink }));
 
     // Page rows: combined list of entry text rows + all rows of each note.

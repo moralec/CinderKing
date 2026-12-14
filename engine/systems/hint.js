@@ -1,9 +1,10 @@
 import { reachTarget } from './reach.js';
+import { colour } from '../core/colour.js';
 
 export function createHint(engine) {
   const L = engine.content.layouts.hint;
-  const ink = parseInt(L.ink.slice(1), 16);
-  const fill = parseInt(L.fill.slice(1), 16);
+  const ink = colour(L.ink);
+  const fill = colour(L.fill);
   let rects = null; // array of rect handles, or null
   // what it worked out last (engine audit F4, 14 Dec): the target again only when Rowan's cell or facing, the map, the people and
   // things (actors.version) or the story's state changed, and at least every quarter second; the rects move only when their place

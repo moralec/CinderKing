@@ -4,6 +4,7 @@
 /**
  * group() — a container that collects handles and destroys them all.
  */
+import { colour } from '../core/colour.js';
 export function group() {
   const handles = [];
   return {
@@ -432,8 +433,5 @@ export function textBlock(engine, rect, heading, text, opts) {
 
 // Convert a colour '#rrggbb' (as layouts.json writes them) to a number 0xRRGGBB. Anything else throws naming it (D0): 'red' was
 // read as 0xed and a missing colour as black, with no word.
-function hexToNum(s) {
-  if (typeof s === 'number' && Number.isInteger(s) && s >= 0 && s <= 0xffffff) return s;
-  if (typeof s === 'string' && /^#[0-9a-fA-F]{6}$/.test(s)) return parseInt(s.slice(1), 16);
-  throw new Error(`unknown colour: "${s}"`);
-}
+// the one colour reader (core/colour.js, engine audit H3)
+const hexToNum = colour;

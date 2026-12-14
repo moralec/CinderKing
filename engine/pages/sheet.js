@@ -4,6 +4,7 @@
 import { group, panel, label, portrait } from './parts.js';
 import { derive, mod } from '../core/hero.js';
 import { explain } from '../core/statcard.js';
+import { colour } from '../core/colour.js';
 
 /** Substitute {key} placeholders in a template string. */
 function tpl(s, v) {
@@ -69,7 +70,7 @@ export async function openSheet(engine, opts = {}) {
   const g = group();
 
   // 1. Ground, panel, strip.
-  g.add(engine.draw.rect('page', 0, 0, W, H, parseInt(L.ground.slice(1), 16), 1));
+  g.add(engine.draw.rect('page', 0, 0, W, H, colour(L.ground), 1));
   g.add(panel(engine, L.panel, { style: parts.card }));
   g.add(panel(engine, L.strip, { style: parts.card }));
 
@@ -78,8 +79,8 @@ export async function openSheet(engine, opts = {}) {
 
   // 3. Portrait square with frame, then portrait.
   g.add(engine.draw.box('page', L.portrait[0] - 1, L.portrait[1] - 1, 66, 66, {
-    fill: parseInt(L.portrait_back.slice(1), 16),
-    edge: parseInt(L.frame.slice(1), 16),
+    fill: colour(L.portrait_back),
+    edge: colour(L.frame),
     alpha: 1,
     radius: 0,
   }));
@@ -100,8 +101,8 @@ export async function openSheet(engine, opts = {}) {
   function drawBar(B, part, ink) {
     const [x, y, w, h] = B.bar;
     g.add(engine.draw.box('page', x - 1, y - 1, w + 2, h + 2, {
-      fill: parseInt(L.bar_back.slice(1), 16),
-      edge: parseInt(L.bar_edge.slice(1), 16),
+      fill: colour(L.bar_back),
+      edge: colour(L.bar_edge),
       alpha: 1, radius: 0,
     }));
     const fw = Math.round(w * part);
@@ -113,7 +114,7 @@ export async function openSheet(engine, opts = {}) {
   // HP bar.
   const hp = hero.hp ?? d.maxHp;
   const hpPart = hp / d.maxHp;
-  const hpInk = hpPart <= L.hp.low ? parseInt(L.hp.low_ink.slice(1), 16) : parseInt(L.hp.ink.slice(1), 16);
+  const hpInk = hpPart <= L.hp.low ? colour(L.hp.low_ink) : colour(L.hp.ink);
   g.add(label(engine, L.hp.label, T.hp));
   drawBar(L.hp, Math.max(0, Math.min(1, hpPart)), hpInk);
   g.add(label(engine, L.hp.value, hp + '/' + d.maxHp));
@@ -128,7 +129,7 @@ export async function openSheet(engine, opts = {}) {
   const next = d.xpNext;
   const xpPart = next === null ? 1 : (hero.xp - start) / (next - start);
   g.add(label(engine, L.xp.label, T.xp));
-  drawBar(L.xp, Math.max(0, Math.min(1, xpPart)), parseInt(L.xp.ink.slice(1), 16));
+  drawBar(L.xp, Math.max(0, Math.min(1, xpPart)), colour(L.xp.ink));
   g.add(label(engine, L.xp.value, next === null ? String(hero.xp) : hero.xp + '/' + next));
 
   // 6. Ability scores.

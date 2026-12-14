@@ -2,6 +2,7 @@
 // Named exports only. Draws only through the engine object. Pure engine code.
 import { group, panel, label } from './parts.js';
 import { card, facts } from '../core/itemfacts.js';
+import { colour } from '../core/colour.js';
 
 /**
  * Open the item card page.
@@ -86,7 +87,7 @@ export async function openItemCard(engine, { id, ctx = 'bag', price, pack = 1 })
   const g = group();
 
   // 1. Ground
-  const groundColour = parseInt(L.ground.slice(1), 16);
+  const groundColour = colour(L.ground);
   g.add(engine.draw.rect('page', 0, 0, W, H, groundColour, 1));
 
   // 2. Header panel
@@ -119,7 +120,7 @@ export async function openItemCard(engine, { id, ctx = 'bag', price, pack = 1 })
     const boxH = L.box_pad + count * L.row;
     g.add(panel(engine, [x, y, w, boxH], { style: L.box }));
     g.add(label(engine, [x + L.pad_x, y + L.head_y], heading, { ink: L.head_ink }));
-    g.add(engine.draw.rect('page', x + L.pad_x, y + L.rule_y, w - 2 * L.pad_x, 1, parseInt(L.rule_ink.slice(1), 16), 1));
+    g.add(engine.draw.rect('page', x + L.pad_x, y + L.rule_y, w - 2 * L.pad_x, 1, colour(L.rule_ink), 1));
     for (let i = 0; i < count; i++) {
       const row = rows[i];
       if (row !== '') {
@@ -149,7 +150,7 @@ export async function openItemCard(engine, { id, ctx = 'bag', price, pack = 1 })
 
   g.add(panel(engine, [L.x, L.story_y, L.w, storyBoxH], { style: L.box }));
   g.add(label(engine, [L.x + L.pad_x, L.story_y + L.head_y], T.story, { ink: L.head_ink }));
-  g.add(engine.draw.rect('page', L.x + L.pad_x, L.story_y + L.rule_y, L.w - 2 * L.pad_x, 1, parseInt(L.rule_ink.slice(1), 16), 1));
+  g.add(engine.draw.rect('page', L.x + L.pad_x, L.story_y + L.rule_y, L.w - 2 * L.pad_x, 1, colour(L.rule_ink), 1));
 
   // Story content group (separate for scrolling)
   let storyGroup = null;

@@ -5,12 +5,13 @@
 // Looks are data: layouts.emote {layer, ms, dy, pad, fill, edge, ink, sound}; each one missing takes the default below.
 // show(who, mark) -> Promise that resolves when the mark is gone (a person not on the map: resolves at once).
 
+import { colour } from '../core/colour.js';
 const DEFAULTS = { layer: 'light', ms: 700, dy: -34, pad: 2, fill: '#ffffff', edge: '#202020', ink: '#c02020', sound: null };
 
 export function createEmote(engine) {
   const L = { ...DEFAULTS, ...((engine.content.layouts || {}).emote || {}) };
   const TILE = engine.config.TILE;
-  const hex = (h) => (typeof h === 'number' ? h : parseInt(String(h).slice(1), 16));
+  const hex = (h) => (typeof h === 'number' ? h : colour(h));
 
   async function show(who, mark = '!') {
     const p = engine.actors.where(who);

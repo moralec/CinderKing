@@ -12,8 +12,9 @@
 // Named exports only. Draws only through the engine object. Pure engine code.
 import { group, panel, label, icon } from './parts.js';
 import { openItemCard } from './itemcard.js';
+import { colour } from '../core/colour.js';
 
-const hex = (s) => parseInt(s.slice(1), 16);
+const hex = (s) => colour(s);
 const call = (v, ...args) => (typeof v === 'function' ? v(...args) : v) || [];
 const one = (v, ...args) => (typeof v === 'function' ? v(...args) : v) || null;
 // the question as the strip's two lines, cut at spaces to `cols` characters

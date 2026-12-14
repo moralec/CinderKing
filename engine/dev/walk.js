@@ -10,6 +10,7 @@ import { createActors } from '../systems/actors.js';
 import { createWalk } from '../systems/walk.js';
 import { createHud } from '../pages/hud.js';
 import { group, panel, label } from '../pages/parts.js';
+import { colour } from '../core/colour.js';
 
 const DEV = window.__dev = { ready: false, error: null, lines: [] };
 
@@ -32,7 +33,7 @@ try {
   let tint = null;
   engine.fx.overlay = (def) => {
     if (tint) { tint.destroy(); tint = null; }
-    if (def) tint = engine.draw.rect('light', 0, 0, engine.screen.w, engine.screen.h, parseInt(def.tint.slice(1), 16));
+    if (def) tint = engine.draw.rect('light', 0, 0, engine.screen.w, engine.screen.h, colour(def.tint));
     if (tint) tint.alpha(def.alpha);
   };
 

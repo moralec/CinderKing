@@ -1,10 +1,11 @@
 // systems/talk.js - the conversation box (APPENDIX-D D19): pages, a choice of replies, a hint over the map.
 // Draws the box and takes keys; never chooses what is said or changes state, so the runner and story stay in charge.
 import { fitPage } from '../core/textfit.js';
+import { colour } from '../core/colour.js';
 
 /** Layout colours are '#rrggbb' strings; engine.draw wants numbers. */
 function hex(s) {
-  return typeof s === 'number' ? s : parseInt(String(s).slice(1), 16);
+  return typeof s === 'number' ? s : colour(s);
 }
 
 export function createTalk(engine) {

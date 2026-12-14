@@ -13,8 +13,9 @@ import { openItemCard } from './itemcard.js';
 import { wear, takeOff } from '../core/bag.js';
 import { derive, outfit } from '../core/hero.js';
 import { facts } from '../core/itemfacts.js';
+import { colour } from '../core/colour.js';
 
-const hex = (s) => parseInt(s.slice(1), 16);
+const hex = (s) => colour(s);
 const fill = (s, v) => s.replace(/\{(\w+)\}/g, (_, k) => (v[k] !== undefined ? String(v[k]) : ''));
 const signed = (n) => (n >= 0 ? '+' : '') + n;
 

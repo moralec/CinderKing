@@ -1,6 +1,7 @@
 import { group, label, icon } from './parts.js';
 import { hasSave } from '../core/store.js';
 import { openControls } from './controls.js';
+import { colour } from '../core/colour.js';
 
 /**
  * openCredits(engine, key) — the credits/controls page.
@@ -41,7 +42,7 @@ export async function openCredits(engine, key = 'credits') {
   const g = group();
 
   // 3. Draw the back
-  const backColor = parseInt(credits.back.slice(1), 16);
+  const backColor = colour(credits.back);
   const back = engine.draw.rect('page', 0, 0, SCREEN.W, SCREEN.H, backColor, 1);
   g.add(back);
 
@@ -137,7 +138,7 @@ export async function openTitle(engine) {
   const g = group();
 
   // 3. Draw the back
-  const backColor = parseInt(title.back.slice(1), 16);
+  const backColor = colour(title.back);
   const back = engine.draw.rect('page', 0, 0, SCREEN.W, SCREEN.H, backColor, 1);
   g.add(back);
 
@@ -186,7 +187,7 @@ export async function openTitle(engine) {
   ready = true;
 
   // 7. Draw sparks
-  const sparkColor = parseInt(sparksCfg.ink.slice(1), 16);
+  const sparkColor = colour(sparksCfg.ink);
   const [ax, ay, aw, ah] = sparksCfg.area;
   const sparkHandles = [];
   for (let i = 0; i < sparksCfg.count; i++) {

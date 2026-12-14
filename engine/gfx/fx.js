@@ -1,6 +1,7 @@
 // gfx/fx.js: fades by the clock (part 1 of 2; overlay + flash in a later card).
 // Times fades with clock.after(0); draws only through draw's rect handle.
 import { FADE_MS } from '../config.js';
+import { colour } from '../core/colour.js';
 
 export function createFx(screen, draw, clock, extras) {
   const fadeRect = draw.rect('fade', 0, 0, screen.w, screen.h, 0x000000);
@@ -113,13 +114,13 @@ export function createFx(screen, draw, clock, extras) {
     const i = pick(f.strikes, random()), S = f.strikes[i], t0 = clock.now();
     last = { index: i, id: S.id === undefined ? null : S.id, at: t0 };
     thunder(S.sound, S.delay_ms || 0);
-    const colour = parseInt((f.light || '#ffffff').slice(1), 16), fade = f.fade || 0;
+    const light = colour(f.light || '#ffffff'), fade = f.fade || 0;
     const atSpot = typeof f.at === 'string';
     const whole = [0, 0, screen.w, screen.h];
     const areaNow = () => (atSpot && typeof mapArea === 'function' && mapArea()) || whole;
     const spotNow = () => { if (!atSpot || typeof flashAreas !== 'function') return null; const b = flashAreas(f); return (b && b[0]) || null; };
     const parts = [];   // {h, a: strength, from: 'area'|'spot', dx, dy}
-    const add = (from, base, x, y, w, h, a) => parts.push({ h: draw.rect('light', x, y, w, h, colour, 0), a, from, dx: x - base[0], dy: y - base[1] });
+    const add = (from, base, x, y, w, h, a) => parts.push({ h: draw.rect('light', x, y, w, h, light, 0), a, from, dx: x - base[0], dy: y - base[1] });
     const A = areaNow();
     add('area', A, A[0], A[1], A[2], A[3], S.room);
     const B = spotNow();
@@ -203,7 +204,7 @@ export function createFx(screen, draw, clock, extras) {
     }
     shown = { def, map: mapNow };
     if (def.tint) {
-      overlayHandle = draw.rect('light', 0, 0, screen.w, screen.h, parseInt(def.tint.slice(1), 16), def.alpha ?? 1);
+      overlayHandle = draw.rect('light', 0, 0, screen.w, screen.h, colour(def.tint), def.alpha ?? 1);
     }
     // lights (11 Dec, the author picked "deep night: the fire and the window carry the room" after "that does not look natural"):
     // a light map, as 2D games light a night scene (Phaser devlogs, Innkeep): the room is multiplied by a dark `ambient`, and each
@@ -218,7 +219,7 @@ export function createFx(screen, draw, clock, extras) {
     const moving = def.lights && (def.lights.lamp || (def.lights.list || []).some((l) => l.map));
     if (moving && extras && typeof extras.mapOrigin === 'function') {
       const L = def.lights, m = extras.mapSize ? extras.mapSize() : null;
-      const rgb = (c) => { const n = parseInt(c.slice(1), 16); return [n >> 16 & 255, n >> 8 & 255, n & 255]; };
+      const rgb = (c) => { const n = colour(c); return [n >> 16 & 255, n >> 8 & 255, n & 255]; };
       const bake = (w, h, lights) => {
         const px = new Float32Array(w * h * 3);
         for (const l of lights) {
@@ -238,7 +239,7 @@ export function createFx(screen, draw, clock, extras) {
       };
       const field = draw.lightfield('light', screen.w, screen.h);
       glowHandles.push(field);
-      const ambient = parseInt((L.ambient || '#000000').slice(1), 16);
+      const ambient = colour(L.ambient || '#000000');
       const mine = m ? (L.list || []).filter((l) => l.map === m.id && Array.isArray(l.px)) : [];
       let byMap = baked.get(def);
       if (!byMap) { byMap = new Map(); baked.set(def, byMap); }
@@ -263,7 +264,7 @@ export function createFx(screen, draw, clock, extras) {
         }
       })();
     } else if (def.lights && extras && typeof extras.flashAreas === 'function') {
-      const L = def.lights, W = screen.w, H = screen.h, rgb = (c) => { const n = parseInt(c.slice(1), 16); return [n >> 16 & 255, n >> 8 & 255, n & 255]; };
+      const L = def.lights, W = screen.w, H = screen.h, rgb = (c) => { const n = colour(c); return [n >> 16 & 255, n >> 8 & 255, n & 255]; };
       const amb = rgb(L.ambient || '#000000'), px = new Float32Array(W * H * 3);
       for (let i = 0; i < W * H; i++) { px[3 * i] = amb[0]; px[3 * i + 1] = amb[1]; px[3 * i + 2] = amb[2]; }
       const at = (id) => { const b = extras.flashAreas({ at: id, box: [0, 0, 1, 1] })[0]; return b ? [b[0], b[1]] : null; };

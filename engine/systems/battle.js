@@ -14,6 +14,7 @@ import { newFight, act, spoils, fightDice, turnAttacks } from '../core/battle-ru
 import { rangedIn } from '../core/arena-input.js';
 import { derive, grantXp, outfit } from '../core/hero.js';
 import { add, remove, addGold } from '../core/bag.js';
+import { colour } from '../core/colour.js';
 
 /**
  * The end of a fight, shared by the menu battle and the arena (design action-battle, step 959): Rowan's HP written back, the fight
@@ -195,7 +196,7 @@ export function createBattle(engine) {
     const cw = W / ridgeLen;
 
     function colorNum(c) {
-      return parseInt(c.slice(1), 16);
+      return colour(c);
     }
 
     // Sky top
@@ -214,7 +215,7 @@ export function createBattle(engine) {
 
     // --- The shadows ---
     const shadows = layouts.battle.shadows;
-    const shadowInk = parseInt(shadows.ink.slice(1), 16);
+    const shadowInk = colour(shadows.ink);
     for (let i = 0; i < shadows.hero.rows.length; i++) {
       const [x, w] = shadows.hero.rows[i];
       backdropHandles.push(engine.draw.rect('page', x, shadows.hero.y + i, w, 1, shadowInk, shadows.alpha));

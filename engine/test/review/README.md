@@ -109,6 +109,7 @@ place; a review test a card breaks is edited, never retired. Counts: 24 engine, 
 | `r105-touch-blur-sizes.mjs` | game | the real game on CinderKing's data, a finger as the main pointer (matchMedia), the mouse as the finger | engine audit G3: (a) a thumb on the pad's right through a window blur presses right again as it moves, and lifting lets go; (b) upright at 375x667, 375x548, 768x1024 and 768x884 the pad and the diamond sit under the picture, and a phone's pad is 43% of the width as before; no page errors. |
 | `r106-dead-pages-gone.mjs` | game | the real game on CinderKing's data | engine audit H1: engine.pages has no openItems or openShop, pages/items.js and pages/shop.js are not served, and a shop step with no mode fails with a clear error, the walk on top. |
 | `r107-hud-once.mjs` | game | the real game on CinderKing's data | engine audit H2: the menu, sheet, bag, Gear and journal each opened and closed with B show the HUD once on closing (through the walk's resumed), not twice; no page errors. |
+| `r108-one-colour-reader.mjs` | game | the real game on CinderKing's data | engine audit H3: core/colour.js colour() reads #rrggbb and numbers and throws "unknown colour" on 'red'; the sheet with its ground 'red' fails with that error instead of drawing in 0xed. |
 
 The helpers `_lib.mjs`, `_browser.mjs` (the cards' own test page), `_game.mjs` (the real game on CinderKing's data) and `_battle.mjs`
 (the battle stand-ins on the real data) are not tests.

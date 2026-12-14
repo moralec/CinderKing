@@ -12,6 +12,7 @@ import { outfit } from '../core/hero.js';
 import { remove } from '../core/bag.js';
 import { potionList } from './battle.js';
 import { rows as wrap } from '../core/textfit.js';
+import { colour } from '../core/colour.js';
 
 // Time is kept in sixtieths of a microsecond, so one step (1/60 s) is a whole 1 000 000 and frames of 1/60 s and 1/30 s are whole
 // numbers of steps (in whole microseconds a 1/30 s frame, 33 333, falls short of two steps). At most 4 steps run in one frame (a long
@@ -72,7 +73,7 @@ export function createArena(engine) {
   let quick = false;      // winNow (a test set-up) ended the fight: no reward show
   let prize = [];         // addendum D: the win's reward lines over Rowan: [{h, x, y}] handles with their places
 
-  const ink = (s) => parseInt(String(s).slice(1), 16);
+  const ink = (s) => colour(s);
   const ticks = (sec) => Math.max(1, Math.round(sec * 60));
   // Where the room is on the screen (design action-battle, addendum A): its top left at layouts.arena.at, drawn at
   // layouts.arena.zoom screen pixels a room pixel; left out, the screen's (0, 0) and 1, as before.
