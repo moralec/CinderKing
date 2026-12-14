@@ -75,6 +75,19 @@ export function createInput(config) {
     return stack.length > 0 ? stack[stack.length - 1] : null;
   }
 
+  // A new press from one source (key, pad or touch) of an action another source pressed under 30 ms ago is the same press seen
+  // twice (a launcher that maps the pad to keys and leaves the pad visible, Steam Input): dropped (engine audit G2, 14 Dec).
+  // Held repeats do not come through here.
+  const SAME_PRESS_MS = 30;
+  const lastPress = {};
+  function pressFrom(action, src) {
+    const t = typeof performance !== 'undefined' ? performance.now() : Date.now();
+    const l = lastPress[action];
+    lastPress[action] = { t, src };
+    if (l && l.src !== src && t - l.t < SAME_PRESS_MS) return;
+    press(action);
+  }
+
   /** press(action) — hand an action to the top mode's press. */
   function press(action) {
     if (!ACTIONS.includes(action)) {
@@ -106,7 +119,7 @@ export function createInput(config) {
       event.preventDefault();
       // Ignore browser's own auto-repeat.
       if (event.repeat) return;
-      press(action);
+      pressFrom(action, 'key');
       // Track key codes for down(action).
       if (!keyCodes[action]) keyCodes[action] = new Set();
       keyCodes[action].add(event.code);
@@ -186,7 +199,7 @@ export function createInput(config) {
         // A pad press is not a key to the browser, so it does not unlock sound the way a key does; whoever set `onPad` (main.js:
         // resume the audio) hears of each one (docs/designs/music: the handheld reads only the pad).
         if (typeof api.onPad === 'function') { try { api.onPad(); } catch (e) { /* never stops a press */ } }
-        press(action);
+        pressFrom(action, 'pad');
         padDown.add(action);
         // Track held direction for repeat (like arrow keys).
         if (!NO_REPEAT.has(action)) hold(action, now, 'pad');
@@ -234,7 +247,7 @@ export function createInput(config) {
     if (touchSet.has(action)) return;
     touchSet.add(action);
     if (typeof api.onPad === 'function') { try { api.onPad(); } catch (e) { /* never stops a press */ } }
-    press(action);
+    pressFrom(action, 'touch');
     if (!NO_REPEAT.has(action)) hold(action, performance.now(), 'touch');
   }
 
