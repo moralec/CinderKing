@@ -407,10 +407,7 @@ export async function openBook(engine, { shelf, text }) {
 
   function close() {
     destroyAll();
-    engine.input.pop(mode);
-    if (engine.input.top() && engine.input.top().name === 'walk' && engine.hud) {
-      engine.hud.show(true);
-    }
+    engine.input.pop(mode);   // its HUD comes back through the walk's resumed (engine audit H2)
     resolvePromise();
   }
 
@@ -482,8 +479,7 @@ export async function openCover(engine, { id }) {
     await engine.screen.loadImage('cover:' + id, cover.image);
   } catch (e) {
     pageGroup.destroy();
-    engine.input.pop(mode);
-    if (engine.input.top() && engine.input.top().name === 'walk' && engine.hud) engine.hud.show(true);
+    engine.input.pop(mode);   // its HUD comes back through the walk's resumed (engine audit H2)
     throw new Error(`cover "${id}": cannot load ${cover.image}: ${e && e.message}`);
   }
   coverGroup.add(engine.draw.image('page', 'cover:' + id, L.image[0], L.image[1]));
@@ -603,10 +599,7 @@ export async function openCover(engine, { id }) {
       if (engine.walk && engine.walk.placeSounds) engine.walk.placeSounds(); else audio.music(before);
     }
     pageGroup.destroy();
-    engine.input.pop(mode);
-    if (engine.input.top() && engine.input.top().name === 'walk' && engine.hud) {
-      engine.hud.show(true);
-    }
+    engine.input.pop(mode);   // its HUD comes back through the walk's resumed (engine audit H2)
     resolvePromise();
   }
 

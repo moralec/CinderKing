@@ -57,10 +57,7 @@ export async function openSheet(engine, opts = {}) {
         if (cursorG) cursorG.destroy();
         if (whatG) whatG.destroy();
         g.destroy();
-        engine.input.pop(mode);
-        if (engine.input.top() && engine.input.top().name === 'walk' && engine.hud) {
-          engine.hud.show(true);
-        }
+        engine.input.pop(mode);   // its HUD comes back through the walk's resumed (engine audit H2)
         _resolve();
       }
     },
@@ -89,8 +86,7 @@ export async function openSheet(engine, opts = {}) {
 
   const undo = (e) => {
     g.destroy();
-    engine.input.pop(mode);
-    if (engine.input.top() && engine.input.top().name === 'walk' && engine.hud) engine.hud.show(true);
+    engine.input.pop(mode);   // its HUD comes back through the walk's resumed (engine audit H2)
     throw e;
   };
   g.add(await portrait(engine, L.portrait, engine.content.cast.hero.id, 'calm').catch(undo));

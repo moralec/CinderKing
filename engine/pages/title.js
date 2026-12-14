@@ -71,10 +71,7 @@ export async function openCredits(engine, key = 'credits') {
     active = false;
     resolved = true;
     g.destroy();
-    engine.input.pop(mode);
-    if (engine.input.top() && engine.input.top().name === 'walk' && engine.hud) {
-      engine.hud.show(true);
-    }
+    engine.input.pop(mode);   // its HUD comes back through the walk's resumed (engine audit H2)
   }
 
   return new Promise((resolve) => {
@@ -225,10 +222,7 @@ export async function openTitle(engine) {
   function close() {
     running = false;
     g.destroy();
-    engine.input.pop(mode);
-    if (engine.input.top() && engine.input.top().name === 'walk' && engine.hud) {
-      engine.hud.show(true);
-    }
+    engine.input.pop(mode);   // its HUD comes back through the walk's resumed (engine audit H2)
   }
 
   let pickResolve;

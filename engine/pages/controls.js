@@ -82,8 +82,7 @@ export async function openControls(engine) {
     if (!open) return;
     open = false;
     g.destroy();
-    engine.input.pop(mode);
-    if (engine.input.top() && engine.input.top().name === 'walk' && engine.hud) engine.hud.show(true);
+    engine.input.pop(mode);   // its HUD comes back through the walk's resumed (engine audit H2)
     resolveClosed();
   }
 

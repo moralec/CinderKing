@@ -825,10 +825,16 @@ Review tests are numbered from r60 up, in round order. Use the next free number.
       left as it is: its shop helper is its own and its ui.shop tests are waiting. Review test r106 **failed on the old code**
       (openItems and openShop present, both files served, a modeless shop step left the old shop open), **passes**; r29, r31,
       r33, r45, r86 pass; data-check good; shots identical but the known noise; suite ui+story+balance+engine+data 35 pass.
-- [ ] **H2 The HUD rebuilt once on close.** input.js pop() (~60-61) already shows the HUD through the walk mode's resumed
+- [x] **H2 The HUD rebuilt once on close.** input.js pop() (~60-61) already shows the HUD through the walk mode's resumed
       (walk.js ~583); 19 page-side copies of `if (engine.input.top() && engine.input.top().name === 'walk' && engine.hud)
       engine.hud.show(true)` rebuild it again (menu.js ~93-96, sheet.js ~60-63, itemscreen.js ~157-158, reader.js ~371-374...).
       Remove them where resumed covers it (check vista and anything not over the walk).
+      *Done 14 Dec (the H2 commit after 9a535f5).* Removed the 15 copies that came straight after an unconditional
+      input.pop(mode) (title 2, menu 3, controls, sheet 2, itemscreen, gear, worldmap, itemcard, reader 3). Kept: main.js's two
+      (no pop before them), battle.js finish (no pop of its own), vista.js (shown only if it was shown before), and reader.js's
+      catch that pops only if its mode is on top. Review test r107 **failed on the old code** (the HUD shown 2 times on closing
+      each of menu, sheet, bag, Gear, journal), **passes** (once); r28, r29, r31, r39, r45, r46, r56, r86, r87, r89, r102 pass;
+      data-check good; shots identical but the known noise; suite ui+story+balance+engine+data 35 pass.
 - [ ] **H3 One colour reader.** ~35 bare `parseInt(x.slice(1), 16)` (gear.js ~17, itemscreen.js ~16, controls.js ~13, worldmap.js
       ~19, reader.js ~395, gains.js ~23, arena.js ~122, emote.js ~13, hint.js ~5, fx.js ~116/196/211/252...) beside
       pages/parts.js hexToNum (~428), which validates ('red' was once read as 0xed). One exported helper everywhere.

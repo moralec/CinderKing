@@ -88,10 +88,7 @@ export async function openMenu(engine) {
           case 'start':
             // Close the menu.
             currentGroup.destroy();
-            engine.input.pop(mode);
-            if (engine.input.top() && engine.input.top().name === 'walk' && engine.hud) {
-              engine.hud.show(true);
-            }
+            engine.input.pop(mode);   // its HUD comes back through the walk's resumed (engine audit H2)
             resolve(undefined);
             break;
         }
@@ -289,10 +286,7 @@ export async function openJournal(engine) {
         }
       } else if (action === 'a' || action === 'b') {
         currentGroup.destroy();
-        engine.input.pop(mode);
-        if (engine.input.top() && engine.input.top().name === 'walk' && engine.hud) {
-          engine.hud.show(true);
-        }
+        engine.input.pop(mode);   // its HUD comes back through the walk's resumed (engine audit H2)
         resolve(undefined);
       }
     },
@@ -340,10 +334,7 @@ export async function openSave(engine, args) {
   await engine.talk.say([{ text: ok ? texts.saved : texts.save.failed }], null, null, ok ? { auto: autoMs } : {});
 
   // 5. Close: pop the mode, show HUD if walk is back on top.
-  engine.input.pop(mode);
-  if (engine.input.top() && engine.input.top().name === 'walk' && engine.hud) {
-    engine.hud.show(true);
-  }
+  engine.input.pop(mode);   // its HUD comes back through the walk's resumed (engine audit H2)
 
   return ok;
 }

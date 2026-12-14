@@ -178,8 +178,7 @@ export async function openItemScreen(engine, spec) {
     shut = true;
     drawId++;
     g.destroy();
-    engine.input.pop(mode);
-    if (engine.input.top() && engine.input.top().name === 'walk' && engine.hud) engine.hud.show(true);
+    engine.input.pop(mode);   // its HUD comes back through the walk's resumed (engine audit H2)
     done();
   }
 

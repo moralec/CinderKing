@@ -185,10 +185,7 @@ export async function openItemCard(engine, { id, ctx = 'bag', price, pack = 1 })
   function close() {
     if (storyGroup) storyGroup.destroy();
     g.destroy();
-    engine.input.pop(mode);
-    if (engine.input.top() && engine.input.top().name === 'walk' && engine.hud) {
-      engine.hud.show(true);
-    }
+    engine.input.pop(mode);   // its HUD comes back through the walk's resumed (engine audit H2)
   }
 
   return new Promise((resolve) => {
