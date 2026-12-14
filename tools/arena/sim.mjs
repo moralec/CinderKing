@@ -25,6 +25,9 @@ const rules = content.srd.rules, mons = content.srd.monsters.monsters;
 for (const pair of (arg('--as', '') || '').split(',').filter(Boolean)) {
   const [id, src] = pair.split('='), m = mons.find((x) => x.id === id), s = mons.find((x) => x.id === src);
   if (!m || !s) throw new Error('--as: unknown monster in ' + pair);
+  // the other's block whole: a field the other has not got (the Wight's multiattack) is dropped, not kept (14 Dec: C6's page measured
+  // the Specter, the Ghast and the Ghoul with the Wight's two attacks a turn)
+  for (const k of Object.keys(m)) if (k !== 'ours') delete m[k];
   Object.assign(m, JSON.parse(JSON.stringify({ ...s, id, name: m.name })));
 }
 const meet = new Set(), bosses = new Set();

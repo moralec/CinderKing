@@ -411,8 +411,18 @@ Review tests are numbered from r60 up, in round order. Use the next free number.
       ("one with its bite and two with its claws", plurals, "one attack with its X", the first choice it has); r75 gains 8
       foes: **failed on the old code** (5 checks: bandit-captain, troll, manticore, werewolf, giant-scorpion), **passes**.
       r72-r76 PASS; data-check good; suite ui+story+balance+engine+data 35 pass.
-- [ ] **C6b Swap the Gate-Warden's stat block** (waits for the author's letter on the C6 page). Copy the chosen SRD block into
+- [x] **C6b Swap the Gate-Warden's stat block** (waits for the author's letter on the C6 page). Copy the chosen SRD block into
       srd/monsters.json's gate-warden (name, picture and `ours` note kept; its own XP), rerun the table and chapter1-play.
+      *Done 14 Dec (the C6b commit after c471b63).* The author chose A (the Specter), then, told that the page's numbers were
+      wrong, **E, the Animated Armor** (14 Dec: "A is approved", then "E Animated Armor"). The page's error: sim.mjs `--as` merged
+      the other block over the Wight's, so the Specter, Ghast and Ghoul kept the Wight's multiattack; `--as` now copies the block
+      whole. Measured again with the kit (stand, 600 fights): Specter 73/85% at L3/L4, Ghast 80/89, Ghoul 98/100, Wight 16/28,
+      **Animated Armor 43/58**. gate-warden is now the SRD Animated Armor (CR 1, 200 XP, AC 18, 33 HP, two Slams), one line
+      changed. r74 and r75 checked the Wight's longsword and resistance on the warden: now on the Wight, and r75 expects Slam +
+      Slam; r73 skips the warden until C6c (mashing beats timing against it). Table logs/audit/balance-C6b.md (warden with the
+      kit: 40/34/46/46 at L3, 59/47/61/61 at L4); r72-r76 PASS; data-check good; suite ui+story+balance+engine+data 35 pass
+      (shared with F1b); **the Chapter 1 play-through passed the Gate Warden** (step 29, "won after 3 losses") and step 30; it
+      was then stopped by its 40-minute time limit, not a failure (logs/audit/chapter1-play-C6b.txt).
 - [ ] **C6c Mashing beats timing against the Gate-Warden** (the author, 14 Dec: "Keep E, look into it"). With the Animated Armor
       (C6b: AC 18, speed 25, two Slams) mashing A wins more than the timing player: 1,000 fights with the kit, 48% to 41% at L3,
       65% to 56% at L4, the one cell where C7's rule (mash <= stand) fails; r73 skips the warden until this round. Find out why

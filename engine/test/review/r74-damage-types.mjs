@@ -15,7 +15,7 @@ const { loadContent } = await imp('core/content.js'), { newState } = await imp('
 const inp = await imp('core/arena-input.js');
 const content = await loadContent(async (p) => JSON.parse(fs.readFileSync(path.join(ROOT, 'cinderking', p), 'utf8')));
 const mon = (id) => content.srd.monsters.monsters.find((m) => m.id === id);
-const dead = mon('thornreach-dead'), shade = mon('ash-shade'), warden = mon('gate-warden');
+const dead = mon('thornreach-dead'), shade = mon('ash-shade'), warden = mon('wight');   // C6b (14 Dec): the Gate-Warden is now the Animated Armor; the Wight keeps the silvered rule
 
 // the factor, case by case
 const f = R.damageFactor || (() => NaN);
@@ -29,7 +29,7 @@ const cases = [
   [shade, 'necrotic', false, 0, 'the Ash Shade is immune to necrotic'],
   [shade, 'radiant', false, 2, 'the Ash Shade is vulnerable to radiant'],
   [shade, 'fire', true, 0.5, 'the Ash Shade resists fire, magic or not'],
-  [warden, 'slashing', false, 0.5, "the Gate-Warden resists slashing from a nonmagical weapon (not silvered)"],
+  [warden, 'slashing', false, 0.5, "the Wight resists slashing from a nonmagical weapon (not silvered)"],
   [mon('giant-rat'), 'slashing', false, 1, 'a giant rat has no traits'],
 ];
 for (const [m, type, magical, want, what] of cases) { const got = f(m, type, magical); must(got === want, what + ' (x' + got + ', want x' + want + ')'); }

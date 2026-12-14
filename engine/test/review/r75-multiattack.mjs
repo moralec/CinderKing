@@ -18,13 +18,13 @@ const content = await loadContent(async (p) => JSON.parse(fs.readFileSync(path.j
 const mon = (id) => content.srd.monsters.monsters.find((m) => m.id === id);
 const ranged = (name) => { const it = content.items[String(name).toLowerCase().replace(/\s+/g, '-')]; return !!(it && /ranged/.test(it.category || '')); };
 
-for (const id of ['wight', 'gate-warden']) {
+for (const id of ['wight']) {   // C6b (14 Dec): the Gate-Warden is now the Animated Armor (two slams)
   const ls = (mon(id).attacks || []).find((x) => x.name === 'Longsword');
   must(ls && ls.bonus === 4 && ls.damage === '1d8+2' && ls.type === 'slashing', id + ' has the SRD Longsword (+4, 1d8+2 slashing)');
 }
 must(typeof R.turnAttacks === 'function', 'battle-rules exports turnAttacks');
 const names = (id) => (typeof R.turnAttacks === 'function' ? R.turnAttacks(mon(id), ranged) : []).map((x) => x.name).join(' + ');
-const want = { 'gate-warden': 'Life Drain + Longsword', wight: 'Life Drain + Longsword', gravecaller: 'Bell-hammer + Bell-hammer',
+const want = { 'gate-warden': 'Slam + Slam', wight: 'Life Drain + Longsword', gravecaller: 'Bell-hammer + Bell-hammer',
   'thornreach-dead': 'Shortsword', wolf: 'Bite', 'cult-fanatic': 'Dagger + Dagger',
   // C6 (13 Dec): the lists "one with its X and one with its Y", plural names, "one attack with its X", the first choice it can make
   gargoyle: 'Bite + Claws', harpy: 'Claws + Club', 'bandit-captain': 'Scimitar + Scimitar + Dagger', troll: 'Bite + Claw + Claw',
@@ -43,7 +43,7 @@ for (let i = 0; i < 60 * 40 && rolls.length < 4 && !a.over; i++) {
 must(rolls.length >= 2, 'the Gate-Warden rolls in the arena (' + rolls.length + ')');
 must(rolls.length >= 2 && rolls[1].i - rolls[0].i >= input.hold - 1 && rolls[1].i - rolls[0].i <= (input.hold || 19) + (input.settle || 0) + 2,
   'its second attack rolls right after the first one\'s hold (' + (rolls[1] && rolls[1].i - rolls[0].i) + ' steps)');
-must(rolls.length >= 2 && rolls[0].attack === 'Life Drain' && rolls[1].attack === 'Longsword', 'Life Drain, then the Longsword (' + rolls.map((r) => r.attack).join(', ') + ')');
+must(rolls.length >= 2 && rolls[0].attack === 'Slam' && rolls[1].attack === 'Slam', 'Slam, then Slam (the Animated Armor, C6b) (' + rolls.map((r) => r.attack).join(', ') + ')');
 
 // the menu battle: the Gravecaller answers with two hammers a round
 const fight = R.newFight({ hp: 500, maxHp: 500, ac: d.ac, attack: d.attack, damage: d.damage }, mon('gravecaller'), makeRng(5), { turn: typeof R.turnAttacks === 'function' ? R.turnAttacks(mon('gravecaller'), ranged) : undefined });
