@@ -530,6 +530,9 @@ Review tests are numbered from r60 up, in round order. Use the next free number.
       title → 62 / 1500 ms; dev 135 / 4969 → 130 / 2881 (the five animal sheets now come after the title). Test r84: **failed on
       the old code** (4 checks), **passes**. r50 (the animals, real game) PASS; shots identical but the fight-tray's known 16008
       px; suite ui+story+balance+engine+data 35 pass.
+      **End of batch D (14 Dec, on b9495ec):** full fast suite **72 pass**, 0 fail (logs/audit/suite-D.txt, 1213 s, the
+      baseline); chapter1-play (logs/audit/chapter1-play-D.txt): steps 1-28 ok, **failed at step 29, the Gate Warden** ("lost four
+      times"), as at the end of batch C: it waits for C6b, the author's letter for the warden.
 
 ## Batch E: screens that can stick
 
