@@ -435,3 +435,53 @@ export function textBlock(engine, rect, heading, text, opts) {
 // read as 0xed and a missing colour as black, with no word.
 // the one colour reader (core/colour.js, engine audit H3)
 const hexToNum = colour;
+
+// ---- the page kit (engine audit H4, 14 Dec): what the item screen and Gear both drew, written once ----
+
+/**
+ * ring(engine, into, x, y, w, h, ink, t) — the cursor's ring round a box: four rects of thickness t, one pixel clear of it,
+ * added to the group `into`. ink is a #rrggbb or a number.
+ */
+export function ring(engine, into, x, y, w, h, ink, t) {
+  const k = colour(ink);
+  for (const r of [[x - t - 1, y - t - 1, w + 2 * t + 2, t], [x - t - 1, y + h + 1, w + 2 * t + 2, t], [x - t - 1, y - 1, t, h + 2], [x + w + 1, y - 1, t, h + 2]]) {
+    into.add(engine.draw.rect('page', r[0], r[1], r[2], r[3], k, 1));
+  }
+}
+
+/**
+ * slotBox(engine, x, y, w, h, full, L) — one slot of a grid: L.slot_fill and L.slot_edge when it holds a thing, else
+ * L.empty_fill and L.empty_edge. Returns the box's handle.
+ */
+export function slotBox(engine, x, y, w, h, full, L) {
+  return engine.draw.box('page', x, y, w, h, { fill: colour(full ? L.slot_fill : L.empty_fill), edge: colour(full ? L.slot_edge : L.empty_edge), alpha: 1, radius: 0 });
+}
+
+/**
+ * choicesBox(engine, into, B, choosing) — the box of choices anchored at B.right, B.bottom (pad_x, pad_top, pad_bottom, row),
+ * one row an option, the cursor on choosing.at; an option with grey: true in the soft ink. Added to the group `into`.
+ */
+export function choicesBox(engine, into, B, choosing) {
+  const P = engine.content.layouts.parts;
+  const wide = Math.max(...choosing.opts.map((o) => o.text.length)) + 1;
+  const w = B.pad_x * 2 + wide * 8, h = B.pad_top + choosing.opts.length * B.row + B.pad_bottom;
+  const x = B.right - w, y = B.bottom - h;
+  into.add(panel(engine, [x, y, w, h], { style: P.card }));
+  choosing.opts.forEach((o, k) => {
+    const ink = o.grey ? P.soft : undefined;
+    into.add(label(engine, [x + B.pad_x, y + B.pad_top + k * B.row], (k === choosing.at ? P.cursor : P.blank) + o.text, ink ? { ink } : undefined));
+  });
+}
+
+/**
+ * choiceKey(choosing, action) — a key in the box of choices: up and down move the cursor ('moved'), B closes it ('closed'),
+ * A returns the option picked ({pick}); any other key does nothing (null).
+ */
+export function choiceKey(choosing, action) {
+  const n = choosing.opts.length;
+  if (action === 'up') { choosing.at = Math.max(0, choosing.at - 1); return 'moved'; }
+  if (action === 'down') { choosing.at = Math.min(n - 1, choosing.at + 1); return 'moved'; }
+  if (action === 'b') return 'closed';
+  if (action === 'a') return { pick: choosing.opts[choosing.at] };
+  return null;
+}

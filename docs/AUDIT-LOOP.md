@@ -851,6 +851,11 @@ Review tests are numbered from r60 up, in round order. Use the next free number.
       the frame (ground, panel, strip, title) is drawn 4 times (itemscreen ~43-46, gear ~40-43, sheet ~75-80, reader ~46-49);
       fill/tpl 7 times; wrap 3 times. Add frame(), slotGrid(), choices(), fill and wrap to parts.js; optionally an openPage helper
       owning push, hide HUD, close. Split in two rounds if large.
+      *H4a done 14 Dec (the H4a commit after b24a18a).* pages/parts.js gains ring, slotBox, choicesBox and choiceKey; the item
+      screen and Gear use them instead of their own ring, slot boxes (the button too), box of choices and its keys. Review test
+      r109 **failed on the old code** (11 checks), **passes**; r31, r45, r56, r88, r102 pass; the bag, the bag with its box of
+      choices and Gear after arrow presses pixel-identical to before; data-check good; shots identical but the known noise; suite
+      ui+story+balance+engine+data 35 pass. *H4b open:* the frame, fill/tpl, wrap, look and grid move.
 - [ ] **H5 Dead code.** talk.js drawPage ~164-175 (bracketState computed then overwritten), rowXForIndex ~129-133 (same value in
       all branches), unused offset/pos/faceW, `seg.length * 8` (~185/193/204: measure instead); parts.js textBlock ~327-384 if
       unused; parts.bar fill width computed twice (~82-103); fx.js/draw.js duplicated light baking; fx.js stale header ("part 1 of

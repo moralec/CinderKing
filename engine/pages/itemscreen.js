@@ -10,7 +10,7 @@
 // cursor starts, then the action; the arrows move, A picks, B closes the box. A thing with no action: A looks (the item card,
 // look-only: step 880). The button (TAKE ALL) has one choice: A does it. An action with `ask` still asks in the strip, without keys.
 // Named exports only. Draws only through the engine object. Pure engine code.
-import { group, panel, label, icon } from './parts.js';
+import { group, panel, label, icon, ring as ringAt, slotBox, choicesBox, choiceKey } from './parts.js';
 import { openItemCard } from './itemcard.js';
 import { colour } from '../core/colour.js';
 
@@ -76,12 +76,7 @@ export async function openItemScreen(engine, spec) {
   const cellAt = (k) => [L.grid[0] + (k % cols) * L.pitch, L.grid[1] + Math.floor(k / cols) * L.pitch];
   const buttonRect = () => [L.grid[0], L.grid[1] + rows * L.pitch - (L.pitch - L.slot) + L.button_gap, cols * L.pitch - (L.pitch - L.slot), L.button_h];
 
-  function ring(x, y, w, h) {
-    const k = hex(L.cursor_ink), t = L.ring;
-    for (const r of [[x - t - 1, y - t - 1, w + 2 * t + 2, t], [x - t - 1, y + h + 1, w + 2 * t + 2, t], [x - t - 1, y - 1, t, h + 2], [x + w + 1, y - 1, t, h + 2]]) {
-      curs.add(engine.draw.rect('page', r[0], r[1], r[2], r[3], k, 1));
-    }
-  }
+  const ring = (x, y, w, h) => ringAt(engine, curs, x, y, w, h, L.cursor_ink, L.ring);
 
   function load() {
     things = call(spec.things);
@@ -117,7 +112,7 @@ export async function openItemScreen(engine, spec) {
       for (let k = 0; k < per; k++) {
         const t = things[top * cols + k];
         const [x, y] = cellAt(k);
-        dyn.add(engine.draw.box('page', x, y, L.slot, L.slot, { fill: hex(t ? L.slot_fill : L.empty_fill), edge: hex(t ? L.slot_edge : L.empty_edge), alpha: 1, radius: 0 }));
+        dyn.add(slotBox(engine, x, y, L.slot, L.slot, !!t, L));
         if (!t) continue;
         if (t.count > 1) dyn.add(label(engine, [x + L.slot - 1, y + L.slot - 9], String(t.count), { right: true }));
         if (t.icon) icon(engine, [x + L.icon_d, y + L.icon_d], t.icon).then((h) => { if (id === drawId && !busy && !shut) pics.add(h); else { h.destroy(); if (id === drawId) gridKey = null; } }).catch(() => {});
@@ -126,7 +121,7 @@ export async function openItemScreen(engine, spec) {
       if ((top + rows) * cols < things.length) dyn.add(label(engine, L.more_down, P.more_down));
       if (spec.button) {
         const [x, y, w, h] = buttonRect();
-        dyn.add(engine.draw.box('page', x, y, w, h, { fill: hex(L.slot_fill), edge: hex(L.slot_edge), alpha: 1, radius: 0 }));
+        dyn.add(slotBox(engine, x, y, w, h, true, L));
         dyn.add(label(engine, [x + Math.floor((w - engine.text.width(spec.button.label)) / 2), y + L.button_dy], spec.button.label));
       }
     }
@@ -148,17 +143,7 @@ export async function openItemScreen(engine, spec) {
   }
 
   // the box of choices, anchored at the panel's bottom right corner whatever thing it is for
-  function drawChoices() {
-    const B = L.choices;
-    const wide = Math.max(...choosing.opts.map((o) => o.text.length)) + 1;
-    const w = B.pad_x * 2 + wide * 8, h = B.pad_top + choosing.opts.length * B.row + B.pad_bottom;
-    const x = B.right - w, y = B.bottom - h;
-    curs.add(panel(engine, [x, y, w, h], { style: P.card }));
-    choosing.opts.forEach((o, k) => {
-      const ink = o.grey ? P.soft : undefined;
-      curs.add(label(engine, [x + B.pad_x, y + B.pad_top + k * B.row], (k === choosing.at ? P.cursor : P.blank) + o.text, ink ? { ink } : undefined));
-    });
-  }
+  const drawChoices = () => choicesBox(engine, curs, L.choices, choosing);
 
   const cap = (v) => (v ? v[0].toUpperCase() + v.slice(1) : v);
 
@@ -227,15 +212,10 @@ export async function openItemScreen(engine, spec) {
     }
     // the box of choices: up and down move, A picks, B closes it; nothing else
     if (choosing) {
-      const n = choosing.opts.length;
-      if (action === 'up') { choosing.at = Math.max(0, choosing.at - 1); draw(); }
-      else if (action === 'down') { choosing.at = Math.min(n - 1, choosing.at + 1); draw(); }
-      else if (action === 'b') { choosing = null; draw(); }
-      else if (action === 'a') {
-        const pick = choosing.opts[choosing.at];
-        choosing = null;
-        if (pick.look) look(things[cur]); else act(pick.o);
-      }
+      const r = choiceKey(choosing, action);
+      if (r === 'moved') draw();
+      else if (r === 'closed') { choosing = null; draw(); }
+      else if (r) { choosing = null; if (r.pick.look) look(things[cur]); else act(r.pick.o); }
       return;
     }
     if (action === 'b') { finish(); return; }

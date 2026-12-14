@@ -8,7 +8,7 @@
 // place (a free ring finger first; what was worn goes back into the bag) and the cursor lands on that place. B in the grid returns to
 // the places.
 // Named exports only. Draws only through the engine object. Pure engine code.
-import { group, panel, label, icon, sprite } from './parts.js';
+import { group, panel, label, icon, sprite, ring as ringAt, slotBox, choicesBox, choiceKey } from './parts.js';
 import { openItemCard } from './itemcard.js';
 import { wear, takeOff } from '../core/bag.js';
 import { derive, outfit } from '../core/hero.js';
@@ -78,15 +78,10 @@ export async function openGear(engine) {
     return all.find((j) => !wornIn(places[j])) ?? all[0];
   }
 
-  function ring(x, y, w, h, inkName = L.cursor_ink) {
-    const ink = hex(inkName), t = L.ring;
-    for (const r of [[x - t - 1, y - t - 1, w + 2 * t + 2, t], [x - t - 1, y + h + 1, w + 2 * t + 2, t], [x - t - 1, y - 1, t, h + 2], [x + w + 1, y - 1, t, h + 2]]) {
-      curs.add(engine.draw.rect('page', r[0], r[1], r[2], r[3], ink, 1));
-    }
-  }
+  const ring = (x, y, w, h, inkName = L.cursor_ink) => ringAt(engine, curs, x, y, w, h, inkName, L.ring);
 
   function slot(x, y, id, id0) {
-    dyn.add(engine.draw.box('page', x, y, L.slot, L.slot, { fill: hex(id ? L.slot_fill : L.empty_fill), edge: hex(id ? L.slot_edge : L.empty_edge), alpha: 1, radius: 0 }));
+    dyn.add(slotBox(engine, x, y, L.slot, L.slot, !!id, L));
     if (id) {
       const f = facts(id, S, C);
       if (f.icon) icon(engine, [x + L.icon_d, y + L.icon_d], f.icon).then((h) => { if (id0 === drawId && !busy && !shut) pics.add(h); else { h.destroy(); if (id0 === drawId) gridKey = null; } }).catch(() => {});
@@ -167,14 +162,7 @@ export async function openGear(engine) {
   }
 
   // the box of choices, anchored at the panel's bottom right corner (layouts.gear.choices), as on the item screen
-  function drawChoices() {
-    const B = L.choices;
-    const wide = Math.max(...choosing.opts.map((o) => o.text.length)) + 1;
-    const w = B.pad_x * 2 + wide * 8, h = B.pad_top + choosing.opts.length * B.row + B.pad_bottom;
-    const x = B.right - w, y = B.bottom - h;
-    curs.add(panel(engine, [x, y, w, h], { style: P.card }));
-    choosing.opts.forEach((o, j) => curs.add(label(engine, [x + B.pad_x, y + B.pad_top + j * B.row], (j === choosing.at ? P.cursor : P.blank) + o.text)));
-  }
+  const drawChoices = () => choicesBox(engine, curs, L.choices, choosing);
 
   function finish() {
     if (shut) return;
@@ -261,11 +249,10 @@ export async function openGear(engine) {
   function press(action) {
     if (busy || shut) return;
     if (choosing) {
-      const n = choosing.opts.length;
-      if (action === 'up') { choosing.at = Math.max(0, choosing.at - 1); draw(); }
-      else if (action === 'down') { choosing.at = Math.min(n - 1, choosing.at + 1); draw(); }
-      else if (action === 'b') { choosing = null; draw(); }
-      else if (action === 'a') { const o = choosing.opts[choosing.at]; choosing = null; o.run(); if (!busy && !shut) draw(); }
+      const r = choiceKey(choosing, action);
+      if (r === 'moved') draw();
+      else if (r === 'closed') { choosing = null; draw(); }
+      else if (r) { choosing = null; r.pick.run(); if (!busy && !shut) draw(); }
       return;
     }
     if (action === 'b') {
