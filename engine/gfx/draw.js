@@ -27,9 +27,39 @@ export function createDraw(screen) {
   // part leaves it, so the list does not grow for the whole session (DESIGN 7.5).
   const items = [];
 
+  // A rounded box is drawn once into a texture of its own size, shared by every box with the same size, radius and colours, and
+  // shown as a picture (engine audit F2, 14 Dec): Phaser 3.90 builds a rounded shape's arcs again on every frame it is drawn
+  // (some 800 points and an earcut a box), and the two HUD panels, the talk box and every page panel are rounded. The texture is
+  // drawn by the same renderer from the same shape, so the pixels are the same. It goes when the last box using it goes.
+  const baked = new Map();   // key -> {n}
+  function bakeKey(item) { return `__box:${item.w}x${item.h}:r${item.radius}:${item.fill}:${item.edge}`; }
+  function bake(item) {
+    const key = bakeKey(item), scene = screen.scene;
+    const had = baked.get(key);
+    if (had && scene.textures.exists(key)) { had.n++; return key; }
+    const g = scene.make.graphics({}, false);
+    shape(g, {...item, x: 0, y: 0});
+    // even sizes: Phaser makes an odd-sized dynamic texture a pixel bigger and stretches what is drawn into it (a 97 px box came out
+    // 98); the box is drawn into the corner of an even texture and only its own w x h is shown (the crop in box())
+    const dt = scene.textures.addDynamicTexture(key, item.w + (item.w & 1), item.h + (item.h & 1));
+    dt.draw(g, 0, 0);
+    g.destroy();
+    baked.set(key, {n: 1});
+    return key;
+  }
+  function unbake(key) {
+    const b = baked.get(key);
+    if (!b || --b.n > 0) return;
+    baked.delete(key);
+    if (screen.scene.textures.exists(key)) screen.scene.textures.remove(key);
+  }
+  const rounded = (item) => item.kind === 'box' && item.radius > 0 && item.w > 0 && item.h > 0
+    && !!(screen.scene.textures && screen.scene.textures.addDynamicTexture);
+
   // Draw a rect or a box into its graphics object from the item's numbers.
   function paint(item) {
     const g = item.g;
+    if (item.baked) { g.setPosition(item.x, item.y); g.setAlpha(item.alpha); return; }
     g.clear();
     g.setAlpha(item.alpha);   // the alpha is applied once, here, never also in fillStyle (that would square it)
     if (item.kind === 'rect') {
@@ -37,6 +67,11 @@ export function createDraw(screen) {
       g.fillRect(item.x, item.y, item.w, item.h);
       return;
     }
+    shape(g, item);
+  }
+
+  // A box's shape into a graphics object at the item's x, y.
+  function shape(g, item) {
     // A box: a 1 px line along the middle of the outer ring of pixels (the half-pixel inset), so the edge covers exactly that ring
     // in both renderers; the fill starts inside it so the two never overlap (an overlap would show through a see-through panel).
     const {x, y, w, h, radius} = item;
@@ -68,6 +103,7 @@ export function createDraw(screen) {
         if (item.dead) return;
         item.dead = true;
         item.g.destroy();
+        if (item.baked) unbake(item.baked);
         items.splice(items.indexOf(item), 1);
       },
     };
@@ -92,7 +128,12 @@ export function createDraw(screen) {
     const item = {kind: 'box', id: null, layer, x, y, w, h, fill: colourOf(s.fill ?? 0x101830, 'fill'),
       edge: colourOf(s.edge ?? 0xffffff, 'edge'), alpha: alphaOf(s.alpha), radius: s.radius ?? 0,
       shown: true, dead: false, depth: undefined};
-    item.g = screen.scene.add.graphics();
+    if (rounded(item)) {
+      item.baked = bake(item);
+      item.g = screen.scene.add.image(x, y, item.baked);
+      item.g.setOrigin(0, 0);
+      item.g.setCrop(0, 0, item.w, item.h);
+    } else item.g = screen.scene.add.graphics();
     paint(item);
     return add(lay, item);
   }

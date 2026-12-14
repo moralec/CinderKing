@@ -652,11 +652,18 @@ Review tests are numbered from r60 up, in round order. Use the next free number.
       busy (walk.js `_busyN`). *Done 14 Dec (the busy-fix commit after 738bc93).* Review test r91 **failed on the old code**,
       **passes**; r17, r19, r21, r22, r38, r53, r59, r64 pass; the suite ui+story+balance+engine+data 35 pass (shared with C6b);
       the Chapter 1 play-through got past the Gate Warden for the first time (C6b).
-- [ ] **F2 Rounded boxes drawn once (high).** gfx/draw.js ~44, ~47 fillRoundedRect/strokeRoundedRect: Phaser 3.90 rebuilds the
+- [x] **F2 Rounded boxes drawn once (high).** gfx/draw.js ~44, ~47 fillRoundedRect/strokeRoundedRect: Phaser 3.90 rebuilds the
       arcs every frame (about 800 points, an earcut of ~400 vertices per box), and the two HUD panels are always on screen, plus
       talk boxes and every page panel. Draw the 3-4 px corners from fillRect runs (a pixel staircase) or bake each distinct box to
       a texture once. Must be pixel-identical (or explained): screenshots of HUD, talk box, Start menu, item screen, sheet, fight.
       drawn() output for tests unchanged. Probe (ii) before/after.
+      *Done 14 Dec (the F2 commit after 1d6257e).* draw.js: a box with a radius is drawn once into a dynamic texture shared by
+      every box of its size, radius and colours (counted; removed with the last), and shown as an image at the box's place and
+      alpha; boxes without a radius stay graphics. Phaser makes an odd-sized dynamic texture a pixel bigger and stretches into
+      it (the Start menu's 97 px box came out 98): the texture is even-sized and the image cropped to w x h. drawn() unchanged.
+      Review test r93 **failed on the old code** (Graphics, no textures), **passes**; r28, r88, r90 pass; shots identical but
+      the known noise (fight-tray 16008, start-menu 72); probe (ii) step brindlemere 1.68 -> 0.33 ms, catacombs 1.19 -> 0.31 ms
+      (logs/audit/probe-F2-before.json, -after.json); suite ui+story+balance+engine+data 35 pass.
 - [ ] **F3 Sort the layer once a frame.** draw.js ~63 `depth(n) { item.depth = n; sortLayer(lay); }` sorts the whole layer on
       every call; actors.repositionAll (~86-98) calls it for every person and thing each frame of a step, animals.draw (~25) for
       every animal every frame. Return when unchanged; else mark dirty and sort once per frame.

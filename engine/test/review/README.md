@@ -94,6 +94,7 @@ place; a review test a card breaks is edited, never retired. Counts: 24 engine, 
 | `r90-darkness-kept.mjs` | game | the real game on CinderKing's data | engine audit F1: the crypt's moving light is built once and kept when set again on the same map, built again on another map; a room's still light kept; the storm's rain kept when set again, set up again after no light; no page errors. |
 | `r91-busy-race.mjs` | game | the real game on CinderKing's data | a fix to engine audit B1 (found 14 Dec while measuring F2): a travel that starts during a step and ends after it no longer leaves the walk busy for good; Rowan walks again; B1's hold through a script still kept. |
 | `r92-step-start.mjs` | game | the real game on CinderKing's data | the author's "position jumping" (14 Dec, playing the handheld): a step sets its offset with its new cell, so a person reads where they stand as the step starts, not a cell ahead; they still end a cell on. |
+| `r93-boxes-baked.mjs` | game | the real game on CinderKing's data | engine audit F2: the walk's rounded boxes are pictures from a texture, not shapes built every frame; drawn() lists boxes as before; two boxes alike share one texture, kept while one is left and gone with the last; no page errors. |
 
 The helpers `_lib.mjs`, `_browser.mjs` (the cards' own test page), `_game.mjs` (the real game on CinderKing's data) and `_battle.mjs`
 (the battle stand-ins on the real data) are not tests.
