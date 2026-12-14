@@ -111,6 +111,7 @@ place; a review test a card breaks is edited, never retired. Counts: 24 engine, 
 | `r107-hud-once.mjs` | game | the real game on CinderKing's data | engine audit H2: the menu, sheet, bag, Gear and journal each opened and closed with B show the HUD once on closing (through the walk's resumed), not twice; no page errors. |
 | `r108-one-colour-reader.mjs` | game | the real game on CinderKing's data | engine audit H3: core/colour.js colour() reads #rrggbb and numbers and throws "unknown colour" on 'red'; the sheet with its ground 'red' fails with that error instead of drawing in 0xed. |
 | `r109-page-kit.mjs` | node | the card's stand-in engine | engine audit H4a: pages/parts.js exports ring, slotBox, choicesBox and choiceKey; the item screen and Gear keep no copy of their own; choiceKey moves, stops, picks and closes; ring draws its four rects where the old one did. |
+| `r110-replies-fit.mjs` | game | the real game on CinderKing's data | the handheld's log of 13 Dec: a choice of 6 replies opens (no "too many replies"), shows 4 rows with v, scrolls to the sixth with ^, A picks it, B picks the last. |
 
 The helpers `_lib.mjs`, `_browser.mjs` (the cards' own test page), `_game.mjs` (the real game on CinderKing's data) and `_battle.mjs`
 (the battle stand-ins on the real data) are not tests.

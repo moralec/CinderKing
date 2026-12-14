@@ -68,7 +68,7 @@ export function createTalk(engine) {
   }
 
   /** Draw one page (with the replies under it when given). Returns what choose needs to place the cursor. */
-  async function drawPage(page, who, mood, replies = [], help = null) {
+  async function drawPage(page, who, mood, replies = [], help = null, more = null) {
     // A {text} page (narration) or a string with no who has no speaker: no name, no face.
     const isNarration = page !== null && typeof page === 'object';
     const text = isNarration ? page.text : (page || '');
@@ -225,13 +225,22 @@ export function createTalk(engine) {
     const replyInk = isGame && G ? hex(G.ink) : hex(layout.rule.ink);
     handles.push(engine.draw.rect('box', layout.rule.x, base + layout.rule.gap, layout.rule.w, 1, isGame && G ? hex(G.ink) : hex(layout.rule.ink)));
     const replyY = (i) => base + measure.pad_bottom + i * measure.reply;
-    replies.forEach((r, i) => {
-      handles.push(engine.text.write('box', layout.reply_x, replyY(i), r, { ink: isGame && G ? hex(G.ink) : ink }));
-    });
-    const cursorInk = isGame && G ? hex(G.ink) : ink;
-    const cursor = engine.text.write('box', layout.cursor.x, replyY(0), layout.cursor.text, { ink: cursorInk });
+    const rowInk = isGame && G ? hex(G.ink) : ink;
+    // The rows shown, and the ^ and v marks when there are more above or below (14 Dec: more replies than the box holds
+    // scroll, as the bag does; the author picked this over cutting the talks). setRows redraws them alone.
+    let rowHandles = [];
+    const setRows = (list, more) => {
+      for (const h of rowHandles) h.destroy();
+      rowHandles = list.map((r, i) => engine.text.write('box', layout.reply_x, replyY(i), r, { ink: rowInk }));
+      const P = engine.content.layouts.parts, right = layout.rule.x + layout.rule.w;
+      if (more && more.up) rowHandles.push(engine.text.write('box', right - engine.text.width(P.more_up), replyY(0), P.more_up, { ink: rowInk }));
+      if (more && more.down) rowHandles.push(engine.text.write('box', right - engine.text.width(P.more_down), replyY(list.length - 1), P.more_down, { ink: rowInk }));
+    };
+    setRows(replies, more);
+    handles.push({ destroy: () => { for (const h of rowHandles) h.destroy(); rowHandles = []; } });
+    const cursor = engine.text.write('box', layout.cursor.x, replyY(0), layout.cursor.text, { ink: rowInk });
     handles.push(cursor);
-    return { cursor, replyY };
+    return { cursor, replyY, setRows };
   }
 
   /** Show a list of pages. Resolves true when every page is turned with A (or pages is empty).
@@ -313,7 +322,11 @@ export function createTalk(engine) {
   async function choose(ask, replies, who = null, mood = null) {
     claim();
     if (!Array.isArray(replies) || replies.length === 0) throw new Error('no replies to choose from');
-    if (replies.length > measure.replies_max) throw new Error('too many replies: ' + replies.length);
+    // At most replies_max rows show; more scroll under the cursor (14 Dec, from the handheld's log: Mabel's five replies threw
+    // "too many replies" and A on her did nothing).
+    const max = measure.replies_max, n = replies.length;
+    let first = 0;
+    const view = () => ({ rows: replies.slice(first, first + max), more: { up: first > 0, down: first + max < n } });
 
     let drawn = null; // null until the box is drawn (and again once picked), so those keys do nothing
     let at = 0;
@@ -325,10 +338,12 @@ export function createTalk(engine) {
       name: 'talk',
       press(action) {
         if (!drawn) return;
-        const n = replies.length;
         if (action === 'down' || action === 'up') {
           at = (at + (action === 'down' ? 1 : n - 1)) % n;
-          drawn.cursor.move(layout.cursor.x, drawn.replyY(at));
+          const was = first;
+          if (at < first) first = at; else if (at >= first + max) first = at - max + 1;
+          if (first !== was) { const v = view(); drawn.setRows(v.rows, v.more); }
+          drawn.cursor.move(layout.cursor.x, drawn.replyY(at - first));
         } else if (action === 'a') {
           pick(at);
         } else if (action === 'b') {
@@ -343,7 +358,8 @@ export function createTalk(engine) {
     try {
       // `ask` null is a page with no speaker and no words: only the replies.
       const page = ask === null ? { text: '' } : ask;
-      drawn = await drawPage(page, ask === null ? null : who, mood, replies, null);
+      const v = view();
+      drawn = await drawPage(page, ask === null ? null : who, mood, v.rows, null, v.more);
       return await picked;
     } finally {
       drawn = null;
