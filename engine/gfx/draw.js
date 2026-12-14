@@ -171,13 +171,27 @@ export function createDraw(screen) {
     rt.setOrigin(0, 0);
     rt.setBlendMode(Phaser.BlendModes.MULTIPLY);
     const keys = [];
+    const stampImages = new Map();   // light texture key -> its kept picture (paint)
     const item = {kind: 'lightmap', id: '__lightfield', g: rt, layer, x: 0, y: 0, w, h, alpha: 1, scale: 1, shown: true, dead: false,
       depth: undefined, crop: null, flip: false};
     const handle = add(lay, item, {
+      // one pass (engine audit F8, 14 Dec): the fill covers the whole field, so no clear first; the stamps are kept pictures (one per
+      // light texture, added in) drawn in a single draw call, not a stamp each (every call is a framebuffer switch)
       paint(ambient, stamps) {
-        rt.clear();
         rt.fill(ambient, 1);
-        for (const st of stamps) rt.stamp(st.key, undefined, st.x, st.y, {blendMode: Phaser.BlendModes.ADD, originX: 0, originY: 0});
+        if (!stamps.length) return;
+        const list = stamps.map((st) => {
+          let im = stampImages.get(st.key);
+          if (!im) {
+            im = screen.scene.make.image({key: st.key, add: false});
+            im.setOrigin(0, 0);
+            im.setBlendMode(Phaser.BlendModes.ADD);
+            stampImages.set(st.key, im);
+          }
+          im.setPosition(st.x, st.y);
+          return im;
+        });
+        rt.draw(list);
       },
     });
     // a texture of light from RGBA bytes (w2 x h2), for paint's stamps; it goes with the field
@@ -192,7 +206,7 @@ export function createDraw(screen) {
       return key;
     };
     const gone = handle.destroy;
-    handle.destroy = () => { gone(); for (const k of keys) if (screen.scene.textures.exists(k)) screen.scene.textures.remove(k); };
+    handle.destroy = () => { gone(); for (const im of stampImages.values()) im.destroy(); stampImages.clear(); for (const k of keys) if (screen.scene.textures.exists(k)) screen.scene.textures.remove(k); };
     return handle;
   }
 

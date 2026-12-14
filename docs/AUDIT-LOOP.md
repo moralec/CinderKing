@@ -715,8 +715,12 @@ Review tests are numbered from r60 up, in round order. Use the next free number.
       known noise; tools/perf/enter-time.mjs (entering Thornwood from a new game at 100 ms latency, where only the map's three
       files load): **1002, 990, 1003 ms (2 batches) -> 892, 859, 911 ms (1 batch)**, 600 ms of it the two fades; suite
       ui+story+balance+engine+data 35 pass.
-- [ ] **F8 The light field in one pass.** draw.js ~136-140 `rt.clear(); rt.fill(ambient, 1); for (...) rt.stamp(...)`: four
+- [x] **F8 The light field in one pass.** draw.js ~136-140 `rt.clear(); rt.fill(ambient, 1); for (...) rt.stamp(...)`: four
       framebuffer switches per repaint. Drop clear() (the fill covers it); batch the stamps (beginDraw/batchDraw/endDraw).
+      *Done 14 Dec (the F8 commit after 3878913).* draw.js lightfield paint: no clear (the fill at alpha 1 covers it); each light
+      texture has one kept picture (ADD) and all are drawn in one rt.draw; they go with the field. Review test r99 **failed on
+      the old code** (67 clears and 134 stamps in 67 paints), **passes**; r90 passes; shots: catacombs-dark identical, the rest
+      identical but the known noise; suite ui+story+balance+engine+data 35 pass.
 - [ ] **F9 Fight effects without churn.** arena.js ~688-693 makes and destroys a tint rect every step for 30 steps of a blink even
       with layouts.arena.tint 0; drawBars (~1013-1035) the drain chip (~54 steps a hit) and flash; frame() called every step
       unchanged; trayDie rebuilds sheet keys per die per step; fadeAll filters empty lists; draw() allocates arrays per step;
