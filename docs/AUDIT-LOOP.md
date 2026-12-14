@@ -912,7 +912,7 @@ Review tests are numbered from r60 up, in round order. Use the next free number.
       walk, fight, map and page review tests pass; the compiler's emit tests (35) pass; data-check good; shots identical but the
       known noise; suite ui+story+balance+engine+data 35 pass.
       *H5 done.*
-- [ ] **H6 The engine's tests run from the engine.** (Also: r36-defeat-robbed's stand-in engine needs an fx, red since 79ee597; see B4.) ~20 review tests import fakes from plans/v2-*/tests/ (exists only in the
+- [x] **H6 The engine's tests run from the engine.** (Also: r36-defeat-robbed's stand-in engine needs an fx, red since 79ee597; see B4.) ~20 review tests import fakes from plans/v2-*/tests/ (exists only in the
       pipeline's temp copy; _battle.mjs ~5-6, _browser.mjs ~3, r16, r17, r28...); r8-shop.mjs reads the old ../game/data/srd. Move
       the shared fakes to engine/test/lib/, point engine-only tests at a sample game, move game tests to tests/; one engine/test/
       run.mjs printing time and result per test; README lists every test (r53-r59 missing). sprints/v2pipe.sh ~20-23 hides test
@@ -927,7 +927,19 @@ Review tests are numbered from r60 up, in round order. Use the next free number.
       **passes**; the 32 affected review tests pass in a laid copy **with no plans/**; data-check good; suite
       ui+story+balance+engine+data 35 pass. Found: r60-r63 (ship and bundle) need the repo's own layout and fail in any laid copy,
       the same on the old code: for H6b's game tests.
-      *Open: H6b (game tests to tests/, engine/test/run.mjs, the README's missing rows, the pipeline report).*
+      *H6b done 15 Dec (the H6b commit after 81e2100): one runner.* engine/test/run.mjs runs the review tests each where it
+      works: most in a laid copy it makes (engine + the game folder's data/ and assets/, node_modules linked), the few that find
+      the repository from their own file (ROOT three up: r60-r63, r119) in place; `// runs: repo|laid` overrides; prints result,
+      kind and seconds per test, `-j`, words to pick, `--json` with ms. **The game tests are not moved to tests/**: the
+      engine-rework design ("Tests during the rework": none moves) keeps them, and v2pipe.sh runs test/review; the runner gives
+      each the layout it needs instead, and r60-r63 now pass (they failed in every laid copy). README: rows for r53-r56 and r59,
+      the runner described. r15's stand-in game.json lacked `save: 3` (red on the old code too, since the save version became
+      required): added. All 116 review tests pass with the runner (-j 3, 268 s; slowest r31 86 s, r66 68 s; logs/audit/
+      engine-tests-H6b.*). Review test r119 **failed on the old code** (8 checks), **passes**; suite ui+story+balance+engine+data
+      35 pass. **The pipeline (reported, not changed):** sprints/v2pipe.sh line 20 sends each review test's output to /dev/null
+      (only "FAIL <file>" shows), and line 22 only prints "some tests fail" and then commits the card anyway (line 23): a card
+      that breaks a review test lands. Changing it waits for the author.
+      *H6 done.*
 - [ ] **H7 The suite without ghosts.** tests/v2-status.json: 34 retired and 46 waiting ids, many for the old game (greymaw,
       the-dark-lighthouse, goblin-toll, balance.boss.1-8: check each); expected-failures.json's 58 entries apply only to the old
       mode. Remove what belongs to game/ only, keep what Chapter 2 will need; --json writes ms per test. engine/dev/walk.*,

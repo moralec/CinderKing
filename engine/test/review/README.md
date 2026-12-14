@@ -1,9 +1,15 @@
 # The review tests
 
-The 53 files `r*.mjs` are the review tests: the card pipeline (`sprints/v2pipe.sh`) runs all of them after every card. This list marks
-each as **engine** (it runs on stand-ins, or on the engine's own files) or **game** (it reads CinderKing's data (run in a laid-out copy: the engine with `cinderking/data` and `cinderking/assets` copied over it, as `sprints/v2pipe.sh` makes), or runs
+The files `r*.mjs` are the review tests: the card pipeline (`sprints/v2pipe.sh`) runs all of them after every card, and
+`node engine/test/run.mjs` runs them by hand (engine audit H6b): each one's result and time, `-j <n>` at a time, `--json <file>` for the
+times, words to pick a few (`node engine/test/run.mjs r36 r118`). It runs each where it works: most in a laid-out copy (the engine with
+`cinderking/data` and `cinderking/assets` copied over it, as `sprints/v2pipe.sh` and `engine/build.mjs` lay it out), the few that find
+the repository from their own place (the ship and bundle tests r60-r63, ROOT three folders up) in place; a test may say `// runs: repo`.
+Their stand-ins and small test games are in `engine/test/fixtures/<card>/` (engine audit H6a; before, the pipeline's `plans/`). This
+list marks each as **engine** (it runs on stand-ins, or on the engine's own files) or **game** (it reads CinderKing's data, or runs
 the real game on it). Design docs/designs/engine-rework/design.md, "Tests during the rework": none moves, CinderKing's data stays in
-place; a review test a card breaks is edited, never retired. Counts: 24 engine, 29 game.
+place; a review test a card breaks is edited, never retired (engine audit H6 asked to move the game tests to tests/; they stay, as the
+design says, and the runner lays out what they need).
 
 | Test | Mark | What it reads | What it checks (its first line) |
 |---|---|---|---|
@@ -21,7 +27,7 @@ place; a review test a card breaks is edited, never retired. Counts: 24 engine, 
 | `r12-input.mjs` | engine | stand-ins or the engine's own files | input.js. A held arrow stops when the window loses focus (no keyup ever comes ... |
 | `r13-ship.mjs` | engine | stand-ins or the engine's own files | the shipped folder. Powerboat opens the game folder's index.html and cannot load modules, but ... |
 | `r14-text-ink.mjs` | engine | stand-ins or the engine's own files | gfx/text.js. An ink must colour the text under the Canvas renderer too (DESIGN 7.1's ... |
-| `r15-tiled-content.mjs` | game | the real maps in data/ | core/tiled.js and core/content.js against D12/D13, cards 520-523, and the four real maps in data/. |
+| `r15-tiled-content.mjs` | game | the real maps in data/ | core/tiled.js and core/content.js against D12/D13, cards 520-523, and the four real maps in data/. (H6b: its stand-in game.json gives `save: 3`, required since the save version check.) |
 | `r16-actors-camera.mjs` | game | reads data/game.json and the cast | systems/actors.js with the real systems/map.js camera (D15, D16, card 527). While Rowan walks the ... |
 | `r17-walk-feel.mjs` | game | reads data/game.json and the cast | systems/walk.js with the real map.js, actors.js, story.js and state.js (stand-ins only for the drawing ... |
 | `r18-hud-parts.mjs` | game | reads data/game.json and the cast | pages/hud.js and pages/parts.js (D23, D24, cards 542-546) with the card's stand-ins. |
@@ -59,8 +65,13 @@ place; a review test a card breaks is edited, never retired. Counts: 24 engine, 
 | `r50-animals-real.mjs` | game | the real game on CinderKing's data | the animals of Brindlemere move (CK-90; card V2AN). Real game from New game: on ... |
 | `r51-library-real.mjs` | game | the real game on CinderKing's data | Orwyn's house, the library, and the deeper talks (the author, 28 Nov: "Big library ... |
 | `r52-containers-real.mjs` | game | the real game on CinderKing's data | keepsakes in barrels, crates and boxes, and Pella's Knight (story/drafts/KEEPSAKES-V2.md, approved 29 Nov: "most ... |
+| `r53-approach-real.mjs` | game | the real game on CinderKing's data | people who spot Rowan and come to him (docs/designs/npc-approach/DESIGN.md, approved 2 Dec): Orwyn's `reach` by the pond bench, a "!" over him, he walks up and his talk opens with no A ... |
+| `r54-music-real.mjs` | game | the real game on CinderKing's data | music (docs/designs/music/DESIGN.md, approved 2 Dec), muted: the title's tune until New game's cover, then the village tune; the tune and loop the engine plays ... |
+| `r55-voice-real.mjs` | game | the real game on CinderKing's data | voices (docs/designs/narration/DESIGN.md; the author, 4 Dec: "only very short voice snippets"), muted: what the engine asks to speak; the Prologue's cover and chronicle say nothing ... |
+| `r56-gear-bag-real.mjs` | game | the real game on CinderKing's data | the Gear page's bag is one list of everything that can be worn, which lands in the right square (the author, 4 Dec) ... |
 | `r57-touch.mjs` | engine | stand-ins or the engine's own files | the touch controls on a phone (the author, 10 Dec): input.js's touch source and touch.js's pad. A touch press reaches ... |
 | `r58-statcard.mjs` | engine | the laid-out data (srd items, items.json, texts.json) | the character sheet's line cards (core/statcard.js explain) add up to core/hero.js derive() for bare hands, a finesse blade, a bow, a plain weapon, light, medium and heavy armour, a shield, a ring and a belt; every piece has its words. Engine audit D5 (14 Dec) adds items with a base: longsword +1 with chain mail +1, shortbow +1 with a shield, the longsword +1's 1d8 and the shortbow +1's DEX. |
+| `r59-two-sighters.mjs` | game | the real game on CinderKing's data | Review 59 (12 Dec): two foes in sight queued on one step and the first fight lost: Rowan wakes at home with the keys alive and the second approach played once ... |
 | `r60-ship-only-used.mjs` | game | engine/build.mjs on cinderking/, the shipped folder in headless Chromium | engine audit A1: the build leaves out the story trees, reports, item drafts and voice manifest, keeps the credits, and the shipped build boots to the title. Run from anywhere. |
 | `r61-ship-no-cheats.mjs` | game | engine/build.mjs on cinderking/, the module page, in headless Chromium | engine audit A2: a shipped build offers the hook's actions only with ?test; the read-only hook stays; the module page and the --bundle-only bundle keep them. Run from anywhere. |
 | `r62-ship-minified.mjs` | game | engine/build.mjs on cinderking/, the shipped folders in headless Chromium | engine audit A3: the ship bundle is minified, no source map, and still plays to the walk; --no-minify is readable; --web puts web/index.html in as index.html, the default keeps the handheld's bundle page. Run from anywhere. |
@@ -120,6 +131,7 @@ place; a review test a card breaks is edited, never retired. Counts: 24 engine, 
 | `r116-dead-core-code.mjs` | node | the core files | engine audit H5d: hero.js slotOf and avgDamage are the only copies; max HP worked out once; no gateFor; makeHerd needs the tile size and animals.js uses it; newState takes the game only; the quest-added effect returns gains; the walk does not make "seen" again. |
 | `r117-dead-walk-code.mjs` | node | walk, actors, people, reach, converse, arena, worldmap, Gear | engine audit H5e: core/dirs.js holds the direction steps and opposites, no file keeps its own; a person's pose is gone (schema, story, main, people, actors); setOutfit keeps no oldOutfit; the walk sets fought false once. |
 | `r118-tests-from-engine.mjs` | node | the review tests and engine/test/fixtures | engine audit H6a: no review test names a plans/ card or the old game/ folder; every fixture a test names is in engine/test/fixtures/<card>/, and the fixtures name no plans/ path; in-page imports go from the server's root; the battle stand-in has an fx. |
+| `r119-test-runner.mjs` | engine | engine/test/run.mjs and this README | engine audit H6b: the runner runs each test where it works (r63 in place, r8 in the laid copy), prints result, kind and time, writes --json, fails on a word that matches nothing; every r*.mjs has a row here. Runs in place (`// runs: repo`). |
 
 The helpers `_lib.mjs`, `_browser.mjs` (the cards' own test page), `_game.mjs` (the real game on CinderKing's data) and `_battle.mjs`
 (the battle stand-ins on the real data) are not tests.
