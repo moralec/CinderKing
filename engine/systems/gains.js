@@ -120,6 +120,7 @@ export function createGains(engine) {
   }
 
   function update() {
+    if (!pops.length && !specks.length) return;   // nothing showing: nothing to do (engine audit F9)
     const now = engine.clock.now();
     const at = anchor();
     pops = pops.filter((p) => {

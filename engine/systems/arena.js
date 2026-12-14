@@ -229,10 +229,12 @@ export function createArena(engine) {
       await wait(I.flash);
     }
     const c = { hs: [], len: I.bars };
+    // the two bars are made once and sized each frame (engine audit F9: they were made again every frame of the intro)
     c.shut = (k) => {
-      for (const r of c.hs) r.destroy();
       const hh = Math.round(HH / 2 * k);
-      c.hs = hh > 0 ? [engine.draw.rect('fade', 0, 0, W, hh, 0x000000, 1), engine.draw.rect('fade', 0, HH - hh, W, hh, 0x000000, 1)] : [];
+      if (hh <= 0) { for (const r of c.hs) r.destroy(); c.hs = []; return; }
+      if (!c.hs.length) c.hs = [engine.draw.rect('fade', 0, 0, W, hh, 0x000000, 1), engine.draw.rect('fade', 0, HH - hh, W, hh, 0x000000, 1)];
+      else { c.hs[0].place(0, 0, W, hh); c.hs[1].place(0, HH - hh, W, hh); }
     };
     await over(c.len, (t) => c.shut(t));
     return c;
@@ -662,11 +664,10 @@ export function createArena(engine) {
     // the tint over Rowan: red while he blinks from a hit, blue while he drinks
     if (H.state !== 'still') drinking = false;
     const tint = drinking ? L.inks.drink : H.blink > 0 ? L.inks.hurt : null;
-    if (h.tint) { h.tint.destroy(); h.tint = null; }
-    if (tint) {
+    if (tint && L.tint > 0) {
       const [x, y] = heroAt(), [s, w, , hh] = heroLook();
-      h.tint = engine.draw.rect(L.layer, x, y, w * s, hh * s, ink(tint), L.tint);
-    }
+      rectOn('tint', x, y, w * s, hh * s, ink(tint), L.tint);
+    } else rectOff('tint');
     // the slash lasts while he swings
     if (h.slash && H.state !== 'swing') { h.slash.destroy(); h.slash = null; }
     // the foe: its frames by state, or the portrait bobbing; blinking after a hit; "!" over it during its tell
@@ -732,12 +733,12 @@ export function createArena(engine) {
     const T2 = L.tray, D = T2.dice, mv = (content.battle.moves || {})[spec.foeId] || {};
     const type = String((spec.foe && spec.foe.type) || '').toLowerCase();
     trayColour = { hero: T2.colours.hero, foe: mv.dice || (T2.colours.types || {})[type] || T2.colours.foe };
+    // the dice sheets asked for together (engine audit F9): one loader batch
+    const sheets = [];
     for (const c of new Set([trayColour.hero, trayColour.foe])) {
-      for (const d of Object.keys(D.faces)) {
-        const key = D.sheet.replace('{d}', d).replace('{c}', c);
-        await engine.screen.loadSheet(key, key, D.size, D.size);
-      }
+      for (const d of Object.keys(D.faces)) sheets.push(D.sheet.replace('{d}', d).replace('{c}', c));
     }
+    await Promise.all(sheets.map((key) => engine.screen.loadSheet(key, key, D.size, D.size)));
     // the dim over the scene while a roll freezes it (tray.freeze {dim: [x, y, w, h], ink, alpha}), under the tray and the words
     if (T2.freeze) { h.trayDim = engine.draw.rect(L.layer, ...T2.freeze.dim, ink(T2.freeze.ink), T2.freeze.alpha); h.trayDim.show(false); }
     h.trayBoxes = T2.boxes.map(([x, y, w, hh, k]) => engine.draw.rect(L.layer, x, y, w, hh, ink(T2.inks[k]), 1));
@@ -976,12 +977,28 @@ export function createArena(engine) {
     return true;
   }
 
+  /** An effect's rectangle by name in h, made once and then moved, sized, shown or hidden (engine audit F9, 14 Dec: the tint, the
+   *  bars' chips and the panels' flash were destroyed and made again every step); made again only for another colour or alpha. */
+  function rectOn(k, x, y, w, hh, colour, alpha) {
+    const r = h[k], at = x + ',' + y + ',' + w + ',' + hh;
+    if (r && r._colour === colour && r._alpha === alpha) {
+      if (r._at !== at) { r.place(x, y, w, hh); r._at = at; }
+      if (!r._on) { r.show(true); r._on = true; }
+      return;
+    }
+    if (r) r.destroy();
+    const n = engine.draw.rect(L.layer, x, y, w, hh, colour, alpha);
+    n._colour = colour; n._alpha = alpha; n._at = at; n._on = true;
+    h[k] = n;
+  }
+  function rectOff(k) { const r = h[k]; if (r && r._on) { r.show(false); r._on = false; } }
+
   /** The HP bars' drain and fill and the panels' flash (addendum B). A draw of its own each step: the light chip over the lost part
    *  shrinks to the bar's new end; a heal's chip grows from the old end, and the bar takes its new value when it is full. */
   function drawBars() {
     for (const who of ['hero', 'foe']) {
       const key = who === 'hero' ? 'chipHero' : 'chipFoe', fk = who === 'hero' ? 'flashHero' : 'flashFoe';
-      if (h[key]) { h[key].destroy(); h[key] = null; }
+      let chip = false;
       const g = bars[who];
       if (g) {
         g.i++;
@@ -989,22 +1006,20 @@ export function createArena(engine) {
         if (g.kind === 'hit') {
           const t = Math.max(0, Math.min(1, (g.i - g.wait) / g.n));
           const cw = Math.round((fw(g.from) - fw(g.to)) * (1 - t));
-          if (cw > 0) h[key] = engine.draw.rect(L.layer, x + fw(g.to), y, cw, hh, ink(L.inks.chip), 1);
+          if (cw > 0) { rectOn(key, x + fw(g.to), y, cw, hh, ink(L.inks.chip), 1); chip = true; }
           const lab = who === 'hero' ? h.heroHp : h.foeHp;
           if (lab && L.dmg && L.dmg.count) lab.set(`${Math.round(g.from - (g.from - g.to) * t)}/${g.max}`);
         } else {
           const cw = Math.round((fw(g.to) - fw(g.from)) * Math.min(1, g.i / g.n));
-          if (cw > 0 && g.i < g.n) h[key] = engine.draw.rect(L.layer, x + fw(g.from), y, cw, hh, ink(L.inks.heal), 1);
+          if (cw > 0 && g.i < g.n) { rectOn(key, x + fw(g.from), y, cw, hh, ink(L.inks.heal), 1); chip = true; }
           if (g.i >= g.n) (who === 'hero' ? h.heroBar : h.foeBar).set(g.to, g.max);
         }
         if (g.i >= g.n + (g.wait || 0)) bars[who] = null;
       }
-      if (h[fk]) { h[fk].destroy(); h[fk] = null; }
+      if (!chip) rectOff(key);
       const P = L.panels && L.panels[who];
-      if (flash[who] > 0) {
-        flash[who]--;
-        if (P) h[fk] = engine.draw.rect(L.layer, ...P.panel, ink(L.inks.flash), 0.5);
-      }
+      if (flash[who] > 0 && P) { flash[who]--; rectOn(fk, ...P.panel, ink(L.inks.flash), 0.5); }
+      else { if (flash[who] > 0) flash[who]--; rectOff(fk); }
     }
   }
 

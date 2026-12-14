@@ -721,11 +721,19 @@ Review tests are numbered from r60 up, in round order. Use the next free number.
       texture has one kept picture (ADD) and all are drawn in one rt.draw; they go with the field. Review test r99 **failed on
       the old code** (67 clears and 134 stamps in 67 paints), **passes**; r90 passes; shots: catacombs-dark identical, the rest
       identical but the known noise; suite ui+story+balance+engine+data 35 pass.
-- [ ] **F9 Fight effects without churn.** arena.js ~688-693 makes and destroys a tint rect every step for 30 steps of a blink even
+- [x] **F9 Fight effects without churn.** arena.js ~688-693 makes and destroys a tint rect every step for 30 steps of a blink even
       with layouts.arena.tint 0; drawBars (~1013-1035) the drain chip (~54 steps a hit) and flash; frame() called every step
       unchanged; trayDie rebuilds sheet keys per die per step; fadeAll filters empty lists; draw() allocates arrays per step;
       openTray awaits 12 dice sheets one by one (Promise.all); L.roll.picture loaded every fight though L.tray replaces it.
       gains.update() (systems/gains.js ~201-218) works every frame with nothing showing: early return.
+      *Done 14 Dec (the F9 commit after bfdd4eb).* arena.js: rectOn/rectOff keep the tint (none at all when layouts.arena.tint is
+      0), the bars' chips and the panels' flash, moved or hidden, not made again; the intro's two bars are made once and sized
+      (draw.js rect gains place()); a sprite's frame set again unchanged does nothing; openTray asks for its dice sheets together;
+      gains.update returns at once with nothing showing. Review test r100 **failed on the old code** (90 rectangles in 544
+      frames), **passes** (18 in a whole fight). Also: r69 had failed since F4 (story.js's trigger index was made once, so a
+      trigger added while the game runs was never seen); the index is now made again when the list's length changes, and r69
+      passes. r7, r20, r33-r35, r37, r65, r67, r69, r73, r77-r79 pass; shots identical but the known noise; data-check good;
+      suite ui+story+balance+engine+data 35 pass.
 - [ ] **F10 Less garbage every frame.** core/clock.js ~21-26 tick() builds three arrays per frame: early return when nothing is
       due, compact in place. input.js ~138, ~148: a new Set and Object.entries per pad per frame: reuse. fx.js ~240 a key string
       per frame. Probe (iv) before/after.

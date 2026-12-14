@@ -118,7 +118,8 @@ export function createDraw(screen) {
       shown: true, dead: false, depth: undefined};
     item.g = screen.scene.add.graphics();
     paint(item);
-    return add(lay, item);
+    // place(x, y, w, h): moved and sized in one paint, so an effect that changes size each frame keeps its rectangle (engine audit F9)
+    return add(lay, item, {place(nx, ny, nw, nh) { item.x = nx; item.y = ny; item.w = nw; item.h = nh; paint(item); }});
   }
 
   // A panel: w x h with a 1 px edge inside that size and the fill inside the edge.
@@ -221,7 +222,8 @@ export function createDraw(screen) {
       // The crop is in the picture's own pixels (Phaser's setCrop is), so a scaled picture lists its crop scaled in drawn().
       crop(nx, ny, nw, nh) { item.crop = {x: nx, y: ny, w: nw, h: nh}; item.g.setCrop(nx, ny, nw, nh); },
     };
-    if (isSprite) m.frame = (n) => { checkFrame(item.id, n); item.g.setFrame(n); };
+    // the same frame again does nothing (engine audit F9: the fight set it every step)
+    if (isSprite) m.frame = (n) => { if (item.frameNow === n) return; checkFrame(item.id, n); item.g.setFrame(n); item.frameNow = n; };
     // Mirrored left to right in its own place (design action-battle, addendum A: a foe drawn facing one way turns to face Rowan)
     m.flip = (on) => { item.flip = !!on; item.g.setFlipX(item.flip); };
     return m;

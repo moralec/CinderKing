@@ -374,12 +374,14 @@ export function encounterFor(pack, mapId, zoneNames, state) {
  * A trigger is included when its `when` is true and it is not
  * (`once` and `isUsed(state, trigger.id)`).
  */
-// A pack's triggers by kind, in their order, made once per list (engine audit F4, 14 Dec: every step asked of all of them).
+// A pack's triggers by kind, in their order, made once per list (engine audit F4, 14 Dec: every step asked of all of them), and
+// again when the list's length changes (a trigger added while the game runs: r69 adds its own).
 const triggerIndex = new WeakMap();
 function byKind(trigs) {
   let ix = triggerIndex.get(trigs);
-  if (!ix) {
+  if (!ix || ix.n !== trigs.length) {
     ix = new Map();
+    ix.n = trigs.length;
     for (const t of trigs) { if (!ix.has(t.on)) ix.set(t.on, []); ix.get(t.on).push(t); }
     triggerIndex.set(trigs, ix);
   }

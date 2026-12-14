@@ -101,6 +101,7 @@ place; a review test a card breaks is edited, never retired. Counts: 24 engine, 
 | `r97-tunes-kept.mjs` | game | the real game on CinderKing's data, muted | engine audit F6: two fights and back fetch the battle tune once and the place's tune never again; few tunes held at once; the battle tune stays after four other tunes and the next fight does not fetch it; no page errors. |
 | `r98-loads-together.mjs` | game | the real game on CinderKing's data | engine audit F7: seven pictures asked for at once (one twice, one missing) start at most two loader batches; each promise resolves or rejects for its own file. |
 | `r99-light-one-pass.mjs` | game | the real game on CinderKing's data | engine audit F8: walking in the Catacombs with Hale's lamp, the light field is painted with no clear, and its lights in one draw a paint, never a stamp each; no page errors. |
+| `r100-fight-no-churn.mjs` | game | the real game on CinderKing's data | engine audit F9: a giant-rat fight with A pressed for 9 s makes fewer than one rectangle in eight frames (the tint, chips, flash and intro bars are kept and moved); no page errors. |
 
 The helpers `_lib.mjs`, `_browser.mjs` (the cards' own test page), `_game.mjs` (the real game on CinderKing's data) and `_battle.mjs`
 (the battle stand-ins on the real data) are not tests.
