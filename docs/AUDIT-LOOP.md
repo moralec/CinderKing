@@ -548,10 +548,16 @@ Review tests are numbered from r60 up, in round order. Use the next free number.
       does not load): **failed on the old code** (7 checks), **passes**; its stand-in pop was first lenient and hid a throw
       in the new finally (the look's first mode is already gone): made strict as input.js, fixed. r23 (talk), r47 (Maren's
       cottage, real game, its picture) PASS; suite ui+story+balance+engine+data 35 pass.
-- [ ] **E2 The bookshelf while a book loads.** pages/reader.js ~315-319: `isShelf = false; page = 0;
+- [x] **E2 The bookshelf while a book loads.** pages/reader.js ~315-319: `isShelf = false; page = 0;
       loadBookPictures(bookId).then(drawBook);` no loading flag, no catch: B before the pictures arrive draws the open book over
       shelf keys; a failed picture leaves book keys on the shelf. A loading flag that drops keys until drawBook has run; .catch back
       to the shelf; push the mode before the first await (as openCover ~415-419); one batch for a book's pictures. Test.
+      *Done 14 Dec (the E2 commit after e93ed62).* reader.js: `loading` drops every key and is the mode's busy(); A on the shelf
+      loads, then opens the book (isShelf and page set only once drawn); a failure warns and redraws the shelf with its keys; the
+      mode is pushed and the HUD hidden before the first pictures load, a failure there pops it and rejects; a book's pictures
+      in one Promise.all. Test r86: **failed on the old code** (5 checks: the walk got Down while the shelf loaded, pictures one
+      at a time, a failed picture left the book's keys on the shelf), **passes**. r29, r30, r31 PASS; shots bookshelf and
+      book-open identical; suite ui+story+balance+engine+data 35 pass.
 - [ ] **E3 The small dead ends.** pages/title.js ~238-251: Credits/Controls `.then(() => { active = true })` -> `.finally` (a
       failed open leaves A dead on the title). pages/menu.js ~271-273: Down on an empty journal throws (guard sorted.length).
       reader.js ~402: a cover without a chronicle throws before the no-chronicle branch. Tests.

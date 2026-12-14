@@ -267,22 +267,20 @@ export async function openBook(engine, { shelf, text }) {
   let cursor = 0;
 
   // Load pictures for the target book.
+  // engine audit E2: a book's pictures in one batch (they loaded one after another)
   async function loadBookPictures(id) {
     const book = pack[id];
-    for (const ch of book.chapters) {
-      if (ch.pic) {
-        await engine.screen.loadImage('book:' + ch.pic.src, ch.pic.src);
-      }
-    }
+    await Promise.all(book.chapters.filter((ch) => ch.pic).map((ch) => engine.screen.loadImage('book:' + ch.pic.src, ch.pic.src)));
   }
+  // engine audit E2: while a book's pictures load every key is dropped (B drew the shelf, then the book over it)
+  let loading = false;
 
-  // Determine mode and load pictures.
+  // Determine mode (the pictures load once the mode is pushed, below).
   if (text) {
     // Open a book directly (no shelf behind it).
     if (!pack[text]) throw new Error(`no such book: "${text}"`);
     bookId = text;
     isShelf = false;
-    await loadBookPictures(bookId);
   } else {
     // Show the bookshelf.
     if (!shelf) throw new Error('openBook needs shelf or text');
@@ -292,7 +290,6 @@ export async function openBook(engine, { shelf, text }) {
     isShelf = true;
     cursor = 0;
     bookId = shelf[cursor];
-    await loadBookPictures(bookId);
   }
 
   // Capture whether we came from the shelf (for 'b' key behavior).
@@ -301,7 +298,9 @@ export async function openBook(engine, { shelf, text }) {
   // Push the mode and hide the HUD.
   const mode = {
     name: 'page:book',
+    busy: () => loading,
     press(action) {
+      if (loading) return;
       if (isShelf) {
         // ---- shelf mode ----
         if (action === 'down') {
@@ -314,9 +313,13 @@ export async function openBook(engine, { shelf, text }) {
           drawShelf();
         } else if (action === 'a') {
           // Open the chosen book, once its pictures are loaded.
-          isShelf = false;
-          page = 0;
-          loadBookPictures(bookId).then(drawBook);
+          // engine audit E2: keys dropped until it is drawn; a picture that fails goes back to the shelf, with its keys
+          loading = true;
+          loadBookPictures(bookId).then(() => { loading = false; isShelf = false; page = 0; drawBook(); }, (e) => {
+            loading = false;
+            console.warn('book: a picture of "' + bookId + '" did not load: ' + (e && e.message));
+            drawShelf();
+          });
         } else if (action === 'b') {
           close();
         }
@@ -352,8 +355,19 @@ export async function openBook(engine, { shelf, text }) {
     }
   };
 
+  // engine audit E2: the mode is pushed before the first picture loads (as openCover): the walk got the keys meanwhile
   engine.input.push(mode);
   if (engine.hud) engine.hud.show(false);
+  loading = true;
+  try {
+    await loadBookPictures(bookId);
+  } catch (e) {
+    loading = false;
+    if (engine.input.top() === mode) engine.input.pop(mode);
+    if (engine.input.top() && engine.input.top().name === 'walk' && engine.hud) engine.hud.show(true);
+    throw e;
+  }
+  loading = false;
 
   if (isShelf) {
     drawShelf();
