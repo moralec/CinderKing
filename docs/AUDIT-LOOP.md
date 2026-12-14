@@ -590,6 +590,10 @@ Review tests are numbered from r60 up, in round order. Use the next free number.
       at another phase when the shot is taken). Suite ui+story+balance+engine+data 35 pass. Noted: shots.mjs takes its first
       argument as its folder, so `--only ...` with no folder writes into ./--only/ (the untracked --only/ and --compare/ at the
       root); the tool is not changed here.
+      **End of batch E (14 Dec, on 93df8bf):** full fast suite **72 pass**, 0 fail (logs/audit/suite-E.txt, 1212 s, the
+      baseline); chapter1-play (logs/audit/chapter1-play-E.txt): steps 1-28 ok, **failed at step 29, the Gate Warden**: lost to
+      the warden twice (carried home each time), then the driver stopped on its way back down ("through catacombs#up: the hero is
+      on rowan-house, not crypt-f1") where batch D's stopped on its fourth loss: the same cause, the warden, waiting for C6b.
       **End of batch E: full suite.**
 
 ## Batch F: speed on the handheld and the phone (all visual-neutral: screenshots compared)
