@@ -1,12 +1,12 @@
 {
  "status": 1,
- "note": "Every test id of the suite on engine v2 (job T-01, DESIGN 8.1): kept (runs unchanged), re-pointed (same question, asked of the new data: `source`), waiting (`until` the card, milestone or chapter that brings it back), retired (`why`), or new (a v2 test). `needs` names capabilities probed on the running build (a page expression on window.__game, or a data expression on loadData's result): a test whose needs are not all there is WAIT, and it turns on by itself when they are. tests/run.mjs --v2 refuses to run while a registered id is missing here. Enumerated with `node tests/run.mjs --list` on game/ (v0.7), 27 Nov 2026, plus balance.calibration (--calibrate only).",
+ "note": "Every test id of the suite on engine v2 (job T-01, DESIGN 8.1): kept (runs unchanged), re-pointed (same question, asked of the new data: `source`), waiting (`until` the card, milestone or chapter that brings it back), retired (`why`), or new (a v2 test). `needs` names capabilities probed on the running build (a page expression on window.__game, or a data expression on loadData's result): a test whose needs are not all there is WAIT, and it turns on by itself when they are. tests/run.mjs --v2 refuses to run while a registered id is missing here. Enumerated with `node tests/run.mjs --list` on game/ (v0.7), 27 Nov 2026, plus balance.calibration (--calibrate only). Engine audit H7 (15 Dec): the old game's eleven side quests (the-missing-shepherd, greymaw, the-dark-lighthouse, goblin-toll, the-barrow-king, scorpion-venom, the-stone-garden, troll-bridge, the-sun-king, giants-ransom, the-pale-lady) are gone from this list: they were ids of game/ v0.7's data, are in no plan of Ashes of Aldermoor (story/, cinderking/, docs/ checked) and could never register again; cellar-rats stays (story/quests.json).",
  "counts": {
-  "retired": 25,
-  "re-pointed": 40,
+  "retired": 34,
+  "re-pointed": 31,
   "kept": 18,
-  "waiting": 38,
-  "new": 30
+  "waiting": 27,
+  "new": 31
  },
  "capabilities": {
   "player": {
@@ -872,94 +872,6 @@
     "rats_data"
    ],
    "card": "\"Rats in the Kettle\" as pack data with the Kettle's cellar (T-40, open question 10)"
-  },
-  "story.side.the-missing-shepherd": {
-   "status": "waiting",
-   "until": "its chapter",
-   "needs": [
-    "chapter1"
-   ],
-   "card": "the chapter that holds this side quest, rebuilt from its script (it comes back inside that chapter's story.play)"
-  },
-  "story.side.greymaw": {
-   "status": "waiting",
-   "until": "its chapter",
-   "needs": [
-    "chapter1"
-   ],
-   "card": "the chapter that holds this side quest, rebuilt from its script (it comes back inside that chapter's story.play)"
-  },
-  "story.side.the-dark-lighthouse": {
-   "status": "waiting",
-   "until": "its chapter",
-   "needs": [
-    "chapter1"
-   ],
-   "card": "the chapter that holds this side quest, rebuilt from its script (it comes back inside that chapter's story.play)"
-  },
-  "story.side.goblin-toll": {
-   "status": "waiting",
-   "until": "its chapter",
-   "needs": [
-    "chapter1"
-   ],
-   "card": "the chapter that holds this side quest, rebuilt from its script (it comes back inside that chapter's story.play)"
-  },
-  "story.side.the-barrow-king": {
-   "status": "waiting",
-   "until": "its chapter",
-   "needs": [
-    "chapter1"
-   ],
-   "card": "the chapter that holds this side quest, rebuilt from its script (it comes back inside that chapter's story.play)"
-  },
-  "story.side.scorpion-venom": {
-   "status": "waiting",
-   "until": "its chapter",
-   "needs": [
-    "chapter1"
-   ],
-   "card": "the chapter that holds this side quest, rebuilt from its script (it comes back inside that chapter's story.play)"
-  },
-  "story.side.the-stone-garden": {
-   "status": "waiting",
-   "until": "its chapter",
-   "needs": [
-    "chapter1"
-   ],
-   "card": "the chapter that holds this side quest, rebuilt from its script (it comes back inside that chapter's story.play)"
-  },
-  "story.side.troll-bridge": {
-   "status": "waiting",
-   "until": "its chapter",
-   "needs": [
-    "chapter1"
-   ],
-   "card": "the chapter that holds this side quest, rebuilt from its script (it comes back inside that chapter's story.play)"
-  },
-  "story.side.the-sun-king": {
-   "status": "waiting",
-   "until": "its chapter",
-   "needs": [
-    "chapter1"
-   ],
-   "card": "the chapter that holds this side quest, rebuilt from its script (it comes back inside that chapter's story.play)"
-  },
-  "story.side.giants-ransom": {
-   "status": "waiting",
-   "until": "its chapter",
-   "needs": [
-    "chapter1"
-   ],
-   "card": "the chapter that holds this side quest, rebuilt from its script (it comes back inside that chapter's story.play)"
-  },
-  "story.side.the-pale-lady": {
-   "status": "waiting",
-   "until": "its chapter",
-   "needs": [
-    "chapter1"
-   ],
-   "card": "the chapter that holds this side quest, rebuilt from its script (it comes back inside that chapter's story.play)"
   },
   "story.ending.card": {
    "status": "waiting",

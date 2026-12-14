@@ -940,10 +940,23 @@ Review tests are numbered from r60 up, in round order. Use the next free number.
       (only "FAIL <file>" shows), and line 22 only prints "some tests fail" and then commits the card anyway (line 23): a card
       that breaks a review test lands. Changing it waits for the author.
       *H6 done.*
-- [ ] **H7 The suite without ghosts.** tests/v2-status.json: 34 retired and 46 waiting ids, many for the old game (greymaw,
+- [x] **H7 The suite without ghosts.** tests/v2-status.json: 34 retired and 46 waiting ids, many for the old game (greymaw,
       the-dark-lighthouse, goblin-toll, balance.boss.1-8: check each); expected-failures.json's 58 entries apply only to the old
       mode. Remove what belongs to game/ only, keep what Chapter 2 will need; --json writes ms per test. engine/dev/walk.*,
       dev/book-mock.* (temporary, superseded): delete; dev/shots stays (ignored).
+      *Done 15 Dec (the H7 commit after 53855e4).* Each waiting and retired id checked against the game's plans: the old game's
+      eleven side quests (the-missing-shepherd, greymaw, the-dark-lighthouse, goblin-toll, the-barrow-king, scorpion-venom,
+      the-stone-garden, troll-bridge, the-sun-king, giants-ransom, the-pale-lady) are in no plan of Ashes of Aldermoor (only in
+      STORY-RESEARCH.md and mechanics.md, about game/ v0.7) and could never register: removed from v2-status.json, with a line in
+      its note. Kept as Chapter 2-8 will need them: story.main.1-8, balance.boss.1-8, story.ending.*, balance.rewards.curve,
+      balance.level.final (the saga has eight chapters, story/CHAPTERS.md), story.side.cellar-rats (story/quests.json), the ui
+      ids waiting on shops, doors, chests and foes. The counts were stale (retired 25 for 34 entries): now the entries'. The
+      suite's run now shows 35 waiting (was 46), 18 ids that register only on the old data (was 29). engine/dev/walk.* and
+      book-mock.* deleted (no reference outside dev/); dev/shots stays. --json already wrote each result's ms (run.mjs r.ms).
+      **Not done, for the author:** the 32 retired ids still register (their code is in tests/*.mjs and runs in the old mode on
+      game/), and expected-failures.json is read only in the old mode (run.mjs ~156): removing them means retiring game/ v0.7 and
+      the old mode, a call for the author. Review test r120 **failed on the old files** (14 checks), **passes**; r119 passes;
+      suite ui+story+balance+engine+data 35 pass.
 - [ ] **H8 main.js holds wiring only.** The 190-line script-command table (~66-235) to systems/handlers.js; the Powerboat Quit
       entry (~374-386, mutates layouts.menu) and the #boot contract (~249-276) to platform.js. effects.js EFFECTS (~8), story.js
       trigger kinds (~378), tiled.js object kinds (~99-146), main.js pages (~209-222) read from schema.json, with a test that the
