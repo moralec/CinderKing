@@ -6,6 +6,7 @@
 // already does; nothing of Solarus's or Tuxemon's code (both GPLv3; the engine is MIT).
 import { newArena, step, canPause, BODY, HOLD } from '../core/arena.js';
 import { makeLatch } from '../core/arena-input.js';
+import { tween } from '../core/tween.js';
 import { arenaInput } from '../core/arena-input.js';
 import { outfit } from '../core/hero.js';
 import { remove } from '../core/bag.js';
@@ -81,6 +82,8 @@ export function createArena(engine) {
   // addendum D: a sound by its moment (layouts.arena.sounds names the audio.json sound); none when the game names none
   const play = (moment) => { const id = L.sounds && L.sounds[moment]; if (id && engine.audio) engine.audio.sound(id); };
   const wait = (sec) => engine.clock.after(Math.round(sec * 1000));
+  // a show over real time (engine audit C9): fn(t), t from 0 to 1, once a frame for `sec` seconds of the clock
+  const over = (sec, fn) => tween(engine.clock, sec, fn);
   const fs = () => (frames ? 1 : L.foe.scale) * ZOOM;
   // Rowan's picture: [scale, frame width, feet row, frame height]: his fight frames (feet on their bottom row, drawn at the zoom,
   // addendum C), else his overworld sprite at layouts arena hero.scale
@@ -217,7 +220,7 @@ export function createArena(engine) {
   }
 
   /** Addendum D, the warning: the sound, intro.flashes white flashes of intro.flash ms (each followed by as long a gap), then two
-   *  black bars on the fade layer close from the top and the bottom over intro.bars s, a frame every 1/30 s. */
+   *  black bars on the fade layer close from the top and the bottom over intro.bars s, drawn by the clock (engine audit C9: core/tween.js). */
   async function introClose() {
     const I = L.intro, W = engine.screen.w, HH = engine.screen.h;
     play('alert');
@@ -225,19 +228,19 @@ export function createArena(engine) {
       if (engine.fx) await engine.fx.flash(Math.round(I.flash * 1000)); else await wait(I.flash);
       await wait(I.flash);
     }
-    const c = { hs: [], n: Math.max(1, Math.round(I.bars * 30)) };
+    const c = { hs: [], len: I.bars };
     c.shut = (k) => {
       for (const r of c.hs) r.destroy();
       const hh = Math.round(HH / 2 * k);
       c.hs = hh > 0 ? [engine.draw.rect('fade', 0, 0, W, hh, 0x000000, 1), engine.draw.rect('fade', 0, HH - hh, W, hh, 0x000000, 1)] : [];
     };
-    for (let i = 1; i <= c.n; i++) { c.shut(i / c.n); await wait(1 / 30); }
+    await over(c.len, (t) => c.shut(t));
     return c;
   }
 
   /** The bars open again over the same time, on the fight drawn behind them. */
   async function introOpen(c) {
-    for (let i = c.n - 1; i >= 0; i--) { c.shut(i / c.n); await wait(1 / 30); }
+    await over(c.len, (t) => c.shut(1 - t));
   }
 
   /** The B menu (design action-battle, "The B menu"): it opens only when the rules allow a pause (canPause: Rowan free, no tell,
@@ -935,12 +938,12 @@ export function createArena(engine) {
     // the tray's result and the big word stay while the beaten foe blinks (the author, 10 Dec: the dice should last "as long as the
     // character flashing by the hit"), then go as it fades out
     clearRoll(); if (!L.tray) clearTray();
+    // it blinks 15 times a second: hidden, shown, ... (engine audit C9: by the clock)
     const n = Math.max(1, Math.round(W.blink * 15));
-    for (let i = 0; i < n; i++) { h.foe.show(i % 2 === 1); await wait(1 / 15); }
+    await over(W.blink, (t) => h.foe.show(Math.min(n - 1, Math.floor(t * n)) % 2 === 1));
     if (!L.tray) clearWord();
     h.foe.show(true);
-    const m = Math.max(1, Math.round(W.fade * 30));
-    for (let i = 1; i <= m; i++) { if (h.foe.alpha) h.foe.alpha(1 - i / m); await wait(1 / 30); }
+    await over(W.fade, (t) => { if (h.foe.alpha) h.foe.alpha(1 - t); });
     h.foe.show(false);
     clearTray(); clearWord();
     await wait(W.pause);
@@ -967,12 +970,7 @@ export function createArena(engine) {
     }
     if (prize.length && R.rise) {
       // they rise win.rewards.rise px over the hold
-      const m = Math.max(1, Math.round(W.hold * 30));
-      for (let j = 1; j <= m; j++) {
-        const r = Math.round(R.rise * j / m);
-        for (const t of prize) t.h.move(t.x, t.y - r);
-        await wait(1 / 30);
-      }
+      await over(W.hold, (k) => { const r = Math.round(R.rise * k); for (const t of prize) t.h.move(t.x, t.y - r); });
     } else await wait(W.hold);
     if (engine.fx && W.out) await engine.fx.fade('out', Math.round(W.out * 1000));
     return true;

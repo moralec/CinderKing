@@ -447,10 +447,22 @@ Review tests are numbered from r60 up, in round order. Use the next free number.
       active, the next two fights "already open", no warning), **passes**. r7, r33-r35, r37, r65, r67, r69, r72-r77 PASS;
       data-check good; suite ui+story+balance+engine+data 35 pass. Screenshots: catacombs-dark differed once (10160 px) and was
       identical in two reruns (a one-off, noted); the rest as the baseline.
-- [ ] **C9 Fight shows take their real time.** arena.js ~131, ~280, ~286, ~966, ~970, ~997-1002: `await wait(1/30)` per frame of
+- [x] **C9 Fight shows take their real time.** arena.js ~131, ~280, ~286, ~966, ~970, ~997-1002: `await wait(1/30)` per frame of
       the intro bars, blink, fade and the rewards' rise; each wait misses a frame, so they run 1.5x long at 60 fps and 2x at 30.
       One small tween(seconds, fn) driven by clock time. Test with a fake clock at 30 and 60 fps. **End of batch C: full suite,
       and chapter1-play.**
+      *Done 14 Dec (the C9 commit after 103a2bc).* core/tween.js tween(clock, seconds, fn): fn(t) once a frame, t from the clock's
+      time since the first call, the last at 1 (0 s: one call at 1). systems/arena.js `over(sec, fn)` for the intro bars (close and
+      open over intro.bars), the win's blink (15 a second, by the clock), fade and the rewards' rise; no fixed per-step wait left.
+      Measured (jittered frames, the code 0.3 ms after each tick), a 1 s show: old 1300 ms at 60 fps, 1567 at 30; now 1017 and
+      1033 (the audit's 1.5x / 2x is the worst case). Test r79: **failed on the old code** (3 checks), **passes**. r7, r33-r35,
+      r37, r65, r67, r69, r72, r77, r78 PASS; data-check good.
+      **End of batch C (14 Dec):** the full fast suite **72 pass, 0 fail** (logs/audit/suite-C.txt; the baseline 72). The first run
+      (13 Dec 22:18) stalled at 22:29 when the machine slept, its timeout never firing; stopped and rerun 14 Dec 08:01.
+      Screenshots: as the baseline (fight-tray 16008 px and start-menu 72 px, the known noise; walk-brindlemere differed once,
+      256 px, and was identical in two reruns). chapter1-play (logs/audit/chapter1-play-C.txt): steps 1-28 ok (L3, 1,547 XP), **FAILED
+      at step 29, the Gate Warden**: this run Rowan, at 8/28 HP after the badges, was knocked out on the way to it (carried home);
+      C6's run lost to it four times. Waits for C6b (the author's letter on the C6 page).
 
 ## Batch D: data, saves and conditions
 
