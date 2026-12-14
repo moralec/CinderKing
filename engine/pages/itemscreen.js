@@ -23,6 +23,18 @@ function twoLines(q, cols) {
 }
 
 /**
+ * Engine audit E4: the strip's two lines held to `cols` letters. A line too long is cut at spaces over both lines (the second's in
+ * place of both: "Sold the Potion of Greater Healing for 75 gp." names the thing; the first's in place of both); then each line
+ * is cut to `cols` as a last guard.
+ */
+export function fitStrip(s, cols) {
+  let out = [s[0] || '', s[1] || ''];
+  if (out[1].length > cols) out = twoLines(out[1], cols);
+  else if (out[0].length > cols) out = twoLines(out[0], cols);
+  return out.map((l) => l.slice(0, cols));
+}
+
+/**
  * openItemScreen(engine, spec) — open the item screen; resolves when it closes.
  * spec: {mode?, title, things: () => [{id, icon?, count?}], side?: () => (string|{text, soft})[],
  *        strip: (thing) => [line1, line2], action: (thing) => ({verb, run(ui), ask?, grey?} | null),
@@ -116,7 +128,7 @@ export async function openItemScreen(engine, spec) {
     else if (cur === null) s = [T.nothing, ''];
     else if (cur === -1) s = call(spec.button.strip);
     else s = call(spec.strip, things[cur]);
-    s = s.concat(['', '']).slice(0, 2);
+    s = fitStrip(s.concat(['', '']).slice(0, 2), L.ask_cols);   // engine audit E4: no line past the strip
     s.push('');
     lines.forEach((l, k) => l.set(s[k]));
     if (choosing) drawChoices();

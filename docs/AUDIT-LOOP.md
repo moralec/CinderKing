@@ -566,9 +566,16 @@ Review tests are numbered from r60 up, in round order. Use the next free number.
       (3 checks: A dead after Credits failed, "reading 'words'" on Down, "cover.chronicle is not iterable"), **passes** (its
       first version moved Up onto Controls, which fails in the stand-in game too: it now moves to New game). r28, r29, r46 PASS;
       suite ui+story+balance+engine+data 35 pass.
-- [ ] **E4 Strips that can overflow.** pages/sheet.js ~187-189 has room for 4 rows and today's data already needs 4; a fifth runs
+- [x] **E4 Strips that can overflow.** pages/sheet.js ~187-189 has room for 4 rows and today's data already needs 4; a fifth runs
       past the strip. pages/itemscreen.js ~121 holds 37 letters; "Sold the Potion of Healing for 25 gp." is 37 exactly. Clamp the
       sheet's rows; wrap the strip with the existing twoLines (~20-23); also trade.js ~100. Add both limits to data-check. Tests.
+      *Done 14 Dec (the E4 commit after a30d49d).* sheet.js: stripRoom (from layouts.character strip and what: 4) and stripRows
+      (the words soft, what it does, at most the room); about exported. itemscreen.js: fitStrip: a line past ask_cols is cut at
+      spaces over both lines with twoLines (trade.js's sold line goes through it: no change there), each line cut to ask_cols as a
+      last guard. data-check: a "strips" section: each sheet line for the starting hero within the room, the sold line of each
+      thing a shop sells within two lines of ask_cols: CinderKing's 11 lines and 12 items fit; the sample game's 11 lines (no
+      shop). Test r88: **failed on the old code** (3 checks), **passes**. r28, r29, r58 PASS; shots sheet, bag, gear identical;
+      suite ui+story+balance+engine+data 35 pass.
 - [ ] **E5 The map on X uses what is loaded.** pages/worldmap.js ~41-44, ~71-73, ~157 loads 'worldmap:'+id pictures the walk
       already holds as 'map:'+id (1.1 MB + 297 KB decoded and uploaded on each X outdoors) and frees them on close; keys are
       ignored while it loads; a failed first load leaves the mode pushed with nothing drawn. Draw the walk's textures when

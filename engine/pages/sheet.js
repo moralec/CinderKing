@@ -185,8 +185,9 @@ export async function openSheet(engine, opts = {}) {
     if (levelLine) { levelLine.destroy(); levelLine = null; }
     // the words in the soft ink, what it does in the ink, on its own row
     const [words, does] = about(engine, LINES[at]);
-    const rows = wrap(words, L.what.cols).map((r) => [r, parts.soft]).concat(does ? wrap(does, L.what.cols).map((r) => [r, null]) : []);
-    rows.forEach(([r, ink], i) => whatG.add(label(engine, [L.what.x, L.what.y + i * L.what.row], r, ink ? { ink } : {})));
+    // engine audit E4: held to the strip's room (a fifth row ran past it)
+    const rows = stripRows(words, does, L.what.cols, stripRoom(L));
+    rows.forEach(([r, ink], i) => whatG.add(label(engine, [L.what.x, L.what.y + i * L.what.row], r, ink ? { ink: parts.soft } : {})));
   }
 
   // 9. The line cursor: the menus' arrow before the chosen line.
@@ -218,7 +219,7 @@ export async function openSheet(engine, opts = {}) {
  * (core/statcard.js explain(), each said by cards.parts).
  * The author, 11 Dec: "instead of a definition we should make a description in words".
  */
-function about(engine, key) {
+export function about(engine, key) {
   const C = engine.content.texts.sheet.cards;
   const hero = engine.state.hero;
   const ex = explain(key, hero, engine.content.items, engine.content.srd.rules, engine.content.game.start.hero.speed);
@@ -239,6 +240,17 @@ function about(engine, key) {
   // a worn thing that raises the score is said after what it does (core/statcard.js score_item)
   const raised = ex.pieces.filter((p) => p.k === 'score_item').map(part);
   return [band[1], [tpl(C.does[key], { m: (m >= 0 ? '+' : '') + m }), ...raised].join(' ')];
+}
+
+/** Engine audit E4: the rows the sheet's strip has room for (layouts.character strip [x, y, w, h], what {y, row}). */
+export function stripRoom(Lc) {
+  return Math.floor((Lc.strip[1] + Lc.strip[3] - Lc.what.y) / Lc.what.row);
+}
+
+/** The strip's rows, [text, 'soft'|null]: the words (soft ink), then what it does, at most `max` rows (Infinity: all). */
+export function stripRows(words, does, cols, max = Infinity) {
+  const rows = wrap(words, cols).map((r) => [r, 'soft']).concat(does ? wrap(does, cols).map((r) => [r, null]) : []);
+  return rows.slice(0, max);
 }
 
 /** Wrap text into rows of at most `cols` letters (as pages/itemcard.js). */

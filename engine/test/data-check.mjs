@@ -563,4 +563,30 @@ await section('the pictures', async () => {
   console.log('pictures checked: ' + pics.size);
 });
 
+// engine audit E4: the strips' words fit their room: each line of the character sheet for the starting hero (the sheet's strip,
+// pages/sheet.js stripRoom) and the sold line for each thing a shop sells (the item screen's strip, two lines of ask_cols)
+await section('the strips', async () => {
+  const { about, stripRows, stripRoom } = await import('../pages/sheet.js');
+  const { LINES } = await import('../core/statcard.js');
+  const { newState } = await import('../core/state.js');
+  const { sellPrice } = await import('../core/shop-rules.js');
+  const Lc = content.layouts.character, room = stripRoom(Lc), cols = content.layouts.itemscreen.ask_cols;
+  const st = newState(content.game, content.srd.rules);
+  let lines = 0, items = 0;
+  for (const key of LINES) {
+    let rows = null;
+    try { const [w, d] = about({ content, state: st }, key); rows = stripRows(w, d, Lc.what.cols); } catch (e) { check(false, `the sheet's ${key}: ${e.message}`, ROW.words); continue; }
+    lines++;
+    check(rows.length <= room, `the sheet's ${key} needs ${rows.length} rows, its strip has room for ${room}`, ROW.words);
+  }
+  const fits = (t) => { const w = t.split(' '); let r = 1, l = 0; for (const x of w) { if (x.length > cols) return false; if (l && l + 1 + x.length > cols) { r++; l = x.length; } else l += (l ? 1 : 0) + x.length; } return r <= 2; };
+  const T = content.texts.trade, seen = new Set();
+  for (const sh of Object.values(content.shops || {}).filter((x) => x && Array.isArray(x.wares))) for (const id of sh.wares.map((w) => (typeof w === 'string' ? w : w.id))) {
+    if (seen.has(id) || !content.items[id]) continue; seen.add(id); items++;
+    const it = content.items[id], line = T.sold.replace('{name}', it.name).replace('{gold}', String(sellPrice(it)));
+    check(fits(line), `"${line}" does not fit the item screen's two lines of ${cols}`, ROW.words);
+  }
+  console.log(`strips: the sheet's ${lines} lines and the shop's ${items} items fit (room ${room} rows; ${cols} letters a line)`);
+});
+
 finish();
