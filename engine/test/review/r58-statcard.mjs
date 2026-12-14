@@ -29,13 +29,17 @@ const A = {
 const shield = find((i) => i.kind === 'shield');
 T.must(Object.values(W).every(Boolean) && Object.values(A).every(Boolean) && shield, `the items to try exist (${JSON.stringify({...W, ...A, shield})})`);
 const outfits = [{}, {weapon: W.finesse}, {weapon: W.bow, armor: A.light}, {weapon: W.plain, armor: A.heavy, shield},
-  {weapon: W.finesse, armor: A.medium, ring: 'test-ring'}, {belt: 'test-belt', weapon: W.plain}];
+  {weapon: W.finesse, armor: A.medium, ring: 'test-ring'}, {belt: 'test-belt', weapon: W.plain},
+  // engine audit D5 (14 Dec): items with a base (the SRD's +1 armour and weapons): the card read them unmerged, so chain mail +1
+  // threw on AC, a longsword +1 had no dice and a shortbow +1 took STR
+  {weapon: 'longsword-plus-1', armor: 'chain-mail-plus-1'}, {weapon: 'shortbow-plus-1', shield}];
 for (const worn of outfits) for (const level of [1, 3]) for (const dex of [14, 18]) {
   const h = {...hero(), level, worn, stats: {...hero().stats, dex}};
   const d = Hm.derive(h, items, rules);
   const tag = `${JSON.stringify(worn)} level ${level} dex ${dex}`;
   for (const key of S.LINES) {
-    const ex = S.explain(key, h, items, rules, 30);
+    let ex;
+    try { ex = S.explain(key, h, items, rules, 30); } catch (e) { T.must(false, `${key} explained (${tag}): ${e.message}`); continue; }
     // the strip says the other lines' pieces (texts.sheet.cards.parts) and an ability's band, what it does, and a worn thing that raises it
     const ability = Object.prototype.hasOwnProperty.call(texts.bands, key);
     for (const p of ex.pieces) if (!ability ? p.k !== 'total' : p.k === 'score_item') T.must(typeof texts.parts[p.k] === 'string', `${key}: piece "${p.k}" has its words`);
@@ -51,6 +55,13 @@ for (const worn of outfits) for (const level of [1, 3]) for (const dex of [14, 1
       T.must(total.v === String(d.maxHp), `HP is the sheet's ${d.maxHp} (${tag})`);
     }
   }
+}
+{
+  const h = {...hero(), stats: {...hero().stats, dex: 18}};
+  const ls = S.explain('damage', {...h, worn: {weapon: 'longsword-plus-1'}}, items, rules, 30);
+  T.must(ls.pieces.some((p) => p.k === 'dice' && /^1d8$/.test(p.dice)), 'a longsword +1 shows its base\'s dice, 1d8 (' + JSON.stringify(ls.pieces) + ')');
+  const bow = S.explain('attack', {...h, worn: {weapon: 'shortbow-plus-1'}}, items, rules, 30);
+  T.must(bow.pieces.some((p) => p.k === 'ab_ranged' && p.ab === 'DEX'), 'a shortbow +1 takes DEX, as a bow (' + JSON.stringify(bow.pieces[0]) + ')');
 }
 const belt = S.explain('str', {...hero(), worn: {belt: 'test-belt'}}, items, rules, 30);
 T.must(belt.pieces.some((p) => p.k === 'score_item' && p.n === 19), 'a worn thing that raises a score gets its own line');

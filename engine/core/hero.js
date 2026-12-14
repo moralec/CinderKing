@@ -8,8 +8,8 @@ export function mod(score) {
   return Math.floor((score - 10) / 2);
 }
 
-/** Resolve item data by id, merging base item fields with own fields. */
-function itemData(id, items) {
+/** Resolve item data by id, merging base item fields with own fields (core/statcard.js reads it too: engine audit D5). */
+export function itemData(id, items) {
   const item = items[id];
   if (!item) {
     throw new Error(`unknown item: "${id}"`);

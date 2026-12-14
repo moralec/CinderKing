@@ -510,9 +510,15 @@ Review tests are numbered from r60 up, in round order. Use the next free number.
       CinderKing: nothing** (it read 506 flag, 148 stage, 72 chapter, 32 used, 31 has, 21 done, 2 active conditions; every name
       known); the sample game: nothing; no data round needed. Test r83: **failed on the old code** (6 checks), **passes**. r3, r80
       PASS; both data-checks good; suite ui+story+balance+engine+data 35 pass.
-- [ ] **D5 The stat card for items with a base.** core/statcard.js ~13-17 has its own unmerged itemData; with chain-mail-plus-1
+- [x] **D5 The stat card for items with a base.** core/statcard.js ~13-17 has its own unmerged itemData; with chain-mail-plus-1
       explain('ac') throws; longsword-plus-1 shows no dice; shortbow-plus-1 says STR. Use hero.js's merged itemData; add based
       armour and weapons to r58.
+      *Done 14 Dec (the D5 commit after d10ff95).* hero.js exports itemData (an item merged with its base); statcard.js reads it in
+      place of its own unmerged copy (an unknown item's words are now hero.js's "unknown item": no test read the old ones). r58
+      gains two outfits (longsword +1 with chain mail +1; shortbow +1 with a shield) through every line, levels 1 and 3, DEX 14 and
+      18, and checks the longsword +1's 1d8 and the shortbow +1's DEX: **failed on the old code** (10 checks: AC threw on chain
+      mail +1, the longsword +1 had no dice, the shortbow +1 took STR and its attack did not add up), **passes**; r58 had no
+      README row: added. r28, r76 PASS; suite ui+story+balance+engine+data 35 pass. No Chapter 1 gear has a base.
 - [ ] **D6 Startup loads at once.** core/content.js ~42, ~67-73 awaits each of ~17 files in turn; main.js ~417-431 awaits world,
       vistas, animals in turn; systems/animals.js ~9-12 loads 5 sheets one by one before engine.ready. Promise.all per group
       (errors still name their file); animal sheets after the title or on the first map with animals. Measure with probe (i):

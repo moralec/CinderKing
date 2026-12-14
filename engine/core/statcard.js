@@ -3,18 +3,16 @@
 // explain(key, ...) gives the line's value and its pieces in order, each {k, ...values}; pages/sheet.js turns each piece into a row
 // with texts.sheet.cards.rows[k]. The sums follow core/hero.js derive() rule for rule, and the review test r58 checks that every
 // total here equals derive()'s for several outfits, so a card can never disagree with the sheet.
-import { derive, mod, effectHolds } from './hero.js';
+import { derive, mod, effectHolds, itemData as mergedItem } from './hero.js';
 
 const ABILITIES = ['str', 'dex', 'con', 'int', 'wis', 'cha'];
 export const LINES = ['hp', ...ABILITIES, 'attack', 'damage', 'ac', 'speed'];
 
 const signed = (n) => (n >= 0 ? '+' : '') + n;
 
-function itemData(id, items) {
-  const d = items[id];
-  if (!d) throw new Error(`no such item: "${id}"`);
-  return d;
-}
+// an item merged with its base, as derive() reads it (engine audit D5: the card's own unmerged copy threw on chain mail +1, gave a
+// longsword +1 no dice and a shortbow +1 STR)
+const itemData = mergedItem;
 
 /** The worn things, in slot order: [{slot, id, data}]. */
 function worn(hero, items) {
