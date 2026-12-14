@@ -1,7 +1,26 @@
-// gfx/fx.js: fades by the clock (part 1 of 2; overlay + flash in a later card).
-// Times fades with clock.after(0); draws only through draw's rect handle.
+// gfx/fx.js: fades, flashes, the screen overlays and the lights, all timed by the clock (clock.after); draws only through draw's
+// handles (rect, lightmap, lightfield).
 import { FADE_MS } from '../config.js';
 import { colour } from '../core/colour.js';
+
+// The light baking both light paths share (engine audit H5c): a colour as [r, g, b]; a round light added into a float RGB buffer
+// of w x h (falloff (1 - d/r)^2, strength k); the buffer as opaque RGBA bytes.
+const rgbOf = (c) => { const n = colour(c); return [n >> 16 & 255, n >> 8 & 255, n & 255]; };
+function addRound(px, w, h, cx, cy, r, c, k) {
+  for (let y = Math.max(0, Math.floor(cy - r)); y < Math.min(h, Math.ceil(cy + r)); y++) {
+    for (let x = Math.max(0, Math.floor(cx - r)); x < Math.min(w, Math.ceil(cx + r)); x++) {
+      const d = Math.hypot(x - cx, y - cy) / r;
+      if (d >= 1) continue;
+      const a = k * (1 - d) * (1 - d), i = 3 * (y * w + x);
+      px[i] += c[0] * a; px[i + 1] += c[1] * a; px[i + 2] += c[2] * a;
+    }
+  }
+}
+function toBytes(px, w, h) {
+  const out = new Uint8ClampedArray(w * h * 4);
+  for (let i = 0; i < w * h; i++) { out[4 * i] = px[3 * i]; out[4 * i + 1] = px[3 * i + 1]; out[4 * i + 2] = px[3 * i + 2]; out[4 * i + 3] = 255; }
+  return out;
+}
 
 export function createFx(screen, draw, clock, extras) {
   const fadeRect = draw.rect('fade', 0, 0, screen.w, screen.h, 0x000000);
@@ -219,23 +238,10 @@ export function createFx(screen, draw, clock, extras) {
     const moving = def.lights && (def.lights.lamp || (def.lights.list || []).some((l) => l.map));
     if (moving && extras && typeof extras.mapOrigin === 'function') {
       const L = def.lights, m = extras.mapSize ? extras.mapSize() : null;
-      const rgb = (c) => { const n = colour(c); return [n >> 16 & 255, n >> 8 & 255, n & 255]; };
       const bake = (w, h, lights) => {
         const px = new Float32Array(w * h * 3);
-        for (const l of lights) {
-          const c = rgb(l.colour || '#ffffff'), k = l.k ?? 1, r = l.r || 16, [cx, cy] = l.px;
-          for (let y = Math.max(0, Math.floor(cy - r)); y < Math.min(h, Math.ceil(cy + r)); y++) {
-            for (let x = Math.max(0, Math.floor(cx - r)); x < Math.min(w, Math.ceil(cx + r)); x++) {
-              const d = Math.hypot(x - cx, y - cy) / r;
-              if (d >= 1) continue;
-              const a = k * (1 - d) * (1 - d), i = 3 * (y * w + x);
-              px[i] += c[0] * a; px[i + 1] += c[1] * a; px[i + 2] += c[2] * a;
-            }
-          }
-        }
-        const out = new Uint8ClampedArray(w * h * 4);
-        for (let i = 0; i < w * h; i++) { out[4 * i] = px[3 * i]; out[4 * i + 1] = px[3 * i + 1]; out[4 * i + 2] = px[3 * i + 2]; out[4 * i + 3] = 255; }
-        return out;
+        for (const l of lights) addRound(px, w, h, l.px[0], l.px[1], l.r || 16, rgbOf(l.colour || '#ffffff'), l.k ?? 1);
+        return toBytes(px, w, h);
       };
       const field = draw.lightfield('light', screen.w, screen.h);
       glowHandles.push(field);
@@ -264,7 +270,7 @@ export function createFx(screen, draw, clock, extras) {
         }
       })();
     } else if (def.lights && extras && typeof extras.flashAreas === 'function') {
-      const L = def.lights, W = screen.w, H = screen.h, rgb = (c) => { const n = colour(c); return [n >> 16 & 255, n >> 8 & 255, n & 255]; };
+      const L = def.lights, W = screen.w, H = screen.h, rgb = rgbOf;
       const amb = rgb(L.ambient || '#000000'), px = new Float32Array(W * H * 3);
       for (let i = 0; i < W * H; i++) { px[3 * i] = amb[0]; px[3 * i + 1] = amb[1]; px[3 * i + 2] = amb[2]; }
       const at = (id) => { const b = extras.flashAreas({ at: id, box: [0, 0, 1, 1] })[0]; return b ? [b[0], b[1]] : null; };
@@ -285,19 +291,10 @@ export function createFx(screen, draw, clock, extras) {
             }
           }
         } else {
-          const cx = o[0] + (l.x || 0), cy = o[1] + (l.y || 0), r = l.r || 16;
-          for (let y = Math.max(0, Math.floor(cy - r)); y < Math.min(H, Math.ceil(cy + r)); y++) {
-            for (let x = Math.max(0, Math.floor(cx - r)); x < Math.min(W, Math.ceil(cx + r)); x++) {
-              const d = Math.hypot(x - cx, y - cy) / r;
-              if (d >= 1) continue;
-              const a = k * (1 - d) * (1 - d), i = 3 * (y * W + x);
-              px[i] += c[0] * a; px[i + 1] += c[1] * a; px[i + 2] += c[2] * a;
-            }
-          }
+          addRound(px, W, H, o[0] + (l.x || 0), o[1] + (l.y || 0), l.r || 16, c, k);
         }
       }
-      const out = new Uint8ClampedArray(W * H * 4);
-      for (let i = 0; i < W * H; i++) { out[4 * i] = px[3 * i]; out[4 * i + 1] = px[3 * i + 1]; out[4 * i + 2] = px[3 * i + 2]; out[4 * i + 3] = 255; }
+      const out = toBytes(px, W, H);
       glowHandles.push(draw.lightmap('light', 0, 0, W, H, out));
     }
 

@@ -143,14 +143,19 @@ export function createDraw(screen) {
   // RGBA bytes, put over the layer with MULTIPLY so what is under it is dimmed to the light's colour (white leaves it as it is,
   // dark blue is night). Made once per call on its own canvas texture, which goes when the part is destroyed.
   let lightKeys = 0;
-  function lightmap(layer, x, y, w, h, pixels) {
-    const lay = screen.layer(layer);
+  // a canvas texture from RGBA bytes (w x h), under a new __lightmapN key (the light map's and the light field's stamps, engine audit H5c)
+  function pixelTexture(w, h, pixels) {
     const key = `__lightmap${++lightKeys}`;
     const tex = screen.scene.textures.createCanvas(key, w, h);
     const ctx = tex.getContext(), img = ctx.createImageData(w, h);
     img.data.set(pixels);
     ctx.putImageData(img, 0, 0);
     tex.refresh();
+    return key;
+  }
+  function lightmap(layer, x, y, w, h, pixels) {
+    const lay = screen.layer(layer);
+    const key = pixelTexture(w, h, pixels);
     const g = screen.scene.add.image(x, y, key);
     g.setOrigin(0, 0);
     g.setBlendMode(Phaser.BlendModes.MULTIPLY);
@@ -196,16 +201,7 @@ export function createDraw(screen) {
       },
     });
     // a texture of light from RGBA bytes (w2 x h2), for paint's stamps; it goes with the field
-    handle.texture = (w2, h2, pixels) => {
-      const key = `__lightmap${++lightKeys}`;
-      const tex = screen.scene.textures.createCanvas(key, w2, h2);
-      const ctx = tex.getContext(), img = ctx.createImageData(w2, h2);
-      img.data.set(pixels);
-      ctx.putImageData(img, 0, 0);
-      tex.refresh();
-      keys.push(key);
-      return key;
-    };
+    handle.texture = (w2, h2, pixels) => { const key = pixelTexture(w2, h2, pixels); keys.push(key); return key; };
     const gone = handle.destroy;
     handle.destroy = () => { gone(); for (const im of stampImages.values()) im.destroy(); stampImages.clear(); for (const k of keys) if (screen.scene.textures.exists(k)) screen.scene.textures.remove(k); };
     return handle;

@@ -887,7 +887,13 @@ Review tests are numbered from r60 up, in round order. Use the next free number.
       stay in the data, unread. Review test r114 **failed on the old code** (5 checks), **passes**; r46 now checks no empty label;
       r28, r29, r31, r39, r45, r46, r56, r86, r87, r102, r109, r111 pass; the bag, its box and Gear pixel-identical; data-check good;
       shots identical but the known noise; suite ui+story+balance+engine+data 35 pass.
-      *Open: the rest of H5 (gfx/fx+draw, core, walk/actors/animals).*
+      *H5c done 14 Dec (the H5c commit after 58cfbfb): the light code.* fx.js: rgbOf, addRound and toBytes shared by the moving
+      light field and the still light map (the falloff loop, the colour split and the bytes conversion were each written twice);
+      header brought up to date. draw.js: pixelTexture shared by lightmap and the field's stamps. Review test r115 **failed on the
+      old code** (6 checks), **passes**; r90, r99 pass; the crypt (catacombs-dark) and the night room in Rowan's house (hearth and
+      window beam) pixel-identical to the old code's; data-check good; shots identical but the known noise; suite
+      ui+story+balance+engine+data 35 pass.
+      *Open: the rest of H5 (core, walk/actors/animals).*
 - [ ] **H6 The engine's tests run from the engine.** (Also: r36-defeat-robbed's stand-in engine needs an fx, red since 79ee597; see B4.) ~20 review tests import fakes from plans/v2-*/tests/ (exists only in the
       pipeline's temp copy; _battle.mjs ~5-6, _browser.mjs ~3, r16, r17, r28...); r8-shop.mjs reads the old ../game/data/srd. Move
       the shared fakes to engine/test/lib/, point engine-only tests at a sample game, move game tests to tests/; one engine/test/
