@@ -104,6 +104,7 @@ place; a review test a card breaks is edited, never retired. Counts: 24 engine, 
 | `r100-fight-no-churn.mjs` | game | the real game on CinderKing's data | engine audit F9: a giant-rat fight with A pressed for 9 s makes fewer than one rectangle in eight frames (the tint, chips, flash and intro bars are kept and moved); no page errors. |
 | `r101-frame-no-garbage.mjs` | game | the real game on CinderKing's data | engine audit F10: 200 frames of clock.tick() and input.poll() with nothing due make no filter, no new Set and no entries list; no page errors. |
 | `r102-pages-redraw-less.mjs` | node | the card's stand-ins (as r86), the game's clock on a hand-moved time | engine audit F11: (a) a page turn draws the sheet, not the whole spread, every frame, and the book is not paginated again; (b) five arrows on the item screen make no slot again; (c) the list part's setIndex goes straight to a row, written once. |
+| `r103-held-arrow-back.mjs` | game | the real game on CinderKing's data | engine audit G1: Down held, Up tapped and let go: Down repeats again, Up does not, and nothing repeats once Down is let go; no page errors. |
 
 The helpers `_lib.mjs`, `_browser.mjs` (the cards' own test page), `_game.mjs` (the real game on CinderKing's data) and `_battle.mjs`
 (the battle stand-ins on the real data) are not tests.

@@ -23,15 +23,24 @@ export function createInput(config) {
   // Maps action -> Set of key codes currently down, so down() can report held state.
   const keyCodes = {};
 
-  // Make `action` the one held direction (the last pressed is the only one that repeats).
+  // Make `action` the one held direction (the last pressed is the only one that repeats); `seq` keeps the order they went down.
+  let holdSeq = 0;
   function hold(action, now, src) {
     for (const k of Object.keys(held)) held[k].active = false;
-    held[action] = { downTime: now, active: true, src };
+    held[action] = { downTime: now, active: true, src, seq: ++holdSeq };
   }
 
-  // Forget the directions held by one source.
+  // Forget the directions held by one source. When the repeating one goes, the most recent still held repeats again, a full
+  // REPEAT_MS from now (engine audit G1, 14 Dec: hold Down, tap Up, and Down stopped repeating in the menus).
   function release(src, action) {
-    for (const k of Object.keys(held)) if (held[k].src === src && (action === undefined || k === action)) delete held[k];
+    let lost = false;
+    for (const k of Object.keys(held)) {
+      if (held[k].src === src && (action === undefined || k === action)) { if (held[k].active) lost = true; delete held[k]; }
+    }
+    if (!lost) return;
+    let next = null;
+    for (const k of Object.keys(held)) if (!next || held[k].seq > held[next].seq) next = k;
+    if (next) { held[next].active = true; held[next].downTime = typeof performance !== 'undefined' ? performance.now() : Date.now(); }
   }
 
   /** push(mode) — put a mode on top of the stack. */

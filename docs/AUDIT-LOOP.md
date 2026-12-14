@@ -780,8 +780,12 @@ Review tests are numbered from r60 up, in round order. Use the next free number.
       Thornreach fight was lost and Rowan woke at home, so the bot was not at crypt-f2. A lost fight by the bot (it went down
       without resting), not an engine fault: no error, the defeat played as written. Further than batch E (timed out after
       step 30). Left for H (the play bot should rest or drink before the descent).
-- [ ] **G1 An earlier held arrow keeps repeating.** input.js ~27-30 hold() deactivates every other held direction and nothing
+- [x] **G1 An earlier held arrow keeps repeating.** input.js ~27-30 hold() deactivates every other held direction and nothing
       reactivates it: hold Down, tap Up, and Down stops repeating in menus. On release, reactivate the most recent still-held one. Test.
+      *Done 14 Dec (the G1 commit after c825923).* input.js: each held direction keeps the order it went down (seq); release()
+      of the repeating one makes the most recent still held repeat again, a full REPEAT_MS later (keys, pad and touch alike).
+      Review test r103 **failed on the old code** (0 downs in 1.5 s), **passes**; r12, r57, r77 pass; data-check good; suite
+      ui+story+balance+engine+data 35 pass.
 - [ ] **G2 Key and pad do not double.** input.js ~91 (keydown) and ~168 (poll) both press. If both paths are live (a launcher
       change, Steam Input), every press counts twice. Count one press per action from any source within ~30 ms. Test.
 - [ ] **G3 Touch after a blur, and squarish screens.** touch.js ~126-131 keeps padDir and fingers after input's blur clears
