@@ -488,8 +488,12 @@ Review tests are numbered from r60 up, in round order. Use the next free number.
       pulled a real save back and woken its stage-2 lines); a saved stage beyond it, or not a whole number, is brought to it and
       listed (`stage:<quest>:50->4`). No data changed. Test r81: **failed on the old code** (12 checks), **passes**. r26, r71, r80
       PASS; data-check good; suite ui+story+balance+engine+data+lift 58 pass (lift.saves.load: the eight kept saves).
-- [ ] **D3 give is all or nothing.** core/effects.js ~59-86 adds items and gold before grantXp throws on a bad xp; `gold: "5"`
+- [x] **D3 give is all or nothing.** core/effects.js ~59-86 adds items and gold before grantXp throws on a bad xp; `gold: "5"`
       concatenates (15 + "5" = 155). Validate gold and xp as non-negative integers before the first change. Tests.
+      *Done 14 Dec (the D3 commit after 7695d4c).* effects.js give: `give` a list of names, `gold` and `xp` whole numbers of 0 or more,
+      checked with the items before the first change; a bad step throws and changes nothing. Every give in CinderKing and the sample
+      game has whole gold and xp (both data-checks good). Test r82: **failed on the old code** (11 checks: gold 15 -> 155, the items
+      and gold given before xp threw), **passes**. r2, r3 PASS; suite ui+story+balance+engine+data 35 pass.
 - [ ] **D4 Conditions at the edges.** core/cond.js: memoise parse (~90) in a Map; `chapter:<id>` (~121) can never be true after
       the first pack (state.chapter is only set from packs[0]; game.json pack 1 has `begins: left-for-thornwood`, nothing reads
       it): compute it in cond from game.packs and flags; `chapter-N` (~130) compares strictly (quest 1 vs pack '1'): compare as

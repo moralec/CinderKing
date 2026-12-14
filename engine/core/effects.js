@@ -56,7 +56,12 @@ export function applyEffect(step, state, content, dice) {
     const gold = step.gold ?? 0;
     const xp = step.xp ?? 0;
     const customLine = step.line;
-    // Validate all items exist before changing anything
+    // Validate everything before changing anything (engine audit D3: a bad xp threw after the items and gold were given, and
+    // gold "5" was added as text, 15 + "5" = "155"): give a list of names, gold and xp whole numbers of 0 or more
+    const whole = (n) => Number.isInteger(n) && n >= 0;
+    if (!Array.isArray(ids) || !ids.every((id) => typeof id === 'string')) throw new Error('give: not a list of item names: ' + JSON.stringify(ids));
+    if (!whole(gold)) throw new Error('give: gold must be a whole number of 0 or more: ' + JSON.stringify(gold));
+    if (!whole(xp)) throw new Error('give: xp must be a whole number of 0 or more: ' + JSON.stringify(xp));
     for (const id of ids) {
       if (!content.items[id]) {
         throw new Error('unknown item: "' + id + '"');
