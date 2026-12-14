@@ -95,7 +95,7 @@ export function createDraw(screen) {
         if (item.kind === 'rect' || item.kind === 'box') paint(item); else item.g.setPosition(nx, ny);
       },
       frame() {},
-      depth(n) { if (!item.dead) { item.depth = n; sortLayer(lay); } },
+      depth(n) { if (!item.dead && item.depth !== n) { item.depth = n; markSort(lay); } },
       show(on) { if (!item.dead) { item.shown = !!on; item.g.setVisible(item.shown); } },
       crop() {},
       alpha(a) { if (!item.dead) { item.alpha = alphaOf(a); item.g.setAlpha(item.alpha); } },
@@ -249,6 +249,22 @@ export function createDraw(screen) {
       if (i.flip) d.flip = true;
       return d;
     });
+  }
+
+  // A layer whose depths changed is sorted once, just before the next frame is drawn (engine audit F3, 14 Dec): depth() was a whole
+  // sort on every call, and every person, thing and animal sets theirs on each frame of a step. With no game to say when a frame is
+  // drawn (a test's stand-in screen), it sorts at once as before.
+  const dirty = new Set();
+  let hooked = false;
+  function markSort(lay) {
+    const ev = screen.scene && screen.scene.sys && screen.scene.sys.game && screen.scene.sys.game.events;
+    if (!ev) { sortLayer(lay); return; }
+    if (!hooked) { hooked = true; ev.on('prerender', flushSorts); }
+    dirty.add(lay);
+  }
+  function flushSorts() {
+    for (const lay of dirty) sortLayer(lay);
+    dirty.clear();
   }
 
   // Sort a layer's children by depth (higher in front); Array.sort is stable, so equal depths keep their draw order.

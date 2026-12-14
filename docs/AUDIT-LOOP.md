@@ -664,9 +664,14 @@ Review tests are numbered from r60 up, in round order. Use the next free number.
       Review test r93 **failed on the old code** (Graphics, no textures), **passes**; r28, r88, r90 pass; shots identical but
       the known noise (fight-tray 16008, start-menu 72); probe (ii) step brindlemere 1.68 -> 0.33 ms, catacombs 1.19 -> 0.31 ms
       (logs/audit/probe-F2-before.json, -after.json); suite ui+story+balance+engine+data 35 pass.
-- [ ] **F3 Sort the layer once a frame.** draw.js ~63 `depth(n) { item.depth = n; sortLayer(lay); }` sorts the whole layer on
+- [x] **F3 Sort the layer once a frame.** draw.js ~63 `depth(n) { item.depth = n; sortLayer(lay); }` sorts the whole layer on
       every call; actors.repositionAll (~86-98) calls it for every person and thing each frame of a step, animals.draw (~25) for
       every animal every frame. Return when unchanged; else mark dirty and sort once per frame.
+      *Done 14 Dec (the F3 commit after 58d000c).* draw.js: depth(n) does nothing when n is the depth it has; a change marks the
+      layer, and marked layers are sorted once on the game's 'prerender' (a stand-in screen with no game sorts at once, as
+      before). Review test r94 **failed on the old code** (1,020 sorts in 108 frames of walking), **passes**; r17, r32, r53,
+      r84, r93 pass; shots identical but the known noise (fight-tray, start-menu, sunken-room, worldmap); probe (ii) step
+      brindlemere 0.36 ms, catacombs 0.32 ms (logs/audit/probe-F3-after.json); suite ui+story+balance+engine+data 35 pass.
 - [ ] **F4 The gold arrow only when something moved.** systems/hint.js ~15-67 runs reachTarget (systems/reach.js ~17-69: ~13
       cells, Object.entries(m.doors) per cell, things.find, entryFor) and repaints 10 rects every frame. Recompute when Rowan's
       cell or facing changes, after walk.refresh, or when a wanderer's step ends; move/show only on change of position or bob
