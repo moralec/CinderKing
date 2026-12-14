@@ -466,11 +466,18 @@ Review tests are numbered from r60 up, in round order. Use the next free number.
 
 ## Batch D: data, saves and conditions
 
-- [ ] **D1 One bad value no longer loses a save.** triggers.js ~21-22 `markUsed(state, trigger.id)` with no id pushes undefined;
+- [x] **D1 One bad value no longer loses a save.** triggers.js ~21-22 `markUsed(state, trigger.id)` with no id pushes undefined;
       JSON writes null; store.js broken() then rejects the whole save (hasSave false, the next save overwrites it). Require an id
       on every `once` trigger (schema-check checkPack ~128); in store.js repair instead of reject (drop non-strings from flags,
       used, asked, visited; list them in `dropped`). game.json `save: 4` makes hasSave true but readSave throw: check game.save
       against SAVE_VERSION in loadContent; newState (state.js ~7) uses SAVE_VERSION, not 3. Tests.
+      *Done 14 Dec (the D1 commit after 0682a66).* schema-check checkPack: `triggers[i].id` named when a once trigger has none (no
+      trigger in CinderKing or the sample game lacks one: both data-checks good). state.js: markUsed throws on anything but an id;
+      newState `save: SAVE_VERSION`. triggers.js: a once trigger, and a once approach in drain, are marked only with an id.
+      store.js parse(text, dropped): in flags, used, asked and visited what is not a string is dropped and listed (`used:null`),
+      then broken() checks as before (a save broken where the game relies on it is still refused). content.js: game.json save must
+      be SAVE_VERSION (a ContentError at load). Test r80: **failed on the old code** (6 checks), **passes**. r3, r26, r66, r70,
+      r71 PASS; suite ui+story+balance+engine+data 35 pass.
 - [ ] **D2 Content can rename things without breaking saves.** Optional game.json `renames: {flags, used, items, quests, maps}`
       applied in readSave (engine only; no data change now). Clamp a saved quest stage to the quest's stages. Tests.
 - [ ] **D3 give is all or nothing.** core/effects.js ~59-86 adds items and gold before grantXp throws on a bad xp; `gold: "5"`

@@ -26,7 +26,8 @@ export function createTriggers(engine) {
           if (!queue.some((q) => q && q.approach && q.approach.id === trigger.id)) queue.push({ script: script || [], approach: trigger });
           continue;
         }
-        if (trigger.once) {
+        // a once trigger with no id (the pack check names it) is not marked: the save keeps only ids (engine audit D1)
+        if (trigger.once && trigger.id) {
           markUsed(state, trigger.id);
         }
         if (!script) {
@@ -52,7 +53,7 @@ export function createTriggers(engine) {
             if (item && item.approach) {
               // not on this map now (he woke at home after the first one's fight): kept for when he meets them
               if (!engine.actors.where(item.approach.approach)) continue;
-              if (item.approach.once) markUsed(engine.state, item.approach.id);
+              if (item.approach.once && item.approach.id) markUsed(engine.state, item.approach.id);
               if (item.script.length) await engine.runner.run(item.script);
               await engine.walk.approach(item.approach);
             } else {

@@ -126,6 +126,8 @@ export function checkPack(pack, schema, file, counts) {
     if (!isObj(t)) return;
     const p = `triggers[${i}]`;
     if (!kinds.includes(t.on)) warn(`${p}.on`, `the trigger kind "${t.on}" is not in the schema's triggers`);
+    // engine audit D1: a once trigger is marked used by its id, kept in the save; with none, the save held a null
+    if (t.once && (typeof t.id !== 'string' || !t.id)) warn(`${p}.id`, 'a once trigger needs an id (it is kept in the save as used)');
     conditions(t.when, `${p}.when`);
     script(t.do, `${p}.do`);
   });

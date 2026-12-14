@@ -23,7 +23,7 @@ export function hasSave(storage, content) {
 // plain object, a version outside 1..SAVE_VERSION, or (after upgrading) a key of A7 missing or of the wrong kind. hasSave and readSave
 // share it, so the title offers Continue exactly when the load will work; a parseable but broken save (`"bag": "x"`) made readSave
 // throw on `delete` and `{"save": 2}` loaded a state with no hero.
-function parse(text) {
+function parse(text, dropped) {
   if (typeof text !== 'string' || text.length === 0) return null;
   let obj;
   try { obj = JSON.parse(text); } catch { return null; }
@@ -40,6 +40,13 @@ function parse(text) {
   }
   if (obj.asked === undefined) obj.asked = [];
   if (obj.chapter === undefined) obj.chapter = 'P';
+  // engine audit D1: in the lists of names, what is not a name is dropped (and listed), not the whole save
+  for (const k of ['flags', 'used', 'asked', 'visited']) {
+    if (!Array.isArray(obj[k])) continue;
+    const keep = obj[k].filter((x) => typeof x === 'string');
+    if (keep.length !== obj[k].length && dropped) for (const x of obj[k]) if (typeof x !== 'string') dropped.push(k + ':' + JSON.stringify(x));
+    obj[k] = keep;
+  }
   return broken(obj) ? null : obj;
 }
 
@@ -113,10 +120,9 @@ export function readSave(storage, content) {
   }
 
   // 2-3. Read the text, upgraded step by step and checked; no save this game can read -> null (exactly when hasSave is false).
-  const state = parse(storage.getItem(keyOf(content)));
-  if (state === null) return null;
-
   const dropped = [];
+  const state = parse(storage.getItem(keyOf(content)), dropped);
+  if (state === null) return null;
 
   // 4. Drop unknown things.
 

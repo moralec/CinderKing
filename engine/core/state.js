@@ -1,10 +1,11 @@
 /** core/state.js – the one game state (part 1 of 2) */
+import { SAVE_VERSION } from './store.js';
 
 /** Create a fresh game state from the manifest. */
 export function newState(game, rules) {
   const [map, spot] = game.start.at.split('#');
   return {
-    save: 3,
+    save: SAVE_VERSION,
     saved: null,
     playtime: 0,
     at: { map, spot, x: null, y: null, facing: game.start.facing },
@@ -92,6 +93,8 @@ export function moveQuest(state, id, to) {
 
 /** Add id to state.used once; duplicates are ignored. */
 export function markUsed(state, id) {
+  // engine audit D1: only an id; anything else in the save's used list once lost the whole save
+  if (typeof id !== 'string' || !id) throw new Error('markUsed: no id (' + JSON.stringify(id) + ')');
   if (!state.used.includes(id)) {
     state.used.push(id);
   }
