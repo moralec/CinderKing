@@ -8,8 +8,8 @@ import { openItemCard } from './itemcard.js';
 import { rows as bagRows, wear, remove as bagRemove } from '../core/bag.js';
 import { facts } from '../core/itemfacts.js';
 import { healHero, eatHitDie, outfit, derive } from '../core/hero.js';
+import { fill } from '../core/words.js';
 
-const fill = (s, v) => s.replace(/\{(\w+)\}/g, (_, k) => (v[k] !== undefined ? String(v[k]) : ''));
 
 /** The things in the bag that are not worn, as the item screen's things: [{id, icon, count}] (keepsakes last, as core/bag.js rows). */
 export function bagThings(state, content) {

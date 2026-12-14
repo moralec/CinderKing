@@ -846,7 +846,7 @@ Review tests are numbered from r60 up, in round order. Use the next free number.
       Review test r108 **failed on the old code** (no colour.js; the sheet opened with its ground 'red'), **passes**; r28, r29,
       r31, r37, r45, r46, r56, r90, r95, r99, r100, r102, r107 pass; data-check good; shots identical but the known noise; suite
       ui+story+balance+engine+data 35 pass.
-- [ ] **H4 One page kit.** itemscreen.js and gear.js repeat ring() (64-69 / 78-83), drawChoices (126-136 / 155-162), choice keys
+- [x] **H4 One page kit.** itemscreen.js and gear.js repeat ring() (64-69 / 78-83), drawChoices (126-136 / 155-162), choice keys
       (204-215 / 248-255), slot box + icon (99-102 / 85-92), look() (172-178 / 173-179), grid move and scroll (180-193 / 234-244);
       the frame (ground, panel, strip, title) is drawn 4 times (itemscreen ~43-46, gear ~40-43, sheet ~75-80, reader ~46-49);
       fill/tpl 7 times; wrap 3 times. Add frame(), slotGrid(), choices(), fill and wrap to parts.js; optionally an openPage helper
@@ -855,7 +855,14 @@ Review tests are numbered from r60 up, in round order. Use the next free number.
       screen and Gear use them instead of their own ring, slot boxes (the button too), box of choices and its keys. Review test
       r109 **failed on the old code** (11 checks), **passes**; r31, r45, r56, r88, r102 pass; the bag, the bag with its box of
       choices and Gear after arrow presses pixel-identical to before; data-check good; shots identical but the known noise; suite
-      ui+story+balance+engine+data 35 pass. *H4b open:* the frame, fill/tpl, wrap, look and grid move.
+      ui+story+balance+engine+data 35 pass.
+      *H4b done 14 Dec (the H4b commit after 794bb25).* pages/parts.js frame (ground, panel, strip, title; used by the item
+      screen, Gear, the sheet) and gridStep (the item screen's and Gear's grid cursor); new core/words.js fill and wrap replace 7
+      fill/tpl and 3 wrap copies (bag, loot, trade, gear, itemcard, sheet, gains; battle.js's fill takes an event and stays). Left
+      as they are: the reader's frame (it draws into its own list, not a group) and look() (two lines tied to each page's state).
+      Review test r111 **failed on the old code** (15 checks), **passes**; r28, r29, r31, r45, r56, r87, r88, r102, r109 pass; the
+      bag, its box of choices and Gear pixel-identical; data-check good; shots identical but the known noise (walk-brindlemere 316
+      px, the animal at the bottom); suite ui+story+balance+engine+data 35 pass.
 - [ ] **H5 Dead code.** talk.js drawPage ~164-175 (bracketState computed then overwritten), rowXForIndex ~129-133 (same value in
       all branches), unused offset/pos/faceW, `seg.length * 8` (~185/193/204: measure instead); parts.js textBlock ~327-384 if
       unused; parts.bar fill width computed twice (~82-103); fx.js/draw.js duplicated light baking; fx.js stale header ("part 1 of

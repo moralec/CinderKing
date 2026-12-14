@@ -1,15 +1,12 @@
 // pages/sheet.js — the character sheet inline (step 895).
 // Named exports only. Draws only through the engine object it receives.
 
-import { group, panel, label, portrait } from './parts.js';
+import { group, panel, label, portrait, frame } from './parts.js';
 import { derive, mod } from '../core/hero.js';
 import { explain } from '../core/statcard.js';
 import { colour } from '../core/colour.js';
+import { fill, wrap } from '../core/words.js';
 
-/** Substitute {key} placeholders in a template string. */
-function tpl(s, v) {
-  return s.replace(/\{(\w+)\}/g, (_, k) => v[k] !== undefined ? String(v[k]) : '');
-}
 
 /**
  * openSheet(engine) — open the character sheet page.
@@ -69,13 +66,8 @@ export async function openSheet(engine, opts = {}) {
 
   const g = group();
 
-  // 1. Ground, panel, strip.
-  g.add(engine.draw.rect('page', 0, 0, W, H, colour(L.ground), 1));
-  g.add(panel(engine, L.panel, { style: parts.card }));
-  g.add(panel(engine, L.strip, { style: parts.card }));
-
-  // 2. Title in capitals.
-  g.add(label(engine, L.title, tpl(T.title, { name: hero.name, cls: hero.cls }).toUpperCase(), { ink: parts.title_ink }));
+  // 1-2. Ground, panel, strip, and the title in capitals (parts.frame).
+  frame(engine, g, L, fill(T.title, { name: hero.name, cls: hero.cls }).toUpperCase());
 
   // 3. Portrait square with frame, then portrait.
   g.add(engine.draw.box('page', L.portrait[0] - 1, L.portrait[1] - 1, 66, 66, {
@@ -93,7 +85,7 @@ export async function openSheet(engine, opts = {}) {
   g.add(await portrait(engine, L.portrait, engine.content.cast.hero.id, 'calm').catch(undo));
 
   // 4. Level.
-  g.add(label(engine, L.level, tpl(T.level, { level: hero.level })));
+  g.add(label(engine, L.level, fill(T.level, { level: hero.level })));
 
   // 5. HP then XP bars.
   const d = derive(hero, engine.content.items, engine.content.srd.rules);
@@ -140,7 +132,7 @@ export async function openSheet(engine, opts = {}) {
     const sign = m >= 0 ? '+' : '';
     const scoreStr = String(score).padStart(2, ' ');
     g.add(label(engine, [L.abilities.x, L.abilities.y + j * L.abilities.gap],
-      tpl(T.ability_row, { ab: T.stats[k], score: scoreStr, mod: sign + m })));
+      fill(T.ability_row, { ab: T.stats[k], score: scoreStr, mod: sign + m })));
   });
 
   // 7. Right column: attack, damage, ac, speed.
@@ -157,7 +149,7 @@ export async function openSheet(engine, opts = {}) {
     } else if (k === 'ac') {
       g.add(label(engine, [L.right.value_x, y], String(d.ac)));
     } else if (k === 'speed') {
-      g.add(label(engine, [L.right.value_x, y], tpl(T.speed_value, { speed: engine.content.game.start.hero.speed })));
+      g.add(label(engine, [L.right.value_x, y], fill(T.speed_value, { speed: engine.content.game.start.hero.speed })));
     }
   });
 
@@ -168,9 +160,9 @@ export async function openSheet(engine, opts = {}) {
   let levelLine = null;
   if (before) {
     const ups = [];
-    if (d.maxHp > before.maxHp) ups.push(tpl(T.gain_hp, { n: d.maxHp - before.maxHp }));
-    if (d.attack > before.attack) ups.push(tpl(T.gain_attack, { n: d.attack - before.attack }));
-    levelLine = label(engine, L.lines[0], tpl(T.strip_level_up, { level: hero.level, ups: ups.join(' ') }), { ink: L.gain.ink });
+    if (d.maxHp > before.maxHp) ups.push(fill(T.gain_hp, { n: d.maxHp - before.maxHp }));
+    if (d.attack > before.attack) ups.push(fill(T.gain_attack, { n: d.attack - before.attack }));
+    levelLine = label(engine, L.lines[0], fill(T.strip_level_up, { level: hero.level, ups: ups.join(' ') }), { ink: L.gain.ink });
     g.add(levelLine);
   }
   // under it, what the line under the arrow is (texts.sheet.cards.what, the card's "What it is"; the author, 11 Dec: "DND voice")
@@ -223,7 +215,7 @@ export function about(engine, key) {
   const part = (p) => {
     const t = C.parts[p.k];
     if (t === undefined) throw new Error(`texts.sheet.cards.parts has no "${p.k}"`);
-    return tpl(t, p);
+    return fill(t, p);
   };
   const bands = C.bands && C.bands[key];
   if (!bands) {
@@ -236,7 +228,7 @@ export function about(engine, key) {
   const band = bands.find(([top]) => score <= top) || bands[bands.length - 1];
   // a worn thing that raises the score is said after what it does (core/statcard.js score_item)
   const raised = ex.pieces.filter((p) => p.k === 'score_item').map(part);
-  return [band[1], [tpl(C.does[key], { m: (m >= 0 ? '+' : '') + m }), ...raised].join(' ')];
+  return [band[1], [fill(C.does[key], { m: (m >= 0 ? '+' : '') + m }), ...raised].join(' ')];
 }
 
 /** Engine audit E4: the rows the sheet's strip has room for (layouts.character strip [x, y, w, h], what {y, row}). */
@@ -250,15 +242,3 @@ export function stripRows(words, does, cols, max = Infinity) {
   return rows.slice(0, max);
 }
 
-/** Wrap text into rows of at most `cols` letters (as pages/itemcard.js). */
-function wrap(text, cols) {
-  const out = [];
-  let row = '';
-  for (const w of text.split(' ')) {
-    if (!row) row = w;
-    else if (row.length + 1 + w.length <= cols) row += ' ' + w;
-    else { out.push(row); row = w; }
-  }
-  if (row) out.push(row);
-  return out;
-}

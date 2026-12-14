@@ -10,8 +10,8 @@ import { wares, buy, sell, sellPrice } from '../core/shop-rules.js';
 import { rows as bagRows } from '../core/bag.js';
 import { facts } from '../core/itemfacts.js';
 import { derive } from '../core/hero.js';
+import { fill } from '../core/words.js';
 
-const fill = (s, v) => s.replace(/\{(\w+)\}/g, (_, k) => (v[k] !== undefined ? String(v[k]) : ''));
 
 // "Dagger" and "2 gp" on one line of `cols` characters, the price at the right
 function priced(name, price, cols) {

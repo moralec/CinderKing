@@ -8,15 +8,15 @@
 // place (a free ring finger first; what was worn goes back into the bag) and the cursor lands on that place. B in the grid returns to
 // the places.
 // Named exports only. Draws only through the engine object. Pure engine code.
-import { group, panel, label, icon, sprite, ring as ringAt, slotBox, choicesBox, choiceKey } from './parts.js';
+import { group, panel, label, icon, sprite, ring as ringAt, slotBox, choicesBox, choiceKey, frame, gridStep } from './parts.js';
 import { openItemCard } from './itemcard.js';
 import { wear, takeOff } from '../core/bag.js';
 import { derive, outfit } from '../core/hero.js';
 import { facts } from '../core/itemfacts.js';
 import { colour } from '../core/colour.js';
+import { fill } from '../core/words.js';
 
 const hex = (s) => colour(s);
-const fill = (s, v) => s.replace(/\{(\w+)\}/g, (_, k) => (v[k] !== undefined ? String(v[k]) : ''));
 const signed = (n) => (n >= 0 ? '+' : '') + n;
 
 /** The place an item fits: its slot, else its kind when that is weapon, armor or shield; null when it cannot be worn. */
@@ -38,10 +38,7 @@ export async function openGear(engine) {
   if (engine.hud) engine.hud.show(false);
 
   const g = group();
-  g.add(engine.draw.rect('page', 0, 0, engine.config.SCREEN.W, engine.config.SCREEN.H, hex(L.ground), 1));
-  g.add(panel(engine, L.panel, { style: P.card }));
-  g.add(panel(engine, L.strip, { style: P.card }));
-  g.add(label(engine, L.title, T.title, { ink: P.title_ink }));
+  frame(engine, g, L, T.title);
   g.add(engine.draw.rect('page', L.doll[0], L.doll[1], L.doll[2], L.doll[3], hex(L.doll_fill), 1));
   const lines = L.lines.map((at) => g.add(label(engine, at, '')));
   let man = group(), dyn = group(), pics = group();
@@ -237,10 +234,7 @@ export async function openGear(engine) {
   function moveBag(action) {
     const n = wearables().length, cols = L.grid_cols;
     if (action === 'left' && k % cols === 0) { inBag = false; k = 0; top = 0; return; }   // back to the places
-    if (action === 'left') k = Math.max(0, k - 1);
-    else if (action === 'right') k = Math.min(n - 1, k + 1);
-    else if (action === 'up') { if (k - cols >= 0) k -= cols; }
-    else if (action === 'down') { if (k + cols < n) k += cols; else if (Math.floor(k / cols) < Math.floor((n - 1) / cols)) k = n - 1; }
+    k = gridStep(k, n, cols, action);
     const row = Math.floor(k / cols);
     if (row < top) top = row;
     if (row >= top + L.grid_rows) top = row - L.grid_rows + 1;

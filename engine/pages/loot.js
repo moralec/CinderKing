@@ -10,8 +10,8 @@ import { openItemScreen } from './itemscreen.js';
 import { add } from '../core/bag.js';
 import { markUsed, isUsed } from '../core/state.js';
 import { facts } from '../core/itemfacts.js';
+import { fill } from '../core/words.js';
 
-const fill = (s, v) => s.replace(/\{(\w+)\}/g, (_, k) => (v[k] !== undefined ? String(v[k]) : ''));
 
 /** The used-list key for a thing taken from a container. */
 export function lootKey(container, item) { return 'loot:' + container + ':' + item; }

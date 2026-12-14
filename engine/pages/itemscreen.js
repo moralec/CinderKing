@@ -10,7 +10,7 @@
 // cursor starts, then the action; the arrows move, A picks, B closes the box. A thing with no action: A looks (the item card,
 // look-only: step 880). The button (TAKE ALL) has one choice: A does it. An action with `ask` still asks in the strip, without keys.
 // Named exports only. Draws only through the engine object. Pure engine code.
-import { group, panel, label, icon, ring as ringAt, slotBox, choicesBox, choiceKey } from './parts.js';
+import { group, panel, label, icon, ring as ringAt, slotBox, choicesBox, choiceKey, frame, gridStep } from './parts.js';
 import { openItemCard } from './itemcard.js';
 import { colour } from '../core/colour.js';
 
@@ -53,10 +53,7 @@ export async function openItemScreen(engine, spec) {
   if (engine.hud) engine.hud.show(false);
 
   const g = group();
-  g.add(engine.draw.rect('page', 0, 0, engine.config.SCREEN.W, engine.config.SCREEN.H, hex(L.ground), 1));
-  g.add(panel(engine, L.panel, { style: P.card }));
-  g.add(panel(engine, L.strip, { style: P.card }));
-  g.add(label(engine, L.title, spec.title, { ink: P.title_ink }));
+  frame(engine, g, L, spec.title);
   const lines = L.lines.map((at, k) => g.add(label(engine, at, '', k === 2 ? { ink: P.soft } : undefined)));
   let dyn = group();
   let pics = group();
@@ -191,13 +188,10 @@ export async function openItemScreen(engine, spec) {
     if (cur === null) return;
     if (cur === -1) {
       if (action === 'up' && things.length) cur = Math.min(memo, things.length - 1);
-    } else if (action === 'left') cur = Math.max(0, cur - 1);
-    else if (action === 'right') cur = Math.min(things.length - 1, cur + 1);
-    else if (action === 'up') { if (cur - cols >= 0) cur -= cols; }
-    else if (action === 'down') {
-      if (cur + cols < things.length) cur += cols;
-      else if (Math.floor(cur / cols) < Math.floor((things.length - 1) / cols)) cur = things.length - 1;
-      else if (spec.button) { memo = cur; cur = -1; }
+    } else {
+      const next = gridStep(cur, things.length, cols, action);
+      if (next === cur && action === 'down' && spec.button) { memo = cur; cur = -1; }   // down off the last row: the button
+      else cur = next;
     }
     load();
   }

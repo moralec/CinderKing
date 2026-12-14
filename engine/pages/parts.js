@@ -485,3 +485,32 @@ export function choiceKey(choosing, action) {
   if (action === 'a') return { pick: choosing.opts[choosing.at] };
   return null;
 }
+
+/**
+ * frame(engine, into, L, title) — a full page's frame: the ground (L.ground) over the screen, the panel (L.panel) and the strip
+ * (L.strip) as cards, and the title (at L.title, in the title ink). Added to the group `into`. Shared by the item screen, Gear and
+ * the sheet (engine audit H4b).
+ */
+export function frame(engine, into, L, title) {
+  const P = engine.content.layouts.parts;
+  into.add(engine.draw.rect('page', 0, 0, engine.config.SCREEN.W, engine.config.SCREEN.H, colour(L.ground), 1));
+  into.add(panel(engine, L.panel, { style: P.card }));
+  into.add(panel(engine, L.strip, { style: P.card }));
+  into.add(label(engine, L.title, title, { ink: P.title_ink }));
+}
+
+/**
+ * gridStep(k, n, cols, action) — the cursor's next cell in a grid of n things, cols wide, read left to right: left and right step
+ * one (stopping at the ends), up and down a row; down from a short last-but-one row lands on the last thing. The same k when it
+ * cannot move (the caller decides what an edge does: the item screen's button, Gear's places). (engine audit H4b)
+ */
+export function gridStep(k, n, cols, action) {
+  if (action === 'left') return Math.max(0, k - 1);
+  if (action === 'right') return Math.min(n - 1, k + 1);
+  if (action === 'up') return k - cols >= 0 ? k - cols : k;
+  if (action === 'down') {
+    if (k + cols < n) return k + cols;
+    if (Math.floor(k / cols) < Math.floor((n - 1) / cols)) return n - 1;
+  }
+  return k;
+}

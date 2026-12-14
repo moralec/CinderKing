@@ -4,10 +4,7 @@
 // goes on. Everything follows him (the camera moves) and is gone after its time. Words and places are data: layouts.gains, texts.gains.
 
 import { colour } from '../core/colour.js';
-/** Replace {k} placeholders in s with String(v). */
-function fill(s, v) {
-  return s.replace(/\{(\w+)\}/g, (_, k) => String(v[k]));
-}
+import { fill } from '../core/words.js';
 
 /**
  * createGains(engine) -> {show(list), update(), clear(), count()}

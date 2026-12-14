@@ -3,6 +3,7 @@
 import { group, panel, label } from './parts.js';
 import { card, facts } from '../core/itemfacts.js';
 import { colour } from '../core/colour.js';
+import { fill, wrap } from '../core/words.js';
 
 /**
  * Open the item card page.
@@ -217,24 +218,4 @@ export async function openItemCard(engine, { id, ctx = 'bag', price, pack = 1 })
   });
 }
 
-/** Replace {k} placeholders in s with String(v). */
-function fill(s, v) {
-  return s.replace(/\{(\w+)\}/g, (_, k) => String(v[k]));
-}
 
-/** Wrap text into rows of at most `cols` letters. */
-function wrap(text, cols) {
-  const out = [];
-  let row = '';
-  for (const w of text.split(' ')) {
-    if (!row) row = w;
-    else if (row.length + 1 + w.length <= cols) row += ' ' + w;
-    else {
-      out.push(row);
-      row = w;
-    }
-  }
-  if (row) out.push(row);
-  while (out.length > 0 && out[out.length - 1] === '') out.pop();
-  return out;
-}
