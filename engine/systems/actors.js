@@ -159,6 +159,15 @@ export function createActors(engine) {
     }
   }
 
+  // The sheets of these people and these things' pictures, asked for together so they load in one batch (engine audit F7, 14 Dec);
+  // a file that fails is left to put or setThings to report, as before.
+  function preload(whos, sprites) {
+    const jobs = [];
+    for (const who of new Set(whos)) if (isPersonInCast(who)) jobs.push(engine.screen.loadSheet(getSheetKey(who), getSheetUrl(who), frame.w, frame.h));
+    for (const sp of new Set(sprites)) if (sp) jobs.push(engine.screen.loadImage(sp, thingPath(sp)));
+    return Promise.all(jobs.map((j) => j.catch(() => {})));
+  }
+
   // Set places for a list of people; others leave (except the hero)
   async function setPlaces(list) {
     // Remove people not in the list (except the hero)
@@ -172,6 +181,9 @@ export function createActors(engine) {
       }
     }
 
+    // their sheets asked for together, one loader batch (engine audit F7, 14 Dec), then each person put; a sheet that fails is put's
+    // own error, as before
+    await Promise.all(list.filter((e) => isPersonInCast(e.who)).map((e) => engine.screen.loadSheet(getSheetKey(e.who), getSheetUrl(e.who), frame.w, frame.h).catch(() => {})));
     // Put each person in the list
     for (const entry of list) {
       await put(entry.who, entry.x, entry.y, entry.facing, entry.pose);
@@ -181,9 +193,8 @@ export function createActors(engine) {
   // Replace all things; old handles destroyed. The pictures are loaded first and the swap is done with no wait in between, so two
   // calls close together (a refresh right after an enter) cannot both draw and leave a picture nobody can destroy.
   async function setThings(list) {
-    for (const entry of list) {
-      if (entry.sprite) await engine.screen.loadImage(entry.sprite, thingPath(entry.sprite));
-    }
+    // the pictures asked for together, one loader batch (engine audit F7); a picture that fails still throws, as before
+    await Promise.all(list.filter((e) => e.sprite).map((e) => engine.screen.loadImage(e.sprite, thingPath(e.sprite))));
     // a thing on the same cell with the same picture keeps it (engine audit F5, 14 Dec); the rest are destroyed and made, in the
     // list's order, with no wait in between
     const old = new Map(things);
@@ -420,6 +431,7 @@ export function createActors(engine) {
 
   return {
     version: () => ver,
+    preload,
     pixelOf,
     setPlaces,
     setThings,

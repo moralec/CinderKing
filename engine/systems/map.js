@@ -40,13 +40,14 @@ export function createMap(engine) {
       for (const p of patches) { p.handle.destroy(); engine.screen.free(p.key); }
       patches = [];
 
-      // Load and draw the ground picture
-      await engine.screen.loadImage('map:' + id, map.ground);
+      // Load the ground picture and the over picture (if any) together, one loader batch (engine audit F7, 14 Dec), then draw them
+      const ground = engine.screen.loadImage('map:' + id, map.ground);
+      const over = map.over !== null ? engine.screen.loadImage('map:' + id + ':over', map.over) : null;
+      if (over) over.catch(() => {});   // its own await below reports it
+      await ground;
       handles.ground = engine.draw.image('ground', 'map:' + id, 0, 0);
-
-      // Load and draw the over picture if present
-      if (map.over !== null) {
-        await engine.screen.loadImage('map:' + id + ':over', map.over);
+      if (over) {
+        await over;
         handles.over = engine.draw.image('over', 'map:' + id + ':over', 0, 0);
       }
 

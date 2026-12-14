@@ -98,6 +98,8 @@ export function createWalk(engine) {
       const cell = resolve(engine.content, map.id + '#' + spot);
       return { who, x: cell.x, y: cell.y, facing, pose };
     });
+    // every sheet and picture this refresh needs, asked for together: one loader batch, not one a file (engine audit F7, 14 Dec)
+    if (engine.actors.preload) await engine.actors.preload(list.map((p) => p.who), thingsOn(pack, map.id, state).map((t) => t.sprite));
     if (engine.people) {
       await engine.people.apply(places.map((p, i) => (p.walk ? { ...list[i], walk: p.walk } : list[i])), entering === true);
     } else {

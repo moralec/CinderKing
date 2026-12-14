@@ -704,9 +704,17 @@ Review tests are numbered from r60 up, in round order. Use the next free number.
       The head's note now says the tunes are mono and about a minute. r54's "no more than two tunes are cached" is now five (the
       one playing, three let go, the battle tune). Review test r97 **failed on the old code** (two fights and back fetched four
       tunes; the battle tune gone after four others), **passes**; r40, r54 pass; suite ui+story+balance+engine+data 35 pass.
-- [ ] **F7 Pictures load together.** gfx/screen.js ~101-108 chains every load on one queue, one Phaser loader batch per file
+- [x] **F7 Pictures load together.** gfx/screen.js ~101-108 chains every load on one queue, one Phaser loader batch per file
       (entering a map on a phone: ~15 files in a row). Coalesce loads queued before a batch starts into one scene.load batch, each
       promise resolved or rejected per key. Probe: time to enter Brindlemere at 100 ms latency, before/after.
+      *Done 14 Dec (the F7 commit after 7340403).* screen.js: loads asked for while no batch runs go into one Phaser loader batch,
+      those asked for during a batch into the next; each promise resolves or rejects for its own file; a key asked for again while
+      it loads shares the promise. The callers now ask together: map.js the ground and over pictures, walk.refresh every sheet
+      and thing picture it needs (actors.preload), setPlaces and setThings their files. Review test r98 **failed on the old
+      code** (6 batches for 7 loads), **passes**; r21, r53, r64, r70, r84, r85, r86, r89, r91, r96 pass; shots identical but the
+      known noise; tools/perf/enter-time.mjs (entering Thornwood from a new game at 100 ms latency, where only the map's three
+      files load): **1002, 990, 1003 ms (2 batches) -> 892, 859, 911 ms (1 batch)**, 600 ms of it the two fades; suite
+      ui+story+balance+engine+data 35 pass.
 - [ ] **F8 The light field in one pass.** draw.js ~136-140 `rt.clear(); rt.fill(ambient, 1); for (...) rt.stamp(...)`: four
       framebuffer switches per repaint. Drop clear() (the fill covers it); batch the stamps (beginDraw/batchDraw/endDraw).
 - [ ] **F9 Fight effects without churn.** arena.js ~688-693 makes and destroys a tint rect every step for 30 steps of a blink even
