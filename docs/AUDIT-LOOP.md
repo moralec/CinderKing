@@ -807,6 +807,9 @@ Review tests are numbered from r60 up, in round order. Use the next free number.
       data-check good; screenshots old/new in logs/audit/G3-touch/ (375x667 differs by 85 px, the animals; the others by the
       smaller controls, X no longer over the picture); suite ui+story+balance+engine+data 35 pass.
 
+      **End of batch G (14 Dec, on 2c78949):** full fast suite **72 pass**, 0 fail (logs/audit/suite-G.txt, 1203 s, the baseline
+      72).
+
 ## Batch H: tidying (no visible change; screenshots compared)
 
 - [ ] **H1 Remove the two dead pages.** pages/items.js (288 lines, also a shadowed openGear ~28-30) and pages/shop.js (204):
