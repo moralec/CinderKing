@@ -424,20 +424,22 @@ export async function start() {
   // the world of the map on X (design map-screen): game.json files.world, optional; checked here, as it is read (a broken one stops
   // the start with the field named, as a broken game.json does)
   const worldFile = ((engine.content.game || {}).files || {}).world;   // game.json files.world
+  // the vistas (card V2VS; the author, 30 Nov: "This is awesome and approved"): wordless full-screen pictures at key moments
+  const vistaFile = ((engine.content.game || {}).files || {}).vistas;   // game.json files.vistas
+  // the animals of the maps (CK-90; card V2AN): their data, their sheets, then every frame
+  const animalFile = ((engine.content.game || {}).files || {}).animals;   // game.json files.animals
+  // engine audit D6: the three asked for together
+  const [world, vistas, animalData] = await Promise.all([worldFile ? screen.getJson(worldFile) : null,
+    vistaFile ? screen.getJson(vistaFile) : null, animalFile ? screen.getJson(animalFile) : null]);
   if (worldFile) {
-    const world = await screen.getJson(worldFile);
     checkWorld(world, engine.content.game, engine.content.layouts, worldFile);
     engine.content.world = world;
   }
-  // the vistas (card V2VS; the author, 30 Nov: "This is awesome and approved"): wordless full-screen pictures at key moments
-  const vistaFile = ((engine.content.game || {}).files || {}).vistas;   // game.json files.vistas
-  if (vistaFile) { engine.content.vistas = await screen.getJson(vistaFile); engine.vista = createVista(engine); }
-  // the animals of the maps (CK-90; card V2AN): their data, their sheets, then every frame
-  const animalFile = ((engine.content.game || {}).files || {}).animals;   // game.json files.animals
-  const animalData = animalFile ? await screen.getJson(animalFile) : null;
+  if (vistaFile) { engine.content.vistas = vistas; engine.vista = createVista(engine); }
   if (animalData && animalData.kinds) {
     engine.animals = createAnimals(engine, animalData);
-    await engine.animals.load();
+    // engine audit D6: the sheets load behind the title (no map with animals is shown before it); the herds appear once they are in
+    engine.animals.load().catch((e) => console.warn('animals: a sheet did not load: ' + (e && e.message)));
     everyFrame.push(() => engine.animals.update());
   }
 

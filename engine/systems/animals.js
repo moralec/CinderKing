@@ -6,10 +6,11 @@ export function createAnimals(engine, data) {
   let lastId = null;
   let last = 0;
 
+  // engine audit D6: the sheets load together and behind the title; until they are in, no herd is built (update waits)
+  let loaded = false;
   async function load() {
-    for (const [k, K] of Object.entries(data.kinds)) {
-      await engine.screen.loadSheet('animal:' + k, K.sheet, K.w, K.h);
-    }
+    await Promise.all(Object.entries(data.kinds).map(([k, K]) => engine.screen.loadSheet('animal:' + k, K.sheet, K.w, K.h)));
+    loaded = true;
   }
 
   // Draw all herd animals
@@ -28,6 +29,7 @@ export function createAnimals(engine, data) {
   }
 
   function update() {
+    if (!loaded) return;
     const m = engine.map.current();
     const id = m ? m.id : null;
     const now = engine.clock.now();

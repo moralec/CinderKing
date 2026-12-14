@@ -68,14 +68,17 @@ async function loadContent(getJson, opts) {
   if (badR) throw ContentError(`${GAME}: renames: ${badR}`, GAME, 'renames');
 
   // 3. Read the files, the SRD's three, and every pack
+  // engine audit D6: all asked for together (each a request: in turn they were ~20 round trips before the title); the first that
+  // fails still names its file
+  const [gotList, srdList, packs] = await Promise.all([
+    Promise.all(FILES.map((k) => _load(getJson, f[k]))),
+    Promise.all(SRD.map((k) => _load(getJson, f.srd[k]))),
+    Promise.all(game.packs.map((pk) => _load(getJson, pk.file))),
+  ]);
   const got = {};
-  for (const k of FILES) got[k] = await _load(getJson, f[k]);
+  FILES.forEach((k, i) => { got[k] = gotList[i]; });
   const srd = {};
-  for (const k of SRD) srd[k] = await _load(getJson, f.srd[k]);
-  const packs = [];
-  for (let i = 0; i < game.packs.length; i++) {
-    packs.push(await _load(getJson, game.packs[i].file));
-  }
+  SRD.forEach((k, i) => { srd[k] = srdList[i]; });
 
   // 4. Version checks on files that have versions
   for (const k of VERSIONED) _checkVersion(got[k], f[k], k);

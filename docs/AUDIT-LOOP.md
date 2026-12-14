@@ -519,10 +519,17 @@ Review tests are numbered from r60 up, in round order. Use the next free number.
       18, and checks the longsword +1's 1d8 and the shortbow +1's DEX: **failed on the old code** (10 checks: AC threw on chain
       mail +1, the longsword +1 had no dice, the shortbow +1 took STR and its attack did not add up), **passes**; r58 had no
       README row: added. r28, r76 PASS; suite ui+story+balance+engine+data 35 pass. No Chapter 1 gear has a base.
-- [ ] **D6 Startup loads at once.** core/content.js ~42, ~67-73 awaits each of ~17 files in turn; main.js ~417-431 awaits world,
+- [x] **D6 Startup loads at once.** core/content.js ~42, ~67-73 awaits each of ~17 files in turn; main.js ~417-431 awaits world,
       vistas, animals in turn; systems/animals.js ~9-12 loads 5 sheets one by one before engine.ready. Promise.all per group
       (errors still name their file); animal sheets after the title or on the first map with animals. Measure with probe (i):
       requests in sequence and time to title at 100 ms latency, before and after. **End of batch D: full suite.**
+      *Done 14 Dec (the D6 commit after 4e6db6a).* content.js: the files, the SRD's three and the packs in one Promise.all (each
+      still through _load, so the first that fails names its file); main.js: world, vistas and animals asked for together, the
+      animals' sheets loaded behind the title (a failure is a warning); animals.js: the sheets together, update waits until they
+      are in. **Probe (i)** at 100 ms a request (logs/audit/probe-D6-before.json, -after.json): ship 67 requests / 3650 ms to the
+      title → 62 / 1500 ms; dev 135 / 4969 → 130 / 2881 (the five animal sheets now come after the title). Test r84: **failed on
+      the old code** (4 checks), **passes**. r50 (the animals, real game) PASS; shots identical but the fight-tray's known 16008
+      px; suite ui+story+balance+engine+data 35 pass.
 
 ## Batch E: screens that can stick
 
