@@ -246,13 +246,14 @@ export function createFx(screen, draw, clock, extras) {
       const room = m && mine.length ? field.texture(m.w, m.h, byMap.get(m.id)) : null;
       let lamp = null, lr = 0;
       if (L.lamp) { lr = L.lamp.r || 48; lamp = field.texture(2 * lr, 2 * lr, bake(2 * lr, 2 * lr, [{...L.lamp, px: [lr, lr]}])); }
-      let last = '';
+      // the last painted origin and lamp, as numbers (engine audit F10: a key string was built every frame)
+      let lx = NaN, ly = NaN, lhx = NaN, lhy = NaN;
       (async () => {
         while (id === overlayId) {
           const o = extras.mapOrigin(), h = lamp && extras.heroAt ? extras.heroAt() : null;
-          const now = o ? `${o.x},${o.y},${h ? h.x + ',' + h.y : ''}` : '';
-          if (o && now !== last) {
-            last = now;
+          const hx = h ? h.x : NaN, hy = h ? h.y : NaN;
+          if (o && (o.x !== lx || o.y !== ly || !Object.is(hx, lhx) || !Object.is(hy, lhy))) {
+            lx = o.x; ly = o.y; lhx = hx; lhy = hy;
             const stamps = [];
             if (room) stamps.push({key: room, x: o.x, y: o.y});
             if (lamp && h) stamps.push({key: lamp, x: Math.round(h.x - lr), y: Math.round(h.y - lr)});

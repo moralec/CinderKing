@@ -135,6 +135,9 @@ export function createInput(config) {
   const padDown = new Set();
   // Pads already told about, by id: one log line for a pad without the standard layout, whose buttons may not be where PAD says.
   const padsSeen = new Set();
+  // poll()'s actions down this poll, and config.PAD.buttons as [number, action] pairs, kept between frames
+  const newDown = new Set();
+  const padButtons = {map: null, list: []};
 
   /** poll() — called every frame; repeats held direction keys and reads game pads. */
   function poll() {
@@ -143,8 +146,9 @@ export function createInput(config) {
     const buttonsMap = config.PAD.buttons;
     const stickThreshold = config.PAD.stick;
 
-    // Read game pads: build a set of actions currently down.
-    const newDown = new Set();
+    // Read game pads: build a set of actions currently down (one kept set and the buttons' list made once: engine audit F10).
+    newDown.clear();
+    if (padButtons.map !== buttonsMap) { padButtons.map = buttonsMap; padButtons.list = Object.entries(buttonsMap).map(([i, a]) => [Number(i), a]); }
     if (typeof navigator !== 'undefined' && typeof navigator.getGamepads === 'function') {
       const pads = navigator.getGamepads() || [];
       for (const pad of pads) {
@@ -154,8 +158,7 @@ export function createInput(config) {
           if (pad.mapping !== 'standard') console.warn(`game pad "${pad.id}" has no standard mapping ("${pad.mapping}"): its buttons may not match`);
         }
         // Check each button mapped in config.PAD.buttons.
-        for (const [idx, action] of Object.entries(buttonsMap)) {
-          const n = Number(idx);
+        for (const [n, action] of padButtons.list) {
           if (pad.buttons[n] && pad.buttons[n].pressed) {
             newDown.add(action);
           }

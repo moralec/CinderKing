@@ -734,9 +734,16 @@ Review tests are numbered from r60 up, in round order. Use the next free number.
       trigger added while the game runs was never seen); the index is now made again when the list's length changes, and r69
       passes. r7, r20, r33-r35, r37, r65, r67, r69, r73, r77-r79 pass; shots identical but the known noise; data-check good;
       suite ui+story+balance+engine+data 35 pass.
-- [ ] **F10 Less garbage every frame.** core/clock.js ~21-26 tick() builds three arrays per frame: early return when nothing is
+- [x] **F10 Less garbage every frame.** core/clock.js ~21-26 tick() builds three arrays per frame: early return when nothing is
       due, compact in place. input.js ~138, ~148: a new Set and Object.entries per pad per frame: reuse. fx.js ~240 a key string
       per frame. Probe (iv) before/after.
+      *Done 14 Dec (the F10 commit after d2366e0).* clock.js tick(): returns at once with no waits, keeps the waits not due in
+      place, makes a list only of those due; input.js poll(): one kept Set and the pad's buttons as pairs made once per
+      config.PAD.buttons; fx.js's light loop compares numbers, no key string. Review test r101 **failed on the old code** (400
+      filters and 200 Sets in 200 frames), **passes**; r21, r64, r65, r77, r90, r99 pass; data-check good; shots identical but
+      the known noise (walk-brindlemere 308 px, start-menu 80 px: the animal spot at the bottom, checked); probe (iv) heap rise
+      KB/frame: Brindlemere **22.15 -> 18.11**, Catacombs **17.57 -> 17.23** (logs/audit/probe-F10-before/after.json); suite
+      ui+story+balance+engine+data 35 pass.
 - [ ] **F11 Pages redraw only what changed.** pages/reader.js ~85-89, ~149-161: each of the 5 frames of a page turn paginates the
       whole book again (up to 13,879 letters) and rebuilds ~75 objects: paginate once per book; keep the static spread. Item screen
       (itemscreen.js ~87-123, ~217) and Gear (gear.js ~123-152, ~260-271) rebuild everything on every arrow press: keep slots and

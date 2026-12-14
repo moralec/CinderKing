@@ -18,10 +18,19 @@ export function makeClock(now = () => performance.now()) {
       });
     },
 
+    // every frame: nothing made when nothing is due; the waits not due are kept in place, in order (engine audit F10, 14 Dec)
     tick() {
-      const ready = waits.filter((w) => w.deadline <= now());
-      ready.sort((a, b) => a.deadline - b.deadline);
-      waits.splice(0, waits.length, ...waits.filter((w) => !ready.includes(w)));
+      if (!waits.length) return;
+      const t = now();
+      let ready = null, k = 0;
+      for (let i = 0; i < waits.length; i++) {
+        const w = waits[i];
+        if (w.deadline <= t) (ready || (ready = [])).push(w);
+        else waits[k++] = w;
+      }
+      if (!ready) return;
+      waits.length = k;
+      if (ready.length > 1) ready.sort((a, b) => a.deadline - b.deadline);
       for (const w of ready) w.resolve();
     },
   };
