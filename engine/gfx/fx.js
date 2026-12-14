@@ -171,7 +171,16 @@ export function createFx(screen, draw, clock, extras) {
     }
   }
 
+  // engine audit F1: the overlay shown now, {def, map}: the walk sets it again after every talk, look and chest, and the same one on the
+  // same map is kept (its light map was baked again, 20-24 ms on this PC, and the storm's rain restarted); `baked` keeps a map's own
+  // lights per overlay and map id, so coming back to a room does not bake it again
+  let shown = null;
+  const baked = new WeakMap();
+
   function overlay(def) {
+    const mapNow = extras && typeof extras.mapSize === 'function' ? ((extras.mapSize() || {}).id ?? null) : null;
+    if (def && shown && shown.def === def && shown.map === mapNow) return;
+    shown = null;
     overlayId++;
     const id = overlayId;
     // a thunder not heard yet is dropped when the light goes to none or to one with no flash (the morning); kept when the next
@@ -192,6 +201,7 @@ export function createFx(screen, draw, clock, extras) {
     if (typeof def !== 'object') {
       throw new Error(`bad overlay: ${JSON.stringify(def)}`);
     }
+    shown = { def, map: mapNow };
     if (def.tint) {
       overlayHandle = draw.rect('light', 0, 0, screen.w, screen.h, parseInt(def.tint.slice(1), 16), def.alpha ?? 1);
     }
@@ -230,7 +240,10 @@ export function createFx(screen, draw, clock, extras) {
       glowHandles.push(field);
       const ambient = parseInt((L.ambient || '#000000').slice(1), 16);
       const mine = m ? (L.list || []).filter((l) => l.map === m.id && Array.isArray(l.px)) : [];
-      const room = m && mine.length ? field.texture(m.w, m.h, bake(m.w, m.h, mine)) : null;
+      let byMap = baked.get(def);
+      if (!byMap) { byMap = new Map(); baked.set(def, byMap); }
+      if (m && mine.length && !byMap.has(m.id)) byMap.set(m.id, bake(m.w, m.h, mine));
+      const room = m && mine.length ? field.texture(m.w, m.h, byMap.get(m.id)) : null;
       let lamp = null, lr = 0;
       if (L.lamp) { lr = L.lamp.r || 48; lamp = field.texture(2 * lr, 2 * lr, bake(2 * lr, 2 * lr, [{...L.lamp, px: [lr, lr]}])); }
       let last = '';

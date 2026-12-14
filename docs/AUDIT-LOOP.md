@@ -598,11 +598,20 @@ Review tests are numbered from r60 up, in round order. Use the next free number.
 
 ## Batch F: speed on the handheld and the phone (all visual-neutral: screenshots compared)
 
-- [ ] **F1 The Catacombs' darkness is kept, not rebuilt (high).** walk.js ~113-123 calls engine.fx.overlay(def) on every refresh
+- [x] **F1 The Catacombs' darkness is kept, not rebuilt (high).** walk.js ~113-123 calls engine.fx.overlay(def) on every refresh
       (after every talk, look, chest); gfx/fx.js ~174-188 destroys the overlay, glows and rain, ~208-235 bakes again (a
       Float32Array of w*h*3; 960x624 with 46 lights: 20-24 ms measured on this PC, ~12 MB garbage, a 2.4 MB texture upload; the
       handheld maybe 80-150 ms; the storm's rain and lightning restart). Return early when the same def and map are shown and
       alive; cache the baked room per map id. Test: same overlay twice -> no rebuild; another map -> rebuild. Probe (iii) before/after.
+      *Done 14 Dec (the F1 commit after b346c48).* fx.js: `shown` {def, map id}: overlay() with the same def on the same map
+      returns at once (light, rain and flash loops left running); null or another def or map tears down and builds as before;
+      `baked` (a WeakMap by def, then map id) keeps a map's own lights, so a room seen again is not baked again. Test r90 (real
+      game): **failed on the old code** (5 checks: crypt and room light built again, rain drawn again), **passes**; r10 PASS.
+      **Probe (iii)** (logs/audit/probe-F1-after.json): the refresh after a talk in the Catacombs, median of 5, **49.8 ms (overlay
+      47.4) → 1.9 ms (overlay 0)**. Shots: 10 identical, fight-tray 16008, start-menu 72, worldmap 64 (the blink, E5),
+      walk-brindlemere 228 once, identical on two reruns: the known noise. Suite ui+story+balance+engine+data: 34 pass and
+      ui.battle.potion failed once (a fight's potion; no fight sets the overlay); it passed alone three times and the whole ui
+      part passed on a rerun (23 pass): taken as a flake, noted.
 - [ ] **F2 Rounded boxes drawn once (high).** gfx/draw.js ~44, ~47 fillRoundedRect/strokeRoundedRect: Phaser 3.90 rebuilds the
       arcs every frame (about 800 points, an earcut of ~400 vertices per box), and the two HUD panels are always on screen, plus
       talk boxes and every page panel. Draw the 3-4 px corners from fillRect runs (a pixel staircase) or bake each distinct box to
