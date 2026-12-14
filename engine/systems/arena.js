@@ -13,6 +13,7 @@ import { remove } from '../core/bag.js';
 import { potionList } from './battle.js';
 import { rows as wrap } from '../core/textfit.js';
 import { colour } from '../core/colour.js';
+import { STEP } from '../core/dirs.js';
 
 // Time is kept in sixtieths of a microsecond, so one step (1/60 s) is a whole 1 000 000 and frames of 1/60 s and 1/30 s are whole
 // numbers of steps (in whole microseconds a 1/30 s frame, 33 333, falls short of two steps). At most 4 steps run in one frame (a long
@@ -578,7 +579,7 @@ export function createArena(engine) {
       if (h.heroHp) h.heroHp.set(`${e.hp}/${a.hero.maxHp}`);
     } else if (e.kind === 'swing' || e.kind === 'short') {
       play('swing');
-      const [dx, dy] = { up: [0, -1], down: [0, 1], left: [-1, 0], right: [1, 0] }[a.hero.face];
+      const [dx, dy] = STEP[a.hero.face];
       // Rowan's swing: his picture slides forward and back over the swing (addendum B)
       if (L.lunge) lunge.hero = { dx, dy, px: L.lunge, i: 0, n: ticks(content.battle.arena.hero.swing) };
       // the slash bar, only when the layout has one

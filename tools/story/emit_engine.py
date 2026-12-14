@@ -2959,8 +2959,8 @@ def validate(pack, ctx, items=None):
     faces, walk_keys = (ctx.vocab.get("places") or {}).get("face") or [], (ctx.vocab.get("places") or {}).get("walk") or []
     for i, p in enumerate(pack["places"]):
         P = f"places[{i}]"
-        if set(p) - {"who", "when", "at", "facing", "pose", "face", "walk"} or "who" not in p or "at" not in p:
-            E.append(f"{P}: a place is who, when, at, facing, pose, face, walk")
+        if set(p) - {"who", "when", "at", "facing", "face", "walk"} or "who" not in p or "at" not in p:
+            E.append(f"{P}: a place is who, when, at, facing, face, walk")
         who(p.get("who"), P + ".who", hero_ok=False)
         cond(p.get("when"), P + ".when")
         place(p.get("at"), P + ".at", null_ok=True)

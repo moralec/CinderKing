@@ -15,7 +15,7 @@
   "fade":      { "needs": ["fade"], "may": ["ms"] },
   "wait":      { "needs": ["wait"], "may": [] },
   "overlay":   { "needs": ["overlay"], "may": [] },
-  "place":     { "needs": ["place", "at"], "may": ["facing", "pose"] },
+  "place":     { "needs": ["place", "at"], "may": ["facing"] },
   "move":      { "needs": ["move"], "may": ["to", "path"] },
   "face":      { "needs": ["face", "dir"], "may": [] },
   "emote":     { "needs": ["emote"], "may": ["mark"] },

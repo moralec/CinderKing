@@ -3,13 +3,14 @@
 // Uses only engine.map, engine.screen, engine.draw, engine.content.cast, engine.config.TILE.
 
 import { zonesAt } from '../core/tiled.js';
+import { STEP, OPPOSITE } from '../core/dirs.js';
 
 export function createActors(engine) {
   const cast = engine.content.cast;
   const TILE = engine.config.TILE;
   const frame = cast.frame;
 
-  // People: id -> {x, y, facing, pose, sprite}
+  // People: id -> {x, y, facing, sprite} (no pose: nothing drew one; engine audit H5e)
   const people = new Map();
   // Things: id -> {x, y, sprite, solid, handle}
   const things = new Map();
@@ -107,7 +108,7 @@ export function createActors(engine) {
   let ver = 0;
 
   // Put who on cell x, y (or x===null to remove)
-  async function put(who, x, y, facing, pose) {
+  async function put(who, x, y, facing) {
     if (x === null) {
       if (people.has(who)) {
         people.get(who).sprite.destroy();
@@ -124,7 +125,6 @@ export function createActors(engine) {
     if (facing === undefined) {
       facing = people.has(who) ? people.get(who).facing : 'down';
     }
-    if (pose === undefined) pose = null;
 
     // Load the sheet first
     const sheet = getSheetKey(who);
@@ -148,7 +148,7 @@ export function createActors(engine) {
       if (who === heroId) cropped = false;
     }
 
-    people.set(who, { x, y, facing, pose, sprite, sheet, ox: 0, oy: 0 });
+    people.set(who, { x, y, facing, sprite, sheet, ox: 0, oy: 0 });
     ver++;
     if (who === heroId) legsIn(sprite, grassAt(x, y));
 
@@ -186,7 +186,7 @@ export function createActors(engine) {
     await Promise.all(list.filter((e) => isPersonInCast(e.who)).map((e) => engine.screen.loadSheet(getSheetKey(e.who), getSheetUrl(e.who), frame.w, frame.h).catch(() => {})));
     // Put each person in the list
     for (const entry of list) {
-      await put(entry.who, entry.x, entry.y, entry.facing, entry.pose);
+      await put(entry.who, entry.x, entry.y, entry.facing);
     }
   }
 
@@ -252,8 +252,7 @@ export function createActors(engine) {
     }
     const walkFrames = cast.frame.walk[dir] ?? cast.frame.walk.down;
     const p = people.get(who);
-    const ux = dir === 'left' ? -1 : dir === 'right' ? 1 : 0;
-    const uy = dir === 'up' ? -1 : dir === 'down' ? 1 : 0;
+    const [ux, uy] = STEP[dir] || [0, 0];
     p.x += ux; p.y += uy; p.facing = dir;
     ver++;
     // the offset goes with the cell (r92, 14 Dec): until the first frame below he was a whole cell ahead to anyone who read him
@@ -340,7 +339,7 @@ export function createActors(engine) {
     const p = people.get(who);
     const way = p.x < o.x ? 'right' : p.x > o.x ? 'left' : p.y < o.y ? 'down' : 'up';
     face(who, way);
-    face(other, { up: 'down', down: 'up', left: 'right', right: 'left' }[way]);
+    face(other, OPPOSITE[way]);
   }
 
   // Walk who by the shortest path (BFS) to the first cell where goal(x, y) holds, one step at a time.
@@ -411,7 +410,6 @@ export function createActors(engine) {
     if (!cast.hero.sheets[key]) {
       throw new Error(key + ' is not a valid outfit');
     }
-    const oldOutfit = heroOutfit;
     heroOutfit = key;
 
     if (people.has(heroId)) {

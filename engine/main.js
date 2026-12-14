@@ -135,7 +135,7 @@ export function buildHandlers(engine) {
       } else {
         const p = resolve(engine.content, step.at);
         if (p.map === engine.map.current().id) {
-          await engine.actors.put(step.place, p.x, p.y, step.facing ?? p.facing, step.pose ?? null);
+          await engine.actors.put(step.place, p.x, p.y, step.facing ?? p.facing);
           heroMoved(step.place);
         } else {
           throw new Error('place on another map: "' + step.at + '"');

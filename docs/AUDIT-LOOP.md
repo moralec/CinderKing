@@ -863,7 +863,7 @@ Review tests are numbered from r60 up, in round order. Use the next free number.
       Review test r111 **failed on the old code** (15 checks), **passes**; r28, r29, r31, r45, r56, r87, r88, r102, r109 pass; the
       bag, its box of choices and Gear pixel-identical; data-check good; shots identical but the known noise (walk-brindlemere 316
       px, the animal at the bottom); suite ui+story+balance+engine+data 35 pass.
-- [ ] **H5 Dead code.** talk.js drawPage ~164-175 (bracketState computed then overwritten), rowXForIndex ~129-133 (same value in
+- [x] **H5 Dead code.** talk.js drawPage ~164-175 (bracketState computed then overwritten), rowXForIndex ~129-133 (same value in
       all branches), unused offset/pos/faceW, `seg.length * 8` (~185/193/204: measure instead); parts.js textBlock ~327-384 if
       unused; parts.bar fill width computed twice (~82-103); fx.js/draw.js duplicated light baking; fx.js stale header ("part 1 of
       2"); empty keys labels drawn (menu.js ~179, reader.js ~144-146); loot.js ~44 `back: T.close` unread; group() children piling
@@ -902,7 +902,16 @@ Review tests are numbered from r60 up, in round order. Use the next free number.
       **passes**; r2, r3, r4, r17, r18, r26, r45, r50, r56, r73, r74, r76, r102, r109, r112 pass; derive the same on the old and new
       code for every wearable at levels 1, 3, 5, 9 (256 cases); data-check good; shots identical but the known noise; suite
       ui+story+balance+engine+data 35 pass.
-      *Open: the rest of H5 (walk/actors/animals: doors, direction tables, fought, oldOutfit, pose).*
+      *H5e done 14 Dec (the H5e commit after ca05e51): the walk, actors and animals.* core/dirs.js (new): STEP, OPPOSITE, DIRS;
+      the tables in reach, people, worldmap, converse, arena, actors (two), walk (two inline step pairs and two arrow lists) and
+      Gear use it (reach keeps its clockwise order; worldmap's own compass table renamed SIDE so it no longer hides STEP). A
+      person's `pose` (carried story → main → people → actors, drawn by nothing, in no data) removed, with the schema's place
+      step and the compiler's place keys. setOutfit's unread oldOutfit gone; the walk's `fought = false` on the free cell gone
+      (the press sets it false; only a fight after that point sets it true). Doors: the two door paths already share throughDoor
+      (step-in and beside-the-door), nothing to merge. Review test r117 **failed on the old code** (16 checks), **passes**; 21
+      walk, fight, map and page review tests pass; the compiler's emit tests (35) pass; data-check good; shots identical but the
+      known noise; suite ui+story+balance+engine+data 35 pass.
+      *H5 done.*
 - [ ] **H6 The engine's tests run from the engine.** (Also: r36-defeat-robbed's stand-in engine needs an fx, red since 79ee597; see B4.) ~20 review tests import fakes from plans/v2-*/tests/ (exists only in the
       pipeline's temp copy; _battle.mjs ~5-6, _browser.mjs ~3, r16, r17, r28...); r8-shop.mjs reads the old ../game/data/srd. Move
       the shared fakes to engine/test/lib/, point engine-only tests at a sample game, move game tests to tests/; one engine/test/

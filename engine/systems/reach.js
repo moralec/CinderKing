@@ -10,12 +10,12 @@
 // along one of the two, else up or down. Named exports only. Pure engine code: reads the engine object only.
 import { counterAt, doorAt } from '../core/tiled.js';
 import { entryFor } from '../core/story.js';
+import { STEP } from '../core/dirs.js';
 
-const STEP = { up: [0, -1], right: [1, 0], down: [0, 1], left: [-1, 0] };
 
 // the cells d steps from Rowan: at 1, up, right, down, left; further out, row by row from the top, left to right
 function ring(d) {
-  if (d === 1) return Object.values(STEP);
+  if (d === 1) return [STEP.up, STEP.right, STEP.down, STEP.left];   // clockwise from up
   const out = [];
   for (let dy = -d; dy <= d; dy++) {
     const r = d - Math.abs(dy);

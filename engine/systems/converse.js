@@ -8,6 +8,7 @@
 
 import { placesOn, talkFor, lineFor, repliesFor } from '../core/story.js';
 import { turn, setTurn, markAsked } from '../core/state.js';
+import { OPPOSITE } from '../core/dirs.js';
 
 /**
  * How the person stands when spoken to: their place entry's `face` on the current map, else `"hero"`.
@@ -54,7 +55,7 @@ export async function talkTo(engine, who, { afterScript, first }) {
   const state = engine.state;
   // 1. Turn to face the hero (opposite of his facing), unless the place keeps their facing
   const hero = engine.actors.where(heroId);
-  const opposite = { up: 'down', down: 'up', left: 'right', right: 'left' }[hero.facing];
+  const opposite = OPPOSITE[hero.facing];
   if (faceOf(engine, who) !== 'keep') engine.actors.face(who, opposite);
   // 2. Their first true talk
   const t = talkFor(pack, who, state);

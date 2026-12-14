@@ -8,6 +8,7 @@ import { reachTarget, facingToward } from './reach.js';
 import { talkTo } from './converse.js';
 import { told } from './battle.js';
 import { setAt, markUsed } from '../core/state.js';
+import { DIRS, STEP } from '../core/dirs.js';
 
 // Whether a door, an exit or a block lets the hero through, and what is said when it does not, is core/passage.js's (step 939, design
 // door-conditions D3): the story's locks and gates first (a closed gate's `do`, else its line, said by its `who`), then the map
@@ -316,7 +317,7 @@ export function createWalk(engine) {
     // While busy nothing else starts (a drain here would run a script under a step or a fade); an arrow is kept only if Rowan is
     // mid-step (see `pending`).
     if (_busyN > 0) {
-      if (stepping && ['up', 'down', 'left', 'right'].includes(action)) pending = action;
+      if (stepping && DIRS.includes(action)) pending = action;
       return;
     }
 
@@ -348,8 +349,7 @@ export function createWalk(engine) {
         // He turns toward it (two cells off or on a diagonal: the larger axis)
         const way = facingToward(hero, target.x, target.y);
         if (way !== hero.facing) engine.actors.face(heroId(), way);
-        const dx = { left: -1, right: 1, up: 0, down: 0 }[way];
-        const dy = { up: -1, down: 1, left: 0, right: 0 }[way];
+        const [dx, dy] = STEP[way];
         const tx = hero.x + dx;
         const ty = hero.y + dy;
         let o = target.kind === 'counter' ? null : engine.actors.at(target.x, target.y);
@@ -454,7 +454,7 @@ export function createWalk(engine) {
       return;
     }
 
-    const dir = ['up', 'down', 'left', 'right'].includes(action) ? action : null;
+    const dir = DIRS.includes(action) ? action : null;
     if (!dir) return;
 
     _busyN++;
@@ -465,8 +465,7 @@ export function createWalk(engine) {
       const hero = engine.actors.where(heroId());
       if (!hero) return;
 
-      const dx = { left: -1, right: 1, up: 0, down: 0 }[dir];
-      const dy = { up: -1, down: 1, left: 0, right: 0 }[dir];
+      const [dx, dy] = STEP[dir];
       const tx = hero.x + dx;
       const ty = hero.y + dy;
 
@@ -545,7 +544,6 @@ export function createWalk(engine) {
       }
 
       // 6. Free cell: step and update state.
-      fought = false;
       onFreeCell = await stepHero(dir);
       setAt(state, m.id, tx, ty, dir);
 

@@ -15,6 +15,7 @@ import { derive, outfit, slotOf } from '../core/hero.js';
 import { facts } from '../core/itemfacts.js';
 import { colour } from '../core/colour.js';
 import { fill } from '../core/words.js';
+import { STEP } from '../core/dirs.js';
 
 const hex = (s) => colour(s);
 const signed = (n) => (n >= 0 ? '+' : '') + n;
@@ -254,7 +255,7 @@ export async function openGear(engine) {
       if (inBag) moveBag(action);
       else {
         const was = at;
-        at = step(action === 'left' ? -1 : action === 'right' ? 1 : 0, action === 'up' ? -1 : action === 'down' ? 1 : 0);
+        at = step(...STEP[action]);
         // right from the right-hand column: into the grid, at the row level with the place (the grid's first row for the top two)
         if (action === 'right' && at === was && wearables().length) {
           const n = Math.min(places[at].at[1], L.grid_rows - 1) * L.grid_cols;

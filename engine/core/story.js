@@ -102,9 +102,9 @@ export function thingsOn(pack, mapId, state) {
  * Return where each person stands on *mapId* for *pack.places*.
  * For each person (in first-appearance order), take their first
  * entry whose `when` is true; if its `at` is not `null` and its
- * map (before `#`) is *mapId*, include `{who, spot, facing, pose}`.
+ * map (before `#`) is *mapId*, include `{who, spot, facing}`.
  * `spot` is the part after `#` in `at`.
- * `facing` defaults to `'down'`, `pose` defaults to `null`.
+ * `facing` defaults to `'down'`.
  * A person whose first true entry has `at: null` is on no map.
  * The entry's `face` (`'hero'` or `'keep'`: whether they turn to the hero when spoken to) and `walk` (`{wander: <zone>}`) are
  * passed on as written, each only when the entry gives it (step 941, design behaviour-pieces D5, D6; systems/converse.js and
@@ -129,7 +129,6 @@ export function placesOn(pack, mapId, state) {
       who: p.who,
       spot: at.slice(hash + 1),
       facing: p.facing ?? 'down',
-      pose: p.pose ?? null,
       ...(p.face !== undefined ? { face: p.face } : {}),
       ...(p.walk !== undefined ? { walk: p.walk } : {})
     });

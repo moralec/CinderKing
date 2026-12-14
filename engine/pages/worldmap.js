@@ -5,6 +5,7 @@
 import { group, label } from './parts.js';
 import { loadMap } from '../core/content.js';
 import { colour } from '../core/colour.js';
+import { STEP } from '../core/dirs.js';
 
 /** The scales the area page may shrink a map by, largest first: the largest that fits the map box is used. */
 const SCALES = [2, 1.5, 1, 0.5, 0.25, 0.125];
@@ -109,9 +110,9 @@ export async function openWorldMap(engine) {
           : cs.some((c) => c.y === 0) ? 'north' : cs.some((c) => c.y === map.h - 1) ? 'south' : null;
         if (side && !sides.has(side)) sides.set(side, cs[Math.floor(cs.length / 2)]);
       }
-      const STEP = { west: [-1, 0], east: [1, 0], north: [0, -1], south: [0, 1] };
+      const SIDE = { west: [-1, 0], east: [1, 0], north: [0, -1], south: [0, 1] };
       for (const [side, c] of sides) {
-        const n = byCell.get([mine.at[0] + STEP[side][0], mine.at[1] + STEP[side][1]].join(','));
+        const n = byCell.get([mine.at[0] + SIDE[side][0], mine.at[1] + SIDE[side][1]].join(','));
         if (!n) continue;
         const tw = width(n.name), cx = x0 + Math.round((c.x * T + T / 2) * k), cy = y0 + Math.round((c.y * T + T / 2) * k);
         let x = side === 'west' ? x0 + 2 : side === 'east' ? x0 + mw - 2 - tw : cx - Math.round(tw / 2);
@@ -182,7 +183,7 @@ export async function openWorldMap(engine) {
         return;
       }
       if (view !== 'world') return;
-      const d = { up: [0, -1], down: [0, 1], left: [-1, 0], right: [1, 0] }[action];
+      const d = STEP[action];
       if (!d) return;
       const nx = Math.max(0, Math.min(GW - 1, cursor[0] + d[0])), ny = Math.max(0, Math.min(GH - 1, cursor[1] + d[1]));
       if (nx === cursor[0] && ny === cursor[1]) return;
