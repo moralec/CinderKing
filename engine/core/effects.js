@@ -15,7 +15,7 @@ function joinList(parts) {
   return parts.slice(0, -1).join(', ') + ' and ' + parts[parts.length - 1];
 }
 
-/** Apply a single effect step. Returns {lines, questAdded, levels}. `dice` ({roll}) rolls a meal's Hit Die (heal 'hit-die'). */
+/** Apply a single effect step. Returns {lines, questAdded, levels, gains}. `dice` ({roll}) rolls a meal's Hit Die (heal 'hit-die'). */
 export function applyEffect(step, state, content, dice) {
   const word = Object.keys(step)[0];
   if (!EFFECTS.includes(word)) {
@@ -37,7 +37,7 @@ export function applyEffect(step, state, content, dice) {
     // (the Prologue switches its quest on at New game, under black).
     const {first} = moveQuest(state, id, to);
     if (first) {
-      return {lines: [], questAdded: content.pack.quests[id].name, levels: 0};
+      return {lines: [], questAdded: content.pack.quests[id].name, levels: 0, gains: []};   // every path gives gains (engine audit H5d)
     }
     return {lines: [], questAdded: null, levels: 0, gains: []};
   }

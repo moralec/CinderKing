@@ -173,18 +173,6 @@ export function gateAt(pack, mapId, exitOrBlock, state) {
 }
 
 /**
- * Return the line of the first gate on *mapId* matching *exitOrBlock*
- * (by `exit` or `block`) that is closed now.
- * A gate is closed while its `until` condition is false.
- * Returns `null` when there is no such gate, when it is open, or when it
- * has no line (a gate with only `do`).
- */
-export function gateFor(pack, mapId, exitOrBlock, state) {
-  const g = gateAt(pack, mapId, exitOrBlock, state);
-  return g ? (g.line ?? null) : null;
-}
-
-/**
  * Return the block names of this map's gates that are closed now,
  * in pack order, each once. Gates with no `block` add nothing.
  */

@@ -144,7 +144,7 @@ export function createWalk(engine) {
     if (!f) return;
     const per = ((engine.content.game || {}).xp_first || {})[f.kind];
     if (!(per > 0)) return;
-    const seen = engine.state.seen || (engine.state.seen = { covers: [], lines: {} });
+    const seen = engine.state.seen;   // newState and the save check always give it (engine audit H5d)
     const firsts = seen.firsts || (seen.firsts = []);
     const key = f.kind + ':' + f.id;
     if (firsts.includes(key)) return;
@@ -178,7 +178,7 @@ export function createWalk(engine) {
   // sheet last showed, set from the hero's on entering a map when a save has none (enter).
   const levelSheet = async () => {
     const s = engine.state;
-    const seen = s.seen || (s.seen = { covers: [], lines: {} });
+    const seen = s.seen;
     if (seen.level === undefined) { seen.level = s.hero.level; return; }
     if (s.hero.level <= seen.level || engine.runner.running() || !(engine.pages && engine.pages.openSheet)) return;
     const from = seen.level;
@@ -234,7 +234,7 @@ export function createWalk(engine) {
     // steps, and steps then started inside steps for as long as the arrow was held
     _busyN++;
     // the level the sheet last showed starts at the hero's own, on a new game and on every load (levelSheet)
-    const seen0 = engine.state.seen || (engine.state.seen = { covers: [], lines: {} });
+    const seen0 = engine.state.seen;
     if (seen0.level === undefined) seen0.level = engine.state.hero.level;
     pending = null;
     try {

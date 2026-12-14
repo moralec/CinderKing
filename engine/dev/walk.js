@@ -27,7 +27,7 @@ function rows(text, cols) {
 try {
   const engine = await start();
   engine.content = await loadContent((p) => engine.screen.getJson(p));
-  engine.state = newState(engine.content.game, engine.content.srd.rules);
+  engine.state = newState(engine.content.game);
 
   // Stand-in: the light overlay (fx part 2 is a later card) - a plain tint on the light layer.
   let tint = null;

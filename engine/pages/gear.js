@@ -11,7 +11,7 @@
 import { group, panel, label, icon, sprite, ring as ringAt, slotBox, choicesBox, choiceKey, frame, gridStep } from './parts.js';
 import { openItemCard } from './itemcard.js';
 import { wear, takeOff } from '../core/bag.js';
-import { derive, outfit } from '../core/hero.js';
+import { derive, outfit, slotOf } from '../core/hero.js';
 import { facts } from '../core/itemfacts.js';
 import { colour } from '../core/colour.js';
 import { fill } from '../core/words.js';
@@ -19,11 +19,8 @@ import { fill } from '../core/words.js';
 const hex = (s) => colour(s);
 const signed = (n) => (n >= 0 ? '+' : '') + n;
 
-/** The place an item fits: its slot, else its kind when that is weapon, armor or shield; null when it cannot be worn. */
-function fitsOf(item) {
-  if (!item) return null;
-  return item.slot || (['weapon', 'armor', 'shield'].includes(item.kind) ? item.kind : null);
-}
+/** The place an item fits (core/hero.js slotOf, engine audit H5d). */
+const fitsOf = slotOf;
 
 /** openGear(engine) — open the Gear page; resolves when it closes. */
 export async function openGear(engine) {

@@ -893,7 +893,16 @@ Review tests are numbered from r60 up, in round order. Use the next free number.
       old code** (6 checks), **passes**; r90, r99 pass; the crypt (catacombs-dark) and the night room in Rowan's house (hearth and
       window beam) pixel-identical to the old code's; data-check good; shots identical but the known noise; suite
       ui+story+balance+engine+data 35 pass.
-      *Open: the rest of H5 (core, walk/actors/animals).*
+      *H5d done 14 Dec (the H5d commit after 3029e9a): the core.* hero.js slotOf (the slot rule, was in hero, itemfacts twice and
+      Gear) and avgDamage (itemfacts' avg was a copy) exported and used; derive uses _maxHp and looks each worn thing up once (was up
+      to six times); story.js gateFor (no caller) removed; herd.js takes the tile size (was 16) and animals.js passes
+      engine.config.TILE (also for the hero's spot); newState(game) (rules was unread; tests passing it still work); the
+      quest-added effect returns gains: [] like every other; walk.js's three `seen || (seen = …)` gone (newState and the save check
+      always give seen). Not changed: `pose` and direction tables (H5e). Review test r116 **failed on the old code** (13 checks),
+      **passes**; r2, r3, r4, r17, r18, r26, r45, r50, r56, r73, r74, r76, r102, r109, r112 pass; derive the same on the old and new
+      code for every wearable at levels 1, 3, 5, 9 (256 cases); data-check good; shots identical but the known noise; suite
+      ui+story+balance+engine+data 35 pass.
+      *Open: the rest of H5 (walk/actors/animals: doors, direction tables, fought, oldOutfit, pose).*
 - [ ] **H6 The engine's tests run from the engine.** (Also: r36-defeat-robbed's stand-in engine needs an fx, red since 79ee597; see B4.) ~20 review tests import fakes from plans/v2-*/tests/ (exists only in the
       pipeline's temp copy; _battle.mjs ~5-6, _browser.mjs ~3, r16, r17, r28...); r8-shop.mjs reads the old ../game/data/srd. Move
       the shared fakes to engine/test/lib/, point engine-only tests at a sample game, move game tests to tests/; one engine/test/

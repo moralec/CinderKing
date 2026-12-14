@@ -53,7 +53,7 @@ export function createAnimals(engine, data) {
           const ok = K.on === 'water'
             ? (x, y) => kindAt(m, x, y) === 'water'
             : (x, y) => kindAt(m, x, y) === 'walk';
-          const herd = makeHerd({ kind: K, count: h.count, area: h.area, ok, seed: h.seed });
+          const herd = makeHerd({ kind: K, count: h.count, area: h.area, ok, seed: h.seed, tile: engine.config.TILE });
           const sprites = [];
           for (const a of herd.animals) {
             const sprite = engine.draw.sprite('actors', 'animal:' + h.kind, K.frames[a.facing][a.pose], 0, 0);
@@ -72,7 +72,7 @@ export function createAnimals(engine, data) {
     last = now;
 
     const p = engine.actors.where(engine.content.cast.hero.id);
-    const hero = p ? { x: p.x * 16 + 8, y: p.y * 16 + 8 } : null;
+    const hero = p ? { x: p.x * engine.config.TILE + engine.config.TILE / 2, y: p.y * engine.config.TILE + engine.config.TILE / 2 } : null;
 
     for (const herd of herds) {
       herd.herd.update(dt, hero);

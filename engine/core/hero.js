@@ -38,15 +38,12 @@ export function effectHolds(effect, hero) {
 
 /** Derive the hero's combat numbers from hero data, items, and rules. */
 export function derive(hero, items, rules) {
+  // each worn thing looked up once (engine audit H5d: up to six times a call); an unknown id still throws here
+  const worn = {};
+  for (const slot of Object.keys(hero.worn)) worn[slot] = itemData(hero.worn[slot], items);
   // maxHp: hit die + CON mod at level 1; each later level adds
   // max(1, die/2 + 1 + CON mod). Uses hero's own stats (not set_ability raised).
-  const die = rules.hit_die[hero.cls];
-  if (die === undefined) {
-    throw new Error(`unknown class: "${hero.cls}"`);
-  }
-  const conMod = mod(hero.stats.con);
-  const perLevel = Math.max(1, Math.floor(die / 2) + 1 + conMod);
-  const maxHp = die + conMod + (hero.level - 1) * perLevel;
+  const maxHp = _maxHp(hero, rules);
 
   // xpNext: XP total needed for the next level, null at level 20.
   const xpNext = rules.level_xp[hero.level] ?? null;
@@ -57,7 +54,7 @@ export function derive(hero, items, rules) {
   // Determine effective DEX modifier for AC by checking worn items for set_ability.
   let effDex = hero.stats.dex;
   for (const slot of Object.keys(hero.worn)) {
-    const data = itemData(hero.worn[slot], items);
+    const data = worn[slot];
     const ab = data.effect?.set_ability;
     if (ab?.dex > effDex) {
       effDex = ab.dex;
@@ -67,7 +64,7 @@ export function derive(hero, items, rules) {
   // ac: armor_class per rules.json.
   let ac;
   if (hero.worn.armor) {
-    const armor = itemData(hero.worn.armor, items);
+    const armor = worn.armor;
     const acData = armor.ac;
     // Determine DEX modifier based on armor type.
     let dexMod;
@@ -85,13 +82,13 @@ export function derive(hero, items, rules) {
 
   // Shield adds its ac_bonus; a shield with none gives the SRD's +2, as its card says (engine audit C5).
   if (hero.worn.shield) {
-    const shield = itemData(hero.worn.shield, items);
+    const shield = worn.shield;
     ac += shield.ac_bonus ?? 2;
   }
 
   // Every worn item's effect.ac_bonus adds to AC, when its only_if holds (Bracers of Defense: no armour, no shield; C5).
   for (const slot of Object.keys(hero.worn)) {
-    const data = itemData(hero.worn[slot], items);
+    const data = worn[slot];
     if (effectHolds(data.effect, hero)) ac += data.effect?.ac_bonus ?? 0;
   }
 
@@ -101,7 +98,7 @@ export function derive(hero, items, rules) {
   let effStr = hero.stats.str;
   let effDexAtk = hero.stats.dex;
   for (const slot of Object.keys(hero.worn)) {
-    const data = itemData(hero.worn[slot], items);
+    const data = worn[slot];
     const ab = data.effect?.set_ability;
     if (ab?.str > effStr) effStr = ab.str;
     if (ab?.dex > effDexAtk) effDexAtk = ab.dex;
@@ -122,7 +119,7 @@ export function derive(hero, items, rules) {
   }
   let attack = attackAbility + proficiency;
   for (const slot of Object.keys(hero.worn)) {
-    const data = itemData(hero.worn[slot], items);
+    const data = worn[slot];
     attack += data.effect?.attack_bonus ?? 0;
   }
 
@@ -138,7 +135,7 @@ export function derive(hero, items, rules) {
       const k = m[1] ? parseInt(m[1], 10) : 0;
       let total = k + attackAbility;
       for (const slot of Object.keys(hero.worn)) {
-        const data = itemData(hero.worn[slot], items);
+        const data = worn[slot];
         total += data.effect?.damage_bonus ?? 0;
       }
       if (total > 0) {
@@ -152,7 +149,7 @@ export function derive(hero, items, rules) {
       const base = parseInt(dmgText, 10);
       let total = base + attackAbility;
       for (const slot of Object.keys(hero.worn)) {
-        const data = itemData(hero.worn[slot], items);
+        const data = worn[slot];
         total += data.effect?.damage_bonus ?? 0;
       }
       damage = String(Math.max(1, total));
@@ -161,7 +158,7 @@ export function derive(hero, items, rules) {
     // bare hand: damage text '1', no properties, no category
     let total = 1 + attackAbility;
     for (const slot of Object.keys(hero.worn)) {
-      const data = itemData(hero.worn[slot], items);
+      const data = worn[slot];
       total += data.effect?.damage_bonus ?? 0;
     }
     damage = String(Math.max(1, total));
@@ -175,7 +172,7 @@ export function derive(hero, items, rules) {
 }
 
 /** Average of a damage expression: NdM+k → N*(M+1)/2+k; plain number → itself. */
-function avgDamage(dmg) {
+export function avgDamage(dmg) {
   const m = /^(\d+)d(\d+)([+-]\d+)?$/.exec(dmg);
   if (m) {
     const n = parseInt(m[1], 10);
@@ -186,11 +183,17 @@ function avgDamage(dmg) {
   return parseFloat(dmg);
 }
 
+/** The place an item is worn: its slot, else its kind when that is weapon, armor or shield; null when it cannot be worn
+ * (the one copy of this rule, engine audit H5d). */
+export function slotOf(item) {
+  if (!item) return null;
+  return item.slot || (item.kind === 'weapon' || item.kind === 'armor' || item.kind === 'shield' ? item.kind : null);
+}
+
 /** What wearing `itemId` would change: {ac, attack, damage} as after−before differences. */
 export function whatIf(hero, itemId, items, rules) {
   const data = itemData(itemId, items);
-  // slot: the item's slot if present, else kind when it is 'weapon'/'armor'/'shield'
-  const slot = data.slot || (data.kind === 'weapon' || data.kind === 'armor' || data.kind === 'shield' ? data.kind : null);
+  const slot = slotOf(data);
   if (slot === null) {
     throw new Error(`cannot wear: "${itemId}"`);
   }

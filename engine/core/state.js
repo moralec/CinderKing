@@ -2,7 +2,7 @@
 import { SAVE_VERSION } from './store.js';
 
 /** Create a fresh game state from the manifest. */
-export function newState(game, rules) {
+export function newState(game) {
   const [map, spot] = game.start.at.split('#');
   return {
     save: SAVE_VERSION,

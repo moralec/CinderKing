@@ -328,7 +328,7 @@ export async function start() {
   bootStage('content');
   // what the schema check found: on the console only, never on the screen (design schema-check D3)
   reportWarnings(content.warnings, (m) => console.warn(m), SCHEMA_CONFIG.SCHEMA_WARN_SHOW);
-  state = newState(content.game, content.srd.rules);
+  state = newState(content.game);
 
   // 7. Assemble the full engine (D0).
   engine = {
