@@ -686,10 +686,16 @@ Review tests are numbered from r60 up, in round order. Use the next free number.
       r59, r64, r91, r92 pass; r15 throws on the old code as on the new (its data has no save version: stale, for H6/H7);
       data-check good; shots identical but the known noise; probe (ii) step brindlemere 0.32 ms, catacombs 0.35 ms; suite
       ui+story+balance+engine+data 35 pass.
-- [ ] **F5 Sprites kept between refreshes.** actors.js put (~102-133) destroys and remakes every person and thing sprite on every
+- [x] **F5 Sprites kept between refreshes.** actors.js put (~102-133) destroys and remakes every person and thing sprite on every
       refresh (~11 sprites and up to 27 images per talk in the Catacombs); repositionAll re-sets things' depth every frame and
       repositions even when the camera did not move; personSpritePos/toScreen allocate per sprite per frame; animals.draw touches
       every animal every frame. Keep a sprite when its sheet key is unchanged; diff things by id/cell/sprite; skip unchanged.
+      *Done 14 Dec (the F5 commit after 4e461cb).* actors.js put: a person whose sheet key is the same keeps their sprite (moved,
+      turned, depth set; the hero's tall-grass crop kept or set); setThings: a thing on the same cell with the same picture keeps
+      it, the rest are made and the gone ones destroyed after; repositionAll moves things only when the camera or the actors
+      changed. Review test r96 **failed on the old code** (3 made and 10 of 13 kept on a refresh with nothing changed),
+      **passes**; r17, r19, r21, r53, r59, r64, r84, r90, r91, r92, r95 pass; shots identical but the known noise; probe (iii)
+      refresh after a talk in the Catacombs 1.9 -> 0.8 ms, (ii) step 0.31/0.3 ms; suite ui+story+balance+engine+data 35 pass.
 - [ ] **F6 Tunes kept between a fight and the map.** audio.js ~117-127 letGo evicts the previous tune, so every fight fetches and
       decodes the battle tune and then the place's tune again (each ~10 MB decoded; grinding pays it 50-60 times). A small LRU (3-4
       tunes) with audio.json's battle tune pinned; fix the stale header (~11-12: tunes are mono, ~1 min).

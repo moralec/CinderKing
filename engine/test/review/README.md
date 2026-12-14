@@ -97,6 +97,7 @@ place; a review test a card breaks is edited, never retired. Counts: 24 engine, 
 | `r93-boxes-baked.mjs` | game | the real game on CinderKing's data | engine audit F2: the walk's rounded boxes are pictures from a texture, not shapes built every frame; drawn() lists boxes as before; two boxes alike share one texture, kept while one is left and gone with the last; no page errors. |
 | `r94-sort-once.mjs` | game | the real game on CinderKing's data | engine audit F3: while Rowan walks in Brindlemere the layers are sorted at most once a frame each; a depth change still orders the layer by the next frame drawn; no page errors. |
 | `r95-arrow-on-change.mjs` | game | the real game on CinderKing's data | engine audit F4: the gold arrow shows over something Rowan can reach; standing still, its target is worked out a few times, not every frame, and its rects move only with the bob; turning away and back shows it again; no page errors. |
+| `r96-sprites-kept.mjs` | game | the real game on CinderKing's data | engine audit F5: a walk.refresh in Brindlemere with nothing changed makes no sprite or picture and keeps every part on the actors layer; leaving for a house and coming back leaves the same number of parts; no page errors. |
 
 The helpers `_lib.mjs`, `_browser.mjs` (the cards' own test page), `_game.mjs` (the real game on CinderKing's data) and `_battle.mjs`
 (the battle stand-ins on the real data) are not tests.

@@ -89,6 +89,10 @@ export function createActors(engine) {
       p.sprite.move(pos.x, pos.y);
       p.sprite.depth(pos.depth);
     }
+    // things stand still: they move only when the camera did or the things were set again (engine audit F5, 14 Dec)
+    const o = engine.map.toScreen(0, 0), cam = o.x + ',' + o.y + ',' + ver;
+    if (cam === thingsAt) return;
+    thingsAt = cam;
     for (const [id, t] of things) {
       if (t.handle) {
         const pos = thingSpritePos(t.x, t.y);
@@ -97,6 +101,7 @@ export function createActors(engine) {
       }
     }
   }
+  let thingsAt = null;
 
   // a count that changes whenever anyone or anything is put, taken off, turned or steps (systems/hint.js: engine audit F4)
   let ver = 0;
@@ -122,21 +127,30 @@ export function createActors(engine) {
     if (pose === undefined) pose = null;
 
     // Load the sheet first
-    await engine.screen.loadSheet(getSheetKey(who), getSheetUrl(who), frame.w, frame.h);
+    const sheet = getSheetKey(who);
+    await engine.screen.loadSheet(sheet, getSheetUrl(who), frame.w, frame.h);
 
     const pos = personSpritePos(x, y);
     const standingFrame = getStandingFrame(facing);
-    const sprite = engine.draw.sprite('actors', getSheetKey(who), standingFrame, pos.x, pos.y);
-    sprite.depth(pos.depth);
-
-    // Replace existing sprite if already on the map
-    if (people.has(who)) {
-      people.get(who).sprite.destroy();
+    const was = people.get(who);
+    let sprite;
+    if (was && was.sheet === sheet) {
+      // the same sheet: the sprite is kept, moved and turned (engine audit F5, 14 Dec: every refresh made them all again)
+      sprite = was.sprite;
+      sprite.move(pos.x, pos.y);
+      sprite.frame(standingFrame);
+      sprite.depth(pos.depth);
+    } else {
+      sprite = engine.draw.sprite('actors', sheet, standingFrame, pos.x, pos.y);
+      sprite.depth(pos.depth);
+      // Replace existing sprite if already on the map
+      if (was) was.sprite.destroy();
+      if (who === heroId) cropped = false;
     }
 
-    people.set(who, { x, y, facing, pose, sprite, ox: 0, oy: 0 });
+    people.set(who, { x, y, facing, pose, sprite, sheet, ox: 0, oy: 0 });
     ver++;
-    if (who === heroId) { cropped = false; if (grassAt(x, y)) legsIn(sprite, true); }
+    if (who === heroId) legsIn(sprite, grassAt(x, y));
 
     // When the hero is put or moves, look at his tile centre then reposition all
     if (who === heroId) {
@@ -170,19 +184,24 @@ export function createActors(engine) {
     for (const entry of list) {
       if (entry.sprite) await engine.screen.loadImage(entry.sprite, thingPath(entry.sprite));
     }
-    for (const [id, t] of things) {
-      if (t.handle) t.handle.destroy();
-    }
+    // a thing on the same cell with the same picture keeps it (engine audit F5, 14 Dec); the rest are destroyed and made, in the
+    // list's order, with no wait in between
+    const old = new Map(things);
     things.clear();
     for (const entry of list) {
+      const was = old.get(entry.id);
       let handle = null;
-      if (entry.sprite) {
+      if (was && was.handle && was.x === entry.x && was.y === entry.y && was.sprite === (entry.sprite || null)) {
+        handle = was.handle;
+        old.delete(entry.id);
+      } else if (entry.sprite) {
         const pos = thingSpritePos(entry.x, entry.y);
         handle = engine.draw.image('actors', entry.sprite, pos.x, pos.y);
         handle.depth(pos.depth);
       }
       things.set(entry.id, { x: entry.x, y: entry.y, sprite: entry.sprite || null, solid: entry.solid, handle });
     }
+    for (const [, t] of old) if (t.handle) t.handle.destroy();
     ver++;
   }
 
