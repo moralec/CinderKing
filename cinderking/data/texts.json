@@ -82,17 +82,6 @@
   "  own text. See",
   "  assets/voice/CREDITS.md."
  ],
- "shop": {
-  "ask": "Buy {name} for {price} gp?",
-  "poor": "Not enough gold.",
-  "bought": "Bought {name}.",
-  "buy": "Buy",
-  "sell": "Sell",
-  "gold": "{gold} gp",
-  "sold": "Sold {name} for {gold} gp.",
-  "cant_sell": "You cannot sell that.",
-  "keys": ""
- },
  "nobody_home": "Nobody home.",
  "save": {
   "failed": "The game could not be saved."

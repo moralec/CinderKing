@@ -33,10 +33,8 @@ import { createVista } from './systems/vista.js';
 import * as parts from './pages/parts.js';
 import { openTitle, openCredits } from './pages/title.js';
 import { openMenu, openJournal, openSave } from './pages/menu.js';
-import { openItems } from './pages/items.js';
 import { openGear } from './pages/gear.js';
 import { openSheet } from './pages/sheet.js';
-import { openShop } from './pages/shop.js';
 import { openBag } from './pages/bag.js';
 import { openBuy, openSell } from './pages/trade.js';
 import { openLoot } from './pages/loot.js';
@@ -204,13 +202,14 @@ export function buildHandlers(engine) {
       await engine.pages.openCover(engine, { id: step.cover });
     },
     open: async (step) => {
-      // a shop with a mode (card V2OP: one talk reply to buy, one to sell) opens the item screen; without one, the old shop page
+      // a shop opens the item screen to buy or to sell (card V2OP: one talk reply each); the old shop page without a mode was
+      // removed (engine audit H1, 14 Dec: no story opened it)
       if (step.open === 'shop' && step.with && step.with.mode === 'buy') {
         await engine.pages.openBuy(engine, step.with);
       } else if (step.open === 'shop' && step.with && step.with.mode === 'sell') {
         await engine.pages.openSell(engine, step.with);
       } else if (step.open === 'shop') {
-        await engine.pages.openShop(engine, step.with);
+        throw new Error('a shop opens with mode "buy" or "sell" (got ' + JSON.stringify(step.with && step.with.mode) + ')');
       } else if (step.open === 'loot') {
         // a barrel, crate, sack or chest painted on the map (card V2OP): {id, title, items}
         await engine.pages.openLoot(engine, step.with);
@@ -338,8 +337,8 @@ export async function start() {
     // boot and never saved, so a storm or a pop-up never moves the world's dice (engine.rng) and a seeded play-through repeats
     looks: makeRng(Math.floor(Math.random() * 2147483647)),
     storage: globalThis.localStorage, ready: false,
-    pages: { parts, openTitle, openCredits, openMenu, openJournal, openSave, openItems, openGear,
-      openSheet, openShop, openCover, openBook, openBag, openBuy, openSell, openLoot,
+    pages: { parts, openTitle, openCredits, openMenu, openJournal, openSave, openGear,
+      openSheet, openCover, openBook, openBag, openBuy, openSell, openLoot,
       // the map on X (design map-screen)
       openWorldMap },
   };

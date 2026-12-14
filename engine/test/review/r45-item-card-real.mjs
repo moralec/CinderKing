@@ -1,9 +1,9 @@
 // Review 9 (card V2IC, the item card): the real game (main.js on the engine's own data and assets) in headless Chromium, played with
 // real keys only: Enter for the menu, the arrows, Space (A), Escape (B). Items from the menu: Space opens a thing's card, Escape goes
 // back, Space on the card does the thing (wield, drink, take off); a quest thing's card says what it is for and Space does nothing;
-// Gear lists only what can be worn. Mabel's shop: the card of a pack is named as the list names it and says the shop's price, Space
-// buys the whole pack; with too little gold the card says so in red and Space does nothing; the Sell card sells. Every word on every
-// card stays on the 320x240 screen; closing leaves nothing drawn. Screenshots: dev/shots/card-*.png.
+// Gear lists only what can be worn. (Its part on Mabel's old shop page went with pages/shop.js, removed by engine audit H1,
+// 14 Dec: the shop opens the item screen to buy or sell.) Every word on every card stays on the 320x240 screen; closing leaves
+// nothing drawn. Screenshots: dev/shots/card-*.png.
 // Run from engine/ (or the build folder): node test/review/r45-item-card-real.mjs   (about a minute)
 import fs from 'node:fs';
 import { harness } from './_lib.mjs';
@@ -60,42 +60,6 @@ try {
   let after = await count();
   T.must(after.drawn === base.drawn && after.texts === base.texts, `nothing left drawn after the pages (drawn ${base.drawn} -> ${after.drawn}, texts ${base.texts} -> ${after.texts})`);
 
-  // Mabel's shop (opened as the keeper opens it), Buy list in her order: Dagger, Club, Mace, Handaxe, Leather Armor, Shield,
-  // Rope, Torch (x10), Rations (1 day) (x2), Potion of Healing (one-handed weapons only since 10 Dec, 946ad93)
-  await g.ev(`window.__shop = 'open'; __main.engine.pages.openShop(__main.engine, {shop: 'fenn-store'}).then(() => { window.__shop = 'closed'; }, (x) => { window.__shop = 'threw ' + x.message; }); return 1;`);
-  await g.wait(400);
-  await keys(...Array(7).fill('ArrowDown'), 'Space'); await g.wait(300); tx = await texts();
-  T.must(await top() === 'page:card' && tx.includes('Torch (x10)') && tx.includes('Gear · 1 gp') && tx.includes('15 gp → 14 gp') && !tx.some((t) => /B back|A buy/.test(t)),
-    `the torches' card: "Torch (x10)", "Gear · 1 gp", "15 gp → 14 gp", no keys line (card V2CX; gp, 29 Nov) (${JSON.stringify(tx.slice(-8))})`);
-  await onScreen('the torches card'); await shot('torch-buy');
-  await keys('Space'); await g.wait(300); s = await st();
-  T.must(s.bag.torch === 10 && Math.abs(s.gold - 14.37) < 1e-9, `Space buys the pack: ten torches, 1 gp (bag ${JSON.stringify(s.bag)}, gold ${s.gold})`);
-  // the Potion of Healing at 50 gp (the shortbow, 25 gp, left the shop on 10 Dec): too little gold, in red; Space does nothing; Escape goes back
-  const before_potions = (await st()).bag['potion-of-healing'] || 0;
-  await keys('ArrowDown', 'ArrowDown', 'Space'); await g.wait(300); tx = await texts();
-  T.must(tx.includes('Potion of Healing') && tx.some((t) => /short\.$/.test(t)) && !tx.includes(C.keys_poor), `the potion's card says how many gp short, and no keys line (item card v3, card V2C3) (${JSON.stringify(tx.slice(-3))})`);
-  await shot('potion-poor');
-  await keys('Space'); s = await st();
-  T.must(await top() === 'page:card' && (s.bag['potion-of-healing'] || 0) === before_potions && Math.abs(s.gold - 14.37) < 1e-9, 'Space does nothing with too little gold');
-  await keys('Escape'); T.must(await top() === 'page:shop', 'Escape goes back to the list');
-  // Sell: Right, the first row is the Brass Key (a quest thing: not for sale), down to the Dagger, its card sells it for 1 gp
-  await keys('ArrowRight', 'Space'); await g.wait(300); tx = await texts();
-  T.must(tx.includes(C.not_sale) && tx.includes(C.keys_back), `the key's Sell card: "${C.not_sale}" (${JSON.stringify(tx.slice(-3))})`);
-  await keys('Space'); T.must(await top() === 'page:card' && (await st()).bag['brass-key'] === 1, 'Space does not sell a quest thing');
-  await keys('Escape');
-  const shopCursor = async () => { const L = await g.ev('return __main.engine.content.layouts.shop.list');
-    const r = (await drawn()).find((t) => t.x === L[0] && t.s.startsWith('>')); return r ? r.s.slice(1) : ''; };
-  for (let i = 0; i < 8 && !(await shopCursor()).startsWith('Dagger '); i++) await keys('ArrowDown');
-  T.must((await shopCursor()).startsWith('Dagger '), `the cursor reaches the Dagger on the Sell list (on "${await shopCursor()}")`);
-  await keys('Space'); await g.wait(300); tx = await texts();
-  T.must(tx.includes('14 gp → 15 gp') && !tx.some((t) => /B back|A sell/.test(t)), `the dagger's Sell card: "14 gp → 15 gp", no keys line (card V2CX) (${JSON.stringify(tx.slice(-3))})`);
-  await shot('dagger-sell');
-  await keys('Space'); await g.wait(300); s = await st();
-  T.must(!s.bag.dagger && Math.abs(s.gold - 15.37) < 1e-9, `Space sells it (bag ${JSON.stringify(s.bag)}, gold ${s.gold})`);
-  await keys('ArrowLeft', 'Escape'); await g.wait(400);
-  T.must(await g.ev('return window.__shop') === 'closed' && await top() === 'walk', `Escape closes the shop (shop ${await g.ev('return window.__shop')}, top ${await top()})`);
-  after = await count();
-  T.must(after.drawn === base.drawn && after.texts === base.texts, `nothing left drawn after the shop (drawn ${base.drawn} -> ${after.drawn}, texts ${base.texts} -> ${after.texts})`);
   T.must(g.errors.length === 0, `no error in the page (${g.errors.slice(0, 3).join(' | ')})`);
 } catch (e) { T.must(false, 'threw: ' + (e && e.stack || e)); }
 finally { await g.close(); clearTimeout(dog); }

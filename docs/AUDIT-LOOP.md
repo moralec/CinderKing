@@ -812,10 +812,19 @@ Review tests are numbered from r60 up, in round order. Use the next free number.
 
 ## Batch H: tidying (no visible change; screenshots compared)
 
-- [ ] **H1 Remove the two dead pages.** pages/items.js (288 lines, also a shadowed openGear ~28-30) and pages/shop.js (204):
+- [x] **H1 Remove the two dead pages.** pages/items.js (288 lines, also a shadowed openGear ~28-30) and pages/shop.js (204):
       nothing opens them (menu entries sheet, gear, bag, journal, save; all 8 shop steps in P.json and 1.json have mode buy/sell).
       Remove them, main.js wiring (~36, ~39, ~213-214, ~339-340), layouts.items / layouts.shop if unread, their review tests (r27,
       r29, parts of r30/r31) and tests/ui.mjs entries; README updated.
+      *Done 14 Dec (the H1 commit after 1dcb19a).* Removed pages/items.js and pages/shop.js and their main.js wiring; a shop step
+      with no mode now throws 'a shop opens with mode "buy" or "sell"'. Removed layouts.shop and texts.shop from CinderKing's data
+      (nothing else read them; layouts.items and texts.items stay: core/itemfacts.js and arena.js read them). Tests: r27 removed
+      (only items.js); r29 keeps its reader and cover parts; r30 retired (the old v2-pages-b stage, whose menu opened the Items
+      page, with no Gear or Bag layout; r31 covers every page on the real data); r31 had swapped in items.js's own openGear, so
+      its Gear step now opens the real Gear page and closes it (r45, r56 wear on it); r45's old-shop part removed. tests/ui.mjs
+      left as it is: its shop helper is its own and its ui.shop tests are waiting. Review test r106 **failed on the old code**
+      (openItems and openShop present, both files served, a modeless shop step left the old shop open), **passes**; r29, r31,
+      r33, r45, r86 pass; data-check good; shots identical but the known noise; suite ui+story+balance+engine+data 35 pass.
 - [ ] **H2 The HUD rebuilt once on close.** input.js pop() (~60-61) already shows the HUD through the walk mode's resumed
       (walk.js ~583); 19 page-side copies of `if (engine.input.top() && engine.input.top().name === 'walk' && engine.hud)
       engine.hud.show(true)` rebuild it again (menu.js ~93-96, sheet.js ~60-63, itemscreen.js ~157-158, reader.js ~371-374...).

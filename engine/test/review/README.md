@@ -33,10 +33,10 @@ place; a review test a card breaks is edited, never retired. Counts: 24 engine, 
 | `r24-hidden-thing.mjs` | game | data/story/P.json | a thing whose show is false (a find already picked up) is not solid: ... |
 | `r25-subpath.mjs` | game | the real index.html on CinderKing's data | the real index.html starts when the game is served from a folder that is ... |
 | `r26-store.mjs` | engine | stand-ins or the engine's own files | core/store.js. Broken saves are refused cleanly (null, never a throw, and hasSave agrees), a ... |
-| `r27-items.mjs` | engine | stand-ins or the engine's own files | pages/items.js on the card's engine (Node stand-ins, real core files). Gear with nothing to ... |
+| ~~`r27-items.mjs`~~ | | | Removed by engine audit H1 (14 Dec) with pages/items.js, which nothing opened (the menu's Bag and Gear are pages/itemscreen.js and gear.js). |
 | `r28-sheet-title-menu.mjs` | game | the real layouts and texts | pages/sheet.js, pages/title.js, pages/menu.js on Node stand-ins (the cards' fakes, real core files). |
-| `r29-shop-reader.mjs` | engine | stand-ins or the engine's own files | pages/shop.js and pages/reader.js on the card's engine (Node stand-ins, real core files). |
-| `r30-pages-browser.mjs` | game | the real layouts, texts and pack | every page on the real drawing layer in headless Chromium (the card's stage of ... |
+| `r29-shop-reader.mjs` | engine | stand-ins or the engine's own files | pages/reader.js on the card's engine (Node stand-ins, real core files): the shelf, a book, a cover. Its shop part went with pages/shop.js (engine audit H1, 14 Dec). |
+| ~~`r30-pages-browser.mjs`~~ | | | Retired by engine audit H1 (14 Dec): it ran the pages on the old v2-pages-b stage, whose menu opened the removed Items page and which has no Gear or Bag layout; r31 covers every page on the real data. |
 | `r31-pages-real.mjs` | game | the real game on CinderKing's data | Every page and the battle on the REAL data: the real game (main.js start() ... |
 | `r32-draw-scale.mjs` | engine | stand-ins or the engine's own files | gfx/draw.js honours opts.scale on sprite() and image() (D33; the battle draws Rowan and the ... |
 | `r33-battle-potions.mjs` | game | the battle stand-ins on the real data | Item in battle on the real data. The Moonpetal Draught (a quest thing of ... |
@@ -107,6 +107,7 @@ place; a review test a card breaks is edited, never retired. Counts: 24 engine, 
 | `r103-held-arrow-back.mjs` | game | the real game on CinderKing's data | engine audit G1: Down held, Up tapped and let go: Down repeats again, Up does not, and nothing repeats once Down is let go; no page errors. |
 | `r104-key-pad-once.mjs` | game | the real game on CinderKing's data, a stand-in game pad | engine audit G2: A by the key and the pad in the same frame counts once; by the key, then the pad 200 ms later, twice; no page errors. |
 | `r105-touch-blur-sizes.mjs` | game | the real game on CinderKing's data, a finger as the main pointer (matchMedia), the mouse as the finger | engine audit G3: (a) a thumb on the pad's right through a window blur presses right again as it moves, and lifting lets go; (b) upright at 375x667, 375x548, 768x1024 and 768x884 the pad and the diamond sit under the picture, and a phone's pad is 43% of the width as before; no page errors. |
+| `r106-dead-pages-gone.mjs` | game | the real game on CinderKing's data | engine audit H1: engine.pages has no openItems or openShop, pages/items.js and pages/shop.js are not served, and a shop step with no mode fails with a clear error, the walk on top. |
 
 The helpers `_lib.mjs`, `_browser.mjs` (the cards' own test page), `_game.mjs` (the real game on CinderKing's data) and `_battle.mjs`
 (the battle stand-ins on the real data) are not tests.
