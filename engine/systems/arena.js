@@ -75,6 +75,7 @@ export function createArena(engine) {
   let jolt = 0;           // addendum D: steps left of a critical's shake
   let jx = 0, jy = 0;     // addendum D: the shake's offset now, screen pixels
   let cam = 0;            // fight step 2: the camera's left edge in the room, room pixels (a room wider than the screen scrolls)
+  let openMark = null;   // fight step 2: the gold mark over a recovering foe: {parts, x0, y0}
   let edgeNote = null;    // fight step 2: the advantage or disadvantage line over the fight: {hs: [handles], left}
   let quick = false;      // winNow (a test set-up) ended the fight: no reward show
   let prize = [];         // addendum D: the win's reward lines over Rowan: [{h, x, y}] handles with their places
@@ -622,7 +623,10 @@ export function createArena(engine) {
       play('swing');
       const [dx, dy] = STEP[a.hero.face];
       // Rowan's swing: his picture slides forward and back over the swing (addendum B)
-      if (L.lunge) lunge.hero = { dx, dy, px: L.lunge, i: 0, n: ticks(content.battle.arena.hero.swing) };
+      // fight step 2 (the author, 15 Dec: "a big slash ... very further away"): a blow that can land carries him in to meet the foe
+      // (to `space` between them, as the foe's own strike slides to him); a swing at the air keeps the plain lunge
+      const gap = Math.sqrt((a.foe.x - a.hero.x) ** 2 + (a.foe.y - a.hero.y) ** 2);
+      if (L.lunge) lunge.hero = { dx, dy, px: e.kind === 'swing' ? Math.max(L.lunge, gap - a.space) : L.lunge, i: 0, n: ticks(content.battle.arena.hero.swing) };
       // the slash bar, only when the layout has one
       if (!L.slash) return;
       if (h.slash) h.slash.destroy();
@@ -834,6 +838,8 @@ export function createArena(engine) {
     if (moveNow && !still) moveNow.t++;
     if (moveNow && moveNow.kind === 'crit' && moveNow.t >= CHOP && !moveNow.back && TR) {
       moveNow.back = true;
+      // no back-slash at the air: the critical's push has thrown the foe out of his reach (fight step 2)
+      if (Math.abs(a.foe.x - a.hero.x) <= a.hero.moves.reach + a.hero.moves.overreach)
       startTrail('crit', TR.crit.back[0], [{ to: TR.crit.back[1], n: 5 }], { dr: TR.crit.r, part: 'back' });
     }
     if (h.trayDim) h.trayDim.show(!!(FZ && a.hold > 0));
@@ -935,6 +941,15 @@ export function createArena(engine) {
     h.foe.show((F.state !== 'dead' || (!!L.tray && !!done)) && (a.hold > 0 || !!L.tray || F.blink === 0 || Math.floor(F.blink / 4) % 2 === 0));
     if (F.state === 'tell' && !h.tell) h.tell = engine.text.write(L.layer, ...textAt({ x: F.x, y: F.y - shape.lift }, L.tell.at), L.tell.text, { ink: L.inks.tell });
     if (h.tell) { if (F.state !== 'tell') { h.tell.destroy(); h.tell = null; } else h.tell.move(...textAt({ x: F.x, y: F.y - shape.lift }, L.tell.at)); }
+    // fight step 2: a recovering foe is open (Rowan's advantage): a gold mark over it, where its "!" was (layouts arena.open)
+    // big and edged (open.scale), centred over the foe like the "!", bobbing a pixel so the eye finds it
+    if (L.open) {
+      const k = L.open.scale || 1, [ox, oy] = textAt({ x: F.x, y: F.y - shape.lift }, L.open.at || L.tell.at), bob = Math.floor(anim / 8) % 2;
+      const x0 = ox - Math.round((FS * k) / 2) + 4, y0 = oy - FS * (k - 1) - bob;
+      if (F.state === 'recover' && !a.over && !openMark) openMark = { parts: bigText(L.open.text, x0, y0, L.open.ink || L.inks.crit, k), x0, y0 };
+      if (openMark && (F.state !== 'recover' || a.over)) { openMark.parts.forEach((q) => q.h.destroy()); openMark = null; }
+      else if (openMark) { for (const q of openMark.parts) q.h.move(q.x + x0 - openMark.x0, q.y + y0 - openMark.y0); }
+    }
     // the die tumbles over the target during the hold (its faces from the looks dice), then shows the real d20 and the word
     if (die) {
       if (a.hold === 0) { die.face.destroy(); die.label.destroy(); die = null; }
@@ -1324,6 +1339,7 @@ export function createArena(engine) {
     closeMenu();
     for (const k of Object.keys(h)) if (h[k] && typeof h[k].destroy === 'function') h[k].destroy();
     for (const p of h.wide || []) p.destroy();
+    if (openMark) { openMark.parts.forEach((q) => q.h.destroy()); openMark = null; }
     if (edgeNote) { edgeNote.hs.forEach((q) => q.destroy()); edgeNote = null; }
     cam = 0;
     for (const b of h.trayBoxes || []) b.destroy();

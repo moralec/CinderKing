@@ -1930,6 +1930,8 @@
    ],
    "text": "!"
   },
+  "open_note": "fight step 2 (the author, 15 Dec: \"Is not clear when the foe is in the position of more vulnerability\"): a gold mark over a recovering foe, where its ! shows; striking it then rolls with advantage, as during its !",
+  "open": {"text": "*", "ink": "#f8d048", "scale": 3},
   "tint": 0,
   "inks": {
    "hp": "#58a048",

@@ -182,14 +182,16 @@ export function cornered(a, b) {
 
 /**
  * What gives a strike landing now advantage or disadvantage (fight step 2, the author's 15 Dec rules): {adv, dis}, each a reason
- * word or absent; both, they cancel (the SRD). Rowan striking: the foe recovering or cornered, advantage; on guard (a bait foe
+ * word or absent; both, they cancel (the SRD). Rowan striking: the foe recovering, winding up (its "!") or cornered, advantage; on guard (a bait foe
  * hovering or backing off), disadvantage. The foe striking: Rowan recovering or cornered, advantage; hopping back, or only within
  * the lunge beyond the reach, disadvantage.
  */
 export function edge(a, by) {
   const h = a.hero, f = a.foe, out = {};
   if (by === 'hero') {
-    if (f.state === 'recover') out.adv = 'recovering'; else if (cornered(a, f)) out.adv = 'cornered';
+    // a foe recovering, or caught winding up (the author, 15 Dec, on the handheld: "I am attacking with the ! sign and is not an
+    // advantage"): both are its openings
+    if (f.state === 'recover') out.adv = 'recovering'; else if (f.state === 'tell') out.adv = 'winding'; else if (cornered(a, f)) out.adv = 'cornered';
     if (f.state === 'hover' || f.state === 'out') out.dis = 'guard';
   } else {
     if (h.state === 'recover') out.adv = 'recovering'; else if (cornered(a, h)) out.adv = 'cornered';

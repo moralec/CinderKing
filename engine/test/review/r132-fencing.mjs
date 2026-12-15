@@ -2,7 +2,7 @@
 // disadvantage "should relate to your distance or what your enemy is doing", "big rolls should push the enemy further away so it's a
 // game of not get pinned against the wall", "Let's do five and keep this. Let's implement"; mock-up RuDnfD1SBCSLb3wAFMy8Yo):
 // on core/arena.js with CinderKing's data (core/arena-input.js arenaInput):
-//  - Rowan striking a foe that recovers rolls with advantage (two d20s, the higher kept); a bait foe on guard, with disadvantage;
+//  - Rowan striking a foe that recovers or winds up (its "!") rolls with advantage (two d20s, the higher kept); a bait foe on guard, with disadvantage;
 //  - the foe striking Rowan while he recovers from his swing, advantage; while he hops back, disadvantage;
 //  - with his back to the wall, the one struck gives advantage;
 //  - a hit's push grows with how far the roll beat the AC, and the Gate Warden (weight 1.6) is pushed less than a wolf;
@@ -38,6 +38,13 @@ const stepUntil = (a, keys, test, n = 600) => { const all = []; for (let i = 0; 
   const ev = stepUntil(a, (x) => (x.steps === 0 ? { a: true } : {}), (x, all) => !!rollOf(all, 'hero'));
   const r = rollOf(ev, 'hero');
   must(r && r.edge === 'adv' && r.why === 'recovering' && r.d20 === 17 && r.d20s.join() === '4,17', `a swing at a recovering foe: advantage, d20s 4 and 17, 17 kept (${JSON.stringify(r && { edge: r.edge, d20s: r.d20s, d20: r.d20 })})`); }
+
+// Rowan strikes a foe winding up (its "!"): advantage too (the author, 15 Dec, on the handheld)
+{ const a = arena('thornreach-dead', 7, fixed([3, 12])), h = a.hero, f = a.foe;
+  f.x = h.x + h.moves.reach - 4; f.y = h.y; f.state = 'tell'; f.left = 999; f.round = 999;
+  const ev = stepUntil(a, (x) => (x.steps === 0 ? { a: true } : {}), (x, all) => !!rollOf(all, 'hero'));
+  const r = rollOf(ev, 'hero');
+  must(r && r.edge === 'adv' && r.why === 'winding' && r.d20 === 12, `a swing at a foe winding up: advantage (${JSON.stringify(r && { edge: r.edge, why: r.why, d20: r.d20 })})`); }
 
 // Rowan strikes a bait foe on guard: disadvantage
 { const a = arena('wolf', 7, fixed([15, 6])), h = a.hero, f = a.foe;

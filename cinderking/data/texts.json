@@ -540,7 +540,7 @@
   "items": "Items",
   "heals": "Heals {heal}",
   "needs": "needs {n}+",
-  "edge": {"note": "fight step 2 (15 Dec): why a roll has advantage (two d20s, the higher) or disadvantage (the lower); why.hero when Rowan strikes, why.foe when the foe does", "adv": "Advantage: {why}", "dis": "Disadvantage: {why}", "why": {"hero": {"recovering": "it is recovering", "cornered": "it is against the wall", "guard": "it is on guard"}, "foe": {"recovering": "{hero} is recovering", "cornered": "{hero} is against the wall", "hopping": "{hero} is hopping back", "tip": "only just in reach"}}},
+  "edge": {"note": "fight step 2 (15 Dec): why a roll has advantage (two d20s, the higher) or disadvantage (the lower); why.hero when Rowan strikes, why.foe when the foe does", "adv": "Advantage: {why}", "dis": "Disadvantage: {why}", "why": {"hero": {"recovering": "it is recovering", "winding": "it is winding up", "cornered": "it is against the wall", "guard": "it is on guard"}, "foe": {"recovering": "{hero} is recovering", "cornered": "{hero} is against the wall", "hopping": "{hero} is hopping back", "tip": "only just in reach"}}},
   "tray": {
    "hit": "HIT",
    "miss": "MISS",
