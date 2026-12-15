@@ -535,7 +535,7 @@ export function createArena(engine) {
   function told(e, now) {
     if (e.kind === 'roll') {
       lastRoll = e;
-      if (e.edge) showEdge(e);
+      if (e.edge && L.edge && L.edge.show) showEdge(e);
       // fight redesign step 1: the look of his blow, named now (core/blow.js) and shown when it lands, as the hold ends
       if (e.by === 'hero') blow = { ...blowOf(e, needOf(a.foe.ac, a.hero.attack), L.blows), landed: false };
       else if (blow && blow.landed) blow = null;
@@ -552,7 +552,8 @@ export function createArena(engine) {
         trayHurt();   // a new roll before the last one's total: its hurt shows now
         clearTray();
         tray = { e, t: 0, foe: e.by === 'foe', name: (e.by === 'hero' ? cast.hero.name : foeName).toUpperCase(),
-          need: Math.max(2, Math.min(20, ac - bonus)), colour: e.by === 'hero' ? trayColour.hero : trayColour.foe, said, hs: {}, dmg: [] };
+          need: Math.max(2, Math.min(20, ac - bonus)), colour: e.by === 'hero' ? trayColour.hero : trayColour.foe, said, hs: {}, dmg: [],
+          two: !!(e.d20s && L.tray.two) };
       } else if (L.roll) {
         // addendum D: the roll in full, drawn by draw() over the hold: the die, its bonus, the total and the AC to reach
         const bonus = e.by === 'hero' ? a.hero.attack : a.foe.attack.bonus, ac = e.by === 'hero' ? a.foe.ac : a.hero.ac;
@@ -1040,7 +1041,16 @@ export function createArena(engine) {
       R.hs.plaque = [engine.draw.rect(L.layer, px - 1, py - 1, w + 2, ph + 2, ink(I.wood_dark), 1),
         engine.draw.rect(L.layer, px, py, w, ph, ink(R.foe ? I.plaque_foe : I.plaque_hero), 1),
         engine.text.write(L.layer, px + 5, py + Math.round((ph - FS) / 2), R.name, { ink: R.foe ? I.name_foe : I.name_hero })];
-      R.hs.needs = engine.text.write(L.layer, ...T2.needs, T.needs.replace('{n}', String(R.need)), { ink: I.dim });
+      R.hs.needs = engine.text.write(L.layer, ...(R.two ? T2.two.needs : T2.needs), T.needs.replace('{n}', String(R.need)), { ink: I.dim });
+    }
+    // fight step 2 (the author, 15 Dec: "a more minimal way to show this - two dices rolling"): advantage or disadvantage rolls two
+    // d20s side by side (tray.two.d20); the one not kept dims once they land
+    if (R.two) {
+      const [bx, by] = T2.two.d20, [d1, d2] = R.e.d20s, keptFirst = d1 === R.e.d20, other = keptFirst ? d2 : d1, lnd = at(B.land + (T2.two.later || 0));
+      if (lnd) { R.hs.d20b = trayDie('d20', R.colour, bx, by, other, R.hs.d20b && R.hs.d20b.n ? R.hs.d20b : (R.hs.d20b && (R.hs.d20b.s.destroy(), null)));
+        if (!R.dimmed) { R.dimmed = true; R.hs.d20b.s.alpha(T2.two.dim); (R.hs.d20b.n || []).forEach((q) => q.alpha && q.alpha(T2.two.dim)); } }
+      else { const k = 1 - Math.pow(1 - Math.min(1, R.t / ticks(B.land + (T2.two.later || 0))), 3);
+        R.hs.d20b = trayDie('d20', R.colour, bx - 50 * (1 - k), by - 6 - Math.round(Math.abs(Math.sin(k * Math.PI * 2.5)) * 4 * (1 - k)), null, R.hs.d20b); }
     }
     // the d20: in from the left, a few bounces, then at rest
     const [lx, ly] = T2.d20, landed = at(B.land);
@@ -1053,7 +1063,7 @@ export function createArena(engine) {
     }
     if (at(B.word) && !R.hs.word) {
       const e = R.e, k = e.crit ? 'crit' : e.hit ? 'hit' : 'miss';
-      R.hs.word = engine.text.write(L.layer, ...T2.word, T.tray[k], { ink: I[k] });
+      R.hs.word = engine.text.write(L.layer, ...(R.two ? T2.two.word : T2.word), T.tray[k], { ink: I[k] });
       said(e, R.said);
       if (word && B.after !== undefined) word.keep = true;
     }
