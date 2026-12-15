@@ -1,8 +1,9 @@
 // Review 112 (14 Dec, the chapter talk audit; the author: "Both designs are approved", page UtwyjnU6VRdTMAhXvZTqen): tools/story/audit.mjs
 // walks the Prologue's spine (story/audit/P.json) with the engine's own talk code and lists, at every moment, what each person says
 // and the replies the player can choose, then runs nine checks. This pins it: the tool runs on CinderKing's Prologue, the spine holds
-// (exit 0, nothing broken), and once Lost Things is done Mabel opens with five replies (her two questions, Buy, Sell, Bye), which the
-// report counts under check 1 (more replies than layouts talk.measure.replies_max, 4: the box scrolls). The tool lives in the
+// (exit 0, nothing broken). On 14 Dec Mabel opened with five replies once Lost Things was done, which check 1 counted (more than
+// layouts talk.measure.replies_max, 4: the box scrolls); since the fixes of 15 Dec (the author: "All of them") her questions come one
+// after the other, so she shows four (her first question, Buy, Sell, Bye), and the Prologue has no finding left. The tool lives in the
 // repository, not in a laid-out copy: it is found above this file, or under $CK_ROOT, or ~/Work/CinderKing.
 import fs from 'node:fs';
 import os from 'node:os';
@@ -29,9 +30,10 @@ if (rep) {
   const m = rep.moments.find((x) => x.id === 'lost-things-done');
   T.must(Boolean(m), 'the moment "lost-things-done" is on the spine');
   const mabel = m && m.persons.find((p) => p.who === 'mabel-fenn');
-  T.must(mabel && mabel.replies && mabel.replies.length === 5, `Mabel after Lost Things shows 5 replies (${JSON.stringify(mabel && mabel.replies)})`);
-  const c1 = rep.findings.filter((f) => f.check === 1 && f.where === 'mabel-fenn' && /opens with 5 replies/.test(f.text) && (f.moments || []).includes('lost-things-done'));
-  T.must(c1.length === 1, `check 1 lists Mabel's 5 replies after Lost Things (${c1.length} found)`);
+  const says = mabel && mabel.replies ? mabel.replies.map((x) => (typeof x === 'string' ? x : x.say)) : [];
+  T.must(says.length === 4 && says[0] === 'Did you know my mother?' && !says.includes('Heard from Greta?'), `Mabel after Lost Things shows 4 replies, her first question first (${JSON.stringify(says)})`);
+  const found = rep.findings.filter((f) => f.level === 'finding');
+  T.must(found.length === 0, `the Prologue has no finding left (${found.length}: ${found.slice(0, 3).map((f) => f.text).join(' | ')})`);
   T.must(rep.replies_max === 4, `the box's replies_max is read from the layouts (${rep.replies_max})`);
   const html = fs.existsSync(file('report.html')) ? fs.readFileSync(file('report.html'), 'utf8') : '';
   T.must(/prefers-color-scheme:dark/.test(html) && !/<script|<link /.test(html), 'report.html is self-contained, light and dark');

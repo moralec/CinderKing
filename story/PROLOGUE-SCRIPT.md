@@ -38,8 +38,9 @@ Fade in: Rowan outside his front door, morning, late summer.
   Everybody tells it wrong. I tell it right. *Sit and listen?* **[Sit down]** **[Another time]**
   - Sit down: his tale, *The Champion Under the Mountain* (story/TALES.md piece 5, word for word, about 10 pages; B leaves at any
     page), ending: **Old Hollis:** Is it true? Of course it's true. The dragon part, anyway. The rest I might have improved.
-    Then: **Old Hollis:** Orwyn's been hollering for you, lad. Go on.
-  - Another time: **Old Hollis:** Orwyn's been hollering for you, lad. Go on.
+  - Another time: (new words, story/sheets/P.json). The tale is told once; asked again, he gives it short (new words). (The chapter
+    talk audit, 15 Dec, the author: "All of them": his "Orwyn's been hollering for you" was said up to three times, and still after
+    Lost Things, so it is gone.)
 - **Rowan's house:** the chest by his bed: *Father's chest. Locked, the way it's been for two winters.* (The second chest with
   random loot is removed.)
 

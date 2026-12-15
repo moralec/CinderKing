@@ -44,6 +44,15 @@ these are the other three: Elder Maren between giving The Restless Crypt and its
 left-for-thornwood, and her answers are there), Hale while his charm is still down there,
 Orwyn while Rowan carries one or two of the Watch's badges (a remark each, so his usual answers stay).
 
+## talk hale key-found
+
+Between the crypt key and the lamp (the talk audit of 15 Dec found Hale silent there: up his yew with no talk; the author: "All of
+them"). He comes down for the lamp when Rowan walks to the path (ch1-hale-lamp).
+
+- when: left-for-thornwood stage:the-restless-crypt:3 not:hale-lamp
+> You found the key? In there? Then you'll want a light for the stairs.
+> Wait on the path. I'll come down for that. Not for much else.
+
 ## talk hale charm-still
 
 - when: left-for-thornwood stage:hales-charm:1

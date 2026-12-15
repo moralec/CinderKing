@@ -3,7 +3,7 @@
  "flags": {
   "hollis-tale": {
    "set_by": {
-    "sheet": "P scenes 0-1: old-hollis, the reply Sit down (after the tale's last page)"
+    "sheet": "P scene 0: old-hollis, the reply Sit down (after the tale's last page)"
    },
    "what": "Old Hollis's tale (The Champion Under the Mountain) has been heard"
   },
@@ -138,6 +138,12 @@
     "staging": "talks: pella's answer [Anything for you, Pella] (story/drafts/TALKS.md)"
    },
    "what": "Rowan has asked pella [Anything for you, Pella]: the next answer of the chain is open"
+  },
+  "asked-tobin-bell": {
+   "set_by": {
+    "sheet": "1 scene: brother-tobin, the reply The bell (stage:the-restless-crypt:2)"
+   },
+   "what": "Rowan has asked Brother Tobin about the bell; his sermon on Thornreach's dead is asked after it (no more than four answers at once: the talk audit, 15 Dec)"
   },
   "asked-mother": {
    "set_by": {

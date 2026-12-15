@@ -6,7 +6,7 @@
 - Map exports: beekeeper-cottage: data/maps/beekeeper-cottage.tmj; brass-kettle: data/maps/brass-kettle.tmj; brindlemere: data/maps/brindlemere.tmj; catacombs: data/maps/catacombs.tmj; chapel: data/maps/chapel.tmj; crypt-f1: data/maps/crypt-f1.tmj; crypt-f2: data/maps/crypt-f2.tmj; fenn-store: data/maps/fenn-store.tmj; hale-hut: data/maps/hale-hut.tmj; kettle-cellar: data/maps/kettle-cellar.tmj; maren-cottage: data/maps/maren-cottage.tmj; old-hollis-hut: data/maps/old-hollis-hut.tmj; orwyn-house: data/maps/orwyn-house.tmj; rowan-house: data/maps/rowan-house.tmj; sunken-room: data/maps/sunken-room.tmj; thornwood: data/maps/thornwood.tmj; tobin-lodge: data/maps/tobin-lodge.tmj
 - Outputs: `1.json` (the pack, A4), `items.1.json` (the chapter's new items, A5)
 
-**Result: emitted.** flags 56, start 0, places 19, talks 20, things 73, scenes 0, triggers 23, quests 2, journal 14, gates 5, locks 0, doors 0, lights 4, sounds 11, spoken 2, patches 3, encounters 10, texts 1; books 1, chapters 4; 298 player strings, every one a quote (of the script or story/PROLOGUE-SCRIPT.md, story/drafts/BOOK-10-rites-of-the-night-of-ash.md) or declared new.
+**Result: emitted.** flags 57, start 0, places 19, talks 20, things 73, scenes 0, triggers 23, quests 2, journal 14, gates 5, locks 0, doors 0, lights 4, sounds 11, spoken 2, patches 3, encounters 10, texts 1; books 1, chapters 4; 300 player strings, every one a quote (of the script or story/PROLOGUE-SCRIPT.md, story/drafts/BOOK-10-rites-of-the-night-of-ash.md) or declared new.
 
 ## Errors
 
@@ -199,6 +199,8 @@
 - things.hale-bed.says[0].pages[0]: "A straw bed, made up neat, a stone's throw from the graves."
 - things.hale-axe.says[0].pages[0]: "The axe is sharp and the logs are split neat. Somebody here takes care of his tools."
 - talks.mabel-fenn.crypt.greet[0]: "Going down into Tobin's crypt, are you? Then you'll want a lantern that won't blow out, and Mother Hesk's sheaf round your neck. I've put out both."
+- talks.hale.key-found.greet[0]: "You found the key? In there? Then you'll want a light for the stairs."
+- talks.hale.key-found.greet[1]: "Wait on the path. I'll come down for that. Not for much else."
 - talks.hale.charm-still.greet[0]: "Did you see it down there? The straw sheaf, on a red thread."
 - talks.hale.charm-still.greet[1]: "I'm not going back for it. Not ever. But I'd like it back."
 - talks.mabel-fenn.buy.say: "Let me see your wares"

@@ -11,6 +11,7 @@
  },
  "flags": [
   "shrine-lit",
+  "asked-tobin-bell",
   "asked-knight",
   "left-for-thornwood",
   "crypt-open",
@@ -306,6 +307,18 @@
    {
     "when": [
      "left-for-thornwood",
+     "stage:the-restless-crypt:3",
+     "not:hale-lamp"
+    ],
+    "greet": [
+     "You found the key? In there? Then you'll want a light for the stairs.",
+     "Wait on the path. I'll come down for that. Not for much else."
+    ],
+    "replies": []
+   },
+   {
+    "when": [
+     "left-for-thornwood",
      "stage:hales-charm:2"
     ],
     "greet": [
@@ -501,11 +514,17 @@
        "Rung right, it tells them they are remembered. Rung wrong... well. You've seen the graves.",
        "Backwards, from the last stroke to the first, it calls them instead of resting them. My order teaches it. I always took it for a tale to frighten novices."
       ],
+      "do": [
+       {
+        "set-flag": "asked-tobin-bell"
+       }
+      ],
       "id": "brother-tobin.the-bell",
       "once": true
      },
      {
       "say": "Why are Thornreach's dead here?",
+      "when": "asked-tobin-bell",
       "pages": [
        "That's a sermon, lad, and I've a good one. Sit, if you've the time.",
        "When Thornreach burned, the fire took the living first and left the dead for after. There were too many to bury and no one left to bury them.",

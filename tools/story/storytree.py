@@ -185,14 +185,14 @@ class Tree:
             seen = {}
             for e in entries:
                 for r in e.get("replies") or []:
-                    k = r.get("id") or r.get("say")
+                    k = r.get("id") or (r.get("say"), json.dumps(r.get("pages"), sort_keys=True))  # one label may answer differently in two talks
                     seen.setdefault(k, []).append(e)
             done = set()
             for e in entries:
                 greet = [{"who": who, "text": g if isinstance(g, str) else g.get("text", "")} for g in e.get("greet") or []]
                 own = []
                 for r in e.get("replies") or []:
-                    k = r.get("id") or r.get("say")
+                    k = r.get("id") or (r.get("say"), json.dumps(r.get("pages"), sort_keys=True))  # one label may answer differently in two talks
                     if r.get("when") or len(seen[k]) > 1:
                         if k in done:
                             continue

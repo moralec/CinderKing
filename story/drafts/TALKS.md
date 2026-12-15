@@ -70,6 +70,7 @@ The story compiler reads this file (STAGING "talks" in tools/story/emit_engine.p
 
 - in: when done:lost-things ; when done:cellar-rats
 - ask: Need a hand behind the bar?
+- when: not:has:carved-knight
 - hero: happy | A proper man. She said a proper man.
 > You? Behind my bar? You'd drink the profits. Look at you, though. When did you get so tall? You'll be a proper man one of these days, Rowan.
 > Don't look so pleased with yourself. It wasn't a compliment. It was a warning to my barrels.
@@ -78,7 +79,7 @@ The story compiler reads this file (STAGING "talks" in tools/story/emit_engine.p
 
 - in: when done:lost-things ; when done:cellar-rats
 - ask: Remember when we were small?
-- when: asked-bar
+- when: asked-bar not:has:carved-knight
 - hero: worried | She remembers the frog. Of course she remembers the frog.
 > You followed me everywhere. Like a duckling. You fell in the pond trying to catch me a frog, and Orwyn fished you out by the collar.
 > You did catch it, though. I kept it a whole week. Don't you dare tell anyone.
@@ -116,6 +117,7 @@ The story compiler reads this file (STAGING "talks" in tools/story/emit_engine.p
 
 - in: talk after-key
 - ask: Did you know my mother?
+- when: not:has:carved-knight
 - hero: worried | I don't remember her laugh. I wish I did.
 > Know her? Elin sat on that step and shelled peas with me every summer.
 > She had a laugh you could hear at the pond. You have it too, when you forget yourself.
@@ -124,6 +126,7 @@ The story compiler reads this file (STAGING "talks" in tools/story/emit_engine.p
 
 - in: talk after-key
 - ask: Heard from Greta?
+- when: asked-mother not:has:carved-knight
 > Not a word since the thaw. Pinewatch is a long way, and Greta never could hold a pen.
 > If you're ever up that way, she hunts from the old beacon tower. Tell her to write to her sister.
 
@@ -266,7 +269,7 @@ chest-opened says "I should show Orwyn"; since the storm moved after the cellar 
 
 - in: replies
 - ask: I found something of yours
-- when: has:carved-knight
+- when: has:carved-knight not:stage:lost-things:1-4
 - takes: carved-knight
 - gives: healing-draught
 - gets: xp 25

@@ -211,6 +211,9 @@
        "replies": [
         {
          "say": "The bell",
+         "effect": {
+          "set-flag": "asked-tobin-bell"
+         },
          "pages": [
           "It came here with Thornreach's dead, three hundred years ago. Hung under the crypt, where they lie.",
           "Rung right, it tells them they are remembered. Rung wrong... well. You've seen the graves.",
@@ -219,6 +222,7 @@
         },
         {
          "say": "Why are Thornreach's dead here?",
+         "when": "asked-tobin-bell",
          "skip": true,
          "pages": [
           "That's a sermon, lad, and I've a good one. Sit, if you've the time.",
