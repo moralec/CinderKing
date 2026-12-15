@@ -192,10 +192,12 @@ export function edge(a, by) {
     // a foe recovering, or caught winding up (the author, 15 Dec, on the handheld: "I am attacking with the ! sign and is not an
     // advantage"): both are its openings
     if (f.state === 'recover') out.adv = 'recovering'; else if (f.state === 'tell') out.adv = 'winding'; else if (cornered(a, f)) out.adv = 'cornered';
-    if (f.state === 'hover' || f.state === 'out' || f.state === 'guard') out.dis = 'guard';
+    // moves.advance 'guard' (fight step 2, the Gate Warden): it comes on behind its weapon, so its approach is guarded too
+    if (f.state === 'hover' || f.state === 'out' || f.state === 'guard' || (f.state === 'approach' && f.moves.advance === 'guard')) out.dis = 'guard';
   } else {
     if (h.state === 'recover') out.adv = 'recovering'; else if (cornered(a, h)) out.adv = 'cornered';
-    if (h.state === 'roll') out.dis = 'hopping'; else if (dist(f, h) > f.moves.reach) out.dis = 'tip';
+    // moves.tracks (fight step 2, the Gate Warden): its long blade follows a hop that stays in its reach, so no disadvantage
+    if (h.state === 'roll' && !f.moves.tracks) out.dis = 'hopping'; else if (dist(f, h) > f.moves.reach) out.dis = 'tip';
   }
   return out;
 }
@@ -425,7 +427,11 @@ export function step(a, keys) {
   // settling after a hit: Rowan may walk and his swing ends, but he starts nothing (no A, Y, drink or run); the foe waits
   const settling = a.settle > 0;
   if (settling) a.settle--;
+  // the foe waits while a hit settles, and so does Rowan's round (fight step 2, 15 Dec: his round ran on while the foe's wind-up was
+  // paused, so he struck the same wind-up again and again and the Gate Warden never swung)
+  const heldRound = a.hero.round;
   heroStep(a, settling ? { dx: keys.dx, dy: keys.dy } : keys, ev);
+  if (settling) a.hero.round = Math.max(a.hero.round, heldRound);
   if (a.hold === 0 && a.over === null && !settling) foeStep(a, ev);
   drift(a.hero, a.room, a.foe);
   drift(a.foe, a.room, a.hero);

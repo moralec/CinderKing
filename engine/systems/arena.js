@@ -934,7 +934,7 @@ export function createArena(engine) {
       // guard (hovering, backing off) frames.guard; recovering, open, frames.spent; each left out, as before
       const list = F.state === 'tell' ? frames.tell : lunge.foe && frames.strike ? frames.strike
         : recoil > 0 && frames.recoil ? frames.recoil : F.blink > 0 ? frames.hurt
-        : F.state === 'recover' && frames.spent ? frames.spent : (F.state === 'hover' || F.state === 'out' || F.state === 'guard') && frames.guard ? frames.guard : frames.walk;
+        : F.state === 'recover' && frames.spent ? frames.spent : (F.state === 'hover' || F.state === 'out' || F.state === 'guard' || (F.state === 'approach' && F.moves.advance === 'guard')) && frames.guard ? frames.guard : frames.walk;
       h.foe.frame(list[Math.floor(anim / WALK_EVERY) % list.length]);
       if (frames.faces && h.foe.flip) h.foe.flip(foeFlip());
     }

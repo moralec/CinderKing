@@ -886,6 +886,8 @@
   },
   "gate-warden": {
    "weight": 1.6,
+   "tracks": true,
+   "recover": 0.8,
    "frames": {
     "sheet": "assets/foes/arena/gate-warden.png",
     "size": [

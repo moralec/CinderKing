@@ -5,6 +5,8 @@
 //   step   the same, and walks back during every "!";
 //   mash   A every step, no walking, no withholding (a player who holds A down, as tests/chapter1-play.mjs t.A(120));
 //   mash9  A every 9 steps, no walking (engine audit C1, 13 Dec).
+//   good   a moderately good player (15 Dec, for the calibration): the fence bot's plan, seen LAG steps late (0.2 s), and
+//          one decision in eight a mistake (a swing at a guard, a hop missed)
 //   fence  the careful player of fight step 2 (15 Dec): no swing at a foe on guard; strikes into its wind-up or recovery; hops back
 //          from a slow foe's wind-up.
 // Gear (--gear): the kit a player really has in Chapter 1 at that level, from the story's gives (cinderking/data/story): the
@@ -44,23 +46,37 @@ const heroAt = (lvl, gear) => { const st = newState(content.game, rules); const 
   for (let i = 0; i < 400 && (h.level || 1) < lvl; i++) grantXp(h, 50, rules);
   if (gear) h.worn = KIT(lvl);
   const d = derive(h, content.items, rules); return { state: h, nums: { hp: d.maxHp, maxHp: d.maxHp, ac: d.ac, attack: d.attack, damage: d.damage, damageType: d.damageType, magical: d.magical } }; };
+const TRACE = process.argv.includes('--trace');
+const LAG = Number(arg('--lag', '12')), SLIP = Number(arg('--slip', '0.125'));
+for (const kv of (arg('--set', '') || '').split(',').filter(Boolean)) {
+  const [k, v] = kv.split('='), [foeId, key] = k.split('.');
+  content.battle.moves[foeId] = { ...(content.battle.moves[foeId] || {}), [key]: v === 'true' ? true : v === 'false' ? false : isNaN(Number(v)) ? v : Number(v) };
+}
 function fight(id, bot, seed, lvl, boss, gear) {
   const foe = mons.find((m) => m.id === id), hero = heroAt(lvl, gear);
   const { input } = arenaInput(content, { foeId: id, foe, hero: hero.nums, dice: makeRng(seed), boss }, hero.state);
   const a = A.newArena(input), R = a.hero.moves.reach, roll = a.dodge ? a.dodge.n : 18;
   // engine audit C7: presses go through the latch the screen keeps them with (core/arena-input.js makeLatch)
-  const L = makeLatch(), go = (k) => { if (k.a) L.press('a'); if (k.y) L.press('y'); L.step(a, A.step, { dx: k.dx || 0, dy: k.dy || 0 }); };
+  const tr = [], st = [];
+  const hist = [], myR = makeRng(seed + 1), my = () => myR.next();
+  const L = makeLatch(), go = (k) => { if (k.a) L.press('a'); if (k.y) L.press('y'); for (const e of (L.step(a, A.step, { dx: k.dx || 0, dy: k.dy || 0 }) || [])) if (TRACE && (e.kind === 'roll' || e.kind === 'miss')) tr.push(`${(a.steps/60).toFixed(1)} ${e.by} ${e.kind === 'miss' ? 'air' : (e.hit ? 'HIT ' + e.dmg : 'miss') + ' d20 ' + e.d20 + (e.edge ? ' ' + e.edge + ':' + e.why : '')}`); };
   for (let i = 0; i < 60 * 300 && !a.over; i++) {
+    if (TRACE && i % 3 === 0 && i > 50 && i < 60 * 9) st.push(`${(i/60).toFixed(2)}:${a.foe.state}/${a.hero.state}@${Math.round(Math.hypot(a.foe.x-a.hero.x,a.foe.y-a.hero.y))}`);
     const h = a.hero, f = a.foe, ex = f.x - h.x, ey = f.y - h.y, d = Math.hypot(ex, ey), k = {};
     if (bot === 'mash') { go({ a: true }); continue; }
     if (bot === 'mash9') { go(i % 9 === 0 ? { a: true } : {}); continue; }
     // fence (fight step 2): the careful player of the fencing mock-up: never swings at a foe on guard; strikes into its wind-up,
     // recovery or approach; hops back (Y) from a slow foe's wind-up; steps in again while it recovers, else waits out of reach
-    if (bot === 'fence') {
-      const R2 = R + a.hero.moves.overreach, slow = f.moves.tell >= 0.45, guard = f.state === 'hover' || f.state === 'out';
-      if (slow && f.state === 'tell' && d <= R2 + 8 && f.left < 16 && (h.state === 'free' || h.state === 'recover')) k.y = true;
-      else if (d <= R2 - 1 && h.round === 0 && !guard && !(slow && f.state === 'tell' && f.left < 12)) k.a = true;
-      else if (slow ? (f.state === 'recover' && d > a.space + 2) : (!guard && d > R2 - 2)) k.dx = Math.sign(ex);
+    if (bot === 'fence' || bot === 'good') {
+      // the good player sees the foe as it was LAG steps ago and slips one time in eight (its own dice, not the fight's)
+      const seen = bot === 'good' ? (hist[Math.max(0, hist.length - LAG)] || f) : f;
+      if (bot === 'good') { hist.push({ state: f.state, left: f.left, x: f.x, y: f.y }); if (hist.length > LAG + 1) hist.shift(); }
+      const slip = bot === 'good' && my() < SLIP;
+      const fs = seen, dS = Math.hypot(fs.x - h.x, fs.y - h.y);
+      const R2 = R + a.hero.moves.overreach, slow = f.moves.tell >= 0.45, guard = !slip && (fs.state === 'hover' || fs.state === 'out' || fs.state === 'guard' || (fs.state === 'approach' && f.moves.advance === 'guard'));
+      if (!slip && slow && fs.state === 'tell' && dS <= R2 + 8 && fs.left < 16 && (h.state === 'free' || h.state === 'recover')) k.y = true;
+      else if (d <= R2 - 1 && h.round === 0 && !guard && !(slow && fs.state === 'tell' && fs.left < 12)) k.a = true;
+      else if (slow ? (fs.state === 'recover' && d > a.space + 2) : (!guard && d > R2 - 2)) k.dx = Math.sign(ex);
       go(k); continue;
     }
     const tell = f.state === 'tell';
@@ -73,6 +89,7 @@ function fight(id, bot, seed, lvl, boss, gear) {
     if (!k.y && !(bot === 'step' && tell) && d <= R - 1 && h.round === 0) k.a = true;
     go(k);
   }
+  if (TRACE) console.log(st.join(' '), '\n', tr.join('\n'), '\n=>', a.over, 'hero', a.hero.hp, 'foe', a.foe.hp);
   return a.over === 'won';
 }
 const rate = (id, bot, lvl, boss, gear) => { let w = 0; for (let s = 1; s <= N; s++) w += fight(id, bot, s * 7919, lvl, boss, gear) ? 1 : 0; return Math.round(100 * w / N); };
