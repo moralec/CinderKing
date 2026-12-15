@@ -154,17 +154,22 @@ def draw_frame(J, size=(520, 470), scale=125, foot_y=440, cx=220, label=None):
 
 def render(foe, out):
     acts = {'gate-warden': WARDEN}[foe]
-    os.makedirs(f'{out}/frames', exist_ok=True)
+    os.makedirs(f'{out}/frames', exist_ok=True); meta = {}
     for name, (n, loop, keys) in acts.items():
-        ims = []
+        ims = []; boxes = []
         for i, p in enumerate(frames_of(keys, n, loop)):
             J = grounded(pose_biped(p), p); im = draw_frame(J); im.save(f'{out}/frames/{name}-{i:02d}.png'); ims.append(im)
+            # the frame's height in metres, the ground to its highest point (the helm's horns or the sword), for sizing the painting
+            top = max(max(v[1] for kk, v in J.items() if kk != 'wdir'), J['head'][1] + 0.17 * 1.4)
+            boxes.append(round(top, 3))
+        meta[name] = boxes
         small = [x.resize((x.width // 2, x.height // 2), Image.LANCZOS) for x in ims]
         small[0].save(f'{out}/{foe}-{name}.gif', save_all=True, append_images=small[1:], duration=110, loop=0)
         strip = Image.new('RGB', (sum(x.width for x in small), small[0].height), 'white'); xo = 0
         for x in small: strip.paste(x, (xo, 0)); xo += x.width
         strip.save(f'{out}/{foe}-{name}-strip.png')
         print(name, n, 'frames')
+    import json; json.dump(meta, open(f'{out}/{foe}-heights.json', 'w'))
 
 if __name__ == '__main__':
     render(sys.argv[1], sys.argv[2])

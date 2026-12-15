@@ -14,8 +14,9 @@ p = (f"Image 1 is a strip of {n} simple puppet figures: an animation of one acti
      "it: the same lean, the same leg positions (which foot is forward), the same arm positions and the same sword angle and place. "
      "Pixel art exactly in the style of image 2: its colours, its dark outline, its shading, its proportions, its horned helm, plate armour "
      "and tattered cloak; the same size in every frame, all facing RIGHT, all on one ground line. The greatsword whole and in its hands in "
-     "every frame. Evenly spaced, wide empty space between frames, nothing touching. No puppet left visible, no text, no ground, no shadow, "
-     "no motion lines. Flat solid magenta (#FF00FF) background.")
+     "every frame. " + os.environ.get("EXTRA", "") + " Evenly spaced, wide empty space between frames, nothing touching. No puppet left visible, no text, no ground, no shadow, "
+     "no motion lines. Flat solid magenta (#FF00FF) background everywhere, edge to edge, no panels or boxes behind the figures. "
+     f"The picture holds EXACTLY {n} figures in ONE single horizontal row and nothing else: never a second row, never a copy of the grey puppet; every figure is the armoured character of image 2.")
 t = time.time()
 r = generate(p, [guide, os.environ['REF']], f'{OUT}/{foe}-{action}-painted.png', model=os.environ.get('MODEL', 'nano-banana-pro'), aspect='21:9', resolution='2K')
 print(foe, action, 'ok', r.get('credits'), 'credits', round(time.time() - t), 's')
