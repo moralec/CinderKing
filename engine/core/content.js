@@ -527,7 +527,8 @@ function _checkArena(game, battle, battlePath, backdrops, backdropsPath) {
     // addendum B: Rowan's speed rating (feet), which sets each foe's pace; the least distance between the two bodies
     if (H.feet !== undefined) num(H.feet, battlePath, 'arena.hero.feet', Number.MIN_VALUE, Infinity, 'must be a speed in feet, more than 0');
     // Rowan's own fight frames (addendum C): ready, walk, wind-up, slash, hurt, drink
-    if (H.frames !== undefined) frameSet(H.frames, 'arena.hero.frames', ['stand', 'walk', 'wind', 'strike', 'hurt', 'drink'], ['roll']);
+    // fight redesign step 1 (15 Dec): raise, chop and back (a critical), over (a natural 1), stumble (after it, or a swing at the air)
+    if (H.frames !== undefined) frameSet(H.frames, 'arena.hero.frames', ['stand', 'walk', 'wind', 'strike', 'hurt', 'drink'], ['roll', 'raise', 'chop', 'back', 'over', 'stumble']);
     // his frames by weapon kind (10 Dec): kinds {kind: sheet}, weapons {item id: a kind of kinds}
     if (H.frames !== undefined && (H.frames.kinds !== undefined || H.frames.weapons !== undefined)) {
       const KD = obj(H.frames.kinds, battlePath, 'arena.hero.frames.kinds'), WP = obj(H.frames.weapons, battlePath, 'arena.hero.frames.weapons');
