@@ -32,6 +32,7 @@ import { createEmote } from './systems/emote.js';
 import { createVista } from './systems/vista.js';
 import * as parts from './pages/parts.js';
 import { openTitle, openCredits } from './pages/title.js';
+import { openPractice } from './pages/practice.js';
 import { openMenu, openJournal, openSave } from './pages/menu.js';
 import { openGear } from './pages/gear.js';
 import { openSheet } from './pages/sheet.js';
@@ -235,6 +236,8 @@ export async function start() {
     // for a tap, a key or a pad press there: the browser plays no sound before one, so the title's tune is heard from its start
     // (the author, 10 Dec: "audio only is starting on the first key press"). The engine's own page and the handheld have no #boot.
     await startGate(screen, input);
+    // the fights-only game (the author, 15 Dec): the page asks for it (?arena, or window.CK_ARENA) and gets the fights' list, no title
+    if (globalThis.CK_ARENA || (globalThis.location && /[?&]arena\b/.test(globalThis.location.search || ''))) { preloadSounds(); await openPractice(engine); return; }
     const titled = engine.pages.openTitle(engine);
     for (let i = 0; i < 100 && !(input.top() && input.top().name === 'title'); i++) await new Promise((r) => setTimeout(r, 30));
     preloadSounds();
