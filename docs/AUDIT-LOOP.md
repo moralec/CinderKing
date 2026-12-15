@@ -1013,6 +1013,8 @@ Review tests are numbered from r60 up, in round order. Use the next free number.
       88 gp, half strength) and the fourth fight was still going after 400 presses. Not an engine fault as far as the log shows
       (the fights end, the defeats play); it is the author's difficulty (memory: grind before going down): the play script
       should grind to level 4 before the Warden, as it does to level 3 before the crypt. Not changed here: for the author.
+      (After C6b the same script passed the Warden after 3 losses, logs/audit/chapter1-play-C6b.txt: the Animated Armor is won
+      about 4 times in 10 at level 3, so whether the fourth fight ends inside 400 presses is chance.)
 - [ ] **Z2 The report page.** One page for the author: what changed per finding (with the audit page's numbering), the tests
       added, fail-then-pass for each, the suite before/after, the probe numbers (startup at 100 ms latency, frame cost walking,
       the hitch after a talk), the balance table before/after with the bosses, and what still waits (C6b, F12b, the handheld
