@@ -608,7 +608,8 @@ export default function (suite, ctx) {
     for (const t of S.objects) { try { parseMap(map([t])); } catch (e) { bad.push(`parseMap refuses the schema's object kind ${t}: ${e.message}`); } }
     { let threw = false; try { parseMap(map(['no-such-kind'])); } catch { threw = true; } if (!threw) bad.push('parseMap accepts any kind: the probe proves nothing'); }
     // pages: the open handler opens each; an unlisted one is refused
-    for (const p of S.pages) { try { await H.open({ open: p, with: {} }); } catch (e) { bad.push(`the open handler refuses the schema's page ${p}: ${e.message}`); } }
+    // a shop opens to buy or to sell (engine audit H1, 9a535f5: a shop step without a mode is refused, by design)
+    for (const p of S.pages) { try { await H.open({ open: p, with: p === 'shop' ? { mode: 'buy' } : {} }); } catch (e) { bad.push(`the open handler refuses the schema's page ${p}: ${e.message}`); } }
     { let threw = false; try { await H.open({ open: 'no-such-page', with: {} }); } catch { threw = true; } if (!threw) bad.push('the open handler accepts any page: the probe proves nothing'); }
     // conditions: one example text per form parses to a listed form, and every listed form has an example
     const EXAMPLES = ['a-flag', 'done:q', 'active:q', 'stage:q:1', 'stage:q:1-2', 'chapter-2', 'chapter:c1', 'not:a-flag', 'has:i', 'used:t', 'armed', 'gold:5', 'hurt', 'seen:book:book-hearth.8'];

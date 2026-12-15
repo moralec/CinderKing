@@ -982,7 +982,17 @@ Review tests are numbered from r60 up, in round order. Use the next free number.
       arena-tray.js; the intro and win show (~267-287, ~959-1006) with C9's tween to arena-show.js. The roll displays this game
       does not use (small die ~530/545-547/711-722, roll in full ~855-909, float ~501-504, slash bar ~606-611) behind one
       interface, or noted as kept for other games. battle.js's menu battle (~123-468, unused here) and arenaFight into two files.
+      *Deferred 15 Dec (not done): H9 waits for the fight redesign (the author approved the Capcom-inspired fight look on 14 Dec,
+      page UtwyjnU6VRdTMAhXvZTqen; mock-up 1Ho6v1vtpeCuQgmeKrDvFJ, six questions open). The redesign rewrites the swing, the miss,
+      the crit, the trails and the tray inside arena.js; splitting the file first would move the same code twice. Do H9 as the
+      first step of the fight build, or straight after it.*
       **End of batch H: full suite, screenshots.**
+      *End of batch H, 15 Dec (the commit after b770b15).* The full fast suite (`node tests/run.mjs --v2 --fast`, logs/audit/
+      suite-H.txt): 71 pass, 1 fail: lift.schema.engine probed the open command's shop page with no mode, which H1 (9a535f5) made a
+      clear error on purpose; its probe now opens the shop to buy (tests/lift.mjs), and it passes: **72 pass**, as the baseline.
+      (lift.schema.engine already held the handlers, triggers, objects and pages to the schema in the suite; r122 does the same
+      among the review tests, which the card pipeline runs.) Screenshots against round 0's: identical but start-menu 64 px,
+      walk-brindlemere 256 px and worldmap 64 px, the known noise. H9 deferred (above).
 
 ## Round Z: the end
 
