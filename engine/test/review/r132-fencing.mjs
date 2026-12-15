@@ -39,6 +39,16 @@ const stepUntil = (a, keys, test, n = 600) => { const all = []; for (let i = 0; 
   const r = rollOf(ev, 'hero');
   must(r && r.edge === 'adv' && r.why === 'recovering' && r.d20 === 17 && r.d20s.join() === '4,17', `a swing at a recovering foe: advantage, d20s 4 and 17, 17 kept (${JSON.stringify(r && { edge: r.edge, d20s: r.d20s, d20: r.d20 })})`); }
 
+// a pressing foe, its recovery over, stands on guard (moves.guard s) before it comes again; Rowan's strike then has disadvantage
+// (the author, 15 Dec: "make the positions of the enemies the best indicators")
+{ const a = arena('gate-warden', 7, fixed([15, 3])), h = a.hero, f = a.foe;
+  f.x = h.x + h.moves.reach - 4; f.y = h.y; f.state = 'recover'; f.left = 1; f.round = 999;
+  A.step(a, {});
+  must(f.state === 'guard' && f.left === Math.round(f.moves.guard * 60), `after its recovery the Warden is on guard for its guard time (${f.state} ${f.left})`);
+  const ev = stepUntil(a, (x) => (x.steps === 1 ? { a: true } : {}), (x, all) => !!rollOf(all, 'hero'));
+  const r = rollOf(ev, 'hero');
+  must(r && r.edge === 'dis' && r.why === 'guard' && r.d20 === 3, `a swing at a foe on guard: disadvantage, the lower die (${JSON.stringify(r && { edge: r.edge, why: r.why, d20: r.d20 })})`); }
+
 // Rowan strikes a foe winding up (its "!"): advantage too (the author, 15 Dec, on the handheld)
 { const a = arena('thornreach-dead', 7, fixed([3, 12])), h = a.hero, f = a.foe;
   f.x = h.x + h.moves.reach - 4; f.y = h.y; f.state = 'tell'; f.left = 999; f.round = 999;

@@ -7,14 +7,14 @@
 /** The knobs and their defaults: px_ft, pixels a foot (5 ft = 34 px); speed_px, pixels a second a foot of speed (30 ft = 90 px/s);
  *  tell, tell_dex, tell_cr, tell_min: the warning in seconds, less per DEX point and per CR, never under tell_min; lunge, the
  *  seconds of a lunge (overreach = speed x lunge); bold, bold_wis, bold_min: the seconds before a foe turns bold, more per WIS point;
- *  recover, enter: seconds; roll_ft, roll_dex_ft: the roll's feet, plus feet per DEX point; roll_time; roll_wait, roll_wait_dex: the
+ *  recover, enter: seconds; guard: the seconds a pressing foe stands on guard after it recovers (fight step 2); roll_ft, roll_dex_ft: the roll's feet, plus feet per DEX point; roll_time; roll_wait, roll_wait_dex: the
  *  seconds before the next roll, less per DEX point. */
 export const KNOBS = Object.freeze({
   px_ft: 6.8, speed_px: 3,
   tell: 0.6, tell_dex: 0.05, tell_cr: 0.05, tell_min: 0.3,
   lunge: 0.1,
   bold: 4, bold_wis: 0.5, bold_min: 2,
-  recover: 0.6, enter: 0.6,
+  recover: 0.6, enter: 0.6, guard: 0.5,
   roll_ft: 5, roll_dex_ft: 0.5, roll_time: 0.3, roll_wait: 0.8, roll_wait_dex: 0.1,
 });
 
@@ -63,6 +63,7 @@ export function foeMoves(m, K = KNOBS) {
     reach: Math.round(reachFt * K.px_ft),
     tell: r3(Math.max(K.tell_min, K.tell - K.tell_dex * dex - K.tell_cr * cr)),
     recover: K.recover,
+    guard: K.guard,
     enter: K.enter,
     bold: r3(Math.max(K.bold_min, K.bold + K.bold_wis * wis)),
     chase: ft > 0,

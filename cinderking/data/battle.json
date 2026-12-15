@@ -384,7 +384,7 @@
    "frames": {
     "sheet": "assets/foes/arena/rat.png",
     "size": [
-     34,
+     36,
      15
     ],
     "faces": "right",
@@ -405,6 +405,12 @@
     ],
     "recoil": [
      6
+    ],
+    "guard": [
+     7
+    ],
+    "spent": [
+     8
     ]
    }
   },
@@ -413,7 +419,7 @@
     "sheet": "assets/foes/arena/giant-rat.png",
     "size": [
      50,
-     26
+     30
     ],
     "faces": "right",
     "walk": [
@@ -433,6 +439,12 @@
     ],
     "recoil": [
      6
+    ],
+    "guard": [
+     7
+    ],
+    "spent": [
+     8
     ]
    }
   },
@@ -463,6 +475,12 @@
     ],
     "recoil": [
      6
+    ],
+    "guard": [
+     7
+    ],
+    "spent": [
+     8
     ]
    },
    "lunge": {
@@ -476,7 +494,7 @@
     "sheet": "assets/foes/arena/fox.png",
     "size": [
      44,
-     27
+     29
     ],
     "faces": "right",
     "walk": [
@@ -496,6 +514,12 @@
     ],
     "recoil": [
      6
+    ],
+    "guard": [
+     7
+    ],
+    "spent": [
+     8
     ]
    },
    "lunge": {
@@ -509,7 +533,7 @@
     "sheet": "assets/foes/arena/wolf.png",
     "size": [
      58,
-     30
+     45
     ],
     "faces": "right",
     "walk": [
@@ -529,6 +553,12 @@
     ],
     "recoil": [
      6
+    ],
+    "guard": [
+     7
+    ],
+    "spent": [
+     8
     ]
    },
    "lunge": {
@@ -539,7 +569,7 @@
    "frames": {
     "sheet": "assets/foes/arena/giant-wolf-spider.png",
     "size": [
-     58,
+     62,
      41
     ],
     "faces": "right",
@@ -560,6 +590,12 @@
     ],
     "recoil": [
      6
+    ],
+    "guard": [
+     7
+    ],
+    "spent": [
+     8
     ]
    },
    "lunge": {
@@ -591,6 +627,12 @@
     ],
     "recoil": [
      6
+    ],
+    "guard": [
+     7
+    ],
+    "spent": [
+     8
     ]
    },
    "lunge": {
@@ -623,6 +665,12 @@
     ],
     "recoil": [
      6
+    ],
+    "guard": [
+     7
+    ],
+    "spent": [
+     8
     ]
    }
   },
@@ -651,6 +699,12 @@
     ],
     "recoil": [
      6
+    ],
+    "guard": [
+     7
+    ],
+    "spent": [
+     8
     ]
    }
   },
@@ -679,6 +733,12 @@
     ],
     "recoil": [
      6
+    ],
+    "guard": [
+     7
+    ],
+    "spent": [
+     8
     ]
    }
   },
@@ -707,6 +767,12 @@
     ],
     "recoil": [
      6
+    ],
+    "guard": [
+     7
+    ],
+    "spent": [
+     8
     ]
    }
   },
@@ -714,7 +780,7 @@
    "frames": {
     "sheet": "assets/foes/arena/giant-wolf-spider.png",
     "size": [
-     58,
+     62,
      41
     ],
     "faces": "right",
@@ -735,6 +801,12 @@
     ],
     "recoil": [
      6
+    ],
+    "guard": [
+     7
+    ],
+    "spent": [
+     8
     ]
    },
    "lunge": {
@@ -746,7 +818,7 @@
     "sheet": "assets/foes/arena/giant-rat.png",
     "size": [
      50,
-     26
+     30
     ],
     "faces": "right",
     "walk": [
@@ -766,6 +838,12 @@
     ],
     "recoil": [
      6
+    ],
+    "guard": [
+     7
+    ],
+    "spent": [
+     8
     ]
    }
   },
@@ -794,6 +872,12 @@
     ],
     "recoil": [
      6
+    ],
+    "guard": [
+     7
+    ],
+    "spent": [
+     8
     ]
    },
    "lunge": {
@@ -826,6 +910,12 @@
     ],
     "recoil": [
      6
+    ],
+    "guard": [
+     7
+    ],
+    "spent": [
+     8
     ]
    }
   },
@@ -854,6 +944,12 @@
     ],
     "recoil": [
      6
+    ],
+    "guard": [
+     7
+    ],
+    "spent": [
+     8
     ]
    }
   }

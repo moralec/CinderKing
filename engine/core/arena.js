@@ -192,7 +192,7 @@ export function edge(a, by) {
     // a foe recovering, or caught winding up (the author, 15 Dec, on the handheld: "I am attacking with the ! sign and is not an
     // advantage"): both are its openings
     if (f.state === 'recover') out.adv = 'recovering'; else if (f.state === 'tell') out.adv = 'winding'; else if (cornered(a, f)) out.adv = 'cornered';
-    if (f.state === 'hover' || f.state === 'out') out.dis = 'guard';
+    if (f.state === 'hover' || f.state === 'out' || f.state === 'guard') out.dis = 'guard';
   } else {
     if (h.state === 'recover') out.adv = 'recovering'; else if (cornered(a, h)) out.adv = 'cornered';
     if (h.state === 'roll') out.dis = 'hopping'; else if (dist(f, h) > f.moves.reach) out.dis = 'tip';
@@ -363,8 +363,15 @@ function foeStep(a, ev) {
     return;
   }
   if (f.state === 'recover') {
-    if (--f.left === 0) f.state = M.style === 'bait' ? 'out' : 'approach';
+    // fight step 2 (the author, 15 Dec: poses as the signs, for every foe): a pressing foe then stands on guard for moves.guard s,
+    // where it is, before it comes again: spent (open), guard (closed), its wind-up (open), its strike
+    if (--f.left === 0) {
+      if (M.style === 'bait') f.state = 'out';
+      else if (M.guard > 0) { f.state = 'guard'; f.left = ticks(M.guard); } else f.state = 'approach';
+    }
+    return;
   }
+  if (f.state === 'guard') { if (--f.left === 0) f.state = 'approach'; }
 }
 
 /** The foe's next attack of the same turn (engine audit C4): its own roll and hold, the dice tray showing each; else none left. */

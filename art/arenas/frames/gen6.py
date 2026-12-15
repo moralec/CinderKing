@@ -24,8 +24,8 @@ FOES = {
    'turned side-on with its big bushy tail swept forward around its body as a shield, head low behind the tail, wary',
    'mid-turn, spinning around after its pounce, its back half turned to the viewer, tail high, looking over its shoulder'),
  'wolf': ('a grey wolf on all four legs',
-   'low defensive crouch, weight on the back legs, head pulled back and down, ears pinned flat, lips closed, ready to spring away',
-   'turned half away after its bite, shaking its head with its tongue lolling out, off balance on three legs'),
+   'pressed flat to the ground in a deep crouch, belly nearly touching the floor, rear end high, head low between its front paws, ears pinned flat back, tail tucked between its legs',
+   'reared up and twisted round after its bite, back turned to the viewer, standing on its hind legs only, front legs flailing in the air, head thrown back, tongue out'),
  'giant-wolf-spider': ('a giant brown and orange hairy spider as big as a dog, eight legs, green eyes',
    'pulled in tight and low to the ground, all front legs folded over its head and eyes like a shield, body flattened',
    'flipped half over after its pounce, scrabbling, legs flailing in the air, its pale underside showing'),
@@ -33,7 +33,7 @@ FOES = {
    'hovering higher and further back, wings wrapped forward around its body like a cloak, proboscis tucked',
    'tumbling in the air after its dive, upside down, wings fluttering wildly, proboscis bent'),
  'risen': ('a risen corpse of a human villager: a thin undead man walking upright and stiffly, gaunt face, pale grey-green skin, torn mossy green tunic',
-   'both arms crossed up in front of its face, shoulders hunched, leaning back stiffly',
+   'cowering: both forearms crossed in an X right in front of its face, hiding the face completely, knees bent, hunched small and leaning backwards away from the viewer\'s right',
    'lurched forward too far after its swipe, bent double, arms dangling to the ground, head lolling down, nearly falling'),
  'thornreach-dead': ('an undead skeleton warrior with glowing red eyes, walking upright',
    'bony forearms raised and crossed in front of its skull, knees bent, braced',
@@ -60,7 +60,7 @@ def prompt(fid):
       "1. COPY: the first walk frame of image 1, exactly as it is, the same size.\n"
       "2. GUARD (defending, protected, very clearly closed up): " + guard + ".\n"
       "3. SPENT (open and vulnerable after its attack, very clearly exposed): " + spent + ".\n"
-      "Make poses 2 and 3 strongly different from each other and from the walk, readable at a glance at small size. "
+      "Poses 2 and 3 must be EXAGGERATED, cartoon-clear silhouettes, like a classic 16-bit fighting game: a player must tell them apart from the walk and from each other in a quarter of a second at tiny size. Change the whole body shape, not just the face. "
       "No ground, no shadow, no motion lines, no effects except what is described, no text, no numbers.")
 total = 0
 for fid in sys.argv[1:]:
