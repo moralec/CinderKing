@@ -1015,12 +1015,20 @@ Review tests are numbered from r60 up, in round order. Use the next free number.
       should grind to level 4 before the Warden, as it does to level 3 before the crypt. Not changed here: for the author.
       (After C6b the same script passed the Warden after 3 losses, logs/audit/chapter1-play-C6b.txt: the Animated Armor is won
       about 4 times in 10 at level 3, so whether the fourth fight ends inside 400 presses is chance.)
-- [ ] **Z2 The report page.** One page for the author: what changed per finding (with the audit page's numbering), the tests
+- [x] **Z2 The report page.** One page for the author: what changed per finding (with the audit page's numbering), the tests
       added, fail-then-pass for each, the suite before/after, the probe numbers (startup at 100 ms latency, frame cost walking,
       the hitch after a talk), the balance table before/after with the bosses, and what still waits (C6b, F12b, the handheld
       measurement when the Mac Neo is back, the deploy, the install, the push). Then **stop the loop**.
 
+      *Done 15 Dec.* **Page: https://claude.ai/artifact/F5c1LUDbzyjgh53ZYodhQk** ("Engine audit: the report"; a copy in
+      logs/audit/final/report.html; this session could not watch it: watch limit). 59 of 60 rounds done (H9 deferred), 53 proved
+      by a review test that failed on the old code; review tests 59 → 120; the suite 72 → 72 pass, waiting 46 → 35; the probe and
+      the boss table before and after; what waits for the author. **The loop stops here.**
+
 ## Waiting for the author at the end
 
-The pages of C6 (boss levels) and F12 (256 colours); measuring frame times on the handheld (through the Mac Neo, offline 13 Dec);
-the Netlify redeploy, the handheld install and the push (ask first, each).
+(15 Dec, at the end) C6's page is answered (C6b, the Animated Armor). Still waiting: F12b (the 256-colour maps: A, B or C); measuring
+frame times on the handheld itself; the push (16 commits after 417b700), the Netlify redeploy (the site is at 794bb25) and the
+handheld install (ask first, each); H9 with the fight redesign (step 1 on branch worktree-agent-a4c8ab670e570de33, page
+HhVfzGq8raG54cTLa9pZEV, not merged); sprints/v2pipe.sh commits a card on a failed review test (change it?); retiring game/ v0.7 and
+the suite's old mode; chapter1-play grinding to level 4 before the Gate Warden; the chapter talk audit's content findings.
