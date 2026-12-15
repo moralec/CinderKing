@@ -64,7 +64,11 @@ function faceOf(dx, dy) {
  *   dodge: the roll (addendum F): pixels moved over seconds, then seconds before the next roll (left out, 0); left out, Y does nothing.
  *   space: the least distance between the two bodies' centres, in pixels (addendum B); left out, BODY.
  *   hold: the steps a roll holds the fight still, a whole number, at least HOLD (addendum D); left out, HOLD.
- *   settle: the steps after a hit in which the fight moves but nobody starts an attack (the dice tray's damage dice); left out, 0.
+ *   settle: the steps after a hit in which the fight moves but nobody starts an attack; left out, 0.
+ *   diceHold: {first, next} steps a hit's hold is longer than a miss's, for its first damage die and each more (fight redesign step 1,
+ *     answer 4 of 15 Dec: the damage dice show before the blow lands); left out, none.
+ *   hitstop: {base, per, most, crit} the hit-stop after a hit lands (fight redesign step 1, after Capcom's D&D arcade games): base
+ *     steps plus per steps a point of damage, at most most; a critical's crit; nothing moves and no timer runs; left out, none.
  */
 export function newArena(o) {
   const room = o && o.room;
@@ -102,6 +106,14 @@ export function newArena(o) {
   // the hold (addendum D): a whole number of steps, at least HOLD; left out, HOLD
   const hold = o.hold === undefined ? HOLD : o.hold;
   if (!Number.isInteger(hold) || hold < HOLD) throw new Error('bad hold: ' + JSON.stringify(o.hold));
+  // the damage dice's hold and the hit-stop (fight redesign step 1): whole steps, 0 or more; a look of time only, both sides frozen
+  const whole = (v, what) => { if (!Number.isFinite(v) || v < 0) throw new Error('bad ' + what + ': ' + JSON.stringify(v)); return v; };
+  let diceHold = null, hitstop = null;
+  if (o.diceHold !== undefined) diceHold = { first: Math.round(whole(o.diceHold && o.diceHold.first, 'diceHold first')), next: Math.round(whole(o.diceHold.next, 'diceHold next')) };
+  if (o.hitstop !== undefined) {
+    const S = o.hitstop || {};
+    hitstop = { base: Math.round(whole(S.base, 'hitstop base')), per: whole(S.per, 'hitstop per'), most: Math.round(whole(S.most, 'hitstop most')), crit: Math.round(whole(S.crit, 'hitstop crit')) };
+  }
   // the dodge roll (addendum F): {px, time} more than 0, wait 0 or more; kept as pixels and steps
   let dodge = null;
   if (o.dodge !== undefined) {
@@ -125,12 +137,12 @@ export function newArena(o) {
     turn: Array.isArray(F.turn) && F.turn.length > 0 ? F.turn.map((x) => ({ name: x.name, bonus: x.bonus, damage: x.damage, type: x.type })) : [{ bonus: atk.bonus, damage: atk.damage }],
     moves: { ...F.moves, reach, chase: !!F.moves.chase, overreach: F.moves.overreach || 0 }, round: 0, left: ticks(F.moves.enter), bold: false, blink: 0, push: null
   };
-  return { room: { ...room }, hero, foe, dice, boss: !!o.boss, flee, space, holdLen: hold, settleLen: settle, settle: 0, dodge, steps: 0, hold: 0, quiet: 0, pending: null, next: [], over: null };
+  return { room: { ...room }, hero, foe, dice, boss: !!o.boss, flee, space, holdLen: hold, settleLen: settle, settle: 0, diceHold, hitstop, stop: 0, holdNow: 0, dodge, steps: 0, hold: 0, quiet: 0, pending: null, next: [], over: null };
 }
 
 /** Whether the B menu may open now: not during a foe's tell, a hold, Rowan's swing or drink, or after the end. */
 export function canPause(a) {
-  return a.over === null && a.hold === 0 && a.settle === 0 && a.foe.state !== 'tell' && a.hero.state === 'free';
+  return a.over === null && a.hold === 0 && a.stop === 0 && a.settle === 0 && a.foe.state !== 'tell' && a.hero.state === 'free';
 }
 
 function roll(a, by, ev, attack) {
@@ -138,7 +150,10 @@ function roll(a, by, ev, attack) {
   const atk = attack || f.attack;
   const r = by === 'hero' ? strike({ bonus: h.attack, damage: h.damage, type: h.damageType, magical: h.magical }, f, a.dice) : strike(atk, h, a.dice);
   a.pending = { by, hit: r.hit, crit: r.crit, dmg: r.dmg };
-  a.hold = a.holdLen;
+  // a hit holds on while its damage dice drop into the tray (answer 4, 15 Dec: the dice show before the blow lands)
+  const D = a.diceHold, n = Math.max(1, (r.faces || []).length);
+  a.hold = a.holdLen + (r.hit && D ? D.first + (n - 1) * D.next : 0);
+  a.holdNow = a.hold;
   a.quiet = 0;
   const e = { kind: 'roll', by, d20: r.d20, hit: r.hit, crit: r.crit, dmg: r.dmg, faces: r.faces, plus: r.plus };
   if (by === 'foe' && atk.name) e.attack = atk.name;
@@ -281,6 +296,12 @@ function foeStep(a, ev) {
   }
 }
 
+/** The foe's next attack of the same turn (engine audit C4): its own roll and hold, the dice tray showing each; else none left. */
+function nextOfTurn(a, ev) {
+  if (a.over === null && a.next.length > 0) roll(a, 'foe', ev, a.next.shift());
+  else a.next = [];
+}
+
 function drift(b, room) {
   if (b.blink > 0) b.blink--;
   if (b.push) {
@@ -306,13 +327,20 @@ export function step(a, keys) {
   if (a.over !== null) return [];
   const ev = [];
   a.steps++;
+  // the hit-stop (fight redesign step 1, after Capcom's D&D arcade games: both fighters freeze for a moment on contact): nothing moves
+  // and no timer runs; a multiattack's next roll waits for its end
+  if (a.stop > 0) {
+    if (--a.stop === 0) nextOfTurn(a, ev);
+    return ev;
+  }
   if (a.hold > 0) {
     if (--a.hold === 0) {
-      if (a.pending.hit) a.settle = a.settleLen;
+      const p = a.pending;
+      if (p.hit) a.settle = a.settleLen;
       land(a, ev);
-      // the foe's next attack of the same turn (engine audit C4): its own roll and hold, the dice tray showing each
-      if (a.over === null && a.next.length > 0) roll(a, 'foe', ev, a.next.shift());
-      else a.next = [];
+      const S = a.hitstop;
+      if (p.hit && S && a.over === null) a.stop = p.crit ? S.crit : Math.min(S.most, S.base + Math.round(S.per * p.dmg));
+      if (a.stop === 0) nextOfTurn(a, ev);
     }
     return ev;
   }

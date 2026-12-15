@@ -455,6 +455,14 @@ function _checkArenaLayout(layouts, file, audio, texts) {
     const tw = texts && texts.battle && texts.battle.tray;
     if (!tw || !['hit', 'miss', 'crit'].every((k) => typeof tw[k] === 'string' && tw[k])) throw bad('texts battle.tray', tw, 'must be {hit, miss, crit}: the tray\'s words');
   }
+  // fight redesign step 1 (15 Dec; mock-up 1Ho6v1vtpeCuQgmeKrDvFJ): the blows' bands (core/blow.js)
+  const n = (v, f, lo, hi) => { if (typeof v !== 'number' || !Number.isFinite(v) || v < lo || v > hi) throw bad(f, v, `must be a number from ${lo} to ${hi}`); };
+  const obj2 = (v, f) => { if (!v || typeof v !== 'object' || Array.isArray(v)) throw bad(f, v, 'must be an object'); return v; };
+  if (L.blows !== undefined) {
+    const BL = obj2(L.blows, 'arena.blows');
+    n(BL.near, 'arena.blows.near', 0, 19); n(BL.graze, 'arena.blows.graze', 0, 19);
+    if (BL.heavy !== undefined) n(BL.heavy, 'arena.blows.heavy', 0, 1);
+  }
 }
 
 function _checkCovers(covers, file, audio) {
@@ -545,6 +553,15 @@ function _checkArena(game, battle, battlePath, backdrops, backdropsPath) {
     // the roll's hold (addendum D): seconds, at least HOLD's 0.32 and at most 3
     if (A.hold !== undefined) num(A.hold, battlePath, 'arena.hold', 0.32, 6, 'must be a number of seconds from 0.32 to 6');   // 6: the dice tray's freeze (10 Dec)
     if (A.settle !== undefined) num(A.settle, battlePath, 'arena.settle', 0, 6, 'must be a number of seconds from 0 to 6');   // after a hit: the damage dice (10 Dec)
+    // fight redesign step 1 (15 Dec): a hit's longer hold for its damage dice {first, next} and the hit-stop {base, per, most, crit}, seconds
+    if (A.dice_hold !== undefined) {
+      const DH = obj(A.dice_hold, battlePath, 'arena.dice_hold');
+      for (const k of ['first', 'next']) num(DH[k], battlePath, 'arena.dice_hold.' + k, 0, 3, 'must be a number of seconds from 0 to 3');
+    }
+    if (A.hitstop !== undefined) {
+      const HS = obj(A.hitstop, battlePath, 'arena.hitstop');
+      for (const k of ['base', 'per', 'most', 'crit']) num(HS[k], battlePath, 'arena.hitstop.' + k, 0, 1, 'must be a number of seconds from 0 to 1');
+    }
     if (A.space !== undefined && (num(A.space, battlePath, 'arena.space', 12, Infinity, 'must be a number of pixels, at least 12') >= heroReach)) {
       throw bad(battlePath, 'arena.space', A.space, `must be less than the hero's reach (${heroReach}), so the hero can reach a foe that has come up to him`);
     }

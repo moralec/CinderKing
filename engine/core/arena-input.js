@@ -56,6 +56,11 @@ export function arenaInput(content, spec, hero) {
   if (A.hold !== undefined) input.hold = Math.max(HOLD, Math.round(A.hold * 60));
   // the settle after a hit (battle.json arena.settle, seconds; the dice tray's damage dice roll in it): as steps
   if (A.settle !== undefined) input.settle = Math.round(A.settle * 60);
+  // fight redesign step 1 (15 Dec): a hit's longer hold for its damage dice (battle.json arena.dice_hold {first, next}, seconds) and
+  // the hit-stop (arena.hitstop {base, per (a point of damage), most, crit}, seconds), as steps
+  const st = (s) => Math.max(1, Math.round(s * 60));
+  if (A.dice_hold !== undefined) input.diceHold = { first: st(A.dice_hold.first), next: st(A.dice_hold.next) };
+  if (A.hitstop !== undefined) input.hitstop = { base: st(A.hitstop.base), per: A.hitstop.per * 60, most: st(A.hitstop.most), crit: st(A.hitstop.crit) };
   // the dodge roll (addendum F): battle.json arena.dodge {px, time, wait}; left out, Y does nothing
   if (A.dodge !== undefined) input.dodge = { ...A.dodge };
   else if (mine) input.dodge = { ...mine.dodge };
@@ -95,7 +100,7 @@ export function makeLatch(life = LATCH) {
     clear() { S.a = 0; S.y = 0; S.b = false; },
     /** One step: base keys (arrows, a drink, a run) with the kept A and Y; returns the step's events. */
     step(a, stepFn, base) {
-      const frozen = a.hold > 0 || a.settle > 0;
+      const frozen = a.hold > 0 || a.settle > 0 || a.stop > 0;   // the hit-stop too (fight redesign step 1)
       const k = { ...(base || {}) };
       if (S.a > 0) k.a = true;
       if (S.y > 0) k.y = true;

@@ -2222,9 +2222,9 @@
    "beats": {
     "land": 1.7,
     "word": 2.2,
-    "drop": 2.4,
+    "drop": 2.3,
     "next": 0.44,
-    "rest": 0.8,
+    "rest": 0.6,
     "after": 1
    },
    "inks": {
@@ -2257,6 +2257,12 @@
     "at": 0.2,
     "pose": "wind"
    }
+  },
+  "blows": {
+   "note": "fight redesign step 1 (mock-up 1Ho6v1vtpeCuQgmeKrDvFJ, approved 15 Dec): core/blow.js names a roll's look: a miss by more than near is wild, by 1 to near a near miss; a hit up to graze over the need a graze; heavy: the damage in the top heavy part of what its dice can make",
+   "near": 3,
+   "graze": 1,
+   "heavy": 0.3333
   }
  },
  "worldmap": {

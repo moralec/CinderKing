@@ -380,7 +380,10 @@
   },
   "space": 30,
   "hold": 2.2,
-  "settle": 2.1
+  "settle": 2.1,
+  "dice_hold_note": "fight redesign step 1 (answer 4 of 15 Dec: the damage dice show before the blow lands): a hit's hold is longer by first for its first damage die and next for each more, so the tray's dice and total land first; the hit-stop (after Capcom's D&D arcade games): both fighters freeze on contact, base + per a point of damage, at most most; a critical crit. Seconds; time only, every number stays the SRD's",
+  "dice_hold": {"first": 0.9, "next": 0.44},
+  "hitstop": {"base": 0.05, "per": 0.0167, "most": 0.25, "crit": 0.37}
  },
  "moves": {
   "note": "addendum G (approved 9 Dec): every number comes from the foe's SRD stats (engine core/arena-stats.js, knobs in arena.from_stats); an entry keeps its pictures (frames, lunge's arc and lift). A number written here wins over the rule.",
