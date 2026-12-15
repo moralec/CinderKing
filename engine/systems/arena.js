@@ -930,8 +930,11 @@ export function createArena(engine) {
     // the foe: its frames by state, or the portrait bobbing; blinking after a hit; "!" over it during its tell
     if (frames) {
       // addendum C: its strike frames while its picture lunges, its recoil frames just after (each when it has them)
+      // fight step 2 (the author, 15 Dec: "make the positions of the enemies the best indicators"): the pose says the moment: on
+      // guard (hovering, backing off) frames.guard; recovering, open, frames.spent; each left out, as before
       const list = F.state === 'tell' ? frames.tell : lunge.foe && frames.strike ? frames.strike
-        : recoil > 0 && frames.recoil ? frames.recoil : F.blink > 0 ? frames.hurt : frames.walk;
+        : recoil > 0 && frames.recoil ? frames.recoil : F.blink > 0 ? frames.hurt
+        : F.state === 'recover' && frames.spent ? frames.spent : (F.state === 'hover' || F.state === 'out') && frames.guard ? frames.guard : frames.walk;
       h.foe.frame(list[Math.floor(anim / WALK_EVERY) % list.length]);
       if (frames.faces && h.foe.flip) h.foe.flip(foeFlip());
     }
@@ -939,7 +942,7 @@ export function createArena(engine) {
     // with the tray (10 Dec: "enemy disappearing after a hit") a hit shows by its hurt frames, never by vanishing
     // a foe beaten by the blow stays (its hurt frames) until the win's show blinks it away, so the tray's dice are read with it
     h.foe.show((F.state !== 'dead' || (!!L.tray && !!done)) && (a.hold > 0 || !!L.tray || F.blink === 0 || Math.floor(F.blink / 4) % 2 === 0));
-    if (F.state === 'tell' && !h.tell) h.tell = engine.text.write(L.layer, ...textAt({ x: F.x, y: F.y - shape.lift }, L.tell.at), L.tell.text, { ink: L.inks.tell });
+    if (L.tell && L.tell.text && F.state === 'tell' && !h.tell) h.tell = engine.text.write(L.layer, ...textAt({ x: F.x, y: F.y - shape.lift }, L.tell.at), L.tell.text, { ink: L.inks.tell });
     if (h.tell) { if (F.state !== 'tell') { h.tell.destroy(); h.tell = null; } else h.tell.move(...textAt({ x: F.x, y: F.y - shape.lift }, L.tell.at)); }
     // fight step 2: a recovering foe is open (Rowan's advantage): a gold mark over it, where its "!" was (layouts arena.open)
     // big and edged (open.scale), centred over the foe like the "!", bobbing a pixel so the eye finds it

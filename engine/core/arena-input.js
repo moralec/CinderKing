@@ -137,6 +137,6 @@ export function checkFrames(foeId, F) {
     if (!Array.isArray(v) || v.length === 0 || !v.every((n) => Number.isInteger(n) && n >= 0)) bad(k + ' must be a non-empty list of frame numbers (' + JSON.stringify(v) + ')');
   };
   for (const k of ['walk', 'tell', 'hurt']) list(k, true);
-  for (const k of ['strike', 'recoil']) list(k, false);
+  for (const k of ['strike', 'recoil', 'guard', 'spent']) list(k, false);   // guard, spent: fight step 2's poses
   if (F.faces !== undefined && F.faces !== 'left' && F.faces !== 'right') bad('faces ' + JSON.stringify(F.faces));
 }
