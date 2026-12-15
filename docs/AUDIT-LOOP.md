@@ -957,7 +957,7 @@ Review tests are numbered from r60 up, in round order. Use the next free number.
       game/), and expected-failures.json is read only in the old mode (run.mjs ~156): removing them means retiring game/ v0.7 and
       the old mode, a call for the author. Review test r120 **failed on the old files** (14 checks), **passes**; r119 passes;
       suite ui+story+balance+engine+data 35 pass.
-- [ ] **H8 main.js holds wiring only.** The 190-line script-command table (~66-235) to systems/handlers.js; the Powerboat Quit
+- [x] **H8 main.js holds wiring only.** The 190-line script-command table (~66-235) to systems/handlers.js; the Powerboat Quit
       entry (~374-386, mutates layouts.menu) and the #boot contract (~249-276) to platform.js. effects.js EFFECTS (~8), story.js
       trigger kinds (~378), tiled.js object kinds (~99-146), main.js pages (~209-222) read from schema.json, with a test that the
       handler keys equal schema.commands. content.js's ~370 lines of arena layout checks (~229-598) into a table in schema.json if
@@ -968,8 +968,16 @@ Review tests are numbered from r60 up, in round order. Use the next free number.
       tests/lift.mjs imports buildHandlers from systems/handlers.js; r117's pose check now reads handlers.js (main.js no longer
       holds the place command). Review test r121 **failed on the old code** (5 checks), **passes**; all 119 review tests pass
       with engine/test/run.mjs; shots identical but the known noise; suite ui+story+balance+engine+data 35 pass.
-      *Open: H8b (EFFECTS, trigger kinds, tiled object kinds and main.js's pages from schema.json, the handler-keys test; the
-      arena layout checks).*
+      *H8b done 15 Dec (the H8b commit after 7fb95c3): the words and the schema.* story.js reads its trigger kinds from
+      schema.triggers (was its own list). The lists that are code per word stay in the code and are held to the schema by review
+      test r122: the handlers' keys (less HELPERS, `scene`, which the runner asks for a run) with runner.js's RUNNER_WORDS (if, run,
+      choice) equal schema.commands; EFFECTS are commands; tiled.js's `case` kinds equal schema.objects; the open command's pages
+      (shop, loot, book; main.js's pages object is the openers, not words) equal schema.pages. They all agreed already. **The
+      arena layout checks stay hand-written** (content.js, 58 checks): they cross-reference audio.json sounds, layouts.parts styles,
+      text slots and ordered beats, which a table would only rename; and the fight redesign will change those fields. Review test
+      r122 **failed on the old code** (2 checks), **passes**; all 120 review tests pass; data-check good; suite
+      ui+story+balance+engine+data 35 pass.
+      *H8 done.*
 - [ ] **H9 systems/arena.js in parts** (1085 lines): the B menu and bar (~293-415) to arena-menu.js; the dice tray (~755-852) to
       arena-tray.js; the intro and win show (~267-287, ~959-1006) with C9's tween to arena-show.js. The roll displays this game
       does not use (small die ~530/545-547/711-722, roll in full ~855-909, float ~501-504, slash bar ~606-611) behind one

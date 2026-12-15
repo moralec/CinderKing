@@ -2,6 +2,8 @@
 
 import { cond } from './cond.js';
 import { isUsed, questStatus, wasAsked } from './state.js';
+// the trigger kinds a story may use are the schema file's (engine audit H8: was a list of its own here)
+import schema from './schema.json' with { type: 'json' };
 
 /**
  * Return the first talk for *who* whose `when` is true, or null.
@@ -376,7 +378,7 @@ function byKind(trigs) {
 }
 
 export function triggersFor(pack, kind, detail, state) {
-  if (!['enter', 'wear', 'win', 'level', 'hurt', 'reach'].includes(kind)) {
+  if (!schema.triggers.includes(kind)) {
     throw new Error('unknown trigger kind: "' + kind + '"');
   }
   const trigs = pack.triggers;

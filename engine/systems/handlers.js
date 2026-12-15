@@ -14,6 +14,10 @@ import { openCover, openBook } from '../pages/reader.js';
  * Build the runner's table of handlers (D20). Each handler takes a step
  * and returns a promise that ends when the command has finished.
  */
+/** Handlers that are not script words: the runner asks `scene` for a `run` (engine audit H8: every other key is a command of the
+ * schema file's, review test r122). */
+export const HELPERS = Object.freeze(['scene']);
+
 export function buildHandlers(engine) {
   // The six state words (EFFECTS: set-flag, quest, note, give, take, heal) share one handler: the change through core/effects.js,
   // then each line it gives (a received line, "Quest added") as narration, one A each.
