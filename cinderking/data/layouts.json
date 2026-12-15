@@ -2222,9 +2222,9 @@
    "beats": {
     "land": 1.7,
     "word": 2.2,
-    "drop": 2.4,
+    "drop": 2.3,
     "next": 0.44,
-    "rest": 0.8,
+    "rest": 0.6,
     "after": 1
    },
    "inks": {
@@ -2243,7 +2243,8 @@
     "num_edge": "#120c24",
     "hit": "#9be36a",
     "miss": "#e86a5a",
-    "crit": "#ffd25a"
+    "crit": "#ffd25a",
+    "nat1": "#ff5a4a"
    },
    "freeze": {
     "dim": [
@@ -2257,6 +2258,154 @@
     "at": 0.2,
     "pose": "wind"
    }
+  },
+  "blows": {
+   "note": "fight redesign step 1 (mock-up 1Ho6v1vtpeCuQgmeKrDvFJ, approved 15 Dec): core/blow.js names a roll's look: a miss by more than near is wild, by 1 to near a near miss; a hit up to graze over the need a graze; heavy: the damage in the top heavy part of what its dice can make",
+   "near": 3,
+   "graze": 1,
+   "heavy": 0.3333
+  },
+  "trails": {
+   "note": "fight redesign step 1 (mock-up 1Ho6v1vtpeCuQgmeKrDvFJ, approved 15 Dec; the author on 14 Dec: white, bigger on a hit, different per weapon): Rowan's blade trail, an arc about his shoulder (pivot, in his frame's pixels facing right) of radius r, from `from` to `to` degrees (0 to the right, below 0 up), stopping at contact on a hit; width at its head, base its tail's part of it, taper its swell; looks by the blow (core/blow.js): air for a swing at nothing, miss, graze (thin), hit, heavy, crit (gold-edged); life the seconds it fades; crit the chop's and the back-slash's arcs; over the overswing's end; near_short how far short of contact a near miss stops; raise_tip the raised blade's tip for a critical's glint",
+   "pivot": [
+    30,
+    30
+   ],
+   "life": 0.12,
+   "over": 80,
+   "near_short": 10,
+   "raise_tip": [
+    27,
+    3
+   ],
+   "crit": {
+    "chop": [
+     -150,
+     40
+    ],
+    "back": [
+     46,
+     -75
+    ],
+    "r": 3
+   },
+   "kinds": {
+    "blade": {
+     "from": -118,
+     "to": 24,
+     "contact": -2,
+     "r": 24,
+     "width": 5,
+     "taper": 1.4,
+     "base": 0
+    },
+    "blunt": {
+     "from": -62,
+     "to": 18,
+     "contact": 0,
+     "r": 19,
+     "width": 10,
+     "taper": 1,
+     "base": 0.55,
+     "ring": true
+    },
+    "axe": {
+     "from": -165,
+     "to": 48,
+     "contact": 6,
+     "r": 25,
+     "width": 8,
+     "taper": 0.7,
+     "base": 0.25
+    }
+   },
+   "looks": {
+    "air": {
+     "w": 0.55,
+     "alpha": 0.45,
+     "edge": "#9fb3c8",
+     "core": "#dfe8f2"
+    },
+    "miss": {
+     "w": 0.65,
+     "alpha": 0.55,
+     "edge": "#a9bcd0",
+     "core": "#e6eef6"
+    },
+    "graze": {
+     "w": 0.5,
+     "alpha": 0.85,
+     "edge": "#f3e6b0",
+     "core": "#ffffff"
+    },
+    "hit": {
+     "w": 1.0,
+     "alpha": 0.95,
+     "edge": "#fff0a8",
+     "core": "#ffffff"
+    },
+    "heavy": {
+     "w": 1.4,
+     "alpha": 1,
+     "edge": "#ffd870",
+     "core": "#ffffff"
+    },
+    "crit": {
+     "w": 1.7,
+     "alpha": 1,
+     "edge": "#ffc030",
+     "core": "#fffbe8"
+    }
+   }
+  },
+  "impact": {
+   "note": "fight redesign step 1: a blow's weight, all looks (the rules' knockback stays 8 px): spark and ring where the blade meets (big for a heavy blow or a critical, small for a near miss; a ring for a heavy blow, a critical and the mace); throw: the foe's picture thrown back further and lifted (heavy, crit: room pixels) and back over time; sidestep: the foe's picture stepping off a wild swing; nudge: Rowan's picture stepping on with a stumble, knocked back by a near miss; shake [px, seconds] by blow; flash: a critical's white flash, seconds; white: the hit body's colour in the hit-stop",
+   "spark": {
+    "ink": "#fff6c0",
+    "rays": 7,
+    "len": 7,
+    "big": 11,
+    "small": 4,
+    "time": 0.2
+   },
+   "ring": {
+    "ink": "#ffffff",
+    "r": 9,
+    "big": 15,
+    "time": 0.25
+   },
+   "throw": {
+    "heavy": 4,
+    "crit": 18,
+    "lift": 9,
+    "time": 0.5
+   },
+   "sidestep": {
+    "px": 14,
+    "lift": 3,
+    "time": 0.55
+   },
+   "nudge": {
+    "stumble": 4,
+    "near": -3,
+    "time": 0.35
+   },
+   "shake": {
+    "heavy": [
+     1,
+     0.12
+    ],
+    "near": [
+     1,
+     0.07
+    ],
+    "crit": [
+     3,
+     0.3
+    ]
+   },
+   "flash": 0.08,
+   "white": "#ffffff"
   }
  },
  "worldmap": {

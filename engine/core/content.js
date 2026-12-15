@@ -454,6 +454,49 @@ function _checkArenaLayout(layouts, file, audio, texts) {
     if (typeof needs !== 'string' || !needs.includes('{n}')) throw bad('texts battle.needs', needs, 'must be words with {n} in them (arena.tray needs it)');
     const tw = texts && texts.battle && texts.battle.tray;
     if (!tw || !['hit', 'miss', 'crit'].every((k) => typeof tw[k] === 'string' && tw[k])) throw bad('texts battle.tray', tw, 'must be {hit, miss, crit}: the tray\'s words');
+    if (R.inks.nat1 !== undefined) hex(R.inks.nat1, 'arena.tray.inks.nat1');
+  }
+  // fight redesign step 1 (15 Dec; mock-up 1Ho6v1vtpeCuQgmeKrDvFJ): the blows' bands (core/blow.js), the blade trails and the impact
+  const hexOf = (v, f) => { if (typeof v !== 'string' || !/^#[0-9a-fA-F]{6}$/.test(v)) throw bad(f, v, "must be a colour '#rrggbb'"); };
+  const n = (v, f, lo, hi) => { if (typeof v !== 'number' || !Number.isFinite(v) || v < lo || v > hi) throw bad(f, v, `must be a number from ${lo} to ${hi}`); };
+  const obj2 = (v, f) => { if (!v || typeof v !== 'object' || Array.isArray(v)) throw bad(f, v, 'must be an object'); return v; };
+  if (L.blows !== undefined) {
+    const BL = obj2(L.blows, 'arena.blows');
+    n(BL.near, 'arena.blows.near', 0, 19); n(BL.graze, 'arena.blows.graze', 0, 19);
+    if (BL.heavy !== undefined) n(BL.heavy, 'arena.blows.heavy', 0, 1);
+  }
+  if (L.trails !== undefined) {
+    const TR = obj2(L.trails, 'arena.trails');
+    spot(TR.pivot, 'arena.trails.pivot'); n(TR.life, 'arena.trails.life', 0, 2); n(TR.over, 'arena.trails.over', -360, 360); n(TR.near_short, 'arena.trails.near_short', 0, 90);
+    if (TR.raise_tip !== undefined) spot(TR.raise_tip, 'arena.trails.raise_tip');
+    const C = obj2(TR.crit, 'arena.trails.crit');
+    for (const k of ['chop', 'back']) if (!Array.isArray(C[k]) || C[k].length !== 2 || !C[k].every((v) => typeof v === 'number')) throw bad('arena.trails.crit.' + k, C[k], 'must be [from, to] in degrees');
+    n(C.r, 'arena.trails.crit.r', -32, 32);
+    const K = obj2(TR.kinds, 'arena.trails.kinds');
+    if (!K.blade) throw bad('arena.trails.kinds.blade', K.blade, 'must be given: the trail of a weapon that names no kind');
+    for (const [k, v] of Object.entries(K)) {
+      obj2(v, 'arena.trails.kinds.' + k);
+      for (const f of ['from', 'to', 'contact']) n(v[f], `arena.trails.kinds.${k}.${f}`, -360, 360);
+      n(v.r, `arena.trails.kinds.${k}.r`, 1, 64); n(v.width, `arena.trails.kinds.${k}.width`, 1, 32); n(v.taper, `arena.trails.kinds.${k}.taper`, 0.1, 4); n(v.base, `arena.trails.kinds.${k}.base`, 0, 1);
+    }
+    const LK = obj2(TR.looks, 'arena.trails.looks');
+    for (const k of ['air', 'miss', 'graze', 'hit', 'heavy', 'crit']) {
+      const v = obj2(LK[k], 'arena.trails.looks.' + k);
+      n(v.w, `arena.trails.looks.${k}.w`, 0.1, 4); n(v.alpha, `arena.trails.looks.${k}.alpha`, 0, 1); hexOf(v.edge, `arena.trails.looks.${k}.edge`); hexOf(v.core, `arena.trails.looks.${k}.core`);
+    }
+  }
+  if (L.impact !== undefined) {
+    const IM = obj2(L.impact, 'arena.impact');
+    const SP = obj2(IM.spark, 'arena.impact.spark'); hexOf(SP.ink, 'arena.impact.spark.ink');
+    n(SP.rays, 'arena.impact.spark.rays', 3, 16); for (const k of ['len', 'big', 'small']) n(SP[k], 'arena.impact.spark.' + k, 1, 64); n(SP.time, 'arena.impact.spark.time', 0.01, 2);
+    const RG = obj2(IM.ring, 'arena.impact.ring'); hexOf(RG.ink, 'arena.impact.ring.ink'); n(RG.r, 'arena.impact.ring.r', 1, 64); n(RG.big, 'arena.impact.ring.big', 1, 64); n(RG.time, 'arena.impact.ring.time', 0.01, 2);
+    const TH = obj2(IM.throw, 'arena.impact.throw'); for (const k of ['heavy', 'crit', 'lift']) n(TH[k], 'arena.impact.throw.' + k, 0, 64); n(TH.time, 'arena.impact.throw.time', 0.01, 2);
+    const SS = obj2(IM.sidestep, 'arena.impact.sidestep'); n(SS.px, 'arena.impact.sidestep.px', 0, 64); n(SS.lift, 'arena.impact.sidestep.lift', 0, 64); n(SS.time, 'arena.impact.sidestep.time', 0.01, 2);
+    const NU = obj2(IM.nudge, 'arena.impact.nudge'); n(NU.stumble, 'arena.impact.nudge.stumble', -32, 32); n(NU.near, 'arena.impact.nudge.near', -32, 32); n(NU.time, 'arena.impact.nudge.time', 0.01, 2);
+    const SH = obj2(IM.shake, 'arena.impact.shake');
+    for (const k of ['heavy', 'near', 'crit']) if (!Array.isArray(SH[k]) || SH[k].length !== 2 || !(SH[k][0] >= 0 && SH[k][0] <= 8) || !(SH[k][1] >= 0 && SH[k][1] <= 2)) throw bad('arena.impact.shake.' + k, SH[k], 'must be [px 0 to 8, seconds 0 to 2]');
+    n(IM.flash, 'arena.impact.flash', 0, 1); hexOf(IM.white, 'arena.impact.white');
+    if (L.trails === undefined) throw bad('arena.trails', L.trails, 'must be given with arena.impact');
   }
 }
 
@@ -527,7 +570,8 @@ function _checkArena(game, battle, battlePath, backdrops, backdropsPath) {
     // addendum B: Rowan's speed rating (feet), which sets each foe's pace; the least distance between the two bodies
     if (H.feet !== undefined) num(H.feet, battlePath, 'arena.hero.feet', Number.MIN_VALUE, Infinity, 'must be a speed in feet, more than 0');
     // Rowan's own fight frames (addendum C): ready, walk, wind-up, slash, hurt, drink
-    if (H.frames !== undefined) frameSet(H.frames, 'arena.hero.frames', ['stand', 'walk', 'wind', 'strike', 'hurt', 'drink'], ['roll']);
+    // fight redesign step 1 (15 Dec): raise, chop and back (a critical), over (a natural 1), stumble (after it, or a swing at the air)
+    if (H.frames !== undefined) frameSet(H.frames, 'arena.hero.frames', ['stand', 'walk', 'wind', 'strike', 'hurt', 'drink'], ['roll', 'raise', 'chop', 'back', 'over', 'stumble']);
     // his frames by weapon kind (10 Dec): kinds {kind: sheet}, weapons {item id: a kind of kinds}
     if (H.frames !== undefined && (H.frames.kinds !== undefined || H.frames.weapons !== undefined)) {
       const KD = obj(H.frames.kinds, battlePath, 'arena.hero.frames.kinds'), WP = obj(H.frames.weapons, battlePath, 'arena.hero.frames.weapons');
@@ -544,6 +588,15 @@ function _checkArena(game, battle, battlePath, backdrops, backdropsPath) {
     // the roll's hold (addendum D): seconds, at least HOLD's 0.32 and at most 3
     if (A.hold !== undefined) num(A.hold, battlePath, 'arena.hold', 0.32, 6, 'must be a number of seconds from 0.32 to 6');   // 6: the dice tray's freeze (10 Dec)
     if (A.settle !== undefined) num(A.settle, battlePath, 'arena.settle', 0, 6, 'must be a number of seconds from 0 to 6');   // after a hit: the damage dice (10 Dec)
+    // fight redesign step 1 (15 Dec): a hit's longer hold for its damage dice {first, next} and the hit-stop {base, per, most, crit}, seconds
+    if (A.dice_hold !== undefined) {
+      const DH = obj(A.dice_hold, battlePath, 'arena.dice_hold');
+      for (const k of ['first', 'next']) num(DH[k], battlePath, 'arena.dice_hold.' + k, 0, 3, 'must be a number of seconds from 0 to 3');
+    }
+    if (A.hitstop !== undefined) {
+      const HS = obj(A.hitstop, battlePath, 'arena.hitstop');
+      for (const k of ['base', 'per', 'most', 'crit']) num(HS[k], battlePath, 'arena.hitstop.' + k, 0, 1, 'must be a number of seconds from 0 to 1');
+    }
     if (A.space !== undefined && (num(A.space, battlePath, 'arena.space', 12, Infinity, 'must be a number of pixels, at least 12') >= heroReach)) {
       throw bad(battlePath, 'arena.space', A.space, `must be less than the hero's reach (${heroReach}), so the hero can reach a foe that has come up to him`);
     }
