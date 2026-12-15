@@ -528,7 +528,7 @@
   "crit": "Critical!",
   "controls_help": {
    "pages": [
-    "Get close to your opponent, attack with [A], or use [B] for more actions. Press [Y] to roll out of reach when your opponent strikes."
+    "Get close to your opponent, attack with [A], or use [B] for more actions. Press [Y] to hop back out of reach. Strike while your opponent recovers, not while it is on guard; keep your back off the wall."
    ],
    "help": null
   },
@@ -540,6 +540,7 @@
   "items": "Items",
   "heals": "Heals {heal}",
   "needs": "needs {n}+",
+  "edge": {"note": "fight step 2 (15 Dec): why a roll has advantage (two d20s, the higher) or disadvantage (the lower); why.hero when Rowan strikes, why.foe when the foe does", "adv": "Advantage: {why}", "dis": "Disadvantage: {why}", "why": {"hero": {"recovering": "it is recovering", "cornered": "it is against the wall", "guard": "it is on guard"}, "foe": {"recovering": "{hero} is recovering", "cornered": "{hero} is against the wall", "hopping": "{hero} is hopping back", "tip": "only just in reach"}}},
   "tray": {
    "hit": "HIT",
    "miss": "MISS",

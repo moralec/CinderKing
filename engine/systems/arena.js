@@ -74,6 +74,8 @@ export function createArena(engine) {
   let word = null;        // addendum D: the big word: {str, ink, left, n, g, k, hs: [handles]}
   let jolt = 0;           // addendum D: steps left of a critical's shake
   let jx = 0, jy = 0;     // addendum D: the shake's offset now, screen pixels
+  let cam = 0;            // fight step 2: the camera's left edge in the room, room pixels (a room wider than the screen scrolls)
+  let edgeNote = null;    // fight step 2: the advantage or disadvantage line over the fight: {hs: [handles], left}
   let quick = false;      // winNow (a test set-up) ended the fight: no reward show
   let prize = [];         // addendum D: the win's reward lines over Rowan: [{h, x, y}] handles with their places
   // fight redesign step 1 (the author, 15 Dec: "go with your recommendations and go ahead and generate all visuals"; mock-up
@@ -97,7 +99,11 @@ export function createArena(engine) {
   // Where the room is on the screen (design action-battle, addendum A): its top left at layouts.arena.at, drawn at
   // layouts.arena.zoom screen pixels a room pixel; left out, the screen's (0, 0) and 1, as before.
   const AT = L.at || [0, 0], ZOOM = L.zoom || 1, PIC = L.picture_at || AT;
-  const sx = (x) => AT[0] + jx + x * ZOOM, sy = (y) => AT[1] + jy + y * ZOOM;
+  const sx = (x) => AT[0] + jx + (x - cam) * ZOOM, sy = (y) => AT[1] + jy + y * ZOOM;
+  // fight step 2 (the author, 15 Dec: "Let's do five"): the screen shows `view` room pixels of a wider room; the camera follows the
+  // middle of the two, held inside the room, easing a sixth of the way a step
+  const VIEW = () => (a.room.view || engine.config.SCREEN.W / ZOOM);
+  const camWant = () => Math.max(0, Math.min(a.room.w - VIEW(), (a.hero.x + a.foe.x) / 2 - VIEW() / 2));
   const FS = (engine.config && engine.config.FONT && engine.config.FONT.size) || 8;   // the font's letter, screen pixels
   // addendum D: a sound by its moment (layouts.arena.sounds names the audio.json sound); none when the game names none
   const play = (moment) => { const id = L.sounds && L.sounds[moment]; if (id && engine.audio) engine.audio.sound(id); };
@@ -111,7 +117,7 @@ export function createArena(engine) {
   // a body's centre is its (x, y) in the room; its sprite is drawn with its feet on the screen spot of the body's foot
   // a picture's left edge kept inside the room as drawn (play notes 9 Dec #5: a foe pushed to the wall hung half off the screen);
   // the body stays where the rules put it
-  const inRoom = (left, width) => Math.max(AT[0], Math.min(AT[0] + a.room.w * ZOOM - width, left));
+  const inRoom = (left, width) => Math.max(AT[0] - cam * ZOOM, Math.min(AT[0] + (a.room.w - cam) * ZOOM - width, left));
   function heroAt() {
     const [s, w, feet] = heroLook();
     return [Math.round(inRoom(sx(a.hero.x + off.hero[0]) - w * s / 2, w * s)), Math.round(sy(a.hero.y + off.hero[1] + BODY / 2) - feet * s)];
@@ -166,7 +172,12 @@ export function createArena(engine) {
     opening = curtain;
     const layer = L.layer;
     await engine.screen.loadImage(built.picture, built.picture);
+    cam = camWant();
     h.picture = engine.draw.image(layer, built.picture, PIC[0], PIC[1]);
+    // a room wider than the screen (fight step 2): the picture again to its right, mirrored every other time, so its edges meet
+    h.wide = [];
+    for (let i = 1; i * engine.config.SCREEN.W < a.room.w * ZOOM; i++) h.wide.push(engine.draw.image(layer, built.picture, PIC[0] + i * engine.config.SCREEN.W, PIC[1], { flip: i % 2 === 1 }));
+    placePicture();
     // Rowan: his fight frames, standing ready and facing the foe (addendum C); else in his outfit's sheet, standing towards the foe
     if (heroFrames) {
       await engine.screen.loadSheet(heroFrames.sheet, heroFrames.sheet, heroFrames.size[0], heroFrames.size[1]);
@@ -524,10 +535,11 @@ export function createArena(engine) {
   function told(e, now) {
     if (e.kind === 'roll') {
       lastRoll = e;
+      if (e.edge) showEdge(e);
       // fight redesign step 1: the look of his blow, named now (core/blow.js) and shown when it lands, as the hold ends
       if (e.by === 'hero') blow = { ...blowOf(e, needOf(a.foe.ac, a.hero.attack), L.blows), landed: false };
       else if (blow && blow.landed) blow = null;
-      log.push(`${e.by} d20 ${e.d20} ${e.crit ? 'crit' : e.hit ? 'hit' : 'miss'}${e.hit ? ' ' + e.dmg : ''}`);
+      log.push(`${e.by} d20 ${e.d20s ? e.d20s.join('/') + ' ' + e.edge + ' ' : ''}${e.d20} ${e.crit ? 'crit' : e.hit ? 'hit' : 'miss'}${e.hit ? ' ' + e.dmg : ''}`);
       const on = e.by === 'hero' ? a.foe : a.hero, said = e.crit ? T.crit : e.hit ? T.hit : T.miss;
       play('dice');
       if (e.by === 'foe') play('foe');
@@ -783,6 +795,26 @@ export function createArena(engine) {
    *  critical also shakes the screen (layouts.arena.shake). */
 
   /** The screen as the state is: positions, frames, blinks, the tell, the tints, the die and the floating numbers. */
+  /** The picture (and its copies in a wide room) where the camera and the shake put it. */
+  function placePicture() {
+    if (!h.picture) return;
+    const x0 = PIC[0] - Math.round(cam * ZOOM) + (L.shake ? jx : 0), y0 = PIC[1] + (L.shake ? jy : 0);
+    h.picture.move(x0, y0);
+    (h.wide || []).forEach((p, i) => p.move(x0 + (i + 1) * engine.config.SCREEN.W, y0));
+  }
+
+  /** The line saying why a roll has advantage or disadvantage (fight step 2): texts battle.edge, over the fight, on a dark strip. */
+  function showEdge(e) {
+    const E = T.edge;
+    if (!E || !E[e.edge] || !E.why || !E.why[e.by] || !E.why[e.by][e.why]) return;
+    if (edgeNote) edgeNote.hs.forEach((q) => q.destroy());
+    const str = E[e.edge].replace('{why}', E.why[e.by][e.why].replace('{hero}', cast.hero.name)), W = engine.config.SCREEN.W;
+    const w = [...str].length * FS, y = (L.edge && L.edge.y) || 58, x = Math.round((W - w) / 2);
+    const back = engine.draw.rect(L.layer, x - 4, y - 3, w + 8, FS + 6, 0x000000, 0.65);
+    const t = engine.text.write(L.layer, x, y, str, { ink: L.inks[e.edge === 'adv' ? 'heal' : 'dmg_hero'] });
+    edgeNote = { hs: [back, t], left: ticks((L.edge && L.edge.life) || 1.6) };
+  }
+
   function draw() {
     const H = a.hero, F = a.foe;
     // the freeze (tray.freeze; the author, 10 Dec: "the play should freeze and you see what happens and then unfreezes"): while a
@@ -810,7 +842,10 @@ export function createArena(engine) {
     if (a.over) jolt = 0;
     jx = jolt > 0 ? (jolt % 2 ? 1 : -1) * joltPx : 0;
     jy = jolt > 0 && jolt % 4 < 2 ? 1 : 0;
-    if (L.shake) h.picture.move(PIC[0] + jx, PIC[1] + jy);
+    // the camera (fight step 2) eases after the middle of the two; frozen with the fight
+    if (!still) cam += (camWant() - cam) / 6;
+    placePicture();
+    if (edgeNote && !still && --edgeNote.left <= 0) { edgeNote.hs.forEach((q) => q.destroy()); edgeNote = null; }
     // the lunges: forward and back on a half sine, one step a draw; the foe's picture also rises on its arc (a leap; below 0 it
     // dips, a dive), and shows its recoil frames for RECOIL steps once it is back (addendum C)
     if (recoil > 0) recoil--;
@@ -1278,6 +1313,9 @@ export function createArena(engine) {
     if (!a) return;
     closeMenu();
     for (const k of Object.keys(h)) if (h[k] && typeof h[k].destroy === 'function') h[k].destroy();
+    for (const p of h.wide || []) p.destroy();
+    if (edgeNote) { edgeNote.hs.forEach((q) => q.destroy()); edgeNote = null; }
+    cam = 0;
     for (const b of h.trayBoxes || []) b.destroy();
     if (die) { die.face.destroy(); die.label.destroy(); die = null; }
     clearRoll(); clearTray(); clearWord(); jolt = 0; jx = 0; jy = 0;

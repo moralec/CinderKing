@@ -5,6 +5,8 @@
 //   step   the same, and walks back during every "!";
 //   mash   A every step, no walking, no withholding (a player who holds A down, as tests/chapter1-play.mjs t.A(120));
 //   mash9  A every 9 steps, no walking (engine audit C1, 13 Dec).
+//   fence  the careful player of fight step 2 (15 Dec): no swing at a foe on guard; strikes into its wind-up or recovery; hops back
+//          from a slow foe's wind-up.
 // Gear (--gear): the kit a player really has in Chapter 1 at that level, from the story's gives (cinderking/data/story): the
 // Prologue's chest (his father's rapier, leather jerkin and shield) from level 1; the Catacombs vaults' studded leather from
 // level 3 (cat-loot-vaults). The shop (fenn-store) sells no better weapon or armour. Without --gear he is unarmed, unarmoured.
@@ -52,6 +54,15 @@ function fight(id, bot, seed, lvl, boss, gear) {
     const h = a.hero, f = a.foe, ex = f.x - h.x, ey = f.y - h.y, d = Math.hypot(ex, ey), k = {};
     if (bot === 'mash') { go({ a: true }); continue; }
     if (bot === 'mash9') { go(i % 9 === 0 ? { a: true } : {}); continue; }
+    // fence (fight step 2): the careful player of the fencing mock-up: never swings at a foe on guard; strikes into its wind-up,
+    // recovery or approach; hops back (Y) from a slow foe's wind-up; steps in again while it recovers, else waits out of reach
+    if (bot === 'fence') {
+      const R2 = R + a.hero.moves.overreach, slow = f.moves.tell >= 0.45, guard = f.state === 'hover' || f.state === 'out';
+      if (slow && f.state === 'tell' && d <= R2 + 8 && f.left < 16 && (h.state === 'free' || h.state === 'recover')) k.y = true;
+      else if (d <= R2 - 1 && h.round === 0 && !guard && !(slow && f.state === 'tell' && f.left < 12)) k.a = true;
+      else if (slow ? (f.state === 'recover' && d > a.space + 2) : (!guard && d > R2 - 2)) k.dx = Math.sign(ex);
+      go(k); continue;
+    }
     const tell = f.state === 'tell';
     if (bot === 'step' && tell && d <= R + 2) k.dx = -Math.sign(ex) || -1;
     else if (bot === 'roll' && tell && d <= R + 12 && h.state === 'free' && f.left <= roll + 2) k.y = true;
@@ -67,7 +78,7 @@ function fight(id, bot, seed, lvl, boss, gear) {
 const rate = (id, bot, lvl, boss, gear) => { let w = 0; for (let s = 1; s <= N; s++) w += fight(id, bot, s * 7919, lvl, boss, gear) ? 1 : 0; return Math.round(100 * w / N); };
 
 if (has('--table')) {
-  const BOTS = ['stand', 'step', 'mash', 'mash9'], LEVELS = (arg('--levels', '1,2,3,4')).split(',').map(Number);
+  const BOTS = ['fence', 'stand', 'mash', 'mash9'], LEVELS = (arg('--levels', '1,2,3,4')).split(',').map(Number);
   const out = [`# Arena win rates (${N} fights a cell)`, '',
     `Made by tools/arena/sim.mjs --table on ${new Date().toISOString().slice(0, 10)}, engine at \`${ENG}\`. Rowan at full HP, no draughts;`,
     'each cell is stand / step / mash / mash9 in % won. "no gear": unarmed and unarmoured; "gear": the Chapter 1 kit at that level',

@@ -311,7 +311,7 @@ export default function (suite, { data: D }) {
     const homeAt = t.v2 ? resolveV2(D, D.game.start.home) : null;
     const s0 = await t.state(), n0 = await bagCount(t);
     t.must(await hook(t, `actions.forceBattle(${JSON.stringify(strong.id)})`), 'set-up: forceBattle returned false'); await sleep(100);
-    for (let i = 0; i < 80 && (await t.state()).battle; i++) await t.A(40);
+    for (let i = 0; i < 400 && (await t.state()).battle; i++) await t.A(40);   // fight step 2 (15 Dec): a wider room and slower feet, the foe takes longer to come
     const res = (await t.state()).result; t.must(lostRe.test(res), `set-up: the fight with ${strong.name} ended with ${res}`);
     const told = [], unfit = [];
     for (let i = 0; i < 40; i++) { const st = await t.state(); if (!st.dialogue) { if (st.idle) break; await sleep(40); continue; } told.push(t.v2 ? await t.ev(`T.layerText('box')`) : st.page); unfit.push(...(await layout(t, `defeat page ${i + 1}`))); await t.A(60); }
@@ -340,7 +340,7 @@ export default function (suite, { data: D }) {
     const outcomes = (D.defeat && D.defeat.outcomes) || [null], bad = [];
     const lose = async (map, o) => { await t.ev(`T.go(${JSON.stringify(map)})`); await setup(t, 'a.addGold(100)'); if (o) await t.ev(`TA.forceDefeat(${JSON.stringify(o)})`);
       t.must(await hook(t, `actions.forceBattle(${JSON.stringify(strong.id)})`), 'set-up: forceBattle returned false'); await sleep(80);
-      for (let i = 0; i < 80 && (await t.state()).battle; i++) await t.A(40);
+      for (let i = 0; i < 400 && (await t.state()).battle; i++) await t.A(40);
       t.must(lostRe.test((await t.state()).result), `set-up: the fight with ${strong.name} was not lost`);
       const told = await readTold(t); await t.ev('T.idle()'); await sleep(500); await t.ev('TA.setHp(T.hero().maxHp)'); return { told, st: await t.state() }; };
     for (const z of far) for (const o of outcomes) { const r = await lose(zones.find((x) => x.id === z.id).map, o), w = `${z.name}${o ? ', outcome ' + o : ''}`;
@@ -531,7 +531,7 @@ export default function (suite, { data: D }) {
     const shape = (l) => l.replace(/\d+/g, '#'), mine = new Set(log.filter((l) => /^(you|your)\b/i.test(l) || l.startsWith(who)).map(shape)), theirs = new Set(log.filter((l) => l.toLowerCase().includes(foe.name.toLowerCase().split(' ').pop()) && !(/^(you|your)\b/i.test(l) || l.startsWith(who))).map(shape));
     // the three endings
     const ends = {};
-    t.must(await hook(t, `actions.forceBattle(${JSON.stringify(weak.id)})`), 'set-up: forceBattle returned false'); for (let i = 0; i < 80 && (await t.state()).battle; i++) await t.A(40);
+    t.must(await hook(t, `actions.forceBattle(${JSON.stringify(weak.id)})`), 'set-up: forceBattle returned false'); for (let i = 0; i < 400 && (await t.state()).battle; i++) await t.A(40);
     ends.win = await t.ev('window.__game.battle.log.slice(-1)[0]'); await t.readAll(); await setup(t, 'T.shut()'); await t.ev('T.idle()');
     for (let i = 0; i < 30 && !ends.flee; i++) { await t.ev('TA.setHp(T.hero().maxHp)'); await hook(t, `actions.forceBattle(${JSON.stringify(weak.id)})`); await sleep(60); await cmd(t, 'Run', KEY.B); await t.readAll();
       if ((await t.state()).result === 'fled') ends.flee = await t.ev('window.__game.battle.log.slice(-1)[0]'); await setup(t, 'T.shut()'); await t.ev('T.idle()'); }

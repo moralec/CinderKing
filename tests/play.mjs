@@ -163,13 +163,14 @@ export async function playPrologue(t, D, { wait, shared, args = {}, out }) {
       // the arena (game.json "battle": "arena", restored 9 Dec): walk at the foe and strike when it is in reach, as a player does, through
       // the hook's steps (actions.arenaStep). The arena's positions are pixels (battle.json arena.hero.reach); its first fight opens
       // the (i) help, a box closed with A. In the arena window.__game.mode can still read "walk": battle.active says the fight is on
-      const reach = (((D.battle || {}).arena || {}).hero || {}).reach || 34;   // addendum G: from the stats when not written (5 ft = 34 px)
+      // addendum G: from the stats when not written: 5 ft x battle.json arena.from_stats.px_ft (6.8, 34 px, before fight step 2's 9.4)
+      const AR = (D.battle || {}).arena || {}, reach = (AR.hero || {}).reach || Math.round(5 * ((AR.from_stats || {}).px_ft || 6.8));
       if (await t.ev('T.until(() => !!(window.__game.battle || {}).arena || !window.__game.battle.active, 1500)') && (await t.ev('!!(window.__game.battle || {}).arena'))) {
         for (let i = 0; i < 900 && (await t.ev('window.__game.battle.active')); i++) {
           const r = await t.ev(`(() => { const G = window.__game, v = G.battle.arena; if (!v || v.over) return 'over';
             const ex = v.foe.x - v.hero.x, ey = v.foe.y - v.hero.y, near = Math.abs(ex) <= ${reach} - 4 && Math.abs(ey) <= 8;
             const dx = Math.abs(ex) > ${reach} - 8 ? Math.sign(ex) : 0, dy = Math.abs(ey) > 4 ? Math.sign(ey) : 0;
-            try { const o = G.actions.arenaStep(near ? 3 : 2, near ? { a: v.foe.state !== 'recover' } : { dx, dy }); return o.ok ? 'ok' : o.why; } catch (e) { return String(e.message || e); } })()`);
+            try { const o = G.actions.arenaStep(near ? 3 : 2, near ? { a: v.foe.state !== 'hover' && v.foe.state !== 'out' } : { dx, dy }); return o.ok ? 'ok' : o.why; } catch (e) { return String(e.message || e); } })()`);
           if (r === 'over') break;
           if (r !== 'ok') { if (await t.ev('!!window.__game.dialogueOpen')) await t.A(150); else await sleep(100); } }
         for (let i = 0; i < 60 && (await t.ev('window.__game.battle.active || !!window.__game.dialogueOpen')); i++) await t.A(150);

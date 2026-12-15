@@ -209,11 +209,14 @@ export function turnAttacks(monster, isRanged) {
  * @param {{int: (n: number) => number, roll: (d: string) => number}} dice
  * @returns {{d20: number, hit: boolean, crit: boolean, dmg: number, faces: {sides: number, value: number}[], plus: number}}
  */
-export function strike(attacker, defender, dice) {
+export function strike(attacker, defender, dice, edge) {
   if (!Number.isFinite(attacker.bonus)) throw new Error('bad attack bonus: ' + JSON.stringify(attacker.bonus));
   if (typeof attacker.damage !== 'string') throw new Error('bad attack damage: ' + JSON.stringify(attacker.damage));
   if (!Number.isFinite(defender.ac)) throw new Error('bad ac: ' + JSON.stringify(defender.ac));
-  var d20 = dice.int(20) + 1;
+  var d20 = dice.int(20) + 1, d20s;
+  // advantage ('adv') or disadvantage ('dis') (fight step 2, the SRD): a second d20, the higher or the lower kept; left out, one
+  if (edge === 'adv' || edge === 'dis') { var b = dice.int(20) + 1; d20s = [d20, b]; d20 = edge === 'adv' ? Math.max(d20, b) : Math.min(d20, b); }
+  else if (edge) throw new Error('bad edge: ' + JSON.stringify(edge));
   var r = checkHit(d20, attacker.bonus, defender.ac);
   var dmg = 0;
   // the damage rolls as they are made, for the dice tray (10/12 review note 6): each dice string asked for and what it gave. The
@@ -236,7 +239,9 @@ export function strike(attacker, defender, dice) {
   // the defender's traits (engine audit C3): x2, x0.5 (rounded down) or x0 by the attack's type; the tray's total shows the result
   var mult = damageFactor(defender, attacker.type, attacker.magical);
   if (dmg > 0 && mult !== 1) dmg = Math.floor(dmg * mult);
-  return { d20: d20, hit: r.hit, crit: r.crit, dmg: dmg, faces: faces(rolls), plus: plusOf(attacker.damage), mult: mult };
+  var out = { d20: d20, hit: r.hit, crit: r.crit, dmg: dmg, faces: faces(rolls), plus: plusOf(attacker.damage), mult: mult };
+  if (d20s) out.d20s = d20s;
+  return out;
 }
 
 /**
