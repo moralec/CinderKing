@@ -133,6 +133,7 @@ design says, and the runner lays out what they need).
 | `r118-tests-from-engine.mjs` | node | the review tests and engine/test/fixtures | engine audit H6a: no review test names a plans/ card or the old game/ folder; every fixture a test names is in engine/test/fixtures/<card>/, and the fixtures name no plans/ path; in-page imports go from the server's root; the battle stand-in has an fx. |
 | `r119-test-runner.mjs` | engine | engine/test/run.mjs and this README | engine audit H6b: the runner runs each test where it works (r63 in place, r8 in the laid copy), prints result, kind and time, writes --json, fails on a word that matches nothing; every r*.mjs has a row here. Runs in place (`// runs: repo`). |
 | `r120-suite-no-ghosts.mjs` | engine | tests/v2-status.json, tests/run.mjs, engine/dev | engine audit H7: the old game's eleven side quests are gone from the suite's status list (cellar-rats stays), its counts are its entries', engine/dev holds only shots, the suite records each result's ms. Runs in place (`// runs: repo`). |
+| `r121-main-wiring-only.mjs` | engine | main.js, systems/handlers.js, platform.js | engine audit H8a: main.js holds no command table and reads neither the handheld nor #boot; systems/handlers.js has the commands; platform.js's Quit appears on the handheld only, once, a gap taller; the start gate lets the game go with no #boot. |
 
 The helpers `_lib.mjs`, `_browser.mjs` (the cards' own test page), `_game.mjs` (the real game on CinderKing's data) and `_battle.mjs`
 (the battle stand-ins on the real data) are not tests.

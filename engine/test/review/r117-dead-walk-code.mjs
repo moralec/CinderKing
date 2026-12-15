@@ -14,7 +14,7 @@ const table = /up: \[0, -1\]|up: 'down', down: 'up'|\{ left: -1, right: 1, up: 0
 for (const f of files) T.must(!table.test(src(f)), `${f} keeps no direction table of its own`);
 T.must(!/\bpose\b/.test(src('systems/actors.js').replace(/\/\/.*$/gm, '')), 'actors.js carries no pose');
 T.must(!/\bpose\b/.test(src('systems/people.js').replace(/\/\/.*$/gm, '').replace(/\/\*[\s\S]*?\*\//g, '')), 'people.js carries no pose');
-T.must(!/pose: p\.pose/.test(src('core/story.js')) && !/step\.pose/.test(src('main.js')), 'story.js and main.js carry no pose');
+T.must(!/pose: p\.pose/.test(src('core/story.js')) && !/step\.pose/.test(src('systems/handlers.js')), 'story.js and the place command (systems/handlers.js) carry no pose');
 const schema = JSON.parse(src('core/schema.json'));
 T.must(!JSON.stringify(schema).includes('"may":["facing","pose"]'), 'the schema\'s place step has no pose');
 T.must(!/oldOutfit/.test(src('systems/actors.js')), 'setOutfit keeps no oldOutfit');

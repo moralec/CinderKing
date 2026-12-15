@@ -962,6 +962,14 @@ Review tests are numbered from r60 up, in round order. Use the next free number.
       trigger kinds (~378), tiled.js object kinds (~99-146), main.js pages (~209-222) read from schema.json, with a test that the
       handler keys equal schema.commands. content.js's ~370 lines of arena layout checks (~229-598) into a table in schema.json if
       it stays simple; otherwise leave and say so.
+      *H8a done 15 Dec (the H8a commit after ebf84ce): the moves.* buildHandlers (the script commands, 170 lines) is
+      systems/handlers.js, unchanged, with its eight imports; bootStage, startGate and the handheld's Quit (installQuit, which
+      grows layouts.menu by one gap) are platform.js; main.js 545 → 326 lines, no handler table, no __powerboat, no #boot.
+      tests/lift.mjs imports buildHandlers from systems/handlers.js; r117's pose check now reads handlers.js (main.js no longer
+      holds the place command). Review test r121 **failed on the old code** (5 checks), **passes**; all 119 review tests pass
+      with engine/test/run.mjs; shots identical but the known noise; suite ui+story+balance+engine+data 35 pass.
+      *Open: H8b (EFFECTS, trigger kinds, tiled object kinds and main.js's pages from schema.json, the handler-keys test; the
+      arena layout checks).*
 - [ ] **H9 systems/arena.js in parts** (1085 lines): the B menu and bar (~293-415) to arena-menu.js; the dice tray (~755-852) to
       arena-tray.js; the intro and win show (~267-287, ~959-1006) with C9's tween to arena-show.js. The roll displays this game
       does not use (small die ~530/545-547/711-722, roll in full ~855-909, float ~501-504, slash bar ~606-611) behind one

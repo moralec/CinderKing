@@ -29,7 +29,7 @@
 //                         data/story/C1.json served over the game folder's own: the later chapter does not leak into the Prologue
 //   lift.chapters.data    the data checker passes on the tree, and names the row for each of four breaks of a pack's `begins`
 //   lift.schema.engine    the schema file and the engine agree (design docs/designs/schema-check/DESIGN.md, D10): every command is a
-//                         handler of main.js buildHandlers or the runner's own, every handler a command; each trigger kind, map object
+//                         handler of systems/handlers.js buildHandlers or the runner's own, every handler a command; each trigger kind, map object
 //                         kind, page and condition form the file lists is one the engine takes (probes). Node only.
 //   lift.schema.clean     the schema check at load (same design, D3): CinderKing (served over the engine) and the sample game (built)
 //                         boot with window.__game.warnings empty and no schema line on the console; a faulty pack served over
@@ -584,7 +584,7 @@ export default function (suite, ctx) {
     const ENGINE = ctx.dir;
     const imp = (f) => import(pathToFileURL(path.join(ENGINE, f)).href);
     const S = JSON.parse(fs.readFileSync(path.join(ENGINE, 'core', 'schema.json'), 'utf8'));
-    const { buildHandlers } = await imp('main.js');
+    const { buildHandlers } = await imp('systems/handlers.js');
     const { triggersFor } = await imp('core/story.js');
     const { parseMap } = await imp('core/tiled.js');
     const { parse } = await imp('core/cond.js');
