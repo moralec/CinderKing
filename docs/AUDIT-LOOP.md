@@ -996,9 +996,23 @@ Review tests are numbered from r60 up, in round order. Use the next free number.
 
 ## Round Z: the end
 
-- [ ] **Z1 Everything together.** The whole fast suite; `--bundle` once; chapter1-play end to end; the probe and screenshots
+- [x] **Z1 Everything together.** The whole fast suite; `--bundle` once; chapter1-play end to end; the probe and screenshots
       against round 0.2; `npm run ship` in cinderking and the shipped folder's file list and size against the baseline; boot the
       shipped build headless. Save in logs/audit/final/.
+      *Done 15 Dec at 877b96f, in logs/audit/final/ (z1-run.txt has the load at each step: 3.6-10, a fight subagent worked in
+      its own worktree meanwhile, so the times are if anything pessimistic).* **Fast suite:** 72 pass, 0 fail, 35 waiting (was 46),
+      33 retired, 1198 s (baseline 72 / 0 / 46 / 33, 1236 s). **--bundle:** 72 pass, 0 fail, 1190 s. **Ship** (`npm run ship` in
+      cinderking): 373 files (baseline 379), 12.4 MB (13), bundle 266 KB (492); ship-files.txt has the list; r13 (boots the
+      shipped folder from a plain server to the title and New game), r60-r63: 5 pass. **Shots:** identical but fight-tray
+      16008 px and start-menu 72 px, the known noise. **Probe** (probe.json): (i) dev 137 requests / **2810 ms** to the title
+      (4878), ship 66 / **1446 ms** (3626); (ii) Brindlemere update 0.15 / step **0.34** / worst 1 ms (0.18 / 1.58 / 3.4),
+      Catacombs 0.08 / 0.29 / 0.9 (0.10 / 1.09 / 1.7); (iii) the refresh after a talk in the Catacombs **0.5 ms** (184.1; the
+      overlay 47.4 ms then, 0 now); (iv) heap rise **19.9 / 16.7 KB** a frame walking (418 / 417), Graphics commands **32 / 38**
+      a frame (266 / 272). **chapter1-play** (26 min): steps 1-28 pass (baseline stopped at 24, the acolytes); it stops at **step
+      29, the Gate Warden**: the keys-only player, at level 3 (xp 2222-2484, L4 at 2700), lost to the Warden three times (17 gp,
+      88 gp, half strength) and the fourth fight was still going after 400 presses. Not an engine fault as far as the log shows
+      (the fights end, the defeats play); it is the author's difficulty (memory: grind before going down): the play script
+      should grind to level 4 before the Warden, as it does to level 3 before the crypt. Not changed here: for the author.
 - [ ] **Z2 The report page.** One page for the author: what changed per finding (with the audit page's numbering), the tests
       added, fail-then-pass for each, the suite before/after, the probe numbers (startup at 100 ms latency, frame cost walking,
       the hitch after a talk), the balance table before/after with the bosses, and what still waits (C6b, F12b, the handheld
