@@ -2352,6 +2352,24 @@
      "alpha": 1,
      "edge": "#ffc030",
      "core": "#fffbe8"
+    },
+    "foe_hit": {
+     "w": 1.0,
+     "alpha": 0.95,
+     "edge": "#ff7a5a",
+     "core": "#ffffff"
+    },
+    "foe_heavy": {
+     "w": 1.4,
+     "alpha": 1,
+     "edge": "#ff5a3c",
+     "core": "#fffaeb"
+    },
+    "foe_miss": {
+     "w": 0.65,
+     "alpha": 0.55,
+     "edge": "#c89696",
+     "core": "#f0e1e1"
     }
    }
   },

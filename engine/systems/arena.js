@@ -77,6 +77,11 @@ export function createArena(engine) {
   let cam = 0;            // fight step 2: the camera's left edge in the room, room pixels (a room wider than the screen scrolls)
   let foeTurnOn = false;   // frame review: a foe's roll already made this turn (its next blow swings anew)
   let foeStill = false, foeWas = null;   // fight step 2: the foe has not moved for a few steps (its stance shows)
+  // fight step 2, the sequences (the author, 15 Dec: "polish each mini sequence"; "This is approved ... wire them to the game"):
+  // frames.seq names a few poses with how long each shows, one list per moment of the fight; foeSeq the one playing {name, t0, tc}
+  // (t0 its start on the frames' clock, tc a strike's contact); foeOverride a moment an event starts (a feint, a blow on its guard),
+  // played through once; foeStrike the strike its lunge shows ('hit', 'miss', 'again'); foeDir +1 backing off, -1 closing in
+  let foeSeq = null, foeOverride = null, foeStrike = 'hit', foeDir = 0;
   let openMark = null;   // fight step 2: the gold mark over a recovering foe: {parts, x0, y0}
   let edgeNote = null;    // fight step 2: the advantage or disadvantage line over the fight: {hs: [handles], left}
   let quick = false;      // winNow (a test set-up) ended the fight: no reward show
@@ -166,6 +171,7 @@ export function createArena(engine) {
     units = 0; latch.clear(); manual = false; die = null; floats = []; drops = []; drinking = false; moved = 0; last = { x: a.hero.x, y: a.hero.y };
     dice = spec.dice; pending = {}; menu = null; helping = false;
     lunge = {}; off = { hero: [0, 0], foe: [0, 0] }; shown = { hero: a.hero.hp, foe: a.foe.hp }; bars = {}; flash = {};
+    foeSeq = null; foeOverride = null; foeStrike = 'hit'; foeDir = 0;
     roll = null; tray = null; word = null; jolt = 0; anim = 0; jx = 0; jy = 0; quick = false; prize = [];
     heroKind = built.heroKind || 'blade'; blow = null; moveNow = null; trails = []; sparks = []; shove = null; nudge = null; shoveOff = 0;
     impact = null; hitWho = null; heroFrameNow = null; joltPx = L.shake ? L.shake.px : 0;
@@ -571,8 +577,13 @@ export function createArena(engine) {
       // the foe's strike: its picture slides to Rowan and back while the die tumbles (addendum B)
       if (e.by === 'foe' && L.lunge) {
         const d = Math.sqrt((a.hero.x - a.foe.x) ** 2 + (a.hero.y - a.foe.y) ** 2) || 1;
+        if (lunge.foe && !lunge.foe.struck) { lunge.foe.struck = true; foeBlow(lunge.foe); }
+        // its last blow's arc goes as the next roll starts (the hold freezes the screen, and a frozen arc would hang through it)
+        for (const t of trails) if (t.who === 'foe') { t.hs.forEach(polyOff); t.gone = true; }
+        trails = trails.filter((t) => !t.gone);
         // frame review (15 Dec): a turn's second blow raises its weapon again first (again: its wind-up frames over the first half of the run-up to the freeze)
-        lunge.foe = { dx: (a.hero.x - a.foe.x) / d, dy: (a.hero.y - a.foe.y) / d, px: Math.max(L.lunge, d - a.space), i: 0, n: HOLD - SHOW, again: !!foeTurnOn };
+        lunge.foe = { dx: (a.hero.x - a.foe.x) / d, dy: (a.hero.y - a.foe.y) / d, px: Math.max(L.lunge, d - a.space), i: 0, n: HOLD - SHOW, again: !!foeTurnOn, hit: !!e.hit, crit: !!e.crit };
+        foeStrike = foeTurnOn ? 'again' : e.hit ? 'hit' : 'miss'; foeSeq = null;
         foeTurnOn = true;
       }
       if (e.by === 'hero') foeTurnOn = false;
@@ -613,8 +624,11 @@ export function createArena(engine) {
       else if (L.word) showWord(T.miss, 'miss');
       if (e.by === 'foe' && L.lunge) {
         const d = Math.sqrt((a.hero.x - a.foe.x) ** 2 + (a.hero.y - a.foe.y) ** 2) || 1;
-        lunge.foe = { dx: (a.hero.x - a.foe.x) / d, dy: (a.hero.y - a.foe.y) / d, px: L.lunge, i: 0, n: HOLD - SHOW };
+        lunge.foe = { dx: (a.hero.x - a.foe.x) / d, dy: (a.hero.y - a.foe.y) / d, px: L.lunge, i: 0, n: HOLD - SHOW, hit: false };
+        foeStrike = 'miss'; foeSeq = null;
       }
+    } else if (e.kind === 'feint') {
+      if (frames && frames.seq && frames.seq.feint) foeOverride = 'feint';
     } else if (e.kind === 'over') {
       if (e.result === 'lost') play('lose');
     } else if (e.kind === 'drink') {
@@ -678,12 +692,71 @@ export function createArena(engine) {
     return { x: x + (flip ? w - px : px) * sc, y: y + py * sc, s: sc, flip };
   }
   const rad = (P, deg) => (P.flip ? 180 - deg : deg) * Math.PI / 180;
+  /** The foe's trails' pivot (frames.trail.pivot, its shoulder in its cell facing right), mirrored with it. */
+  function foePivot() {
+    const [x, y] = foeAt(), s = fs(), [w] = foeSize, [px, py] = frames.trail.pivot, flip = foeFlip();
+    return { x: x + (flip ? w - px : px) * s, y: y + py * s, s, flip };
+  }
+  const foeTip = (deg) => { const P = foePivot(), r = frames.trail.r * P.s, q = rad(P, deg); return [P.x + Math.cos(q) * r, P.y + Math.sin(q) * r]; };
+  /** The moment of the fight the foe is in, by the rules' state (fight step 2's sequences); a moment it has no sequence for falls
+   *  back to the nearest it has: a strike to 'hit', a walk back to 'forward', the rest to 'stance'. */
+  function foeMoment(F) {
+    let m;
+    if (F.state === 'dead') m = 'fall';
+    else if (a.over === 'lost') m = 'taunt';
+    else if (lunge.foe || recoil > 0) m = foeStrike;
+    else if (foeOverride) m = foeOverride;
+    else if (F.blink > 0) m = 'hurt';
+    else if (F.state === 'tell') m = 'windup';
+    else if (F.state === 'recover') m = 'spent';
+    else if (F.state === 'out' && !foeStill) m = 'back';
+    else if (F.state === 'hover' || F.state === 'out' || F.state === 'guard' || (F.state === 'approach' && F.moves.advance === 'guard')) m = 'guard';
+    else m = foeStill ? 'stance' : foeDir > 0 ? 'back' : 'forward';
+    const S = frames.seq, near = { again: 'hit', miss: 'hit', back: 'forward', taunt: 'stance', blocked: 'guard' };
+    while (!S[m] && near[m]) m = near[m];
+    return S[m] ? m : 'stance';
+  }
+  /** The foe's frame now: its moment's poses by their times on the frames' clock (still in a freeze and a hit-stop); a loop goes
+   *  round, the rest hold their last pose; a strike's poses before contact are spread over its lunge's run-up to the freeze point
+   *  (so it is coming down as the dice roll), the rest timed from contact; an event's moment, played through, gives way. */
+  function seqFrame(F) {
+    const name = foeMoment(F), steps = frames.seq[name] || frames.seq.stance;
+    if (!foeSeq || foeSeq.name !== name) foeSeq = { name, t0: anim, tc: null };
+    const ms = (t) => (anim - t) * 1000 / 60, total = steps.reduce((n, st) => n + st[1], 0);
+    const at = (t, from) => { let i = from; while (i < steps.length - 1 && t >= steps[i][1]) { t -= steps[i][1]; i++; } return steps[i][0]; };
+    const c = frames.contact && frames.contact[name];
+    if (c !== undefined && (lunge.foe || recoil > 0)) {
+      const g = lunge.foe;
+      if (g && !g.struck) return steps[Math.min(c - 1, Math.floor(g.i / Math.max(1, foeFreezeAt(g)) * c))][0];
+      if (foeSeq.tc === null) foeSeq.tc = anim;
+      return at(ms(foeSeq.tc), c);
+    }
+    let t = ms(foeSeq.t0);
+    if (foeOverride === name && t >= total) { foeOverride = null; }
+    if ((frames.loop || []).includes(name)) t %= total;
+    return at(t, 0);
+  }
+  /** Where the foe's lunge is caught while a roll holds the fight (tray.freeze.at of its there-and-back), its blow's contact. */
+  const foeFreezeAt = (g) => Math.floor(g.n * ((L.tray && L.tray.freeze && L.tray.freeze.at) ?? 0.5));
+  /** The foe's blow lands (fight step 2, as Rowan's: the author, 15 Dec: "add some visual slashes ... just like we did with our
+   *  hero"): its arc about its shoulder in the foe's looks (trails.looks foe_*: warm red, its red dice), on a hit a spark at the tip
+   *  and a jolt (a critical's bigger, with a ring); a miss a pale overswing. Looks only. */
+  function foeBlow(g) {
+    if (!TR || !IM || !frames || !frames.trail) return;
+    const T = frames.trail;
+    if (g.hit) {
+      startTrail(g.crit ? 'foe_heavy' : 'foe_hit', T.from, [{ to: T.contact, n: 0 }, { to: T.to, n: 2 }], { who: 'foe' });
+      spark(...foeTip(T.contact), g.crit ? IM.spark.big : IM.spark.len, g.crit ? IM.ring.big : IM.ring.r);
+      shake(g.crit ? IM.shake.crit : IM.shake.near);
+    } else startTrail('foe_miss', T.from, [{ to: T.over, n: 5 }], { who: 'foe' });
+  }
   const tipAt = (deg, dr = 0) => { const P = pivot(), K = kindOf(), r = (K.r + dr) * P.s, q = rad(P, deg); return [P.x + Math.cos(q) * r, P.y + Math.sin(q) * r]; };
   /** A trail of the look trails.looks[lookName] (the blow's), an arc of his weapon kind's from a0 along segs [{to, n}] (n steps; 0 at
    *  once), dr more radius; after the last it fades over trails.life. Its parts: the edge and the white core. */
   function startTrail(lookName, a0, segs, o = {}) {
     const t = { kind: heroKind, lookName, look: TR.looks[lookName], a0, head: a0, from: a0, segs: segs.map((g) => ({ ...g })), t: 0,
-      life: ticks(TR.life), left: ticks(TR.life), dr: o.dr || 0, part: o.part || 'swing', hs: [polyOn(), polyOn()] };
+      life: ticks(TR.life), left: ticks(TR.life), dr: o.dr || 0, part: o.part || 'swing', hs: [polyOn(), polyOn()],
+      who: o.who || 'hero', K: o.who === 'foe' ? frames.trail : null };
     trails.push(t);
     stepTrail(t, true);
     return t;
@@ -694,7 +767,7 @@ export function createArena(engine) {
     if (!still) { if (t.segs.length) t.t++; else t.left--; }
     while (t.segs.length && t.t >= t.segs[0].n) { t.head = t.from = t.segs[0].to; t.segs.shift(); t.t = 0; }
     if (t.segs.length) { const g = t.segs[0]; t.head = t.from + (g.to - t.from) * ease(t.t / g.n); }
-    const K = kindOf(t.kind), LK = t.look, P = pivot(), span = t.head - t.a0;
+    const K = t.K || kindOf(t.kind), LK = t.look, P = t.who === 'foe' ? foePivot() : pivot(), span = t.head - t.a0;
     const fade = t.segs.length ? 1 : Math.max(0, t.left / t.life);
     if (fade <= 0 || Math.abs(span) < 1) { t.hs.forEach((q) => q.set([])); return; }
     const R = (K.r + t.dr) * P.s, N = 10;
@@ -770,6 +843,7 @@ export function createArena(engine) {
       shake(IM.shake.near);
       nudge = { px: IM.nudge.near, i: 0, n: ticks(IM.nudge.time) };
       moveNow = { kind: 'near', t: 0 }; impact = null;
+      if (frames && frames.seq && frames.seq.blocked) foeOverride = 'blocked';
     } else if (k === 'wild') {
       // the foe steps off the line; a pale trail through the air where it was
       startTrail('miss', K.from, [{ to: K.to, n: 5 }]);
@@ -869,6 +943,8 @@ export function createArena(engine) {
       if (!g) { off[who] = [0, 0]; continue; }
       g.held = (holding && g.i >= Math.floor(g.n * (FZ.at ?? 0.5))) || a.stop > 0;
       if (!g.held) g.i++;
+      // its blow lands as the hold ends (as his, landBlow), held through the hit-stop: a turn's next roll can follow at once
+      if (who === 'foe' && !g.struck && a.hold === 0 && g.i >= foeFreezeAt(g)) { g.struck = true; foeBlow(g); }
       const k = g.i >= g.n ? 0 : Math.sin(Math.PI * g.i / g.n);
       off[who] = [g.dx * g.px * k, g.dy * g.px * k];
       if (who === 'foe' && shape.arc) off.foe[1] -= shape.arc > 0 ? shape.arc * Math.sin(Math.PI * k) : shape.arc * k;
@@ -940,7 +1016,9 @@ export function createArena(engine) {
       // still: under a quarter pixel moved over the last 6 steps (the room's own steps, not the screen's frames)
       if (!foeWas || foeWas.steps !== a.steps) {
         const moved = foeWas ? Math.hypot(F.x - foeWas.x, F.y - foeWas.y) : 0;
-        foeWas = { x: F.x, y: F.y, steps: a.steps, n: moved < 0.05 ? (foeWas ? foeWas.n + 1 : 0) : 0 };
+        const gap = Math.abs(F.x - H.x);
+        if (foeWas && moved >= 0.05) foeDir = gap > foeWas.gap ? 1 : -1;
+        foeWas = { x: F.x, y: F.y, steps: a.steps, gap, n: moved < 0.05 ? (foeWas ? foeWas.n + 1 : 0) : 0 };
         foeStill = foeWas.n >= 6;
       }
       // addendum C: its strike frames while its picture lunges, its recoil frames just after (each when it has them)
@@ -952,7 +1030,7 @@ export function createArena(engine) {
         // its resting stance (the author, 15 Dec: "every character should have a default stance"; "First walk frame is enough"):
         // standing still it holds its stance (frames.stance, else its first walk frame) and only walks while it moves
         : foeStill ? (frames.stance || [frames.walk[0]]) : frames.walk;
-      h.foe.frame(list[Math.floor(anim / WALK_EVERY) % list.length]);
+      h.foe.frame(frames.seq ? seqFrame(F) : list[Math.floor(anim / WALK_EVERY) % list.length]);
       if (frames.faces && h.foe.flip) h.foe.flip(foeFlip());
     }
     h.foe.move(...foeAt());
@@ -1360,7 +1438,7 @@ export function createArena(engine) {
     for (const k of Object.keys(h)) if (h[k] && typeof h[k].destroy === 'function') h[k].destroy();
     for (const p of h.wide || []) p.destroy();
     if (openMark) { openMark.parts.forEach((q) => q.h.destroy()); openMark = null; }
-    foeWas = null; foeStill = false;
+    foeWas = null; foeStill = false; foeSeq = null; foeOverride = null; foeStrike = 'hit'; foeDir = 0;
     if (edgeNote) { edgeNote.hs.forEach((q) => q.destroy()); edgeNote = null; }
     cam = 0;
     for (const b of h.trayBoxes || []) b.destroy();

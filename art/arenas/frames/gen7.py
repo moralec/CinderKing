@@ -17,7 +17,7 @@ FOES = {
    ('GUARD', 4, 'bringing the greatsword up to upright in front of its body, blade vertical, covering helm and chest: 1 from stance, 2 halfway, 3 upright, 4 upright and braced, feet set wide'),
    ('WIND-UP', 4, 'lifting the greatsword from stance up over its right shoulder to high overhead, the body coiling back, weight on the back foot'),
    ('STRIKE', 4, 'the overhead chop: 1 blade high, 2 blade sweeping forward at shoulder height, 3 blade low in front, arms extended, 4 the blade\'s tip touching the ground in front, the body leaning into the blow'),
-   ('SPENT', 5, 'after the blow, off balance and open: 1 the blade bitten into the ground, the warden leaning on the hilt, 2 tugging, 3 wrenching it free, 4 lifting it, 5 back to STANCE'),
+   ('SPENT', 5, 'after its heavy chop, stuck and open: 1 the greatsword\'s point driven into the ground in front of it, the warden bent over gripping the hilt with both hands, 2 the same, pulling back on the hilt, 3 the blade coming free of the ground, 4 lifting the blade, 5 back to STANCE with the sword held diagonally'),
    ('HURT', 3, 'rocked back by a blow on its breastplate: 1 leaning back, helm tipped up, 2 a step back, sword still gripped, 3 steadying to STANCE'),
  ]),
 }

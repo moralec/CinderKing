@@ -139,4 +139,14 @@ export function checkFrames(foeId, F) {
   for (const k of ['walk', 'tell', 'hurt']) list(k, true);
   for (const k of ['strike', 'recoil', 'guard', 'spent']) list(k, false);   // guard, spent: fight step 2's poses
   if (F.faces !== undefined && F.faces !== 'left' && F.faces !== 'right') bad('faces ' + JSON.stringify(F.faces));
+  // fight step 2's sequences: seq.<moment> a non-empty list of [frame, ms]; stance among them; loop names; contact a strike's index;
+  // trail its arc (pivot [x, y], from, contact, to, over, r, width, taper, base)
+  if (F.seq !== undefined) {
+    if (typeof F.seq !== 'object' || !F.seq.stance) bad('seq needs a stance');
+    for (const [k, v] of Object.entries(F.seq)) {
+      if (!Array.isArray(v) || !v.length || !v.every((st) => Array.isArray(st) && Number.isInteger(st[0]) && st[0] >= 0 && st[1] > 0)) bad('seq.' + k + ' must be a list of [frame, ms]');
+    }
+    for (const [k, c] of Object.entries(F.contact || {})) if (!F.seq[k] || !Number.isInteger(c) || c < 1 || c >= F.seq[k].length) bad('contact.' + k + ' ' + c);
+    if (F.trail && !['from', 'contact', 'to', 'over', 'r', 'width', 'taper', 'base'].every((k) => typeof F.trail[k] === 'number')) bad('trail');
+  }
 }
