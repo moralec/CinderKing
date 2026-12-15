@@ -21,3 +21,7 @@ unchosen sets, agent/val, superseded map runs, test screenshots; the author: "De
 `art/library/foes/rat.png`.
 
 `game-v2/` was renamed `engine/` on 2 Dec (R1b); older records say game-v2.
+
+`game/`, the first version of the game (v0.7, Phaser 3), was retired on 15 Dec (the author: "Retire"): it is no longer in the
+tree, and the test suite tests only `engine/` with `cinderking/`. Git history keeps it (the last commit with it is 2889c53).
+Older records that name `game/` mean that old build.

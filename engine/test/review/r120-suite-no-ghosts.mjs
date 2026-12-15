@@ -13,7 +13,8 @@ for (const q of ['the-missing-shepherd', 'greymaw', 'the-dark-lighthouse', 'gobl
 T.must(!!S.tests['story.side.cellar-rats'], 'cellar-rats (story/quests.json) stays');
 const c = {}; for (const t of Object.values(S.tests)) { const k = t.state || t.status; c[k] = (c[k] || 0) + 1; }
 T.must(Object.entries(S.counts).every(([k, n]) => (c[k] || 0) === n), `the counts are the entries' (${JSON.stringify(S.counts)} vs ${JSON.stringify(c)})`);
-const dev = fs.readdirSync(path.join(ROOT, 'engine/dev'));
+// engine/dev may be missing in a fresh checkout: its only content, shots/, is ignored by git
+const dev = fs.existsSync(path.join(ROOT, 'engine/dev')) ? fs.readdirSync(path.join(ROOT, 'engine/dev')) : [];
 T.must(dev.every((f) => f === 'shots'), `engine/dev holds only shots (${dev.join(', ')})`);
 T.must(/r\.ms = Date\.now\(\) - started/.test(fs.readFileSync(path.join(ROOT, 'tests/run.mjs'), 'utf8')), 'the suite records each result\'s ms (written by --json)');
 T.end();

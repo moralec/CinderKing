@@ -1,5 +1,9 @@
 # Old checks to retire as measures of the game's content
 
+> **15 Dec 2026:** the old build (`game/`) is retired, and with it `engine.r4` and the R4 checker's place in the suite, the
+> `data.*` checks of `world.json` named below and `expected-failures.json`. This page is kept as the record of what was retired
+> on 22 Nov and why; git history keeps the files.
+
 Decision of 22 Nov 2026 (after `REVIEW-v0.5.md`, P1-8): the game is measured by its own suite (`tests/`). The round-4 checker and
 the builder's old step tests held a second copy of the story (quest shapes, rewards, lines, monster numbers) and so blocked every
 fix to the story and to balance. They stop measuring content. Paths below are in the build harness (`bench/coding-semi/`), which
