@@ -20,7 +20,7 @@ design says, and the runner lays out what they need).
 | `r5-rng.mjs` | engine | stand-ins or the engine's own files | Review 2 fixes F1, F6 (core/rng.js). Run from the build folder: node review-tests/r5-rng.mjs |
 | `r6-textfit.mjs` | engine | stand-ins or the engine's own files | Review 2 fixes F2, F3 (core/textfit.js). Expected values are tools/story/fit.py's (the game's measure); D6 ... |
 | `r7-battle.mjs` | engine | stand-ins or the engine's own files | Review 2 fixes F4, F5, F7 (core/battle-rules.js) and F8 (core/hero.js, the damage string battle-rules ... |
-| `r8-shop.mjs` | engine | reads the old build's SRD items, ../game/data/srd | shop-rules.js with bag.js on the real SRD items (no fix needed; guards the fit). ... |
+| `r8-shop.mjs` | game | reads the SRD items, data/srd/items.json (the old build's game/data/srd until it was retired, 15 Dec) | shop-rules.js with bag.js on the real SRD items (no fix needed; guards the fit). ... |
 | `r9-draw.mjs` | engine | stand-ins or the engine's own files | gfx/draw.js. The alpha given to rect() is applied once; a box's 1 px edge ... |
 | `r10-fx.mjs` | engine | stand-ins or the engine's own files | gfx/fx.js. isBlack() turns false when the next fade starts (step 488); a fade time ... |
 | `r11-screen-dpr.mjs` | engine | stand-ins or the engine's own files | gfx/screen.js. Whole steps are counted in the display's real pixels: at devicePixelRatio 1.25 (a ... |

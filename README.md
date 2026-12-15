@@ -61,9 +61,10 @@ the cloud.
 | `tools/` | the story compiler, the map tools, sound and voice scripts |
 | `sprints/` | the cards the local model builds from, with their tests |
 | `docs/` | designs, processes, the backlog; `docs/WHERE.md` is the full rule of what goes where |
-| `game/` | the first version of the game (Phaser 3), kept for its history |
 | `PROVENANCE.md` | who made each part, local, cloud or me, and when |
 | `CREDITS.md` | the open works the game uses and their licences |
+
+The first version of the game (v0.7, in `game/`) was retired on 15 Dec 2026; git history keeps it.
 
 ## Licence
 

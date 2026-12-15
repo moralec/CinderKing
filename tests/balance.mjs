@@ -10,8 +10,6 @@
 // The hero: the game's own, if a new game always gives the same one; otherwise the review's typical roll (STR 12, DEX 14, CON 11).
 //
 // Bands (README.md, "The bands and why"): a boss must be won in 40 % to 85 % of the fights without potions.
-import fs from 'node:fs';
-import path from 'node:path';
 
 export const BAND = { min: 40, max: 85 };          // % of fights won against a chapter boss, no potions
 export const CURVE = { step: 3, side: 2, final: [8, 10] };   // a chapter pays at most 3x the one before; a side quest at most 2x the best chapter before the last; level at the last boss with every side quest done
@@ -139,25 +137,4 @@ export default function (suite, ctx) {
     t.must(all.level <= D.rules.level_xp.length, `level ${all.level} is beyond the rules table`);
     return `level ${alone.level} by the story alone, ${all.level} with every side quest`;
   }, { timeout: 240000 });
-
-  // ---------------------------------------------------------------- calibration against the v0.5 review (only with --calibrate)
-  if (ctx.args.calibrate) suite.test('balance.calibration', 'calibration: with the v0.5 review\'s levels and gear the simulation gives the review\'s win rates (5 points either way)', async (t) => {
-    const R = JSON.parse(fs.readFileSync(path.join(ctx.here, 'lib', 'review-v0.5.json'), 'utf8')), n = Math.max(ctx.fights, 400), rows = [], bad = [];
-    await t.play(); await t.ev('window.__game.actions.setEncounters(false)'); await t.ev(SIM); await t.ev(`TA.setStats(${JSON.stringify(R.hero)})`);
-    for (let i = 0; i < main.length; i++) { const want = R.bosses[i];
-      const hero = await toBoss(t, i, async () => {
-        const need = D.rules.level_xp[want.level - 1];
-        await t.ev(`(() => { const a = window.__game.actions, h = T.hero(); if (h.xp < ${need}) a.grantXp(${need} - h.xp); T.shut(); for (const id of ${JSON.stringify(want.also || [])}) if (!Object.values(T.hero().equipment).includes(id)) { a.addItem(id); a.equip(id); } })()`); });
-      const no = await t.ev(`SIM(${n}, null)`, 900000);
-      await reload(t, `const a = window.__game.actions; for (let i = 0; i < 3; i++) a.addItem('potion-of-healing'); a.save(); T.shut();`);
-      const pot = await t.ev(`SIM(${n}, ${JSON.stringify(D.item['potion-of-healing'].name)})`, 900000);
-      await reload(t); await finish(t, i);
-      rows.push({ chapter: i + 1, boss: want.boss, level: hero.level, ac: hero.ac, win: no.pct, review: want.win[0], win_3_potions: pot.pct, review_3_potions: want.win[1] });
-      if (hero.level !== want.level || hero.ac !== want.ac) bad.push(`chapter ${i + 1}: level ${hero.level} AC ${hero.ac}, the review had level ${want.level} AC ${want.ac}`);
-      if (Math.abs(no.pct - want.win[0]) > 5 || Math.abs(pot.pct - want.win[1]) > 5) bad.push(`chapter ${i + 1}: ${no.pct} / ${pot.pct} %, the review had ${want.win[0]} / ${want.win[1]} %`);
-    }
-    t.data.calibration = rows;
-    t.must(!bad.length, bad.join('; '));
-    return rows.map((r) => `ch${r.chapter} ${r.win}/${r.win_3_potions} (review ${r.review}/${r.review_3_potions})`).join(', ');
-  }, { timeout: 1800000 });
 }
