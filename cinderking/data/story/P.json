@@ -549,43 +549,10 @@
    },
    {
     "when": "stage:lost-things:1-3",
+    "turn": true,
     "greet": [
-     "A key, you say? Magpies love a key, dear. Try the trees on the west side."
-    ],
-    "replies": [
-     {
-      "say": "I'd like to buy",
-      "do": [
-       {
-        "open": "shop",
-        "with": {
-         "shop": "fenn-store",
-         "mode": "buy"
-        }
-       }
-      ],
-      "leave": true
-     },
-     {
-      "say": "I'd like to sell",
-      "do": [
-       {
-        "open": "shop",
-        "with": {
-         "shop": "fenn-store",
-         "mode": "sell"
-        }
-       }
-      ],
-      "leave": true
-     },
-     {
-      "say": "Bye, Mabel",
-      "pages": [
-       "Mind how you go, dear."
-      ],
-      "leave": true
-     }
+     "A key, you say? Magpies love a key, dear. Try the trees on the west side.",
+     "Orwyn's things all over the village, I hear. That wind had no manners."
     ]
    },
    {

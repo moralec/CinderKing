@@ -298,7 +298,8 @@
       {
        "when": "stage:lost-things:1-3",
        "lines": [
-        "A key, you say? Magpies love a key, dear. Try the trees on the west side."
+        "A key, you say? Magpies love a key, dear. Try the trees on the west side.",
+        {"new": "Orwyn's things all over the village, I hear. That wind had no manners."}
        ]
       }
      ]

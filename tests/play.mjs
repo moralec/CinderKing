@@ -114,12 +114,13 @@ export async function playPrologue(t, D, { wait, shared, args = {}, out }) {
       await t.ev('T.until(() => !window.__game.dialogueOpen && window.__game.idle, 15000)'); return true; });
     async function talk(who, { replies = 'leave', expectWhen } = {}) {
       const was = claim(who); if (was) return was;
-      const s = await S(), at = placeOf(D, who, s); need(at, `the pack places ${who} nowhere now`);
-      const tk = talkOf(D, who, s); need(tk, `the pack gives ${who} no talk now`);
+      let s = await S(); const at = placeOf(D, who, s); need(at, `the pack places ${who} nowhere now`);
+      let tk = talkOf(D, who, s); need(tk, `the pack gives ${who} no talk now`);
       if (expectWhen) need(JSON.stringify(tk.when) === JSON.stringify(expectWhen), `the state makes ${who}'s talk ${JSON.stringify(tk.when)}, not ${JSON.stringify(expectWhen)} (flags ${JSON.stringify(s.flags)}, quests ${JSON.stringify(s.quests)})`);
       const ap = liveApproaches(s).find((x) => x.approach === who);
       if (ap) { await goRoute(ap.map); await faceTo(t, D, at.x, at.y); const c = claim(who); need(c, `${who} did not come to Rowan near ${ap.map}#${ap.near} (${ap.id})`); return c; }
-      await faceAt(at); await t.A(120);
+      // the walk there can change the state (a foe in sight, Orwyn coming with Lost Things): the talk is the one of the state on arrival
+      await faceAt(at); s = await S(); tk = talkOf(D, who, s); need(tk, `the pack gives ${who} no talk on arrival`); await t.A(120);
       return answer(who, s, tk, replies); }
     /** a talk that is open: read it as the pack says it goes now; replies: 'all' (each shown reply, then the leaving one) or 'leave' */
     async function answer(who, s, tk, replies) {
