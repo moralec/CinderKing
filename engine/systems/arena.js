@@ -75,6 +75,8 @@ export function createArena(engine) {
   let jolt = 0;           // addendum D: steps left of a critical's shake
   let jx = 0, jy = 0;     // addendum D: the shake's offset now, screen pixels
   let cam = 0;            // fight step 2: the camera's left edge in the room, room pixels (a room wider than the screen scrolls)
+  let foeTurnOn = false;   // frame review: a foe's roll already made this turn (its next blow swings anew)
+  let foeStill = false, foeWas = null;   // fight step 2: the foe has not moved for a few steps (its stance shows)
   let openMark = null;   // fight step 2: the gold mark over a recovering foe: {parts, x0, y0}
   let edgeNote = null;    // fight step 2: the advantage or disadvantage line over the fight: {hs: [handles], left}
   let quick = false;      // winNow (a test set-up) ended the fight: no reward show
@@ -546,6 +548,8 @@ export function createArena(engine) {
       if (e.by === 'foe') play('foe');
       if (die) { die.face.destroy(); die.label.destroy(); die = null; }
       clearRoll();
+      // frame review (15 Dec): the last roll's big word goes with the new roll (a stale "Miss!" sat over the foe's turn)
+      if (word) clearWord();
       if (L.tray) {
         // the tray: who rolls, the number to reach (the AC less the bonus: "needs N+", THAC0's spirit), then the d20, the word and
         // the damage dice; it stays until the next roll
@@ -567,8 +571,11 @@ export function createArena(engine) {
       // the foe's strike: its picture slides to Rowan and back while the die tumbles (addendum B)
       if (e.by === 'foe' && L.lunge) {
         const d = Math.sqrt((a.hero.x - a.foe.x) ** 2 + (a.hero.y - a.foe.y) ** 2) || 1;
-        lunge.foe = { dx: (a.hero.x - a.foe.x) / d, dy: (a.hero.y - a.foe.y) / d, px: Math.max(L.lunge, d - a.space), i: 0, n: HOLD - SHOW };
+        // frame review (15 Dec): a turn's second blow raises its weapon again first (again: its wind-up frames over the first half of the run-up to the freeze)
+        lunge.foe = { dx: (a.hero.x - a.foe.x) / d, dy: (a.hero.y - a.foe.y) / d, px: Math.max(L.lunge, d - a.space), i: 0, n: HOLD - SHOW, again: !!foeTurnOn };
+        foeTurnOn = true;
       }
+      if (e.by === 'hero') foeTurnOn = false;
     } else if (e.kind === 'hurt') {
       if (!now) hitWho = e.who;
       // with the tray the fight goes on at the word, and the hurt side's bar and number wait for the damage dice's total
@@ -626,7 +633,8 @@ export function createArena(engine) {
       // fight step 2 (the author, 15 Dec: "a big slash ... very further away"): a blow that can land carries him in to meet the foe
       // (to `space` between them, as the foe's own strike slides to him); a swing at the air keeps the plain lunge
       const gap = Math.sqrt((a.foe.x - a.hero.x) ** 2 + (a.foe.y - a.hero.y) ** 2);
-      if (L.lunge) lunge.hero = { dx, dy, px: e.kind === 'swing' ? Math.max(L.lunge, gap - a.space) : L.lunge, i: 0, n: ticks(content.battle.arena.hero.swing) };
+      // frame review (15 Dec): never into its body: at `space` already (they touch) he only leans in (a third of the lunge)
+      if (L.lunge) lunge.hero = { dx, dy, px: e.kind === 'swing' ? (gap - a.space > 2 ? gap - a.space : Math.round(L.lunge / 3)) : L.lunge, i: 0, n: ticks(content.battle.arena.hero.swing) };
       // the slash bar, only when the layout has one
       if (!L.slash) return;
       if (h.slash) h.slash.destroy();
@@ -906,7 +914,7 @@ export function createArena(engine) {
       const list = holding && tray && !tray.foe && held ? held
         : pose ? pose
         : H.state === 'swing' ? (H.left > n - Math.ceil(n * WIND) ? HF.wind : HF.strike)
-        : drinking && H.state === 'still' ? HF.drink : H.blink > 0 ? HF.hurt : walking ? HF.walk : HF.stand;
+        : drinking && H.state === 'still' ? HF.drink : H.blink > 0 || (a.settle > 0 && hitWho === 'hero') ? HF.hurt : walking ? HF.walk : HF.stand;
       heroFrameNow = list[Math.floor((list === HF.walk ? moved : anim) / WALK_EVERY) % list.length];
       h.hero.frame(heroFrameNow);
       if (h.hero.flip) h.hero.flip(heroFlip());
@@ -929,12 +937,21 @@ export function createArena(engine) {
     if (h.slash && H.state !== 'swing') { h.slash.destroy(); h.slash = null; }
     // the foe: its frames by state, or the portrait bobbing; blinking after a hit; "!" over it during its tell
     if (frames) {
+      // still: under a quarter pixel moved over the last 6 steps (the room's own steps, not the screen's frames)
+      if (!foeWas || foeWas.steps !== a.steps) {
+        const moved = foeWas ? Math.hypot(F.x - foeWas.x, F.y - foeWas.y) : 0;
+        foeWas = { x: F.x, y: F.y, steps: a.steps, n: moved < 0.05 ? (foeWas ? foeWas.n + 1 : 0) : 0 };
+        foeStill = foeWas.n >= 6;
+      }
       // addendum C: its strike frames while its picture lunges, its recoil frames just after (each when it has them)
       // fight step 2 (the author, 15 Dec: "make the positions of the enemies the best indicators"): the pose says the moment: on
       // guard (hovering, backing off) frames.guard; recovering, open, frames.spent; each left out, as before
-      const list = F.state === 'tell' ? frames.tell : lunge.foe && frames.strike ? frames.strike
+      const list = F.state === 'tell' ? frames.tell : lunge.foe && lunge.foe.again && lunge.foe.i < Math.floor(lunge.foe.n * (FZ.at ?? 0.5) / 2) ? frames.tell : lunge.foe && frames.strike ? frames.strike
         : recoil > 0 && frames.recoil ? frames.recoil : F.blink > 0 ? frames.hurt
-        : F.state === 'recover' && frames.spent ? frames.spent : (F.state === 'hover' || F.state === 'out' || F.state === 'guard' || (F.state === 'approach' && F.moves.advance === 'guard')) && frames.guard ? frames.guard : frames.walk;
+        : F.state === 'recover' && frames.spent ? frames.spent : (F.state === 'hover' || F.state === 'out' || F.state === 'guard' || (F.state === 'approach' && F.moves.advance === 'guard')) && frames.guard ? frames.guard
+        // its resting stance (the author, 15 Dec: "every character should have a default stance"; "First walk frame is enough"):
+        // standing still it holds its stance (frames.stance, else its first walk frame) and only walks while it moves
+        : foeStill ? (frames.stance || [frames.walk[0]]) : frames.walk;
       h.foe.frame(list[Math.floor(anim / WALK_EVERY) % list.length]);
       if (frames.faces && h.foe.flip) h.foe.flip(foeFlip());
     }
@@ -1343,6 +1360,7 @@ export function createArena(engine) {
     for (const k of Object.keys(h)) if (h[k] && typeof h[k].destroy === 'function') h[k].destroy();
     for (const p of h.wide || []) p.destroy();
     if (openMark) { openMark.parts.forEach((q) => q.h.destroy()); openMark = null; }
+    foeWas = null; foeStill = false;
     if (edgeNote) { edgeNote.hs.forEach((q) => q.destroy()); edgeNote = null; }
     cam = 0;
     for (const b of h.trayBoxes || []) b.destroy();

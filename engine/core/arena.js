@@ -186,6 +186,9 @@ export function cornered(a, b) {
  * hovering or backing off), disadvantage. The foe striking: Rowan recovering or cornered, advantage; hopping back, or only within
  * the lunge beyond the reach, disadvantage.
  */
+/** A chasing foe's step-in, folded into its blow (frame review, 15 Dec): the walk its tell would have taken, in px. */
+const stepIn = (f) => (f.moves.chase ? f.moves.speed * STEP * ticks(f.moves.tell) : 0);
+
 export function edge(a, by) {
   const h = a.hero, f = a.foe, out = {};
   if (by === 'hero') {
@@ -197,7 +200,7 @@ export function edge(a, by) {
   } else {
     if (h.state === 'recover') out.adv = 'recovering'; else if (cornered(a, h)) out.adv = 'cornered';
     // moves.tracks (fight step 2, the Gate Warden): its long blade follows a hop that stays in its reach, so no disadvantage
-    if (h.state === 'roll' && !f.moves.tracks) out.dis = 'hopping'; else if (dist(f, h) > f.moves.reach) out.dis = 'tip';
+    if (h.state === 'roll' && !f.moves.tracks) out.dis = 'hopping'; else if (dist(f, h) > f.moves.reach + stepIn(f)) out.dis = 'tip';
   }
   return out;
 }
@@ -352,14 +355,15 @@ function foeStep(a, ev) {
   }
   if (f.state === 'tell') {
     // addendum F: a foe that chases keeps coming at its own speed during its tell, never inside `space`
-    if (M.chase) walk(1, Math.min(M.speed * STEP, d - a.space));
+    // frame review (15 Dec): its feet planted while it winds up (it glided in its raised pose); a chasing foe's step-in is in its blow
+    // instead: it reaches as far as the walk over its tell would have taken it (addendum F's reason kept: a hop back is no sure escape)
     if (--f.left === 0) {
       // the strike: the body stays where it is; the screen draws the lunge (addendum B). Addendum F: decided now, as it lands:
       // Rowan within reach and its overreach, it rolls; else a miss with no die. Either way the foe recovers, where it stands
       // (fight step 2: it no longer walks back while it recovers; a bait foe backs off after)
       f.state = 'recover'; f.left = ticks(M.recover); f.bold = false;
       // engine audit C4: its whole turn (a multiattack): the first rolls now, each other right after the hold before it (step)
-      if (dist(f, h) <= M.reach + M.overreach) { a.next = f.turn.slice(1); roll(a, 'foe', ev, f.turn[0]); }
+      if (dist(f, h) <= M.reach + M.overreach + stepIn(f)) { a.next = f.turn.slice(1); roll(a, 'foe', ev, f.turn[0]); }
       else ev.push({ kind: 'miss', by: 'foe' });
     }
     return;
