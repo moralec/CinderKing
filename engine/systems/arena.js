@@ -81,7 +81,8 @@ export function createArena(engine) {
   // frames.seq names a few poses with how long each shows, one list per moment of the fight; foeSeq the one playing {name, t0, tc}
   // (t0 its start on the frames' clock, tc a strike's contact); foeOverride a moment an event starts (a feint, a blow on its guard),
   // played through once; foeStrike the strike its lunge shows ('hit', 'miss', 'again'); foeDir +1 backing off, -1 closing in
-  let foeSeq = null, foeOverride = null, foeStrike = 'hit', foeDir = 0;
+  let seqBob = [0, 0];   // a held pose's small move (seqFrame), room pixels
+  let foeSeq = null, foeOverride = null, foeStrike = 'hit', foeDir = 0, foeBlowN = 1;
   let openMark = null;   // fight step 2: the gold mark over a recovering foe: {parts, x0, y0}
   let edgeNote = null;    // fight step 2: the advantage or disadvantage line over the fight: {hs: [handles], left}
   let quick = false;      // winNow (a test set-up) ended the fight: no reward show
@@ -132,7 +133,8 @@ export function createArena(engine) {
   }
   function foeAt() {
     const s = fs(), [w, hh] = foeSize, bob = portrait !== null && a.foe.state !== 'dead' ? (Math.floor(a.steps / BOB_EVERY) % 2) * 2 * ZOOM : 0;
-    return [Math.round(inRoom(sx(a.foe.x + off.foe[0]) - w * s / 2, w * s)), Math.round(sy(a.foe.y + off.foe[1] - shape.lift + BODY / 2) - hh * s) - bob];
+    const [bx, by] = frames && frames.seq ? seqBob : [0, 0];
+    return [Math.round(inRoom(sx(a.foe.x + off.foe[0]) - w * s / 2, w * s) + bx * s * (foeFlip() ? -1 : 1)), Math.round(sy(a.foe.y + off.foe[1] - shape.lift + BODY / 2) - hh * s) - bob + by * s];
   }
   // a text's spot: the body's screen spot plus the layout's offset (screen pixels)
   const textAt = (on, off) => [Math.round(sx(on.x) + off[0]), Math.round(sy(on.y) + off[1])];
@@ -171,7 +173,7 @@ export function createArena(engine) {
     units = 0; latch.clear(); manual = false; die = null; floats = []; drops = []; drinking = false; moved = 0; last = { x: a.hero.x, y: a.hero.y };
     dice = spec.dice; pending = {}; menu = null; helping = false;
     lunge = {}; off = { hero: [0, 0], foe: [0, 0] }; shown = { hero: a.hero.hp, foe: a.foe.hp }; bars = {}; flash = {};
-    foeSeq = null; foeOverride = null; foeStrike = 'hit'; foeDir = 0;
+    foeSeq = null; foeOverride = null; foeStrike = 'hit'; foeDir = 0; foeBlowN = 1; seqBob = [0, 0];
     roll = null; tray = null; word = null; jolt = 0; anim = 0; jx = 0; jy = 0; quick = false; prize = [];
     heroKind = built.heroKind || 'blade'; blow = null; moveNow = null; trails = []; sparks = []; shove = null; nudge = null; shoveOff = 0;
     impact = null; hitWho = null; heroFrameNow = null; joltPx = L.shake ? L.shake.px : 0;
@@ -562,7 +564,10 @@ export function createArena(engine) {
         const bonus = e.by === 'hero' ? a.hero.attack : a.foe.attack.bonus, ac = e.by === 'hero' ? a.foe.ac : a.hero.ac;
         trayHurt();   // a new roll before the last one's total: its hurt shows now
         clearTray();
-        tray = { e, t: 0, foe: e.by === 'foe', name: (e.by === 'hero' ? cast.hero.name : foeName).toUpperCase(),
+        // a turn's second blow and on say so (the author, 15 Dec: "dice rolls that repeat": two blows looked like one roll twice)
+        if (e.by === 'foe') foeBlowN = foeTurnOn ? foeBlowN + 1 : 1;
+        const who = (e.by === 'hero' ? cast.hero.name : foeName).toUpperCase();
+        tray = { e, t: 0, foe: e.by === 'foe', name: e.by === 'foe' && foeBlowN > 1 && T.tray.blow ? T.tray.blow.replace('{name}', who).replace('{n}', String(foeBlowN)) : who,
           need: Math.max(2, Math.min(20, ac - bonus)), colour: e.by === 'hero' ? trayColour.hero : trayColour.foe, said, hs: {}, dmg: [],
           two: !!(e.d20s && L.tray.two) };
       } else if (L.roll) {
@@ -733,7 +738,16 @@ export function createArena(engine) {
     }
     let t = ms(foeSeq.t0);
     if (foeOverride === name && t >= total) { foeOverride = null; }
-    if ((frames.loop || []).includes(name)) t %= total;
+    const loops = (frames.loop || []).includes(name);
+    // a held last pose is never dead still (the author, 15 Dec: "frozen frame?"): the wind-up's top trembles (the tell, straining),
+    // any other breathes, a pixel down and back each second; in a freeze or a hit-stop the clock stops and so does this
+    seqBob = [0, 0];
+    if (!loops && t >= total) {
+      const k = Math.floor(anim / 6);
+      if (name === 'windup') seqBob = [k % 2 ? 1 : 0, 0];
+      else seqBob = [0, Math.floor(anim / 30) % 2];
+    }
+    if (loops) t %= total;
     return at(t, 0);
   }
   /** Where the foe's lunge is caught while a roll holds the fight (tray.freeze.at of its there-and-back), its blow's contact. */
@@ -1438,7 +1452,7 @@ export function createArena(engine) {
     for (const k of Object.keys(h)) if (h[k] && typeof h[k].destroy === 'function') h[k].destroy();
     for (const p of h.wide || []) p.destroy();
     if (openMark) { openMark.parts.forEach((q) => q.h.destroy()); openMark = null; }
-    foeWas = null; foeStill = false; foeSeq = null; foeOverride = null; foeStrike = 'hit'; foeDir = 0;
+    foeWas = null; foeStill = false; foeSeq = null; foeOverride = null; foeStrike = 'hit'; foeDir = 0; foeBlowN = 1; seqBob = [0, 0];
     if (edgeNote) { edgeNote.hs.forEach((q) => q.destroy()); edgeNote = null; }
     cam = 0;
     for (const b of h.trayBoxes || []) b.destroy();

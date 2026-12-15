@@ -544,7 +544,8 @@
   "tray": {
    "hit": "HIT",
    "miss": "MISS",
-   "crit": "CRIT!"
+   "crit": "CRIT!",
+   "blow": "{name}, BLOW {n}"
   }
  },
  "itemscreen": {
