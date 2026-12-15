@@ -66,7 +66,9 @@ export function arenaInput(content, spec, hero) {
   else if (mine) input.dodge = { ...mine.dodge };
   const shape = { arc: (lunge && lunge.arc) || 0, lift: (lunge && lunge.lift) || 0 };
   if (frames) checkFrames(spec.foeId, frames);
-  return { input, picture: picture.picture, frames: frames || null, lunge: shape, heroFrames: heroFrames || null };
+  // heroKind (fight redesign step 1): the kind of weapon he swings, for its trail (layouts.json arena.trails.kinds); 'blade' when
+  // the weapon names no kind (the default sheet's sword, dagger, spear ...)
+  return { input, picture: picture.picture, frames: frames || null, lunge: shape, heroFrames: heroFrames || null, heroKind: (kind && HF0.kinds && HF0.kinds[kind]) ? kind : 'blade' };
 }
 
 /** Whether an attack's name is a ranged weapon of the game's items (a bow): its SRD category says ranged (engine audit C4). */

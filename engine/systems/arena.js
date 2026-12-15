@@ -3,7 +3,9 @@
 // keys and draws what each step's events say. The engine names no foe or place: every number and picture is in the game folder
 // (battle.json arena and moves, backdrops.json arenas, layouts.json arena, texts.json battle).
 // What it copies: Solarus's hero and enemy states (free, sword swinging; walk to the hero, attack, recover) as core/arena.js
-// already does; nothing of Solarus's or Tuxemon's code (both GPLv3; the engine is MIT).
+// already does; nothing of Solarus's or Tuxemon's code (both GPLv3; the engine is MIT). The look of a blow (fight redesign step 1,
+// 15 Dec) copies Capcom's D&D arcade games (Tower of Doom, Shadow over Mystara): blade trails, a freeze on contact, a heavier hit
+// looking heavier, a critical with its own move; looks only, inside the SRD's numbers.
 import { newArena, step, canPause, BODY, HOLD } from '../core/arena.js';
 import { makeLatch } from '../core/arena-input.js';
 import { tween } from '../core/tween.js';
@@ -14,6 +16,7 @@ import { potionList } from './battle.js';
 import { rows as wrap } from '../core/textfit.js';
 import { colour } from '../core/colour.js';
 import { STEP } from '../core/dirs.js';
+import { blowOf, needOf } from '../core/blow.js';
 
 // Time is kept in sixtieths of a microsecond, so one step (1/60 s) is a whole 1 000 000 and frames of 1/60 s and 1/30 s are whole
 // numbers of steps (in whole microseconds a 1/30 s frame, 33 333, falls short of two steps). At most 4 steps run in one frame (a long
@@ -73,6 +76,21 @@ export function createArena(engine) {
   let jx = 0, jy = 0;     // addendum D: the shake's offset now, screen pixels
   let quick = false;      // winNow (a test set-up) ended the fight: no reward show
   let prize = [];         // addendum D: the win's reward lines over Rowan: [{h, x, y}] handles with their places
+  // fight redesign step 1 (the author, 15 Dec: "go with your recommendations and go ahead and generate all visuals"; mock-up
+  // https://claude.ai/artifact/1Ho6v1vtpeCuQgmeKrDvFJ): the d20 shapes his move, his blade leaves a trail, a blow has weight
+  let heroKind = 'blade'; // the kind of weapon he swings (core/arena-input.js heroKind), for its trail
+  let blow = null;        // his last blow: {kind, heavy, landed} (core/blow.js; 'far' for a swing at nothing)
+  let moveNow = null;     // his pose after the blow: {kind: 'crit' | 'nat1' | 'far' | 'near', t: steps, back}
+  let trails = [];        // the blade's trails on the screen (startTrail)
+  let sparks = [];        // sparks and rings where a blow meets (spark)
+  let shove = null;       // the foe's picture thrown back or stepping aside: {kind: 'throw' | 'side', px, lift, i, n}
+  let nudge = null;       // his picture stepping on (a stumble) or knocked back (a near miss): {px, i, n}
+  let shoveOff = 0;       // the shove's offset now, room pixels (view)
+  let impact = null;      // the last blow's weight: 'plain', 'heavy', 'crit' (view)
+  let hitWho = null;      // the body hit by the blow being frozen in the hit-stop: 'hero' or 'foe'
+  let heroFrameNow = null;   // the frame his picture shows (view)
+  let joltPx = 0;         // the shake's size now, screen pixels
+  let polys = [];         // spare poly parts (polyOn, polyOff)
 
   const ink = (s) => colour(s);
   const ticks = (sec) => Math.max(1, Math.round(sec * 60));
@@ -140,6 +158,8 @@ export function createArena(engine) {
     dice = spec.dice; pending = {}; menu = null; helping = false;
     lunge = {}; off = { hero: [0, 0], foe: [0, 0] }; shown = { hero: a.hero.hp, foe: a.foe.hp }; bars = {}; flash = {};
     roll = null; tray = null; word = null; jolt = 0; anim = 0; jx = 0; jy = 0; quick = false; prize = [];
+    heroKind = built.heroKind || 'blade'; blow = null; moveNow = null; trails = []; sparks = []; shove = null; nudge = null; shoveOff = 0;
+    impact = null; hitWho = null; heroFrameNow = null; joltPx = L.shake ? L.shake.px : 0;
     // addendum D: the warning before the fight (layouts.arena.intro): its sound, the screen flashing white, black bars closing
     // from the top and the bottom; the fight is drawn behind them, and they open on it before the first step
     const curtain = L.intro ? await introClose() : null;
@@ -426,6 +446,7 @@ export function createArena(engine) {
       units -= STEP_UNITS;
       if (tray) drawTray();
       if (floats.length || drops.length || word) { if (word) drawWord(); fadeAll(); }
+      if (a.over && (trails.length || sparks.length)) looks(false);   // the last blow's trail and spark fade (fight redesign step 1)
       drawBars();
       if (a.over && done && !trayBusy()) { trayHurt(); const d = done; done = null; d(a.over); }
     }
@@ -503,6 +524,9 @@ export function createArena(engine) {
   function told(e, now) {
     if (e.kind === 'roll') {
       lastRoll = e;
+      // fight redesign step 1: the look of his blow, named now (core/blow.js) and shown when it lands, as the hold ends
+      if (e.by === 'hero') blow = { ...blowOf(e, needOf(a.foe.ac, a.hero.attack), L.blows), landed: false };
+      else if (blow && blow.landed) blow = null;
       log.push(`${e.by} d20 ${e.d20} ${e.crit ? 'crit' : e.hit ? 'hit' : 'miss'}${e.hit ? ' ' + e.dmg : ''}`);
       const on = e.by === 'hero' ? a.foe : a.hero, said = e.crit ? T.crit : e.hit ? T.hit : T.miss;
       play('dice');
@@ -532,6 +556,7 @@ export function createArena(engine) {
         lunge.foe = { dx: (a.hero.x - a.foe.x) / d, dy: (a.hero.y - a.foe.y) / d, px: Math.max(L.lunge, d - a.space), i: 0, n: HOLD - SHOW };
       }
     } else if (e.kind === 'hurt') {
+      if (!now) hitWho = e.who;
       // with the tray the fight goes on at the word, and the hurt side's bar and number wait for the damage dice's total
       if (!now && trayBusy() && e.who === (tray.e.by === 'hero' ? 'foe' : 'hero')) { tray.hurt = e; return; }
       const on = e.who === 'hero' ? a.hero : a.foe;
@@ -561,7 +586,10 @@ export function createArena(engine) {
       // addendum F: an attack that lands out of reach: the miss sound and the big word, no die and no hold; a foe's lunges at the air
       log.push(`${e.by} miss (out of reach)`);
       play('miss');
-      if (L.word) showWord(T.miss, 'miss');
+      // fight redesign step 1 (the author, 14 Dec): Rowan's swing at nothing shows no "Miss!": the blade swishes through the air and
+      // he stumbles a step on; a foe's lunge at the air keeps its word
+      if (e.by === 'hero' && TR) farSwing();
+      else if (L.word) showWord(T.miss, 'miss');
       if (e.by === 'foe' && L.lunge) {
         const d = Math.sqrt((a.hero.x - a.foe.x) ** 2 + (a.hero.y - a.foe.y) ** 2) || 1;
         lunge.foe = { dx: (a.hero.x - a.foe.x) / d, dy: (a.hero.y - a.foe.y) / d, px: L.lunge, i: 0, n: HOLD - SHOW };
@@ -598,7 +626,157 @@ export function createArena(engine) {
     const kind = e.crit ? 'crit' : e.hit ? 'hit' : 'miss';
     play(kind);
     if (L.word) showWord(text, kind);
-    if (e.crit && L.shake) jolt = ticks(L.shake.time);
+    if (e.crit && L.shake) { jolt = ticks(L.shake.time); joltPx = L.shake.px; }
+    // fight redesign step 1: a glint on his raised blade, held with the freeze
+    if (e.crit && e.by === 'hero' && TR && TR.raise_tip && IM && heroFrames && heroFrames.raise) {
+      const [x, y] = heroAt(), [sc, w] = heroLook(), [tx, ty] = TR.raise_tip;
+      spark(x + (heroFlip() ? w - tx : tx) * sc, y + ty * sc, IM.spark.small, 0);
+    }
+  }
+
+  // ---- fight redesign step 1 (the author, 15 Dec: "go with your recommendations and go ahead and generate all visuals"; mock-up
+  // https://claude.ai/artifact/1Ho6v1vtpeCuQgmeKrDvFJ): the d20 shapes Rowan's move, his blade leaves a trail, a blow has weight.
+  // After Capcom's D&D arcade games (Tower of Doom, Shadow over Mystara): a heavier hit looks heavier, both bodies freeze on contact
+  // (the rules' hit-stop, core/arena.js), a natural 20 has its own two-part move. Looks only: every number stays the rules'.
+  // The poses after a blow, in steps of the fight (frozen in a hold or a hit-stop): a critical's chop, then its back-slash; a natural
+  // 1's overswing, then the stumble; a swing at nothing, the rest of the swing, then the stumble; a near miss's knocked-back arm.
+  const CHOP = 4, BACK_END = 18, OVER = 10, OVER_END = 30, FAR_SWING = 9, FAR_END = 26, NEAR_END = 12;
+  const ease = (q) => 1 - (1 - q) * (1 - q);
+  const TR = L.trails || null, IM = L.impact || null;
+  /** A spare poly part, or a new one (engine audit F9: parts kept, not made every step); polyOff hands it back, emptied and hidden. */
+  function polyOn() { const q = polys.pop() || engine.draw.poly(L.layer, [], 0xffffff, 1); q.show(true); return q; }
+  function polyOff(q) { q.set([]); q.show(false); polys.push(q); }
+  const kindOf = (k) => (TR ? TR.kinds[k || heroKind] || TR.kinds.blade : null);
+  /** His trails' pivot on the screen (trails.pivot, his shoulder in his frame facing right), mirrored with him; s the zoom. */
+  function pivot() {
+    const [x, y] = heroAt(), [sc, w] = heroLook(), [px, py] = TR.pivot, flip = heroFlip();
+    return { x: x + (flip ? w - px : px) * sc, y: y + py * sc, s: sc, flip };
+  }
+  const rad = (P, deg) => (P.flip ? 180 - deg : deg) * Math.PI / 180;
+  const tipAt = (deg, dr = 0) => { const P = pivot(), K = kindOf(), r = (K.r + dr) * P.s, q = rad(P, deg); return [P.x + Math.cos(q) * r, P.y + Math.sin(q) * r]; };
+  /** A trail of the look trails.looks[lookName] (the blow's), an arc of his weapon kind's from a0 along segs [{to, n}] (n steps; 0 at
+   *  once), dr more radius; after the last it fades over trails.life. Its parts: the edge and the white core. */
+  function startTrail(lookName, a0, segs, o = {}) {
+    const t = { kind: heroKind, lookName, look: TR.looks[lookName], a0, head: a0, from: a0, segs: segs.map((g) => ({ ...g })), t: 0,
+      life: ticks(TR.life), left: ticks(TR.life), dr: o.dr || 0, part: o.part || 'swing', hs: [polyOn(), polyOn()] };
+    trails.push(t);
+    stepTrail(t, true);
+    return t;
+  }
+  /** A trail's step (none when `still`: a hold, a hit-stop) and its drawing: a ring piece about his shoulder from a0 to its head,
+   *  widest at the head (the kind's width x the look's w; base its tail's part, taper its swell), the core 0.45 of it on the outside. */
+  function stepTrail(t, still) {
+    if (!still) { if (t.segs.length) t.t++; else t.left--; }
+    while (t.segs.length && t.t >= t.segs[0].n) { t.head = t.from = t.segs[0].to; t.segs.shift(); t.t = 0; }
+    if (t.segs.length) { const g = t.segs[0]; t.head = t.from + (g.to - t.from) * ease(t.t / g.n); }
+    const K = kindOf(t.kind), LK = t.look, P = pivot(), span = t.head - t.a0;
+    const fade = t.segs.length ? 1 : Math.max(0, t.left / t.life);
+    if (fade <= 0 || Math.abs(span) < 1) { t.hs.forEach((q) => q.set([])); return; }
+    const R = (K.r + t.dr) * P.s, N = 10;
+    const ring = (part) => {
+      const out = [], inn = [];
+      for (let i = 0; i <= N; i++) {
+        const u = i / N, q = rad(P, t.a0 + span * u);
+        const w = Math.max(1, K.width * LK.w * part * (K.base + (1 - K.base) * Math.pow(u, K.taper)) * P.s);
+        out.push([Math.round(P.x + Math.cos(q) * R), Math.round(P.y + Math.sin(q) * R)]);
+        inn.push([Math.round(P.x + Math.cos(q) * (R - w)), Math.round(P.y + Math.sin(q) * (R - w))]);
+      }
+      return out.concat(inn.reverse());
+    };
+    t.hs[0].set(ring(1), ink(LK.edge), Math.min(1, LK.alpha * fade));
+    t.hs[1].set(ring(0.45), ink(LK.core), Math.min(1, LK.alpha * fade));
+  }
+  /** A spark where a blow meets (len room pixels: impact.spark len, big or small) and, ring > 0, a ring bursting out to that radius. */
+  function spark(x, y, len, ring) {
+    const S = { x, y, len, t: 0, n: ticks(IM.spark.time), h: polyOn(), ring: ring > 0 ? { r: ring, n: ticks(IM.ring.time), h: polyOn() } : null };
+    sparks.push(S);
+    drawSpark(S);
+  }
+  function drawSpark(S) {
+    const q = Math.min(1, S.t / S.n), rays = IM.spark.rays, pts = [];
+    for (let i = 0; i < rays * 2; i++) {
+      const ang = i * Math.PI / rays + 0.3, r = i % 2 ? ZOOM * 1.5 : S.len * ZOOM * (0.5 + 0.6 * q);
+      pts.push([Math.round(S.x + Math.cos(ang) * r), Math.round(S.y + Math.sin(ang) * r)]);
+    }
+    S.h.set(q >= 1 ? [] : pts, ink(IM.spark.ink), Math.max(0, 1 - q));
+    if (S.ring) {
+      const k = Math.min(1, S.t / S.ring.n), r = Math.max(2, S.ring.r * ZOOM * (0.25 + 0.75 * ease(k))), wd = Math.max(2, ZOOM), M = 16, o = [], n = [];
+      for (let i = 0; i <= M; i++) { const ang = i * 2 * Math.PI / M; o.push([Math.round(S.x + Math.cos(ang) * r), Math.round(S.y + Math.sin(ang) * r * 0.8)]); n.push([Math.round(S.x + Math.cos(ang) * (r - wd)), Math.round(S.y + Math.sin(ang) * (r - wd) * 0.8)]); }
+      S.ring.h.set(k >= 1 ? [] : o.concat(n.reverse()), ink(IM.ring.ink), Math.max(0, 1 - k));
+    }
+  }
+  const shake = (spec) => { if (spec && L.shake) { jolt = ticks(spec[1]); joltPx = spec[0]; } };
+  /** The trails, sparks and offsets, a step on (none when `still`); gone ones hand their parts back. */
+  function looks(still) {
+    for (const t of trails) stepTrail(t, still);
+    for (const t of trails) if (!t.segs.length && t.left <= 0) { t.hs.forEach(polyOff); t.gone = true; }
+    trails = trails.filter((t) => !t.gone);
+    for (const S of sparks) {
+      if (!still) S.t++;
+      drawSpark(S);
+      if (S.t >= S.n && (!S.ring || S.t >= S.ring.n)) { polyOff(S.h); if (S.ring) polyOff(S.ring.h); S.gone = true; }
+    }
+    sparks = sparks.filter((S) => !S.gone);
+  }
+  /** His blow lands (the hold is over): its trail, its spark, its weight and his pose after it, by its kind (core/blow.js). A graze
+   *  keeps its thin trail and takes a heavy impact when its damage is heavy (answer 5, 15 Dec). */
+  function landBlow() {
+    blow.landed = true;
+    if (!TR || !IM) return;
+    const K = kindOf(), C = K.contact, k = blow.kind, way = Math.sign(K.to - K.from) || 1;
+    if (k === 'crit') {
+      const [c0, c1] = TR.crit.chop;
+      startTrail('crit', c0, [{ to: C, n: 0 }, { to: c1, n: 2 }], { dr: TR.crit.r, part: 'chop' });
+      spark(...tipAt(C, TR.crit.r), IM.spark.big, IM.ring.big);
+      shove = { kind: 'throw', px: IM.throw.crit, lift: IM.throw.lift, i: 0, n: ticks(IM.throw.time) };
+      shake(IM.shake.crit);
+      if (engine.fx && IM.flash) engine.fx.flash(Math.round(IM.flash * 1000));
+      moveNow = { kind: 'crit', t: 0 }; impact = 'crit';
+    } else if (k === 'graze' || k === 'solid') {
+      startTrail(k === 'graze' ? 'graze' : blow.heavy ? 'heavy' : 'hit', K.from, [{ to: C, n: 0 }, { to: K.to, n: 3 }]);
+      spark(...tipAt(C), blow.heavy ? IM.spark.big : IM.spark.len, blow.heavy ? IM.ring.big : K.ring ? IM.ring.r : 0);
+      if (blow.heavy) { shove = { kind: 'throw', px: IM.throw.heavy, lift: 0, i: 0, n: ticks(IM.throw.time) }; shake(IM.shake.heavy); }
+      impact = blow.heavy ? 'heavy' : 'plain';
+    } else if (k === 'near') {
+      // the blade glances off short of the body: a small spark and jolt, his arm knocked back
+      const at = C - TR.near_short * way;
+      startTrail('miss', K.from, [{ to: at, n: 3 }]);
+      spark(...tipAt(at), IM.spark.small, 0);
+      shake(IM.shake.near);
+      nudge = { px: IM.nudge.near, i: 0, n: ticks(IM.nudge.time) };
+      moveNow = { kind: 'near', t: 0 }; impact = null;
+    } else if (k === 'wild') {
+      // the foe steps off the line; a pale trail through the air where it was
+      startTrail('miss', K.from, [{ to: K.to, n: 5 }]);
+      shove = { kind: 'side', px: IM.sidestep.px, lift: IM.sidestep.lift, i: 0, n: ticks(IM.sidestep.time) };
+      impact = null;
+    } else if (k === 'nat1') {
+      // a natural 1 (always a miss, SRD; looks only, no fumble rule): the blade carries down past the foe and he stumbles
+      startTrail('miss', K.from, [{ to: TR.over, n: 6 }]);
+      nudge = { px: IM.nudge.stumble, i: 0, n: ticks(IM.nudge.time) };
+      moveNow = { kind: 'nat1', t: 0 }; impact = null;
+    }
+  }
+  /** A swing that lands out of reach (no die, no word): the blade through the air, then a stumble on. */
+  function farSwing() {
+    const K = kindOf();
+    blow = { kind: 'far', heavy: false, landed: true };
+    if (!IM) return;
+    startTrail('air', K.from, [{ to: K.to, n: 6 }]);
+    nudge = { px: IM.nudge.stumble, i: 0, n: ticks(IM.nudge.time) };
+    moveNow = { kind: 'far', t: 0 }; impact = null;
+  }
+  /** His frames after a blow (moveNow), or null for the rules' own; the move ends when its last pose has been shown. */
+  function movePose(HF) {
+    if (!moveNow) return null;
+    const t = moveNow.t, k = moveNow.kind, pick = (name, other) => HF[name] || other;
+    let list;
+    if (k === 'crit') list = t < CHOP ? pick('chop', HF.strike) : t < BACK_END ? pick('back', HF.strike) : undefined;
+    else if (k === 'nat1') list = t < OVER ? pick('over', HF.strike) : t < OVER_END ? pick('stumble', HF.stand) : undefined;
+    else if (k === 'far') list = t < FAR_SWING ? null : t < FAR_END ? pick('stumble', HF.stand) : undefined;
+    else if (k === 'near') list = t < NEAR_END ? HF.wind : undefined;
+    if (list === undefined) { moveNow = null; return null; }
+    return list;
   }
 
   /** Addendum D: the moment a roll's result shows: its sound (hit, miss or crit) and, with layouts.arena.word, the big word; a
@@ -615,13 +793,22 @@ export function createArena(engine) {
     // Rowan's roll falls mid-swing (battle.json arena.hero.strike), so his lunge is caught there, before the slash
     const FZ = L.tray && L.tray.freeze, holding = !!(FZ && a.hold > 0);
     const frozen = holding && (!lunge.foe || lunge.foe.held) && (!lunge.hero || lunge.hero.held);
-    if (!frozen) anim++;
+    // the hit-stop (core/arena.js a.stop; fight redesign step 1): nothing moves on the screen either
+    const still = frozen || a.stop > 0;
+    if (!still) anim++;
+    // his blow lands as the hold ends (fight redesign step 1)
+    if (blow && !blow.landed && a.hold === 0) landBlow();
+    if (moveNow && !still) moveNow.t++;
+    if (moveNow && moveNow.kind === 'crit' && moveNow.t >= CHOP && !moveNow.back && TR) {
+      moveNow.back = true;
+      startTrail('crit', TR.crit.back[0], [{ to: TR.crit.back[1], n: 5 }], { dr: TR.crit.r, part: 'back' });
+    }
     if (h.trayDim) h.trayDim.show(!!(FZ && a.hold > 0));
     // addendum D: a critical's shake moves the room and its picture a few pixels, the other way each step; the panels stay. It
     // stops when the fight is over (no step follows to bring the picture back)
     if (jolt > 0) jolt--;
     if (a.over) jolt = 0;
-    jx = jolt > 0 ? (jolt % 2 ? 1 : -1) * L.shake.px : 0;
+    jx = jolt > 0 ? (jolt % 2 ? 1 : -1) * joltPx : 0;
     jy = jolt > 0 && jolt % 4 < 2 ? 1 : 0;
     if (L.shake) h.picture.move(PIC[0] + jx, PIC[1] + jy);
     // the lunges: forward and back on a half sine, one step a draw; the foe's picture also rises on its arc (a leap; below 0 it
@@ -630,12 +817,31 @@ export function createArena(engine) {
     for (const who of ['hero', 'foe']) {
       const g = lunge[who];
       if (!g) { off[who] = [0, 0]; continue; }
-      g.held = holding && g.i >= Math.floor(g.n * (FZ.at ?? 0.5));
+      g.held = (holding && g.i >= Math.floor(g.n * (FZ.at ?? 0.5))) || a.stop > 0;
       if (!g.held) g.i++;
       const k = g.i >= g.n ? 0 : Math.sin(Math.PI * g.i / g.n);
       off[who] = [g.dx * g.px * k, g.dy * g.px * k];
       if (who === 'foe' && shape.arc) off.foe[1] -= shape.arc > 0 ? shape.arc * Math.sin(Math.PI * k) : shape.arc * k;
       if (g.i >= g.n) { lunge[who] = null; if (who === 'foe') recoil = RECOIL; }
+    }
+    // fight redesign step 1: the foe's picture thrown back (a heavy blow, a critical: out fast, a hop, back slowly) or stepping off a
+    // wild swing (out and back); his picture stepping on with a stumble or knocked back by a near miss. Pictures only
+    const away = Math.sign(F.x - H.x) || 1;
+    shoveOff = 0;
+    if (shove) {
+      if (!still) shove.i++;
+      const k = Math.min(1, shove.i / shove.n);
+      const out = shove.kind === 'throw' ? (k < 0.3 ? ease(k / 0.3) : 1 - ease((k - 0.3) / 0.7)) : Math.sin(Math.PI * k);
+      const up = shove.kind === 'throw' ? Math.abs(Math.sin(Math.PI * k * 1.5)) * (1 - k) : Math.sin(Math.PI * k);
+      shoveOff = away * shove.px * out;
+      off.foe = [off.foe[0] + shoveOff, off.foe[1] - shove.lift * up];
+      if (shove.i >= shove.n) shove = null;
+    }
+    if (nudge) {
+      if (!still) nudge.i++;
+      const k = Math.min(1, nudge.i / nudge.n);
+      off.hero = [off.hero[0] + away * nudge.px * Math.sin(Math.PI * k), off.hero[1]];
+      if (nudge.i >= nudge.n) nudge = null;
     }
     // Rowan: walking frames while he moves, else standing; blinking after a hit
     const walking = H.x !== last.x || H.y !== last.y;
@@ -650,10 +856,17 @@ export function createArena(engine) {
         const k = Math.min(HF.roll.length - 1, Math.floor((a.dodge.n - H.left) * HF.roll.length / a.dodge.n));
         h.hero.frame(HF.roll[k]);
       } else {
-      const list = holding && tray && !tray.foe && HF[FZ.pose || 'strike'] ? HF[FZ.pose || 'strike']
+      // fight redesign step 1: a critical holds on his raised blade (frames raise) through its hold; after a blow, its poses (movePose),
+      // given up when he walks off
+      if (moveNow && walking && moveNow.t > 2) moveNow = null;
+      const held = blow && blow.kind === 'crit' && !blow.landed && HF.raise ? HF.raise : HF[FZ.pose || 'strike'];
+      const pose = movePose(HF);
+      const list = holding && tray && !tray.foe && held ? held
+        : pose ? pose
         : H.state === 'swing' ? (H.left > n - Math.ceil(n * WIND) ? HF.wind : HF.strike)
         : drinking && H.state === 'still' ? HF.drink : H.blink > 0 ? HF.hurt : walking ? HF.walk : HF.stand;
-      h.hero.frame(list[Math.floor((list === HF.walk ? moved : anim) / WALK_EVERY) % list.length]);
+      heroFrameNow = list[Math.floor((list === HF.walk ? moved : anim) / WALK_EVERY) % list.length];
+      h.hero.frame(heroFrameNow);
       if (h.hero.flip) h.hero.flip(heroFlip());
       }
     } else {
@@ -699,6 +912,12 @@ export function createArena(engine) {
         if (!L.word) die.label.set(die.text);
       }
     }
+    // the hit-stop's white body (fight redesign step 1, as in Capcom's arcade fights): the one the blow hit, while the stop lasts
+    if (a.stop === 0) hitWho = null;
+    const white = IM && a.stop > 0 && hitWho ? ink(IM.white) : null;
+    if (typeof h.foe.fill === 'function') h.foe.fill(hitWho === 'foe' ? white : null);
+    if (typeof h.hero.fill === 'function') h.hero.fill(hitWho === 'hero' ? white : null);
+    if (TR && IM) looks(still);
     if (roll) drawRoll();
     if (tray) drawTray();
     if (word) drawWord();
@@ -758,7 +977,9 @@ export function createArena(engine) {
     if (rest && !out.n) {
       const str = String(value), [fx, fy] = D.faces[d];
       const tx = Math.round(x + fx - (FS * str.length - 1) / 2), ty = Math.round(y + fy - (FS - 1) / 2);
-      out.n = edged(str, tx, ty, L.tray.inks[d === 'd20' && value === 20 ? 'nat20' : 'num']);
+      // a natural 1 in its own red (fight redesign step 1: looks only), when the tray has the ink
+      const nk = d === 'd20' && value === 20 ? 'nat20' : d === 'd20' && value === 1 && L.tray.inks.nat1 ? 'nat1' : 'num';
+      out.n = edged(str, tx, ty, L.tray.inks[nk]);
     }
     return out;
   }
@@ -791,7 +1012,9 @@ export function createArena(engine) {
     if (landed) R.hs.d20 = trayDie('d20', R.colour, lx, ly, R.e.d20, R.hs.d20 && R.hs.d20.n ? R.hs.d20 : (R.hs.d20 && (R.hs.d20.s.destroy(), null)));
     else {
       const k = 1 - Math.pow(1 - Math.min(1, R.t / ticks(B.land)), 3);
-      R.hs.d20 = trayDie('d20', R.colour, lx - 50 * (1 - k), ly - 6 - Math.round(Math.abs(Math.sin(k * Math.PI * 2)) * 4 * (1 - k)), null, R.hs.d20);
+      // a natural 20 tumbles harder (fight redesign step 1): higher bounces, a shake from side to side
+      const hard = R.e.crit ? 3 : 1, side = R.e.crit ? Math.round(Math.sin(R.t * 0.5) * 3 * (1 - k)) : 0;
+      R.hs.d20 = trayDie('d20', R.colour, lx - 50 * (1 - k) + side, ly - 6 - Math.round(Math.abs(Math.sin(k * Math.PI * 2)) * 4 * hard * (1 - k)), null, R.hs.d20);
     }
     if (at(B.word) && !R.hs.word) {
       const e = R.e, k = e.crit ? 'crit' : e.hit ? 'hit' : 'miss';
@@ -1031,7 +1254,11 @@ export function createArena(engine) {
     return { steps: a.steps, hold: a.hold, over: a.over, canPause: canPause(a), boss: a.boss, menu: !!menu, help: helping,
       bar: menu && menu.bar ? { index: menu.bar.index, ids: [...menu.bar.ids] } : null,
       hero: { ...side(a.hero), face: a.hero.face }, foe: { ...side(a.foe), bold: a.foe.bold }, log: [...log], lastRoll,
-      shown: { ...shown }, tray: tray ? { t: tray.t, by: tray.e.by, word: !!tray.hs.word, total: !!tray.hs.total, held: !!tray.hurt } : null };
+      shown: { ...shown }, tray: tray ? { t: tray.t, by: tray.e.by, word: !!tray.hs.word, total: !!tray.hs.total, held: !!tray.hurt } : null,
+      // fight redesign step 1: what the blow looks like now
+      look: { frame: heroFrameNow, blow: blow ? { kind: blow.kind, heavy: blow.heavy } : null, move: moveNow ? moveNow.kind : null,
+        trails: trails.map((t) => ({ kind: t.kind, look: t.lookName, part: t.part, a0: t.a0, head: Math.round(t.head) })),
+        stop: a.stop, word: word ? word.str : null, foeOff: Math.round(shoveOff), impact } };
   }
 
   /** A test set-up (hook.js actions.winBattle, through systems/battle.js win()): the foe falls at once and the fight ends 'won'.
@@ -1054,6 +1281,10 @@ export function createArena(engine) {
     for (const b of h.trayBoxes || []) b.destroy();
     if (die) { die.face.destroy(); die.label.destroy(); die = null; }
     clearRoll(); clearTray(); clearWord(); jolt = 0; jx = 0; jy = 0;
+    for (const t of trails) t.hs.forEach((q) => q.destroy());
+    for (const S of sparks) { S.h.destroy(); if (S.ring) S.ring.h.destroy(); }
+    for (const q of polys) q.destroy();
+    trails = []; sparks = []; polys = []; blow = null; moveNow = null; shove = null; nudge = null;
     for (const t of prize) t.h.destroy();
     prize = [];
     for (const f of floats) f.handle.destroy();

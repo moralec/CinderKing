@@ -222,6 +222,10 @@ export function createDraw(screen) {
     if (isSprite) m.frame = (n) => { if (item.frameNow === n) return; checkFrame(item.id, n); item.g.setFrame(n); item.frameNow = n; };
     // Mirrored left to right in its own place (design action-battle, addendum A: a foe drawn facing one way turns to face Rowan)
     m.flip = (on) => { item.flip = !!on; item.g.setFlipX(item.flip); };
+    // filled with one colour, its shape kept (fight redesign step 1: a body flashes white in the hit-stop, as in Capcom's arcade
+    // fights); null gives it back its own colours
+    m.fill = (c) => { if (c === null || c === undefined) { if (item.filled !== null && item.filled !== undefined) item.g.clearTint(); item.filled = null; return; }
+      const v = colourOf(c, 'fill'); if (item.filled !== v) { item.g.setTintFill(v); item.filled = v; } };
     return m;
   }
 
@@ -242,6 +246,34 @@ export function createDraw(screen) {
     if (opts?.crop) methods.crop(opts.crop.x, opts.crop.y, opts.crop.w, opts.crop.h);
     if (opts?.flip) methods.flip(true);
     return add(lay, item, methods);
+  }
+
+  // A filled polygon (fight redesign step 1: the blade trails, sparks and rings of a blow): points [[x, y], ...] in screen pixels,
+  // concave allowed. set(points, colour, alpha) draws it again with new points (and colour and alpha, when given), so an effect that
+  // changes every step keeps its part (engine audit F9). drawn() lists it as kind 'poly' with its bounding box.
+  function poly(layer, points, colour, alpha) {
+    const lay = screen.layer(layer);
+    const item = {kind: 'poly', id: null, layer, x: 0, y: 0, w: 0, h: 0, pts: [], colour: colourOf(colour, 'colour'), alpha: alphaOf(alpha),
+      shown: true, dead: false, depth: undefined};
+    item.g = screen.scene.add.graphics();
+    const paintPoly = () => {
+      const g = item.g, P = item.pts;
+      g.clear(); g.setAlpha(item.alpha);
+      if (P.length < 3) { item.w = 0; item.h = 0; return; }
+      g.fillStyle(item.colour, 1);
+      g.fillPoints(P.map(([x, y]) => ({x, y})), true);
+      let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+      for (const [x, y] of P) { x0 = Math.min(x0, x); y0 = Math.min(y0, y); x1 = Math.max(x1, x); y1 = Math.max(y1, y); }
+      item.x = Math.round(x0); item.y = Math.round(y0); item.w = Math.round(x1 - x0); item.h = Math.round(y1 - y0);
+    };
+    item.pts = points || [];
+    paintPoly();
+    return add(lay, item, {set(pts, c, a) {
+      item.pts = pts || [];
+      if (c !== undefined) item.colour = colourOf(c, 'colour');
+      if (a !== undefined) item.alpha = alphaOf(a);
+      paintPoly();
+    }});
   }
 
   // A loaded picture at (x, y), its own size times opts.scale. opts: {alpha, scale, crop, flip}.
@@ -284,5 +316,5 @@ export function createDraw(screen) {
     lay.list.sort((a, b) => ((a._item && a._item.depth) ?? 0) - ((b._item && b._item.depth) ?? 0));
   }
 
-  return {rect, box, image, sprite, lightmap, lightfield, drawn};
+  return {rect, box, poly, image, sprite, lightmap, lightfield, drawn};
 }
