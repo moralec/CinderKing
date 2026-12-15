@@ -68,7 +68,9 @@ try {
   T.must(await g.ev(`return __main.engine.map.solid(9, 8) || !!(__main.engine.actors.at(9, 8) || {}).solid;`), 'the sack still blocks the way');
   // Pella's answer, run as the talk runs it
   const rep = await g.ev(`for (const t of __main.engine.content.pack.talks['pella-thrushcombe']) for (const r of t.replies || []) if (r.id === 'pella-thrushcombe.knight') return r; return null;`);
-  T.must(rep && rep.when === 'has:carved-knight' && rep.say === 'I found something of yours', `Pella has the answer "I found something of yours" while Rowan has the knight (${J(rep && rep.say)})`);
+  // since the talk fixes of 15 Dec it also waits for Lost Things to be over (no more than four answers at once)
+const whens = rep ? [].concat(rep.when) : [];
+T.must(rep && whens.includes('has:carved-knight') && whens.includes('not:stage:lost-things:1-4') && rep.say === 'I found something of yours', `Pella has the answer "I found something of yours" while Rowan has the knight, once Lost Things is over (${J(rep && rep.say)}, ${J(rep && rep.when)})`);
   if (rep) {
     const xp0 = s1.xp, draughts = s1.bag['healing-draught'] || 0;
     await g.ev(`window.__done = false; __main.engine.runner.run(${J(rep.do)}).then(() => { window.__done = true; }); return true;`);
