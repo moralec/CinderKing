@@ -56,6 +56,8 @@ export function arenaInput(content, spec, hero) {
   if (A.hold !== undefined) input.hold = Math.max(HOLD, Math.round(A.hold * 60));
   // the settle after a hit (battle.json arena.settle, seconds; the dice tray's damage dice roll in it): as steps
   if (A.settle !== undefined) input.settle = Math.round(A.settle * 60);
+  // close (16 Dec): battle.json arena.close, pixels centre to centre within which a strike has advantage (core/arena.js edge)
+  if (A.close !== undefined) input.close = A.close;
   // fight redesign step 1 (15 Dec): a hit's longer hold for its damage dice (battle.json arena.dice_hold {first, next}, seconds) and
   // the hit-stop (arena.hitstop {base, per (a point of damage), most, crit}, seconds), as steps
   const st = (s) => Math.max(1, Math.round(s * 60));

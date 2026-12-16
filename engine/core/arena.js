@@ -126,6 +126,9 @@ export function newArena(o) {
   if (!Number.isFinite(space) || space < BODY) throw new Error('bad space: ' + JSON.stringify(o.space));
   // settle (10 Dec, the dice tray: "while it says hit or miss, the other dice roll and then is the result"): steps after a hit
   // lands in which the fight moves (the swing ends, the knockback, Rowan walks) but nobody starts an attack; left out, 0
+  // close (16 Dec): pixels, centre to centre, within which a strike has advantage (edge()); left out, 0: none by distance
+  const close = o.close === undefined ? 0 : o.close;
+  if (!Number.isFinite(close) || close < 0) throw new Error('bad close: ' + JSON.stringify(o.close));
   const settle = o.settle === undefined ? 0 : o.settle;
   if (!Number.isInteger(settle) || settle < 0) throw new Error('bad settle: ' + JSON.stringify(o.settle));
   // the hold (addendum D): a whole number of steps, at least HOLD; left out, HOLD
@@ -166,7 +169,7 @@ export function newArena(o) {
     moves: { ...F.moves, reach, chase: !!F.moves.chase, overreach: F.moves.overreach || 0, style, stance: F.moves.stance || Math.round(reach * 1.5), feint: F.moves.feint || 0, weight: F.moves.weight || 1 },
     round: 0, left: ticks(F.moves.enter), bold: false, blink: 0, push: null, wait: 0, feinting: false
   };
-  return { room: { ...room }, hero, foe, dice, boss: !!o.boss, flee, space, holdLen: hold, settleLen: settle, settle: 0, diceHold, hitstop, stop: 0, holdNow: 0, dodge, shove: push, steps: 0, hold: 0, quiet: 0, pending: null, next: [], over: null };
+  return { room: { ...room }, hero, foe, dice, boss: !!o.boss, flee, space, holdLen: hold, settleLen: settle, close, settle: 0, diceHold, hitstop, stop: 0, holdNow: 0, dodge, shove: push, steps: 0, hold: 0, quiet: 0, pending: null, next: [], over: null };
 }
 
 /** Whether the B menu may open now: not during a foe's tell, a hold, Rowan's swing or drink, or after the end. */
@@ -190,17 +193,19 @@ export function cornered(a, b) {
 const stepIn = (f) => (f.moves.chase ? f.moves.speed * STEP * ticks(f.moves.tell) : 0);
 
 export function edge(a, by) {
-  const h = a.hero, f = a.foe, out = {};
+  const h = a.hero, f = a.foe, out = {}, d = dist(f, h);
+  // by distance (the author, 16 Dec: "standing closer is a more likely chance of hitting (advantage) than away (disadvantage)"; the
+  // wind-up and the recovery no longer give it: advantage came too easily): closer than arena.close, advantage, for either side;
+  // farther, one d20 (the foe's strike from the tip of its lunge still has disadvantage; Rowan's not: it halved the bosses' wins)
+  const close = a.close > 0 && d <= a.close;
   if (by === 'hero') {
-    // a foe recovering, or caught winding up (the author, 15 Dec, on the handheld: "I am attacking with the ! sign and is not an
-    // advantage"): both are its openings
-    if (f.state === 'recover') out.adv = 'recovering'; else if (f.state === 'tell') out.adv = 'winding'; else if (cornered(a, f)) out.adv = 'cornered';
+    if (close) out.adv = 'close'; else if (cornered(a, f)) out.adv = 'cornered';
     // moves.advance 'guard' (fight step 2, the Gate Warden): it comes on behind its weapon, so its approach is guarded too
     if (f.state === 'hover' || f.state === 'out' || f.state === 'guard' || (f.state === 'approach' && f.moves.advance === 'guard')) out.dis = 'guard';
   } else {
-    if (h.state === 'recover') out.adv = 'recovering'; else if (cornered(a, h)) out.adv = 'cornered';
+    if (close) out.adv = 'close'; else if (cornered(a, h)) out.adv = 'cornered';
     // moves.tracks (fight step 2, the Gate Warden): its long blade follows a hop that stays in its reach, so no disadvantage
-    if (h.state === 'roll' && !f.moves.tracks) out.dis = 'hopping'; else if (dist(f, h) > f.moves.reach + stepIn(f)) out.dis = 'tip';
+    if (h.state === 'roll' && !f.moves.tracks) out.dis = 'hopping'; else if (d > f.moves.reach + stepIn(f)) out.dis = 'tip';
   }
   return out;
 }

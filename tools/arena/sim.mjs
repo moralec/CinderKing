@@ -47,6 +47,9 @@ const heroAt = (lvl, gear) => { const st = newState(content.game, rules); const 
   if (gear) h.worn = KIT(lvl);
   const d = derive(h, content.items, rules); return { state: h, nums: { hp: d.maxHp, maxHp: d.maxHp, ac: d.ac, attack: d.attack, damage: d.damage, damageType: d.damageType, magical: d.magical } }; };
 const TRACE = process.argv.includes('--trace');
+// --edges (16 Dec, the author: "too easy to get advantage ... the most common strike is the single d20"): Rowan's rolls by edge, at the end
+const EDGES = { adv: 0, plain: 0, dis: 0 }, whys = {};
+if (process.argv.includes('--edges')) process.on('exit', () => { const n = EDGES.adv + EDGES.plain + EDGES.dis || 1; console.log(`Rowan's rolls: ${Math.round(EDGES.plain / n * 100)}% one d20, ${Math.round(EDGES.adv / n * 100)}% advantage, ${Math.round(EDGES.dis / n * 100)}% disadvantage (${n})`, JSON.stringify(whys)); });
 const LAG = Number(arg('--lag', '12')), SLIP = Number(arg('--slip', '0.125'));
 for (const kv of (arg('--set', '') || '').split(',').filter(Boolean)) {
   const [k, v] = kv.split('='), [foeId, key] = k.split('.');
@@ -59,7 +62,7 @@ function fight(id, bot, seed, lvl, boss, gear) {
   // engine audit C7: presses go through the latch the screen keeps them with (core/arena-input.js makeLatch)
   const tr = [], st = [];
   const hist = [], myR = makeRng(seed + 1), my = () => myR.next();
-  const L = makeLatch(), go = (k) => { if (k.a) L.press('a'); if (k.y) L.press('y'); for (const e of (L.step(a, A.step, { dx: k.dx || 0, dy: k.dy || 0 }) || [])) if (TRACE && (e.kind === 'roll' || e.kind === 'miss')) tr.push(`${(a.steps/60).toFixed(1)} ${e.by} ${e.kind === 'miss' ? 'air' : (e.hit ? 'HIT ' + e.dmg : 'miss') + ' d20 ' + e.d20 + (e.edge ? ' ' + e.edge + ':' + e.why : '')}`); };
+  const L = makeLatch(), go = (k) => { if (k.a) L.press('a'); if (k.y) L.press('y'); for (const e of (L.step(a, A.step, { dx: k.dx || 0, dy: k.dy || 0 }) || [])) if ((e.kind === 'roll' && e.by === 'hero' && (EDGES[e.edge || 'plain']++, e.why && (whys[e.why] = (whys[e.why] || 0) + 1)), false) || TRACE && (e.kind === 'roll' || e.kind === 'miss')) tr.push(`${(a.steps/60).toFixed(1)} ${e.by} ${e.kind === 'miss' ? 'air' : (e.hit ? 'HIT ' + e.dmg : 'miss') + ' d20 ' + e.d20 + (e.edge ? ' ' + e.edge + ':' + e.why : '')}`); };
   for (let i = 0; i < 60 * 300 && !a.over; i++) {
     if (TRACE && i % 3 === 0 && i > 50 && i < 60 * 9) st.push(`${(i/60).toFixed(2)}:${a.foe.state}/${a.hero.state}@${Math.round(Math.hypot(a.foe.x-a.hero.x,a.foe.y-a.hero.y))}`);
     const h = a.hero, f = a.foe, ex = f.x - h.x, ey = f.y - h.y, d = Math.hypot(ex, ey), k = {};
