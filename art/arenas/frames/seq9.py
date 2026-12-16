@@ -11,7 +11,7 @@
 import json, math, sys
 from PIL import Image
 
-battle, pics = sys.argv[1], sys.argv[2]
+battle, pics = sys.argv[1], sys.argv[2]   # --again: write over sequences already there
 REACH = {'risen', 'thornreach-dead', 'choir-acolyte', 'gravecaller', 'ash-shade'}   # an arm or a sweep, not a bite
 
 SEQ = {
@@ -29,6 +29,12 @@ SEQ = {
     'spent': [[8, 900]],                       # the opening, held
     'hurt': [[6, 250], [0, 250]],
     'fall': [[6, 2000]],
+}
+
+
+FIX = {
+    'rat': {'guard': [[6, 900]], 'blocked': [[6, 400]]},
+    'wolf': {'miss': [[4, 120], [5, 100], [6, 300]], 'spent': [[6, 900]]},
 }
 
 
@@ -58,10 +64,15 @@ B = json.load(open(battle))
 done = []
 for foe, m in B['moves'].items():
     F = m.get('frames') if isinstance(m, dict) else None
-    if not F or F.get('seq') or F.get('walk') != [0, 1, 2, 3] or F.get('spent') != [8]:
+    if not F or (F.get('seq') and '--again' not in sys.argv) or F.get('walk') != [0, 1, 2, 3] or F.get('spent') != [8]:
         continue
     w, h = F['size']
-    add = {'seq': SEQ, 'loop': ['forward', 'back'], 'contact': {'hit': 1, 'miss': 1, 'again': 2},
+    seq = json.loads(json.dumps(SEQ))
+    # the author's ratings (16 Dec): the rat's curled-up guard "too small": it sits up on its haunches (its hurt pose) instead;
+    # the wolf's upright opening "not natural": after a miss it stands head low (its hurt pose), not up on its hind legs
+    for k, steps in FIX.get(foe, {}).items():
+        seq[k] = steps
+    add = {'seq': seq, 'loop': ['forward', 'back'], 'contact': {'hit': 1, 'miss': 1, 'again': 2},
            'trail': trail(foe, pics + '/' + F['sheet'].split('/')[-1], w, h)}
     # its frames block: after the line '"<foe>": {' in moves, the first '"frames": {', to its closing brace
     i = next(n for n, l in enumerate(L) if l.strip() == f'"{foe}": {{' and len(l) - len(l.lstrip()) == 2)

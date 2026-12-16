@@ -14,6 +14,8 @@ for v in spec['old'].values():
     for p in (spec['seq'][v] if isinstance(v, str) else [[q, 0] for q in v]):
         if p[0] not in names: names.append(p[0])
 P = {n: Image.open(f'{poses_dir}/{n}.png').convert('RGBA') for n in names}
+# spec flip: poses drawn facing away, mirrored (the author, 16 Dec, rating the poses: the Warden's sword-stuck pose "facing the wrong way")
+P = {n: im.transpose(Image.FLIP_LEFT_RIGHT) if n in spec.get('flip', []) else im for n, im in P.items()}
 def feet(im):
     w, h = im.size; xs = [x for y in range(max(0, h - 6), h) for x in range(w) if im.getpixel((x, y))[3]]
     return sorted(xs)[len(xs) // 2] if xs else w // 2

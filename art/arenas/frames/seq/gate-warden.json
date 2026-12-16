@@ -18,6 +18,7 @@
   "taunt": [["01", 200], ["taunt", 1000]]
  },
  "loop": ["stance", "forward", "back"],
+ "flip": ["21"],
  "contact": {"hit": 1, "miss": 1, "again": 3},
  "trail": {"from": -140, "contact": 35, "to": 50, "over": 62, "r": 33, "width": 6, "taper": 1.4, "base": 0, "shoulder": 31},
  "old": {"walk": "forward", "tell": ["16"], "strike": ["19", "20"], "recoil": ["20"], "hurt": ["12"], "guard": ["11"], "spent": ["21"], "stance": ["01", "04"]}
