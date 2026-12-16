@@ -957,19 +957,17 @@ export function createArena(engine) {
     for (const who of ['hero', 'foe']) {
       const g = lunge[who];
       if (!g) { off[who] = [0, 0]; continue; }
-      g.held = (holding && g.i >= Math.floor(g.n * (FZ.at ?? 0.5))) || a.stop > 0;
+      // the foe's lunge, its blow struck, comes down through Rowan's dice (16 Dec review: the wolf's leap hung on his head for his roll)
+      g.held = (holding && !(who === 'foe' && g.struck) && g.i >= Math.floor(g.n * (FZ.at ?? 0.5))) || a.stop > 0;
       if (!g.held) g.i++;
       // its blow lands as the hold ends (as his, landBlow), held through the hit-stop: a turn's next roll can follow at once
       if (who === 'foe' && !g.struck && a.hold === 0 && g.i >= foeFreezeAt(g)) { g.struck = true; foeBlow(g); }
       const k = g.i >= g.n ? 0 : Math.sin(Math.PI * g.i / g.n);
       off[who] = [g.dx * g.px * k, g.dy * g.px * k];
-      // a foe with sequences leaps only once its blow is struck (the author, 16 Dec: frozen for the dice at the start of a jump, its
-      // standing wind-up "has been incorrectly moved a few frames up"): on the ground through the run-up and the dice, then the arc
-      // over the rest of the lunge with its strike pose
-      if (who === 'foe' && shape.arc) {
-        const fz = foeFreezeAt(g), p = frames && frames.seq ? (g.struck ? Math.min(1, (g.i - fz) / Math.max(1, g.n - fz)) : 0) : k;
-        off.foe[1] -= shape.arc > 0 ? shape.arc * Math.sin(Math.PI * p) : shape.arc * p;
-      }
+      // a foe with sequences does not rise on its arc (the author, 16 Dec: frozen for the dice at the start of a jump, its standing
+      // wind-up "has been incorrectly moved a few frames up"; the review after: rising once its blow had struck, it popped up and
+      // flew back): its strike pose is drawn in the air, so its leap is the picture; a dive (arc below 0) still dips
+      if (who === 'foe' && shape.arc && (shape.arc < 0 || !(frames && frames.seq))) off.foe[1] -= shape.arc > 0 ? shape.arc * Math.sin(Math.PI * k) : shape.arc * k;
       if (g.i >= g.n) { lunge[who] = null; if (who === 'foe') recoil = RECOIL; }
     }
     // fight redesign step 1: the foe's picture thrown back (a heavy blow, a critical: out fast, a hop, back slowly) or stepping off a

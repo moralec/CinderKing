@@ -23,7 +23,7 @@ SEQ = {
     'blocked': [[7, 400]],
     'feint': [[4, 150], [0, 300]],
     'windup': [[4, 600]],                      # the tell, held (it trembles while held)
-    'hit': [[4, 120], [5, 450]],
+    'hit': [[4, 120], [5, 100], [3, 100], [2, 100], [1, 100], [0, 100]],   # 16 Dec review: walks home, not gliding in its leap
     'miss': [[4, 120], [5, 100], [8, 300]],
     'again': [[5, 120], [4, 200], [5, 300]],   # a second blow: back to the tell, in again
     'spent': [[8, 900]],                       # the opening, held
