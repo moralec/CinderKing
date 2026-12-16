@@ -34,7 +34,10 @@ SEQ = {
 
 # a foe's own poses in place of the template's, by moment (none now: the rat's guard and the wolf's opening, rated bad on 16 Dec,
 # were repainted in their cells instead, art/arenas/frames/painted)
-FIX = {}
+FIX = {
+    # 16 Dec review: its steps 2-3 thrust an arm out (it punched as it walked); it walks on 0-1, whose arms hang
+    'thornreach-dead': {'forward': [[0, 170], [1, 170]], 'back': [[1, 190], [0, 190]]},
+}
 
 
 def tip(sheet, w, h):
