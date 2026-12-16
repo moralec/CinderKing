@@ -11,3 +11,5 @@ The author, 16 Dec: road bandits in Thornwood (page https://claude.ai/artifact/W
   grid) to `cinderking/assets/foes/arena/thug.png` (44 x 39 cells).
 - `thug-sit.py` / `sit-raw.png`: the thug sitting on a log and the campfire; `cinderking/assets/people/thug-seated.png` (all ten
   frames the sitting pose) and `cinderking/assets/patches/thornwood-campfire.png`.
+- `thug-face.py` / `thug-face.png` (the author, 16 Dec: "We also need a face for the thug"): one angry face, cut to
+  `cinderking/assets/portraits/thug-angry.png`; eight paintings in all, about $0.66.

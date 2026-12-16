@@ -901,6 +901,13 @@
     "greet": [],
     "do": [
      {
+      "say": [
+       "You fool. You'll regret what you did to my friend."
+      ],
+      "who": "tw-camp-thug",
+      "mood": null
+     },
+     {
       "battle": "thug",
       "backdrop": "forest",
       "win": [

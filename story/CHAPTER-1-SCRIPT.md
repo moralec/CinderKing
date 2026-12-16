@@ -361,7 +361,7 @@ On from Rowan's first step into the Catacombs; "Quest added" with the first badg
 ### The east bridge toll (the author, 16 Dec; page https://claude.ai/artifact/WpBGCDYzXX6BHMnBJo9DQC)
 
 A bandit with a red rag on his arm waits on the east bridge (`thornwood#bandit`); a thug sits by a fire past it, by the ruined
-chapel (`thornwood#camp-thug`). Once only: they do not come back. The bandit comes to Rowan and talks; the thug says nothing.
+chapel (`thornwood#camp-thug`). Once only: they do not come back. The bandit comes to Rowan and talks; the thug only shouts.
 
 - **Bandit:** Bridge toll, lad. Half your purse.
 - **[Here. Take it.]** (half his gold) **Bandit:** Smart lad. Off you go.
@@ -371,4 +371,4 @@ chapel (`thornwood#camp-thug`). Once only: they do not come back. The bandit com
   - 20 or more: **Bandit:** I like you, lad. Here. You need this more than me. *(Rowan received [a Potion of Healing].)*
 - **[No.]** **Bandit:** Wrong answer. (the fight)
 - The fight won: a few gold on him. Lost: Rowan is robbed (data/defeat.json's robbed).
-- The thug, once the bandit is beaten and Rowan comes near the fire: no words, the fight at once. Won: a few gold.
+- The thug, once the bandit is beaten and Rowan comes near the fire: one shouted line, no answers (story/drafts/CH1-THORNWOOD.md `- says:`), then the fight. Won: a few gold.

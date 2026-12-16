@@ -275,7 +275,9 @@
    "title": "the bandit's friend",
    "sheet": "assets/people/thug.png",
    "portrait": "assets/portraits/thug",
-   "moods": []
+   "moods": [
+    "angry"
+   ]
   },
   "tw-thug-seated": {
    "name": "Thug",

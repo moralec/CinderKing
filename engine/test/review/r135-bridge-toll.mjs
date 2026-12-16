@@ -2,8 +2,8 @@
 // The real game in headless Chromium (_game.mjs), one New game a path:
 //   pay      Rowan pays: half his gold goes, the bandit is gone, the thug stays sitting by the fire;
 //   charm    the Charisma check rolls 20: he passes free and gets a Potion of Healing;
-//   fight    the check fails (a 3): the fight; won, the bandit is beaten, the seated thug gives way to the thug who comes at once,
-//            and that fight won too;
+//   fight    the check fails (a 3): the fight; won, the bandit is beaten, the seated thug gives way to the thug who comes, shouts
+//            his one line and fights at once, and that fight won too;
 //   lose     "No." and the fight lost: the bandit's defeat is always robbed (half the gold), never another outcome.
 import { openReal } from './_game.mjs';
 
@@ -66,8 +66,11 @@ async function pick(g, k) { for (let i = 0; i < k; i++) { await g.press('ArrowDo
   must(s.flags.includes('beaten-tw-bandit') && !s.flags.includes('passed-tw-bandit'), 'fight: the bandit beaten');
   must(!s.bandit && !s.seated && s.thug, `fight: the seated thug gives way to the one who comes (${JSON.stringify([s.bandit, s.seated, s.thug])})`);
   await g.ev(`const e=__main.engine, m=e.map.current(); e.triggers.fire('reach', {map: 'thornwood', x: 54, y: 10, cellOf: (n) => m.spots[n] || null}); e.triggers.drain(); return 1;`);
-  for (let i = 0; i < 20; i++) { await g.wait(500); s = JSON.parse(await st()); if (s.arena) break; }
-  must(s.arena, 'fight: the thug attacks at once, no talk');
+  let shout = false;
+  for (let i = 0; i < 20; i++) { await g.wait(500); s = JSON.parse(await st()); if (s.arena) break;
+    if ((await g.texts()).some((t) => t.includes('You fool.'))) { shout = true; await g.press('Space'); } }
+  must(shout, 'fight: the thug shouts his one line');
+  must(s.arena, 'fight: then the fight at once, no answers');
   const before = s.gold;
   await g.wait(2500); await g.ev(`__game.actions.winBattle(); return 1;`);
   s = await settle(g, st);
