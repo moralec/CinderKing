@@ -963,7 +963,13 @@ export function createArena(engine) {
       if (who === 'foe' && !g.struck && a.hold === 0 && g.i >= foeFreezeAt(g)) { g.struck = true; foeBlow(g); }
       const k = g.i >= g.n ? 0 : Math.sin(Math.PI * g.i / g.n);
       off[who] = [g.dx * g.px * k, g.dy * g.px * k];
-      if (who === 'foe' && shape.arc) off.foe[1] -= shape.arc > 0 ? shape.arc * Math.sin(Math.PI * k) : shape.arc * k;
+      // a foe with sequences leaps only once its blow is struck (the author, 16 Dec: frozen for the dice at the start of a jump, its
+      // standing wind-up "has been incorrectly moved a few frames up"): on the ground through the run-up and the dice, then the arc
+      // over the rest of the lunge with its strike pose
+      if (who === 'foe' && shape.arc) {
+        const fz = foeFreezeAt(g), p = frames && frames.seq ? (g.struck ? Math.min(1, (g.i - fz) / Math.max(1, g.n - fz)) : 0) : k;
+        off.foe[1] -= shape.arc > 0 ? shape.arc * Math.sin(Math.PI * p) : shape.arc * p;
+      }
       if (g.i >= g.n) { lunge[who] = null; if (who === 'foe') recoil = RECOIL; }
     }
     // fight redesign step 1: the foe's picture thrown back (a heavy blow, a critical: out fast, a hop, back slowly) or stepping off a
