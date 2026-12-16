@@ -22,8 +22,12 @@ try {
   must(await D.evaluate(page, `window.__main.engine.state.hero.level`) === 4, 'Rowan is at the level picked (4)');
   await wait(2500);   // the fight's pictures loaded and its first step drawn (winBattle draws at once)
   await D.evaluate(page, `window.__game.actions.winBattle()`);
+  // R134_SHOTS=<dir>: the win's end as the player sees it (the spoils over Rowan), for the review page
+  if (process.env.R134_SHOTS) for (const t of [600, 1400, 2400]) { await wait(t === 600 ? 600 : t === 1400 ? 800 : 1000); await D.screenshot(page, process.env.R134_SHOTS + '/end-' + t + '.png'); }
   for (let i = 0; i < 80 && (await top()) !== 'page:practice'; i++) { await D.press(page, 'Space'); await wait(150); }
   must((await top()) === 'page:practice', 'won, it comes back to the list');
-  must(await D.evaluate(page, `window.__main.engine.state.hero.xp`) === 2700, 'no spoils: his xp is the level\'s, not more (' + xp0 + ' at the start)');
+  // the author, 16 Dec ("show how we get xp"): the fight ends as the story's do, the spoils given and shown
+  const xp1 = await D.evaluate(page, `window.__main.engine.state.hero.xp`);
+  must(xp1 > 2700, 'won, the spoils are given: his xp past the level\'s 2700 (' + xp1 + ')');
 } finally { await D.close(browser).catch(() => {}); await server.close(); }
 console.log(ok ? 'PASS r134-fights-only' : 'FAIL r134-fights-only'); process.exit(ok ? 0 : 1);

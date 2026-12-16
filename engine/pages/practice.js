@@ -6,7 +6,8 @@ import { grantXp } from '../core/hero.js';
  * openPractice(engine) — the fights-only game (the author, 15 Dec: "a little secondary game that is just the fights but using the
  * real game engine"). Opened instead of the title when the page asks for it (main.js: ?arena, or window.CK_ARENA): a list of the
  * foes that have fight frames (battle.json moves.<foe>.frames), Rowan's level under them, (A) fights, left/right change the level.
- * Each fight is the real one (systems/battle.js fight, opts.practice: no spoils, no level-up, no defeat), each foe in its own
+ * Each fight is the real one, its end too (systems/battle.js fight, opts.practice: the spoils and the level-up line; only no defeat
+ * after a loss: the author, 16 Dec, "show how we get xp"), each foe in its own
  * backdrop and as a boss where the story fights it so (its first `battle` step anywhere in the content). Before each fight Rowan is
  * set to the level with the kit the simulator gives him (tools/arena/sim.mjs) and full HP. After it, the list again with the result.
  * The Controls page's look (layouts.controls): the veil, the ribbon, the heading; the menus' arrow marks the line.
@@ -27,9 +28,10 @@ export async function openPractice(engine) {
     const pick = await menu();
     const foe = foes[pick.sel], s = steps[foe.id] || {};
     setHero(pick.level);
+    const xp0 = engine.state.hero.xp, lv0 = engine.state.hero.level;
     const result = await engine.battle.fight(foe.id, { practice: true, boss: !!s.boss, as: s.as, backdrop: s.backdrop });
     if (engine.hud) engine.hud.show(false);
-    last = { name: foe.name, level: pick.level, result, hp: engine.state.hero.hp };
+    last = { name: foe.name, level: pick.level, result, hp: engine.state.hero.hp, xp: engine.state.hero.xp - xp0, up: engine.state.hero.level > lv0 };
   }
 
   /** Rowan at a level: his xp and level from nothing, his kit (rapier, leather or from level 3 studded leather, a shield), full HP. */
@@ -63,7 +65,7 @@ export async function openPractice(engine) {
         });
         const yl = y0 + ROWS * step + 6;
         write([x, yl], 'Rowan level  < ' + level + ' >', L.what.ink);
-        if (last) write([x, yl + step], 'Last: ' + (last.result === 'won' ? 'won, ' + last.hp + ' HP' : last.result), L.keys.label_ink);
+        if (last) write([x, yl + step], 'Last: ' + (last.result === 'won' ? 'won, ' + last.hp + ' HP, +' + last.xp + ' XP' + (last.up ? ', level up' : '') : last.result), L.keys.label_ink);
       }
       const mode = {
         name: 'page:practice',
