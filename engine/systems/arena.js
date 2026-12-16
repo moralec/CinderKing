@@ -715,7 +715,9 @@ export function createArena(engine) {
     else if (F.state === 'tell') m = 'windup';
     else if (F.state === 'recover') m = 'spent';
     else if (F.state === 'out' && !foeStill) m = 'back';
-    else if (F.state === 'hover' || F.state === 'out' || F.state === 'guard' || (F.state === 'approach' && F.moves.advance === 'guard')) m = 'guard';
+    // a held pose only standing still (the author, 16 Dec: "some positions have to be static. That applies to all characters": the
+    // fox's guard slid about as it circled, "looks like its hovering"): on guard and moving, it walks; stood still, its guard
+    else if ((F.state === 'hover' || F.state === 'out' || F.state === 'guard' || (F.state === 'approach' && F.moves.advance === 'guard')) && foeStill) m = 'guard';
     else m = foeStill ? 'stance' : foeDir > 0 ? 'back' : 'forward';
     const S = frames.seq, near = { again: 'hit', miss: 'hit', back: 'forward', taunt: 'stance', blocked: 'guard' };
     while (!S[m] && near[m]) m = near[m];

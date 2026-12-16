@@ -574,7 +574,7 @@
     "sheet": "assets/foes/arena/giant-rat.png",
     "size": [
      50,
-     30
+     28
     ],
     "faces": "right",
     "walk": [
@@ -752,8 +752,8 @@
      "taper": 1.4,
      "base": 0,
      "pivot": [
-      36,
-      15
+      35,
+      10
      ]
     }
    }
@@ -958,8 +958,8 @@
    "frames": {
     "sheet": "assets/foes/arena/fox.png",
     "size": [
-     44,
-     29
+     42,
+     28
     ],
     "faces": "right",
     "walk": [
@@ -1137,8 +1137,8 @@
      "taper": 1.4,
      "base": 0,
      "pivot": [
-      32,
-      9
+      30,
+      8
      ]
     }
    },
@@ -2678,7 +2678,7 @@
     "sheet": "assets/foes/arena/giant-rat.png",
     "size": [
      50,
-     30
+     28
     ],
     "faces": "right",
     "walk": [
@@ -2856,8 +2856,8 @@
      "taper": 1.4,
      "base": 0,
      "pivot": [
-      36,
-      15
+      35,
+      10
      ]
     }
    }
