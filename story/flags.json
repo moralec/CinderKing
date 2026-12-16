@@ -846,6 +846,18 @@
     "sheet": "Chapter 1 sheet: the setup's cellar, thing tw-camp-thug"
    },
    "what": "the fight has been won: tw-camp-thug (Chapter 1)"
+  },
+  "beaten-tw-risen-3": {
+   "set_by": {
+    "sheet": "Chapter 1 sheet: the setup's cellar, thing tw-risen-3"
+   },
+   "what": "the fight has been won: tw-risen-3 (Chapter 1)"
+  },
+  "searched-tw-risen-3": {
+   "set_by": {
+    "sheet": "Chapter 1 sheet: the setup's cellar, thing tw-risen-3"
+   },
+   "what": "Rowan's first look at tw-risen-3 (Chapter 1)"
   }
  }
 }

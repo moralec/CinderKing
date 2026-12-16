@@ -285,6 +285,13 @@
    "sheet": "assets/people/thug-seated.png",
    "portrait": "assets/portraits/thug",
    "moods": []
+  },
+  "tw-risen-3": {
+   "name": "Risen",
+   "title": "dead of the old graves",
+   "sheet": "assets/people/risen.png",
+   "portrait": "assets/portraits/risen",
+   "moods": []
   }
  },
  "wander": {

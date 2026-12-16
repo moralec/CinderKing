@@ -69,7 +69,9 @@
   "found-sunk-coffin",
   "beaten-tw-bandit",
   "passed-tw-bandit",
-  "beaten-tw-camp-thug"
+  "beaten-tw-camp-thug",
+  "beaten-tw-risen-3",
+  "searched-tw-risen-3"
  ],
  "start": [],
  "places": [
@@ -97,6 +99,19 @@
    "facing": "down",
    "walk": {
     "wander": "risen-graves-2"
+   }
+  },
+  {
+   "who": "tw-risen-3",
+   "when": [
+    "left-for-thornwood",
+    "stage:the-restless-crypt:1-4",
+    "not:beaten-tw-risen-3"
+   ],
+   "at": "thornwood#risen-3",
+   "facing": "down",
+   "walk": {
+    "wander": "risen-graves-3"
    }
   },
   {
@@ -885,6 +900,44 @@
       "win": [
        {
         "set-flag": "beaten-tw-risen-2"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "tw-risen-3": [
+   {
+    "when": [
+     "left-for-thornwood",
+     "stage:the-restless-crypt:1-4",
+     "not:beaten-tw-risen-3"
+    ],
+    "greet": [],
+    "do": [
+     {
+      "if": [
+       "not:searched-tw-risen-3"
+      ],
+      "do": [
+       {
+        "say": [
+         "A third. This one still has its boots on."
+        ],
+        "who": "rowan",
+        "mood": "worried"
+       },
+       {
+        "set-flag": "searched-tw-risen-3"
+       }
+      ]
+     },
+     {
+      "battle": "risen",
+      "backdrop": "graveyard",
+      "win": [
+       {
+        "set-flag": "beaten-tw-risen-3"
        }
       ]
      }
@@ -3701,7 +3754,7 @@
     },
     {
      "say": [
-      "You got it back! And you put two of them down. I saw from up there.",
+      "You got it back! I saw from up there.",
       "Here. It's dark under the ground, darker than you'd think. Take my lamp. I'll keep the lodge fire going for when you're back."
      ],
      "who": "hale",
@@ -3923,6 +3976,21 @@
    ],
    "once": true,
    "approach": "tw-risen-2",
+   "do": []
+  },
+  {
+   "id": "tw-risen-3-sees",
+   "on": "reach",
+   "map": "thornwood",
+   "near": "risen-3",
+   "within": 3,
+   "when": [
+    "left-for-thornwood",
+    "stage:the-restless-crypt:1-4",
+    "not:beaten-tw-risen-3"
+   ],
+   "once": true,
+   "approach": "tw-risen-3",
    "do": []
   },
   {
@@ -4270,7 +4338,7 @@
     "stage:the-restless-crypt:2"
    ],
    "quest": "the-restless-crypt",
-   "text": "Brother Tobin is hurt. Someone rang Thornreach's funeral bell under the crypt, and the old dead are walking. Hale dropped the crypt key among the old graves, where two of them still wander."
+   "text": "Brother Tobin is hurt. Someone rang Thornreach's funeral bell under the crypt, and the old dead are walking. Hale dropped the crypt key among the old graves, where three of them still wander."
   }
  ],
  "gates": [

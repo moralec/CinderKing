@@ -153,6 +153,7 @@ await step('Tobin\'s topics', async () => { await use('tobin-lodge', 'tobin'); }
 await step('out of the lodge', async () => { await through('tobin-lodge', 'door', 'thornwood'); });
 await step('the first Risen', async () => { await meet('thornwood', 'risen-1', 'tw-risen-1', 'beaten-tw-risen-1'); need((await flags()).includes('beaten-tw-risen-1'), 'beaten-tw-risen-1 not set'); });
 await step('the second Risen', async () => { await meet('thornwood', 'risen-2', 'tw-risen-2', 'beaten-tw-risen-2'); need((await flags()).includes('beaten-tw-risen-2'), 'beaten-tw-risen-2 not set'); });
+await step('the third Risen', async () => { await meet('thornwood', 'risen-3', 'tw-risen-3', 'beaten-tw-risen-3'); need((await flags()).includes('beaten-tw-risen-3'), 'beaten-tw-risen-3 not set'); });
 await step('the crypt key', async () => { await use('thornwood', 'key'); const q = await quest(); need(q.stage === 3, `the quest is at stage ${q.stage}, not 3`); });
 await step('Hale\'s lamp', async () => { const g = spot('thornwood', 'hale-out'); await walk(g.x, g.y + 1); await drain(); need((await bag()).includes('hales-lamp'), `no lamp in the bag: ${await bag()}`); });
 await step('Hale asks for his charm', async () => { await use('thornwood', 'hale-out'); const q = await qs('hales-charm'); need(q && q.stage === 1, `hales-charm is ${JSON.stringify(q)}, not stage 1`); });

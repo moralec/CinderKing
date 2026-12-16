@@ -20,6 +20,17 @@ look the first time. The words are story/CHAPTER-1-SCRIPT.md's, Scene 4. They ar
 - mood: worried
 > Another. This one still has a ring on its finger bone.
 
+## risen-3
+
+A third Risen, a little further from the open graves (the author, 16 Dec: "add a third risen? It is in line with the 3 open
+graves. Maybe we put it a bit further"): south-east of them, below the big tomb.
+
+- foe: risen
+- walks: risen-graves-3
+- sees: 3
+- mood: worried
+> A third. This one still has its boots on.
+
 ## heather
 
 Heather for Elin (story/CHAPTER-1-EXTRAS.md, part 3): in plain sight in the graveyard's far corner, from the day Rowan comes until

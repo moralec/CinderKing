@@ -74,7 +74,7 @@
    },
    "omit": [
     {
-     "quote": "You got it back! And you put two of them down. I saw from up there.",
+     "quote": "You got it back! I saw from up there.",
      "why": "placed by the setup's trigger ch1-hale-lamp"
     },
     {
@@ -266,7 +266,7 @@
    },
    "journal": {
     "the-restless-crypt": {
-     "2": "Brother Tobin is hurt. Someone rang Thornreach's funeral bell under the crypt, and the old dead are walking. Hale dropped the crypt key among the old graves, where two of them still wander.",
+     "2": "Brother Tobin is hurt. Someone rang Thornreach's funeral bell under the crypt, and the old dead are walking. Hale dropped the crypt key among the old graves, where three of them still wander.",
      "0-1": "The Thornwood bell rang last night. Elder Maren has sent me east, to ask Brother Tobin at the cemetery what happened."
     }
    },
@@ -331,6 +331,10 @@
     },
     {
      "quote": "Another. This one still has a ring on its finger bone.",
+     "why": "placed by the setup's draft story/drafts/CH1-THORNWOOD.md (Rowan's look)"
+    },
+    {
+     "quote": "A third. This one still has its boots on.",
      "why": "placed by the setup's draft story/drafts/CH1-THORNWOOD.md (Rowan's look)"
     }
    ]
@@ -1033,7 +1037,7 @@
      },
      {
       "say": [
-       "You got it back! And you put two of them down. I saw from up there.",
+       "You got it back! I saw from up there.",
        "Here. It's dark under the ground, darker than you'd think. Take my lamp. I'll keep the lodge fire going for when you're back."
       ],
       "who": "hale",

@@ -52,7 +52,7 @@ After Tobin's talk, before the key (stage 2):
 **Hale:** The key's big, black iron. Brother Tobin will skin me for losing it. If those things don't first.
 
 After the key, before the crypt is open (stage 3), Hale has come down and stands outside the graveyard wall, beside the path a few steps from the lych-gate (`thornwood#hale-out`; the author, 11 Dec: "Outside the cementary not by the door"):
-**Hale:** You got it back! And you put two of them down. I saw from up there.
+**Hale:** You got it back! I saw from up there.
 **Hale:** Here. It's dark under the ground, darker than you'd think. Take my lamp. I'll keep the lodge fire going for when you're back.
 
 Rowan receives Hale's lamp, and thinks: *Hale's lamp. It's still warm from his hands.*
@@ -75,7 +75,7 @@ First talk (stage 1, sets stage 2):
 **Brother Tobin:** Last night was not the Night of Ash. And it was not me.
 **Brother Tobin:** Hale dropped the crypt key among the old graves when he ran. Two of them still walk there. Bring me that key, and we'll see who's down there ringing.
 
-**Journal:** *Brother Tobin is hurt. Someone rang Thornreach's funeral bell under the crypt, and the old dead are walking. Hale dropped the crypt key among the old graves, where two of them still wander.*
+**Journal:** *Brother Tobin is hurt. Someone rang Thornreach's funeral bell under the crypt, and the old dead are walking. Hale dropped the crypt key among the old graves, where three of them still wander.*
 
 Tobin again (each topic once; a deeper topic opens after its first):
 - **[The bell]** **Brother Tobin:** It came here with Thornreach's dead, three hundred years ago. Hung under the crypt, where they lie.
@@ -120,12 +120,14 @@ Tobin, while Rowan is below (stage 4), if Rowan comes back up: **Brother Tobin:*
 
 ## Scene 4. The crypt key (beat 4)
 
-[PLAY] Two Risen stand among the open graves (spots `risen-1`, `risen-2`, picture `foes:risen`), shown at stage 2 until beaten.
+[PLAY] Three Risen stand among the open graves (spots `risen-1`, `risen-2`, and since 16 Dec `risen-3` a little further, below the big tomb; picture `foes:risen`), shown at stage 2 until beaten.
 Stepping within one cell of either starts its fight (a `reach`); A on it does the same.
 
 - First Risen, before the fight: *It's wearing livery. Rotten through, but there's a thorn on it, and a bell.*
 - Battle: **the Risen** (zombie).
 - Second Risen, before the fight: *Another. This one still has a ring on its finger bone.*
+- Battle: **the Risen**.
+- Third Risen (the author, 16 Dec), before the fight: *A third. This one still has its boots on.*
 - Battle: **the Risen**.
 
 The key (spot `key`, picture `ui:crypt-key`), shown at stage 2: *Black iron, as long as my hand. Hale's crypt key.* (Rowan receives
