@@ -46,25 +46,30 @@ long after; taken once.
 
 The bandit's friend by the fire past the east bridge (story/CHAPTER-1-SCRIPT.md, "The east bridge toll"; the author, 16 Dec: "The
 thug only reacts when you kill the first bandit if you approach and attacks immediately"): there only once the bandit is beaten;
-one shouted line (the author, 16 Dec: "No interaction just a 'you fool, you are gonna regret attacking my friend' or something"), then the fight. Until then he sits by the fire (`tw-thug-seated`, the setup's places).
+one shouted line (the author, 16 Dec: "No interaction just a 'you fool, you are gonna regret attacking my friend' or something"), then the fight.
+He sees Rowan on the bridge (the author, 16 Dec: "the tug comes as he is moving on the bridge"): three steps from the middle of the
+bridge, which covers it end to end and nothing else (not the chapel window, not the road graves). Until then he sits by the fire (`tw-thug-seated`, the setup's places).
 
 - foe: thug
 - says: You fool. You'll regret what you did to my friend.
 - while: beaten-tw-bandit
 - walks: camp
-- sees: 2
+- sees: 3
+- sees-from: bandit
 - backdrop: forest
 
 ## bandit
 
 The bridge toll (story/CHAPTER-1-SCRIPT.md, "The east bridge toll"; the author, 16 Dec): a person with his face and a talk like
 everyone's. He sees Rowan, comes to him, and his talk is the setup's scene `tw-bandit-toll`: pay half, talk him round (a Charisma
-check), or fight. Paid or talked round, he is gone (`passed-tw-bandit`); beaten, the thug by the fire comes.
+check), or fight. Paid or talked round, he is gone (`passed-tw-bandit`); beaten, the thug by the fire comes. He sees Rowan six
+steps away (the author, 16 Dec: "the bandit approaches Rowan on the road"), so he walks off the bridge to meet him on the road;
+the circle reaches no other look, person or pop-up spot.
 
 - foe: bandit
 - while: left-for-thornwood
 - until: passed-tw-bandit
 - walks: bridge
-- sees: 3
+- sees: 6
 - facing: left
 - runs: tw-bandit-toll

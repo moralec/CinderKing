@@ -3997,8 +3997,8 @@
    "id": "tw-camp-thug-sees",
    "on": "reach",
    "map": "thornwood",
-   "near": "camp-thug",
-   "within": 2,
+   "near": "bandit",
+   "within": 3,
    "when": [
     "left-for-thornwood",
     "beaten-tw-bandit",
@@ -4013,7 +4013,7 @@
    "on": "reach",
    "map": "thornwood",
    "near": "bandit",
-   "within": 3,
+   "within": 6,
    "when": [
     "left-for-thornwood",
     "not:beaten-tw-bandit",

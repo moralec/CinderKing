@@ -738,7 +738,7 @@ class Emitter:
             head, _, body = block.partition("\n")
             sec = {"lines": []}
             for ln in body.split("\n"):
-                m = re.match(r"^- ([a-z]+): (.*)$", ln)
+                m = re.match(r"^- ([a-z][a-z-]*): (.*)$", ln)
                 if m:
                     sec[m.group(1)] = m.group(2).strip()
                 elif ln.startswith("> "):
@@ -818,7 +818,10 @@ class Emitter:
                     # the scene fights `- foe:` itself and sets the beaten flag on a win
                     end = [{"run": sec["runs"]}] if sec.get("runs") else [fight]
                     self.walkers["talks"][tid] = [{"when": when, "greet": [], "do": say + speak + end}]
-                    triggers.append({"id": tid + "-sees", "on": "reach", "map": cs["map"], "near": name,
+                    # `- sees-from: <spot>` (the camp thug, the author 16 Dec: "the thug comes as he is moving on the bridge"): the
+                    # steps are counted from another spot of the map, not its own, so its sight covers a place away from where it
+                    # stands (his own circle would reach the chapel window as well)
+                    triggers.append({"id": tid + "-sees", "on": "reach", "map": cs["map"], "near": sec.get("sees-from", name),
                                      "within": int(sec.get("sees", 3)), "when": when, "once": True, "approach": tid, "do": []})
                     self.became(0, f"the person {tid} at {at}: wanders {sec['walks']}, comes at the hero within "
                                    f"{sec.get('sees', 3)} steps, the fight with {sec['foe']}; won, {beaten}")

@@ -44,6 +44,9 @@ export function createTriggers(engine) {
       if (currentDrain) {
         return currentDrain;
       }
+      // nothing queued: runNext would end before its first await and clear currentDrain before it is set, which then kept the
+      // finished promise for good and every later drain played nothing (found 16 Dec by r135; the walk only drains when waiting()).
+      if (queue.length === 0) return Promise.resolve();
       const runNext = async () => {
         // finally: a script that throws must not leave this drain in place, or every later drain() would hand back the same
         // rejected promise, the queue would never empty and the walk (which drains on every press while scripts wait) would lock.

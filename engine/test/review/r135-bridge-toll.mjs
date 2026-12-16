@@ -2,7 +2,7 @@
 // The real game in headless Chromium (_game.mjs), one New game a path:
 //   pay      Rowan pays: half his gold goes, the bandit is gone, the thug stays sitting by the fire;
 //   charm    the Charisma check rolls 20: he passes free and gets a Potion of Healing;
-//   fight    the check fails (a 3): the fight; won, the bandit is beaten, the seated thug gives way to the thug who comes, shouts
+//   fight    the check fails (a 3): the fight; won, the bandit is beaten, the seated thug gives way to the thug who comes when Rowan is on the bridge, shouts
 //            his one line and fights at once, and that fight won too;
 //   lose     "No." and the fight lost: the bandit's defeat is always robbed (half the gold), never another outcome.
 import { openReal } from './_game.mjs';
@@ -20,8 +20,8 @@ async function toll(gold, roll) {
   for (let i = 0; i < 10; i++) { if (JSON.parse(await st()).top === 'walk') break; await g.press('Space'); await g.wait(700); }
   const s0 = JSON.parse(await st());
   must(s0.bandit && s0.seated && !s0.thug, `the bandit on the bridge and the thug sitting by the fire (${JSON.stringify([s0.bandit, s0.seated, s0.thug])})`);
-  await g.ev(`const e=__main.engine, m=e.map.current(); e.triggers.fire('reach', {map: 'thornwood', x: 47, y: 8, cellOf: (n) => m.spots[n] || null}); e.triggers.drain(); return 1;`);
-  // through his "!", his walk and his first line, to the three answers
+  await g.ev(`const e=__main.engine, m=e.map.current(); e.triggers.fire('reach', {map: 'thornwood', x: 44, y: 8, cellOf: (n) => m.spots[n] || null}); e.triggers.drain(); return 1;`);
+  // on the road six steps west of the bridge (the author, 16 Dec: "the bandit approaches Rowan on the road"); through his "!", his walk and his first line, to the three answers
   let shown = [];
   for (let i = 0; i < 20; i++) { await g.wait(500); shown = await g.texts(); if (shown.some((t) => t.includes('Take it'))) break; if (i > 3) await g.press('Space'); }
   must(shown.some((t) => t.includes('Here. Take it.')) && shown.some((t) => t.includes('poorer than you')) && shown.includes('No.'), 'his three answers: ' + JSON.stringify(shown));
@@ -65,7 +65,11 @@ async function pick(g, k) { for (let i = 0; i < k; i++) { await g.press('ArrowDo
   s = await settle(g, st);
   must(s.flags.includes('beaten-tw-bandit') && !s.flags.includes('passed-tw-bandit'), 'fight: the bandit beaten');
   must(!s.bandit && !s.seated && s.thug, `fight: the seated thug gives way to the one who comes (${JSON.stringify([s.bandit, s.seated, s.thug])})`);
-  await g.ev(`const e=__main.engine, m=e.map.current(); e.triggers.fire('reach', {map: 'thornwood', x: 54, y: 10, cellOf: (n) => m.spots[n] || null}); e.triggers.drain(); return 1;`);
+  // not by the fire or the chapel window: he sees the bridge only (the author, 16 Dec: "the tug comes as he is moving on the bridge")
+  await g.ev(`const e=__main.engine, m=e.map.current(); for (const [x, y] of [[54, 10], [58, 12]]) e.triggers.fire('reach', {map: 'thornwood', x, y, cellOf: (n) => m.spots[n] || null}); e.triggers.drain(); return 1;`);
+  await g.wait(1500);
+  must(JSON.parse(await st()).top === 'walk' && !(await g.texts()).some((t) => t.includes('You fool.')), 'fight: by the fire and the chapel window the thug does not come');
+  await g.ev(`const e=__main.engine, m=e.map.current(); e.triggers.fire('reach', {map: 'thornwood', x: 52, y: 8, cellOf: (n) => m.spots[n] || null}); e.triggers.drain(); return 1;`);
   let shout = false;
   for (let i = 0; i < 20; i++) { await g.wait(500); s = JSON.parse(await st()); if (s.arena) break;
     if ((await g.texts()).some((t) => t.includes('You fool.'))) { shout = true; await g.press('Space'); } }
