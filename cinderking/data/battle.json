@@ -1007,8 +1007,8 @@
    "frames": {
     "sheet": "assets/foes/arena/fox.png",
     "size": [
-     42,
-     28
+     46,
+     32
     ],
     "faces": "right",
     "walk": [
@@ -1197,13 +1197,13 @@
      "contact": 15,
      "to": 45,
      "over": 55,
-     "r": 11,
-     "width": 3,
+     "r": 12,
+     "width": 4,
      "taper": 1.4,
      "base": 0,
      "pivot": [
-      30,
-      8
+      32,
+      13
      ]
     }
    },
@@ -1621,7 +1621,7 @@
      "base": 0,
      "pivot": [
       38,
-      26
+      25
      ]
     }
    },
@@ -2842,7 +2842,7 @@
      "base": 0,
      "pivot": [
       38,
-      26
+      25
      ]
     }
    },
