@@ -24,7 +24,8 @@
   "loop":      { "needs": ["loop"], "may": [] },
   "cover":     { "needs": ["cover"], "may": [] },
   "open":      { "needs": ["open", "with"], "may": [] },
-  "battle":    { "needs": ["battle"], "may": ["as", "boss", "backdrop", "win", "lose"] },
+  "battle":    { "needs": ["battle"], "may": ["as", "boss", "backdrop", "win", "lose", "defeat"] },
+  "check":     { "needs": ["check", "pass"], "may": ["fail"] },
   "run":       { "needs": ["run"], "may": [] },
   "vista":     { "needs": ["vista"], "may": ["say", "who", "mood"] }
  },

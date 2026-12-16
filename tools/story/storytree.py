@@ -107,12 +107,21 @@ class Tree:
                     out.append({"who": "Game", "text": d["line"]})
             if d.get("xp"):
                 out.append({"who": "Reward", "text": f"+{d['xp']} XP"})
-            if d.get("gold"):
+            if d.get("gold") and "take" not in d:
                 out.append({"who": "Reward", "text": f"+{d['gold']} gp"})
             if d.get("heal"):
                 out.append({"who": "Reward", "text": "heals " + ("to full" if d["heal"] == "full" else "one Hit Die (a meal)" if d["heal"] == "hit-die" else f"{d['heal']} HP")})
             if "take" in d:
-                out.append({"who": "Quest", "text": f"{self.hero} gives " + ", ".join(self.item(i) for i in d["take"])})
+                gave = [self.item(i) for i in d["take"]] + ([("half his gold" if d["gold"] == "half" else f"{d['gold']} gp")] if d.get("gold") else [])
+                out.append({"who": "Quest", "text": f"{self.hero} gives " + ", ".join(gave)})
+            if "check" in d:
+                # an ability check (engine/systems/handlers.js check): each band from the highest, then the miss
+                for band in sorted(d.get("pass") or [], key=lambda b: -b.get("at", 0)):
+                    out.append({"who": "If", "text": f"{d['check'].upper()} check {band.get('at')} or more"})
+                    self.lines(band.get("do"), speaker, out, eff)
+                if d.get("fail"):
+                    out.append({"who": "If", "text": "otherwise"})
+                    self.lines(d.get("fail"), speaker, out, eff)
             if "set-flag" in d:
                 eff["flags"].add(d["set-flag"])
             if "quest" in d and "to" in d:

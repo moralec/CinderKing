@@ -30,3 +30,29 @@ long after; taken once.
 - sprite: keepsakes:heather
 - mood: calm
 > Heather, growing wild against the wall. Mother liked it better than roses. She said roses gave themselves airs.
+
+## camp-thug
+
+The bandit's friend by the fire past the east bridge (story/CHAPTER-1-SCRIPT.md, "The east bridge toll"; the author, 16 Dec: "The
+thug only reacts when you kill the first bandit if you approach and attacks immediately"): there only once the bandit is beaten,
+no words. Until then he sits by the fire (`tw-thug-seated`, the setup's places).
+
+- foe: thug
+- while: beaten-tw-bandit
+- walks: camp
+- sees: 2
+- backdrop: forest
+
+## bandit
+
+The bridge toll (story/CHAPTER-1-SCRIPT.md, "The east bridge toll"; the author, 16 Dec): a person with his face and a talk like
+everyone's. He sees Rowan, comes to him, and his talk is the setup's scene `tw-bandit-toll`: pay half, talk him round (a Charisma
+check), or fight. Paid or talked round, he is gone (`passed-tw-bandit`); beaten, the thug by the fire comes.
+
+- foe: bandit
+- while: left-for-thornwood
+- until: passed-tw-bandit
+- walks: bridge
+- sees: 3
+- facing: left
+- runs: tw-bandit-toll

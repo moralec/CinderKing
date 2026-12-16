@@ -258,6 +258,31 @@
     "worried"
    ],
    "portrait": "assets/portraits/choir-acolyte"
+  },
+  "tw-bandit": {
+   "name": "Bandit",
+   "title": "road bandit, red rag on his arm",
+   "sheet": "assets/people/bandit.png",
+   "portrait": "assets/portraits/bandit",
+   "moods": [
+    "calm",
+    "angry",
+    "happy"
+   ]
+  },
+  "tw-camp-thug": {
+   "name": "Thug",
+   "title": "the bandit's friend",
+   "sheet": "assets/people/thug.png",
+   "portrait": "assets/portraits/thug",
+   "moods": []
+  },
+  "tw-thug-seated": {
+   "name": "Thug",
+   "title": "by the fire",
+   "sheet": "assets/people/thug-seated.png",
+   "portrait": "assets/portraits/thug",
+   "moods": []
   }
  },
  "wander": {

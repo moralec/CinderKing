@@ -803,15 +803,21 @@ class Emitter:
                     # put on the spot while the fight is open and wandering its zone (`- walks: <zone>`); within `- sees: <n>` steps
                     # of the spot (default 3) it shows a !, walks up and its talk is the fight (an empty greeting: Rowan's look,
                     # then the battle). A on it is the same. Copies Pokémon's trainers, as the people's approach does.
-                    when = [while_, "not:" + beaten]
-                    self.walkers["places"].append({"who": tid, "when": when, "at": at, "facing": "down",
+                    # `- until: <flag> ...`: other flags that also send it away (the bridge bandit, the author 16 Dec: paid or talked
+                    # round, he is gone as when beaten)
+                    when = [while_, "not:" + beaten] + ["not:" + f for f in sec.get("until", "").split()]
+                    self.walkers["places"].append({"who": tid, "when": when, "at": at, "facing": sec.get("facing", "down"),
                                                    "walk": {"wander": sec["walks"]}})
                     # `- says: <line>` (the Catacombs' acolytes, 11 Dec: the living ones say one short line before the fight)
                     speak = []
                     if sec.get("says"):
                         self.new.append((f"talks.{tid}.says", sec["says"]))
                         speak = [{"say": [sec["says"]], "who": tid, "mood": None}]
-                    self.walkers["talks"][tid] = [{"when": when, "greet": [], "do": say + speak + [fight]}]
+                    # `- runs: <scene>` (the bridge bandit, the author 16 Dec: "a person with an avatar and a normal conversation like
+                    # all others"): its talk plays one of the setup's scenes (a talk, a choice, a check) in place of the fight at once;
+                    # the scene fights `- foe:` itself and sets the beaten flag on a win
+                    end = [{"run": sec["runs"]}] if sec.get("runs") else [fight]
+                    self.walkers["talks"][tid] = [{"when": when, "greet": [], "do": say + speak + end}]
                     triggers.append({"id": tid + "-sees", "on": "reach", "map": cs["map"], "near": name,
                                      "within": int(sec.get("sees", 3)), "when": when, "once": True, "approach": tid, "do": []})
                     self.became(0, f"the person {tid} at {at}: wanders {sec['walks']}, comes at the hero within "
@@ -2582,9 +2588,13 @@ def _scripts(pack):
 def _walk_commands(script, path):
     for i, cmd in enumerate(script):
         yield f"{path}[{i}]", cmd
-        for key in ("do", "else", "win", "lose"):
+        for key in ("do", "else", "win", "lose", "fail"):
             if isinstance(cmd.get(key), list):
                 yield from _walk_commands(cmd[key], f"{path}[{i}].{key}")
+        if isinstance(cmd.get("pass"), list):   # an ability check's bands (engine/systems/handlers.js check)
+            for j, band in enumerate(cmd["pass"]):
+                if isinstance(band, dict) and isinstance(band.get("do"), list):
+                    yield from _walk_commands(band["do"], f"{path}[{i}].pass[{j}].do")
         if isinstance(cmd.get("choice"), list):
             for j, r in enumerate(cmd["choice"]):
                 if isinstance(r.get("do"), list):

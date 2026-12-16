@@ -17,8 +17,9 @@ export const SCHEMA_CONFIG = Object.freeze({
   SCHEMA_WARN_SHOW: 10,
 });
 
-// The command fields that hold a script of their own (`if` … `do`/`else`, `battle` … `win`/`lose`).
-const BRANCHES = ['do', 'else', 'win', 'lose'];
+// The command fields that hold a script of their own (`if` … `do`/`else`, `battle` … `win`/`lose`, `check` … `fail`; a check's
+// `pass` bands each hold one in `do`).
+const BRANCHES = ['do', 'else', 'win', 'lose', 'fail'];
 // The pack lists whose entries carry a `when`.
 const WHEN_LISTS = ['places', 'journal', 'locks', 'lights', 'encounters', 'patches', 'sounds'];
 
@@ -83,6 +84,12 @@ export function checkPack(pack, schema, file, counts) {
       if (word === 'open' && !pages.includes(cmd.open)) warn(p, `the page "${cmd.open}" is not in the schema's pages`);
       if ('if' in cmd) conditions(cmd.if, `${p}.if`);
       for (const b of BRANCHES) if (Array.isArray(cmd[b])) script(cmd[b], `${p}.${b}`);
+      if (word === 'check') {
+        each(cmd.pass, (band, j) => {
+          if (!isObj(band) || !Number.isInteger(band.at)) { warn(`${p}.pass[${j}]`, 'a check band is {at: <a whole number>, do: [...]}'); return; }
+          script(band.do, `${p}.pass[${j}].do`);
+        });
+      }
       if (word === 'choice') {
         each(cmd.choice, (r, j) => {
           if (!isObj(r)) return;

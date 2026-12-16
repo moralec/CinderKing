@@ -177,8 +177,22 @@ export function buildHandlers(engine) {
     // engine.runner.run would queue it behind that script). runner.inPlace runs steps with the runner's table and conditions and no
     // queue, so a fight in the branch runs its own branch the same way (engine audit B4, 13 Dec: through one inner runner, a second
     // fight's branch queued behind the first and the script never ended).
+    // check: an ability check (systems/check.js; the author, 16 Dec, the bandit's toll: "some sort of bonus if you are very charming"):
+    // {check: <ability>, pass: [{at: <dc>, do: [...]}, ...] highest first, fail: [...]}; the first band the total reaches runs, else fail
+    check: async (step) => {
+      const bands = step.pass;
+      if (!Array.isArray(bands) || !bands.length || bands.some((b) => !Number.isInteger(b.at) || !Array.isArray(b.do))) {
+        throw new Error('check: pass must be a list of {at, do}: ' + JSON.stringify(step.pass));
+      }
+      const r = await engine.check.roll(step.check, Math.min(...bands.map((b) => b.at)));
+      const band = bands.slice().sort((p, q) => q.at - p.at).find((b) => r.total >= b.at);
+      const branch = band ? band.do : step.fail;
+      if (branch) await engine.runner.inPlace(branch);
+    },
     battle: async (step) => {
       const levelBefore = engine.state.hero.level;
+      // a fight that names how losing it ends (the bandit's: robbed), not the dice's pick of data/defeat.json's outcomes
+      if (step.defeat) engine.defeat.force(step.defeat);
       const r = await engine.battle.fight(step.battle, { boss: !!step.boss, as: step.as ?? null, ...(step.backdrop ? { backdrop: step.backdrop } : {}) });
       told(engine, { foe: step.battle, result: r, levelBefore });   // the tips a random fight gives (engine audit B6)
       const branch = r === 'won' ? step.win : r === 'lost' ? step.lose : null;

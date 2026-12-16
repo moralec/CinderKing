@@ -66,7 +66,10 @@
   "found-cat-alcove-flooded",
   "found-cat-alcove-vaults",
   "found-cat-alcove-ossuary",
-  "found-sunk-coffin"
+  "found-sunk-coffin",
+  "beaten-tw-bandit",
+  "passed-tw-bandit",
+  "beaten-tw-camp-thug"
  ],
  "start": [],
  "places": [
@@ -94,6 +97,32 @@
    "facing": "down",
    "walk": {
     "wander": "risen-graves-2"
+   }
+  },
+  {
+   "who": "tw-camp-thug",
+   "when": [
+    "left-for-thornwood",
+    "beaten-tw-bandit",
+    "not:beaten-tw-camp-thug"
+   ],
+   "at": "thornwood#camp-thug",
+   "facing": "down",
+   "walk": {
+    "wander": "camp"
+   }
+  },
+  {
+   "who": "tw-bandit",
+   "when": [
+    "left-for-thornwood",
+    "not:beaten-tw-bandit",
+    "not:passed-tw-bandit"
+   ],
+   "at": "thornwood#bandit",
+   "facing": "left",
+   "walk": {
+    "wander": "bridge"
    }
   },
   {
@@ -288,6 +317,15 @@
    "when": "left-for-thornwood",
    "who": "hale",
    "at": "thornwood#hale-out",
+   "facing": "down"
+  },
+  {
+   "who": "tw-thug-seated",
+   "when": [
+    "left-for-thornwood",
+    "not:beaten-tw-bandit"
+   ],
+   "at": "thornwood#camp-thug",
    "facing": "down"
   }
  ],
@@ -849,6 +887,42 @@
         "set-flag": "beaten-tw-risen-2"
        }
       ]
+     }
+    ]
+   }
+  ],
+  "tw-camp-thug": [
+   {
+    "when": [
+     "left-for-thornwood",
+     "beaten-tw-bandit",
+     "not:beaten-tw-camp-thug"
+    ],
+    "greet": [],
+    "do": [
+     {
+      "battle": "thug",
+      "backdrop": "forest",
+      "win": [
+       {
+        "set-flag": "beaten-tw-camp-thug"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "tw-bandit": [
+   {
+    "when": [
+     "left-for-thornwood",
+     "not:beaten-tw-bandit",
+     "not:passed-tw-bandit"
+    ],
+    "greet": [],
+    "do": [
+     {
+      "run": "tw-bandit-toll"
      }
     ]
    }
@@ -3441,7 +3515,128 @@
    ]
   }
  ],
- "scenes": {},
+ "scenes": {
+  "tw-bandit-toll": [
+   {
+    "say": [
+     "Bridge toll, lad. Half your purse."
+    ],
+    "who": "tw-bandit",
+    "mood": "calm"
+   },
+   {
+    "choice": [
+     {
+      "say": "Here. Take it.",
+      "do": [
+       {
+        "take": [],
+        "gold": "half"
+       },
+       {
+        "say": [
+         "Smart lad. Off you go."
+        ],
+        "who": "tw-bandit",
+        "mood": "happy"
+       },
+       {
+        "set-flag": "passed-tw-bandit"
+       }
+      ]
+     },
+     {
+      "say": "Half? I'm poorer than you.",
+      "do": [
+       {
+        "check": "cha",
+        "pass": [
+         {
+          "at": 20,
+          "do": [
+           {
+            "say": [
+             "I like you, lad. Here. You need this more than me."
+            ],
+            "who": "tw-bandit",
+            "mood": "happy"
+           },
+           {
+            "give": [
+             "potion-of-healing"
+            ]
+           },
+           {
+            "set-flag": "passed-tw-bandit"
+           }
+          ]
+         },
+         {
+          "at": 15,
+          "do": [
+           {
+            "say": [
+             "Ha! Go on, then. Before I change my mind."
+            ],
+            "who": "tw-bandit",
+            "mood": "happy"
+           },
+           {
+            "set-flag": "passed-tw-bandit"
+           }
+          ]
+         }
+        ],
+        "fail": [
+         {
+          "say": [
+           "Now you've made me cross."
+          ],
+          "who": "tw-bandit",
+          "mood": "angry"
+         },
+         {
+          "battle": "bandit",
+          "backdrop": "forest",
+          "defeat": "robbed",
+          "win": [
+           {
+            "set-flag": "beaten-tw-bandit"
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "say": "No.",
+      "do": [
+       {
+        "say": [
+         "Wrong answer."
+        ],
+        "who": "tw-bandit",
+        "mood": "angry"
+       },
+       {
+        "battle": "bandit",
+        "backdrop": "forest",
+        "defeat": "robbed",
+        "win": [
+         {
+          "set-flag": "beaten-tw-bandit"
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "who": "tw-bandit",
+    "mood": "calm"
+   }
+  ]
+ },
  "triggers": [
   {
    "id": "ch1-thornwood",
@@ -3721,6 +3916,36 @@
    ],
    "once": true,
    "approach": "tw-risen-2",
+   "do": []
+  },
+  {
+   "id": "tw-camp-thug-sees",
+   "on": "reach",
+   "map": "thornwood",
+   "near": "camp-thug",
+   "within": 2,
+   "when": [
+    "left-for-thornwood",
+    "beaten-tw-bandit",
+    "not:beaten-tw-camp-thug"
+   ],
+   "once": true,
+   "approach": "tw-camp-thug",
+   "do": []
+  },
+  {
+   "id": "tw-bandit-sees",
+   "on": "reach",
+   "map": "thornwood",
+   "near": "bandit",
+   "within": 3,
+   "when": [
+    "left-for-thornwood",
+    "not:beaten-tw-bandit",
+    "not:passed-tw-bandit"
+   ],
+   "once": true,
+   "approach": "tw-bandit",
    "do": []
   },
   {
@@ -4225,6 +4450,16 @@
     "left-for-thornwood",
     "found-cat-alcove-ossuary"
    ]
+  },
+  {
+   "map": "thornwood",
+   "id": "camp-fire",
+   "image": "assets/patches/thornwood-campfire.png",
+   "at": [
+    864,
+    205
+   ],
+   "when": "left-for-thornwood"
   }
  ],
  "encounters": [

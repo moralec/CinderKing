@@ -29,6 +29,7 @@ import { createHud } from './pages/hud.js';
 import { createGains } from './systems/gains.js';
 import { createArena } from './systems/arena.js';
 import { createEmote } from './systems/emote.js';
+import { createCheck } from './systems/check.js';
 import { createVista } from './systems/vista.js';
 import * as parts from './pages/parts.js';
 import { openTitle, openCredits } from './pages/title.js';
@@ -164,6 +165,7 @@ export async function start() {
   engine.actors = createActors(engine);
   // a mark over a person's head for a moment (the "!" of someone who has seen the hero; docs/designs/npc-approach/DESIGN.md)
   engine.emote = createEmote(engine);
+  engine.check = createCheck(engine);
   engine.talk = createTalk(engine);
   installQuit(engine);
   engine.runner = createRunner(buildHandlers(engine), (when) => cond(when, engine.state, engine.content.pack.quests), input);

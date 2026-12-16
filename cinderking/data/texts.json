@@ -752,5 +752,12 @@
   "tired": "Not hungry. Just tired.",
   "sleep_ask": "Sleep a while?",
   "slept": "I sleep a while. I feel better for it."
+ },
+ "check": {
+  "//": "an ability check outside a fight (engine/systems/check.js; the author, 16 Dec, the bridge bandit: \"some sort of bonus if you are very charming\"): the panel's words",
+  "title": "{ability} check",
+  "needs": "needs {n}+",
+  "total": "{d20} {bonus} = {total}",
+  "names": {"str": "Strength", "dex": "Dexterity", "con": "Constitution", "int": "Intelligence", "wis": "Wisdom", "cha": "Charisma"}
  }
 }

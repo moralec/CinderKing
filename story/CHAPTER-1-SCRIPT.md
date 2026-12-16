@@ -357,3 +357,18 @@ On from Rowan's first step into the Catacombs; "Quest added" with the first badg
 
 - **Mabel Fenn (the crypt open):** Going down into Tobin's crypt, are you? Then you'll want a lantern that won't blow out, and Mother Hesk's sheaf round your neck. I've put out both.
 - **[Let me see your wares]** / **[I've things to sell]** / **[Bye, Mabel]** **Mabel Fenn:** Bring my lantern back in one piece, dear. And yourself.
+
+### The east bridge toll (the author, 16 Dec; page https://claude.ai/artifact/WpBGCDYzXX6BHMnBJo9DQC)
+
+A bandit with a red rag on his arm waits on the east bridge (`thornwood#bandit`); a thug sits by a fire past it, by the ruined
+chapel (`thornwood#camp-thug`). Once only: they do not come back. The bandit comes to Rowan and talks; the thug says nothing.
+
+- **Bandit:** Bridge toll, lad. Half your purse.
+- **[Here. Take it.]** (half his gold) **Bandit:** Smart lad. Off you go.
+- **[Half? I'm poorer than you.]** (a Charisma check: 15 passes, 20 or more also gives a healing potion)
+  - under 15: **Bandit:** Now you've made me cross. (the fight)
+  - 15 to 19: **Bandit:** Ha! Go on, then. Before I change my mind.
+  - 20 or more: **Bandit:** I like you, lad. Here. You need this more than me. *(Rowan received [a Potion of Healing].)*
+- **[No.]** **Bandit:** Wrong answer. (the fight)
+- The fight won: a few gold on him. Lost: Rowan is robbed (data/defeat.json's robbed).
+- The thug, once the bandit is beaten and Rowan comes near the fire: no words, the fight at once. Won: a few gold.

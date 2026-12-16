@@ -98,7 +98,8 @@ export function applyEffect(step, state, content, dice) {
 
   if (word === 'take') {
     const ids = step.take;
-    const gold = step.gold ?? 0;
+    // gold "half": half the gold the hero carries, to the cent (a toll; the same share as data/defeat.json's robbed)
+    const gold = step.gold === 'half' ? Math.round(state.gold * 50) / 100 : step.gold ?? 0;
     // Count how many of each id are needed
     const needed = {};
     for (const id of ids) {

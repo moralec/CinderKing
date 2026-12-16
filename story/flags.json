@@ -828,6 +828,24 @@
     "sheet": "Chapter 1 sheet: the setup's cellar, thing sunk-coffin"
    },
    "what": "the find has been taken: sunk-coffin, in the sunken room the rope leads down to (Chapter 1)"
+  },
+  "beaten-tw-bandit": {
+   "set_by": {
+    "sheet": "Chapter 1 sheet: the setup's scene tw-bandit-toll"
+   },
+   "what": "the bridge bandit has been beaten in a fight; the thug by the fire comes (Chapter 1)"
+  },
+  "passed-tw-bandit": {
+   "set_by": {
+    "sheet": "Chapter 1 sheet: the setup's scene tw-bandit-toll"
+   },
+   "what": "Rowan paid the bridge bandit or talked him round; he is gone (Chapter 1)"
+  },
+  "beaten-tw-camp-thug": {
+   "set_by": {
+    "sheet": "Chapter 1 sheet: the setup's cellar, thing tw-camp-thug"
+   },
+   "what": "the fight has been won: tw-camp-thug (Chapter 1)"
   }
  }
 }
