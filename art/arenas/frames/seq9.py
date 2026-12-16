@@ -32,10 +32,9 @@ SEQ = {
 }
 
 
-FIX = {
-    'rat': {'guard': [[6, 900]], 'blocked': [[6, 400]]},
-    'wolf': {'miss': [[4, 120], [5, 100], [6, 300]], 'spent': [[6, 900]]},
-}
+# a foe's own poses in place of the template's, by moment (none now: the rat's guard and the wolf's opening, rated bad on 16 Dec,
+# were repainted in their cells instead, art/arenas/frames/painted)
+FIX = {}
 
 
 def tip(sheet, w, h):
@@ -68,8 +67,6 @@ for foe, m in B['moves'].items():
         continue
     w, h = F['size']
     seq = json.loads(json.dumps(SEQ))
-    # the author's ratings (16 Dec): the rat's curled-up guard "too small": it sits up on its haunches (its hurt pose) instead;
-    # the wolf's upright opening "not natural": after a miss it stands head low (its hurt pose), not up on its hind legs
     for k, steps in FIX.get(foe, {}).items():
         seq[k] = steps
     add = {'seq': seq, 'loop': ['forward', 'back'], 'contact': {'hit': 1, 'miss': 1, 'again': 2},
