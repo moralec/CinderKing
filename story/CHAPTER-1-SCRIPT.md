@@ -62,9 +62,6 @@ After the key, before the crypt is open (stage 3), Hale has come down and stands
 **Hale:** You got it back! I saw from up there.
 **Hale:** Here. It's dark under the ground, darker than you'd think. Take my lamp. I'll keep the lodge fire going for when you're back.
 
-If all three Risen are down, his first line is instead:
-**Hale:** You got it back! And you put all three of them down. I saw from up there.
-
 Rowan receives Hale's lamp, and thinks: *Hale's lamp. It's still warm from his hands.*
 
 While Rowan is below (stage 4): **Hale** (outside the graveyard wall, the author 11 Dec): I'm staying this side of the wall. If anything comes out that isn't you, I'm off up the road.

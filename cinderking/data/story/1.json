@@ -3780,31 +3780,12 @@
      "to": "thornwood#hale-out"
     },
     {
-     "if": [
-      "beaten-tw-risen-1",
-      "beaten-tw-risen-2",
-      "beaten-tw-risen-3"
+     "say": [
+      "You got it back! I saw from up there.",
+      "Here. It's dark under the ground, darker than you'd think. Take my lamp. I'll keep the lodge fire going for when you're back."
      ],
-     "do": [
-      {
-       "say": [
-        "You got it back! And you put all three of them down. I saw from up there.",
-        "Here. It's dark under the ground, darker than you'd think. Take my lamp. I'll keep the lodge fire going for when you're back."
-       ],
-       "who": "hale",
-       "mood": "happy"
-      }
-     ],
-     "else": [
-      {
-       "say": [
-        "You got it back! I saw from up there.",
-        "Here. It's dark under the ground, darker than you'd think. Take my lamp. I'll keep the lodge fire going for when you're back."
-       ],
-       "who": "hale",
-       "mood": "happy"
-      }
-     ]
+     "who": "hale",
+     "mood": "happy"
     },
     {
      "give": [
