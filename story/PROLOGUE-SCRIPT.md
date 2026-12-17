@@ -35,7 +35,7 @@ Fade in: Rowan outside his front door, morning, late summer.
   - food: **Pella:** Bread and a heel of cheese. On the house... this once. (author 29 Nov: the narrated "You eat at the bar" line removed)
   - leave: **Pella:** Orwyn was in early, grumbling about the wind. He'll want you.
 - **Old Hollis** (new: on the bench by his hut): **Old Hollis:** Sit, sit. You've the look of a boy who's been told this one wrong.
-  Everybody tells it wrong. I tell it right. *Sit and listen?* **[Sit down]** **[Another time]**
+  Everybody tells it wrong. I tell it right. Sit and listen? **[Sit down]** **[Another time]**
   - Sit down: his tale, *The Champion Under the Mountain* (story/TALES.md piece 5, word for word, about 10 pages; B leaves at any
     page), ending: **Old Hollis:** Is it true? Of course it's true. The dragon part, anyway. The rest I might have improved.
   - Another time: (new words, story/sheets/P.json). The tale is told once; asked again, he gives it short (new words). (The chapter
