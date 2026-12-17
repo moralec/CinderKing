@@ -49,7 +49,7 @@ Replies (each asked once):
 - **[Stay there, then]** (leaves) **Hale:** I will. I'm good at staying.
 
 Before Tobin's talk, once all three Risen are down (stage 1; the author, 17 Dec: "he warns about the risen, but nothing happens when you kill them"), in place of his warning:
-**Hale:** They've stopped! All three of them. I watched it all from up here.
+**Hale:** You beat them! All three of them. I watched it all from up here.
 **Hale:** Brother Tobin's in the lodge. Go and tell him. I'll come down when it's light.
 
 After Tobin's talk, before the key (stage 2):
