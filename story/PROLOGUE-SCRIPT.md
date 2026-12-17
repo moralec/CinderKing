@@ -59,10 +59,8 @@ map); Sergeant Brakenridge's title becomes "Warden of the Greenway".
 
 [PLAY] Rowan walks to Orwyn, A (the first time):
 
-**Orwyn:** Rowan, lad. Good, you're up.
-**Orwyn:** I had a bad night of it. The wind took my things clean across the village: my old oak shield, a moonpetal draught, and a
-little brass key.
-**Orwyn:** The key matters most. It was your father's. He left it with me, for the day you were ready.
+**Orwyn:** Rowan, lad. Good, you're up. The wind took my things clean across the village last night.
+**Orwyn:** My old oak shield, a moonpetal draught and a little brass key. The key was your father's, kept for the day you were ready.
 **Orwyn:** Fetch me all three, and we'll see if that day is today.
 
 **Journal:** *The wind scattered three of Orwyn's things across the village: his oak shield, a moonpetal draught and a little brass key.
@@ -121,11 +119,9 @@ Once all three are found the hints stop, e.g. **Pella:** Found them all? Go on t
 
 [PLAY] Back to Orwyn with all three, A.
 
-**Orwyn:** All three. You're quicker than your father was at your age.
-**Orwyn:** Keep the draught. You'll need it more than I will. The shield's mine; it's seen enough.
-**Orwyn:** And the key. Your father's chest, by your bed. He told me: "When Rowan can find his way round the village without falling
-in the pond, give it to him."
-**Orwyn:** Go on. Open it.
+**Orwyn:** All three. You're quicker than your father was at your age. Keep the draught.
+**Orwyn:** He told me: "When Rowan can find his way round the village without falling in the pond, give him the key."
+**Orwyn:** It opens his chest, by your bed. Go on. Open it.
 
 *Rowan received [the Brass Key and a Moonpetal Draught].* (25 XP as today; no "0 gp" line.)
 

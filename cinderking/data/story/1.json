@@ -607,11 +607,9 @@
      "beaten-tw-risen-3"
     ],
     "greet": [
-     "Elin's boy. Rowan. I'd stand, but one of my old parishioners took a bite out of me last night.",
-     "Maren sent you, I expect. Good. The dead are up, and I'm not fit to put them down.",
-     "That bell is the crypt's own. Thornreach's funeral bell. It's rung once a year, on the Night of Ash, by me, and gently.",
-     "Last night was not the Night of Ash. And it was not me.",
-     "Hale dropped the crypt key among the old graves when he ran. Hale says you've put them down already. Bring me that key, and we'll see who's down there ringing."
+     "Elin's boy. I'd stand, but one of my old parishioners took a bite out of me last night.",
+     "Someone rang the crypt's bell. It wasn't me. Now the dead are up.",
+     "Hale dropped the crypt key among the old graves, south of the path. Hale says you've put them down already. Bring me that key, and we'll see who's down there ringing."
     ],
     "do": [
      {
@@ -626,11 +624,9 @@
      "stage:the-restless-crypt:1"
     ],
     "greet": [
-     "Elin's boy. Rowan. I'd stand, but one of my old parishioners took a bite out of me last night.",
-     "Maren sent you, I expect. Good. The dead are up, and I'm not fit to put them down.",
-     "That bell is the crypt's own. Thornreach's funeral bell. It's rung once a year, on the Night of Ash, by me, and gently.",
-     "Last night was not the Night of Ash. And it was not me.",
-     "Hale dropped the crypt key among the old graves when he ran. Three of them still walk there. Bring me that key, and we'll see who's down there ringing."
+     "Elin's boy. I'd stand, but one of my old parishioners took a bite out of me last night.",
+     "Someone rang the crypt's bell. It wasn't me. Now the dead are up.",
+     "Hale dropped the crypt key among the old graves, south of the path. Three of them still walk there. Bring me that key, and we'll see who's down there ringing."
     ],
     "do": [
      {
@@ -925,11 +921,9 @@
      "stage:the-restless-crypt:5"
     ],
     "greet": [
-     "Rowan! Half the village has been at my door asking after you. Is it done?",
-     "Laid down again. Hesk be thanked, and Tobin, and you. Here. The village owes you, and the village pays.",
-     "He was carrying these? Let me see.",
-     "A ring of ash, and a red rag. No, I don't know either of them. And I've read every roll in Brindlemere twice.",
-     "The Loremistress of Highmarrow knows most things. If anyone knows who carries these, it's Ilsabet Quill."
+     "Rowan! Is it done? Hesk be thanked. The village owes you, and the village pays.",
+     "A ring of ash, and a red rag? I don't know them, and I've read every roll in Brindlemere.",
+     "Ilsabet Quill, the Loremistress of Highmarrow, knows most things. Go and ask her."
     ],
     "do": [
      {

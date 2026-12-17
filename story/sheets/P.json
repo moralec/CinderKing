@@ -121,7 +121,9 @@
          "say": "Another time",
          "leave": true,
          "pages": [
-          {"new": "Another time, then. The bench isn't going anywhere, and nor am I."}
+          {
+           "new": "Another time, then. The bench isn't going anywhere, and nor am I."
+          }
          ]
         }
        ],
@@ -145,15 +147,21 @@
          "say": "Tell me the story again?",
          "leave": true,
          "pages": [
-          {"new": "Again? You'll wear the words out, lad."},
-          {"new": "A dragon, a champion, a sword in three bits. That's all of it that matters. The rest is just me showing off."}
+          {
+           "new": "Again? You'll wear the words out, lad."
+          },
+          {
+           "new": "A dragon, a champion, a sword in three bits. That's all of it that matters. The rest is just me showing off."
+          }
          ]
         },
         {
          "say": "Another time",
          "leave": true,
          "pages": [
-          {"new": "Suit yourself. You know where to find me."}
+          {
+           "new": "Suit yourself. You know where to find me."
+          }
          ]
         }
        ]
@@ -167,7 +175,11 @@
      "event": "thought",
      "when": "after Hollis's tale (the reply's effect, hollis-tale)",
      "who": "rowan",
-     "pages": [{"new": "I wonder if those three pieces really exist."}]
+     "pages": [
+      {
+       "new": "I wonder if those three pieces really exist."
+      }
+     ]
     }
    ],
    "gates": [
@@ -297,7 +309,9 @@
        "when": "stage:lost-things:1-3",
        "lines": [
         "A key, you say? Magpies love a key, dear. Try the trees on the west side.",
-        {"new": "Orwyn's things all over the village, I hear. That wind had no manners."}
+        {
+         "new": "Orwyn's things all over the village, I hear. That wind had no manners."
+        }
        ]
       }
      ]
@@ -324,9 +338,8 @@
      "steps": {
       "0": {
        "pages": [
-        "Rowan, lad. Good, you're up.",
-        "I had a bad night of it. The wind took my things clean across the village: my old oak shield, a moonpetal draught, and a little brass key.",
-        "The key matters most. It was your father's. He left it with me, for the day you were ready.",
+        "Rowan, lad. Good, you're up. The wind took my things clean across the village last night.",
+        "My old oak shield, a moonpetal draught and a little brass key. The key was your father's, kept for the day you were ready.",
         "Fetch me all three, and we'll see if that day is today."
        ]
       }
@@ -408,37 +421,55 @@
      "//": "the journal reads as one paragraph that updates as things are found (the author, 9 Dec), not a line per find",
      "event": "journal",
      "quest": "lost-things",
-     "when": ["stage:lost-things:2", "used:oak-shield"],
+     "when": [
+      "stage:lost-things:2",
+      "used:oak-shield"
+     ],
      "text": "Orwyn's oak shield is back in my hands; the wind had dropped it in the reeds. His moonpetal draught and the little brass key are still out there somewhere, and the key was my father's."
     },
     {
      "event": "journal",
      "quest": "lost-things",
-     "when": ["stage:lost-things:2", "used:moonpetal-bottle"],
+     "when": [
+      "stage:lost-things:2",
+      "used:moonpetal-bottle"
+     ],
      "text": "I have Orwyn's moonpetal draught, out of the long grass. His oak shield and the little brass key are still lost somewhere in the village, and the key was my father's."
     },
     {
      "event": "journal",
      "quest": "lost-things",
-     "when": ["stage:lost-things:2", "used:brass-key-nest"],
+     "when": [
+      "stage:lost-things:2",
+      "used:brass-key-nest"
+     ],
      "text": "I have the little brass key, my father's key, back from a magpie's nest. Orwyn's oak shield and his moonpetal draught are still out there."
     },
     {
      "event": "journal",
      "quest": "lost-things",
-     "when": ["stage:lost-things:3", "not:used:brass-key-nest"],
+     "when": [
+      "stage:lost-things:3",
+      "not:used:brass-key-nest"
+     ],
      "text": "The shield and the draught are found. Only the little brass key is still missing, and it matters most: it was my father's."
     },
     {
      "event": "journal",
      "quest": "lost-things",
-     "when": ["stage:lost-things:3", "not:used:moonpetal-bottle"],
+     "when": [
+      "stage:lost-things:3",
+      "not:used:moonpetal-bottle"
+     ],
      "text": "I have the oak shield and my father's brass key. Only Orwyn's moonpetal draught is still missing, somewhere in the grass."
     },
     {
      "event": "journal",
      "quest": "lost-things",
-     "when": ["stage:lost-things:3", "not:used:oak-shield"],
+     "when": [
+      "stage:lost-things:3",
+      "not:used:oak-shield"
+     ],
      "text": "I have the moonpetal draught and my father's brass key. Only Orwyn's oak shield is still missing; the wind could have carried it anywhere near the water."
     }
    ],
@@ -526,7 +557,9 @@
          "say": "See you, Pella",
          "leave": true,
          "pages": [
-          {"new": "Off you go, then. And come back and tell me what else was in that chest."}
+          {
+           "new": "Off you go, then. And come back and tell me what else was in that chest."
+          }
          ]
         }
        ]
@@ -544,10 +577,9 @@
        ],
        "received": "Rowan received [the Brass Key and a Moonpetal Draught].",
        "pages": [
-        "All three. You're quicker than your father was at your age.",
-        "Keep the draught. You'll need it more than I will. The shield's mine; it's seen enough.",
-        "And the key. Your father's chest, by your bed. He told me: \"When Rowan can find his way round the village without falling in the pond, give it to him.\"",
-        "Go on. Open it."
+        "All three. You're quicker than your father was at your age. Keep the draught.",
+        "He told me: \"When Rowan can find his way round the village without falling in the pond, give him the key.\"",
+        "It opens his chest, by your bed. Go on. Open it."
        ]
       }
      }
@@ -1204,7 +1236,10 @@
    "night": {
     "scene": "p6-night"
    },
-   "hollis-thought": {"//": "Rowan's thought after Hollis's tale (the author, 11 Dec: \"This is all approved\", Rowan figures it out)", "scene": "p-hollis-thought"},
+   "hollis-thought": {
+    "//": "Rowan's thought after Hollis's tale (the author, 11 Dec: \"This is all approved\", Rowan figures it out)",
+    "scene": "p-hollis-thought"
+   },
    "encounters": {
     "//": "CK-126, approved 28 Nov (prologue review): rats common, a fox (SRD Jackal) and a stray dog (SRD Mastiff) now and then",
     "map": "brindlemere",
@@ -1339,7 +1374,18 @@
      "travel": "rowan-house#door"
     }
    ],
-   "p-hollis-thought": [{"say": {"ref": {"scene": 0, "event": "thought"}}, "who": "rowan", "mood": "calm"}],
+   "p-hollis-thought": [
+    {
+     "say": {
+      "ref": {
+       "scene": 0,
+       "event": "thought"
+      }
+     },
+     "who": "rowan",
+     "mood": "calm"
+    }
+   ],
    "p6-night": [
     {
      "fade": "out",
@@ -1437,8 +1483,14 @@
     "map": "rowan-house",
     "id": "rowan-asleep",
     "image": "assets/patches/rowan-house-rowan-asleep.png",
-    "at": [16, 28],
-    "when": ["storm-night-bed", "not:morning"]
+    "at": [
+     16,
+     28
+    ],
+    "when": [
+     "storm-night-bed",
+     "not:morning"
+    ]
    },
    {
     "//": "map patches (card V2MP): a picture over the map's ground while its gate is open. The east gate open, hidden behind the stone (the author, 30 Nov: \"This is approved\"); `gate` names the gate's block, and the patch shows while that gate's until holds",
@@ -1658,7 +1710,12 @@
    },
    "pictures": {
     "//": "the author, 10 Dec: \"The shield of the old man should be absent before you complete the mission\": cut out of the room's painting (assets/maps/orwyn-shield.png, 48 x 32 from 80,16), back on its hook once the lost things are home",
-    "orwyn-shield-hung": {"at": "orwyn-house#shield-hook", "sprite": "maps:orwyn-shield", "show": "done:lost-things", "solid": false}
+    "orwyn-shield-hung": {
+     "at": "orwyn-house#shield-hook",
+     "sprite": "maps:orwyn-shield",
+     "show": "done:lost-things",
+     "solid": false
+    }
    },
    "shelves": {
     "orwyn-shelf-west": [

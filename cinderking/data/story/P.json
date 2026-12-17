@@ -1628,10 +1628,9 @@
    {
     "when": "stage:lost-things:4",
     "greet": [
-     "All three. You're quicker than your father was at your age.",
-     "Keep the draught. You'll need it more than I will. The shield's mine; it's seen enough.",
-     "And the key. Your father's chest, by your bed. He told me: \"When Rowan can find his way round the village without falling in the pond, give it to him.\"",
-     "Go on. Open it."
+     "All three. You're quicker than your father was at your age. Keep the draught.",
+     "He told me: \"When Rowan can find his way round the village without falling in the pond, give him the key.\"",
+     "It opens his chest, by your bed. Go on. Open it."
     ],
     "do": [
      {
@@ -1651,9 +1650,8 @@
    {
     "when": "stage:lost-things:0",
     "greet": [
-     "Rowan, lad. Good, you're up.",
-     "I had a bad night of it. The wind took my things clean across the village: my old oak shield, a moonpetal draught, and a little brass key.",
-     "The key matters most. It was your father's. He left it with me, for the day you were ready.",
+     "Rowan, lad. Good, you're up. The wind took my things clean across the village last night.",
+     "My old oak shield, a moonpetal draught and a little brass key. The key was your father's, kept for the day you were ready.",
      "Fetch me all three, and we'll see if that day is today."
     ],
     "do": [

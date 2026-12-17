@@ -73,17 +73,15 @@ After the chapter (stage 5 or done): see Scene 9.
 
 First talk (stage 1, sets stage 2):
 
-**Brother Tobin:** Elin's boy. Rowan. I'd stand, but one of my old parishioners took a bite out of me last night.
-**Brother Tobin:** Maren sent you, I expect. Good. The dead are up, and I'm not fit to put them down.
-**Brother Tobin:** That bell is the crypt's own. Thornreach's funeral bell. It's rung once a year, on the Night of Ash, by me, and gently.
-**Brother Tobin:** Last night was not the Night of Ash. And it was not me.
-**Brother Tobin:** Hale dropped the crypt key among the old graves when he ran. Three of them still walk there. Bring me that key, and we'll see who's down there ringing.
+**Brother Tobin:** Elin's boy. I'd stand, but one of my old parishioners took a bite out of me last night.
+**Brother Tobin:** Someone rang the crypt's bell. It wasn't me. Now the dead are up.
+**Brother Tobin:** Hale dropped the crypt key among the old graves, south of the path. Three of them still walk there. Bring me that key, and we'll see who's down there ringing.
 
 **Journal:** *Brother Tobin is hurt. Someone rang Thornreach's funeral bell under the crypt, and the old dead are walking. Hale dropped the crypt key among the old graves, where three of them still wander.*
 
 If Rowan has already put down all three Risen, Tobin's last line is instead:
 
-**Brother Tobin:** Hale dropped the crypt key among the old graves when he ran. Hale says you've put them down already. Bring me that key, and we'll see who's down there ringing.
+**Brother Tobin:** Hale dropped the crypt key among the old graves, south of the path. Hale says you've put them down already. Bring me that key, and we'll see who's down there ringing.
 
 **Journal:** *Brother Tobin is hurt. Someone rang Thornreach's funeral bell under the crypt, and the old dead are walking. Hale dropped the crypt key among the old graves.*
 
@@ -289,12 +287,10 @@ After this, at Thornwood: Tobin back in his lodge, Hale outside the graveyard wa
 
 [PLAY] Elder Maren, at her door or her desk.
 
-**Elder Maren:** Rowan! Half the village has been at my door asking after you. Is it done?
-**Elder Maren:** Laid down again. Hesk be thanked, and Tobin, and you. Here. The village owes you, and the village pays.
+**Elder Maren:** Rowan! Is it done? Hesk be thanked. The village owes you, and the village pays.
 (Reward: 300 XP, 25 gold; the quest is done.)
-**Elder Maren:** He was carrying these? Let me see.
-**Elder Maren:** A ring of ash, and a red rag. No, I don't know either of them. And I've read every roll in Brindlemere twice.
-**Elder Maren:** The Loremistress of Highmarrow knows most things. If anyone knows who carries these, it's Ilsabet Quill.
+**Elder Maren:** A ring of ash, and a red rag? I don't know them, and I've read every roll in Brindlemere.
+**Elder Maren:** Ilsabet Quill, the Loremistress of Highmarrow, knows most things. Go and ask her.
 
 **Journal:** *The dead of Thornwood sleep again. Nobody here knows the ash-ring token or the red rag. Elder Maren says the Loremistress of Highmarrow, Ilsabet Quill, knows most things.*
 

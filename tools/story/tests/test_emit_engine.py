@@ -211,7 +211,7 @@ class Pack(unittest.TestCase):
 
     def test_scene1_orwyn_by_the_pond(self):
         t = self.talk("orwyn", "stage:lost-things:0")
-        self.assertEqual(t["greet"][0], "Rowan, lad. Good, you're up.")
+        self.assertEqual(t["greet"][0], "Rowan, lad. Good, you're up. The wind took my things clean across the village last night.")  # 17 Dec, shorter
         self.assertEqual(t["do"], [{"quest": "lost-things", "to": "advance"}])
         on = self.talk("orwyn", "active:lost-things")
         self.assertEqual([r.get("when") for r in on["replies"]], [None, None, "hollis-tale",
