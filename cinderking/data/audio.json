@@ -1,5 +1,4 @@
-{
- "audio": 1,
+{"audio": 1,
  "sounds": {
   "thunder": "assets/sfx/thunder.ogg",
   "thunder-near": "assets/sfx/thunder-near.ogg",
@@ -21,10 +20,7 @@
   "arena-blip": "assets/sfx/arena-blip.ogg",
   "arena-lose": "assets/sfx/arena-lose.ogg"
  },
- "loops": {
-  "rain": "assets/sfx/rain.ogg",
-  "birdsong": "assets/sfx/birdsong.ogg"
- },
+ "loops": {"rain": "assets/sfx/rain.ogg", "birdsong": "assets/sfx/birdsong.ogg"},
  "music": {
   "a-meeting-in-the-forest": "assets/music/a-meeting-in-the-forest.ogg",
   "town-streets": "assets/music/town-streets.ogg",
@@ -80,5 +76,4 @@
   "ac46dabc": "assets/voice/ac46dabc.ogg",
   "623a30cc": "assets/voice/623a30cc.ogg",
   "e244698c": "assets/voice/e244698c.ogg"
- }
-}
+ }}

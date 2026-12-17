@@ -15,3 +15,8 @@ No voice is cloned from a recording of a real person. The players are told so in
   quicker from the picked takes, with no new speech: pauses over 0.2 s cut to 0.18 s, 0.3 s of silence at the end, then 10% faster
   with the pitch kept. The author picked this from four versions ("C. Shorter pauses and a little faster"). ffmpeg filter:
   `silenceremove=stop_periods=-1:stop_duration=0.2:stop_threshold=-30dB:stop_silence=0.18,apad=pad_dur=0.3,atempo=1.1`
+
+- **The narrator, 17 Dec 2026:** the twelve cover lines remade in sage with the same direction, at her own pace and with no echo
+  (tools/voice/make.py: trim, even loudness, 0.6 s pause after). The author picked "B. Same voice, natural" from 14 versions
+  (gpt-audio sage, ballad, fable, onyx; Kokoro bm_george, bm_fable, bf_emma, bf_isabella). The two lines of that test are its own
+  takes; "The old folk ..." was made twice, the first take dropped "The".

@@ -114,12 +114,13 @@ def words(s):
 
 
 def encode(wav, out, room=False):
-    """Cut the silence at both ends, even the loudness, then mono 48 kbps Vorbis. Returns seconds. room (the narrator): a touch of
-    room (one faint 40 ms echo, the author's pick of five, 9 Dec) and 0.6 s of quiet after, the pause before the next sentence."""
+    """Cut the silence at both ends, even the loudness, then mono 48 kbps Vorbis. Returns seconds. room (the narrator): 0.6 s of
+    quiet after, the pause before the next sentence; her own pace, no echo (the author, 17 Dec, of 14 versions: "Same voice,
+    natural"; the echo of 9 Dec and the 10% speed-up of 11 Dec are gone)."""
     trim = ("silenceremove=start_periods=1:start_threshold=-45dB:start_silence=0.02,areverse,"
             "silenceremove=start_periods=1:start_threshold=-45dB:start_silence=0.06,areverse")
     if room:
-        trim += ",aecho=0.8:0.5:40:0.12,apad=pad_dur=0.6"
+        trim += ",apad=pad_dur=0.6"
     with tempfile.NamedTemporaryFile(suffix=".wav") as raw, tempfile.NamedTemporaryFile(suffix=".wav") as t:
         raw.write(wav)
         raw.flush()
