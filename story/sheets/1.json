@@ -902,24 +902,19 @@
    },
    {
     "who": "hale",
-    "when": "stage:the-restless-crypt:1-2",
-    "at": "thornwood#hale",
-    "facing": "down"
-   },
-   {
-    "//": "after the key Hale stays up the yew until Rowan comes for the lamp, then climbs down and walks to the path (ch1-hale-lamp's move): before, the key's quest step put him on the path at once, a jump (the author, 14 Dec, playing: \"position jumping after finding the key\": Hale)",
-    "who": "hale",
     "when": [
-     "stage:the-restless-crypt:3",
-     "not:hale-lamp"
+     "stage:the-restless-crypt:1-2",
+     "not:used:approach-hale"
     ],
     "at": "thornwood#hale",
-    "facing": "down"
+    "facing": "down",
+    "//": "at the graveyard's one entrance until he has come to Rowan (the author, 17 Dec: \"there is only one entrance to the graveyard. Lets put him there to start ... and move to the new location that will be his final one\")"
    },
    {
     "who": "hale",
     "at": "thornwood#hale-out",
-    "facing": "down"
+    "facing": "down",
+    "//": "outside the graveyard wall once he has met Rowan, for every talk after the first, the lamp's included (the author, 17 Dec)"
    },
    {
     "//": "the thug by the fire past the east bridge (the author, 16 Dec): sitting until the bandit is beaten; then story/drafts/CH1-THORNWOOD.md's camp-thug stands in his place",
@@ -1063,16 +1058,16 @@
     ]
    },
    {
-    "//": "people who spot Rowan and come to him (docs/designs/npc-approach/DESIGN.md): Hale, in a panic, as Rowan reaches the lych-gate; his warning takes in what Rowan used to think there (the author, 11 Dec: 'approach him in panic once you arrive to the graveyard. Saying that things are coming ... remove the comment (reflection) from the main character and merge both'); afterwards he goes back up the yew",
+    "//": "Hale, waiting at the graveyard's one entrance, comes to Rowan as he nears it (within 4 steps of the lych-gate), talks, then walks out to the path by the wall, his place from then on (the author, 17 Dec); before, he came only when Rowan stood on the gate and went back up the yew",
     "id": "approach-hale",
     "on": "reach",
     "map": "thornwood",
     "near": "lych-gate",
-    "within": 0,
+    "within": 4,
     "when": "stage:the-restless-crypt:1-2",
     "once": true,
     "approach": "hale",
-    "then": "thornwood#hale",
+    "then": "thornwood#hale-out",
     "do": []
    },
    {

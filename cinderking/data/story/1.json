@@ -314,17 +314,8 @@
    "who": "hale",
    "when": [
     "left-for-thornwood",
-    "stage:the-restless-crypt:1-2"
-   ],
-   "at": "thornwood#hale",
-   "facing": "down"
-  },
-  {
-   "who": "hale",
-   "when": [
-    "left-for-thornwood",
-    "stage:the-restless-crypt:3",
-    "not:hale-lamp"
+    "stage:the-restless-crypt:1-2",
+    "not:used:approach-hale"
    ],
    "at": "thornwood#hale",
    "facing": "down"
@@ -3794,14 +3785,14 @@
    "on": "reach",
    "map": "thornwood",
    "near": "lych-gate",
-   "within": 0,
+   "within": 4,
    "when": [
     "left-for-thornwood",
     "stage:the-restless-crypt:1-2"
    ],
    "once": true,
    "approach": "hale",
-   "then": "thornwood#hale",
+   "then": "thornwood#hale-out",
    "do": []
   },
   {

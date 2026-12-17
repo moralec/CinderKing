@@ -33,7 +33,7 @@ Walking east, near the lych-gate (a `reach` on `thornwood#lych-gate`, once): Hal
 
 ## Scene 2. Hale up the yew (beat 2)
 
-[PLAY] Hale stands in the yew's shadow (spot `hale`). As Rowan reaches the lych-gate he sees him, a "!" over his head, and runs up in a panic; his talk opens; then he goes back to the yew (the author, 11 Dec). Rowan's old thought at the gate ("the earth's been turned. From underneath.") is merged into Hale's warning.
+[PLAY] Hale waits at the graveyard's one entrance, just inside the wall (spot `hale`). As Rowan comes within four steps of the lych-gate he sees him, a "!" over his head, and comes to him in a panic; his talk opens; then he walks out to the path by the wall (`thornwood#hale-out`), where every later talk with him happens, the lamp's included (the author, 17 Dec: "there is only one entrance to the graveyard. Lets put him there to start ... and move to the new location that will be his final one"; before, 11 Dec, he stood in the yew's shadow and went back to it).
 
 Until the key is found (stages 1 and 2; the author, 17 Dec: "a simple clean split, one comment before you kill them and one after"), before the three Risen are beaten:
 
