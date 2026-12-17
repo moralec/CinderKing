@@ -528,7 +528,7 @@
   "crit": "Critical!",
   "controls_help": {
    "pages": [
-    "Get close to your opponent, attack with [A], or use [B] for more actions. Press [Y] to hop back out of reach. Strike while your opponent recovers, not while it is on guard; keep your back off the wall."
+    "Get close and attack with [A], hop back with [Y], and press [B] for options."
    ],
    "help": null
   },
