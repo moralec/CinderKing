@@ -75,13 +75,12 @@ First talk (stage 1, sets stage 2):
 
 **Brother Tobin:** Elin's boy. I'd stand, but one of my old parishioners took a bite out of me last night.
 **Brother Tobin:** Someone rang the crypt's bell. It wasn't me. Now the dead are up.
-**Brother Tobin:** Hale dropped the crypt key among the old graves, south of the path. Three of them still walk there. Bring me that key, and we'll see who's down there ringing.
+**Brother Tobin:** Hale dropped the crypt key among the old graves, south of the path. Bring me that key, and we'll see who's down there ringing.
 
 **Journal:** *Brother Tobin is hurt. Someone rang Thornreach's funeral bell under the crypt, and the old dead are walking. Hale dropped the crypt key among the old graves, where three of them still wander.*
 
-If Rowan has already put down all three Risen, Tobin's last line is instead:
-
-**Brother Tobin:** Hale dropped the crypt key among the old graves, south of the path. Hale says you've put them down already. Bring me that key, and we'll see who's down there ringing.
+Tobin says nothing of how many still walk: he was attacked and doesn't know (the author, 17 Dec). If Rowan has already put down
+all three Risen, the journal is instead:
 
 **Journal:** *Brother Tobin is hurt. Someone rang Thornreach's funeral bell under the crypt, and the old dead are walking. Hale dropped the crypt key among the old graves.*
 

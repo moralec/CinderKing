@@ -272,21 +272,7 @@
        "pages": [
         "Elin's boy. I'd stand, but one of my old parishioners took a bite out of me last night.",
         "Someone rang the crypt's bell. It wasn't me. Now the dead are up.",
-        "Hale dropped the crypt key among the old graves, south of the path. Three of them still walk there. Bring me that key, and we'll see who's down there ringing."
-       ],
-       "variants": [
-        {
-         "when": [
-          "beaten-tw-risen-1",
-          "beaten-tw-risen-2",
-          "beaten-tw-risen-3"
-         ],
-         "pages": [
-          "Elin's boy. I'd stand, but one of my old parishioners took a bite out of me last night.",
-          "Someone rang the crypt's bell. It wasn't me. Now the dead are up.",
-          "Hale dropped the crypt key among the old graves, south of the path. Hale says you've put them down already. Bring me that key, and we'll see who's down there ringing."
-         ]
-        }
+        "Hale dropped the crypt key among the old graves, south of the path. Bring me that key, and we'll see who's down there ringing."
        ]
       }
      }
