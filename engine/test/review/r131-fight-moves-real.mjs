@@ -20,10 +20,14 @@ try {
   T.must(HF.raise && HF.chop && HF.back && HF.over && HF.stumble, 'battle.json arena.hero.frames has raise, chop, back, over and stumble');
   await g.ev(`const e = __main.engine; e.walk.encounters(false); e.state.hero.hp = 999;
     e.state.seen.ids = (e.state.seen.ids || []).concat(['help:arena']);
-    // scripted dice for Rowan's roll: window.__d20 (one d20) and window.__dmg (his damage dice), else the fight's own
+    // the wolf presses (walks Rowan down) here: since 15 Dec it is a bait foe (darts in, bites, backs off out of reach), and this
+    // test pins how his blows look, not its moves (r132 pins the bait)
+    e.content.battle.moves.wolf = { ...e.content.battle.moves.wolf, style: 'press' };
+    // scripted dice for Rowan's roll: window.__d20 (every d20 until his roll is seen, so both of an advantage roll: within
+    // arena.close he strikes with advantage since 16 Dec) and window.__dmg (his damage dice), else the fight's own
     const open = e.arena.open;
     e.arena.open = (spec) => { const d = spec.dice; window.__fightDice = d;
-      const dice = { ...d, int: (n) => (n === 20 && window.__d20 !== undefined ? (window.__d20 - 1 + (window.__d20 = undefined, 0)) : d.int(n)),
+      const dice = { ...d, int: (n) => (n === 20 && window.__d20 !== undefined ? window.__d20 - 1 : d.int(n)),
         roll: (s) => { const m = /^1d\\d+([+-]\\d+)?$/.exec(s); return m && window.__dmg && window.__dmg.length ? window.__dmg.shift() + (m[1] ? +m[1] : 0) : d.roll(s); }, next: d.next };
       return open({ ...spec, dice }); };
     return 1;`);
@@ -31,7 +35,7 @@ try {
   async function fight(weapon, d20, dmg, far) {
     const r = await g.ev(`const e = __main.engine, act = __game.actions;
       e.state.hero.worn = { ...(e.state.hero.worn || {}), weapon: ${JSON.stringify(weapon)} };
-      window.__d20 = undefined; window.__dmg = ${JSON.stringify(dmg || [])};
+      window.__d20 = undefined; window.__dmg = [];
       act.startBattle('wolf', {});
       let v = null;
       for (let i = 0; i < 200; i++) { await new Promise((res) => setTimeout(res, 50)); const s = act.arenaStep(1, {}); if (s.ok) { v = s.arena; break; } }
@@ -42,10 +46,17 @@ try {
         // walk right until in reach (the wolf comes too), then swing
         for (let i = 0; i < 300; i++) { const s = act.arenaStep(1, { dx: 1 }); v = s.arena; if (Math.abs(v.foe.x - v.hero.x) <= 36 || !s.ok) break; }
       }
-      window.__d20 = ${d20 === null ? 'undefined' : d20};
-      let s = act.arenaStep(1, { a: true }); ev.push(...(s.events || []));
+      // A pressed until he swings, as a player does: since 15 Dec the wolf (a bait foe) may strike first and back off, and a press
+      // while his hurt settles is not his swing; in reach first, unless the fight asks for the swing at nothing from far
+      let s = { events: [] };
+      for (let i = 0; i < 400 && !ev.some((x) => x.kind === 'swing' || x.kind === 'short'); i++) {
+        const w = e.arena.view(), near = ${!!far} || Math.abs(w.foe.x - w.hero.x) <= 44;   // his reach is 47; the wolf's body stops him at about 36.4
+        s = act.arenaStep(1, near ? (i % 2 ? {} : { a: true }) : { dx: 1 }); ev.push(...(s.events || [])); }   // a fresh press, not A held
+      // his dice scripted only now his swing is under way: the wolf's own bite before it would use them up
+      window.__d20 = ${d20 === null ? 'undefined' : d20}; window.__dmg = ${JSON.stringify(dmg || [])};
       for (let i = 0; i < 40 && !ev.some((x) => x.by === 'hero' && (x.kind === 'roll' || x.kind === 'miss')); i++) { s = act.arenaStep(1, {}); ev.push(...s.events); }
       out.roll = ev.find((x) => x.by === 'hero' && (x.kind === 'roll' || x.kind === 'miss'));
+      window.__d20 = undefined;
       v = e.arena.view();
       out.first = v.look || null;
       // through the hold

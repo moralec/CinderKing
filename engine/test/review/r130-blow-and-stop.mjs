@@ -63,6 +63,9 @@ function arena(d20s) {
   const { input } = arenaInput(content, { foeId: 'wolf', foe, hero: { hp: 99, maxHp: 99, ac: d.ac, attack: d.attack, damage: d.damage }, dice: scripted(d20s) }, hero);
   const a = AR.newArena(input), h = a.hero, f = a.foe;
   f.state = 'approach'; f.left = 0; f.round = 99999; f.x = h.x + h.moves.reach - 2; f.y = h.y;
+  // one d20 a swing: within arena.close a strike has advantage (two d20s, 16 Dec) and the second d20 would not be the scripted one;
+  // this test pins the blow, the hold and the stop, r132 pins advantage by distance
+  a.close = 0;
   return a;
 }
 // one swing with the given d20: the steps from its roll to the end of the hold and of the stop
@@ -109,7 +112,11 @@ must(!hit.pause && !crit.pause, 'no pause (B menu) during a hit-stop');
 must(hit.hurt && hit.hurt.dmg === hit.roll.dmg, 'the blow lands at the hold\'s end with the rolled damage');
 // the latch keeps A through a hit-stop, as through a hold (pressing through it must not lose or gain anything)
 {
+  // no recovery and no round between his strikes here (both since 15 Dec, fight step 2): with them his next swing waits longer than a
+  // kept press lives once the stop is over (0.3 s, the author's 13 Dec rule), so the press would rightly expire; this pins that the
+  // stop itself does not use it up
   const a = arena([15, 15]), L = makeLatch();
+  a.hero.moves.recover = 0; a.hero.moves.round = 0.05;
   L.step(a, AR.step, {}); L.press('a');
   let ev = [];
   for (let i = 0; i < 40 && !ev.some((e) => e.kind === 'roll'); i++) ev = L.step(a, AR.step, {});
