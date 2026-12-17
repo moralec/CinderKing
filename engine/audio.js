@@ -124,13 +124,15 @@ export function createAudio(screen, audioData) {
     });
   }
   const KEEP = 3;
+  // the fights' tunes stay decoded: audio.json `battle` and each of `battleBy` (a tune per creature type)
+  const fightTune = (t) => t === A.battle || Object.values(A.battleBy || {}).includes(t);
   const _recent = [];         // tunes let go, oldest first, still decoded
   function keep(id) {
     const i = _recent.indexOf(id);
     if (i >= 0) _recent.splice(i, 1);
     if (id !== null && id !== undefined) _recent.push(id);
-    while (_recent.filter((t) => t !== _musicId && t !== A.battle).length > KEEP) {
-      const old = _recent.find((t) => t !== _musicId && t !== A.battle);
+    while (_recent.filter((t) => t !== _musicId && !fightTune(t)).length > KEEP) {
+      const old = _recent.find((t) => t !== _musicId && !fightTune(t));
       _recent.splice(_recent.indexOf(old), 1);
       if (scene.cache.audio.exists(tuneKey(old))) {
         if (scene.sound.removeByKey) scene.sound.removeByKey(tuneKey(old));

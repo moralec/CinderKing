@@ -503,8 +503,10 @@ export function createBattle(engine) {
     arenaView = null;
     winNow = () => engine.arena.winNow();
     // the fight's tune (11 Dec, the author: "your recommended tune"): audio.json `battle`, while the arena is open; the place's tune
-    // after (asking for the tune that plays carries it on, docs/designs/music)
-    const AU = engine.audio, tune = content.audio && content.audio.battle;
+    // after (asking for the tune that plays carries it on, docs/designs/music). audio.json `battleBy` names a tune per creature type
+    // (the foe's SRD `type`, e.g. "undead"; the author, 17 Dec: different music for the undead); a type it does not name gets `battle`.
+    const AU = engine.audio, A = content.audio || {};
+    const tune = (A.battleBy && foe && A.battleBy[foe.type]) || A.battle;
     const before = tune && AU && AU.playing ? AU.playing().music : null;
     if (tune && AU) AU.music(tune);
     // engine audit C8: whatever throws between the open and the close (the win's show, the settle), the arena is closed and the

@@ -286,6 +286,14 @@ for (const id of new Set([...s.matchAll(/"(?:sound|loop)":"([a-z0-9-]+)"/g)].map
   for (const kind of ['sounds', 'loops', 'music'])
     for (const [id, f] of Object.entries(AU[kind] || {})) check(exists(f), `audio.json ${kind}.${id}: no file ${f}`);
   if (AU.title !== undefined) check(AU.title in tunes, `audio.json title "${AU.title}" is not a tune of audio.json music`);
+  // the fights' tunes: `battle`, and `battleBy` a tune per creature type (a type some monster has)
+  if (AU.battle !== undefined) check(AU.battle in tunes, `audio.json battle "${AU.battle}" is not a tune of audio.json music`);
+  const mons = (content.srd && content.srd.monsters) || {};
+  const kinds = new Set((Array.isArray(mons) ? mons : Object.values(mons.monsters || mons)).map((m) => m && m.type).filter(Boolean));
+  for (const [type, t] of Object.entries(AU.battleBy || {})) {
+    check(t in tunes, `audio.json battleBy.${type}: "${t}" is not a tune of audio.json music`);
+    if (kinds.size) check(kinds.has(type), `audio.json battleBy.${type}: no monster is of type "${type}"`);
+  }
   for (const [i, e] of (content.pack.sounds || []).entries()) {
     check(content.game.maps.includes(e.map), `sounds[${i}]: map "${e.map}" is not in game.json`);
     if ('music' in e) check(e.music === 'none' || e.music in tunes, `sounds[${i}]: tune "${e.music}" is not in audio.json music`);

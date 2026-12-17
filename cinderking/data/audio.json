@@ -39,10 +39,12 @@
   "midnight-tale": "assets/music/midnight-tale.ogg",
   "virtutes-instrumenti": "assets/music/virtutes-instrumenti.ogg",
   "pippin-the-hunchback": "assets/music/pippin-the-hunchback.ogg",
-  "master-of-the-feast": "assets/music/master-of-the-feast.ogg"
+  "master-of-the-feast": "assets/music/master-of-the-feast.ogg",
+  "night-of-chaos": "assets/music/night-of-chaos.ogg"
  },
  "title": "a-meeting-in-the-forest",
  "battle": "master-of-the-feast",
+ "battleBy": {"undead": "night-of-chaos"},
  "musicVolume": 0.6,
  "voice": true,
  "voices": {
