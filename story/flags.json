@@ -858,6 +858,12 @@
     "sheet": "Chapter 1 sheet: the setup's cellar, thing tw-risen-3"
    },
    "what": "Rowan's first look at tw-risen-3 (Chapter 1)"
+  },
+  "met-hale": {
+   "set_by": {
+    "sheet": "1: the trigger approach-hale's `after` (the author, 17 Dec)"
+   },
+   "what": "Rowan has had his first talk with Hale, at the graveyard's entrance: Hale's warning is not said again"
   }
  }
 }

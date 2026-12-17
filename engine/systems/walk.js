@@ -189,7 +189,8 @@ export function createWalk(engine) {
 
   // A person who has seen the hero comes to him (docs/designs/npc-approach/DESIGN.md, approved 2 Dec; a trigger's `approach`, played
   // from systems/triggers.js): a ! over their head (systems/emote.js), they walk up beside him and both turn (actors.walkBeside), their
-  // talk opens as A on them would (systems/converse.js), then they walk to the trigger's `then` (a place on this map). Copies Pokémon's
+  // talk opens as A on them would (systems/converse.js), then they walk to the trigger's `then` (a place on this map) and its
+  // `after` steps run. Copies Pokémon's
   // trainer approach (the "!", the walk until next to the player, the talk) and Tuxemon's char_move / char_face_char. The map is worked
   // out again (places, things) only after the walk off: the talk may change where they belong (Pella behind her bar once she has given
   // her mission) and they would vanish or jump before walking. Not on the map: nothing (their talk is still there for A).
@@ -220,6 +221,9 @@ export function createWalk(engine) {
         }
       }
     }
+    // `after`: steps once the talk and the walk off are done (the author, 17 Dec: Hale's warning only the first time; a trigger's
+    // `do` runs before the walk up, so a flag it set would already change the talk that opens)
+    if (Array.isArray(t.after) && t.after.length) await engine.runner.run(t.after);
     await afterScript({ drain: false });
   };
 

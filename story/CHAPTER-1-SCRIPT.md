@@ -40,13 +40,16 @@ Until the key is found (stages 1 and 2; the author, 17 Dec: "a simple clean spli
 **Hale:** Don't go in there! They're up. The old ones. Look at the graves, the earth's turned over from underneath.
 **Hale:** They're coming this way. I'm getting out of here. I'll wait by the road.
 
+Every later talk before they are beaten (he is by the road now; the author, 17 Dec):
+**Hale:** They're still in there. I'm not going back over that wall.
+
 Once all three are beaten:
-**Hale:** You beat them! All three of them. I watched it all from up here.
+**Hale:** You beat them! All three of them. I watched it all over the wall.
 
 Replies, the same under both (each asked once; the key is only told when asked: "he would not know you are looking for the key"):
 - **[Who are you?]** **Hale:** Hale. I dig for Brother Tobin. Graves, mostly. Well. Only graves.
   **Hale:** I've never had one come back up at me before.
-- **[Where's Brother Tobin?]** **Hale:** In the lodge. One of them got his arm. He sent me for help and I... climbed a tree instead.
+- **[Where's Brother Tobin?]** (only before Rowan has seen him, stage 1) **Hale:** In the lodge. One of them got his arm. He sent me for help and I... climbed a tree instead.
 - **[What happened?]** **Hale:** The bell went, under the crypt. Three times. Then the ground by the old stones started heaving.
 - **[What about the key?]** (once Rowan has seen Brother Tobin, stage 2) **Hale:** The key's big, black iron. Brother Tobin will skin me for losing it.
   **Hale:** I had it on my belt when I ran. It came off by the old headstone, the one with the bell cut in it, just south of the path.

@@ -71,7 +71,8 @@
   "passed-tw-bandit",
   "beaten-tw-camp-thug",
   "beaten-tw-risen-3",
-  "searched-tw-risen-3"
+  "searched-tw-risen-3",
+  "met-hale"
  ],
  "start": [],
  "places": [
@@ -351,18 +352,6 @@
    {
     "when": [
      "left-for-thornwood",
-     "stage:the-restless-crypt:3",
-     "not:hale-lamp"
-    ],
-    "greet": [
-     "You found the key? In there? Then you'll want a light for the stairs.",
-     "Wait on the path. I'll come down for that. Not for much else."
-    ],
-    "replies": []
-   },
-   {
-    "when": [
-     "left-for-thornwood",
      "stage:hales-charm:2"
     ],
     "greet": [
@@ -410,7 +399,7 @@
     ],
     "mood": "happy",
     "greet": [
-     "You beat them! All three of them. I watched it all from up here."
+     "You beat them! All three of them. I watched it all over the wall."
     ],
     "replies": [
      {
@@ -424,6 +413,7 @@
      },
      {
       "say": "Where's Brother Tobin?",
+      "when": "stage:the-restless-crypt:1",
       "pages": [
        "In the lodge. One of them got his arm. He sent me for help and I... climbed a tree instead."
       ],
@@ -460,7 +450,8 @@
    {
     "when": [
      "left-for-thornwood",
-     "stage:the-restless-crypt:1-2"
+     "stage:the-restless-crypt:1-2",
+     "not:met-hale"
     ],
     "mood": "worried",
     "greet": [
@@ -479,6 +470,63 @@
      },
      {
       "say": "Where's Brother Tobin?",
+      "when": "stage:the-restless-crypt:1",
+      "pages": [
+       "In the lodge. One of them got his arm. He sent me for help and I... climbed a tree instead."
+      ],
+      "id": "hale.wheres-brother-tobin",
+      "once": true
+     },
+     {
+      "say": "What happened?",
+      "pages": [
+       "The bell went, under the crypt. Three times. Then the ground by the old stones started heaving."
+      ],
+      "id": "hale.what-happened",
+      "once": true
+     },
+     {
+      "say": "What about the key?",
+      "when": "stage:the-restless-crypt:2",
+      "pages": [
+       "The key's big, black iron. Brother Tobin will skin me for losing it.",
+       "I had it on my belt when I ran. It came off by the old headstone, the one with the bell cut in it, just south of the path."
+      ],
+      "id": "hale.about-the-key",
+      "once": true
+     },
+     {
+      "say": "Stay there, then",
+      "pages": [
+       "I will. I'm good at staying."
+      ],
+      "leave": true
+     }
+    ]
+   },
+   {
+    "when": [
+     "left-for-thornwood",
+     "stage:the-restless-crypt:1-2",
+     "met-hale"
+    ],
+    "mood": "worried",
+    "greet": [
+     "They're still in there. I'm not going back over that wall."
+    ],
+    "replies": [
+     {
+      "say": "Who are you?",
+      "pages": [
+       "Hale. I dig for Brother Tobin. Graves, mostly. Well. Only graves.",
+       "I've never had one come back up at me before."
+      ],
+      "id": "hale.who-are-you",
+      "once": true
+     },
+     {
+      "say": "Where's Brother Tobin?",
+      "when": "stage:the-restless-crypt:1",
       "pages": [
        "In the lodge. One of them got his arm. He sent me for help and I... climbed a tree instead."
       ],
@@ -3802,7 +3850,12 @@
    "once": true,
    "approach": "hale",
    "then": "thornwood#hale-out",
-   "do": []
+   "do": [],
+   "after": [
+    {
+     "set-flag": "met-hale"
+    }
+   ]
   },
   {
    "id": "ch1-hale-lamp",

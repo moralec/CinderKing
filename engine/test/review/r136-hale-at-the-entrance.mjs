@@ -4,7 +4,7 @@
 //   before   Hale waits at his spot by the entrance (29,19), inside the wall;
 //   approach Rowan four steps short of the lych-gate: Hale comes to him and his warning opens, without a press of A;
 //   walk     after "Stay there, then" he walks, a step at a time (never a jump), out to the path by the wall (thornwood#hale-out);
-//   after    the approach is used; on a second visit he is already by the wall, and coming near the gate again brings nothing.
+//   after    the approach is used and met-hale set (his later talks: "They're still in there..."); on a second visit he is already by the wall, and coming near the gate again brings nothing.
 import { openReal } from './_game.mjs';
 
 let ok = true;
@@ -12,7 +12,7 @@ const must = (c, what) => { if (!c) { ok = false; console.log('FAIL: ' + what); 
 
 const g = await openReal();
 try {
-  const st = () => g.ev("const e=__main.engine; return JSON.stringify({top:e.input.top().name, map:e.map.current().id, hale:e.actors.where('hale'), used:e.state.used})");
+  const st = () => g.ev("const e=__main.engine; return JSON.stringify({top:e.input.top().name, map:e.map.current().id, hale:e.actors.where('hale'), used:e.state.used, flags:e.state.flags})");
   const spot = (n) => g.ev(`const s=__main.engine.map.current().spots[${JSON.stringify(n)}]; return JSON.stringify(s && {x:s.x, y:s.y});`).then(JSON.parse);
   await g.ev(`const a=__game.actions; a.setFlag('left-for-thornwood'); a.setQuest('the-restless-crypt', 1); return 1;`);
   await g.ev(`__main.engine.walk.enter({map: 'thornwood', x: 27, y: 10, facing: 'down'}, null); return 1;`);
@@ -32,6 +32,7 @@ try {
   const s1 = JSON.parse(await st());
   must(s1.hale && Math.abs(s1.hale.x - 27) + Math.abs(s1.hale.y - 15) <= 1, 'he has come to Rowan (' + JSON.stringify(s1.hale) + ')');
   must(s1.used.includes('approach-hale'), 'the approach is used');
+  must(!s1.flags.includes('met-hale'), 'met-hale not yet set while his first talk is open (it would change the talk)');
 
   // through his two pages to the answers; "Stay there, then" (the last), then his walk out, a step at a time
   for (let i = 0; i < 10; i++) { shown = await g.texts(); if (shown.includes('Stay there, then')) break; await g.press('Space'); await g.wait(500); }
@@ -48,6 +49,8 @@ try {
     if (s.top === 'walk' && s.hale && s.hale.x === out.x && s.hale.y === out.y) break;
   }
   const last = path[path.length - 1];
+  await g.wait(800);   // his last step ends, then the approach's `after` runs
+  must(JSON.parse(await st()).flags.includes('met-hale'), 'met-hale set once the talk and his walk are over (his warning is not said again)');
   must(last && last.x === out.x && last.y === out.y, 'after: he ends by the wall at ' + JSON.stringify(out) + ' (' + JSON.stringify(path) + ')');
   must(path.every((p, i) => i === 0 || Math.abs(p.x - path[i - 1].x) + Math.abs(p.y - path[i - 1].y) <= 1), 'he walks there a step at a time, no jump: ' + JSON.stringify(path));
 
