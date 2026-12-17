@@ -38,7 +38,7 @@ Walking east, near the lych-gate (a `reach` on `thornwood#lych-gate`, once): Hal
 Until the key is found (stages 1 and 2; the author, 17 Dec: "a simple clean split, one comment before you kill them and one after"), before the three Risen are beaten:
 
 **Hale:** Don't go in there! They're up. The old ones. Look at the graves, the earth's turned over from underneath.
-**Hale:** They're coming this way. I'm going back up the yew till it's light.
+**Hale:** They're coming this way. I'm getting out of here. I'll wait by the road.
 
 Once all three are beaten:
 **Hale:** You beat them! All three of them. I watched it all from up here.
