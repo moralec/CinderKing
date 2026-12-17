@@ -35,28 +35,21 @@ Walking east, near the lych-gate (a `reach` on `thornwood#lych-gate`, once): Hal
 
 [PLAY] Hale stands in the yew's shadow (spot `hale`). As Rowan reaches the lych-gate he sees him, a "!" over his head, and runs up in a panic; his talk opens; then he goes back to the yew (the author, 11 Dec). Rowan's old thought at the gate ("the earth's been turned. From underneath.") is merged into Hale's warning.
 
-Before Tobin's talk (stage 1):
+Until the key is found (stages 1 and 2; the author, 17 Dec: "a simple clean split, one comment before you kill them and one after"), before the three Risen are beaten:
 
 **Hale:** Don't go in there! They're up. The old ones. Look at the graves, the earth's turned over from underneath.
 **Hale:** They're coming this way. I'm going back up the yew till it's light.
 
-Replies (each asked once):
+Once all three are beaten:
+**Hale:** You beat them! All three of them. I watched it all from up here.
+
+Replies, the same under both (each asked once; the key is only told when asked: "he would not know you are looking for the key"):
 - **[Who are you?]** **Hale:** Hale. I dig for Brother Tobin. Graves, mostly. Well. Only graves.
   **Hale:** I've never had one come back up at me before.
 - **[Where's Brother Tobin?]** **Hale:** In the lodge. One of them got his arm. He sent me for help and I... climbed a tree instead.
 - **[What happened?]** **Hale:** The bell went, under the crypt. Three times. Then the ground by the old stones started heaving.
   **Hale:** I ran. I had the crypt key on my belt, and now I haven't. It's down there in the grass somewhere, with them.
 - **[Stay there, then]** (leaves) **Hale:** I will. I'm good at staying.
-
-Before Tobin's talk, once all three Risen are down (stage 1; the author, 17 Dec: "he warns about the risen, but nothing happens when you kill them"), in place of his warning:
-**Hale:** You beat them! All three of them. I watched it all from up here.
-**Hale:** Brother Tobin's in the lodge. Go and tell him.
-
-After Tobin's talk, before the key (stage 2):
-**Hale:** The key's big, black iron. Brother Tobin will skin me for losing it. If those things don't first.
-
-Once all three Risen are down (stage 2):
-**Hale:** All three of them down, and only the key left to find. Big, black iron, somewhere in the grass.
 
 After the key, before the crypt is open (stage 3), Hale has come down and stands outside the graveyard wall, beside the path a few steps from the lych-gate (`thornwood#hale-out`; the author, 11 Dec: "Outside the cementary not by the door"):
 **Hale:** You got it back!

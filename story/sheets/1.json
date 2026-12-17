@@ -12,19 +12,47 @@
      "talks": [
       {
        "when": [
-        "stage:the-restless-crypt:1",
+        "stage:the-restless-crypt:1-2",
         "beaten-tw-risen-1",
         "beaten-tw-risen-2",
         "beaten-tw-risen-3"
        ],
        "mood": "happy",
        "greet": [
-        "You beat them! All three of them. I watched it all from up here.",
-        "Brother Tobin's in the lodge. Go and tell him."
+        "You beat them! All three of them. I watched it all from up here."
+       ],
+       "replies": [
+        {
+         "say": "Who are you?",
+         "pages": [
+          "Hale. I dig for Brother Tobin. Graves, mostly. Well. Only graves.",
+          "I've never had one come back up at me before."
+         ]
+        },
+        {
+         "say": "Where's Brother Tobin?",
+         "pages": [
+          "In the lodge. One of them got his arm. He sent me for help and I... climbed a tree instead."
+         ]
+        },
+        {
+         "say": "What happened?",
+         "pages": [
+          "The bell went, under the crypt. Three times. Then the ground by the old stones started heaving.",
+          "I ran. I had the crypt key on my belt, and now I haven't. It's down there in the grass somewhere, with them."
+         ]
+        },
+        {
+         "say": "Stay there, then",
+         "leave": true,
+         "pages": [
+          "I will. I'm good at staying."
+         ]
+        }
        ]
       },
       {
-       "when": "stage:the-restless-crypt:1",
+       "when": "stage:the-restless-crypt:1-2",
        "mood": "worried",
        "greet": [
         "Don't go in there! They're up. The old ones. Look at the graves, the earth's turned over from underneath.",
@@ -58,25 +86,6 @@
           "I will. I'm good at staying."
          ]
         }
-       ]
-      },
-      {
-       "when": [
-        "stage:the-restless-crypt:2",
-        "beaten-tw-risen-1",
-        "beaten-tw-risen-2",
-        "beaten-tw-risen-3"
-       ],
-       "mood": "happy",
-       "greet": [
-        "All three of them down, and only the key left to find. Big, black iron, somewhere in the grass."
-       ]
-      },
-      {
-       "when": "stage:the-restless-crypt:2",
-       "mood": "worried",
-       "greet": [
-        "The key's big, black iron. Brother Tobin will skin me for losing it. If those things don't first."
        ]
       },
       {
