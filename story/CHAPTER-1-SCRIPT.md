@@ -369,12 +369,13 @@ On from Rowan's first step into the Catacombs; "Quest added" with the first badg
 A bandit with a red rag on his arm waits on the east bridge (`thornwood#bandit`); a thug sits by a fire past it, by the ruined
 chapel (`thornwood#camp-thug`). Once only: they do not come back. The bandit comes to Rowan and talks; the thug only shouts.
 
-- **Bandit:** Bridge toll, lad. Half your purse.
-- **[Here. Take it.]** (half his gold) **Bandit:** Smart lad. Off you go.
-- **[Half? I'm poorer than you.]** (a Charisma check: 15 passes, 20 or more also gives a healing potion)
-  - under 15: **Bandit:** Now you've made me cross. (the fight)
-  - 15 to 19: **Bandit:** Ha! Go on, then. Before I change my mind.
-  - 20 or more: **Bandit:** I like you, lad. Here. You need this more than me. *(Rowan received [a Potion of Healing].)*
-- **[No.]** **Bandit:** Wrong answer. (the fight)
+He blocks the bridge for good (the author, 17 Dec: "He stays blocking the bridge so you only get to cross if you fight him"; the lines: "OK"): no toll; beating him is the only way across.
+
+- **Bandit:** Bridge is closed, lad. Turn round.
+- **[I'm looking for the graveyard.]** (a Charisma check, 15 passes)
+  - passed: **Bandit:** Graveyard? We've seen specters out there all week. It's back the way you came, south of the road. (He stays on the bridge.)
+  - failed: **Bandit:** You've heard too many stories, lad. (the fight)
+- **[Let me cross.]** **Bandit:** Wrong answer. (the fight)
+- Talked to again, once he has pointed the way: **Bandit:** Graveyard's back that way. The bridge stays closed. **[Let me cross.]** (as above: "Wrong answer.", the fight) / **[Never mind.]**
 - The fight won: a few gold on him. Lost: Rowan is robbed (data/defeat.json's robbed).
 - The thug, once the bandit is beaten and Rowan comes near the fire: one shouted line, no answers (story/drafts/CH1-THORNWOOD.md `- says:`), then the fight. Won: a few gold.

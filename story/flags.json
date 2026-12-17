@@ -835,12 +835,6 @@
    },
    "what": "the bridge bandit has been beaten in a fight; the thug by the fire comes (Chapter 1)"
   },
-  "passed-tw-bandit": {
-   "set_by": {
-    "sheet": "Chapter 1 sheet: the setup's scene tw-bandit-toll"
-   },
-   "what": "Rowan paid the bridge bandit or talked him round; he is gone (Chapter 1)"
-  },
   "beaten-tw-camp-thug": {
    "set_by": {
     "sheet": "Chapter 1 sheet: the setup's cellar, thing tw-camp-thug"
@@ -870,6 +864,12 @@
     "sheet": "1: the trigger hale-brings-lamp's `do`, as Rowan steps out of Tobin's lodge at stage 2 (the author, 17 Dec)"
    },
    "what": "Hale is coming to Rowan with his lamp: his lamp talk opens; he no longer waits at the graveyard's entrance"
+  },
+  "asked-tw-bandit": {
+   "set_by": {
+    "sheet": "1: the setup's scene tw-bandit-toll, a passed Charisma check (the author, 17 Dec)"
+   },
+   "what": "The bridge bandit has pointed Rowan to the graveyard; he still blocks the bridge, and his next talks offer only the fight or leaving"
   }
  }
 }

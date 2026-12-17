@@ -68,12 +68,12 @@
   "found-cat-alcove-ossuary",
   "found-sunk-coffin",
   "beaten-tw-bandit",
-  "passed-tw-bandit",
   "beaten-tw-camp-thug",
   "beaten-tw-risen-3",
   "searched-tw-risen-3",
   "met-hale",
-  "hale-brings-lamp"
+  "hale-brings-lamp",
+  "asked-tw-bandit"
  ],
  "start": [],
  "places": [
@@ -133,8 +133,7 @@
    "who": "tw-bandit",
    "when": [
     "left-for-thornwood",
-    "not:beaten-tw-bandit",
-    "not:passed-tw-bandit"
+    "not:beaten-tw-bandit"
    ],
    "at": "thornwood#bandit",
    "facing": "left",
@@ -1125,8 +1124,7 @@
    {
     "when": [
      "left-for-thornwood",
-     "not:beaten-tw-bandit",
-     "not:passed-tw-bandit"
+     "not:beaten-tw-bandit"
     ],
     "greet": [],
     "do": [
@@ -3727,79 +3725,110 @@
  "scenes": {
   "tw-bandit-toll": [
    {
-    "say": [
-     "Bridge toll, lad. Half your purse."
+    "if": [
+     "asked-tw-bandit"
     ],
-    "who": "tw-bandit",
-    "mood": "calm"
-   },
-   {
-    "choice": [
+    "do": [
      {
-      "say": "Here. Take it.",
-      "do": [
-       {
-        "take": [],
-        "gold": "half"
-       },
-       {
-        "say": [
-         "Smart lad. Off you go."
-        ],
-        "who": "tw-bandit",
-        "mood": "happy"
-       },
-       {
-        "set-flag": "passed-tw-bandit"
-       }
-      ]
+      "say": [
+       "Graveyard's back that way. The bridge stays closed."
+      ],
+      "who": "tw-bandit",
+      "mood": "calm"
      },
      {
-      "say": "Half? I'm poorer than you.",
-      "do": [
+      "choice": [
        {
-        "check": "cha",
-        "pass": [
+        "say": "Let me cross.",
+        "do": [
          {
-          "at": 20,
-          "do": [
-           {
-            "say": [
-             "I like you, lad. Here. You need this more than me."
-            ],
-            "who": "tw-bandit",
-            "mood": "happy"
-           },
-           {
-            "give": [
-             "potion-of-healing"
-            ]
-           },
-           {
-            "set-flag": "passed-tw-bandit"
-           }
-          ]
+          "say": [
+           "Wrong answer."
+          ],
+          "who": "tw-bandit",
+          "mood": "angry"
          },
          {
-          "at": 15,
-          "do": [
+          "battle": "bandit",
+          "backdrop": "forest",
+          "defeat": "robbed",
+          "win": [
            {
-            "say": [
-             "Ha! Go on, then. Before I change my mind."
-            ],
-            "who": "tw-bandit",
-            "mood": "happy"
-           },
-           {
-            "set-flag": "passed-tw-bandit"
+            "set-flag": "beaten-tw-bandit"
            }
           ]
          }
-        ],
-        "fail": [
+        ]
+       },
+       {
+        "say": "Never mind.",
+        "do": []
+       }
+      ],
+      "who": "tw-bandit",
+      "mood": "calm"
+     }
+    ],
+    "else": [
+     {
+      "say": [
+       "Bridge is closed, lad. Turn round."
+      ],
+      "who": "tw-bandit",
+      "mood": "calm"
+     },
+     {
+      "choice": [
+       {
+        "say": "I'm looking for the graveyard.",
+        "do": [
+         {
+          "check": "cha",
+          "pass": [
+           {
+            "at": 15,
+            "do": [
+             {
+              "say": [
+               "Graveyard? We've seen specters out there all week. It's back the way you came, south of the road."
+              ],
+              "who": "tw-bandit",
+              "mood": "calm"
+             },
+             {
+              "set-flag": "asked-tw-bandit"
+             }
+            ]
+           }
+          ],
+          "fail": [
+           {
+            "say": [
+             "You've heard too many stories, lad."
+            ],
+            "who": "tw-bandit",
+            "mood": "angry"
+           },
+           {
+            "battle": "bandit",
+            "backdrop": "forest",
+            "defeat": "robbed",
+            "win": [
+             {
+              "set-flag": "beaten-tw-bandit"
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "say": "Let me cross.",
+        "do": [
          {
           "say": [
-           "Now you've made me cross."
+           "Wrong answer."
           ],
           "who": "tw-bandit",
           "mood": "angry"
@@ -3816,33 +3845,11 @@
          }
         ]
        }
-      ]
-     },
-     {
-      "say": "No.",
-      "do": [
-       {
-        "say": [
-         "Wrong answer."
-        ],
-        "who": "tw-bandit",
-        "mood": "angry"
-       },
-       {
-        "battle": "bandit",
-        "backdrop": "forest",
-        "defeat": "robbed",
-        "win": [
-         {
-          "set-flag": "beaten-tw-bandit"
-         }
-        ]
-       }
-      ]
+      ],
+      "who": "tw-bandit",
+      "mood": "calm"
      }
-    ],
-    "who": "tw-bandit",
-    "mood": "calm"
+    ]
    }
   ]
  },
@@ -4167,8 +4174,7 @@
    "within": 6,
    "when": [
     "left-for-thornwood",
-    "not:beaten-tw-bandit",
-    "not:passed-tw-bandit"
+    "not:beaten-tw-bandit"
    ],
    "once": true,
    "approach": "tw-bandit",

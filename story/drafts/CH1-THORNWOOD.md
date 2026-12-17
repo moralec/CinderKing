@@ -61,14 +61,14 @@ bridge, which covers it end to end and nothing else (not the chapel window, not 
 ## bandit
 
 The bridge toll (story/CHAPTER-1-SCRIPT.md, "The east bridge toll"; the author, 16 Dec): a person with his face and a talk like
-everyone's. He sees Rowan, comes to him, and his talk is the setup's scene `tw-bandit-toll`: pay half, talk him round (a Charisma
-check), or fight. Paid or talked round, he is gone (`passed-tw-bandit`); beaten, the thug by the fire comes. He sees Rowan six
+everyone's. He sees Rowan, comes to him, and his talk is the setup's scene `tw-bandit-toll`: he blocks the bridge for good, and
+only a fight gets Rowan across (the author, 17 Dec); a Charisma check on "I'm looking for the graveyard" gets the way pointed
+(`asked-tw-bandit`), never the bridge. Beaten, the thug by the fire comes. He sees Rowan six
 steps away (the author, 16 Dec: "the bandit approaches Rowan on the road"), so he walks off the bridge to meet him on the road;
 the circle reaches no other look, person or pop-up spot.
 
 - foe: bandit
 - while: left-for-thornwood
-- until: passed-tw-bandit
 - walks: bridge
 - sees: 6
 - facing: left
