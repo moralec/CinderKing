@@ -311,34 +311,33 @@
    },
    "gate-warden": {
     "frame": 72
+   },
+   "thug": {
+    "frame": 3
    }
   }
  },
  "arena": {
   "note": "the arena (design action-battle, addendum A): a 160 x 32 strip drawn at 2x at the foot of the screen; the spots 140 apart, more than 2 x 34 + 90 x 0.6 (rule 11)",
+  "fencing_note": "fight step 2, fencing (the author, 15 Dec: \"Let's do five and keep this. Let's implement\"; mock-up https://claude.ai/artifact/RuDnfD1SBCSLb3wAFMy8Yo): the room five screens wide (view, one screen; the camera follows the two); space and the from_stats knobs as the mock-up's (bodies 36 apart, a 5 ft reach 47 px, 30 ft of speed 39 px/s); Rowan recovers 0.3 s after a swing; dodge is now the hop back (30 px over 0.28 s; his next strike waits a round); a hit's push grows with the roll (core/arena.js SHOVE)",
   "round": 1.3,
   "flee": 0.6,
-  "room": {
-   "w": 160,
-   "h": 32,
-   "wall": 4,
-   "hero": [
-    10,
-    20
-   ],
-   "foe": [
-    150,
-    20
-   ]
-  },
+  "from_stats": {"px_ft": 9.4, "speed_px": 1.3},
+  "dodge": {"px": 30, "time": 0.28, "wait": 0},
+  "room": {"w": 800, "h": 32, "wall": 4, "view": 160, "hero": [338, 20], "foe": [462, 20]},
+
   "hero": {
    "swing": 0.25,
+   "strike": 0.4,
+   "recover": 0.3,
    "feet": 30,
    "frames": {
     "sheet": "assets/people/rowan-arena.png",
+    "kinds": {"blunt": "assets/people/rowan-arena-blunt.png", "axe": "assets/people/rowan-arena-axe.png"},
+    "weapons": {"club": "blunt", "mace": "blunt", "light-hammer": "blunt", "handaxe": "axe", "battleaxe": "axe"},
     "size": [
      56,
-     46
+     54
     ],
     "faces": "right",
     "walk": [
@@ -366,19 +365,30 @@
      9,
      10,
      11
-    ]
+    ],
+    "note": "fight redesign step 1 (the author, 15 Dec: \"go with your recommendations and go ahead and generate all visuals\"): the cells grew to 56 x 54 for the raised blade; 12-16 the critical's raise, chop and back-slash, a natural 1's overswing, the stumble after it or a swing at the air",
+    "raise": [12],
+    "chop": [13],
+    "back": [14],
+    "over": [15],
+    "stumble": [16]
    }
   },
-  "space": 30,
-  "hold": 1.55
+  "space": 36,
+  "hold": 1.35,
+  "settle": 1.2,
+  "close": 42,
+  "dice_hold_note": "fight redesign step 1 (answer 4 of 15 Dec: the damage dice show before the blow lands): a hit's hold is longer by first for its first damage die and next for each more, so the tray's dice and total land first; the hit-stop (after Capcom's D&D arcade games): both fighters freeze on contact, base + per a point of damage, at most most; a critical crit. Seconds; time only, every number stays the SRD's",
+  "dice_hold": {"first": 0.9, "next": 0.44},
+  "hitstop": {"base": 0.05, "per": 0.0167, "most": 0.25, "crit": 0.37}
  },
  "moves": {
-  "note": "addendum G (approved 9 Dec): every number comes from the foe's SRD stats (engine core/arena-stats.js, knobs in arena.from_stats); an entry keeps its pictures (frames, lunge's arc and lift). A number written here wins over the rule.",
+  "note": "addendum G (approved 9 Dec): every number comes from the foe's SRD stats (engine core/arena-stats.js, knobs in arena.from_stats); an entry keeps its pictures (frames, lunge's arc and lift). A number written here wins over the rule. Fight step 2: style bait (hovers on guard at its stance, darts in, bites, backs off; feint, the chance a dart is only a feint) for the quick biters; press (walks Rowan down), left out, for the rest. weight divides a hit's push: the Gate Warden is heavy. A harder foe can have a shorter recover: a shorter window for Rowan's advantage (the author, 15 Dec)",
   "rat": {
    "frames": {
     "sheet": "assets/foes/arena/rat.png",
     "size": [
-     34,
+     36,
      15
     ],
     "faces": "right",
@@ -399,7 +409,184 @@
     ],
     "recoil": [
      6
-    ]
+    ],
+    "guard": [
+     7
+    ],
+    "spent": [
+     8
+    ],
+    "seq": {
+     "stance": [
+      [
+       0,
+       400
+      ]
+     ],
+     "forward": [
+      [
+       0,
+       120
+      ],
+      [
+       1,
+       120
+      ],
+      [
+       2,
+       120
+      ],
+      [
+       3,
+       120
+      ]
+     ],
+     "back": [
+      [
+       3,
+       150
+      ],
+      [
+       2,
+       150
+      ],
+      [
+       1,
+       150
+      ],
+      [
+       0,
+       150
+      ]
+     ],
+     "guard": [
+      [
+       7,
+       900
+      ]
+     ],
+     "blocked": [
+      [
+       7,
+       400
+      ]
+     ],
+     "feint": [
+      [
+       4,
+       150
+      ],
+      [
+       0,
+       300
+      ]
+     ],
+     "windup": [
+      [
+       4,
+       600
+      ]
+     ],
+     "hit": [
+      [
+       4,
+       120
+      ],
+      [
+       5,
+       100
+      ],
+      [
+       3,
+       100
+      ],
+      [
+       2,
+       100
+      ],
+      [
+       1,
+       100
+      ],
+      [
+       0,
+       100
+      ]
+     ],
+     "miss": [
+      [
+       4,
+       120
+      ],
+      [
+       5,
+       100
+      ],
+      [
+       8,
+       300
+      ]
+     ],
+     "again": [
+      [
+       5,
+       120
+      ],
+      [
+       4,
+       200
+      ],
+      [
+       5,
+       300
+      ]
+     ],
+     "spent": [
+      [
+       8,
+       900
+      ]
+     ],
+     "hurt": [
+      [
+       6,
+       250
+      ],
+      [
+       0,
+       250
+      ]
+     ],
+     "fall": [
+      [
+       6,
+       2000
+      ]
+     ]
+    },
+    "loop": [
+     "forward",
+     "back"
+    ],
+    "contact": {
+     "hit": 1,
+     "miss": 1,
+     "again": 2
+    },
+    "trail": {
+     "from": -55,
+     "contact": 15,
+     "to": 45,
+     "over": 55,
+     "r": 9,
+     "width": 2,
+     "taper": 1.4,
+     "base": 0,
+     "pivot": [
+      25,
+      6
+     ]
+    }
    }
   },
   "giant-rat": {
@@ -407,7 +594,7 @@
     "sheet": "assets/foes/arena/giant-rat.png",
     "size": [
      50,
-     26
+     28
     ],
     "faces": "right",
     "walk": [
@@ -427,10 +614,189 @@
     ],
     "recoil": [
      6
-    ]
+    ],
+    "guard": [
+     7
+    ],
+    "spent": [
+     8
+    ],
+    "seq": {
+     "stance": [
+      [
+       0,
+       400
+      ]
+     ],
+     "forward": [
+      [
+       0,
+       120
+      ],
+      [
+       1,
+       120
+      ],
+      [
+       2,
+       120
+      ],
+      [
+       3,
+       120
+      ]
+     ],
+     "back": [
+      [
+       3,
+       150
+      ],
+      [
+       2,
+       150
+      ],
+      [
+       1,
+       150
+      ],
+      [
+       0,
+       150
+      ]
+     ],
+     "guard": [
+      [
+       7,
+       900
+      ]
+     ],
+     "blocked": [
+      [
+       7,
+       400
+      ]
+     ],
+     "feint": [
+      [
+       4,
+       150
+      ],
+      [
+       0,
+       300
+      ]
+     ],
+     "windup": [
+      [
+       4,
+       600
+      ]
+     ],
+     "hit": [
+      [
+       4,
+       120
+      ],
+      [
+       5,
+       100
+      ],
+      [
+       3,
+       100
+      ],
+      [
+       2,
+       100
+      ],
+      [
+       1,
+       100
+      ],
+      [
+       0,
+       100
+      ]
+     ],
+     "miss": [
+      [
+       4,
+       120
+      ],
+      [
+       5,
+       100
+      ],
+      [
+       8,
+       300
+      ]
+     ],
+     "again": [
+      [
+       5,
+       120
+      ],
+      [
+       4,
+       200
+      ],
+      [
+       5,
+       300
+      ]
+     ],
+     "spent": [
+      [
+       8,
+       900
+      ]
+     ],
+     "hurt": [
+      [
+       6,
+       250
+      ],
+      [
+       0,
+       250
+      ]
+     ],
+     "fall": [
+      [
+       6,
+       2000
+      ]
+     ]
+    },
+    "loop": [
+     "forward",
+     "back"
+    ],
+    "contact": {
+     "hit": 1,
+     "miss": 1,
+     "again": 2
+    },
+    "trail": {
+     "from": -55,
+     "contact": 15,
+     "to": 45,
+     "over": 55,
+     "r": 13,
+     "width": 3,
+     "taper": 1.4,
+     "base": 0,
+     "pivot": [
+      35,
+      10
+     ]
+    }
    }
   },
   "stray-dog": {
+   "style": "bait",
+   "feint": 0.4,
    "frames": {
     "sheet": "assets/foes/arena/stray-dog.png",
     "size": [
@@ -455,18 +821,197 @@
     ],
     "recoil": [
      6
-    ]
+    ],
+    "guard": [
+     7
+    ],
+    "spent": [
+     8
+    ],
+    "seq": {
+     "stance": [
+      [
+       0,
+       400
+      ]
+     ],
+     "forward": [
+      [
+       0,
+       120
+      ],
+      [
+       1,
+       120
+      ],
+      [
+       2,
+       120
+      ],
+      [
+       3,
+       120
+      ]
+     ],
+     "back": [
+      [
+       3,
+       150
+      ],
+      [
+       2,
+       150
+      ],
+      [
+       1,
+       150
+      ],
+      [
+       0,
+       150
+      ]
+     ],
+     "guard": [
+      [
+       7,
+       900
+      ]
+     ],
+     "blocked": [
+      [
+       7,
+       400
+      ]
+     ],
+     "feint": [
+      [
+       4,
+       150
+      ],
+      [
+       0,
+       300
+      ]
+     ],
+     "windup": [
+      [
+       4,
+       600
+      ]
+     ],
+     "hit": [
+      [
+       4,
+       120
+      ],
+      [
+       5,
+       100
+      ],
+      [
+       3,
+       100
+      ],
+      [
+       2,
+       100
+      ],
+      [
+       1,
+       100
+      ],
+      [
+       0,
+       100
+      ]
+     ],
+     "miss": [
+      [
+       4,
+       120
+      ],
+      [
+       5,
+       100
+      ],
+      [
+       8,
+       300
+      ]
+     ],
+     "again": [
+      [
+       5,
+       120
+      ],
+      [
+       4,
+       200
+      ],
+      [
+       5,
+       300
+      ]
+     ],
+     "spent": [
+      [
+       8,
+       900
+      ]
+     ],
+     "hurt": [
+      [
+       6,
+       250
+      ],
+      [
+       0,
+       250
+      ]
+     ],
+     "fall": [
+      [
+       6,
+       2000
+      ]
+     ]
+    },
+    "loop": [
+     "forward",
+     "back"
+    ],
+    "contact": {
+     "hit": 1,
+     "miss": 1,
+     "again": 2
+    },
+    "trail": {
+     "from": -55,
+     "contact": 15,
+     "to": 45,
+     "over": 55,
+     "r": 15,
+     "width": 3,
+     "taper": 1.4,
+     "base": 0,
+     "pivot": [
+      35,
+      6
+     ]
+    }
    },
    "lunge": {
     "arc": 9
    }
   },
   "fox": {
+   "style": "bait",
+   "feint": 0.5,
    "frames": {
     "sheet": "assets/foes/arena/fox.png",
     "size": [
-     44,
-     27
+     46,
+     32
     ],
     "faces": "right",
     "walk": [
@@ -486,18 +1031,197 @@
     ],
     "recoil": [
      6
-    ]
+    ],
+    "guard": [
+     7
+    ],
+    "spent": [
+     8
+    ],
+    "seq": {
+     "stance": [
+      [
+       0,
+       400
+      ]
+     ],
+     "forward": [
+      [
+       0,
+       120
+      ],
+      [
+       1,
+       120
+      ],
+      [
+       2,
+       120
+      ],
+      [
+       3,
+       120
+      ]
+     ],
+     "back": [
+      [
+       3,
+       150
+      ],
+      [
+       2,
+       150
+      ],
+      [
+       1,
+       150
+      ],
+      [
+       0,
+       150
+      ]
+     ],
+     "guard": [
+      [
+       7,
+       900
+      ]
+     ],
+     "blocked": [
+      [
+       7,
+       400
+      ]
+     ],
+     "feint": [
+      [
+       4,
+       150
+      ],
+      [
+       0,
+       300
+      ]
+     ],
+     "windup": [
+      [
+       4,
+       600
+      ]
+     ],
+     "hit": [
+      [
+       4,
+       120
+      ],
+      [
+       5,
+       100
+      ],
+      [
+       3,
+       100
+      ],
+      [
+       2,
+       100
+      ],
+      [
+       1,
+       100
+      ],
+      [
+       0,
+       100
+      ]
+     ],
+     "miss": [
+      [
+       4,
+       120
+      ],
+      [
+       5,
+       100
+      ],
+      [
+       8,
+       300
+      ]
+     ],
+     "again": [
+      [
+       5,
+       120
+      ],
+      [
+       4,
+       200
+      ],
+      [
+       5,
+       300
+      ]
+     ],
+     "spent": [
+      [
+       8,
+       900
+      ]
+     ],
+     "hurt": [
+      [
+       6,
+       250
+      ],
+      [
+       0,
+       250
+      ]
+     ],
+     "fall": [
+      [
+       6,
+       2000
+      ]
+     ]
+    },
+    "loop": [
+     "forward",
+     "back"
+    ],
+    "contact": {
+     "hit": 1,
+     "miss": 1,
+     "again": 2
+    },
+    "trail": {
+     "from": -55,
+     "contact": 15,
+     "to": 45,
+     "over": 55,
+     "r": 12,
+     "width": 4,
+     "taper": 1.4,
+     "base": 0,
+     "pivot": [
+      32,
+      13
+     ]
+    }
    },
    "lunge": {
     "arc": 17
    }
   },
   "wolf": {
+   "style": "bait",
+   "feint": 0.6,
    "frames": {
     "sheet": "assets/foes/arena/wolf.png",
     "size": [
      58,
-     30
+     45
     ],
     "faces": "right",
     "walk": [
@@ -517,7 +1241,184 @@
     ],
     "recoil": [
      6
-    ]
+    ],
+    "guard": [
+     7
+    ],
+    "spent": [
+     8
+    ],
+    "seq": {
+     "stance": [
+      [
+       0,
+       400
+      ]
+     ],
+     "forward": [
+      [
+       0,
+       120
+      ],
+      [
+       1,
+       120
+      ],
+      [
+       2,
+       120
+      ],
+      [
+       3,
+       120
+      ]
+     ],
+     "back": [
+      [
+       3,
+       150
+      ],
+      [
+       2,
+       150
+      ],
+      [
+       1,
+       150
+      ],
+      [
+       0,
+       150
+      ]
+     ],
+     "guard": [
+      [
+       7,
+       900
+      ]
+     ],
+     "blocked": [
+      [
+       7,
+       400
+      ]
+     ],
+     "feint": [
+      [
+       4,
+       150
+      ],
+      [
+       0,
+       300
+      ]
+     ],
+     "windup": [
+      [
+       4,
+       600
+      ]
+     ],
+     "hit": [
+      [
+       4,
+       120
+      ],
+      [
+       5,
+       100
+      ],
+      [
+       3,
+       100
+      ],
+      [
+       2,
+       100
+      ],
+      [
+       1,
+       100
+      ],
+      [
+       0,
+       100
+      ]
+     ],
+     "miss": [
+      [
+       4,
+       120
+      ],
+      [
+       5,
+       100
+      ],
+      [
+       8,
+       300
+      ]
+     ],
+     "again": [
+      [
+       5,
+       120
+      ],
+      [
+       4,
+       200
+      ],
+      [
+       5,
+       300
+      ]
+     ],
+     "spent": [
+      [
+       8,
+       900
+      ]
+     ],
+     "hurt": [
+      [
+       6,
+       250
+      ],
+      [
+       0,
+       250
+      ]
+     ],
+     "fall": [
+      [
+       6,
+       2000
+      ]
+     ]
+    },
+    "loop": [
+     "forward",
+     "back"
+    ],
+    "contact": {
+     "hit": 1,
+     "miss": 1,
+     "again": 2
+    },
+    "trail": {
+     "from": -55,
+     "contact": 15,
+     "to": 45,
+     "over": 55,
+     "r": 15,
+     "width": 5,
+     "taper": 1.4,
+     "base": 0,
+     "pivot": [
+      42,
+      29
+     ]
+    }
    },
    "lunge": {
     "arc": 13
@@ -527,7 +1428,7 @@
    "frames": {
     "sheet": "assets/foes/arena/giant-wolf-spider.png",
     "size": [
-     58,
+     62,
      41
     ],
     "faces": "right",
@@ -548,10 +1449,187 @@
     ],
     "recoil": [
      6
-    ]
+    ],
+    "guard": [
+     7
+    ],
+    "spent": [
+     8
+    ],
+    "seq": {
+     "stance": [
+      [
+       0,
+       400
+      ]
+     ],
+     "forward": [
+      [
+       0,
+       120
+      ],
+      [
+       1,
+       120
+      ],
+      [
+       2,
+       120
+      ],
+      [
+       3,
+       120
+      ]
+     ],
+     "back": [
+      [
+       3,
+       150
+      ],
+      [
+       2,
+       150
+      ],
+      [
+       1,
+       150
+      ],
+      [
+       0,
+       150
+      ]
+     ],
+     "guard": [
+      [
+       7,
+       900
+      ]
+     ],
+     "blocked": [
+      [
+       7,
+       400
+      ]
+     ],
+     "feint": [
+      [
+       4,
+       150
+      ],
+      [
+       0,
+       300
+      ]
+     ],
+     "windup": [
+      [
+       4,
+       600
+      ]
+     ],
+     "hit": [
+      [
+       4,
+       120
+      ],
+      [
+       5,
+       100
+      ],
+      [
+       3,
+       100
+      ],
+      [
+       2,
+       100
+      ],
+      [
+       1,
+       100
+      ],
+      [
+       0,
+       100
+      ]
+     ],
+     "miss": [
+      [
+       4,
+       120
+      ],
+      [
+       5,
+       100
+      ],
+      [
+       8,
+       300
+      ]
+     ],
+     "again": [
+      [
+       5,
+       120
+      ],
+      [
+       4,
+       200
+      ],
+      [
+       5,
+       300
+      ]
+     ],
+     "spent": [
+      [
+       8,
+       900
+      ]
+     ],
+     "hurt": [
+      [
+       6,
+       250
+      ],
+      [
+       0,
+       250
+      ]
+     ],
+     "fall": [
+      [
+       6,
+       2000
+      ]
+     ]
+    },
+    "loop": [
+     "forward",
+     "back"
+    ],
+    "contact": {
+     "hit": 1,
+     "miss": 1,
+     "again": 2
+    },
+    "trail": {
+     "from": -55,
+     "contact": 15,
+     "to": 45,
+     "over": 55,
+     "r": 16,
+     "width": 5,
+     "taper": 1.4,
+     "base": 0,
+     "pivot": [
+      38,
+      25
+     ]
+    }
    },
    "lunge": {
-    "arc": 10
+    "arc": 0
    }
   },
   "stirge": {
@@ -579,7 +1657,184 @@
     ],
     "recoil": [
      6
-    ]
+    ],
+    "guard": [
+     7
+    ],
+    "spent": [
+     8
+    ],
+    "seq": {
+     "stance": [
+      [
+       0,
+       400
+      ]
+     ],
+     "forward": [
+      [
+       0,
+       120
+      ],
+      [
+       1,
+       120
+      ],
+      [
+       2,
+       120
+      ],
+      [
+       3,
+       120
+      ]
+     ],
+     "back": [
+      [
+       3,
+       150
+      ],
+      [
+       2,
+       150
+      ],
+      [
+       1,
+       150
+      ],
+      [
+       0,
+       150
+      ]
+     ],
+     "guard": [
+      [
+       7,
+       900
+      ]
+     ],
+     "blocked": [
+      [
+       7,
+       400
+      ]
+     ],
+     "feint": [
+      [
+       4,
+       150
+      ],
+      [
+       0,
+       300
+      ]
+     ],
+     "windup": [
+      [
+       4,
+       600
+      ]
+     ],
+     "hit": [
+      [
+       4,
+       120
+      ],
+      [
+       5,
+       100
+      ],
+      [
+       3,
+       100
+      ],
+      [
+       2,
+       100
+      ],
+      [
+       1,
+       100
+      ],
+      [
+       0,
+       100
+      ]
+     ],
+     "miss": [
+      [
+       4,
+       120
+      ],
+      [
+       5,
+       100
+      ],
+      [
+       8,
+       300
+      ]
+     ],
+     "again": [
+      [
+       5,
+       120
+      ],
+      [
+       4,
+       200
+      ],
+      [
+       5,
+       300
+      ]
+     ],
+     "spent": [
+      [
+       8,
+       900
+      ]
+     ],
+     "hurt": [
+      [
+       6,
+       250
+      ],
+      [
+       0,
+       250
+      ]
+     ],
+     "fall": [
+      [
+       6,
+       2000
+      ]
+     ]
+    },
+    "loop": [
+     "forward",
+     "back"
+    ],
+    "contact": {
+     "hit": 1,
+     "miss": 1,
+     "again": 2
+    },
+    "trail": {
+     "from": -55,
+     "contact": 15,
+     "to": 45,
+     "over": 55,
+     "r": 10,
+     "width": 3,
+     "taper": 1.4,
+     "base": 0,
+     "pivot": [
+      28,
+      21
+     ]
+    }
    },
    "lunge": {
     "arc": -11,
@@ -611,7 +1866,594 @@
     ],
     "recoil": [
      6
-    ]
+    ],
+    "guard": [
+     7
+    ],
+    "spent": [
+     8
+    ],
+    "seq": {
+     "stance": [
+      [
+       0,
+       400
+      ]
+     ],
+     "forward": [
+      [
+       0,
+       120
+      ],
+      [
+       1,
+       120
+      ],
+      [
+       2,
+       120
+      ],
+      [
+       3,
+       120
+      ]
+     ],
+     "back": [
+      [
+       3,
+       150
+      ],
+      [
+       2,
+       150
+      ],
+      [
+       1,
+       150
+      ],
+      [
+       0,
+       150
+      ]
+     ],
+     "guard": [
+      [
+       7,
+       900
+      ]
+     ],
+     "blocked": [
+      [
+       7,
+       400
+      ]
+     ],
+     "feint": [
+      [
+       4,
+       150
+      ],
+      [
+       0,
+       300
+      ]
+     ],
+     "windup": [
+      [
+       4,
+       600
+      ]
+     ],
+     "hit": [
+      [
+       4,
+       120
+      ],
+      [
+       5,
+       100
+      ],
+      [
+       3,
+       100
+      ],
+      [
+       2,
+       100
+      ],
+      [
+       1,
+       100
+      ],
+      [
+       0,
+       100
+      ]
+     ],
+     "miss": [
+      [
+       4,
+       120
+      ],
+      [
+       5,
+       100
+      ],
+      [
+       8,
+       300
+      ]
+     ],
+     "again": [
+      [
+       5,
+       120
+      ],
+      [
+       4,
+       200
+      ],
+      [
+       5,
+       300
+      ]
+     ],
+     "spent": [
+      [
+       8,
+       900
+      ]
+     ],
+     "hurt": [
+      [
+       6,
+       250
+      ],
+      [
+       0,
+       250
+      ]
+     ],
+     "fall": [
+      [
+       6,
+       2000
+      ]
+     ]
+    },
+    "loop": [
+     "forward",
+     "back"
+    ],
+    "contact": {
+     "hit": 1,
+     "miss": 1,
+     "again": 2
+    },
+    "trail": {
+     "from": -100,
+     "contact": 20,
+     "to": 50,
+     "over": 60,
+     "r": 13,
+     "width": 5,
+     "taper": 1.4,
+     "base": 0,
+     "pivot": [
+      26,
+      10
+     ]
+    }
+   }
+  },
+  "bandit": {
+   "frames": {
+    "sheet": "assets/foes/arena/bandit.png",
+    "size": [
+     38,
+     36
+    ],
+    "faces": "right",
+    "walk": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "tell": [
+     4
+    ],
+    "hurt": [
+     6
+    ],
+    "strike": [
+     5
+    ],
+    "recoil": [
+     6
+    ],
+    "guard": [
+     7
+    ],
+    "spent": [
+     8
+    ],
+    "seq": {
+     "stance": [
+      [
+       0,
+       400
+      ]
+     ],
+     "forward": [
+      [
+       0,
+       120
+      ],
+      [
+       1,
+       120
+      ],
+      [
+       2,
+       120
+      ],
+      [
+       3,
+       120
+      ]
+     ],
+     "back": [
+      [
+       3,
+       150
+      ],
+      [
+       2,
+       150
+      ],
+      [
+       1,
+       150
+      ],
+      [
+       0,
+       150
+      ]
+     ],
+     "guard": [
+      [
+       7,
+       900
+      ]
+     ],
+     "blocked": [
+      [
+       7,
+       400
+      ]
+     ],
+     "feint": [
+      [
+       4,
+       150
+      ],
+      [
+       0,
+       300
+      ]
+     ],
+     "windup": [
+      [
+       4,
+       600
+      ]
+     ],
+     "hit": [
+      [
+       4,
+       120
+      ],
+      [
+       5,
+       100
+      ],
+      [
+       3,
+       100
+      ],
+      [
+       2,
+       100
+      ],
+      [
+       1,
+       100
+      ],
+      [
+       0,
+       100
+      ]
+     ],
+     "miss": [
+      [
+       4,
+       120
+      ],
+      [
+       5,
+       100
+      ],
+      [
+       8,
+       300
+      ]
+     ],
+     "again": [
+      [
+       5,
+       120
+      ],
+      [
+       4,
+       200
+      ],
+      [
+       5,
+       300
+      ]
+     ],
+     "spent": [
+      [
+       8,
+       900
+      ]
+     ],
+     "hurt": [
+      [
+       6,
+       250
+      ],
+      [
+       0,
+       250
+      ]
+     ],
+     "fall": [
+      [
+       6,
+       2000
+      ]
+     ]
+    },
+    "loop": [
+     "forward",
+     "back"
+    ],
+    "contact": {
+     "hit": 1,
+     "miss": 1,
+     "again": 2
+    },
+    "trail": {
+     "from": -55,
+     "contact": 15,
+     "to": 45,
+     "over": 55,
+     "r": 10,
+     "width": 4,
+     "taper": 1.4,
+     "base": 0,
+     "pivot": [
+      25,
+      15
+     ]
+    }
+   }
+  },
+  "thug": {
+   "frames": {
+    "sheet": "assets/foes/arena/thug.png",
+    "size": [
+     44,
+     39
+    ],
+    "faces": "right",
+    "walk": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "tell": [
+     4
+    ],
+    "hurt": [
+     6
+    ],
+    "strike": [
+     5
+    ],
+    "recoil": [
+     6
+    ],
+    "guard": [
+     7
+    ],
+    "spent": [
+     8
+    ],
+    "seq": {
+     "stance": [
+      [
+       0,
+       400
+      ]
+     ],
+     "forward": [
+      [
+       0,
+       120
+      ],
+      [
+       1,
+       120
+      ],
+      [
+       2,
+       120
+      ],
+      [
+       3,
+       120
+      ]
+     ],
+     "back": [
+      [
+       3,
+       150
+      ],
+      [
+       2,
+       150
+      ],
+      [
+       1,
+       150
+      ],
+      [
+       0,
+       150
+      ]
+     ],
+     "guard": [
+      [
+       7,
+       900
+      ]
+     ],
+     "blocked": [
+      [
+       7,
+       400
+      ]
+     ],
+     "feint": [
+      [
+       4,
+       150
+      ],
+      [
+       0,
+       300
+      ]
+     ],
+     "windup": [
+      [
+       4,
+       600
+      ]
+     ],
+     "hit": [
+      [
+       4,
+       120
+      ],
+      [
+       5,
+       100
+      ],
+      [
+       3,
+       100
+      ],
+      [
+       2,
+       100
+      ],
+      [
+       1,
+       100
+      ],
+      [
+       0,
+       100
+      ]
+     ],
+     "miss": [
+      [
+       4,
+       120
+      ],
+      [
+       5,
+       100
+      ],
+      [
+       8,
+       300
+      ]
+     ],
+     "again": [
+      [
+       5,
+       120
+      ],
+      [
+       4,
+       200
+      ],
+      [
+       5,
+       300
+      ]
+     ],
+     "spent": [
+      [
+       8,
+       900
+      ]
+     ],
+     "hurt": [
+      [
+       6,
+       250
+      ],
+      [
+       0,
+       250
+      ]
+     ],
+     "fall": [
+      [
+       6,
+       2000
+      ]
+     ]
+    },
+    "loop": [
+     "forward",
+     "back"
+    ],
+    "contact": {
+     "hit": 1,
+     "miss": 1,
+     "again": 2
+    },
+    "trail": {
+     "from": -55,
+     "contact": 15,
+     "to": 45,
+     "over": 55,
+     "r": 11,
+     "width": 4,
+     "taper": 1.4,
+     "base": 0,
+     "pivot": [
+      31,
+      18
+     ]
+    }
    }
   },
   "thornreach-dead": {
@@ -639,7 +2481,168 @@
     ],
     "recoil": [
      6
-    ]
+    ],
+    "guard": [
+     7
+    ],
+    "spent": [
+     8
+    ],
+    "seq": {
+     "stance": [
+      [
+       0,
+       400
+      ]
+     ],
+     "forward": [
+      [
+       0,
+       170
+      ],
+      [
+       1,
+       170
+      ]
+     ],
+     "back": [
+      [
+       1,
+       190
+      ],
+      [
+       0,
+       190
+      ]
+     ],
+     "guard": [
+      [
+       7,
+       900
+      ]
+     ],
+     "blocked": [
+      [
+       7,
+       400
+      ]
+     ],
+     "feint": [
+      [
+       4,
+       150
+      ],
+      [
+       0,
+       300
+      ]
+     ],
+     "windup": [
+      [
+       4,
+       600
+      ]
+     ],
+     "hit": [
+      [
+       4,
+       120
+      ],
+      [
+       5,
+       100
+      ],
+      [
+       3,
+       100
+      ],
+      [
+       2,
+       100
+      ],
+      [
+       1,
+       100
+      ],
+      [
+       0,
+       100
+      ]
+     ],
+     "miss": [
+      [
+       4,
+       120
+      ],
+      [
+       5,
+       100
+      ],
+      [
+       8,
+       300
+      ]
+     ],
+     "again": [
+      [
+       5,
+       120
+      ],
+      [
+       4,
+       200
+      ],
+      [
+       5,
+       300
+      ]
+     ],
+     "spent": [
+      [
+       8,
+       900
+      ]
+     ],
+     "hurt": [
+      [
+       6,
+       250
+      ],
+      [
+       0,
+       250
+      ]
+     ],
+     "fall": [
+      [
+       6,
+       2000
+      ]
+     ]
+    },
+    "loop": [
+     "forward",
+     "back"
+    ],
+    "contact": {
+     "hit": 1,
+     "miss": 1,
+     "again": 2
+    },
+    "trail": {
+     "from": -100,
+     "contact": 20,
+     "to": 50,
+     "over": 60,
+     "r": 15,
+     "width": 5,
+     "taper": 1.4,
+     "base": 0,
+     "pivot": [
+      30,
+      6
+     ]
+    }
    }
   },
   "choir-acolyte": {
@@ -667,7 +2670,184 @@
     ],
     "recoil": [
      6
-    ]
+    ],
+    "guard": [
+     7
+    ],
+    "spent": [
+     8
+    ],
+    "seq": {
+     "stance": [
+      [
+       0,
+       400
+      ]
+     ],
+     "forward": [
+      [
+       0,
+       120
+      ],
+      [
+       1,
+       120
+      ],
+      [
+       2,
+       120
+      ],
+      [
+       3,
+       120
+      ]
+     ],
+     "back": [
+      [
+       3,
+       150
+      ],
+      [
+       2,
+       150
+      ],
+      [
+       1,
+       150
+      ],
+      [
+       0,
+       150
+      ]
+     ],
+     "guard": [
+      [
+       7,
+       900
+      ]
+     ],
+     "blocked": [
+      [
+       7,
+       400
+      ]
+     ],
+     "feint": [
+      [
+       4,
+       150
+      ],
+      [
+       0,
+       300
+      ]
+     ],
+     "windup": [
+      [
+       4,
+       600
+      ]
+     ],
+     "hit": [
+      [
+       4,
+       120
+      ],
+      [
+       5,
+       100
+      ],
+      [
+       3,
+       100
+      ],
+      [
+       2,
+       100
+      ],
+      [
+       1,
+       100
+      ],
+      [
+       0,
+       100
+      ]
+     ],
+     "miss": [
+      [
+       4,
+       120
+      ],
+      [
+       5,
+       100
+      ],
+      [
+       8,
+       300
+      ]
+     ],
+     "again": [
+      [
+       5,
+       120
+      ],
+      [
+       4,
+       200
+      ],
+      [
+       5,
+       300
+      ]
+     ],
+     "spent": [
+      [
+       8,
+       900
+      ]
+     ],
+     "hurt": [
+      [
+       6,
+       250
+      ],
+      [
+       0,
+       250
+      ]
+     ],
+     "fall": [
+      [
+       6,
+       2000
+      ]
+     ]
+    },
+    "loop": [
+     "forward",
+     "back"
+    ],
+    "contact": {
+     "hit": 1,
+     "miss": 1,
+     "again": 2
+    },
+    "trail": {
+     "from": -100,
+     "contact": 20,
+     "to": 50,
+     "over": 60,
+     "r": 17,
+     "width": 5,
+     "taper": 1.4,
+     "base": 0,
+     "pivot": [
+      29,
+      16
+     ]
+    }
    }
   },
   "crypt-leech": {
@@ -695,14 +2875,191 @@
     ],
     "recoil": [
      6
-    ]
+    ],
+    "guard": [
+     7
+    ],
+    "spent": [
+     8
+    ],
+    "seq": {
+     "stance": [
+      [
+       0,
+       400
+      ]
+     ],
+     "forward": [
+      [
+       0,
+       120
+      ],
+      [
+       1,
+       120
+      ],
+      [
+       2,
+       120
+      ],
+      [
+       3,
+       120
+      ]
+     ],
+     "back": [
+      [
+       3,
+       150
+      ],
+      [
+       2,
+       150
+      ],
+      [
+       1,
+       150
+      ],
+      [
+       0,
+       150
+      ]
+     ],
+     "guard": [
+      [
+       7,
+       900
+      ]
+     ],
+     "blocked": [
+      [
+       7,
+       400
+      ]
+     ],
+     "feint": [
+      [
+       4,
+       150
+      ],
+      [
+       0,
+       300
+      ]
+     ],
+     "windup": [
+      [
+       4,
+       600
+      ]
+     ],
+     "hit": [
+      [
+       4,
+       120
+      ],
+      [
+       5,
+       100
+      ],
+      [
+       3,
+       100
+      ],
+      [
+       2,
+       100
+      ],
+      [
+       1,
+       100
+      ],
+      [
+       0,
+       100
+      ]
+     ],
+     "miss": [
+      [
+       4,
+       120
+      ],
+      [
+       5,
+       100
+      ],
+      [
+       8,
+       300
+      ]
+     ],
+     "again": [
+      [
+       5,
+       120
+      ],
+      [
+       4,
+       200
+      ],
+      [
+       5,
+       300
+      ]
+     ],
+     "spent": [
+      [
+       8,
+       900
+      ]
+     ],
+     "hurt": [
+      [
+       6,
+       250
+      ],
+      [
+       0,
+       250
+      ]
+     ],
+     "fall": [
+      [
+       6,
+       2000
+      ]
+     ]
+    },
+    "loop": [
+     "forward",
+     "back"
+    ],
+    "contact": {
+     "hit": 1,
+     "miss": 1,
+     "again": 2
+    },
+    "trail": {
+     "from": -55,
+     "contact": 15,
+     "to": 45,
+     "over": 55,
+     "r": 10,
+     "width": 3,
+     "taper": 1.4,
+     "base": 0,
+     "pivot": [
+      28,
+      21
+     ]
+    }
    }
   },
   "tomb-spider": {
    "frames": {
     "sheet": "assets/foes/arena/giant-wolf-spider.png",
     "size": [
-     58,
+     62,
      41
     ],
     "faces": "right",
@@ -723,10 +3080,187 @@
     ],
     "recoil": [
      6
-    ]
+    ],
+    "guard": [
+     7
+    ],
+    "spent": [
+     8
+    ],
+    "seq": {
+     "stance": [
+      [
+       0,
+       400
+      ]
+     ],
+     "forward": [
+      [
+       0,
+       120
+      ],
+      [
+       1,
+       120
+      ],
+      [
+       2,
+       120
+      ],
+      [
+       3,
+       120
+      ]
+     ],
+     "back": [
+      [
+       3,
+       150
+      ],
+      [
+       2,
+       150
+      ],
+      [
+       1,
+       150
+      ],
+      [
+       0,
+       150
+      ]
+     ],
+     "guard": [
+      [
+       7,
+       900
+      ]
+     ],
+     "blocked": [
+      [
+       7,
+       400
+      ]
+     ],
+     "feint": [
+      [
+       4,
+       150
+      ],
+      [
+       0,
+       300
+      ]
+     ],
+     "windup": [
+      [
+       4,
+       600
+      ]
+     ],
+     "hit": [
+      [
+       4,
+       120
+      ],
+      [
+       5,
+       100
+      ],
+      [
+       3,
+       100
+      ],
+      [
+       2,
+       100
+      ],
+      [
+       1,
+       100
+      ],
+      [
+       0,
+       100
+      ]
+     ],
+     "miss": [
+      [
+       4,
+       120
+      ],
+      [
+       5,
+       100
+      ],
+      [
+       8,
+       300
+      ]
+     ],
+     "again": [
+      [
+       5,
+       120
+      ],
+      [
+       4,
+       200
+      ],
+      [
+       5,
+       300
+      ]
+     ],
+     "spent": [
+      [
+       8,
+       900
+      ]
+     ],
+     "hurt": [
+      [
+       6,
+       250
+      ],
+      [
+       0,
+       250
+      ]
+     ],
+     "fall": [
+      [
+       6,
+       2000
+      ]
+     ]
+    },
+    "loop": [
+     "forward",
+     "back"
+    ],
+    "contact": {
+     "hit": 1,
+     "miss": 1,
+     "again": 2
+    },
+    "trail": {
+     "from": -55,
+     "contact": 15,
+     "to": 45,
+     "over": 55,
+     "r": 16,
+     "width": 5,
+     "taper": 1.4,
+     "base": 0,
+     "pivot": [
+      38,
+      25
+     ]
+    }
    },
    "lunge": {
-    "arc": 10
+    "arc": 0
    }
   },
   "ham-thief": {
@@ -734,7 +3268,7 @@
     "sheet": "assets/foes/arena/giant-rat.png",
     "size": [
      50,
-     26
+     28
     ],
     "faces": "right",
     "walk": [
@@ -754,7 +3288,184 @@
     ],
     "recoil": [
      6
-    ]
+    ],
+    "guard": [
+     7
+    ],
+    "spent": [
+     8
+    ],
+    "seq": {
+     "stance": [
+      [
+       0,
+       400
+      ]
+     ],
+     "forward": [
+      [
+       0,
+       120
+      ],
+      [
+       1,
+       120
+      ],
+      [
+       2,
+       120
+      ],
+      [
+       3,
+       120
+      ]
+     ],
+     "back": [
+      [
+       3,
+       150
+      ],
+      [
+       2,
+       150
+      ],
+      [
+       1,
+       150
+      ],
+      [
+       0,
+       150
+      ]
+     ],
+     "guard": [
+      [
+       7,
+       900
+      ]
+     ],
+     "blocked": [
+      [
+       7,
+       400
+      ]
+     ],
+     "feint": [
+      [
+       4,
+       150
+      ],
+      [
+       0,
+       300
+      ]
+     ],
+     "windup": [
+      [
+       4,
+       600
+      ]
+     ],
+     "hit": [
+      [
+       4,
+       120
+      ],
+      [
+       5,
+       100
+      ],
+      [
+       3,
+       100
+      ],
+      [
+       2,
+       100
+      ],
+      [
+       1,
+       100
+      ],
+      [
+       0,
+       100
+      ]
+     ],
+     "miss": [
+      [
+       4,
+       120
+      ],
+      [
+       5,
+       100
+      ],
+      [
+       8,
+       300
+      ]
+     ],
+     "again": [
+      [
+       5,
+       120
+      ],
+      [
+       4,
+       200
+      ],
+      [
+       5,
+       300
+      ]
+     ],
+     "spent": [
+      [
+       8,
+       900
+      ]
+     ],
+     "hurt": [
+      [
+       6,
+       250
+      ],
+      [
+       0,
+       250
+      ]
+     ],
+     "fall": [
+      [
+       6,
+       2000
+      ]
+     ]
+    },
+    "loop": [
+     "forward",
+     "back"
+    ],
+    "contact": {
+     "hit": 1,
+     "miss": 1,
+     "again": 2
+    },
+    "trail": {
+     "from": -55,
+     "contact": 15,
+     "to": 45,
+     "over": 55,
+     "r": 13,
+     "width": 3,
+     "taper": 1.4,
+     "base": 0,
+     "pivot": [
+      35,
+      10
+     ]
+    }
    }
   },
   "ash-shade": {
@@ -782,38 +3493,468 @@
     ],
     "recoil": [
      6
-    ]
+    ],
+    "guard": [
+     7
+    ],
+    "spent": [
+     8
+    ],
+    "seq": {
+     "stance": [
+      [
+       0,
+       400
+      ]
+     ],
+     "forward": [
+      [
+       0,
+       120
+      ],
+      [
+       1,
+       120
+      ],
+      [
+       2,
+       120
+      ],
+      [
+       3,
+       120
+      ]
+     ],
+     "back": [
+      [
+       3,
+       150
+      ],
+      [
+       2,
+       150
+      ],
+      [
+       1,
+       150
+      ],
+      [
+       0,
+       150
+      ]
+     ],
+     "guard": [
+      [
+       7,
+       900
+      ]
+     ],
+     "blocked": [
+      [
+       7,
+       400
+      ]
+     ],
+     "feint": [
+      [
+       4,
+       150
+      ],
+      [
+       0,
+       300
+      ]
+     ],
+     "windup": [
+      [
+       4,
+       600
+      ]
+     ],
+     "hit": [
+      [
+       4,
+       120
+      ],
+      [
+       5,
+       100
+      ],
+      [
+       3,
+       100
+      ],
+      [
+       2,
+       100
+      ],
+      [
+       1,
+       100
+      ],
+      [
+       0,
+       100
+      ]
+     ],
+     "miss": [
+      [
+       4,
+       120
+      ],
+      [
+       5,
+       100
+      ],
+      [
+       8,
+       300
+      ]
+     ],
+     "again": [
+      [
+       5,
+       120
+      ],
+      [
+       4,
+       200
+      ],
+      [
+       5,
+       300
+      ]
+     ],
+     "spent": [
+      [
+       8,
+       900
+      ]
+     ],
+     "hurt": [
+      [
+       6,
+       250
+      ],
+      [
+       0,
+       250
+      ]
+     ],
+     "fall": [
+      [
+       6,
+       2000
+      ]
+     ]
+    },
+    "loop": [
+     "forward",
+     "back"
+    ],
+    "contact": {
+     "hit": 1,
+     "miss": 1,
+     "again": 2
+    },
+    "trail": {
+     "from": -100,
+     "contact": 20,
+     "to": 50,
+     "over": 60,
+     "r": 23,
+     "width": 4,
+     "taper": 1.4,
+     "base": 0,
+     "pivot": [
+      49,
+      12
+     ]
+    }
    },
    "lunge": {
     "lift": 5
    }
   },
   "gate-warden": {
+   "weight": 1.6,
+   "tracks": true,
+   "recover": 0.8,
    "frames": {
     "sheet": "assets/foes/arena/gate-warden.png",
     "size": [
-     52,
-     52
+     100,
+     54
     ],
     "faces": "right",
     "walk": [
-     0,
-     1,
      2,
-     3
+     3,
+     4,
+     5,
+     6
     ],
     "tell": [
-     4
-    ],
-    "hurt": [
-     6
+     11
     ],
     "strike": [
-     5
+     12,
+     13
     ],
     "recoil": [
-     6
-    ]
+     13
+    ],
+    "hurt": [
+     18
+    ],
+    "guard": [
+     8
+    ],
+    "spent": [
+     14
+    ],
+    "stance": [
+     0,
+     1
+    ],
+    "seq": {
+     "stance": [
+      [
+       0,
+       600
+      ],
+      [
+       1,
+       600
+      ]
+     ],
+     "forward": [
+      [
+       2,
+       130
+      ],
+      [
+       3,
+       130
+      ],
+      [
+       4,
+       130
+      ],
+      [
+       5,
+       130
+      ],
+      [
+       6,
+       130
+      ]
+     ],
+     "back": [
+      [
+       6,
+       150
+      ],
+      [
+       5,
+       150
+      ],
+      [
+       4,
+       150
+      ],
+      [
+       3,
+       150
+      ],
+      [
+       2,
+       150
+      ]
+     ],
+     "guard": [
+      [
+       7,
+       90
+      ],
+      [
+       8,
+       900
+      ]
+     ],
+     "blocked": [
+      [
+       8,
+       400
+      ]
+     ],
+     "feint": [
+      [
+       9,
+       120
+      ],
+      [
+       10,
+       250
+      ],
+      [
+       9,
+       150
+      ],
+      [
+       0,
+       400
+      ]
+     ],
+     "windup": [
+      [
+       9,
+       110
+      ],
+      [
+       10,
+       130
+      ],
+      [
+       11,
+       700
+      ]
+     ],
+     "hit": [
+      [
+       11,
+       200
+      ],
+      [
+       12,
+       60
+      ],
+      [
+       13,
+       440
+      ]
+     ],
+     "miss": [
+      [
+       11,
+       200
+      ],
+      [
+       12,
+       60
+      ],
+      [
+       13,
+       80
+      ],
+      [
+       14,
+       300
+      ]
+     ],
+     "again": [
+      [
+       13,
+       150
+      ],
+      [
+       10,
+       90
+      ],
+      [
+       11,
+       300
+      ],
+      [
+       12,
+       60
+      ],
+      [
+       13,
+       300
+      ]
+     ],
+     "spent": [
+      [
+       14,
+       900
+      ],
+      [
+       15,
+       150
+      ],
+      [
+       16,
+       150
+      ],
+      [
+       17,
+       300
+      ]
+     ],
+     "hurt": [
+      [
+       18,
+       220
+      ],
+      [
+       19,
+       160
+      ],
+      [
+       0,
+       400
+      ]
+     ],
+     "fall": [
+      [
+       20,
+       250
+      ],
+      [
+       21,
+       450
+      ],
+      [
+       22,
+       1000
+      ]
+     ],
+     "taunt": [
+      [
+       0,
+       200
+      ],
+      [
+       23,
+       1000
+      ]
+     ]
+    },
+    "loop": [
+     "stance",
+     "forward",
+     "back"
+    ],
+    "contact": {
+     "hit": 1,
+     "miss": 1,
+     "again": 3
+    },
+    "trail": {
+     "from": -140,
+     "contact": 35,
+     "to": 50,
+     "over": 62,
+     "r": 33,
+     "width": 6,
+     "taper": 1.4,
+     "base": 0,
+     "pivot": [
+      50,
+      23
+     ]
+    }
    }
   },
   "gravecaller": {
@@ -841,7 +3982,184 @@
     ],
     "recoil": [
      6
-    ]
+    ],
+    "guard": [
+     7
+    ],
+    "spent": [
+     8
+    ],
+    "seq": {
+     "stance": [
+      [
+       0,
+       400
+      ]
+     ],
+     "forward": [
+      [
+       0,
+       120
+      ],
+      [
+       1,
+       120
+      ],
+      [
+       2,
+       120
+      ],
+      [
+       3,
+       120
+      ]
+     ],
+     "back": [
+      [
+       3,
+       150
+      ],
+      [
+       2,
+       150
+      ],
+      [
+       1,
+       150
+      ],
+      [
+       0,
+       150
+      ]
+     ],
+     "guard": [
+      [
+       7,
+       900
+      ]
+     ],
+     "blocked": [
+      [
+       7,
+       400
+      ]
+     ],
+     "feint": [
+      [
+       4,
+       150
+      ],
+      [
+       0,
+       300
+      ]
+     ],
+     "windup": [
+      [
+       4,
+       600
+      ]
+     ],
+     "hit": [
+      [
+       4,
+       120
+      ],
+      [
+       5,
+       100
+      ],
+      [
+       3,
+       100
+      ],
+      [
+       2,
+       100
+      ],
+      [
+       1,
+       100
+      ],
+      [
+       0,
+       100
+      ]
+     ],
+     "miss": [
+      [
+       4,
+       120
+      ],
+      [
+       5,
+       100
+      ],
+      [
+       8,
+       300
+      ]
+     ],
+     "again": [
+      [
+       5,
+       120
+      ],
+      [
+       4,
+       200
+      ],
+      [
+       5,
+       300
+      ]
+     ],
+     "spent": [
+      [
+       8,
+       900
+      ]
+     ],
+     "hurt": [
+      [
+       6,
+       250
+      ],
+      [
+       0,
+       250
+      ]
+     ],
+     "fall": [
+      [
+       6,
+       2000
+      ]
+     ]
+    },
+    "loop": [
+     "forward",
+     "back"
+    ],
+    "contact": {
+     "hit": 1,
+     "miss": 1,
+     "again": 2
+    },
+    "trail": {
+     "from": -100,
+     "contact": 20,
+     "to": 50,
+     "over": 60,
+     "r": 19,
+     "width": 4,
+     "taper": 1.4,
+     "base": 0,
+     "pivot": [
+      31,
+      12
+     ]
+    }
    }
   }
  }

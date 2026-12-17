@@ -12,7 +12,6 @@ its paragraphs, one per blank-line-separated block. Lines in *italics* and `---`
 - title: A Grammar of the Dwarven Tongue
 - note: A heavy grammar. Someone's pencil notes give up on page four.
 - status: approved 2026-11-28 (prologue review: "This is ALL approved"); "the book says" dropped 29 Nov ("Keep both"); pages and pictures extended 30 Nov (ORWYN-BOOKS-PROPOSAL.md; the split "that split is srihg", the pages "go ahead")
-- after: Orwyn's pencil gives up after one row of runes. "Got this far."
 
 ---
 

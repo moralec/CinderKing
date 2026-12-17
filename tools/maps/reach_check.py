@@ -58,6 +58,12 @@ for mid in used:
     probs = []
     if not seen: probs.append('no way in at all (no door, exit or arrival on a walkable square)')
     def near(c): return any((c[0] + dx, c[1] + dy) in seen for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)))
+    counter = set(c for p in m['places'] if p['type'] == 'counter' for c in cells(p))
+    def across(c):   # a person behind a counter (one or two counter cells, A2 amendment 27 Nov) is talked to across it
+        for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+            a1, a2, a3 = [(c[0] + k * dx, c[1] + k * dy) for k in (1, 2, 3)]
+            if a1 in counter and (a2 in seen or (a2 in counter and a3 in seen)): return True
+        return False
     for p in m['places']:
         if p['type'] == 'zone': continue
         cs = cells(p); on = any(c in seen for c in cs)
@@ -73,11 +79,12 @@ for mid in used:
             if not at.startswith(mid + '#'): continue
             spot = at.split('#')[1]; ps = byname.get(spot)
             label = e.get('who') or e.get('id') or kind
+            if kind == 'things' and not e.get('says'): continue   # a picture only (a shield back on its hook): nothing to walk to
             if not ps: probs.append(f'{kind[:-1]} {label}: spot "{spot}" is not on the map'); continue
             cs = cells(ps[0])
             must_step = kind == 'triggers' or e.get('on') == 'step'
             if must_step and not any(c in seen for c in cs): probs.append(f'{label}: Rowan must step on {spot} {cs[0]}, which he cannot reach')
-            elif not must_step and not any(c in seen or near(c) for c in cs): probs.append(f'{label} at {spot} {cs[0]}: no reachable square next to it')
+            elif not must_step and not any(c in seen or near(c) or across(c) for c in cs): probs.append(f'{label} at {spot} {cs[0]}: no reachable square next to it')
     for e in story.get('triggers', []):
         if e.get('map') != mid or not e.get('near'): continue
         ps = byname.get(e['near']); r = int(e.get('within', 1))

@@ -1,0 +1,11 @@
+{"cast": 1,
+ "frame": {"w": 48, "h": 48, "count": 10, "feet": 44,
+           "stand": {"down": 0, "left": 3, "right": 5, "up": 7},
+           "walk": {"down": [1, 2], "left": [4], "right": [6], "up": [8, 9]}},
+ "hero": {"id": "rowan", "name": "Rowan", "portrait": "assets/portraits/rowan",
+          "sheets": {"rowan-0": "assets/people/rowan-0.png", "rowan-1": "assets/people/rowan-0.png", "rowan-2": "assets/people/rowan-0.png",
+                     "rowan-3": "assets/people/rowan-0.png", "rowan-4": "assets/people/rowan-4.png", "rowan-5": "assets/people/rowan-4.png",
+                     "rowan-6": "assets/people/rowan-4.png", "rowan-7": "assets/people/rowan-4.png"},
+          "outfits": {"armor": {"none": 0, "light": 1, "medium": 2, "heavy": 3}, "shield": 4}},
+ "people": {
+  "mabel-fenn": {"name": "Mabel Fenn", "short": "Mabel", "sheet": "assets/people/rowan-0.png", "portrait": "assets/portraits/rowan", "moods": ["calm"]}}}

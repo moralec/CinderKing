@@ -18,9 +18,7 @@ the Bell Chamber). The format is the Prologue's (story/PROLOGUE-SCRIPT.md):
 
 *The trees close in fast out here. Quiet, too. No birds.*
 
-Walking east, near the lych-gate (a `reach` on `thornwood#lych-gate`, once):
-
-*The lych-gate's roof has half fallen in. And the graves past it... the earth's been turned. From underneath.*
+Walking east, near the lych-gate (a `reach` on `thornwood#lych-gate`, once): Hale runs up in a panic (Scene 2). Rowan's thought here was taken out 11 Dec and merged into Hale's warning (the author).
 
 **Looks (Rowan's thoughts, once each):**
 - **The pond:** *Black water, and not a ripple. Even the frogs are keeping their heads down.*
@@ -35,12 +33,12 @@ Walking east, near the lych-gate (a `reach` on `thornwood#lych-gate`, once):
 
 ## Scene 2. Hale up the yew (beat 2)
 
-[PLAY] Hale stands in the yew's shadow (spot `hale`), up in the branches as the picture allows; talk opens on A.
+[PLAY] Hale stands in the yew's shadow (spot `hale`). As Rowan reaches the lych-gate he sees him, a "!" over his head, and runs up in a panic; his talk opens; then he goes back to the yew (the author, 11 Dec). Rowan's old thought at the gate ("the earth's been turned. From underneath.") is merged into Hale's warning.
 
 Before Tobin's talk (stage 1):
 
-**Hale:** Don't come any closer to the graves! They're up. The old ones. They're walking about.
-**Hale:** I'm not coming down. Not till it's light properly. Not till Brother Tobin says.
+**Hale:** Don't go in there! They're up. The old ones. Look at the graves, the earth's turned over from underneath.
+**Hale:** They're coming this way. I'm going back up the yew till it's light.
 
 Replies (each asked once):
 - **[Who are you?]** **Hale:** Hale. I dig for Brother Tobin. Graves, mostly. Well. Only graves.
@@ -53,13 +51,13 @@ Replies (each asked once):
 After Tobin's talk, before the key (stage 2):
 **Hale:** The key's big, black iron. Brother Tobin will skin me for losing it. If those things don't first.
 
-After the key, before the crypt is open (stage 3), Hale has come down (he stands at `thornwood#lych-gate`):
-**Hale:** You got it back! And you put two of them down. I saw from up there.
+After the key, before the crypt is open (stage 3), Hale has come down and stands outside the graveyard wall, beside the path a few steps from the lych-gate (`thornwood#hale-out`; the author, 11 Dec: "Outside the cementary not by the door"):
+**Hale:** You got it back! I saw from up there.
 **Hale:** Here. It's dark under the ground, darker than you'd think. Take my lamp. I'll keep the lodge fire going for when you're back.
 
 Rowan receives Hale's lamp, and thinks: *Hale's lamp. It's still warm from his hands.*
 
-While Rowan is below (stage 4): **Hale:** I'm watching the door. If anything comes up that isn't you, I'm going back up the yew.
+While Rowan is below (stage 4): **Hale** (outside the graveyard wall, the author 11 Dec): I'm staying this side of the wall. If anything comes out that isn't you, I'm off up the road.
 
 After the chapter (stage 5 or done): see Scene 9.
 
@@ -77,7 +75,7 @@ First talk (stage 1, sets stage 2):
 **Brother Tobin:** Last night was not the Night of Ash. And it was not me.
 **Brother Tobin:** Hale dropped the crypt key among the old graves when he ran. Two of them still walk there. Bring me that key, and we'll see who's down there ringing.
 
-**Journal:** *Brother Tobin is hurt. Someone rang Thornreach's funeral bell under the crypt, and the old dead are walking. Hale dropped the crypt key among the old graves, where two of them still wander.*
+**Journal:** *Brother Tobin is hurt. Someone rang Thornreach's funeral bell under the crypt, and the old dead are walking. Hale dropped the crypt key among the old graves, where three of them still wander.*
 
 Tobin again (each topic once; a deeper topic opens after its first):
 - **[The bell]** **Brother Tobin:** It came here with Thornreach's dead, three hundred years ago. Hung under the crypt, where they lie.
@@ -122,18 +120,20 @@ Tobin, while Rowan is below (stage 4), if Rowan comes back up: **Brother Tobin:*
 
 ## Scene 4. The crypt key (beat 4)
 
-[PLAY] Two Risen stand among the open graves (spots `risen-1`, `risen-2`, picture `foes:risen`), shown at stage 2 until beaten.
+[PLAY] Three Risen stand among the open graves (spots `risen-1`, `risen-2`, and since 16 Dec `risen-3` a little further, below the big tomb; picture `foes:risen`), shown at stage 2 until beaten.
 Stepping within one cell of either starts its fight (a `reach`); A on it does the same.
 
 - First Risen, before the fight: *It's wearing livery. Rotten through, but there's a thorn on it, and a bell.*
 - Battle: **the Risen** (zombie).
 - Second Risen, before the fight: *Another. This one still has a ring on its finger bone.*
 - Battle: **the Risen**.
+- Third Risen (the author, 16 Dec), before the fight: *A third. This one still has its boots on.*
+- Battle: **the Risen**.
 
-The key (spot `key`, picture `ui:key`), shown at stage 2: *Black iron, as long as my hand. Hale's crypt key.* (Rowan receives
+The key (spot `key`, picture `ui:crypt-key`), shown at stage 2: *Black iron, as long as my hand. Hale's crypt key.* (Rowan receives
 **the crypt key**; stage 3.) The key can be picked up before the Risen are beaten; they still stand where they are.
 
-**Journal:** *I found the crypt key in the grass. The crypt door is at the east end of the graveyard.*
+**Journal:** *Hale's crypt key is in my pack, black iron and as long as my hand. The crypt door is at the east end of the graveyard.*
 
 ---
 
@@ -204,6 +204,14 @@ The stash (spot `stash`): gold and a healing draught, given once (D2); Rowan's l
 4. *A little bottle in a bony fist.*
 5. *Coins in the mud, as if someone dropped them running.*
 
+**The rope and the dark places** (checklist I8, the author 13 Dec: "Build all three before your play"): optional finds for what Mabel sells; the story's way never needs them.
+- The shaft in the collapsed wing (spot `shaft`): without a rope, *Too far down to jump. Something shines at the bottom.* With the rope, *Tie the rope and climb down?* [Yes] [No]; Yes: the sunken room (map `sunken-room`). The rope stays in the bag.
+- The sunken room, on the first step down: *Graves under the graves. Nobody's been down here in a long time.* The coffin (spot `coffin`): *Thornreach coins, gone black. Somebody was buried with their fare.* (20 gold and a Thornreach Penny.) Walking up into the rope climbs back.
+- Three dark alcoves the lamp does not reach, painted black; with the hooded lantern Rowan's question for it (never used up), else with a torch his question for that (one torch burns away); found, the alcove shows lit.
+  1. The flooded wing's arch (`alcove-flooded`): *Black as pitch in there. The lamp doesn't reach.* *Light a torch?* / *Hold the lantern up to it?* Then *A dry shelf above the water. Someone hid a purse up here.* (12 gold)
+  2. The vaults' niche (`alcove-vaults`): *This one goes back further than the others. I can't see the end.* *Light a torch and look in?* / *Shine the lantern in?* Then *Old wine jars, and a potion behind them. Still sealed.* (a potion of healing)
+  3. The ossuary's gap (`alcove-ossuary`): *A gap in the bones. Nothing but dark behind it.* *Light a torch and reach in?* / *Hold the lantern to the gap?* Then *Someone's hiding place. A purse, and a good candle nobody lit.* (15 gold and a votive candle)
+
 **The Captain's key (hall 3).** An Ash Shade stands before the Captain's tomb (spot `shade-n`, picture `foes:ash-shade`), visible,
 until beaten. Before the fight: *The air round that shadow is colder than the stone.* Battle: **Ash Shade**.
 The Captain's tomb (spot `captains-tomb`): *A captain's tomb, the lid ajar. A key on a chain round the bones' neck. Sorry, Captain.*
@@ -232,7 +240,7 @@ Battle: **the Gravecaller** (a named Cult Fanatic; the boss; no running; backdro
 
 [SCENE] The fade. The bell stops. The kneeling dead are gone; the Gravecaller is gone.
 *The bell's stopped. They've lain down, all of them, as if someone had finally said goodnight.*
-On the floor where he stood (given once): an **ash-ring token**, a **red rag** and 20 gold. Rowan: *A copper token stamped with a ring of ash, like the one poured on the floor in the vaults. And a rag dyed red, knotted like a band.*
+On the floor where he stood (given once, as gains over Rowan): an **ash-ring token**, a **red rag** and 20 gold. Then the token through Rowan's eyes (vista `ash-ring-token`, the author 12 Dec: "a picture when an important thing is found"), and over it: *A copper token with a ring of ash. Same as on Pella's crate. And a red rag, tied like a band.* (Every player has seen Pella's crate: the cellar fight starts only from it.)
 
 **Journal:** *The Gravecaller is dead and the bell is still. He carried an ash-ring token and a red rag. I should tell Brother Tobin, then Elder Maren.*
 
@@ -244,23 +252,26 @@ On the floor where he stood (given once): an **ash-ring token**, a **red rag** a
 
 ---
 
-## Scene 9. The bell's mark (beat 9)
+## Scene 9. Tobin sees the token (beat 9)
 
-[PLAY] When Rowan turns from the fight, Tobin and Hale are in the Bell Chamber (Tobin at `candles`, Hale at `relief`); they came
-down when the bell stopped.
+[PLAY] After the token, a short fade: Tobin and Hale have come down the stairs (Tobin at `candles`, Hale at `relief`; flag
+`tobin-came-down`). The order and the token in place of the bell's founder's mark: the author, 12 Dec ("This is the right new order";
+"super approved"; page LGB58M5eejce97xbvXfL5F).
 
 **Brother Tobin:** It stopped, and I came down as fast as an old man with one arm can. Hesk be thanked. And you, Rowan.
-**Brother Tobin:** Look at this. On the lip of the bell. A founder's mark. I've rung this bell forty years and never once looked under it.
-**Brother Tobin:** I can't read it. It's no letter I know. Maren might, or someone with more books than sense.
+Rowan shows him the token.
+**Brother Tobin:** He had this in his fist when he fell. A ring of ash, on Hesk's own ground.
+**Brother Tobin:** I don't know it, and I don't like it. Maren might, or someone with more books than sense.
 **Brother Tobin:** I'll ring it right on the Night of Ash, gently, the way it's meant. Go home, lad. Tell Maren the dead are sleeping.
 
 Hale (once): **Hale:** You were down there the whole time with him? I'm never climbing a tree again. Well. Not this week.
 
-After this, at Thornwood: Tobin back in his lodge, Hale by the lych-gate.
+After this, at Thornwood: Tobin back in his lodge, Hale outside the graveyard wall.
+- **Hale's lamp back** (as Rowan comes up out of the crypt with the lamp still in his bag; checklist I8, the author 13 Dec: the hooded lantern is the light that lasts): Hale comes to him. **Hale:** Can I have my lamp? The lodge is dark without it. (Hale's lamp leaves the bag.)
 - **Brother Tobin** (any time after): **Brother Tobin:** Come back for the Night of Ash, Rowan. You can hold the rope.
 - **Hale** (any time after): **Hale:** I filled in three graves this morning. They stayed filled. Best day's work I've ever done.
 
-**Journal:** *Brother Tobin found a founder's mark on the bell's lip. He can't read it. Elder Maren might.*
+**Journal** (the stage-5 paragraph, updated): *The Gravecaller is dead and the bell is still. Brother Tobin didn't know the ash-ring token, and it troubled him. I should go home and show it to Elder Maren, with the red rag.*
 
 ---
 
@@ -271,11 +282,11 @@ After this, at Thornwood: Tobin back in his lodge, Hale by the lych-gate.
 **Elder Maren:** Rowan! Half the village has been at my door asking after you. Is it done?
 **Elder Maren:** Laid down again. Hesk be thanked, and Tobin, and you. Here. The village owes you, and the village pays.
 (Reward: 300 XP, 25 gold; the quest is done.)
-**Elder Maren:** A mark on the bell, you say. Show me the token, too.
-**Elder Maren:** No, I don't know it. Neither of them. And I've read every roll in Brindlemere twice.
-**Elder Maren:** The Loremistress of Highmarrow knows most things. If anyone can read that mark, it's Ilsabet Quill.
+**Elder Maren:** He was carrying these? Let me see.
+**Elder Maren:** A ring of ash, and a red rag. No, I don't know either of them. And I've read every roll in Brindlemere twice.
+**Elder Maren:** The Loremistress of Highmarrow knows most things. If anyone knows who carries these, it's Ilsabet Quill.
 
-**Journal:** *The dead of Thornwood sleep again. The bell carries a founder's mark nobody here can read. Elder Maren says the Loremistress of Highmarrow, Ilsabet Quill, knows most things.*
+**Journal:** *The dead of Thornwood sleep again. Nobody here knows the ash-ring token or the red rag. Elder Maren says the Loremistress of Highmarrow, Ilsabet Quill, knows most things.*
 
 The chapter's end flag is set (`chapter-1-done`); Chapter 2's opening joins here (F3).
 
@@ -331,7 +342,7 @@ Hale turns it on when he hands over his lamp; his next talk asks.
 - **Hale:** Rowan? If you see a little sheaf of plaited straw down there, on a red thread... it's mine. / Brother Tobin made it for me the day I started digging. I had it on when I ran. I didn't have it when I stopped.
 - **The charm (the Knight's Hall, east end):** *A little sheaf of plaited straw on a red thread, trodden flat. Hale's. He must have come up those stairs at a gallop.*
 - **Hale, given it:** My charm! You went in there, with them, and you found it. / Brother Tobin keeps draughts for the bad days. He won't miss two. Well, he will. But he'll know where they went. *(Rowan received [two Healing Draughts].)*
-- Journal: Hale lost his charm, a little Hesk sheaf on a red thread, when he ran from the crypt. It must still be down there. / I found Hale's charm in the Knight's Hall. / I have Hale's charm. He'll be glad of it. / I gave Hale his charm back. Tobin made it for him the day he started digging.
+- Journal: Hale lost his charm, a little Hesk sheaf on a red thread, when he ran from the crypt. It must still be down there. / I have Hale's charm, trodden flat on the Knight's Hall floor. He'll be glad of it. / I gave Hale his charm back. Tobin made it for him the day he started digging.
 
 ### The Night Watch Badges
 
@@ -342,9 +353,24 @@ On from Rowan's first step into the Catacombs; "Quest added" with the first badg
 - **A badge (under the fallen stones):** *Under the fallen stones, a bronze badge still on its strip of leather. They buried their watchmen with them.*
 - **All three:** *That's three. Orwyn will want to see these.*
 - **Orwyn, given them:** Thornreach's Night Watch. Lad, where did you... no. I can guess where. / Highmarrow's watch was made from what was left of theirs. The oldest pages of our roll are in their hand, and nobody can read them now. / I'll send these up to the watch house. The roll draws a lamp beside every name that's gone. These men have waited long enough for theirs. *(Rowan received [15 gold].)*
-- Journal: I found a watch badge in the north galleries. / I found a watch badge in the flooded hall. / I found a watch badge under the fallen stones. / Bronze badges of Thornreach's Night Watch lie in the Catacombs. Orwyn kept a gate for the Highmarrow watch; he should see them. / I have three of the Night Watch badges. Orwyn is by the pond in Brindlemere. / I gave Orwyn the three badges. The Highmarrow watch will draw a lamp for each of them.
+- Journal: A bronze badge of Thornreach's Night Watch, a tower and a bell, out of the Catacombs. There may be more down there. Orwyn kept a gate for the Highmarrow watch; he should see them. / Two Night Watch badges now, a tower and a bell on each. One more would make three, and Orwyn should see them. / I have three of the Night Watch badges. Orwyn is by the pond in Brindlemere. / I gave Orwyn the three badges. The Highmarrow watch will draw a lamp for each of them.
 
 ### Mabel's new stock
 
 - **Mabel Fenn (the crypt open):** Going down into Tobin's crypt, are you? Then you'll want a lantern that won't blow out, and Mother Hesk's sheaf round your neck. I've put out both.
 - **[Let me see your wares]** / **[I've things to sell]** / **[Bye, Mabel]** **Mabel Fenn:** Bring my lantern back in one piece, dear. And yourself.
+
+### The east bridge toll (the author, 16 Dec; page https://claude.ai/artifact/WpBGCDYzXX6BHMnBJo9DQC)
+
+A bandit with a red rag on his arm waits on the east bridge (`thornwood#bandit`); a thug sits by a fire past it, by the ruined
+chapel (`thornwood#camp-thug`). Once only: they do not come back. The bandit comes to Rowan and talks; the thug only shouts.
+
+- **Bandit:** Bridge toll, lad. Half your purse.
+- **[Here. Take it.]** (half his gold) **Bandit:** Smart lad. Off you go.
+- **[Half? I'm poorer than you.]** (a Charisma check: 15 passes, 20 or more also gives a healing potion)
+  - under 15: **Bandit:** Now you've made me cross. (the fight)
+  - 15 to 19: **Bandit:** Ha! Go on, then. Before I change my mind.
+  - 20 or more: **Bandit:** I like you, lad. Here. You need this more than me. *(Rowan received [a Potion of Healing].)*
+- **[No.]** **Bandit:** Wrong answer. (the fight)
+- The fight won: a few gold on him. Lost: Rowan is robbed (data/defeat.json's robbed).
+- The thug, once the bandit is beaten and Rowan comes near the fire: one shouted line, no answers (story/drafts/CH1-THORNWOOD.md `- says:`), then the fight. Won: a few gold.

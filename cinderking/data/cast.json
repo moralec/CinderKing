@@ -155,6 +155,149 @@
     "sneer",
     "angry"
    ]
+  },
+  "tw-risen-1": {
+   "name": "Risen",
+   "title": "dead of the old graves",
+   "sheet": "assets/people/risen.png",
+   "portrait": "assets/portraits/risen",
+   "moods": []
+  },
+  "tw-risen-2": {
+   "name": "Risen",
+   "title": "dead of the old graves",
+   "sheet": "assets/people/risen.png",
+   "portrait": "assets/portraits/risen",
+   "moods": []
+  },
+  "cat-dead-oss-w": {
+   "name": "Thornreach Dead",
+   "title": "a soldier of the old kingdom, risen",
+   "sheet": "assets/people/thornreach-dead.png",
+   "portrait": "assets/portraits/risen",
+   "moods": []
+  },
+  "cat-dead-oss-e": {
+   "name": "Thornreach Dead",
+   "title": "a soldier of the old kingdom, risen",
+   "sheet": "assets/people/thornreach-dead.png",
+   "portrait": "assets/portraits/risen",
+   "moods": []
+  },
+  "cat-dead-gn": {
+   "name": "Thornreach Dead",
+   "title": "a soldier of the old kingdom, risen",
+   "sheet": "assets/people/thornreach-dead.png",
+   "portrait": "assets/portraits/risen",
+   "moods": []
+  },
+  "cat-dead-gs-e": {
+   "name": "Thornreach Dead",
+   "title": "a soldier of the old kingdom, risen",
+   "sheet": "assets/people/thornreach-dead.png",
+   "portrait": "assets/portraits/risen",
+   "moods": []
+  },
+  "cat-dead-gs-w": {
+   "name": "Thornreach Dead",
+   "title": "a soldier of the old kingdom, risen",
+   "sheet": "assets/people/thornreach-dead.png",
+   "portrait": "assets/portraits/risen",
+   "moods": []
+  },
+  "cat-dead-hall": {
+   "name": "Thornreach Dead",
+   "title": "a soldier of the old kingdom, risen",
+   "sheet": "assets/people/thornreach-dead.png",
+   "portrait": "assets/portraits/risen",
+   "moods": []
+  },
+  "cat-dead-hall-2": {
+   "name": "Thornreach Dead",
+   "title": "a soldier of the old kingdom, risen",
+   "sheet": "assets/people/thornreach-dead.png",
+   "portrait": "assets/portraits/risen",
+   "moods": []
+  },
+  "cat-risen-col": {
+   "name": "Risen",
+   "title": "dead of the old graves",
+   "sheet": "assets/people/risen.png",
+   "portrait": "assets/portraits/risen",
+   "moods": []
+  },
+  "cat-aco-1": {
+   "name": "Choir Acolyte",
+   "title": "of the Choir",
+   "sheet": "assets/people/choir-acolyte.png",
+   "moods": [
+    "calm",
+    "happy",
+    "worried"
+   ],
+   "portrait": "assets/portraits/choir-acolyte"
+  },
+  "cat-aco-2": {
+   "name": "Choir Acolyte",
+   "title": "of the Choir",
+   "sheet": "assets/people/choir-acolyte.png",
+   "moods": [
+    "calm",
+    "happy",
+    "worried"
+   ],
+   "portrait": "assets/portraits/choir-acolyte"
+  },
+  "cat-aco-3": {
+   "name": "Choir Acolyte",
+   "title": "of the Choir",
+   "sheet": "assets/people/choir-acolyte.png",
+   "moods": [
+    "calm",
+    "happy",
+    "worried"
+   ],
+   "portrait": "assets/portraits/choir-acolyte"
+  },
+  "tw-bandit": {
+   "name": "Bandit",
+   "title": "road bandit, red rag on his arm",
+   "sheet": "assets/people/bandit.png",
+   "portrait": "assets/portraits/bandit",
+   "moods": [
+    "calm",
+    "angry",
+    "happy"
+   ]
+  },
+  "tw-camp-thug": {
+   "name": "Thug",
+   "title": "the bandit's friend",
+   "sheet": "assets/people/thug.png",
+   "portrait": "assets/portraits/thug",
+   "moods": [
+    "angry"
+   ]
+  },
+  "tw-thug-seated": {
+   "name": "Thug",
+   "title": "by the fire",
+   "sheet": "assets/people/thug-seated.png",
+   "portrait": "assets/portraits/thug",
+   "moods": []
+  },
+  "tw-risen-3": {
+   "name": "Risen",
+   "title": "dead of the old graves",
+   "sheet": "assets/people/risen.png",
+   "portrait": "assets/portraits/risen",
+   "moods": []
   }
+ },
+ "wander": {
+  "pause_ms": [
+   1500,
+   4000
+  ]
  }
 }

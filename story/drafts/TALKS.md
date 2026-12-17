@@ -70,6 +70,7 @@ The story compiler reads this file (STAGING "talks" in tools/story/emit_engine.p
 
 - in: when done:lost-things ; when done:cellar-rats
 - ask: Need a hand behind the bar?
+- when: not:has:carved-knight
 - hero: happy | A proper man. She said a proper man.
 > You? Behind my bar? You'd drink the profits. Look at you, though. When did you get so tall? You'll be a proper man one of these days, Rowan.
 > Don't look so pleased with yourself. It wasn't a compliment. It was a warning to my barrels.
@@ -78,7 +79,7 @@ The story compiler reads this file (STAGING "talks" in tools/story/emit_engine.p
 
 - in: when done:lost-things ; when done:cellar-rats
 - ask: Remember when we were small?
-- when: asked-bar
+- when: asked-bar not:has:carved-knight
 - hero: worried | She remembers the frog. Of course she remembers the frog.
 > You followed me everywhere. Like a duckling. You fell in the pond trying to catch me a frog, and Orwyn fished you out by the collar.
 > You did catch it, though. I kept it a whole week. Don't you dare tell anyone.
@@ -116,6 +117,7 @@ The story compiler reads this file (STAGING "talks" in tools/story/emit_engine.p
 
 - in: talk after-key
 - ask: Did you know my mother?
+- when: not:has:carved-knight
 - hero: worried | I don't remember her laugh. I wish I did.
 > Know her? Elin sat on that step and shelled peas with me every summer.
 > She had a laugh you could hear at the pond. You have it too, when you forget yourself.
@@ -124,6 +126,7 @@ The story compiler reads this file (STAGING "talks" in tools/story/emit_engine.p
 
 - in: talk after-key
 - ask: Heard from Greta?
+- when: asked-mother not:has:carved-knight
 > Not a word since the thaw. Pinewatch is a long way, and Greta never could hold a pen.
 > If you're ever up that way, she hunts from the old beacon tower. Tell her to write to her sister.
 
@@ -192,7 +195,7 @@ On every talk with answers (29 Nov: the morning talk has the store now, and B ta
 
 ## reply elder-maren father
 
-- in: when done:lost-things
+- in: when done:lost-things ; when stage:the-restless-crypt:1 ; when stage:the-restless-crypt:2-4
 - ask: Why did Father have to go?
 - hero: worried | She signed it. Somebody had to.
 > The Wardens asked for him by name. The letter came to me, as elder, and I signed it.
@@ -209,7 +212,7 @@ On every talk with answers (29 Nov: the morning talk has the store now, and B ta
 
 ## reply elder-maren bye
 
-- in: when done:lost-things
+- in: when done:lost-things ; when stage:the-restless-crypt:1 ; when stage:the-restless-crypt:2-4
 - ask: Goodbye, Elder
 - leave: yes
 > I'm in my cottage most evenings, if you want a cup of something.
@@ -266,11 +269,40 @@ chest-opened says "I should show Orwyn"; since the storm moved after the cellar 
 
 - in: replies
 - ask: I found something of yours
-- when: has:carved-knight
+- when: has:carved-knight not:stage:lost-things:1-4
 - takes: carved-knight
 - gives: healing-draught
 - gets: xp 25
 - quest: pellas-knight done
-> Is that... my knight! I lost her behind the barn when I was seven. I cried for a week. Gran carved her. She said a lady knight slept at the old waystation once, on her way south, the year after the fire.
+- hero-if: hollis-tale | calm | A lady knight? Hollis said the champion was a man.
+- hero: calm | A lady knight slept here? I never heard that.
+> Is that... my knight! I lost her behind the barn when I was seven. I cried for a week. Gran carved her. She said a lady knight slept at the old waystation once, on her way south, the year of the fire.
 > Gran always carved her with a braid down her back. "So nobody forgets she was a woman," she said. She's going on the shelf behind the bar. Here. For bringing her home.
 
+## talk elder-maren crypt-go
+
+The Restless Crypt given, Tobin not yet seen (the author, 11 Dec: "talking to the elder during her mission is not giving anything
+relevant. She should remind of the mission"). In this file, not CH1-TALKS.md, so it is said before Rowan has left for Thornwood.
+
+- when: stage:the-restless-crypt:1
+> Still here? Thornwood is east, through the gate. Brother Tobin will be at the lodge by the graves.
+> Go on, Rowan. I'd sooner know tonight than tomorrow.
+
+## talk elder-maren crypt-under-way
+
+Tobin seen, the bell not yet quiet.
+
+- when: stage:the-restless-crypt:2-4
+> You've seen Tobin, then. How bad is it?
+> No, don't tell me. Come back when that bell is quiet.
+
+## reply mabel-fenn gleaning
+
+Her memory of gleaning with Greta, once the night of the bell is over (the author, 11 Dec: the wheat fields lose their looks, they
+are only for fights; "Greta talk stays"). It was opened by looking at the north wheat (OBSERVATIONS.md, 28 Nov).
+
+- in: notice
+- when: morning
+- gets: xp 5
+> Greta and I gleaned the north wheat as girls. She always found more than me, and let me carry it home so I'd look the clever one.
+> That's sisters.

@@ -54,7 +54,11 @@ story/CHAPTER-1-SCRIPT.md's looks (Scenes 1, 3, 6, 7, 8). None repeats a line sa
 
 ## tw-chapel-window
 
-> Three tall windows, and not a scrap of glass left in any of them. The dawn must pour straight in.
+Shown close up first (data/vistas.json `chapel-window`; the author, 12 Dec: "this is approved. Let's do both", plan page
+Qjkdyxg1qdjEXn4gMgWqgF). It was "Three tall windows, and not a scrap of glass left in any of them. The dawn must pour straight in."
+
+- vista: chapel-window
+> Half the glass is gone. The wheat sheaf is still there.
 
 ## tw-chapel-side-window
 
@@ -71,6 +75,7 @@ story/CHAPTER-1-SCRIPT.md's looks (Scenes 1, 3, 6, 7, 8). None repeats a line sa
 ## lodge-ledger
 
 > The graveyard ledger, open at today. "Night of the bell. Seven up. Arm bitten." Brother Tobin keeps very short records.
+> I turned back a few years. Mum's in here too. "Elin, of Brindlemere. A fever."
 
 ## lodge-shelf
 
@@ -80,7 +85,15 @@ story/CHAPTER-1-SCRIPT.md's looks (Scenes 1, 3, 6, 7, 8). None repeats a line sa
 
 > Spades, worn shiny at the grip. One of them is half Hale's height.
 
+## f1-knight when asked-knight
+
+- vista: knight-tomb
+
+> She has a braid, like Pella's carving. And a broken sword in her hands.
+
 ## f1-knight
+
+- vista: knight-tomb
 
 > A stone knight on her tomb. Someone has set real iron in her hands, a broken blade.
 
@@ -154,25 +167,27 @@ story/CHAPTER-1-SCRIPT.md's looks (Scenes 1, 3, 6, 7, 8). None repeats a line sa
 
 ## f2-bell
 
+- vista: thornreach-bell
+
 > Thornreach's bell, green with age. Up close it hums, even now it's still.
 
 ## hale-hearth
 
-*Hale's hut (play notes 9 Dec #10: the author picked an inside for the thatched hut by the road; the map's note calls it Hale's).*
+*Hale's hut (play notes 9 Dec #10: the author picked an inside for the thatched hut by the road; the map's note calls it Hale's). Rowan can walk in before he meets Hale, so the looks never name him; a home kept, its owner just out (the author, 11 Dec: "it feels like someone that abandoned the house. He has not").*
 
-> Cold ash, and a kettle nobody has filled today.
+> A small hearth, swept clean. The kettle hangs ready on its hook.
 
 ## hale-pegs
 
-> Hale's coat, patched at both elbows. He ran without it.
+> A work coat on the peg, patched at both elbows, and a cap beside it.
 
 ## hale-table
 
-> A bowl of porridge gone hard, and half a loaf. He never finished his supper.
+> One bowl, one spoon, one cup. Somebody lives here on his own.
 
 ## hale-bed
 
-> A straw bed and one thin blanket, a stone's throw from the graves. He's braver than he looks.
+> A straw bed, made up neat, a stone's throw from the graves.
 
 ## hale-axe
 

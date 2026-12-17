@@ -2,7 +2,7 @@
 // Canvas renderer ignores bitmap-text tints, so inked text came out white. Run: node test/review/r14-text-ink.mjs
 import {harness} from './_lib.mjs'; import {withBrowser, fixture, D, grab, frames} from './_browser.mjs';
 const T = harness('review-r14-text-ink');
-const {litBox} = await import(new URL('../../plans/v2-base-b/tests/browser.mjs', import.meta.url).href);
+const {litBox} = await import(new URL('../fixtures/v2-base-b/tests/browser.mjs', import.meta.url).href);
 await withBrowser(T, async (ctx) => {
   for (const r of ['webgl', 'canvas']) {
     const f = await fixture(ctx, 'use=text&renderer=' + r, {width: 640, height: 480});

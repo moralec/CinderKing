@@ -4,8 +4,13 @@
  * Create a runner. `handlers` maps command words to async (step) => ... functions.
  * `cond` is a predicate on the when-object (used from step 581).
  * `input` is optional (used from step 582).
- * Returns {run, running, mode}.
+ * Returns {run, running, mode, inPlace}. inPlace(steps) runs steps with this table and conditions at once, in whatever run is
+ * going on (a command's branch: main.js battle), never queued (engine audit B4).
  */
+/** The words the runner plays itself (a branch, a scene, a question's replies); every other word is a handler's (systems/handlers.js).
+ * With the handlers' words they are the schema file's commands (engine audit H8; review test r122). */
+export const RUNNER_WORDS = Object.freeze(['if', 'run', 'choice']);
+
 export function createRunner(handlers, cond, input) {
   let running_ = false;
   let queue_ = [];
@@ -83,8 +88,9 @@ export function createRunner(handlers, cond, input) {
       item.reject(e);
     } finally {
       if (queue_.length === 0) {
-        if (input) input.pop(mode);
+        // not running first: a pop that throws must not leave running_ true and every later run queued for ever (engine audit B7)
         running_ = false;
+        if (input) input.pop(mode);
       }
       if (queue_.length > 0) {
         runNext();
@@ -105,5 +111,5 @@ export function createRunner(handlers, cond, input) {
     });
   }
 
-  return { run, running, mode };
+  return { run, running, mode, inPlace: runInPlace };
 }

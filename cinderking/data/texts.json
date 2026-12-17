@@ -63,6 +63,7 @@
   "Midnight Tale",
   "Virtutes Instrumenti",
   "Pippin the Hunchback",
+  "Master of the Feast",
   "  Kevin MacLeod (incompetech.com),",
   "  Licensed under CC BY 4.0.",
   "Classical/Medieval Song",
@@ -81,17 +82,6 @@
   "  own text. See",
   "  assets/voice/CREDITS.md."
  ],
- "shop": {
-  "ask": "Buy {name} for {price} gp?",
-  "poor": "Not enough gold.",
-  "bought": "Bought {name}.",
-  "buy": "Buy",
-  "sell": "Sell",
-  "gold": "{gold} gp",
-  "sold": "Sold {name} for {gold} gp.",
-  "cant_sell": "You cannot sell that.",
-  "keys": ""
- },
  "nobody_home": "Nobody home.",
  "save": {
   "failed": "The game could not be saved."
@@ -140,7 +130,259 @@
   },
   "speed_value": "{speed} ft",
   "strip": "Level {level}. {left} XP to level {next}.",
-  "strip_max": "Level {level}."
+  "strip_max": "Level {level}.",
+  "cards": {
+   "//": "the sheet's strip (11 Dec): for the line under the arrow, the abilities' bands and does; the other lines' short words and parts (core/statcard.js pieces), all in one place, no second page",
+   "//bands": "each ability in plain words by its score (the author, 11 Dec: 'instead of a definition we should make a description in words. \"You are strong and athletic. +3 damage to every attack\" or \"you are weak as a bunny\"'): [highest score, words], the first that fits; then `does` with the modifier",
+   "bands": {
+    "str": [
+     [
+      5,
+      "You are as weak as a bunny."
+     ],
+     [
+      7,
+      "You are weak. Heavy doors are a problem."
+     ],
+     [
+      9,
+      "You are a bit weak."
+     ],
+     [
+      11,
+      "You are as strong as most people."
+     ],
+     [
+      13,
+      "You are fairly strong."
+     ],
+     [
+      15,
+      "You are strong. Farm work has paid off."
+     ],
+     [
+      17,
+      "You are strong and athletic."
+     ],
+     [
+      99,
+      "You are as strong as an ox."
+     ]
+    ],
+    "dex": [
+     [
+      5,
+      "You trip over your own feet."
+     ],
+     [
+      7,
+      "You are clumsy."
+     ],
+     [
+      9,
+      "You are a bit slow on your feet."
+     ],
+     [
+      11,
+      "You are as quick as most people."
+     ],
+     [
+      13,
+      "You are fairly quick."
+     ],
+     [
+      15,
+      "You are quick and sure-footed."
+     ],
+     [
+      17,
+      "You are fast, with a steady hand."
+     ],
+     [
+      99,
+      "You move like a cat."
+     ]
+    ],
+    "con": [
+     [
+      5,
+      "You are sickly. A cold could finish you."
+     ],
+     [
+      7,
+      "You tire quickly."
+     ],
+     [
+      9,
+      "You are a little frail."
+     ],
+     [
+      11,
+      "You are as hardy as most people."
+     ],
+     [
+      13,
+      "You are fairly tough."
+     ],
+     [
+      15,
+      "You are tough. You rarely get ill."
+     ],
+     [
+      17,
+      "You are very tough and can go all day."
+     ],
+     [
+      99,
+      "You are as tough as old boots."
+     ]
+    ],
+    "int": [
+     [
+      5,
+      "Letters and numbers are a mystery to you."
+     ],
+     [
+      7,
+      "You are slow to work things out."
+     ],
+     [
+      9,
+      "Books are not your thing."
+     ],
+     [
+      11,
+      "You are as sharp as most people."
+     ],
+     [
+      13,
+      "You are fairly clever."
+     ],
+     [
+      15,
+      "You are clever and remember things well."
+     ],
+     [
+      17,
+      "You are very clever. Books come easily."
+     ],
+     [
+      99,
+      "You are a genius."
+     ]
+    ],
+    "wis": [
+     [
+      5,
+      "You notice almost nothing."
+     ],
+     [
+      7,
+      "You are easily fooled."
+     ],
+     [
+      9,
+      "You miss things now and then."
+     ],
+     [
+      11,
+      "You notice as much as most people."
+     ],
+     [
+      13,
+      "You notice things others miss."
+     ],
+     [
+      15,
+      "You are watchful and good at reading people."
+     ],
+     [
+      17,
+      "Very little gets past you."
+     ],
+     [
+      99,
+      "You see right through people."
+     ]
+    ],
+    "cha": [
+     [
+      5,
+      "People avoid you."
+     ],
+     [
+      7,
+      "You are awkward with people."
+     ],
+     [
+      9,
+      "You are a little shy."
+     ],
+     [
+      11,
+      "People take to you well enough."
+     ],
+     [
+      13,
+      "People like you."
+     ],
+     [
+      15,
+      "You are easy to like and hard to say no to."
+     ],
+     [
+      17,
+      "You are charming. People listen to you."
+     ],
+     [
+      99,
+      "You light up a room."
+     ]
+    ]
+   },
+   "does": {
+    "str": "{m} to hit and damage with melee weapons.",
+    "dex": "{m} to Armor Class, and to hit and damage with bows and finesse weapons.",
+    "con": "{m} hit points every level.",
+    "int": "No effect in fights yet.",
+    "wis": "No effect in fights yet.",
+    "cha": "No effect in fights yet."
+   },
+   "short": {
+    "hp": "How much harm you can take before you fall.",
+    "attack": "Added to your d20 when you attack. Meet the foe's Armor Class to hit.",
+    "damage": "What a hit takes off the foe.",
+    "ac": "A foe must roll this or more to hit you.",
+    "speed": "How far you move on your turn."
+   },
+   "parts": {
+    "hp_die": "{cls} {die}",
+    "hp_con": "CON {m}",
+    "hp_levels": "+{n} a level after the first",
+    "hp_next": "next level +{n}",
+    "ab_bare": "STR {m} (bare hands)",
+    "ab_melee": "STR {m}",
+    "ab_ranged": "DEX {m} ({item})",
+    "ab_finesse": "{ab} {m} (finesse: the better of STR and DEX)",
+    "ab_same": "{ab} {m}",
+    "prof": "proficiency {m}",
+    "item_bonus": "{item} {m}",
+    "dice": "{item} {dice}",
+    "bare": "bare hands 1",
+    "ac_none": "no armour 10",
+    "ac_armor": "{item} {n}",
+    "ac_dex": "DEX {m}",
+    "ac_dex_max": "DEX {m} (the armour's most)",
+    "ac_dex_heavy": "no DEX in heavy armour",
+    "speed": "{n} ft for someone your size",
+    "score_item": "{item} raises it to {n}."
+   }
+  },
+  "strip_level_up": "Level {level}! {ups}",
+  "gain_hp": "HP +{n}.",
+  "gain_attack": "Attack +{n}.",
+  "ability_row": "{ab} {score} ({mod})",
+  "//ability_row": "the six scores as SRD 5.1's stat blocks write them, 'STR 16 (+3)': the modifier in brackets after the score (the author, 11 Dec: 'the +3 +2 next to STR and DEX are unclear')"
  },
  "items": {
   "worn": "Worn",
@@ -156,6 +398,7 @@
    "none": "Nothing to do with it."
   },
   "drank": "You drink it. HP {hp}/{max}.",
+  "ate": "You eat. HP {hp}/{max}.",
   "compare": "{what} {now} -> {then}",
   "ac": "AC",
   "atk": "Attack",
@@ -245,6 +488,7 @@
   "keys_back": "",
   "acts": {
    "drink": "drink",
+   "eat": "eat",
    "wield": "wield",
    "wear": "wear",
    "off": "take off",
@@ -284,7 +528,7 @@
   "crit": "Critical!",
   "controls_help": {
    "pages": [
-    "Get close to your opponent, attack with [A], or use [B] for more actions. Press [Y] to roll out of reach when your opponent strikes."
+    "Get close to your opponent, attack with [A], or use [B] for more actions. Press [Y] to hop back out of reach. Strike while your opponent recovers, not while it is on guard; keep your back off the wall."
    ],
    "help": null
   },
@@ -294,7 +538,15 @@
    "item": "+{name}"
   },
   "items": "Items",
-  "heals": "Heals {heal}"
+  "heals": "Heals {heal}",
+  "needs": "needs {n}+",
+  "edge": {"note": "fight step 2 (15 Dec): why a roll has advantage (two d20s, the higher) or disadvantage (the lower); why.hero when Rowan strikes, why.foe when the foe does", "adv": "Advantage: {why}", "dis": "Disadvantage: {why}", "why": {"hero": {"recovering": "it is recovering", "winding": "it is winding up", "cornered": "it is against the wall", "guard": "it is on guard", "close": "close in", "tip": "only just in reach"}, "foe": {"recovering": "{hero} is recovering", "cornered": "{hero} is against the wall", "hopping": "{hero} is hopping back", "tip": "only just in reach", "close": "it is close in"}}},
+  "tray": {
+   "hit": "HIT",
+   "miss": "MISS",
+   "crit": "CRIT!",
+   "blow": "{name}, BLOW {n}"
+  }
  },
  "itemscreen": {
   "note": "the one item screen's own words (pages/itemscreen.js, step 881); each screen's spec brings its title and actions",
@@ -319,8 +571,10 @@
   "one": "1 thing",
   "many": "{name} x{n}",
   "drank": "HP {hp}/{max}.",
+  "ate": "HP {hp}/{max}.",
   "verbs": {
    "drink": "drink",
+   "eat": "eat",
    "read": "read",
    "wear": "wear",
    "wield": "wear"
@@ -492,5 +746,18 @@
  "shut": {
   "crypt-door": "Locked. Iron, and new rust on old rust.",
   "iron-gate": "Locked. A captain's lock, the plaque says."
+ },
+ "rest": {
+  "//": "healing (the author, 11 Dec): a meal with no Hit Die left; Rowan's own words, never an instruction",
+  "tired": "Not hungry. Just tired.",
+  "sleep_ask": "Sleep a while?",
+  "slept": "I sleep a while. I feel better for it."
+ },
+ "check": {
+  "//": "an ability check outside a fight (engine/systems/check.js; the author, 16 Dec, the bridge bandit: \"some sort of bonus if you are very charming\"): the panel's words",
+  "title": "{ability} check",
+  "needs": "needs {n}+",
+  "total": "{d20} {bonus} = {total}",
+  "names": {"str": "Strength", "dex": "Dexterity", "con": "Constitution", "int": "Intelligence", "wis": "Wisdom", "cha": "Charisma"}
  }
 }

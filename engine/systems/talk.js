@@ -1,10 +1,11 @@
 // systems/talk.js - the conversation box (APPENDIX-D D19): pages, a choice of replies, a hint over the map.
 // Draws the box and takes keys; never chooses what is said or changes state, so the runner and story stay in charge.
 import { fitPage } from '../core/textfit.js';
+import { colour } from '../core/colour.js';
 
 /** Layout colours are '#rrggbb' strings; engine.draw wants numbers. */
 function hex(s) {
-  return typeof s === 'number' ? s : parseInt(String(s).slice(1), 16);
+  return typeof s === 'number' ? s : colour(s);
 }
 
 export function createTalk(engine) {
@@ -67,7 +68,7 @@ export function createTalk(engine) {
   }
 
   /** Draw one page (with the replies under it when given). Returns what choose needs to place the cursor. */
-  async function drawPage(page, who, mood, replies = [], help = null) {
+  async function drawPage(page, who, mood, replies = [], help = null, more = null) {
     // A {text} page (narration) or a string with no who has no speaker: no name, no face.
     const isNarration = page !== null && typeof page === 'object';
     const text = isNarration ? page.text : (page || '');
@@ -93,9 +94,13 @@ export function createTalk(engine) {
 
     // The portrait must be loaded before draw.image can use its key.
     let faceKey = null;
+    let faceOk = false;
     if (fit.face) {
       faceKey = 'face:' + who + ':' + moodVal;
-      await engine.screen.loadImage(faceKey, speaker.portrait + '-' + moodVal + '.png');
+      // engine audit E1: a face that fails to load is left out (as the journal does), the page still shown: before, the say
+      // was aborted and a picture shown with these words stayed up
+      try { await engine.screen.loadImage(faceKey, speaker.portrait + '-' + moodVal + '.png'); faceOk = true; }
+      catch (e) { console.warn('talk: the face ' + faceKey + ' did not load: ' + (e && e.message)); }
     }
 
     // With stick_ms, the box keeps the conversation's top (or grows taller): its bottom stays at measure.bottom.
@@ -123,21 +128,14 @@ export function createTalk(engine) {
 
     if (help) drawHelp(help, top);
 
-    // Row x position helpers.
     const faceX = isGame ? null : (hasFace && who === cast.hero.id && layout.hero_face ? layout.hero_face.x : layout.face.x);
-    const faceW = faceX != null ? measure.face : 0;
-    const rowXForIndex = (i) => {
-      if (isGame) return layout.wide_x;
-      if (faceX != null && i < measure.rows_beside) return layout.wide_x;
-      return layout.wide_x;
-    };
 
     if (fit.face && !isGame) {
       const fx = faceX;
       const fy = top + layout.face.y;
       handles.push(engine.draw.rect('box', fx - 1, fy - 1, measure.face + 2, measure.face + 2, ink));
       handles.push(engine.draw.rect('box', fx, fy, measure.face, measure.face, hex(layout.face.back)));
-      handles.push(engine.draw.image('box', faceKey, fx, fy));
+      if (faceOk) handles.push(engine.draw.image('box', faceKey, fx, fy));
     }
 
     // Rows beside the face start at text_x; the rest, or all of them with no face, at wide_x.
@@ -152,27 +150,13 @@ export function createTalk(engine) {
       // Game message: process all rows together so brackets spanning rows work correctly.
       const ink = hex(G.ink);
       const mark = hex(G.mark);
-      // Build the full text and figure out which chars belong to which row.
-      let offset = 0;
+      // The bracket state carries from row to row, so a [word] broken across rows stays marked.
       let inBracket = false;
       fit.rows.forEach((row, i) => {
-        const x = rowXForIndex(i);
+        const x = layout.wide_x;
         const y = rowY[i];
         const rowText = row.text;
-        // Determine bracket state at start of this row.
-        // Walk the full text up to this row's start to find bracket state.
-        let bracketState = false;
-        let pos = 0;
-        for (let r = 0; r < i; r++) {
-          const prevText = fit.rows[r].text;
-          for (let c = 0; c < prevText.length; c++) {
-            const ch = prevText[c];
-            if (ch === '[') bracketState = true;
-            else if (ch === ']') bracketState = false;
-          }
-          pos += prevText.length;
-        }
-        bracketState = inBracket;
+        const bracketState = inBracket;
         // Now process this row's text.
         let cx = x;
         let seg = '';
@@ -182,7 +166,7 @@ export function createTalk(engine) {
           if (ch === '[') {
             if (seg) {
               handles.push(engine.text.write('box', cx, y, seg, { ink: segType === 'mark' ? mark : ink }));
-              cx += seg.length * 8;
+              cx += engine.text.width(seg);
             }
             seg = '';
             segType = 'mark';
@@ -190,7 +174,7 @@ export function createTalk(engine) {
           } else if (ch === ']') {
             if (seg) {
               handles.push(engine.text.write('box', cx, y, seg, { ink: segType === 'mark' ? mark : ink }));
-              cx += seg.length * 8;
+              cx += engine.text.width(seg);
             }
             seg = '';
             segType = 'normal';
@@ -201,7 +185,7 @@ export function createTalk(engine) {
         }
         if (seg) {
           handles.push(engine.text.write('box', cx, y, seg, { ink: segType === 'mark' ? mark : ink }));
-          cx += seg.length * 8;
+          cx += engine.text.width(seg);
         }
       });
     } else {
@@ -220,13 +204,22 @@ export function createTalk(engine) {
     const replyInk = isGame && G ? hex(G.ink) : hex(layout.rule.ink);
     handles.push(engine.draw.rect('box', layout.rule.x, base + layout.rule.gap, layout.rule.w, 1, isGame && G ? hex(G.ink) : hex(layout.rule.ink)));
     const replyY = (i) => base + measure.pad_bottom + i * measure.reply;
-    replies.forEach((r, i) => {
-      handles.push(engine.text.write('box', layout.reply_x, replyY(i), r, { ink: isGame && G ? hex(G.ink) : ink }));
-    });
-    const cursorInk = isGame && G ? hex(G.ink) : ink;
-    const cursor = engine.text.write('box', layout.cursor.x, replyY(0), layout.cursor.text, { ink: cursorInk });
+    const rowInk = isGame && G ? hex(G.ink) : ink;
+    // The rows shown, and the ^ and v marks when there are more above or below (14 Dec: more replies than the box holds
+    // scroll, as the bag does; the author picked this over cutting the talks). setRows redraws them alone.
+    let rowHandles = [];
+    const setRows = (list, more) => {
+      for (const h of rowHandles) h.destroy();
+      rowHandles = list.map((r, i) => engine.text.write('box', layout.reply_x, replyY(i), r, { ink: rowInk }));
+      const P = engine.content.layouts.parts, right = layout.rule.x + layout.rule.w;
+      if (more && more.up) rowHandles.push(engine.text.write('box', right - engine.text.width(P.more_up), replyY(0), P.more_up, { ink: rowInk }));
+      if (more && more.down) rowHandles.push(engine.text.write('box', right - engine.text.width(P.more_down), replyY(list.length - 1), P.more_down, { ink: rowInk }));
+    };
+    setRows(replies, more);
+    handles.push({ destroy: () => { for (const h of rowHandles) h.destroy(); rowHandles = []; } });
+    const cursor = engine.text.write('box', layout.cursor.x, replyY(0), layout.cursor.text, { ink: rowInk });
     handles.push(cursor);
-    return { cursor, replyY };
+    return { cursor, replyY, setRows };
   }
 
   /** Show a list of pages. Resolves true when every page is turned with A (or pages is empty).
@@ -308,7 +301,11 @@ export function createTalk(engine) {
   async function choose(ask, replies, who = null, mood = null) {
     claim();
     if (!Array.isArray(replies) || replies.length === 0) throw new Error('no replies to choose from');
-    if (replies.length > measure.replies_max) throw new Error('too many replies: ' + replies.length);
+    // At most replies_max rows show; more scroll under the cursor (14 Dec, from the handheld's log: Mabel's five replies threw
+    // "too many replies" and A on her did nothing).
+    const max = measure.replies_max, n = replies.length;
+    let first = 0;
+    const view = () => ({ rows: replies.slice(first, first + max), more: { up: first > 0, down: first + max < n } });
 
     let drawn = null; // null until the box is drawn (and again once picked), so those keys do nothing
     let at = 0;
@@ -320,10 +317,12 @@ export function createTalk(engine) {
       name: 'talk',
       press(action) {
         if (!drawn) return;
-        const n = replies.length;
         if (action === 'down' || action === 'up') {
           at = (at + (action === 'down' ? 1 : n - 1)) % n;
-          drawn.cursor.move(layout.cursor.x, drawn.replyY(at));
+          const was = first;
+          if (at < first) first = at; else if (at >= first + max) first = at - max + 1;
+          if (first !== was) { const v = view(); drawn.setRows(v.rows, v.more); }
+          drawn.cursor.move(layout.cursor.x, drawn.replyY(at - first));
         } else if (action === 'a') {
           pick(at);
         } else if (action === 'b') {
@@ -338,7 +337,8 @@ export function createTalk(engine) {
     try {
       // `ask` null is a page with no speaker and no words: only the replies.
       const page = ask === null ? { text: '' } : ask;
-      drawn = await drawPage(page, ask === null ? null : who, mood, replies, null);
+      const v = view();
+      drawn = await drawPage(page, ask === null ? null : who, mood, v.rows, null, v.more);
       return await picked;
     } finally {
       drawn = null;

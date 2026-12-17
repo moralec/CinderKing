@@ -8,8 +8,8 @@ export function mod(score) {
   return Math.floor((score - 10) / 2);
 }
 
-/** Resolve item data by id, merging base item fields with own fields. */
-function itemData(id, items) {
+/** Resolve item data by id, merging base item fields with own fields (core/statcard.js reads it too: engine audit D5). */
+export function itemData(id, items) {
   const item = items[id];
   if (!item) {
     throw new Error(`unknown item: "${id}"`);
@@ -20,17 +20,30 @@ function itemData(id, items) {
   return item;
 }
 
+/**
+ * Whether a worn item's effect holds now (engine audit C5, 13 Dec; the author: "Follow the rules"): its `only_if`, when it has one,
+ * names worn slots that must be empty (false) or filled (true): Bracers of Defense {armor: false, shield: false}, the SRD's "if you
+ * are wearing no armor and using no shield". No only_if: it holds. An only_if that is not an object is refused.
+ */
+export function effectHolds(effect, hero) {
+  const w = effect && effect.only_if;
+  if (w === undefined || w === null) return true;
+  if (typeof w !== 'object' || Array.isArray(w)) throw new Error('bad only_if: ' + JSON.stringify(w));
+  for (const [slot, want] of Object.entries(w)) {
+    if (typeof want !== 'boolean') throw new Error('bad only_if ' + slot + ': ' + JSON.stringify(want));
+    if (!!(hero.worn && hero.worn[slot]) !== want) return false;
+  }
+  return true;
+}
+
 /** Derive the hero's combat numbers from hero data, items, and rules. */
 export function derive(hero, items, rules) {
+  // each worn thing looked up once (engine audit H5d: up to six times a call); an unknown id still throws here
+  const worn = {};
+  for (const slot of Object.keys(hero.worn)) worn[slot] = itemData(hero.worn[slot], items);
   // maxHp: hit die + CON mod at level 1; each later level adds
   // max(1, die/2 + 1 + CON mod). Uses hero's own stats (not set_ability raised).
-  const die = rules.hit_die[hero.cls];
-  if (die === undefined) {
-    throw new Error(`unknown class: "${hero.cls}"`);
-  }
-  const conMod = mod(hero.stats.con);
-  const perLevel = Math.max(1, Math.floor(die / 2) + 1 + conMod);
-  const maxHp = die + conMod + (hero.level - 1) * perLevel;
+  const maxHp = _maxHp(hero, rules);
 
   // xpNext: XP total needed for the next level, null at level 20.
   const xpNext = rules.level_xp[hero.level] ?? null;
@@ -41,7 +54,7 @@ export function derive(hero, items, rules) {
   // Determine effective DEX modifier for AC by checking worn items for set_ability.
   let effDex = hero.stats.dex;
   for (const slot of Object.keys(hero.worn)) {
-    const data = itemData(hero.worn[slot], items);
+    const data = worn[slot];
     const ab = data.effect?.set_ability;
     if (ab?.dex > effDex) {
       effDex = ab.dex;
@@ -51,7 +64,7 @@ export function derive(hero, items, rules) {
   // ac: armor_class per rules.json.
   let ac;
   if (hero.worn.armor) {
-    const armor = itemData(hero.worn.armor, items);
+    const armor = worn.armor;
     const acData = armor.ac;
     // Determine DEX modifier based on armor type.
     let dexMod;
@@ -67,16 +80,16 @@ export function derive(hero, items, rules) {
     ac = 10 + mod(effDex);
   }
 
-  // Shield adds its ac_bonus.
+  // Shield adds its ac_bonus; a shield with none gives the SRD's +2, as its card says (engine audit C5).
   if (hero.worn.shield) {
-    const shield = itemData(hero.worn.shield, items);
-    ac += shield.ac_bonus ?? 0;
+    const shield = worn.shield;
+    ac += shield.ac_bonus ?? 2;
   }
 
-  // Every worn item's effect.ac_bonus adds to AC.
+  // Every worn item's effect.ac_bonus adds to AC, when its only_if holds (Bracers of Defense: no armour, no shield; C5).
   for (const slot of Object.keys(hero.worn)) {
-    const data = itemData(hero.worn[slot], items);
-    ac += data.effect?.ac_bonus ?? 0;
+    const data = worn[slot];
+    if (effectHolds(data.effect, hero)) ac += data.effect?.ac_bonus ?? 0;
   }
 
   // attack: ability modifier + proficiency + worn effect.attack_bonus.
@@ -85,7 +98,7 @@ export function derive(hero, items, rules) {
   let effStr = hero.stats.str;
   let effDexAtk = hero.stats.dex;
   for (const slot of Object.keys(hero.worn)) {
-    const data = itemData(hero.worn[slot], items);
+    const data = worn[slot];
     const ab = data.effect?.set_ability;
     if (ab?.str > effStr) effStr = ab.str;
     if (ab?.dex > effDexAtk) effDexAtk = ab.dex;
@@ -106,7 +119,7 @@ export function derive(hero, items, rules) {
   }
   let attack = attackAbility + proficiency;
   for (const slot of Object.keys(hero.worn)) {
-    const data = itemData(hero.worn[slot], items);
+    const data = worn[slot];
     attack += data.effect?.attack_bonus ?? 0;
   }
 
@@ -122,7 +135,7 @@ export function derive(hero, items, rules) {
       const k = m[1] ? parseInt(m[1], 10) : 0;
       let total = k + attackAbility;
       for (const slot of Object.keys(hero.worn)) {
-        const data = itemData(hero.worn[slot], items);
+        const data = worn[slot];
         total += data.effect?.damage_bonus ?? 0;
       }
       if (total > 0) {
@@ -136,7 +149,7 @@ export function derive(hero, items, rules) {
       const base = parseInt(dmgText, 10);
       let total = base + attackAbility;
       for (const slot of Object.keys(hero.worn)) {
-        const data = itemData(hero.worn[slot], items);
+        const data = worn[slot];
         total += data.effect?.damage_bonus ?? 0;
       }
       damage = String(Math.max(1, total));
@@ -145,17 +158,21 @@ export function derive(hero, items, rules) {
     // bare hand: damage text '1', no properties, no category
     let total = 1 + attackAbility;
     for (const slot of Object.keys(hero.worn)) {
-      const data = itemData(hero.worn[slot], items);
+      const data = worn[slot];
       total += data.effect?.damage_bonus ?? 0;
     }
     damage = String(Math.max(1, total));
   }
 
-  return { maxHp, ac, attack, damage, xpNext, proficiency };
+  // the weapon's damage type and whether it is magic (engine audit C3: monsters' resistances and weaknesses); bare hands bludgeon
+  const wData = weaponId ? itemData(weaponId, items) : null;
+  const damageType = (wData && wData.damage_type) || 'bludgeoning';
+  const magical = !!(wData && wData.kind === 'magic');
+  return { maxHp, ac, attack, damage, damageType, magical, xpNext, proficiency };
 }
 
 /** Average of a damage expression: NdM+k → N*(M+1)/2+k; plain number → itself. */
-function avgDamage(dmg) {
+export function avgDamage(dmg) {
   const m = /^(\d+)d(\d+)([+-]\d+)?$/.exec(dmg);
   if (m) {
     const n = parseInt(m[1], 10);
@@ -166,11 +183,17 @@ function avgDamage(dmg) {
   return parseFloat(dmg);
 }
 
+/** The place an item is worn: its slot, else its kind when that is weapon, armor or shield; null when it cannot be worn
+ * (the one copy of this rule, engine audit H5d). */
+export function slotOf(item) {
+  if (!item) return null;
+  return item.slot || (item.kind === 'weapon' || item.kind === 'armor' || item.kind === 'shield' ? item.kind : null);
+}
+
 /** What wearing `itemId` would change: {ac, attack, damage} as after−before differences. */
 export function whatIf(hero, itemId, items, rules) {
   const data = itemData(itemId, items);
-  // slot: the item's slot if present, else kind when it is 'weapon'/'armor'/'shield'
-  const slot = data.slot || (data.kind === 'weapon' || data.kind === 'armor' || data.kind === 'shield' ? data.kind : null);
+  const slot = slotOf(data);
   if (slot === null) {
     throw new Error(`cannot wear: "${itemId}"`);
   }
@@ -204,8 +227,11 @@ export function grantXp(hero, n, rules) {
   hero.xp += n;
   let gained = 0;
   while (rules.level_xp[hero.level] !== undefined && hero.xp >= rules.level_xp[hero.level]) {
+    // the SRD (engine audit C5; the author: "Follow the rules"): the maximum rises by the level's gain and current HP by the same,
+    // no full heal; HP left null (full, the state's convention) stays full
+    const before = _maxHp(hero, rules);
     hero.level++;
-    hero.hp = _maxHp(hero, rules);
+    if (hero.hp !== null && hero.hp !== undefined) hero.hp += _maxHp(hero, rules) - before;
     gained++;
   }
   return gained;
@@ -225,7 +251,27 @@ export function healHero(hero, amount, maxHp) {
     newHp = Math.min(oldHp + amount, maxHp);
   }
   hero.hp = newHp;
+  if (amount === 'full') hero.hd_used = 0;   // a full heal (sleep, a holy site) gives the Hit Dice back (the author, 11 Dec)
   return newHp - oldHp;
+}
+
+// Hit Dice (the author, 11 Dec, the D&D short rest: "a ration is the same of short rest (hit dice to get back HP) ... the dice rolls
+// (hidden) and you get a random hit points back"): the hero has as many as his level; eating (a ration, a free meal) spends one
+// and heals its roll plus the CON modifier; sleeping or a holy site gives them all back (healHero 'full'). `hero.hd_used` counts the
+// spent ones (left out: none, so older saves start with all of them).
+export function hitDiceLeft(hero) {
+  return Math.max(0, hero.level - (hero.hd_used || 0));
+}
+
+/** Eat: spend one Hit Die and heal its roll (dice.roll) + CON mod, at least 1. Returns HP healed, 0 when already whole (nothing is
+ *  spent), or null when no Hit Die is left. */
+export function eatHitDie(hero, rules, dice, maxHp) {
+  if ((hero.hp ?? maxHp) >= maxHp) return 0;
+  if (hitDiceLeft(hero) < 1) return null;
+  const die = rules.hit_die[hero.cls];
+  if (die === undefined) throw new Error(`unknown class: "${hero.cls}"`);
+  hero.hd_used = (hero.hd_used || 0) + 1;
+  return healHero(hero, Math.max(1, dice.roll('1d' + die) + mod(hero.stats.con)), maxHp);
 }
 
 /** Which of Rowan's sprite sheets to draw for the current outfit. */

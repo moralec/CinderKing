@@ -1,0 +1,32 @@
+{
+ "places": 1,
+ "note": "The sunken room (13 Dec, checklist I8): one small screen under the Catacombs' collapsed wing, put together by tools/maps/catacombs_extras.py from the vaults' west half, mirrored. Walls rows 0-3 and 7; the floor row 4 (1..8) and the corners 1 and 8 of rows 5-6; the broken coffin lids 2..7 x 5..6. Rowan comes down the rope to foot (5,4); the rope hangs at 5,3, a door: walking up into it climbs back to catacombs#shaft-top, as stairs do; the coffin's find at 4,5.",
+ "id": "sunken-room",
+ "name": "The Sunken Graves",
+ "to": {
+  "rope": "catacombs#shaft-top"
+ },
+ "doors": {
+  "rope": {
+   "at": [
+    5,
+    3
+   ],
+   "out": [
+    5,
+    4
+   ],
+   "dir": "up"
+  }
+ },
+ "spots": {
+  "foot": [
+   5,
+   4
+  ],
+  "coffin": [
+   4,
+   5
+  ]
+ }
+}

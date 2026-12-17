@@ -1,6 +1,71 @@
 {
   "note": "the vistas (card V2VS, approved 30 Nov: \"This is awesome and approved\"; mock-up https://claude.ai/artifact/XpdrZmgk47tz3dME1fnCzq): a full-screen picture wider than the screen, panned slowly from `from` to `to` (its top-left corner, in picture pixels) over `pan` ms, no words; sounds at their times; the scene's overlay (rain, flashes) falls over it; A skips; it fades in from black and out to black",
   "vistas": {
+  "chapel-window": {
+   "//": "the ruined chapel's window close up, what is left of its glass and Mother Hesk's wheat sheaf (the author, 12 Dec, same plan; from art/library/paintings/chapel-window-v1.png)",
+   "image": "assets/vistas/chapel-window.png",
+   "w": 320,
+   "h": 240,
+   "from": [0, 0],
+   "to": [0, 0],
+   "pan": 1,
+   "len": 30000,
+   "fade_in": 500,
+   "fade_out": 400,
+   "sounds": []
+  },
+  "maren-painting": {
+   "//": "Maren's painting, seen (the author, 11 Dec: \"this is awesome\"; \"same image, swordless\"): the whole screen, no pan; A closes it",
+   "image": "assets/vistas/maren-painting.png",
+   "w": 320,
+   "h": 240,
+   "from": [0, 0],
+   "to": [0, 0],
+   "pan": 1,
+   "len": 30000,
+   "fade_in": 500,
+   "fade_out": 400,
+   "sounds": []
+  },
+  "knight-tomb": {
+   "//": "the stone knight's tomb in the Knight's Hall, a look (the author, 12 Dec: \"approve making the pictures for those\"; art/library/looks/knight-v2.png): the picture alone, then the words over it (vista.js)",
+   "image": "assets/vistas/knight-tomb.png",
+   "w": 320,
+   "h": 240,
+   "from": [0, 0],
+   "to": [0, 0],
+   "pan": 1,
+   "len": 30000,
+   "fade_in": 500,
+   "fade_out": 400,
+   "sounds": []
+  },
+  "thornreach-bell": {
+   "//": "Thornreach's bell in the Bell Chamber, a look (12 Dec; art/library/looks/bell-v1.png): the picture alone, then the words over it (vista.js)",
+   "image": "assets/vistas/thornreach-bell.png",
+   "w": 320,
+   "h": 240,
+   "from": [0, 0],
+   "to": [0, 0],
+   "pan": 1,
+   "len": 30000,
+   "fade_in": 500,
+   "fade_out": 400,
+   "sounds": []
+  },
+  "ash-ring-token": {
+   "//": "the ash-ring token in Rowan's hand, through his eyes, the bell behind (the author, 12 Dec: \"a point of view image of our hero holding it\"; art/library/looks/token-v2.png): the picture alone, then his thought over it; it replaces the founder's mark on the bell (the author: a mark cast on the bell is not a new lead)",
+   "image": "assets/vistas/ash-ring-token.png",
+   "w": 320,
+   "h": 240,
+   "from": [0, 0],
+   "to": [0, 0],
+   "pan": 1,
+   "len": 30000,
+   "fade_in": 500,
+   "fade_out": 400,
+   "sounds": []
+  },
     "storm-crypt": {
       "image": "assets/vistas/storm-crypt.png",
       "w": 427,

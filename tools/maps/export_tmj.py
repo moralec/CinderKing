@@ -281,6 +281,14 @@ def main():
     shutil.copyfile(result, os.path.join(amaps, f'{mid}.png'))
     if has_over:
         shutil.copyfile(over, os.path.join(amaps, f'{mid}-over.png'))
+    # the pictures losslessly smaller (squeeze_png.py; needs Pillow, so through uv; engine audit, 13 Dec)
+    pics = [os.path.join(amaps, f'{mid}.png')] + ([os.path.join(amaps, f'{mid}-over.png')] if has_over else [])
+    if shutil.which('uv'):
+        import subprocess
+        subprocess.run(['uv', 'run', '-q', '--with', 'pillow', 'python3',
+                        os.path.join(os.path.dirname(os.path.abspath(__file__)), 'squeeze_png.py')] + pics, check=False)
+    else:
+        print('note: uv not found, pictures not squeezed; run tools/maps/squeeze_png.py on ' + ' '.join(pics))
     kinds = {}
     for o in objects:
         kinds[o['type']] = kinds.get(o['type'], 0) + 1

@@ -1,7 +1,7 @@
 import { makeRng } from './rng.js';
-const T = 16;
-
-export function makeHerd({ kind, count, area, ok, seed }) {
+export function makeHerd({ kind, count, area, ok, seed, tile }) {
+  const T = tile;   // the map's cell size in px (engine audit H5d: was a fixed 16)
+  if (!(T > 0)) throw new Error('makeHerd: no tile size');
   const rng = makeRng(seed);
   const [x0, y0, x1, y1] = area;
 

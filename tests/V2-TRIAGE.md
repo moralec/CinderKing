@@ -1,5 +1,8 @@
 # V2-TRIAGE: the failing tests of the suite on engine v2 (27 Nov 2026)
 
+> **15 Dec 2026:** a record of 27 Nov. The old build (`game/`) and `expected-failures.json` are retired, and the suite has one
+> mode, the engine (tests/README.md); git history keeps them.
+
 Run: `node tests/run.mjs --v2 --game game-v2` on branch engine-v2 (game-v2 with V2SP2, V2IC and V2JF landed; V2CH queued).
 Result (348 s, 22:20 UTC): 27 pass, **30 fail**: the 29 expected plus **story.play.P**, new since V2IC landed (rerun alone with
 `--only story.play.P,ui.items.hint`: both fail the same way, so neither is the walk/map work going on in parallel). Each failure

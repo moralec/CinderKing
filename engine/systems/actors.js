@@ -2,12 +2,15 @@
 // Draws the hero, the people and the things. Never decides what anyone says or steps.
 // Uses only engine.map, engine.screen, engine.draw, engine.content.cast, engine.config.TILE.
 
+import { zonesAt } from '../core/tiled.js';
+import { STEP, OPPOSITE } from '../core/dirs.js';
+
 export function createActors(engine) {
   const cast = engine.content.cast;
   const TILE = engine.config.TILE;
   const frame = cast.frame;
 
-  // People: id -> {x, y, facing, pose, sprite}
+  // People: id -> {x, y, facing, sprite} (no pose: nothing drew one; engine audit H5e)
   const people = new Map();
   // Things: id -> {x, y, sprite, solid, handle}
   const things = new Map();
@@ -63,6 +66,23 @@ export function createActors(engine) {
     };
   }
 
+  // Tall grass (game.json tall_grass, 12 Dec; Pokémon's tall grass): while the hero's feet are in one of its zones, the bottom of
+  // his sprite is cut off and the grass painted on the ground shows where his legs would be. A fixed over layer cannot do it: grass
+  // over one square's legs would cover the head of the hero standing in the square below.
+  const tall = (engine.content.game || {}).tall_grass || null;
+  let cropped = false;
+  function grassAt(x, y) {
+    if (!tall) return false;
+    const m = engine.map.current && engine.map.current();
+    if (!m || !m.zones) return false;
+    return zonesAt(m, x, y).some((z) => tall.zones.includes(z));
+  }
+  function legsIn(sprite, on) {
+    if (on === cropped) return;
+    cropped = on;
+    sprite.crop(0, 0, frame.w, on ? frame.feet - tall.hide : frame.h);
+  }
+
   // Reposition all sprites and things on screen
   function repositionAll() {
     for (const [id, p] of people) {
@@ -70,6 +90,10 @@ export function createActors(engine) {
       p.sprite.move(pos.x, pos.y);
       p.sprite.depth(pos.depth);
     }
+    // things stand still: they move only when the camera did or the things were set again (engine audit F5, 14 Dec)
+    const o = engine.map.toScreen(0, 0), cam = o.x + ',' + o.y + ',' + ver;
+    if (cam === thingsAt) return;
+    thingsAt = cam;
     for (const [id, t] of things) {
       if (t.handle) {
         const pos = thingSpritePos(t.x, t.y);
@@ -78,13 +102,18 @@ export function createActors(engine) {
       }
     }
   }
+  let thingsAt = null;
+
+  // a count that changes whenever anyone or anything is put, taken off, turned or steps (systems/hint.js: engine audit F4)
+  let ver = 0;
 
   // Put who on cell x, y (or x===null to remove)
-  async function put(who, x, y, facing, pose) {
+  async function put(who, x, y, facing) {
     if (x === null) {
       if (people.has(who)) {
         people.get(who).sprite.destroy();
         people.delete(who);
+        ver++;
       }
       return;
     }
@@ -96,28 +125,47 @@ export function createActors(engine) {
     if (facing === undefined) {
       facing = people.has(who) ? people.get(who).facing : 'down';
     }
-    if (pose === undefined) pose = null;
 
     // Load the sheet first
-    await engine.screen.loadSheet(getSheetKey(who), getSheetUrl(who), frame.w, frame.h);
+    const sheet = getSheetKey(who);
+    await engine.screen.loadSheet(sheet, getSheetUrl(who), frame.w, frame.h);
 
     const pos = personSpritePos(x, y);
     const standingFrame = getStandingFrame(facing);
-    const sprite = engine.draw.sprite('actors', getSheetKey(who), standingFrame, pos.x, pos.y);
-    sprite.depth(pos.depth);
-
-    // Replace existing sprite if already on the map
-    if (people.has(who)) {
-      people.get(who).sprite.destroy();
+    const was = people.get(who);
+    let sprite;
+    if (was && was.sheet === sheet) {
+      // the same sheet: the sprite is kept, moved and turned (engine audit F5, 14 Dec: every refresh made them all again)
+      sprite = was.sprite;
+      sprite.move(pos.x, pos.y);
+      sprite.frame(standingFrame);
+      sprite.depth(pos.depth);
+    } else {
+      sprite = engine.draw.sprite('actors', sheet, standingFrame, pos.x, pos.y);
+      sprite.depth(pos.depth);
+      // Replace existing sprite if already on the map
+      if (was) was.sprite.destroy();
+      if (who === heroId) cropped = false;
     }
 
-    people.set(who, { x, y, facing, pose, sprite, ox: 0, oy: 0 });
+    people.set(who, { x, y, facing, sprite, sheet, ox: 0, oy: 0 });
+    ver++;
+    if (who === heroId) legsIn(sprite, grassAt(x, y));
 
     // When the hero is put or moves, look at his tile centre then reposition all
     if (who === heroId) {
       engine.map.lookAt(x * TILE + TILE / 2, y * TILE + TILE / 2);
       repositionAll();
     }
+  }
+
+  // The sheets of these people and these things' pictures, asked for together so they load in one batch (engine audit F7, 14 Dec);
+  // a file that fails is left to put or setThings to report, as before.
+  function preload(whos, sprites) {
+    const jobs = [];
+    for (const who of new Set(whos)) if (isPersonInCast(who)) jobs.push(engine.screen.loadSheet(getSheetKey(who), getSheetUrl(who), frame.w, frame.h));
+    for (const sp of new Set(sprites)) if (sp) jobs.push(engine.screen.loadImage(sp, thingPath(sp)));
+    return Promise.all(jobs.map((j) => j.catch(() => {})));
   }
 
   // Set places for a list of people; others leave (except the hero)
@@ -129,34 +177,43 @@ export function createActors(engine) {
       if (!inList) {
         p.sprite.destroy();
         people.delete(id);
+        ver++;
       }
     }
 
+    // their sheets asked for together, one loader batch (engine audit F7, 14 Dec), then each person put; a sheet that fails is put's
+    // own error, as before
+    await Promise.all(list.filter((e) => isPersonInCast(e.who)).map((e) => engine.screen.loadSheet(getSheetKey(e.who), getSheetUrl(e.who), frame.w, frame.h).catch(() => {})));
     // Put each person in the list
     for (const entry of list) {
-      await put(entry.who, entry.x, entry.y, entry.facing, entry.pose);
+      await put(entry.who, entry.x, entry.y, entry.facing);
     }
   }
 
   // Replace all things; old handles destroyed. The pictures are loaded first and the swap is done with no wait in between, so two
   // calls close together (a refresh right after an enter) cannot both draw and leave a picture nobody can destroy.
   async function setThings(list) {
-    for (const entry of list) {
-      if (entry.sprite) await engine.screen.loadImage(entry.sprite, thingPath(entry.sprite));
-    }
-    for (const [id, t] of things) {
-      if (t.handle) t.handle.destroy();
-    }
+    // the pictures asked for together, one loader batch (engine audit F7); a picture that fails still throws, as before
+    await Promise.all(list.filter((e) => e.sprite).map((e) => engine.screen.loadImage(e.sprite, thingPath(e.sprite))));
+    // a thing on the same cell with the same picture keeps it (engine audit F5, 14 Dec); the rest are destroyed and made, in the
+    // list's order, with no wait in between
+    const old = new Map(things);
     things.clear();
     for (const entry of list) {
+      const was = old.get(entry.id);
       let handle = null;
-      if (entry.sprite) {
+      if (was && was.handle && was.x === entry.x && was.y === entry.y && was.sprite === (entry.sprite || null)) {
+        handle = was.handle;
+        old.delete(entry.id);
+      } else if (entry.sprite) {
         const pos = thingSpritePos(entry.x, entry.y);
         handle = engine.draw.image('actors', entry.sprite, pos.x, pos.y);
         handle.depth(pos.depth);
       }
       things.set(entry.id, { x: entry.x, y: entry.y, sprite: entry.sprite || null, solid: entry.solid, handle });
     }
+    for (const [, t] of old) if (t.handle) t.handle.destroy();
+    ver++;
   }
 
   // "folder:name" -> assets/folder/name.png
@@ -171,6 +228,7 @@ export function createActors(engine) {
     if (!people.has(who)) return;
     const p = people.get(who);
     p.facing = dir;
+    ver++;
     p.sprite.frame(getStandingFrame(dir));
   }
 
@@ -194,9 +252,11 @@ export function createActors(engine) {
     }
     const walkFrames = cast.frame.walk[dir] ?? cast.frame.walk.down;
     const p = people.get(who);
-    const ux = dir === 'left' ? -1 : dir === 'right' ? 1 : 0;
-    const uy = dir === 'up' ? -1 : dir === 'down' ? 1 : 0;
+    const [ux, uy] = STEP[dir] || [0, 0];
     p.x += ux; p.y += uy; p.facing = dir;
+    ver++;
+    // the offset goes with the cell (r92, 14 Dec): until the first frame below he was a whole cell ahead to anyone who read him
+    p.ox = -ux * TILE; p.oy = -uy * TILE;
     steps.set(who, (steps.get(who) || 0) + 1);
     const t0 = engine.clock.now();
     const WALK_MS = stepMs;
@@ -204,6 +264,8 @@ export function createActors(engine) {
     const drawAt = (k) => {
       const back = Math.round(k * TILE) - TILE;
       p.ox = ux * back; p.oy = uy * back;
+      // his feet count as in the square he is mostly on: the one he left until half way, then the new one
+      if (who === heroId && tall) legsIn(p.sprite, grassAt(k < 0.5 ? p.x - ux : p.x, k < 0.5 ? p.y - uy : p.y));
       if (who === heroId) {
         engine.map.lookAt(p.x * TILE + TILE / 2 + p.ox, p.y * TILE + TILE / 2 + p.oy);
         repositionAll();
@@ -247,6 +309,13 @@ export function createActors(engine) {
     return { x: p.x, y: p.y, facing: p.facing };
   }
 
+  // Where who is drawn now, in map pixels (the centre of their cell, part way through a step): a carried light follows it (the crypt)
+  function pixelOf(who) {
+    if (!people.has(who)) return null;
+    const p = people.get(who);
+    return { x: p.x * TILE + TILE / 2 + (p.ox || 0), y: p.y * TILE + TILE / 2 + (p.oy || 0) };
+  }
+
   // Is cell (nx, ny) free for movement?
   function isFree(nx, ny, by) {
     if (nx < 0 || ny < 0) return false;
@@ -270,7 +339,7 @@ export function createActors(engine) {
     const p = people.get(who);
     const way = p.x < o.x ? 'right' : p.x > o.x ? 'left' : p.y < o.y ? 'down' : 'up';
     face(who, way);
-    face(other, { up: 'down', down: 'up', left: 'right', right: 'left' }[way]);
+    face(other, OPPOSITE[way]);
   }
 
   // Walk who by the shortest path (BFS) to the first cell where goal(x, y) holds, one step at a time.
@@ -341,7 +410,6 @@ export function createActors(engine) {
     if (!cast.hero.sheets[key]) {
       throw new Error(key + ' is not a valid outfit');
     }
-    const oldOutfit = heroOutfit;
     heroOutfit = key;
 
     if (people.has(heroId)) {
@@ -355,10 +423,14 @@ export function createActors(engine) {
       const standingFrame = getStandingFrame(p.facing);
       p.sprite = engine.draw.sprite('actors', getSheetKey(heroId), standingFrame, pos.x, pos.y);
       p.sprite.depth(pos.depth);
+      cropped = false; if (grassAt(p.x, p.y)) legsIn(p.sprite, true);
     }
   }
 
   return {
+    version: () => ver,
+    preload,
+    pixelOf,
     setPlaces,
     setThings,
     put,

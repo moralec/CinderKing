@@ -298,7 +298,13 @@ export function installHook(engine) {
   var outfitChain = Promise.resolve();
   var outfitPending = 0; // outfit changes asked and not yet done
 
-  // `actions` — set-ups for tests (A10).
+  // `actions` — set-ups for tests (A10). Not in a build for players (engine audit A2, 13 Dec: gold, items, XP, travel and wins were
+  // there for anyone with the console): engine/build.mjs defines ENGINE_SHIP there, and then only a page opened with ?test gets them.
+  // The module page and the --bundle-only bundle are test builds (ENGINE_SHIP undefined) and always do.
+  // eslint-disable-next-line no-undef
+  var shipped = typeof ENGINE_SHIP !== 'undefined' && ENGINE_SHIP === true;
+  var asked = typeof location !== 'undefined' && /[?&]test(=|&|$)/.test(location.search || '');
+  if (shipped && !asked) return;
   window.__game.actions = {
     // Press a key through the top input mode.
     move: function (dir) {
@@ -471,7 +477,7 @@ export function installHook(engine) {
       engine.rng = makeRng(r.state.rng);
       // the saved gear's sheet (as continueGame does): the actors keep the outfit, the state does not
       if (engine.actors.setOutfit) await engine.actors.setOutfit(outfit(engine.state.hero, engine.content.items, engine.content.cast));
-      await engine.walk.enter(engine.state.at, null);
+      await engine.walk.enterSaved(engine.state.at);
       if (engine.hud) await engine.hud.refresh();
       return true;
     },

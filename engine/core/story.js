@@ -2,6 +2,8 @@
 
 import { cond } from './cond.js';
 import { isUsed, questStatus, wasAsked } from './state.js';
+// the trigger kinds a story may use are the schema file's (engine audit H8: was a list of its own here)
+import schema from './schema.json' with { type: 'json' };
 
 /**
  * Return the first talk for *who* whose `when` is true, or null.
@@ -102,9 +104,9 @@ export function thingsOn(pack, mapId, state) {
  * Return where each person stands on *mapId* for *pack.places*.
  * For each person (in first-appearance order), take their first
  * entry whose `when` is true; if its `at` is not `null` and its
- * map (before `#`) is *mapId*, include `{who, spot, facing, pose}`.
+ * map (before `#`) is *mapId*, include `{who, spot, facing}`.
  * `spot` is the part after `#` in `at`.
- * `facing` defaults to `'down'`, `pose` defaults to `null`.
+ * `facing` defaults to `'down'`.
  * A person whose first true entry has `at: null` is on no map.
  * The entry's `face` (`'hero'` or `'keep'`: whether they turn to the hero when spoken to) and `walk` (`{wander: <zone>}`) are
  * passed on as written, each only when the entry gives it (step 941, design behaviour-pieces D5, D6; systems/converse.js and
@@ -129,7 +131,6 @@ export function placesOn(pack, mapId, state) {
       who: p.who,
       spot: at.slice(hash + 1),
       facing: p.facing ?? 'down',
-      pose: p.pose ?? null,
       ...(p.face !== undefined ? { face: p.face } : {}),
       ...(p.walk !== undefined ? { walk: p.walk } : {})
     });
@@ -170,18 +171,6 @@ export function gateAt(pack, mapId, exitOrBlock, state) {
     if (!cond(g.until, state, pack.quests)) return g;
   }
   return null;
-}
-
-/**
- * Return the line of the first gate on *mapId* matching *exitOrBlock*
- * (by `exit` or `block`) that is closed now.
- * A gate is closed while its `until` condition is false.
- * Returns `null` when there is no such gate, when it is open, or when it
- * has no line (a gate with only `do`).
- */
-export function gateFor(pack, mapId, exitOrBlock, state) {
-  const g = gateAt(pack, mapId, exitOrBlock, state);
-  return g ? (g.line ?? null) : null;
 }
 
 /**
@@ -374,16 +363,28 @@ export function encounterFor(pack, mapId, zoneNames, state) {
  * A trigger is included when its `when` is true and it is not
  * (`once` and `isUsed(state, trigger.id)`).
  */
+// A pack's triggers by kind, in their order, made once per list (engine audit F4, 14 Dec: every step asked of all of them), and
+// again when the list's length changes (a trigger added while the game runs: r69 adds its own).
+const triggerIndex = new WeakMap();
+function byKind(trigs) {
+  let ix = triggerIndex.get(trigs);
+  if (!ix || ix.n !== trigs.length) {
+    ix = new Map();
+    ix.n = trigs.length;
+    for (const t of trigs) { if (!ix.has(t.on)) ix.set(t.on, []); ix.get(t.on).push(t); }
+    triggerIndex.set(trigs, ix);
+  }
+  return ix;
+}
+
 export function triggersFor(pack, kind, detail, state) {
-  if (!['enter', 'wear', 'win', 'level', 'hurt', 'reach'].includes(kind)) {
+  if (!schema.triggers.includes(kind)) {
     throw new Error('unknown trigger kind: "' + kind + '"');
   }
   const trigs = pack.triggers;
   if (!trigs) return [];
   const out = [];
-  for (const t of trigs) {
-    // Match on kind
-    if (t.on !== kind) continue;
+  for (const t of byKind(trigs).get(kind) || []) {
     // Match on map/from (enter) or items (wear)
     if (kind === 'enter') {
       if (t.map !== detail.map) continue;

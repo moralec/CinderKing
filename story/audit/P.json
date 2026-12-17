@@ -1,0 +1,24 @@
+{
+  "audit": 1,
+  "chapter": "P",
+  "note": "The Prologue's spine for the talk audit (tools/story/audit.mjs; the author, 14 Dec: 'Both designs are approved', page UtwyjnU6VRdTMAhXvZTqen): the moments every player passes, in order. Each run names a source of the pack (start, thing:<id>, talk:<who>@<when>, reply:<who>/<id or words>, trigger:<id>, scene:<id>); the audit applies it with the engine's own code and says 'spine broken' when it is not reachable then. Drafted from the setters and guards of data/story/P.json; save names the kept save (tests/saves) the moment should agree with. Everything not here (looks, keepsakes, the cellar's rack, the Wooden Knight, being hurt) is tried as a thread.",
+  "moments": [
+    {"id": "new-game", "label": "New game: Rowan by the pond", "run": "start", "save": "P-1-start"},
+    {"id": "orwyn-asks", "label": "Orwyn asks for his lost things (Lost Things given)", "run": ["trigger:approach-orwyn", "talk:orwyn@stage:lost-things:0"]},
+    {"id": "shield", "label": "The oak shield in the reeds", "run": "thing:oak-shield", "save": "P-2-search"},
+    {"id": "bottle", "label": "The moonpetal bottle in the north grass", "run": "thing:moonpetal-bottle"},
+    {"id": "key", "label": "The brass key in the magpie's nest", "run": "thing:brass-key-nest"},
+    {"id": "lost-things-done", "label": "Back to Orwyn: Lost Things done (the key and the draught)", "run": "talk:orwyn@stage:lost-things:4"},
+    {"id": "chest", "label": "Father's chest opened", "run": "thing:fathers-chest", "pick": 0, "save": "P-3-chest"},
+    {"id": "rats-heard", "label": "Out of the house: rats at the Kettle (Rats in the Kettle on)", "run": "trigger:p4-rats"},
+    {"id": "pella-asks", "label": "Pella asks for help (Rats in the Kettle given)", "run": ["trigger:approach-pella", "talk:pella-thrushcombe@stage:cellar-rats:0"]},
+    {"id": "cellar-rats", "label": "Into the cellar: the three rats", "run": ["trigger:cellar-enter", "thing:cellar-rat-a", "thing:cellar-rat-b", "thing:cellar-rat-c"]},
+    {"id": "cellar-corners", "label": "The sacks and the kegs", "run": ["thing:cellar-sacks", "thing:cellar-kegs"]},
+    {"id": "ham-thief", "label": "The Ham Thief beaten", "run": "thing:ham-thief", "save": "P-4-ham-thief"},
+    {"id": "pella-thanks", "label": "Pella's thanks: Rats in the Kettle done", "run": "talk:pella-thrushcombe@stage:cellar-rats:2"},
+    {"id": "storm", "label": "Out of the Kettle: Orwyn and the storm", "run": "trigger:p5-storm", "save": "P-5-storm"},
+    {"id": "night", "label": "To bed: the bell in the night, then morning", "run": "thing:bed", "save": "P-6-morning"},
+    {"id": "maren", "label": "Elder Maren sends Rowan to Thornwood (The Restless Crypt given)", "run": ["trigger:approach-maren", "talk:elder-maren@stage:the-restless-crypt:0"], "save": "P-7-road-open"},
+    {"id": "leaving", "label": "Out of the east gate: the Prologue ends", "run": "trigger:leaving-brindlemere-east", "save": "P-8-end"}
+  ]
+}

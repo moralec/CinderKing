@@ -1,0 +1,25 @@
+{
+ "note": "the Gate Warden's fight sequences (approved 15 Dec on artifact PH7MUWkUKb5RVsZ75tiHci: 'This is approved'): poses by their names on the cut sheet (gen7's sheet, 7 Dec: 01..27, 07a/07b split; fall1..3 and taunt painted 15 Dec), each [pose, ms]; loop: played round, the rest hold their last pose; contact: a strike's first pose at contact (the poses before it are spread over the lunge's run-up to the freeze); trail: its arc about the shoulder (room pixels, facing right; Rowan's trails.kinds fields)",
+ "foe": "gate-warden",
+ "seq": {
+  "stance": [["01", 600], ["04", 600]],
+  "forward": [["05", 130], ["07a", 130], ["08", 130], ["09", 130], ["10", 130]],
+  "back": [["10", 150], ["09", 150], ["08", 150], ["07a", 150], ["05", 150]],
+  "guard": [["13", 90], ["11", 900]],
+  "blocked": [["11", 400]],
+  "feint": [["14", 120], ["15", 250], ["14", 150], ["01", 400]],
+  "windup": [["14", 110], ["15", 130], ["16", 700]],
+  "hit": [["16", 200], ["19", 60], ["20", 440]],
+  "miss": [["16", 200], ["19", 60], ["20", 80], ["21", 300]],
+  "again": [["20", 150], ["15", 90], ["16", 300], ["19", 60], ["20", 300]],
+  "spent": [["21", 900], ["22", 150], ["23", 150], ["24", 300]],
+  "hurt": [["12", 220], ["26", 160], ["01", 400]],
+  "fall": [["fall1", 250], ["fall2", 450], ["fall3", 1000]],
+  "taunt": [["01", 200], ["taunt", 1000]]
+ },
+ "loop": ["stance", "forward", "back"],
+ "flip": ["21"],
+ "contact": {"hit": 1, "miss": 1, "again": 3},
+ "trail": {"from": -140, "contact": 35, "to": 50, "over": 62, "r": 33, "width": 6, "taper": 1.4, "base": 0, "shoulder": 31},
+ "old": {"walk": "forward", "tell": ["16"], "strike": ["19", "20"], "recoil": ["20"], "hurt": ["12"], "guard": ["11"], "spent": ["21"], "stance": ["01", "04"]}
+}

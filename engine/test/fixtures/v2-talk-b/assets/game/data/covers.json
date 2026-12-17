@@ -1,0 +1,31 @@
+{
+ "covers": [
+  {
+   "id": "prologue",
+   "label": "PROLOGUE",
+   "title": "A Small Place",
+   "line": "Every road begins at home.",
+   "image": "assets/covers/prologue.png",
+   "chronicle": [
+    "The old folk always warned that this day would come. No one listened.",
+    "You grew up here, Rowan: a pond, the Brass Kettle, and folk who know your business.",
+    "Two winters ago the Wardens of the Greenway called your father to the Hollowhorn Hills.",
+    "His letters stopped in the spring. His old chest sits by your bed, locked.",
+    "Orwyn keeps an eye on you. He says your father will be back. He says it every week.",
+    "Old Hollis tells of a red dragon that burnt a kingdom long ago. It is only a tale. So everyone says."
+   ]
+  },
+  {
+   "id": "ch1",
+   "label": "CHAPTER 1",
+   "title": "The Restless Crypt",
+   "line": "A bell tolls beneath the graveyard. Nobody rings it.",
+   "image": "assets/covers/ch1.png",
+   "chronicle": [
+    "The bell rang three times in the dark, and every door in Brindlemere opened.",
+    "It came from the graveyard. Nobody was up there.",
+    "At first light Elder Maren sent for you."
+   ]
+  }
+ ]
+}

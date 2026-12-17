@@ -20,7 +20,7 @@ longer most of the Prologue's XP; the cellar fights carry it.
 - talk: mabel-fenn
 - says: You've been eyeing my apples, dear. I saw you. | Go on, take one. Greta would never forgive me for letting a boy go hungry.
 - then: Crisp and sweet. I eat it right there on the step.
-- gets: heal 3, xp 5
+- gets: heal hit-die, xp 5
 
 ## pond
 
@@ -35,7 +35,7 @@ longer most of the Prologue's XP; the cellar fights carry it.
 - look: waystation-ruin
 - thinks: A house that fed travellers. Old Hollis would know whose.
 - talk: old-hollis
-- says: The old stone house? That was the waystation, when the road was busy. | Every cart from Thornreach to the sea stopped there for bread and a bed. | My grandmother poured the soup there, after the Night of Ash. For the ones who came walking out of the smoke.
+- says: The old stone house? That was the waystation, when the road was busy. | Every cart from Thornreach to the sea stopped there for bread and a bed. | My gran's gran poured the soup there, after the Night of Ash. For the ones who came walking out of the smoke.
 - gets: xp 5
 
 ## honey
@@ -45,12 +45,12 @@ longer most of the Prologue's XP; the cellar fights carry it.
 - talk: pella-thrushcombe
 - says: You smell of the beekeeper's yard. Been at the honey jars? | Here. A spoonful on bread, on the house. Don't tell Mabel.
 - then: Best thing I've eaten all week.
-- gets: heal 1, xp 5
+- gets: heal hit-die, xp 5
 
 ---
 
 **Open points for you:** these four, or others (the well rope and Mabel, the mill wheel and the miller, the scythe and its owner)?
-The rewards are small on purpose: 5 to 15 XP (the first level is 300), a little healing.
+The rewards are small on purpose: 5 to 15 XP (the first level is 300); food is a meal, one Hit Die (the author, 11 Dec).
 
 ## well
 
@@ -59,17 +59,7 @@ The talk map's proposal (approved 28 Nov): Maren tells the well's story from the
 - look: well
 - thinks: The old well. The stones at the bottom look older than the ones at the top.
 - talk: elder-maren
-- says: Admiring my well? The rolls say it was dug the year the survivors came, after the Night of Ash. | Three hundred and forty fed at this village's doors, and forty-one buried by the road. | The village has forgotten. The rolls have not.
-- gets: xp 5
-
-## wheat
-
-The talk map's proposal (approved 28 Nov): the wheat opens Mabel's memory of her sister Greta.
-
-- look: wheat-north
-- thinks: Good wheat this year. Somebody will be busy come harvest.
-- talk: mabel-fenn
-- says: Been out by the north wheat? Greta and I gleaned those fields as girls. | She always found more than me, and let me carry it home so I'd look the clever one. That's sisters.
+- says: Admiring my well? The rolls say it was dug deeper the year the survivors came, after the Night of Ash. | Three hundred and forty fed at this village's doors, and forty-one buried by the road. | The village has forgotten. The rolls have not.
 - gets: xp 5
 
 ## barrels

@@ -1,7 +1,7 @@
-// Review 2: shop-rules.js with bag.js on the real SRD items (no fix needed; guards the fit). Run: node review-tests/r8-shop.mjs
+// Review 2: shop-rules.js with bag.js on the sample game's SRD items (engine audit H6: was the old game/ folder). Run: node test/review/r8-shop.mjs
 import fs from 'node:fs'; import {load, harness} from './_lib.mjs';
 const T = harness('review-r8-shop'); const S = await load('core/shop-rules.js'), Bg = await load('core/bag.js');
-const raw = JSON.parse(fs.readFileSync('/home/moralec/Work/CinderKing/game/data/srd/items.json', 'utf8'));
+const raw = JSON.parse(fs.readFileSync(new URL('../sample-game/data/srd/items.json', import.meta.url), 'utf8'));
 const items = Object.fromEntries((Array.isArray(raw) ? raw : raw.items).map(x => [x.id, x]));
 const st = () => ({gold: 15, bag: {}, hero: {worn: {}}});
 let s = st(); s.gold = 10; T.must(S.buy(s, 'shield', items).ok && s.gold === 0 && Bg.count(s, 'shield') === 1, 'buying with exactly the price leaves 0 gold (D9 test)');

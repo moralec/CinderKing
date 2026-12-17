@@ -60,7 +60,8 @@
   "hale-hut",
   "crypt-f1",
   "catacombs",
-  "crypt-f2"
+  "crypt-f2",
+  "sunken-room"
  ],
  "packs": [
   {
@@ -76,5 +77,13 @@
  "xp_first": {
   "person": 5,
   "thing": 2
+ },
+ "tall_grass": {
+  "note": "Rowan's legs hidden while his feet are in one of these zones, as in Pokemon (the author, 12 Dec: 'All approved'); hide: sprite pixels cut from above his feet",
+  "zones": [
+   "wild",
+   "wheat"
+  ],
+  "hide": 10
  }
 }

@@ -14,8 +14,8 @@
        "when": "stage:the-restless-crypt:1",
        "mood": "worried",
        "greet": [
-        "Don't come any closer to the graves! They're up. The old ones. They're walking about.",
-        "I'm not coming down. Not till it's light properly. Not till Brother Tobin says."
+        "Don't go in there! They're up. The old ones. Look at the graves, the earth's turned over from underneath.",
+        "They're coming this way. I'm going back up the yew till it's light."
        ],
        "replies": [
         {
@@ -66,7 +66,7 @@
       {
        "when": "hale-lamp",
        "greet": [
-        "I'm watching the door. If anything comes up that isn't you, I'm going back up the yew."
+        "I'm staying this side of the wall. If anything comes out that isn't you, I'm off up the road."
        ]
       }
      ]
@@ -74,7 +74,7 @@
    },
    "omit": [
     {
-     "quote": "You got it back! And you put two of them down. I saw from up there.",
+     "quote": "You got it back! I saw from up there.",
      "why": "placed by the setup's trigger ch1-hale-lamp"
     },
     {
@@ -211,6 +211,9 @@
        "replies": [
         {
          "say": "The bell",
+         "effect": {
+          "set-flag": "asked-tobin-bell"
+         },
          "pages": [
           "It came here with Thornreach's dead, three hundred years ago. Hung under the crypt, where they lie.",
           "Rung right, it tells them they are remembered. Rung wrong... well. You've seen the graves.",
@@ -219,6 +222,7 @@
         },
         {
          "say": "Why are Thornreach's dead here?",
+         "when": "asked-tobin-bell",
          "skip": true,
          "pages": [
           "That's a sermon, lad, and I've a good one. Sit, if you've the time.",
@@ -262,7 +266,7 @@
    },
    "journal": {
     "the-restless-crypt": {
-     "2": "Brother Tobin is hurt. Someone rang Thornreach's funeral bell under the crypt, and the old dead are walking. Hale dropped the crypt key among the old graves, where two of them still wander.",
+     "2": "Brother Tobin is hurt. Someone rang Thornreach's funeral bell under the crypt, and the old dead are walking. Hale dropped the crypt key among the old graves, where three of them still wander.",
      "0-1": "The Thornwood bell rang last night. Elder Maren has sent me east, to ask Brother Tobin at the cemetery what happened."
     }
    },
@@ -317,7 +321,7 @@
    },
    "journal": {
     "the-restless-crypt": {
-     "3": "I found the crypt key in the grass. The crypt door is at the east end of the graveyard."
+     "3": "Hale's crypt key is in my pack, black iron and as long as my hand. The crypt door is at the east end of the graveyard."
     }
    },
    "omit": [
@@ -327,6 +331,10 @@
     },
     {
      "quote": "Another. This one still has a ring on its finger bone.",
+     "why": "placed by the setup's draft story/drafts/CH1-THORNWOOD.md (Rowan's look)"
+    },
+    {
+     "quote": "A third. This one still has its boots on.",
      "why": "placed by the setup's draft story/drafts/CH1-THORNWOOD.md (Rowan's look)"
     }
    ]
@@ -341,7 +349,7 @@
     "hales-charm": {
      "0": "",
      "1": "Hale lost his charm, a little Hesk sheaf on a red thread, when he ran from the crypt. It must still be down there.",
-     "2": "I have Hale's charm. He'll be glad of it.",
+     "2": "I have Hale's charm, trodden flat on the Knight's Hall floor. He'll be glad of it.",
      "3": "I gave Hale his charm back. Tobin made it for him the day he started digging."
     }
    },
@@ -380,9 +388,7 @@
        "pages": [
         "A little sheaf of plaited straw on a red thread, trodden flat. Hale's. He must have come up those stairs at a gallop."
        ],
-       "journal": {
-        "new": "I found Hale's charm in the Knight's Hall."
-       }
+       "journal": null
       },
       "2": {
        "gives": [
@@ -498,6 +504,70 @@
     {
      "quote": "Locked. A captain's lock, the plaque says.",
      "why": "placed in data/texts.json shut (catacombs.tmj's iron-gate block: its own shut line)"
+    },
+    {
+     "quote": "Too far down to jump. Something shines at the bottom.",
+     "why": "placed by the setup's draft story/drafts/CH1-CATACOMBS.md (the rope and the dark places, 13 Dec)"
+    },
+    {
+     "quote": "Tie the rope and climb down?",
+     "why": "placed by the setup's draft story/drafts/CH1-CATACOMBS.md (the rope and the dark places, 13 Dec)"
+    },
+    {
+     "quote": "Black as pitch in there. The lamp doesn't reach.",
+     "why": "placed by the setup's draft story/drafts/CH1-CATACOMBS.md (the rope and the dark places, 13 Dec)"
+    },
+    {
+     "quote": "Light a torch?",
+     "why": "placed by the setup's draft story/drafts/CH1-CATACOMBS.md (the rope and the dark places, 13 Dec)"
+    },
+    {
+     "quote": "Hold the lantern up to it?",
+     "why": "placed by the setup's draft story/drafts/CH1-CATACOMBS.md (the rope and the dark places, 13 Dec)"
+    },
+    {
+     "quote": "A dry shelf above the water. Someone hid a purse up here.",
+     "why": "placed by the setup's draft story/drafts/CH1-CATACOMBS.md (the rope and the dark places, 13 Dec)"
+    },
+    {
+     "quote": "This one goes back further than the others. I can't see the end.",
+     "why": "placed by the setup's draft story/drafts/CH1-CATACOMBS.md (the rope and the dark places, 13 Dec)"
+    },
+    {
+     "quote": "Light a torch and look in?",
+     "why": "placed by the setup's draft story/drafts/CH1-CATACOMBS.md (the rope and the dark places, 13 Dec)"
+    },
+    {
+     "quote": "Shine the lantern in?",
+     "why": "placed by the setup's draft story/drafts/CH1-CATACOMBS.md (the rope and the dark places, 13 Dec)"
+    },
+    {
+     "quote": "Old wine jars, and a potion behind them. Still sealed.",
+     "why": "placed by the setup's draft story/drafts/CH1-CATACOMBS.md (the rope and the dark places, 13 Dec)"
+    },
+    {
+     "quote": "A gap in the bones. Nothing but dark behind it.",
+     "why": "placed by the setup's draft story/drafts/CH1-CATACOMBS.md (the rope and the dark places, 13 Dec)"
+    },
+    {
+     "quote": "Light a torch and reach in?",
+     "why": "placed by the setup's draft story/drafts/CH1-CATACOMBS.md (the rope and the dark places, 13 Dec)"
+    },
+    {
+     "quote": "Hold the lantern to the gap?",
+     "why": "placed by the setup's draft story/drafts/CH1-CATACOMBS.md (the rope and the dark places, 13 Dec)"
+    },
+    {
+     "quote": "Someone's hiding place. A purse, and a good candle nobody lit.",
+     "why": "placed by the setup's draft story/drafts/CH1-CATACOMBS.md (the rope and the dark places, 13 Dec)"
+    },
+    {
+     "quote": "Graves under the graves. Nobody's been down here in a long time.",
+     "why": "placed by the setup's draft story/drafts/CH1-SUNKEN.md (the sunken room, 13 Dec)"
+    },
+    {
+     "quote": "Thornreach coins, gone black. Somebody was buried with their fare.",
+     "why": "placed by the setup's draft story/drafts/CH1-SUNKEN.md (the sunken room, 13 Dec)"
     }
    ],
    "quests": {
@@ -510,25 +580,19 @@
        "pages": [
         "A bronze badge, green with age: a tower and a bell. Thornreach's Night Watch. Orwyn would know it."
        ],
-       "journal": {
-        "new": "I found a watch badge in the north galleries."
-       }
+       "journal": null
       },
       "1": {
        "pages": [
         "A watchman's badge in the silt, the tower and the bell nearly worn away. Somebody stood a cold night in this."
        ],
-       "journal": {
-        "new": "I found a watch badge in the flooded hall."
-       }
+       "journal": null
       },
       "2": {
        "pages": [
         "Under the fallen stones, a bronze badge still on its strip of leather. They buried their watchmen with them."
        ],
-       "journal": {
-        "new": "I found a watch badge under the fallen stones."
-       }
+       "journal": null
       }
      }
     }
@@ -536,7 +600,8 @@
    "journal": {
     "watch-badges": {
      "0": "",
-     "1-2": "Bronze badges of Thornreach's Night Watch lie in the Catacombs. Orwyn kept a gate for the Highmarrow watch; he should see them.",
+     "1": "A bronze badge of Thornreach's Night Watch, a tower and a bell, out of the Catacombs. There may be more down there. Orwyn kept a gate for the Highmarrow watch; he should see them.",
+     "2": "Two Night Watch badges now, a tower and a bell on each. One more would make three, and Orwyn should see them.",
      "3": "I have three of the Night Watch badges. Orwyn is by the pond in Brindlemere.",
      "4": "I gave Orwyn the three badges. The Highmarrow watch will draw a lamp for each of them."
     }
@@ -582,8 +647,8 @@
      "why": "placed by the setup's trigger ch1-dead-laid"
     },
     {
-     "quote": "A copper token stamped with a ring of ash, like the one poured on the floor in the vaults. And a rag dyed red, knotted like a band.",
-     "why": "placed by the setup's trigger ch1-dead-laid (folded into the Gravecaller fight's win)"
+     "quote": "A copper token with a ring of ash. Same as on Pella's crate. And a red rag, tied like a band.",
+     "why": "placed by the setup's trigger ch1-dead-laid (over the token's picture, 12 Dec)"
     },
     {
      "quote": "A city of towers, and over it a dragon with its wings wide. The towers are on fire.",
@@ -601,6 +666,18 @@
      "quote": "This one held two. Both gone up.",
      "why": "placed by the setup's draft story/drafts/CH1-LOOKS.md (Rowan's look)"
     }
+   ],
+   "events": [
+    {
+     "//": "one paragraph that updates (the author, 9 Dec), in place of the old extra note line (11 Dec)",
+     "event": "journal",
+     "quest": "the-restless-crypt",
+     "when": [
+      "stage:the-restless-crypt:5",
+      "tobin-at-bell"
+     ],
+     "text": "The Gravecaller is dead and the bell is still. Brother Tobin didn't know the ash-ring token, and it troubled him. I should go home and show it to Elder Maren, with the red rag."
+    }
    ]
   },
   {
@@ -613,9 +690,9 @@
        "pages": [
         "Rowan! Half the village has been at my door asking after you. Is it done?",
         "Laid down again. Hesk be thanked, and Tobin, and you. Here. The village owes you, and the village pays.",
-        "A mark on the bell, you say. Show me the token, too.",
-        "No, I don't know it. Neither of them. And I've read every roll in Brindlemere twice.",
-        "The Loremistress of Highmarrow knows most things. If anyone can read that mark, it's Ilsabet Quill."
+        "He was carrying these? Let me see.",
+        "A ring of ash, and a red rag. No, I don't know either of them. And I've read every roll in Brindlemere twice.",
+        "The Loremistress of Highmarrow knows most things. If anyone knows who carries these, it's Ilsabet Quill."
        ],
        "gives": [],
        "sets": "chapter-1-done"
@@ -680,7 +757,7 @@
    },
    "journal": {
     "the-restless-crypt": {
-     "6": "The dead of Thornwood sleep again. The bell carries a founder's mark nobody here can read. Elder Maren says the Loremistress of Highmarrow, Ilsabet Quill, knows most things."
+     "6": "The dead of Thornwood sleep again. Nobody here knows the ash-ring token or the red rag. Elder Maren says the Loremistress of Highmarrow, Ilsabet Quill, knows most things."
     }
    },
    "omit": [
@@ -695,6 +772,30 @@
     {
      "quote": "Bring my lantern back in one piece, dear. And yourself.",
      "why": "placed by story/drafts/CH1-TALKS.md, ## reply mabel-fenn bye"
+    },
+    {
+     "quote": "Bridge toll, lad. Half your purse.",
+     "why": "placed by the setup's scene tw-bandit-toll (the east bridge toll, the author 16 Dec)"
+    },
+    {
+     "quote": "Smart lad. Off you go.",
+     "why": "placed by the setup's scene tw-bandit-toll (the east bridge toll, the author 16 Dec)"
+    },
+    {
+     "quote": "Now you've made me cross.",
+     "why": "placed by the setup's scene tw-bandit-toll (the east bridge toll, the author 16 Dec)"
+    },
+    {
+     "quote": "Ha! Go on, then. Before I change my mind.",
+     "why": "placed by the setup's scene tw-bandit-toll (the east bridge toll, the author 16 Dec)"
+    },
+    {
+     "quote": "I like you, lad. Here. You need this more than me.",
+     "why": "placed by the setup's scene tw-bandit-toll (the east bridge toll, the author 16 Dec)"
+    },
+    {
+     "quote": "Wrong answer.",
+     "why": "placed by the setup's scene tw-bandit-toll (the east bridge toll, the author 16 Dec)"
     }
    ]
   }
@@ -703,6 +804,19 @@
   "Written unsupervised on 5 Dec (the author: \"Continue in a loop unsupervised\"): every word is for his review (story/CHAPTER-1-STEPS.md, For the author)."
  ],
  "staging": {
+  "library": {
+   "//": "Brother Tobin's shelf in the lodge (story/CHAPTER-1-EXTRAS.md part 2; Book 10, approved by the author 11 Dec; Book 9 set aside for a look line on the ledger)",
+   "file": "story/drafts/CH1-LOOKS.md",
+   "at": {},
+   "shelves": {
+    "lodge-shelf": [
+     "tobin-lodge#shelf",
+     [
+      "book-rites-of-the-night-of-ash"
+     ]
+    ]
+   }
+  },
   "title": "The Restless Crypt",
   "start": [],
   "maps": {},
@@ -710,7 +824,7 @@
    {
     "who": "brother-tobin",
     "when": [
-     "dead-laid",
+     "tobin-came-down",
      "not:tobin-at-bell"
     ],
     "at": "crypt-f2#candles",
@@ -724,7 +838,7 @@
    {
     "who": "hale",
     "when": [
-     "dead-laid",
+     "tobin-came-down",
      "not:tobin-at-bell"
     ],
     "at": "crypt-f2#relief",
@@ -737,8 +851,28 @@
     "facing": "down"
    },
    {
+    "//": "after the key Hale stays up the yew until Rowan comes for the lamp, then climbs down and walks to the path (ch1-hale-lamp's move): before, the key's quest step put him on the path at once, a jump (the author, 14 Dec, playing: \"position jumping after finding the key\": Hale)",
     "who": "hale",
-    "at": "thornwood#lych-gate",
+    "when": [
+     "stage:the-restless-crypt:3",
+     "not:hale-lamp"
+    ],
+    "at": "thornwood#hale",
+    "facing": "down"
+   },
+   {
+    "who": "hale",
+    "at": "thornwood#hale-out",
+    "facing": "down"
+   },
+   {
+    "//": "the thug by the fire past the east bridge (the author, 16 Dec): sitting until the bandit is beaten; then story/drafts/CH1-THORNWOOD.md's camp-thug stands in his place",
+    "who": "tw-thug-seated",
+    "when": [
+     "left-for-thornwood",
+     "not:beaten-tw-bandit"
+    ],
+    "at": "thornwood#camp-thug",
     "facing": "down"
    }
   ],
@@ -753,78 +887,84 @@
   "events": {
    "encounters": [
     {
+     "//": "the Catacombs' pop-ups (the author, 11 Dec: random fights only where something pops up: the bone piles, the hole in the wall, the water's edge, the open graves, the webs; the halls' other foes are in sight and walk)",
      "map": "catacombs",
-     "zone": "ossuary",
-     "rate": 0.07,
+     "zone": "pop-bones-entry",
+     "rate": 0.12,
      "foes": [
-      "thornreach-dead",
-      "thornreach-dead",
-      "thornreach-dead",
-      "crypt-leech",
+      "giant-rat"
+     ],
+     "backdrop": "crypt"
+    },
+    {
+     "map": "catacombs",
+     "zone": "pop-bones-ossuary",
+     "rate": 0.12,
+     "foes": [
+      "giant-rat"
+     ],
+     "backdrop": "crypt"
+    },
+    {
+     "map": "catacombs",
+     "zone": "pop-hole",
+     "rate": 0.12,
+     "foes": [
+      "giant-rat"
+     ],
+     "backdrop": "crypt"
+    },
+    {
+     "map": "catacombs",
+     "zone": "pop-water",
+     "rate": 0.12,
+     "foes": [
       "crypt-leech"
      ],
      "backdrop": "crypt"
     },
     {
      "map": "catacombs",
-     "zone": "galleries-n",
-     "rate": 0.07,
+     "zone": "pop-grave-flooded",
+     "rate": 0.12,
      "foes": [
-      "thornreach-dead",
-      "thornreach-dead",
-      "thornreach-dead",
-      "crypt-leech"
-     ],
-     "backdrop": "crypt"
-    },
-    {
-     "map": "catacombs",
-     "zone": "flooded",
-     "rate": 0.08,
-     "foes": [
-      "risen",
-      "risen",
-      "giant-rat",
-      "giant-rat",
-      "giant-rat",
-      "crypt-leech"
-     ],
-     "backdrop": "crypt"
-    },
-    {
-     "map": "catacombs",
-     "zone": "galleries-s",
-     "rate": 0.06,
-     "foes": [
-      "crypt-leech",
-      "crypt-leech",
-      "crypt-leech",
       "thornreach-dead"
      ],
      "backdrop": "crypt"
     },
     {
      "map": "catacombs",
-     "zone": "vaults",
-     "rate": 0.07,
+     "zone": "pop-grave-vaults",
+     "rate": 0.12,
      "foes": [
-      "choir-acolyte",
-      "choir-acolyte",
-      "choir-acolyte",
-      "tomb-spider",
+      "thornreach-dead"
+     ],
+     "backdrop": "crypt"
+    },
+    {
+     "map": "catacombs",
+     "zone": "pop-grave-gs",
+     "rate": 0.12,
+     "foes": [
+      "thornreach-dead"
+     ],
+     "backdrop": "crypt"
+    },
+    {
+     "map": "catacombs",
+     "zone": "pop-web-sw",
+     "rate": 0.12,
+     "foes": [
       "tomb-spider"
      ],
      "backdrop": "crypt"
     },
     {
      "map": "catacombs",
-     "zone": "collapsed",
-     "rate": 0.07,
+     "zone": "pop-web-ne",
+     "rate": 0.12,
      "foes": [
-      "tomb-spider",
-      "tomb-spider",
-      "crypt-leech",
-      "crypt-leech"
+      "tomb-spider"
      ],
      "backdrop": "crypt"
     },
@@ -847,12 +987,16 @@
   "not_data": {},
   "triggers": [
    {
+    "//": "the Chapter 1 cover plays here, on first entering the Thornwood (10/12 review note 8, the author: \"the chapter 1 should start once you enter the new map, not before\"); the Prologue sets left-for-thornwood as Rowan nears the road's end",
     "id": "ch1-thornwood",
     "on": "enter",
     "map": "thornwood",
     "when": "chapter-1",
     "once": true,
     "do": [
+     {
+      "cover": "ch1"
+     },
      {
       "say": [
        "The trees close in fast out here. Quiet, too. No birds."
@@ -863,28 +1007,23 @@
     ]
    },
    {
-    "id": "ch1-lych-gate",
+    "//": "people who spot Rowan and come to him (docs/designs/npc-approach/DESIGN.md): Hale, in a panic, as Rowan reaches the lych-gate; his warning takes in what Rowan used to think there (the author, 11 Dec: 'approach him in panic once you arrive to the graveyard. Saying that things are coming ... remove the comment (reflection) from the main character and merge both'); afterwards he goes back up the yew",
+    "id": "approach-hale",
     "on": "reach",
     "map": "thornwood",
     "near": "lych-gate",
-    "within": 2,
-    "when": "chapter-1",
+    "within": 0,
+    "when": "stage:the-restless-crypt:1-2",
     "once": true,
-    "do": [
-     {
-      "say": [
-       "The lych-gate's roof has half fallen in. And the graves past it... the earth's been turned. From underneath."
-      ],
-      "who": "rowan",
-      "mood": "worried"
-     }
-    ]
+    "approach": "hale",
+    "then": "thornwood#hale",
+    "do": []
    },
    {
     "id": "ch1-hale-lamp",
     "on": "reach",
     "map": "thornwood",
-    "near": "lych-gate",
+    "near": "hale-out",
     "within": 3,
     "when": [
      "stage:the-restless-crypt:3",
@@ -893,8 +1032,12 @@
     "once": true,
     "do": [
      {
+      "move": "hale",
+      "to": "thornwood#hale-out"
+     },
+     {
       "say": [
-       "You got it back! And you put two of them down. I saw from up there.",
+       "You got it back! I saw from up there.",
        "Here. It's dark under the ground, darker than you'd think. Take my lamp. I'll keep the lodge fire going for when you're back."
       ],
       "who": "hale",
@@ -1063,13 +1206,6 @@
       "mood": "calm"
      },
      {
-      "say": [
-       "A copper token stamped with a ring of ash, like the one poured on the floor in the vaults. And a rag dyed red, knotted like a band."
-      ],
-      "who": "rowan",
-      "mood": "worried"
-     },
-     {
       "give": [
        "ash-ring-token",
        "red-rag"
@@ -1077,16 +1213,41 @@
       "gold": 20
      },
      {
+      "//": "an important find, seen through Rowan's eyes (the author, 12 Dec: \"a point of view image of our hero holding it\"; \"a picture when an important thing is found\"); every player has seen Pella's crate by now (the fight starts only from it), so one line (the trail of ash is a must-see)",
+      "vista": "ash-ring-token",
       "say": [
-       "It stopped, and I came down as fast as an old man with one arm can. Hesk be thanked. And you, Rowan.",
-       "Look at this. On the lip of the bell. A founder's mark. I've rung this bell forty years and never once looked under it."
+       "A copper token with a ring of ash. Same as on Pella's crate. And a red rag, tied like a band."
+      ],
+      "who": "rowan",
+      "mood": "worried"
+     },
+     {
+      "fade": "out"
+     },
+     {
+      "//": "Tobin and Hale come down only now (the author, 12 Dec: \"This is the right new order\")",
+      "set-flag": "tobin-came-down"
+     },
+     {
+      "fade": "in"
+     },
+     {
+      "say": [
+       "It stopped, and I came down as fast as an old man with one arm can. Hesk be thanked. And you, Rowan."
       ],
       "who": "brother-tobin",
       "mood": "happy"
      },
      {
       "say": [
-       "I can't read it. It's no letter I know. Maren might, or someone with more books than sense.",
+       "He had this in his fist when he fell. A ring of ash, on Hesk's own ground.",
+       "I don't know it, and I don't like it. Maren might, or someone with more books than sense."
+      ],
+      "who": "brother-tobin",
+      "mood": "worried"
+     },
+     {
+      "say": [
        "I'll ring it right on the Night of Ash, gently, the way it's meant. Go home, lad. Tell Maren the dead are sleeping."
       ],
       "who": "brother-tobin",
@@ -1101,17 +1262,204 @@
      },
      {
       "set-flag": "tobin-at-bell"
-     },
-     {
-      "note": "Brother Tobin found a founder's mark on the bell's lip. He can't read it. Elder Maren might.",
-      "quest": "the-restless-crypt"
      }
     ],
     "fight": "gravecaller"
+   },
+   {
+    "//": "Hale's lamp back (checklist I8, the author 13 Dec: the hooded lantern is a light that lasts, and Hale takes his lamp back at the chapter's end; page 52g9NJRW4wY7kXiNNv1akz): as Rowan comes up out of the crypt with the bell quiet, Hale comes to him for it",
+    "id": "ch1-hale-lamp-back",
+    "on": "reach",
+    "map": "thornwood",
+    "near": "crypt-step",
+    "within": 1,
+    "when": [
+     "tobin-at-bell",
+     "has:hales-lamp"
+    ],
+    "once": true,
+    "approach": "hale",
+    "then": "thornwood#hale-out",
+    "do": [
+     {
+      "say": [
+       "Can I have my lamp? The lodge is dark without it."
+      ],
+      "who": "hale",
+      "mood": "calm"
+     },
+     {
+      "take": [
+       "hales-lamp"
+      ]
+     }
+    ]
    }
   ],
-  "scenes": {},
-  "patches": [],
+  "scenes": {
+   "tw-bandit-toll": [
+    {
+     "say": [
+      "Bridge toll, lad. Half your purse."
+     ],
+     "who": "tw-bandit",
+     "mood": "calm"
+    },
+    {
+     "choice": [
+      {
+       "say": "Here. Take it.",
+       "do": [
+        {
+         "take": [],
+         "gold": "half"
+        },
+        {
+         "say": [
+          "Smart lad. Off you go."
+         ],
+         "who": "tw-bandit",
+         "mood": "happy"
+        },
+        {
+         "set-flag": "passed-tw-bandit"
+        }
+       ]
+      },
+      {
+       "say": "Half? I'm poorer than you.",
+       "do": [
+        {
+         "check": "cha",
+         "pass": [
+          {
+           "at": 20,
+           "do": [
+            {
+             "say": [
+              "I like you, lad. Here. You need this more than me."
+             ],
+             "who": "tw-bandit",
+             "mood": "happy"
+            },
+            {
+             "give": [
+              "potion-of-healing"
+             ]
+            },
+            {
+             "set-flag": "passed-tw-bandit"
+            }
+           ]
+          },
+          {
+           "at": 15,
+           "do": [
+            {
+             "say": [
+              "Ha! Go on, then. Before I change my mind."
+             ],
+             "who": "tw-bandit",
+             "mood": "happy"
+            },
+            {
+             "set-flag": "passed-tw-bandit"
+            }
+           ]
+          }
+         ],
+         "fail": [
+          {
+           "say": [
+            "Now you've made me cross."
+           ],
+           "who": "tw-bandit",
+           "mood": "angry"
+          },
+          {
+           "battle": "bandit",
+           "backdrop": "forest",
+           "defeat": "robbed",
+           "win": [
+            {
+             "set-flag": "beaten-tw-bandit"
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "say": "No.",
+       "do": [
+        {
+         "say": [
+          "Wrong answer."
+         ],
+         "who": "tw-bandit",
+         "mood": "angry"
+        },
+        {
+         "battle": "bandit",
+         "backdrop": "forest",
+         "defeat": "robbed",
+         "win": [
+          {
+           "set-flag": "beaten-tw-bandit"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "who": "tw-bandit",
+     "mood": "calm"
+    }
+   ]
+  },
+  "patches": [
+   {
+    "map": "catacombs",
+    "id": "alcove-flooded-lit",
+    "image": "assets/patches/catacombs-alcove-flooded.png",
+    "at": [
+     63,
+     235
+    ],
+    "when": "found-cat-alcove-flooded"
+   },
+   {
+    "map": "catacombs",
+    "id": "alcove-vaults-lit",
+    "image": "assets/patches/catacombs-alcove-vaults.png",
+    "at": [
+     58,
+     454
+    ],
+    "when": "found-cat-alcove-vaults"
+   },
+   {
+    "map": "catacombs",
+    "id": "alcove-ossuary-lit",
+    "image": "assets/patches/catacombs-alcove-ossuary.png",
+    "at": [
+     447,
+     30
+    ],
+    "when": "found-cat-alcove-ossuary"
+   },
+   {
+    "map": "thornwood",
+    "id": "camp-fire",
+    "image": "assets/patches/thornwood-campfire.png",
+    "at": [
+     864,
+     205
+    ],
+    "when": "left-for-thornwood"
+   }
+  ],
   "lights": [
    {
     "map": "crypt-f1",
@@ -1123,6 +1471,10 @@
    },
    {
     "map": "crypt-f2",
+    "overlay": "crypt"
+   },
+   {
+    "map": "sunken-room",
     "overlay": "crypt"
    }
   ],
@@ -1172,6 +1524,15 @@
     "music": "virtutes-instrumenti"
    },
    {
+    "map": "sunken-room",
+    "when": "not:dead-laid",
+    "place": "dark"
+   },
+   {
+    "map": "sunken-room",
+    "music": "virtutes-instrumenti"
+   },
+   {
     "map": "crypt-f2",
     "music": "none"
    }
@@ -1205,8 +1566,29 @@
     "while": "stage:the-restless-crypt:4",
     "backdrop": "crypt",
     "id_prefix": "bell-"
+   },
+   {
+    "file": "story/drafts/CH1-SUNKEN.md",
+    "map": "sunken-room",
+    "while": "chapter-1",
+    "backdrop": "crypt",
+    "id_prefix": "sunk-"
    }
   ],
+  "shrine": {
+   "//": "the holy sites (the author, 11 Dec: \"the other thing that gives health is to put a candle in a church or other holy sites\"): Mother Hesk's wheat sheaf in the Catacombs takes a votive candle, once; all HP, the Hit Dice and XP, as the chapel's rack in the Prologue",
+   "file": "story/drafts/CH1-SHRINE.md",
+   "at": {},
+   "candles": [
+    {
+     "id": "cat-shrine",
+     "at": "catacombs#shrine",
+     "item": "votive-candle",
+     "flag": "shrine-lit",
+     "xp": 50
+    }
+   ]
+  },
   "looks": {
    "file": "story/drafts/CH1-LOOKS.md",
    "at": {
@@ -1216,7 +1598,6 @@
     "tw-yew": "thornwood#yew",
     "lodge-hearth": "tobin-lodge#hearth",
     "lodge-ledger": "tobin-lodge#ledger",
-    "lodge-shelf": "tobin-lodge#shelf",
     "lodge-spades": "tobin-lodge#spades",
     "f1-knight": "crypt-f1#knight",
     "f1-niches-w": "crypt-f1#niches-w",
@@ -1258,22 +1639,22 @@
   "items": {
    "hales-lamp": {
     "kind": "tool",
-    "icon": "ui:torch",
+    "icon": "ui:hales-lamp",
     "quest": true
    },
    "captains-key": {
     "kind": "key",
-    "icon": "ui:key",
+    "icon": "ui:captains-key",
     "quest": true
    },
    "ash-ring-token": {
     "kind": "token",
-    "icon": "keepsakes:waystation-token",
+    "icon": "ui:ash-ring-token",
     "quest": true
    },
    "red-rag": {
     "kind": "token",
-    "icon": "ui:rope",
+    "icon": "ui:red-rag",
     "quest": true
    },
    "heather": {
@@ -1290,6 +1671,15 @@
   }
  },
  "quotable": [
-  "story/PROLOGUE-SCRIPT.md"
- ]
+  "story/PROLOGUE-SCRIPT.md",
+  "story/drafts/BOOK-10-rites-of-the-night-of-ash.md"
+ ],
+ "books": {
+  "list": [
+   {
+    "id": "book-rites-of-the-night-of-ash",
+    "draft": "story/drafts/BOOK-10-rites-of-the-night-of-ash.md"
+   }
+  ]
+ }
 }

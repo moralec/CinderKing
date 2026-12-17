@@ -10,13 +10,16 @@
   }
  },
  "flags": [
+  "shrine-lit",
+  "asked-tobin-bell",
+  "asked-knight",
   "left-for-thornwood",
   "crypt-open",
   "dead-laid",
   "chapter-1-done",
   "hale-lamp",
+  "tobin-came-down",
   "tobin-at-bell",
-  "searched-cat-shrine",
   "searched-tw-risen-1",
   "searched-cat-shade-n",
   "found-cat-loot-vaults",
@@ -36,15 +39,255 @@
   "searched-lodge-cot",
   "found-tw-heather",
   "laid-heather",
-  "asked-heather"
+  "asked-badge-one",
+  "asked-badge-two",
+  "asked-heather",
+  "beaten-cat-dead-oss-w",
+  "searched-cat-dead-oss-w",
+  "beaten-cat-dead-oss-e",
+  "searched-cat-dead-oss-e",
+  "beaten-cat-dead-gn",
+  "searched-cat-dead-gn",
+  "beaten-cat-dead-gs-e",
+  "searched-cat-dead-gs-e",
+  "beaten-cat-dead-gs-w",
+  "searched-cat-dead-gs-w",
+  "beaten-cat-risen-col",
+  "searched-cat-risen-col",
+  "beaten-cat-aco-1",
+  "beaten-cat-aco-2",
+  "beaten-cat-aco-3",
+  "beaten-cat-dead-hall",
+  "searched-cat-dead-hall",
+  "found-cat-bones-entry",
+  "found-cat-bones-ossuary",
+  "beaten-cat-dead-hall-2",
+  "searched-cat-dead-hall-2",
+  "found-cat-alcove-flooded",
+  "found-cat-alcove-vaults",
+  "found-cat-alcove-ossuary",
+  "found-sunk-coffin",
+  "beaten-tw-bandit",
+  "passed-tw-bandit",
+  "beaten-tw-camp-thug",
+  "beaten-tw-risen-3",
+  "searched-tw-risen-3"
  ],
  "start": [],
  "places": [
   {
+   "who": "tw-risen-1",
+   "when": [
+    "left-for-thornwood",
+    "stage:the-restless-crypt:1-4",
+    "not:beaten-tw-risen-1"
+   ],
+   "at": "thornwood#risen-1",
+   "facing": "down",
+   "walk": {
+    "wander": "risen-graves-1"
+   }
+  },
+  {
+   "who": "tw-risen-2",
+   "when": [
+    "left-for-thornwood",
+    "stage:the-restless-crypt:1-4",
+    "not:beaten-tw-risen-2"
+   ],
+   "at": "thornwood#risen-2",
+   "facing": "down",
+   "walk": {
+    "wander": "risen-graves-2"
+   }
+  },
+  {
+   "who": "tw-risen-3",
+   "when": [
+    "left-for-thornwood",
+    "stage:the-restless-crypt:1-4",
+    "not:beaten-tw-risen-3"
+   ],
+   "at": "thornwood#risen-3",
+   "facing": "down",
+   "walk": {
+    "wander": "risen-graves-3"
+   }
+  },
+  {
+   "who": "tw-camp-thug",
+   "when": [
+    "left-for-thornwood",
+    "beaten-tw-bandit",
+    "not:beaten-tw-camp-thug"
+   ],
+   "at": "thornwood#camp-thug",
+   "facing": "down",
+   "walk": {
+    "wander": "camp"
+   }
+  },
+  {
+   "who": "tw-bandit",
+   "when": [
+    "left-for-thornwood",
+    "not:beaten-tw-bandit",
+    "not:passed-tw-bandit"
+   ],
+   "at": "thornwood#bandit",
+   "facing": "left",
+   "walk": {
+    "wander": "bridge"
+   }
+  },
+  {
+   "who": "cat-dead-oss-w",
+   "when": [
+    "left-for-thornwood",
+    "chapter-1",
+    "not:beaten-cat-dead-oss-w"
+   ],
+   "at": "catacombs#dead-oss-w",
+   "facing": "down",
+   "walk": {
+    "wander": "walk-oss-w"
+   }
+  },
+  {
+   "who": "cat-dead-oss-e",
+   "when": [
+    "left-for-thornwood",
+    "chapter-1",
+    "not:beaten-cat-dead-oss-e"
+   ],
+   "at": "catacombs#dead-oss-e",
+   "facing": "down",
+   "walk": {
+    "wander": "walk-oss-e"
+   }
+  },
+  {
+   "who": "cat-dead-gn",
+   "when": [
+    "left-for-thornwood",
+    "chapter-1",
+    "not:beaten-cat-dead-gn"
+   ],
+   "at": "catacombs#dead-gn",
+   "facing": "down",
+   "walk": {
+    "wander": "walk-gn"
+   }
+  },
+  {
+   "who": "cat-dead-gs-e",
+   "when": [
+    "left-for-thornwood",
+    "chapter-1",
+    "not:beaten-cat-dead-gs-e"
+   ],
+   "at": "catacombs#dead-gs-e",
+   "facing": "down",
+   "walk": {
+    "wander": "walk-gs-e"
+   }
+  },
+  {
+   "who": "cat-dead-gs-w",
+   "when": [
+    "left-for-thornwood",
+    "chapter-1",
+    "not:beaten-cat-dead-gs-w"
+   ],
+   "at": "catacombs#dead-gs-w",
+   "facing": "down",
+   "walk": {
+    "wander": "walk-gs-w"
+   }
+  },
+  {
+   "who": "cat-risen-col",
+   "when": [
+    "left-for-thornwood",
+    "chapter-1",
+    "not:beaten-cat-risen-col"
+   ],
+   "at": "catacombs#risen-col",
+   "facing": "down",
+   "walk": {
+    "wander": "walk-col"
+   }
+  },
+  {
+   "who": "cat-aco-1",
+   "when": [
+    "left-for-thornwood",
+    "chapter-1",
+    "not:beaten-cat-aco-1"
+   ],
+   "at": "catacombs#aco-1",
+   "facing": "down",
+   "walk": {
+    "wander": "walk-camp"
+   }
+  },
+  {
+   "who": "cat-aco-2",
+   "when": [
+    "left-for-thornwood",
+    "chapter-1",
+    "not:beaten-cat-aco-2"
+   ],
+   "at": "catacombs#aco-2",
+   "facing": "down",
+   "walk": {
+    "wander": "walk-camp"
+   }
+  },
+  {
+   "who": "cat-aco-3",
+   "when": [
+    "left-for-thornwood",
+    "chapter-1",
+    "not:beaten-cat-aco-3"
+   ],
+   "at": "catacombs#aco-3",
+   "facing": "down",
+   "walk": {
+    "wander": "walk-stash"
+   }
+  },
+  {
+   "who": "cat-dead-hall",
+   "when": [
+    "left-for-thornwood",
+    "chapter-1",
+    "not:beaten-cat-dead-hall"
+   ],
+   "at": "catacombs#dead-hall",
+   "facing": "down",
+   "walk": {
+    "wander": "walk-hall"
+   }
+  },
+  {
+   "who": "cat-dead-hall-2",
+   "when": [
+    "left-for-thornwood",
+    "chapter-1",
+    "not:beaten-cat-dead-hall-2"
+   ],
+   "at": "catacombs#dead-hall-2",
+   "facing": "down",
+   "walk": {
+    "wander": "walk-hall"
+   }
+  },
+  {
    "who": "brother-tobin",
    "when": [
     "left-for-thornwood",
-    "dead-laid",
+    "tobin-came-down",
     "not:tobin-at-bell"
    ],
    "at": "crypt-f2#candles",
@@ -60,7 +303,7 @@
    "who": "hale",
    "when": [
     "left-for-thornwood",
-    "dead-laid",
+    "tobin-came-down",
     "not:tobin-at-bell"
    ],
    "at": "crypt-f2#relief",
@@ -76,14 +319,56 @@
    "facing": "down"
   },
   {
+   "who": "hale",
+   "when": [
+    "left-for-thornwood",
+    "stage:the-restless-crypt:3",
+    "not:hale-lamp"
+   ],
+   "at": "thornwood#hale",
+   "facing": "down"
+  },
+  {
    "when": "left-for-thornwood",
    "who": "hale",
-   "at": "thornwood#lych-gate",
+   "at": "thornwood#hale-out",
+   "facing": "down"
+  },
+  {
+   "who": "tw-thug-seated",
+   "when": [
+    "left-for-thornwood",
+    "not:beaten-tw-bandit"
+   ],
+   "at": "thornwood#camp-thug",
    "facing": "down"
   }
  ],
  "talks": {
   "hale": [
+   {
+    "when": [
+     "left-for-thornwood",
+     "stage:hales-charm:1"
+    ],
+    "greet": [
+     "Did you see it down there? The straw sheaf, on a red thread.",
+     "I'm not going back for it. Not ever. But I'd like it back."
+    ],
+    "replies": []
+   },
+   {
+    "when": [
+     "left-for-thornwood",
+     "stage:the-restless-crypt:3",
+     "not:hale-lamp"
+    ],
+    "greet": [
+     "You found the key? In there? Then you'll want a light for the stairs.",
+     "Wait on the path. I'll come down for that. Not for much else."
+    ],
+    "replies": []
+   },
    {
     "when": [
      "left-for-thornwood",
@@ -131,8 +416,8 @@
     ],
     "mood": "worried",
     "greet": [
-     "Don't come any closer to the graves! They're up. The old ones. They're walking about.",
-     "I'm not coming down. Not till it's light properly. Not till Brother Tobin says."
+     "Don't go in there! They're up. The old ones. Look at the graves, the earth's turned over from underneath.",
+     "They're coming this way. I'm going back up the yew till it's light."
     ],
     "replies": [
      {
@@ -196,7 +481,7 @@
      "hale-lamp"
     ],
     "greet": [
-     "I'm watching the door. If anything comes up that isn't you, I'm going back up the yew."
+     "I'm staying this side of the wall. If anything comes out that isn't you, I'm off up the road."
     ]
    }
   ],
@@ -282,11 +567,17 @@
        "Rung right, it tells them they are remembered. Rung wrong... well. You've seen the graves.",
        "Backwards, from the last stroke to the first, it calls them instead of resting them. My order teaches it. I always took it for a tale to frighten novices."
       ],
+      "do": [
+       {
+        "set-flag": "asked-tobin-bell"
+       }
+      ],
       "id": "brother-tobin.the-bell",
       "once": true
      },
      {
       "say": "Why are Thornreach's dead here?",
+      "when": "asked-tobin-bell",
       "pages": [
        "That's a sermon, lad, and I've a good one. Sit, if you've the time.",
        "When Thornreach burned, the fire took the living first and left the dead for after. There were too many to bury and no one left to bury them.",
@@ -331,6 +622,39 @@
    }
   ],
   "orwyn": [
+   {
+    "when": [
+     "left-for-thornwood",
+     "stage:watch-badges:2",
+     "not:asked-badge-two",
+     "not:stage:watch-badges:3"
+    ],
+    "greet": [
+     "Two of them now. There's one more of that patrol somewhere, lad."
+    ],
+    "do": [
+     {
+      "set-flag": "asked-badge-two"
+     }
+    ]
+   },
+   {
+    "when": [
+     "left-for-thornwood",
+     "stage:watch-badges:1",
+     "not:asked-badge-one",
+     "not:stage:watch-badges:3"
+    ],
+    "greet": [
+     "A badge with a lamp on it. I wore one like that, once. Not that one. That one is far older.",
+     "The watch walked in threes, lad. Where you found one, the other two won't be far."
+    ],
+    "do": [
+     {
+      "set-flag": "asked-badge-one"
+     }
+    ]
+   },
    {
     "when": [
      "left-for-thornwood",
@@ -486,9 +810,9 @@
     "greet": [
      "Rowan! Half the village has been at my door asking after you. Is it done?",
      "Laid down again. Hesk be thanked, and Tobin, and you. Here. The village owes you, and the village pays.",
-     "A mark on the bell, you say. Show me the token, too.",
-     "No, I don't know it. Neither of them. And I've read every roll in Brindlemere twice.",
-     "The Loremistress of Highmarrow knows most things. If anyone can read that mark, it's Ilsabet Quill."
+     "He was carrying these? Let me see.",
+     "A ring of ash, and a red rag. No, I don't know either of them. And I've read every roll in Brindlemere twice.",
+     "The Loremistress of Highmarrow knows most things. If anyone knows who carries these, it's Ilsabet Quill."
     ],
     "do": [
      {
@@ -502,6 +826,551 @@
      {
       "quest": "the-restless-crypt",
       "to": "done"
+     }
+    ]
+   }
+  ],
+  "tw-risen-1": [
+   {
+    "when": [
+     "left-for-thornwood",
+     "stage:the-restless-crypt:1-4",
+     "not:beaten-tw-risen-1"
+    ],
+    "greet": [],
+    "do": [
+     {
+      "if": [
+       "not:searched-tw-risen-1"
+      ],
+      "do": [
+       {
+        "say": [
+         "It's wearing livery. Rotten through, but there's a thorn on it, and a bell."
+        ],
+        "who": "rowan",
+        "mood": "worried"
+       },
+       {
+        "set-flag": "searched-tw-risen-1"
+       }
+      ]
+     },
+     {
+      "battle": "risen",
+      "backdrop": "graveyard",
+      "win": [
+       {
+        "set-flag": "beaten-tw-risen-1"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "tw-risen-2": [
+   {
+    "when": [
+     "left-for-thornwood",
+     "stage:the-restless-crypt:1-4",
+     "not:beaten-tw-risen-2"
+    ],
+    "greet": [],
+    "do": [
+     {
+      "if": [
+       "not:searched-tw-risen-2"
+      ],
+      "do": [
+       {
+        "say": [
+         "Another. This one still has a ring on its finger bone."
+        ],
+        "who": "rowan",
+        "mood": "worried"
+       },
+       {
+        "set-flag": "searched-tw-risen-2"
+       }
+      ]
+     },
+     {
+      "battle": "risen",
+      "backdrop": "graveyard",
+      "win": [
+       {
+        "set-flag": "beaten-tw-risen-2"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "tw-risen-3": [
+   {
+    "when": [
+     "left-for-thornwood",
+     "stage:the-restless-crypt:1-4",
+     "not:beaten-tw-risen-3"
+    ],
+    "greet": [],
+    "do": [
+     {
+      "if": [
+       "not:searched-tw-risen-3"
+      ],
+      "do": [
+       {
+        "say": [
+         "A third. This one still has its boots on."
+        ],
+        "who": "rowan",
+        "mood": "worried"
+       },
+       {
+        "set-flag": "searched-tw-risen-3"
+       }
+      ]
+     },
+     {
+      "battle": "risen",
+      "backdrop": "graveyard",
+      "win": [
+       {
+        "set-flag": "beaten-tw-risen-3"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "tw-camp-thug": [
+   {
+    "when": [
+     "left-for-thornwood",
+     "beaten-tw-bandit",
+     "not:beaten-tw-camp-thug"
+    ],
+    "greet": [],
+    "do": [
+     {
+      "say": [
+       "You fool. You'll regret what you did to my friend."
+      ],
+      "who": "tw-camp-thug",
+      "mood": null
+     },
+     {
+      "battle": "thug",
+      "backdrop": "forest",
+      "win": [
+       {
+        "set-flag": "beaten-tw-camp-thug"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "tw-bandit": [
+   {
+    "when": [
+     "left-for-thornwood",
+     "not:beaten-tw-bandit",
+     "not:passed-tw-bandit"
+    ],
+    "greet": [],
+    "do": [
+     {
+      "run": "tw-bandit-toll"
+     }
+    ]
+   }
+  ],
+  "cat-dead-oss-w": [
+   {
+    "when": [
+     "left-for-thornwood",
+     "chapter-1",
+     "not:beaten-cat-dead-oss-w"
+    ],
+    "greet": [],
+    "do": [
+     {
+      "if": [
+       "not:searched-cat-dead-oss-w"
+      ],
+      "do": [
+       {
+        "say": [
+         "Bones, walking. There's Thornreach red on the rags."
+        ],
+        "who": "rowan",
+        "mood": "worried"
+       },
+       {
+        "set-flag": "searched-cat-dead-oss-w"
+       }
+      ]
+     },
+     {
+      "battle": "thornreach-dead",
+      "backdrop": "crypt",
+      "win": [
+       {
+        "set-flag": "beaten-cat-dead-oss-w"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "cat-dead-oss-e": [
+   {
+    "when": [
+     "left-for-thornwood",
+     "chapter-1",
+     "not:beaten-cat-dead-oss-e"
+    ],
+    "greet": [],
+    "do": [
+     {
+      "if": [
+       "not:searched-cat-dead-oss-e"
+      ],
+      "do": [
+       {
+        "say": [
+         "Another one. It drags its foot like it still hurts."
+        ],
+        "who": "rowan",
+        "mood": "worried"
+       },
+       {
+        "set-flag": "searched-cat-dead-oss-e"
+       }
+      ]
+     },
+     {
+      "battle": "thornreach-dead",
+      "backdrop": "crypt",
+      "win": [
+       {
+        "set-flag": "beaten-cat-dead-oss-e"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "cat-dead-gn": [
+   {
+    "when": [
+     "left-for-thornwood",
+     "chapter-1",
+     "not:beaten-cat-dead-gn"
+    ],
+    "greet": [],
+    "do": [
+     {
+      "if": [
+       "not:searched-cat-dead-gn"
+      ],
+      "do": [
+       {
+        "say": [
+         "This one still has a soldier's belt on."
+        ],
+        "who": "rowan",
+        "mood": "worried"
+       },
+       {
+        "set-flag": "searched-cat-dead-gn"
+       }
+      ]
+     },
+     {
+      "battle": "thornreach-dead",
+      "backdrop": "crypt",
+      "win": [
+       {
+        "set-flag": "beaten-cat-dead-gn"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "cat-dead-gs-e": [
+   {
+    "when": [
+     "left-for-thornwood",
+     "chapter-1",
+     "not:beaten-cat-dead-gs-e"
+    ],
+    "greet": [],
+    "do": [
+     {
+      "if": [
+       "not:searched-cat-dead-gs-e"
+      ],
+      "do": [
+       {
+        "say": [
+         "Its jaw keeps moving. Nothing comes out."
+        ],
+        "who": "rowan",
+        "mood": "worried"
+       },
+       {
+        "set-flag": "searched-cat-dead-gs-e"
+       }
+      ]
+     },
+     {
+      "battle": "thornreach-dead",
+      "backdrop": "crypt",
+      "win": [
+       {
+        "set-flag": "beaten-cat-dead-gs-e"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "cat-dead-gs-w": [
+   {
+    "when": [
+     "left-for-thornwood",
+     "chapter-1",
+     "not:beaten-cat-dead-gs-w"
+    ],
+    "greet": [],
+    "do": [
+     {
+      "if": [
+       "not:searched-cat-dead-gs-w"
+      ],
+      "do": [
+       {
+        "say": [
+         "They don't stop, do they."
+        ],
+        "who": "rowan",
+        "mood": "worried"
+       },
+       {
+        "set-flag": "searched-cat-dead-gs-w"
+       }
+      ]
+     },
+     {
+      "battle": "thornreach-dead",
+      "backdrop": "crypt",
+      "win": [
+       {
+        "set-flag": "beaten-cat-dead-gs-w"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "cat-risen-col": [
+   {
+    "when": [
+     "left-for-thornwood",
+     "chapter-1",
+     "not:beaten-cat-risen-col"
+    ],
+    "greet": [],
+    "do": [
+     {
+      "if": [
+       "not:searched-cat-risen-col"
+      ],
+      "do": [
+       {
+        "say": [
+         "A Risen, down here too. It smells of wet earth."
+        ],
+        "who": "rowan",
+        "mood": "worried"
+       },
+       {
+        "set-flag": "searched-cat-risen-col"
+       }
+      ]
+     },
+     {
+      "battle": "risen",
+      "backdrop": "crypt",
+      "win": [
+       {
+        "set-flag": "beaten-cat-risen-col"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "cat-aco-1": [
+   {
+    "when": [
+     "left-for-thornwood",
+     "chapter-1",
+     "not:beaten-cat-aco-1"
+    ],
+    "greet": [],
+    "do": [
+     {
+      "say": [
+       "You've no business down here, boy. The Choir is singing."
+      ],
+      "who": "cat-aco-1",
+      "mood": null
+     },
+     {
+      "battle": "choir-acolyte",
+      "backdrop": "crypt",
+      "win": [
+       {
+        "set-flag": "beaten-cat-aco-1"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "cat-aco-2": [
+   {
+    "when": [
+     "left-for-thornwood",
+     "chapter-1",
+     "not:beaten-cat-aco-2"
+    ],
+    "greet": [],
+    "do": [
+     {
+      "say": [
+       "He hears every step you take. So do we."
+      ],
+      "who": "cat-aco-2",
+      "mood": null
+     },
+     {
+      "battle": "choir-acolyte",
+      "backdrop": "crypt",
+      "win": [
+       {
+        "set-flag": "beaten-cat-aco-2"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "cat-aco-3": [
+   {
+    "when": [
+     "left-for-thornwood",
+     "chapter-1",
+     "not:beaten-cat-aco-3"
+    ],
+    "greet": [],
+    "do": [
+     {
+      "say": [
+       "Get away from our things!"
+      ],
+      "who": "cat-aco-3",
+      "mood": null
+     },
+     {
+      "battle": "choir-acolyte",
+      "backdrop": "crypt",
+      "win": [
+       {
+        "set-flag": "beaten-cat-aco-3"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "cat-dead-hall": [
+   {
+    "when": [
+     "left-for-thornwood",
+     "chapter-1",
+     "not:beaten-cat-dead-hall"
+    ],
+    "greet": [],
+    "do": [
+     {
+      "if": [
+       "not:searched-cat-dead-hall"
+      ],
+      "do": [
+       {
+        "say": [
+         "One more, right by the door. Like it's keeping watch."
+        ],
+        "who": "rowan",
+        "mood": "worried"
+       },
+       {
+        "set-flag": "searched-cat-dead-hall"
+       }
+      ]
+     },
+     {
+      "battle": "thornreach-dead",
+      "backdrop": "crypt",
+      "win": [
+       {
+        "set-flag": "beaten-cat-dead-hall"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "cat-dead-hall-2": [
+   {
+    "when": [
+     "left-for-thornwood",
+     "chapter-1",
+     "not:beaten-cat-dead-hall-2"
+    ],
+    "greet": [],
+    "do": [
+     {
+      "if": [
+       "not:searched-cat-dead-hall-2"
+      ],
+      "do": [
+       {
+        "say": [
+         "Two of them. Whatever's in there, they're guarding it."
+        ],
+        "who": "rowan",
+        "mood": "worried"
+       },
+       {
+        "set-flag": "searched-cat-dead-hall-2"
+       }
+      ]
+     },
+     {
+      "battle": "thornreach-dead",
+      "backdrop": "crypt",
+      "win": [
+       {
+        "set-flag": "beaten-cat-dead-hall-2"
+       }
+      ]
      }
     ]
    }
@@ -550,13 +1419,6 @@
          "mood": "calm"
         },
         {
-         "say": [
-          "A copper token stamped with a ring of ash, like the one poured on the floor in the vaults. And a rag dyed red, knotted like a band."
-         ],
-         "who": "rowan",
-         "mood": "worried"
-        },
-        {
          "give": [
           "ash-ring-token",
           "red-rag"
@@ -564,16 +1426,39 @@
          "gold": 20
         },
         {
+         "vista": "ash-ring-token",
          "say": [
-          "It stopped, and I came down as fast as an old man with one arm can. Hesk be thanked. And you, Rowan.",
-          "Look at this. On the lip of the bell. A founder's mark. I've rung this bell forty years and never once looked under it."
+          "A copper token with a ring of ash. Same as on Pella's crate. And a red rag, tied like a band."
+         ],
+         "who": "rowan",
+         "mood": "worried"
+        },
+        {
+         "fade": "out"
+        },
+        {
+         "set-flag": "tobin-came-down"
+        },
+        {
+         "fade": "in"
+        },
+        {
+         "say": [
+          "It stopped, and I came down as fast as an old man with one arm can. Hesk be thanked. And you, Rowan."
          ],
          "who": "brother-tobin",
          "mood": "happy"
         },
         {
          "say": [
-          "I can't read it. It's no letter I know. Maren might, or someone with more books than sense.",
+          "He had this in his fist when he fell. A ring of ash, on Hesk's own ground.",
+          "I don't know it, and I don't like it. Maren might, or someone with more books than sense."
+         ],
+         "who": "brother-tobin",
+         "mood": "worried"
+        },
+        {
+         "say": [
           "I'll ring it right on the Night of Ash, gently, the way it's meant. Go home, lad. Tell Maren the dead are sleeping."
          ],
          "who": "brother-tobin",
@@ -588,10 +1473,6 @@
         },
         {
          "set-flag": "tobin-at-bell"
-        },
-        {
-         "note": "Brother Tobin found a founder's mark on the bell's lip. He can't read it. Elder Maren might.",
-         "quest": "the-restless-crypt"
         }
        ]
       }
@@ -602,7 +1483,7 @@
   {
    "id": "crypt-key",
    "at": "thornwood#key",
-   "sprite": "ui:key",
+   "sprite": "ui:crypt-key",
    "show": [
     "left-for-thornwood",
     "stage:the-restless-crypt:2-2",
@@ -658,10 +1539,6 @@
       {
        "quest": "hales-charm",
        "to": "advance"
-      },
-      {
-       "note": "I found Hale's charm in the Knight's Hall.",
-       "quest": "hales-charm"
       }
      ]
     }
@@ -694,10 +1571,6 @@
       {
        "quest": "watch-badges",
        "to": "advance"
-      },
-      {
-       "note": "I found a watch badge in the north galleries.",
-       "quest": "watch-badges"
       },
       {
        "if": "stage:watch-badges:3",
@@ -744,10 +1617,6 @@
        "to": "advance"
       },
       {
-       "note": "I found a watch badge in the flooded hall.",
-       "quest": "watch-badges"
-      },
-      {
        "if": "stage:watch-badges:3",
        "do": [
         {
@@ -790,10 +1659,6 @@
       {
        "quest": "watch-badges",
        "to": "advance"
-      },
-      {
-       "note": "I found a watch badge under the fallen stones.",
-       "quest": "watch-badges"
       },
       {
        "if": "stage:watch-badges:3",
@@ -899,100 +1764,6 @@
       },
       {
        "heal": "full"
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "id": "tw-risen-1",
-   "at": "thornwood#risen-1",
-   "sprite": "foes:risen",
-   "show": [
-    "left-for-thornwood",
-    "stage:the-restless-crypt:1-4",
-    "not:beaten-tw-risen-1"
-   ],
-   "says": [
-    {
-     "when": [
-      "left-for-thornwood",
-      "stage:the-restless-crypt:1-4",
-      "not:beaten-tw-risen-1"
-     ],
-     "do": [
-      {
-       "if": [
-        "not:searched-tw-risen-1"
-       ],
-       "do": [
-        {
-         "say": [
-          "It's wearing livery. Rotten through, but there's a thorn on it, and a bell."
-         ],
-         "who": "rowan",
-         "mood": "worried"
-        },
-        {
-         "set-flag": "searched-tw-risen-1"
-        }
-       ]
-      },
-      {
-       "battle": "risen",
-       "backdrop": "graveyard",
-       "win": [
-        {
-         "set-flag": "beaten-tw-risen-1"
-        }
-       ]
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "id": "tw-risen-2",
-   "at": "thornwood#risen-2",
-   "sprite": "foes:risen",
-   "show": [
-    "left-for-thornwood",
-    "stage:the-restless-crypt:1-4",
-    "not:beaten-tw-risen-2"
-   ],
-   "says": [
-    {
-     "when": [
-      "left-for-thornwood",
-      "stage:the-restless-crypt:1-4",
-      "not:beaten-tw-risen-2"
-     ],
-     "do": [
-      {
-       "if": [
-        "not:searched-tw-risen-2"
-       ],
-       "do": [
-        {
-         "say": [
-          "Another. This one still has a ring on its finger bone."
-         ],
-         "who": "rowan",
-         "mood": "worried"
-        },
-        {
-         "set-flag": "searched-tw-risen-2"
-        }
-       ]
-      },
-      {
-       "battle": "risen",
-       "backdrop": "graveyard",
-       "win": [
-        {
-         "set-flag": "beaten-tw-risen-2"
-        }
-       ]
       }
      ]
     }
@@ -1162,41 +1933,6 @@
    ]
   },
   {
-   "id": "cat-shrine",
-   "at": "catacombs#shrine",
-   "show": "left-for-thornwood",
-   "says": [
-    {
-     "when": [
-      "left-for-thornwood",
-      "chapter-1"
-     ],
-     "do": [
-      {
-       "if": [
-        "not:searched-cat-shrine"
-       ],
-       "do": [
-        {
-         "say": [
-          "A wheat sheaf, carved in stone. Mother Hesk's. It's warmer here."
-         ],
-         "who": "rowan",
-         "mood": "calm"
-        },
-        {
-         "set-flag": "searched-cat-shrine"
-        }
-       ]
-      },
-      {
-       "heal": "full"
-      }
-     ]
-    }
-   ]
-  },
-  {
    "id": "cat-stash",
    "at": "catacombs#stash",
    "show": "left-for-thornwood",
@@ -1217,7 +1953,8 @@
       },
       {
        "give": [
-        "healing-draught"
+        "healing-draught",
+        "votive-candle"
        ],
        "gold": 15
       },
@@ -1383,6 +2120,446 @@
    ]
   },
   {
+   "id": "cat-bones-entry",
+   "at": "catacombs#bones-entry",
+   "show": "left-for-thornwood",
+   "says": [
+    {
+     "when": [
+      "left-for-thornwood",
+      "chapter-1",
+      "not:found-cat-bones-entry"
+     ],
+     "do": [
+      {
+       "say": [
+        "Something shines in the bone pile. Old coins. Nobody's coming back for them."
+       ],
+       "who": "rowan",
+       "mood": "calm"
+      },
+      {
+       "give": [],
+       "gold": 10
+      },
+      {
+       "set-flag": "found-cat-bones-entry"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cat-bones-ossuary",
+   "at": "catacombs#bones-ossuary",
+   "show": "left-for-thornwood",
+   "says": [
+    {
+     "when": [
+      "left-for-thornwood",
+      "chapter-1",
+      "not:found-cat-bones-ossuary"
+     ],
+     "do": [
+      {
+       "say": [
+        "A rats' nest in the skulls. There's money in it, all chewed round the edges."
+       ],
+       "who": "rowan",
+       "mood": "calm"
+      },
+      {
+       "give": [],
+       "gold": 10
+      },
+      {
+       "set-flag": "found-cat-bones-ossuary"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cat-shaft",
+   "at": "catacombs#shaft",
+   "show": "left-for-thornwood",
+   "says": [
+    {
+     "when": [
+      "left-for-thornwood",
+      "chapter-1",
+      "has:rope-hempen-50-feet"
+     ],
+     "do": [
+      {
+       "choice": [
+        {
+         "say": "Yes",
+         "do": [
+          {
+           "fade": "out"
+          },
+          {
+           "travel": "sunken-room#foot",
+           "facing": "down"
+          },
+          {
+           "fade": "in"
+          }
+         ]
+        },
+        {
+         "say": "No"
+        }
+       ],
+       "ask": "Tie the rope and climb down?",
+       "who": "rowan",
+       "mood": "calm"
+      }
+     ]
+    },
+    {
+     "when": [
+      "left-for-thornwood",
+      "chapter-1"
+     ],
+     "do": [
+      {
+       "say": [
+        "Too far down to jump. Something shines at the bottom."
+       ],
+       "who": "rowan",
+       "mood": "calm"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cat-alcove-flooded",
+   "at": "catacombs#alcove-flooded",
+   "show": "left-for-thornwood",
+   "says": [
+    {
+     "when": [
+      "left-for-thornwood",
+      "chapter-1",
+      "not:found-cat-alcove-flooded",
+      "has:lantern-hooded"
+     ],
+     "do": [
+      {
+       "choice": [
+        {
+         "say": "Yes",
+         "do": [
+          {
+           "say": [
+            "A dry shelf above the water. Someone hid a purse up here."
+           ],
+           "who": "rowan",
+           "mood": "calm"
+          },
+          {
+           "give": [],
+           "gold": 12
+          },
+          {
+           "set-flag": "found-cat-alcove-flooded"
+          }
+         ]
+        },
+        {
+         "say": "No"
+        }
+       ],
+       "ask": "Hold the lantern up to it?",
+       "who": "rowan",
+       "mood": "calm"
+      }
+     ]
+    },
+    {
+     "when": [
+      "left-for-thornwood",
+      "chapter-1",
+      "not:found-cat-alcove-flooded",
+      "has:torch"
+     ],
+     "do": [
+      {
+       "choice": [
+        {
+         "say": "Yes",
+         "do": [
+          {
+           "take": [
+            "torch"
+           ]
+          },
+          {
+           "say": [
+            "A dry shelf above the water. Someone hid a purse up here."
+           ],
+           "who": "rowan",
+           "mood": "calm"
+          },
+          {
+           "give": [],
+           "gold": 12
+          },
+          {
+           "set-flag": "found-cat-alcove-flooded"
+          }
+         ]
+        },
+        {
+         "say": "No"
+        }
+       ],
+       "ask": "Light a torch?",
+       "who": "rowan",
+       "mood": "calm"
+      }
+     ]
+    },
+    {
+     "when": [
+      "left-for-thornwood",
+      "chapter-1",
+      "not:found-cat-alcove-flooded"
+     ],
+     "do": [
+      {
+       "say": [
+        "Black as pitch in there. The lamp doesn't reach."
+       ],
+       "who": "rowan",
+       "mood": "calm"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cat-alcove-vaults",
+   "at": "catacombs#alcove-vaults",
+   "show": "left-for-thornwood",
+   "says": [
+    {
+     "when": [
+      "left-for-thornwood",
+      "chapter-1",
+      "not:found-cat-alcove-vaults",
+      "has:lantern-hooded"
+     ],
+     "do": [
+      {
+       "choice": [
+        {
+         "say": "Yes",
+         "do": [
+          {
+           "say": [
+            "Old wine jars, and a potion behind them. Still sealed."
+           ],
+           "who": "rowan",
+           "mood": "calm"
+          },
+          {
+           "give": [
+            "potion-of-healing"
+           ]
+          },
+          {
+           "set-flag": "found-cat-alcove-vaults"
+          }
+         ]
+        },
+        {
+         "say": "No"
+        }
+       ],
+       "ask": "Shine the lantern in?",
+       "who": "rowan",
+       "mood": "calm"
+      }
+     ]
+    },
+    {
+     "when": [
+      "left-for-thornwood",
+      "chapter-1",
+      "not:found-cat-alcove-vaults",
+      "has:torch"
+     ],
+     "do": [
+      {
+       "choice": [
+        {
+         "say": "Yes",
+         "do": [
+          {
+           "take": [
+            "torch"
+           ]
+          },
+          {
+           "say": [
+            "Old wine jars, and a potion behind them. Still sealed."
+           ],
+           "who": "rowan",
+           "mood": "calm"
+          },
+          {
+           "give": [
+            "potion-of-healing"
+           ]
+          },
+          {
+           "set-flag": "found-cat-alcove-vaults"
+          }
+         ]
+        },
+        {
+         "say": "No"
+        }
+       ],
+       "ask": "Light a torch and look in?",
+       "who": "rowan",
+       "mood": "calm"
+      }
+     ]
+    },
+    {
+     "when": [
+      "left-for-thornwood",
+      "chapter-1",
+      "not:found-cat-alcove-vaults"
+     ],
+     "do": [
+      {
+       "say": [
+        "This one goes back further than the others. I can't see the end."
+       ],
+       "who": "rowan",
+       "mood": "calm"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cat-alcove-ossuary",
+   "at": "catacombs#alcove-ossuary",
+   "show": "left-for-thornwood",
+   "says": [
+    {
+     "when": [
+      "left-for-thornwood",
+      "chapter-1",
+      "not:found-cat-alcove-ossuary",
+      "has:lantern-hooded"
+     ],
+     "do": [
+      {
+       "choice": [
+        {
+         "say": "Yes",
+         "do": [
+          {
+           "say": [
+            "Someone's hiding place. A purse, and a good candle nobody lit."
+           ],
+           "who": "rowan",
+           "mood": "calm"
+          },
+          {
+           "give": [
+            "votive-candle"
+           ],
+           "gold": 15
+          },
+          {
+           "set-flag": "found-cat-alcove-ossuary"
+          }
+         ]
+        },
+        {
+         "say": "No"
+        }
+       ],
+       "ask": "Hold the lantern to the gap?",
+       "who": "rowan",
+       "mood": "calm"
+      }
+     ]
+    },
+    {
+     "when": [
+      "left-for-thornwood",
+      "chapter-1",
+      "not:found-cat-alcove-ossuary",
+      "has:torch"
+     ],
+     "do": [
+      {
+       "choice": [
+        {
+         "say": "Yes",
+         "do": [
+          {
+           "take": [
+            "torch"
+           ]
+          },
+          {
+           "say": [
+            "Someone's hiding place. A purse, and a good candle nobody lit."
+           ],
+           "who": "rowan",
+           "mood": "calm"
+          },
+          {
+           "give": [
+            "votive-candle"
+           ],
+           "gold": 15
+          },
+          {
+           "set-flag": "found-cat-alcove-ossuary"
+          }
+         ]
+        },
+        {
+         "say": "No"
+        }
+       ],
+       "ask": "Light a torch and reach in?",
+       "who": "rowan",
+       "mood": "calm"
+      }
+     ]
+    },
+    {
+     "when": [
+      "left-for-thornwood",
+      "chapter-1",
+      "not:found-cat-alcove-ossuary"
+     ],
+     "do": [
+      {
+       "say": [
+        "A gap in the bones. Nothing but dark behind it."
+       ],
+       "who": "rowan",
+       "mood": "calm"
+      }
+     ]
+    }
+   ]
+  },
+  {
    "id": "bell-dead-1",
    "at": "crypt-f2#dead-1",
    "sprite": "foes:kneeling-dead",
@@ -1447,6 +2624,125 @@
     "stage:the-restless-crypt:4"
    ],
    "says": []
+  },
+  {
+   "id": "sunk-coffin",
+   "at": "sunken-room#coffin",
+   "show": "left-for-thornwood",
+   "says": [
+    {
+     "when": [
+      "left-for-thornwood",
+      "chapter-1",
+      "not:found-sunk-coffin"
+     ],
+     "do": [
+      {
+       "say": [
+        "Thornreach coins, gone black. Somebody was buried with their fare."
+       ],
+       "who": "rowan",
+       "mood": "calm"
+      },
+      {
+       "give": [
+        "thornreach-penny"
+       ],
+       "gold": 20
+      },
+      {
+       "set-flag": "found-sunk-coffin"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "lodge-shelf",
+   "at": "tobin-lodge#shelf",
+   "show": "left-for-thornwood",
+   "says": [
+    {
+     "when": "left-for-thornwood",
+     "do": [
+      {
+       "open": "book",
+       "with": {
+        "shelf": [
+         "book-rites-of-the-night-of-ash"
+        ]
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cat-shrine",
+   "at": "catacombs#shrine",
+   "show": "left-for-thornwood",
+   "says": [
+    {
+     "when": [
+      "left-for-thornwood",
+      "shrine-lit"
+     ],
+     "do": [
+      {
+       "say": [
+        "My candle, still burning under the wheat sheaf."
+       ],
+       "who": "rowan",
+       "mood": "calm"
+      }
+     ]
+    },
+    {
+     "when": [
+      "left-for-thornwood",
+      "has:votive-candle"
+     ],
+     "do": [
+      {
+       "say": [
+        "I set the candle in Mother Hesk's cup and light it.",
+        "It's warmer here. My legs stop shaking."
+       ],
+       "who": "rowan",
+       "mood": "calm"
+      },
+      {
+       "take": [
+        "votive-candle"
+       ]
+      },
+      {
+       "heal": "full",
+       "magic": true
+      },
+      {
+       "give": [],
+       "xp": 50
+      },
+      {
+       "set-flag": "shrine-lit"
+      }
+     ]
+    },
+    {
+     "when": "left-for-thornwood",
+     "do": [
+      {
+       "say": [
+        "A wheat sheaf, carved in stone. Mother Hesk's.",
+        "There's a little stone cup in front of it, black with old smoke. Nothing in it now."
+       ],
+       "who": "rowan",
+       "mood": "calm"
+      }
+     ]
+    }
+   ]
   },
   {
    "id": "tw-pond",
@@ -1553,26 +2849,8 @@
      "do": [
       {
        "say": [
-        "The graveyard ledger, open at today. \"Night of the bell. Seven up. Arm bitten.\" Brother Tobin keeps very short records."
-       ],
-       "who": "rowan",
-       "mood": "calm"
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "id": "lodge-shelf",
-   "at": "tobin-lodge#shelf",
-   "show": "left-for-thornwood",
-   "says": [
-    {
-     "when": "left-for-thornwood",
-     "do": [
-      {
-       "say": [
-        "Jars of salt, jars of herbs, and three books on Mother Hesk, all falling apart from use."
+        "The graveyard ledger, open at today. \"Night of the bell. Seven up. Arm bitten.\" Brother Tobin keeps very short records.",
+        "I turned back a few years. Mum's in here too. \"Elin, of Brindlemere. A fever.\""
        ],
        "who": "rowan",
        "mood": "calm"
@@ -1606,14 +2884,37 @@
    "show": "left-for-thornwood",
    "says": [
     {
+     "when": [
+      "left-for-thornwood",
+      "asked-knight"
+     ],
+     "do": [
+      {
+       "vista": "knight-tomb",
+       "say": [
+        "She has a braid, like Pella's carving. And a broken sword in her hands."
+       ],
+       "who": "rowan",
+       "mood": "calm"
+      },
+      {
+       "fade": "in"
+      }
+     ]
+    },
+    {
      "when": "left-for-thornwood",
      "do": [
       {
+       "vista": "knight-tomb",
        "say": [
         "A stone knight on her tomb. Someone has set real iron in her hands, a broken blade."
        ],
        "who": "rowan",
        "mood": "calm"
+      },
+      {
+       "fade": "in"
       }
      ]
     }
@@ -1951,11 +3252,15 @@
      "when": "left-for-thornwood",
      "do": [
       {
+       "vista": "thornreach-bell",
        "say": [
         "Thornreach's bell, green with age. Up close it hums, even now it's still."
        ],
        "who": "rowan",
        "mood": "calm"
+      },
+      {
+       "fade": "in"
       }
      ]
     }
@@ -2122,11 +3427,15 @@
      "when": "left-for-thornwood",
      "do": [
       {
+       "vista": "chapel-window",
        "say": [
-        "Three tall windows, and not a scrap of glass left in any of them. The dawn must pour straight in."
+        "Half the glass is gone. The wheat sheaf is still there."
        ],
        "who": "rowan",
        "mood": "calm"
+      },
+      {
+       "fade": "in"
       }
      ]
     }
@@ -2180,7 +3489,7 @@
      "do": [
       {
        "say": [
-        "Cold ash, and a kettle nobody has filled today."
+        "A small hearth, swept clean. The kettle hangs ready on its hook."
        ],
        "who": "rowan",
        "mood": "calm"
@@ -2199,7 +3508,7 @@
      "do": [
       {
        "say": [
-        "Hale's coat, patched at both elbows. He ran without it."
+        "A work coat on the peg, patched at both elbows, and a cap beside it."
        ],
        "who": "rowan",
        "mood": "calm"
@@ -2218,7 +3527,7 @@
      "do": [
       {
        "say": [
-        "A bowl of porridge gone hard, and half a loaf. He never finished his supper."
+        "One bowl, one spoon, one cup. Somebody lives here on his own."
        ],
        "who": "rowan",
        "mood": "calm"
@@ -2237,7 +3546,7 @@
      "do": [
       {
        "say": [
-        "A straw bed and one thin blanket, a stone's throw from the graves. He's braver than he looks."
+        "A straw bed, made up neat, a stone's throw from the graves."
        ],
        "who": "rowan",
        "mood": "calm"
@@ -2266,7 +3575,128 @@
    ]
   }
  ],
- "scenes": {},
+ "scenes": {
+  "tw-bandit-toll": [
+   {
+    "say": [
+     "Bridge toll, lad. Half your purse."
+    ],
+    "who": "tw-bandit",
+    "mood": "calm"
+   },
+   {
+    "choice": [
+     {
+      "say": "Here. Take it.",
+      "do": [
+       {
+        "take": [],
+        "gold": "half"
+       },
+       {
+        "say": [
+         "Smart lad. Off you go."
+        ],
+        "who": "tw-bandit",
+        "mood": "happy"
+       },
+       {
+        "set-flag": "passed-tw-bandit"
+       }
+      ]
+     },
+     {
+      "say": "Half? I'm poorer than you.",
+      "do": [
+       {
+        "check": "cha",
+        "pass": [
+         {
+          "at": 20,
+          "do": [
+           {
+            "say": [
+             "I like you, lad. Here. You need this more than me."
+            ],
+            "who": "tw-bandit",
+            "mood": "happy"
+           },
+           {
+            "give": [
+             "potion-of-healing"
+            ]
+           },
+           {
+            "set-flag": "passed-tw-bandit"
+           }
+          ]
+         },
+         {
+          "at": 15,
+          "do": [
+           {
+            "say": [
+             "Ha! Go on, then. Before I change my mind."
+            ],
+            "who": "tw-bandit",
+            "mood": "happy"
+           },
+           {
+            "set-flag": "passed-tw-bandit"
+           }
+          ]
+         }
+        ],
+        "fail": [
+         {
+          "say": [
+           "Now you've made me cross."
+          ],
+          "who": "tw-bandit",
+          "mood": "angry"
+         },
+         {
+          "battle": "bandit",
+          "backdrop": "forest",
+          "defeat": "robbed",
+          "win": [
+           {
+            "set-flag": "beaten-tw-bandit"
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "say": "No.",
+      "do": [
+       {
+        "say": [
+         "Wrong answer."
+        ],
+        "who": "tw-bandit",
+        "mood": "angry"
+       },
+       {
+        "battle": "bandit",
+        "backdrop": "forest",
+        "defeat": "robbed",
+        "win": [
+         {
+          "set-flag": "beaten-tw-bandit"
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "who": "tw-bandit",
+    "mood": "calm"
+   }
+  ]
+ },
  "triggers": [
   {
    "id": "ch1-thornwood",
@@ -2279,7 +3709,7 @@
    "once": true,
    "do": [
     {
-     "fade": "in"
+     "cover": "ch1"
     },
     {
      "say": [
@@ -2291,31 +3721,25 @@
    ]
   },
   {
-   "id": "ch1-lych-gate",
+   "id": "approach-hale",
    "on": "reach",
    "map": "thornwood",
    "near": "lych-gate",
-   "within": 2,
+   "within": 0,
    "when": [
     "left-for-thornwood",
-    "chapter-1"
+    "stage:the-restless-crypt:1-2"
    ],
    "once": true,
-   "do": [
-    {
-     "say": [
-      "The lych-gate's roof has half fallen in. And the graves past it... the earth's been turned. From underneath."
-     ],
-     "who": "rowan",
-     "mood": "worried"
-    }
-   ]
+   "approach": "hale",
+   "then": "thornwood#hale",
+   "do": []
   },
   {
    "id": "ch1-hale-lamp",
    "on": "reach",
    "map": "thornwood",
-   "near": "lych-gate",
+   "near": "hale-out",
    "within": 3,
    "when": [
     "left-for-thornwood",
@@ -2325,8 +3749,12 @@
    "once": true,
    "do": [
     {
+     "move": "hale",
+     "to": "thornwood#hale-out"
+    },
+    {
      "say": [
-      "You got it back! And you put two of them down. I saw from up there.",
+      "You got it back! I saw from up there.",
       "Here. It's dark under the ground, darker than you'd think. Take my lamp. I'll keep the lodge fire going for when you're back."
      ],
      "who": "hale",
@@ -2490,6 +3918,298 @@
      "mood": "angry"
     }
    ]
+  },
+  {
+   "id": "ch1-hale-lamp-back",
+   "on": "reach",
+   "map": "thornwood",
+   "near": "crypt-step",
+   "within": 1,
+   "when": [
+    "left-for-thornwood",
+    "tobin-at-bell",
+    "has:hales-lamp"
+   ],
+   "once": true,
+   "approach": "hale",
+   "then": "thornwood#hale-out",
+   "do": [
+    {
+     "say": [
+      "Can I have my lamp? The lodge is dark without it."
+     ],
+     "who": "hale",
+     "mood": "calm"
+    },
+    {
+     "take": [
+      "hales-lamp"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tw-risen-1-sees",
+   "on": "reach",
+   "map": "thornwood",
+   "near": "risen-1",
+   "within": 3,
+   "when": [
+    "left-for-thornwood",
+    "stage:the-restless-crypt:1-4",
+    "not:beaten-tw-risen-1"
+   ],
+   "once": true,
+   "approach": "tw-risen-1",
+   "do": []
+  },
+  {
+   "id": "tw-risen-2-sees",
+   "on": "reach",
+   "map": "thornwood",
+   "near": "risen-2",
+   "within": 3,
+   "when": [
+    "left-for-thornwood",
+    "stage:the-restless-crypt:1-4",
+    "not:beaten-tw-risen-2"
+   ],
+   "once": true,
+   "approach": "tw-risen-2",
+   "do": []
+  },
+  {
+   "id": "tw-risen-3-sees",
+   "on": "reach",
+   "map": "thornwood",
+   "near": "risen-3",
+   "within": 3,
+   "when": [
+    "left-for-thornwood",
+    "stage:the-restless-crypt:1-4",
+    "not:beaten-tw-risen-3"
+   ],
+   "once": true,
+   "approach": "tw-risen-3",
+   "do": []
+  },
+  {
+   "id": "tw-camp-thug-sees",
+   "on": "reach",
+   "map": "thornwood",
+   "near": "bandit",
+   "within": 3,
+   "when": [
+    "left-for-thornwood",
+    "beaten-tw-bandit",
+    "not:beaten-tw-camp-thug"
+   ],
+   "once": true,
+   "approach": "tw-camp-thug",
+   "do": []
+  },
+  {
+   "id": "tw-bandit-sees",
+   "on": "reach",
+   "map": "thornwood",
+   "near": "bandit",
+   "within": 6,
+   "when": [
+    "left-for-thornwood",
+    "not:beaten-tw-bandit",
+    "not:passed-tw-bandit"
+   ],
+   "once": true,
+   "approach": "tw-bandit",
+   "do": []
+  },
+  {
+   "id": "cat-dead-oss-w-sees",
+   "on": "reach",
+   "map": "catacombs",
+   "near": "dead-oss-w",
+   "within": 3,
+   "when": [
+    "left-for-thornwood",
+    "chapter-1",
+    "not:beaten-cat-dead-oss-w"
+   ],
+   "once": true,
+   "approach": "cat-dead-oss-w",
+   "do": []
+  },
+  {
+   "id": "cat-dead-oss-e-sees",
+   "on": "reach",
+   "map": "catacombs",
+   "near": "dead-oss-e",
+   "within": 3,
+   "when": [
+    "left-for-thornwood",
+    "chapter-1",
+    "not:beaten-cat-dead-oss-e"
+   ],
+   "once": true,
+   "approach": "cat-dead-oss-e",
+   "do": []
+  },
+  {
+   "id": "cat-dead-gn-sees",
+   "on": "reach",
+   "map": "catacombs",
+   "near": "dead-gn",
+   "within": 3,
+   "when": [
+    "left-for-thornwood",
+    "chapter-1",
+    "not:beaten-cat-dead-gn"
+   ],
+   "once": true,
+   "approach": "cat-dead-gn",
+   "do": []
+  },
+  {
+   "id": "cat-dead-gs-e-sees",
+   "on": "reach",
+   "map": "catacombs",
+   "near": "dead-gs-e",
+   "within": 3,
+   "when": [
+    "left-for-thornwood",
+    "chapter-1",
+    "not:beaten-cat-dead-gs-e"
+   ],
+   "once": true,
+   "approach": "cat-dead-gs-e",
+   "do": []
+  },
+  {
+   "id": "cat-dead-gs-w-sees",
+   "on": "reach",
+   "map": "catacombs",
+   "near": "dead-gs-w",
+   "within": 3,
+   "when": [
+    "left-for-thornwood",
+    "chapter-1",
+    "not:beaten-cat-dead-gs-w"
+   ],
+   "once": true,
+   "approach": "cat-dead-gs-w",
+   "do": []
+  },
+  {
+   "id": "cat-risen-col-sees",
+   "on": "reach",
+   "map": "catacombs",
+   "near": "risen-col",
+   "within": 3,
+   "when": [
+    "left-for-thornwood",
+    "chapter-1",
+    "not:beaten-cat-risen-col"
+   ],
+   "once": true,
+   "approach": "cat-risen-col",
+   "do": []
+  },
+  {
+   "id": "cat-aco-1-sees",
+   "on": "reach",
+   "map": "catacombs",
+   "near": "aco-1",
+   "within": 3,
+   "when": [
+    "left-for-thornwood",
+    "chapter-1",
+    "not:beaten-cat-aco-1"
+   ],
+   "once": true,
+   "approach": "cat-aco-1",
+   "do": []
+  },
+  {
+   "id": "cat-aco-2-sees",
+   "on": "reach",
+   "map": "catacombs",
+   "near": "aco-2",
+   "within": 3,
+   "when": [
+    "left-for-thornwood",
+    "chapter-1",
+    "not:beaten-cat-aco-2"
+   ],
+   "once": true,
+   "approach": "cat-aco-2",
+   "do": []
+  },
+  {
+   "id": "cat-aco-3-sees",
+   "on": "reach",
+   "map": "catacombs",
+   "near": "aco-3",
+   "within": 3,
+   "when": [
+    "left-for-thornwood",
+    "chapter-1",
+    "not:beaten-cat-aco-3"
+   ],
+   "once": true,
+   "approach": "cat-aco-3",
+   "do": []
+  },
+  {
+   "id": "cat-dead-hall-sees",
+   "on": "reach",
+   "map": "catacombs",
+   "near": "dead-hall",
+   "within": 3,
+   "when": [
+    "left-for-thornwood",
+    "chapter-1",
+    "not:beaten-cat-dead-hall"
+   ],
+   "once": true,
+   "approach": "cat-dead-hall",
+   "do": []
+  },
+  {
+   "id": "cat-dead-hall-2-sees",
+   "on": "reach",
+   "map": "catacombs",
+   "near": "dead-hall-2",
+   "within": 3,
+   "when": [
+    "left-for-thornwood",
+    "chapter-1",
+    "not:beaten-cat-dead-hall-2"
+   ],
+   "once": true,
+   "approach": "cat-dead-hall-2",
+   "do": []
+  },
+  {
+   "id": "sunk-enter",
+   "on": "enter",
+   "map": "sunken-room",
+   "from": "catacombs",
+   "when": [
+    "left-for-thornwood",
+    "chapter-1"
+   ],
+   "once": true,
+   "do": [
+    {
+     "fade": "in"
+    },
+    {
+     "say": [
+      "Graves under the graves. Nobody's been down here in a long time."
+     ],
+     "who": "rowan",
+     "mood": "calm"
+    }
+   ]
   }
  ],
  "quests": {
@@ -2513,7 +4233,16 @@
     "done:the-restless-crypt"
    ],
    "quest": "the-restless-crypt",
-   "text": "The dead of Thornwood sleep again. The bell carries a founder's mark nobody here can read. Elder Maren says the Loremistress of Highmarrow, Ilsabet Quill, knows most things."
+   "text": "The dead of Thornwood sleep again. Nobody here knows the ash-ring token or the red rag. Elder Maren says the Loremistress of Highmarrow, Ilsabet Quill, knows most things."
+  },
+  {
+   "when": [
+    "left-for-thornwood",
+    "stage:the-restless-crypt:5",
+    "tobin-at-bell"
+   ],
+   "quest": "the-restless-crypt",
+   "text": "The Gravecaller is dead and the bell is still. Brother Tobin didn't know the ash-ring token, and it troubled him. I should go home and show it to Elder Maren, with the red rag."
   },
   {
    "when": [
@@ -2542,10 +4271,18 @@
   {
    "when": [
     "left-for-thornwood",
-    "stage:watch-badges:1-2"
+    "stage:watch-badges:2"
    ],
    "quest": "watch-badges",
-   "text": "Bronze badges of Thornreach's Night Watch lie in the Catacombs. Orwyn kept a gate for the Highmarrow watch; he should see them."
+   "text": "Two Night Watch badges now, a tower and a bell on each. One more would make three, and Orwyn should see them."
+  },
+  {
+   "when": [
+    "left-for-thornwood",
+    "stage:watch-badges:1"
+   ],
+   "quest": "watch-badges",
+   "text": "A bronze badge of Thornreach's Night Watch, a tower and a bell, out of the Catacombs. There may be more down there. Orwyn kept a gate for the Highmarrow watch; he should see them."
   },
   {
    "when": [
@@ -2561,7 +4298,7 @@
     "stage:hales-charm:2"
    ],
    "quest": "hales-charm",
-   "text": "I have Hale's charm. He'll be glad of it."
+   "text": "I have Hale's charm, trodden flat on the Knight's Hall floor. He'll be glad of it."
   },
   {
    "when": [
@@ -2585,7 +4322,7 @@
     "stage:the-restless-crypt:3"
    ],
    "quest": "the-restless-crypt",
-   "text": "I found the crypt key in the grass. The crypt door is at the east end of the graveyard."
+   "text": "Hale's crypt key is in my pack, black iron and as long as my hand. The crypt door is at the east end of the graveyard."
   },
   {
    "when": [
@@ -2601,7 +4338,7 @@
     "stage:the-restless-crypt:2"
    ],
    "quest": "the-restless-crypt",
-   "text": "Brother Tobin is hurt. Someone rang Thornreach's funeral bell under the crypt, and the old dead are walking. Hale dropped the crypt key among the old graves, where two of them still wander."
+   "text": "Brother Tobin is hurt. Someone rang Thornreach's funeral bell under the crypt, and the old dead are walking. Hale dropped the crypt key among the old graves, where three of them still wander."
   }
  ],
  "gates": [
@@ -2662,6 +4399,11 @@
    "when": "left-for-thornwood",
    "map": "crypt-f2",
    "overlay": "crypt"
+  },
+  {
+   "when": "left-for-thornwood",
+   "map": "sunken-room",
+   "overlay": "crypt"
   }
  ],
  "sounds": [
@@ -2715,6 +4457,19 @@
    "music": "virtutes-instrumenti"
   },
   {
+   "map": "sunken-room",
+   "when": [
+    "left-for-thornwood",
+    "not:dead-laid"
+   ],
+   "music": "ghost-processional"
+  },
+  {
+   "when": "left-for-thornwood",
+   "map": "sunken-room",
+   "music": "virtutes-instrumenti"
+  },
+  {
    "when": "left-for-thornwood",
    "map": "crypt-f2",
    "music": "none"
@@ -2731,105 +4486,172 @@
    "help": "Please, help us!"
   }
  },
- "patches": [],
+ "patches": [
+  {
+   "map": "catacombs",
+   "id": "alcove-flooded-lit",
+   "image": "assets/patches/catacombs-alcove-flooded.png",
+   "at": [
+    63,
+    235
+   ],
+   "when": [
+    "left-for-thornwood",
+    "found-cat-alcove-flooded"
+   ]
+  },
+  {
+   "map": "catacombs",
+   "id": "alcove-vaults-lit",
+   "image": "assets/patches/catacombs-alcove-vaults.png",
+   "at": [
+    58,
+    454
+   ],
+   "when": [
+    "left-for-thornwood",
+    "found-cat-alcove-vaults"
+   ]
+  },
+  {
+   "map": "catacombs",
+   "id": "alcove-ossuary-lit",
+   "image": "assets/patches/catacombs-alcove-ossuary.png",
+   "at": [
+    447,
+    30
+   ],
+   "when": [
+    "left-for-thornwood",
+    "found-cat-alcove-ossuary"
+   ]
+  },
+  {
+   "map": "thornwood",
+   "id": "camp-fire",
+   "image": "assets/patches/thornwood-campfire.png",
+   "at": [
+    864,
+    205
+   ],
+   "when": "left-for-thornwood"
+  }
+ ],
  "encounters": [
   {
    "map": "catacombs",
-   "zone": "ossuary",
+   "zone": "pop-bones-entry",
    "when": [
     "left-for-thornwood",
     "armed"
    ],
-   "rate": 0.07,
+   "rate": 0.12,
    "foes": [
-    "thornreach-dead",
-    "thornreach-dead",
-    "thornreach-dead",
-    "crypt-leech",
+    "giant-rat"
+   ],
+   "backdrop": "crypt"
+  },
+  {
+   "map": "catacombs",
+   "zone": "pop-bones-ossuary",
+   "when": [
+    "left-for-thornwood",
+    "armed"
+   ],
+   "rate": 0.12,
+   "foes": [
+    "giant-rat"
+   ],
+   "backdrop": "crypt"
+  },
+  {
+   "map": "catacombs",
+   "zone": "pop-hole",
+   "when": [
+    "left-for-thornwood",
+    "armed"
+   ],
+   "rate": 0.12,
+   "foes": [
+    "giant-rat"
+   ],
+   "backdrop": "crypt"
+  },
+  {
+   "map": "catacombs",
+   "zone": "pop-water",
+   "when": [
+    "left-for-thornwood",
+    "armed"
+   ],
+   "rate": 0.12,
+   "foes": [
     "crypt-leech"
    ],
    "backdrop": "crypt"
   },
   {
    "map": "catacombs",
-   "zone": "galleries-n",
+   "zone": "pop-grave-flooded",
    "when": [
     "left-for-thornwood",
     "armed"
    ],
-   "rate": 0.07,
+   "rate": 0.12,
    "foes": [
-    "thornreach-dead",
-    "thornreach-dead",
-    "thornreach-dead",
-    "crypt-leech"
-   ],
-   "backdrop": "crypt"
-  },
-  {
-   "map": "catacombs",
-   "zone": "flooded",
-   "when": [
-    "left-for-thornwood",
-    "armed"
-   ],
-   "rate": 0.08,
-   "foes": [
-    "risen",
-    "risen",
-    "giant-rat",
-    "giant-rat",
-    "giant-rat",
-    "crypt-leech"
-   ],
-   "backdrop": "crypt"
-  },
-  {
-   "map": "catacombs",
-   "zone": "galleries-s",
-   "when": [
-    "left-for-thornwood",
-    "armed"
-   ],
-   "rate": 0.06,
-   "foes": [
-    "crypt-leech",
-    "crypt-leech",
-    "crypt-leech",
     "thornreach-dead"
    ],
    "backdrop": "crypt"
   },
   {
    "map": "catacombs",
-   "zone": "vaults",
+   "zone": "pop-grave-vaults",
    "when": [
     "left-for-thornwood",
     "armed"
    ],
-   "rate": 0.07,
+   "rate": 0.12,
    "foes": [
-    "choir-acolyte",
-    "choir-acolyte",
-    "choir-acolyte",
-    "tomb-spider",
+    "thornreach-dead"
+   ],
+   "backdrop": "crypt"
+  },
+  {
+   "map": "catacombs",
+   "zone": "pop-grave-gs",
+   "when": [
+    "left-for-thornwood",
+    "armed"
+   ],
+   "rate": 0.12,
+   "foes": [
+    "thornreach-dead"
+   ],
+   "backdrop": "crypt"
+  },
+  {
+   "map": "catacombs",
+   "zone": "pop-web-sw",
+   "when": [
+    "left-for-thornwood",
+    "armed"
+   ],
+   "rate": 0.12,
+   "foes": [
     "tomb-spider"
    ],
    "backdrop": "crypt"
   },
   {
    "map": "catacombs",
-   "zone": "collapsed",
+   "zone": "pop-web-ne",
    "when": [
     "left-for-thornwood",
     "armed"
    ],
-   "rate": 0.07,
+   "rate": 0.12,
    "foes": [
-    "tomb-spider",
-    "tomb-spider",
-    "crypt-leech",
-    "crypt-leech"
+    "tomb-spider"
    ],
    "backdrop": "crypt"
   },
@@ -2851,5 +4673,68 @@
    "backdrop": "forest"
   }
  ],
- "texts": {}
+ "texts": {
+  "book-rites-of-the-night-of-ash": {
+   "title": "Rites of the Night of Ash",
+   "blurb": "The only copy, written for Thornwood's keepers and passed from one to the next; the cover mended with string.",
+   "chapters": [
+    {
+     "title": "The Night",
+     "paras": [
+      "On the Night of Ash the priests of Aurelan hold their dawn service in the ruins of Thornreach, and Highmarrow's watch stands bareheaded at its gate. At Thornwood, the keeper goes down to the bell alone.",
+      "He goes at midnight, with no lamp. On that night the dead must see nothing that the city did not see.",
+      "He eats nothing from noon until the last stroke.",
+      "He goes in rain and he goes in snow. The carts came in all weathers."
+     ],
+     "pic": {
+      "src": "assets/books/rites-no-lamp.png",
+      "w": 122,
+      "h": 180
+     }
+    },
+    {
+     "title": "Forty Strokes",
+     "paras": [
+      "The bell is rung forty times, once for each day the carts came out of the smoke. The clapper is bound in undyed wool, so that the sound is low and round and carries no further than the wall.",
+      "Between the strokes the keeper says the names he knows. When the names run out, he says \"and the rest\", and rings again.",
+      "He counts the strokes on his fingers, not aloud. If he loses count, he starts again from the first stroke, however cold it is.",
+      "When the fortieth stroke has died away, he waits until the bell is quite still. Then he goes up, closes the door behind him, and says nothing to anyone until morning."
+     ],
+     "pic": {
+      "src": "assets/books/rites-wool.png",
+      "w": 131,
+      "h": 180
+     }
+    },
+    {
+     "title": "What Must Not Be Done",
+     "paras": [
+      "The bell is never rung for the living, nor in anger, nor to call a crowd. It is never rung on any other night.",
+      "No child rings it, however they ask, and nobody rings it to try the sound. The wool goes on in the morning and comes off the next day, and between those times only the keeper touches the rope.",
+      "If the bell is heard ringing by itself, it is the wind in the stair. The keeper goes down and sees. It is always the wind in the stair.",
+      "And it is never rung from the last stroke back to the first. The old priests wrote that a bell rung backwards calls back what it once sent to sleep. They did not write how they knew."
+     ],
+     "pic": {
+      "src": "assets/books/rites-warning.png",
+      "w": 131,
+      "h": 180
+     }
+    },
+    {
+     "title": "The Bell Itself",
+     "paras": [
+      "The bell came from Thornreach with the dead. Who cast it is not known, and the first keepers did not write it down.",
+      "It is heavier than a bell its size should be. It took six men to carry it down to where it hangs, and the beam it hangs from has been changed three times since.",
+      "The keeper does not climb up to it, nor clean it, nor look under it. The priests who brought it hung it, and since then nothing has touched it but the rope.",
+      "When the beam is changed, the bell is held in ropes the whole time and never lowered to the floor."
+     ],
+     "pic": {
+      "src": "assets/books/rites-bell-ropes.png",
+      "w": 132,
+      "h": 180
+     }
+    }
+   ]
+  }
+ }
 }

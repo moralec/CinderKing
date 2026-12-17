@@ -3,7 +3,7 @@
  "flags": {
   "hollis-tale": {
    "set_by": {
-    "sheet": "P scenes 0-1: old-hollis, the reply Sit down (after the tale's last page)"
+    "sheet": "P scene 0: old-hollis, the reply Sit down (after the tale's last page)"
    },
    "what": "Old Hollis's tale (The Champion Under the Mountain) has been heard"
   },
@@ -24,6 +24,18 @@
     "sheet": "P scene 6: night"
    },
    "what": "the morning after the bell (the Prologue's last scene)"
+  },
+  "shrine-lit": {
+   "set_by": {
+    "sheet": "1 staging.shrine: the votive candle lit at Mother Hesk's shrine in the Catacombs"
+   },
+   "what": "Rowan has lit a candle at the wheat-sheaf shrine in the Catacombs (healed once; the after line from then on)"
+  },
+  "storm-night-bed": {
+   "set_by": {
+    "sheet": "P scene 6: night"
+   },
+   "what": "Rowan is asleep in his bed on the storm night (shows the patch rowan-asleep until the morning)"
   },
   "looked-apples": {
    "set_by": {
@@ -127,6 +139,12 @@
    },
    "what": "Rowan has asked pella [Anything for you, Pella]: the next answer of the chain is open"
   },
+  "asked-tobin-bell": {
+   "set_by": {
+    "sheet": "1 scene: brother-tobin, the reply The bell (stage:the-restless-crypt:2)"
+   },
+   "what": "Rowan has asked Brother Tobin about the bell; his sermon on Thornreach's dead is asked after it (no more than four answers at once: the talk audit, 15 Dec)"
+  },
   "asked-mother": {
    "set_by": {
     "staging": "talks: mabel-fenn's answer [Did you know my mother?] (story/drafts/TALKS.md)"
@@ -198,18 +216,6 @@
     "staging": "observations.well: elder-maren's talk about well, once"
    },
    "what": "elder-maren has said it and given the reward"
-  },
-  "looked-wheat": {
-   "set_by": {
-    "staging": "observations.wheat: A on wheat-north (story/drafts/OBSERVATIONS.md)"
-   },
-   "what": "Rowan has looked at wheat-north: mabel-fenn's talk about it is open"
-  },
-  "got-wheat": {
-   "set_by": {
-    "staging": "observations.wheat: mabel-fenn's talk about wheat-north, once"
-   },
-   "what": "mabel-fenn has said it and given the reward"
   },
   "looked-barrels": {
    "set_by": {
@@ -463,11 +469,17 @@
    },
    "what": "Hale has given Rowan his lamp"
   },
+  "tobin-came-down": {
+   "set_by": {
+    "sheet": "Chapter 1 sheet: the trigger ch1-dead-laid, after Rowan finds the token (Tobin and Hale come down)"
+   },
+   "what": "Tobin and Hale are in the bell chamber, after the Gravecaller's fall"
+  },
   "tobin-at-bell": {
    "set_by": {
     "sheet": "Chapter 1 sheet: the trigger ch1-tobin-bell (Tobin's words at the bell)"
    },
-   "what": "Tobin has shown Rowan the founder's mark"
+   "what": "Tobin has seen the ash-ring token and sent Rowan home (it was the founder's mark until 12 Dec)"
   },
   "searched-cat-shrine": {
    "set_by": {
@@ -589,11 +601,59 @@
    },
    "what": "Rowan laid the heather on his mother's grave (Chapter 1)"
   },
+  "asked-badge-one": {
+   "set_by": {
+    "sheet": "Chapter 1: story/drafts/CH1-TALKS.md, ## reply orwyn badge-one"
+   },
+   "what": "Orwyn has remarked on the first Night Watch badge Rowan carries (Chapter 1)"
+  },
+  "asked-badge-two": {
+   "set_by": {
+    "sheet": "Chapter 1: story/drafts/CH1-TALKS.md, ## reply orwyn badge-two"
+   },
+   "what": "Orwyn has remarked on the second Night Watch badge Rowan carries (Chapter 1)"
+  },
+  "asked-gleaning": {
+   "set_by": {
+    "sheet": "P: story/drafts/TALKS.md, ## reply mabel-fenn gleaning"
+   },
+   "what": "Mabel has told Rowan about gleaning the north wheat with Greta (once the morning has come)"
+  },
   "asked-heather": {
    "set_by": {
     "sheet": "Chapter 1: story/drafts/CH1-TALKS.md, ## reply brother-tobin heather"
    },
    "what": "Rowan told Brother Tobin about the heather on his mother's grave (Chapter 1)"
+  },
+  "after-book-aldermoor": {
+   "set_by": {
+    "sheet": "P: the bookshelf, after the book is read to its end (its draft's `after`; the author, 11 Dec)"
+   },
+   "what": "Rowan has thought of his old schoolbook after reading A Child's History"
+  },
+  "after-book-wardens-greenway": {
+   "set_by": {
+    "sheet": "P: the bookshelf, after the book is read to its end (its draft's `after`; the author, 11 Dec)"
+   },
+   "what": "Rowan has thought of his father after reading the Warden's Book"
+  },
+  "after-book-herbs-greenway": {
+   "set_by": {
+    "sheet": "P: the bookshelf, after the book is read to its end (its draft's `after`; the author, 11 Dec)"
+   },
+   "what": "Rowan has noticed the pressed moonpetal after reading Herbs of the Greenway"
+  },
+  "after-book-rites-of-the-night-of-ash": {
+   "set_by": {
+    "sheet": "1: Tobin's shelf, after the book is read to its end (its draft's `after`; the author, 11 Dec)"
+   },
+   "what": "Rowan has thought of the bell rung backwards after reading Rites of the Night of Ash (two variants, by whether the Gravecaller is dead)"
+  },
+  "after-book-brindlemere-rolls": {
+   "set_by": {
+    "sheet": "P: the bookshelf, after the book is read to its end (its draft's `after`; the author, 11 Dec)"
+   },
+   "what": "Rowan has thought of the woman in armour after reading the Brindlemere Rolls (11 Dec: three variants, by asked-knight and hollis-tale)"
   },
   "after-book-hearth": {
    "set_by": {
@@ -618,6 +678,186 @@
     "sheet": "P library: the shelf orwyn-shelf-east, after the Grammar of the Dwarven Tongue is read to its end (its draft's `after`)"
    },
    "what": "Rowan has thought of the notes in other hands after reading the Grammar of the Dwarven Tongue"
+  },
+  "beaten-cat-dead-oss-w": {
+   "set_by": {
+    "sheet": "Chapter 1 sheet: the setup's cellar, thing cat-dead-oss-w"
+   },
+   "what": "the fight has been won: cat-dead-oss-w (Chapter 1)"
+  },
+  "searched-cat-dead-oss-w": {
+   "set_by": {
+    "sheet": "Chapter 1 sheet: the setup's cellar, thing cat-dead-oss-w"
+   },
+   "what": "Rowan's first look at cat-dead-oss-w (Chapter 1)"
+  },
+  "beaten-cat-dead-oss-e": {
+   "set_by": {
+    "sheet": "Chapter 1 sheet: the setup's cellar, thing cat-dead-oss-e"
+   },
+   "what": "the fight has been won: cat-dead-oss-e (Chapter 1)"
+  },
+  "searched-cat-dead-oss-e": {
+   "set_by": {
+    "sheet": "Chapter 1 sheet: the setup's cellar, thing cat-dead-oss-e"
+   },
+   "what": "Rowan's first look at cat-dead-oss-e (Chapter 1)"
+  },
+  "beaten-cat-dead-gn": {
+   "set_by": {
+    "sheet": "Chapter 1 sheet: the setup's cellar, thing cat-dead-gn"
+   },
+   "what": "the fight has been won: cat-dead-gn (Chapter 1)"
+  },
+  "searched-cat-dead-gn": {
+   "set_by": {
+    "sheet": "Chapter 1 sheet: the setup's cellar, thing cat-dead-gn"
+   },
+   "what": "Rowan's first look at cat-dead-gn (Chapter 1)"
+  },
+  "beaten-cat-dead-gs-e": {
+   "set_by": {
+    "sheet": "Chapter 1 sheet: the setup's cellar, thing cat-dead-gs-e"
+   },
+   "what": "the fight has been won: cat-dead-gs-e (Chapter 1)"
+  },
+  "searched-cat-dead-gs-e": {
+   "set_by": {
+    "sheet": "Chapter 1 sheet: the setup's cellar, thing cat-dead-gs-e"
+   },
+   "what": "Rowan's first look at cat-dead-gs-e (Chapter 1)"
+  },
+  "beaten-cat-dead-gs-w": {
+   "set_by": {
+    "sheet": "Chapter 1 sheet: the setup's cellar, thing cat-dead-gs-w"
+   },
+   "what": "the fight has been won: cat-dead-gs-w (Chapter 1)"
+  },
+  "searched-cat-dead-gs-w": {
+   "set_by": {
+    "sheet": "Chapter 1 sheet: the setup's cellar, thing cat-dead-gs-w"
+   },
+   "what": "Rowan's first look at cat-dead-gs-w (Chapter 1)"
+  },
+  "beaten-cat-risen-col": {
+   "set_by": {
+    "sheet": "Chapter 1 sheet: the setup's cellar, thing cat-risen-col"
+   },
+   "what": "the fight has been won: cat-risen-col (Chapter 1)"
+  },
+  "searched-cat-risen-col": {
+   "set_by": {
+    "sheet": "Chapter 1 sheet: the setup's cellar, thing cat-risen-col"
+   },
+   "what": "Rowan's first look at cat-risen-col (Chapter 1)"
+  },
+  "beaten-cat-aco-1": {
+   "set_by": {
+    "sheet": "Chapter 1 sheet: the setup's cellar, thing cat-aco-1"
+   },
+   "what": "the fight has been won: cat-aco-1 (Chapter 1)"
+  },
+  "beaten-cat-aco-2": {
+   "set_by": {
+    "sheet": "Chapter 1 sheet: the setup's cellar, thing cat-aco-2"
+   },
+   "what": "the fight has been won: cat-aco-2 (Chapter 1)"
+  },
+  "beaten-cat-aco-3": {
+   "set_by": {
+    "sheet": "Chapter 1 sheet: the setup's cellar, thing cat-aco-3"
+   },
+   "what": "the fight has been won: cat-aco-3 (Chapter 1)"
+  },
+  "beaten-cat-dead-hall": {
+   "set_by": {
+    "sheet": "Chapter 1 sheet: the setup's cellar, thing cat-dead-hall"
+   },
+   "what": "the fight has been won: cat-dead-hall (Chapter 1)"
+  },
+  "searched-cat-dead-hall": {
+   "set_by": {
+    "sheet": "Chapter 1 sheet: the setup's cellar, thing cat-dead-hall"
+   },
+   "what": "Rowan's first look at cat-dead-hall (Chapter 1)"
+  },
+  "found-cat-bones-entry": {
+   "set_by": {
+    "sheet": "Chapter 1 sheet: the setup's cellar, thing cat-bones-entry"
+   },
+   "what": "the find has been taken: cat-bones-entry (Chapter 1)"
+  },
+  "found-cat-bones-ossuary": {
+   "set_by": {
+    "sheet": "Chapter 1 sheet: the setup's cellar, thing cat-bones-ossuary"
+   },
+   "what": "the find has been taken: cat-bones-ossuary (Chapter 1)"
+  },
+  "beaten-cat-dead-hall-2": {
+   "set_by": {
+    "sheet": "Chapter 1 sheet: the setup's cellar, thing cat-dead-hall-2"
+   },
+   "what": "the fight has been won: cat-dead-hall-2 (Chapter 1)"
+  },
+  "searched-cat-dead-hall-2": {
+   "set_by": {
+    "sheet": "Chapter 1 sheet: the setup's cellar, thing cat-dead-hall-2"
+   },
+   "what": "Rowan's first look at cat-dead-hall-2 (Chapter 1)"
+  },
+  "found-cat-alcove-flooded": {
+   "set_by": {
+    "sheet": "Chapter 1 sheet: the setup's cellar, thing cat-alcove-flooded"
+   },
+   "what": "the find has been taken: cat-alcove-flooded, lit with a torch or the lantern (Chapter 1; its lit picture shows while it)"
+  },
+  "found-cat-alcove-vaults": {
+   "set_by": {
+    "sheet": "Chapter 1 sheet: the setup's cellar, thing cat-alcove-vaults"
+   },
+   "what": "the find has been taken: cat-alcove-vaults, lit with a torch or the lantern (Chapter 1; its lit picture shows while it)"
+  },
+  "found-cat-alcove-ossuary": {
+   "set_by": {
+    "sheet": "Chapter 1 sheet: the setup's cellar, thing cat-alcove-ossuary"
+   },
+   "what": "the find has been taken: cat-alcove-ossuary, lit with a torch or the lantern (Chapter 1; its lit picture shows while it)"
+  },
+  "found-sunk-coffin": {
+   "set_by": {
+    "sheet": "Chapter 1 sheet: the setup's cellar, thing sunk-coffin"
+   },
+   "what": "the find has been taken: sunk-coffin, in the sunken room the rope leads down to (Chapter 1)"
+  },
+  "beaten-tw-bandit": {
+   "set_by": {
+    "sheet": "Chapter 1 sheet: the setup's scene tw-bandit-toll"
+   },
+   "what": "the bridge bandit has been beaten in a fight; the thug by the fire comes (Chapter 1)"
+  },
+  "passed-tw-bandit": {
+   "set_by": {
+    "sheet": "Chapter 1 sheet: the setup's scene tw-bandit-toll"
+   },
+   "what": "Rowan paid the bridge bandit or talked him round; he is gone (Chapter 1)"
+  },
+  "beaten-tw-camp-thug": {
+   "set_by": {
+    "sheet": "Chapter 1 sheet: the setup's cellar, thing tw-camp-thug"
+   },
+   "what": "the fight has been won: tw-camp-thug (Chapter 1)"
+  },
+  "beaten-tw-risen-3": {
+   "set_by": {
+    "sheet": "Chapter 1 sheet: the setup's cellar, thing tw-risen-3"
+   },
+   "what": "the fight has been won: tw-risen-3 (Chapter 1)"
+  },
+  "searched-tw-risen-3": {
+   "set_by": {
+    "sheet": "Chapter 1 sheet: the setup's cellar, thing tw-risen-3"
+   },
+   "what": "Rowan's first look at tw-risen-3 (Chapter 1)"
   }
  }
 }

@@ -13,7 +13,7 @@
    "id": "hales-lamp",
    "name": "Hale's Lamp",
    "kind": "tool",
-   "icon": "ui:torch",
+   "icon": "ui:hales-lamp",
    "desc": "A tin lamp with a horn window, dented and soot-black at the top. A gravedigger's lamp: it hangs from a spade's handle, and it burns badly but long.",
    "quest": true
   },
@@ -21,7 +21,7 @@
    "id": "captains-key",
    "name": "The Captain's Key",
    "kind": "key",
-   "icon": "ui:key",
+   "icon": "ui:captains-key",
    "desc": "A heavy brass key on a rotten chain, stamped with a tower and a bell. The captains of Thornreach's Night Watch carried the keys of the city's gates; this one was buried with its keeper, who never gave it up.",
    "quest": true
   },
@@ -29,7 +29,7 @@
    "id": "ash-ring-token",
    "name": "Ash-ring Token",
    "kind": "token",
-   "icon": "keepsakes:waystation-token",
+   "icon": "ui:ash-ring-token",
    "desc": "A disc of copper the size of a thumbnail, stamped on one side with a ring of ash and on the other with nothing at all. It is too light to be a coin and too plain to be a charm.",
    "quest": true
   },
@@ -37,7 +37,7 @@
    "id": "red-rag",
    "name": "Red Rag",
    "kind": "token",
-   "icon": "ui:rope",
+   "icon": "ui:red-rag",
    "desc": "A strip of wool dyed a hard red, knotted as an armband. Highwaymen on the north road wear such rags, and so do the men who pay them.",
    "quest": true
   }

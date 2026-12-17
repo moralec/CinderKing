@@ -6,10 +6,11 @@ export function createAnimals(engine, data) {
   let lastId = null;
   let last = 0;
 
+  // engine audit D6: the sheets load together and behind the title; until they are in, no herd is built (update waits)
+  let loaded = false;
   async function load() {
-    for (const [k, K] of Object.entries(data.kinds)) {
-      await engine.screen.loadSheet('animal:' + k, K.sheet, K.w, K.h);
-    }
+    await Promise.all(Object.entries(data.kinds).map(([k, K]) => engine.screen.loadSheet('animal:' + k, K.sheet, K.w, K.h)));
+    loaded = true;
   }
 
   // Draw all herd animals
@@ -28,6 +29,7 @@ export function createAnimals(engine, data) {
   }
 
   function update() {
+    if (!loaded) return;
     const m = engine.map.current();
     const id = m ? m.id : null;
     const now = engine.clock.now();
@@ -51,7 +53,7 @@ export function createAnimals(engine, data) {
           const ok = K.on === 'water'
             ? (x, y) => kindAt(m, x, y) === 'water'
             : (x, y) => kindAt(m, x, y) === 'walk';
-          const herd = makeHerd({ kind: K, count: h.count, area: h.area, ok, seed: h.seed });
+          const herd = makeHerd({ kind: K, count: h.count, area: h.area, ok, seed: h.seed, tile: engine.config.TILE });
           const sprites = [];
           for (const a of herd.animals) {
             const sprite = engine.draw.sprite('actors', 'animal:' + h.kind, K.frames[a.facing][a.pose], 0, 0);
@@ -70,7 +72,7 @@ export function createAnimals(engine, data) {
     last = now;
 
     const p = engine.actors.where(engine.content.cast.hero.id);
-    const hero = p ? { x: p.x * 16 + 8, y: p.y * 16 + 8 } : null;
+    const hero = p ? { x: p.x * engine.config.TILE + engine.config.TILE / 2, y: p.y * engine.config.TILE + engine.config.TILE / 2 } : null;
 
     for (const herd of herds) {
       herd.herd.update(dt, hero);

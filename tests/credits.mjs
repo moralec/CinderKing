@@ -35,7 +35,6 @@ export default function (suite, ctx) {
     has(t, ['not affiliated with', 'Wizards of the Coast'], 'the line that it is not affiliated'));
   suite.test('credits.dawnlike', 'credits: DawnLike by DragonDePlatino, palette by DawnBringer, CC-BY 4.0', (t) =>
     has(t, ['DawnLike', 'DragonDePlatino', 'DawnBringer', 'CC-BY 4.0'], 'DawnLike'));
-  suite.test('credits.kenney', 'credits: the Kenney tiles, CC0', (t) => has(t, ['Kenney', 'CC0'], 'Kenney'));
   suite.test('credits.font', 'credits: the font Press Start 2P, OFL', (t) => has(t, ['Press Start 2P', 'OFL'], 'the font'));
   suite.test('credits.engine', 'credits: the engine Phaser 3, MIT', (t) => has(t, ['Phaser', 'MIT'], 'the engine'));
   suite.test('credits.hook', 'credits: window.__game.credits (read by the engine check) carries the required sentence too', async (t) => {

@@ -14,7 +14,6 @@ having read the book to its end.*
 - title: The Hearth Book
 - note: Sayings of Mother Hesk, the Hearth. Every house in the village has a copy.
 - status: approved 2026-11-26 (BOOKS.md: "approved 26 Nov, plain: the lore stands apart from the story"); "the book says" dropped 29 Nov ("Keep both"); chapters 4-8 added 9 Dec (the author: "is too short" ... "lets do the book now")
-- after: Mother's hand. "For Daveth, every night."
 
 ---
 
@@ -34,7 +33,7 @@ In autumn, when the harvest is in, every village lights a candle for its dead. I
 
 ![hearth-bell](../../cinderking/assets/books/hearth-bell.png)
 
-In the old graveyard of Thornwood hangs a bell that came out of a great burning long ago. Once a year, on the Day of the Dead, its keeper rings it at dusk, so that those who died in the fire stay asleep.
+In the old graveyard of Thornwood hangs a bell that came out of a great burning long ago. Once a year, on the Night of Ash, its keeper rings it at midnight, so that those who died in the fire stay asleep.
 
 ## 4. The Fire on the Hearth
 

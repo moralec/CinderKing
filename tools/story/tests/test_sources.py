@@ -50,12 +50,12 @@ class Calls(unittest.TestCase):
         s = helpers.sources()
         self.assertEqual(s.hero, {"id": "rowan", "name": "Rowan"})
         self.assertEqual(s.npc("pella-thrushcombe"), {"id": "pella-thrushcombe", "name": "Pella Thrushcombe", "short": "Pella", "face": True})
-        self.assertEqual(len(s.people()), 8)     # the Prologue's five, and Chapter 1's Tobin, Hale and the Gravecaller (5 Dec)
+        self.assertEqual(len(s.people()), 21)    # the Prologue's five, and Chapter 1's Tobin, Hale and the Gravecaller (5 Dec), the two Risen who walk, and the Catacombs' eleven foes in sight (11 Dec; the last two keep the Warden's door)
         self.assertEqual(s.quest_lengths(), {"lost-things": 5, "the-restless-crypt": 6, "cellar-rats": 3, "hales-charm": 3, "watch-badges": 4})   # pellas-knight has no steps
         self.assertEqual(s.covers(), ["prologue", "ch1"])
         arena = {"arena-" + k for k in ("alert", "swing", "foe", "dice", "hit", "miss", "crit", "drink", "win", "blip", "lose")}   # action-battle addendum D, 7 Dec
         self.assertEqual((s.sounds, s.loops), ({"thunder", "thunder-near", "thunder-far", "bell", "door", "gate", "stone", "bell-back"} | arena, {"rain", "birdsong"}))
-        self.assertEqual(s.overlays, {"storm", "storm-indoor", "storm-vista", "night", "morning", "crypt"})
+        self.assertEqual(s.overlays, {"storm", "storm-indoor", "storm-vista", "night", "night-room", "morning", "crypt"})
         self.assertIn("Pella", s.speakers())
         self.assertIn("Rowan", s.speakers())
         self.assertEqual([p["chapter"] for p in s.packs], ["P", "1"])

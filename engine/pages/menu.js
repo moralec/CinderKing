@@ -5,6 +5,7 @@ import { group, panel, label, list } from './parts.js';
 import { journal } from '../core/story.js';
 import { rows } from '../core/textfit.js';
 import { writeSave } from '../core/store.js';
+import { colour } from '../core/colour.js';
 
 /**
  * openMenu(engine) — the Start menu (mode name 'page:menu').
@@ -43,9 +44,7 @@ export async function openMenu(engine) {
 
       // Set the cursor index on the new list.
       const idx = restoreIdx !== undefined ? restoreIdx : 0;
-      for (let i = 0; i < idx; i++) {
-        l.move(1);
-      }
+      if (idx) l.setIndex(idx);
 
       // Set the help text for the entry under the cursor.
       const entry = menu.entries[l.index()];
@@ -90,10 +89,7 @@ export async function openMenu(engine) {
           case 'start':
             // Close the menu.
             currentGroup.destroy();
-            engine.input.pop(mode);
-            if (engine.input.top() && engine.input.top().name === 'walk' && engine.hud) {
-              engine.hud.show(true);
-            }
+            engine.input.pop(mode);   // its HUD comes back through the walk's resumed (engine audit H2)
             resolve(undefined);
             break;
         }
@@ -166,17 +162,28 @@ export async function openJournal(engine) {
 
   // Draw everything into one group.
   async function drawPage() {
+    // the faces in the row, asked for together before anything is drawn (engine audit F11, 14 Dec: each was awaited in turn on
+    // every redraw, a scrolled line too); a face that fails to load is left out
+    const faces = new Map();
+    if (sorted.length) {
+      const first = Math.max(0, sel - F.max + 1);
+      await Promise.all(sorted.slice(first, first + F.max).map((page) => {
+        const who = page.who;
+        const portrait = who === cast.hero.id ? cast.hero.portrait : cast.people[who].portrait;
+        const key = 'portrait:' + who + ':calm';
+        return engine.screen.loadImage(key, portrait + '-calm.png').then(() => faces.set(who, key), () => {});
+      }));
+    }
     if (currentGroup) currentGroup.destroy();
     const g = group();
 
     // Background.
-    g.add(engine.draw.rect('page', 0, 0, engine.config.SCREEN.W, engine.config.SCREEN.H, parseInt(L.back.slice(1), 16), 1));
+    g.add(engine.draw.rect('page', 0, 0, engine.config.SCREEN.W, engine.config.SCREEN.H, colour(L.back), 1));
     // Panel.
     g.add(panel(engine, L.panel, { style: layouts.parts.card }));
 
-    // Title and back key.
+    // Title (no key hint: A selects and B goes back everywhere).
     g.add(label(engine, L.title, T.title, { ink: L.title_ink }));
-    g.add(label(engine, [L.back_key.right, L.back_key.y], T.back, { ink: layouts.parts.soft, right: true }));
 
     if (sorted.length === 0) {
       g.add(label(engine, [L.x, L.y], T.none, { ink: layouts.parts.ink }));
@@ -195,35 +202,30 @@ export async function openJournal(engine) {
       // Frame for the selected page.
       if (first + i === sel) {
         g.add(engine.draw.box('page', x - F.pad, y - F.pad, F.size + 2 * F.pad, F.size + 2 * F.pad, {
-          fill: parseInt(layouts.parts.card.fill.slice(1), 16),
-          edge: parseInt(L.frame_ink.slice(1), 16),
+          fill: colour(layouts.parts.card.fill),
+          edge: colour(L.frame_ink),
           alpha: 1,
           radius: 0,
         }));
         g.add(engine.draw.box('page', x - F.pad + 1, y - F.pad + 1, F.size + 2 * F.pad - 2, F.size + 2 * F.pad - 2, {
-          fill: parseInt(layouts.parts.card.fill.slice(1), 16),
-          edge: parseInt(L.frame_ink.slice(1), 16),
+          fill: colour(layouts.parts.card.fill),
+          edge: colour(L.frame_ink),
           alpha: 1,
           radius: 0,
         }));
       }
 
-      // Portrait.
-      const who = page.who;
-      const portrait = who === cast.hero.id ? cast.hero.portrait : cast.people[who].portrait;
-      const key = 'portrait:' + who + ':calm';
-      // a face that fails to load is left out: the page is pushed already and must still close with B
-      let loaded = true;
-      try { await engine.screen.loadImage(key, portrait + '-calm.png'); } catch (e) { loaded = false; }
-      if (loaded) g.add(engine.draw.image('page', key, x, y, { scale: F.scale, alpha: page.done ? F.faded : 1 }));
+      // Portrait (loaded above; a face that failed is left out: the page is pushed already and must still close with B).
+      const key = faces.get(page.who);
+      if (key) g.add(engine.draw.image('page', key, x, y, { scale: F.scale, alpha: page.done ? F.faded : 1 }));
     }
 
     // Rule.
-    g.add(engine.draw.rect('page', L.rule[0], L.rule[1], L.rule[2], L.rule[3], parseInt(layouts.parts.ink.slice(1), 16), 1));
+    g.add(engine.draw.rect('page', L.rule[0], L.rule[1], L.rule[2], L.rule[3], colour(layouts.parts.ink), 1));
 
     // Heading of selected page.
     const selPage = sorted[sel];
-    g.add(engine.draw.rect('page', L.heading.square[0], L.heading.square[1], L.heading.square[2], L.heading.square[3], parseInt(L.title_ink.slice(1), 16), 1));
+    g.add(engine.draw.rect('page', L.heading.square[0], L.heading.square[1], L.heading.square[2], L.heading.square[3], colour(L.title_ink), 1));
     g.add(label(engine, L.heading.at, selPage.heading, { ink: L.title_ink }));
 
     // Page rows: combined list of entry text rows + all rows of each note.
@@ -268,7 +270,8 @@ export async function openJournal(engine) {
       } else if (action === 'up' && top > 0) {
         top--;
         await redraw();
-      } else if (action === 'down') {
+      } else if (action === 'down' && sorted[sel]) {
+        // engine audit E3: on a journal with no page there is nothing to scroll (it read sorted[sel] of an empty list)
         const selPage = sorted[sel];
         const entryRows = selPage.words !== null ? rows(selPage.words, L.cols, L.cols, 0) : [];
         const combinedRows = [...entryRows];
@@ -283,10 +286,7 @@ export async function openJournal(engine) {
         }
       } else if (action === 'a' || action === 'b') {
         currentGroup.destroy();
-        engine.input.pop(mode);
-        if (engine.input.top() && engine.input.top().name === 'walk' && engine.hud) {
-          engine.hud.show(true);
-        }
+        engine.input.pop(mode);   // its HUD comes back through the walk's resumed (engine audit H2)
         resolve(undefined);
       }
     },
@@ -334,10 +334,7 @@ export async function openSave(engine, args) {
   await engine.talk.say([{ text: ok ? texts.saved : texts.save.failed }], null, null, ok ? { auto: autoMs } : {});
 
   // 5. Close: pop the mode, show HUD if walk is back on top.
-  engine.input.pop(mode);
-  if (engine.input.top() && engine.input.top().name === 'walk' && engine.hud) {
-    engine.hud.show(true);
-  }
+  engine.input.pop(mode);   // its HUD comes back through the walk's resumed (engine audit H2)
 
   return ok;
 }

@@ -15,8 +15,8 @@
 import { makeRng } from '../core/rng.js';
 import { seedFor, zoneCells, nextStep } from '../core/wander.js';
 import { doorAt, exitAt } from '../core/tiled.js';
+import { STEP } from '../core/dirs.js';
 
-const AHEAD = { up: [0, -1], down: [0, 1], left: [-1, 0], right: [1, 0] };
 
 /**
  * Create the people system.
@@ -31,7 +31,7 @@ export function createPeople(engine) {
   let applying = false;
 
   const heroId = () => engine.content.cast.hero.id;
-  const keyOf = (e) => JSON.stringify([e.x, e.y, e.facing ?? null, e.pose ?? null, e.walk]);
+  const keyOf = (e) => JSON.stringify([e.x, e.y, e.facing ?? null, e.walk]);
 
   // The pause between two steps (cast.json `wander.pause_ms`); no number is written here (D6)
   const pauseRange = () => {
@@ -59,7 +59,7 @@ export function createPeople(engine) {
     const me = engine.actors.where(who);
     if (!map || !me) return null;
     const hero = engine.actors.where(heroId());
-    const ahead = hero ? AHEAD[hero.facing] : null;
+    const ahead = hero ? STEP[hero.facing] : null;
     const faced = ahead ? { x: hero.x + ahead[0], y: hero.y + ahead[1] } : null;
     const isFree = (x, y) => !engine.map.solid(x, y) && !engine.actors.at(x, y) && !doorAt(map, x, y) && !exitAt(map, x, y);
     return nextStep(me, zoneCells(map, walk.wander), isFree, hero ? { x: hero.x, y: hero.y } : null, faced, rng);
@@ -92,7 +92,7 @@ export function createPeople(engine) {
   const settle = (who) => (steps.get(who) || Promise.resolve()).then(() => {}, () => {});
 
   /**
-   * Put the people of the current map (D7). `list`: [{who, x, y, facing, pose, walk?}] (walk.refresh's places, cells resolved).
+   * Put the people of the current map (D7). `list`: [{who, x, y, facing, walk?}] (walk.refresh's places, cells resolved).
    * `entering`: the map was just entered (every wanderer back on their spot). Returns actors.setPlaces' own promise when no one is
    * mid-step, so a refresh takes exactly as long as it did with setPlaces (the HUD's refreshes after a page are timed against it).
    */
@@ -116,7 +116,7 @@ export function createPeople(engine) {
       }
       out = []; wanderers = [];
       for (const e of list) {
-        const put = { who: e.who, x: e.x, y: e.y, facing: e.facing, pose: e.pose };
+        const put = { who: e.who, x: e.x, y: e.y, facing: e.facing };
         if (!e.walk) {
           stop(e.who);
           applied.delete(e.who);

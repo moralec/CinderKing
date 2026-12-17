@@ -12,7 +12,6 @@ its paragraphs, one per blank-line-separated block. Lines in *italics* and `---`
 - title: Charts of the Wrecker's Coast
 - note: Sea charts sewn into a canvas cover, stiff with salt.
 - status: approved 2026-11-28 (prologue review: "This is ALL approved"); pages and pictures extended 30 Nov (ORWYN-BOOKS-PROPOSAL.md; the split "that split is srihg", the pages "go ahead")
-- after: Someone wrote on these charts. "Pay the harbour-master first." And at the empty edge: "So far."
 
 ---
 

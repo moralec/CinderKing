@@ -4,10 +4,11 @@ import path from 'node:path'; import {pathToFileURL} from 'node:url';
 const SUITE = process.env.CINDER_TESTS || '/home/moralec/Work/CinderKing/tests';
 const D = await import(pathToFileURL(path.join(SUITE, 'lib', 'driver.mjs')).href);
 const H = await import(pathToFileURL(path.join(SUITE, 'lib', 'harness.mjs')).href);
-export async function openReal({ width = 640, height = 480, newGame = true, tips = false } = {}) {
+// preload: a script run before the page's own (r105: a finger as the main pointer).
+export async function openReal({ width = 640, height = 480, newGame = true, tips = false, preload = null } = {}) {
   const server = await H.serve(process.cwd());
   const browser = await D.launch({ width, height });
-  const page = await D.openPage(browser, `http://127.0.0.1:${server.port}/test/review/assets/game.html`);
+  const page = await D.openPage(browser, `http://127.0.0.1:${server.port}/test/review/assets/game.html`, { preload });
   const close = async () => { await D.close(browser).catch(() => {}); await server.close(); };
   const ok = await D.waitFor(page, '!!(window.__main && (window.__main.engine || window.__main.error))', 30000);
   const err = await D.tryEval(page, 'window.__main && window.__main.error', null);

@@ -34,7 +34,7 @@ T.must(/out/.test(badOut) && /door/.test(badOut), `a door whose out is "7" throw
 
 // --- the four real maps: walk grid, doors, exits, spots ---
 const expect = {
-  brindlemere: {w: 64, h: 44, doors: 11, exits: 4, spots: 31, blocks: 1},   // 2 Dec: + orwyn-shore, kettle-door (npc-approach); 30 Nov: + crates-fenn-wall, sacks-mill (CONTAINERS.md), pella-well, kettle-step (three stages); 29 Nov: - four keepsakes (KEEPSAKES-V2); V2SG: + crossroads-sign, notice-sign; V2PP: + hollis-bench; 28 Nov: + the twelve village things (SCENERY.md), the eight keepsakes (KEEPSAKES.md)
+  brindlemere: {w: 64, h: 44, doors: 10, exits: 4, spots: 33, blocks: 1},   // 10 Dec (45bb11a): the barn and the watermill lose their doors for locked lines, Hollis's hut and the beekeeper's cottage get rooms; the waystation ruin's spots (9 Dec); 2 Dec: + orwyn-shore, kettle-door (npc-approach); 30 Nov: + crates-fenn-wall, sacks-mill (CONTAINERS.md), pella-well, kettle-step (three stages); 29 Nov: - four keepsakes (KEEPSAKES-V2); V2SG: + crossroads-sign, notice-sign; V2PP: + hollis-bench; 28 Nov: + the twelve village things (SCENERY.md), the eight keepsakes (KEEPSAKES.md)
   'rowan-house': {w: 14, h: 11, doors: 1, exits: 0, spots: 7, blocks: 0},   // 30 Nov: + barrel (CONTAINERS.md), + window (the storm's flash)
   'brass-kettle': {w: 18, h: 14, doors: 4, exits: 0, spots: 4, blocks: 0},   // 30 Nov: + barrels-wall, crates-door (CONTAINERS.md; the bar barrels have none, out of reach); the painted room p04 (27 Nov): two doorway cells, two stairs
   'fenn-store': {w: 16, h: 12, doors: 2, exits: 0, spots: 6, blocks: 0},   // 30 Nov: + sacks, veg-crates, barrels-east (CONTAINERS.md)
@@ -65,7 +65,7 @@ T.must(new C.ContentError('x', 'f.json') instanceof C.ContentError, 'new Content
 
 // A2 and DESIGN 4.3 write the picture next to the map file ("image": "rowan-house.png"): relative to data/maps/
 const files = {
-  'data/game.json': {game: 1, save_key: 'room.save', start: {at: 'room#door'}, maps: ['room'], packs: [{file: 'data/story/P.json'}],
+  'data/game.json': {game: 1, save: 3, save_key: 'room.save', start: {at: 'room#door'}, maps: ['room'], packs: [{file: 'data/story/P.json'}],
     files: {cast: 'c.json', items: 'i.json', shops: 's.json', texts: 't.json', layouts: 'l.json', audio: 'a.json', overlays: 'o.json',
       covers: 'cv.json', backdrops: 'b.json', battle: 'bt.json', defeat: 'd.json', srd: {rules: 'r.json', items: 'si.json', monsters: 'm.json'}}},
   'c.json': {cast: 1}, 'i.json': {items: 1, list: []}, 's.json': {shops: 1}, 't.json': {texts: 1}, 'l.json': {layouts: 1},

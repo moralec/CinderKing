@@ -23,7 +23,7 @@ export function hasSave(storage, content) {
 // plain object, a version outside 1..SAVE_VERSION, or (after upgrading) a key of A7 missing or of the wrong kind. hasSave and readSave
 // share it, so the title offers Continue exactly when the load will work; a parseable but broken save (`"bag": "x"`) made readSave
 // throw on `delete` and `{"save": 2}` loaded a state with no hero.
-function parse(text) {
+function parse(text, dropped) {
   if (typeof text !== 'string' || text.length === 0) return null;
   let obj;
   try { obj = JSON.parse(text); } catch { return null; }
@@ -40,6 +40,13 @@ function parse(text) {
   }
   if (obj.asked === undefined) obj.asked = [];
   if (obj.chapter === undefined) obj.chapter = 'P';
+  // engine audit D1: in the lists of names, what is not a name is dropped (and listed), not the whole save
+  for (const k of ['flags', 'used', 'asked', 'visited']) {
+    if (!Array.isArray(obj[k])) continue;
+    const keep = obj[k].filter((x) => typeof x === 'string');
+    if (keep.length !== obj[k].length && dropped) for (const x of obj[k]) if (typeof x !== 'string') dropped.push(k + ':' + JSON.stringify(x));
+    obj[k] = keep;
+  }
   return broken(obj) ? null : obj;
 }
 
@@ -113,10 +120,12 @@ export function readSave(storage, content) {
   }
 
   // 2-3. Read the text, upgraded step by step and checked; no save this game can read -> null (exactly when hasSave is false).
-  const state = parse(storage.getItem(keyOf(content)));
+  const dropped = [];
+  const state = parse(storage.getItem(keyOf(content)), dropped);
   if (state === null) return null;
 
-  const dropped = [];
+  // 3b. Engine audit D2: the content's renames (game.json `renames`), before anything unknown is dropped.
+  applyRenames(state, content.game.renames || {});
 
   // 4. Drop unknown things.
 
@@ -171,5 +180,77 @@ export function readSave(storage, content) {
   }
   state.visited = kept;
 
+  // 4f. Engine audit D2: a quest's saved stage within the stages the content names (its highest stage:<quest>:N in the packs).
+  const last = lastStages(content.pack);
+  for (const [id, q] of Object.entries(state.quests)) {
+    const max = last[id] || 0;
+    const stage = Number.isInteger(q.stage) && q.stage >= 0 ? q.stage : 0;
+    const to = Math.min(stage, Math.max(max, 0));
+    if (to !== q.stage && (max > 0 || !Number.isInteger(q.stage) || q.stage < 0)) { dropped.push(`stage:${id}:${q.stage}->${to}`); q.stage = to; }
+  }
+
   return { state, dropped };
 }
+
+/** The renames a game may make between versions (engine audit D2): game.json `renames`, each {old: new}. */
+export const RENAME_KINDS = ['flags', 'used', 'items', 'quests', 'maps'];
+
+/** What is wrong with game.json `renames`, or '' (loadContent refuses it). */
+export function badRenames(r) {
+  if (r === undefined) return '';
+  if (!isObj(r)) return 'not an object';
+  for (const [k, m] of Object.entries(r)) {
+    if (!RENAME_KINDS.includes(k)) return `"${k}" is not one of ${RENAME_KINDS.join(', ')}`;
+    if (!isObj(m)) return `${k} is not an object of old: new`;
+    for (const [a, b] of Object.entries(m)) if (typeof b !== 'string' || !b || !a) return `${k}.${a}: ${JSON.stringify(b)} is not a name`;
+  }
+  return '';
+}
+
+function applyRenames(state, R) {
+  const to = (m, x) => (m && Object.prototype.hasOwnProperty.call(m, x) ? m[x] : x);
+  const list = (m, xs) => { const out = []; for (const x of xs) { const y = to(m, x); if (!out.includes(y)) out.push(y); } return out; };
+  if (R.flags) state.flags = list(R.flags, state.flags);
+  if (R.used) state.used = list(R.used, state.used);
+  if (R.items) {
+    const bag = {};
+    for (const [id, n] of Object.entries(state.bag)) { const k = to(R.items, id); bag[k] = (bag[k] || 0) + n; }
+    state.bag = bag;
+    for (const slot of Object.keys(state.hero.worn)) state.hero.worn[slot] = to(R.items, state.hero.worn[slot]);
+  }
+  if (R.quests) {
+    const qs = {}, ns = {};
+    for (const [id, q] of Object.entries(state.quests)) {
+      const k = to(R.quests, id), had = qs[k];
+      // two saved quests become one: the further on of the two
+      qs[k] = had ? { ...had, stage: Math.max(had.stage || 0, q.stage || 0), done: !!(had.done || q.done) } : q;
+    }
+    for (const [id, lines] of Object.entries(state.notes)) { const k = to(R.quests, id); ns[k] = [...(ns[k] || []), ...lines.filter((l) => !(ns[k] || []).includes(l))]; }
+    state.quests = qs; state.notes = ns;
+  }
+  if (R.maps) {
+    if (state.at) state.at.map = to(R.maps, state.at.map);
+    state.visited = list(R.maps, state.visited);
+  }
+}
+
+/**
+ * Each quest's last stage, by id: the larger of its highest stage named in the packs (stage:<quest>:N or N-M) and the number of
+ * `{quest, to: 'advance'}` commands for it (a save made by the game cannot go past either; a stage named only up to 2 with seven
+ * advances, as pellas-knight, keeps a saved 5).
+ */
+function lastStages(pack) {
+  const out = {}, text = JSON.stringify(pack);
+  const up = (id, n) => { if (!(out[id] >= n)) out[id] = n; };
+  for (const m of text.matchAll(/stage:([a-z0-9-]+):(\d+)(?:-(\d+))?/g)) up(m[1], Math.max(Number(m[2]), Number(m[3] || 0)));
+  const adv = {};
+  (function walk(o) {
+    if (Array.isArray(o)) { o.forEach(walk); return; }
+    if (!o || typeof o !== 'object') return;
+    if (typeof o.quest === 'string' && o.to === 'advance') adv[o.quest] = (adv[o.quest] || 0) + 1;
+    Object.values(o).forEach(walk);
+  })(pack);
+  for (const [id, n] of Object.entries(adv)) up(id, n);
+  return out;
+}
+

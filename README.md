@@ -2,7 +2,7 @@
 
 <p align="center"><img src="story/art/ashes-of-aldermoor-cover.png" alt="Ashes of Aldermoor cover" width="320"></p>
 
-A pixel-art RPG across Aldermoor: a trail of ash, a broken sword, a king who sleeps under Cindermaw. Classic d20 battles, drawn
+A pixel-art RPG across Aldermoor: a trail of ash, a broken sword, a dragon asleep under Cindermaw. Classic d20 battles, drawn
 from the SRD 5.1 rules. I'm building it with a hybrid team of AI agents: a model running on a home server in my office writes
 the engine, cloud models plan and review the work, and I play each build and say what is wrong.
 
@@ -61,9 +61,10 @@ the cloud.
 | `tools/` | the story compiler, the map tools, sound and voice scripts |
 | `sprints/` | the cards the local model builds from, with their tests |
 | `docs/` | designs, processes, the backlog; `docs/WHERE.md` is the full rule of what goes where |
-| `game/` | the first version of the game (Phaser 3), kept for its history |
 | `PROVENANCE.md` | who made each part, local, cloud or me, and when |
 | `CREDITS.md` | the open works the game uses and their licences |
+
+The first version of the game (v0.7, in `game/`) was retired on 15 Dec 2026; git history keeps it.
 
 ## Licence
 

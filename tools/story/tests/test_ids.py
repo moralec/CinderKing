@@ -58,13 +58,13 @@ class Scratch(unittest.TestCase):
 
 class Kept(Scratch):
     def test_kept(self):
-        """ids.kept: the 42 reply ids and the four ks- thing ids are the committed pack's; 17 of the 25 different ones come
+        """ids.kept: the 44 reply ids and the four ks- thing ids are the committed pack's; 17 of the 25 different ones come
         from the `## reply` headings of TALKS.md and 8 from the `- id:` lines of FOLLOW-UPS.md."""
         r, said = self.compile()
         self.assertEqual(r.returncode, 0, said)
         new, old = load(os.path.join(self.out, "P.json")), load(INSTALLED)
         self.assertEqual(reply_ids(new), reply_ids(old))
-        self.assertEqual(len(reply_ids(new)), 42)
+        self.assertEqual(len(reply_ids(new)), 44)   # 11 Dec: Maren's two answers also under her two talks while the crypt is open
         ks = lambda p: [t["id"] for t in p["things"] if t["id"].startswith("ks-")]
         self.assertEqual(ks(new), ks(old))
         self.assertEqual(len(ks(new)), 4)

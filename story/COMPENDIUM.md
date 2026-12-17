@@ -51,7 +51,7 @@ Star-Kings were gods who will return. *Known for:* tales told at night, and maps
 ## IV. People of history
 
 - **The last king of Thornreach:** named in no book that survived; called "the Last King". Died on the Night of Ash.
-- **The Champion:** the last king's knight, a woman, who carried Winter's Tooth out of the burning city and later drove Vharaxis under the mountain (Hollis calls her by the wrong name, and a man).
+- **The Champion:** the last king's knight, a woman, who carried Winter's Tooth out of the burning city and later drove Vharaxis under the mountain (Hollis calls her by the wrong name, and a man; Pella's grandmother carved her as a lady knight with a braid, "so nobody forgets she was a woman", in the Prologue).
 - **Halric Thorne, Captain of the Gate:** saw the gate barred on the Night of Ash; an hour later it stood open. Forefather of Ser Aldric Thorne, who keeps a camp in the ruins.
 - **Master Smith Brannoc of Karn Doruhl:** forged Winter's Tooth; his clan keeps the unpaid account.
 - **The Founders of the Lantern Society:** three scholars of Highmarrow, about 200 AB.

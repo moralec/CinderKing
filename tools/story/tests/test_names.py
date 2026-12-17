@@ -82,7 +82,7 @@ class Prologue(Tmp):
         with open(talks, encoding="utf-8") as f:
             lines = f.read().split("\n")
         heroes = [i for i, ln in enumerate(lines) if ln.startswith("- hero:")]
-        self.assertEqual(len(heroes), 7)
+        self.assertEqual(len(heroes), 8)          # 8 since 11 Dec: Pella's knight (with its `- hero-if:`)
         r, said = self.compile()
         self.assertEqual(r.returncode, 0, said)
         self.assertEqual(test_gate.differing(self.out), [])                 # the seven lines are read: the pack is the committed one

@@ -3,7 +3,7 @@
 import fs from 'node:fs'; import {load, harness, RULES, hero} from './_lib.mjs';
 const T = harness('review-r7-battle');
 const B = await load('core/battle-rules.js'), {makeRng} = await load('core/rng.js'), H = await load('core/hero.js');
-const M = Object.fromEntries(JSON.parse(fs.readFileSync('plans/v2-core-c/assets/monsters.json', 'utf8')).monsters.map(m => [m.id, m]));
+const M = Object.fromEntries(JSON.parse(fs.readFileSync('test/fixtures/v2-core-c/assets/monsters.json', 'utf8')).monsters.map(m => [m.id, m]));
 const HERO = {hp: 12, maxHp: 12, ac: 15, attack: 5, damage: '1d8+3'};
 // F4: a hero with no HP number yet (newState leaves hero.hp null until a heal; review 1 gap 7) used to start a fight that was
 // lost at the first hit (Math.max(0, null - 3) = 0). Bad numbers now throw naming the field.

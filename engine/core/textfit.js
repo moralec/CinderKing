@@ -2,6 +2,9 @@
 // (part 1 of 2; rows() is the sole export for this step)
 // (part 2 of 2; fitPage() added below)
 
+/** A sentence: up to its . ! or ? and any closing quotes or brackets, or the unended rest (the golden-page pattern). */
+const SENTENCE = /[^.!?]+[.!?]+["')]*|[^.!?]+$/g;
+
 /**
  * Lay words of a conversation page out as rows of letters.
  * @param {string} text
@@ -13,8 +16,8 @@
 export function rows(text, cols, colsWide, besideRows, hang = false) {
   if (!text || text.trim() === '') return [];
 
-  // Split text into sentences using the golden-page pattern
-  const sentencePattern = /[^.!?]+[.!?]+["')]*|[^.!?]+$/g;
+  // Split text into sentences (SENTENCE, shared with paragraphRows)
+  const sentencePattern = SENTENCE;
   // Text with no sentence the pattern can read ("...", "?!") is one piece, as fit.py does; never drop it.
   const pieces = text.match(sentencePattern) || [text];
 
@@ -50,10 +53,6 @@ export function rows(text, cols, colsWide, besideRows, hang = false) {
       if (currentText === '') {
         // Starting a new row — increment rowNum
         rowNum++;
-        const isBeside = rowNum <= besideRows;
-        const baseLimit = isBeside ? cols : colsWide;
-        const limit = isFirstWord ? baseLimit : (hang ? baseLimit - 1 : baseLimit);
-
         currentText = word;
         currentIndent = !isFirstWord;
         isFirstWord = false;
@@ -97,7 +96,7 @@ export function rows(text, cols, colsWide, besideRows, hang = false) {
  */
 export function paragraphRows(text, cols, colsWide, besideRows) {
   if (!text || text.trim() === '') return [];
-  const pieces = (text.match(/[^.!?]+[.!?]+["')]*|[^.!?]+$/g) || [text]).map((p) => p.trim()).filter((p) => p.length > 0);
+  const pieces = (text.match(SENTENCE) || [text]).map((p) => p.trim()).filter((p) => p.length > 0);
   if (pieces.length === 0) return [];
   const sentences = [];
   for (const piece of pieces) {

@@ -168,6 +168,8 @@ for (const w of content.warnings || []) {
   console.log(`warn: ${w.file}: ${w.path}: ${w.what}`);
   if (STRICT) check(false, `${w.file}: ${w.path}: ${w.what} (against core/schema.json; the engine refuses to load it)`, ROW.pack);
 }
+// engine audit D4: names the conditions read that nothing in the game knows (printed, not refused)
+for (const u of content.unknownNames || []) console.log(`note: a condition reads ${u.name}, which nothing in the game knows (${u.where})`);
 const HERO = content.cast.hero.id;
 
 // pictures
@@ -333,6 +335,21 @@ for (const id of new Set([...s.matchAll(/"(?:give|take)":\[([^\]]*)\]/g)].flatMa
 for (const [id, shop] of Object.entries(content.shops)) if (isObj(shop)) {
   if (shop.keeper !== undefined) check(!!cast.people[shop.keeper], `shop ${id}: the keeper "${shop.keeper}" is not in the cast`);
   for (const w of shop.wares || []) { const wid = typeof w === 'string' ? w : w.id; check(!!content.items[wid], `shop ${id}: ware "${wid}" not in items`); }
+}
+
+// the weapons the hero can get (the author, 10 Dec: "remove anything that is ranged or two-handed ... replace them with other
+// weapons that are one-handed"): the arena fights only at arm's length and Rowan's fight sheets are drawn one-handed, so no
+// weapon named in a shop, a story pack (give, chests, rewards, places) or game.json may be ranged, two-handed or heavy
+{
+  const named = new Set(), add = (o) => { if (typeof o === 'string') named.add(o); else if (o && typeof o === 'object') Object.values(o).forEach(add); };
+  add([content.shops, content.pack, content.packs || [], content.game]);
+  for (const id of named) {
+    const w = content.items[id];
+    if (!w || w.kind !== 'weapon') continue;
+    const props = w.properties || [];
+    check(!/ranged/.test(w.category || '') && !props.includes('two-handed') && !props.includes('heavy'),
+      `weapon "${id}" (${w.category}${props.length ? ', ' + props.join(', ') : ''}) is ranged or two-handed: the arena fights one-handed at arm's length`);
+  }
 }
 
 // --- what the pages and the battle read (pages/*.js, systems/battle.js, systems/defeat.js) ----------------------------
@@ -532,8 +549,44 @@ await section('the pictures', async () => {
     else if (/^assets\/.+\.png$/.test(o)) pics.add(o); } else if (o && typeof o === 'object') Object.values(o).forEach(walkPics); };
   walkPics([content.layouts, content.texts, content.items, content.battle, content.covers, content.cast, content.pack]);
   for (const f of CODE) for (const m of fs.readFileSync(path.join(ENGINE, f), 'utf8').matchAll(/'ui:([a-z0-9-]+)'/g)) pics.add('assets/ui/' + m[1] + '.png');
+  // the dice tray's sheet is a pattern (layouts arena.tray.dice.sheet, "{d}-{c}"): each die of tray.dice.faces in each colour the
+  // tray can pick (tray.colours hero, foe and types, and a foe's battle.json moves .dice)
+  const T = (content.layouts.arena || {}).tray;
+  for (const p of [...pics]) if (/\{[dc]\}/.test(p)) {
+    pics.delete(p);
+    if (!T) { check(false, `picture ${p} is a pattern with no layouts arena.tray`, P); continue; }
+    const cols = new Set([T.colours.hero, T.colours.foe, ...Object.values(T.colours.types || {}),
+      ...Object.values((content.battle && content.battle.moves) || {}).map((m) => m && m.dice).filter(Boolean)]);
+    for (const d of Object.keys(T.dice.faces)) for (const c of cols) pics.add(p.replace('{d}', d).replace('{c}', c));
+  }
   for (const p of [...pics].sort()) check(exists(p), `picture ${p} missing`, P);
   console.log('pictures checked: ' + pics.size);
+});
+
+// engine audit E4: the strips' words fit their room: each line of the character sheet for the starting hero (the sheet's strip,
+// pages/sheet.js stripRoom) and the sold line for each thing a shop sells (the item screen's strip, two lines of ask_cols)
+await section('the strips', async () => {
+  const { about, stripRows, stripRoom } = await import('../pages/sheet.js');
+  const { LINES } = await import('../core/statcard.js');
+  const { newState } = await import('../core/state.js');
+  const { sellPrice } = await import('../core/shop-rules.js');
+  const Lc = content.layouts.character, room = stripRoom(Lc), cols = content.layouts.itemscreen.ask_cols;
+  const st = newState(content.game, content.srd.rules);
+  let lines = 0, items = 0;
+  for (const key of LINES) {
+    let rows = null;
+    try { const [w, d] = about({ content, state: st }, key); rows = stripRows(w, d, Lc.what.cols); } catch (e) { check(false, `the sheet's ${key}: ${e.message}`, ROW.words); continue; }
+    lines++;
+    check(rows.length <= room, `the sheet's ${key} needs ${rows.length} rows, its strip has room for ${room}`, ROW.words);
+  }
+  const fits = (t) => { const w = t.split(' '); let r = 1, l = 0; for (const x of w) { if (x.length > cols) return false; if (l && l + 1 + x.length > cols) { r++; l = x.length; } else l += (l ? 1 : 0) + x.length; } return r <= 2; };
+  const T = content.texts.trade, seen = new Set();
+  for (const sh of Object.values(content.shops || {}).filter((x) => x && Array.isArray(x.wares))) for (const id of sh.wares.map((w) => (typeof w === 'string' ? w : w.id))) {
+    if (seen.has(id) || !content.items[id]) continue; seen.add(id); items++;
+    const it = content.items[id], line = T.sold.replace('{name}', it.name).replace('{gold}', String(sellPrice(it)));
+    check(fits(line), `"${line}" does not fit the item screen's two lines of ${cols}`, ROW.words);
+  }
+  console.log(`strips: the sheet's ${lines} lines and the shop's ${items} items fit (room ${room} rows; ${cols} letters a line)`);
 });
 
 finish();

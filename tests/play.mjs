@@ -114,12 +114,13 @@ export async function playPrologue(t, D, { wait, shared, args = {}, out }) {
       await t.ev('T.until(() => !window.__game.dialogueOpen && window.__game.idle, 15000)'); return true; });
     async function talk(who, { replies = 'leave', expectWhen } = {}) {
       const was = claim(who); if (was) return was;
-      const s = await S(), at = placeOf(D, who, s); need(at, `the pack places ${who} nowhere now`);
-      const tk = talkOf(D, who, s); need(tk, `the pack gives ${who} no talk now`);
+      let s = await S(); const at = placeOf(D, who, s); need(at, `the pack places ${who} nowhere now`);
+      let tk = talkOf(D, who, s); need(tk, `the pack gives ${who} no talk now`);
       if (expectWhen) need(JSON.stringify(tk.when) === JSON.stringify(expectWhen), `the state makes ${who}'s talk ${JSON.stringify(tk.when)}, not ${JSON.stringify(expectWhen)} (flags ${JSON.stringify(s.flags)}, quests ${JSON.stringify(s.quests)})`);
       const ap = liveApproaches(s).find((x) => x.approach === who);
       if (ap) { await goRoute(ap.map); await faceTo(t, D, at.x, at.y); const c = claim(who); need(c, `${who} did not come to Rowan near ${ap.map}#${ap.near} (${ap.id})`); return c; }
-      await faceAt(at); await t.A(120);
+      // the walk there can change the state (a foe in sight, Orwyn coming with Lost Things): the talk is the one of the state on arrival
+      await faceAt(at); s = await S(); tk = talkOf(D, who, s); need(tk, `the pack gives ${who} no talk on arrival`); await t.A(120);
       return answer(who, s, tk, replies); }
     /** a talk that is open: read it as the pack says it goes now; replies: 'all' (each shown reply, then the leaving one) or 'leave' */
     async function answer(who, s, tk, replies) {
@@ -162,13 +163,14 @@ export async function playPrologue(t, D, { wait, shared, args = {}, out }) {
       // the arena (game.json "battle": "arena", restored 9 Dec): walk at the foe and strike when it is in reach, as a player does, through
       // the hook's steps (actions.arenaStep). The arena's positions are pixels (battle.json arena.hero.reach); its first fight opens
       // the (i) help, a box closed with A. In the arena window.__game.mode can still read "walk": battle.active says the fight is on
-      const reach = (((D.battle || {}).arena || {}).hero || {}).reach || 34;   // addendum G: from the stats when not written (5 ft = 34 px)
+      // addendum G: from the stats when not written: 5 ft x battle.json arena.from_stats.px_ft (6.8, 34 px, before fight step 2's 9.4)
+      const AR = (D.battle || {}).arena || {}, reach = (AR.hero || {}).reach || Math.round(5 * ((AR.from_stats || {}).px_ft || 6.8));
       if (await t.ev('T.until(() => !!(window.__game.battle || {}).arena || !window.__game.battle.active, 1500)') && (await t.ev('!!(window.__game.battle || {}).arena'))) {
         for (let i = 0; i < 900 && (await t.ev('window.__game.battle.active')); i++) {
           const r = await t.ev(`(() => { const G = window.__game, v = G.battle.arena; if (!v || v.over) return 'over';
             const ex = v.foe.x - v.hero.x, ey = v.foe.y - v.hero.y, near = Math.abs(ex) <= ${reach} - 4 && Math.abs(ey) <= 8;
             const dx = Math.abs(ex) > ${reach} - 8 ? Math.sign(ex) : 0, dy = Math.abs(ey) > 4 ? Math.sign(ey) : 0;
-            try { const o = G.actions.arenaStep(near ? 3 : 2, near ? { a: v.foe.state !== 'recover' } : { dx, dy }); return o.ok ? 'ok' : o.why; } catch (e) { return String(e.message || e); } })()`);
+            try { const o = G.actions.arenaStep(near ? 3 : 2, near ? { a: v.foe.state !== 'hover' && v.foe.state !== 'out' } : { dx, dy }); return o.ok ? 'ok' : o.why; } catch (e) { return String(e.message || e); } })()`);
           if (r === 'over') break;
           if (r !== 'ok') { if (await t.ev('!!window.__game.dialogueOpen')) await t.A(150); else await sleep(100); } }
         for (let i = 0; i < 60 && (await t.ev('window.__game.battle.active || !!window.__game.dialogueOpen')); i++) await t.A(150);
@@ -386,7 +388,8 @@ export async function playPrologue(t, D, { wait, shared, args = {}, out }) {
     await step('the bed, the night and the morning line', async () => { const { pages } = await useThing('bed', { pick: 'Yes' }); await readScene('p6-night', pages);
       need((await S()).flags.includes('morning'), 'the night did not end in the morning'); });
     await step('Orwyn in the morning', async () => { await talk('orwyn', { expectWhen: 'morning' }); });
-    await step('Mabel in the morning', async () => { await talk('mabel-fenn', { expectWhen: 'morning' }); });
+    // 11 Dec (b14595a, approved): her gleaning memory comes first in the morning, then the bell
+    await step('Mabel in the morning', async () => { await talk('mabel-fenn', { expectWhen: ['morning', 'not:asked-gleaning'] }); await talk('mabel-fenn', { expectWhen: 'morning' }); });
     if (HOLLIS) await step('Old Hollis in the morning', async () => { await talk('old-hollis', { expectWhen: 'morning' }); });
     await step('Pella in the morning', async () => { await talk('pella-thrushcombe', { expectWhen: 'done:cellar-rats' }); });
     await step('Maren\'s hand-over', async () => { await t.ev('true'); const tk = talkOf(D, 'elder-maren', await S()); need(tk && /restless-crypt/.test(JSON.stringify(tk.when)), `Maren's talk now is ${JSON.stringify(tk && tk.when)}, not the hand-over`);
@@ -394,10 +397,21 @@ export async function playPrologue(t, D, { wait, shared, args = {}, out }) {
       need(was, 'Maren did not come to Rowan as he walked into her cottage (approach-maren)'); const pages = was;
       const m = missing(pages, tk.greet); need(!m.length, `Maren did not say ${JSON.stringify(m[0])}`); });
     // the Chapter 1 cover waits for the east road (the author, 30 Nov: "it should wait until he leaves the area to the graveyard
-    // area. That is the milestone"): the gate with a `do` and no line (card V2GD) shows it as Rowan steps into the road
+    // area. That is the milestone"), and since 10 Dec plays once he is in the next map (10/12 review note 8: "the chapter 1 should
+    // start once you enter the new map, not before"): nearing the road's end sets the chapter's flag (the pack's leaving-<map>-<exit>
+    // reach trigger), the road is open, and Chapter 1's first trigger on entering shows the cover
     await step('the Chapter 1 cover', async () => { need(!(await t.ev('/^page:(cover|reader)/.test(String(window.__game.mode || ""))')), 'the Chapter 1 cover came up before the east road');
-      const g = (P.gates || []).find((x) => (x.do || []).some((d) => d.cover === 'ch1')); need(g, 'the pack has no gate whose do shows the ch1 cover');
-      await approach(g); return `${await readCover('ch1')} pages`; });
+      const lv = (P.triggers || []).find((x) => x.on === 'reach' && /^leaving-/.test(x.id) && (x.do || []).some((d) => d['set-flag']));
+      need(lv, 'the pack has no leaving-<map>-<exit> trigger that sets the next chapter\'s flag');
+      const g = (P.gates || []).find((x) => x.map === lv.map && x.to && x.until === [].concat(lv.when)[0]);
+      need(g, `no road out of ${lv.map} that opens with ${JSON.stringify([].concat(lv.when)[0])}`);
+      await approach(g);
+      // the cover is played by the next chapter's pack (ch1-thornwood): with another chapter listed in its place (lift.chapters.play's
+      // stub C1) no pack plays it, and the Prologue's end is the flag set and the road open
+      const plays = await t.ev('fetch("data/game.json").then((r) => r.json()).then((gm) => Promise.all(gm.packs.filter((p) => p.chapter !== "P").map((p) => fetch(p.file).then((r) => r.text())))).then((xs) => xs.some((x) => /"cover":\\s*"ch1"/.test(x))).catch(() => true)');
+      if (!plays) { const flag = (lv.do.find((d) => d['set-flag']) || {})['set-flag'], s2 = await S();
+        need(s2.flags.includes(flag), `nearing the road's end did not set ${flag}`); return `no listed chapter plays the cover; ${flag} set`; }
+      return `${await readCover('ch1')} pages`; });
     // the Prologue's end: the road Maren opened is open (its drawn gate too), and its end says so honestly (card V2GT)
     // a road's later line speaks once the gates before it on that exit are open: Chapter 1's north road end (until chapter-2, after
     // chapter-1-done) is not the Prologue's, and is played by tests/chapter1-play.mjs

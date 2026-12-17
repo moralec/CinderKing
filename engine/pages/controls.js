@@ -1,4 +1,5 @@
 import { group, label } from './parts.js';
+import { colour } from '../core/colour.js';
 
 /**
  * openControls(engine) — the Controls page (step 910; approved 30 Nov). The Prologue cover's look: the veil, the red ribbon with its
@@ -10,7 +11,7 @@ export async function openControls(engine) {
   const L = engine.content.layouts.controls;
   const T = engine.content.texts.controls_page;
   const SCREEN = engine.config.SCREEN;
-  const hex = (h) => parseInt(String(h).slice(1), 16);
+  const hex = (h) => colour(h);
   const width = (s) => engine.text.width(s);
   const g = group();
   const rect = (r, ink) => g.add(engine.draw.rect('page', r[0], r[1], r[2], r[3], hex(ink), 1));
@@ -82,8 +83,7 @@ export async function openControls(engine) {
     if (!open) return;
     open = false;
     g.destroy();
-    engine.input.pop(mode);
-    if (engine.input.top() && engine.input.top().name === 'walk' && engine.hud) engine.hud.show(true);
+    engine.input.pop(mode);   // its HUD comes back through the walk's resumed (engine audit H2)
     resolveClosed();
   }
 

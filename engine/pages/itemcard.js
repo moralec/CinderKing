@@ -2,6 +2,8 @@
 // Named exports only. Draws only through the engine object. Pure engine code.
 import { group, panel, label } from './parts.js';
 import { card, facts } from '../core/itemfacts.js';
+import { colour } from '../core/colour.js';
+import { fill, wrap } from '../core/words.js';
 
 /**
  * Open the item card page.
@@ -86,7 +88,7 @@ export async function openItemCard(engine, { id, ctx = 'bag', price, pack = 1 })
   const g = group();
 
   // 1. Ground
-  const groundColour = parseInt(L.ground.slice(1), 16);
+  const groundColour = colour(L.ground);
   g.add(engine.draw.rect('page', 0, 0, W, H, groundColour, 1));
 
   // 2. Header panel
@@ -119,7 +121,7 @@ export async function openItemCard(engine, { id, ctx = 'bag', price, pack = 1 })
     const boxH = L.box_pad + count * L.row;
     g.add(panel(engine, [x, y, w, boxH], { style: L.box }));
     g.add(label(engine, [x + L.pad_x, y + L.head_y], heading, { ink: L.head_ink }));
-    g.add(engine.draw.rect('page', x + L.pad_x, y + L.rule_y, w - 2 * L.pad_x, 1, parseInt(L.rule_ink.slice(1), 16), 1));
+    g.add(engine.draw.rect('page', x + L.pad_x, y + L.rule_y, w - 2 * L.pad_x, 1, colour(L.rule_ink), 1));
     for (let i = 0; i < count; i++) {
       const row = rows[i];
       if (row !== '') {
@@ -149,7 +151,7 @@ export async function openItemCard(engine, { id, ctx = 'bag', price, pack = 1 })
 
   g.add(panel(engine, [L.x, L.story_y, L.w, storyBoxH], { style: L.box }));
   g.add(label(engine, [L.x + L.pad_x, L.story_y + L.head_y], T.story, { ink: L.head_ink }));
-  g.add(engine.draw.rect('page', L.x + L.pad_x, L.story_y + L.rule_y, L.w - 2 * L.pad_x, 1, parseInt(L.rule_ink.slice(1), 16), 1));
+  g.add(engine.draw.rect('page', L.x + L.pad_x, L.story_y + L.rule_y, L.w - 2 * L.pad_x, 1, colour(L.rule_ink), 1));
 
   // Story content group (separate for scrolling)
   let storyGroup = null;
@@ -185,10 +187,7 @@ export async function openItemCard(engine, { id, ctx = 'bag', price, pack = 1 })
   function close() {
     if (storyGroup) storyGroup.destroy();
     g.destroy();
-    engine.input.pop(mode);
-    if (engine.input.top() && engine.input.top().name === 'walk' && engine.hud) {
-      engine.hud.show(true);
-    }
+    engine.input.pop(mode);   // its HUD comes back through the walk's resumed (engine audit H2)
   }
 
   return new Promise((resolve) => {
@@ -219,24 +218,4 @@ export async function openItemCard(engine, { id, ctx = 'bag', price, pack = 1 })
   });
 }
 
-/** Replace {k} placeholders in s with String(v). */
-function fill(s, v) {
-  return s.replace(/\{(\w+)\}/g, (_, k) => String(v[k]));
-}
 
-/** Wrap text into rows of at most `cols` letters. */
-function wrap(text, cols) {
-  const out = [];
-  let row = '';
-  for (const w of text.split(' ')) {
-    if (!row) row = w;
-    else if (row.length + 1 + w.length <= cols) row += ' ' + w;
-    else {
-      out.push(row);
-      row = w;
-    }
-  }
-  if (row) out.push(row);
-  while (out.length > 0 && out[out.length - 1] === '') out.pop();
-  return out;
-}

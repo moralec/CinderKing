@@ -197,13 +197,15 @@ class Pack(unittest.TestCase):
                          ["What's that noise downstairs?", "Anything to eat?", "See you, Pella"])
         maren = self.pack["talks"]["elder-maren"][-1]
         self.assertTrue(maren["turn"] and "when" not in maren)
-        self.assertEqual(sorted(g["exit"] for g in self.pack["gates"]), ["east", "east", "north", "north", "south", "west"])
-        # the east road: the first gate (Scene 0, until chapter-1) owns the road's end and the drawn gate; the second shows the
-        # Chapter 1 cover (the Prologue's honest end, until chapter-2, went when Chapter 1's pack was listed, 5 Dec)
+        self.assertEqual(sorted(g["exit"] for g in self.pack["gates"]), ["east", "north", "north", "south", "west"])
+        # the east road: one gate (Scene 0, until chapter-1) owns the road's end and the drawn gate; the Chapter 1 cover plays on
+        # first entering the Thornwood (10/12 review note 8, the author: "the chapter 1 should start once you enter the new map")
         east = [g for g in self.pack["gates"] if g["exit"] == "east"]
-        self.assertEqual([(g["until"], "to" in g, "block" in g) for g in east], [("chapter-1", True, True), ("left-for-thornwood", False, False)])
-        # the author, 30 Nov: the cover is the milestone of leaving by the east road, not the end of Maren's talk (card V2GD)
-        self.assertEqual(east[1]["do"], [{"cover": "ch1"}, {"set-flag": "left-for-thornwood"}])
+        self.assertEqual([(g["until"], "to" in g, "block" in g) for g in east], [("chapter-1", True, True)])
+        cov = [t for t in self.pack["triggers"] if t["id"] == "leaving-brindlemere-east"]
+        self.assertEqual([(t["on"], t["map"], t["near"], t["when"], t["do"]) for t in cov],
+                         [("reach", "brindlemere", "east-road", ["chapter-1", "not:left-for-thornwood"], [{"set-flag": "left-for-thornwood"}])])
+        self.assertFalse(any(t.get("map") == "thornwood" for t in self.pack["triggers"]))   # the cover is Chapter 1's (its ch1-thornwood)
         self.assertEqual(self.pack["doors"]["*"]["line"], {"new": "Nobody home."})
         self.assertEqual(self.pack["encounters"][0]["when"], "armed")
 
@@ -312,9 +314,13 @@ class Pack(unittest.TestCase):
         self.assertEqual((bed["when"], bed["do"][-1]["ask"], bed["do"][-1]["choice"][0]["do"]), (night, "Sleep now?", [{"run": "p6-night"}]))
 
     def test_patches_the_east_gate_open(self):
-        # card V2MP (the author, 30 Nov: "This is approved"): the open gate shows while the east gate's own until holds
+        # card V2MP (the author, 30 Nov: "This is approved"): the open gate shows while the east gate's own until holds; a patch
+        # with its own `when` is shown by that condition, no gate needed (the author, 11 Dec: Rowan asleep in his bed)
         gate = next(g for g in self.pack["gates"] if g.get("block") == "east-gate")
-        self.assertEqual(self.pack["patches"], [{"map": "brindlemere", "id": "east-gate-open",
+        self.assertEqual(self.pack["patches"], [{"map": "rowan-house", "id": "rowan-asleep",
+                                                 "image": "assets/patches/rowan-house-rowan-asleep.png", "at": [16, 28],
+                                                 "when": ["storm-night-bed", "not:morning"]},
+                                                {"map": "brindlemere", "id": "east-gate-open",
                                                  "image": "assets/patches/brindlemere-east-gate-open.png", "at": [910, 158],
                                                  "when": gate["until"]}])
 
@@ -324,7 +330,9 @@ class Pack(unittest.TestCase):
         self.assertEqual(sum(1 for c in s if c.get("sound") == "bell"), 0)
         self.assertIn({"vista": "storm-crypt"}, s)
         self.assertLess(s.index({"overlay": "storm-vista"}), s.index({"vista": "storm-crypt"}))
-        self.assertIn({"place": "rowan", "at": "rowan-house#bed", "pose": "sit"}, s)
+        # the night in the room (the author, 11 Dec): very dark, the fire and the window glowing; Rowan in the bed, off the map
+        self.assertLess(s.index({"overlay": "night-room"}), s.index({"place": "rowan", "at": None}))
+        self.assertLess(s.index({"place": "rowan", "at": None}), s.index({"place": "rowan", "at": "rowan-house#bedside", "facing": "down"}))
         self.assertIn({"set-flag": "morning"}, s)
         self.assertNotIn({"quest": "cellar-rats", "to": "on"}, s)        # the night no longer starts Rats (three stages, 29 Nov)
         lines = [p for c in s if "say" in c and c.get("who") == "rowan" for p in c["say"]]
@@ -385,11 +393,11 @@ class Pack(unittest.TestCase):
         self.assertEqual(r.press_thing("cellar-rack"), [])
         self.assertEqual(r.press_thing("cellar-shelf"), ["Jars and rounds, all sealed tight. Nothing has got at these yet."])
         self.assertEqual(r.press_thing("cellar-shelf"), [])
-        # Pella's "Anything to eat?" heals to full (the plan: "today it only shows its line")
+        # Pella's "Anything to eat?" is a meal: one Hit Die (the author, 11 Dec; it healed to full before)
         for t in self.pack["talks"]["pella-thrushcombe"]:
             for x in t.get("replies") or []:
                 if x["say"] == "Anything to eat?":
-                    self.assertEqual(x["do"], [{"heal": "full"}])
+                    self.assertEqual(x["do"], [{"heal": "hit-die"}])
         # the Ham Thief: Run works (not a boss); the named variant
         fight = self.thing("ham-thief")["says"][0]["do"][-1]["choice"][0]["do"][-1]          # on Yes to its question (2 Dec)
         self.assertEqual((fight["battle"], fight.get("as"), fight.get("boss")), ("ham-thief", "the Ham Thief", None))
@@ -400,7 +408,9 @@ class Pack(unittest.TestCase):
         t0 = self.talk("old-hollis", ["not:hollis-tale", "not:morning"])
         self.assertEqual(t0["greet"][1], {"text": "Sit and listen?"})
         sit, later = [r for r in t0["replies"] if not r.get("when")]   # (the penny's answer shows only while Rowan has it, 29 Nov)
-        self.assertEqual((sit["say"], sit["leave"], sit["skip"], sit["do"]), ("Sit down", True, True, [{"set-flag": "hollis-tale"}]))
+        self.assertEqual((sit["say"], sit["leave"], sit["skip"], sit["do"]), ("Sit down", True, True, [{"set-flag": "hollis-tale"}, {"run": "p-hollis-thought"}]))
+        # then Rowan's thought (the author, 11 Dec): the scene says the sheet's Scene 0 `thought` event
+        self.assertEqual(self.pack["scenes"]["p-hollis-thought"], [{"say": ["I wonder if those three pieces really exist."], "who": "rowan", "mood": "calm"}])
         self.assertEqual(sit["pages"][0][:23], "Three hundred years ago")
         self.assertEqual(sit["pages"][-2:], ["Is it true? Of course it's true. The dragon part, anyway. The rest I might have improved.",
                                              "Orwyn's been hollering for you, lad. Go on."])
@@ -505,9 +515,12 @@ class Pack(unittest.TestCase):
         self.assertEqual(r.gate("east"), self.pack["gates"][0]["line"])
         r.talk("elder-maren")                                    # the hand-over of The Restless Crypt
         self.assertEqual(r.covers, ["prologue"])                 # the mission alone does not end the Prologue
-        self.assertEqual(r.gate("east"), "ran")                  # leaving by the east road: the Chapter 1 cover
-        self.assertEqual(r.covers, ["prologue", "ch1"])
-        self.assertIsNone(r.gate("east"))                       # then the road is open: Chapter 1 is listed (5 Dec), no honest end
+        self.assertIsNone(r.gate("east"))                       # the road is open (10/12 review note 8: no cover at the edge)
+        self.assertEqual(r.covers, ["prologue"])
+        r.trigger("reach", lambda t: t["map"] == "brindlemere" and t.get("near") == "east-road")   # nearing the road's end
+        self.assertIn("left-for-thornwood", r.state["flags"])
+        self.assertEqual(r.covers, ["prologue"])
+        # the Chapter 1 cover plays on entering the Thornwood: Chapter 1's own trigger (ch1-thornwood), not this pack's
         self.assertIsNotNone(r.gate("north"))
         self.assertTrue(r.journal_now().startswith("The Thornwood bell rang last night."))
         self.assertEqual(r.talk("pella-thrushcombe")[0], "Back behind my own bar, thanks to you. That ham is avenged.")   # her done talk
@@ -682,17 +695,13 @@ class Pack(unittest.TestCase):
         shelf = self.thing("bookshelf")
         self.assertEqual(shelf["at"], "rowan-house#bookshelf")
         ids = [b["id"] for b in self.res["books"]["list"]][:3]     # Rowan's three (Orwyn's are on his shelves, 28 Nov)
-        # card V2BR: the reader's own shelf page picks the book; no choice box
-        # then the thought after the Hearth Book, once, when its last chapter has been read (play notes 9 Dec #4, card V2SE)
-        self.assertEqual(shelf["says"], [{"do": [{"open": "book", "with": {"shelf": ids}},
-                                                 {"if": ["seen:book:book-hearth.8", "not:after-book-hearth"],
-                                                  "do": [{"say": ['Mother\'s hand. "For Daveth, every night."'], "who": "rowan", "mood": "calm"},
-                                                         {"set-flag": "after-book-hearth"}]}]}])
-        # Orwyn's shelves carry the thoughts of his three books with notes in other hands; Maren's has none
-        afters = {t["id"]: [s["if"][0] for s in t["says"][0]["do"][1:] if "if" in s] for t in self.pack["things"] if t["id"] in ("orwyn-shelf-west", "orwyn-shelf-east", "maren-shelf")}
-        self.assertEqual(afters.get("orwyn-shelf-west"), ["seen:book:book-night-watch.8"])
-        self.assertEqual(afters.get("orwyn-shelf-east"), ["seen:book:book-wreckers-charts.6", "seen:book:book-dwarven-grammar.4"])
-        self.assertEqual(afters.get("maren-shelf"), [])
+        # card V2BR: the reader's own shelf page picks the book; no choice box. No thought after a book: the author took them out
+        # 11 Dec ("remove the comments at the end of the book ... Its just extra text to read"), so the shelf only opens the reader
+        do = shelf["says"][0]["do"]
+        self.assertEqual(do, [{"open": "book", "with": {"shelf": ids}}])
+        for t in self.pack["things"]:
+            if t["id"] in ("orwyn-shelf-west", "orwyn-shelf-east", "maren-shelf"):
+                self.assertEqual([s for s in t["says"][0]["do"] if "if" in s], [], t["id"])
         p = copy.deepcopy(self.pack)
         next(t for t in p["things"] if t["id"] == "bookshelf")["says"][0]["do"][0]["with"]["shelf"][1] = "book-x"
         errs, _ = EE.validate(p, self.ctx(), self.items)
@@ -829,3 +838,33 @@ class Rates(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class Walkers(unittest.TestCase):
+    """A cellar foe that walks (11 Dec, Thornwood's two Risen; the author: "appear in the game as other character (and approach with
+    the exclamation mark to fight when in reach)"): `- walks: <zone>` makes a person (no thing) wandering the zone while the fight is
+    open, a talk with no greeting whose steps are Rowan's look and the fight, and a reach trigger that brings them to him."""
+
+    @classmethod
+    def setUpClass(cls):
+        import subprocess
+        cls.tmp = tempfile.mkdtemp()
+        r = subprocess.run(["python3", os.path.join(helpers.ROOT, "tools", "story", "compile.py"), "1", "--content", helpers.CONTENT,
+                            "--out", cls.tmp], capture_output=True, text=True, cwd=helpers.ROOT)
+        assert r.returncode == 0, r.stdout + r.stderr
+        cls.pack = load(os.path.join(cls.tmp, "1.json"))
+
+    def test_the_risen_walk(self):
+        when = ["left-for-thornwood", "stage:the-restless-crypt:1-4", "not:beaten-tw-risen-1"]
+        self.assertNotIn("tw-risen-1", [t["id"] for t in self.pack["things"]])
+        place = next(p for p in self.pack["places"] if p["who"] == "tw-risen-1")
+        self.assertEqual((place["at"], place["when"], place["walk"]), ("thornwood#risen-1", when, {"wander": "risen-graves-1"}))
+        talk = self.pack["talks"]["tw-risen-1"]
+        self.assertEqual(len(talk), 1)
+        self.assertEqual((talk[0]["when"], talk[0]["greet"]), (when, []))
+        fight = talk[0]["do"][-1]
+        self.assertEqual((fight["battle"], fight["win"]), ("risen", [{"set-flag": "beaten-tw-risen-1"}]))
+        self.assertEqual(talk[0]["do"][0]["do"][0]["say"], ["It's wearing livery. Rotten through, but there's a thorn on it, and a bell."])
+        sees = next(t for t in self.pack["triggers"] if t["id"] == "tw-risen-1-sees")
+        self.assertEqual((sees["on"], sees["map"], sees["near"], sees["within"], sees["approach"], sees["once"], sees["when"]),
+                         ("reach", "thornwood", "risen-1", 3, "tw-risen-1", True, when))

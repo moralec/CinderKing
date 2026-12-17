@@ -1,0 +1,74 @@
+{
+ "note": "The telling of a battle: for each kind of moment a list of wordings, one is drawn. {hero} = the hero's name, {foe} / {Foe} = the foe's battle name (Foe: with a capital), {dmg} = the damage, {hp} / {max} = the hero's HP. A full line of the telling box holds 29 letters; a longer line is wrapped. Every kind has a wording that fits one row with the longest battle name (15 letters) and three-digit numbers.",
+ "lines": {
+  "start": [
+   "{Foe} attacks!",
+   "{Foe} bars your way!",
+   "{Foe} comes at you!"
+  ],
+  "hero_hit": [
+   "{hero} strikes true for {dmg}.",
+   "{hero}'s blade bites for {dmg}.",
+   "You drive the blow home: {dmg}.",
+   "{hero} cuts {foe} for {dmg}.",
+   "Your steel finds a gap: {dmg}."
+  ],
+  "hero_crit": [
+   "A natural 20! {dmg} damage!",
+   "Your blow lands hard: {dmg}!"
+  ],
+  "hero_miss": [
+   "{hero} swings wide.",
+   "Your blade meets only air.",
+   "{hero}'s blow glances off.",
+   "You strike. {Foe} slips aside."
+  ],
+  "foe_hit": [
+   "{Foe} hits you for {dmg}.",
+   "{Foe} strikes: {dmg} damage.",
+   "{Foe} tears into you for {dmg}.",
+   "A blow from {foe}: {dmg} damage.",
+   "{Foe} hits: {dmg}."
+  ],
+  "foe_crit": [
+   "{Foe} lands a cruel blow: {dmg}!",
+   "A cruel blow: {dmg}!"
+  ],
+  "foe_miss": [
+   "{Foe} misses you.",
+   "{Foe} lunges. You step aside.",
+   "{Foe} strikes at empty air.",
+   "You turn the blow of {foe}."
+  ],
+  "flee_fail": [
+   "{hero} cannot get away!",
+   "{Foe} cuts off your escape!",
+   "{Foe} blocks the way!"
+  ],
+  "boss_flee": [
+   "No running from this fight!",
+   "{Foe} will not let you go!"
+  ],
+  "drink": [
+   "{hero} drinks. HP {hp}/{max}.",
+   "You drink it down. HP {hp}/{max}."
+  ]
+ },
+ "portraits": {
+  "note": "the current build's data/portraits.json (monster id -> frame of a sheet of 32 x 32 frames, 10 a row), drawn at 2x",
+  "sheet": "assets/foes/portraits.png",
+  "size": 32,
+  "scale": 2,
+  "monsters": {
+   "bat": {
+    "frame": 0
+   },
+   "rat": {
+    "frame": 2
+   },
+   "giant-rat": {
+    "frame": 5
+   }
+  }
+ }
+}

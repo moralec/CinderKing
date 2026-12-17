@@ -33,6 +33,11 @@ try {
       const want = await firstPage(id);
       T.must(!!want, `the pack has the thing ${id} with words`);
       await g.press('Space'); await g.wait(500);
+      // a look that opens on a painting (a vista step, Maren's painting since 11 Dec) shows it full screen first: A skips it, then
+      // the words come after the fade in
+      if (await g.ev(`const t = __main.engine.content.pack.things.find((x) => x.id === '${id}'); return !!(t && t.says.some((s) => (s.do || []).some((d) => d.vista)));`)) {
+        await g.wait(700); await g.press('Space'); await g.wait(1200);
+      }
       const box = await g.ev(`return __main.engine.text.drawn().filter((t) => t.layer === 'box').map((t) => t.text).join(' ');`);
       const head = squash(want).slice(0, 24);
       T.must(head && squash(box).includes(head), `A at ${id} draws its first page ${JSON.stringify(String(want).slice(0, 50))} (box: ${JSON.stringify(box.slice(0, 120))})`);

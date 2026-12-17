@@ -12,6 +12,7 @@
   "chest-opened",
   "storm-night",
   "morning",
+  "storm-night-bed",
   "looked-apples",
   "got-apples",
   "looked-pond",
@@ -37,8 +38,6 @@
   "asked-penny",
   "looked-well",
   "got-well",
-  "looked-wheat",
-  "got-wheat",
   "looked-barrels",
   "got-barrels",
   "looked-mill",
@@ -76,10 +75,7 @@
   "drew-well",
   "skipped-stone",
   "chapter-1-done",
-  "after-book-hearth",
-  "after-book-night-watch",
-  "after-book-wreckers-charts",
-  "after-book-dwarven-grammar"
+  "asked-gleaning"
  ],
  "start": [
   {
@@ -164,7 +160,7 @@
      "not:stage:the-restless-crypt:0"
     ],
     "greet": [
-     "Admiring my well? The rolls say it was dug the year the survivors came, after the Night of Ash.",
+     "Admiring my well? The rolls say it was dug deeper the year the survivors came, after the Night of Ash.",
      "Three hundred and forty fed at this village's doors, and forty-one buried by the road.",
      "The village has forgotten. The rolls have not."
     ],
@@ -195,6 +191,80 @@
      },
      {
       "set-flag": "asked-candle"
+     }
+    ]
+   },
+   {
+    "when": "stage:the-restless-crypt:2-4",
+    "greet": [
+     "You've seen Tobin, then. How bad is it?",
+     "No, don't tell me. Come back when that bell is quiet."
+    ],
+    "replies": [
+     {
+      "say": "Why did Father have to go?",
+      "pages": [
+       "The Wardens asked for him by name. The letter came to me, as elder, and I signed it.",
+       "I think of that signature every day, Rowan. And I would sign it again. That is what being elder is."
+      ],
+      "once": true,
+      "id": "elder-maren.father",
+      "do": [
+       {
+        "say": [
+         "She signed it. Somebody had to."
+        ],
+        "who": "rowan",
+        "mood": "worried"
+       },
+       {
+        "set-flag": "asked-father"
+       }
+      ]
+     },
+     {
+      "say": "Goodbye, Elder",
+      "pages": [
+       "I'm in my cottage most evenings, if you want a cup of something."
+      ],
+      "leave": true
+     }
+    ]
+   },
+   {
+    "when": "stage:the-restless-crypt:1",
+    "greet": [
+     "Still here? Thornwood is east, through the gate. Brother Tobin will be at the lodge by the graves.",
+     "Go on, Rowan. I'd sooner know tonight than tomorrow."
+    ],
+    "replies": [
+     {
+      "say": "Why did Father have to go?",
+      "pages": [
+       "The Wardens asked for him by name. The letter came to me, as elder, and I signed it.",
+       "I think of that signature every day, Rowan. And I would sign it again. That is what being elder is."
+      ],
+      "once": true,
+      "id": "elder-maren.father",
+      "do": [
+       {
+        "say": [
+         "She signed it. Somebody had to."
+        ],
+        "who": "rowan",
+        "mood": "worried"
+       },
+       {
+        "set-flag": "asked-father"
+       }
+      ]
+     },
+     {
+      "say": "Goodbye, Elder",
+      "pages": [
+       "I'm in my cottage most evenings, if you want a cup of something."
+      ],
+      "leave": true
      }
     ]
    },
@@ -255,9 +325,7 @@
    },
    {
     "when": "stage:lost-things:1-3",
-    "turn": true,
     "greet": [
-     "Brindlemere has stood by its pond for three hundred years.",
      "Something big and round went rolling past my door in the night. Down towards the water, I think."
     ]
    },
@@ -270,25 +338,6 @@
    }
   ],
   "mabel-fenn": [
-   {
-    "when": [
-     "looked-wheat",
-     "not:got-wheat"
-    ],
-    "greet": [
-     "Been out by the north wheat? Greta and I gleaned those fields as girls.",
-     "She always found more than me, and let me carry it home so I'd look the clever one. That's sisters."
-    ],
-    "do": [
-     {
-      "give": [],
-      "xp": 5
-     },
-     {
-      "set-flag": "got-wheat"
-     }
-    ]
-   },
    {
     "when": [
      "looked-apples",
@@ -307,7 +356,7 @@
       "mood": "calm"
      },
      {
-      "heal": 3
+      "heal": "hit-die"
      },
      {
       "give": [],
@@ -315,6 +364,25 @@
      },
      {
       "set-flag": "got-apples"
+     }
+    ]
+   },
+   {
+    "when": [
+     "morning",
+     "not:asked-gleaning"
+    ],
+    "greet": [
+     "Greta and I gleaned the north wheat as girls. She always found more than me, and let me carry it home so I'd look the clever one.",
+     "That's sisters."
+    ],
+    "do": [
+     {
+      "give": [],
+      "xp": 5
+     },
+     {
+      "set-flag": "asked-gleaning"
      }
     ]
    },
@@ -389,6 +457,7 @@
        "Know her? Elin sat on that step and shelled peas with me every summer.",
        "She had a laugh you could hear at the pond. You have it too, when you forget yourself."
       ],
+      "when": "not:has:carved-knight",
       "once": true,
       "id": "mabel-fenn.mother",
       "do": [
@@ -409,6 +478,10 @@
       "pages": [
        "Not a word since the thaw. Pinewatch is a long way, and Greta never could hold a pen.",
        "If you're ever up that way, she hunts from the old beacon tower. Tell her to write to her sister."
+      ],
+      "when": [
+       "asked-mother",
+       "not:has:carved-knight"
       ],
       "once": true,
       "id": "mabel-fenn.greta",
@@ -478,8 +551,8 @@
     "when": "stage:lost-things:1-3",
     "turn": true,
     "greet": [
-     "Fenn's Store. Rope, rations, a blade if you must. Coin first, dear.",
-     "A key, you say? Magpies love a key, dear. Try the trees on the west side."
+     "A key, you say? Magpies love a key, dear. Try the trees on the west side.",
+     "Orwyn's things all over the village, I hear. That wind had no manners."
     ]
    },
    {
@@ -533,7 +606,7 @@
       "mood": "calm"
      },
      {
-      "heal": 1
+      "heal": "hit-die"
      },
      {
       "give": [],
@@ -661,7 +734,7 @@
       ],
       "do": [
        {
-        "heal": "full"
+        "heal": "hit-die"
        }
       ],
       "id": "pella-thrushcombe.anything-to-eat",
@@ -670,16 +743,42 @@
      {
       "say": "I found something of yours",
       "pages": [
-       "Is that... my knight! I lost her behind the barn when I was seven. I cried for a week. Gran carved her. She said a lady knight slept at the old waystation once, on her way south, the year after the fire.",
+       "Is that... my knight! I lost her behind the barn when I was seven. I cried for a week. Gran carved her. She said a lady knight slept at the old waystation once, on her way south, the year of the fire.",
        "Gran always carved her with a braid down her back. \"So nobody forgets she was a woman,\" she said. She's going on the shelf behind the bar. Here. For bringing her home."
       ],
-      "when": "has:carved-knight",
+      "when": [
+       "has:carved-knight",
+       "not:stage:lost-things:1-4"
+      ],
       "once": true,
       "id": "pella-thrushcombe.knight",
       "do": [
        {
         "take": [
          "carved-knight"
+        ]
+       },
+       {
+        "if": [
+         "hollis-tale"
+        ],
+        "do": [
+         {
+          "say": [
+           "A lady knight? Hollis said the champion was a man."
+          ],
+          "who": "rowan",
+          "mood": "calm"
+         }
+        ],
+        "else": [
+         {
+          "say": [
+           "A lady knight slept here? I never heard that."
+          ],
+          "who": "rowan",
+          "mood": "calm"
+         }
         ]
        },
        {
@@ -722,7 +821,7 @@
       ],
       "do": [
        {
-        "heal": "full"
+        "heal": "hit-die"
        }
       ],
       "id": "pella-thrushcombe.anything-to-eat",
@@ -731,16 +830,42 @@
      {
       "say": "I found something of yours",
       "pages": [
-       "Is that... my knight! I lost her behind the barn when I was seven. I cried for a week. Gran carved her. She said a lady knight slept at the old waystation once, on her way south, the year after the fire.",
+       "Is that... my knight! I lost her behind the barn when I was seven. I cried for a week. Gran carved her. She said a lady knight slept at the old waystation once, on her way south, the year of the fire.",
        "Gran always carved her with a braid down her back. \"So nobody forgets she was a woman,\" she said. She's going on the shelf behind the bar. Here. For bringing her home."
       ],
-      "when": "has:carved-knight",
+      "when": [
+       "has:carved-knight",
+       "not:stage:lost-things:1-4"
+      ],
       "once": true,
       "id": "pella-thrushcombe.knight",
       "do": [
        {
         "take": [
          "carved-knight"
+        ]
+       },
+       {
+        "if": [
+         "hollis-tale"
+        ],
+        "do": [
+         {
+          "say": [
+           "A lady knight? Hollis said the champion was a man."
+          ],
+          "who": "rowan",
+          "mood": "calm"
+         }
+        ],
+        "else": [
+         {
+          "say": [
+           "A lady knight slept here? I never heard that."
+          ],
+          "who": "rowan",
+          "mood": "calm"
+         }
         ]
        },
        {
@@ -778,7 +903,7 @@
       ],
       "do": [
        {
-        "heal": "full"
+        "heal": "hit-die"
        }
       ],
       "id": "pella-thrushcombe.anything-to-eat",
@@ -787,16 +912,42 @@
      {
       "say": "I found something of yours",
       "pages": [
-       "Is that... my knight! I lost her behind the barn when I was seven. I cried for a week. Gran carved her. She said a lady knight slept at the old waystation once, on her way south, the year after the fire.",
+       "Is that... my knight! I lost her behind the barn when I was seven. I cried for a week. Gran carved her. She said a lady knight slept at the old waystation once, on her way south, the year of the fire.",
        "Gran always carved her with a braid down her back. \"So nobody forgets she was a woman,\" she said. She's going on the shelf behind the bar. Here. For bringing her home."
       ],
-      "when": "has:carved-knight",
+      "when": [
+       "has:carved-knight",
+       "not:stage:lost-things:1-4"
+      ],
       "once": true,
       "id": "pella-thrushcombe.knight",
       "do": [
        {
         "take": [
          "carved-knight"
+        ]
+       },
+       {
+        "if": [
+         "hollis-tale"
+        ],
+        "do": [
+         {
+          "say": [
+           "A lady knight? Hollis said the champion was a man."
+          ],
+          "who": "rowan",
+          "mood": "calm"
+         }
+        ],
+        "else": [
+         {
+          "say": [
+           "A lady knight slept here? I never heard that."
+          ],
+          "who": "rowan",
+          "mood": "calm"
+         }
         ]
        },
        {
@@ -833,6 +984,7 @@
        "You? Behind my bar? You'd drink the profits. Look at you, though. When did you get so tall? You'll be a proper man one of these days, Rowan.",
        "Don't look so pleased with yourself. It wasn't a compliment. It was a warning to my barrels."
       ],
+      "when": "not:has:carved-knight",
       "once": true,
       "id": "pella-thrushcombe.bar",
       "do": [
@@ -854,7 +1006,10 @@
        "You followed me everywhere. Like a duckling. You fell in the pond trying to catch me a frog, and Orwyn fished you out by the collar.",
        "You did catch it, though. I kept it a whole week. Don't you dare tell anyone."
       ],
-      "when": "asked-bar",
+      "when": [
+       "asked-bar",
+       "not:has:carved-knight"
+      ],
       "once": true,
       "id": "pella-thrushcombe.small",
       "do": [
@@ -909,16 +1064,42 @@
      {
       "say": "I found something of yours",
       "pages": [
-       "Is that... my knight! I lost her behind the barn when I was seven. I cried for a week. Gran carved her. She said a lady knight slept at the old waystation once, on her way south, the year after the fire.",
+       "Is that... my knight! I lost her behind the barn when I was seven. I cried for a week. Gran carved her. She said a lady knight slept at the old waystation once, on her way south, the year of the fire.",
        "Gran always carved her with a braid down her back. \"So nobody forgets she was a woman,\" she said. She's going on the shelf behind the bar. Here. For bringing her home."
       ],
-      "when": "has:carved-knight",
+      "when": [
+       "has:carved-knight",
+       "not:stage:lost-things:1-4"
+      ],
       "once": true,
       "id": "pella-thrushcombe.knight",
       "do": [
        {
         "take": [
          "carved-knight"
+        ]
+       },
+       {
+        "if": [
+         "hollis-tale"
+        ],
+        "do": [
+         {
+          "say": [
+           "A lady knight? Hollis said the champion was a man."
+          ],
+          "who": "rowan",
+          "mood": "calm"
+         }
+        ],
+        "else": [
+         {
+          "say": [
+           "A lady knight slept here? I never heard that."
+          ],
+          "who": "rowan",
+          "mood": "calm"
+         }
         ]
        },
        {
@@ -968,7 +1149,7 @@
       ],
       "do": [
        {
-        "heal": "full"
+        "heal": "hit-die"
        }
       ],
       "id": "pella-thrushcombe.anything-to-eat",
@@ -980,6 +1161,7 @@
        "You? Behind my bar? You'd drink the profits. Look at you, though. When did you get so tall? You'll be a proper man one of these days, Rowan.",
        "Don't look so pleased with yourself. It wasn't a compliment. It was a warning to my barrels."
       ],
+      "when": "not:has:carved-knight",
       "once": true,
       "id": "pella-thrushcombe.bar",
       "do": [
@@ -1001,7 +1183,10 @@
        "You followed me everywhere. Like a duckling. You fell in the pond trying to catch me a frog, and Orwyn fished you out by the collar.",
        "You did catch it, though. I kept it a whole week. Don't you dare tell anyone."
       ],
-      "when": "asked-bar",
+      "when": [
+       "asked-bar",
+       "not:has:carved-knight"
+      ],
       "once": true,
       "id": "pella-thrushcombe.small",
       "do": [
@@ -1020,16 +1205,42 @@
      {
       "say": "I found something of yours",
       "pages": [
-       "Is that... my knight! I lost her behind the barn when I was seven. I cried for a week. Gran carved her. She said a lady knight slept at the old waystation once, on her way south, the year after the fire.",
+       "Is that... my knight! I lost her behind the barn when I was seven. I cried for a week. Gran carved her. She said a lady knight slept at the old waystation once, on her way south, the year of the fire.",
        "Gran always carved her with a braid down her back. \"So nobody forgets she was a woman,\" she said. She's going on the shelf behind the bar. Here. For bringing her home."
       ],
-      "when": "has:carved-knight",
+      "when": [
+       "has:carved-knight",
+       "not:stage:lost-things:1-4"
+      ],
       "once": true,
       "id": "pella-thrushcombe.knight",
       "do": [
        {
         "take": [
          "carved-knight"
+        ]
+       },
+       {
+        "if": [
+         "hollis-tale"
+        ],
+        "do": [
+         {
+          "say": [
+           "A lady knight? Hollis said the champion was a man."
+          ],
+          "who": "rowan",
+          "mood": "calm"
+         }
+        ],
+        "else": [
+         {
+          "say": [
+           "A lady knight slept here? I never heard that."
+          ],
+          "who": "rowan",
+          "mood": "calm"
+         }
         ]
        },
        {
@@ -1050,7 +1261,7 @@
      {
       "say": "See you, Pella",
       "pages": [
-       "Orwyn was in early, grumbling about the wind. He'll want you."
+       "Off you go, then. And come back and tell me what else was in that chest."
       ],
       "leave": true
      }
@@ -1078,7 +1289,7 @@
       ],
       "do": [
        {
-        "heal": "full"
+        "heal": "hit-die"
        }
       ],
       "id": "pella-thrushcombe.anything-to-eat",
@@ -1110,16 +1321,42 @@
      {
       "say": "I found something of yours",
       "pages": [
-       "Is that... my knight! I lost her behind the barn when I was seven. I cried for a week. Gran carved her. She said a lady knight slept at the old waystation once, on her way south, the year after the fire.",
+       "Is that... my knight! I lost her behind the barn when I was seven. I cried for a week. Gran carved her. She said a lady knight slept at the old waystation once, on her way south, the year of the fire.",
        "Gran always carved her with a braid down her back. \"So nobody forgets she was a woman,\" she said. She's going on the shelf behind the bar. Here. For bringing her home."
       ],
-      "when": "has:carved-knight",
+      "when": [
+       "has:carved-knight",
+       "not:stage:lost-things:1-4"
+      ],
       "once": true,
       "id": "pella-thrushcombe.knight",
       "do": [
        {
         "take": [
          "carved-knight"
+        ]
+       },
+       {
+        "if": [
+         "hollis-tale"
+        ],
+        "do": [
+         {
+          "say": [
+           "A lady knight? Hollis said the champion was a man."
+          ],
+          "who": "rowan",
+          "mood": "calm"
+         }
+        ],
+        "else": [
+         {
+          "say": [
+           "A lady knight slept here? I never heard that."
+          ],
+          "who": "rowan",
+          "mood": "calm"
+         }
         ]
        },
        {
@@ -1156,7 +1393,7 @@
     "greet": [
      "The old stone house? That was the waystation, when the road was busy.",
      "Every cart from Thornreach to the sea stopped there for bread and a bed.",
-     "My grandmother poured the soup there, after the Night of Ash. For the ones who came walking out of the smoke."
+     "My gran's gran poured the soup there, after the Night of Ash. For the ones who came walking out of the smoke."
     ],
     "do": [
      {
@@ -1165,96 +1402,6 @@
      },
      {
       "set-flag": "got-waystation"
-     }
-    ]
-   },
-   {
-    "when": [
-     "stage:lost-things:1-3",
-     "not:hollis-tale"
-    ],
-    "greet": [
-     "Sit, sit. You've the look of a boy who's been told this one wrong. Everybody tells it wrong. I tell it right.",
-     {
-      "text": "Sit and listen?"
-     }
-    ],
-    "replies": [
-     {
-      "say": "Whose face is on this?",
-      "pages": [
-       "Give it here. Ha! A Thornreach penny. See the three towers on the back? That's the old capital. Burned the night the sky went black, three hundred years gone. The ones who got out came down this road.",
-       "Paid for their bread with pennies like this one. Some of that bread was never paid for at all, mind. Keep it. Mabel will give you a couple of coins for it, the old magpie."
-      ],
-      "when": "has:thornreach-penny",
-      "mood": "happy",
-      "once": true,
-      "id": "old-hollis.penny",
-      "do": [
-       {
-        "give": [],
-        "xp": 10
-       },
-       {
-        "set-flag": "asked-penny"
-       }
-      ]
-     },
-     {
-      "say": "Know who carved this?",
-      "pages": [
-       "Let's see. A lady knight, braid and all. Only one woman in this village carved like that, and she's gone now. Ask her granddaughter at the Kettle."
-      ],
-      "when": [
-       "has:carved-knight",
-       "stage:pellas-knight:1"
-      ],
-      "mood": "worried",
-      "once": true,
-      "id": "old-hollis.knight",
-      "do": [
-       {
-        "quest": "pellas-knight",
-        "to": "advance"
-       },
-       {
-        "set-flag": "asked-knight"
-       }
-      ]
-     },
-     {
-      "say": "Sit down",
-      "mood": "happy",
-      "pages": [
-       "Three hundred years ago, give or take a winter, there was a kingdom called Thornreach, and a dragon called the Cinder King, and the dragon ate the kingdom in a night. You know that bit. Everyone knows that bit.",
-       "What they don't know is Sir Cador.",
-       "Sir Cador was the king's own champion, the biggest man in Thornreach, with a beard you could hide a goose in.",
-       "When the city burned he took the king's sword, the one the dwarves made, Winter's Tooth, and he walked out through the fire with it. Not ran.",
-       "Walked.",
-       "My grandmother's grandmother saw him go past this very pond. That's why the ducks won't nest on the east bank, she said. Still won't. Go and look.",
-       "Seven years he hunted that dragon. Seven years! Up through the Emberscar where the ground still smokes, up to the mountain at the end of the world.",
-       "And there, at the mouth of Cindermaw, Sir Cador and the Cinder King had it out.",
-       "The dragon breathed, and Cador held up his shield, and the shield melted. The dragon bit, and Cador swung Winter's Tooth, and the blade went into the beast's chest a hand deep.",
-       "And the blade broke. Snapped clean in three. The dragon screamed so loud they heard it in Saltmere, and he crawled back down into the mountain to lick his hurt, and he hasn't come out since.",
-       "So the lords built a wall across the road, the Cindergate, to keep him in. And Sir Cador?",
-       "Some say he died on the mountain. Some say he came home and kept bees. I say he's up there still, standing guard, with three pieces of a sword in his pack.",
-       "Is it true? Of course it's true. The dragon part, anyway. The rest I might have improved.",
-       "Orwyn's things? Wind like that, lad, everything ends up where it shouldn't. Look where nobody looks."
-      ],
-      "leave": true,
-      "skip": true,
-      "do": [
-       {
-        "set-flag": "hollis-tale"
-       }
-      ]
-     },
-     {
-      "say": "Another time",
-      "pages": [
-       "Orwyn's things? Wind like that, lad, everything ends up where it shouldn't. Look where nobody looks."
-      ],
-      "leave": true
      }
     ]
    },
@@ -1328,21 +1475,23 @@
        "And the blade broke. Snapped clean in three. The dragon screamed so loud they heard it in Saltmere, and he crawled back down into the mountain to lick his hurt, and he hasn't come out since.",
        "So the lords built a wall across the road, the Cindergate, to keep him in. And Sir Cador?",
        "Some say he died on the mountain. Some say he came home and kept bees. I say he's up there still, standing guard, with three pieces of a sword in his pack.",
-       "Is it true? Of course it's true. The dragon part, anyway. The rest I might have improved.",
-       "Orwyn's been hollering for you, lad. Go on."
+       "Is it true? Of course it's true. The dragon part, anyway. The rest I might have improved."
       ],
       "leave": true,
       "skip": true,
       "do": [
        {
         "set-flag": "hollis-tale"
+       },
+       {
+        "run": "p-hollis-thought"
        }
       ]
      },
      {
       "say": "Another time",
       "pages": [
-       "Orwyn's been hollering for you, lad. Go on."
+       "Another time, then. The bench isn't going anywhere, and nor am I."
       ],
       "leave": true
      }
@@ -1404,28 +1553,15 @@
      {
       "say": "Tell me the story again?",
       "pages": [
-       "Three hundred years ago, give or take a winter, there was a kingdom called Thornreach, and a dragon called the Cinder King, and the dragon ate the kingdom in a night. You know that bit. Everyone knows that bit.",
-       "What they don't know is Sir Cador.",
-       "Sir Cador was the king's own champion, the biggest man in Thornreach, with a beard you could hide a goose in.",
-       "When the city burned he took the king's sword, the one the dwarves made, Winter's Tooth, and he walked out through the fire with it. Not ran.",
-       "Walked.",
-       "My grandmother's grandmother saw him go past this very pond. That's why the ducks won't nest on the east bank, she said. Still won't. Go and look.",
-       "Seven years he hunted that dragon. Seven years! Up through the Emberscar where the ground still smokes, up to the mountain at the end of the world.",
-       "And there, at the mouth of Cindermaw, Sir Cador and the Cinder King had it out.",
-       "The dragon breathed, and Cador held up his shield, and the shield melted. The dragon bit, and Cador swung Winter's Tooth, and the blade went into the beast's chest a hand deep.",
-       "And the blade broke. Snapped clean in three. The dragon screamed so loud they heard it in Saltmere, and he crawled back down into the mountain to lick his hurt, and he hasn't come out since.",
-       "So the lords built a wall across the road, the Cindergate, to keep him in. And Sir Cador?",
-       "Some say he died on the mountain. Some say he came home and kept bees. I say he's up there still, standing guard, with three pieces of a sword in his pack.",
-       "Is it true? Of course it's true. The dragon part, anyway. The rest I might have improved.",
-       "Orwyn's been hollering for you, lad. Go on."
+       "Again? You'll wear the words out, lad.",
+       "A dragon, a champion, a sword in three bits. That's all of it that matters. The rest is just me showing off."
       ],
-      "leave": true,
-      "skip": true
+      "leave": true
      },
      {
       "say": "Another time",
       "pages": [
-       "Orwyn's been hollering for you, lad. Go on."
+       "Suit yourself. You know where to find me."
       ],
       "leave": true
      }
@@ -1892,7 +2028,7 @@
   {
    "id": "brass-key-nest",
    "at": "brindlemere#magpie-nest",
-   "sprite": "ui:key",
+   "sprite": "ui:brass-key",
    "show": [
     "stage:lost-things:1-3",
     "not:used:brass-key-nest"
@@ -2120,7 +2256,7 @@
            "mood": "calm"
           },
           {
-           "heal": "full"
+           "heal": "hit-die"
           }
          ]
         },
@@ -2156,7 +2292,7 @@
            "mood": "calm"
           },
           {
-           "heal": "full"
+           "heal": "hit-die"
           }
          ]
         },
@@ -2187,24 +2323,6 @@
          "book-hearth"
         ]
        }
-      },
-      {
-       "if": [
-        "seen:book:book-hearth.8",
-        "not:after-book-hearth"
-       ],
-       "do": [
-        {
-         "say": [
-          "Mother's hand. \"For Daveth, every night.\""
-         ],
-         "who": "rowan",
-         "mood": "calm"
-        },
-        {
-         "set-flag": "after-book-hearth"
-        }
-       ]
       }
      ]
     }
@@ -2246,6 +2364,31 @@
        "say": [
         "My bed. Made, more or less."
        ],
+       "who": "rowan",
+       "mood": "calm"
+      },
+      {
+       "choice": [
+        {
+         "say": "Yes",
+         "do": [
+          {
+           "say": [
+            "A good long sleep. I feel like new."
+           ],
+           "who": "rowan",
+           "mood": "calm"
+          },
+          {
+           "heal": "full"
+          }
+         ]
+        },
+        {
+         "say": "No"
+        }
+       ],
+       "ask": "Sleep a while?",
        "who": "rowan",
        "mood": "calm"
       }
@@ -2811,24 +2954,6 @@
          "book-herbs-greenway"
         ]
        }
-      },
-      {
-       "if": [
-        "seen:book:book-night-watch.8",
-        "not:after-book-night-watch"
-       ],
-       "do": [
-        {
-         "say": [
-          "Orwyn's pencil in the margins. \"Always say good evening.\" \"Read them all. Twice.\""
-         ],
-         "who": "rowan",
-         "mood": "calm"
-        },
-        {
-         "set-flag": "after-book-night-watch"
-        }
-       ]
       }
      ]
     }
@@ -2848,42 +2973,6 @@
          "book-dwarven-grammar"
         ]
        }
-      },
-      {
-       "if": [
-        "seen:book:book-wreckers-charts.6",
-        "not:after-book-wreckers-charts"
-       ],
-       "do": [
-        {
-         "say": [
-          "Someone wrote on these charts. \"Pay the harbour-master first.\" And at the empty edge: \"So far.\""
-         ],
-         "who": "rowan",
-         "mood": "calm"
-        },
-        {
-         "set-flag": "after-book-wreckers-charts"
-        }
-       ]
-      },
-      {
-       "if": [
-        "seen:book:book-dwarven-grammar.4",
-        "not:after-book-dwarven-grammar"
-       ],
-       "do": [
-        {
-         "say": [
-          "Orwyn's pencil gives up after one row of runes. \"Got this far.\""
-         ],
-         "who": "rowan",
-         "mood": "calm"
-        },
-        {
-         "set-flag": "after-book-dwarven-grammar"
-        }
-       ]
       }
      ]
     }
@@ -3141,7 +3230,7 @@
      "do": [
       {
        "say": [
-        "The bell rope, looped on its hook. You ring it for weddings, for fires, and for nothing else, or Maren hears about it."
+        "The bell rope, looped on its hook. You ring it for harvest, for weddings, for fires, and for nothing else, or Maren hears about it."
        ],
        "who": "rowan",
        "mood": "calm"
@@ -3292,14 +3381,35 @@
    "at": "maren-cottage#painting",
    "says": [
     {
+     "when": "asked-knight",
      "do": [
       {
+       "vista": "maren-painting",
        "say": [
-        "A small painting: a stone house by a long road, under a dawn sky.",
-        "In the corner, in faded paint: \"The Waystation, before the Ash.\""
+        "The old waystation, back when it had a roof. A woman in armour is sitting on the well.",
+        "In the corner, in faded paint: \"The Waystation, the year of the Ash.\" Is that Pella's lady knight?"
        ],
        "who": "rowan",
        "mood": "calm"
+      },
+      {
+       "fade": "in"
+      }
+     ]
+    },
+    {
+     "do": [
+      {
+       "vista": "maren-painting",
+       "say": [
+        "The old waystation, back when it had a roof. A woman in armour is sitting on the well.",
+        "In the corner, in faded paint: \"The Waystation, the year of the Ash.\""
+       ],
+       "who": "rowan",
+       "mood": "calm"
+      },
+      {
+       "fade": "in"
       }
      ]
     }
@@ -3433,58 +3543,6 @@
          "mood": "calm"
         }
        ]
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "id": "wheat-north",
-   "at": "brindlemere#wheat-north",
-   "says": [
-    {
-     "when": "not:looked-wheat",
-     "do": [
-      {
-       "say": [
-        "Good wheat this year. Somebody will be busy come harvest."
-       ],
-       "who": "rowan",
-       "mood": "calm"
-      },
-      {
-       "set-flag": "looked-wheat"
-      }
-     ]
-    },
-    {
-     "do": [
-      {
-       "say": [
-        "Wheat, almost ready, from the wall to the trees.",
-        "Once it's in, the chapel holds the Harvest Home."
-       ],
-       "who": "rowan",
-       "mood": "calm"
-      }
-     ]
-    }
-   ],
-   "solid": false
-  },
-  {
-   "id": "wheat-west",
-   "at": "brindlemere#wheat-west",
-   "says": [
-    {
-     "do": [
-      {
-       "say": [
-        "A small field of wheat, fenced against the sheep.",
-        "Somebody's left a scythe leaning on the fence, and a hat on the scythe."
-       ],
-       "who": "rowan",
-       "mood": "calm"
       }
      ]
     }
@@ -4248,6 +4306,15 @@
     "travel": "rowan-house#door"
    }
   ],
+  "p-hollis-thought": [
+   {
+    "say": [
+     "I wonder if those three pieces really exist."
+    ],
+    "who": "rowan",
+    "mood": "calm"
+   }
+  ],
   "p6-night": [
    {
     "fade": "out",
@@ -4269,12 +4336,14 @@
     "loop": null
    },
    {
-    "overlay": "night"
+    "overlay": "night-room"
    },
    {
     "place": "rowan",
-    "at": "rowan-house#bed",
-    "pose": "sit"
+    "at": null
+   },
+   {
+    "set-flag": "storm-night-bed"
    },
    {
     "fade": "in",
@@ -4410,6 +4479,23 @@
    ],
    "once": true,
    "run": "p5-storm"
+  },
+  {
+   "id": "leaving-brindlemere-east",
+   "on": "reach",
+   "map": "brindlemere",
+   "near": "east-road",
+   "within": 3,
+   "when": [
+    "chapter-1",
+    "not:left-for-thornwood"
+   ],
+   "once": true,
+   "do": [
+    {
+     "set-flag": "left-for-thornwood"
+    }
+   ]
   },
   {
    "id": "tip-gear",
@@ -4714,7 +4800,7 @@
   {
    "when": "stage:pellas-knight:1",
    "quest": "pellas-knight",
-   "text": "I found a little wooden knight in a feed sack by the barn. Somebody lost it, a long time ago."
+   "text": "A little wooden knight from a feed sack by the barn, her sword snapped off. Someone carved her with care, and lost her a long time ago."
   },
   {
    "when": "stage:pellas-knight:2",
@@ -4732,19 +4818,6 @@
    "line": "Hmm... the Thornwood road. Brother Tobin's graveyard is in there, and the old crypt. Not a place to wander on my own.",
    "who": "rowan",
    "mood": "calm"
-  },
-  {
-   "map": "brindlemere",
-   "exit": "east",
-   "until": "left-for-thornwood",
-   "do": [
-    {
-     "cover": "ch1"
-    },
-    {
-     "set-flag": "left-for-thornwood"
-    }
-   ]
   },
   {
    "map": "brindlemere",
@@ -4923,6 +4996,19 @@
   }
  },
  "patches": [
+  {
+   "map": "rowan-house",
+   "id": "rowan-asleep",
+   "image": "assets/patches/rowan-house-rowan-asleep.png",
+   "at": [
+    16,
+    28
+   ],
+   "when": [
+    "storm-night-bed",
+    "not:morning"
+   ]
+  },
   {
    "map": "brindlemere",
    "id": "east-gate-open",
@@ -5395,7 +5481,7 @@
     {
      "title": "The Bell of Thornwood",
      "paras": [
-      "In the old graveyard of Thornwood hangs a bell that came out of a great burning long ago. Once a year, on the Day of the Dead, its keeper rings it at dusk, so that those who died in the fire stay asleep."
+      "In the old graveyard of Thornwood hangs a bell that came out of a great burning long ago. Once a year, on the Night of Ash, its keeper rings it at midnight, so that those who died in the fire stay asleep."
      ],
      "pic": {
       "src": "assets/books/hearth-bell.png",
@@ -5827,7 +5913,7 @@
     {
      "title": "Harvest Homes",
      "paras": [
-      "The later pages are lighter. The year the honey was so good that Mother Hesk sold it by the spoonful. The duck that walked into the chapel at midsummer and would not leave till the harvest was in.",
+      "The later pages are lighter. The year the honey was so good it was sold by the spoonful at the Harvest Home. The duck that walked into the chapel at midsummer and would not leave till the harvest was in.",
       "The year the bell rang for a wedding twice, because the groom ran off after the first ringing and was fetched back for the second.",
       "The rolls note that he was happy enough, in the end. They note it twice."
      ],

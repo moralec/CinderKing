@@ -106,3 +106,5 @@ v2-play-fixes
 v2-arena-damage
 v2-arena-dmgbar
 v2-cond-seen
+v2-cover-voice
+v2-dice-tray

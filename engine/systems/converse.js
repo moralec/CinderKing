@@ -8,6 +8,7 @@
 
 import { placesOn, talkFor, lineFor, repliesFor } from '../core/story.js';
 import { turn, setTurn, markAsked } from '../core/state.js';
+import { OPPOSITE } from '../core/dirs.js';
 
 /**
  * How the person stands when spoken to: their place entry's `face` on the current map, else `"hero"`.
@@ -54,7 +55,7 @@ export async function talkTo(engine, who, { afterScript, first }) {
   const state = engine.state;
   // 1. Turn to face the hero (opposite of his facing), unless the place keeps their facing
   const hero = engine.actors.where(heroId);
-  const opposite = { up: 'down', down: 'up', left: 'right', right: 'left' }[hero.facing];
+  const opposite = OPPOSITE[hero.facing];
   if (faceOf(engine, who) !== 'keep') engine.actors.face(who, opposite);
   // 2. Their first true talk
   const t = talkFor(pack, who, state);
@@ -71,7 +72,9 @@ export async function talkTo(engine, who, { afterScript, first }) {
   }
   // 4. No replies: greeting + do
   if (!t.replies || t.replies.length === 0) {
-    const script = [{ say: t.greet, who, mood: t.mood ?? null }];
+    // A talk with no greeting is its steps alone (11 Dec: a foe that walks up, such as Thornwood's Risen, whose "talk" is Rowan's
+    // look and the fight; story compiler, the cellar's `- walks:`).
+    const script = t.greet.length > 0 ? [{ say: t.greet, who, mood: t.mood ?? null }] : [];
     if (t.do) { script.push(...t.do); }
     await engine.runner.run(script);
     await afterScript();

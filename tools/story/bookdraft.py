@@ -17,7 +17,7 @@ import re
 
 _CHAPTER = re.compile(r'^## (\d+)\. (.+)$')
 _PIC = re.compile(r'^!\[([a-z0-9-]+)\]\([^)]*\)$')
-_FIELD = re.compile(r'^- (id|title|note|status|after): (.+)$')
+_FIELD = re.compile(r'^- (id|title|note|status|after-if|after): (.+)$')
 
 
 class BookDraftError(ValueError):
@@ -57,7 +57,15 @@ def read(path):
         if cur is None:
             f = _FIELD.match(s)
             if f and not chapters:
-                book[f.group(1)] = f.group(2)
+                if f.group(1) == 'after-if':
+                    # a variant of `after` by what Rowan has already heard (the author, 11 Dec: "Rowan figures it out"):
+                    # `- after-if: <condition> [<condition> ...] | <thought>`; the first true one is said, else `after`
+                    conds, _, text = f.group(2).partition(' | ')
+                    if not text:
+                        raise BookDraftError(f'{path}:{n}: after-if needs "<conditions> | <thought>"')
+                    book.setdefault('after_if', []).append({'if': conds.split(), 'text': text.strip()})
+                else:
+                    book[f.group(1)] = f.group(2)
             continue
         if s == '' or s == '---' or (len(s) > 1 and s.startswith('*') and s.endswith('*')):
             flush()
@@ -89,6 +97,10 @@ def read(path):
     # after: what Rowan thinks once, when he closes the shelf having read the book to its end (play notes 9 Dec #4)
     if 'after' in book:
         out['after'] = book['after']
+    if 'after_if' in book:
+        if 'after' not in book:
+            raise BookDraftError(f'{path}: after-if lines need a plain "- after:" too, said when none of them is true')
+        out['after_if'] = book['after_if']
     # the key order the sheet's books had: title, paras, pic
     out['chapters'] = [{'title': c['title'], 'paras': c['paras'], **({'pic': c['pic']} if 'pic' in c else {})} for c in chapters]
     out['lines'] = where

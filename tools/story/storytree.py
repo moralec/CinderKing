@@ -107,12 +107,21 @@ class Tree:
                     out.append({"who": "Game", "text": d["line"]})
             if d.get("xp"):
                 out.append({"who": "Reward", "text": f"+{d['xp']} XP"})
-            if d.get("gold"):
+            if d.get("gold") and "take" not in d:
                 out.append({"who": "Reward", "text": f"+{d['gold']} gp"})
             if d.get("heal"):
-                out.append({"who": "Reward", "text": "heals " + ("to full" if d["heal"] == "full" else f"{d['heal']} HP")})
+                out.append({"who": "Reward", "text": "heals " + ("to full" if d["heal"] == "full" else "one Hit Die (a meal)" if d["heal"] == "hit-die" else f"{d['heal']} HP")})
             if "take" in d:
-                out.append({"who": "Quest", "text": f"{self.hero} gives " + ", ".join(self.item(i) for i in d["take"])})
+                gave = [self.item(i) for i in d["take"]] + ([("half his gold" if d["gold"] == "half" else f"{d['gold']} gp")] if d.get("gold") else [])
+                out.append({"who": "Quest", "text": f"{self.hero} gives " + ", ".join(gave)})
+            if "check" in d:
+                # an ability check (engine/systems/handlers.js check): each band from the highest, then the miss
+                for band in sorted(d.get("pass") or [], key=lambda b: -b.get("at", 0)):
+                    out.append({"who": "If", "text": f"{d['check'].upper()} check {band.get('at')} or more"})
+                    self.lines(band.get("do"), speaker, out, eff)
+                if d.get("fail"):
+                    out.append({"who": "If", "text": "otherwise"})
+                    self.lines(d.get("fail"), speaker, out, eff)
             if "set-flag" in d:
                 eff["flags"].add(d["set-flag"])
             if "quest" in d and "to" in d:
@@ -140,6 +149,9 @@ class Tree:
             if "if" in d:
                 out.append({"who": "If", "text": "only " + self.phrase(d["if"])})
                 self.lines(d.get("do"), speaker, out, eff)
+                if d.get("else"):
+                    out.append({"who": "If", "text": "otherwise"})
+                    self.lines(d.get("else"), speaker, out, eff)
             elif "do" in d and "choice" not in d and "battle" not in d:
                 self.lines(d.get("do"), speaker, out, eff)
         return out, eff
@@ -182,14 +194,14 @@ class Tree:
             seen = {}
             for e in entries:
                 for r in e.get("replies") or []:
-                    k = r.get("id") or r.get("say")
+                    k = r.get("id") or (r.get("say"), json.dumps(r.get("pages"), sort_keys=True))  # one label may answer differently in two talks
                     seen.setdefault(k, []).append(e)
             done = set()
             for e in entries:
                 greet = [{"who": who, "text": g if isinstance(g, str) else g.get("text", "")} for g in e.get("greet") or []]
                 own = []
                 for r in e.get("replies") or []:
-                    k = r.get("id") or r.get("say")
+                    k = r.get("id") or (r.get("say"), json.dumps(r.get("pages"), sort_keys=True))  # one label may answer differently in two talks
                     if r.get("when") or len(seen[k]) > 1:
                         if k in done:
                             continue

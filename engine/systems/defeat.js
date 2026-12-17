@@ -33,7 +33,7 @@ export function createDefeat(engine) {
     if (outcome === 'hand') {
       fee = Math.round(g * defeat.fee * 100) / 100;
       addGold(engine.state, -fee);
-      engine.state.hero.hp = maxHp;
+      engine.state.hero.hp = maxHp; engine.state.hero.hd_used = 0;   // woken at home: a long rest, Hit Dice back (the author, 11 Dec)
     } else if (outcome === 'robbed') {
       goldTaken = Math.round(g * 50) / 100;
       addGold(engine.state, -goldTaken);
@@ -48,7 +48,7 @@ export function createDefeat(engine) {
         remove(engine.state, ids[idx], 1);
         n = 1;
       }
-      engine.state.hero.hp = maxHp;
+      engine.state.hero.hp = maxHp; engine.state.hero.hd_used = 0;   // woken at home: a long rest, Hit Dice back (the author, 11 Dec)
     } else if (outcome === 'town') {
       goldTaken = g;
       addGold(engine.state, -g);
@@ -58,6 +58,9 @@ export function createDefeat(engine) {
     // 4. Wake at home
     await engine.walk.enter(engine.content.game.start.home, null);
 
+    // 5. Tell the outcome pages as narration, on a screen that can be seen: inside a script (a boss, a foe in sight) enter() leaves
+    // the fade to the script, and the pages were told over black (12 Dec)
+    if (engine.fx.isBlack()) await engine.fx.fade('in');
     // 5. Tell the outcome pages as narration
     const mapName = engine.map.current().name;
     const pages = defeat[outcome].map((s) =>

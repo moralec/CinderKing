@@ -26,7 +26,7 @@
    "id": "brass-key",
    "name": "Brass Key",
    "kind": "key",
-   "icon": "ui:key",
+   "icon": "ui:brass-key",
    "desc": "A little brass key. It was my father's.",
    "quest": true,
    "use_note": "It should open Father's old chest by my bed.",
@@ -37,7 +37,7 @@
    "id": "healing-draught",
    "name": "Healing Draught",
    "kind": "potion",
-   "icon": "ui:potion",
+   "icon": "ui:healing-draught",
    "effect": {
     "heal": "2d4+2"
    },
@@ -87,7 +87,7 @@
    "id": "hales-lamp",
    "name": "Hale's Lamp",
    "kind": "tool",
-   "icon": "ui:torch",
+   "icon": "ui:hales-lamp",
    "desc": "A gravedigger's tin lamp with a horn window.",
    "quest": true,
    "story": "A tin lamp with a horn window, dented and soot-black at the top. A gravedigger's lamp: it hangs from a spade's handle, and it burns badly but long."
@@ -96,7 +96,7 @@
    "id": "captains-key",
    "name": "The Captain's Key",
    "kind": "key",
-   "icon": "ui:key",
+   "icon": "ui:captains-key",
    "desc": "A heavy brass key on a rotten chain.",
    "quest": true,
    "story": "A heavy brass key on a rotten chain, stamped with a tower and a bell. The captains of Thornreach's Night Watch carried the keys of the city's gates; this one was buried with its keeper, who never gave it up."
@@ -105,7 +105,7 @@
    "id": "ash-ring-token",
    "name": "Ash-ring Token",
    "kind": "token",
-   "icon": "keepsakes:waystation-token",
+   "icon": "ui:ash-ring-token",
    "desc": "A copper token stamped with a ring of ash.",
    "quest": true,
    "story": "A disc of copper the size of a thumbnail, stamped on one side with a ring of ash and on the other with nothing at all. It is too light to be a coin and too plain to be a charm."
@@ -114,7 +114,7 @@
    "id": "red-rag",
    "name": "Red Rag",
    "kind": "token",
-   "icon": "ui:rope",
+   "icon": "ui:red-rag",
    "desc": "A strip of red wool, knotted as an armband.",
    "quest": true,
    "story": "A strip of wool dyed a hard red, knotted as an armband. Highwaymen on the north road wear such rags, and so do the men who pay them."
@@ -141,6 +141,34 @@
    "icon": "keepsakes:hesk-charm",
    "desc": "A sheaf of plaited straw on a leather cord.",
    "story": "Mother Hesk's sheaf, plaited from the last stalks of the harvest and blessed at the Harvest Home. Mothers tie them round children's necks before a journey; gravediggers wear them under their shirts. They are said to turn aside what means you harm, a little, if you let them."
+  },
+  {
+   "id": "rations-1-day",
+   "icon": "ui:rations",
+   "name": "Rations (1 day)",
+   "kind": "gear",
+   "cost_gp": 0.5,
+   "weight": 2,
+   "sprite": {
+    "sheet": "town",
+    "frame": 107
+   },
+   "story": "A day's food in waxed cloth: hard biscuit, dried apple, salt cheese and smoked mutton. Nobody calls it a feast. Nobody on a long road turns it down.",
+   "effect": {
+    "heal": "hit-die"
+   },
+   "//": "a ration is a short rest: one Hit Die, rolled out of sight (the author, 11 Dec); the SRD's item with the game's effect"
+  },
+  {
+   "id": "votive-candle",
+   "name": "Votive Candle",
+   "kind": "gear",
+   "icon": "keepsakes:votive-candle",
+   "cost_gp": 5,
+   "weight": 0.5,
+   "desc": "A tall votive candle of good white wax.",
+   "story": "A tall candle of good white wax, the kind the priests of every god set out in rows. Lit at a holy place, it carries a prayer up with its smoke, and the old saying holds that a prayer carried that way is heard. Chapels sell them at the door, and the money keeps the roof on.",
+   "//": "holy sites take it once each (the author, 11 Dec: candles found in Chapter 1, sold from later chapters at 5 gp); its icon is hand pixels, tools/art/votive_candle_icon.py"
   }
  ]
 }

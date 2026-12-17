@@ -38,7 +38,7 @@
      "find": {
       "id": "brass-key-nest",
       "at": "brindlemere#magpie-nest",
-      "sprite": "ui:key"
+      "sprite": "ui:brass-key"
      }
     },
     {
@@ -72,7 +72,7 @@
      "find": {
       "id": "crypt-key",
       "at": "thornwood#key",
-      "sprite": "ui:key"
+      "sprite": "ui:crypt-key"
      }
     },
     {

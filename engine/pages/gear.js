@@ -8,21 +8,20 @@
 // place (a free ring finger first; what was worn goes back into the bag) and the cursor lands on that place. B in the grid returns to
 // the places.
 // Named exports only. Draws only through the engine object. Pure engine code.
-import { group, panel, label, icon, sprite } from './parts.js';
+import { group, panel, label, icon, sprite, ring as ringAt, slotBox, choicesBox, choiceKey, frame, gridStep } from './parts.js';
 import { openItemCard } from './itemcard.js';
 import { wear, takeOff } from '../core/bag.js';
-import { derive, outfit } from '../core/hero.js';
+import { derive, outfit, slotOf } from '../core/hero.js';
 import { facts } from '../core/itemfacts.js';
+import { colour } from '../core/colour.js';
+import { fill } from '../core/words.js';
+import { STEP } from '../core/dirs.js';
 
-const hex = (s) => parseInt(s.slice(1), 16);
-const fill = (s, v) => s.replace(/\{(\w+)\}/g, (_, k) => (v[k] !== undefined ? String(v[k]) : ''));
+const hex = (s) => colour(s);
 const signed = (n) => (n >= 0 ? '+' : '') + n;
 
-/** The place an item fits: its slot, else its kind when that is weapon, armor or shield; null when it cannot be worn. */
-function fitsOf(item) {
-  if (!item) return null;
-  return item.slot || (['weapon', 'armor', 'shield'].includes(item.kind) ? item.kind : null);
-}
+/** The place an item fits (core/hero.js slotOf, engine audit H5d). */
+const fitsOf = slotOf;
 
 /** openGear(engine) — open the Gear page; resolves when it closes. */
 export async function openGear(engine) {
@@ -37,14 +36,13 @@ export async function openGear(engine) {
   if (engine.hud) engine.hud.show(false);
 
   const g = group();
-  g.add(engine.draw.rect('page', 0, 0, engine.config.SCREEN.W, engine.config.SCREEN.H, hex(L.ground), 1));
-  g.add(panel(engine, L.panel, { style: P.card }));
-  g.add(panel(engine, L.strip, { style: P.card }));
-  g.add(label(engine, L.title, T.title, { ink: P.title_ink }));
+  frame(engine, g, L, T.title);
   g.add(engine.draw.rect('page', L.doll[0], L.doll[1], L.doll[2], L.doll[3], hex(L.doll_fill), 1));
   const lines = L.lines.map((at) => g.add(label(engine, at, '')));
   let man = group(), dyn = group(), pics = group();
-  g.add(man); g.add(dyn); g.add(pics);
+  let curs = group();   // the rings and the box of choices: drawn again on every press (engine audit F11)
+  let gridKey = null;   // what the slots, icons and numbers were drawn for: the same again keeps them
+  g.add(man); g.add(dyn); g.add(pics); g.add(curs);
 
   const places = L.places;
   let at = 0;            // the place under the cursor
@@ -75,28 +73,22 @@ export async function openGear(engine) {
     return all.find((j) => !wornIn(places[j])) ?? all[0];
   }
 
-  function ring(x, y, w, h, inkName = L.cursor_ink) {
-    const ink = hex(inkName), t = L.ring;
-    for (const r of [[x - t - 1, y - t - 1, w + 2 * t + 2, t], [x - t - 1, y + h + 1, w + 2 * t + 2, t], [x - t - 1, y - 1, t, h + 2], [x + w + 1, y - 1, t, h + 2]]) {
-      dyn.add(engine.draw.rect('page', r[0], r[1], r[2], r[3], ink, 1));
-    }
-  }
+  const ring = (x, y, w, h, inkName = L.cursor_ink) => ringAt(engine, curs, x, y, w, h, inkName, L.ring);
 
-  function slot(x, y, id, on, id0) {
-    dyn.add(engine.draw.box('page', x, y, L.slot, L.slot, { fill: hex(id ? L.slot_fill : L.empty_fill), edge: hex(id ? L.slot_edge : L.empty_edge), alpha: 1, radius: 0 }));
+  function slot(x, y, id, id0) {
+    dyn.add(slotBox(engine, x, y, L.slot, L.slot, !!id, L));
     if (id) {
       const f = facts(id, S, C);
-      if (f.icon) icon(engine, [x + L.icon_d, y + L.icon_d], f.icon).then((h) => { if (id0 === drawId && !busy && !shut) pics.add(h); else h.destroy(); }).catch(() => {});
+      if (f.icon) icon(engine, [x + L.icon_d, y + L.icon_d], f.icon).then((h) => { if (id0 === drawId && !busy && !shut) pics.add(h); else { h.destroy(); if (id0 === drawId) gridKey = null; } }).catch(() => {});
     }
-    if (on) ring(x, y, L.slot, L.slot);
   }
 
   // The hero at 2x in the middle, in the sheet his clothes give (drawn again after a change; step 922: layouts.gear.hero)
   function drawMan() {
     man.destroy(); man = group(); g.add(man);
     const id = ++manId;
-    const sheet = C.cast.hero.sheets[outfit(S.hero, items, C.cast)];
-    sprite(engine, L.hero, sheet, C.cast.frame.stand.down, L.hero_scale)
+    const dress = outfit(S.hero, items, C.cast), sheet = C.cast.hero.sheets[dress];
+    sprite(engine, L.hero, sheet, C.cast.frame.stand.down, L.hero_scale, { key: 'sheet:' + dress })   // the walk's name: one texture
       .then((h) => { if (id === manId && !shut) man.add(h); else h.destroy(); }).catch(() => {});
   }
 
@@ -121,30 +113,43 @@ export async function openGear(engine) {
   }
 
   function draw() {
-    dyn.destroy(); dyn = group(); g.add(dyn);
-    pics.destroy(); pics = group(); g.add(pics);
-    const id0 = ++drawId;
+    curs.destroy(); curs = group(); g.add(curs);
     // the twelve places; with the cursor on a thing in the bag, the place it would go on is marked
     const fit = wearables();
     const goes = inBag && fit[k] ? placeOf(fit[k]) : -1;
-    places.forEach((p, j) => {
-      const [x, y] = placeXY(p);
-      slot(x, y, wornIn(p), !inBag && j === at, id0);
-      if (j === goes) ring(x, y, L.slot, L.slot, L.target_ink || P.soft);
-    });
-    // the right side: everything in the bag that can be worn, then his numbers
-    dyn.add(label(engine, L.fits_title, T.fits, { ink: P.soft }));
     const maxTop = Math.max(0, Math.ceil(fit.length / L.grid_cols) - L.grid_rows);
     if (top > maxTop) top = maxTop;
-    for (let c = 0; c < per; c++) {
-      const n = top * L.grid_cols + c;
-      const x = L.grid[0] + (c % L.grid_cols) * L.pitch, y = L.grid[1] + Math.floor(c / L.grid_cols) * L.pitch;
-      slot(x, y, fit[n] || null, inBag && n === k, id0);
-    }
-    if (top > 0) dyn.add(label(engine, L.more_up, P.more_up));
-    if ((top + L.grid_rows) * L.grid_cols < fit.length) dyn.add(label(engine, L.more_down, P.more_down));
     const d = derive(S.hero, items, C.srd.rules);
-    T.stats.forEach((s, j) => dyn.add(label(engine, L.stats[j], fill(s, { ac: d.ac, hit: signed(d.attack), dmg: d.damage }))));
+    const key = JSON.stringify([places.map(wornIn), top, fit, d.ac, d.attack, d.damage]);
+    // the slots, the icons and the numbers as they were: kept, only the rings move (engine audit F11, 14 Dec: every arrow press
+    // made them all again and loaded every icon again)
+    if (key !== gridKey) {
+      gridKey = key;
+      dyn.destroy(); dyn = group(); g.add(dyn);
+      pics.destroy(); pics = group(); g.add(pics);
+      const id0 = ++drawId;
+      places.forEach((p) => { const [x, y] = placeXY(p); slot(x, y, wornIn(p), id0); });
+      // the right side: everything in the bag that can be worn, then his numbers
+      dyn.add(label(engine, L.fits_title, T.fits, { ink: P.soft }));
+      for (let c = 0; c < per; c++) {
+        const n = top * L.grid_cols + c;
+        const x = L.grid[0] + (c % L.grid_cols) * L.pitch, y = L.grid[1] + Math.floor(c / L.grid_cols) * L.pitch;
+        slot(x, y, fit[n] || null, id0);
+      }
+      if (top > 0) dyn.add(label(engine, L.more_up, P.more_up));
+      if ((top + L.grid_rows) * L.grid_cols < fit.length) dyn.add(label(engine, L.more_down, P.more_down));
+      T.stats.forEach((s, j) => dyn.add(label(engine, L.stats[j], fill(s, { ac: d.ac, hit: signed(d.attack), dmg: d.damage }))));
+    }
+    // the cursor's ring, and the place a thing in the bag would go on
+    places.forEach((p, j) => {
+      const [x, y] = placeXY(p);
+      if (!inBag && j === at) ring(x, y, L.slot, L.slot);
+      if (j === goes) ring(x, y, L.slot, L.slot, L.target_ink || P.soft);
+    });
+    if (inBag && k >= top * L.grid_cols && k < (top + L.grid_rows) * L.grid_cols) {
+      const c = k - top * L.grid_cols;
+      ring(L.grid[0] + (c % L.grid_cols) * L.pitch, L.grid[1] + Math.floor(c / L.grid_cols) * L.pitch, L.slot, L.slot);
+    }
     // the strip: two lines about the thing under the cursor, no keys line
     const s = stripLines();
     lines.forEach((l, j) => l.set(s[j] || ''));
@@ -152,27 +157,20 @@ export async function openGear(engine) {
   }
 
   // the box of choices, anchored at the panel's bottom right corner (layouts.gear.choices), as on the item screen
-  function drawChoices() {
-    const B = L.choices;
-    const wide = Math.max(...choosing.opts.map((o) => o.text.length)) + 1;
-    const w = B.pad_x * 2 + wide * 8, h = B.pad_top + choosing.opts.length * B.row + B.pad_bottom;
-    const x = B.right - w, y = B.bottom - h;
-    dyn.add(panel(engine, [x, y, w, h], { style: P.card }));
-    choosing.opts.forEach((o, j) => dyn.add(label(engine, [x + B.pad_x, y + B.pad_top + j * B.row], (j === choosing.at ? P.cursor : P.blank) + o.text)));
-  }
+  const drawChoices = () => choicesBox(engine, curs, L.choices, choosing);
 
   function finish() {
     if (shut) return;
     shut = true; drawId++; manId++;
     g.destroy();
-    engine.input.pop(mode);
-    if (engine.input.top() && engine.input.top().name === 'walk' && engine.hud) engine.hud.show(true);
+    engine.input.pop(mode);   // its HUD comes back through the walk's resumed (engine audit H2)
     done();
   }
 
   async function look(id) {
     busy = true;
     pics.destroy();
+    gridKey = null;   // the icons are gone under the card: the next draw makes them again
     try { await openItemCard(engine, { id, ctx: 'look' }); } catch (e) { /* a card that cannot open leaves the page as it was */ }
     busy = false;
     if (!shut) draw();
@@ -234,10 +232,7 @@ export async function openGear(engine) {
   function moveBag(action) {
     const n = wearables().length, cols = L.grid_cols;
     if (action === 'left' && k % cols === 0) { inBag = false; k = 0; top = 0; return; }   // back to the places
-    if (action === 'left') k = Math.max(0, k - 1);
-    else if (action === 'right') k = Math.min(n - 1, k + 1);
-    else if (action === 'up') { if (k - cols >= 0) k -= cols; }
-    else if (action === 'down') { if (k + cols < n) k += cols; else if (Math.floor(k / cols) < Math.floor((n - 1) / cols)) k = n - 1; }
+    k = gridStep(k, n, cols, action);
     const row = Math.floor(k / cols);
     if (row < top) top = row;
     if (row >= top + L.grid_rows) top = row - L.grid_rows + 1;
@@ -246,11 +241,10 @@ export async function openGear(engine) {
   function press(action) {
     if (busy || shut) return;
     if (choosing) {
-      const n = choosing.opts.length;
-      if (action === 'up') { choosing.at = Math.max(0, choosing.at - 1); draw(); }
-      else if (action === 'down') { choosing.at = Math.min(n - 1, choosing.at + 1); draw(); }
-      else if (action === 'b') { choosing = null; draw(); }
-      else if (action === 'a') { const o = choosing.opts[choosing.at]; choosing = null; o.run(); if (!busy && !shut) draw(); }
+      const r = choiceKey(choosing, action);
+      if (r === 'moved') draw();
+      else if (r === 'closed') { choosing = null; draw(); }
+      else if (r) { choosing = null; r.pick.run(); if (!busy && !shut) draw(); }
       return;
     }
     if (action === 'b') {
@@ -261,7 +255,7 @@ export async function openGear(engine) {
       if (inBag) moveBag(action);
       else {
         const was = at;
-        at = step(action === 'left' ? -1 : action === 'right' ? 1 : 0, action === 'up' ? -1 : action === 'down' ? 1 : 0);
+        at = step(...STEP[action]);
         // right from the right-hand column: into the grid, at the row level with the place (the grid's first row for the top two)
         if (action === 'right' && at === was && wearables().length) {
           const n = Math.min(places[at].at[1], L.grid_rows - 1) * L.grid_cols;

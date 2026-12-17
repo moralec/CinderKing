@@ -5,8 +5,8 @@
 import fs from 'node:fs'; import path from 'node:path'; import {pathToFileURL} from 'node:url';
 import {load, harness} from './_lib.mjs';
 const T = harness('r17-walk-feel');
-const root = path.resolve('plans/v2-walk-b/assets/game');
-const F = await import(pathToFileURL(path.resolve('plans/v2-walk-b/tests/fakes.mjs')).href);
+const root = path.resolve('test/fixtures/v2-walk-b/assets/game');
+const F = await import(pathToFileURL(path.resolve('test/fixtures/v2-walk-b/tests/fakes.mjs')).href);
 const {makeClock} = await load('core/clock.js');
 const {newState} = await load('core/state.js');
 const {createMap} = await load('systems/map.js');

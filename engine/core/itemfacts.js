@@ -1,7 +1,7 @@
 // core/itemfacts.js — the item card as plain data: what a thing is (facts), what it changes for Rowan (table), the money row and
 // the keys (foot), all of it at once (card)
 import { rows } from './textfit.js';
-import { derive } from './hero.js';
+import { derive, slotOf, avgDamage } from './hero.js';
 import { sellPrice } from './shop-rules.js';
 
 /** Replace {k} placeholders in s with String(v). */
@@ -33,7 +33,7 @@ export function facts(id, state, content) {
   // --- act ---
   const wornIds = Object.values(state.hero.worn);
   const isWorn = wornIds.includes(id);
-  const slot = item.slot || (item.kind === 'weapon' || item.kind === 'armor' || item.kind === 'shield' ? item.kind : null);
+  const slot = slotOf(item);
 
   let act = null;
   if (isWorn) {
@@ -44,6 +44,8 @@ export function facts(id, state, content) {
     act = 'wear';
   } else if (item.kind === 'potion' && item.effect?.heal) {
     act = 'drink';
+  } else if (item.effect?.heal === 'hit-die') {
+    act = 'eat';   // a ration: a short rest, one Hit Die (the author, 11 Dec)
   } else if (typeof item.read === 'string') {
     act = 'read';
   }
@@ -223,19 +225,7 @@ function countRow(n, T, L) {
   return fill(T.count, { n: nStr });
 }
 
-/** Average of a damage expression: NdM+k → N*(M+1)/2+k; plain number → itself. */
-function avg(dmg) {
-  const m = /^\d+d\d+([+-]\d+)?$/.exec(dmg);
-  if (m) {
-    const parts = /^\d+d\d+/.exec(dmg)[0];
-    const n = parseInt(parts.slice(0, parts.indexOf('d')), 10);
-    const face = parseInt(parts.slice(parts.indexOf('d') + 1), 10);
-    const rest = dmg.slice(parts.length);
-    const k = rest ? parseInt(rest, 10) : 0;
-    return n * (face + 1) / 2 + k;
-  }
-  return parseFloat(dmg);
-}
+const avg = avgDamage;   // hero.js's (engine audit H5d)
 
 /** The slot key `id` is worn in (one of the values of hero.worn), or null: the rule "worn" is by value, not by the item's own slot. */
 function wornSlot(id, hero) {
@@ -298,7 +288,7 @@ export function table(id, state, content) {
   }
 
   // --- item with a slot ---
-  const slot = item.slot || (item.kind === 'weapon' || item.kind === 'armor' || item.kind === 'shield' ? item.kind : null);
+  const slot = slotOf(item);
   if (slot) {
     // Find which slot key this item occupies
     const wornIn = wornSlot(id, hero);
@@ -437,7 +427,7 @@ export function foot(id, state, content, ctx = 'bag', price) {
     }
     // can: act !== null, except drink when HP is full
     can = act !== null;
-    if (act === 'drink') {
+    if (act === 'drink' || act === 'eat') {
       const d = derive(state.hero, content.items, content.srd.rules);
       const max = d.maxHp;
       const hp = state.hero.hp ?? max;

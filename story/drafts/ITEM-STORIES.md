@@ -29,15 +29,15 @@ are one of a kind and can be particular.
 > A length of seasoned blackthorn, thick at one end, with a leather thong through a hole in the grip. It is the oldest weapon there
 > is, and the cheapest, and in a narrow alley it is often enough.
 
-## quarterstaff
+## mace
 
-> A straight ash pole as tall as a man, shod with iron at both ends. Shepherds lean on them, travellers walk with them, and the
-> wise among both have learned to swing one before they ever needed to.
+> A haft of oak bound in iron, crowned with a head of flanged steel. A blade can glance off mail; a mace does not care what it
+> strikes. Priests favour them: a mace, they say, sheds no blood.
 
-## shortbow
+## handaxe
 
-> A bow of yew and horn, short enough to draw in a hedgerow or from a saddle, strung with waxed linen. Hunters along the Greenway
-> use them for rabbit and fowl. The Wardens use them for everything else.
+> A short hatchet with a bearded iron head and a hickory haft worn smooth by use. Every woodcutter in the Greenway owns one, and
+> more than one has found it splits a wolf's skull as well as kindling.
 
 ## Armour
 

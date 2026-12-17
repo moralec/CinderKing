@@ -1,0 +1,496 @@
+{
+ "chapter": "1",
+ "title": "Chapter 1: The Restless Crypt",
+ "as_of": "2026-12-12",
+ "source": "Inventory of logs 30 Nov-10 Dec, CHAPTER-1-STEPS/ART/EXTRAS/PLAN, play notes, BACKLOG; spot checks in 1.json, items.1.json, sheets/1.json, PROVENANCE, shops.json (11 Dec).",
+ "s": {
+  "A13": [
+   "done",
+   "12 Dec: one painting, the ruined chapel's window close up (plan Qjkdyxg1qdjEXn4gMgWqgF). Thornreach on Tobin's wall was made and taken off the same day (the author: a gravekeeper would not keep a painting of a town)."
+  ],
+  "I7": [
+   "part",
+   "12 Dec: the chapel window in the game (look tw-chapel-window), checked in the real game; the author's look at it pending."
+  ],
+  "G1": [
+   "done",
+   "Straw man 4-5 Dec; S2 and S3 open but block Chapters 4-7 only."
+  ],
+  "G2": [
+   "done",
+   "Bands set by the author 11 Dec as proposed (1->3, about 2,300 XP)."
+  ],
+  "G3": [
+   "late",
+   "Settled in the Prologue after about eight redos; the arena frames per weapon kind came 11 Dec."
+  ],
+  "G4": [
+   "late",
+   "Set during the Prologue, after the first maps."
+  ],
+  "G5": [
+   "done",
+   "Maps and rooms painted whole from plans (5 Dec)."
+  ],
+  "G6": [
+   "late",
+   "Menu fights to the arena and the dice tray, 6-11 Dec, after the chapter was assembled; now approved."
+  ],
+  "G7": [
+   "late",
+   "Run to Y, map on X (8 Dec)."
+  ],
+  "G8": [
+   "late",
+   "Journal rule (9 Dec) came after the chapter's words."
+  ],
+  "G9": [
+   "late",
+   "Music by kind of place from 9 Dec; ambient loops made and deleted 5 Dec."
+  ],
+  "G10": [
+   "late",
+   "One-handed weapons only from 11 Dec (mace and handaxe)."
+  ],
+  "G11": [
+   "late",
+   "The journal rule swept into Chapter 1 on 11 Dec."
+  ],
+  "A1": [
+   "late",
+   "Assumed level 2, 600 XP; measured level 1, 266 XP; bosses retuned (5 Dec). Scores checked 11 Dec: the standard set plus human."
+  ],
+  "A2": [
+   "late",
+   "Band set by the author 11 Dec (G2: level 1->3, about 2,300 XP); the chapter ends at level 4 within a few XP (L1)."
+  ],
+  "A3": [
+   "done",
+   "The bell in the night; Hale up the yew on arrival."
+  ],
+  "A4": [
+   "done",
+   "Thornwood, Tobin and Hale, the stone knight, Tale 4."
+  ],
+  "A5": [
+   "late",
+   "Written 11 Dec from what was built (CHAPTER-1-PLAN.md): 12 secrets, 9 with three clues; short: the red rag (2), the family who refused the rites (1), why the Gravecaller came (0). 7 finds, 4 with three clues; the stash, the loot spots and the bone-pile coins have few or none."
+  ],
+  "A6": [
+   "na",
+   "Closed 11 Dec: a straight line of beats, by design."
+  ],
+  "A7": [
+   "late",
+   "The world painting was found after plan v1; Thornwood repainted at 64 x 44 (5 Dec)."
+  ],
+  "A8": [
+   "done",
+   "Thornwood lore ledger, 62 blocks (5 Dec); clashes fixed."
+  ],
+  "A9": [
+   "late",
+   "FOLLOW-UPS-CH1.md and the thoughts setting added 9 Dec."
+  ],
+  "B1": [
+   "done",
+   "Locked by the author 4 Dec."
+  ],
+  "B2": [
+   "late",
+   "Not listed; doors found in play 9-10 Dec."
+  ],
+  "B3": [
+   "part",
+   "People listed; moods and poses not (Hollis's sitting pose still open)."
+  ],
+  "B4": [
+   "done",
+   "Foes table, 5 Dec, 'Yes to all'."
+  ],
+  "B5": [
+   "na",
+   "Closed 11 Dec: every item has its own picture now, so a words-first list has nothing left to describe."
+  ],
+  "B6": [
+   "late",
+   "Not listed; the shield and the rails found 10 Dec."
+  ],
+  "B7": [
+   "done",
+   "Music picks 5 Dec, then by kind of place 9 Dec."
+  ],
+  "B8": [
+   "late",
+   "Moved twice; now inside Thornwood (10 Dec)."
+  ],
+  "B9": [
+   "done",
+   "The 'Chapter 2 is being written' stop on the Thornwood north road."
+  ],
+  "B10": [
+   "done",
+   "4 Dec."
+  ],
+  "C1": [
+   "late",
+   "Checked 11 Dec: both cards were already in the engine: a story fight's win branch (main.js, battle: step.win) and things placed again after every script (walk.js, refresh after each script). No card needed."
+  ],
+  "C2": [
+   "done",
+   "Arena and dice mock-ups."
+  ],
+  "C3": [
+   "done",
+   "Action battle design and addenda A-G approved."
+  ],
+  "C4": [
+   "done",
+   "About 30 cards 6-10 Dec."
+  ],
+  "C5": [
+   "done",
+   "Landed and switched on; known failures listed."
+  ],
+  "C6": [
+   "late",
+   "PROVENANCE reworded 11 Dec (1de7791): 'almost all' code local, each cloud change listed; direct engine changes since carry an OK and a row."
+  ],
+  "D1": [
+   "done",
+   "Briefs for four maps, 4 Dec."
+  ],
+  "D2": [
+   "done",
+   "Thornwood plan v2 approved 5 Dec."
+  ],
+  "D3": [
+   "late",
+   "Thornwood painted twice ($0.07, then $0.46 at 64 x 44)."
+  ],
+  "D4": [
+   "done",
+   "18 room calls $1.24; the Catacombs joined from nine halls."
+  ],
+  "D5": [
+   "done",
+   "The Catacombs fit the five beats; the chapel is the haven. Question open: a rest spot before the Bell Chamber."
+  ],
+  "D6": [
+   "done",
+   "Fallen waystone, notched oaks, 12 clone edits."
+  ],
+  "D7": [
+   "done",
+   "'Approved' 5 Dec."
+  ],
+  "D8": [
+   "done",
+   "Marked 5 Dec; six zones, the iron-gate block."
+  ],
+  "D9": [
+   "late",
+   "11 Dec: both over pictures cut to their objects after the author's photo (lych-gate, lodge, tower, chapel, bridge; Brindlemere's waystation, gate, roof fringes)."
+  ],
+  "D10": [
+   "late",
+   "Fixed 11 Dec: the shared Prologue maps (Pella, Mabel, the shield) now pass; reach_check 1 clean."
+  ],
+  "D11": [
+   "late",
+   "Doors and the wheat look fixed 9-10 Dec, in play."
+  ],
+  "D12": [
+   "late",
+   "Shield and rails 10 Dec."
+  ],
+  "D13": [
+   "done",
+   "Five maps exported, the crypt tint."
+  ],
+  "D14": [
+   "done",
+   "225 Thornwood squares from the author's walk-map (9 Dec); recheck after the next play."
+  ],
+  "D15": [
+   "done",
+   "'Ok' 5 Dec."
+  ],
+  "E1": [
+   "na",
+   "Closed 11 Dec: the spending is done; Chapter 2 prices its art list first."
+  ],
+  "E2": [
+   "late",
+   "Tobin and Hale 9 Dec; Hollis and the Gravecaller 10 Dec. Approved."
+  ],
+  "E3": [
+   "part",
+   "Walk sheets done; Hollis's sitting pose open."
+  ],
+  "E4": [
+   "done",
+   "11 Dec: every mood a line asks for has a face, and every listed mood has its picture (a check over the packs and cast.json)."
+  ],
+  "E5": [
+   "late",
+   "First voices failed the listening check; all redone 9 Dec."
+  ],
+  "E6": [
+   "done",
+   "Cast page approved 10 Dec."
+  ],
+  "F1": [
+   "late",
+   "Recorded 11 Dec (CAMPAIGN-RECIPE.md): pop-ups and the wild 10-50 under Low (50) at level 1; foes in sight 25-50 under Low (100) at level 2; Ash Shade Low; the Gate Warden 700 over High (400), so judged as a boss by simulate (54-62%); the Gravecaller a little over High (74-79%)."
+  ],
+  "F2": [
+   "done",
+   "Eight named foes, 5 Dec."
+  ],
+  "F3": [
+   "done",
+   "CC0 portraits and map sprites; the Gravecaller's own 10 Dec."
+  ],
+  "F4": [
+   "done",
+   "13 strips for 16 foes, 7 Dec ($1.53)."
+  ],
+  "F5": [
+   "done",
+   "From SRD stats (addendum G); dice colours 10 Dec."
+  ],
+  "F6": [
+   "open",
+   "Six simple backgrounds; the author's note 9 was set aside."
+  ],
+  "I1": [
+   "done",
+   "Five stories, 5 Dec."
+  ],
+  "I2": [
+   "late",
+   "11 Dec: own icons for Hale's Lamp, the Captain's Key, the crypt key, the Ash-ring Token, the Red Rag (approved, VZh4zHTPjqqmTwwrmVLjqt)."
+  ],
+  "I3": [
+   "done",
+   "Bone piles, the stash, sounds."
+  ],
+  "I4": [
+   "late",
+   "Mabel's store fixed 5 Dec; mace and handaxe 11 Dec."
+  ],
+  "I5": [
+   "late",
+   "Book 10 (the keepers' rite book) written, illustrated and on Tobin's shelf 11 Dec; Book 9 set aside for the ledger line."
+  ],
+  "I6": [
+   "late",
+   "Charm, badges, heather got their own pictures 10 Dec."
+  ],
+  "W1": [
+   "part",
+   "Written unsupervised 5 Dec; the author's full read not recorded."
+  ],
+  "W2": [
+   "late",
+   "Follow-ups added 9 Dec."
+  ],
+  "W3": [
+   "part",
+   "Thornwood looks approved; 11 looks in SCENERY.md and the barn, mill and hook lines unread."
+  ],
+  "W4": [
+   "done",
+   "Thoughts on entering, help lines, snippets."
+  ],
+  "W5": [
+   "late",
+   "11 Dec: the crypt key, Hale's charm and the badges as one paragraph per state; four per-find notes removed (approved \"go ahead\")."
+  ],
+  "W6": [
+   "done",
+   "Five closed roads approved 5 Dec."
+  ],
+  "W7": [
+   "done",
+   "Maren, Orwyn, Pella, Mabel, Hollis."
+  ],
+  "W8": [
+   "late",
+   "Rewritten 10 Dec (option B) after three lines disagreed with play."
+  ],
+  "W9": [
+   "done",
+   "Compiler checks; 23 thoughts, none instructs."
+  ],
+  "W10": [
+   "open",
+   "12 Dec: reopened. The token replaces the bell's founder's mark (the author: \"super approved\", page LGB58M5eejce97xbvXfL5F): Rowan's thought over the token's picture, Tobin's two lines, Maren's three, two journal lines. The new-text list is also still unread."
+  ],
+  "S1": [
+   "done",
+   "By kind of place; cover music."
+  ],
+  "S2": [
+   "late",
+   "Arena sounds 'too arcade' (10 Dec); set A and the fights' tune, Master of the Feast, picked 11 Dec. Both are game-wide (data/audio.json `battle`, systems/battle.js), so Chapter 1's fights have them too: checked 12 Dec."
+  ],
+  "S3": [
+   "done",
+   "Gain pass and listening pages."
+  ],
+  "S4": [
+   "late",
+   "Music credits added after a suite failure (6 Dec)."
+  ],
+  "K1": [
+   "done",
+   "Sheet 1, quests, flags, nine triggers."
+  ],
+  "K2": [
+   "late",
+   "11 Dec: the six wings (0.06-0.08) replaced by nine pop-up patches at 0.12; Thornwood's wild at 0.05 unchanged."
+  ],
+  "K3": [
+   "late",
+   "Stray files from --out (5 Dec); now compiled to scratch."
+  ],
+  "K4": [
+   "done",
+   "Strict check good."
+  ],
+  "K5": [
+   "done",
+   "tests/saves-1/C1-boss.json."
+  ],
+  "K6": [
+   "late",
+   "11 Dec: register checked; the one stand-in left is the arena backdrops cut from the maps (F6). The acolytes' stand-in face was replaced."
+  ],
+  "K7": [
+   "late",
+   "CREDITS.md cleaned 11 Dec (ad289e4, approved): the game's name, Phaser's path, old packs gone, music and generated parts listed."
+  ],
+  "L1": [
+   "late",
+   "Redone 11 Dec: about 1,200 XP at the Gate Warden (level 3), about 2,690 at the chapter's end (level 4 at 2,700)."
+  ],
+  "L2": [
+   "late",
+   "Redone 11 Dec: about 12 fights in the Catacombs (9 in sight, about 3 pop-ups), three draughts, the cot and the shrine."
+  ],
+  "L3": [
+   "late",
+   "Redone 11 Dec with the data's numbers (Warden 45 HP, 700 XP): Warden 54% (62% in studded leather), Gravecaller 74-79% at level 3."
+  ],
+  "L4": [
+   "late",
+   "11 Dec: two bone-pile finds in the Catacombs, 10 gold each: about 124, inside the band (100-150)."
+  ],
+  "L5": [
+   "done",
+   "Filled in as the recipe's example (11 Dec)."
+  ],
+  "L6": [
+   "done",
+   "Warden, Gravecaller and Ash Shade retuned 5 Dec."
+  ],
+  "T1": [
+   "late",
+   "11 Dec: compiler tests 229 OK, review tests 58/58, data check good; full suite no fails after two stale tests were brought up (Mabel's new morning line, the sample game's sheet words); ui.shop.* wait in v2-status (the v2 shop page is not wired to them)."
+  ],
+  "T2": [
+   "open",
+   "No Chapter 1 pass logged since the arena came back (9 Dec)."
+  ],
+  "T3": [
+   "done",
+   "Video 5 Dec; cover screenshots after the 9 Dec cut-off."
+  ],
+  "T4": [
+   "done",
+   "Web saves and phone layout 10 Dec."
+  ],
+  "P1": [
+   "done",
+   "Handheld current: c738c82 installed 11 Dec (backup game.bak-11dec-c); the test site behind."
+  ],
+  "P2": [
+   "open",
+   "Three rounds of notes; the final play of the whole chapter is next."
+  ],
+  "P3": [
+   "done",
+   "7, 9, 10 Dec notes worked; arena notes 8 and 9 closed by the author 11 Dec."
+  ],
+  "P4": [
+   "open",
+   ""
+  ],
+  "Z1": [
+   "done",
+   "Rewritten 10 Dec against play."
+  ],
+  "Z2": [
+   "late",
+   "BACKLOG corrected 11 Dec: the borrowed icons were wrongly listed as none left."
+  ],
+  "Z3": [
+   "late",
+   "Pushed 11 Dec up to the checklist update; commits now pushed at each go."
+  ],
+  "Z4": [
+   "open",
+   ""
+  ],
+  "Z5": [
+   "open",
+   ""
+  ],
+  "A10": [
+   "done",
+   "Planned in the straw man (the bell, Hollis's line, the Brindlemere Rolls, his mother's grave, Pella's ash-ring crate) and all found in the game data (11 Dec check)."
+  ],
+  "A11": [
+   "late",
+   "Tale 4, the stone knight, chapel and tomb lore in play; LORE.md corrected about the bell 10 Dec."
+  ],
+  "A12": [
+   "part",
+   "Book 10 links the rite to the bell; earlier books link from Chapter 2 (Orwyn's library)."
+  ],
+  "W11": [
+   "done",
+   "Tobin's sermon, Tale 4, nine pages (5 Dec)."
+  ],
+  "W12": [
+   "late",
+   "Book 10 is on Tobin's shelf; its links are in looks and talks. The after-reading thoughts were taken out 11 Dec (the author: \"remove the comments at the end of the book ... Its just extra text to read\"; they came one after another on leaving the shelf)."
+  ],
+  "Z6": [
+   "late",
+   "11 Dec: clue ledger in LORE.md (Tale 4, the stone knight, the token, the red rag, the founder's mark); threads table fixed."
+  ],
+  "W13": [
+   "done",
+   "Hale for his charm, Orwyn for the badges; Tobin covers the crypt (11 Dec)."
+  ],
+  "G12": [
+   "late",
+   "Set 11 Dec after the chapter was built: the Catacombs' wings replaced by nine foes in sight and eleven pop-up patches; the Risen walk the graveyard."
+  ],
+  "F7": [
+   "late",
+   "11 Dec: walk sheets for the Risen, Thornreach dead and Choir acolytes ($0.21 with the acolytes' face); nine spots and eight patches."
+  ],
+  "L7": [
+   "late",
+   "11 Dec: two Thornreach dead keep the Warden's door (one cell wide; they come at Rowan): sneaking past the rest still gives about 900 XP, level 3, for the Warden (54%). One was planned; one gives only about 850."
+  ],
+  "I8": [
+   "done",
+   "13 Dec, the author: \"Build all three before your play\": the rope climbs the collapsed wing's shaft to the sunken room (20 gold, a Thornreach Penny); torches light three dark alcoves (one each), the hooded lantern lights them and lasts; Hale takes his lamp back as Rowan comes up from the crypt. Checked in the real game."
+  ]
+ }
+}

@@ -15,11 +15,12 @@ const keys = async (...ks) => { for (const k of ks) { await g.press(k); await g.
 const count = () => g.ev(`const e = __main.engine; return {drawn: e.draw.drawn().length, texts: e.text.drawn().length, top: e.input.top() && e.input.top().name};`);
 try {
   await g.ev(`const e = __main.engine;
-    const P = {}; for (const f of ['title', 'menu', 'sheet', 'items', 'shop', 'reader']) Object.assign(P, await import('/pages/' + f + '.js'));
+    const P = {}; for (const f of ['title', 'menu', 'sheet', 'gear', 'reader']) Object.assign(P, await import('/pages/' + f + '.js'));
     P.parts = await import('/pages/parts.js');
     Object.assign(e.pages, P); window.__P = P;
     e.storage = { m: {}, getItem(k) { return this.m[k] ?? null; }, setItem(k, v) { this.m[k] = String(v); } };
-    e.battle = e.battle || (await import('/systems/battle.js')).createBattle(e);
+    // the menu battle, which this test checks (the engine's default; CinderKing's game.json picks the arena since 7 Dec)
+    e.content.game.battle = 'menu'; e.battle = (await import('/systems/battle.js')).createBattle(e);
     e.defeat = e.defeat || (await import('/systems/defeat.js')).createDefeat(e);
     // Rowan after the chest (Scene 4), hurt, with the Prologue's things
     const s = e.state; s.bag = {'healing-draught': 2, 'moonpetal-draught': 1, 'fathers-note': 1, rapier: 1, 'leather-armor': 1, shield: 1, dagger: 1};
@@ -54,8 +55,9 @@ try {
   await run('menu and every entry', '__P.openMenu(__main.engine)', [
     ['shot', 'menu'],
     'Space', ['shot', 'menu-sheet'], 'Escape',
-    // since card V2IC A on a row opens the item card, and A on the card does the thing (Escape on the card goes back)
-    'ArrowDown', 'Space', ['shot', 'menu-gear'], 'ArrowDown', 'Space', ['shot', 'menu-gear-card'], 'Space', ['shot', 'menu-gear-worn'], 'Escape',
+    // the Gear page (pages/gear.js; until engine audit H1, 14 Dec, this test swapped in the old Items page's own openGear): its
+    // picture, then B back to the menu (r45 and r56 wear and take off on it)
+    'ArrowDown', 'Space', ['shot', 'menu-gear'], 'Escape',
     // My bag (card V2OP): A would use the thing, so only its picture, then B back to the menu
     'ArrowDown', 'Space', ['shot', 'menu-bag'], 'Escape',
     'ArrowDown', 'Space', ['shot', 'menu-journal'], 'Escape',
@@ -65,9 +67,6 @@ try {
   T.must(!!save && JSON.parse(save).gold === 15.37, `the menu's Save wrote the save, gold to the hundredth (got ${save && JSON.parse(save).gold})`);
   // the sheet on its own
   await run('sheet', '__P.openSheet(__main.engine)', [['shot', 'sheet'], 'Escape']);
-  // Mabel's shop: the second ware's card, buy it, the Sell list, the first thing's card, sell it, back, leave
-  await run("shop (Mabel's)", `__P.openShop(__main.engine, {shop: 'fenn-store'})`,
-    [['shot', 'shop'], 'ArrowDown', 'Space', ['shot', 'shop-card'], 'Space', 'ArrowRight', ['shot', 'shop-sell'], 'Space', ['shot', 'shop-sell-card'], 'Space', 'ArrowLeft', 'Escape']);
   // every book (card V2BR): the shelf page, each book opened, every spread turned to the end, B back to the shelf; B closes the shelf
   const books = await g.ev(`const e = __main.engine, {paginate} = await import('/core/bookpages.js'); return Object.entries(e.content.pack.texts).filter(([, b]) => b && b.chapters).map(([id, b]) => [id, paginate(b, e.content.layouts.book).length])`);
   T.must(books.length >= 3, `the pack holds the three books (and Orwyn's since 28 Nov) (got ${books.map((b) => b[0])})`);

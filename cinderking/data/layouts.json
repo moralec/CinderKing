@@ -555,49 +555,6 @@
   "up": "#308030",
   "down": "#c03828"
  },
- "shop": {
-  "panel": [
-   8,
-   8,
-   304,
-   176
-  ],
-  "title": [
-   20,
-   16
-  ],
-  "gold": {
-   "right": 300,
-   "y": 16
-  },
-  "list": [
-   20,
-   32,
-   280,
-   144
-  ],
-  "cols": 34,
-  "box": [
-   4,
-   190,
-   312,
-   46
-  ],
-  "lines": [
-   [
-    14,
-    197
-   ],
-   [
-    14,
-    209
-   ],
-   [
-    14,
-    221
-   ]
-  ]
- },
  "book": {
   "colours": {
    "table": "#181410",
@@ -622,6 +579,10 @@
   },
   "shadow_alpha": 0.28,
   "covers": {
+   "book-rites-of-the-night-of-ash": [
+    "#3c3b42",
+    "#222126"
+   ],
    "book-aldermoor": [
     "#7a2e1e",
     "#4e1a10"
@@ -1385,7 +1346,7 @@
    "ink": "#e0b030"
   },
   "abilities": {
-   "x": 14,
+   "x": 22,
    "y": 100,
    "gap": 11,
    "order": [
@@ -1418,7 +1379,24 @@
     12,
     200
    ]
-  ]
+  ],
+  "cursor": {
+   "//": "the line cursor (11 Dec): the menus' arrow (parts.cursor), `gap` pixels left of the line",
+   "gap": 9
+  },
+  "gain": {
+   "//": "after a level-up (11 Dec): the +N beside what rose, and the strip's first line, in this ink",
+   "ink": "#2e8b3a",
+   "hp_dx": 46,
+   "attack_dx": 26
+  },
+  "what": {
+   "//": "the strip (11 Dec): what the line under the arrow is, SRD 5.1's words, from the strip's first row",
+   "x": 12,
+   "y": 186,
+   "row": 11,
+   "cols": 36
+  }
  },
  "gear": {
   "note": "the Gear page (pages/gear.js, card V2GR; board/designs/gear-v2, board/designs/inline-all 'Gear', approved 29 Nov): the inline frame, Rowan at 2x in the middle of twelve places (Exiled Kingdoms' 4 x 4 frame, at = [column, row]), what in the bag fits the place under the cursor on the right, his AC / Hit / Dmg under it; the strip names the place and what is in it. `worn` is the key in state.hero.worn (the items' own slot names), `fits` the slot an item must have",
@@ -1860,16 +1838,16 @@
   }
  },
  "arena": {
-  "note": "the arena's screen (systems/arena.js): on the talk box's layer, so the (i) help shows over it; the room at `at`, `zoom` screen pixels a room pixel; the picture (320 x 240, the whole screen) at picture_at; text offsets are screen pixels from a body's centre; tint 0 (7 Dec): the tint covers Rowan's whole 48 x 48 frame, a square at 2x, so it is off and the blink alone shows a hit; addendum B (7 Dec): lunge 8 room px, hpbar drain 0.5 s and flash 0.1 s, no slash bar, no floating numbers; addendum D (7 Dec, mock-up https://claude.ai/artifact/3PQWmpf6hCav1BFDzkqV5i): the warning (intro), the sounds by moment, the win's show, the roll in full over the hold, the big word, a critical's shake; 7 Dec after the video: the word lowered to just over the fighters, the die under it, the win's rewards big over Rowan (win.rewards); the roll's beats and battle.json arena.hold 1.55 s measured from the approved mock-up (land 0.40 s, total 0.57 s, word 1.03 s, gone 1.55 s)",
+  "note": "the arena's screen (systems/arena.js): on the talk box's layer, so the (i) help shows over it; the room at `at`, `zoom` screen pixels a room pixel; the picture (320 x 240, the whole screen) at picture_at; text offsets are screen pixels from a body's centre; tint 0 (7 Dec): the tint covers Rowan's whole 48 x 48 frame, a square at 2x, so it is off and the blink alone shows a hit; addendum B (7 Dec): lunge 8 room px, hpbar drain 0.5 s and flash 0.1 s, no slash bar, no floating numbers; addendum D (7 Dec, mock-up https://claude.ai/artifact/3PQWmpf6hCav1BFDzkqV5i): the warning (intro), the sounds by moment, the win's show, the roll in full over the hold, the big word, a critical's shake; 7 Dec after the video: the word lowered to just over the fighters, the die under it, the win's rewards big over Rowan (win.rewards); the roll's beats and battle.json arena.hold 1.55 s measured from the approved mock-up (land 0.40 s, total 0.57 s, word 1.03 s, gone 1.55 s); 10 Dec (10/12 review note 6): the dice tray at the screen's foot (tray), the scene lifted 32 px (at, picture_at) so it clears the fighters",
   "layer": "box",
   "at": [
    0,
-   164
+   132
   ],
   "zoom": 2,
   "picture_at": [
    0,
-   0
+   -32
   ],
   "panels": {
    "hero": {
@@ -1945,13 +1923,8 @@
     -112
    ]
   },
-  "tell": {
-   "at": [
-    -3,
-    -72
-   ],
-   "text": "!"
-  },
+  "tell": {"at": [-3, -72], "text": ""},
+  "open_note": "fight step 2: the gold mark over a recovering foe, tried 15 Dec and dropped the same day for the poses (the author: \"make the positions of the enemies the best indicators\"); the \"!\" text emptied (\"The ! can go\")",
   "tint": 0,
   "inks": {
    "hp": "#58a048",
@@ -2142,6 +2115,312 @@
    "bar": true,
    "hold": 0.4,
    "count": true
+  },
+  "tray": {
+   "note": "the dice tray (10/12 review note 6, approved 10 Dec): wood and felt along the foot of the screen, the plaque names who rolls, needs N+, the d20, the word, the damage dice and the total; dice blue for Rowan, red (oxblood) for the bad foes, teal for nature; slower 10 Dec night (the author: \"slightly too fast, bring some anticipation\"): the d20 tumbles 0.85 s, a beat before the word, the damage dice one by one, the hold 2.3 s so the HP drops after the total; the freeze (the author: \"the play should freeze and you see what happens and then unfreezes\"): during the hold the frames stop and the scene dims; doubled 10 Dec late (the author: \"measure today's speed and let's double it\"): the hold 4.6 s, every beat twice as late; the freeze at the strike's peak",
+   "beats_note": "16 Dec (the author, testing on the handheld: \"make the d20 dice a bit shorter ... reduce the rolling in half\"): the d20 rolls 0.85 s, not 1.7; the word, the damage dice and the hold (battle.json arena.hold, 1.35 s) all 0.85 s sooner, the rhythm after the landing kept", "two_note": "fight step 2 (the author, 15 Dec: \"Let's think of a more minimal way to show this - two dices rolling\"): an advantage or disadvantage roll shows two d20s; the second lands at two.d20 a beat later (two.later, seconds) and the one not kept dims (two.dim); needs and the word move right (two.needs, two.word)",
+   "two": {"d20": [40, 200], "later": 0.12, "dim": 0.35, "needs": [80, 214], "word": [150, 214]},
+   "boxes": [
+    [
+     0,
+     194,
+     320,
+     46,
+     "wood_dark"
+    ],
+    [
+     2,
+     196,
+     316,
+     43,
+     "wood"
+    ],
+    [
+     5,
+     199,
+     310,
+     38,
+     "felt_dark"
+    ],
+    [
+     6,
+     200,
+     308,
+     36,
+     "felt"
+    ]
+   ],
+   "plaque": [
+    10,
+    188,
+    11
+   ],
+   "d20": [
+    10,
+    200
+   ],
+   "needs": [
+    50,
+    214
+   ],
+   "word": [
+    136,
+    214
+   ],
+   "dmg": [
+    178,
+    200
+   ],
+   "step": 34,
+   "dice": {
+    "sheet": "assets/arenas/dice/{d}-{c}.png",
+    "size": 36,
+    "tumble": [
+     0,
+     1,
+     2
+    ],
+    "rest": 3,
+    "faces": {
+     "d4": [
+      19.3,
+      20.9
+     ],
+     "d6": [
+      17.0,
+      18.9
+     ],
+     "d8": [
+      17.5,
+      15.1
+     ],
+     "d10": [
+      17.4,
+      16.9
+     ],
+     "d12": [
+      17.4,
+      14.6
+     ],
+     "d20": [
+      17.5,
+      15.5
+     ]
+    }
+   },
+   "colours": {
+    "hero": "blue",
+    "foe": "oxblood",
+    "types": {
+     "beast": "teal",
+     "plant": "teal"
+    }
+   },
+   "beats": {
+    "land": 0.85,
+    "word": 1.35,
+    "drop": 1.45,
+    "next": 0.44,
+    "rest": 0.6,
+    "after": 1
+   },
+   "inks": {
+    "wood_dark": "#4a2a14",
+    "wood": "#7a4a26",
+    "felt_dark": "#243a27",
+    "felt": "#2f4a32",
+    "plaque_hero": "#c99a4a",
+    "plaque_foe": "#4a1a16",
+    "name_hero": "#1b3550",
+    "name_foe": "#f0a898",
+    "dim": "#a9bdb0",
+    "text": "#f4f1e6",
+    "num": "#f2c35a",
+    "nat20": "#fff2b0",
+    "num_edge": "#120c24",
+    "hit": "#9be36a",
+    "miss": "#e86a5a",
+    "crit": "#ffd25a",
+    "nat1": "#ff5a4a"
+   },
+   "freeze": {
+    "dim": [
+     0,
+     30,
+     320,
+     164
+    ],
+    "ink": "#000000",
+    "alpha": 0.28,
+    "at": 0.2,
+    "pose": "wind"
+   }
+  },
+  "blows": {
+   "note": "fight redesign step 1 (mock-up 1Ho6v1vtpeCuQgmeKrDvFJ, approved 15 Dec): core/blow.js names a roll's look: a miss by more than near is wild, by 1 to near a near miss; a hit up to graze over the need a graze; heavy: the damage in the top heavy part of what its dice can make",
+   "near": 3,
+   "graze": 1,
+   "heavy": 0.3333
+  },
+  "trails": {
+   "note": "fight redesign step 1 (mock-up 1Ho6v1vtpeCuQgmeKrDvFJ, approved 15 Dec; the author on 14 Dec: white, bigger on a hit, different per weapon): Rowan's blade trail, an arc about his shoulder (pivot, in his frame's pixels facing right) of radius r, from `from` to `to` degrees (0 to the right, below 0 up), stopping at contact on a hit; width at its head, base its tail's part of it, taper its swell; looks by the blow (core/blow.js): air for a swing at nothing, miss, graze (thin), hit, heavy, crit (gold-edged); life the seconds it fades; crit the chop's and the back-slash's arcs; over the overswing's end; near_short how far short of contact a near miss stops; raise_tip the raised blade's tip for a critical's glint",
+   "pivot": [
+    30,
+    30
+   ],
+   "life": 0.12,
+   "over": 80,
+   "near_short": 10,
+   "raise_tip": [
+    27,
+    3
+   ],
+   "crit": {
+    "chop": [
+     -150,
+     40
+    ],
+    "back": [
+     46,
+     -75
+    ],
+    "r": 3
+   },
+   "kinds": {
+    "blade": {
+     "from": -118,
+     "to": 24,
+     "contact": -2,
+     "r": 24,
+     "width": 5,
+     "taper": 1.4,
+     "base": 0
+    },
+    "blunt": {
+     "from": -62,
+     "to": 18,
+     "contact": 0,
+     "r": 19,
+     "width": 10,
+     "taper": 1,
+     "base": 0.55,
+     "ring": true
+    },
+    "axe": {
+     "from": -165,
+     "to": 48,
+     "contact": 6,
+     "r": 25,
+     "width": 8,
+     "taper": 0.7,
+     "base": 0.25
+    }
+   },
+   "looks": {
+    "air": {
+     "w": 0.55,
+     "alpha": 0.45,
+     "edge": "#9fb3c8",
+     "core": "#dfe8f2"
+    },
+    "miss": {
+     "w": 0.65,
+     "alpha": 0.55,
+     "edge": "#a9bcd0",
+     "core": "#e6eef6"
+    },
+    "graze": {
+     "w": 0.5,
+     "alpha": 0.85,
+     "edge": "#f3e6b0",
+     "core": "#ffffff"
+    },
+    "hit": {
+     "w": 1.0,
+     "alpha": 0.95,
+     "edge": "#fff0a8",
+     "core": "#ffffff"
+    },
+    "heavy": {
+     "w": 1.4,
+     "alpha": 1,
+     "edge": "#ffd870",
+     "core": "#ffffff"
+    },
+    "crit": {
+     "w": 1.7,
+     "alpha": 1,
+     "edge": "#ffc030",
+     "core": "#fffbe8"
+    },
+    "foe_hit": {
+     "w": 1.0,
+     "alpha": 0.95,
+     "edge": "#ff7a5a",
+     "core": "#ffffff"
+    },
+    "foe_heavy": {
+     "w": 1.4,
+     "alpha": 1,
+     "edge": "#ff5a3c",
+     "core": "#fffaeb"
+    },
+    "foe_miss": {
+     "w": 0.65,
+     "alpha": 0.55,
+     "edge": "#c89696",
+     "core": "#f0e1e1"
+    }
+   }
+  },
+  "impact": {
+   "note": "fight redesign step 1: a blow's weight, all looks (the rules' knockback stays 8 px): spark and ring where the blade meets (big for a heavy blow or a critical, small for a near miss; a ring for a heavy blow, a critical and the mace); throw: the foe's picture thrown back further and lifted (heavy, crit: room pixels) and back over time; sidestep: the foe's picture stepping off a wild swing; nudge: Rowan's picture stepping on with a stumble, knocked back by a near miss; shake [px, seconds] by blow; flash: a critical's white flash, seconds; white: the hit body's colour in the hit-stop",
+   "spark": {
+    "ink": "#fff6c0",
+    "rays": 7,
+    "len": 7,
+    "big": 11,
+    "small": 4,
+    "time": 0.2
+   },
+   "ring": {
+    "ink": "#ffffff",
+    "r": 9,
+    "big": 15,
+    "time": 0.25
+   },
+   "throw": {
+    "heavy": 4,
+    "crit": 18,
+    "lift": 9,
+    "time": 0.5
+   },
+   "sidestep": {
+    "px": 14,
+    "lift": 3,
+    "time": 0.55
+   },
+   "nudge": {
+    "stumble": 4,
+    "near": -3,
+    "time": 0.35
+   },
+   "shake": {
+    "heavy": [
+     1,
+     0.12
+    ],
+    "near": [
+     1,
+     0.07
+    ],
+    "crit": [
+     3,
+     0.3
+    ]
+   },
+   "flash": 0.08,
+   "white": "#ffffff"
   }
  },
  "worldmap": {

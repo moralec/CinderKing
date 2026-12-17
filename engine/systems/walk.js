@@ -1,13 +1,14 @@
 /** systems/walk.js – the walking mode (step 540: enter, refresh, busy, mode). */
 
 import { placesOn, thingsOn, patchesOn, lightFor, entryFor, encounterFor, soundsFor } from '../core/story.js';
-import { derive } from '../core/hero.js';
-import { doorAt, exitAt, zonesAt, counterAt } from '../core/tiled.js';
-import { resolve } from '../core/content.js';
+import { doorAt, exitAt, zonesAt, counterAt, kindAt } from '../core/tiled.js';
+import { resolve, loadMap } from '../core/content.js';
 import { shutBy, closedOn, exitTo } from '../core/passage.js';
 import { reachTarget, facingToward } from './reach.js';
 import { talkTo } from './converse.js';
+import { told } from './battle.js';
 import { setAt, markUsed } from '../core/state.js';
+import { DIRS, STEP } from '../core/dirs.js';
 
 // Whether a door, an exit or a block lets the hero through, and what is said when it does not, is core/passage.js's (step 939, design
 // door-conditions D3): the story's locks and gates first (a closed gate's `do`, else its line, said by its `who`), then the map
@@ -19,7 +20,10 @@ import { setAt, markUsed } from '../core/state.js';
  * @returns {{mode, enter, refresh, busy}}
  */
 export function createWalk(engine) {
-  let _busy = false;
+  // who holds the walk busy, counted (14 Dec, a fix to engine audit B1): a press, a script it runs, an enter; each lets go of its own
+  // hold, in any order. B1 had enter give back the busy it found; an enter that began during a step it was not called by, which
+  // ended first, gave back "busy" with no one left to clear it, and every key was dropped for good (found measuring for F2)
+  let _busyN = 0;
   let encountersOn = true;
   // A held arrow repeats every REPEAT_MS, which is shorter than a step (WALK_MS), so its repeats arrive while Rowan is still walking.
   // Dropping them made him stop on every tile until the next repeat; the last arrow pressed during a step is kept and taken as soon
@@ -46,7 +50,7 @@ export function createWalk(engine) {
     const d = m.doors[doorName];
     const shut = shutBy(m, 'door', doorName, engine.state, engine.content);
     if (shut) {
-      if (shut.steps.length > 0) await engine.runner.run(shut.steps);
+      if (shut.steps.length > 0) await runScript(shut.steps);
       return;
     }
     if (d.to) {
@@ -95,6 +99,8 @@ export function createWalk(engine) {
       const cell = resolve(engine.content, map.id + '#' + spot);
       return { who, x: cell.x, y: cell.y, facing, pose };
     });
+    // every sheet and picture this refresh needs, asked for together: one loader batch, not one a file (engine audit F7, 14 Dec)
+    if (engine.actors.preload) await engine.actors.preload(list.map((p) => p.who), thingsOn(pack, map.id, state).map((t) => t.sprite));
     if (engine.people) {
       await engine.people.apply(places.map((p, i) => (p.walk ? { ...list[i], walk: p.walk } : list[i])), entering === true);
     } else {
@@ -139,7 +145,7 @@ export function createWalk(engine) {
     if (!f) return;
     const per = ((engine.content.game || {}).xp_first || {})[f.kind];
     if (!(per > 0)) return;
-    const seen = engine.state.seen || (engine.state.seen = { covers: [], lines: {} });
+    const seen = engine.state.seen;   // newState and the save check always give it (engine audit H5d)
     const firsts = seen.firsts || (seen.firsts = []);
     const key = f.kind + ':' + f.id;
     if (firsts.includes(key)) return;
@@ -147,14 +153,38 @@ export function createWalk(engine) {
     await engine.runner.run([{ give: [], xp: per }]);
   };
 
-  const afterScript = async () => {
+  // drain: false from approach(), which is itself played by triggers.drain(): draining again there would await the drain it runs
+  // inside, and never return (two foes in sight queued on one step, the first fight lost: a black screen at home, the keys dead;
+  // the author, 12 Dec, "Let's fix it"). The outer drain plays what is still queued.
+  const afterScript = async ({ drain = true } = {}) => {
     await firstXp();
-    if (engine.triggers && !engine.runner.running() && engine.triggers.waiting() > 0) {
+    if (drain && engine.triggers && !engine.runner.running() && engine.triggers.waiting() > 0) {
       await engine.triggers.drain();
     }
     await refresh();
     if (engine.hud) await engine.hud.refresh();
     if (engine.fx.isBlack() && !engine.runner.running()) await engine.fx.fade('in');
+    await levelSheet();
+  };
+
+  // A script the walk runs on a press (a gate's, a lock's, a shut door's or exit's or block's line) and its after-work, together (engine
+  // audit B5, 13 Dec: these ran with engine.runner.run alone: no HUD refresh, places or light, fade-in, drain or level sheet).
+  const runScript = async (steps) => {
+    await engine.runner.run(steps);
+    await afterScript();
+  };
+
+  // After a level-up the character sheet opens by itself, once, with what rose marked (the author, 11 Dec: "The +N works if the
+  // character sheet opens after a level up"; copies Pokémon's and Fire Emblem's level-up boxes). state.seen.level is the level the
+  // sheet last showed, set from the hero's on entering a map when a save has none (enter).
+  const levelSheet = async () => {
+    const s = engine.state;
+    const seen = s.seen;
+    if (seen.level === undefined) { seen.level = s.hero.level; return; }
+    if (s.hero.level <= seen.level || engine.runner.running() || !(engine.pages && engine.pages.openSheet)) return;
+    const from = seen.level;
+    seen.level = s.hero.level;
+    await engine.pages.openSheet(engine, { from });
   };
 
   // A person who has seen the hero comes to him (docs/designs/npc-approach/DESIGN.md, approved 2 Dec; a trigger's `approach`, played
@@ -169,7 +199,13 @@ export function createWalk(engine) {
     if (engine.fx.isBlack() && !engine.runner.running()) await engine.fx.fade('in');
     if (engine.people) await engine.people.settle(who);
     if (engine.emote) await engine.emote.show(who, '!');
-    await engine.actors.walkBeside(who, heroId());
+    // no way to his side (engine audit B3, 13 Dec: "no path" was thrown through the drain, afterScript and press, and an `enter`
+    // approach left the screen black): the talk plays from where they stand
+    try {
+      await engine.actors.walkBeside(who, heroId());
+    } catch (e) {
+      console.warn('approach "' + t.id + '": ' + e.message + '; the talk plays from where they stand');
+    }
     const h = engine.actors.where(heroId());
     setAt(engine.state, engine.map.current().id, h.x, h.y, h.facing);
     const light = async () => { await firstXp(); if (engine.hud) await engine.hud.refresh(); };
@@ -184,7 +220,7 @@ export function createWalk(engine) {
         }
       }
     }
-    await afterScript();
+    await afterScript({ drain: false });
   };
 
   /**
@@ -194,7 +230,13 @@ export function createWalk(engine) {
    * @returns {Promise<void>}
    */
   const enter = async (ref, from) => {
-    _busy = true;
+    // busy nests (engine audit B1, 13 Dec): run inside a press's script (the rope down the shaft, travel, a fall, a storm scene),
+    // enter gives back the busy it found instead of clearing it, or the rest of that script and its fade-in took held arrows as
+    // steps, and steps then started inside steps for as long as the arrow was held
+    _busyN++;
+    // the level the sheet last showed starts at the hero's own, on a new game and on every load (levelSheet)
+    const seen0 = engine.state.seen;
+    if (seen0.level === undefined) seen0.level = engine.state.hero.level;
     pending = null;
     try {
       // Validate: must be a string or a place object {map, x, y, facing}.
@@ -254,8 +296,13 @@ export function createWalk(engine) {
       if (engine.fx.isBlack() && !engine.runner.running()) {
         await engine.fx.fade('in');
       }
+    } catch (e) {
+      // a throw after the fade-out (a spot the map does not have) does not leave the screen black (engine audit B7); inside a script
+      // the script's own failure is handled where it was started (input.js press)
+      if (engine.fx.isBlack() && !engine.runner.running()) await engine.fx.fade('in').catch(() => {});
+      throw e;
     } finally {
-      _busy = false;
+      _busyN--;
     }
   };
 
@@ -269,22 +316,22 @@ export function createWalk(engine) {
     let fought = false; // a fight started on this step: running stops (V2SF used the test fixture's engine.ran, which the real engine lacks)
     // While busy nothing else starts (a drain here would run a script under a step or a fade); an arrow is kept only if Rowan is
     // mid-step (see `pending`).
-    if (_busy) {
-      if (stepping && ['up', 'down', 'left', 'right'].includes(action)) pending = action;
+    if (_busyN > 0) {
+      if (stepping && DIRS.includes(action)) pending = action;
       return;
     }
 
     // A press while triggers wait: drain them and do nothing else.
     if (engine.triggers && engine.triggers.waiting() > 0 && !engine.runner.running()) {
-      _busy = true;
-      try { await afterScript(); } finally { _busy = false; }
+      _busyN++;
+      try { await afterScript(); } finally { _busyN--; }
       return;
     }
 
     // A on what the yellow arrow points at (step 890: systems/reach.js): a person, a thing with something to say (its first true entry,
     // step 601), a counter's keeper, or a door into a room (step 891).
     if (action === 'a') {
-      _busy = true;
+      _busyN++;
       try {
         const hero = engine.actors.where(heroId());
         if (!hero) return;
@@ -302,8 +349,7 @@ export function createWalk(engine) {
         // He turns toward it (two cells off or on a diagonal: the larger axis)
         const way = facingToward(hero, target.x, target.y);
         if (way !== hero.facing) engine.actors.face(heroId(), way);
-        const dx = { left: -1, right: 1, up: 0, down: 0 }[way];
-        const dy = { up: -1, down: 1, left: 0, right: 0 }[way];
+        const [dx, dy] = STEP[way];
         const tx = hero.x + dx;
         const ty = hero.y + dy;
         let o = target.kind === 'counter' ? null : engine.actors.at(target.x, target.y);
@@ -377,21 +423,21 @@ export function createWalk(engine) {
         }
         await afterScript();
       } finally {
-        _busy = false;
+        _busyN--;
       }
       return;
     }
 
     // START: open the Start menu.
     if (action === 'start') {
-      _busy = true;
+      _busyN++;
       try {
         await engine.pages.openMenu(engine);
         // a wear trigger fired on the Gear page runs now, back on the map; then places, things and light, and the HUD (an item used
         // in the menu changes HP; the review-5 rule: every way back to the map refreshes it)
         await afterScript();
       } finally {
-        _busy = false;
+        _busyN--;
       }
       return;
     }
@@ -399,19 +445,19 @@ export function createWalk(engine) {
     // MAP (design map-screen): the map on X, when the game has a world file and the map page; else nothing
     if (action === 'map') {
       if (!engine.content.world || !engine.pages || typeof engine.pages.openWorldMap !== 'function') return;
-      _busy = true;
+      _busyN++;
       try {
         await engine.pages.openWorldMap(engine);
       } finally {
-        _busy = false;
+        _busyN--;
       }
       return;
     }
 
-    const dir = ['up', 'down', 'left', 'right'].includes(action) ? action : null;
+    const dir = DIRS.includes(action) ? action : null;
     if (!dir) return;
 
-    _busy = true;
+    _busyN++;
     try {
       const m = engine.map.current();
       const pack = engine.content.pack;
@@ -419,8 +465,7 @@ export function createWalk(engine) {
       const hero = engine.actors.where(heroId());
       if (!hero) return;
 
-      const dx = { left: -1, right: 1, up: 0, down: 0 }[dir];
-      const dy = { up: -1, down: 1, left: 0, right: 0 }[dir];
+      const [dx, dy] = STEP[dir];
       const tx = hero.x + dx;
       const ty = hero.y + dy;
 
@@ -437,7 +482,7 @@ export function createWalk(engine) {
         // Shut (step 939): the pack's lock line (noRoom = !d.to), or the door's own `until`, with its `shut` line if any.
         const shut = shutBy(m, 'door', doorName, state, engine.content);
         if (shut) {
-          if (shut.steps.length > 0) await engine.runner.run(shut.steps);
+          if (shut.steps.length > 0) await runScript(shut.steps);
           return;
         }
         // Door has a to: step onto it, then travel.
@@ -455,8 +500,7 @@ export function createWalk(engine) {
         // Shut (step 939): the story's gate, then the exit's own `until`.
         const closed = shutBy(m, 'exit', exitName, state, engine.content);
         if (closed) {
-          if (closed.steps.length > 0) await engine.runner.run(closed.steps);
-          if (closed.refresh) await refresh();
+          if (closed.steps.length > 0) await runScript(closed.steps);
           return;
         }
         // Where it leads: the story's gate's `to`, else the exit's own (step 939); neither: "exit leads nowhere".
@@ -485,8 +529,7 @@ export function createWalk(engine) {
           if (cells.some((c) => c.x === tx && c.y === ty)) {
             const closed = shutBy(m, 'block', bname, state, engine.content);
             if (closed) {
-              if (closed.steps.length > 0) await engine.runner.run(closed.steps);
-              if (closed.refresh) await refresh();
+              if (closed.steps.length > 0) await runScript(closed.steps);
             }
             return;
           }
@@ -501,7 +544,6 @@ export function createWalk(engine) {
       }
 
       // 6. Free cell: step and update state.
-      fought = false;
       onFreeCell = await stepHero(dir);
       setAt(state, m.id, tx, ty, dir);
 
@@ -527,28 +569,26 @@ export function createWalk(engine) {
             fought = true;
             const levelBefore = state.hero.level;
             const result = await engine.battle.fight(foe, { backdrop: enc.backdrop ?? null });
-            if (result === 'won') engine.triggers.fire('win', { foe });
-            if (state.hero.level > levelBefore) engine.triggers.fire('level', { level: state.hero.level });
-            if (result !== 'lost') {
-              const maxHp = derive(state.hero, engine.content.items, engine.content.srd.rules).maxHp;
-              if ((state.hero.hp ?? maxHp) * 2 <= maxHp) engine.triggers.fire('hurt', {});
-            }
+            told(engine, { foe, result, levelBefore });
             // a lost fight may have moved him home: work the map out again, refresh the HUD (gold, XP), fade in if left black
             await afterScript();
           }
         }
       }
     } finally {
-      _busy = false;
+      _busyN--;
     }
     // Running on: chain the next step when on a free cell, still running, direction still held, no fight.
     if (!pending && onFreeCell && !fought && held('y') && held(dir)) {
       await press(dir);
     }
+    // The arrow kept mid-step is taken only when the step was a plain step: after a fight or a foe in sight who came (fought) it is
+    // dropped (engine audit B2, 13 Dec: in the tall grass nearly every step keeps one, so he stepped on by himself after each fight
+    // and could roll another).
     if (pending) {
       const next = pending;
       pending = null;
-      await press(next);
+      if (!fought) await press(next);
     }
   };
 
@@ -558,12 +598,31 @@ export function createWalk(engine) {
    */
   const encounters = (on) => { encountersOn = !!on; };
 
+  // Enter the place a save holds (main.js continueGame, the hook's load; engine audit B8, 13 Dec): a save whose map the game no longer
+  // has comes back from readSave as the start's {map, spot, x: null} and is entered as `map#spot` (enter threw "not a place" and the
+  // player was stuck after the title); a saved cell that is no longer walkable (the map redrawn) falls back to the start spot.
+  const enterSaved = async (at) => {
+    const startAt = engine.content.game.start.at;
+    if (!at || typeof at.map !== 'string') return enter(startAt, null);
+    if (!Number.isInteger(at.x) || !Number.isInteger(at.y)) return enter(at.spot ? at.map + '#' + at.spot : startAt, null);
+    const m = await loadMap(engine.content, at.map, engine.screen.getJson);
+    const k = kindAt(m, at.x, at.y);
+    if (k === 'solid' || k === 'water') {
+      console.warn('the saved cell ' + at.map + ' ' + at.x + ',' + at.y + ' is not walkable now: the start spot');
+      return enter(startAt, null);
+    }
+    return enter(at, null);
+  };
+
   return {
     /** Input stack entry: arrow keys / actions. */
-    mode: { name: 'walk', press: press, busy: () => _busy, resumed: () => { if (engine.hud) engine.hud.show(true); } },
+    mode: { name: 'walk', press: press, busy: () => _busyN > 0, resumed: () => { if (engine.hud) engine.hud.show(true); } },
 
     /** Re-evaluate what the story says for the current map. */
     refresh: refresh,
+
+    /** Enter the place a save holds (a dropped map or a cell no longer walkable: the start). */
+    enterSaved: enterSaved,
 
     /**
      * Enter a map by reference 'map#name'.
@@ -578,7 +637,7 @@ export function createWalk(engine) {
     /** The place's tune and loop now, even inside a script and before the walk has begun (a chapter cover, pages/reader.js). */
     placeSounds: () => applySounds(true),
     /** Whether the walk mode is currently busy (entering or a step in progress). */
-    busy: () => _busy,
+    busy: () => _busyN > 0,
 
     /** Enable or disable encounter checks after a step. */
     encounters: encounters,

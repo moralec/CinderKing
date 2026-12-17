@@ -6,7 +6,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { KEY, sleep, sigDist } from './lib/harness.mjs';
-import { offersRest, isSettlement } from './data.mjs';
+import { isSettlement } from './data.mjs';
 import { helpers } from './lib/gate.mjs';
 import { resolve as resolveV2 } from './lib/v2data.mjs';
 
@@ -61,14 +61,6 @@ async function fleeBossV2(t, D) {
   t.must(st.battle, `Run ended the fight with ${b.as} (result ${st.result}): the boss can be walked away from`);
   return `${b.as}: Run ${runs} times, the fight goes on`;
 }
-/** START, cursor to Items, A: the cursor must now be on a row of the bag */
-async function itemsList(t, names) {
-  await t.menu('Items'); await t.A(200);
-  const st = await t.state();
-  t.must(!st.dialogue, `A on "Items" opens no list of the bag, it says: ${JSON.stringify(st.page)}`);
-  const marked = await t.ev('T.marked()');
-  t.must(marked.some((m) => names.some((n) => row(n).test(m))), `A on "Items" puts no cursor ('>') on a row of the bag; rows under a cursor: ${JSON.stringify(marked)}`);
-}
 /** does the battle show the command menu of layout A (Attack / Item / Run with a cursor)? */
 const hasMenu = (t) => t.ev(`T.marked().length > 0 && ['Attack', 'Item', 'Run'].every(w => T.lines().some(l => new RegExp('^\\\\s*[>▶►]?\\\\s*' + w + '\\\\b', 'i').test(l)))`);
 /** a battle command with the keys: on the command menu, the cursor to the word and A; on the old screen, the old key */
@@ -116,7 +108,6 @@ export default function (suite, { data: D }) {
   const TUTORIAL = ((W.meta.start && W.meta.start.tutorial) || []).filter((id) => D.item[id] && ['weapon', 'armor'].includes(D.item[id].kind));   // the weapon and the armour
   const arm = async (t) => { await setup(t, `for (const id of ${JSON.stringify(TUTORIAL)}) { const h = window.__game.party[0]; if (!Object.values(h.equipment).includes(id) && a.addItem(id)) a.equip(id); }`); await settle(t); };
   const fill = async (t) => { await arm(t); return setup(t, `for (const id of ${JSON.stringify(BAG)}) a.addItem(id); a.setEncounters(false)`); };
-  const bagNames = [...new Set([...BAG, ...(D.v2 ? TUTORIAL : [])].map((id) => D.item[id].name))];   // what fill() leaves carried or worn
 
   // ---------------------------------------------------------------- title
   suite.test('ui.title.new', 'title: a fresh page shows the title; START starts a new game in the start zone', async (t) => {
@@ -192,67 +183,6 @@ export default function (suite, { data: D }) {
     return opts.join(', ');
   });
 
-  // ---------------------------------------------------------------- the Items page
-  suite.test('ui.items.list', 'Items: A opens a list with a cursor; scrolling shows every thing carried, each row inside the panel', async (t) => {
-    await t.play(); await fill(t);
-    await itemsList(t, bagNames);
-    const seen = new Set(), bad = []; let first = null, same = 0, last = '';
-    for (let i = 0; i < 40; i++) { const m = (await t.ev('T.marked()')).join('|'); for (const l of await t.lines()) seen.add(l);
-      bad.push(...(await layout(t, `row ${i + 1}`)));
-      if (first == null) first = m; else if (m === first) break;
-      same = m === last ? same + 1 : 0; if (same >= 2) break; last = m; await t.arrow('down'); }
-    const all = [...seen].join('\n'), miss = bagNames.filter((n) => !row(n).test(all));
-    t.must(!miss.length, `${miss.length} of ${bagNames.length} carried things are never listed: ${miss.join(', ')}`);
-    t.must(!bad.length, bad.slice(0, 3).join(' | '));
-    return `${bagNames.length} things listed`;
-  });
-
-  suite.test('ui.items.drink', 'Items: A on a Potion of Healing drinks it: HP rises, one potion fewer', async (t) => {
-    await t.play(); await fill(t); await t.ev('TA.setHp(1)');
-    const name = D.item['potion-of-healing'].name, n0 = await carried(t, name);
-    await itemsList(t, bagNames);
-    t.must(await t.cursorTo(row(name), { max: 20 }), `the cursor never reaches a row "${name}"`);
-    await t.A(200); if ((await t.state()).hp === 1 && !(await t.state()).dialogue) await t.A(200);     // A opens the item card, A on it drinks
-    await t.readAll();
-    const st = await t.state(), n1 = await carried(t, name);
-    t.must(st.hp > 1 && n1 === n0 - 1, `after A on "${name}": HP ${st.hp}/${st.maxHp} (was 1), ${n1} potions (were ${n0})`);
-  });
-
-  suite.test('ui.items.equip', 'Items: A on a piece of armour wears it: the armour class follows, the old armour goes back to the bag', async (t) => {
-    await t.play(); await fill(t);
-    const h0 = await t.ev('T.hero()'), old = D.item[h0.equipment.armor], neu = D.item['chain-shirt'];
-    await itemsList(t, bagNames);
-    t.must(await t.cursorTo(row(neu.name), { max: 20 }), `the cursor never reaches a row "${neu.name}"`);
-    await t.A(200); if ((await t.ev('T.hero()')).equipment.armor !== neu.id && !(await t.state()).dialogue) await t.A(200);     // A opens the item card, A on it wears
-    await t.readAll();
-    const h1 = await t.ev('T.hero()');
-    t.must(h1.equipment.armor === neu.id, `after A on "${neu.name}" the hero wears ${h1.equipment.armor}`);
-    t.must(h1.ac !== h0.ac, `the armour class stayed ${h0.ac}`);
-    if (old) t.must((await carried(t, old.name)) === 1, `the old armour (${old.name}) is not back in the bag`);
-    return `AC ${h0.ac} -> ${h1.ac}`;
-  });
-
-  suite.test('ui.items.unequip', 'Items: worn gear is in the list too, and A on it takes it off', async (t) => {
-    await t.play(); await fill(t); await setup(t, `a.equip('shield')`); await settle(t);
-    const sh = D.item.shield, h0 = await t.ev('T.hero()'); t.must(h0.equipment.shield === 'shield', 'set-up: the shield is not worn');
-    await itemsList(t, [...bagNames, sh.name]);
-    t.must(await t.cursorTo(row(sh.name), { max: 24 }), `worn gear is not in the list: the cursor never reaches a row "${sh.name}"`);
-    await t.A(200); if ((await t.ev('T.hero()')).equipment.shield && !(await t.state()).dialogue) await t.A(200);     // A opens the item card, A on it takes off
-    await t.readAll();
-    const h1 = await t.ev('T.hero()');
-    t.must(!h1.equipment.shield && h1.ac === h0.ac - sh.ac_bonus && (await carried(t, sh.name)) >= 1, `after A on the worn "${sh.name}": shield slot ${h1.equipment.shield}, AC ${h0.ac} -> ${h1.ac}`);
-  });
-
-  suite.test('ui.items.worn', 'menu: the gear the hero wears is shown (weapon and armour by name, on the Party or the Items page)', async (t) => {
-    await t.play(); await arm(t);
-    const eq = (await t.ev('T.hero()')).equipment, names = [eq.weapon, eq.armor].filter(Boolean).map((id) => D.item[id].name);
-    t.must(names.length === 2, `set-up: a new hero should hold a weapon and wear armour (${JSON.stringify(eq)})`);
-    // the page may open on A (card CK-77) or show while the cursor is on its entry (older builds): read both
-    let all = ''; for (const o of ['Party', 'Items']) { await t.menu(o); all += (await t.lines()).join('\n') + '\n'; await t.A(300); all += (await t.lines()).join('\n') + '\n'; await t.B(200); await t.B(200); }
-    const miss = names.filter((n) => !row(n).test(all));
-    t.must(!miss.length, `neither page shows ${miss.join(' or ')} (the Items page says: ${JSON.stringify(all.split('\n').filter((l) => /nothing|empty/i.test(l)))})`);
-  });
-
   // ---------------------------------------------------------------- shop
   suite.test('ui.shop.buy', 'shop: A on the merchant opens the shop; the cursor reaches a ware, A buys it (gold down, the thing in the bag); B leaves', async (t) => {
     await t.play(); await setup(t, 'a.addGold(100); a.setEncounters(false)');
@@ -296,19 +226,6 @@ export default function (suite, { data: D }) {
   });
 
   // ---------------------------------------------------------------- rest
-  suite.test('ui.rest.inn', 'rest: talking to an innkeeper (A through the talk) restores all HP, for a fee in gold the hero can pay', async (t) => {
-    const inn = W.npcs.find((n) => n.zone === startZone && offersRest(n)) || W.npcs.find((n) => offersRest(n) && isSettlement(W.zones.find((z) => z.id === n.zone)));
-    t.must(inn, 'no person of the data offers a rest (a `rest` field, or an innkeeper by title)');
-    await t.play(); await setup(t, 'a.addGold(50); a.setEncounters(false)'); await t.ev('TA.setHp(1)');
-    const at = await t.ev(`window.__game.npcs.find(n => n.id === ${JSON.stringify(inn.id)})`), g0 = (await t.state()).gold;
-    let said = [];
-    for (let i = 0; i < 3 && (await t.state()).hp < (await t.state()).maxHp; i++) { await press(t, at); said = await t.readAll(); await setup(t, 'T.shut()'); }
-    const st = await t.state();
-    t.must(st.hp === st.maxHp, `after talking to ${inn.name} three times the hero has ${st.hp}/${st.maxHp} HP; the last talk: ${JSON.stringify(said.join(' ').slice(0, 110))}`);
-    t.must(st.gold < g0 && st.gold >= 0, `the inn took no gold (${g0} -> ${st.gold}): a night at an inn costs a fee, the bed at home is the free rest`);
-    return `${inn.name}, fee ${g0 - st.gold} gp`;
-  });
-
   suite.test('ui.rest.bed', 'rest: a bed in the start town (window.__game.landmarks.bed, e.g. in the hero\'s house) can be walked to from the start without a fight; A on it restores all HP for free and says so', async (t) => {
     await t.play();
     const bed = await hook(t, 'landmarks.bed');
@@ -394,7 +311,7 @@ export default function (suite, { data: D }) {
     const homeAt = t.v2 ? resolveV2(D, D.game.start.home) : null;
     const s0 = await t.state(), n0 = await bagCount(t);
     t.must(await hook(t, `actions.forceBattle(${JSON.stringify(strong.id)})`), 'set-up: forceBattle returned false'); await sleep(100);
-    for (let i = 0; i < 80 && (await t.state()).battle; i++) await t.A(40);
+    for (let i = 0; i < 400 && (await t.state()).battle; i++) await t.A(40);   // fight step 2 (15 Dec): a wider room and slower feet, the foe takes longer to come
     const res = (await t.state()).result; t.must(lostRe.test(res), `set-up: the fight with ${strong.name} ended with ${res}`);
     const told = [], unfit = [];
     for (let i = 0; i < 40; i++) { const st = await t.state(); if (!st.dialogue) { if (st.idle) break; await sleep(40); continue; } told.push(t.v2 ? await t.ev(`T.layerText('box')`) : st.page); unfit.push(...(await layout(t, `defeat page ${i + 1}`))); await t.A(60); }
@@ -423,7 +340,7 @@ export default function (suite, { data: D }) {
     const outcomes = (D.defeat && D.defeat.outcomes) || [null], bad = [];
     const lose = async (map, o) => { await t.ev(`T.go(${JSON.stringify(map)})`); await setup(t, 'a.addGold(100)'); if (o) await t.ev(`TA.forceDefeat(${JSON.stringify(o)})`);
       t.must(await hook(t, `actions.forceBattle(${JSON.stringify(strong.id)})`), 'set-up: forceBattle returned false'); await sleep(80);
-      for (let i = 0; i < 80 && (await t.state()).battle; i++) await t.A(40);
+      for (let i = 0; i < 400 && (await t.state()).battle; i++) await t.A(40);
       t.must(lostRe.test((await t.state()).result), `set-up: the fight with ${strong.name} was not lost`);
       const told = await readTold(t); await t.ev('T.idle()'); await sleep(500); await t.ev('TA.setHp(T.hero().maxHp)'); return { told, st: await t.state() }; };
     for (const z of far) for (const o of outcomes) { const r = await lose(zones.find((x) => x.id === z.id).map, o), w = `${z.name}${o ? ', outcome ' + o : ''}`;
@@ -517,39 +434,6 @@ export default function (suite, { data: D }) {
     t.must(!bad.length, `${bad.length} of ${n} quest foes have the wrong picture on the map: ${bad.slice(0, 3).join('; ')}`);
     return `${n} foes`;
   }, { timeout: 180000 });
-
-  suite.test('ui.items.sections', 'Items: what is worn and what is in the bag are two labelled groups', async (t) => {
-    await t.play(); await fill(t); await t.menu('Items'); await t.A(200); await setup(t, 'if (g.dialogueOpen) a.pressA()');
-    const lines = await t.lines(), all = lines.join('\n');
-    const worn = /\b(worn|wearing|equipped|equipment)\b/i.test(all) || lines.some((l) => /\S\s+E$/.test(l));     // a heading, or the mark E at the end of each worn row
-    const title = t.v2 ? /^\s*items\b/i : /^\s*ITEMS\b/;     // the list's own title: v2 writes it "Items" (the approved design: no headings, E for worn)
-    const bag = /\b(bag|pack|carried|carrying)\b/i.test(all) || lines.some((l) => title.test(l));     // a heading, or the list's own title
-    t.must(worn && bag, `the Items page has no heading (nor an E mark) for worn gear and one for the bag (it shows: ${JSON.stringify(all.split('\n').filter((l) => !/^\s*>?\s*(Party|Items|Quest|Map|Credits|Save|Load|Close)$/.test(l)).slice(-6))})`);
-  });
-
-  suite.test('ui.items.hint', 'Items: the row under the cursor says in words what A will do (drink, wear or wield, take off)', async (t) => {
-    await t.play(); await fill(t); await setup(t, `a.equip('shield')`); await settle(t);
-    await itemsList(t, [...bagNames, D.item.shield.name]);
-    const says = async (name, re) => { t.must(await t.cursorTo(row(name), { max: 24 }), `the cursor never reaches "${name}"`); const all = await peek(t, async () => (await t.lines()).join('\n'), (v) => re.test(v)); t.must(re.test(all), `with the cursor on "${name}" nothing on the page (nor on the card A opens) says what A does (wanted ${re})`); };
-    await says(D.item['potion-of-healing'].name, /\b(drink|use)\b/i);
-    await says(D.item['chain-shirt'].name, /\b(wear|equip|put on)\b/i);
-    await says(D.item.shield.name, /\b(take off|remove|unequip)\b/i);
-  });
-
-  suite.test('ui.items.compare', 'Items: a piece of gear under the cursor shows what it changes (armour class or damage: now and with it, better or worse); a thing with no use says so', async (t) => {
-    await t.play(); await fill(t);
-    const h = await t.ev('T.hero()'), neu = D.item['chain-shirt'], ac1 = await t.ev(`(() => { const a = window.__game.actions; a.equip('chain-shirt'); const v = T.hero().ac; a.equip(${JSON.stringify(h.equipment.armor)}); return v; })()`);
-    await itemsList(t, bagNames);
-    t.must(await t.cursorTo(row(neu.name), { max: 24 }), `the cursor never reaches "${neu.name}"`);
-    const acRe = new RegExp(`\\b${h.ac}\\b[\\s\\S]{0,16}\\b${ac1}\\b`);
-    let all = await peek(t, () => viewText(t), (v) => acRe.test(v));     // the page, or the item card A opens on the row
-    t.must(acRe.test(all), `with the cursor on "${neu.name}" the page (nor the card A opens) does not show the armour class now and with it (${h.ac} and ${ac1})`);
-    t.must(/better|worse|▲|▼|\+\d/i.test(all), 'nothing marks the change as better or worse');
-    t.must(await t.cursorTo(row(D.item.dagger.name), { max: 24 }), 'the cursor never reaches the dagger'); all = await peek(t, () => viewText(t), (v) => v.includes(D.item[h.equipment.weapon].damage) && v.includes(D.item.dagger.damage));
-    t.must(all.includes(D.item[h.equipment.weapon].damage) && all.includes(D.item.dagger.damage), `with the cursor on the dagger the page does not show the damage now (${D.item[h.equipment.weapon].damage}) and with it (${D.item.dagger.damage})`);
-    t.must(await t.cursorTo(row(D.item.torch.name), { max: 24 }), 'the cursor never reaches the torch'); all = await peek(t, () => viewText(t), (v) => /can(no|')t|no use|not usable|nothing to do/i.test(v));
-    t.must(/can(no|')t|no use|not usable|nothing to do/i.test(all), 'a thing that cannot be used (a torch) does not say so');
-  });
 
   suite.test('ui.shop.compare', 'shop: the ware under the cursor shows what it would change for the hero (armour class or damage: now and with it, better or worse)', async (t) => {
     await t.play(); await arm(t); await setup(t, 'a.addGold(500); a.setEncounters(false)');
@@ -647,7 +531,7 @@ export default function (suite, { data: D }) {
     const shape = (l) => l.replace(/\d+/g, '#'), mine = new Set(log.filter((l) => /^(you|your)\b/i.test(l) || l.startsWith(who)).map(shape)), theirs = new Set(log.filter((l) => l.toLowerCase().includes(foe.name.toLowerCase().split(' ').pop()) && !(/^(you|your)\b/i.test(l) || l.startsWith(who))).map(shape));
     // the three endings
     const ends = {};
-    t.must(await hook(t, `actions.forceBattle(${JSON.stringify(weak.id)})`), 'set-up: forceBattle returned false'); for (let i = 0; i < 80 && (await t.state()).battle; i++) await t.A(40);
+    t.must(await hook(t, `actions.forceBattle(${JSON.stringify(weak.id)})`), 'set-up: forceBattle returned false'); for (let i = 0; i < 400 && (await t.state()).battle; i++) await t.A(40);
     ends.win = await t.ev('window.__game.battle.log.slice(-1)[0]'); await t.readAll(); await setup(t, 'T.shut()'); await t.ev('T.idle()');
     for (let i = 0; i < 30 && !ends.flee; i++) { await t.ev('TA.setHp(T.hero().maxHp)'); await hook(t, `actions.forceBattle(${JSON.stringify(weak.id)})`); await sleep(60); await cmd(t, 'Run', KEY.B); await t.readAll();
       if ((await t.state()).result === 'fled') ends.flee = await t.ev('window.__game.battle.log.slice(-1)[0]'); await setup(t, 'T.shut()'); await t.ev('T.idle()'); }

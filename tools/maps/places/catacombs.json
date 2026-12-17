@@ -1,6 +1,6 @@
 {
  "places": 1,
- "note": "The painted room (out/catacombs/joined, art/machine/paint_room.py + mark_room.py, 27 Nov): a whole painted picture, marked afterwards. Marked from the joined picture (5 Dec): every hall's back wall rows 0-3, floor rows 4-11, cols 1-18; the furniture solid as painted; the ten carved passages walkable (horizontal at rows 5-7, 19-20, 31-33; vertical through the lower hall's back-wall arch); the stair up 9..10,3 (entered up); the stair down 57..58,32 (entered going down), behind the iron bars (col 53, rows 30-37) whose gate cell 53,33 is the block `iron-gate`; the pool in hall 4 solid. Encounter zones per wing; halls 1, 5 and 9 have none. Chapter 1, marked 5 Dec; awaiting the author's check (story/CHAPTER-1-STEPS.md A12).",
+ "note": "The painted room (out/catacombs/joined, art/machine/paint_room.py + mark_room.py, 27 Nov): a whole painted picture, marked afterwards. Marked from the joined picture (5 Dec): every hall's back wall rows 0-3, floor rows 4-11, cols 1-18; the furniture solid as painted; the ten carved passages walkable (horizontal at rows 5-7, 19-20, 31-33; vertical through the lower hall's back-wall arch); the stair up 9..10,3 (entered up); the stair down 57..58,32 (entered going down), behind the iron bars (col 53, rows 30-37) whose gate cell 53,33 is the block `iron-gate`; the pool in hall 4 solid. Encounter zones per wing; halls 1, 5 and 9 have none. Chapter 1, marked 5 Dec; awaiting the author's check (story/CHAPTER-1-STEPS.md A12). 13 Dec (checklist I8): the shaft where the floor fell in, 34..35 x 31..32, made solid (tools/maps/catacombs_extras.py); A on it from shaft-top (34,33) facing up; three dark alcoves in the walls, faced from the floor below them: alcove-flooded 4,16, alcove-vaults 4,29, alcove-ossuary 28,3.",
  "id": "catacombs",
  "name": "The Catacombs",
  "to": {
@@ -143,6 +143,78 @@
   "badge-3": [
    23,
    30
+  ],
+  "dead-oss-w": [
+   23,
+   7
+  ],
+  "dead-oss-e": [
+   29,
+   8
+  ],
+  "dead-gn": [
+   50,
+   7
+  ],
+  "risen-col": [
+   32,
+   34
+  ],
+  "dead-gs-e": [
+   49,
+   21
+  ],
+  "dead-gs-w": [
+   42,
+   22
+  ],
+  "aco-1": [
+   9,
+   33
+  ],
+  "aco-2": [
+   11,
+   33
+  ],
+  "aco-3": [
+   16,
+   33
+  ],
+  "bones-entry": [
+   3,
+   8
+  ],
+  "bones-ossuary": [
+   36,
+   8
+  ],
+  "dead-hall": [
+   43,
+   33
+  ],
+  "dead-hall-2": [
+   44,
+   31
+  ],
+  "shaft": [
+   34,
+   32
+  ],
+  "shaft-top": [
+   34,
+   33
+  ],
+  "alcove-flooded": [
+   4,
+   16
+  ],
+  "alcove-vaults": [
+   4,
+   29
+  ],
+  "alcove-ossuary": [
+   28,
+   3
   ]
  },
  "ways": {
@@ -198,6 +270,162 @@
     30,
     38,
     37
+   ]
+  ],
+  "walk-oss-w": [
+   [
+    21,
+    4,
+    25,
+    11
+   ]
+  ],
+  "walk-oss-e": [
+   [
+    28,
+    4,
+    31,
+    11
+   ]
+  ],
+  "walk-gn": [
+   [
+    46,
+    5,
+    54,
+    9
+   ]
+  ],
+  "walk-col": [
+   [
+    29,
+    33,
+    36,
+    35
+   ]
+  ],
+  "walk-gs-e": [
+   [
+    47,
+    18,
+    51,
+    23
+   ]
+  ],
+  "walk-gs-w": [
+   [
+    41,
+    19,
+    43,
+    24
+   ]
+  ],
+  "walk-camp": [
+   [
+    7,
+    32,
+    12,
+    34
+   ]
+  ],
+  "walk-stash": [
+   [
+    14,
+    32,
+    18,
+    34
+   ]
+  ],
+  "pop-bones-entry": [
+   [
+    1,
+    7,
+    5,
+    8
+   ]
+  ],
+  "pop-bones-ossuary": [
+   [
+    34,
+    7,
+    38,
+    8
+   ]
+  ],
+  "pop-water": [
+   [
+    1,
+    17,
+    9,
+    17
+   ],
+   [
+    9,
+    18,
+    10,
+    23
+   ],
+   [
+    1,
+    24,
+    9,
+    24
+   ]
+  ],
+  "pop-grave-flooded": [
+   [
+    14,
+    20,
+    18,
+    21
+   ]
+  ],
+  "pop-grave-vaults": [
+   [
+    1,
+    33,
+    6,
+    34
+   ]
+  ],
+  "pop-grave-gs": [
+   [
+    53,
+    20,
+    57,
+    21
+   ]
+  ],
+  "pop-web-sw": [
+   [
+    20,
+    33,
+    24,
+    37
+   ]
+  ],
+  "pop-web-ne": [
+   [
+    33,
+    31,
+    38,
+    32
+   ]
+  ],
+  "pop-hole": [
+   [
+    25,
+    30,
+    28,
+    32
+   ]
+  ],
+  "walk-hall": [
+   [
+    41,
+    31,
+    45,
+    35
    ]
   ]
  },

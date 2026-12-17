@@ -172,7 +172,7 @@ Five-Room beats per chapter in brackets: **E**ntrance/guardian, **P**uzzle/talk,
 Strong start: a bell tolls under the graveyard. Portent 1.
 People: Elder Maren (giver), Brother Tobin (gravekeeper), Hale (helper). Foe: `cult-fanatic` as the Gravecaller.
 
-**Ch2 The Bell's Maker** (Brindlemere → Highmarrow → Gallows Heath → Highmarrow)
+**Ch2 The Ash-Ring Trail** (was The Bell's Maker) (Brindlemere → Highmarrow → Gallows Heath → Highmarrow)
 1. talk `elder-maren`: the ash-ring mark. [E]
 2. talk `ilsabet-quill`: names the Ashen Choir and sends you to the Redcaps. [P]
 3. (new) talk `gibbet-jack` (Gallows Heath, lore): "Garrick keeps his ledger in his coat. Hooded ones pay him." [P]

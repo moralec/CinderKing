@@ -1,6 +1,7 @@
 import { group, panel, label, list } from './parts.js';
 import { rows } from '../core/textfit.js';
 import { centred, paginate } from '../core/bookpages.js';
+import { colour } from '../core/colour.js';
 
 /**
  * Add an id to state.seen.ids, once.
@@ -27,10 +28,17 @@ export async function openBook(engine, { shelf, text }) {
   function destroyAll() {
     for (const h of handles) { h.destroy(); }
     handles.length = 0;
+    destroySheet();
   }
 
-  function drawRect(x, y, w, h, colour, alpha) {
-    handles.push(engine.draw.rect('page', x, y, w, h, parseInt(colour.slice(1), 16), alpha || 1));
+  // where drawRect puts its handle: the view's list, or the turning sheet's own (engine audit F11: a turn's middle frames redraw
+  // only the sheet and the spine)
+  let into = handles;
+  const sheetHandles = [];
+  function destroySheet() { for (const h of sheetHandles) h.destroy(); sheetHandles.length = 0; }
+
+  function drawRect(x, y, w, h, ink, alpha) {
+    into.push(engine.draw.rect('page', x, y, w, h, colour(ink), alpha || 1));
   }
 
   function drawText(x, y, str, opts) {
@@ -82,10 +90,21 @@ export async function openBook(engine, { shelf, text }) {
   let pages = [];
   let total = 0;
 
+  let pagesOf = null;   // the book `pages` was made for: a book is paginated once (engine audit F11, 14 Dec)
+
   function drawBook(turn, spread) {
+    // a turn's later frames: the spread under the sheet is as it was, so only the sheet and the spine are drawn again
+    if (turn && turn.frame > 0) {
+      destroySheet();
+      drawSheet(turn);
+      advanceTurn(turn);
+      return;
+    }
     destroyAll();
-    const book = pack[bookId];
-    pages = paginate(book, L);
+    if (pagesOf !== bookId) {
+      pages = paginate(pack[bookId], L);
+      pagesOf = bookId;
+    }
     total = pages.length;
 
     // 1. Table + cover.
@@ -122,43 +141,50 @@ export async function openBook(engine, { shelf, text }) {
       }
     }
 
-    // 6. Sheet (turn animation): drawn after pages but before spine.
-    if (turn) {
-      const w = L.turn_w[turn.frame];
-      const right = (turn.dir === 1 && turn.frame < 2) || (turn.dir === -1 && turn.frame >= 2);
-      const x = right ? 161 : 5 + 154 - w;
-      drawRect(x, L.page_y - 1, w, L.page_h + 2, K.sheet);
-      for (let n = 0; n < L.rows; n++) {
-        drawRect(x + 3, L.text_y + 3 + n * L.gap, w - 6, 1, K.sheet_line);
-      }
-      // Free edge (dark line on the outer side of the sheet).
-      drawRect(right ? x + w - 1 : x, L.page_y - 1, 1, L.page_h + 2, K.edge_dark);
-      // Shadow beyond the free edge.
-      drawRect(right ? x + w : x - 3, L.page_y, 3, L.page_h, K.shadow, L.shadow_alpha);
-    }
-
-    // 6. Spine (drawn over the sheet).
-    drawRect(L.spine[0], L.page_y - 1, L.spine[1], L.page_h + 2, K.edge_dark);
+    // 6. Sheet (turn animation) and the spine over it, in the sheet's own list.
+    if (turn) drawSheet(turn);
+    else drawRect(L.spine[0], L.page_y - 1, L.spine[1], L.page_h + 2, K.edge_dark);
 
     // 7. Hint on the first spread only.
     if (page === 0 && !turn) {
       drawText(...L.hint, T.hint, { ink: K.table_ink });
     }
 
-    // Advance the turn animation.
-    if (turn) {
-      engine.clock.after(L.turn_ms).then(() => {
-        if (turn.frame >= 3) {
-          page = turn.to;
-          turning = null;
-          drawBook();
-        } else {
-          turn.frame++;
-          const spread = turn.dir === 1 ? [page, turn.to + 1] : [turn.to, page + 1];
-          drawBook(turn, spread);
-        }
-      });
+    if (turn) advanceTurn(turn);
+  }
+
+  // The turning sheet at its frame, then the spine over it: in sheetHandles, so a later frame replaces only these.
+  function drawSheet(turn) {
+    into = sheetHandles;
+    const w = L.turn_w[turn.frame];
+    const right = (turn.dir === 1 && turn.frame < 2) || (turn.dir === -1 && turn.frame >= 2);
+    const x = right ? 161 : 5 + 154 - w;
+    drawRect(x, L.page_y - 1, w, L.page_h + 2, K.sheet);
+    for (let n = 0; n < L.rows; n++) {
+      drawRect(x + 3, L.text_y + 3 + n * L.gap, w - 6, 1, K.sheet_line);
     }
+    // Free edge (dark line on the outer side of the sheet).
+    drawRect(right ? x + w - 1 : x, L.page_y - 1, 1, L.page_h + 2, K.edge_dark);
+    // Shadow beyond the free edge.
+    drawRect(right ? x + w : x - 3, L.page_y, 3, L.page_h, K.shadow, L.shadow_alpha);
+    // Spine (drawn over the sheet).
+    drawRect(L.spine[0], L.page_y - 1, L.spine[1], L.page_h + 2, K.edge_dark);
+    into = handles;
+  }
+
+  // Advance the turn animation.
+  function advanceTurn(turn) {
+    engine.clock.after(L.turn_ms).then(() => {
+      if (turn.frame >= 3) {
+        page = turn.to;
+        turning = null;
+        drawBook();
+      } else {
+        turn.frame++;
+        const spread = turn.dir === 1 ? [page, turn.to + 1] : [turn.to, page + 1];
+        drawBook(turn, spread);
+      }
+    });
   }
 
   function drawPageContent(i, isLeft) {
@@ -267,22 +293,20 @@ export async function openBook(engine, { shelf, text }) {
   let cursor = 0;
 
   // Load pictures for the target book.
+  // engine audit E2: a book's pictures in one batch (they loaded one after another)
   async function loadBookPictures(id) {
     const book = pack[id];
-    for (const ch of book.chapters) {
-      if (ch.pic) {
-        await engine.screen.loadImage('book:' + ch.pic.src, ch.pic.src);
-      }
-    }
+    await Promise.all(book.chapters.filter((ch) => ch.pic).map((ch) => engine.screen.loadImage('book:' + ch.pic.src, ch.pic.src)));
   }
+  // engine audit E2: while a book's pictures load every key is dropped (B drew the shelf, then the book over it)
+  let loading = false;
 
-  // Determine mode and load pictures.
+  // Determine mode (the pictures load once the mode is pushed, below).
   if (text) {
     // Open a book directly (no shelf behind it).
     if (!pack[text]) throw new Error(`no such book: "${text}"`);
     bookId = text;
     isShelf = false;
-    await loadBookPictures(bookId);
   } else {
     // Show the bookshelf.
     if (!shelf) throw new Error('openBook needs shelf or text');
@@ -292,7 +316,6 @@ export async function openBook(engine, { shelf, text }) {
     isShelf = true;
     cursor = 0;
     bookId = shelf[cursor];
-    await loadBookPictures(bookId);
   }
 
   // Capture whether we came from the shelf (for 'b' key behavior).
@@ -301,7 +324,9 @@ export async function openBook(engine, { shelf, text }) {
   // Push the mode and hide the HUD.
   const mode = {
     name: 'page:book',
+    busy: () => loading,
     press(action) {
+      if (loading) return;
       if (isShelf) {
         // ---- shelf mode ----
         if (action === 'down') {
@@ -314,9 +339,13 @@ export async function openBook(engine, { shelf, text }) {
           drawShelf();
         } else if (action === 'a') {
           // Open the chosen book, once its pictures are loaded.
-          isShelf = false;
-          page = 0;
-          loadBookPictures(bookId).then(drawBook);
+          // engine audit E2: keys dropped until it is drawn; a picture that fails goes back to the shelf, with its keys
+          loading = true;
+          loadBookPictures(bookId).then(() => { loading = false; isShelf = false; page = 0; drawBook(); }, (e) => {
+            loading = false;
+            console.warn('book: a picture of "' + bookId + '" did not load: ' + (e && e.message));
+            drawShelf();
+          });
         } else if (action === 'b') {
           close();
         }
@@ -352,8 +381,19 @@ export async function openBook(engine, { shelf, text }) {
     }
   };
 
+  // engine audit E2: the mode is pushed before the first picture loads (as openCover): the walk got the keys meanwhile
   engine.input.push(mode);
   if (engine.hud) engine.hud.show(false);
+  loading = true;
+  try {
+    await loadBookPictures(bookId);
+  } catch (e) {
+    loading = false;
+    if (engine.input.top() === mode) engine.input.pop(mode);
+    if (engine.input.top() && engine.input.top().name === 'walk' && engine.hud) engine.hud.show(true);
+    throw e;
+  }
+  loading = false;
 
   if (isShelf) {
     drawShelf();
@@ -368,10 +408,7 @@ export async function openBook(engine, { shelf, text }) {
 
   function close() {
     destroyAll();
-    engine.input.pop(mode);
-    if (engine.input.top() && engine.input.top().name === 'walk' && engine.hud) {
-      engine.hud.show(true);
-    }
+    engine.input.pop(mode);   // its HUD comes back through the walk's resumed (engine audit H2)
     resolvePromise();
   }
 
@@ -392,14 +429,14 @@ export async function openCover(engine, { id }) {
   const H = engine.config.SCREEN.H;
 
   // Helper: hex string to number.
-  const hex = (s) => parseInt(s.slice(1), 16);
+  const hex = (s) => colour(s);
   const T = engine.content.texts;
 
   // Pre-compute chronicle pages from sentences using the packing rule.
   const chroniclePages = [];
   {
     let page = [], y = C.text[1];
-    for (const s of cover.chronicle) {
+    for (const s of cover.chronicle || []) {   // engine audit E3: a cover with no chronicle (it threw here)
       const h = rows(s, C.cols, C.cols, 0).length * C.row;
       if (page.length && y + h > C.bottom) {
         chroniclePages.push(page);
@@ -443,8 +480,7 @@ export async function openCover(engine, { id }) {
     await engine.screen.loadImage('cover:' + id, cover.image);
   } catch (e) {
     pageGroup.destroy();
-    engine.input.pop(mode);
-    if (engine.input.top() && engine.input.top().name === 'walk' && engine.hud) engine.hud.show(true);
+    engine.input.pop(mode);   // its HUD comes back through the walk's resumed (engine audit H2)
     throw new Error(`cover "${id}": cannot load ${cover.image}: ${e && e.message}`);
   }
   coverGroup.add(engine.draw.image('page', 'cover:' + id, L.image[0], L.image[1]));
@@ -471,6 +507,10 @@ export async function openCover(engine, { id }) {
   let chronicleGroup = null;
   let pageIndex = 0;
   coverDrawn = true;
+  // A cover opened by a map's enter script comes up while the screen is still black from the road's fade out (nothing fades in
+  // while a script runs), so the fade layer hid it and only the narrator was heard (the author, 11 Dec: "the chapter 1 image does
+  // not appear, or the text. However the narration does sound"). The cover has its own black under it, so the fade goes at once.
+  if (engine.fx && typeof engine.fx.isBlack === 'function' && engine.fx.isBlack()) engine.fx.fade('in', 0);
 
   // The narrator (play notes 9 Dec #1; the author: "A stops and skips that narration. The next page then starts with narration
   // until A is hit again"): with cover.voice, each chronicle page speaks its sentences one after another (one file a sentence,
@@ -560,10 +600,7 @@ export async function openCover(engine, { id }) {
       if (engine.walk && engine.walk.placeSounds) engine.walk.placeSounds(); else audio.music(before);
     }
     pageGroup.destroy();
-    engine.input.pop(mode);
-    if (engine.input.top() && engine.input.top().name === 'walk' && engine.hud) {
-      engine.hud.show(true);
-    }
+    engine.input.pop(mode);   // its HUD comes back through the walk's resumed (engine audit H2)
     resolvePromise();
   }
 

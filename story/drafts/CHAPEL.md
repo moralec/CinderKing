@@ -38,7 +38,7 @@ Same grammar as ORWYN-HOUSE.md: `## <thing id>`, each `> ` line one page. The ca
 
 ## chapel-bell-rope
 
-> The bell rope, looped on its hook. You ring it for weddings, for fires, and for nothing else, or Maren hears about it.
+> The bell rope, looped on its hook. You ring it for harvest, for weddings, for fires, and for nothing else, or Maren hears about it.
 
 ## chapel-board
 

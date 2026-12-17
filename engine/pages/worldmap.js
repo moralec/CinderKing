@@ -4,6 +4,8 @@
 // place in the world). Draws only through the engine object it receives.
 import { group, label } from './parts.js';
 import { loadMap } from '../core/content.js';
+import { colour } from '../core/colour.js';
+import { STEP } from '../core/dirs.js';
 
 /** The scales the area page may shrink a map by, largest first: the largest that fits the map box is used. */
 const SCALES = [2, 1.5, 1, 0.5, 0.25, 0.125];
@@ -16,7 +18,7 @@ const SCALES = [2, 1.5, 1, 0.5, 0.25, 0.125];
  */
 export async function openWorldMap(engine) {
   const C = engine.content, W = C.world, L = C.layouts.worldmap, S = engine.config.SCREEN, T = engine.config.TILE;
-  const hex = (h) => parseInt(String(h).slice(1), 16);
+  const hex = (h) => colour(h);
   const width = (s) => engine.text.width(s);
   const at = engine.state.at, here = at.map;
   const startMap = C.game.start.at.split('#')[0];
@@ -38,9 +40,11 @@ export async function openWorldMap(engine) {
   const write = (x, y, text, ink, opts = {}) => page.add(label(engine, [x, y], text, { ink, ...opts }));
   const centred = (cx, y, text, ink) => write(Math.round(cx - width(text) / 2), y, text, ink);
   const frame = (x, y, w, h, ink) => [rect(x, y, w, 1, ink), rect(x, y + h - 1, w, 1, ink), rect(x, y, 1, h, ink), rect(x + w - 1, y, 1, h, ink)];
-  const load = async (key, url, sheet) => {
+  // engine audit E5: `keep` pictures (the world's) stay loaded after the page closes, the others are freed with it
+  const load = async (key, url, sheet, keep = false) => {
+    if (keep && engine.screen.has(key)) return;
     if (sheet) await engine.screen.loadSheet(key, url, CW, CH); else await engine.screen.loadImage(key, url);
-    if (!keys.includes(key)) keys.push(key);
+    if (!keep && !keys.includes(key)) keys.push(key);
   };
 
   // a mark that blinks every L.area.blink seconds while its view is up (a later view stops it)
@@ -69,8 +73,15 @@ export async function openWorldMap(engine) {
     const self = mine.rooms && mine.rooms[here] === 'self';
     const shown = self || here === mine.map ? here : mine.map;
     const map = await loadMap(C, shown, (p) => engine.screen.getJson(p));
-    await load('worldmap:' + shown, map.ground);
-    if (map.over) await load('worldmap-over:' + shown, map.over);
+    // engine audit E5: the map Rowan walks is already loaded by the walk (systems/map.js 'map:<id>'): drawn from there, not loaded
+    // and uploaded again (about 1.4 MB for Brindlemere) and never freed here
+    const walks = shown === here && engine.screen.has('map:' + shown);
+    const groundKey = walks ? 'map:' + shown : 'worldmap:' + shown;
+    const overKey = walks ? 'map:' + shown + ':over' : 'worldmap-over:' + shown;
+    if (!walks) {
+      await load(groundKey, map.ground);
+      if (map.over) await load(overKey, map.over);
+    }
     if (!open) return;
     clear();
     view = 'area';
@@ -78,8 +89,8 @@ export async function openWorldMap(engine) {
     const k = SCALES.find((s) => pw * s <= bw && ph * s <= bh) || SCALES[SCALES.length - 1];
     const mw = Math.round(pw * k), mh = Math.round(ph * k);
     const x0 = bx + Math.round((bw - mw) / 2), y0 = by + Math.round((bh - mh) / 2);
-    page.add(engine.draw.image('page', 'worldmap:' + shown, x0, y0, { scale: k }));
-    if (map.over) page.add(engine.draw.image('page', 'worldmap-over:' + shown, x0, y0, { scale: k }));
+    page.add(engine.draw.image('page', groundKey, x0, y0, { scale: k }));
+    if (map.over && engine.screen.has(overKey)) page.add(engine.draw.image('page', overKey, x0, y0, { scale: k }));
     centred(L.title[0], L.title[1], self ? map.name : mine.name, L.title_ink);
     // the mark: Rowan's cell on his own map, else the room's door (or spot) on the area's map, its own cell
     let cell = { x: at.x, y: at.y };
@@ -99,9 +110,9 @@ export async function openWorldMap(engine) {
           : cs.some((c) => c.y === 0) ? 'north' : cs.some((c) => c.y === map.h - 1) ? 'south' : null;
         if (side && !sides.has(side)) sides.set(side, cs[Math.floor(cs.length / 2)]);
       }
-      const STEP = { west: [-1, 0], east: [1, 0], north: [0, -1], south: [0, 1] };
+      const SIDE = { west: [-1, 0], east: [1, 0], north: [0, -1], south: [0, 1] };
       for (const [side, c] of sides) {
-        const n = byCell.get([mine.at[0] + STEP[side][0], mine.at[1] + STEP[side][1]].join(','));
+        const n = byCell.get([mine.at[0] + SIDE[side][0], mine.at[1] + SIDE[side][1]].join(','));
         if (!n) continue;
         const tw = width(n.name), cx = x0 + Math.round((c.x * T + T / 2) * k), cy = y0 + Math.round((c.y * T + T / 2) * k);
         let x = side === 'west' ? x0 + 2 : side === 'east' ? x0 + mw - 2 - tw : cx - Math.round(tw / 2);
@@ -116,8 +127,7 @@ export async function openWorldMap(engine) {
   // ---- the world page ----
   async function showWorld() {
     const Wd = L.world;
-    await load('worldmap:grey', W.grey);
-    await load('worldmap:colour', W.picture, true);
+    await Promise.all([load('worldmap:grey', W.grey, false, true), load('worldmap:colour', W.picture, true, true)]);
     if (!open) return;
     clear();
     view = 'world';
@@ -155,8 +165,7 @@ export async function openWorldMap(engine) {
     open = false; blinker = null;
     page.destroy();
     for (const k of keys) engine.screen.free(k);
-    engine.input.pop(mode);
-    if (engine.input.top() && engine.input.top().name === 'walk' && engine.hud) engine.hud.show(true);
+    engine.input.pop(mode);   // its HUD comes back through the walk's resumed (engine audit H2)
     resolveClosed();
   }
 
@@ -164,11 +173,17 @@ export async function openWorldMap(engine) {
     name: 'page:worldmap',
     view: () => ({ view, cursor: view === 'world' ? cursor.slice() : null }),
     press(action) {
-      if (switching || !open) return;
+      if (!open) return;
+      // engine audit E5: B closes even while a view loads (the load sees `open` false and draws nothing)
       if (action === 'b') { close(); return; }
-      if (action === 'map') { if (view === 'area') step('world'); else close(); return; }
+      if (switching) return;
+      if (action === 'map') {
+        if (view === 'area') step('world').catch((e) => console.warn('the map: the world did not load: ' + (e && e.message)));
+        else close();
+        return;
+      }
       if (view !== 'world') return;
-      const d = { up: [0, -1], down: [0, 1], left: [-1, 0], right: [1, 0] }[action];
+      const d = STEP[action];
       if (!d) return;
       const nx = Math.max(0, Math.min(GW - 1, cursor[0] + d[0])), ny = Math.max(0, Math.min(GH - 1, cursor[1] + d[1]));
       if (nx === cursor[0] && ny === cursor[1]) return;
@@ -181,6 +196,7 @@ export async function openWorldMap(engine) {
   const closed = new Promise((resolve) => { resolveClosed = resolve; });
   if (engine.hud) engine.hud.show(false);
   engine.input.push(mode);
-  await step(mine ? 'area' : 'world');
+  // engine audit E5: a first view that fails closes the page (its mode was left on top with nothing drawn)
+  try { await step(mine ? 'area' : 'world'); } catch (e) { console.warn('the map did not open: ' + (e && e.message)); close(); }
   return closed;
 }

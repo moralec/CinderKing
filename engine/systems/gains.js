@@ -3,10 +3,8 @@
 // effect's colour rise around his body (green for healing, gold for experience, many white-gold ones for magic). No box, no key: play
 // goes on. Everything follows him (the camera moves) and is gone after its time. Words and places are data: layouts.gains, texts.gains.
 
-/** Replace {k} placeholders in s with String(v). */
-function fill(s, v) {
-  return s.replace(/\{(\w+)\}/g, (_, k) => String(v[k]));
-}
+import { colour } from '../core/colour.js';
+import { fill } from '../core/words.js';
 
 /**
  * createGains(engine) -> {show(list), update(), clear(), count()}
@@ -20,7 +18,7 @@ export function createGains(engine) {
   const L = engine.content.layouts.gains;
   const T = engine.content.texts.gains;
   const TILE = engine.config.TILE;
-  const ink = (h) => parseInt(String(h).slice(1), 16);
+  const ink = (h) => colour(h);
   let pops = [];     // {kind, handle, img?, t0, dx, dy, right, from}
   let specks = [];   // {handle, t0, life, ox, oy}
   let pin = null;    // addendum D: {x, y, layer}: show()'s own spot and layer, while what it showed is up
@@ -120,6 +118,7 @@ export function createGains(engine) {
   }
 
   function update() {
+    if (!pops.length && !specks.length) return;   // nothing showing: nothing to do (engine audit F9)
     const now = engine.clock.now();
     const at = anchor();
     pops = pops.filter((p) => {

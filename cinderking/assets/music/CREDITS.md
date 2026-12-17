@@ -121,3 +121,10 @@ edit to the music). The originals are not kept in the game's repository: each se
 - Author: Kevin MacLeod (incompetech.com)
 - The same piece and licence as ghost-processional (above): "Ghost Processional" Kevin MacLeod (incompetech.com), Licensed under Creative Commons: By Attribution 4.0 License.
 - Changed (9 Dec 2026): ghost-processional.ogg lowered 11.4 dB, the bed under the Chapter 1 cover's narrator.
+
+## master-of-the-feast
+- Title: Master of the Feast
+- Author: Kevin MacLeod (incompetech.com)
+- Source: https://incompetech.com/music/royalty-free/mp3-royaltyfree/Master%20of%20the%20Feast.mp3
+- Licence: Licensed under Creative Commons: By Attribution 4.0, https://creativecommons.org/licenses/by/4.0/
+- Changed (11 Dec 2026): cut to a 55-second loop at a bar line (an 80 ms crossfade at the joint), peak-limited, mono, 48 kbps Vorbis. The fights' tune (audio.json `battle`), picked by the author 11 Dec.

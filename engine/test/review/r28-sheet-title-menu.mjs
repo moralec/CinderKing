@@ -5,8 +5,8 @@
 // Run from the build folder: node test/review/r28-sheet-title-menu.mjs
 import path from 'node:path'; import fs from 'node:fs'; import {pathToFileURL} from 'node:url'; import {load, harness} from './_lib.mjs';
 const T = harness('review-r28-sheet-title-menu');
-const E = await import(pathToFileURL(path.resolve('plans/v2-pages-b/tests/engine.mjs')).href); const F = E.F;
-const FA = await import(pathToFileURL(path.resolve('plans/v2-pages-a/tests/fakes.mjs')).href);
+const E = await import(pathToFileURL(path.resolve('test/fixtures/v2-pages-b/tests/engine.mjs')).href); const F = E.F;
+const FA = await import(pathToFileURL(path.resolve('test/fixtures/v2-pages-a/tests/fakes.mjs')).href);
 const Sh = await load('pages/sheet.js'), Ti = await load('pages/title.js'), Me = await load('pages/menu.js'), {makeClock} = await load('core/clock.js');
 const settle = async () => { for (let i = 0; i < 6; i++) await F.flush(); };
 const gate = (screen) => { const waits = []; const orig = screen.loadImage.bind(screen);
@@ -42,9 +42,9 @@ let why = null; await Sh.openSheet(e).catch((x) => { why = x.message; });
 T.must(why && e.input.top().name === 'walk' && e.text.live().length === 0 && e.draw.live().length === 0, `a sheet whose portrait fails rejects, pops its mode and frees what it drew (got ${why}, top ${e.input.top().name})`);
 
 // --- title: a key while the art loads
-const contentA = FA.loadGame(path.resolve('plans/v2-pages-a/assets/game'));
+const contentA = FA.loadGame(path.resolve('test/fixtures/v2-pages-a/assets/game'));
 const mkA = () => { const input = FA.fakeInput(); input.push({name: 'walk', press() {}}); const clk = FA.handClock(makeClock);
-  return {config: {SCREEN: {W: 320, H: 240}}, content: contentA, screen: FA.fakeScreen(path.resolve('plans/v2-pages-a/assets/game')), draw: FA.fakeDraw(),
+  return {config: {SCREEN: {W: 320, H: 240}}, content: contentA, screen: FA.fakeScreen(path.resolve('test/fixtures/v2-pages-a/assets/game')), draw: FA.fakeDraw(),
     text: FA.fakeText(), input, hud: FA.fakeHud(), clock: clk.clock, storage: FA.fakeStorage(), pages: {}, talk: FA.fakeTalk(), clk}; };
 let a = mkA(); open = gate(a.screen);
 const pt = Ti.openTitle(a); await settle();
@@ -79,7 +79,7 @@ a.input.press('b'); await pm; process.off('unhandledRejection', onErr);
 
 // --- journal: a note longer than a row is cut into rows
 // the journal's words and numbers of card V2JF (step 778), which the fixture predates
-const J778 = JSON.parse(fs.readFileSync(path.resolve('plans/v2-journal-faces/assets/data-778.json'), 'utf8'));
+const J778 = JSON.parse(fs.readFileSync(path.resolve('test/fixtures/v2-journal-faces/assets/data-778.json'), 'utf8'));
 contentA.layouts.journal = J778['layouts.journal']; contentA.texts.journal = {...contentA.texts.journal, ...J778['texts.journal+']};
 a = mkA(); const J = contentA.layouts.journal;
 // (card V2JF: a quest's page shows the face of its giver, and a giver the cast does not know is refused; the fixture's cast has no

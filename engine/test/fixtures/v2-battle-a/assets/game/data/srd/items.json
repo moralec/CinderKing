@@ -1,0 +1,99 @@
+{
+ "source": "System Reference Document 5.1 (SRD 5.1) by Wizards of the Coast LLC, CC-BY-4.0. See ATTRIBUTION.md.",
+ "items": [
+  {
+   "id": "dagger",
+   "name": "Dagger",
+   "kind": "weapon",
+   "cost_gp": 2,
+   "weight": 1,
+   "category": "simple melee",
+   "damage": "1d4",
+   "damage_type": "piercing",
+   "properties": [
+    "finesse",
+    "light",
+    "thrown",
+    "monk"
+   ],
+   "sprite": {
+    "sheet": "dungeon",
+    "frame": 103
+   }
+  },
+  {
+   "id": "rapier",
+   "name": "Rapier",
+   "kind": "weapon",
+   "cost_gp": 25,
+   "weight": 2,
+   "category": "martial melee",
+   "damage": "1d8",
+   "damage_type": "piercing",
+   "properties": [
+    "finesse"
+   ],
+   "sprite": {
+    "sheet": "dungeon",
+    "frame": 104
+   }
+  },
+  {
+   "id": "leather-armor",
+   "name": "Leather Armor",
+   "kind": "armor",
+   "cost_gp": 10,
+   "weight": 10,
+   "category": "light",
+   "ac": {
+    "base": 11,
+    "dex_bonus": true
+   },
+   "stealth_disadvantage": false,
+   "sprite": {
+    "sheet": "dungeon",
+    "frame": 102
+   }
+  },
+  {
+   "id": "shield",
+   "name": "Shield",
+   "kind": "shield",
+   "cost_gp": 10,
+   "weight": 6,
+   "ac_bonus": 2,
+   "sprite": {
+    "sheet": "dungeon",
+    "frame": 101
+   }
+  },
+  {
+   "id": "torch",
+   "name": "Torch",
+   "kind": "gear",
+   "cost_gp": 0.01,
+   "weight": 1,
+   "sprite": {
+    "sheet": "town",
+    "frame": 107
+   }
+  },
+  {
+   "id": "potion-of-healing",
+   "name": "Potion of Healing",
+   "kind": "potion",
+   "cost_gp": 50,
+   "rarity": "common",
+   "attunement": false,
+   "effect": {
+    "heal": "2d4+2"
+   },
+   "srd": "Potion, common",
+   "desc": "You regain 2d4 + 2 hit points when you drink this potion. The potion's red liquid glimmers when agitated.",
+   "sprite": {
+    "sheet": "dungeon",
+    "frame": 115
+   }
+  }
+ ]
+}

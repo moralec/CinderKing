@@ -4,8 +4,8 @@
 import fs from 'node:fs'; import path from 'node:path'; import {pathToFileURL} from 'node:url';
 import {load, harness} from './_lib.mjs';
 const T = harness('r18-hud-parts');
-const root = path.resolve('plans/v2-walk-b/assets/game');
-const F = await import(pathToFileURL(path.resolve('plans/v2-walk-b/tests/fakes.mjs')).href);
+const root = path.resolve('test/fixtures/v2-walk-b/assets/game');
+const F = await import(pathToFileURL(path.resolve('test/fixtures/v2-walk-b/tests/fakes.mjs')).href);
 const {createHud} = await load('pages/hud.js');
 const P = await load('pages/parts.js');
 const {newState} = await load('core/state.js');

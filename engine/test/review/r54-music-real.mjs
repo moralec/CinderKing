@@ -1,7 +1,7 @@
 // r54: music (docs/designs/music/DESIGN.md, approved 2 Dec). Real game, headless Chromium (muted: the test reads the tune and the
 // loop the engine plays, audio.playing(), and the sounds Phaser holds, not the sound itself). The title plays its tune until New game's
 // cover appears, where the village tune takes over (the author, 10 Dec); the village tune once Rowan walks; a door changes it; the same tune asked again is not restarted; a tune
-// replaced before it loaded never plays; no more than two tunes are cached; the storm night in Rowan's house is the rain only, and so
+// replaced before it loaded never plays; no more than five tunes are cached (F6: two before 14 Dec); the storm night in Rowan's house is the rain only, and so
 // is a Continue from a save made then; the morning has birdsong in the village and none in the Kettle; sounds and loops are loaded at
 // boot (before 2 Dec none ever was).
 // Run from engine/ (or a laid-out copy): node test/review/r54-music-real.mjs
@@ -46,13 +46,13 @@ try {
   await enter('rowan-house#door');
   T.must((await now()).music === 'suonatore-di-liuto', `Rowan's house: Suonatore di Liuto (${JSON.stringify(await now())})`);
   await enter('fenn-store#door');
-  T.must((await now()).music === 'minstrel-dance', `Fenn's store: Minstrel Dance (${JSON.stringify(await now())})`);
-  for (let i = 0; i < 40 && !(await tunesHeld()).playing.includes('music:minstrel-dance'); i++) await g.wait(100);
-  T.must((await tunesHeld()).playing.includes('music:minstrel-dance'), `its file loads and plays (${JSON.stringify(await tunesHeld())})`);
+  T.must((await now()).music === 'pippin-the-hunchback', `Fenn's store: Pippin the Hunchback, the shop tune by kind of place (9 Dec, c21203d) (${JSON.stringify(await now())})`);
+  for (let i = 0; i < 40 && !(await tunesHeld()).playing.includes('music:pippin-the-hunchback'); i++) await g.wait(100);
+  T.must((await tunesHeld()).playing.includes('music:pippin-the-hunchback'), `its file loads and plays (${JSON.stringify(await tunesHeld())})`);
 
   // 4. the same tune asked again carries on (one sound, not a second)
-  await g.ev(`__main.engine.audio.music('minstrel-dance'); return 1;`); await g.wait(400);
-  const same = (await tunesHeld()).playing.filter((k) => k === 'music:minstrel-dance').length;
+  await g.ev(`__main.engine.audio.music('pippin-the-hunchback'); return 1;`); await g.wait(400);
+  const same = (await tunesHeld()).playing.filter((k) => k === 'music:pippin-the-hunchback').length;
   T.must(same === 1, `asking for the tune that plays does not restart it (${same} playing)`);
 
   // 5. a tune replaced before it loaded never plays
@@ -62,7 +62,8 @@ try {
   const held = await tunesHeld();
   T.must(held.playing.includes('music:minstrel-guild') && !held.playing.includes('music:if-my-complaints'),
     `only the last tune asked for plays (${JSON.stringify(held.playing)})`);
-  T.must(held.cached.length <= 2, `no more than two tunes are cached (${JSON.stringify(held.cached)})`);
+  // engine audit F6 (14 Dec): the one playing, the last three let go and the battle tune (r97); before, two
+  T.must(held.cached.length <= 5, `no more than five tunes are cached (${JSON.stringify(held.cached)})`);
 
   // 6. the storm night: Rowan's house is the rain only
   await g.ev(`const s = __main.engine.state; if (!s.flags.includes('storm-night')) s.flags.push('storm-night'); s.flags = s.flags.filter((f) => f !== 'morning'); return 1;`);

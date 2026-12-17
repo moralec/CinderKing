@@ -1,6 +1,7 @@
 import { group, label, icon } from './parts.js';
 import { hasSave } from '../core/store.js';
 import { openControls } from './controls.js';
+import { colour } from '../core/colour.js';
 
 /**
  * openCredits(engine, key) — the credits/controls page.
@@ -41,7 +42,7 @@ export async function openCredits(engine, key = 'credits') {
   const g = group();
 
   // 3. Draw the back
-  const backColor = parseInt(credits.back.slice(1), 16);
+  const backColor = colour(credits.back);
   const back = engine.draw.rect('page', 0, 0, SCREEN.W, SCREEN.H, backColor, 1);
   g.add(back);
 
@@ -71,10 +72,7 @@ export async function openCredits(engine, key = 'credits') {
     active = false;
     resolved = true;
     g.destroy();
-    engine.input.pop(mode);
-    if (engine.input.top() && engine.input.top().name === 'walk' && engine.hud) {
-      engine.hud.show(true);
-    }
+    engine.input.pop(mode);   // its HUD comes back through the walk's resumed (engine audit H2)
   }
 
   return new Promise((resolve) => {
@@ -140,7 +138,7 @@ export async function openTitle(engine) {
   const g = group();
 
   // 3. Draw the back
-  const backColor = parseInt(title.back.slice(1), 16);
+  const backColor = colour(title.back);
   const back = engine.draw.rect('page', 0, 0, SCREEN.W, SCREEN.H, backColor, 1);
   g.add(back);
 
@@ -181,15 +179,14 @@ export async function openTitle(engine) {
       const word = texts.title[entries[i]];
       const prefix = i === cursor ? layouts.parts.cursor : layouts.parts.blank;
       const h = label(engine, [title.list.x, title.list.y + i * title.list.row], prefix + word, { ink: title.list.ink });
-      g.add(h);
-      entryHandles.push(h);
+      entryHandles.push(h);   // not in g as well: drawn again on every move (engine audit H5b); close() destroys them
     }
   }
   drawEntries();
   ready = true;
 
   // 7. Draw sparks
-  const sparkColor = parseInt(sparksCfg.ink.slice(1), 16);
+  const sparkColor = colour(sparksCfg.ink);
   const [ax, ay, aw, ah] = sparksCfg.area;
   const sparkHandles = [];
   for (let i = 0; i < sparksCfg.count; i++) {
@@ -224,11 +221,10 @@ export async function openTitle(engine) {
   // Cleanup: destroy group, pop mode, show HUD if walking is on top
   function close() {
     running = false;
+    for (const h of entryHandles) h.destroy();
+    entryHandles.length = 0;
     g.destroy();
-    engine.input.pop(mode);
-    if (engine.input.top() && engine.input.top().name === 'walk' && engine.hud) {
-      engine.hud.show(true);
-    }
+    engine.input.pop(mode);   // its HUD comes back through the walk's resumed (engine audit H2)
   }
 
   let pickResolve;
@@ -237,14 +233,16 @@ export async function openTitle(engine) {
     const word = entries[cursor];
     if (word === 'credits') {
       active = false;
-      engine.pages.openCredits(engine, 'credits').then(() => {
+      engine.pages.openCredits(engine, 'credits').catch((e) => console.warn('title: a page did not open: ' + (e && e.message))).finally(() => {
+        // engine audit E3: back to the title whether the page opened or failed (it left A dead on the title)
         active = true;
         running = true;
         drawEntries();
       });
     } else if (word === 'controls') {
       active = false;
-      openControls(engine).then(() => {
+      openControls(engine).catch((e) => console.warn('title: a page did not open: ' + (e && e.message))).finally(() => {
+        // engine audit E3: back to the title whether the page opened or failed (it left A dead on the title)
         active = true;
         running = true;
         drawEntries();

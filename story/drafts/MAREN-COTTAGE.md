@@ -7,8 +7,8 @@ walk grid and spots, data/maps/maren-cottage.tmj), and the three things below an
 
 Sources: story/LORE.md (Brindlemere was a waystation on the Thornreach road; after the Night of Ash the village fed the survivors and
 buried those who died on the way; the champion rested here; only the chapel's records and Hollis remember, muddled), COMPENDIUM.md
-(the honey, the duck pond, Mother Hesk's Harvest Home), CHAPTERS.md (Maren sends Rowan east; the bell's founder's mark she does not
-know). Nothing about the crypt's secret. Each line is narration (no face) unless it says Maren; each sentence a row.
+(the honey, the duck pond, Mother Hesk's Harvest Home), CHAPTERS.md (Maren sends Rowan east; the ash-ring token she does not
+know; it was the bell's founder's mark until 12 Dec). Nothing about the crypt's secret. Each line is narration (no face) unless it says Maren; each sentence a row.
 
 ## When Maren is home
 
@@ -35,12 +35,23 @@ Each chapter about 150 words, drafted after you agree the outline.
 The story compiler reads the sections below (STAGING "looks" in tools/story/emit_engine.py): a section `## <thing id>` is one thing at
 its spot in the room, each `> ` line one page of narration. Change the words here and recompile.
 
+## maren-painting when asked-knight
+
+The same, once Rowan has Pella's story of the lady knight (the author, 11 Dec: "this is awesome"; page G3Rv3mwY9kZRRg2jMJPKCp).
+
+- vista: maren-painting
+> The old waystation, back when it had a roof. A woman in armour is sitting on the well.
+> In the corner, in faded paint: "The Waystation, the year of the Ash." Is that Pella's lady knight?
+
 ## maren-painting
 
-The painting on the top wall (maren-cottage#painting, faced from 5,2).
+The painting on the top wall (maren-cottage#painting, faced from 5,2): shown full screen (data/vistas.json `maren-painting`,
+until A), then Rowan's lines. The woman in armour on the well is the champion of the Rolls and Pella's carving (11 Dec; it was
+"A small painting: a stone house by a long road, under a dawn sky." / "The Waystation, before the Ash.").
 
-> A small painting: a stone house by a long road, under a dawn sky.
-> In the corner, in faded paint: "The Waystation, before the Ash."
+- vista: maren-painting
+> The old waystation, back when it had a roof. A woman in armour is sitting on the well.
+> In the corner, in faded paint: "The Waystation, the year of the Ash."
 
 ## maren-hearth
 

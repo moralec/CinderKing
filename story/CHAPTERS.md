@@ -35,19 +35,23 @@ not grim. Nothing in the main story depends on it.
 ## Chapter 1: The Restless Crypt
 
 - **Cover:** the crypt gate in the Thornwood cemetery; the Gravecaller behind it.
-- **Premise:** A bell tolls beneath the graveyard. Nobody rings it.
-- **Chronicle (after the bell, in the night):**
-  - The bell rang three times in the dark, and every door in Brindlemere opened.
-  - It came from the graveyard. Nobody was up there.
-  - At first light Elder Maren sent for you.
+- **Premise:** A bell tolls beneath the graveyard. Nobody knows who rings it. (11 Dec, the author: was "Nobody rings it"; a living man of the Choir does)
+- **Chronicle (after the bell, in the night; rewritten 10 Dec, the author: "more in line with the lore", "B is good but a bit short compared to the prologue"):**
+  - Under the Thornwood graveyard hangs a bell older than Brindlemere.
+  - It was saved from the fire that took Thornreach. The dead it mourns lie all around it.
+  - Brother Tobin keeps the graveyard, and the bell, and his own counsel.
+  - Last night, after the storm, it rang three times. Nobody in the village rang it.
+  - You heard it from your bed. Sleep was a long time coming after.
+  - By morning, half of Brindlemere was asking the same question.
 
-## Chapter 2: The Bell's Maker
+## Chapter 2: The Ash-Ring Trail
 
 - **Cover:** Highmarrow's walls and gate; Garrick Redcap in the shadow.
-- **Premise:** A maker's mark is on the bell. Who made it?
+- **Premise:** The man who rang the bell carried a ring of ash. Who sent him? (12 Dec, the author: the token replaces the bell's founder's mark as the lead, "a mark cast on the bell existed when the bell was created")
 - **Chronicle:**
-  - The bell from the crypt is no village bell.
-  - A founder's mark is cast into its lip, and Elder Maren does not know it.
+  - The dead of Thornwood sleep again.
+  - The man who woke them carried a copper token stamped with a ring of ash, and a red rag tied like a band.
+  - Nobody in Brindlemere knows either.
   - The Loremistress of Highmarrow knows most things. Highmarrow lies north, past the Thornwood.
 
 ## Chapter 3: Salt and Shadow

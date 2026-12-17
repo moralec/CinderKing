@@ -10,9 +10,11 @@ function markSeen(state, id) {
   if (!state.seen.ids.includes(id)) state.seen.ids.push(id);
 }
 
-import { newFight, act, spoils, fightDice } from '../core/battle-rules.js';
+import { newFight, act, spoils, fightDice, turnAttacks } from '../core/battle-rules.js';
+import { rangedIn } from '../core/arena-input.js';
 import { derive, grantXp, outfit } from '../core/hero.js';
 import { add, remove, addGold } from '../core/bag.js';
+import { colour } from '../core/colour.js';
 
 /**
  * The end of a fight, shared by the menu battle and the arena (design action-battle, step 959): Rowan's HP written back, the fight
@@ -42,6 +44,23 @@ export function finish(engine, result, gains) {
   if (gains && engine.gains) engine.gains.show(gains);
   if (result === 'lost') return engine.defeat.fall().then(() => result);
   return Promise.resolve(result);
+}
+
+/**
+ * What a fight tells the story once it is over, for every fight (a random one in the walk, a script's `battle`: a foe in sight, a
+ * boss, the cellar rats; engine audit B6, 13 Dec: only random fights did, so the first-win, level and hurt tips waited for one):
+ * `win` on a win, `level` when it gave a level, `hurt` when he is left at half his HP or less. They queue; the walk's afterScript
+ * (or the drain the fight runs inside) plays them once the script is over.
+ */
+export function told(engine, { foe, result, levelBefore }) {
+  const state = engine.state;
+  if (!engine.triggers) return;
+  if (result === 'won') engine.triggers.fire('win', { foe });
+  if (state.hero.level > levelBefore) engine.triggers.fire('level', { level: state.hero.level });
+  if (result !== 'lost') {
+    const maxHp = derive(state.hero, engine.content.items, engine.content.srd.rules).maxHp;
+    if ((state.hero.hp ?? maxHp) * 2 <= maxHp) engine.triggers.fire('hurt', {});
+  }
 }
 
 /** Fill a wording's names and numbers. */
@@ -152,12 +171,12 @@ export function createBattle(engine) {
     // fight, the world's dice move by one, so what follows it repeats.
     dice = fightDice(engine.rng);
     // The arena (step 964): the same checks, numbers and dice, then systems/arena.js instead of the menu
-    if (kind === 'arena') return arenaFight(foe, foeId, opts, { hp, maxHp: d.maxHp, ac: d.ac, attack: d.attack, damage: d.damage });
+    if (kind === 'arena') return arenaFight(foe, foeId, opts, { hp, maxHp: d.maxHp, ac: d.ac, attack: d.attack, damage: d.damage, damageType: d.damageType, magical: d.magical });
     const f = newFight(
-      { hp, maxHp: d.maxHp, ac: d.ac, attack: d.attack, damage: d.damage },
+      { hp, maxHp: d.maxHp, ac: d.ac, attack: d.attack, damage: d.damage, damageType: d.damageType, magical: d.magical },
       foe,
       dice,
-      { boss: !!opts.boss, as: opts.as }
+      { boss: !!opts.boss, as: opts.as, turn: turnAttacks(foe, rangedIn(content)) }   // its whole turn (engine audit C4)
     );
     const heroName = hero.name || content.cast.hero.name;
 
@@ -177,7 +196,7 @@ export function createBattle(engine) {
     const cw = W / ridgeLen;
 
     function colorNum(c) {
-      return parseInt(c.slice(1), 16);
+      return colour(c);
     }
 
     // Sky top
@@ -196,7 +215,7 @@ export function createBattle(engine) {
 
     // --- The shadows ---
     const shadows = layouts.battle.shadows;
-    const shadowInk = parseInt(shadows.ink.slice(1), 16);
+    const shadowInk = colour(shadows.ink);
     for (let i = 0; i < shadows.hero.rows.length; i++) {
       const [x, w] = shadows.hero.rows[i];
       backdropHandles.push(engine.draw.rect('page', x, shadows.hero.y + i, w, 1, shadowInk, shadows.alpha));
@@ -483,17 +502,35 @@ export function createBattle(engine) {
     activeFlag = true;
     arenaView = null;
     winNow = () => engine.arena.winNow();
-    const result = await engine.arena.open({ foeId, foe, hero: heroNums, dice, boss: !!opts.boss, backdrop: opts.backdrop });
-    arenaView = engine.arena.view();
-    resultValue = result;
-    toldLines = arenaView.log;
-    lastRoll = arenaView.lastRoll;
-    const end = settle(engine, { foe, result, hp: arenaView.hero.hp, dice, seen: 'fight:' + (opts.id || foeId) });
-    // addendum D: a win's show in the arena (the gains over Rowan there, then a fade to black); the gains are not shown again
-    const shown = result === 'won' && engine.arena.reward ? await engine.arena.reward(end.gains) : false;
-    engine.arena.close();
-    activeFlag = false;
-    winNow = null;
+    // the fight's tune (11 Dec, the author: "your recommended tune"): audio.json `battle`, while the arena is open; the place's tune
+    // after (asking for the tune that plays carries it on, docs/designs/music)
+    const AU = engine.audio, tune = content.audio && content.audio.battle;
+    const before = tune && AU && AU.playing ? AU.playing().music : null;
+    if (tune && AU) AU.music(tune);
+    // engine audit C8: whatever throws between the open and the close (the win's show, the settle), the arena is closed and the
+    // battle's state, the hook's winNow and the place's tune are put back, so the next fight opens; the throw still reaches the caller
+    let result, end = null, shown = false, ok = false;
+    try {
+      result = await engine.arena.open({ foeId, foe, hero: heroNums, dice, boss: !!opts.boss, backdrop: opts.backdrop });
+      arenaView = engine.arena.view();
+      resultValue = result;
+      if (arenaView) {
+        toldLines = arenaView.log;
+        lastRoll = arenaView.lastRoll;
+        end = settle(engine, { foe, result, hp: arenaView.hero.hp, dice, seen: 'fight:' + (opts.id || foeId) });
+        // addendum D: a win's show in the arena (the gains over Rowan there, then a fade to black); the gains are not shown again
+        shown = result === 'won' && engine.arena.reward ? await engine.arena.reward(end.gains) : false;
+      }
+      ok = true;
+    } finally {
+      try { engine.arena.close(); } catch (e) { console.warn('the fight did not close cleanly:', e); }
+      activeFlag = false;
+      winNow = null;
+      if (tune && AU) AU.music(before);
+      if (!ok && engine.fx && engine.fx.isBlack && engine.fx.isBlack()) await engine.fx.fade('in');
+    }
+    // the fight could not open (systems/arena.js open(), its safety net, 12 Dec): nothing was fought; back to the map as after a run
+    if (!arenaView) return finish(engine, result, null);
     if (shown && engine.fx && engine.fx.isBlack()) await engine.fx.fade('in');
     const r = await finish(engine, result, shown ? null : end.gains);
     // the level-up line goes by itself (layouts.talk.game.auto_ms; play notes 7 Dec #7)

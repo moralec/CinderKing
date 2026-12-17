@@ -1,0 +1,3 @@
+{"note": "talk.measure for core/textfit.js: the numbers of the current build's js/talkbox.js as tools/story/fit.py reads them (FACE 48, LH 11, GAP 14, IND 8, CW 8, BOTTOM 140, MIN_TOP 2; 22 letters beside the face, 29 under it or without one; 5 rows beside the face counting the name). The golden pages were measured with these.",
+ "cols_beside": 22, "cols_wide": 29, "rows_beside": 5, "row": 11, "reply": 14, "replies_max": 4, "reply_cols": 29,
+ "face": 48, "pad_top": 6, "pad_bottom": 8, "pad_replies": 2, "min_height": 44, "bottom": 140, "top_min": 2}

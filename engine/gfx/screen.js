@@ -51,6 +51,8 @@ export function boot(config, onFrame) {
       style.top = `${y / dpr}px`;
       // where the picture ends, for the controls below it (touch.js)
       document.documentElement.style.setProperty('--game-bottom', `${(y + h) / dpr}px`);
+      // and the room left under it, which caps the controls' size there (engine audit G3)
+      document.documentElement.style.setProperty('--game-room', `${Math.max(0, window.innerHeight - (y + h) / dpr)}px`);
     }
 
     // The notch's height at the top (iPhone upright), read from the probe touch.js adds; 0 without one.
@@ -98,29 +100,44 @@ export function boot(config, onFrame) {
 
 // The Screen the other gfx/ files draw through.
 function makeScreen(scene, W, H, getScale, layers) {
-  // Phaser's loader runs one batch at a time, so loads go through a queue: each starts when the one before has ended, failed or not.
-  let queue = Promise.resolve();
+  // Phaser's loader runs one batch at a time. Loads asked for while no batch runs go into one batch together, and those asked for
+  // during a batch wait for the next (engine audit F7, 14 Dec: one batch a file, so entering a map on a phone fetched some 15 files
+  // in a row). Each promise resolves or rejects for its own file; a file asked for again while it loads shares the first promise.
+  let pending = [];           // {key, url, add, exists, what, resolve, reject}
+  const inFlight = new Map(); // key -> promise, while queued or loading
+  let running = false;
 
   function load(key, url, add, exists = () => scene.textures.exists(key), what = 'picture') {
-    const job = queue.then(() => runLoad(key, url, add, exists, what));
-    queue = job.catch(() => {});
+    if (exists()) return Promise.resolve();
+    if (inFlight.has(key)) return inFlight.get(key);
+    const job = new Promise((resolve, reject) => pending.push({key, url, add, exists, what, resolve, reject}));
+    inFlight.set(key, job);
+    job.catch(() => {}).finally(() => { if (inFlight.get(key) === job) inFlight.delete(key); });
+    if (!running) Promise.resolve().then(runBatch);   // after this turn's other asks, so they join the batch
     return job;
   }
 
-  function runLoad(key, url, add, exists, what) {
-    return new Promise((resolve, reject) => {
-      if (exists()) { resolve(); return; }
-      let failed = false;
-      const onError = (file) => { if (file && file.key === key) failed = true; };
-      scene.load.on('loaderror', onError);
-      scene.load.once('complete', () => {
-        scene.load.off('loaderror', onError);
-        if (failed || !exists()) reject(new Error(`could not load ${what}: "${url}"`));
-        else resolve();
-      });
-      add();
-      scene.load.start();
+  function runBatch() {
+    if (running || !pending.length) return;
+    running = true;
+    const batch = pending;
+    pending = [];
+    const failed = new Set();
+    const onError = (file) => { if (file && file.key) failed.add(file.key); };
+    scene.load.on('loaderror', onError);
+    scene.load.once('complete', () => {
+      scene.load.off('loaderror', onError);
+      for (const j of batch) {
+        if (failed.has(j.key) || !j.exists()) j.reject(new Error(`could not load ${j.what}: "${j.url}"`));
+        else j.resolve();
+      }
+      running = false;
+      if (pending.length) runBatch();
     });
+    for (const j of batch) {
+      try { j.add(); } catch (e) { failed.add(j.key); }
+    }
+    scene.load.start();
   }
 
   return {

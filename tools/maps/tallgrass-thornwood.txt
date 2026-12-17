@@ -1,0 +1,10 @@
+# Thornwood's tall grass (approved 12 Dec, page 77CRY1QS1E6vi5cw6yKr6x): x0 y0 x1 y1 name, cells inclusive; only walkable cells grow
+2 13 4 27 A-west-meadow
+9 30 12 36 B-heather
+50 23 56 28 C-east-meadow
+52 29 59 36 C-east-meadow-south
+14 40 40 41 D-south-of-the-wall
+31 34 40 39 E-below-the-crypt
+30 11 33 16 F-north-meadow-by-the-lodge
+28 11 29 13 F-north-meadow-west
+8 11 10 17 G-by-the-stream
