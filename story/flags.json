@@ -465,7 +465,7 @@
   },
   "hale-lamp": {
    "set_by": {
-    "sheet": "Chapter 1 sheet: the trigger ch1-hale-lamp (Hale down from the yew, stage 3)"
+    "sheet": "1: the trigger hale-brings-lamp's `after`, as Rowan leaves Tobin's lodge at stage 2 (the author, 17 Dec)"
    },
    "what": "Hale has given Rowan his lamp"
   },
@@ -861,9 +861,15 @@
   },
   "met-hale": {
    "set_by": {
-    "sheet": "1: the trigger approach-hale's `after` (the author, 17 Dec)"
+    "sheet": "1: the triggers approach-hale's and hale-brings-lamp's `after` (the author, 17 Dec)"
    },
    "what": "Rowan has had his first talk with Hale, at the graveyard's entrance: Hale's warning is not said again"
+  },
+  "hale-brings-lamp": {
+   "set_by": {
+    "sheet": "1: the trigger hale-brings-lamp's `do`, as Rowan steps out of Tobin's lodge at stage 2 (the author, 17 Dec)"
+   },
+   "what": "Hale is coming to Rowan with his lamp: his lamp talk opens; he no longer waits at the graveyard's entrance"
   }
  }
 }

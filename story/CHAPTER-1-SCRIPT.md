@@ -55,11 +55,10 @@ Replies, the same under both (each asked once; the key is only told when asked: 
   **Hale:** I had it on my belt when I ran. It came off by the old headstone, the one with the bell cut in it, just south of the path.
 - **[Stay there, then]** (leaves) **Hale:** I will. I'm good at staying.
 
-After the key, before the crypt is open (stage 3), Hale has come down and stands outside the graveyard wall, beside the path a few steps from the lych-gate (`thornwood#hale-out`; the author, 11 Dec: "Outside the cementary not by the door"):
-**Hale:** You got it back!
-**Hale:** Here. It's dark under the ground, darker than you'd think. Take my lamp. I'll keep the lodge fire going for when you're back.
+The lamp, always (the author, 17 Dec: "Hale approaches you as you get out of Tobin's house, hands the lamp and you can ask about the info"): as Rowan steps out of the lodge after Tobin has asked for the key (stage 2), Hale comes to him, a "!" over his head; his talk opens with the replies above; then he walks back to the path by the wall (`thornwood#hale-out`).
+**Hale:** Brother Tobin sent you for the key? Take my lamp, then. It's dark under the ground, darker than you'd think.
 
-Rowan receives Hale's lamp, and thinks: *Hale's lamp. It's still warm from his hands.*
+When the talk ends, Rowan receives Hale's lamp, and thinks: *Hale's lamp. It's still warm from his hands.*
 
 While Rowan is below (stage 4): **Hale** (outside the graveyard wall, the author 11 Dec): I'm staying this side of the wall. If anything comes out that isn't you, I'm off up the road.
 
@@ -105,7 +104,7 @@ At Thornwood, the yew once Hale is down: *The oldest yew I've ever seen. Its roo
 
 Tobin, while the key is out (stage 2): **Brother Tobin:** Among the oldest stones, south of the path. Hale runs like a hare, but never far.
 
-Tobin, once the key is found (stage 3): **Brother Tobin:** That's it, black iron and all. The crypt door's at the east end of the yard. I'll be no use on the stairs; take Hale's lamp, if he'll part with it.
+Tobin, once the key is found (stage 3): **Brother Tobin:** That's it, black iron and all. The crypt door's at the east end of the yard. I'll be no use on the stairs. Keep Hale's lamp lit.
 
 Tobin, while Rowan is below (stage 4), if Rowan comes back up: **Brother Tobin:** Still ringing? I can feel it in my teeth. Go carefully, Rowan.
 
@@ -149,7 +148,7 @@ The key (spot `key`, picture `ui:crypt-key`), shown at stage 2: *Black iron, as 
 [PLAY] The crypt house's door (`thornwood#crypt`) is locked until Rowan has the crypt key:
 *Locked. Iron, and new rust on old rust.* With the key (the `open` step, stage 4): *The key turns hard. Whatever's down there, it can hear me now.*
 
-Hale must have given the lamp first: if Rowan reaches the door with the key but no lamp: *Pitch black past the door. Hale had a lamp...* (the door stays shut until Hale's lamp is in the bag).
+Hale gives the lamp as Rowan leaves the lodge, so he always has it; should he somehow reach the door with the key but no lamp: *Pitch black past the door. Hale had a lamp...* (the door stays shut until Hale's lamp is in the bag).
 
 **Journal:** *The crypt is open. Hale gave me his lamp. The bell is somewhere below.*
 

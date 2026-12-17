@@ -72,7 +72,8 @@
   "beaten-tw-camp-thug",
   "beaten-tw-risen-3",
   "searched-tw-risen-3",
-  "met-hale"
+  "met-hale",
+  "hale-brings-lamp"
  ],
  "start": [],
  "places": [
@@ -315,7 +316,8 @@
    "when": [
     "left-for-thornwood",
     "stage:the-restless-crypt:1-2",
-    "not:used:approach-hale"
+    "not:used:approach-hale",
+    "not:hale-brings-lamp"
    ],
    "at": "thornwood#hale",
    "facing": "down"
@@ -386,6 +388,62 @@
      {
       "quest": "hales-charm",
       "to": "advance"
+     }
+    ]
+   },
+   {
+    "when": [
+     "left-for-thornwood",
+     "hale-brings-lamp",
+     "not:hale-lamp"
+    ],
+    "mood": "calm",
+    "greet": [
+     "Brother Tobin sent you for the key? Take my lamp, then. It's dark under the ground, darker than you'd think."
+    ],
+    "replies": [
+     {
+      "say": "Who are you?",
+      "pages": [
+       "Hale. I dig for Brother Tobin. Graves, mostly. Well. Only graves.",
+       "I've never had one come back up at me before."
+      ],
+      "id": "hale.who-are-you",
+      "once": true
+     },
+     {
+      "say": "Where's Brother Tobin?",
+      "when": "stage:the-restless-crypt:1",
+      "pages": [
+       "In the lodge. One of them bit his arm."
+      ],
+      "id": "hale.wheres-brother-tobin",
+      "once": true
+     },
+     {
+      "say": "What happened?",
+      "pages": [
+       "The bell under the crypt rang. Then the graves opened."
+      ],
+      "id": "hale.what-happened",
+      "once": true
+     },
+     {
+      "say": "What about the key?",
+      "when": "stage:the-restless-crypt:2",
+      "pages": [
+       "The key's big, black iron. Brother Tobin will skin me for losing it.",
+       "I had it on my belt when I ran. It came off by the old headstone, the one with the bell cut in it, just south of the path."
+      ],
+      "id": "hale.about-the-key",
+      "once": true
+     },
+     {
+      "say": "Stay there, then",
+      "pages": [
+       "I will. I'm good at staying."
+      ],
+      "leave": true
      }
     ]
    },
@@ -641,7 +699,7 @@
      "stage:the-restless-crypt:3"
     ],
     "greet": [
-     "That's it, black iron and all. The crypt door's at the east end of the yard. I'll be no use on the stairs; take Hale's lamp, if he'll part with it."
+     "That's it, black iron and all. The crypt door's at the east end of the yard. I'll be no use on the stairs. Keep Hale's lamp lit."
     ]
    },
    {
@@ -3819,7 +3877,8 @@
    "within": 4,
    "when": [
     "left-for-thornwood",
-    "stage:the-restless-crypt:1-2"
+    "stage:the-restless-crypt:1-2",
+    "not:hale-brings-lamp"
    ],
    "once": true,
    "approach": "hale",
@@ -3832,30 +3891,23 @@
    ]
   },
   {
-   "id": "ch1-hale-lamp",
-   "on": "reach",
+   "id": "hale-brings-lamp",
+   "on": "enter",
    "map": "thornwood",
-   "near": "hale-out",
-   "within": 3,
    "when": [
     "left-for-thornwood",
-    "stage:the-restless-crypt:3",
+    "stage:the-restless-crypt:2",
     "not:hale-lamp"
    ],
    "once": true,
+   "approach": "hale",
+   "then": "thornwood#hale-out",
    "do": [
     {
-     "move": "hale",
-     "to": "thornwood#hale-out"
-    },
-    {
-     "say": [
-      "You got it back!",
-      "Here. It's dark under the ground, darker than you'd think. Take my lamp. I'll keep the lodge fire going for when you're back."
-     ],
-     "who": "hale",
-     "mood": "happy"
-    },
+     "set-flag": "hale-brings-lamp"
+    }
+   ],
+   "after": [
     {
      "give": [
       "hales-lamp"
@@ -3863,6 +3915,9 @@
     },
     {
      "set-flag": "hale-lamp"
+    },
+    {
+     "set-flag": "met-hale"
     },
     {
      "say": [

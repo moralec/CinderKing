@@ -12,6 +12,53 @@
      "talks": [
       {
        "when": [
+        "hale-brings-lamp",
+        "not:hale-lamp"
+       ],
+       "mood": "calm",
+       "greet": [
+        "Brother Tobin sent you for the key? Take my lamp, then. It's dark under the ground, darker than you'd think."
+       ],
+       "replies": [
+        {
+         "say": "Who are you?",
+         "pages": [
+          "Hale. I dig for Brother Tobin. Graves, mostly. Well. Only graves.",
+          "I've never had one come back up at me before."
+         ]
+        },
+        {
+         "say": "Where's Brother Tobin?",
+         "pages": [
+          "In the lodge. One of them bit his arm."
+         ],
+         "when": "stage:the-restless-crypt:1"
+        },
+        {
+         "say": "What happened?",
+         "pages": [
+          "The bell under the crypt rang. Then the graves opened."
+         ]
+        },
+        {
+         "say": "What about the key?",
+         "when": "stage:the-restless-crypt:2",
+         "pages": [
+          "The key's big, black iron. Brother Tobin will skin me for losing it.",
+          "I had it on my belt when I ran. It came off by the old headstone, the one with the bell cut in it, just south of the path."
+         ]
+        },
+        {
+         "say": "Stay there, then",
+         "leave": true,
+         "pages": [
+          "I will. I'm good at staying."
+         ]
+        }
+       ]
+      },
+      {
+       "when": [
         "stage:the-restless-crypt:1-2",
         "beaten-tw-risen-1",
         "beaten-tw-risen-2",
@@ -174,16 +221,8 @@
    },
    "omit": [
     {
-     "quote": "You got it back!",
-     "why": "placed by the setup's trigger ch1-hale-lamp"
-    },
-    {
      "quote": "Hale's lamp. It's still warm from his hands.",
-     "why": "placed by the setup's trigger ch1-hale-lamp"
-    },
-    {
-     "quote": "Here. It's dark under the ground, darker than you'd think. Take my lamp. I'll keep the lodge fire going for when you're back.",
-     "why": "placed by the setup's trigger ch1-hale-lamp"
+     "why": "placed by the setup's trigger hale-brings-lamp"
     }
    ],
    "gates": [
@@ -298,7 +337,7 @@
       {
        "when": "stage:the-restless-crypt:3",
        "greet": [
-        "That's it, black iron and all. The crypt door's at the east end of the yard. I'll be no use on the stairs; take Hale's lamp, if he'll part with it."
+        "That's it, black iron and all. The crypt door's at the east end of the yard. I'll be no use on the stairs. Keep Hale's lamp lit."
        ]
       },
       {
@@ -958,7 +997,8 @@
     "who": "hale",
     "when": [
      "stage:the-restless-crypt:1-2",
-     "not:used:approach-hale"
+     "not:used:approach-hale",
+     "not:hale-brings-lamp"
     ],
     "at": "thornwood#hale",
     "facing": "down",
@@ -1118,7 +1158,10 @@
     "map": "thornwood",
     "near": "lych-gate",
     "within": 4,
-    "when": "stage:the-restless-crypt:1-2",
+    "when": [
+     "stage:the-restless-crypt:1-2",
+     "not:hale-brings-lamp"
+    ],
     "once": true,
     "approach": "hale",
     "then": "thornwood#hale-out",
@@ -1130,29 +1173,23 @@
     ]
    },
    {
-    "id": "ch1-hale-lamp",
-    "on": "reach",
+    "//": "Hale brings his lamp as Rowan steps out of Tobin's lodge with the key asked for (the author, 17 Dec: \"Lets make sure you always get the lamp. Hale approaches you as you get out of Tobin's house, hands the lamp and you can ask about the info\"); before, he gave it only by the wall once the key was found",
+    "id": "hale-brings-lamp",
+    "on": "enter",
     "map": "thornwood",
-    "near": "hale-out",
-    "within": 3,
     "when": [
-     "stage:the-restless-crypt:3",
+     "stage:the-restless-crypt:2",
      "not:hale-lamp"
     ],
     "once": true,
+    "approach": "hale",
+    "then": "thornwood#hale-out",
     "do": [
      {
-      "move": "hale",
-      "to": "thornwood#hale-out"
-     },
-     {
-      "say": [
-       "You got it back!",
-       "Here. It's dark under the ground, darker than you'd think. Take my lamp. I'll keep the lodge fire going for when you're back."
-      ],
-      "who": "hale",
-      "mood": "happy"
-     },
+      "set-flag": "hale-brings-lamp"
+     }
+    ],
+    "after": [
      {
       "give": [
        "hales-lamp"
@@ -1160,6 +1197,9 @@
      },
      {
       "set-flag": "hale-lamp"
+     },
+     {
+      "set-flag": "met-hale"
      },
      {
       "say": [
