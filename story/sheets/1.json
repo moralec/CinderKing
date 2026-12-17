@@ -40,6 +40,17 @@
          "pages": [
           "The bell went, under the crypt. Three times. Then the ground by the old stones started heaving.",
           "I ran. I had the crypt key on my belt, and now I haven't. It's down there in the grass somewhere, with them."
+         ],
+         "effect": {
+          "set-flag": "hale-told-key"
+         }
+        },
+        {
+         "say": "What about the key?",
+         "when": "hale-told-key",
+         "pages": [
+          "The key's big, black iron. Brother Tobin will skin me for losing it.",
+          "I ran past the old headstone, the one with the bell cut in it. It came off my belt there, just south of the path."
          ]
         },
         {
@@ -77,6 +88,17 @@
          "pages": [
           "The bell went, under the crypt. Three times. Then the ground by the old stones started heaving.",
           "I ran. I had the crypt key on my belt, and now I haven't. It's down there in the grass somewhere, with them."
+         ],
+         "effect": {
+          "set-flag": "hale-told-key"
+         }
+        },
+        {
+         "say": "What about the key?",
+         "when": "hale-told-key",
+         "pages": [
+          "The key's big, black iron. Brother Tobin will skin me for losing it.",
+          "I ran past the old headstone, the one with the bell cut in it. It came off my belt there, just south of the path."
          ]
         },
         {

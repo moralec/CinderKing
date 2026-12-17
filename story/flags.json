@@ -858,6 +858,12 @@
     "sheet": "Chapter 1 sheet: the setup's cellar, thing tw-risen-3"
    },
    "what": "Rowan's first look at tw-risen-3 (Chapter 1)"
+  },
+  "hale-told-key": {
+   "set_by": {
+    "sheet": "1: Hale's answer [What happened?] (the author, 17 Dec)"
+   },
+   "what": "Hale has told Rowan he lost the crypt key: [What about the key?] opens"
   }
  }
 }

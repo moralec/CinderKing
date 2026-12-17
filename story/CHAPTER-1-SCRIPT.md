@@ -49,6 +49,8 @@ Replies, the same under both (each asked once; the key is only told when asked: 
 - **[Where's Brother Tobin?]** **Hale:** In the lodge. One of them got his arm. He sent me for help and I... climbed a tree instead.
 - **[What happened?]** **Hale:** The bell went, under the crypt. Three times. Then the ground by the old stones started heaving.
   **Hale:** I ran. I had the crypt key on my belt, and now I haven't. It's down there in the grass somewhere, with them.
+- **[What about the key?]** (once he has told of it) **Hale:** The key's big, black iron. Brother Tobin will skin me for losing it.
+  **Hale:** I ran past the old headstone, the one with the bell cut in it. It came off my belt there, just south of the path.
 - **[Stay there, then]** (leaves) **Hale:** I will. I'm good at staying.
 
 After the key, before the crypt is open (stage 3), Hale has come down and stands outside the graveyard wall, beside the path a few steps from the lych-gate (`thornwood#hale-out`; the author, 11 Dec: "Outside the cementary not by the door"):
