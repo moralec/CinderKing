@@ -38,19 +38,15 @@
         {
          "say": "What happened?",
          "pages": [
-          "The bell went, under the crypt. Three times. Then the ground by the old stones started heaving.",
-          "I ran. I had the crypt key on my belt, and now I haven't. It's down there in the grass somewhere, with them."
-         ],
-         "effect": {
-          "set-flag": "hale-told-key"
-         }
+          "The bell went, under the crypt. Three times. Then the ground by the old stones started heaving."
+         ]
         },
         {
          "say": "What about the key?",
-         "when": "hale-told-key",
+         "when": "stage:the-restless-crypt:2",
          "pages": [
           "The key's big, black iron. Brother Tobin will skin me for losing it.",
-          "I ran past the old headstone, the one with the bell cut in it. It came off my belt there, just south of the path."
+          "I had it on my belt when I ran. It came off by the old headstone, the one with the bell cut in it, just south of the path."
          ]
         },
         {
@@ -86,19 +82,15 @@
         {
          "say": "What happened?",
          "pages": [
-          "The bell went, under the crypt. Three times. Then the ground by the old stones started heaving.",
-          "I ran. I had the crypt key on my belt, and now I haven't. It's down there in the grass somewhere, with them."
-         ],
-         "effect": {
-          "set-flag": "hale-told-key"
-         }
+          "The bell went, under the crypt. Three times. Then the ground by the old stones started heaving."
+         ]
         },
         {
          "say": "What about the key?",
-         "when": "hale-told-key",
+         "when": "stage:the-restless-crypt:2",
          "pages": [
           "The key's big, black iron. Brother Tobin will skin me for losing it.",
-          "I ran past the old headstone, the one with the bell cut in it. It came off my belt there, just south of the path."
+          "I had it on my belt when I ran. It came off by the old headstone, the one with the bell cut in it, just south of the path."
          ]
         },
         {
