@@ -50,7 +50,7 @@ Replies (each asked once):
 
 Before Tobin's talk, once all three Risen are down (stage 1; the author, 17 Dec: "he warns about the risen, but nothing happens when you kill them"), in place of his warning:
 **Hale:** You beat them! All three of them. I watched it all from up here.
-**Hale:** Brother Tobin's in the lodge. Go and tell him. I'll come down when it's light.
+**Hale:** Brother Tobin's in the lodge. Go and tell him.
 
 After Tobin's talk, before the key (stage 2):
 **Hale:** The key's big, black iron. Brother Tobin will skin me for losing it. If those things don't first.
