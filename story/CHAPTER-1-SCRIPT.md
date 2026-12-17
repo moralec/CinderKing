@@ -78,6 +78,12 @@ First talk (stage 1, sets stage 2):
 
 **Journal:** *Brother Tobin is hurt. Someone rang Thornreach's funeral bell under the crypt, and the old dead are walking. Hale dropped the crypt key among the old graves, where three of them still wander.*
 
+If Rowan has already put down all three Risen, Tobin's last line is instead:
+
+**Brother Tobin:** Hale dropped the crypt key among the old graves when he ran. Hale says you've put them down already. Bring me that key, and we'll see who's down there ringing.
+
+**Journal:** *Brother Tobin is hurt. Someone rang Thornreach's funeral bell under the crypt, and the old dead are walking. Hale dropped the crypt key among the old graves.*
+
 Tobin again (each topic once; a deeper topic opens after its first):
 - **[The bell]** **Brother Tobin:** It came here with Thornreach's dead, three hundred years ago. Hung under the crypt, where they lie.
   **Brother Tobin:** Rung right, it tells them they are remembered. Rung wrong... well. You've seen the graves.

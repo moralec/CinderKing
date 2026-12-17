@@ -353,6 +353,10 @@ class Emitter:
                         else:
                             do.append({"set-flag": f})
                     do.append({"quest": qid, "to": "done" if last else "advance"})
+                    for x in fields.get("variants") or []:      # said differently when x.when holds: asked first, same do
+                        w = x["when"] if isinstance(x["when"], list) else [x["when"]]
+                        step_talks.setdefault(who, []).append((qid, n, {"when": [f"stage:{qid}:{n}"] + w, "greet": list(x["pages"]),
+                                                                      "do": json.loads(json.dumps(do))}))
                     t = {"when": f"stage:{qid}:{n}", "greet": list(fields.get("pages") or []), "do": do}
                     step_talks.setdefault(who, []).append((qid, n, t))
                     self.became(_scene_of_step(self.sh, qid, n), f"{who}'s talk at stage:{qid}:{n} ({do[-1]['to']})")

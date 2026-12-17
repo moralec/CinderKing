@@ -377,6 +377,14 @@ class Compiler:
     def field(self, field, v, path):
         if v is None:
             return DELETE
+        if field == "variants":
+            # a talk step said differently when a condition holds (the author, 17 Dec: Brother Tobin once the three Risen are
+            # already beaten): [{when, pages}], each one its own talk, asked before the step's own pages, doing the same
+            if not isinstance(v, list) or not all(isinstance(x, dict) and x.get("when") and isinstance(x.get("pages"), list) for x in v):
+                self.errors.append(f"{path}: expected a list of {{when, pages}}")
+                return v
+            return [{"when": self.cond(x["when"], f"{path}[{k}].when"),
+                     "pages": [self.said(q, f"{path}[{k}].pages[{j}]") for j, q in enumerate(x["pages"])]} for k, x in enumerate(v)]
         if not sheet.field_is_text(field):
             return v
         if field == "pages":
@@ -461,6 +469,9 @@ class Compiler:
                 npc = b.npc(step.get("npc")) if step.get("type") == "talk" else None
                 if isinstance(step.get("pages"), list):
                     pages(step["pages"], npc, 0, f"quests.{qid}.steps.{n}.pages")
+                for vi, x in enumerate(step.get("variants") or []):
+                    if isinstance(x, dict) and isinstance(x.get("pages"), list):
+                        pages(x["pages"], npc, 0, f"quests.{qid}.steps.{n}.variants[{vi}].pages")
                 if step.get("received"):
                     check(step["received"], None, False, 0, f"quests.{qid}.steps.{n}.received")
             for f, v in qm["set"]:

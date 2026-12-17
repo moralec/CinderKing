@@ -553,6 +553,28 @@
    {
     "when": [
      "left-for-thornwood",
+     "stage:the-restless-crypt:1",
+     "beaten-tw-risen-1",
+     "beaten-tw-risen-2",
+     "beaten-tw-risen-3"
+    ],
+    "greet": [
+     "Elin's boy. Rowan. I'd stand, but one of my old parishioners took a bite out of me last night.",
+     "Maren sent you, I expect. Good. The dead are up, and I'm not fit to put them down.",
+     "That bell is the crypt's own. Thornreach's funeral bell. It's rung once a year, on the Night of Ash, by me, and gently.",
+     "Last night was not the Night of Ash. And it was not me.",
+     "Hale dropped the crypt key among the old graves when he ran. Hale says you've put them down already. Bring me that key, and we'll see who's down there ringing."
+    ],
+    "do": [
+     {
+      "quest": "the-restless-crypt",
+      "to": "advance"
+     }
+    ]
+   },
+   {
+    "when": [
+     "left-for-thornwood",
      "stage:the-restless-crypt:1"
     ],
     "greet": [
@@ -4370,6 +4392,17 @@
    ],
    "quest": "the-restless-crypt",
    "text": "Hale's crypt key is in my pack, black iron and as long as my hand. The crypt door is at the east end of the graveyard."
+  },
+  {
+   "when": [
+    "left-for-thornwood",
+    "stage:the-restless-crypt:2",
+    "beaten-tw-risen-1",
+    "beaten-tw-risen-2",
+    "beaten-tw-risen-3"
+   ],
+   "quest": "the-restless-crypt",
+   "text": "Brother Tobin is hurt. Someone rang Thornreach's funeral bell under the crypt, and the old dead are walking. Hale dropped the crypt key among the old graves."
   },
   {
    "when": [
