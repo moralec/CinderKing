@@ -517,8 +517,6 @@ export function createBattle(engine) {
       if (arenaView) {
         toldLines = arenaView.log;
         lastRoll = arenaView.lastRoll;
-        // the fights-only game (pages/practice.js) ends as the story's fights do (the author, 16 Dec: "it does not show the finish of
-        // the fight ... show how we get xp"): the spoils given and shown, the level-up line; only the defeat after a loss is left out
         end = settle(engine, { foe, result, hp: arenaView.hero.hp, dice, seen: 'fight:' + (opts.id || foeId) });
         // addendum D: a win's show in the arena (the gains over Rowan there, then a fade to black); the gains are not shown again
         shown = result === 'won' && engine.arena.reward ? await engine.arena.reward(end.gains) : false;
@@ -532,11 +530,9 @@ export function createBattle(engine) {
       if (!ok && engine.fx && engine.fx.isBlack && engine.fx.isBlack()) await engine.fx.fade('in');
     }
     // the fight could not open (systems/arena.js open(), its safety net, 12 Dec): nothing was fought; back to the map as after a run
-    if (opts.practice && !arenaView) { if (engine.fx && engine.fx.isBlack && engine.fx.isBlack()) await engine.fx.fade('in'); return result; }
     if (!arenaView) return finish(engine, result, null);
     if (shown && engine.fx && engine.fx.isBlack()) await engine.fx.fade('in');
-    // practice: no defeat after a loss (back to its list), the gains not shown again over the map under its list
-    const r = opts.practice ? result : await finish(engine, result, shown ? null : end.gains);
+    const r = await finish(engine, result, shown ? null : end.gains);
     // the level-up line goes by itself (layouts.talk.game.auto_ms; play notes 7 Dec #7)
     if (end.levels > 0) await engine.talk.say([content.texts.level_up.replace('{level}', String(engine.state.hero.level))], null, null,
       { auto: ((content.layouts.talk || {}).game || {}).auto_ms });

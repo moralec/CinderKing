@@ -7,14 +7,6 @@ import {grantXp, healHero, eatHitDie, derive} from './hero.js';
 /** The six effect words. */
 export const EFFECTS = ['set-flag', 'quest', 'note', 'give', 'take', 'heal'];
 
-/** Join list items: "A", "A and B", "A, B and C". */
-function joinList(parts) {
-  if (parts.length === 0) return '';
-  if (parts.length === 1) return parts[0];
-  if (parts.length === 2) return parts[0] + ' and ' + parts[1];
-  return parts.slice(0, -1).join(', ') + ' and ' + parts[parts.length - 1];
-}
-
 /** Apply a single effect step. Returns {lines, questAdded, levels, gains}. `dice` ({roll}) rolls a meal's Hit Die (heal 'hit-die'). */
 export function applyEffect(step, state, content, dice) {
   const word = Object.keys(step)[0];

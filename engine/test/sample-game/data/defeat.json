@@ -1,19 +1,12 @@
 {
- "note": "What happens when a battle is lost. outcomes: one is drawn by the dice. fee: the share of the gold a helping hand asks. finders: the roles of people who may find the hero. In the pages {who} = who finds him, {place} = where he wakes (his home town), {fee} = gold paid, {gold} = gold lost, {n} = things taken from the bag.",
+ "note": "What happens when a battle is lost. outcomes: one is drawn by the dice. fee: the share of the gold a helping hand asks. In the pages {who} = who finds him, {place} = where he wakes (his home town), {fee} = gold paid, {gold} = gold lost, {n} = things taken from the bag.",
  "outcomes": [
   "hand",
   "robbed",
   "town"
  ],
  "fee": 0.1,
- "finders": [
-  "lore",
-  "helper",
-  "merchant",
-  "side"
- ],
  "stranger": "A passing tinker",
- "door": "the door of {site}",
  "fall": "Your knees give way. The world goes dark.",
  "hand": [
   "{who} finds you and carries you home to {place}.",
