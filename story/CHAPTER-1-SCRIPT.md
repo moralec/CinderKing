@@ -74,7 +74,7 @@ First talk (stage 1, sets stage 2):
 **Brother Tobin:** Maren sent you, I expect. Good. The dead are up, and I'm not fit to put them down.
 **Brother Tobin:** That bell is the crypt's own. Thornreach's funeral bell. It's rung once a year, on the Night of Ash, by me, and gently.
 **Brother Tobin:** Last night was not the Night of Ash. And it was not me.
-**Brother Tobin:** Hale dropped the crypt key among the old graves when he ran. Two of them still walk there. Bring me that key, and we'll see who's down there ringing.
+**Brother Tobin:** Hale dropped the crypt key among the old graves when he ran. Three of them still walk there. Bring me that key, and we'll see who's down there ringing.
 
 **Journal:** *Brother Tobin is hurt. Someone rang Thornreach's funeral bell under the crypt, and the old dead are walking. Hale dropped the crypt key among the old graves, where three of them still wander.*
 
