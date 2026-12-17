@@ -129,10 +129,11 @@ edit to the music). The originals are not kept in the game's repository: each se
 - Licence: Licensed under Creative Commons: By Attribution 4.0, https://creativecommons.org/licenses/by/4.0/
 - Changed (11 Dec 2026): cut to a 55-second loop at a bar line (an 80 ms crossfade at the joint), peak-limited, mono, 48 kbps Vorbis. The fights' tune (audio.json `battle`), picked by the author 11 Dec.
 
-## night-of-chaos
-- Title: Night of Chaos
+## darkling
+- Title: Darkling
 - Author: Kevin MacLeod (incompetech.com)
-- Source: https://incompetech.com/music/royalty-free/mp3-royaltyfree/Night%20of%20Chaos.mp3
+- Source: https://incompetech.com/music/royalty-free/mp3-royaltyfree/Darkling.mp3
 - Licence: Licensed under Creative Commons: By Attribution 4.0, https://creativecommons.org/licenses/by/4.0/
-- Changed (17 Dec 2026): cut to a 51.6-second loop of 30 bars from 2:05 (an 80 ms crossfade at the joint), raised 2.8 dB and
-  peak-limited, mono, 48 kbps Vorbis. The undead's fight tune (audio.json `battleBy.undead`), picked by the author 17 Dec from four.
+- Changed (18 Dec 2026): cut to a 54.9-second loop of 32 bars from 0:03.8 (an 80 ms crossfade at the joint), peak-limited,
+  mono, 48 kbps Vorbis. The undead's fight tune (audio.json `battleBy.undead`), picked by the author 18 Dec from thirteen
+  ("J"), replacing Night of Chaos (17 Dec), which had too little movement for a fight.

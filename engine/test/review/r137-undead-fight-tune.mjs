@@ -1,6 +1,6 @@
 // Review 137 (the author, 17 Dec: "any chance of having different music for battles of normal characters vs battles with the
-// undead", then "Night of Chaos is the best"): a fight plays audio.json `battleBy[foe.type]` when the foe's creature type has one,
-// else `battle`. The Risen (undead) gets Night of Chaos; the rat (beast) and the Gravecaller (a living man) keep Master of the Feast;
+// undead", then "Night of Chaos is the best"; 18 Dec Darkling replaced it: "Let's go with J"): a fight plays audio.json `battleBy[foe.type]` when the foe's creature type has one,
+// else `battle`. The Risen (undead) gets Darkling; the rat (beast) and the Gravecaller (a living man) keep Master of the Feast;
 // the place's tune comes back after each. The real game (CinderKing's data, the arena), from a laid-out copy: laid.sh r137-undead-fight-tune
 import { harness } from './_lib.mjs';
 import { openReal } from './_game.mjs';
@@ -31,12 +31,12 @@ const tuneOf = async (foe) => {
 };
 try {
   const A = await g.ev(`const a = __main.engine.content.audio; return { battle: a.battle, by: a.battleBy || {}, place: __main.engine.audio.playing().music };`);
-  T.must(A.by.undead === 'night-of-chaos', `audio.json battleBy.undead is night-of-chaos (${JSON.stringify(A.by)})`);
+  T.must(A.by.undead === 'darkling', `audio.json battleBy.undead is darkling (${JSON.stringify(A.by)})`);
   const types = await g.ev(`const m = __main.engine.content.srd.monsters.monsters; const t = (id) => (m.find((x) => x.id === id) || {}).type; return { risen: t('risen'), rat: t('rat'), gravecaller: t('gravecaller') };`);
   T.must(types.risen === 'undead' && types.rat === 'beast' && types.gravecaller === 'humanoid', `the foes' types (${JSON.stringify(types)})`);
   const risen = await tuneOf('risen');
   T.must(risen.ok, 'the Risen fight opens');
-  T.must(risen.during === 'night-of-chaos', `the Risen fight plays Night of Chaos (${risen.during})`);
+  T.must(risen.during === 'darkling', `the Risen fight plays Darkling (${risen.during})`);
   T.must(risen.after === A.place, `the place's tune is back after it (${risen.after}, wanted ${A.place})`);
   const rat = await tuneOf('rat');
   T.must(rat.during === A.battle, `a rat fight plays the fights' tune ${A.battle} (${rat.during})`);
