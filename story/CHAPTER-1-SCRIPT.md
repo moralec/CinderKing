@@ -44,7 +44,7 @@ Every later talk before they are beaten (he is by the road now; the author, 17 D
 **Hale:** They're still in there. I'm not going back over that wall.
 
 Once all three are beaten:
-**Hale:** You beat them! All three of them. I watched it all over the wall.
+**Hale:** You beat them! I watched it all over the wall.
 
 Replies, the same under both (each asked once; the key is only told when asked: "he would not know you are looking for the key"):
 - **[Who are you?]** **Hale:** Hale. I dig for Brother Tobin. Graves, mostly. Well. Only graves.
