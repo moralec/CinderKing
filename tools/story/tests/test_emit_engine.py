@@ -406,7 +406,7 @@ class Pack(unittest.TestCase):
         # the script, Scenes 0, 1 and 7 (card V2PP): his bench, his tale (B leaves at any page; hollis-tale after the last page)
         self.assertIn({"who": "old-hollis", "at": "brindlemere#hollis-bench", "facing": "down"}, self.pack["places"])
         t0 = self.talk("old-hollis", ["not:hollis-tale", "not:morning"])
-        self.assertEqual(t0["greet"][1], {"text": "Sit and listen?"})
+        self.assertEqual(t0["greet"][1], "Sit and listen?")   # his own line, not a {text} page (17 Dec)
         sit, later = [r for r in t0["replies"] if not r.get("when")]   # (the penny's answer shows only while Rowan has it, 29 Nov)
         self.assertEqual((sit["say"], sit["leave"], sit["skip"], sit["do"]), ("Sit down", True, True, [{"set-flag": "hollis-tale"}, {"run": "p-hollis-thought"}]))
         # then Rowan's thought (the author, 11 Dec): the scene says the sheet's Scene 0 `thought` event

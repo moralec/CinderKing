@@ -115,6 +115,16 @@ class Compiler:
             return {"text": self.text(p["text"], path + ".text")}
         return self.text(p, path)
 
+    def said(self, p, path):
+        """A page a person says (a greet or a reply's pages): a plain line, never a {"text"} page. A {"text"} page has no speaker,
+        so the engine draws it in the dark game-message box, the narrator look dropped on 29 Nov (the author, 17 Dec: Old Hollis's
+        "Sit and listen?" came up black)."""
+        if isinstance(p, dict) and "text" in p:
+            self.errors.append(f'{path}: a {{"text"}} page in a person\'s talk shows in the dark game-message box; '
+                               f'write it as their own line: "{p["text"]}"')
+            return self.text(p["text"], path + ".text")
+        return self.text(p, path)
+
     def cond(self, c, path):
         self.conds.append((path, c))
         return c
@@ -153,7 +163,7 @@ class Compiler:
                     if "extend" in t:
                         extends.append((pid, t["extend"], replies, t.get("before"), PT, sn))
                         continue
-                    e = {"greet": [self.page(p, f"{PT}.greet[{k}]") for k, p in enumerate(t["greet"])], "replies": replies}
+                    e = {"greet": [self.said(p, f"{PT}.greet[{k}]") for k, p in enumerate(t["greet"])], "replies": replies}
                     if t.get("when"):
                         e["when"] = self.cond(t["when"], PT + ".when")
                     if t.get("mood"):
@@ -338,7 +348,7 @@ class Compiler:
             out["when"] = self.cond(r["when"], PR + ".when")
         if r.get("leave"):
             out["leave"] = True
-        out["pages"] = [self.page(p, f"{PR}.pages[{k}]") for k, p in enumerate(r["pages"])]
+        out["pages"] = [self.said(p, f"{PR}.pages[{k}]") for k, p in enumerate(r["pages"])]
         # what picking it does once its pages are read (Old Hollis's tale sets hollis-tale): the things' effect words
         if r.get("effect"):
             bad = sorted(set(r["effect"]) - {"take", "give", "set-flag", "heal", "event"})
