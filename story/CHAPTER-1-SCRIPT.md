@@ -48,12 +48,22 @@ Replies (each asked once):
   **Hale:** I ran. I had the crypt key on my belt, and now I haven't. It's down there in the grass somewhere, with them.
 - **[Stay there, then]** (leaves) **Hale:** I will. I'm good at staying.
 
+Before Tobin's talk, once all three Risen are down (stage 1; the author, 17 Dec: "he warns about the risen, but nothing happens when you kill them"), in place of his warning:
+**Hale:** They've stopped! All three of them. I watched it all from up here.
+**Hale:** Brother Tobin's in the lodge. Go and tell him. I'll come down when it's light.
+
 After Tobin's talk, before the key (stage 2):
 **Hale:** The key's big, black iron. Brother Tobin will skin me for losing it. If those things don't first.
+
+Once all three Risen are down (stage 2):
+**Hale:** All three of them down, and only the key left to find. Big, black iron, somewhere in the grass.
 
 After the key, before the crypt is open (stage 3), Hale has come down and stands outside the graveyard wall, beside the path a few steps from the lych-gate (`thornwood#hale-out`; the author, 11 Dec: "Outside the cementary not by the door"):
 **Hale:** You got it back! I saw from up there.
 **Hale:** Here. It's dark under the ground, darker than you'd think. Take my lamp. I'll keep the lodge fire going for when you're back.
+
+If all three Risen are down, his first line is instead:
+**Hale:** You got it back! And you put all three of them down. I saw from up there.
 
 Rowan receives Hale's lamp, and thinks: *Hale's lamp. It's still warm from his hands.*
 

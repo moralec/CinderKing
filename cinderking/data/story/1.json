@@ -412,6 +412,20 @@
    {
     "when": [
      "left-for-thornwood",
+     "stage:the-restless-crypt:1",
+     "beaten-tw-risen-1",
+     "beaten-tw-risen-2",
+     "beaten-tw-risen-3"
+    ],
+    "mood": "happy",
+    "greet": [
+     "They've stopped! All three of them. I watched it all from up here.",
+     "Brother Tobin's in the lodge. Go and tell him. I'll come down when it's light."
+    ]
+   },
+   {
+    "when": [
+     "left-for-thornwood",
      "stage:the-restless-crypt:1"
     ],
     "mood": "worried",
@@ -453,6 +467,19 @@
       ],
       "leave": true
      }
+    ]
+   },
+   {
+    "when": [
+     "left-for-thornwood",
+     "stage:the-restless-crypt:2",
+     "beaten-tw-risen-1",
+     "beaten-tw-risen-2",
+     "beaten-tw-risen-3"
+    ],
+    "mood": "happy",
+    "greet": [
+     "All three of them down, and only the key left to find. Big, black iron, somewhere in the grass."
     ]
    },
    {
@@ -3753,12 +3780,31 @@
      "to": "thornwood#hale-out"
     },
     {
-     "say": [
-      "You got it back! I saw from up there.",
-      "Here. It's dark under the ground, darker than you'd think. Take my lamp. I'll keep the lodge fire going for when you're back."
+     "if": [
+      "beaten-tw-risen-1",
+      "beaten-tw-risen-2",
+      "beaten-tw-risen-3"
      ],
-     "who": "hale",
-     "mood": "happy"
+     "do": [
+      {
+       "say": [
+        "You got it back! And you put all three of them down. I saw from up there.",
+        "Here. It's dark under the ground, darker than you'd think. Take my lamp. I'll keep the lodge fire going for when you're back."
+       ],
+       "who": "hale",
+       "mood": "happy"
+      }
+     ],
+     "else": [
+      {
+       "say": [
+        "You got it back! I saw from up there.",
+        "Here. It's dark under the ground, darker than you'd think. Take my lamp. I'll keep the lodge fire going for when you're back."
+       ],
+       "who": "hale",
+       "mood": "happy"
+      }
+     ]
     },
     {
      "give": [
