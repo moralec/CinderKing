@@ -379,8 +379,8 @@
      "stage:hales-charm:0"
     ],
     "greet": [
-     "Rowan? If you see a little sheaf of plaited straw down there, on a red thread... it's mine.",
-     "Brother Tobin made it for me the day I started digging. I had it on when I ran. I didn't have it when I stopped."
+     "If you see a straw charm on a red thread down there, it's mine.",
+     "Brother Tobin made it for me. I lost it when I ran."
     ],
     "do": [
      {
@@ -415,7 +415,7 @@
       "say": "Where's Brother Tobin?",
       "when": "stage:the-restless-crypt:1",
       "pages": [
-       "In the lodge. One of them got his arm. He sent me for help and I... climbed a tree instead."
+       "In the lodge. One of them bit his arm."
       ],
       "id": "hale.wheres-brother-tobin",
       "once": true
@@ -423,7 +423,7 @@
      {
       "say": "What happened?",
       "pages": [
-       "The bell went, under the crypt. Three times. Then the ground by the old stones started heaving."
+       "The bell under the crypt rang. Then the graves opened."
       ],
       "id": "hale.what-happened",
       "once": true
@@ -472,7 +472,7 @@
       "say": "Where's Brother Tobin?",
       "when": "stage:the-restless-crypt:1",
       "pages": [
-       "In the lodge. One of them got his arm. He sent me for help and I... climbed a tree instead."
+       "In the lodge. One of them bit his arm."
       ],
       "id": "hale.wheres-brother-tobin",
       "once": true
@@ -480,7 +480,7 @@
      {
       "say": "What happened?",
       "pages": [
-       "The bell went, under the crypt. Three times. Then the ground by the old stones started heaving."
+       "The bell under the crypt rang. Then the graves opened."
       ],
       "id": "hale.what-happened",
       "once": true
@@ -528,7 +528,7 @@
       "say": "Where's Brother Tobin?",
       "when": "stage:the-restless-crypt:1",
       "pages": [
-       "In the lodge. One of them got his arm. He sent me for help and I... climbed a tree instead."
+       "In the lodge. One of them bit his arm."
       ],
       "id": "hale.wheres-brother-tobin",
       "once": true
@@ -536,7 +536,7 @@
      {
       "say": "What happened?",
       "pages": [
-       "The bell went, under the crypt. Three times. Then the ground by the old stones started heaving."
+       "The bell under the crypt rang. Then the graves opened."
       ],
       "id": "hale.what-happened",
       "once": true
@@ -567,7 +567,7 @@
     ],
     "mood": "happy",
     "greet": [
-     "I filled in three graves this morning. They stayed filled. Best day's work I've ever done."
+     "I filled in three graves this morning. They stayed filled."
     ]
    },
    {
@@ -4412,7 +4412,7 @@
     "done:hales-charm"
    ],
    "quest": "hales-charm",
-   "text": "I gave Hale his charm back. Tobin made it for him the day he started digging."
+   "text": "I gave Hale his charm back. Tobin made it for him."
   },
   {
    "when": [

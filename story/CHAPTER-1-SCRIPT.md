@@ -49,8 +49,8 @@ Once all three are beaten:
 Replies, the same under both (each asked once; the key is only told when asked: "he would not know you are looking for the key"):
 - **[Who are you?]** **Hale:** Hale. I dig for Brother Tobin. Graves, mostly. Well. Only graves.
   **Hale:** I've never had one come back up at me before.
-- **[Where's Brother Tobin?]** (only before Rowan has seen him, stage 1) **Hale:** In the lodge. One of them got his arm. He sent me for help and I... climbed a tree instead.
-- **[What happened?]** **Hale:** The bell went, under the crypt. Three times. Then the ground by the old stones started heaving.
+- **[Where's Brother Tobin?]** (only before Rowan has seen him, stage 1) **Hale:** In the lodge. One of them bit his arm.
+- **[What happened?]** **Hale:** The bell under the crypt rang. Then the graves opened.
 - **[What about the key?]** (once Rowan has seen Brother Tobin, stage 2) **Hale:** The key's big, black iron. Brother Tobin will skin me for losing it.
   **Hale:** I had it on my belt when I ran. It came off by the old headstone, the one with the bell cut in it, just south of the path.
 - **[Stay there, then]** (leaves) **Hale:** I will. I'm good at staying.
@@ -279,7 +279,7 @@ Hale (once): **Hale:** You were down there the whole time with him? I'm never cl
 After this, at Thornwood: Tobin back in his lodge, Hale outside the graveyard wall.
 - **Hale's lamp back** (as Rowan comes up out of the crypt with the lamp still in his bag; checklist I8, the author 13 Dec: the hooded lantern is the light that lasts): Hale comes to him. **Hale:** Can I have my lamp? The lodge is dark without it. (Hale's lamp leaves the bag.)
 - **Brother Tobin** (any time after): **Brother Tobin:** Come back for the Night of Ash, Rowan. You can hold the rope.
-- **Hale** (any time after): **Hale:** I filled in three graves this morning. They stayed filled. Best day's work I've ever done.
+- **Hale** (any time after): **Hale:** I filled in three graves this morning. They stayed filled.
 
 **Journal** (the stage-5 paragraph, updated): *The Gravecaller is dead and the bell is still. Brother Tobin didn't know the ash-ring token, and it troubled him. I should go home and show it to Elder Maren, with the red rag.*
 
@@ -349,10 +349,10 @@ The chapter's end flag is set (`chapter-1-done`); Chapter 2's opening joins here
 
 Hale turns it on when he hands over his lamp; his next talk asks.
 
-- **Hale:** Rowan? If you see a little sheaf of plaited straw down there, on a red thread... it's mine. / Brother Tobin made it for me the day I started digging. I had it on when I ran. I didn't have it when I stopped.
+- **Hale:** If you see a straw charm on a red thread down there, it's mine. / Brother Tobin made it for me. I lost it when I ran.
 - **The charm (the Knight's Hall, east end):** *A little sheaf of plaited straw on a red thread, trodden flat. Hale's. He must have come up those stairs at a gallop.*
 - **Hale, given it:** My charm! You went in there, with them, and you found it. / Brother Tobin keeps draughts for the bad days. He won't miss two. Well, he will. But he'll know where they went. *(Rowan received [two Healing Draughts].)*
-- Journal: Hale lost his charm, a little Hesk sheaf on a red thread, when he ran from the crypt. It must still be down there. / I have Hale's charm, trodden flat on the Knight's Hall floor. He'll be glad of it. / I gave Hale his charm back. Tobin made it for him the day he started digging.
+- Journal: Hale lost his charm, a little Hesk sheaf on a red thread, when he ran from the crypt. It must still be down there. / I have Hale's charm, trodden flat on the Knight's Hall floor. He'll be glad of it. / I gave Hale his charm back. Tobin made it for him.
 
 ### The Night Watch Badges
 
