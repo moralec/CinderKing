@@ -99,7 +99,7 @@
    },
    "omit": [
     {
-     "quote": "You got it back! I saw from up there.",
+     "quote": "You got it back!",
      "why": "placed by the setup's trigger ch1-hale-lamp"
     },
     {
@@ -1062,7 +1062,7 @@
      },
      {
       "say": [
-       "You got it back! I saw from up there.",
+       "You got it back!",
        "Here. It's dark under the ground, darker than you'd think. Take my lamp. I'll keep the lodge fire going for when you're back."
       ],
       "who": "hale",

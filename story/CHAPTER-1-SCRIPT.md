@@ -59,7 +59,7 @@ Once all three Risen are down (stage 2):
 **Hale:** All three of them down, and only the key left to find. Big, black iron, somewhere in the grass.
 
 After the key, before the crypt is open (stage 3), Hale has come down and stands outside the graveyard wall, beside the path a few steps from the lych-gate (`thornwood#hale-out`; the author, 11 Dec: "Outside the cementary not by the door"):
-**Hale:** You got it back! I saw from up there.
+**Hale:** You got it back!
 **Hale:** Here. It's dark under the ground, darker than you'd think. Take my lamp. I'll keep the lodge fire going for when you're back.
 
 Rowan receives Hale's lamp, and thinks: *Hale's lamp. It's still warm from his hands.*
