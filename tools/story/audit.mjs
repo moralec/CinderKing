@@ -136,6 +136,7 @@ function runSteps(steps, st, ctx) {
 const newCtx = (picks) => ({ lines: [], notes: [], errors: [], effects: [], shop: null, picks: [...(picks || [])] });
 function effectText(s) {
   if (s['set-flag']) return 'flag ' + s['set-flag'];
+  if (s.pick) return 'one flag of ' + s.pick.join(', ');
   if (s.quest && s.to) return `quest ${s.quest} ${s.to}`;
   if (s.give) return 'give ' + [...s.give, ...(s.gold ? [s.gold + ' gold'] : []), ...(s.xp ? [s.xp + ' XP'] : [])].join(', ');
   if (s.take) return 'take ' + [...s.take, ...(s.gold ? [s.gold + ' gold'] : [])].join(', ');
@@ -320,6 +321,7 @@ function setsOf(steps, out = new Set()) {
     if (!s || typeof s !== 'object') continue;
     const w = Object.keys(s)[0];
     if (w === 'set-flag') out.add('f:' + s['set-flag']);
+    else if (w === 'pick') for (const f of s.pick) out.add('f:' + f);   // any one of them, at random (core/effects.js)
     else if (w === 'give') for (const i of s.give) out.add('i:' + i);
     else if (w === 'quest') out.add(s.to === 'advance' ? 'adv:' + s.quest : `q:${s.quest}=${s.to === 'on' ? 0 : 'done'}`);
     else if (w === 'if') { setsOf(s.do, out); setsOf(s.else, out); }
@@ -546,6 +548,15 @@ function nextTalks(who, st, talk, keep) {
   return out;
 }
 
+// the flags of each pick (one of a list, at random): flag -> its list
+const PICKED = new Map();
+(function walk(o) {
+  if (Array.isArray(o)) { o.forEach(walk); return; }
+  if (!o || typeof o !== 'object') return;
+  if (Array.isArray(o.pick)) for (const f of o.pick) PICKED.set(f, o.pick);
+  Object.values(o).forEach(walk);
+})(pack);
+
 // all value combinations of the threads, each forward of the baseline and reachable by then; or one thread at a time when many
 function variantStates(who, base, R, k) {
   const ths = threadsOf(who).filter((th) => !spineMoves(th, k));
@@ -579,6 +590,11 @@ function variantStates(who, base, R, k) {
   return combos.map((c) => {
     const s = clone(base);
     for (const { th, v } of c) th.set(s, v);
+    // a pick's flags exclude each other (core/effects.js: one of the list): a flag the combination turns on turns its group's others off
+    for (const f of [...(s.flags || [])]) {
+      const g = PICKED.get(f);
+      if (g && c.some(({ th, v }) => th.atom && th.atom(v) === 'f:' + f)) s.flags = s.flags.filter((x) => x === f || !g.includes(x));
+    }
     return { state: s, label: c.map(({ th, v }) => th.label(v)), size: c.length, keep: (x) => { for (const { th, v } of c) if (!th.order) th.set(x, v); } };
   });
 }

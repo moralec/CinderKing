@@ -6,6 +6,7 @@
   "choice":    { "needs": ["choice"], "may": ["ask", "who", "mood"] },
   "hint":      { "needs": ["hint"], "may": ["ms"] },
   "set-flag":  { "needs": ["set-flag"], "may": [] },
+  "pick":      { "needs": ["pick"], "may": [] },
   "quest":     { "needs": ["quest", "to"], "may": [] },
   "note":      { "needs": ["note", "quest"], "may": [] },
   "give":      { "needs": ["give"], "may": ["gold", "xp", "line"] },

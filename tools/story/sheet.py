@@ -443,9 +443,17 @@ def validate_quests(decl, packs, path="story/quests.json"):
                 for k, (need, opt) in (("find", FIND), ("fight", FIGHT)):
                     if k in st:
                         f = st[k]
-                        if not isinstance(f, dict) or not need <= set(f) or set(f) - need - opt or not all(isinstance(v, str) and v for v in f.values()):
+                        # a find's `at` may be a list of spots (one picked at random each game; the author, 18 Dec)
+                        many = k == "find" and isinstance(f, dict) and isinstance(f.get("at"), list)
+                        ok = lambda v: isinstance(v, str) and v
+                        if not isinstance(f, dict) or not need <= set(f) or set(f) - need - opt or not all(
+                                (all(ok(a) for a in v) and len(v) >= 2 and len(set(v)) == len(v)) if (many and n_ == "at") else ok(v)
+                                for n_, v in f.items()):
                             errs.append(f"{PS}.{k}: expected {{{', '.join(sorted(need))}}}"
-                                        + (f" and optionally {', '.join(sorted(opt))}" if opt else "") + ", each a string")
-                        elif not re.fullmatch(r"[a-z0-9-]+#[a-z0-9-]+", f["at"]):
-                            errs.append(f"{PS}.{k}.at: \"{f['at']}\" is not a place map#spot")
+                                        + (f" and optionally {', '.join(sorted(opt))}" if opt else "") + ", each a string"
+                                        + (" (a find's at: a string, or a list of two or more different spots)" if k == "find" else ""))
+                        else:
+                            for a in (f["at"] if many else [f["at"]]):
+                                if not re.fullmatch(r"[a-z0-9-]+#[a-z0-9-]+", a):
+                                    errs.append(f"{PS}.{k}.at: \"{a}\" is not a place map#spot")
     return errs

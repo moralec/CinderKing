@@ -53,14 +53,41 @@ once
 
 (29 Nov, removed with the rats one. Was: "Any more of that cheese?" / "This once, I said. Mabel sells rations, if you've the coin.")
 
-## pella-thrushcombe: Seen anything of Orwyn's? (stage:lost-things:1-3)
+## pella-thrushcombe: Seen anything of Orwyn's? (stage:lost-things:1-3, moonpetal-bottle-at-1)
 
 - id: pella-thrushcombe.seen-anything-of-orwyns.stage-lost-things-1-3
 
-Her hint (the draught). The follow-up gives the same place again, shorter, so the hint is never lost.
+Her hint (the draught). The follow-up gives the same place again, shorter, so the hint is never lost. The draught lies in one of four spots, picked each game (the author, 18 Dec); this is spot 1. The id is the one from before the spots, so old saves keep it.
 
 then: Where was that glint again?
 > Across the road, north side. In the grass. Honestly, Rowan.
+
+## pella-thrushcombe: Seen anything of Orwyn's? (stage:lost-things:1-3, moonpetal-bottle-at-2)
+
+- id: pella-thrushcombe.seen-anything-of-orwyns.stage-lost-things-1-3.spot-2
+
+Her hint (the draught). The follow-up gives the same place again, shorter, so the hint is never lost. The draught lies in one of four spots, picked each game (the author, 18 Dec); this is spot 2.
+
+then: Where was that glint again?
+> On the chapel path. Honestly, Rowan.
+
+## pella-thrushcombe: Seen anything of Orwyn's? (stage:lost-things:1-3, moonpetal-bottle-at-3)
+
+- id: pella-thrushcombe.seen-anything-of-orwyns.stage-lost-things-1-3.spot-3
+
+Her hint (the draught). The follow-up gives the same place again, shorter, so the hint is never lost. The draught lies in one of four spots, picked each game (the author, 18 Dec); this is spot 3.
+
+then: Where was that glint again?
+> Under the big tree behind the Kettle. Honestly, Rowan.
+
+## pella-thrushcombe: Seen anything of Orwyn's? (stage:lost-things:1-3, moonpetal-bottle-at-4)
+
+- id: pella-thrushcombe.seen-anything-of-orwyns.stage-lost-things-1-3.spot-4
+
+Her hint (the draught). The follow-up gives the same place again, shorter, so the hint is never lost. The draught lies in one of four spots, picked each game (the author, 18 Dec); this is spot 4.
+
+then: Where was that glint again?
+> In the garden by your house. Honestly, Rowan.
 
 ## pella-thrushcombe: Seen anything of Orwyn's? (stage:lost-things:4)
 

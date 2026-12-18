@@ -307,6 +307,7 @@ class Emitter:
 
         talks, things, journal = {}, [], []
         triggers_early = []
+        self.picks = []                 # (flags, maps) of the finds with several spots (self.finds)
         step_talks = {}
         # quest steps: talks for talk steps, objects for fetch steps
         for qid, qm in c.model["quests"].items():
@@ -588,6 +589,15 @@ class Emitter:
             for c in hit:
                 c.setdefault("win", []).extend(json.loads(json.dumps(t.get("do") or [])))
         self.tips(triggers, things)
+        # the picks of the finds with several spots: first in the start script (New game), and on entering their map (a save made
+        # before the spots were random: its things would otherwise never show). A pick already made changes nothing.
+        if self.picks:
+            if self.later:
+                self.errors.append("a find with several spots needs the pack's start script, and only the first pack's runs")
+            start = [{"pick": fl} for fl, _ in self.picks] + start
+            for m in sorted({m for _, ms in self.picks for m in ms}):
+                triggers.append({"id": f"pick-spots-{m}", "on": "enter", "map": m,
+                                 "do": [{"pick": fl} for fl, ms in self.picks if m in ms]})
 
         self.repeats(talks, things)
         spoken = self.spoken_lines(talks, things)
@@ -618,6 +628,8 @@ class Emitter:
         for cmd in _all_commands(pack_tmp):
             if "set-flag" in cmd:
                 flags_used.add(cmd["set-flag"])
+            if isinstance(cmd.get("pick"), list):
+                flags_used.update(cmd["pick"])
         flags = [f for f in self.flags_registry if f in flags_used] + sorted(flags_used - set(self.flags_registry))
 
         self.places_note(st["places"])
@@ -926,12 +938,34 @@ class Emitter:
             for left, page in sorted(counts.items(), key=lambda x: -x[0]):
                 stage = z + 1 - left
                 do.append({"if": f"stage:{qid}:{stage}", "do": [{"say": [page]}]})
-            says = [{"when": f"stage:{qid}:{a}-{z}", "once": True,
-                     "pages": [{"text": p} if isinstance(p, str) else p for p in fields.get("pages") or []], "do": do}]
-            # the author, 29 Nov: "The things should appear only after you talk to Orwyn" (not before the mission is given)
-            out.append({"id": f["id"], "at": f["at"], "sprite": f["sprite"],
-                        "show": [f"stage:{qid}:{a}-{z}", f"not:used:{f['id']}"], "says": says})
-            self.became(_scene_of_step(self.sh, qid, n), f"the object {f['id']} at {f['at']} (advance, note, count line)")
+            pg = lambda ps: [{"text": p} if isinstance(p, str) else p for p in ps or []]
+            spots = f["at"] if isinstance(f["at"], list) else None
+            if not spots:
+                says = [{"when": f"stage:{qid}:{a}-{z}", "once": True, "pages": pg(fields.get("pages")), "do": do}]
+                # the author, 29 Nov: "The things should appear only after you talk to Orwyn" (not before the mission is given)
+                out.append({"id": f["id"], "at": f["at"], "sprite": f["sprite"],
+                            "show": [f"stage:{qid}:{a}-{z}", f"not:used:{f['id']}"], "says": says})
+                self.became(_scene_of_step(self.sh, qid, n), f"the object {f['id']} at {f['at']} (advance, note, count line)")
+                continue
+            # a find in one of several spots (the author, 18 Dec: Orwyn's lost things, 4 spots each, one picked at random): `at`
+            # is a list; spot k (from 1) is the flag <id>-at-<k>, which one `pick` sets (the pack's start, and an enter trigger
+            # on the spots' map for a save made before). Each spot is its own copy (<id> for the first, then <id>-<k>), shown only on its flag; the find
+            # sets found-<id> (what the journal and talk read, as the copies' used: differ). The sheet step's `variants`
+            # say each spot's look ({when: <id>-at-<k>, pages}); a spot with none says the step's own pages.
+            flags = [f"{f['id']}-at-{k}" for k in range(1, len(spots) + 1)]
+            self.picks.append((flags, sorted({x.split("#")[0] for x in spots})))
+            vmap = {x.get("when"): x.get("pages") for x in fields.get("variants") or []}
+            for w in vmap:
+                if w not in flags:
+                    self.errors.append(f"quests.{qid}.steps.{n}.variants: \"{w}\" is not one of this find's spot flags ({', '.join(flags)})")
+            for k, (at, flag) in enumerate(zip(spots, flags), 1):
+                cid = f["id"] if k == 1 else f"{f['id']}-{k}"      # the first keeps the find's id: a save's `used` still names it
+                says = [{"when": f"stage:{qid}:{a}-{z}", "once": True, "pages": pg(vmap.get(flag) or fields.get("pages")),
+                         "do": [{"set-flag": f"found-{f['id']}"}] + json.loads(json.dumps(do))}]
+                out.append({"id": cid, "at": at, "sprite": f["sprite"],
+                            "show": [f"stage:{qid}:{a}-{z}", flag, f"not:found-{f['id']}"], "says": says})
+            self.became(_scene_of_step(self.sh, qid, n), f"the objects {f['id']} and {f['id']}-2..{len(spots)} at {', '.join(spots)}: one shows, on "
+                        f"its picked flag (advance, note, count line)")
         return out
 
     def talk(self, e, pid=None):

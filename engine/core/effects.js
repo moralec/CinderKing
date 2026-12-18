@@ -4,11 +4,12 @@ import {setFlag, moveQuest, addNote} from './state.js';
 import {add, remove, addGold, count} from './bag.js';
 import {grantXp, healHero, eatHitDie, derive} from './hero.js';
 
-/** The six effect words. */
-export const EFFECTS = ['set-flag', 'quest', 'note', 'give', 'take', 'heal'];
+/** The seven effect words. */
+export const EFFECTS = ['set-flag', 'pick', 'quest', 'note', 'give', 'take', 'heal'];
 
-/** Apply a single effect step. Returns {lines, questAdded, levels, gains}. `dice` ({roll}) rolls a meal's Hit Die (heal 'hit-die'). */
-export function applyEffect(step, state, content, dice) {
+/** Apply a single effect step. Returns {lines, questAdded, levels, gains}. `dice` ({roll}) rolls a meal's Hit Die (heal 'hit-die').
+ * `luck(n)` (a whole number from 0 to n-1) chooses a `pick`; without it the first flag of the list is set. */
+export function applyEffect(step, state, content, dice, luck) {
   const word = Object.keys(step)[0];
   if (!EFFECTS.includes(word)) {
     throw new Error(`not an effect: "${word}"`);
@@ -16,6 +17,23 @@ export function applyEffect(step, state, content, dice) {
 
   if (word === 'set-flag') {
     setFlag(state, step['set-flag']);
+    return {lines: [], questAdded: null, levels: 0, gains: []};
+  }
+
+  // pick: one flag of the list at random, once (the author, 18 Dec: Orwyn's lost things lie in 3 of 12 spots, a new draw each game).
+  // When a flag of the list is already set the pick is made: nothing changes, so a pick can run again (a start script and an
+  // entry's trigger) without moving anything. The draw is the caller's `luck`, not the world's dice: those start from the same seed
+  // every New game (a seeded play-through repeats), and the spots must differ between games. The flag is saved like any other.
+  if (word === 'pick') {
+    const list = step.pick;
+    if (!Array.isArray(list) || list.length === 0 || !list.every((f) => typeof f === 'string' && f)) {
+      throw new Error('pick: a list of flag names, not ' + JSON.stringify(list));
+    }
+    if (!list.some((f) => (state.flags || []).includes(f))) {
+      const i = luck ? luck(list.length) : 0;
+      if (!Number.isInteger(i) || i < 0 || i >= list.length) throw new Error('pick: luck gave ' + i + ' for ' + list.length);
+      setFlag(state, list[i]);
+    }
     return {lines: [], questAdded: null, levels: 0, gains: []};
   }
 

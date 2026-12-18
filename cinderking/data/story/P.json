@@ -75,9 +75,48 @@
   "drew-well",
   "skipped-stone",
   "chapter-1-done",
-  "asked-gleaning"
+  "asked-gleaning",
+  "oak-shield-at-1",
+  "oak-shield-at-2",
+  "oak-shield-at-3",
+  "oak-shield-at-4",
+  "found-oak-shield",
+  "moonpetal-bottle-at-1",
+  "moonpetal-bottle-at-2",
+  "moonpetal-bottle-at-3",
+  "moonpetal-bottle-at-4",
+  "found-moonpetal-bottle",
+  "brass-key-nest-at-1",
+  "brass-key-nest-at-2",
+  "brass-key-nest-at-3",
+  "brass-key-nest-at-4",
+  "found-brass-key-nest"
  ],
  "start": [
+  {
+   "pick": [
+    "oak-shield-at-1",
+    "oak-shield-at-2",
+    "oak-shield-at-3",
+    "oak-shield-at-4"
+   ]
+  },
+  {
+   "pick": [
+    "moonpetal-bottle-at-1",
+    "moonpetal-bottle-at-2",
+    "moonpetal-bottle-at-3",
+    "moonpetal-bottle-at-4"
+   ]
+  },
+  {
+   "pick": [
+    "brass-key-nest-at-1",
+    "brass-key-nest-at-2",
+    "brass-key-nest-at-3",
+    "brass-key-nest-at-4"
+   ]
+  },
   {
    "quest": "lost-things",
    "to": "on"
@@ -324,9 +363,39 @@
     ]
    },
    {
-    "when": "stage:lost-things:1-3",
+    "when": [
+     "stage:lost-things:1-3",
+     "oak-shield-at-1"
+    ],
     "greet": [
      "Something big and round went rolling past my door in the night. Down towards the water, I think."
+    ]
+   },
+   {
+    "when": [
+     "stage:lost-things:1-3",
+     "oak-shield-at-2"
+    ],
+    "greet": [
+     "Something big and round went rolling past my door in the night. Down towards the mill, I think."
+    ]
+   },
+   {
+    "when": [
+     "stage:lost-things:1-3",
+     "oak-shield-at-3"
+    ],
+    "greet": [
+     "Something big and round went rolling past my door in the night. Off down the south road, I think."
+    ]
+   },
+   {
+    "when": [
+     "stage:lost-things:1-3",
+     "oak-shield-at-4"
+    ],
+    "greet": [
+     "Something big and round went rolling past my door in the night. Out towards the east meadow, I think."
     ]
    },
    {
@@ -548,10 +617,46 @@
     ]
    },
    {
-    "when": "stage:lost-things:1-3",
+    "when": [
+     "stage:lost-things:1-3",
+     "brass-key-nest-at-1"
+    ],
     "turn": true,
     "greet": [
      "A key, you say? Magpies love a key, dear. Try the trees on the west side.",
+     "Orwyn's things all over the village, I hear. That wind had no manners."
+    ]
+   },
+   {
+    "when": [
+     "stage:lost-things:1-3",
+     "brass-key-nest-at-2"
+    ],
+    "turn": true,
+    "greet": [
+     "A key, you say? Magpies love a key, dear. Try the tree by the chapel.",
+     "Orwyn's things all over the village, I hear. That wind had no manners."
+    ]
+   },
+   {
+    "when": [
+     "stage:lost-things:1-3",
+     "brass-key-nest-at-3"
+    ],
+    "turn": true,
+    "greet": [
+     "A key, you say? Magpies love a key, dear. Try the tree outside my shop.",
+     "Orwyn's things all over the village, I hear. That wind had no manners."
+    ]
+   },
+   {
+    "when": [
+     "stage:lost-things:1-3",
+     "brass-key-nest-at-4"
+    ],
+    "turn": true,
+    "greet": [
+     "A key, you say? Magpies love a key, dear. Try the tree by the old ruin.",
      "Orwyn's things all over the village, I hear. That wind had no manners."
     ]
    },
@@ -1297,7 +1402,10 @@
      },
      {
       "say": "Seen anything of Orwyn's?",
-      "when": "stage:lost-things:1-3",
+      "when": [
+       "stage:lost-things:1-3",
+       "moonpetal-bottle-at-1"
+      ],
       "pages": [
        "A little bottle? There was something glinting in the grass across the road this morning. North side."
       ],
@@ -1306,6 +1414,57 @@
        "say": "Where was that glint again?",
        "pages": [
         "Across the road, north side. In the grass. Honestly, Rowan."
+       ]
+      }
+     },
+     {
+      "say": "Seen anything of Orwyn's?",
+      "when": [
+       "stage:lost-things:1-3",
+       "moonpetal-bottle-at-2"
+      ],
+      "pages": [
+       "A little bottle? There was something glinting on the chapel path this morning."
+      ],
+      "id": "pella-thrushcombe.seen-anything-of-orwyns.stage-lost-things-1-3.spot-2",
+      "then": {
+       "say": "Where was that glint again?",
+       "pages": [
+        "On the chapel path. Honestly, Rowan."
+       ]
+      }
+     },
+     {
+      "say": "Seen anything of Orwyn's?",
+      "when": [
+       "stage:lost-things:1-3",
+       "moonpetal-bottle-at-3"
+      ],
+      "pages": [
+       "A little bottle? There was something glinting under the big tree behind the Kettle this morning."
+      ],
+      "id": "pella-thrushcombe.seen-anything-of-orwyns.stage-lost-things-1-3.spot-3",
+      "then": {
+       "say": "Where was that glint again?",
+       "pages": [
+        "Under the big tree behind the Kettle. Honestly, Rowan."
+       ]
+      }
+     },
+     {
+      "say": "Seen anything of Orwyn's?",
+      "when": [
+       "stage:lost-things:1-3",
+       "moonpetal-bottle-at-4"
+      ],
+      "pages": [
+       "A little bottle? There was something glinting in the garden by your house this morning."
+      ],
+      "id": "pella-thrushcombe.seen-anything-of-orwyns.stage-lost-things-1-3.spot-4",
+      "then": {
+       "say": "Where was that glint again?",
+       "pages": [
+        "In the garden by your house. Honestly, Rowan."
        ]
       }
      },
@@ -1899,7 +2058,8 @@
    "sprite": "ui:shield",
    "show": [
     "stage:lost-things:1-3",
-    "not:used:oak-shield"
+    "oak-shield-at-1",
+    "not:found-oak-shield"
    ],
    "says": [
     {
@@ -1912,6 +2072,213 @@
        ],
        "who": "rowan",
        "mood": "calm"
+      },
+      {
+       "set-flag": "found-oak-shield"
+      },
+      {
+       "quest": "lost-things",
+       "to": "advance"
+      },
+      {
+       "if": "stage:lost-things:2",
+       "do": [
+        {
+         "say": [
+          "Two more to find."
+         ],
+         "who": "rowan",
+         "mood": "calm"
+        }
+       ]
+      },
+      {
+       "if": "stage:lost-things:3",
+       "do": [
+        {
+         "say": [
+          "One more to find."
+         ],
+         "who": "rowan",
+         "mood": "calm"
+        }
+       ]
+      },
+      {
+       "if": "stage:lost-things:4",
+       "do": [
+        {
+         "say": [
+          "That is all three."
+         ],
+         "who": "rowan",
+         "mood": "calm"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "oak-shield-2",
+   "at": "brindlemere#lost-shield-mill",
+   "sprite": "ui:shield",
+   "show": [
+    "stage:lost-things:1-3",
+    "oak-shield-at-2",
+    "not:found-oak-shield"
+   ],
+   "says": [
+    {
+     "when": "stage:lost-things:1-3",
+     "once": true,
+     "do": [
+      {
+       "say": [
+        "Orwyn's oak shield, stuck on the bank of the mill stream. He'll want that back."
+       ],
+       "who": "rowan",
+       "mood": "calm"
+      },
+      {
+       "set-flag": "found-oak-shield"
+      },
+      {
+       "quest": "lost-things",
+       "to": "advance"
+      },
+      {
+       "if": "stage:lost-things:2",
+       "do": [
+        {
+         "say": [
+          "Two more to find."
+         ],
+         "who": "rowan",
+         "mood": "calm"
+        }
+       ]
+      },
+      {
+       "if": "stage:lost-things:3",
+       "do": [
+        {
+         "say": [
+          "One more to find."
+         ],
+         "who": "rowan",
+         "mood": "calm"
+        }
+       ]
+      },
+      {
+       "if": "stage:lost-things:4",
+       "do": [
+        {
+         "say": [
+          "That is all three."
+         ],
+         "who": "rowan",
+         "mood": "calm"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "oak-shield-3",
+   "at": "brindlemere#lost-shield-south-road",
+   "sprite": "ui:shield",
+   "show": [
+    "stage:lost-things:1-3",
+    "oak-shield-at-3",
+    "not:found-oak-shield"
+   ],
+   "says": [
+    {
+     "when": "stage:lost-things:1-3",
+     "once": true,
+     "do": [
+      {
+       "say": [
+        "Orwyn's oak shield, lying by the south road. He'll want that back."
+       ],
+       "who": "rowan",
+       "mood": "calm"
+      },
+      {
+       "set-flag": "found-oak-shield"
+      },
+      {
+       "quest": "lost-things",
+       "to": "advance"
+      },
+      {
+       "if": "stage:lost-things:2",
+       "do": [
+        {
+         "say": [
+          "Two more to find."
+         ],
+         "who": "rowan",
+         "mood": "calm"
+        }
+       ]
+      },
+      {
+       "if": "stage:lost-things:3",
+       "do": [
+        {
+         "say": [
+          "One more to find."
+         ],
+         "who": "rowan",
+         "mood": "calm"
+        }
+       ]
+      },
+      {
+       "if": "stage:lost-things:4",
+       "do": [
+        {
+         "say": [
+          "That is all three."
+         ],
+         "who": "rowan",
+         "mood": "calm"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "oak-shield-4",
+   "at": "brindlemere#lost-shield-east-meadow",
+   "sprite": "ui:shield",
+   "show": [
+    "stage:lost-things:1-3",
+    "oak-shield-at-4",
+    "not:found-oak-shield"
+   ],
+   "says": [
+    {
+     "when": "stage:lost-things:1-3",
+     "once": true,
+     "do": [
+      {
+       "say": [
+        "Orwyn's oak shield, out in the east meadow. He'll want that back."
+       ],
+       "who": "rowan",
+       "mood": "calm"
+      },
+      {
+       "set-flag": "found-oak-shield"
       },
       {
        "quest": "lost-things",
@@ -1963,7 +2330,8 @@
    "sprite": "ui:bottle",
    "show": [
     "stage:lost-things:1-3",
-    "not:used:moonpetal-bottle"
+    "moonpetal-bottle-at-1",
+    "not:found-moonpetal-bottle"
    ],
    "says": [
     {
@@ -1976,6 +2344,213 @@
        ],
        "who": "rowan",
        "mood": "calm"
+      },
+      {
+       "set-flag": "found-moonpetal-bottle"
+      },
+      {
+       "quest": "lost-things",
+       "to": "advance"
+      },
+      {
+       "if": "stage:lost-things:2",
+       "do": [
+        {
+         "say": [
+          "Two more to find."
+         ],
+         "who": "rowan",
+         "mood": "calm"
+        }
+       ]
+      },
+      {
+       "if": "stage:lost-things:3",
+       "do": [
+        {
+         "say": [
+          "One more to find."
+         ],
+         "who": "rowan",
+         "mood": "calm"
+        }
+       ]
+      },
+      {
+       "if": "stage:lost-things:4",
+       "do": [
+        {
+         "say": [
+          "That is all three."
+         ],
+         "who": "rowan",
+         "mood": "calm"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "moonpetal-bottle-2",
+   "at": "brindlemere#lost-draught-chapel",
+   "sprite": "ui:bottle",
+   "show": [
+    "stage:lost-things:1-3",
+    "moonpetal-bottle-at-2",
+    "not:found-moonpetal-bottle"
+   ],
+   "says": [
+    {
+     "when": "stage:lost-things:1-3",
+     "once": true,
+     "do": [
+      {
+       "say": [
+        "A little bottle of moonpetal draught, on the chapel path. Somebody dropped this."
+       ],
+       "who": "rowan",
+       "mood": "calm"
+      },
+      {
+       "set-flag": "found-moonpetal-bottle"
+      },
+      {
+       "quest": "lost-things",
+       "to": "advance"
+      },
+      {
+       "if": "stage:lost-things:2",
+       "do": [
+        {
+         "say": [
+          "Two more to find."
+         ],
+         "who": "rowan",
+         "mood": "calm"
+        }
+       ]
+      },
+      {
+       "if": "stage:lost-things:3",
+       "do": [
+        {
+         "say": [
+          "One more to find."
+         ],
+         "who": "rowan",
+         "mood": "calm"
+        }
+       ]
+      },
+      {
+       "if": "stage:lost-things:4",
+       "do": [
+        {
+         "say": [
+          "That is all three."
+         ],
+         "who": "rowan",
+         "mood": "calm"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "moonpetal-bottle-3",
+   "at": "brindlemere#lost-draught-big-tree",
+   "sprite": "ui:bottle",
+   "show": [
+    "stage:lost-things:1-3",
+    "moonpetal-bottle-at-3",
+    "not:found-moonpetal-bottle"
+   ],
+   "says": [
+    {
+     "when": "stage:lost-things:1-3",
+     "once": true,
+     "do": [
+      {
+       "say": [
+        "A little bottle of moonpetal draught, in the roots of the big tree. Somebody dropped this."
+       ],
+       "who": "rowan",
+       "mood": "calm"
+      },
+      {
+       "set-flag": "found-moonpetal-bottle"
+      },
+      {
+       "quest": "lost-things",
+       "to": "advance"
+      },
+      {
+       "if": "stage:lost-things:2",
+       "do": [
+        {
+         "say": [
+          "Two more to find."
+         ],
+         "who": "rowan",
+         "mood": "calm"
+        }
+       ]
+      },
+      {
+       "if": "stage:lost-things:3",
+       "do": [
+        {
+         "say": [
+          "One more to find."
+         ],
+         "who": "rowan",
+         "mood": "calm"
+        }
+       ]
+      },
+      {
+       "if": "stage:lost-things:4",
+       "do": [
+        {
+         "say": [
+          "That is all three."
+         ],
+         "who": "rowan",
+         "mood": "calm"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "moonpetal-bottle-4",
+   "at": "brindlemere#lost-draught-garden",
+   "sprite": "ui:bottle",
+   "show": [
+    "stage:lost-things:1-3",
+    "moonpetal-bottle-at-4",
+    "not:found-moonpetal-bottle"
+   ],
+   "says": [
+    {
+     "when": "stage:lost-things:1-3",
+     "once": true,
+     "do": [
+      {
+       "say": [
+        "A little bottle of moonpetal draught, among the cabbages. Somebody dropped this."
+       ],
+       "who": "rowan",
+       "mood": "calm"
+      },
+      {
+       "set-flag": "found-moonpetal-bottle"
       },
       {
        "quest": "lost-things",
@@ -2023,11 +2598,12 @@
   },
   {
    "id": "brass-key-nest",
-   "at": "brindlemere#magpie-nest",
+   "at": "brindlemere#lost-key-west-trees",
    "sprite": "ui:brass-key",
    "show": [
     "stage:lost-things:1-3",
-    "not:used:brass-key-nest"
+    "brass-key-nest-at-1",
+    "not:found-brass-key-nest"
    ],
    "says": [
     {
@@ -2040,6 +2616,213 @@
        ],
        "who": "rowan",
        "mood": "calm"
+      },
+      {
+       "set-flag": "found-brass-key-nest"
+      },
+      {
+       "quest": "lost-things",
+       "to": "advance"
+      },
+      {
+       "if": "stage:lost-things:2",
+       "do": [
+        {
+         "say": [
+          "Two more to find."
+         ],
+         "who": "rowan",
+         "mood": "calm"
+        }
+       ]
+      },
+      {
+       "if": "stage:lost-things:3",
+       "do": [
+        {
+         "say": [
+          "One more to find."
+         ],
+         "who": "rowan",
+         "mood": "calm"
+        }
+       ]
+      },
+      {
+       "if": "stage:lost-things:4",
+       "do": [
+        {
+         "say": [
+          "That is all three."
+         ],
+         "who": "rowan",
+         "mood": "calm"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "brass-key-nest-2",
+   "at": "brindlemere#lost-key-chapel-tree",
+   "sprite": "ui:brass-key",
+   "show": [
+    "stage:lost-things:1-3",
+    "brass-key-nest-at-2",
+    "not:found-brass-key-nest"
+   ],
+   "says": [
+    {
+     "when": "stage:lost-things:1-3",
+     "once": true,
+     "do": [
+      {
+       "say": [
+        "A little brass key, in a magpie's nest by the chapel. Thief of a bird."
+       ],
+       "who": "rowan",
+       "mood": "calm"
+      },
+      {
+       "set-flag": "found-brass-key-nest"
+      },
+      {
+       "quest": "lost-things",
+       "to": "advance"
+      },
+      {
+       "if": "stage:lost-things:2",
+       "do": [
+        {
+         "say": [
+          "Two more to find."
+         ],
+         "who": "rowan",
+         "mood": "calm"
+        }
+       ]
+      },
+      {
+       "if": "stage:lost-things:3",
+       "do": [
+        {
+         "say": [
+          "One more to find."
+         ],
+         "who": "rowan",
+         "mood": "calm"
+        }
+       ]
+      },
+      {
+       "if": "stage:lost-things:4",
+       "do": [
+        {
+         "say": [
+          "That is all three."
+         ],
+         "who": "rowan",
+         "mood": "calm"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "brass-key-nest-3",
+   "at": "brindlemere#lost-key-fenn-tree",
+   "sprite": "ui:brass-key",
+   "show": [
+    "stage:lost-things:1-3",
+    "brass-key-nest-at-3",
+    "not:found-brass-key-nest"
+   ],
+   "says": [
+    {
+     "when": "stage:lost-things:1-3",
+     "once": true,
+     "do": [
+      {
+       "say": [
+        "A little brass key, in a magpie's nest by Fenn's shop. Thief of a bird."
+       ],
+       "who": "rowan",
+       "mood": "calm"
+      },
+      {
+       "set-flag": "found-brass-key-nest"
+      },
+      {
+       "quest": "lost-things",
+       "to": "advance"
+      },
+      {
+       "if": "stage:lost-things:2",
+       "do": [
+        {
+         "say": [
+          "Two more to find."
+         ],
+         "who": "rowan",
+         "mood": "calm"
+        }
+       ]
+      },
+      {
+       "if": "stage:lost-things:3",
+       "do": [
+        {
+         "say": [
+          "One more to find."
+         ],
+         "who": "rowan",
+         "mood": "calm"
+        }
+       ]
+      },
+      {
+       "if": "stage:lost-things:4",
+       "do": [
+        {
+         "say": [
+          "That is all three."
+         ],
+         "who": "rowan",
+         "mood": "calm"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "brass-key-nest-4",
+   "at": "brindlemere#lost-key-ruin-tree",
+   "sprite": "ui:brass-key",
+   "show": [
+    "stage:lost-things:1-3",
+    "brass-key-nest-at-4",
+    "not:found-brass-key-nest"
+   ],
+   "says": [
+    {
+     "when": "stage:lost-things:1-3",
+     "once": true,
+     "do": [
+      {
+       "say": [
+        "A little brass key, in a magpie's nest by the old ruin. Thief of a bird."
+       ],
+       "who": "rowan",
+       "mood": "calm"
+      },
+      {
+       "set-flag": "found-brass-key-nest"
       },
       {
        "quest": "lost-things",
@@ -4659,6 +5442,37 @@
      "set-flag": "tip-hurt"
     }
    ]
+  },
+  {
+   "id": "pick-spots-brindlemere",
+   "on": "enter",
+   "map": "brindlemere",
+   "do": [
+    {
+     "pick": [
+      "oak-shield-at-1",
+      "oak-shield-at-2",
+      "oak-shield-at-3",
+      "oak-shield-at-4"
+     ]
+    },
+    {
+     "pick": [
+      "moonpetal-bottle-at-1",
+      "moonpetal-bottle-at-2",
+      "moonpetal-bottle-at-3",
+      "moonpetal-bottle-at-4"
+     ]
+    },
+    {
+     "pick": [
+      "brass-key-nest-at-1",
+      "brass-key-nest-at-2",
+      "brass-key-nest-at-3",
+      "brass-key-nest-at-4"
+     ]
+    }
+   ]
   }
  ],
  "quests": {
@@ -4733,23 +5547,23 @@
   {
    "when": [
     "stage:lost-things:3",
-    "not:used:oak-shield"
+    "not:found-oak-shield"
    ],
    "quest": "lost-things",
-   "text": "I have the moonpetal draught and my father's brass key. Only Orwyn's oak shield is still missing; the wind could have carried it anywhere near the water."
+   "text": "I have the moonpetal draught and my father's brass key. Only Orwyn's oak shield is still missing."
   },
   {
    "when": [
     "stage:lost-things:3",
-    "not:used:moonpetal-bottle"
+    "not:found-moonpetal-bottle"
    ],
    "quest": "lost-things",
-   "text": "I have the oak shield and my father's brass key. Only Orwyn's moonpetal draught is still missing, somewhere in the grass."
+   "text": "I have the oak shield and my father's brass key. Only Orwyn's moonpetal draught is still missing."
   },
   {
    "when": [
     "stage:lost-things:3",
-    "not:used:brass-key-nest"
+    "not:found-brass-key-nest"
    ],
    "quest": "lost-things",
    "text": "The shield and the draught are found. Only the little brass key is still missing, and it matters most: it was my father's."
@@ -4757,7 +5571,7 @@
   {
    "when": [
     "stage:lost-things:2",
-    "used:brass-key-nest"
+    "found-brass-key-nest"
    ],
    "quest": "lost-things",
    "text": "I have the little brass key, my father's key, back from a magpie's nest. Orwyn's oak shield and his moonpetal draught are still out there."
@@ -4765,18 +5579,18 @@
   {
    "when": [
     "stage:lost-things:2",
-    "used:moonpetal-bottle"
+    "found-moonpetal-bottle"
    ],
    "quest": "lost-things",
-   "text": "I have Orwyn's moonpetal draught, out of the long grass. His oak shield and the little brass key are still lost somewhere in the village, and the key was my father's."
+   "text": "I have Orwyn's moonpetal draught. His oak shield and the little brass key are still lost somewhere in the village, and the key was my father's."
   },
   {
    "when": [
     "stage:lost-things:2",
-    "used:oak-shield"
+    "found-oak-shield"
    ],
    "quest": "lost-things",
-   "text": "Orwyn's oak shield is back in my hands; the wind had dropped it in the reeds. His moonpetal draught and the little brass key are still out there somewhere, and the key was my father's."
+   "text": "Orwyn's oak shield is back in my hands. His moonpetal draught and the little brass key are still out there somewhere, and the key was my father's."
   },
   {
    "when": "stage:lost-things:4",

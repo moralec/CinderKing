@@ -870,6 +870,96 @@
     "sheet": "1: the setup's scene tw-bandit-toll, a passed Charisma check (the author, 17 Dec)"
    },
    "what": "The bridge bandit has pointed Rowan to the graveyard; he still blocks the bridge, and his next talks offer only the fight or leaving"
+  },
+  "oak-shield-at-1": {
+   "set_by": {
+    "compiler": "the pick of story/quests.json lost-things' find (its at list, spot 1): the pack's start, and entering brindlemere"
+   },
+   "what": "Orwyn's oak shield lies at the reeds this game (one of four spots, picked at random; the author, 18 Dec)"
+  },
+  "oak-shield-at-2": {
+   "set_by": {
+    "compiler": "the pick of story/quests.json lost-things' find (its at list, spot 2): the pack's start, and entering brindlemere"
+   },
+   "what": "Orwyn's oak shield lies at the mill stream this game (one of four spots, picked at random; the author, 18 Dec)"
+  },
+  "oak-shield-at-3": {
+   "set_by": {
+    "compiler": "the pick of story/quests.json lost-things' find (its at list, spot 3): the pack's start, and entering brindlemere"
+   },
+   "what": "Orwyn's oak shield lies at the south road this game (one of four spots, picked at random; the author, 18 Dec)"
+  },
+  "oak-shield-at-4": {
+   "set_by": {
+    "compiler": "the pick of story/quests.json lost-things' find (its at list, spot 4): the pack's start, and entering brindlemere"
+   },
+   "what": "Orwyn's oak shield lies at the east meadow this game (one of four spots, picked at random; the author, 18 Dec)"
+  },
+  "found-oak-shield": {
+   "set_by": {
+    "compiler": "finding Orwyn's oak shield in any of its spots (tools/story/emit_engine.py finds)"
+   },
+   "what": "Rowan has found Orwyn's oak shield"
+  },
+  "moonpetal-bottle-at-1": {
+   "set_by": {
+    "compiler": "the pick of story/quests.json lost-things' find (its at list, spot 1): the pack's start, and entering brindlemere"
+   },
+   "what": "Orwyn's moonpetal draught lies at north of the road this game (one of four spots, picked at random; the author, 18 Dec)"
+  },
+  "moonpetal-bottle-at-2": {
+   "set_by": {
+    "compiler": "the pick of story/quests.json lost-things' find (its at list, spot 2): the pack's start, and entering brindlemere"
+   },
+   "what": "Orwyn's moonpetal draught lies at the chapel path this game (one of four spots, picked at random; the author, 18 Dec)"
+  },
+  "moonpetal-bottle-at-3": {
+   "set_by": {
+    "compiler": "the pick of story/quests.json lost-things' find (its at list, spot 3): the pack's start, and entering brindlemere"
+   },
+   "what": "Orwyn's moonpetal draught lies at the big tree behind the Kettle this game (one of four spots, picked at random; the author, 18 Dec)"
+  },
+  "moonpetal-bottle-at-4": {
+   "set_by": {
+    "compiler": "the pick of story/quests.json lost-things' find (its at list, spot 4): the pack's start, and entering brindlemere"
+   },
+   "what": "Orwyn's moonpetal draught lies at the garden by Rowan's house this game (one of four spots, picked at random; the author, 18 Dec)"
+  },
+  "found-moonpetal-bottle": {
+   "set_by": {
+    "compiler": "finding Orwyn's moonpetal draught in any of its spots (tools/story/emit_engine.py finds)"
+   },
+   "what": "Rowan has found Orwyn's moonpetal draught"
+  },
+  "brass-key-nest-at-1": {
+   "set_by": {
+    "compiler": "the pick of story/quests.json lost-things' find (its at list, spot 1): the pack's start, and entering brindlemere"
+   },
+   "what": "the little brass key lies at the west trees this game (one of four spots, picked at random; the author, 18 Dec)"
+  },
+  "brass-key-nest-at-2": {
+   "set_by": {
+    "compiler": "the pick of story/quests.json lost-things' find (its at list, spot 2): the pack's start, and entering brindlemere"
+   },
+   "what": "the little brass key lies at the tree by the chapel this game (one of four spots, picked at random; the author, 18 Dec)"
+  },
+  "brass-key-nest-at-3": {
+   "set_by": {
+    "compiler": "the pick of story/quests.json lost-things' find (its at list, spot 3): the pack's start, and entering brindlemere"
+   },
+   "what": "the little brass key lies at the tree by Fenn's shop this game (one of four spots, picked at random; the author, 18 Dec)"
+  },
+  "brass-key-nest-at-4": {
+   "set_by": {
+    "compiler": "the pick of story/quests.json lost-things' find (its at list, spot 4): the pack's start, and entering brindlemere"
+   },
+   "what": "the little brass key lies at the tree by the old ruin this game (one of four spots, picked at random; the author, 18 Dec)"
+  },
+  "found-brass-key-nest": {
+   "set_by": {
+    "compiler": "finding the little brass key in any of its spots (tools/story/emit_engine.py finds)"
+   },
+   "what": "Rowan has found the little brass key"
   }
  }
 }

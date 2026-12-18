@@ -188,9 +188,12 @@ class Pack(unittest.TestCase):
         return next(t for t in self.pack["things"] if t["id"] == tid)
 
     def test_scene0_opening(self):
-        self.assertEqual(self.pack["start"][:2], [{"quest": "lost-things", "to": "on"}, {"cover": "prologue"}])
+        # first the spots of Orwyn's three things (the author, 18 Dec: one of four each, at random), then the quest and the cover
+        start = self.pack["start"]
+        self.assertEqual([c["pick"][0] for c in start[:3]], ["oak-shield-at-1", "moonpetal-bottle-at-1", "brass-key-nest-at-1"])
+        self.assertEqual(start[3:5], [{"quest": "lost-things", "to": "on"}, {"cover": "prologue"}])
         # then Rowan's reflection, with his face (the setup's "thoughts", the author 28 Nov)
-        self.assertEqual({k: v for k, v in self.pack["start"][2].items() if k != "say"}, {"who": "rowan", "mood": "calm"})
+        self.assertEqual({k: v for k, v in start[5].items() if k != "say"}, {"who": "rowan", "mood": "calm"})
         pella = self.pack["talks"]["pella-thrushcombe"][-1]
         self.assertEqual(pella["greet"], ["Morning, Rowan. Up early, for once."])
         self.assertEqual([r["say"] for r in pella["replies"] if not r.get("when")],
@@ -221,21 +224,25 @@ class Pack(unittest.TestCase):
         self.assertTrue(any(j["when"] == "stage:lost-things:1-3" for j in self.pack["journal"]))
 
     def test_scene2_the_finds(self):
-        for tid, spot in (("oak-shield", "reeds"), ("moonpetal-bottle", "north-grass"), ("brass-key-nest", "magpie-nest")):
-            th = self.thing(tid)
-            self.assertEqual(th["at"], f"brindlemere#{spot}")
-            self.assertIn(f"not:used:{tid}", th["show"])
-            found = th["says"][0]
-            self.assertTrue(found["once"])
-            # the find is Rowan's thought first (29 Nov: the narrator is gone), then the quest steps
-            self.assertEqual((found["do"][0]["who"], found["do"][0]["mood"]), ("rowan", "calm"))
-            steps = [d for d in found["do"] if "say" not in d]
-            self.assertEqual(steps[0], {"quest": "lost-things", "to": "advance"})
-            # no "I found ..." note any more: the journal's own paragraph updates (the author, 9 Dec)
-            self.assertFalse(any("note" in d for d in steps))
-            # not there before Orwyn asks (the author, 29 Nov: "The things should appear only after you talk to Orwyn")
-            self.assertIn("stage:lost-things:1-3", th["show"])
-            self.assertEqual(len(th["says"]), 1)
+        # four spots a thing, one picked at random each game (the author, 18 Dec): a copy a spot, the first with the find's id
+        spots = {"oak-shield": ["reeds", "lost-shield-mill", "lost-shield-south-road", "lost-shield-east-meadow"],
+                 "moonpetal-bottle": ["north-grass", "lost-draught-chapel", "lost-draught-big-tree", "lost-draught-garden"],
+                 "brass-key-nest": ["lost-key-west-trees", "lost-key-chapel-tree", "lost-key-fenn-tree", "lost-key-ruin-tree"]}
+        for tid, where in spots.items():
+            for k, spot in enumerate(where, 1):
+                th = self.thing(tid if k == 1 else f"{tid}-{k}")
+                self.assertEqual(th["at"], f"brindlemere#{spot}")
+                self.assertEqual(th["show"], ["stage:lost-things:1-3", f"{tid}-at-{k}", f"not:found-{tid}"])
+                found = th["says"][0]
+                self.assertTrue(found["once"])
+                # the find is Rowan's thought first (29 Nov: the narrator is gone), then the quest steps
+                self.assertEqual((found["do"][0]["who"], found["do"][0]["mood"]), ("rowan", "calm"))
+                steps = [d for d in found["do"] if "say" not in d]
+                self.assertEqual(steps[:2], [{"set-flag": f"found-{tid}"}, {"quest": "lost-things", "to": "advance"}])
+                # no "I found ..." note any more: the journal's own paragraph updates (the author, 9 Dec)
+                self.assertFalse(any("note" in d for d in steps))
+                self.assertEqual(len(th["says"]), 1)
+            self.assertEqual(len([t for t in self.pack["things"] if t["id"] == tid or t["id"].startswith(tid + "-")]), 4)
 
     def test_scene3_the_key(self):
         t = self.talk("orwyn", "stage:lost-things:4")
@@ -463,8 +470,8 @@ class Pack(unittest.TestCase):
         self.assertEqual(said, ["Two more to find.", "One more to find.", "That is all three."])
         self.assertNotIn("lost-things", r.state["notes"])          # one updating paragraph, no line per find (the author, 9 Dec)
         jl = [e for e in self.pack["journal"] if e.get("quest") == "lost-things"]
-        self.assertIn({"when": ["stage:lost-things:2", "used:oak-shield"], "quest": "lost-things",
-                       "text": "Orwyn's oak shield is back in my hands; the wind had dropped it in the reeds. His moonpetal draught and the "
+        self.assertIn({"when": ["stage:lost-things:2", "found-oak-shield"], "quest": "lost-things",
+                       "text": "Orwyn's oak shield is back in my hands. His moonpetal draught and the "
                                "little brass key are still out there somewhere, and the key was my father's."}, jl)
         self.assertEqual(sum(1 for e in jl if isinstance(e["when"], list)), 6)
         self.assertEqual(r.press_thing("oak-shield"), [])        # used: never answers again
@@ -746,6 +753,9 @@ class Runner:
                         del self.state["bag"][i]
             elif w == "set-flag":
                 self.state["flags"].append(cmd["set-flag"])
+            elif w == "pick":                        # the engine picks at random; here the first, as the engine with no luck
+                if not any(f in self.state["flags"] for f in cmd["pick"]):
+                    self.state["flags"].append(cmd["pick"][0])
             elif w == "if":
                 self.run(cmd["do"] if self.ok(cmd["if"]) else cmd.get("else", []))
             elif w == "cover":

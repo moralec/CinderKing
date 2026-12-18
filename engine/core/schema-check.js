@@ -183,6 +183,7 @@ export function unknownNames(pack, items, game, known) {
     if (Array.isArray(o)) { o.forEach(walk); return; }
     if (!isObj(o)) return;
     if (typeof o['set-flag'] === 'string') flags.add(o['set-flag']);
+    if (Array.isArray(o.pick)) for (const f of o.pick) if (typeof f === 'string') flags.add(f);
     Object.values(o).forEach(walk);
   })(pack);
   const quests = (pack && pack.quests) || {};

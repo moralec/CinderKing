@@ -165,7 +165,8 @@ class Sheet(unittest.TestCase):
         r["pages"] = [" ".join(r["pages"])]          # Orwyn's two pages as one
         c = self.compile(sh)
         self.assertEqual(c.errors, [])
-        tall = [w for w in c.fit if "too tall" in w]
+        # Orwyn's (Pella's four spot hints count as seven replies to the old box, which never shows them together: not this test's)
+        tall = [w for w in c.fit if "too tall" in w and "people.orwyn" in w]
         self.assertEqual(len(tall), 1, c.fit)
         self.assertIn("by the old game's box it is too tall even without the face", tall[0])
         self.assertIn("split: [\"If I knew that, I'd have fetched them myself.\", 'The wind went every which way", tall[0])

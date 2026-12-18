@@ -277,9 +277,39 @@
     "elder-maren": {
      "lines": [
       {
-       "when": "stage:lost-things:1-3",
+       "when": [
+        "stage:lost-things:1-3",
+        "oak-shield-at-1"
+       ],
        "lines": [
         "Something big and round went rolling past my door in the night. Down towards the water, I think."
+       ]
+      },
+      {
+       "when": [
+        "stage:lost-things:1-3",
+        "oak-shield-at-2"
+       ],
+       "lines": [
+        "Something big and round went rolling past my door in the night. Down towards the mill, I think."
+       ]
+      },
+      {
+       "when": [
+        "stage:lost-things:1-3",
+        "oak-shield-at-3"
+       ],
+       "lines": [
+        "Something big and round went rolling past my door in the night. Off down the south road, I think."
+       ]
+      },
+      {
+       "when": [
+        "stage:lost-things:1-3",
+        "oak-shield-at-4"
+       ],
+       "lines": [
+        "Something big and round went rolling past my door in the night. Out towards the east meadow, I think."
        ]
       }
      ]
@@ -294,9 +324,42 @@
        "replies": [
         {
          "say": "Seen anything of Orwyn's?",
-         "when": "stage:lost-things:1-3",
+         "when": [
+          "stage:lost-things:1-3",
+          "moonpetal-bottle-at-1"
+         ],
          "pages": [
           "A little bottle? There was something glinting in the grass across the road this morning. North side."
+         ]
+        },
+        {
+         "say": "Seen anything of Orwyn's?",
+         "when": [
+          "stage:lost-things:1-3",
+          "moonpetal-bottle-at-2"
+         ],
+         "pages": [
+          "A little bottle? There was something glinting on the chapel path this morning."
+         ]
+        },
+        {
+         "say": "Seen anything of Orwyn's?",
+         "when": [
+          "stage:lost-things:1-3",
+          "moonpetal-bottle-at-3"
+         ],
+         "pages": [
+          "A little bottle? There was something glinting under the big tree behind the Kettle this morning."
+         ]
+        },
+        {
+         "say": "Seen anything of Orwyn's?",
+         "when": [
+          "stage:lost-things:1-3",
+          "moonpetal-bottle-at-4"
+         ],
+         "pages": [
+          "A little bottle? There was something glinting in the garden by your house this morning."
          ]
         }
        ]
@@ -306,9 +369,48 @@
     "mabel-fenn": {
      "lines": [
       {
-       "when": "stage:lost-things:1-3",
+       "when": [
+        "stage:lost-things:1-3",
+        "brass-key-nest-at-1"
+       ],
        "lines": [
         "A key, you say? Magpies love a key, dear. Try the trees on the west side.",
+        {
+         "new": "Orwyn's things all over the village, I hear. That wind had no manners."
+        }
+       ]
+      },
+      {
+       "when": [
+        "stage:lost-things:1-3",
+        "brass-key-nest-at-2"
+       ],
+       "lines": [
+        "A key, you say? Magpies love a key, dear. Try the tree by the chapel.",
+        {
+         "new": "Orwyn's things all over the village, I hear. That wind had no manners."
+        }
+       ]
+      },
+      {
+       "when": [
+        "stage:lost-things:1-3",
+        "brass-key-nest-at-3"
+       ],
+       "lines": [
+        "A key, you say? Magpies love a key, dear. Try the tree outside my shop.",
+        {
+         "new": "Orwyn's things all over the village, I hear. That wind had no manners."
+        }
+       ]
+      },
+      {
+       "when": [
+        "stage:lost-things:1-3",
+        "brass-key-nest-at-4"
+       ],
+       "lines": [
+        "A key, you say? Magpies love a key, dear. Try the tree by the old ruin.",
         {
          "new": "Orwyn's things all over the village, I hear. That wind had no manners."
         }
@@ -388,25 +490,85 @@
        "pages": [
         "Orwyn's oak shield, half in the reeds. He'll want that back."
        ],
-       "journal": null
+       "journal": null,
+       "variants": [
+        {
+         "when": "oak-shield-at-2",
+         "pages": [
+          "Orwyn's oak shield, stuck on the bank of the mill stream. He'll want that back."
+         ]
+        },
+        {
+         "when": "oak-shield-at-3",
+         "pages": [
+          "Orwyn's oak shield, lying by the south road. He'll want that back."
+         ]
+        },
+        {
+         "when": "oak-shield-at-4",
+         "pages": [
+          "Orwyn's oak shield, out in the east meadow. He'll want that back."
+         ]
+        }
+       ]
       },
       "2": {
        "name": {
         "new": "Orwyn's moonpetal draught"
        },
        "log": {
-        "new": "Find the moonpetal draught, north of the road."
+        "new": "Find the moonpetal draught."
        },
        "pages": [
         "A little bottle of moonpetal draught, glinting in the grass. Somebody dropped this."
        ],
-       "journal": null
+       "journal": null,
+       "variants": [
+        {
+         "when": "moonpetal-bottle-at-2",
+         "pages": [
+          "A little bottle of moonpetal draught, on the chapel path. Somebody dropped this."
+         ]
+        },
+        {
+         "when": "moonpetal-bottle-at-3",
+         "pages": [
+          "A little bottle of moonpetal draught, in the roots of the big tree. Somebody dropped this."
+         ]
+        },
+        {
+         "when": "moonpetal-bottle-at-4",
+         "pages": [
+          "A little bottle of moonpetal draught, among the cabbages. Somebody dropped this."
+         ]
+        }
+       ]
       },
       "3": {
        "pages": [
         "A little brass key, tangled in a magpie's nest. Warm from the sun. Thief of a bird."
        ],
-       "journal": null
+       "journal": null,
+       "variants": [
+        {
+         "when": "brass-key-nest-at-2",
+         "pages": [
+          "A little brass key, in a magpie's nest by the chapel. Thief of a bird."
+         ]
+        },
+        {
+         "when": "brass-key-nest-at-3",
+         "pages": [
+          "A little brass key, in a magpie's nest by Fenn's shop. Thief of a bird."
+         ]
+        },
+        {
+         "when": "brass-key-nest-at-4",
+         "pages": [
+          "A little brass key, in a magpie's nest by the old ruin. Thief of a bird."
+         ]
+        }
+       ]
       }
      }
     }
@@ -423,25 +585,25 @@
      "quest": "lost-things",
      "when": [
       "stage:lost-things:2",
-      "used:oak-shield"
+      "found-oak-shield"
      ],
-     "text": "Orwyn's oak shield is back in my hands; the wind had dropped it in the reeds. His moonpetal draught and the little brass key are still out there somewhere, and the key was my father's."
+     "text": "Orwyn's oak shield is back in my hands. His moonpetal draught and the little brass key are still out there somewhere, and the key was my father's."
     },
     {
      "event": "journal",
      "quest": "lost-things",
      "when": [
       "stage:lost-things:2",
-      "used:moonpetal-bottle"
+      "found-moonpetal-bottle"
      ],
-     "text": "I have Orwyn's moonpetal draught, out of the long grass. His oak shield and the little brass key are still lost somewhere in the village, and the key was my father's."
+     "text": "I have Orwyn's moonpetal draught. His oak shield and the little brass key are still lost somewhere in the village, and the key was my father's."
     },
     {
      "event": "journal",
      "quest": "lost-things",
      "when": [
       "stage:lost-things:2",
-      "used:brass-key-nest"
+      "found-brass-key-nest"
      ],
      "text": "I have the little brass key, my father's key, back from a magpie's nest. Orwyn's oak shield and his moonpetal draught are still out there."
     },
@@ -450,7 +612,7 @@
      "quest": "lost-things",
      "when": [
       "stage:lost-things:3",
-      "not:used:brass-key-nest"
+      "not:found-brass-key-nest"
      ],
      "text": "The shield and the draught are found. Only the little brass key is still missing, and it matters most: it was my father's."
     },
@@ -459,18 +621,18 @@
      "quest": "lost-things",
      "when": [
       "stage:lost-things:3",
-      "not:used:moonpetal-bottle"
+      "not:found-moonpetal-bottle"
      ],
-     "text": "I have the oak shield and my father's brass key. Only Orwyn's moonpetal draught is still missing, somewhere in the grass."
+     "text": "I have the oak shield and my father's brass key. Only Orwyn's moonpetal draught is still missing."
     },
     {
      "event": "journal",
      "quest": "lost-things",
      "when": [
       "stage:lost-things:3",
-      "not:used:oak-shield"
+      "not:found-oak-shield"
      ],
-     "text": "I have the moonpetal draught and my father's brass key. Only Orwyn's oak shield is still missing; the wind could have carried it anywhere near the water."
+     "text": "I have the moonpetal draught and my father's brass key. Only Orwyn's oak shield is still missing."
     }
    ],
    "generated": [
@@ -1790,7 +1952,7 @@
   "the pack title \"A Small Place\" (story/titles.json; the sheet has no title)",
   "start: lost-things on at stage 0, then the cover \"prologue\" (Scene 0: the only mission is Orwyn's; the cover)",
   "places: Orwyn at brindlemere#pond-bench, off the map on the storm night; Maren at brindlemere#maren-door; Pella at brass-kettle#bar and Mabel at fenn-store#counter (behind the bar and the counter), all facing down",
-  "finds: the shield at brindlemere#reeds, the draught at brindlemere#north-grass, the key at brindlemere#magpie-nest (spots of tools/maps/places/brindlemere.json); ids oak-shield, moonpetal-bottle, brass-key-nest (A7); sprites ui:shield, ui:bottle, ui:key",
+  "finds: since 18 Dec each in one of four spots, picked at random each game (story/quests.json lost-things, the steps' variants; the author approved the 12 spots): the shield at brindlemere#reeds, lost-shield-mill, -south-road, -east-meadow; the draught at north-grass, lost-draught-chapel, -big-tree, -garden; the key at lost-key-west-trees, -chapel-tree, -fenn-tree, -ruin-tree (spots of tools/maps/places/brindlemere.json); before, the shield at reeds, the draught at north-grass, the key at magpie-nest; ids oak-shield, moonpetal-bottle, brass-key-nest (A7); sprites ui:shield, ui:bottle, ui:key",
   "gates: the east road leads to thornwood#west (no such map yet) and its drawn gate is the block east-gate; the other roads have no `to` (closed until chapter-2)",
   "the storm night is [storm-night, not:morning]: used for the hearth, the bed, the house door's lock and the lights",
   "p5-storm and p6-night: the command lists of DESIGN 4.3 (since 29 Nov, three stages: Orwyn at brindlemere#kettle-step facing up, below the Kettle's door; after his lines a fade and Rowan travels to rowan-house#door; the bell three times with waits of 1800 ms; Rowan sits up at rowan-house#bed; the morning at rowan-house#bedside); the quest the-restless-crypt is turned on in the night (APPENDIX-C C2)",

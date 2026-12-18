@@ -78,11 +78,23 @@ Choice: **[Any idea where they went?]** **[Tell me about my father]** **[I'll ke
   thing he gets wrong, though. Sir Cador? My grandmother always said the champion was a woman. And that she came through here once, on
   her way south. **Orwyn:** Don't tell Hollis I said so. He'd never forgive me.
 
-The others keep their Scene 0 lines and, once Orwyn's mission is on, add one hint each:
-- **Elder Maren:** Something big and round went rolling past my door in the night. Down towards the water, I think. (the shield)
-- **Pella**, a fourth choice **[Seen anything of Orwyn's?]**: **Pella:** A little bottle? There was something glinting in the grass across
-  the road this morning. North side. (the draught)
-- **Mabel Fenn:** A key, you say? Magpies love a key, dear. Try the trees on the west side. (the key)
+The others keep their Scene 0 lines and, once Orwyn's mission is on, add one hint each. Each thing lies in one of four spots, picked
+at random each game (the author, 18 Dec: "randomize locations a bit"; 12 spots approved 18 Dec), and the hint names the spot it lies in:
+- **Elder Maren** (the shield), by spot:
+  - the reeds: Something big and round went rolling past my door in the night. Down towards the water, I think.
+  - the mill stream: Something big and round went rolling past my door in the night. Down towards the mill, I think.
+  - the south road: Something big and round went rolling past my door in the night. Off down the south road, I think.
+  - the east meadow: Something big and round went rolling past my door in the night. Out towards the east meadow, I think.
+- **Pella**, a fourth choice **[Seen anything of Orwyn's?]** (the draught), by spot:
+  - north of the road: A little bottle? There was something glinting in the grass across the road this morning. North side.
+  - the chapel path: A little bottle? There was something glinting on the chapel path this morning.
+  - the big tree: A little bottle? There was something glinting under the big tree behind the Kettle this morning.
+  - the garden: A little bottle? There was something glinting in the garden by your house this morning.
+- **Mabel Fenn** (the key), by spot:
+  - the west trees: A key, you say? Magpies love a key, dear. Try the trees on the west side.
+  - the chapel tree: A key, you say? Magpies love a key, dear. Try the tree by the chapel.
+  - the tree by her shop: A key, you say? Magpies love a key, dear. Try the tree outside my shop.
+  - the tree by the ruin: A key, you say? Magpies love a key, dear. Try the tree by the old ruin.
 - **Old Hollis** (after his tale, or instead of it): **Old Hollis:** Orwyn's things? Wind like that, lad, everything ends up where it
   shouldn't. Look where nobody looks.
 
@@ -92,22 +104,35 @@ The others keep their Scene 0 lines and, once Orwyn's mission is on, add one hin
 
 ## Scene 2. Finding the three things (approved 26 Nov: "perfect")
 
-[PLAY] Each thing lies on the ground, visible; any order. A on it:
-- the shield (south-east, by the water): *Orwyn's oak shield, half in the reeds. He'll want that back. Two more to find.*
-- the draught (north of the road, in the grass): *A little bottle of moonpetal draught, glinting in the grass. Somebody dropped this. One more to find.*
-- the key (west, under the trees): *A little brass key, tangled in a magpie's nest. Warm from the sun. Thief of a bird. That is all three.*
+[PLAY] Each thing lies on the ground, visible, in the spot picked for it this game; any order. A on it:
+- the shield:
+  - the reeds (the pond's east bank): *Orwyn's oak shield, half in the reeds. He'll want that back.*
+  - the mill stream: *Orwyn's oak shield, stuck on the bank of the mill stream. He'll want that back.*
+  - the south road: *Orwyn's oak shield, lying by the south road. He'll want that back.*
+  - the east meadow: *Orwyn's oak shield, out in the east meadow. He'll want that back.*
+- the draught:
+  - north of the road: *A little bottle of moonpetal draught, glinting in the grass. Somebody dropped this.*
+  - the chapel path: *A little bottle of moonpetal draught, on the chapel path. Somebody dropped this.*
+  - the big tree behind the Kettle: *A little bottle of moonpetal draught, in the roots of the big tree. Somebody dropped this.*
+  - the garden by Rowan's house: *A little bottle of moonpetal draught, among the cabbages. Somebody dropped this.*
+- the key:
+  - the west trees: *A little brass key, tangled in a magpie's nest. Warm from the sun. Thief of a bird.*
+  - the tree by the chapel: *A little brass key, in a magpie's nest by the chapel. Thief of a bird.*
+  - the tree by Fenn's shop: *A little brass key, in a magpie's nest by Fenn's shop. Thief of a bird.*
+  - the tree by the old ruin: *A little brass key, in a magpie's nest by the old ruin. Thief of a bird.*
+Then the count: *Two more to find.* / *One more to find.* / *That is all three.*
 (The counter follows the order. Before Scene 1 they answer: *Someone's things. Orwyn will know whose.*)
 
 **Journal:** one paragraph that updates as things are found (the author, 9 Dec: "reads like an updated paragraph", not "I found
 this, I found that"). One found:
-- the shield: *Orwyn's oak shield is back in my hands; the wind had dropped it in the reeds. His moonpetal draught and the little brass key are still out there somewhere, and the key was my father's.*
-- the draught: *I have Orwyn's moonpetal draught, out of the long grass. His oak shield and the little brass key are still lost somewhere in the village, and the key was my father's.*
+- the shield: *Orwyn's oak shield is back in my hands. His moonpetal draught and the little brass key are still out there somewhere, and the key was my father's.*
+- the draught: *I have Orwyn's moonpetal draught. His oak shield and the little brass key are still lost somewhere in the village, and the key was my father's.*
 - the key: *I have the little brass key, my father's key, back from a magpie's nest. Orwyn's oak shield and his moonpetal draught are still out there.*
 
 Two found:
 - the key still missing: *The shield and the draught are found. Only the little brass key is still missing, and it matters most: it was my father's.*
-- the draught still missing: *I have the oak shield and my father's brass key. Only Orwyn's moonpetal draught is still missing, somewhere in the grass.*
-- the shield still missing: *I have the moonpetal draught and my father's brass key. Only Orwyn's oak shield is still missing; the wind could have carried it anywhere near the water.*
+- the draught still missing: *I have the oak shield and my father's brass key. Only Orwyn's moonpetal draught is still missing.*
+- the shield still missing: *I have the moonpetal draught and my father's brass key. Only Orwyn's oak shield is still missing.*
 
 After all three: *I have all three of Orwyn's things. He is waiting by the pond.*
 
